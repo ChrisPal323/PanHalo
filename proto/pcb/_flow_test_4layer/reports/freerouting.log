@@ -1,0 +1,27 @@
+/usr/bin/java -Djava.awt.headless=true -jar /opt/freerouting/freerouting-executable.jar --gui.enabled=false --api_server.enabled=false --mcp_server.enabled=false --profile.allow_telemetry=false --usage_and_diagnostic_data.disable_analytics=true -de /home/user/panhalo/proto/pcb/_flow_test/../_flow_test_4layer/route/board.dsn -do /home/user/panhalo/proto/pcb/_flow_test/../_flow_test_4layer/route/board.ses -mp 40 -mt 1
+
+2026-11-24 00:59:47.071 INFO   Freerouting v2.5.0 (build-date: 2026-10-05)
+2026-11-24 00:59:47.383 INFO   Hardware: 4 CPU cores, 376 CPU score, 4022 MB RAM
+2026-11-24 00:59:47.385 WARN   Deprecated settings path '-mp / --router.max_passes'; use '--router.autorouter.max_passes' instead. The old path will be removed in a future release.
+2026-11-24 00:59:47.388 WARN   GUI is disabled and you don't have a console available, so the only feedback from Freerouting is in the log.
+2026-11-24 00:59:48.547 WARN   Deprecated settings path 'router.max_passes'; use 'router.autorouter.max_passes' instead. The old path will be removed in a future release.
+2026-11-24 00:59:48.815 INFO   [6604EA\D4F563] Loading board file 'board.dsn'...
+2026-11-24 00:59:48.940 INFO   [6604EA\D4F563] Job '6604EA\D4F563' started at 2026-11-24T00:59:48.940036741Z.
+2026-11-24 00:59:49.044 INFO   [6604EA\D4F563] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=3.
+2026-11-24 00:59:49.089 INFO   [6604EA\D4F563] Fanout stage started on board '214216589f1cd72e0c1d8d8f2cbd4251' with 36 of 40 SMD pins needing fanout (2 already connected, 2 netless).
+2026-11-24 00:59:49.648 INFO   [6604EA\D4F563] Fanout pass #1 on board '95142398b6cc5a8ab5ed126c12d78131' completed in 0.54 seconds with 31 SMD pins fanouted, 0 not routed, 0 insert errors, +12 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-11-24 00:59:49.710 INFO   [6604EA\D4F563] Fanout pass #2 on board '066935550eb3779cb14cd0f87b4b55f6' completed in 0.05 seconds with 2 SMD pins fanouted, 0 not routed, 0 insert errors, +2 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-11-24 00:59:49.732 INFO   [6604EA\D4F563] Fanout pass #3 on board '066935550eb3779cb14cd0f87b4b55f6' completed in 0.01 seconds with 0 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-11-24 00:59:49.734 INFO   [6604EA\D4F563] Fanout stage completed: started with 38 total SMD pins, completed in 0.64 seconds, escaped pins: 36/38 (94.7%), using 0.60 total CPU seconds, 0.17 GB total allocated, and 128.7 MB peak heap usage.
+2026-11-24 00:59:49.766 INFO   [6604EA\D4F563] Auto-routing stage started on board '066935550eb3779cb14cd0f87b4b55f6' with baseline score 466.67 for 14 unrouted items.
+2026-11-24 00:59:50.075 INFO   [6604EA\D4F563] Auto-routing pass #1 on board '066935550eb3779cb14cd0f87b4b55f6' was completed in 0.28 seconds with score 1000.00 (0 unrouted and 0 violations), using 0.90 CPU seconds and the job allocated 0.27 GB of memory so far.
+2026-11-24 00:59:50.100 INFO   [6604EA\D4F563] Auto-routing pass #2 on board 'db449baf5ad8ca52cc86bdea6af22b89' was completed in 0.01 seconds with score 1000.00 (0 unrouted and 0 violations), using 0.90 CPU seconds and the job allocated 0.27 GB of memory so far.
+2026-11-24 00:59:50.138 INFO   [6604EA\D4F563] Auto-routing stage completed: started with 31 unrouted nets, completed in 1.08 seconds, final score: 1000.00 (0 unrouted and 0 violations), using 0.90 total CPU seconds, 0.27 GB total allocated, and 57.2 MB peak heap usage.
+2026-11-24 00:59:50.179 INFO   [6604EA\D4F563] Optimization stage started on board '9b7c8e03fc00e0aa284243a02b553db5'. Baseline router score: 1000.00, optimizer score: 784.03, incomplete connections: 0, clearance violations: 0.
+2026-11-24 00:59:51.560 INFO   [6604EA\D4F563] Optimizer pass #1 on board 'eb53f97b038662151cd584b727af37b9' was completed in 1.35 seconds with the score of 787.60 (0 unrouted and 0 violations).
+2026-11-24 00:59:51.572 INFO   [6604EA\D4F563] Optimizer pass #1: optimizer score 784.03 -> 787.60 (IMPROVED, 0.4554%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-11-24 00:59:51.572 INFO   [6604EA\D4F563] Stopping optimizer because the improvement in this pass (0.4554%) is below the threshold (2.50%).
+2026-11-24 00:59:51.588 INFO   [6604EA\D4F563] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: 784.03, final router score: 1000.00, final optimizer score: 787.60, completed in 1.40 seconds, using 2.41 total CPU seconds, 1.31 GB total allocated, and 187.0 MB peak heap usage.
+2026-11-24 00:59:51.593 INFO   [6604EA\D4F563] Job '6604EA\D4F563' finished with state: COMPLETED (elapsed: 2.65 seconds, finished at UTC: 2026-11-24T00:59:51.592424924Z).
+2026-11-24 00:59:51.638 INFO   Saving output file '/home/user/panhalo/proto/pcb/_flow_test/../_flow_test_4layer/route/board.ses' (SES)...
+2026-11-24 00:59:51.641 INFO   Successfully saved output file '/home/user/panhalo/proto/pcb/_flow_test/../_flow_test_4layer/route/board.ses' (11081 bytes).

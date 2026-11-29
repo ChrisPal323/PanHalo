@@ -1,0 +1,1506 @@
+[
+ {
+  "name": "gas_iM_Q4",
+  "kind": "int",
+  "deps": [],
+  "make": {
+   "ext": "gas_M_Q4",
+   "flame": "M",
+   "fan": "Q4",
+   "label": "Gas, medium flame 1.8 kW, Medium 4 L/s, V2 exterior",
+   "init_from": "fix_cpl_Q4"
+  }
+ },
+ {
+  "name": "gas_cx_M_Q4_c1",
+  "kind": "ext",
+  "deps": [
+   "gas_iM_Q4"
+  ],
+  "make": {
+   "couple": "gas_iM_Q4",
+   "like": "gas_M_Q4",
+   "init_from": "gas_trap",
+   "label": "Gas, medium flame 1.8 kW, Medium 4 L/s, V2 exterior, coupled to gas_iM_Q4"
+  }
+ },
+ {
+  "name": "gas_iM_Q4_c2",
+  "kind": "int",
+  "deps": [
+   "gas_cx_M_Q4_c1"
+  ],
+  "cond": {
+   "coupling": [
+    "gas_iM_Q4",
+    "gas_cx_M_Q4_c1"
+   ]
+  },
+  "make": {
+   "ext": "gas_cx_M_Q4_c1",
+   "flame": "M",
+   "fan": "Q4",
+   "init_from": "gas_iM_Q4",
+   "label": "Gas, medium flame 1.8 kW, Medium 4 L/s, V2 exterior (coupling pass 2)"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "4",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_M_Q4_c2",
+  "kind": "ext",
+  "deps": [
+   "gas_iM_Q4_c2"
+  ],
+  "make": {
+   "couple": "gas_iM_Q4_c2",
+   "like": "gas_cx_M_Q4_c1",
+   "init_from": "gas_trap",
+   "label": "Gas, medium flame 1.8 kW, Medium 4 L/s, V2 exterior, exterior check of pass 2"
+  }
+ },
+ {
+  "name": "gas_iH_Q4",
+  "kind": "int",
+  "deps": [],
+  "make": {
+   "ext": "gas_H_Q4",
+   "flame": "H",
+   "fan": "Q4",
+   "label": "Gas, high flame 3.5 kW, Medium 4 L/s, V2 exterior",
+   "init_from": "fix_cpl_Q4"
+  }
+ },
+ {
+  "name": "gas_cx_H_Q4_c1",
+  "kind": "ext",
+  "deps": [
+   "gas_iH_Q4"
+  ],
+  "make": {
+   "couple": "gas_iH_Q4",
+   "like": "gas_H_Q4",
+   "init_from": "gas_trap",
+   "label": "Gas, high flame 3.5 kW, Medium 4 L/s, V2 exterior, coupled to gas_iH_Q4"
+  }
+ },
+ {
+  "name": "gas_iH_Q4_c2",
+  "kind": "int",
+  "deps": [
+   "gas_cx_H_Q4_c1"
+  ],
+  "cond": {
+   "coupling": [
+    "gas_iH_Q4",
+    "gas_cx_H_Q4_c1"
+   ]
+  },
+  "make": {
+   "ext": "gas_cx_H_Q4_c1",
+   "flame": "H",
+   "fan": "Q4",
+   "init_from": "gas_iH_Q4",
+   "label": "Gas, high flame 3.5 kW, Medium 4 L/s, V2 exterior (coupling pass 2)"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "4",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_H_Q4_c2",
+  "kind": "ext",
+  "deps": [
+   "gas_iH_Q4_c2"
+  ],
+  "make": {
+   "couple": "gas_iH_Q4_c2",
+   "like": "gas_cx_H_Q4_c1",
+   "init_from": "gas_trap",
+   "label": "Gas, high flame 3.5 kW, Medium 4 L/s, V2 exterior, exterior check of pass 2"
+  }
+ },
+ {
+  "name": "gas_iMv_Q4",
+  "kind": "int",
+  "deps": [
+   "gas_iM_Q4"
+  ],
+  "make": {
+   "ext": "gas_M_visor2",
+   "flame": "M",
+   "fan": "Q4",
+   "label": "Gas, medium flame 1.8 kW, Medium 4 L/s, visor intake d2b",
+   "init_from": "gas_iM_Q4"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_Mv_Q4_c1",
+  "kind": "ext",
+  "deps": [
+   "gas_iMv_Q4"
+  ],
+  "make": {
+   "couple": "gas_iMv_Q4",
+   "like": "gas_M_visor2",
+   "init_from": "gas_trap",
+   "label": "Gas, medium flame 1.8 kW, Medium 4 L/s, visor intake d2b, coupled to gas_iMv_Q4"
+  }
+ },
+ {
+  "name": "gas_iMv_Q4_c2",
+  "kind": "int",
+  "deps": [
+   "gas_cx_Mv_Q4_c1"
+  ],
+  "cond": {
+   "coupling": [
+    "gas_iMv_Q4",
+    "gas_cx_Mv_Q4_c1"
+   ]
+  },
+  "make": {
+   "ext": "gas_cx_Mv_Q4_c1",
+   "flame": "M",
+   "fan": "Q4",
+   "init_from": "gas_iMv_Q4",
+   "label": "Gas, medium flame 1.8 kW, Medium 4 L/s, visor intake d2b (coupling pass 2)"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "3",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_Mv_Q4_c2",
+  "kind": "ext",
+  "deps": [
+   "gas_iMv_Q4_c2"
+  ],
+  "make": {
+   "couple": "gas_iMv_Q4_c2",
+   "like": "gas_cx_Mv_Q4_c1",
+   "init_from": "gas_trap",
+   "label": "Gas, medium flame 1.8 kW, Medium 4 L/s, visor intake d2b, exterior check of pass 2"
+  }
+ },
+ {
+  "name": "gas_iHv_Q4",
+  "kind": "int",
+  "deps": [
+   "gas_iH_Q4"
+  ],
+  "make": {
+   "ext": "gas_H_visor2",
+   "flame": "H",
+   "fan": "Q4",
+   "label": "Gas, high flame 3.5 kW, Medium 4 L/s, visor intake d2b",
+   "init_from": "gas_iH_Q4"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_Hv_Q4_c1",
+  "kind": "ext",
+  "deps": [
+   "gas_iHv_Q4"
+  ],
+  "make": {
+   "couple": "gas_iHv_Q4",
+   "like": "gas_H_visor2",
+   "init_from": "gas_trap",
+   "label": "Gas, high flame 3.5 kW, Medium 4 L/s, visor intake d2b, coupled to gas_iHv_Q4"
+  }
+ },
+ {
+  "name": "gas_iHv_Q4_c2",
+  "kind": "int",
+  "deps": [
+   "gas_cx_Hv_Q4_c1"
+  ],
+  "cond": {
+   "coupling": [
+    "gas_iHv_Q4",
+    "gas_cx_Hv_Q4_c1"
+   ]
+  },
+  "make": {
+   "ext": "gas_cx_Hv_Q4_c1",
+   "flame": "H",
+   "fan": "Q4",
+   "init_from": "gas_iHv_Q4",
+   "label": "Gas, high flame 3.5 kW, Medium 4 L/s, visor intake d2b (coupling pass 2)"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "3",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_Hv_Q4_c2",
+  "kind": "ext",
+  "deps": [
+   "gas_iHv_Q4_c2"
+  ],
+  "make": {
+   "couple": "gas_iHv_Q4_c2",
+   "like": "gas_cx_Hv_Q4_c1",
+   "init_from": "gas_trap",
+   "label": "Gas, high flame 3.5 kW, Medium 4 L/s, visor intake d2b, exterior check of pass 2"
+  }
+ },
+ {
+  "name": "gas_ioff_M",
+  "kind": "int",
+  "deps": [
+   "gas_cx_M_Q4_c1",
+   "gas_iM_Q4"
+  ],
+  "make": {
+   "ext": "gas_cx_M_Q4_c1",
+   "flame": "M",
+   "fan": "Q0p3",
+   "init_from": "gas_iM_Q4",
+   "label": "Fan stopped (plain-lid proxy: 0.3 L/s natural draught assumed), gas medium flame, V2 exterior inputs of the Medium case"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_ioff_H",
+  "kind": "int",
+  "deps": [
+   "gas_cx_H_Q4_c1",
+   "gas_iH_Q4"
+  ],
+  "make": {
+   "ext": "gas_cx_H_Q4_c1",
+   "flame": "H",
+   "fan": "Q0p3",
+   "init_from": "gas_iH_Q4",
+   "label": "Fan stopped (plain-lid proxy: 0.3 L/s natural draught assumed), gas high flame, V2 exterior inputs of the Medium case"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_ioff_ind",
+  "kind": "int",
+  "deps": [],
+  "make": {
+   "ext": "gas_ind_Q4",
+   "flame": "ind",
+   "fan": "Q0p3",
+   "init_from": "fix_cpl_Q3",
+   "label": "Fan stopped (plain-lid proxy: 0.3 L/s natural draught assumed), induction (fix-study boundary conditions)",
+   "extra": {
+    "T_makeup": 36.67,
+    "w_in": -1.0,
+    "T_seat_in": "None",
+    "gas_ext": "",
+    "gas_h": "",
+    "T_rim_out": -1.0
+   }
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "7",
+   "--it-rad",
+   "500",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_H_Q3",
+  "kind": "ext",
+  "deps": [],
+  "make": {
+   "like": "gas_H_Q4",
+   "over": {
+    "fan": "Q3",
+    "init_from": "gas_trap",
+    "label": "Gas, high flame 3.5 kW, Low 3 L/s, V2 exterior (first pass, estimated exhaust)"
+   }
+  }
+ },
+ {
+  "name": "gas_cx_H_Q6",
+  "kind": "ext",
+  "deps": [],
+  "make": {
+   "like": "gas_H_Q4",
+   "over": {
+    "fan": "Q6",
+    "init_from": "gas_trap",
+    "label": "Gas, high flame 3.5 kW, High 6 L/s, V2 exterior (first pass, estimated exhaust)"
+   }
+  }
+ },
+ {
+  "name": "gas_cx_Mv_Q3",
+  "kind": "ext",
+  "deps": [],
+  "make": {
+   "like": "gas_M_visor2",
+   "over": {
+    "fan": "Q3",
+    "init_from": "gas_trap",
+    "label": "Gas, medium flame 1.8 kW, Low 3 L/s, visor intake d2b (first pass, estimated exhaust)"
+   }
+  }
+ },
+ {
+  "name": "gas_cx_Hv_Q3",
+  "kind": "ext",
+  "deps": [],
+  "make": {
+   "like": "gas_H_visor2",
+   "over": {
+    "fan": "Q3",
+    "init_from": "gas_trap",
+    "label": "Gas, high flame 3.5 kW, Low 3 L/s, visor intake d2b (first pass, estimated exhaust)"
+   }
+  }
+ },
+ {
+  "name": "gas_cx_Hv_Q6",
+  "kind": "ext",
+  "deps": [],
+  "make": {
+   "like": "gas_H_visor2",
+   "over": {
+    "fan": "Q6",
+    "init_from": "gas_trap",
+    "label": "Gas, high flame 3.5 kW, High 6 L/s, visor intake d2b (first pass, estimated exhaust)"
+   }
+  }
+ },
+ {
+  "name": "gas_op_M",
+  "kind": "open",
+  "deps": [],
+  "make": {
+   "like": "gas_M_Q4",
+   "over": {
+    "open_pan": true,
+    "boxes": [
+     {
+      "r0": 36.0,
+      "r1": 150.0,
+      "z0": -14.0,
+      "z1": 80.0,
+      "h": 1.2,
+      "th": 40.0
+     },
+     {
+      "r0": 100.0,
+      "r1": 235.0,
+      "z0": -170.0,
+      "z1": 10.0,
+      "h": 2.5,
+      "th": 40.0
+     },
+     {
+      "r0": 0.0,
+      "r1": 260.0,
+      "z0": -20.0,
+      "z1": 260.0,
+      "h": 4.5,
+      "th": 60.0
+     },
+     {
+      "r0": 0.0,
+      "r1": 152.0,
+      "z0": -127.0,
+      "z1": -20.0,
+      "h": 2.0,
+      "th": 30.0
+     }
+    ],
+    "init_from": "gas_trap",
+    "T_floor_in": 230.0,
+    "label": "Open pan, gas medium flame 1.8 kW (floor and wall 230 C)"
+   }
+  }
+ },
+ {
+  "name": "gas_op_H",
+  "kind": "open",
+  "deps": [],
+  "make": {
+   "like": "gas_H_Q4",
+   "over": {
+    "open_pan": true,
+    "boxes": [
+     {
+      "r0": 36.0,
+      "r1": 150.0,
+      "z0": -14.0,
+      "z1": 80.0,
+      "h": 1.2,
+      "th": 40.0
+     },
+     {
+      "r0": 100.0,
+      "r1": 235.0,
+      "z0": -170.0,
+      "z1": 10.0,
+      "h": 2.5,
+      "th": 40.0
+     },
+     {
+      "r0": 0.0,
+      "r1": 260.0,
+      "z0": -20.0,
+      "z1": 260.0,
+      "h": 4.5,
+      "th": 60.0
+     },
+     {
+      "r0": 0.0,
+      "r1": 152.0,
+      "z0": -127.0,
+      "z1": -20.0,
+      "h": 2.0,
+      "th": 30.0
+     }
+    ],
+    "init_from": "gas_trap",
+    "T_floor_in": 250.0,
+    "label": "Open pan, gas high flame 3.5 kW (floor and wall 250 C)"
+   }
+  }
+ },
+ {
+  "name": "gas_op_ind",
+  "kind": "open",
+  "deps": [],
+  "make": {
+   "like": "gas_ind_Q4",
+   "over": {
+    "open_pan": true,
+    "boxes": [
+     {
+      "r0": 36.0,
+      "r1": 150.0,
+      "z0": -14.0,
+      "z1": 80.0,
+      "h": 1.2,
+      "th": 40.0
+     },
+     {
+      "r0": 100.0,
+      "r1": 235.0,
+      "z0": -170.0,
+      "z1": 10.0,
+      "h": 2.5,
+      "th": 40.0
+     },
+     {
+      "r0": 0.0,
+      "r1": 260.0,
+      "z0": -20.0,
+      "z1": 260.0,
+      "h": 4.5,
+      "th": 60.0
+     },
+     {
+      "r0": 0.0,
+      "r1": 152.0,
+      "z0": -127.0,
+      "z1": -20.0,
+      "h": 2.0,
+      "th": 30.0
+     }
+    ],
+    "init_from": "fix_base10",
+    "init_state_from_src": false,
+    "T_floor_in": 230.0,
+    "label": "Open pan, induction (floor 230 C, wall 180 C)"
+   }
+  }
+ },
+ {
+  "name": "gas_iM_Q3",
+  "kind": "int",
+  "deps": [
+   "gas_iM_Q4"
+  ],
+  "make": {
+   "ext": "gas_M_Q3",
+   "flame": "M",
+   "fan": "Q3",
+   "label": "Gas, medium flame 1.8 kW, Low 3 L/s, V2 exterior",
+   "init_from": "gas_iM_Q4"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_M_Q3_c1",
+  "kind": "ext",
+  "deps": [
+   "gas_iM_Q3"
+  ],
+  "make": {
+   "couple": "gas_iM_Q3",
+   "like": "gas_M_Q3",
+   "init_from": "gas_trap",
+   "label": "Gas, medium flame 1.8 kW, Low 3 L/s, V2 exterior, coupled to gas_iM_Q3"
+  }
+ },
+ {
+  "name": "gas_iM_Q3_c2",
+  "kind": "int",
+  "deps": [
+   "gas_cx_M_Q3_c1"
+  ],
+  "cond": {
+   "coupling": [
+    "gas_iM_Q3",
+    "gas_cx_M_Q3_c1"
+   ]
+  },
+  "make": {
+   "ext": "gas_cx_M_Q3_c1",
+   "flame": "M",
+   "fan": "Q3",
+   "init_from": "gas_iM_Q3",
+   "label": "Gas, medium flame 1.8 kW, Low 3 L/s, V2 exterior (coupling pass 2)"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "3",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_iM_Q6",
+  "kind": "int",
+  "deps": [
+   "gas_iM_Q4"
+  ],
+  "make": {
+   "ext": "gas_M_Q6",
+   "flame": "M",
+   "fan": "Q6",
+   "label": "Gas, medium flame 1.8 kW, High 6 L/s, V2 exterior",
+   "init_from": "gas_iM_Q4"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_M_Q6_c1",
+  "kind": "ext",
+  "deps": [
+   "gas_iM_Q6"
+  ],
+  "make": {
+   "couple": "gas_iM_Q6",
+   "like": "gas_M_Q6",
+   "init_from": "gas_trap",
+   "label": "Gas, medium flame 1.8 kW, High 6 L/s, V2 exterior, coupled to gas_iM_Q6"
+  }
+ },
+ {
+  "name": "gas_iM_Q6_c2",
+  "kind": "int",
+  "deps": [
+   "gas_cx_M_Q6_c1"
+  ],
+  "cond": {
+   "coupling": [
+    "gas_iM_Q6",
+    "gas_cx_M_Q6_c1"
+   ]
+  },
+  "make": {
+   "ext": "gas_cx_M_Q6_c1",
+   "flame": "M",
+   "fan": "Q6",
+   "init_from": "gas_iM_Q6",
+   "label": "Gas, medium flame 1.8 kW, High 6 L/s, V2 exterior (coupling pass 2)"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "3",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_iMv_Q6",
+  "kind": "int",
+  "deps": [
+   "gas_iMv_Q4"
+  ],
+  "make": {
+   "ext": "gas_M_visor2_Q6",
+   "flame": "M",
+   "fan": "Q6",
+   "label": "Gas, medium flame 1.8 kW, High 6 L/s, visor intake d2b",
+   "init_from": "gas_iMv_Q4"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_Mv_Q6_c1",
+  "kind": "ext",
+  "deps": [
+   "gas_iMv_Q6"
+  ],
+  "make": {
+   "couple": "gas_iMv_Q6",
+   "like": "gas_M_visor2_Q6",
+   "init_from": "gas_trap",
+   "label": "Gas, medium flame 1.8 kW, High 6 L/s, visor intake d2b, coupled to gas_iMv_Q6"
+  }
+ },
+ {
+  "name": "gas_iMv_Q6_c2",
+  "kind": "int",
+  "deps": [
+   "gas_cx_Mv_Q6_c1"
+  ],
+  "cond": {
+   "coupling": [
+    "gas_iMv_Q6",
+    "gas_cx_Mv_Q6_c1"
+   ]
+  },
+  "make": {
+   "ext": "gas_cx_Mv_Q6_c1",
+   "flame": "M",
+   "fan": "Q6",
+   "init_from": "gas_iMv_Q6",
+   "label": "Gas, medium flame 1.8 kW, High 6 L/s, visor intake d2b (coupling pass 2)"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "3",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_iH_Q3",
+  "kind": "int",
+  "deps": [
+   "gas_iH_Q4",
+   "gas_cx_H_Q3"
+  ],
+  "make": {
+   "ext": "gas_cx_H_Q3",
+   "flame": "H",
+   "fan": "Q3",
+   "label": "Gas, high flame 3.5 kW, Low 3 L/s, V2 exterior",
+   "init_from": "gas_iH_Q4"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_H_Q3_c1",
+  "kind": "ext",
+  "deps": [
+   "gas_iH_Q3"
+  ],
+  "make": {
+   "couple": "gas_iH_Q3",
+   "like": "gas_cx_H_Q3",
+   "init_from": "gas_trap",
+   "label": "Gas, high flame 3.5 kW, Low 3 L/s, V2 exterior, coupled to gas_iH_Q3"
+  }
+ },
+ {
+  "name": "gas_iH_Q3_c2",
+  "kind": "int",
+  "deps": [
+   "gas_cx_H_Q3_c1"
+  ],
+  "cond": {
+   "coupling": [
+    "gas_iH_Q3",
+    "gas_cx_H_Q3_c1"
+   ]
+  },
+  "make": {
+   "ext": "gas_cx_H_Q3_c1",
+   "flame": "H",
+   "fan": "Q3",
+   "init_from": "gas_iH_Q3",
+   "label": "Gas, high flame 3.5 kW, Low 3 L/s, V2 exterior (coupling pass 2)"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "3",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_iH_Q6",
+  "kind": "int",
+  "deps": [
+   "gas_iH_Q4",
+   "gas_cx_H_Q6"
+  ],
+  "make": {
+   "ext": "gas_cx_H_Q6",
+   "flame": "H",
+   "fan": "Q6",
+   "label": "Gas, high flame 3.5 kW, High 6 L/s, V2 exterior",
+   "init_from": "gas_iH_Q4"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_H_Q6_c1",
+  "kind": "ext",
+  "deps": [
+   "gas_iH_Q6"
+  ],
+  "make": {
+   "couple": "gas_iH_Q6",
+   "like": "gas_cx_H_Q6",
+   "init_from": "gas_trap",
+   "label": "Gas, high flame 3.5 kW, High 6 L/s, V2 exterior, coupled to gas_iH_Q6"
+  }
+ },
+ {
+  "name": "gas_iH_Q6_c2",
+  "kind": "int",
+  "deps": [
+   "gas_cx_H_Q6_c1"
+  ],
+  "cond": {
+   "coupling": [
+    "gas_iH_Q6",
+    "gas_cx_H_Q6_c1"
+   ]
+  },
+  "make": {
+   "ext": "gas_cx_H_Q6_c1",
+   "flame": "H",
+   "fan": "Q6",
+   "init_from": "gas_iH_Q6",
+   "label": "Gas, high flame 3.5 kW, High 6 L/s, V2 exterior (coupling pass 2)"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "3",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_iMv_Q3",
+  "kind": "int",
+  "deps": [
+   "gas_iMv_Q4",
+   "gas_cx_Mv_Q3"
+  ],
+  "make": {
+   "ext": "gas_cx_Mv_Q3",
+   "flame": "M",
+   "fan": "Q3",
+   "label": "Gas, medium flame 1.8 kW, Low 3 L/s, visor intake d2b",
+   "init_from": "gas_iMv_Q4"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_Mv_Q3_c1",
+  "kind": "ext",
+  "deps": [
+   "gas_iMv_Q3"
+  ],
+  "make": {
+   "couple": "gas_iMv_Q3",
+   "like": "gas_cx_Mv_Q3",
+   "init_from": "gas_trap",
+   "label": "Gas, medium flame 1.8 kW, Low 3 L/s, visor intake d2b, coupled to gas_iMv_Q3"
+  }
+ },
+ {
+  "name": "gas_iMv_Q3_c2",
+  "kind": "int",
+  "deps": [
+   "gas_cx_Mv_Q3_c1"
+  ],
+  "cond": {
+   "coupling": [
+    "gas_iMv_Q3",
+    "gas_cx_Mv_Q3_c1"
+   ]
+  },
+  "make": {
+   "ext": "gas_cx_Mv_Q3_c1",
+   "flame": "M",
+   "fan": "Q3",
+   "init_from": "gas_iMv_Q3",
+   "label": "Gas, medium flame 1.8 kW, Low 3 L/s, visor intake d2b (coupling pass 2)"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "3",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_iHv_Q3",
+  "kind": "int",
+  "deps": [
+   "gas_iHv_Q4",
+   "gas_cx_Hv_Q3"
+  ],
+  "make": {
+   "ext": "gas_cx_Hv_Q3",
+   "flame": "H",
+   "fan": "Q3",
+   "label": "Gas, high flame 3.5 kW, Low 3 L/s, visor intake d2b",
+   "init_from": "gas_iHv_Q4"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_Hv_Q3_c1",
+  "kind": "ext",
+  "deps": [
+   "gas_iHv_Q3"
+  ],
+  "make": {
+   "couple": "gas_iHv_Q3",
+   "like": "gas_cx_Hv_Q3",
+   "init_from": "gas_trap",
+   "label": "Gas, high flame 3.5 kW, Low 3 L/s, visor intake d2b, coupled to gas_iHv_Q3"
+  }
+ },
+ {
+  "name": "gas_iHv_Q3_c2",
+  "kind": "int",
+  "deps": [
+   "gas_cx_Hv_Q3_c1"
+  ],
+  "cond": {
+   "coupling": [
+    "gas_iHv_Q3",
+    "gas_cx_Hv_Q3_c1"
+   ]
+  },
+  "make": {
+   "ext": "gas_cx_Hv_Q3_c1",
+   "flame": "H",
+   "fan": "Q3",
+   "init_from": "gas_iHv_Q3",
+   "label": "Gas, high flame 3.5 kW, Low 3 L/s, visor intake d2b (coupling pass 2)"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "3",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_iHv_Q6",
+  "kind": "int",
+  "deps": [
+   "gas_iHv_Q4",
+   "gas_cx_Hv_Q6"
+  ],
+  "make": {
+   "ext": "gas_cx_Hv_Q6",
+   "flame": "H",
+   "fan": "Q6",
+   "label": "Gas, high flame 3.5 kW, High 6 L/s, visor intake d2b",
+   "init_from": "gas_iHv_Q4"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_Hv_Q6_c1",
+  "kind": "ext",
+  "deps": [
+   "gas_iHv_Q6"
+  ],
+  "make": {
+   "couple": "gas_iHv_Q6",
+   "like": "gas_cx_Hv_Q6",
+   "init_from": "gas_trap",
+   "label": "Gas, high flame 3.5 kW, High 6 L/s, visor intake d2b, coupled to gas_iHv_Q6"
+  }
+ },
+ {
+  "name": "gas_iHv_Q6_c2",
+  "kind": "int",
+  "deps": [
+   "gas_cx_Hv_Q6_c1"
+  ],
+  "cond": {
+   "coupling": [
+    "gas_iHv_Q6",
+    "gas_cx_Hv_Q6_c1"
+   ]
+  },
+  "make": {
+   "ext": "gas_cx_Hv_Q6_c1",
+   "flame": "H",
+   "fan": "Q6",
+   "init_from": "gas_iHv_Q6",
+   "label": "Gas, high flame 3.5 kW, High 6 L/s, visor intake d2b (coupling pass 2)"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "3",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_M_Q2p7",
+  "kind": "ext",
+  "deps": [],
+  "make": {
+   "like": "gas_M_Q4",
+   "over": {
+    "fan": "Q2p7",
+    "init_from": "gas_trap",
+    "label": "Gas, medium flame 1.8 kW, Medium setting at its induction speed (2.7 L/s on gas, 1-D model), V2 exterior (first pass, estimated exhaust)"
+   }
+  }
+ },
+ {
+  "name": "gas_iM_Q2p7",
+  "kind": "int",
+  "deps": [
+   "gas_cx_M_Q2p7",
+   "gas_iM_Q3"
+  ],
+  "make": {
+   "ext": "gas_cx_M_Q2p7",
+   "flame": "M",
+   "fan": "Q2p7",
+   "init_from": "gas_iM_Q3",
+   "label": "Gas, medium flame 1.8 kW, Medium setting at its induction speed (2.7 L/s on gas, 1-D model), V2 exterior"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_M_Q2p7_c1",
+  "kind": "ext",
+  "deps": [
+   "gas_iM_Q2p7"
+  ],
+  "make": {
+   "couple": "gas_iM_Q2p7",
+   "like": "gas_cx_M_Q2p7",
+   "init_from": "gas_trap",
+   "label": "Gas, medium flame 1.8 kW, Medium setting at its induction speed (2.7 L/s on gas, 1-D model), V2 exterior, coupled"
+  }
+ },
+ {
+  "name": "gas_iM_Q2p7_c2",
+  "kind": "int",
+  "deps": [
+   "gas_cx_M_Q2p7_c1"
+  ],
+  "cond": {
+   "coupling": [
+    "gas_iM_Q2p7",
+    "gas_cx_M_Q2p7_c1"
+   ]
+  },
+  "make": {
+   "ext": "gas_cx_M_Q2p7_c1",
+   "flame": "M",
+   "fan": "Q2p7",
+   "init_from": "gas_iM_Q2p7",
+   "label": "Gas, medium flame 1.8 kW, Medium setting at its induction speed (2.7 L/s on gas, 1-D model), V2 exterior (coupling pass 2)"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "3",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_H_Q2p0",
+  "kind": "ext",
+  "deps": [],
+  "make": {
+   "like": "gas_H_Q4",
+   "over": {
+    "fan": "Q2p0",
+    "init_from": "gas_trap",
+    "label": "Gas, high flame 3.5 kW, Medium setting at its induction speed (2.0 L/s on gas, 1-D model), V2 exterior (first pass, estimated exhaust)"
+   }
+  }
+ },
+ {
+  "name": "gas_iH_Q2p0",
+  "kind": "int",
+  "deps": [
+   "gas_cx_H_Q2p0",
+   "gas_iH_Q3"
+  ],
+  "make": {
+   "ext": "gas_cx_H_Q2p0",
+   "flame": "H",
+   "fan": "Q2p0",
+   "init_from": "gas_iH_Q3",
+   "label": "Gas, high flame 3.5 kW, Medium setting at its induction speed (2.0 L/s on gas, 1-D model), V2 exterior"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_H_Q2p0_c1",
+  "kind": "ext",
+  "deps": [
+   "gas_iH_Q2p0"
+  ],
+  "make": {
+   "couple": "gas_iH_Q2p0",
+   "like": "gas_cx_H_Q2p0",
+   "init_from": "gas_trap",
+   "label": "Gas, high flame 3.5 kW, Medium setting at its induction speed (2.0 L/s on gas, 1-D model), V2 exterior, coupled"
+  }
+ },
+ {
+  "name": "gas_iH_Q2p0_c2",
+  "kind": "int",
+  "deps": [
+   "gas_cx_H_Q2p0_c1"
+  ],
+  "cond": {
+   "coupling": [
+    "gas_iH_Q2p0",
+    "gas_cx_H_Q2p0_c1"
+   ]
+  },
+  "make": {
+   "ext": "gas_cx_H_Q2p0_c1",
+   "flame": "H",
+   "fan": "Q2p0",
+   "init_from": "gas_iH_Q2p0",
+   "label": "Gas, high flame 3.5 kW, Medium setting at its induction speed (2.0 L/s on gas, 1-D model), V2 exterior (coupling pass 2)"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "3",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_M_Q8",
+  "kind": "ext",
+  "deps": [],
+  "make": {
+   "like": "gas_M_Q4",
+   "over": {
+    "fan": "Q8",
+    "init_from": "gas_trap",
+    "label": "Gas, medium flame 1.8 kW, 8 L/s (option), V2 exterior (first pass, estimated exhaust)"
+   }
+  }
+ },
+ {
+  "name": "gas_cx_Mv_Q8",
+  "kind": "ext",
+  "deps": [],
+  "make": {
+   "like": "gas_M_visor2",
+   "over": {
+    "fan": "Q8",
+    "init_from": "gas_trap",
+    "label": "Gas, medium flame 1.8 kW, 8 L/s (option), visor intake d2b (first pass, estimated exhaust)"
+   }
+  }
+ },
+ {
+  "name": "gas_iM_Q8",
+  "kind": "int",
+  "deps": [
+   "gas_cx_M_Q8",
+   "gas_iM_Q6"
+  ],
+  "make": {
+   "ext": "gas_cx_M_Q8",
+   "flame": "M",
+   "fan": "Q8",
+   "init_from": "gas_iM_Q6",
+   "label": "Gas, medium flame 1.8 kW, 8 L/s (option), V2 exterior"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_M_Q8_c1",
+  "kind": "ext",
+  "deps": [
+   "gas_iM_Q8"
+  ],
+  "make": {
+   "couple": "gas_iM_Q8",
+   "like": "gas_cx_M_Q8",
+   "init_from": "gas_trap",
+   "label": "Gas, medium flame 1.8 kW, 8 L/s (option), V2 exterior, coupled"
+  }
+ },
+ {
+  "name": "gas_iMv_Q8",
+  "kind": "int",
+  "deps": [
+   "gas_cx_Mv_Q8",
+   "gas_iMv_Q6"
+  ],
+  "make": {
+   "ext": "gas_cx_Mv_Q8",
+   "flame": "M",
+   "fan": "Q8",
+   "init_from": "gas_iMv_Q6",
+   "label": "Gas, medium flame 1.8 kW, 8 L/s (option), visor intake d2b"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_cx_Mv_Q8_c1",
+  "kind": "ext",
+  "deps": [
+   "gas_iMv_Q8"
+  ],
+  "make": {
+   "couple": "gas_iMv_Q8",
+   "like": "gas_cx_Mv_Q8",
+   "init_from": "gas_trap",
+   "label": "Gas, medium flame 1.8 kW, 8 L/s (option), visor intake d2b, coupled"
+  }
+ },
+ {
+  "name": "gas_iM_Q4_s1",
+  "kind": "int",
+  "deps": [
+   "gas_iM_Q4"
+  ],
+  "make": {
+   "ext": "gas_M_Q4",
+   "flame": "M",
+   "fan": "Q4",
+   "init_from": "gas_iM_Q4",
+   "label": "Sensitivity, medium flame, Medium fan: only the pan hotter (wall 230 C); make-up air, glass outside and seepage as on induction",
+   "extra": {
+    "T_makeup": 36.67,
+    "w_in": -1.0,
+    "T_seat_in": "None",
+    "gas_ext": "",
+    "gas_h": "",
+    "T_rim_out": -1.0
+   }
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_iM_Q4_s2",
+  "kind": "int",
+  "deps": [
+   "gas_iM_Q4"
+  ],
+  "make": {
+   "ext": "gas_M_Q4",
+   "flame": "M",
+   "fan": "Q4",
+   "init_from": "gas_iM_Q4",
+   "label": "Sensitivity, medium flame, Medium fan: pan hotter + flame gas outside the glass and rim; make-up air and seepage as on induction",
+   "extra": {
+    "T_makeup": 36.67,
+    "w_in": -1.0,
+    "T_seat_in": "None"
+   }
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_iM_Q4_s3",
+  "kind": "int",
+  "deps": [
+   "gas_iM_Q4"
+  ],
+  "make": {
+   "ext": "gas_M_Q4",
+   "flame": "M",
+   "fan": "Q4",
+   "init_from": "gas_iM_Q4",
+   "label": "Sensitivity, medium flame, Medium fan: pan hotter + glass and rim + hot make-up air; seepage room air",
+   "extra": {
+    "T_seat_in": "None"
+   }
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ {
+  "name": "gas_iM_Q4_hx",
+  "kind": "int",
+  "deps": [
+   "gas_iM_Q4",
+   "gas_iH_Q4"
+  ],
+  "make": {
+   "ext": "gas_M_Q4",
+   "flame": "M",
+   "fan": "Q4",
+   "init_from": "gas_iH_Q4",
+   "label": "Check: medium flame, Medium fan, V2 exterior, started from the high-flame state"
+  },
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ }
+]

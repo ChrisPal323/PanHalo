@@ -1,0 +1,123 @@
+R5 search log (27 November 2026). One entry per web search: the query, then the facts seen in the result text, with the site named. Tags [S1]..[S20] in the report point here.
+
+[S1] "glass fiber filter paper E10 E11 F9 resistance Pa 5.33 cm/s thickness datasheet"
+- Ahlstrom Glass HEA sell sheet (ahlstrom.com/globalassets/products/filter-media/ahlstrom_glass_hea_sell_sheet.pdf): E10 430 um thick, about 80 Pa at 5.3 cm/s; E11 430 um, about 100 Pa; both 72 g/m2. Range E10 to U17 (EN 1822). Table also lists MD stiffness.
+- Ahlstrom GT Glass sell sheet (investors.munksjo.com/.../ahlstrom_gt_glass_sell_sheet_a4.pdf): E10 grade HWRH1001 460 um, 95 Pa; E11 grade HWRH1101 440 um, 172 Pa; F9 (ePM1 80 %) grade HWRDF901 500 um, 57 Pa at 5.3 cm/s.
+- Made-in-China generic glass paper listing (filtechzn.en.made-in-china.com, "Glass Fiber Filter Paper"): F9 <= 80 Pa at 5.3 cm/s, 0.33 +/- 0.02 mm, 70 +/- 4 g/m2.
+- Ahlstrom glass HVAC sell sheet exists (abrasives.ahlstrom-munksjo.com/.../ahlstrom_glass_hvac_sell_sheet-a4-web_new.pdf): content not in the result text.
+
+[S2] "Ahlstrom glass HVAC filter media F7 F8 grade pressure drop Pa 5.3 cm/s ePM1 thickness"
+- Glass HVAC sell sheet rows NOT in result text (only header). Glass range covers ePM2.5 to highest ePM1; "-A" series targets lowest pressure drop (abrasives.ahlstrom-munksjo.com/.../ahlstrom_glass_hvac_sell_sheet-a4-web_new.pdf).
+- Ahlstrom Trinitex HVAC sell sheet (ahlstrom.com/globalassets/x-old/_products/files/trinitex_hvac_sell_sheet-a4_web.pdf), a synthetic (not glass) wetlaid media: P2S-F7 (ePM1 50 %) 27 Pa at 5.3 cm/s, 500 um, 65 g/m2; P2S-F8 (ePM1 70 %) 44 Pa at 5.3 cm/s, 450 um, 65 g/m2.
+- nonwovens-industry.com: Ahlstrom new glass microfibre platform ePM1 65 % to 80 %, up to 20 % lower initial pressure drop than standard glass; no Pa values.
+- Ahlstrom sales contact filtration@ahlstrom.com (from result text).
+
+[S3] "ePTFE membrane filter media E10 E11 low resistance Pa 5.33 cm/s laminated PET high temperature pleatable"
+- Donaldson Tetratex pleatable media catalogue (pdf.directindustry.com/pdf/donaldson/tetratex-pleatable-filter-media/6182-356969.html): ePTFE membrane laminated to spunbond substrates for pleated cartridges; "HEPA rated media from E10 to H13 available". No Pa values in the text.
+- US 8,333,826 (pleatable PTFE media with ePTFE membrane, for high-temperature uses where glass media predominate): air permeability about 3-10 cfm (per ft2) at 0.5 inH2O, efficiency > 99.0 % at 0.3 um.
+- US 5,478,372: high-temperature options are typically fibreglass fabric with an ePTFE membrane laminated on it.
+- Patent on PET / PE bicomponent spunbond supports: membrane bonded at about 165-175 C.
+
+[S4] "meta-aramid OR PPS thin filter media air filtration efficiency pressure drop 200 C pleated paper wetlaid"
+- Springer (Advanced Fiber Materials, s42765-022-00231-x, 2022): meta-aramid (Nomex) blow-spun nanofibre filter: 99.92 % at PM0.3, 189.47 Pa at 5.33 cm/s, 4.6 g/m2; works at 250 C long term, 280 C short term. Research material, not a product. "Vast majority of polymer nanofibrous filters work below 200 C".
+- A supplier (result text): meta-aramid fibre continuous use up to 200 C; PPS continuous use up to 160 C.
+- US 8,652,230 / 7,985,275 (hot-gas media patents): PPS media without stiffening resin goes soft and loses pleat definition at high temperature because PPS Tg is about 90 C; polyamide-imide resin used to stiffen aramid media.
+- PPS / para-aramid ultrafine felt (2023 study): 99.99 % PM2.5; above 99.73 % after 48 h at 230 C. Felt, not paper.
+- No pressure-drop data found for a thin wetlaid pleatable PPS or meta-aramid paper.
+
+[S5] "polyester PET synthetic filter media F8 F9 ePM1 high temperature 120 C 150 C non-electret pleatable thickness pressure drop"
+- Donaldson "FM Polyester AS PTFE Food" media sheet (donaldson.com/.../FM-Polyester-AS-PTFE-Food-M-DOCAM12160N.pdf): PTFE-membrane polyester media for food, continuous dry heat 120 C, peaks 140 C.
+- Donaldson "FM ToritTex Antistatic High Temp" (donaldson.com/.../FM-ToritTex-Antistatic-High-Temp-4215021GB.pdf): spunbond carbon-impregnated polyester with ePTFE membrane, continuous 135 C.
+- Ahlstrom Trinitex HVAC sheet: grades P2S-F8 and P2S-F9 exist, 65 g/m2, ePM1 70 % (F8) and 80 % (F9); "3-layer gradient" media; no fibre composition or temperature rating in the result text.
+- Fibertex (fibertex.com, HVAC): high-loft polyester for pleated filters G4 to F9 at 2.0-3.0 mm thick; a nanofibre-treated grade "without any electret charge".
+- Patent: prior-art synthetic media need much glass fibre for efficiency at high temperature.
+
+[S6] "fiberglass filter media sheet roll buy small quantity F8 F9 glass microfiber pleatable 1 square meter sample price"
+- Only laboratory glass microfibre filters came back (Fisher, GVS, Cytiva/Whatman, Avantor, Thomas, Spectrum): binder-free discs and small sheets in packs of 100. Example: Whatman 934-AH, smallest sheet 2 x 12 in, 100 per pack, USD 180.54 (Cytiva). Analytical filters, not pleatable HVAC media. No F8/F9 roll or 1 m2 sample price found.
+
+[S7] "F8 glass fiber filter paper roll resistance Pa 5.33 cm/s 1m width sample made-in-china OR alibaba OR aliexpress"
+- Anya filter media (anyafiltermedia.com, "High Performance F8 Glassfiber Air Filter Paper - glass microfiber pocket filter media"): table of initial resistance M5 to F9; F8 column reads 69 Pa; test at 32 L/min, face velocity 5.3 cm/s; roll length 180 m. Table garbled in the result; column alignment to be confirmed.
+- Alibaba: F7 and F8 glass-fibre rolls listed (prices and MOQs only); one H10 fibreglass paper roll 1,000 mm wide x 500 m (alibaba.com/product-introduction/H10-Fiberglass-Filter-Paper-in-roll_1600475819259.html).
+- No F8 roll with a confirmed resistance and a small-quantity price found.
+
+[S8] "polypropylene meltblown electret filter heat treatment 100 C 120 C filtration efficiency decrease percent thermal shrinkage"
+- Liu et al. (pmc.ncbi.nlm.nih.gov/articles/PMC7662889): heat and heat-moisture treatments; below 70 C little effect on efficiency; at 90 and 110 C efficiency fell markedly, more so as temperature rose; humidity speeds charge loss. Exact percentages not in the result text (same finding as P02).
+- Kilic et al. (PMC7602006): PP meltblown thermally charged at 130 C (heat softens the polymer, dipoles move): i.e. 130 C is a temperature at which PP charge is mobile.
+- One paper: efficiency tracked crystallinity changes between 20 and 105 C.
+- No shrinkage figure found.
+
+[S9] "high temperature HEPA filter small panel 120 C 250 C glass fiber mini-pleat shallow depth 25 mm OR 15 mm oven OR fryer"
+- Camfil Airopac HT-HF (camfil.com, high-temperature filters, box type up to 250 C): glass-fibre media, 260 C continuous, 400 C peak; galvanised frame; paint bake ovens.
+- Camfil Absolute 1FRSI: H13 HEPA panel to 250 C, stainless frame; one model 78 mm deep.
+- Camfil Termikfil 2000: to 350 C, ceramic frame; 84 mm deep, described as "low filter height".
+- SNYLI (snylifilter.en.made-in-china.com) and others: 250 C mini-pleat HEPA panels, stainless or aluminium frames (vendor pages).
+- RT Air Filtech RT-HTZDC (rtfiltech.en.made-in-china.com): 25 mm deep high-temperature panel, but G4/F5 coarse grade.
+- The Cary Company: "16x25x2 high temperature pleated disposable air filter MERV 10" (2 in deep).
+- No heat-tolerant HEPA or fine panel 10 to 25 mm deep found; nothing for oven or fryer exhaust.
+
+[S10] "air fryer OR deep fryer lid odour filter replacement material heat resistant pleated grease filter temperature rating Instant Vortex OdorErase what is it made of"
+- Instant Pot page (instantpot.com/products/odorerase-carbon-fiber-filter-for-instant-air-fryer-grill-4-pack): "OdorErase carbon fiber filter" for the Air Fryer Grill.
+- MediaMarkt NL/BE listing of the Vortex ClearCook OdourErase spare filter: material "glass".
+- Walmart third-party "Fryer Filters Cotton Filters 12 pcs" for Vortex Plus: "cotton".
+- Instant Pot NL: replace every 3 to 6 months.
+- Other heat-zone consumer filters: EcoFry EFEGF1 carbon filter (WebstaurantStore), Kalorik MAXX Charcoalin activated charcoal filter set. None is a pleated particle pack; no temperature ratings in the result text.
+
+[S11] "DOWSIL 748 noncorrosive sealant FDA 177.2600 NSF 51 neutral cure temperature range"
+- Dow / Farnell datasheet (farnell.com/datasheets/2936567.pdf) and Dow "certified solutions food & beverage processing 2022" guide (tewipack.de copy): DOWSIL 748 meets FDA 21 CFR 177.2600 (fully cured and washed, subject to end-user extractives limits); listed in the guide's NSF 51 / NSF 61 table. Guide gives -55 to 177 C (204 C for shorter exposures) / -65 to 350 (400) F.
+- Distributors (applied.com 90 ml tube, part 101915578; motion.com sku 00786532; testequity.com; mcmaster.com/products/dowsil): white, neutral-cure (alkoxy) RTV, moisture cure at room temperature, by-product methanol; one distributor lists max 300 F; UL recognised to 105 C where elongation is not essential; may not adhere to concrete/masonry.
+
+[S12] "activated carbon adsorption capacity toluene temperature 25 C 100 C 150 C isotherm decrease low concentration ppm"
+- No isotherm at 25 / 100 / 150 C in ppm range found.
+- PMC7643193 (pinewood-derived carbon): toluene and acetone vapour capacity up to 0.71 and 0.57 g/g at room temperature; isotherms 25 to 45 C; capacity fell as temperature rose.
+- A fibre-type carbon study: temperature and humidity both lowered toluene capacity.
+- A trichloroethylene vapour study reported capacity rising over 30-100 C (kinetic/chemisorption case; not the general rule).
+- At low concentration, capacity is set mainly by pore structure (gas-phase study).
+
+[S13] "honeycomb activated carbon block maximum operating temperature C specification air purification extruded"
+- Alibaba listing ("Activated Filter Air water Purifying Cube", chinese.alibaba.com/product-detail/...1601013882737.html): honeycomb activated carbon block for air purification, operating temperature <= 400 C (marketplace claim, no standard).
+- Patents (US 4,399,052; 6,372,289): carbon honeycombs activated at about 600-1,000 C in manufacture; adsorption capacity falls once temperatures exceed about 300 C.
+- Eaton LOFSORB (water carbon block) 52 C: not relevant to air.
+
+[S14] "DC centrifugal blower 12V PWM tachometer operating temperature -40 to +85 C 75 mm OR 76 mm OR 97 mm high temperature blower"
+- No blower rated to 85 C in the results.
+- Same Sky blowers (CBM-4010C, CBM-4007C, CBM-4020B, CBM-5015BF, CBM-9330B, CBM-979433S, CBM-A232B pages): 40 mm parts list -10 to 70 C; CBM-979433S-125-467-22 (12 V, 390 mA, 97 x 94 x 33 mm, sleeve bearing, tach + PWM) page shows no temperature range in the result text.
+- Orion Fans ODC10025 (mouser.com/datasheet/2/1491/ODC10025-3599576.pdf): 100 mm frame, PWM and tach, 12/24/48 V, -20 to +65 C.
+- Airodyn ANPB502012PBH54 (50 mm blower, DigiKey PDF): -20 to +70 C.
+
+[S15] "automotive radial blower 12 V brushless -40 C to +85 C OR +105 C seat ventilation OR battery cooling blower PWM datasheet"
+- No 12 V radial blower rated to +85 or +105 C found.
+- Micronel U51HP-012KM-43 (inelso.ru/upload/specs/U51HP.pdf): 12 V brushless radial blower, 26 hPa (2,600 Pa), 380 L/min (6.3 L/s), PWM 10-60 kHz (typ. 20 kHz), over-temperature and locked-rotor protection. Operating temperature not in the result text.
+- Pelonis automotive centrifugal blowers RA12BL001-B40 (catalog.pelonistechnologies.com): 12 V, -40 to +70 C.
+- SPAL brushless catalogue: 9.0-16.0 V supply, ambient from -40 C (upper limit cut off in the result text); ripple below 3 % advised.
+- Same Sky CBM-120S: 120 mm blower, 4-pole BLDC, PWM / tach; temperature range not in the result text.
+
+[S16] "Micronel radial blower U51 OR U65 OR U75 operating temperature range +85 C high temperature version"
+- Micronel spec sheets (pdf.directindustry.com/pdf/micronel/...; e2e.ti.com copy of U65ML-024KS-5): U51DL-024KK-4: ambient -20 to +50 C, max housing surface 75 C. U65ML-024KS-5: ambient -20 to +50 C, storage -20 to +70 C, max housing surface 70 C. U51DX-024KK-5: -20 to +40 C. U65ML-024KT-5: max housing 70 C.
+- Other Micronel models exist (U65H4, U71HL, U85MX, U85HL, U100HL); no U75 sheet and no high-temperature version found.
+
+[S17] "high temperature resistant DC brushless centrifugal fan 12V 24V 120 C OR 150 C ambient impeller hot air circulation oven fryer BLDC blower"
+- No 12/24 V DC blower with a stated air temperature of 85 C or more.
+- Oriental Motor MBD series (orientalmotor.com; catalog.orientalmotor.com MBD12-24-1): DC centrifugal blowers 80-120 mm, 24 V; insulation class E (120 C) for the windings, not an ambient rating.
+- Delta BUB DC brushless blowers (mouser.in/en/new/delta-electronics/delta-bub-blower-fans): "ideal for high-temperature applications", UL class A insulation; aimed at projectors; no ambient figure in the text (P01 found the BUB series rated -10 to +70 C).
+- Pelonis centrifugal blowers (PA66-GF30 housings): -40 to +70 C; Pelonis P1232 "Titan" DC blower listed, no high rating.
+- Alibaba "Sunon DC High Temperature Fan" 80 x 80 x 25 mm 12 V brushless: no rating on the page. Alibaba category page claims some fans work at 120-140 C (marketplace claim).
+
+[S18] "Ahlstrom Trinitex filter media fiber composition polyester synthetic wetlaid temperature resistance continuous"
+- Ahlstrom HVAC folder 2022 / Trinitex HVAC sheet: Trinitex is a proprietary 3-layer wetlaid platform; the HVAC range is "100 % mechanical filtration" with "a very high synthetic fibrous content"; marketed for low pressure drop, high dust holding and mechanical strength even when wet. Trinitex Transmission media contain glass; its full-synthetic top layer gives "extended hot oil resistance".
+- Ahlstrom high-efficiency media sheet 2026 mentions "high chemical / thermal resistance" without a number.
+- No fibre breakdown and no continuous temperature rating for Trinitex HVAC in the result text. Contact: filtration@ahlstrom.com.
+
+[S19] "activated carbon VOC thermal swing desorption regeneration temperature 100 120 150 C hot air adsorption capacity loss per 10 C"
+- HAL hal-02427455 ("Effect of thermal regeneration of spent activated carbon on VOC adsorption performances"): spent carbon regenerated with AIR at 80 to 160 C over several cycles; a protocol for good regeneration of MEK-spent carbon at moderate temperature found.
+- Review (Springer s42834-022-00162-7 or U. Alberta thesis, snippet truncated): 30 min at 145 C recovered 75 % of adsorption capacity in the first cycle, no further loss over four more cycles.
+- U. Alberta (Alam 2017 MSc): heel (irreversible adsorption) from thermal decomposition of adsorbates at high desorption temperature; bulkier compounds lose more capacity (25.2 % to 80.0 %).
+- No per-10 C capacity figure found.
+
+[S20] "glass fiber air filter paper F7 F8 ePM1 temperature resistance C acrylic binder low resistance free sample roll supplier"
+- RT Air Filtech "Rt Hot Sales Glass Fiber Filter Paper" (rtfiltech.en.made-in-china.com/product/ysLEGXpdSCkj/...): models RT-HGF06, RT-HGF07, RT-HGF08 (F6/F7/F8 family); temperature resistance up to 300 C, short peaks 350 C.
+- Clairfiltech (clairfiltech.en.made-in-china.com, "Fiberglass Air Filter Paper for High Efficiency Air Purifier, Composite Fiberglass Filter"): fibreglass air filter paper usable within 300 C.
+- A supplier's glass-fibre pocket / roll media (m.made-in-china.com "Factory Supply Glass Fiber Pocket Air Filter Material Rolls"): F7 = ePM1 50-70 %, F8 = ePM1 70-80 %; 150 C continuous, 170 C instantaneous.
+- SNY filter "F8 Fiberglass High Temperature Resistant Synthetic Fiber Filter" (snylifilter.en.made-in-china.com/product/hQyrpgYKJbVE/...): F8 mini-pleat medium 250 C continuous, 300 C peak, "low resistance".
+- Camfil Opakfil HT (camfil.com, "box type up to 120 C"): compact (deep) filter for up to 120 C, ePM1 / F7 / F8 grades.
+- One listing says samples are available (price not shown). No binder chemistry stated.
+END OF SEARCHES: 20 of 20 used.

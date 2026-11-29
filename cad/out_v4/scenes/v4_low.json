@@ -1,0 +1,426 @@
+{
+ "scale": 0.001,
+ "view_transform": "Standard",
+ "look": "None",
+ "exposure": 0.0,
+ "bevel_mm": 0.25,
+ "threads": 3,
+ "scene_offset_mm": [
+  0,
+  0,
+  375.3142135623731
+ ],
+ "parts": [
+  {
+   "name": "glass",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/glass.stl",
+   "material": "glass"
+  },
+  {
+   "name": "frit_hole",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/frit_hole.stl",
+   "material": "frit"
+  },
+  {
+   "name": "frit_edge",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/frit_edge.stl",
+   "material": "frit"
+  },
+  {
+   "name": "rim",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/rim.stl",
+   "material": "silicone_warmgrey"
+  },
+  {
+   "name": "rim_trim",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/rim_trim.stl",
+   "material": "steel_brushed"
+  },
+  {
+   "name": "gasket_top",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/gasket_top.stl",
+   "material": "matte_shadow"
+  },
+  {
+   "name": "hub",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/hub.stl",
+   "material": "matte_shadow"
+  },
+  {
+   "name": "gasket_bottom",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/gasket_bottom.stl",
+   "material": "silicone_dark"
+  },
+  {
+   "name": "nut",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/nut.stl",
+   "material": "pps_black"
+  },
+  {
+   "name": "cart_seal_g4",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/cart_seal_g4.stl",
+   "material": "silicone_dark"
+  },
+  {
+   "name": "magnets",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/magnets.stl",
+   "material": "steel"
+  },
+  {
+   "name": "cart_chimney",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/cart_chimney.stl",
+   "material": "graphite"
+  },
+  {
+   "name": "cart_honeycomb",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/cart_honeycomb.stl",
+   "material": "honeycomb"
+  },
+  {
+   "name": "cart_cap",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/cart_cap.stl",
+   "material": "cap_orange"
+  },
+  {
+   "name": "cart_seal_g5",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/cart_seal_g5.stl",
+   "material": "silicone_dark"
+  },
+  {
+   "name": "cart_potting",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/cart_potting.stl",
+   "material": "graphite"
+  },
+  {
+   "name": "cart_frame",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/cart_frame.stl",
+   "material": "graphite"
+  },
+  {
+   "name": "cart_pleats",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/cart_pleats.stl",
+   "material": "filter_white"
+  },
+  {
+   "name": "mesh_sleeve",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/mesh_sleeve.stl",
+   "material": "steel_mesh"
+  },
+  {
+   "name": "mesh_band",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/mesh_band.stl",
+   "material": "steel_basket"
+  },
+  {
+   "name": "basket",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/basket.stl",
+   "material": "steel_basket"
+  },
+  {
+   "name": "guard",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/guard.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "g3_seal",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/g3_seal.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "puck_deck",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/puck_deck.stl",
+   "material": "graphite_warm"
+  },
+  {
+   "name": "puck_hooks",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/puck_hooks.stl",
+   "material": "matte_shadow"
+  },
+  {
+   "name": "felt_lower",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/felt_lower.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "impeller",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/impeller.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "motor",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/motor.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "plate",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/plate.stl",
+   "material": "steel"
+  },
+  {
+   "name": "gap_pad",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/gap_pad.stl",
+   "material": "fan_grey"
+  },
+  {
+   "name": "fanboard",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/fanboard.stl",
+   "material": "pcb"
+  },
+  {
+   "name": "fanboard_parts",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/fanboard_parts.stl",
+   "material": "pcb"
+  },
+  {
+   "name": "motor_leads",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/motor_leads.stl",
+   "material": "copper"
+  },
+  {
+   "name": "hall",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/hall.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "hall_tail",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/hall_tail.stl",
+   "material": "copper"
+  },
+  {
+   "name": "ntc_bead",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/ntc_bead.stl",
+   "material": "steel"
+  },
+  {
+   "name": "felt_upper",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/felt_upper.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "reveal_liners",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/reveal_liners.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "struts",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/struts.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "main_flex",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/main_flex.stl",
+   "material": "copper"
+  },
+  {
+   "name": "neck_shield",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/neck_shield.stl",
+   "material": "satin_black"
+  },
+  {
+   "name": "shield_film",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/shield_film.stl",
+   "material": "steel"
+  },
+  {
+   "name": "lowe_film",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/lowe_film.stl",
+   "material": "steel"
+  },
+  {
+   "name": "puck_shell",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/puck_shell.stl",
+   "material": "graphite_warm"
+  },
+  {
+   "name": "neck",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/neck.stl",
+   "material": "satin_black"
+  },
+  {
+   "name": "usb_c",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/usb_c.stl",
+   "material": "steel"
+  },
+  {
+   "name": "head_shell",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/head_shell.stl",
+   "material": "graphite_warm"
+  },
+  {
+   "name": "pcb",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/pcb.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "cell_pack",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/cell_pack.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "halo_on",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/halo_on.stl",
+   "material": "halo_opal_lit"
+  },
+  {
+   "name": "halo_off",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/halo_off.stl",
+   "material": "halo_opal_off"
+  },
+  {
+   "name": "halo_dividers",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/halo_dividers.stl",
+   "material": "satin_black"
+  },
+  {
+   "name": "head_top",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/head_top.stl",
+   "material": "graphite_warm"
+  },
+  {
+   "name": "button",
+   "stl": "/home/user/panhalo/cad/out_v4/stl/button.stl",
+   "material": "satin_graphite"
+  }
+ ],
+ "studio": {
+  "lights": [
+   {
+    "name": "top",
+    "loc": [
+     0.1,
+     0.35,
+     2.1
+    ],
+    "target": [
+     0,
+     0,
+     0.35
+    ],
+    "size": [
+     3.0,
+     2.6
+    ],
+    "strength": 2.4,
+    "feather": 0.5
+   },
+   {
+    "name": "key",
+    "loc": [
+     1.25,
+     -1.05,
+     1.35
+    ],
+    "target": [
+     0,
+     0,
+     0.35
+    ],
+    "size": [
+     2.0,
+     1.6
+    ],
+    "strength": 5.5,
+    "feather": 0.5
+   },
+   {
+    "name": "rim",
+    "loc": [
+     -1.35,
+     1.45,
+     0.9
+    ],
+    "target": [
+     0,
+     0,
+     0.35
+    ],
+    "size": [
+     1.0,
+     2.0
+    ],
+    "strength": 6.0,
+    "feather": 0.45
+   },
+   {
+    "name": "low",
+    "loc": [
+     0.35,
+     -1.1,
+     0.06
+    ],
+    "target": [
+     0,
+     0,
+     0.32
+    ],
+    "size": [
+     2.2,
+     1.0
+    ],
+    "strength": 2.6,
+    "feather": 0.6
+   },
+   {
+    "name": "low_side",
+    "loc": [
+     -1.2,
+     -0.3,
+     0.1
+    ],
+    "target": [
+     0,
+     0,
+     0.32
+    ],
+    "size": [
+     1.6,
+     0.9
+    ],
+    "strength": 2.6,
+    "feather": 0.5
+   },
+   {
+    "name": "under",
+    "loc": [
+     0.25,
+     0.5,
+     0.1
+    ],
+    "target": [
+     0,
+     0,
+     0.33
+    ],
+    "size": [
+     1.6,
+     0.35
+    ],
+    "strength": 2.2,
+    "feather": 0.65
+   }
+  ],
+  "transparent_softboxes": true
+ },
+ "samples": 64,
+ "shots": [
+  {
+   "name": "low",
+   "out": "/home/user/panhalo/cad/renders/v4_low.png",
+   "lens": 62,
+   "target": [
+    0.0,
+    0.0,
+    0.3493142135623731
+   ],
+   "orbit": {
+    "az": -24,
+    "el": -24,
+    "dist": 0.76
+   },
+   "resolution": [
+    1400,
+    1050
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1957 @@
+{
+ "environments": {
+  "IND-M": {
+   "case": "gas_ind_Q4",
+   "sp": "Medium",
+   "hob": "induction",
+   "flame": null,
+   "intake": 36.79,
+   "intake_max": 47.26,
+   "exh_ext": 70.64,
+   "pocket": 47.03,
+   "under_head": 47.45,
+   "glass_max": 86.98,
+   "glass_mean": 68.84,
+   "lip_max": 96.43,
+   "lip_mean": 94.38,
+   "brim_max": 169.28,
+   "brim_gas_mean": 86.25,
+   "brim_gas_max": 166.56,
+   "edge_gas_max": 77.81,
+   "edge_glass_max": 86.98,
+   "flamegas": 0.0,
+   "dew": 13.86,
+   "exhaust": 68.35,
+   "pickup": 31.68
+  },
+  "GM-L": {
+   "case": "gas_M_Q3",
+   "sp": "Low",
+   "hob": "gas",
+   "flame": "M",
+   "intake": 138.37,
+   "intake_max": 140.83,
+   "exh_ext": 190.24,
+   "pocket": 160.57,
+   "under_head": 162.13,
+   "glass_max": 158.68,
+   "glass_mean": 139.85,
+   "lip_max": 140.9,
+   "lip_mean": 130.89,
+   "brim_max": 243.78,
+   "brim_gas_mean": 207.33,
+   "brim_gas_max": 298.97,
+   "edge_gas_max": 190.8,
+   "edge_glass_max": 156.71,
+   "flamegas": 32.21,
+   "dew": 27.9,
+   "pickup": 45.0,
+   "exhaust": 183.37
+  },
+  "GM-M": {
+   "case": "gas_M_Q4",
+   "sp": "Medium",
+   "hob": "gas",
+   "flame": "M",
+   "intake": 130.51,
+   "intake_max": 137.91,
+   "exh_ext": 171.91,
+   "pocket": 130.26,
+   "under_head": 132.17,
+   "glass_max": 154.1,
+   "glass_mean": 134.93,
+   "lip_max": 137.45,
+   "lip_mean": 128.25,
+   "brim_max": 243.78,
+   "brim_gas_mean": 205.98,
+   "brim_gas_max": 298.97,
+   "edge_gas_max": 189.32,
+   "edge_glass_max": 150.74,
+   "flamegas": 29.55,
+   "dew": 27.07,
+   "pickup": 35.0,
+   "exhaust": 165.51
+  },
+  "GM-H": {
+   "case": "gas_M_Q6",
+   "sp": "High",
+   "hob": "gas",
+   "flame": "M",
+   "intake": 113.9,
+   "intake_max": 131.58,
+   "exh_ext": 145.32,
+   "pocket": 84.19,
+   "under_head": 85.2,
+   "glass_max": 144.42,
+   "glass_mean": 125.31,
+   "lip_max": 132.44,
+   "lip_mean": 124.18,
+   "brim_max": 243.76,
+   "brim_gas_mean": 203.35,
+   "brim_gas_max": 298.97,
+   "edge_gas_max": 186.67,
+   "edge_glass_max": 138.55,
+   "flamegas": 24.65,
+   "dew": 25.44,
+   "pickup": 24.0,
+   "exhaust": 137.9
+  },
+  "GH-M": {
+   "case": "gas_H_Q4",
+   "sp": "Medium",
+   "hob": "gas",
+   "flame": "H",
+   "intake": 218.27,
+   "intake_max": 222.81,
+   "exh_ext": 262.55,
+   "pocket": 218.19,
+   "under_head": 220.54,
+   "glass_max": 214.99,
+   "glass_mean": 194.35,
+   "lip_max": 170.34,
+   "lip_mean": 149.41,
+   "brim_max": 352.07,
+   "brim_gas_mean": 302.77,
+   "brim_gas_max": 476.06,
+   "edge_gas_max": 293.41,
+   "edge_glass_max": 208.99,
+   "flamegas": 38.64,
+   "dew": 31.76,
+   "pickup": 35.0,
+   "exhaust": 253.27
+  },
+  "GMV-M": {
+   "case": "gas_M_visor2",
+   "sp": "Medium",
+   "hob": "gas",
+   "flame": "M",
+   "intake": 90.05,
+   "intake_max": 120.21,
+   "exh_ext": 132.23,
+   "pocket": 127.82,
+   "under_head": 128.27,
+   "glass_max": 127.38,
+   "glass_mean": 111.48,
+   "lip_max": 127.16,
+   "lip_mean": 122.75,
+   "brim_max": 246.27,
+   "brim_gas_mean": 193.08,
+   "brim_gas_max": 300.81,
+   "edge_gas_max": 158.14,
+   "edge_glass_max": 124.6,
+   "flamegas": 16.08,
+   "dew": 22.19,
+   "pickup": 35.0,
+   "exhaust": 125.05
+  },
+  "GMV-H": {
+   "case": "gas_M_visor2_Q6",
+   "sp": "High",
+   "hob": "gas",
+   "flame": "M",
+   "intake": 70.33,
+   "intake_max": 114.46,
+   "exh_ext": 105.14,
+   "pocket": 89.99,
+   "under_head": 90.76,
+   "glass_max": 115.03,
+   "glass_mean": 98.38,
+   "lip_max": 122.32,
+   "lip_mean": 118.68,
+   "brim_max": 246.36,
+   "brim_gas_mean": 190.99,
+   "brim_gas_max": 301.04,
+   "edge_gas_max": 156.03,
+   "edge_glass_max": 109.57,
+   "flamegas": 11.18,
+   "dew": 20.03,
+   "pickup": 24.0,
+   "exhaust": 94.33
+  },
+  "GHV-M": {
+   "case": "gas_H_visor2",
+   "sp": "Medium",
+   "hob": "gas",
+   "flame": "H",
+   "intake": 179.15,
+   "intake_max": 218.4,
+   "exh_ext": 221.36,
+   "pocket": 215.16,
+   "under_head": 215.72,
+   "glass_max": 179.62,
+   "glass_mean": 167.0,
+   "lip_max": 150.79,
+   "lip_mean": 139.91,
+   "brim_max": 354.28,
+   "brim_gas_mean": 280.3,
+   "brim_gas_max": 475.82,
+   "edge_gas_max": 230.31,
+   "edge_glass_max": 174.87,
+   "flamegas": 27.47,
+   "dew": 28.09,
+   "pickup": 35.0,
+   "exhaust": 214.15
+  },
+  "IND-L": {
+   "case": "fix_cpl_Q3",
+   "sp": "Low",
+   "hob": "induction",
+   "flame": null,
+   "intake": 41.02,
+   "intake_max": null,
+   "exh_ext": 76.55,
+   "pocket": 54.6,
+   "under_head": 55.5,
+   "glass_max": 89.3,
+   "glass_mean": 63.6,
+   "lip_max": null,
+   "lip_mean": null,
+   "brim_max": null,
+   "brim_gas_mean": null,
+   "brim_gas_max": null,
+   "edge_gas_max": null,
+   "edge_glass_max": null,
+   "flamegas": 0.0,
+   "dew": 13.9,
+   "exhaust": 76.55,
+   "pickup": 35.53
+  },
+  "IND-H": {
+   "case": "fix_cpl_Q6",
+   "sp": "High",
+   "hob": "induction",
+   "flame": null,
+   "intake": 32.46,
+   "intake_max": null,
+   "exh_ext": 59.89,
+   "pocket": 39.0,
+   "under_head": 39.0,
+   "glass_max": 76.9,
+   "glass_mean": 51.9,
+   "lip_max": null,
+   "lip_mean": null,
+   "brim_max": null,
+   "brim_gas_mean": null,
+   "brim_gas_max": null,
+   "edge_gas_max": null,
+   "edge_glass_max": null,
+   "flamegas": 0.0,
+   "dew": 13.9,
+   "exhaust": 59.89,
+   "pickup": 27.43
+  }
+ },
+ "rim": {
+  "IND-M": {
+   "ring": 111.2,
+   "ring_range": [
+    101.8,
+    122.2
+   ],
+   "s1_contact": 180.0,
+   "s1_edge": 117.8,
+   "pc_flange": 108.2
+  },
+  "GM-M": {
+   "ring": 171.4,
+   "ring_range": [
+    158.5,
+    184.6
+   ],
+   "s1_contact": 230.0,
+   "s1_edge": 186.7,
+   "pc_flange": 168.4
+  },
+  "GM-H": {
+   "ring": 164.1,
+   "ring_range": [
+    150.6,
+    178.1
+   ],
+   "s1_contact": 230.0,
+   "s1_edge": 180.2,
+   "pc_flange": 161.1
+  },
+  "GH-M": {
+   "ring": 213.5,
+   "ring_range": [
+    199.2,
+    226.6
+   ],
+   "s1_contact": 250.0,
+   "s1_edge": 245.0,
+   "pc_flange": 210.5
+  }
+ },
+ "fan": {
+  "M_3.9": {
+   "k": 0.759,
+   "q": 4.56,
+   "intake": 125.9,
+   "t_gas": 157.8,
+   "pocket": 117.5
+  },
+  "M_3.7": {
+   "k": 0.738,
+   "q": 4.43,
+   "intake": 127.0,
+   "t_gas": 159.6,
+   "pocket": 120.4
+  },
+  "M_3.3": {
+   "k": 0.694,
+   "q": 4.17,
+   "intake": 129.1,
+   "t_gas": 163.2,
+   "pocket": 126.5
+  },
+  "MV_3.9": {
+   "k": 0.848,
+   "q": 5.09,
+   "intake": 79.3,
+   "t_gas": 108.4,
+   "pocket": 107.3
+  },
+  "MV_3.7": {
+   "k": 0.823,
+   "q": 4.94,
+   "intake": 80.8,
+   "t_gas": 110.7,
+   "pocket": 110.1
+  },
+  "MV_3.3": {
+   "k": 0.772,
+   "q": 4.63,
+   "intake": 83.8,
+   "t_gas": 115.4,
+   "pocket": 115.9
+  },
+  "H_3.9": {
+   "k": 0.619,
+   "q": 3.71,
+   "intake": 222.6,
+   "t_gas": 260.5,
+   "pocket": 230.3
+  },
+  "H_3.7": {
+   "k": 0.6,
+   "q": 3.6,
+   "intake": 224.3,
+   "t_gas": 263.3,
+   "pocket": 235.0
+  },
+  "H_3.3": {
+   "k": 0.563,
+   "q": 3.38,
+   "intake": 227.8,
+   "t_gas": 269.0,
+   "pocket": 244.5
+  }
+ },
+ "motor_hat": {
+  "IND-M": {
+   "t_gas": 68.35,
+   "q_motor": 0.99,
+   "q_board": 0.69,
+   "motor": 74.96,
+   "motor_p": 78.26,
+   "hat": 79.85,
+   "hat_p": 84.09
+  },
+  "IND-H": {
+   "t_gas": 59.89,
+   "q_motor": 1.48,
+   "q_board": 1.23,
+   "motor": 69.74,
+   "motor_p": 74.66,
+   "hat": 79.11,
+   "hat_p": 85.81
+  },
+  "GM-M": {
+   "t_gas": 165.51,
+   "q_motor": 1.79,
+   "q_board": 1.25,
+   "motor": 177.46,
+   "motor_p": 183.44,
+   "hat": 186.38,
+   "hat_p": 194.05
+  },
+  "GM-High@2A": {
+   "t_gas": 159.61,
+   "q_motor": 1.76,
+   "q_board": 1.25,
+   "motor": 171.37,
+   "motor_p": 177.24,
+   "hat": 180.33,
+   "hat_p": 187.92
+  },
+  "GMV-High@2A": {
+   "t_gas": 110.68,
+   "q_motor": 1.62,
+   "q_board": 1.24,
+   "motor": 121.5,
+   "motor_p": 126.9,
+   "hat": 130.65,
+   "hat_p": 137.8
+  },
+  "GH-M": {
+   "t_gas": 253.27,
+   "q_motor": 2.07,
+   "q_board": 1.28,
+   "motor": 267.08,
+   "motor_p": 273.98,
+   "hat": 275.72,
+   "hat_p": 284.27
+  },
+  "GH-High@2A": {
+   "t_gas": 263.31,
+   "q_motor": 2.09,
+   "q_board": 1.29,
+   "motor": 277.25,
+   "motor_p": 284.22,
+   "hat": 285.91,
+   "hat_p": 294.52
+  }
+ },
+ "verify": {
+  "steady": 54.006,
+  "r2_steady": 53.882,
+  "m20": 45.752,
+  "r2_20": 45.528
+ },
+ "interior_compare": {
+  "M_Q4": {
+   "mine": {
+    "exhaust": 165.51,
+    "cart": 164.77,
+    "cart_max": 174.32,
+    "dish": 196.83,
+    "glass_in": 154.097,
+    "rim": 230.0
+   },
+   "theirs": {
+    "exhaust": 151.776,
+    "cart": 151.234,
+    "cart_max": 156.711,
+    "dish": 169.79,
+    "glass_in": 162.993,
+    "rim": 234.058
+   },
+   "pickup": 78.585
+  },
+  "H_Q4": {
+   "mine": {
+    "exhaust": 253.274,
+    "cart": 252.534,
+    "cart_max": 262.084,
+    "dish": 250.0,
+    "glass_in": 214.989,
+    "rim": 250.0
+   },
+   "theirs": {
+    "exhaust": 222.417,
+    "cart": 222.202,
+    "cart_max": 223.959,
+    "dish": 228.822,
+    "glass_in": 217.216,
+    "rim": 288.208
+   },
+   "pickup": -6.022
+  }
+ },
+ "ind_check": [
+  [
+   "P1_r2_checks (its own model, baseline B)",
+   "r2 h: 6 / 6 / 3 W/m2K, air from electronics.md B7",
+   "45.5",
+   "53.2",
+   "53.9"
+  ],
+  [
+   "r2 as designed",
+   "r2 coefficients (h 6 / 6 / 3, B7 air)",
+   "45.5",
+   "52.7",
+   "53.2"
+  ],
+  [
+   "r2 as designed",
+   "head-transfer CFD (induction run)",
+   "49.1",
+   "52.7",
+   "52.8"
+  ],
+  [
+   "S+I+P+J",
+   "r2 coefficients (h 6 / 6 / 3, B7 air)",
+   "42.5",
+   "50.5",
+   "55.6"
+  ],
+  [
+   "S+I+P+J",
+   "head-transfer CFD (induction run)",
+   "45.4",
+   "50.7",
+   "55.2"
+  ]
+ ],
+ "parts": {
+  "glass": {
+   "T": [
+    87.0,
+    154.1,
+    215.0,
+    144.4
+   ],
+   "cont": 250,
+   "short": null,
+   "verdict": "survives both flames"
+  },
+  "pc_dome": {
+   "T": [
+    108.2,
+    168.4,
+    215.0,
+    161.1
+   ],
+   "cont": 120,
+   "short": 137,
+   "verdict": "medium: FAILS; high: FAILS"
+  },
+  "ring": {
+   "T": [
+    111.2,
+    171.4,
+    213.5,
+    164.1
+   ],
+   "cont": 205,
+   "short": 260,
+   "verdict": "medium: OK; high: over its continuous rating (minutes only)"
+  },
+  "s1": {
+   "T": [
+    153.8,
+    230.0,
+    250.0,
+    230.0
+   ],
+   "cont": 230,
+   "short": 250,
+   "verdict": "medium: OK; high: over its continuous rating (minutes only)"
+  },
+  "rtv_bond": {
+   "T": [
+    111.2,
+    171.4,
+    213.5,
+    164.1
+   ],
+   "cont": 204,
+   "short": 260,
+   "verdict": "medium: OK; high: over its continuous rating (minutes only)"
+  },
+  "s2_s3": {
+   "T": [
+    111.2,
+    171.4,
+    213.5,
+    164.1
+   ],
+   "cont": 200,
+   "short": 230,
+   "verdict": "medium: OK; high: over its continuous rating (minutes only)"
+  },
+  "hub": {
+   "T": [
+    36.5,
+    137.9,
+    222.8,
+    144.6
+   ],
+   "cont": 250,
+   "short": null,
+   "verdict": "survives both flames"
+  },
+  "g1g2": {
+   "T": [
+    36.5,
+    137.9,
+    222.8,
+    144.6
+   ],
+   "cont": 200,
+   "short": 230,
+   "verdict": "medium: OK; high: over its continuous rating (minutes only)"
+  },
+  "nozzle": {
+   "T": [
+    61.0,
+    160.3,
+    246.7,
+    161.5
+   ],
+   "cont": 250,
+   "short": null,
+   "verdict": "survives both flames"
+  },
+  "nozzle_brass": {
+   "T": [
+    61.0,
+    160.3,
+    246.7,
+    161.5
+   ],
+   "cont": 300,
+   "short": null,
+   "verdict": "survives both flames"
+  },
+  "nozzle_pom": {
+   "T": [
+    61.0,
+    160.3,
+    246.7,
+    161.5
+   ],
+   "cont": 105,
+   "short": 140,
+   "verdict": "medium: FAILS; high: FAILS"
+  },
+  "cap": {
+   "T": [
+    85.6,
+    182.7,
+    270.5,
+    178.4
+   ],
+   "cont": 250,
+   "short": null,
+   "verdict": "medium: OK; high: FAILS"
+  },
+  "frame": {
+   "T": [
+    77.2,
+    174.3,
+    262.1,
+    166.6
+   ],
+   "cont": 250,
+   "short": null,
+   "verdict": "medium: OK; high: FAILS"
+  },
+  "media": {
+   "T": [
+    77.2,
+    174.3,
+    262.1,
+    166.6
+   ],
+   "cont": 70,
+   "short": 110,
+   "verdict": "medium: FAILS; high: FAILS; over its rating on induction too"
+  },
+  "media_glass": {
+   "T": [
+    77.2,
+    174.3,
+    262.1,
+    166.6
+   ],
+   "cont": 300,
+   "short": 350,
+   "verdict": "survives both flames"
+  },
+  "sealant": {
+   "T": [
+    77.2,
+    174.3,
+    262.1,
+    166.6
+   ],
+   "cont": 149,
+   "short": 204,
+   "verdict": "medium: over its continuous rating (minutes only); high: FAILS"
+  },
+  "carbon": {
+   "T": [
+    68.3,
+    165.5,
+    253.3,
+    159.6
+   ],
+   "cont": 120,
+   "short": 300,
+   "verdict": "medium: over its continuous rating (minutes only); high: over its continuous rating (minutes only)"
+  },
+  "magnets": {
+   "T": [
+    68.3,
+    165.5,
+    253.3,
+    159.6
+   ],
+   "cont": 150,
+   "short": null,
+   "verdict": "medium: FAILS; high: FAILS"
+  },
+  "retainer_compound": {
+   "T": [
+    68.3,
+    165.5,
+    253.3,
+    159.6
+   ],
+   "cont": 180,
+   "short": null,
+   "verdict": "medium: OK; high: FAILS"
+  },
+  "dish": {
+   "T": [
+    99.7,
+    196.8,
+    250.0,
+    185.6
+   ],
+   "cont": 190,
+   "short": 300,
+   "verdict": "medium: over its continuous rating (minutes only); high: over its continuous rating (minutes only)"
+  },
+  "pads_cords": {
+   "T": [
+    68.3,
+    165.5,
+    253.3,
+    159.6
+   ],
+   "cont": 200,
+   "short": 230,
+   "verdict": "medium: OK; high: FAILS"
+  },
+  "drum": {
+   "T": [
+    68.3,
+    165.5,
+    253.3,
+    159.6
+   ],
+   "cont": 110,
+   "short": 150,
+   "verdict": "medium: FAILS; high: FAILS"
+  },
+  "drum_top": {
+   "T": [
+    63.0,
+    156.7,
+    244.5,
+    149.8
+   ],
+   "cont": 110,
+   "short": 150,
+   "verdict": "medium: FAILS; high: FAILS"
+  },
+  "wheel": {
+   "T": [
+    68.3,
+    165.5,
+    253.3,
+    159.6
+   ],
+   "cont": 110,
+   "short": 150,
+   "verdict": "medium: FAILS; high: FAILS"
+  },
+  "blower": {
+   "T": [
+    68.3,
+    165.5,
+    253.3,
+    159.6
+   ],
+   "cont": 70,
+   "short": 85,
+   "verdict": "medium: FAILS; high: FAILS"
+  },
+  "motor": {
+   "T": [
+    75.0,
+    177.5,
+    267.1,
+    171.4
+   ],
+   "cont": 150,
+   "short": null,
+   "verdict": "medium: FAILS; high: FAILS"
+  },
+  "hat": {
+   "T": [
+    79.9,
+    186.4,
+    275.7,
+    180.3
+   ],
+   "cont": 105,
+   "short": 125,
+   "verdict": "medium: FAILS; high: FAILS"
+  },
+  "thermostat": {
+   "T": [
+    79.9,
+    186.4,
+    275.7,
+    180.3
+   ],
+   "cont": 130,
+   "short": null,
+   "verdict": "medium: FAILS; high: FAILS"
+  },
+  "hall": {
+   "T": [
+    68.3,
+    165.5,
+    253.3,
+    159.6
+   ],
+   "cont": 85,
+   "short": 125,
+   "verdict": "medium: FAILS; high: FAILS"
+  },
+  "probe_exh": {
+   "T": [
+    68.3,
+    165.5,
+    253.3,
+    159.6
+   ],
+   "cont": 200,
+   "short": 260,
+   "verdict": "medium: OK; high: over its continuous rating (minutes only)"
+  },
+  "cables_drum": {
+   "T": [
+    68.3,
+    165.5,
+    253.3,
+    159.6
+   ],
+   "cont": 80,
+   "short": 105,
+   "verdict": "medium: FAILS; high: FAILS"
+  },
+  "head_shell": {
+   "T": [
+    51.6,
+    124.4,
+    204.0,
+    117.8
+   ],
+   "cont": 110,
+   "short": 150,
+   "verdict": "medium: over its continuous rating (minutes only); high: FAILS"
+  },
+  "light_ring": {
+   "T": [
+    48.0,
+    116.2,
+    195.1,
+    109.2
+   ],
+   "cont": 120,
+   "short": 137,
+   "verdict": "medium: OK; high: FAILS"
+  },
+  "head_board": {
+   "T": [
+    52.8,
+    127.2,
+    207.1,
+    120.6
+   ],
+   "cont": 85,
+   "short": 105,
+   "verdict": "medium: FAILS; high: FAILS"
+  },
+  "cell": {
+   "T": [
+    52.8,
+    127.2,
+    207.1,
+    120.6
+   ],
+   "cont": 60,
+   "short": null,
+   "verdict": "medium: FAILS; high: FAILS"
+  },
+  "underside_foil": {
+   "T": [
+    51.6,
+    124.4,
+    204.0,
+    117.8
+   ],
+   "cont": 120,
+   "short": 150,
+   "verdict": "medium: over its continuous rating (minutes only); high: FAILS"
+  }
+ },
+ "parts_failing": [
+  "pc_dome",
+  "nozzle_pom",
+  "media",
+  "sealant",
+  "carbon",
+  "magnets",
+  "dish",
+  "drum",
+  "drum_top",
+  "wheel",
+  "blower",
+  "motor",
+  "hat",
+  "thermostat",
+  "hall",
+  "cables_drum",
+  "head_shell",
+  "head_board",
+  "cell",
+  "underside_foil"
+ ],
+ "battery": {
+  "M:r2": {
+   "rec": {
+    "10": 75.3,
+    "20": 107.7,
+    "40": 119.7,
+    "60": 120.5
+   },
+   "reach": {
+    "43.0": 4.7,
+    "50.0": 5.8,
+    "55.0": 6.6,
+    "60.0": 7.4,
+    "70.0": 9.1,
+    "80.0": 11.0
+   },
+   "board85": 10.233,
+   "ind": 52.8
+  },
+  "M:S": {
+   "rec": {
+    "10": 73.8,
+    "20": 106.0,
+    "40": 118.5,
+    "60": 119.5
+   },
+   "reach": {
+    "43.0": 4.8,
+    "50.0": 6.0,
+    "55.0": 6.8,
+    "60.0": 7.6,
+    "70.0": 9.3,
+    "80.0": 11.3
+   },
+   "board85": 10.567,
+   "ind": 52.6
+  },
+  "M:I": {
+   "rec": {
+    "10": 63.6,
+    "20": 99.7,
+    "40": 122.1,
+    "60": 125.7
+   },
+   "reach": {
+    "43.0": 5.9,
+    "50.0": 7.3,
+    "55.0": 8.3,
+    "60.0": 9.3,
+    "70.0": 11.4,
+    "80.0": 13.7
+   },
+   "board85": 10.467,
+   "ind": 55.2
+  },
+  "M:N": {
+   "rec": {
+    "10": 74.7,
+    "20": 107.7,
+    "40": 120.6,
+    "60": 121.6
+   },
+   "reach": {
+    "43.0": 4.8,
+    "50.0": 5.9,
+    "55.0": 6.7,
+    "60.0": 7.5,
+    "70.0": 9.1,
+    "80.0": 11.1
+   },
+   "board85": 10.633,
+   "ind": 53.2
+  },
+  "M:M": {
+   "rec": {
+    "10": 68.9,
+    "20": 102.3,
+    "40": 118.5,
+    "60": 120.4
+   },
+   "reach": {
+    "43.0": 5.3,
+    "50.0": 6.5,
+    "55.0": 7.4,
+    "60.0": 8.3,
+    "70.0": 10.2,
+    "80.0": 12.5
+   },
+   "board85": 11.033,
+   "ind": 52.8
+  },
+  "M:P": {
+   "rec": {
+    "10": 71.4,
+    "20": 96.5,
+    "40": 116.0,
+    "60": 119.9
+   },
+   "reach": {
+    "43.0": 4.9,
+    "50.0": 6.1,
+    "55.0": 6.9,
+    "60.0": 7.8,
+    "70.0": 9.7,
+    "80.0": 12.1
+   },
+   "board85": 10.667,
+   "ind": 52.8
+  },
+  "M:B3": {
+   "rec": {
+    "10": 73.2,
+    "20": 105.5,
+    "40": 117.9,
+    "60": 118.8
+   },
+   "reach": {
+    "43.0": 4.9,
+    "50.0": 6.1,
+    "55.0": 6.9,
+    "60.0": 7.7,
+    "70.0": 9.4,
+    "80.0": 11.4
+   },
+   "board85": 10.467,
+   "ind": 51.9
+  },
+  "M:FB": {
+   "rec": {
+    "10": 72.3,
+    "20": 105.3,
+    "40": 118.3,
+    "60": 119.3
+   },
+   "reach": {
+    "43.0": 5.0,
+    "50.0": 6.2,
+    "55.0": 7.0,
+    "60.0": 7.8,
+    "70.0": 9.6,
+    "80.0": 11.6
+   },
+   "board85": 9.867,
+   "ind": 52.8
+  },
+  "M:J": {
+   "rec": {
+    "10": 69.1,
+    "20": 102.5,
+    "40": 119.1,
+    "60": 120.5
+   },
+   "reach": {
+    "43.0": 4.7,
+    "50.0": 5.8,
+    "55.0": 6.5,
+    "60.0": 7.5,
+    "70.0": 10.4,
+    "80.0": 13.5
+   },
+   "board85": 10.867,
+   "ind": 52.8
+  },
+  "M:S+I": {
+   "rec": {
+    "10": 62.7,
+    "20": 98.4,
+    "40": 121.2,
+    "60": 125.2
+   },
+   "reach": {
+    "43.0": 6.0,
+    "50.0": 7.4,
+    "55.0": 8.4,
+    "60.0": 9.4,
+    "70.0": 11.6,
+    "80.0": 14.0
+   },
+   "board85": 10.867,
+   "ind": 55.2
+  },
+  "M:S+I+P": {
+   "rec": {
+    "10": 59.0,
+    "20": 86.1,
+    "40": 110.7,
+    "60": 121.7
+   },
+   "reach": {
+    "43.0": 6.3,
+    "50.0": 7.9,
+    "55.0": 9.1,
+    "60.0": 10.3,
+    "70.0": 12.9,
+    "80.0": 16.5
+   },
+   "board85": 11.3,
+   "ind": 55.2
+  },
+  "M:S+I+J": {
+   "rec": {
+    "10": 60.6,
+    "20": 87.2,
+    "40": 118.6,
+    "60": 124.6
+   },
+   "reach": {
+    "43.0": 5.9,
+    "50.0": 7.3,
+    "55.0": 8.4,
+    "60.0": 9.8,
+    "70.0": 15.4,
+    "80.0": 18.0
+   },
+   "board85": 11.1,
+   "ind": 55.2
+  },
+  "M:S+I+J+P": {
+   "rec": {
+    "10": 57.8,
+    "20": 67.7,
+    "40": 109.1,
+    "60": 121.3
+   },
+   "reach": {
+    "43.0": 6.4,
+    "50.0": 8.1,
+    "55.0": 9.3,
+    "60.0": 10.8,
+    "70.0": 21.1,
+    "80.0": 24.3
+   },
+   "board85": 11.567,
+   "ind": 55.2
+  },
+  "M:S+I+N+J+P": {
+   "rec": {
+    "10": 56.9,
+    "20": 67.1,
+    "40": 109.0,
+    "60": 123.0
+   },
+   "reach": {
+    "43.0": 6.5,
+    "50.0": 8.3,
+    "55.0": 9.5,
+    "60.0": 11.2,
+    "70.0": 21.6,
+    "80.0": 24.9
+   },
+   "board85": 13.5,
+   "ind": 56.5
+  },
+  "M:S+I+J+P+B3": {
+   "rec": {
+    "10": 55.1,
+    "20": 66.0,
+    "40": 104.2,
+    "60": 117.5
+   },
+   "reach": {
+    "43.0": 6.9,
+    "50.0": 8.7,
+    "55.0": 10.0,
+    "60.0": 11.8,
+    "70.0": 22.9,
+    "80.0": 26.4
+   },
+   "board85": 11.9,
+   "ind": 53.7
+  },
+  "M:S+I+M+J+P+B3": {
+   "rec": {
+    "10": 50.4,
+    "20": 65.2,
+    "40": 98.2,
+    "60": 114.1
+   },
+   "reach": {
+    "43.0": 7.9,
+    "50.0": 9.9,
+    "55.0": 11.4,
+    "60.0": 13.6,
+    "70.0": 25.0,
+    "80.0": 29.2
+   },
+   "board85": 12.633,
+   "ind": 53.7
+  },
+  "M:FB+S+I": {
+   "rec": {
+    "10": 58.8,
+    "20": 93.7,
+    "40": 116.8,
+    "60": 120.9
+   },
+   "reach": {
+    "43.0": 6.6,
+    "50.0": 8.1,
+    "55.0": 9.2,
+    "60.0": 10.3,
+    "70.0": 12.6,
+    "80.0": 15.3
+   },
+   "board85": 9.867,
+   "ind": 53.9
+  },
+  "M:FB+S+I+J+P": {
+   "rec": {
+    "10": 54.7,
+    "20": 66.3,
+    "40": 104.5,
+    "60": 116.9
+   },
+   "reach": {
+    "43.0": 7.0,
+    "50.0": 8.8,
+    "55.0": 10.1,
+    "60.0": 11.9,
+    "70.0": 22.7,
+    "80.0": 26.2
+   },
+   "board85": 10.067,
+   "ind": 53.9
+  },
+  "H:r2": {
+   "rec": {
+    "10": 125.6,
+    "20": 185.5,
+    "40": 202.7,
+    "60": 203.5
+   },
+   "reach": {
+    "43.0": 3.3,
+    "50.0": 3.9,
+    "55.0": 4.3,
+    "60.0": 4.7,
+    "70.0": 5.5,
+    "80.0": 6.2
+   },
+   "board85": 4.867,
+   "ind": 52.8
+  },
+  "H:S": {
+   "rec": {
+    "10": 121.6,
+    "20": 180.8,
+    "40": 199.3,
+    "60": 200.3
+   },
+   "reach": {
+    "43.0": 3.3,
+    "50.0": 4.0,
+    "55.0": 4.4,
+    "60.0": 4.8,
+    "70.0": 5.6,
+    "80.0": 6.4
+   },
+   "board85": 5.1,
+   "ind": 52.6
+  },
+  "H:I": {
+   "rec": {
+    "10": 98.2,
+    "20": 165.9,
+    "40": 204.5,
+    "60": 210.1
+   },
+   "reach": {
+    "43.0": 4.2,
+    "50.0": 5.0,
+    "55.0": 5.6,
+    "60.0": 6.1,
+    "70.0": 7.1,
+    "80.0": 8.1
+   },
+   "board85": 4.833,
+   "ind": 55.2
+  },
+  "H:N": {
+   "rec": {
+    "10": 124.0,
+    "20": 184.9,
+    "40": 203.7,
+    "60": 204.6
+   },
+   "reach": {
+    "43.0": 3.3,
+    "50.0": 3.9,
+    "55.0": 4.4,
+    "60.0": 4.8,
+    "70.0": 5.6,
+    "80.0": 6.3
+   },
+   "board85": 5.433,
+   "ind": 53.2
+  },
+  "H:M": {
+   "rec": {
+    "10": 113.0,
+    "20": 176.2,
+    "40": 201.4,
+    "60": 203.3
+   },
+   "reach": {
+    "43.0": 3.6,
+    "50.0": 4.3,
+    "55.0": 4.8,
+    "60.0": 5.3,
+    "70.0": 6.1,
+    "80.0": 7.0
+   },
+   "board85": 5.033,
+   "ind": 52.8
+  },
+  "H:P": {
+   "rec": {
+    "10": 116.2,
+    "20": 169.5,
+    "40": 199.4,
+    "60": 203.0
+   },
+   "reach": {
+    "43.0": 3.4,
+    "50.0": 4.0,
+    "55.0": 4.4,
+    "60.0": 4.9,
+    "70.0": 5.7,
+    "80.0": 6.5
+   },
+   "board85": 4.933,
+   "ind": 52.8
+  },
+  "H:B3": {
+   "rec": {
+    "10": 122.4,
+    "20": 182.5,
+    "40": 200.6,
+    "60": 201.4
+   },
+   "reach": {
+    "43.0": 3.4,
+    "50.0": 4.0,
+    "55.0": 4.5,
+    "60.0": 4.9,
+    "70.0": 5.7,
+    "80.0": 6.4
+   },
+   "board85": 4.933,
+   "ind": 51.9
+  },
+  "H:FB": {
+   "rec": {
+    "10": 120.6,
+    "20": 182.0,
+    "40": 200.6,
+    "60": 201.4
+   },
+   "reach": {
+    "43.0": 3.5,
+    "50.0": 4.1,
+    "55.0": 4.5,
+    "60.0": 5.0,
+    "70.0": 5.8,
+    "80.0": 6.5
+   },
+   "board85": 4.633,
+   "ind": 52.8
+  },
+  "H:J": {
+   "rec": {
+    "10": 114.2,
+    "20": 181.3,
+    "40": 202.3,
+    "60": 203.4
+   },
+   "reach": {
+    "43.0": 3.2,
+    "50.0": 3.8,
+    "55.0": 4.2,
+    "60.0": 4.6,
+    "70.0": 5.5,
+    "80.0": 6.5
+   },
+   "board85": 4.833,
+   "ind": 52.8
+  },
+  "H:S+I": {
+   "rec": {
+    "10": 95.9,
+    "20": 162.4,
+    "40": 201.9,
+    "60": 207.9
+   },
+   "reach": {
+    "43.0": 4.3,
+    "50.0": 5.1,
+    "55.0": 5.7,
+    "60.0": 6.2,
+    "70.0": 7.3,
+    "80.0": 8.3
+   },
+   "board85": 5.033,
+   "ind": 55.2
+  },
+  "H:S+I+P": {
+   "rec": {
+    "10": 88.6,
+    "20": 138.0,
+    "40": 189.5,
+    "60": 203.8
+   },
+   "reach": {
+    "43.0": 4.4,
+    "50.0": 5.3,
+    "55.0": 6.0,
+    "60.0": 6.6,
+    "70.0": 7.7,
+    "80.0": 8.9
+   },
+   "board85": 5.067,
+   "ind": 55.2
+  },
+  "H:S+I+J": {
+   "rec": {
+    "10": 81.7,
+    "20": 152.9,
+    "40": 199.4,
+    "60": 207.4
+   },
+   "reach": {
+    "43.0": 4.1,
+    "50.0": 5.0,
+    "55.0": 5.6,
+    "60.0": 6.2,
+    "70.0": 7.6,
+    "80.0": 9.6
+   },
+   "board85": 5.033,
+   "ind": 55.2
+  },
+  "H:S+I+J+P": {
+   "rec": {
+    "10": 77.3,
+    "20": 128.3,
+    "40": 188.0,
+    "60": 203.6
+   },
+   "reach": {
+    "43.0": 4.4,
+    "50.0": 5.4,
+    "55.0": 6.0,
+    "60.0": 6.6,
+    "70.0": 8.2,
+    "80.0": 11.0
+   },
+   "board85": 5.067,
+   "ind": 55.2
+  },
+  "H:S+I+N+J+P": {
+   "rec": {
+    "10": 75.4,
+    "20": 123.6,
+    "40": 186.7,
+    "60": 205.2
+   },
+   "reach": {
+    "43.0": 4.5,
+    "50.0": 5.5,
+    "55.0": 6.2,
+    "60.0": 6.9,
+    "70.0": 8.6,
+    "80.0": 11.9
+   },
+   "board85": 6.167,
+   "ind": 56.5
+  },
+  "H:S+I+J+P+B3": {
+   "rec": {
+    "10": 74.6,
+    "20": 120.8,
+    "40": 181.7,
+    "60": 198.6
+   },
+   "reach": {
+    "43.0": 4.7,
+    "50.0": 5.7,
+    "55.0": 6.4,
+    "60.0": 7.1,
+    "70.0": 8.8,
+    "80.0": 12.3
+   },
+   "board85": 5.1,
+   "ind": 53.7
+  },
+  "H:S+I+M+J+P+B3": {
+   "rec": {
+    "10": 70.0,
+    "20": 109.0,
+    "40": 172.0,
+    "60": 193.7
+   },
+   "reach": {
+    "43.0": 5.3,
+    "50.0": 6.5,
+    "55.0": 7.3,
+    "60.0": 8.0,
+    "70.0": 10.0,
+    "80.0": 13.9
+   },
+   "board85": 5.167,
+   "ind": 53.7
+  },
+  "H:FB+S+I": {
+   "rec": {
+    "10": 90.1,
+    "20": 156.2,
+    "40": 195.9,
+    "60": 201.9
+   },
+   "reach": {
+    "43.0": 4.6,
+    "50.0": 5.5,
+    "55.0": 6.1,
+    "60.0": 6.7,
+    "70.0": 7.8,
+    "80.0": 8.9
+   },
+   "board85": 4.567,
+   "ind": 53.9
+  },
+  "H:FB+S+I+J+P": {
+   "rec": {
+    "10": 74.6,
+    "20": 122.4,
+    "40": 182.3,
+    "60": 197.7
+   },
+   "reach": {
+    "43.0": 4.8,
+    "50.0": 5.8,
+    "55.0": 6.5,
+    "60.0": 7.1,
+    "70.0": 8.8,
+    "80.0": 12.1
+   },
+   "board85": 4.567,
+   "ind": 53.9
+  }
+ },
+ "battery_stop": {
+  "r2:M:53": {
+   "t_stop": 6.3,
+   "to70": 3.267,
+   "to80": 6.233
+  },
+  "r2:MV:53": {
+   "t_stop": 7.033,
+   "to70": 4.533,
+   "to80": 9.3
+  },
+  "r2:H:53": {
+   "t_stop": 4.167,
+   "to70": 1.3,
+   "to80": 2.2
+  },
+  "S+I+P:M:53": {
+   "t_stop": 8.6,
+   "to70": 5.5,
+   "to80": 13.667
+  },
+  "S+I+P:MV:53": {
+   "t_stop": 9.867,
+   "to70": 9.0,
+   "to80": 27.767
+  },
+  "S+I+P:H:53": {
+   "t_stop": 5.7,
+   "to70": 2.1,
+   "to80": 3.633
+  },
+  "S+I+J+P:M:58": {
+   "t_stop": 10.1,
+   "to70": 14.567,
+   "to80": 19.533
+  },
+  "S+I+J+P:MV:58": {
+   "t_stop": 11.933,
+   "to70": 19.433,
+   "to80": 27.667
+  },
+  "S+I+J+P:H:58": {
+   "t_stop": 6.367,
+   "to70": 2.0,
+   "to80": 8.067
+  },
+  "S+I+J+P+B3:M:58": {
+   "t_stop": 10.9,
+   "to70": 16.767,
+   "to80": 22.833
+  },
+  "S+I+J+P+B3:MV:58": {
+   "t_stop": 12.733,
+   "to70": 21.233,
+   "to80": 30.667
+  },
+  "S+I+J+P+B3:H:58": {
+   "t_stop": 6.8,
+   "to70": 2.6,
+   "to80": 9.3
+  },
+  "FB+S+I+J+P:M:58": {
+   "t_stop": 11.033,
+   "to70": 17.233,
+   "to80": 23.933
+  },
+  "FB+S+I+J+P:MV:58": {
+   "t_stop": 12.633,
+   "to70": 21.033,
+   "to80": 30.967
+  },
+  "FB+S+I+J+P:H:58": {
+   "t_stop": 6.867,
+   "to70": 2.833,
+   "to80": 9.6
+  }
+ },
+ "fw_lag_hat": 20.724,
+ "p1_timeline": {
+  "r2:M": {
+   "t_stop": 3.98,
+   "reach": {
+    "43.0": 4.7,
+    "50.0": 5.833,
+    "55.0": 6.733,
+    "60.0": 7.733,
+    "70.0": 10.067,
+    "80.0": 13.167
+   }
+  },
+  "S:M": {
+   "t_stop": 3.98,
+   "reach": {
+    "43.0": 4.8,
+    "50.0": 6.0,
+    "55.0": 7.0,
+    "60.0": 8.067,
+    "70.0": 10.7,
+    "80.0": 14.167
+   }
+  },
+  "S+I+J+P:M": {
+   "t_stop": 3.98,
+   "reach": {
+    "43.0": 6.467,
+    "50.0": 8.5,
+    "55.0": 10.1,
+    "60.0": 13.4,
+    "70.0": 26.467,
+    "80.0": 31.433
+   }
+  },
+  "r2:MV": {
+   "t_stop": 6.06,
+   "reach": {
+    "43.0": 5.233,
+    "50.0": 6.5,
+    "55.0": 7.533,
+    "60.0": 8.767,
+    "70.0": 11.933,
+    "80.0": 16.767
+   }
+  },
+  "S:MV": {
+   "t_stop": 6.06,
+   "reach": {
+    "43.0": 5.3,
+    "50.0": 6.6,
+    "55.0": 7.7,
+    "60.0": 8.967,
+    "70.0": 12.333,
+    "80.0": 17.5
+   }
+  },
+  "S+I+J+P:MV": {
+   "t_stop": 6.06,
+   "reach": {
+    "43.0": 7.4,
+    "50.0": 9.867,
+    "55.0": 12.0,
+    "60.0": 23.033,
+    "70.0": 33.6,
+    "80.0": 41.867
+   }
+  },
+  "r2:H": {
+   "t_stop": 2.77,
+   "reach": {
+    "43.0": 3.2,
+    "50.0": 3.767,
+    "55.0": 4.167,
+    "60.0": 4.6,
+    "70.0": 5.467,
+    "80.0": 6.4
+   }
+  },
+  "S:H": {
+   "t_stop": 2.77,
+   "reach": {
+    "43.0": 3.267,
+    "50.0": 3.867,
+    "55.0": 4.333,
+    "60.0": 4.767,
+    "70.0": 5.733,
+    "80.0": 6.833
+   }
+  },
+  "S+I+J+P:H": {
+   "t_stop": 2.77,
+   "reach": {
+    "43.0": 4.167,
+    "50.0": 5.233,
+    "55.0": 5.967,
+    "60.0": 6.767,
+    "70.0": 9.533,
+    "80.0": 15.267
+   }
+  }
+ },
+ "thermometer": {
+  "r2:60": {
+   "t55": 15.667,
+   "t60": 21.5,
+   "c20": 59.03
+  },
+  "S+I+J+P:60": {
+   "t55": 52.067,
+   "t60": 60.767,
+   "c20": 52.696
+  },
+  "r2:70": {
+   "t55": 11.767,
+   "t60": 14.3,
+   "c20": 67.176
+  },
+  "S+I+J+P:70": {
+   "t55": 18.367,
+   "t60": 41.767,
+   "c20": 55.47
+  },
+  "r2:80": {
+   "t55": 9.833,
+   "t60": 11.5,
+   "c20": 75.288
+  },
+  "S+I+J+P:80": {
+   "t55": 14.233,
+   "t60": 32.267,
+   "c20": 57.943
+  },
+  "r2:90": {
+   "t55": 8.6,
+   "t60": 9.9,
+   "c20": 83.367
+  },
+  "S+I+J+P:90": {
+   "t55": 12.267,
+   "t60": 18.6,
+   "c20": 60.349
+  },
+  "r2:100": {
+   "t55": 7.767,
+   "t60": 8.8,
+   "c20": 91.412
+  },
+  "S+I+J+P:100": {
+   "t55": 10.967,
+   "t60": 14.033,
+   "c20": 62.726
+  },
+  "r2:110": {
+   "t55": 7.133,
+   "t60": 8.033,
+   "c20": 99.425
+  },
+  "S+I+J+P:110": {
+   "t55": 10.033,
+   "t60": 12.067,
+   "c20": 65.082
+  },
+  "r2:120": {
+   "t55": 6.6,
+   "t60": 7.4,
+   "c20": 107.736
+  },
+  "S+I+J+P:120": {
+   "t55": 9.267,
+   "t60": 10.833,
+   "c20": 67.657
+  }
+ },
+ "checks": [
+  {
+   "name": "rim: aluminium web nearly isothermal (fin efficiency)",
+   "value": 0.958,
+   "requirement": "> 0.85",
+   "ok": true
+  },
+  {
+   "name": "rim: ring heat balance closes",
+   "value": -0.0,
+   "requirement": "0 W",
+   "ok": true
+  },
+  {
+   "name": "fan: High is capped on gas at 3.7 V",
+   "value": 0.738,
+   "requirement": "< 1",
+   "ok": true
+  },
+  {
+   "name": "head model reproduces P1_r2_checks (steady, Medium)",
+   "value": 0.124,
+   "requirement": "within 1 K",
+   "ok": true
+  },
+  {
+   "name": "head model reproduces P1_r2_checks (20 min)",
+   "value": 0.224,
+   "requirement": "within 1.5 K",
+   "ok": true
+  },
+  {
+   "name": "head model: settled cell steady over the last hour (recommended head, medium flame)",
+   "value": 0.0,
+   "requirement": "under 0.05 K",
+   "ok": true
+  },
+  {
+   "name": "paraffin enthalpy and temperature round-trip",
+   "value": 0.0,
+   "requirement": "exact",
+   "ok": true
+  },
+  {
+   "name": "paraffin latent heat in the recommended head (J)",
+   "value": 2700.0,
+   "requirement": "15 g x 180 J/g = 2,700 J",
+   "ok": true
+  },
+  {
+   "name": "head model: no source, 25 C everywhere -> stays 25 C",
+   "value": 0.0,
+   "requirement": "exact",
+   "ok": true
+  }
+ ],
+ "note": "Every number is an estimate (models and the axisymmetric still-air CFD); nothing is measured.",
+ "head_transfer_points": {
+  "H4": {
+   "h": {
+    "top": 33.93,
+    "side": 14.75,
+    "under": 15.54
+   },
+   "T_ref": {
+    "top": 212.2,
+    "side": 234.6,
+    "under": 242.5
+   },
+   "src": "gas_H_Q4"
+  },
+  "Hp": {
+   "h": {
+    "top": 8.05,
+    "side": 18.39,
+    "under": 1.2
+   },
+   "T_ref": {
+    "top": 206.0,
+    "side": 202.1,
+    "under": 200.9
+   },
+   "src": "gas_H_plain"
+  },
+  "I4": {
+   "h": {
+    "top": 24.68,
+    "side": 10.62,
+    "under": 9.59
+   },
+   "T_ref": {
+    "top": 46.8,
+    "side": 54.3,
+    "under": 63.0
+   },
+   "src": "gas_ind_Q4"
+  },
+  "M4": {
+   "h": {
+    "top": 31.29,
+    "side": 13.22,
+    "under": 13.84
+   },
+   "T_ref": {
+    "top": 127.0,
+    "side": 145.6,
+    "under": 153.2
+   },
+   "src": "gas_M_Q4"
+  },
+  "M6": {
+   "h": {
+    "top": 35.21,
+    "side": 14.37,
+    "under": 12.56
+   },
+   "T_ref": {
+    "top": 81.8,
+    "side": 101.0,
+    "under": 119.8
+   },
+   "src": "gas_M_Q6"
+  },
+  "Mp": {
+   "h": {
+    "top": 7.06,
+    "side": 15.99,
+    "under": 1.05
+   },
+   "T_ref": {
+    "top": 129.3,
+    "side": 127.5,
+    "under": 126.5
+   },
+   "src": "gas_M_plain"
+  }
+ }
+}

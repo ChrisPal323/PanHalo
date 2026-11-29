@@ -1,0 +1,44 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-28T17:15:35+0000",
+    "included_severities": [
+        "error"
+    ],
+    "kicad_version": "9.0.8",
+    "schematic_parity": [],
+    "source": "P1_M-E04_probe-board.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Track width (board setup constraints min width 0.3000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 2.0000 mm",
+                    "pos": {
+                        "x": 101.95,
+                        "y": 97.95
+                    },
+                    "uuid": "238210d3-72db-42d5-a4ca-7629d8c980a2"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 2.0000 mm",
+                    "pos": {
+                        "x": 101.95,
+                        "y": 97.95
+                    },
+                    "uuid": "238210d3-72db-42d5-a4ca-7629d8c980a2"
+                }
+            ],
+            "severity": "error",
+            "type": "track_dangling"
+        }
+    ]
+}

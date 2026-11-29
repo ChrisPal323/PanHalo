@@ -1,0 +1,1193 @@
+{
+ "file": "/home/user/panhalo/proto/pcb/_flow_test_4layer/flow_test.kicad_pcb",
+ "copper_layers": 4,
+ "thickness_mm": 1.6,
+ "aux_origin_mm": [
+  100.0,
+  130.0
+ ],
+ "outline_mm": {
+  "left": 100.0,
+  "top": 100.0,
+  "right": 146.0,
+  "bottom": 130.0,
+  "width": 46.0,
+  "height": 30.0
+ },
+ "footprints": [
+  {
+   "ref": "D1",
+   "value": "Green",
+   "fpid": "LED_SMD:LED_0603_1608Metric",
+   "side": "Top",
+   "page_xy_mm": [
+    140.0,
+    109.0
+   ],
+   "xy_mm": [
+    40.0,
+    21.0
+   ],
+   "rot_deg": 180.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "D1",
+    "Value": "Green",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C72043",
+    "MPN": "19-217/GHC-YR1S2/3T",
+    "Manufacturer": "Everlight",
+    "JLC_Tier": "basic",
+    "LCSC_Status": "unverified (recalled; check jlcpcb.com/parts before ordering)"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0603_1608Metric.step",
+     "resolved": "/usr/share/kicad/3dmodels/LED_SMD.3dshapes/LED_0603_1608Metric.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "/LED_K",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "/LED_A",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    40.0,
+    21.0
+   ]
+  },
+  {
+   "ref": "J3",
+   "value": "S2B-PH-SM4-TB",
+   "fpid": "panhalo_p1:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal",
+   "side": "Top",
+   "page_xy_mm": [
+    140.5,
+    124.8
+   ],
+   "xy_mm": [
+    40.5,
+    5.2
+   ],
+   "rot_deg": 0.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "J3",
+    "Value": "S2B-PH-SM4-TB",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C295747",
+    "MPN": "S2B-PH-SM4-TB(LF)(SN)",
+    "Manufacturer": "JST",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (recalled; check jlcpcb.com/parts before ordering)"
+   },
+   "models": [
+    {
+     "file": "${KIPRJMOD}/../lib/3d/JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal.step",
+     "resolved": "/home/user/panhalo/proto/pcb/lib/3d/JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "+3V3",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "GND",
+     "attr": "smd"
+    },
+    {
+     "number": "MP",
+     "net": "",
+     "attr": "smd"
+    },
+    {
+     "number": "MP",
+     "net": "",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    40.5,
+    5.2
+   ]
+  },
+  {
+   "ref": "H2",
+   "value": "M2",
+   "fpid": "MountingHole:MountingHole_2.2mm_M2",
+   "side": "Top",
+   "page_xy_mm": [
+    142.0,
+    104.0
+   ],
+   "xy_mm": [
+    42.0,
+    26.0
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "H2",
+    "Value": "M2",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    42.0,
+    26.0
+   ]
+  },
+  {
+   "ref": "SW1",
+   "value": "TS-1187A-B-A-B",
+   "fpid": "panhalo_p1:SW_Push_1P1T_XKB_TS-1187A",
+   "side": "Top",
+   "page_xy_mm": [
+    139.0,
+    116.0
+   ],
+   "xy_mm": [
+    39.0,
+    14.0
+   ],
+   "rot_deg": 0.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "SW1",
+    "Value": "TS-1187A-B-A-B",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C318884",
+    "MPN": "TS-1187A-B-A-B",
+    "Manufacturer": "XKB Connection",
+    "JLC_Tier": "basic",
+    "LCSC_Status": "unverified (recalled; check jlcpcb.com/parts before ordering)"
+   },
+   "models": [
+    {
+     "file": "${KIPRJMOD}/../lib/3d/SW_Push_1P1T_XKB_TS-1187A.step",
+     "resolved": "/home/user/panhalo/proto/pcb/lib/3d/SW_Push_1P1T_XKB_TS-1187A.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "/LED_K",
+     "attr": "smd"
+    },
+    {
+     "number": "1",
+     "net": "/LED_K",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "GND",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    39.0,
+    14.0
+   ]
+  },
+  {
+   "ref": "R1",
+   "value": "5.1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "Top",
+   "page_xy_mm": [
+    112.0,
+    111.0
+   ],
+   "xy_mm": [
+    12.0,
+    19.0
+   ],
+   "rot_deg": 90.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "R1",
+    "Value": "5.1k",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C23186",
+    "MPN": "0603WAF5101T5E",
+    "Manufacturer": "UNI-ROYAL",
+    "JLC_Tier": "basic",
+    "LCSC_Status": "unverified (recalled; check jlcpcb.com/parts before ordering)"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+     "resolved": "/usr/share/kicad/3dmodels/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "/CC1",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    12.0,
+    19.0
+   ]
+  },
+  {
+   "ref": "J2",
+   "value": "B4B-XH-A",
+   "fpid": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+   "side": "Top",
+   "page_xy_mm": [
+    110.0,
+    125.5
+   ],
+   "xy_mm": [
+    10.0,
+    4.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "J2",
+    "Value": "B4B-XH-A",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C144395",
+    "MPN": "B4B-XH-A(LF)(SN)",
+    "Manufacturer": "JST",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (recalled; check jlcpcb.com/parts before ordering)"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical.step",
+     "resolved": "/usr/share/kicad/3dmodels/Connector_JST.3dshapes/JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "VBUS",
+     "attr": "pth"
+    },
+    {
+     "number": "2",
+     "net": "/USB_DN",
+     "attr": "pth"
+    },
+    {
+     "number": "3",
+     "net": "/USB_DP",
+     "attr": "pth"
+    },
+    {
+     "number": "4",
+     "net": "GND",
+     "attr": "pth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    13.75,
+    4.5
+   ]
+  },
+  {
+   "ref": "R3",
+   "value": "1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "Top",
+   "page_xy_mm": [
+    135.5,
+    109.0
+   ],
+   "xy_mm": [
+    35.5,
+    21.0
+   ],
+   "rot_deg": 0.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "R3",
+    "Value": "1k",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C21190",
+    "MPN": "0603WAF1001T5E",
+    "Manufacturer": "UNI-ROYAL",
+    "JLC_Tier": "basic",
+    "LCSC_Status": "unverified (recalled; check jlcpcb.com/parts before ordering)"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+     "resolved": "/usr/share/kicad/3dmodels/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "+3V3",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "/LED_A",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    35.5,
+    21.0
+   ]
+  },
+  {
+   "ref": "C1",
+   "value": "10uF",
+   "fpid": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "Top",
+   "page_xy_mm": [
+    117.0,
+    109.0
+   ],
+   "xy_mm": [
+    17.0,
+    21.0
+   ],
+   "rot_deg": 90.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "C1",
+    "Value": "10uF",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C15850",
+    "MPN": "CL21A106KAYNNNE",
+    "Manufacturer": "Samsung Electro-Mechanics",
+    "JLC_Tier": "basic",
+    "LCSC_Status": "unverified (recalled; check jlcpcb.com/parts before ordering)"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+     "resolved": "/usr/share/kicad/3dmodels/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "VBUS",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    17.0,
+    21.0
+   ]
+  },
+  {
+   "ref": "H1",
+   "value": "M2",
+   "fpid": "MountingHole:MountingHole_2.2mm_M2",
+   "side": "Top",
+   "page_xy_mm": [
+    104.0,
+    104.0
+   ],
+   "xy_mm": [
+    4.0,
+    26.0
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "H1",
+    "Value": "M2",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    4.0,
+    26.0
+   ]
+  },
+  {
+   "ref": "C2",
+   "value": "22uF",
+   "fpid": "Capacitor_SMD:C_0805_2012Metric",
+   "side": "Top",
+   "page_xy_mm": [
+    131.0,
+    112.0
+   ],
+   "xy_mm": [
+    31.0,
+    18.0
+   ],
+   "rot_deg": 90.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "C2",
+    "Value": "22uF",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C45783",
+    "MPN": "CL21A226MAQNNNE",
+    "Manufacturer": "Samsung Electro-Mechanics",
+    "JLC_Tier": "basic",
+    "LCSC_Status": "unverified (recalled; check jlcpcb.com/parts before ordering)"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+     "resolved": "/usr/share/kicad/3dmodels/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "+3V3",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    31.0,
+    18.0
+   ]
+  },
+  {
+   "ref": "U1",
+   "value": "AMS1117-3.3",
+   "fpid": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+   "side": "Top",
+   "page_xy_mm": [
+    124.0,
+    112.0
+   ],
+   "xy_mm": [
+    24.0,
+    18.0
+   ],
+   "rot_deg": 0.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "U1",
+    "Value": "AMS1117-3.3",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C6186",
+    "MPN": "AMS1117-3.3",
+    "Manufacturer": "Advanced Monolithic Systems",
+    "JLC_Tier": "basic",
+    "LCSC_Status": "unverified (recalled; check jlcpcb.com/parts before ordering)"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-223.step",
+     "resolved": "/usr/share/kicad/3dmodels/Package_TO_SOT_SMD.3dshapes/SOT-223.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "GND",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "+3V3",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "+3V3",
+     "attr": "smd"
+    },
+    {
+     "number": "3",
+     "net": "VBUS",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    24.0,
+    18.0
+   ]
+  },
+  {
+   "ref": "R2",
+   "value": "5.1k",
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "side": "Top",
+   "page_xy_mm": [
+    112.0,
+    119.0
+   ],
+   "xy_mm": [
+    12.0,
+    11.0
+   ],
+   "rot_deg": 90.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "R2",
+    "Value": "5.1k",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C23186",
+    "MPN": "0603WAF5101T5E",
+    "Manufacturer": "UNI-ROYAL",
+    "JLC_Tier": "basic",
+    "LCSC_Status": "unverified (recalled; check jlcpcb.com/parts before ordering)"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+     "resolved": "/usr/share/kicad/3dmodels/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "/CC2",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    12.0,
+    11.0
+   ]
+  },
+  {
+   "ref": "J1",
+   "value": "TYPE-C-31-M-12",
+   "fpid": "panhalo_p1:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+   "side": "Top",
+   "page_xy_mm": [
+    103.65,
+    115.0
+   ],
+   "xy_mm": [
+    3.65,
+    15.0
+   ],
+   "rot_deg": -90.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "J1",
+    "Value": "TYPE-C-31-M-12",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C165948",
+    "MPN": "TYPE-C-31-M-12",
+    "Manufacturer": "HRO (Korean Hroparts)",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (recalled; check jlcpcb.com/parts before ordering)"
+   },
+   "models": [
+    {
+     "file": "${KIPRJMOD}/../lib/3d/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step",
+     "resolved": "/home/user/panhalo/proto/pcb/lib/3d/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    },
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    },
+    {
+     "number": "A1",
+     "net": "GND",
+     "attr": "smd"
+    },
+    {
+     "number": "A4",
+     "net": "VBUS",
+     "attr": "smd"
+    },
+    {
+     "number": "A5",
+     "net": "/CC1",
+     "attr": "smd"
+    },
+    {
+     "number": "A6",
+     "net": "/USB_DP",
+     "attr": "smd"
+    },
+    {
+     "number": "A7",
+     "net": "/USB_DN",
+     "attr": "smd"
+    },
+    {
+     "number": "A8",
+     "net": "unconnected-(J1-SBU1-PadA8)",
+     "attr": "smd"
+    },
+    {
+     "number": "A9",
+     "net": "VBUS",
+     "attr": "smd"
+    },
+    {
+     "number": "A12",
+     "net": "GND",
+     "attr": "smd"
+    },
+    {
+     "number": "B1",
+     "net": "GND",
+     "attr": "smd"
+    },
+    {
+     "number": "B4",
+     "net": "VBUS",
+     "attr": "smd"
+    },
+    {
+     "number": "B5",
+     "net": "/CC2",
+     "attr": "smd"
+    },
+    {
+     "number": "B6",
+     "net": "/USB_DP",
+     "attr": "smd"
+    },
+    {
+     "number": "B7",
+     "net": "/USB_DN",
+     "attr": "smd"
+    },
+    {
+     "number": "B8",
+     "net": "unconnected-(J1-SBU2-PadB8)",
+     "attr": "smd"
+    },
+    {
+     "number": "B9",
+     "net": "VBUS",
+     "attr": "smd"
+    },
+    {
+     "number": "B12",
+     "net": "GND",
+     "attr": "smd"
+    },
+    {
+     "number": "S1",
+     "net": "GND",
+     "attr": "pth"
+    },
+    {
+     "number": "S1",
+     "net": "GND",
+     "attr": "pth"
+    },
+    {
+     "number": "S1",
+     "net": "GND",
+     "attr": "pth"
+    },
+    {
+     "number": "S1",
+     "net": "GND",
+     "attr": "pth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    5.11,
+    15.0
+   ]
+  }
+ ],
+ "holes": [
+  {
+   "ref": "H2",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    2.2,
+    2.2
+   ],
+   "at_mm": [
+    42.0,
+    26.0
+   ]
+  },
+  {
+   "ref": "J2",
+   "pad": "1",
+   "plated": true,
+   "drill_mm": [
+    0.95,
+    0.95
+   ],
+   "at_mm": [
+    10.0,
+    4.5
+   ]
+  },
+  {
+   "ref": "J2",
+   "pad": "2",
+   "plated": true,
+   "drill_mm": [
+    0.95,
+    0.95
+   ],
+   "at_mm": [
+    12.5,
+    4.5
+   ]
+  },
+  {
+   "ref": "J2",
+   "pad": "3",
+   "plated": true,
+   "drill_mm": [
+    0.95,
+    0.95
+   ],
+   "at_mm": [
+    15.0,
+    4.5
+   ]
+  },
+  {
+   "ref": "J2",
+   "pad": "4",
+   "plated": true,
+   "drill_mm": [
+    0.95,
+    0.95
+   ],
+   "at_mm": [
+    17.5,
+    4.5
+   ]
+  },
+  {
+   "ref": "H1",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    2.2,
+    2.2
+   ],
+   "at_mm": [
+    4.0,
+    26.0
+   ]
+  },
+  {
+   "ref": "J1",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.65,
+    0.65
+   ],
+   "at_mm": [
+    6.25,
+    17.89
+   ]
+  },
+  {
+   "ref": "J1",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.65,
+    0.65
+   ],
+   "at_mm": [
+    6.25,
+    12.11
+   ]
+  },
+  {
+   "ref": "J1",
+   "pad": "S1",
+   "plated": true,
+   "drill_mm": [
+    0.6,
+    1.7
+   ],
+   "at_mm": [
+    6.78,
+    19.32
+   ]
+  },
+  {
+   "ref": "J1",
+   "pad": "S1",
+   "plated": true,
+   "drill_mm": [
+    0.6,
+    1.2
+   ],
+   "at_mm": [
+    2.6,
+    19.32
+   ]
+  },
+  {
+   "ref": "J1",
+   "pad": "S1",
+   "plated": true,
+   "drill_mm": [
+    0.6,
+    1.7
+   ],
+   "at_mm": [
+    6.78,
+    10.68
+   ]
+  },
+  {
+   "ref": "J1",
+   "pad": "S1",
+   "plated": true,
+   "drill_mm": [
+    0.6,
+    1.2
+   ],
+   "at_mm": [
+    2.6,
+    10.68
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.4,
+    0.4
+   ],
+   "at_mm": [
+    32.0155,
+    16.0159
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.4,
+    0.4
+   ],
+   "at_mm": [
+    38.3438,
+    8.05
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    11.2357,
+    18.9103
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    6.4623,
+    16.2198
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    11.0146,
+    10.175
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    6.4515,
+    13.25
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    6.5104,
+    14.75
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    8.872,
+    14.3498
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.4,
+    0.4
+   ],
+   "at_mm": [
+    11.6016,
+    17.1671
+   ]
+  }
+ ],
+ "track_widths_mm": [
+  0.15,
+  0.2,
+  0.375,
+  0.5
+ ],
+ "vias": [
+  {
+   "drill_mm": 0.4,
+   "diameter_mm": 0.8,
+   "net": "+3V3"
+  },
+  {
+   "drill_mm": 0.4,
+   "diameter_mm": 0.8,
+   "net": "+3V3"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "/CC1"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "/CC1"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "/CC2"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "/CC2"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "/USB_DN"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "/USB_DP"
+  },
+  {
+   "drill_mm": 0.4,
+   "diameter_mm": 0.8,
+   "net": "VBUS"
+  }
+ ],
+ "stackup_source": "KiCad default (no stack-up in the board file)",
+ "stackup": [],
+ "dielectric_mm": 1.51,
+ "zones": [
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "filled": true
+  },
+  {
+   "net": "GND",
+   "layer": "B.Cu",
+   "filled": true
+  },
+  {
+   "net": "GND",
+   "layer": "In1.Cu",
+   "filled": true
+  },
+  {
+   "net": "GND",
+   "layer": "In2.Cu",
+   "filled": true
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+# order/ STATUS (purchase list job)
+- 28 Nov: started. Inputs read: brief 10.7-10.10, upper lid 2.4/2.5/6, lower lid 2/11.
+- Next: research CSVs, web checks, then write PURCHASE_LIST.md + purchase_list.csv.
+- Web checks done: PicoBlade 15134 (0601, 0501, 0202 seen at DigiKey; UL1061 wire), motors (Pyrodrone 2004 in stock $21.99; RDQ 1804 $15.89), packs (Zoro USE $26.85; Jauch DigiKey marketplace EUR 14.57, 14 days), KSD9700 130 C (no Amazon; Fruugo/eBay).
+- Numbering decision: lower lid clashes -> BP-65..68 (BP-60..64 already used by upper lid r2.1).
+- ~31 searches done; writing files now via scratchpad script make_list.py (data in script). Cables moved to group A (boards wait for gate G4, 20-week lead time if out of stock).
+- make_purchase_list.py written and run; csv + _tables.md produced. Next: PURCHASE_LIST.md
+- PURCHASE_LIST.md written (head + generated tables + cross-check + open items). Job essentially done.
+- DONE 28 Nov: PURCHASE_LIST.md + purchase_list.csv final (67 rows + 2 optional; A 220, B 747, C 507 USD est).
+- 28 Nov evening: NEW JOB (brief 10.12 short list). Shop pages cannot be opened from this machine (only search results). Seen in search today: Flash 2004 1800KV Pyrodrone in stock $21.99, OneDrone EU in stock 19.90 EUR, RDQ pre-order $16.89; Flash 1804 2450KV RDQ $15.89, Pyrodrone $20.99, RotorVillage, EpicFPV. Molex 0151340601 DigiKey 686/1440 in stock some sites, 20 wk lead on others. Jauch pack DigiKey listing exists (13540136 / 21725044), stock not seen. M2 kit: Fruugo 300 pc M2 csk kit 4-16 + nuts; M2x3 csk only single (Aspen/Westfield/Accu). M3: Newegg 2YK 005A 008X4 button+flat kit M3x6-x14.
+- Old list, csv and generator moved to order/old/. Writing new list via scratchpad script short_list.py.
+- csv written (27 lines).
+- PURCHASE_LIST.md written. Job done except return.
+- 29 Nov 02:50 (lower-lid restyle job, audit L-9): lines 10 and 15 now ask for translucent / clear silicone (G2 and the S4 pads show through the glass); the red 0.8 sheet stays as the alternate with that note. Nothing else changed.
+- 29 Nov (upper-lid appearance job, brief 10.14 item 1): line 7b added (four BLACK M2 x 8 countersunk screws for the head cap, Zoro FHS100208-025P1 seen in a search result, stock not confirmed); line 7's note no longer uses its M2 x 8 for the head. Nothing else changed.
+- 29 Nov (upper-lid appearance job): the upper lid's order sheets and files (M-FW01/02/03/05, M-T01, M-T02, M-G01, M-G02 now printed, M-G03, M-G05, new M-G06 light arcs and M-G07 USB cover) copied from cad/p1 (review/sync_order_tree_upper.py) and their ORDER_GUIDE.md rows replaced; the polycarbonate top ring's files removed. Lower-lid rows not touched.
+- 29 Nov 04:31 (release r3 integration): lines 28 (white oil-based paint pen: cap engraving fill, hub-glass mark), 29 (OPTIONAL TPU 95A black, home print of M-G07), 30 (OPTIONAL natural PETG, home print of M-G06) added to PURCHASE_LIST.md and purchase_list.csv (3 web searches 29 Nov; pages not opened, stock not confirmed). Line 7b (black M2 x 8) was added by the upper-lid job.

@@ -1,0 +1,2940 @@
+{
+ "file": "P1_assembly_r2.step",
+ "size_mb": 77.3,
+ "roots": [
+  "P1_r2"
+ ],
+ "parts": [
+  {
+   "depth": 2,
+   "instance": "M-D01_glass-dome_0",
+   "product": "M-D01_glass-dome_0",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.8,
+    0.92,
+    1.0,
+    0.35
+   ],
+   "volume": 211194.335,
+   "area": 144303.53,
+   "com": [
+    -0.0,
+    0.0,
+    -34.521
+   ],
+   "bbox": [
+    -140.5,
+    -140.5,
+    -68.25,
+    140.5,
+    140.5,
+    -0.229
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "M-D02_seat-ring_1",
+   "product": "M-D02_seat-ring_1",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.78,
+    0.8,
+    0.84,
+    1.0
+   ],
+   "volume": 58949.69,
+   "area": 96894.629,
+   "com": [
+    -0.0,
+    -0.0,
+    -69.462
+   ],
+   "bbox": [
+    -178.054,
+    -178.054,
+    -72.0,
+    178.054,
+    178.054,
+    -61.32
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "M-D05_top-ring_2",
+   "product": "M-D05_top-ring_2",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.78,
+    0.8,
+    0.84,
+    1.0
+   ],
+   "volume": 23119.662,
+   "area": 26686.872,
+   "com": [
+    -0.0,
+    -0.0,
+    -60.329
+   ],
+   "bbox": [
+    -164.524,
+    -164.524,
+    -61.32,
+    164.524,
+    164.524,
+    -59.32
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "BP-17_rim-screws_3",
+   "product": "BP-17_rim-screws_3",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 1100.872,
+   "area": 1753.204,
+   "com": [
+    0.0,
+    0.0,
+    -63.184
+   ],
+   "bbox": [
+    -145.862,
+    -145.862,
+    -69.19,
+    145.862,
+    145.862,
+    -59.19
+   ],
+   "solids": 12
+  },
+  {
+   "depth": 2,
+   "instance": "S1_pan-silicone_4",
+   "product": "S1_pan-silicone_4",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 68503.802,
+   "area": 73105.646,
+   "com": [
+    0.0,
+    -0.0,
+    -72.015
+   ],
+   "bbox": [
+    -163.0,
+    -163.0,
+    -73.0,
+    163.0,
+    163.0,
+    -71.03
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "S2_seat-gasket_5",
+   "product": "S2_seat-gasket_5",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 14397.784,
+   "area": 21920.079,
+   "com": [
+    0.0,
+    -0.0,
+    -69.025
+   ],
+   "bbox": [
+    -144.1,
+    -144.1,
+    -69.77,
+    144.1,
+    144.1,
+    -68.28
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "S3_edge-tube_6",
+   "product": "S3_edge-tube_6",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 10917.721,
+   "area": 24439.915,
+   "com": [
+    0.0,
+    -0.0,
+    -65.119
+   ],
+   "bbox": [
+    -156.157,
+    -156.157,
+    -68.22,
+    156.157,
+    156.157,
+    -62.28
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "M-H01_hub_7",
+   "product": "M-H01_hub_7",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.78,
+    0.8,
+    0.84,
+    1.0
+   ],
+   "volume": 13598.641,
+   "area": 20464.505,
+   "com": [
+    -0.026,
+    0.05,
+    -0.233
+   ],
+   "bbox": [
+    -54.0,
+    -54.0,
+    -7.0,
+    54.0,
+    55.5,
+    4.5
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "M-H02_clamp-nut_8",
+   "product": "M-H02_clamp-nut_8",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.78,
+    0.8,
+    0.84,
+    1.0
+   ],
+   "volume": 17348.896,
+   "area": 18862.367,
+   "com": [
+    0.038,
+    0.064,
+    -6.8
+   ],
+   "bbox": [
+    -66.928,
+    -66.853,
+    -14.79,
+    66.853,
+    66.853,
+    -0.6
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "G1_hub-gasket_9",
+   "product": "G1_hub-gasket_9",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 1837.29,
+   "area": 3661.981,
+   "com": [
+    -0.0,
+    0.0,
+    -1.067
+   ],
+   "bbox": [
+    -54.0,
+    -54.0,
+    -2.401,
+    54.0,
+    54.0,
+    0.255
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "S7_hub-spring-ring_10",
+   "product": "S7_hub-spring-ring_10",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 1622.764,
+   "area": 2873.527,
+   "com": [
+    -0.0,
+    -0.0,
+    0.239
+   ],
+   "bbox": [
+    -53.93,
+    -53.93,
+    -0.876,
+    53.93,
+    53.93,
+    1.363
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "G2_nut-gasket_11",
+   "product": "G2_nut-gasket_11",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 4507.739,
+   "area": 11760.417,
+   "com": [
+    0.0,
+    -0.0,
+    -6.277
+   ],
+   "bbox": [
+    -62.0,
+    -62.0,
+    -9.24,
+    62.0,
+    62.0,
+    -3.231
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "G6_centring-band_12",
+   "product": "G6_centring-band_12",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 844.36,
+   "area": 2704.233,
+   "com": [
+    -0.0,
+    -0.0,
+    -1.303
+   ],
+   "bbox": [
+    -45.77,
+    -45.77,
+    -3.303,
+    45.77,
+    45.77,
+    0.698
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "BP-50(lid)_lock-screw_13",
+   "product": "BP-50(lid)_lock-screw_13",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 35.539,
+   "area": 65.188,
+   "com": [
+    -21.45,
+    -37.152,
+    -9.336
+   ],
+   "bbox": [
+    -22.95,
+    -38.652,
+    -11.925,
+    -19.95,
+    -35.652,
+    -5.925
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "M-C01_cap_14",
+   "product": "M-C01_cap_14",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.78,
+    0.8,
+    0.84,
+    1.0
+   ],
+   "volume": 28295.673,
+   "area": 47367.931,
+   "com": [
+    0.009,
+    0.001,
+    -13.982
+   ],
+   "bbox": [
+    -81.41,
+    -81.41,
+    -27.0,
+    81.41,
+    81.41,
+    8.25
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "M-C02_nozzle-ring_15",
+   "product": "M-C02_nozzle-ring_15",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.78,
+    0.8,
+    0.84,
+    1.0
+   ],
+   "volume": 6164.282,
+   "area": 9185.268,
+   "com": [
+    -0.0,
+    -0.0,
+    -18.334
+   ],
+   "bbox": [
+    -81.884,
+    -81.884,
+    -19.43,
+    81.884,
+    81.884,
+    -13.025
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "S4_ring-pads_16",
+   "product": "S4_ring-pads_16",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 275.04,
+   "area": 540.12,
+   "com": [
+    -0.0,
+    -0.0,
+    -20.415
+   ],
+   "bbox": [
+    -74.864,
+    -69.482,
+    -21.37,
+    74.864,
+    69.482,
+    -19.46
+   ],
+   "solids": 6
+  },
+  {
+   "depth": 2,
+   "instance": "BP-06_carbon-plug_17",
+   "product": "BP-06_carbon-plug_17",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 66610.655,
+   "area": 10879.398,
+   "com": [
+    0.0,
+    0.0,
+    -4.015
+   ],
+   "bbox": [
+    -33.0,
+    -33.0,
+    -13.75,
+    33.0,
+    33.0,
+    5.72
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "G8_carbon-wrap_18",
+   "product": "G8_carbon-wrap_18",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 2740.503,
+   "area": 8232.873,
+   "com": [
+    -0.0,
+    0.0,
+    -4.25
+   ],
+   "bbox": [
+    -33.72,
+    -33.72,
+    -13.72,
+    33.72,
+    33.72,
+    5.22
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "M-C04_filter-frame_19",
+   "product": "M-C04_filter-frame_19",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.78,
+    0.8,
+    0.84,
+    1.0
+   ],
+   "volume": 5714.96,
+   "area": 13731.66,
+   "com": [
+    -0.0,
+    -0.0,
+    -28.017
+   ],
+   "bbox": [
+    -78.714,
+    -78.714,
+    -32.03,
+    78.714,
+    78.714,
+    -21.43
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "BP-05_pleat-pack_20",
+   "product": "BP-05_pleat-pack_20",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.8,
+    0.92,
+    1.0,
+    0.35
+   ],
+   "volume": 41865.776,
+   "area": 176564.22,
+   "com": [
+    -0.0,
+    0.0,
+    -26.04
+   ],
+   "bbox": [
+    -69.0,
+    -69.0,
+    -31.03,
+    69.0,
+    69.0,
+    -20.84
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "G7_frame-band_21",
+   "product": "G7_frame-band_21",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 1472.98,
+   "area": 4635.684,
+   "com": [
+    -0.0,
+    -0.0,
+    -23.88
+   ],
+   "bbox": [
+    -70.77,
+    -70.77,
+    -26.13,
+    70.77,
+    70.77,
+    -21.63
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "S5_basket-cord_22",
+   "product": "S5_basket-cord_22",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 1349.301,
+   "area": 2782.064,
+   "com": [
+    -0.0,
+    -0.0,
+    -25.2
+   ],
+   "bbox": [
+    -79.382,
+    -79.382,
+    -26.17,
+    79.382,
+    79.382,
+    -24.23
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "M-K01_basket_23",
+   "product": "M-K01_basket_23",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.78,
+    0.8,
+    0.84,
+    1.0
+   ],
+   "volume": 24644.662,
+   "area": 51749.272,
+   "com": [
+    0.0,
+    -0.0,
+    -35.932
+   ],
+   "bbox": [
+    -79.415,
+    -79.415,
+    -43.0,
+    79.415,
+    79.415,
+    -22.5
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "BP-28_mesh-sleeve_24",
+   "product": "BP-28_mesh-sleeve_24",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "792"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 2660.505,
+   "area": 5880.001,
+   "com": [
+    0.0,
+    0.0,
+    -38.271
+   ],
+   "bbox": [
+    -48.547,
+    -48.547,
+    -41.669,
+    48.547,
+    48.547,
+    -35.036
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "M-FW01_lower-drum_25",
+   "product": "M-FW01_lower-drum_25",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ],
+   "volume": 26204.31,
+   "area": 40203.433,
+   "com": [
+    -0.001,
+    0.061,
+    10.754
+   ],
+   "bbox": [
+    -66.567,
+    -66.567,
+    0.3,
+    66.567,
+    66.567,
+    18.84
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "M-F01_inlet-guard_26",
+   "product": "M-F01_inlet-guard_26",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ],
+   "volume": 954.074,
+   "area": 5857.861,
+   "com": [
+    -0.0,
+    -0.0,
+    9.75
+   ],
+   "bbox": [
+    -36.65,
+    -36.65,
+    9.5,
+    36.65,
+    36.65,
+    10.0
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "M-F02_inlet-sleeve_27",
+   "product": "M-F02_inlet-sleeve_27",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ],
+   "volume": 1192.626,
+   "area": 2906.219,
+   "com": [
+    0.0,
+    -0.0,
+    7.889
+   ],
+   "bbox": [
+    -38.5,
+    -38.5,
+    5.9,
+    38.5,
+    38.5,
+    9.47
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "BP-42_seal-ring_28",
+   "product": "BP-42_seal-ring_28",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 731.127,
+   "area": 1658.133,
+   "com": [
+    0.0,
+    -0.0,
+    4.8
+   ],
+   "bbox": [
+    -37.0,
+    -37.0,
+    3.73,
+    37.0,
+    37.0,
+    5.87
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "BP-57_guard-ring_29",
+   "product": "BP-57_guard-ring_29",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 75.111,
+   "area": 541.708,
+   "com": [
+    0.0,
+    -0.0,
+    9.25
+   ],
+   "bbox": [
+    -36.6,
+    -36.6,
+    9.03,
+    36.6,
+    36.6,
+    9.47
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "M-S01_column-sleeve_30",
+   "product": "M-S01_column-sleeve_30",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ],
+   "volume": 417.329,
+   "area": 1020.138,
+   "com": [
+    1.64,
+    -0.144,
+    14.5
+   ],
+   "bbox": [
+    -38.704,
+    -41.721,
+    10.0,
+    41.721,
+    44.441,
+    19.0
+   ],
+   "solids": 4
+  },
+  {
+   "depth": 2,
+   "instance": "BP-16_column-screws_31",
+   "product": "BP-16_column-screws_31",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 507.708,
+   "area": 774.717,
+   "com": [
+    1.64,
+    -0.144,
+    13.736
+   ],
+   "bbox": [
+    -39.054,
+    -42.071,
+    8.35,
+    42.071,
+    44.791,
+    22.0
+   ],
+   "solids": 4
+  },
+  {
+   "depth": 2,
+   "instance": "M-T01_drum-top_32",
+   "product": "M-T01_drum-top_32",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ],
+   "volume": 26982.891,
+   "area": 32484.504,
+   "com": [
+    0.076,
+    -0.014,
+    27.413
+   ],
+   "bbox": [
+    -66.565,
+    -66.565,
+    17.0,
+    66.565,
+    66.565,
+    37.0
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "BP-18_column-nuts_33",
+   "product": "BP-18_column-nuts_33",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 183.635,
+   "area": 426.412,
+   "com": [
+    1.64,
+    -0.144,
+    20.2
+   ],
+   "bbox": [
+    -39.271,
+    -42.349,
+    19.0,
+    42.349,
+    45.104,
+    21.4
+   ],
+   "solids": 4
+  },
+  {
+   "depth": 2,
+   "instance": "BP-18_collar-nuts_34",
+   "product": "BP-18_collar-nuts_34",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 183.635,
+   "area": 426.412,
+   "com": [
+    0.0,
+    0.0,
+    34.05
+   ],
+   "bbox": [
+    -19.175,
+    -29.25,
+    32.85,
+    19.175,
+    29.25,
+    35.25
+   ],
+   "solids": 4
+  },
+  {
+   "depth": 2,
+   "instance": "BP-42_pilaster-pads_35",
+   "product": "BP-42_pilaster-pads_35",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 66.63,
+   "area": 185.604,
+   "com": [
+    -0.116,
+    1.01,
+    29.6
+   ],
+   "bbox": [
+    -25.408,
+    -15.31,
+    28.63,
+    25.72,
+    16.926,
+    30.57
+   ],
+   "solids": 4
+  },
+  {
+   "depth": 2,
+   "instance": "M-T02_hat_36",
+   "product": "M-T02_hat_36",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ],
+   "volume": 3871.688,
+   "area": 5271.826,
+   "com": [
+    -0.167,
+    0.0,
+    27.424
+   ],
+   "bbox": [
+    -25.83,
+    -25.9,
+    25.5,
+    25.9,
+    25.9,
+    30.6
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "BP-50_motor_37",
+   "product": "BP-50_motor_37",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 7042.354,
+   "area": 2263.436,
+   "com": [
+    0.025,
+    -0.0,
+    21.159
+   ],
+   "bbox": [
+    -13.3,
+    -13.3,
+    10.6,
+    13.3,
+    13.3,
+    28.3
+   ],
+   "solids": 3
+  },
+  {
+   "depth": 2,
+   "instance": "BP-50_motor-leads_38",
+   "product": "BP-50_motor-leads_38",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 25.284,
+   "area": 59.92,
+   "com": [
+    11.8,
+    -0.0,
+    30.45
+   ],
+   "bbox": [
+    11.1,
+    -2.1,
+    28.3,
+    12.5,
+    2.1,
+    32.6
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "BP-59_motor-screws_39",
+   "product": "BP-59_motor-screws_39",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 74.56,
+   "area": 196.571,
+   "com": [
+    0.0,
+    0.0,
+    28.776
+   ],
+   "bbox": [
+    -6.243,
+    -6.243,
+    26.25,
+    6.243,
+    6.243,
+    30.25
+   ],
+   "solids": 4
+  },
+  {
+   "depth": 2,
+   "instance": "M-FW03_hub-cup_40",
+   "product": "M-FW03_hub-cup_40",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ],
+   "volume": 2160.301,
+   "area": 3877.936,
+   "com": [
+    -0.0,
+    -0.0,
+    18.03
+   ],
+   "bbox": [
+    -20.565,
+    -20.565,
+    13.6,
+    20.565,
+    20.565,
+    23.2
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "BP-59_cup-screws_41",
+   "product": "BP-59_cup-screws_41",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 30.997,
+   "area": 85.719,
+   "com": [
+    0.0,
+    -0.0,
+    14.263
+   ],
+   "bbox": [
+    -4.5,
+    -2.0,
+    13.2,
+    4.5,
+    2.0,
+    16.2
+   ],
+   "solids": 2
+  },
+  {
+   "depth": 2,
+   "instance": "M-FW05_clamp-ring_42",
+   "product": "M-FW05_clamp-ring_42",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ],
+   "volume": 490.257,
+   "area": 1228.635,
+   "com": [
+    -0.0,
+    -0.0,
+    23.712
+   ],
+   "bbox": [
+    -19.3,
+    -19.3,
+    22.33,
+    19.3,
+    19.3,
+    24.25
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "BP-59_clamp-screws_43",
+   "product": "BP-59_clamp-screws_43",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 55.92,
+   "area": 147.428,
+   "com": [
+    0.0,
+    0.0,
+    22.776
+   ],
+   "bbox": [
+    -10.5,
+    -16.722,
+    20.25,
+    19.0,
+    16.722,
+    24.25
+   ],
+   "solids": 3
+  },
+  {
+   "depth": 2,
+   "instance": "M-FW02_wheel_44",
+   "product": "M-FW02_wheel_44",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ],
+   "volume": 9348.677,
+   "area": 18600.0,
+   "com": [
+    -0.0,
+    -0.0,
+    19.937
+   ],
+   "bbox": [
+    -43.296,
+    -43.296,
+    13.3,
+    43.296,
+    43.296,
+    24.1
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "BP-16_fan-board-screws_45",
+   "product": "BP-16_fan-board-screws_45",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 278.004,
+   "area": 613.836,
+   "com": [
+    0.0,
+    -0.0,
+    31.535
+   ],
+   "bbox": [
+    -18.349,
+    -23.784,
+    27.16,
+    23.784,
+    18.349,
+    33.81
+   ],
+   "solids": 6
+  },
+  {
+   "depth": 2,
+   "instance": "BP-30_thermal-pad_46",
+   "product": "BP-30_thermal-pad_46",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 195.73,
+   "area": 1381.143,
+   "com": [
+    -0.543,
+    -0.0,
+    30.425
+   ],
+   "bbox": [
+    -15.0,
+    -15.0,
+    30.28,
+    14.823,
+    15.0,
+    30.57
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "M-G01_head-shell_47",
+   "product": "M-G01_head-shell_47",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ],
+   "volume": 13569.873,
+   "area": 19476.547,
+   "com": [
+    0.175,
+    -0.452,
+    41.709
+   ],
+   "bbox": [
+    -40.0,
+    -40.0,
+    37.0,
+    40.0,
+    40.0,
+    52.8
+   ],
+   "solids": 3
+  },
+  {
+   "depth": 2,
+   "instance": "M-G02_top-ring_48",
+   "product": "M-G02_top-ring_48",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.95,
+    0.95,
+    0.95,
+    0.8
+   ],
+   "volume": 4799.724,
+   "area": 6974.295,
+   "com": [
+    -0.0,
+    -0.0,
+    53.793
+   ],
+   "bbox": [
+    -40.0,
+    -40.0,
+    51.9,
+    40.0,
+    40.0,
+    54.6
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "M-G03_button-cap_49",
+   "product": "M-G03_button-cap_49",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ],
+   "volume": 1787.704,
+   "area": 3752.034,
+   "com": [
+    -0.0,
+    -0.0,
+    53.879
+   ],
+   "bbox": [
+    -23.7,
+    -23.7,
+    51.6,
+    23.7,
+    25.9,
+    54.4
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "M-G05_spreader-plate_50",
+   "product": "M-G05_spreader-plate_50",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ],
+   "volume": 1751.014,
+   "area": 7351.111,
+   "com": [
+    -0.43,
+    -0.0,
+    39.25
+   ],
+   "bbox": [
+    -37.5,
+    -37.5,
+    39.0,
+    36.25,
+    37.5,
+    39.5
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "BP-56_aerogel-disc_51",
+   "product": "BP-56_aerogel-disc_51",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 1753.117,
+   "area": 3984.049,
+   "com": [
+    1.024,
+    -0.0,
+    38.5
+   ],
+   "bbox": [
+    -26.5,
+    -22.181,
+    38.03,
+    26.5,
+    22.181,
+    38.97
+   ],
+   "solids": 2
+  },
+  {
+   "depth": 2,
+   "instance": "BP-57_head-silicone-ring_52",
+   "product": "BP-57_head-silicone-ring_52",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 678.344,
+   "area": 3343.582,
+   "com": [
+    -2.807,
+    -0.0,
+    38.75
+   ],
+   "bbox": [
+    -37.5,
+    -37.5,
+    38.53,
+    33.4,
+    37.5,
+    38.97
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "BP-52_pack_53",
+   "product": "BP-52_pack_53",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 19561.5,
+   "area": 5584.5,
+   "com": [
+    6.5,
+    0.0,
+    44.81
+   ],
+   "bbox": [
+    -20.5,
+    -17.25,
+    39.56,
+    33.5,
+    17.25,
+    50.06
+   ],
+   "solids": 1
+  },
+  {
+   "depth": 2,
+   "instance": "M-S02_floor-spacer_54",
+   "product": "M-S02_floor-spacer_54",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ],
+   "volume": 136.791,
+   "area": 396.72,
+   "com": [
+    0.0,
+    0.0,
+    38.505
+   ],
+   "bbox": [
+    -18.5,
+    -29.0,
+    37.03,
+    18.5,
+    29.0,
+    39.98
+   ],
+   "solids": 4
+  },
+  {
+   "depth": 2,
+   "instance": "BP-57_floor-washers_55",
+   "product": "BP-57_floor-washers_55",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 130.047,
+   "area": 446.156,
+   "com": [
+    0.0,
+    0.0,
+    40.415
+   ],
+   "bbox": [
+    -20.0,
+    -30.5,
+    40.03,
+    20.0,
+    30.5,
+    40.8
+   ],
+   "solids": 4
+  },
+  {
+   "depth": 2,
+   "instance": "BP-16_collar-screws_56",
+   "product": "BP-16_collar-screws_56",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 572.178,
+   "area": 1006.629,
+   "com": [
+    0.0,
+    0.0,
+    40.496
+   ],
+   "bbox": [
+    -19.5,
+    -30.0,
+    33.36,
+    19.5,
+    30.0,
+    44.36
+   ],
+   "solids": 8
+  },
+  {
+   "depth": 2,
+   "instance": "BP-59_top-ring-screws_57",
+   "product": "BP-59_top-ring-screws_57",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 124.826,
+   "area": 297.102,
+   "com": [
+    0.0,
+    0.0,
+    51.304
+   ],
+   "bbox": [
+    -26.7,
+    -26.7,
+    46.6,
+    26.7,
+    26.7,
+    54.6
+   ],
+   "solids": 4
+  },
+  {
+   "depth": 2,
+   "instance": "BP-59_post-nuts_58",
+   "product": "BP-59_post-nuts_58",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 68.575,
+   "area": 214.612,
+   "com": [
+    -0.0,
+    -0.0,
+    47.95
+   ],
+   "bbox": [
+    -27.009,
+    -26.7,
+    47.15,
+    27.009,
+    26.7,
+    48.75
+   ],
+   "solids": 4
+  },
+  {
+   "depth": 2,
+   "instance": "BP-52_pack-wires_61",
+   "product": "BP-52_pack-wires_61",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "828"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 110.307,
+   "area": 392.57,
+   "com": [
+    -16.727,
+    16.335,
+    46.534
+   ],
+   "bbox": [
+    -24.5,
+    -1.8,
+    44.252,
+    -1.822,
+    28.75,
+    49.0
+   ],
+   "solids": 11
+  },
+  {
+   "depth": 2,
+   "instance": "BP-54_head-cable_59",
+   "product": "BP-54_head-cable_59",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "835"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 204.529,
+   "area": 323.088,
+   "com": [
+    7.451,
+    -27.281,
+    43.392
+   ],
+   "bbox": [
+    2.6,
+    -34.0,
+    34.383,
+    10.29,
+    -21.371,
+    46.45
+   ],
+   "solids": 5
+  },
+  {
+   "depth": 2,
+   "instance": "BP-55_supply-wires_60",
+   "product": "BP-55_supply-wires_60",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "835"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 89.227,
+   "area": 246.262,
+   "com": [
+    2.937,
+    23.198,
+    41.316
+   ],
+   "bbox": [
+    -2.95,
+    20.371,
+    33.278,
+    6.864,
+    28.733,
+    49.411
+   ],
+   "solids": 8
+  },
+  {
+   "depth": 2,
+   "instance": "BP-55_J3-wire-link_62",
+   "product": "BP-55_J3-wire-link_62",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "835"
+   ],
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ],
+   "volume": 27.043,
+   "area": 86.328,
+   "com": [
+    -10.75,
+    -0.585,
+    33.85
+   ],
+   "bbox": [
+    -13.6,
+    -3.4,
+    33.0,
+    -7.9,
+    2.25,
+    34.7
+   ],
+   "solids": 5
+  },
+  {
+   "depth": 2,
+   "instance": "M-E02_fan-board_63",
+   "product": "M-E02_fan-board_63",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "835"
+   ],
+   "colour": [
+    0.1,
+    0.45,
+    0.2,
+    1.0
+   ],
+   "volume": 3814.111,
+   "area": 7055.546,
+   "com": [
+    -0.217,
+    2.166,
+    32.431
+   ],
+   "bbox": [
+    -25.0,
+    -25.0,
+    28.915,
+    24.843,
+    25.0,
+    36.095
+   ],
+   "solids": 84
+  },
+  {
+   "depth": 2,
+   "instance": "BP-54_fan-board-plugs_64",
+   "product": "BP-54_fan-board-plugs_64",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "835"
+   ],
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ],
+   "volume": 333.548,
+   "area": 503.209,
+   "com": [
+    9.151,
+    -15.803,
+    33.42
+   ],
+   "bbox": [
+    -1.2,
+    -23.0,
+    28.9,
+    19.675,
+    -9.7,
+    37.9
+   ],
+   "solids": 6
+  },
+  {
+   "depth": 2,
+   "instance": "M-E01_head-board_65",
+   "product": "M-E01_head-board_65",
+   "kind": "part",
+   "path": [
+    "P1_r2",
+    "835"
+   ],
+   "colour": [
+    0.1,
+    0.45,
+    0.2,
+    1.0
+   ],
+   "volume": 5821.693,
+   "area": 13521.441,
+   "com": [
+    0.673,
+    2.023,
+    50.643
+   ],
+   "bbox": [
+    -37.3,
+    -37.3,
+    45.315,
+    37.3,
+    37.945,
+    53.395
+   ],
+   "solids": 538
+  }
+ ],
+ "tree": [
+  {
+   "depth": 0,
+   "instance": "",
+   "product": "P1_r2",
+   "kind": "root"
+  },
+  {
+   "depth": 1,
+   "instance": "792",
+   "product": "half_lid",
+   "kind": "group"
+  },
+  {
+   "depth": 2,
+   "instance": "M-D01_glass-dome_0",
+   "product": "M-D01_glass-dome_0",
+   "kind": "part",
+   "colour": [
+    0.8,
+    0.92,
+    1.0,
+    0.35
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-D02_seat-ring_1",
+   "product": "M-D02_seat-ring_1",
+   "kind": "part",
+   "colour": [
+    0.78,
+    0.8,
+    0.84,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-D05_top-ring_2",
+   "product": "M-D05_top-ring_2",
+   "kind": "part",
+   "colour": [
+    0.78,
+    0.8,
+    0.84,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-17_rim-screws_3",
+   "product": "BP-17_rim-screws_3",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "S1_pan-silicone_4",
+   "product": "S1_pan-silicone_4",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "S2_seat-gasket_5",
+   "product": "S2_seat-gasket_5",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "S3_edge-tube_6",
+   "product": "S3_edge-tube_6",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-H01_hub_7",
+   "product": "M-H01_hub_7",
+   "kind": "part",
+   "colour": [
+    0.78,
+    0.8,
+    0.84,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-H02_clamp-nut_8",
+   "product": "M-H02_clamp-nut_8",
+   "kind": "part",
+   "colour": [
+    0.78,
+    0.8,
+    0.84,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "G1_hub-gasket_9",
+   "product": "G1_hub-gasket_9",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "S7_hub-spring-ring_10",
+   "product": "S7_hub-spring-ring_10",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "G2_nut-gasket_11",
+   "product": "G2_nut-gasket_11",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "G6_centring-band_12",
+   "product": "G6_centring-band_12",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-50(lid)_lock-screw_13",
+   "product": "BP-50(lid)_lock-screw_13",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-C01_cap_14",
+   "product": "M-C01_cap_14",
+   "kind": "part",
+   "colour": [
+    0.78,
+    0.8,
+    0.84,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-C02_nozzle-ring_15",
+   "product": "M-C02_nozzle-ring_15",
+   "kind": "part",
+   "colour": [
+    0.78,
+    0.8,
+    0.84,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "S4_ring-pads_16",
+   "product": "S4_ring-pads_16",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-06_carbon-plug_17",
+   "product": "BP-06_carbon-plug_17",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "G8_carbon-wrap_18",
+   "product": "G8_carbon-wrap_18",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-C04_filter-frame_19",
+   "product": "M-C04_filter-frame_19",
+   "kind": "part",
+   "colour": [
+    0.78,
+    0.8,
+    0.84,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-05_pleat-pack_20",
+   "product": "BP-05_pleat-pack_20",
+   "kind": "part",
+   "colour": [
+    0.8,
+    0.92,
+    1.0,
+    0.35
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "G7_frame-band_21",
+   "product": "G7_frame-band_21",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "S5_basket-cord_22",
+   "product": "S5_basket-cord_22",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-K01_basket_23",
+   "product": "M-K01_basket_23",
+   "kind": "part",
+   "colour": [
+    0.78,
+    0.8,
+    0.84,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-28_mesh-sleeve_24",
+   "product": "BP-28_mesh-sleeve_24",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 1,
+   "instance": "828",
+   "product": "half_puck",
+   "kind": "group"
+  },
+  {
+   "depth": 2,
+   "instance": "M-FW01_lower-drum_25",
+   "product": "M-FW01_lower-drum_25",
+   "kind": "part",
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-F01_inlet-guard_26",
+   "product": "M-F01_inlet-guard_26",
+   "kind": "part",
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-F02_inlet-sleeve_27",
+   "product": "M-F02_inlet-sleeve_27",
+   "kind": "part",
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-42_seal-ring_28",
+   "product": "BP-42_seal-ring_28",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-57_guard-ring_29",
+   "product": "BP-57_guard-ring_29",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-S01_column-sleeve_30",
+   "product": "M-S01_column-sleeve_30",
+   "kind": "part",
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-16_column-screws_31",
+   "product": "BP-16_column-screws_31",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-T01_drum-top_32",
+   "product": "M-T01_drum-top_32",
+   "kind": "part",
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-18_column-nuts_33",
+   "product": "BP-18_column-nuts_33",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-18_collar-nuts_34",
+   "product": "BP-18_collar-nuts_34",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-42_pilaster-pads_35",
+   "product": "BP-42_pilaster-pads_35",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-T02_hat_36",
+   "product": "M-T02_hat_36",
+   "kind": "part",
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-50_motor_37",
+   "product": "BP-50_motor_37",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-50_motor-leads_38",
+   "product": "BP-50_motor-leads_38",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-59_motor-screws_39",
+   "product": "BP-59_motor-screws_39",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-FW03_hub-cup_40",
+   "product": "M-FW03_hub-cup_40",
+   "kind": "part",
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-59_cup-screws_41",
+   "product": "BP-59_cup-screws_41",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-FW05_clamp-ring_42",
+   "product": "M-FW05_clamp-ring_42",
+   "kind": "part",
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-59_clamp-screws_43",
+   "product": "BP-59_clamp-screws_43",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-FW02_wheel_44",
+   "product": "M-FW02_wheel_44",
+   "kind": "part",
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-16_fan-board-screws_45",
+   "product": "BP-16_fan-board-screws_45",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-30_thermal-pad_46",
+   "product": "BP-30_thermal-pad_46",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-G01_head-shell_47",
+   "product": "M-G01_head-shell_47",
+   "kind": "part",
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-G02_top-ring_48",
+   "product": "M-G02_top-ring_48",
+   "kind": "part",
+   "colour": [
+    0.95,
+    0.95,
+    0.95,
+    0.8
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-G03_button-cap_49",
+   "product": "M-G03_button-cap_49",
+   "kind": "part",
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-G05_spreader-plate_50",
+   "product": "M-G05_spreader-plate_50",
+   "kind": "part",
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-56_aerogel-disc_51",
+   "product": "BP-56_aerogel-disc_51",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-57_head-silicone-ring_52",
+   "product": "BP-57_head-silicone-ring_52",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-52_pack_53",
+   "product": "BP-52_pack_53",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-S02_floor-spacer_54",
+   "product": "M-S02_floor-spacer_54",
+   "kind": "part",
+   "colour": [
+    0.16,
+    0.16,
+    0.18,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-57_floor-washers_55",
+   "product": "BP-57_floor-washers_55",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-16_collar-screws_56",
+   "product": "BP-16_collar-screws_56",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-59_top-ring-screws_57",
+   "product": "BP-59_top-ring-screws_57",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-59_post-nuts_58",
+   "product": "BP-59_post-nuts_58",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-52_pack-wires_61",
+   "product": "BP-52_pack-wires_61",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 1,
+   "instance": "835",
+   "product": "half_board",
+   "kind": "group"
+  },
+  {
+   "depth": 2,
+   "instance": "BP-54_head-cable_59",
+   "product": "BP-54_head-cable_59",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-55_supply-wires_60",
+   "product": "BP-55_supply-wires_60",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-55_J3-wire-link_62",
+   "product": "BP-55_J3-wire-link_62",
+   "kind": "part",
+   "colour": [
+    0.85,
+    0.3,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-E02_fan-board_63",
+   "product": "M-E02_fan-board_63",
+   "kind": "part",
+   "colour": [
+    0.1,
+    0.45,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "BP-54_fan-board-plugs_64",
+   "product": "BP-54_fan-board-plugs_64",
+   "kind": "part",
+   "colour": [
+    0.55,
+    0.35,
+    0.75,
+    1.0
+   ]
+  },
+  {
+   "depth": 2,
+   "instance": "M-E01_head-board_65",
+   "product": "M-E01_head-board_65",
+   "kind": "part",
+   "colour": [
+    0.1,
+    0.45,
+    0.2,
+    1.0
+   ]
+  }
+ ],
+ "read_s": 19.5
+}

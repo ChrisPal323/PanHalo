@@ -1,0 +1,5 @@
+fixup: removed 1 item(s): copper on R46's pads and the +3V3 links between R46, C24 and C23
+fixup: R46 turned 180: pad 1 (+3V3) at (5.75, -2.0150000000000006), pad 2 (AW_RST_N) at (5.75, -3.664999999999999)
+fixup: +3V3 C24.1 -> R46.1 -> plane via (4.015000000000001, -3.664999999999999)
+fixup: SDA from U4.20 up the channel x 8.05 to a via at (9.10, -2.20)
+fixup: U3 exposed pad tied straight to pins 3 and 9 (0.3 mm)

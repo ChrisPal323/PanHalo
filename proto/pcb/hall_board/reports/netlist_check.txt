@@ -1,0 +1,32 @@
+NET +3V3_SW   C1.1 J1.1 TP1.1 U1.4
+NET HALL      J1.3 TP3.1 U1.3
+NET T_DECK    J1.5 RT1.1 TP4.1
+NET T_INTAKE  J1.4 J2.1 TP5.1
+NET GND       C1.2 J1.2 J2.2 RT1.2 TP2.1 U1.1 U1.5
+ok   C1.1  want +3V3_SW   have +3V3_SW   decoupling at VCC [DS 9.3]
+ok   C1.2  want GND       have GND       
+ok   J1.1  want +3V3_SW   have +3V3_SW   drum cable pin 1 [DEF 5.5] = fan board J5 pin 1 +3V3_SW
+ok   J1.2  want GND       have GND       drum cable pin 2 = fan board J5 pin 2 GND
+ok   J1.3  want HALL      have HALL      drum cable pin 3 = fan board J5 pin 3 HALL
+ok   J1.4  want T_INTAKE  have T_INTAKE  drum cable pin 4 = fan board J5 pin 4 T_INTAKE
+ok   J1.5  want T_DECK    have T_DECK    drum cable pin 5 = fan board J5 pin 5 T_DECK
+ok   J2.1  want T_INTAKE  have T_INTAKE  intake probe pin 1 = sensor [DEF 5.5]
+ok   J2.2  want GND       have GND       intake probe pin 2 = return
+ok   RT1.1  want T_DECK    have T_DECK    deck NTC, pulled up on the fan board
+ok   RT1.2  want GND       have GND       
+ok   TP1.1  want +3V3_SW   have +3V3_SW   test pad
+ok   TP2.1  want GND       have GND       test pad
+ok   TP3.1  want HALL      have HALL      test pad
+ok   TP4.1  want T_DECK    have T_DECK    test pad
+ok   TP5.1  want T_INTAKE  have T_INTAKE  test pad
+ok   U1.1  want GND       have GND       TMAG5231 GND [DS table 6-1]
+ok   U1.2  want None      have None      TMAG5231 NC: left open [DS table 6-1]
+ok   U1.3  want HALL      have HALL      TMAG5231 OUT, push-pull, low = magnet [DS]
+ok   U1.4  want +3V3_SW   have +3V3_SW   TMAG5231 VCC 1.65-5.5 V [DS]
+ok   U1.5  want GND       have GND       TMAG5231 thermal pad, float or GND [DS]: GND
+ok   U1   footprint sensor:TMAG5231_X2SON-4_DMR0004A  LCSC C5220594  TMAG5231C1DQDMRR
+ok   C1   footprint Capacitor_SMD:C_0402_1005Metric  LCSC C1525  CL05B104KO5NNNC
+ok   RT1  footprint sensor:NTC_0402_NCU15  LCSC C333993  NCU15XH103F6SRC
+ok   J1   footprint sensor:PicoBlade_53261-0571_EdgeMouth  LCSC C392176  53261-0571
+ok   J2   footprint sensor:PicoBlade_53261-0271_EdgeMouth  LCSC C177225  53261-0271
+RESULT: 21 pins and 5 parts checked, 0 differences

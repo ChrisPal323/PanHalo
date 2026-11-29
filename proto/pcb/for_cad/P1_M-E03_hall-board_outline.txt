@@ -1,0 +1,38 @@
+P1 M-E03 Hall board, revision 2 (28 Nov 2026): outline and fit data for the CAD job
+Source: proto/pcb/hall_board/make_board.py, P1_M-E03_hall-board.kicad_pcb (released with tools/jlc/jlc_fab.py).
+STEP: for_cad/P1_M-E03_hall-board.step
+
+FRAMES
+  Board frame: x from the board's inner end (r 30.5) outward along the 270 degree line; y across, +y with the swirl
+  (counter-clockwise seen from above); top face = parts face, facing up.
+  STEP frame: origin at the outline's bottom-left corner = board (0, -6); STEP X = board x, STEP Y = board y + 6;
+  STEP Z 0 = the board's underside. KiCad's STEP board body is the dielectric only (0.71 thick); the parts' models
+  start at Z 0.80 (the real top face). Real board 0.80 +-0.08 thick.
+  To the lid's CAD frame (z 0 = glass top at r 46): x_CAD = STEP_Y - 6;  y_CAD = -(30.5 + STEP_X);  z_CAD = STEP_Z + 10.0
+  (a turn of -90 degrees about z; parts up; the top face lands at z 10.8 [DEF 3.3]).
+
+OUTLINE
+  26.00 x 12.00 rectangle, corners R1.0: board x 0..26 (r 30.5..56.5), y -6..+6 (t -6..+6). No holes. All vias tented.
+  Seat [DEF 3.3]: deck pocket 26.8 x 12.8, floor top z 10.0, window inboard of r 38 (x < 7.5); crush ribs, snap tabs,
+  sealant bead round the edge: the board's edges carry no parts.
+  Break-off tab marks (from the delivery panel; filed flush if rough): long edges at x 5.5..8.5 (both), outer end
+  y -1.5..+1.5. The mouse-bite holes sit 0.25 inside the outline: nothing stands proud of 26 x 12.
+
+PARTS (top face; heights above the top face: model / part maximum)
+  C1   centre x   1.60 y  -2.05 rot     0  height 0.50 / 0.55  (C_0402_1005Metric)
+  J1   centre x  18.20 y   3.40 rot   180  height 3.40 / 3.40  (PicoBlade_53261-0571_EdgeMouth)
+  J2   centre x  16.32 y  -3.40 rot     0  height 3.40 / 3.40  (PicoBlade_53261-0271_EdgeMouth)
+  RT1  centre x   9.50 y   0.00 rot   -90  height 0.55 / 0.55  (NTC_0402_NCU15)
+  U1   centre x   1.60 y   0.00 rot   180  height 0.40 / 0.40  (TMAG5231_X2SON-4_DMR0004A)
+  U1 sensing element: x 1.60, y 0.00 (r 32.1 on the 270 deg line), 0.25 +-0.05 above the package underside [TI
+  SLYS042D fig 8-6] + solder 0.03 (est.) = z 11.08 nominal, 11.15 at most (the definition took 11.0).
+  Inboard of x 9.5 (r 40) the tallest is C1 / RT1: 0.5 nominal, 0.55 max (z 11.35 max).
+
+SOCKETS (Molex PicoBlade 53261, side entry, 3.4 tall: top z 14.2; mated plug about 0.5 higher, est. [DEF 3.3])
+  J1 (5 circuits, drum cable): body x 12.5..23.9 (nails), y 1.8..6.0; mouth flush with the +y edge (t +6.0), the plug
+  enters along -y; contact 1 at x 20.70 (outer side), 5 at x 15.70. Pins: 1 +3V3_SW, 2 GND, 3 HALL, 4 T_INTAKE, 5 T_DECK.
+  J2 (2 circuits, intake probe): body x 12.5..20.15, y -6.0..-1.8; mouth flush with the -y edge (t -6.0), the plug
+  enters along +y; contact 1 (T_INTAKE) at x 15.70, 2 (GND) at x 16.95.
+  The plug with its 28 AWG wires bent reaches about 6.8 in front of a mouth (CAD INTERFACES B5, est.).
+
+TALLEST PARTS: J1, J2 3.40 (z 14.2); everything else 0.55 or less. Underside flat.

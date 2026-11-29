@@ -1,0 +1,16 @@
+MCF8316A footprint: pad-by-pad check
+(1) against TI RGF0040E (land 0.6 x 0.25, rows 4.8 / 6.8 apart, pitch 0.5, numbering of figure 5-1: 1-12 left long side top to bottom, 13-20 bottom, 21-32 right bottom to top, 33-40 top right to left)
+   40 signal lands: 40 match TI exactly, 0 differ
+   thermal land: 3.7 x 5.7 at (0.0, 0.0) (TI 3.7 x 5.7): OK
+   vias on pad 41: 16 (TI 16) at x in [-1.6, -0.625, 0.625, 1.6], y in [-2.6, -1.35, 0.0, 1.35, 2.6] (TI: x +-0.625, +-1.6; y 0, +-1.35, +-2.6)
+(2) against the Ultra Librarian footprint RGF0040E-MFG.kicad_mod (57 pads)
+   best alignment: UL rotated 0 deg: 40 of 40 pad centres within 0.05 mm (largest offset 0.000 mm)
+   UL land sizes [(0.25, 0.6)]; thermal pad [(3.7, 5.699998)]
+   pad  1: ours (-2.400, -2.750)  UL (-2.400, -2.750)
+   pad 12: ours (-2.400, +2.750)  UL (-2.400, +2.750)
+   pad 13: ours (-1.750, +3.400)  UL (-1.750, +3.400)
+   pad 20: ours (+1.750, +3.400)  UL (+1.750, +3.400)
+   pad 21: ours (+2.400, +2.750)  UL (+2.400, +2.750)
+   pad 32: ours (+2.400, -2.750)  UL (+2.400, -2.750)
+   pad 33: ours (+1.750, -3.400)  UL (+1.750, -3.400)
+   pad 40: ours (-1.750, -3.400)  UL (-1.750, -3.400)

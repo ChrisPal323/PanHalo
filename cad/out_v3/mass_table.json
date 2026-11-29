@@ -1,0 +1,498 @@
+{
+ "parts": [
+  {
+   "name": "pan",
+   "label": "Pan, 12 in cast iron (context)",
+   "group": "context",
+   "volume_cm3": 428.257,
+   "density_g_cm3": 7.2,
+   "mass_g": 3083.45,
+   "basis": "volume",
+   "material": ""
+  },
+  {
+   "name": "pan_handle",
+   "label": "Pan handle (context)",
+   "group": "context",
+   "volume_cm3": 45.572,
+   "density_g_cm3": 7.2,
+   "mass_g": 328.12,
+   "basis": "volume",
+   "material": ""
+  },
+  {
+   "name": "food",
+   "label": "Roast, 78 mm tall (context)",
+   "group": "context",
+   "volume_cm3": 860.017,
+   "density_g_cm3": 1.05,
+   "mass_g": 903.02,
+   "basis": "volume",
+   "material": ""
+  },
+  {
+   "name": "glass",
+   "label": "Glass dome 280 x 3.0, R 172",
+   "group": "glass",
+   "volume_cm3": 214.9,
+   "density_g_cm3": 2.5,
+   "mass_g": 537.25,
+   "basis": "volume",
+   "material": "tempered soda-lime"
+  },
+  {
+   "name": "frit_hole",
+   "label": "Graphite frit band at the hole (12 mm)",
+   "group": "glass",
+   "volume_cm3": 0.406,
+   "density_g_cm3": 2.9,
+   "mass_g": 1.18,
+   "basis": "volume",
+   "material": "ceramic frit"
+  },
+  {
+   "name": "frit_edge",
+   "label": "Graphite frit band at the edge (8 mm)",
+   "group": "glass",
+   "volume_cm3": 1.027,
+   "density_g_cm3": 2.9,
+   "mass_g": 2.98,
+   "basis": "volume",
+   "material": "ceramic frit"
+  },
+  {
+   "name": "rim",
+   "label": "Stepped silicone rim (4 pan seats)",
+   "group": "rim",
+   "volume_cm3": 81.879,
+   "density_g_cm3": 1.15,
+   "mass_g": 94.16,
+   "basis": "volume",
+   "material": "platinum silicone 55A, warm grey"
+  },
+  {
+   "name": "rim_trim",
+   "label": "Brushed-steel trim band 0.3 mm",
+   "group": "rim",
+   "volume_cm3": 5.705,
+   "density_g_cm3": 7.9,
+   "mass_g": 45.07,
+   "basis": "volume",
+   "material": "304 stainless 0.3"
+  },
+  {
+   "name": "gasket_top",
+   "label": "G1 top gasket",
+   "group": "hub",
+   "volume_cm3": 4.739,
+   "density_g_cm3": 1.15,
+   "mass_g": 5.45,
+   "basis": "volume",
+   "material": "platinum silicone 50A"
+  },
+  {
+   "name": "hub",
+   "label": "Hub: flange, lugs, sleeve, well, ribs",
+   "group": "hub",
+   "volume_cm3": 20.663,
+   "density_g_cm3": 1.65,
+   "mass_g": 34.09,
+   "basis": "volume",
+   "material": "PPS-GF40, black"
+  },
+  {
+   "name": "gasket_bottom",
+   "label": "G2 bottom gasket",
+   "group": "hub",
+   "volume_cm3": 4.706,
+   "density_g_cm3": 1.15,
+   "mass_g": 5.41,
+   "basis": "volume",
+   "material": "platinum silicone 50A"
+  },
+  {
+   "name": "nut",
+   "label": "Clamp nut + 6 posts (slot roof)",
+   "group": "hub",
+   "volume_cm3": 13.684,
+   "density_g_cm3": 1.65,
+   "mass_g": 22.58,
+   "basis": "volume",
+   "material": "PPS-GF40, black"
+  },
+  {
+   "name": "cart_seal_g4",
+   "label": "G4 chimney lip seal",
+   "group": "cartridge",
+   "volume_cm3": 0.025,
+   "density_g_cm3": 1.15,
+   "mass_g": 0.03,
+   "basis": "volume",
+   "material": "TPE / LSR 2K"
+  },
+  {
+   "name": "cart_chimney",
+   "label": "Chimney + bayonet ears",
+   "group": "cartridge",
+   "volume_cm3": 7.087,
+   "density_g_cm3": 1.12,
+   "mass_g": 7.94,
+   "basis": "volume",
+   "material": "PP-GF30"
+  },
+  {
+   "name": "cart_honeycomb",
+   "label": "Carbon honeycomb 66 x 22, 200 cpsi",
+   "group": "cartridge",
+   "volume_cm3": 70.946,
+   "density_g_cm3": null,
+   "mass_g": 26.0,
+   "basis": "fixed",
+   "material": "activated carbon"
+  },
+  {
+   "name": "cart_cap",
+   "label": "Top cap (slot floor), ember orange",
+   "group": "cartridge",
+   "volume_cm3": 17.093,
+   "density_g_cm3": 1.12,
+   "mass_g": 19.14,
+   "basis": "volume",
+   "material": "PP-GF30, ember orange"
+  },
+  {
+   "name": "cart_seal_g5",
+   "label": "G5 cap / basket bead",
+   "group": "cartridge",
+   "volume_cm3": 0.068,
+   "density_g_cm3": 1.15,
+   "mass_g": 0.08,
+   "basis": "volume",
+   "material": "TPE / LSR 2K"
+  },
+  {
+   "name": "cart_potting",
+   "label": "Perimeter potting (dirty / clean seal)",
+   "group": "cartridge",
+   "volume_cm3": 4.533,
+   "density_g_cm3": 1.15,
+   "mass_g": 5.21,
+   "basis": "volume",
+   "material": "PU or silicone potting, 140 C"
+  },
+  {
+   "name": "cart_frame",
+   "label": "Pack frame dia 140 + comb ribs",
+   "group": "cartridge",
+   "volume_cm3": 7.904,
+   "density_g_cm3": 1.12,
+   "mass_g": 8.85,
+   "basis": "volume",
+   "material": "PP-GF30"
+  },
+  {
+   "name": "cart_pleats",
+   "label": "Flat mini-pleat pack, pitch 2.5, depth 10",
+   "group": "cartridge",
+   "volume_cm3": 39.607,
+   "density_g_cm3": null,
+   "mass_g": 16.0,
+   "basis": "fixed",
+   "material": "F9/E10 glass media"
+  },
+  {
+   "name": "mesh_sleeve",
+   "label": "Flame-trap sleeve, 2 x 40 mesh",
+   "group": "basket",
+   "volume_cm3": 3.174,
+   "density_g_cm3": 2.7,
+   "mass_g": 8.57,
+   "basis": "volume",
+   "material": "304 woven mesh"
+  },
+  {
+   "name": "basket",
+   "label": "Basket: perforated band, solid tray",
+   "group": "basket",
+   "volume_cm3": 7.012,
+   "density_g_cm3": 7.9,
+   "mass_g": 55.39,
+   "basis": "volume",
+   "material": "304, 0.35, bead-blasted"
+  },
+  {
+   "name": "guard",
+   "label": "Inlet guard (perforated 304)",
+   "group": "puck",
+   "volume_cm3": 0.97,
+   "density_g_cm3": 7.9,
+   "mass_g": 7.66,
+   "basis": "volume",
+   "material": "304 0.5"
+  },
+  {
+   "name": "g3_seal",
+   "label": "G3 deck seal lip",
+   "group": "puck",
+   "volume_cm3": 1.632,
+   "density_g_cm3": 1.15,
+   "mass_g": 1.88,
+   "basis": "volume",
+   "material": "silicone"
+  },
+  {
+   "name": "puck_deck",
+   "label": "Deck + skirt + bellmouth + hooks",
+   "group": "puck",
+   "volume_cm3": 16.217,
+   "density_g_cm3": 1.53,
+   "mass_g": 24.81,
+   "basis": "volume",
+   "material": "PBT-GF30 V-0, warm graphite"
+  },
+  {
+   "name": "puck_hooks",
+   "label": "Bayonet hooks (black PPS)",
+   "group": "puck",
+   "volume_cm3": 0.569,
+   "density_g_cm3": 1.65,
+   "mass_g": 0.94,
+   "basis": "volume",
+   "material": "PPS-GF40, black"
+  },
+  {
+   "name": "felt_lower",
+   "label": "Felt liner, lower",
+   "group": "puck",
+   "volume_cm3": 4.766,
+   "density_g_cm3": 0.18,
+   "mass_g": 0.86,
+   "basis": "volume",
+   "material": "PET felt"
+  },
+  {
+   "name": "impeller",
+   "label": "Wheel 80 mm, 11 backward-curved blades",
+   "group": "puck",
+   "volume_cm3": 10.087,
+   "density_g_cm3": 1.36,
+   "mass_g": 13.72,
+   "basis": "volume",
+   "material": "PA66-GF30"
+  },
+  {
+   "name": "motor",
+   "label": "Outer-rotor BLDC motor",
+   "group": "puck",
+   "volume_cm3": 4.018,
+   "density_g_cm3": null,
+   "mass_g": 18.0,
+   "basis": "fixed",
+   "material": "purchased"
+  },
+  {
+   "name": "felt_upper",
+   "label": "Felt liner, upper",
+   "group": "puck",
+   "volume_cm3": 8.123,
+   "density_g_cm3": 0.18,
+   "mass_g": 1.46,
+   "basis": "volume",
+   "material": "PET felt"
+  },
+  {
+   "name": "reveal_liners",
+   "label": "Reveal lip liners (matte black)",
+   "group": "puck",
+   "volume_cm3": 0.673,
+   "density_g_cm3": 1.4,
+   "mass_g": 0.94,
+   "basis": "volume",
+   "material": "TPE / PBT two-shot, matte black"
+  },
+  {
+   "name": "struts",
+   "label": "8 recessed struts (matte black)",
+   "group": "puck",
+   "volume_cm3": 0.25,
+   "density_g_cm3": 1.45,
+   "mass_g": 0.36,
+   "basis": "volume",
+   "material": "PBT-GF20 (part of the upper shell)"
+  },
+  {
+   "name": "puck_shell",
+   "label": "Upper shell (crown, reveal lip, boss)",
+   "group": "puck",
+   "volume_cm3": 27.534,
+   "density_g_cm3": 1.45,
+   "mass_g": 39.92,
+   "basis": "volume",
+   "material": "PBT-GF20 V-0, warm graphite VDI 24-27"
+  },
+  {
+   "name": "neck",
+   "label": "Neck dia 50 (recessed, black)",
+   "group": "head",
+   "volume_cm3": 2.597,
+   "density_g_cm3": 1.4,
+   "mass_g": 3.64,
+   "basis": "volume",
+   "material": "PBT V-0"
+  },
+  {
+   "name": "usb_c",
+   "label": "USB-C receptacle (back of the neck)",
+   "group": "head",
+   "volume_cm3": 0.097,
+   "density_g_cm3": null,
+   "mass_g": 1.0,
+   "basis": "fixed",
+   "material": "purchased"
+  },
+  {
+   "name": "head_shell",
+   "label": "Grip head shell 74 x 23",
+   "group": "head",
+   "volume_cm3": 8.471,
+   "density_g_cm3": 1.4,
+   "mass_g": 11.86,
+   "basis": "volume",
+   "material": "PBT V-0, warm graphite"
+  },
+  {
+   "name": "pcb",
+   "label": "PCB dia 66, split beside the cell",
+   "group": "head",
+   "volume_cm3": 2.122,
+   "density_g_cm3": null,
+   "mass_g": 9.0,
+   "basis": "fixed",
+   "material": "FR-4 1.0"
+  },
+  {
+   "name": "cell_pack",
+   "label": "18650 pack (across the head)",
+   "group": "head",
+   "volume_cm3": 19.576,
+   "density_g_cm3": null,
+   "mass_g": 50.0,
+   "basis": "fixed",
+   "material": "30Q-class 18650 + PCM"
+  },
+  {
+   "name": "halo_on",
+   "label": "Halo segments (lit)",
+   "group": "head",
+   "volume_cm3": 0.67,
+   "density_g_cm3": 1.2,
+   "mass_g": 0.8,
+   "basis": "volume",
+   "material": "opal PC"
+  },
+  {
+   "name": "halo_off",
+   "label": "Halo segment (unlit)",
+   "group": "head",
+   "volume_cm3": 0.335,
+   "density_g_cm3": 1.2,
+   "mass_g": 0.4,
+   "basis": "volume",
+   "material": "opal PC"
+  },
+  {
+   "name": "halo_dividers",
+   "label": "Halo segment dividers (black)",
+   "group": "head",
+   "volume_cm3": 0.031,
+   "density_g_cm3": 1.4,
+   "mass_g": 0.04,
+   "basis": "volume",
+   "material": "PBT, black"
+  },
+  {
+   "name": "head_top",
+   "label": "Service top cap: top land (icons); with the halo and button it unscrews for battery access",
+   "group": "head",
+   "volume_cm3": 2.752,
+   "density_g_cm3": 1.4,
+   "mass_g": 3.85,
+   "basis": "volume",
+   "material": "PBT V-0"
+  },
+  {
+   "name": "button",
+   "label": "Floating cap button dia 44",
+   "group": "head",
+   "volume_cm3": 2.276,
+   "density_g_cm3": 1.4,
+   "mass_g": 3.19,
+   "basis": "volume",
+   "material": "PBT"
+  },
+  {
+   "name": "misc_not_modelled",
+   "label": "Harness/FPC, exhaust NTC, 170 C thermostat, Hall, magnet, grommets, screws",
+   "group": "puck",
+   "volume_cm3": 0.0,
+   "density_g_cm3": null,
+   "mass_g": 8.0,
+   "basis": "fixed (not modelled)",
+   "material": "purchased"
+  }
+ ],
+ "groups": {
+  "glass": {
+   "label": "Glass 3.0 mm + frit",
+   "mass_g": 541.4,
+   "spec_d1_g": 479.0,
+   "diff_g": 62.4
+  },
+  "rim": {
+   "label": "Rim (silicone + steel trim)",
+   "mass_g": 139.2,
+   "spec_d1_g": 76.0,
+   "diff_g": 63.2
+  },
+  "hub": {
+   "label": "Hub + nut + gaskets (D1 incl. skirt)",
+   "mass_g": 67.5,
+   "spec_d1_g": 55.0,
+   "diff_g": 12.5
+  },
+  "basket": {
+   "label": "Basket + sleeve",
+   "mass_g": 64.0,
+   "spec_d1_g": 70.0,
+   "diff_g": -6.0
+  },
+  "cartridge": {
+   "label": "Cartridge",
+   "mass_g": 83.2,
+   "spec_d1_g": 76.0,
+   "diff_g": 7.2
+  },
+  "puck": {
+   "label": "Puck",
+   "mass_g": 118.5,
+   "spec_d1_g": 100.0,
+   "diff_g": 18.5
+  },
+  "head": {
+   "label": "Knob / grip head",
+   "mass_g": 83.8,
+   "spec_d1_g": 88.0,
+   "diff_g": -4.2
+  }
+ },
+ "totals": {
+  "dome_assembly_g": 748.1,
+  "dishwasher_load_dome_plus_basket_g": 812.1,
+  "power_puck_twist_off_g": 202.3,
+  "complete_lid_g": 1097.6,
+  "spec_d1_complete_g": 944.0,
+  "lead_8_6_expected_g": "1050-1090",
+  "hard_limit_g": 1100.0,
+  "context_g": 4314.6
+ }
+}

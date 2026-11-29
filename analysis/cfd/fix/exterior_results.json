@@ -1,0 +1,5158 @@
+{
+ "title": "PanHalo V2 exterior fix study: exhaust re-ingestion at the drum puck",
+ "generated": "2026-11-23",
+ "generator": "analysis/cfd/fix/ext_report.py from fix/cases/fix_*/metrics.json",
+ "frame": "axisymmetric; r, z in mm; z = 0 at the glass top surface at the hole edge (r 46), z up",
+ "method": {
+  "solver": "OpenFOAM v1912 buoyantSimpleFoam (rebuilt binaries, analysis/cfd/tools), steady RANS, k-omega SST with low-Re wall treatment, buoyant perfect-gas air, no radiation; fvSchemes / fvSolution as the reviewed interior cases (phcase.write_system)",
+  "domain": "room air above and around the lid, r 0-420 mm, from the cooktop plane (z -127) to z +420; 5-degree wedge",
+  "boundaries": "seam: fixed velocity at the angle of aim carrying the exhaust mass flow at the exhaust temperature, tracer 1; make-up sink: flowRateOutletVelocity (review fix) at the top of the hub annulus (r 36.5-42, z +3.7) inside the drum, reached through the open shadow gap and a placeholder channel; glass top: fixed temperature profile; rim top 126.4 C; pan outer wall 180 C; drum, neck, head, cooktop adiabatic; room boundaries at hydrostatic total pressure, 25 C",
+  "schedule": "cold start: 300 first-order + 2100 second-order + 600 averaged iterations (jet and sink ramped over 200); warm start (hysteresis tests): fields of another case interpolated onto the mesh, jet and sink at full strength, 1800 + 600 averaged second-order iterations",
+  "initial_pressure": "hydrostatic (this study). The uniform initial p of ext_case.py puts the room about 5 Pa out of balance with its open boundaries and drives a spurious 17 kg/s side-to-top through-flow in the first iterations; the drum cases diverged with it.",
+  "mesh": "gmsh quad-dominant, wall cells 0.35-0.6 mm, 1.2 mm box around the drum (r 36-150, z -14..80), about 20 500 cells; refinement check with all sizes / 1.5",
+  "metrics": "exhaust drawn back = (tracer flux into the make-up sink) / (exhaust flux) ; exhaust share of make-up = mass-averaged tracer at the sink; make-up temperature = mass-averaged at the sink (min / max over its faces)"
+ },
+ "assumptions": {
+  "glass_outer_temperature": "swept dome: inner glass of the provisional air-wash runs T_Q3 and T_Q5 averaged (Medium), mapped onto the final glass (hole 52->46, slot exit 64->76, edge 140->140), outer surface with 3.0 mm glass; outer surface 26 C at the hole, 31 C at the drum, 38 C at r 76, 51 C at r 90, 65 C at r 120, peak 85 C at r 135 (estimate)",
+  "exhaust_temperature": "70 C (working air-wash, provisional cases 65-75 C); check at 45 C and at 30 C (switch-on); Low 75 C, High 63 C (estimates from the provisional runs)",
+  "flows": "Medium 4.0 L/s out, 3.9 L/s in (0.1 L/s seeps in at the seated rim); Low 3.0 / 2.9; High 6.0 / 5.9 (at 25 C)",
+  "rim_and_pan": "silicone rim top 126.4 C (value of the reviewed exterior case); pan outer wall 180 C; cooktop adiabatic (induction-like; no gas flame)"
+ },
+ "cases": [
+  {
+   "group": "setup",
+   "name": "fix_failed_repro",
+   "label": "Failed geometry, reproduction of final_ext (32 C exhaust, stagnant-dome glass)",
+   "geometry": "failed final geometry: reveal z 19..24 aimed 15 deg, inlet band z 3.7..9.5 on the puck side",
+   "start": "cold start (uniform initial p, as ext_case.py)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 32.2643,
+     "unit": "C"
+    },
+    "glass": "final_Q4",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 2.1956,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "captured",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 90.6447,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 92.9676,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 35.5922,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 40.0895,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 10.5922,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 6.7534,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 13057,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.93017048568,
+     "last_iteration_above_0p1": 3000.0,
+     "final_s": 0.92967239881,
+     "iterations": 3000.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0014,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": 0.005,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 2.026336854e-05,
+     "Uy": 0.03494189095,
+     "Uz": 2.125328861e-05,
+     "cont_global": 7.650308116e-10,
+     "cont_local": 9.897799061e-08,
+     "h": 0.0001863454608,
+     "k": 0.001415965702,
+     "omega": 0.0002101426988,
+     "p_rgh": 1.443906284e-05,
+     "s": 0.0007066130822
+    }
+   }
+  },
+  {
+   "group": "setup",
+   "name": "fix_failed_repro_oldbc",
+   "label": "Failed geometry, pre-review sink condition (reproduces the 73 % figure)",
+   "geometry": "failed final geometry: reveal z 19..24 aimed 15 deg, inlet band z 3.7..9.5 on the puck side",
+   "start": "cold start (uniform initial p, as ext_case.py)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 32.2643,
+     "unit": "C"
+    },
+    "glass": "final_Q4",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 2.1956,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "captured",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 72.7175,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 74.583,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 41.0532,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 44.2049,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 16.0532,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 5.4179,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 13057,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.86555243236,
+     "last_iteration_above_0p1": 3000.0,
+     "final_s": 0.74603693287,
+     "iterations": 3000.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0003,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0246,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": 0.0077,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": 0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 1.736540462e-05,
+     "Uy": 0.01858293443,
+     "Uz": 2.19289296e-05,
+     "cont_global": 1.177073755e-08,
+     "cont_local": 1.609744387e-07,
+     "h": 0.0005005763964,
+     "k": 0.001544078598,
+     "omega": 0.0006451671813,
+     "p_rgh": 1.82919093e-05,
+     "s": 0.0009822780779
+    }
+   }
+  },
+  {
+   "group": "setup",
+   "name": "fix_failed_repro_hydro",
+   "label": "Failed geometry, final_ext inputs, hydrostatic initial p (start-up check)",
+   "geometry": "failed final geometry: reveal z 19..24 aimed 15 deg, inlet band z 3.7..9.5 on the puck side",
+   "start": "cold start",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 32.2643,
+     "unit": "C"
+    },
+    "glass": "final_Q4",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 2.1956,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "captured",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 90.6453,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 92.9681,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 35.5923,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 40.0884,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 10.5923,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 6.7535,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 13057,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.93011792874,
+     "last_iteration_above_0p1": 3000.0,
+     "final_s": 0.92967072836,
+     "iterations": 3000.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.001,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": 0.0048,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 2.264934135e-05,
+     "Uy": 0.03098278468,
+     "Uz": 2.316446565e-05,
+     "cont_global": 5.654669097e-09,
+     "cont_local": 9.542854714e-08,
+     "h": 0.0001909656282,
+     "k": 0.001405312925,
+     "omega": 0.0002176947054,
+     "p_rgh": 1.486495303e-05,
+     "s": 0.0007354102002
+    }
+   }
+  },
+  {
+   "group": "failed",
+   "name": "fix_failed_70u",
+   "label": "Failed geometry, 70 C exhaust, swept-dome glass, uniform initial p (start-up check)",
+   "geometry": "failed final geometry: reveal z 19..24 aimed 15 deg, inlet band z 3.7..9.5 on the puck side",
+   "start": "cold start (uniform initial p, as ext_case.py)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 70.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 2.4668,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "captured",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 83.1296,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 85.2605,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 64.9001,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 68.5353,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 39.9001,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 38.3672,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 19139,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.87347069218,
+     "last_iteration_above_0p1": 3000.0,
+     "final_s": 0.87347069218,
+     "iterations": 3000.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0456,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 2.2056,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.0706,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0008704163408,
+     "Uy": 0.04963343305,
+     "Uz": 0.001058984269,
+     "cont_global": -6.461827571e-08,
+     "cont_local": 3.400837382e-07,
+     "h": 0.0004695737363,
+     "k": 0.002025045342,
+     "omega": 0.0006112860127,
+     "p_rgh": 4.464544585e-05,
+     "s": 0.001800370354
+    }
+   }
+  },
+  {
+   "group": "failed",
+   "name": "fix_failed_70",
+   "label": "Failed geometry, 70 C exhaust, swept-dome glass",
+   "geometry": "failed final geometry: reveal z 19..24 aimed 15 deg, inlet band z 3.7..9.5 on the puck side",
+   "start": "cold start",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 70.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 2.4668,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 0.0018,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 0.0019,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 37.7972,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 55.6708,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 12.7972,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 0.0009,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 19139,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.83611981381,
+     "last_iteration_above_0p1": 1305.0,
+     "final_s": 2.1262031851e-05,
+     "iterations": 3000.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0096,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.0482,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": 0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0005279901393,
+     "Uy": 0.05921418166,
+     "Uz": 0.0004660871469,
+     "cont_global": 3.405980788e-07,
+     "cont_local": 1.310988423e-06,
+     "h": 0.0005452889316,
+     "k": 0.001377865674,
+     "omega": 0.0001537949584,
+     "p_rgh": 0.0001945886413,
+     "s": 0.001812320295
+    }
+   }
+  },
+  {
+   "group": "baseline",
+   "name": "fix_base10",
+   "label": "Drum baseline, seam z 19-23 aimed 10 deg up",
+   "geometry": "drum: seam z 19..23 aimed 10 deg",
+   "start": "cold start",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 70.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 3.0244,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "captured",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 83.7524,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 85.8989,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 63.9404,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 67.401,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 38.9404,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 38.6545,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 64.213,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 1,
+     "s_max_after_100": 0.8692443086,
+     "last_iteration_above_0p1": 3000.0,
+     "final_s": 0.8692443086,
+     "iterations": 3000.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0228,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 1.3255,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.003,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0001809752294,
+     "Uy": 0.03341361876,
+     "Uz": 0.0003038925493,
+     "cont_global": 4.994410111e-08,
+     "cont_local": 4.057042226e-07,
+     "h": 0.0004200635268,
+     "k": 0.002977628146,
+     "omega": 0.0008503298222,
+     "p_rgh": 2.925223253e-06,
+     "s": 0.001306488411
+    }
+   }
+  },
+  {
+   "group": "baseline",
+   "name": "fix_base15",
+   "label": "Drum baseline, seam z 19-23 aimed 15 deg up",
+   "geometry": "drum: seam z 19..23 aimed 15 deg",
+   "start": "cold start",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 70.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 3.0835,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 36.6838,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 45.6757,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 11.6838,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 38.6256,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 1,
+     "s_max_after_100": 0.78477402133,
+     "last_iteration_above_0p1": 660.0,
+     "final_s": 3.1619408712e-07,
+     "iterations": 3000.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0143,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.0718,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": 0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0004165877876,
+     "Uy": 0.05183076921,
+     "Uz": 0.0004157687699,
+     "cont_global": 2.303885961e-07,
+     "cont_local": 1.369706583e-06,
+     "h": 0.0006175625022,
+     "k": 0.002154804032,
+     "omega": 0.0005771945674,
+     "p_rgh": 1.540033925e-05,
+     "s": 0.00218399001
+    }
+   }
+  },
+  {
+   "group": "baseline",
+   "name": "fix_base20",
+   "label": "Drum baseline, seam z 19-23 aimed 20 deg up",
+   "geometry": "drum: seam z 19..23 aimed 20 deg",
+   "start": "cold start",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 70.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 3.1696,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": -0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": -0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 36.6794,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 45.7324,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 11.6794,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": -0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 38.6314,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.76290269951,
+     "last_iteration_above_0p1": 235.0,
+     "final_s": 1.5524066073e-08,
+     "iterations": 3000.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.017,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.1352,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0001,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0006640378173,
+     "Uy": 0.05603676017,
+     "Uz": 0.0006212962176,
+     "cont_global": -3.733056706e-06,
+     "cont_local": 1.057016449e-05,
+     "h": 0.0008868276752,
+     "k": 0.002502860816,
+     "omega": 0.0006065655986,
+     "p_rgh": 5.118542823e-05,
+     "s": 0.003155424038
+    }
+   }
+  },
+  {
+   "group": "baseline",
+   "name": "fix_base15_fromB",
+   "label": "Drum 15 deg, started from the captured-jet state",
+   "geometry": "drum: seam z 19..23 aimed 15 deg",
+   "start": "from captured state (fix_base10)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 70.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 3.0835,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "captured",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 81.7831,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 83.8793,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 63.4269,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 66.5897,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 38.4269,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 37.7457,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 63.6519,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.88976396213,
+     "last_iteration_above_0p1": 3000.0,
+     "final_s": 0.83877074381,
+     "iterations": 3000.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0001,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0026,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": 0.0058,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": 0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 1.001840124e-05,
+     "Uy": 0.03585249173,
+     "Uz": 1.214637514e-05,
+     "cont_global": -6.601336701e-09,
+     "cont_local": 1.97526894e-07,
+     "h": 0.0002226861799,
+     "k": 0.00201474106,
+     "omega": 0.000898131163,
+     "p_rgh": 1.13000652e-06,
+     "s": 0.0005010847076
+    }
+   }
+  },
+  {
+   "group": "baseline",
+   "name": "fix_base20_fromB",
+   "label": "Drum 20 deg, started from the captured-jet state",
+   "geometry": "drum: seam z 19..23 aimed 20 deg",
+   "start": "from captured state (fix_base10)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 70.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 3.1696,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 36.6741,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 45.7443,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 11.6741,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 38.6283,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.11758334915,
+     "last_iteration_above_0p1": 255.0,
+     "final_s": -7.595274657e-08,
+     "iterations": 2400.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0154,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.0359,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0001,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0005814793373,
+     "Uy": 0.05642366043,
+     "Uz": 0.0005467362657,
+     "cont_global": 3.093571047e-06,
+     "cont_local": 6.107197024e-06,
+     "h": 0.0007952563075,
+     "k": 0.002293083357,
+     "omega": 0.000627823679,
+     "p_rgh": 3.655605005e-05,
+     "s": 0.002830743742
+    }
+   }
+  },
+  {
+   "group": "baseline",
+   "name": "fix_base15_T30",
+   "label": "Drum 15 deg, exhaust 30 C (switch-on: fan running before the pan is hot)",
+   "geometry": "drum: seam z 19..23 aimed 15 deg",
+   "start": "cold start",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 30.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 2.7241,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "captured",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 83.173,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 85.3048,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 33.285,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 33.586,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 8.285,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 4.2652,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 33.4088,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.8991022855,
+     "last_iteration_above_0p1": 3000.0,
+     "final_s": 0.85421290966,
+     "iterations": 3000.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0084,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.5081,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.0081,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": 0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 4.638734081e-05,
+     "Uy": 0.03048255598,
+     "Uz": 7.699968249e-05,
+     "cont_global": -3.554839219e-08,
+     "cont_local": 3.41745541e-07,
+     "h": 0.0002185639638,
+     "k": 0.00207086277,
+     "omega": 0.0008619633707,
+     "p_rgh": 1.840369008e-06,
+     "s": 0.0007203555132
+    }
+   }
+  },
+  {
+   "group": "baseline",
+   "name": "fix_base20_T30_fromB",
+   "label": "Drum 20 deg, exhaust 30 C (switch-on), started captured",
+   "geometry": "drum: seam z 19..23 aimed 20 deg",
+   "start": "from captured state (fix_base10)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 30.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 2.8002,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 36.7269,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 45.6973,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 11.7269,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 38.6725,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 2,
+     "s_max_after_100": 0.50990994597,
+     "last_iteration_above_0p1": 810.0,
+     "final_s": -8.3044313373e-08,
+     "iterations": 2400.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0423,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -1.1454,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0001,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0001767660775,
+     "Uy": 0.04278822226,
+     "Uz": 0.0004128852168,
+     "cont_global": -2.176764224e-07,
+     "cont_local": 9.346106341e-07,
+     "h": 0.0001398868197,
+     "k": 0.002110914817,
+     "omega": 0.0005082940522,
+     "p_rgh": 2.034168927e-05,
+     "s": 0.00283429107
+    }
+   }
+  },
+  {
+   "group": "angle",
+   "name": "fix_a25_fromB",
+   "label": "Drum 25 deg, started from the captured-jet state",
+   "geometry": "drum: seam z 19..23 aimed 25 deg",
+   "start": "from captured state (fix_base10)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 70.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 3.2864,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 36.6702,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 45.797,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 11.6702,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 38.6337,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.0023782194777,
+     "last_iteration_above_0p1": 55.0,
+     "final_s": 3.950122734e-08,
+     "iterations": 2400.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0092,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.0011,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0001,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0005322621655,
+     "Uy": 0.06548488263,
+     "Uz": 0.0005547297075,
+     "cont_global": 1.145910191e-06,
+     "cont_local": 3.64623064e-06,
+     "h": 0.0008162581982,
+     "k": 0.002163913371,
+     "omega": 0.0006243363963,
+     "p_rgh": 3.388198955e-05,
+     "s": 0.002960045374
+    }
+   }
+  },
+  {
+   "group": "angle",
+   "name": "fix_a25_T30_fromB",
+   "label": "Drum 25 deg, exhaust 30 C (switch-on), started captured",
+   "geometry": "drum: seam z 19..23 aimed 25 deg",
+   "start": "from captured state (fix_base10)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 30.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 2.9033,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": -0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": -0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 36.7025,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 45.7458,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 11.7025,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": -0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 38.6568,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 1,
+     "s_max_after_100": 0.38402658516,
+     "last_iteration_above_0p1": 670.0,
+     "final_s": 7.0174499394e-09,
+     "iterations": 2400.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0135,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.0827,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": 0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0001061860323,
+     "Uy": 0.04415316585,
+     "Uz": 0.0001422522483,
+     "cont_global": 1.198887016e-07,
+     "cont_local": 4.29862155e-07,
+     "h": 9.129110708e-05,
+     "k": 0.00173595218,
+     "omega": 0.000525590245,
+     "p_rgh": 4.765029619e-06,
+     "s": 0.002094701273
+    }
+   }
+  },
+  {
+   "group": "angle",
+   "name": "fix_a30_fromB",
+   "label": "Drum 30 deg, started from the captured-jet state",
+   "geometry": "drum: seam z 19..23 aimed 30 deg",
+   "start": "from captured state (fix_base10)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 70.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 3.4392,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 36.6696,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 45.8353,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 11.6696,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 38.6401,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.00049059909802,
+     "last_iteration_above_0p1": 45.0,
+     "final_s": -1.3823159299e-08,
+     "iterations": 3000.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0056,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": 0.048,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0003,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0005402153753,
+     "Uy": 0.05882469634,
+     "Uz": 0.0004946479947,
+     "cont_global": 9.294990078e-06,
+     "cont_local": 1.234178483e-05,
+     "h": 0.000780787756,
+     "k": 0.00246329225,
+     "omega": 0.0006004712373,
+     "p_rgh": 6.597558067e-05,
+     "s": 0.002716555691
+    }
+   }
+  },
+  {
+   "group": "angle",
+   "name": "fix_a30_cont",
+   "label": "Drum 30 deg, continuation of fix_a30_fromB by 3000 iterations (convergence of the head bubble)",
+   "geometry": "drum: seam z 19..23 aimed 30 deg",
+   "start": "from escaped state (fix_a30_fromB)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 70.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 3.4392,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 36.6699,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 45.8354,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 11.6699,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 38.6402,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 4.725371599e-06,
+     "last_iteration_above_0p1": null,
+     "final_s": -6.0082209165e-08,
+     "iterations": 3000.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0072,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.0052,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0006,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0006077797297,
+     "Uy": 0.06059479833,
+     "Uz": 0.0006074313179,
+     "cont_global": -1.664681294e-06,
+     "cont_local": 3.790029142e-06,
+     "h": 0.0008611548245,
+     "k": 0.002428322949,
+     "omega": 0.000598045349,
+     "p_rgh": 2.333120704e-05,
+     "s": 0.003047722188
+    }
+   }
+  },
+  {
+   "group": "a30",
+   "name": "fix_a30_T45_fromB",
+   "label": "Drum 30 deg, exhaust 45 C, started captured",
+   "geometry": "drum: seam z 19..23 aimed 30 deg",
+   "start": "from captured state (fix_base10)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 45.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 3.1887,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": -0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": -0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 36.6746,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 45.8198,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 11.6746,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": -0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 38.6423,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.0009950956755,
+     "last_iteration_above_0p1": 45.0,
+     "final_s": 4.3095151501e-08,
+     "iterations": 2400.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0081,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.0065,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0003673051252,
+     "Uy": 0.04729658562,
+     "Uz": 0.0003457175833,
+     "cont_global": 7.617662193e-07,
+     "cont_local": 2.805867054e-06,
+     "h": 0.0003338371908,
+     "k": 0.002221896511,
+     "omega": 0.0005975452477,
+     "p_rgh": 1.511167202e-05,
+     "s": 0.002307152442
+    }
+   }
+  },
+  {
+   "group": "a30",
+   "name": "fix_a30_T30_fromB",
+   "label": "Drum 30 deg, exhaust 30 C (switch-on), started captured",
+   "geometry": "drum: seam z 19..23 aimed 30 deg",
+   "start": "from captured state (fix_base10)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 30.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 3.0383,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": -0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": -0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 36.6879,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 45.7906,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 11.6879,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": -0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 38.651,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.0069345482353,
+     "last_iteration_above_0p1": 45.0,
+     "final_s": 2.9763337627e-08,
+     "iterations": 2400.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0051,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": 0.0436,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": 0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 7.830355496e-05,
+     "Uy": 0.04928059501,
+     "Uz": 0.0001022129148,
+     "cont_global": -1.868381462e-07,
+     "cont_local": 4.386845801e-07,
+     "h": 7.327904507e-05,
+     "k": 0.00163270366,
+     "omega": 0.0005847653854,
+     "p_rgh": 3.883295329e-06,
+     "s": 0.001787095161
+    }
+   }
+  },
+  {
+   "group": "a30",
+   "name": "fix_a30_Q3_fromB",
+   "label": "Drum 30 deg, Low 3 L/s, exhaust 75 C, started captured",
+   "geometry": "drum: seam z 19..23 aimed 30 deg",
+   "start": "from captured state (fix_base10)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 3.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 2.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 75.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 2.617,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 41.0232,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 48.7642,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 16.0232,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 43.3545,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.0014078900822,
+     "last_iteration_above_0p1": 40.0,
+     "final_s": 1.4470792002e-08,
+     "iterations": 2400.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0031,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": 0.1107,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0006,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0009911546986,
+     "Uy": 0.05913613539,
+     "Uz": 0.001112119883,
+     "cont_global": 4.856152845e-07,
+     "cont_local": 1.884519575e-06,
+     "h": 0.001253058016,
+     "k": 0.003012035982,
+     "omega": 0.0004631627716,
+     "p_rgh": 4.868010485e-05,
+     "s": 0.004601925092
+    }
+   }
+  },
+  {
+   "group": "a30",
+   "name": "fix_a30_Q6_fromB",
+   "label": "Drum 30 deg, High 6 L/s, exhaust 63 C, started captured",
+   "geometry": "drum: seam z 19..23 aimed 30 deg",
+   "start": "from captured state (fix_base10)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 6.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 5.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 63.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 5.0536,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 32.4558,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 40.84,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 7.4558,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 33.848,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.0087636104768,
+     "last_iteration_above_0p1": 55.0,
+     "final_s": -2.4314874452e-08,
+     "iterations": 2400.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0096,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.0068,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": 0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0001610261142,
+     "Uy": 0.05160188289,
+     "Uz": 0.0002140686479,
+     "cont_global": 1.024881035e-07,
+     "cont_local": 1.305267955e-06,
+     "h": 0.0005596029283,
+     "k": 0.001993265284,
+     "omega": 0.0009385220384,
+     "p_rgh": 6.221324871e-06,
+     "s": 0.002040827509
+    }
+   }
+  },
+  {
+   "group": "a30",
+   "name": "fix_a30_Q6_T45_fromB",
+   "label": "Drum 30 deg, High 6 L/s, exhaust 45 C, started captured",
+   "geometry": "drum: seam z 19..23 aimed 30 deg",
+   "start": "from captured state (fix_base10)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 6.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 5.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 45.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 4.783,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 32.4655,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 40.8502,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 7.4655,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 33.8579,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.018215089058,
+     "last_iteration_above_0p1": 65.0,
+     "final_s": -1.8200641065e-08,
+     "iterations": 2400.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0092,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.0029,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.000179608274,
+     "Uy": 0.05338516009,
+     "Uz": 0.0002308449579,
+     "cont_global": 8.076792767e-08,
+     "cont_local": 5.618092498e-07,
+     "h": 0.000388119851,
+     "k": 0.001854393172,
+     "omega": 0.0008218351307,
+     "p_rgh": 4.853610792e-06,
+     "s": 0.002125969907
+    }
+   }
+  },
+  {
+   "group": "checks",
+   "name": "fix_a30_fine_fromB",
+   "label": "Drum 30 deg, mesh refined (all sizes / 1.5), started captured",
+   "geometry": "drum: seam z 19..23 aimed 30 deg, mesh / 1.5",
+   "start": "from captured state (fix_base10)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 70.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 3.4392,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 36.6629,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 46.2204,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 11.6629,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 38.7167,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 39490,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.018406820328,
+     "last_iteration_above_0p1": 75.0,
+     "final_s": 5.2199095909e-09,
+     "iterations": 2400.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0027,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.0038,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0002089204175,
+     "Uy": 0.02666325473,
+     "Uz": 0.0001936656548,
+     "cont_global": 1.961850451e-08,
+     "cont_local": 8.294056249e-07,
+     "h": 0.0003002727848,
+     "k": 0.001413970476,
+     "omega": 0.0006233561764,
+     "p_rgh": 8.615946076e-06,
+     "s": 0.001463148405
+    }
+   }
+  },
+  {
+   "group": "checks",
+   "name": "fix_duct10",
+   "label": "Drum 10 deg, seam as a 6 mm inclined passage, cold start (source of a captured field on the passage mesh)",
+   "geometry": "drum: seam z 19..23 aimed 10 deg, seam as a 6 mm inclined passage",
+   "start": "cold start",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 70.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 3.3514,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "captured",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 84.9163,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 87.0934,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 64.653,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 67.8284,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 39.653,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 39.192,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 64.9166,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20699,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.9081761832,
+     "last_iteration_above_0p1": 3000.0,
+     "final_s": 0.87679331596,
+     "iterations": 3000.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0116,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.4716,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.0054,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": 0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.002253866192,
+     "Uy": 0.02846094444,
+     "Uz": 0.002085215618,
+     "cont_global": 4.530671443e-07,
+     "cont_local": 2.545574179e-06,
+     "h": 0.001490147536,
+     "k": 0.006133667856,
+     "omega": 0.001375543692,
+     "p_rgh": 2.306653098e-05,
+     "s": 0.009926443284
+    }
+   }
+  },
+  {
+   "group": "checks",
+   "name": "fix_a30_duct_fromB",
+   "label": "Drum 30 deg, seam as a 6 mm inclined passage, started from the captured field of fix_duct10 (same mesh)",
+   "geometry": "drum: seam z 19..23 aimed 30 deg, seam as a 6 mm inclined passage",
+   "start": "from captured state (fix_duct10)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 70.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 3.8111,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 36.7287,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 45.5351,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 11.7287,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 38.7363,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20656,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.0011749427328,
+     "last_iteration_above_0p1": 45.0,
+     "final_s": 4.0214437186e-09,
+     "iterations": 2400.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0046,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.0258,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": 0.0,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0002246499554,
+     "Uy": 0.05663510443,
+     "Uz": 0.0002447182433,
+     "cont_global": -3.925179975e-07,
+     "cont_local": 3.908649911e-06,
+     "h": 0.0005594751663,
+     "k": 0.002079019835,
+     "omega": 0.000914978948,
+     "p_rgh": 1.884784994e-05,
+     "s": 0.00210178267
+    }
+   }
+  },
+  {
+   "group": "checks",
+   "name": "fix_a30_duct",
+   "label": "Drum 30 deg, seam as a 6 mm inclined passage, cold start",
+   "geometry": "drum: seam z 19..23 aimed 30 deg, seam as a 6 mm inclined passage",
+   "start": "cold start",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 70.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 3.8111,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": -0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": -0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 36.7313,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 45.5276,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 11.7313,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": -0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 38.7369,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20656,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.77469781182,
+     "last_iteration_above_0p1": 220.0,
+     "final_s": 7.1572130456e-09,
+     "iterations": 3000.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0095,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.1189,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0003,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0005655431094,
+     "Uy": 0.05659033276,
+     "Uz": 0.0006501275018,
+     "cont_global": 9.137106974e-07,
+     "cont_local": 4.896972829e-06,
+     "h": 0.0009535710015,
+     "k": 0.00249401004,
+     "omega": 0.0009283312177,
+     "p_rgh": 3.297898571e-05,
+     "s": 0.003285069957
+    }
+   }
+  },
+  {
+   "group": "checks",
+   "name": "fix_a30_intglass_fromB",
+   "label": "Drum 30 deg, glass and exhaust (60 C) of the interior fix study baseline, started captured",
+   "geometry": "drum: seam z 19..23 aimed 30 deg",
+   "start": "from captured state (fix_base10)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 60.0,
+     "unit": "C"
+    },
+    "glass": "interior_fix",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": null,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 3.339,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": -0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": -0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 37.544,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 47.1107,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 12.544,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": -0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 39.7744,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.00054490472353,
+     "last_iteration_above_0p1": 45.0,
+     "final_s": 1.5599077249e-07,
+     "iterations": 2400.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0053,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": 0.0184,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0001,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0003632304506,
+     "Uy": 0.05872753883,
+     "Uz": 0.000384010918,
+     "cont_global": -4.245587392e-06,
+     "cont_local": 7.528578298e-06,
+     "h": 0.0005178614404,
+     "k": 0.002300208284,
+     "omega": 0.0005828056764,
+     "p_rgh": 4.434040303e-05,
+     "s": 0.00248411938
+    }
+   }
+  },
+  {
+   "group": "checks",
+   "name": "fix_a30_warmcap",
+   "label": "Drum 30 deg, drum top, cap band and neck at 60 C (estimate of the exhaust-warmed shell)",
+   "geometry": "drum: seam z 19..23 aimed 30 deg",
+   "start": "from escaped state (fix_a30_fromB)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 70.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": 60.0,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 3.4392,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 36.6698,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 45.8374,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 11.6698,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 38.6403,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 4.9499180194e-07,
+     "last_iteration_above_0p1": null,
+     "final_s": 3.2297459787e-08,
+     "iterations": 2400.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.0075,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": -0.0045,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.0007,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.0005751096153,
+     "Uy": 0.06811201079,
+     "Uz": 0.0006655826415,
+     "cont_global": 6.82025452e-07,
+     "cont_local": 2.384191761e-06,
+     "h": 0.001048051858,
+     "k": 0.002444944804,
+     "omega": 0.0005959505039,
+     "p_rgh": 2.323754435e-05,
+     "s": 0.003687313109
+    }
+   }
+  },
+  {
+   "group": "checks",
+   "name": "fix_a30_Q3_warmcap",
+   "label": "Drum 30 deg, Low 3 L/s, exhaust 75 C, drum top / cap band / neck at 65 C (battery worst case, estimate)",
+   "geometry": "drum: seam z 19..23 aimed 30 deg",
+   "start": "from escaped state (fix_a30_Q3_fromB)",
+   "inputs": {
+    "exhaust_flow": {
+     "value": 3.0,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_flow": {
+     "value": 2.9,
+     "unit": "L/s at 25 C"
+    },
+    "exhaust_temperature": {
+     "value": 75.0,
+     "unit": "C"
+    },
+    "glass": "swept",
+    "rim_top_temperature": {
+     "value": 126.4333,
+     "unit": "C"
+    },
+    "drum_top_temperature": {
+     "value": 65.0,
+     "unit": "C",
+     "note": "None = adiabatic"
+    },
+    "jet_speed": {
+     "value": 2.617,
+     "unit": "m/s",
+     "note": "face velocity magnitude at the seam"
+    }
+   },
+   "results": {
+    "state": "escaped",
+    "exhaust_drawn_back_into_inlet": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "exhaust_share_of_makeup_air": {
+     "value": 0.0,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature_mean": {
+     "value": 41.0233,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    },
+    "makeup_air_temperature_max": {
+     "value": 48.7586,
+     "unit": "C",
+     "note": "largest face value at the hub annulus top"
+    },
+    "makeup_rise_over_room": {
+     "value": 16.0233,
+     "unit": "K"
+    },
+    "makeup_rise_from_recirculated_exhaust": {
+     "value": 0.0,
+     "unit": "K"
+    },
+    "inlet_mouth_inflow_temperature": {
+     "value": 43.353,
+     "unit": "C",
+     "note": "drum geometry: at r 61.8 mm across the shadow gap"
+    }
+   },
+   "convergence": {
+    "cells": 20543,
+    "fields": "iteration-averaged",
+    "inlet_tracer_history": {
+     "n_excursions": 0,
+     "s_max_after_100": 6.5277556839e-08,
+     "last_iteration_above_0p1": null,
+     "final_s": 2.3589345491e-08,
+     "iterations": 2400.0
+    },
+    "tracer_at_inlet_pk2pk_last600": {
+     "value": 0.0,
+     "unit": "fraction"
+    },
+    "makeup_T_pk2pk_last600": {
+     "value": 0.007,
+     "unit": "K"
+    },
+    "tracer_balance": {
+     "value": 0.0712,
+     "unit": "% of the exhaust tracer"
+    },
+    "mass_balance": {
+     "value": -0.002,
+     "unit": "g/s"
+    },
+    "residuals_final": {
+     "Ux": 0.001295358914,
+     "Uy": 0.06065325043,
+     "Uz": 0.001591300446,
+     "cont_global": -2.325063729e-07,
+     "cont_local": 2.797132688e-06,
+     "h": 0.002002027741,
+     "k": 0.003572785548,
+     "omega": 0.0004524300396,
+     "p_rgh": 5.928577115e-05,
+     "s": 0.006980117878
+    }
+   }
+  }
+ ],
+ "recommended": {
+  "name": "fix_a30_fromB",
+  "label": "Drum 30 deg, started from the captured-jet state",
+  "geometry": {
+   "status": "recommended exterior geometry from the CFD fix study (axisymmetric model); CAD to confirm the internal make-up path",
+   "frame": "r, z in mm; z = 0 at the glass top surface at the hole edge (r 46), z up; diameters in mm",
+   "drum": {
+    "outer_diameter": 123.0,
+    "z_bottom": 0.0,
+    "z_top": 27.0,
+    "top_edge_radius": 4.0,
+    "note": "one drum, near-vertical side; three bands in elevation: head, neck, drum"
+   },
+   "clean_air_outlet_seam": {
+    "z_bottom_on_drum_face": 19.0,
+    "z_top_on_drum_face": 23.0,
+    "height_on_face": 4.0,
+    "aim_above_horizontal_deg": 30.0,
+    "aim_tolerance_deg": "-3 / +3. Started from the captured pattern: 30 deg let go at every exhaust temperature tested with no excursion; 25 and 20 deg let go when hot but fell back for a while at switch-on (30 C exhaust); 15 deg stayed captured. Steeper than 30 deg was not run; it would warm the air round the head further",
+    "passage_normal_width": 3.46,
+    "passage_length_min": 6.0,
+    "lower_lip": "sharp: 1.5 mm wall, outer edge radius 0.2 mm or less, no chamfer or round on the outer face below the seam",
+    "upper_lip": "cap band above the seam is the R4 top edge (z 23..27)",
+    "struts": "recessed, matte black, as few and as thin as the moulding allows (the model is a continuous 360-degree slot)",
+    "bulk_speed_medium_m_s": 3.44
+   },
+   "fresh_air_inlet_shadow_gap": {
+    "drum_foot_z": 0.0,
+    "glass_top_z_at_drum_radius": -5.11,
+    "gap_height_vertical": 5.11,
+    "gap_area_cm2": 19.7,
+    "skirt_wall_thickness": 1.5,
+    "note": "open all round down to the glass, drawing inward along the glass; no ledge, skirt or proud lip needed"
+   },
+   "internal_make_up_path_as_modelled": {
+    "deck_underside_z": 10.0,
+    "hub_outer_face_r": 56.0,
+    "hub_top_z": 3.7,
+    "annulus_r": [
+     36.5,
+     42.0
+    ],
+    "note": "placeholder used only to place the model sink inside the drum; with its sharp hub step and 90-degree turn it loses about 10 Pa of total pressure at Medium (interior model budget 4.4 Pa including the slot posts): round the hub step and the turn into the annulus, keep the path area 17 cm2 or more"
+   },
+   "neck": {
+    "diameter": 50.0,
+    "z": [
+     27.0,
+     37.0
+    ]
+   },
+   "grip_head": {
+    "diameter": 74.0,
+    "z": [
+     37.0,
+     60.0
+    ],
+    "top_edge_chamfer_45deg": 2.0
+   },
+   "not_needed": [
+    "proud lip under the seam",
+    "inlet shield or downward skirt",
+    "higher seam"
+   ]
+  },
+  "medium": {
+   "state": "escaped",
+   "exhaust_drawn_back_into_inlet": {
+    "value": 0.0,
+    "unit": "% of the exhaust"
+   },
+   "exhaust_share_of_makeup_air": {
+    "value": 0.0,
+    "unit": "% of the make-up air"
+   },
+   "makeup_air_temperature_mean": {
+    "value": 36.6696,
+    "unit": "C",
+    "note": "mass-flow average at the hub annulus top (interior inlet face)"
+   },
+   "makeup_air_temperature_max": {
+    "value": 45.8353,
+    "unit": "C",
+    "note": "largest face value at the hub annulus top"
+   },
+   "makeup_rise_over_room": {
+    "value": 11.6696,
+    "unit": "K"
+   },
+   "makeup_rise_from_recirculated_exhaust": {
+    "value": 0.0,
+    "unit": "K"
+   },
+   "inlet_mouth_inflow_temperature": {
+    "value": 38.6401,
+    "unit": "C",
+    "note": "drum geometry: at r 61.8 mm across the shadow gap"
+   }
+  },
+  "exposure_medium": {
+   "hand_from_above": {
+    "where": "air within 10 mm above the head top (r < 37 mm)",
+    "air_T_mean": {
+     "value": 46.2916,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 46.7715,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.4725,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 0.84,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 46.4533,
+     "unit": "%"
+    }
+   },
+   "above_head_10_30mm": {
+    "where": "air 10-30 mm above the head (r < 47 mm)",
+    "air_T_mean": {
+     "value": 46.9356,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 48.0497,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.6572,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 0.7745,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 49.1176,
+     "unit": "%"
+    }
+   },
+   "hand_from_side": {
+    "where": "air within 10 mm of the head side (r 37-47 mm, z 37-60 mm)",
+    "air_T_mean": {
+     "value": 47.1548,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 47.4241,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.2156,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 0.8325,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 48.3727,
+     "unit": "%"
+    }
+   },
+   "under_head_rim": {
+    "where": "the recess under the head around the neck (r 25-37 mm, z 27-37 mm)",
+    "air_T_mean": {
+     "value": 47.4226,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 47.4234,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.0028,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 0.0226,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 48.3661,
+     "unit": "%"
+    }
+   },
+   "air_around_head": {
+    "where": "a 5 mm shell around the head (top, side and underside)",
+    "air_T_mean": {
+     "value": 46.9153,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 47.4307,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.2511,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 0.84,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 48.387,
+     "unit": "%"
+    }
+   },
+   "forearm_reaching_from_side": {
+    "where": "r 37-150 mm, z 40-80 mm (where a forearm reaching for the head passes; it crosses the exhaust jet)",
+    "air_T_mean": {
+     "value": 38.1705,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 61.0099,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.4935,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 2.2231,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 78.7698,
+     "unit": "%"
+    }
+   },
+   "head_surface": {
+    "bottom": {
+     "T_mean": {
+      "value": 47.4219,
+      "unit": "C"
+     },
+     "T_max": {
+      "value": 47.4233,
+      "unit": "C"
+     }
+    },
+    "side": {
+     "T_mean": {
+      "value": 47.34,
+      "unit": "C"
+     },
+     "T_max": {
+      "value": 47.4157,
+      "unit": "C"
+     }
+    },
+    "top": {
+     "T_mean": {
+      "value": 46.1714,
+      "unit": "C"
+     },
+     "T_max": {
+      "value": 46.3048,
+      "unit": "C"
+     }
+    }
+   },
+   "profiles": {
+    "axis_r5": {
+     "T_C": [
+      46.1030485755331,
+      46.10243261433408,
+      46.09390772216069,
+      46.06518580708374,
+      45.94261257583367,
+      45.373176139353646
+     ],
+     "speed_ms": [
+      0.08878916857859853,
+      0.15866854388131998,
+      0.28900561360665883,
+      0.4991416601033139,
+      0.6707029468707368,
+      0.1600091736652418
+     ],
+     "z": [
+      62.0,
+      65.0,
+      70.0,
+      80.0,
+      100.0,
+      150.0
+     ]
+    },
+    "beside_r40": {
+     "T_C": [
+      47.41442394947601,
+      47.400542388274715,
+      47.382282341442746,
+      47.09660497500002,
+      46.33173687490004
+     ],
+     "speed_ms": [
+      0.028730659155220762,
+      0.031209011758207336,
+      0.043833448772734776,
+      0.03888037225802385,
+      0.657733158447579
+     ],
+     "z": [
+      40.0,
+      45.0,
+      50.0,
+      55.0,
+      58.0
+     ]
+    },
+    "beside_r45": {
+     "T_C": [
+      47.33756257607866,
+      47.34803483119748,
+      47.28817776762456,
+      46.48510292343323,
+      46.60563894035239
+     ],
+     "speed_ms": [
+      0.2321157342600052,
+      0.1688360500520259,
+      0.06755300953124545,
+      0.6500648032089181,
+      0.8195304076242482
+     ],
+     "z": [
+      40.0,
+      45.0,
+      50.0,
+      55.0,
+      58.0
+     ]
+    },
+    "horizontal_z30": {
+     "T_C": [
+      47.42434821157871,
+      47.421207571696655,
+      47.25677527780883,
+      54.871261161696566,
+      38.36461698705758,
+      24.999971532701338,
+      25.000021527797504,
+      25.000070931624666
+     ],
+     "r": [
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      100.0,
+      120.0,
+      150.0
+     ],
+     "s": [
+      0.4836620342342334,
+      0.48331173464284777,
+      0.47939745392965893,
+      0.6533101275856699,
+      0.30729790802610957,
+      1.5193247756526317e-07,
+      -2.7942551176615313e-12,
+      4.3085935814059245e-14
+     ],
+     "speed_ms": [
+      0.02103236862812334,
+      0.2638857209217399,
+      0.27139195891975576,
+      0.5357420344675083,
+      0.9010050605812878,
+      0.1597421703911406,
+      0.11945319607447061,
+      0.0790231583987129
+     ]
+    },
+    "horizontal_z45": {
+     "T_C": [
+      47.400542388274715,
+      47.27385269156643,
+      46.89118580214971,
+      47.13747658263416,
+      47.500282101695475,
+      39.158158208281456,
+      25.000176410066526,
+      25.000123931104266
+     ],
+     "r": [
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      100.0,
+      120.0,
+      150.0
+     ],
+     "s": [
+      0.4830649350216603,
+      0.4794530196275718,
+      0.46938152462866994,
+      0.473310409717153,
+      0.48266451329192916,
+      0.32844662694515014,
+      9.886734275278966e-07,
+      -5.876657591565788e-13
+     ],
+     "speed_ms": [
+      0.031209011758207336,
+      0.17096177649430028,
+      0.5818217948261799,
+      0.6091776581164884,
+      0.46761592938357777,
+      0.9417157138143151,
+      0.1255017962326066,
+      0.08094865041912618
+     ]
+    },
+    "horizontal_z60": {
+     "T_C": [
+      46.44035059635816,
+      47.02572534973912,
+      47.659860999222325,
+      48.15536053491701,
+      48.35774140948511,
+      50.73085752278862,
+      29.358631499796463,
+      25.00025051819648
+     ],
+     "r": [
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      100.0,
+      120.0,
+      150.0
+     ],
+     "s": [
+      0.45828978234369666,
+      0.47012718428743133,
+      0.4830749491529179,
+      0.49358017211297356,
+      0.4980600155252516,
+      0.5584441989344812,
+      0.11466548648424452,
+      -1.2197941882717778e-10
+     ],
+     "speed_ms": [
+      0.809233970919458,
+      0.8328734217800665,
+      0.7821400026972151,
+      0.6591711541647263,
+      0.5435288871436638,
+      1.014333335453492,
+      0.24671651535727393,
+      0.07939496277457722
+     ]
+    }
+   },
+   "note": "Undisturbed mean flow without a hand; the head and drum are adiabatic (no heat from the cell, the electronics or the exhaust inside the drum, no radiation), so the head surface temperature equals the local air temperature.",
+   "jet_path": {
+    "r100": {
+     "z_of_exhaust_max": {
+      "value": 51.6324,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 66.4397,
+      "unit": "%"
+     },
+     "T": {
+      "value": 55.7316,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 1.7463,
+      "unit": "m/s"
+     }
+    },
+    "r120": {
+     "z_of_exhaust_max": {
+      "value": 89.1381,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 42.2865,
+      "unit": "%"
+     },
+     "T": {
+      "value": 44.4476,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 1.1235,
+      "unit": "m/s"
+     }
+    },
+    "r150": {
+     "z_of_exhaust_max": {
+      "value": 406.4342,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 0.7549,
+      "unit": "%"
+     },
+     "T": {
+      "value": 25.2364,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 0.0163,
+      "unit": "m/s"
+     }
+    },
+    "r200": {
+     "z_of_exhaust_max": {
+      "value": 396.5565,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 0.0799,
+      "unit": "%"
+     },
+     "T": {
+      "value": 25.0247,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 0.0124,
+      "unit": "m/s"
+     }
+    },
+    "r70": {
+     "z_of_exhaust_max": {
+      "value": 26.0013,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 99.0513,
+      "unit": "%"
+     },
+     "T": {
+      "value": 69.5107,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 3.3316,
+      "unit": "m/s"
+     }
+    },
+    "r80": {
+     "z_of_exhaust_max": {
+      "value": 34.4693,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 86.8169,
+      "unit": "%"
+     },
+     "T": {
+      "value": 64.332,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 2.2979,
+      "unit": "m/s"
+     }
+    }
+   }
+  },
+  "heat_budget_medium_W": {
+   "wall_glass_top_W": -19.48,
+   "wall_rim_top_W": 4.62,
+   "wall_pan_out_W": 69.37,
+   "wall_cooktop_W": 0.0,
+   "wall_puck_W": 0.0,
+   "wall_cap_W": 0.0,
+   "wall_head_W": 0.0,
+   "enthalpy_reveal_W": -215.2,
+   "enthalpy_inlet_gap_W": 54.41,
+   "enthalpy_far_side_W": 0.0,
+   "enthalpy_far_top_W": 215.41,
+   "wall_total_W": 54.52,
+   "enthalpy_net_out_W": 54.62
+  },
+  "low": {
+   "state": "escaped",
+   "exhaust_drawn_back_into_inlet": {
+    "value": 0.0,
+    "unit": "% of the exhaust"
+   },
+   "exhaust_share_of_makeup_air": {
+    "value": 0.0,
+    "unit": "% of the make-up air"
+   },
+   "makeup_air_temperature_mean": {
+    "value": 41.0232,
+    "unit": "C",
+    "note": "mass-flow average at the hub annulus top (interior inlet face)"
+   },
+   "makeup_air_temperature_max": {
+    "value": 48.7642,
+    "unit": "C",
+    "note": "largest face value at the hub annulus top"
+   },
+   "makeup_rise_over_room": {
+    "value": 16.0232,
+    "unit": "K"
+   },
+   "makeup_rise_from_recirculated_exhaust": {
+    "value": 0.0,
+    "unit": "K"
+   },
+   "inlet_mouth_inflow_temperature": {
+    "value": 43.3545,
+    "unit": "C",
+    "note": "drum geometry: at r 61.8 mm across the shadow gap"
+   }
+  },
+  "exposure_low": {
+   "hand_from_above": {
+    "where": "air within 10 mm above the head top (r < 37 mm)",
+    "air_T_mean": {
+     "value": 52.5081,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 53.423,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.4358,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 0.7853,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 54.8281,
+     "unit": "%"
+    }
+   },
+   "above_head_10_30mm": {
+    "where": "air 10-30 mm above the head (r < 47 mm)",
+    "air_T_mean": {
+     "value": 53.6193,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 55.2103,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.5565,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 0.665,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 58.3605,
+     "unit": "%"
+    }
+   },
+   "hand_from_side": {
+    "where": "air within 10 mm of the head side (r 37-47 mm, z 37-60 mm)",
+    "air_T_mean": {
+     "value": 54.0242,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 54.4766,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.1943,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 0.767,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 57.6465,
+     "unit": "%"
+    }
+   },
+   "under_head_rim": {
+    "where": "the recess under the head around the neck (r 25-37 mm, z 27-37 mm)",
+    "air_T_mean": {
+     "value": 54.4835,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 54.4849,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.0032,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 0.0193,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 57.6619,
+     "unit": "%"
+    }
+   },
+   "air_around_head": {
+    "where": "a 5 mm shell around the head (top, side and underside)",
+    "air_T_mean": {
+     "value": 53.5941,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 54.4945,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.2331,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 0.7853,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 57.6862,
+     "unit": "%"
+    }
+   },
+   "forearm_reaching_from_side": {
+    "where": "r 37-150 mm, z 40-80 mm (where a forearm reaching for the head passes; it crosses the exhaust jet)",
+    "air_T_mean": {
+     "value": 38.0458,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 67.2864,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.3182,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 1.8135,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 83.6597,
+     "unit": "%"
+    }
+   },
+   "head_surface": {
+    "bottom": {
+     "T_mean": {
+      "value": 54.4822,
+      "unit": "C"
+     },
+     "T_max": {
+      "value": 54.4841,
+      "unit": "C"
+     }
+    },
+    "side": {
+     "T_mean": {
+      "value": 54.3431,
+      "unit": "C"
+     },
+     "T_max": {
+      "value": 54.4737,
+      "unit": "C"
+     }
+    },
+    "top": {
+     "T_mean": {
+      "value": 52.2756,
+      "unit": "C"
+     },
+     "T_max": {
+      "value": 52.5717,
+      "unit": "C"
+     }
+    }
+   },
+   "profiles": {
+    "axis_r5": {
+     "T_C": [
+      52.15770130096886,
+      52.157652528394664,
+      52.14604158336144,
+      52.099600906390634,
+      51.89720233067961,
+      51.04489185083045
+     ],
+     "speed_ms": [
+      0.0839486648444428,
+      0.14894258093874446,
+      0.2669060360894865,
+      0.44180272839156115,
+      0.5227365633780332,
+      0.16807735356399983
+     ],
+     "z": [
+      62.0,
+      65.0,
+      70.0,
+      80.0,
+      100.0,
+      150.0
+     ]
+    },
+    "beside_r40": {
+     "T_C": [
+      54.462217532132044,
+      54.44227779605098,
+      54.42149603306886,
+      53.9595036054522,
+      52.55811688200613
+     ],
+     "speed_ms": [
+      0.05194393969072291,
+      0.050504931364229275,
+      0.038845936273026134,
+      0.027179562574792787,
+      0.5688743306447189
+     ],
+     "z": [
+      40.0,
+      45.0,
+      50.0,
+      55.0,
+      58.0
+     ]
+    },
+    "beside_r45": {
+     "T_C": [
+      54.31549086071247,
+      54.336516920203266,
+      54.319667026159784,
+      52.857817199880756,
+      52.97797546060343
+     ],
+     "speed_ms": [
+      0.20830537998663373,
+      0.1630486499569016,
+      0.07330796292200936,
+      0.5358923344307437,
+      0.759146777310483
+     ],
+     "z": [
+      40.0,
+      45.0,
+      50.0,
+      55.0,
+      58.0
+     ]
+    },
+    "horizontal_z30": {
+     "T_C": [
+      54.48784262163397,
+      54.470954403893494,
+      54.29075946678803,
+      64.226076546262,
+      31.580941788878032,
+      24.999975727638546,
+      25.000022675648207,
+      25.00006038048051
+     ],
+     "r": [
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      100.0,
+      120.0,
+      150.0
+     ],
+     "s": [
+      0.5766616767702504,
+      0.575821533311611,
+      0.5720815692331038,
+      0.7733272453802875,
+      0.14125296566334672,
+      8.551759644474021e-11,
+      -4.2606389605114596e-14,
+      -2.854964517065701e-15
+     ],
+     "speed_ms": [
+      0.016536217319028046,
+      0.23100878047230394,
+      0.2503117462798154,
+      0.8183399986411211,
+      0.26721382668747234,
+      0.09777261081506876,
+      0.07176158071069724,
+      0.047992677171285344
+     ]
+    },
+    "horizontal_z45": {
+     "T_C": [
+      54.44227779605098,
+      54.214158182918204,
+      53.764783828906204,
+      53.614439780891885,
+      56.05036678719895,
+      26.023757042136378,
+      25.000056055947653,
+      25.00005734043549
+     ],
+     "r": [
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      100.0,
+      120.0,
+      150.0
+     ],
+     "s": [
+      0.5756062677308782,
+      0.5699537148907747,
+      0.5594261834539318,
+      0.5540904471764159,
+      0.6096774599138013,
+      0.025671700731219254,
+      -1.031113505954665e-11,
+      -1.2381665811619296e-14
+     ],
+     "speed_ms": [
+      0.050504931364229275,
+      0.16294936088865863,
+      0.39228337212696324,
+      0.49047926622803517,
+      0.3702348036790633,
+      0.07944514875901915,
+      0.07484392338063983,
+      0.04944044130859847
+     ]
+    },
+    "horizontal_z60": {
+     "T_C": [
+      52.7258872038734,
+      53.71423962605627,
+      54.57923771028263,
+      54.993833712579445,
+      54.89078220431463,
+      47.9973016838422,
+      25.023340730644296,
+      25.000090099209483
+     ],
+     "r": [
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      100.0,
+      120.0,
+      150.0
+     ],
+     "s": [
+      0.5359583716785359,
+      0.5542754362169668,
+      0.5707061667917506,
+      0.5790360555820426,
+      0.577145696302529,
+      0.45877757447198175,
+      0.0004588811343583519,
+      1.2527501774063418e-15
+     ],
+     "speed_ms": [
+      0.7541990430593939,
+      0.7555431816399467,
+      0.667977359168882,
+      0.497418795843292,
+      0.43181629199882055,
+      1.034504336811874,
+      0.07736670391213397,
+      0.048421628370934285
+     ]
+    }
+   },
+   "note": "Undisturbed mean flow without a hand; the head and drum are adiabatic (no heat from the cell, the electronics or the exhaust inside the drum, no radiation), so the head surface temperature equals the local air temperature.",
+   "jet_path": {
+    "r100": {
+     "z_of_exhaust_max": {
+      "value": 70.06,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 63.7155,
+      "unit": "%"
+     },
+     "T": {
+      "value": 57.8133,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 1.175,
+      "unit": "m/s"
+     }
+    },
+    "r120": {
+     "z_of_exhaust_max": {
+      "value": 81.452,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 4.5219,
+      "unit": "%"
+     },
+     "T": {
+      "value": 26.8458,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 0.0653,
+      "unit": "m/s"
+     }
+    },
+    "r150": {
+     "z_of_exhaust_max": {
+      "value": 406.4342,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 0.3094,
+      "unit": "%"
+     },
+     "T": {
+      "value": 25.1114,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 0.0101,
+      "unit": "m/s"
+     }
+    },
+    "r200": {
+     "z_of_exhaust_max": {
+      "value": 411.6935,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 0.1295,
+      "unit": "%"
+     },
+     "T": {
+      "value": 25.0462,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 0.0027,
+      "unit": "m/s"
+     }
+    },
+    "r70": {
+     "z_of_exhaust_max": {
+      "value": 26.4486,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 99.3312,
+      "unit": "%"
+     },
+     "T": {
+      "value": 74.6121,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 2.5383,
+      "unit": "m/s"
+     }
+    },
+    "r80": {
+     "z_of_exhaust_max": {
+      "value": 37.2691,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 88.046,
+      "unit": "%"
+     },
+     "T": {
+      "value": 69.2891,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 1.7011,
+      "unit": "m/s"
+     }
+    }
+   }
+  },
+  "high": {
+   "state": "escaped",
+   "exhaust_drawn_back_into_inlet": {
+    "value": 0.0,
+    "unit": "% of the exhaust"
+   },
+   "exhaust_share_of_makeup_air": {
+    "value": 0.0,
+    "unit": "% of the make-up air"
+   },
+   "makeup_air_temperature_mean": {
+    "value": 32.4558,
+    "unit": "C",
+    "note": "mass-flow average at the hub annulus top (interior inlet face)"
+   },
+   "makeup_air_temperature_max": {
+    "value": 40.84,
+    "unit": "C",
+    "note": "largest face value at the hub annulus top"
+   },
+   "makeup_rise_over_room": {
+    "value": 7.4558,
+    "unit": "K"
+   },
+   "makeup_rise_from_recirculated_exhaust": {
+    "value": 0.0,
+    "unit": "K"
+   },
+   "inlet_mouth_inflow_temperature": {
+    "value": 33.848,
+    "unit": "C",
+    "note": "drum geometry: at r 61.8 mm across the shadow gap"
+   }
+  },
+  "exposure_high": {
+   "hand_from_above": {
+    "where": "air within 10 mm above the head top (r < 37 mm)",
+    "air_T_mean": {
+     "value": 40.2471,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 40.4689,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.5303,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 0.9341,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 39.0652,
+     "unit": "%"
+    }
+   },
+   "above_head_10_30mm": {
+    "where": "air 10-30 mm above the head (r < 47 mm)",
+    "air_T_mean": {
+     "value": 40.5587,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 41.1491,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.7701,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 0.9253,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 40.6552,
+     "unit": "%"
+    }
+   },
+   "hand_from_side": {
+    "where": "air within 10 mm of the head side (r 37-47 mm, z 37-60 mm)",
+    "air_T_mean": {
+     "value": 40.6301,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 40.7475,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.2755,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 0.9144,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 40.0453,
+     "unit": "%"
+    }
+   },
+   "under_head_rim": {
+    "where": "the recess under the head around the neck (r 25-37 mm, z 27-37 mm)",
+    "air_T_mean": {
+     "value": 40.7482,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 40.7493,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.0091,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 0.0412,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 40.0526,
+     "unit": "%"
+    }
+   },
+   "air_around_head": {
+    "where": "a 5 mm shell around the head (top, side and underside)",
+    "air_T_mean": {
+     "value": 40.5261,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 40.7529,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.3018,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 0.9341,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 40.0645,
+     "unit": "%"
+    }
+   },
+   "forearm_reaching_from_side": {
+    "where": "r 37-150 mm, z 40-80 mm (where a forearm reaching for the head passes; it crosses the exhaust jet)",
+    "air_T_mean": {
+     "value": 37.3205,
+     "unit": "C"
+    },
+    "air_T_max": {
+     "value": 53.2286,
+     "unit": "C"
+    },
+    "speed_mean": {
+     "value": 0.7989,
+     "unit": "m/s"
+    },
+    "speed_max": {
+     "value": 3.1482,
+     "unit": "m/s"
+    },
+    "exhaust_share_max": {
+     "value": 72.7396,
+     "unit": "%"
+    }
+   },
+   "head_surface": {
+    "bottom": {
+     "T_mean": {
+      "value": 40.7482,
+      "unit": "C"
+     },
+     "T_max": {
+      "value": 40.7486,
+      "unit": "C"
+     }
+    },
+    "side": {
+     "T_mean": {
+      "value": 40.7173,
+      "unit": "C"
+     },
+     "T_max": {
+      "value": 40.7473,
+      "unit": "C"
+     }
+    },
+    "top": {
+     "T_mean": {
+      "value": 40.1919,
+      "unit": "C"
+     },
+     "T_max": {
+      "value": 40.2485,
+      "unit": "C"
+     }
+    }
+   },
+   "profiles": {
+    "axis_r5": {
+     "T_C": [
+      40.15599255019002,
+      40.15562731512274,
+      40.15109717949415,
+      40.13473576355976,
+      40.073962993187614,
+      39.777921778575106
+     ],
+     "speed_ms": [
+      0.10004055687881588,
+      0.1789857593937979,
+      0.32970134349914854,
+      0.5895326113580164,
+      0.8673062569759463,
+      0.6294421681318945
+     ],
+     "z": [
+      62.0,
+      65.0,
+      70.0,
+      80.0,
+      100.0,
+      150.0
+     ]
+    },
+    "beside_r40": {
+     "T_C": [
+      40.73879093022116,
+      40.735865979738605,
+      40.734845471170615,
+      40.60199418087097,
+      40.27698491020908
+     ],
+     "speed_ms": [
+      0.16341361500898346,
+      0.13800716246185588,
+      0.07189884396276948,
+      0.05548672805094232,
+      0.7650296675901378
+     ],
+     "z": [
+      40.0,
+      45.0,
+      50.0,
+      55.0,
+      58.0
+     ]
+    },
+    "beside_r45": {
+     "T_C": [
+      40.69483267674628,
+      40.705473523399704,
+      40.68814519727652,
+      40.358644725160126,
+      40.432334715617685
+     ],
+     "speed_ms": [
+      0.2414953618798296,
+      0.19645198809211975,
+      0.1066253416004935,
+      0.7635662272398256,
+      0.897760585017538
+     ],
+     "z": [
+      40.0,
+      45.0,
+      50.0,
+      55.0,
+      58.0
+     ]
+    },
+    "horizontal_z30": {
+     "T_C": [
+      40.74974793849709,
+      40.7231082965575,
+      40.70187612045866,
+      45.22146388648879,
+      42.96217538314877,
+      25.00139925527349,
+      24.99994603268607,
+      25.000025329897404
+     ],
+     "r": [
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      100.0,
+      120.0,
+      150.0
+     ],
+     "s": [
+      0.40051998851597376,
+      0.39943611921381106,
+      0.3989871873414993,
+      0.5240422137034919,
+      0.4776850565128507,
+      5.595029462341979e-05,
+      -2.0549271736204098e-11,
+      -6.186664650824184e-12
+     ],
+     "speed_ms": [
+      0.02264654898065855,
+      0.3585212260517958,
+      0.265924672819565,
+      0.42706648904410566,
+      2.2882519287285823,
+      0.2756491863018532,
+      0.21252222715518387,
+      0.14177027361736672
+     ]
+    },
+    "horizontal_z45": {
+     "T_C": [
+      40.735865979738605,
+      40.683624136346666,
+      40.568790391750156,
+      40.813739772409065,
+      41.002474903586375,
+      48.88507423920011,
+      26.172469077672233,
+      25.000131436298748
+     ],
+     "r": [
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      100.0,
+      120.0,
+      150.0
+     ],
+     "s": [
+      0.4000050770530618,
+      0.39822338205657076,
+      0.3941945074801598,
+      0.39950862260577436,
+      0.4047587017760968,
+      0.6134480935846089,
+      0.042054382200809495,
+      3.004512399241895e-10
+     ],
+     "speed_ms": [
+      0.13800716246185588,
+      0.2070028490841974,
+      0.7453971500093545,
+      0.6728885671166188,
+      0.5626342330249396,
+      2.6981709123171425,
+      0.1416602034321838,
+      0.14563417750142793
+     ]
+    },
+    "horizontal_z60": {
+     "T_C": [
+      40.3369802492319,
+      40.64311398424898,
+      40.996224844885724,
+      41.32317495704052,
+      41.561277977676205,
+      41.66097745065643,
+      42.64913636051331,
+      25.002515448899015
+     ],
+     "r": [
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      100.0,
+      120.0,
+      150.0
+     ],
+     "s": [
+      0.3878597109057518,
+      0.3950657397378155,
+      0.40325294081591456,
+      0.4108970148192932,
+      0.41657875435010816,
+      0.42180570983660765,
+      0.4553771836293966,
+      8.130087340295895e-05
+     ],
+     "speed_ms": [
+      0.8869196998534172,
+      0.9193715777645491,
+      0.8771389898586726,
+      0.7799544006708587,
+      0.6854760111833876,
+      0.7899700263686997,
+      1.8804749620970727,
+      0.1449470255819544
+     ]
+    }
+   },
+   "note": "Undisturbed mean flow without a hand; the head and drum are adiabatic (no heat from the cell, the electronics or the exhaust inside the drum, no radiation), so the head surface temperature equals the local air temperature.",
+   "jet_path": {
+    "r100": {
+     "z_of_exhaust_max": {
+      "value": 45.9642,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 65.8365,
+      "unit": "%"
+     },
+     "T": {
+      "value": 50.7177,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 2.7178,
+      "unit": "m/s"
+     }
+    },
+    "r120": {
+     "z_of_exhaust_max": {
+      "value": 64.923,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 52.8789,
+      "unit": "%"
+     },
+     "T": {
+      "value": 45.8213,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 2.0005,
+      "unit": "m/s"
+     }
+    },
+    "r150": {
+     "z_of_exhaust_max": {
+      "value": 99.3983,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 23.065,
+      "unit": "%"
+     },
+     "T": {
+      "value": 33.4279,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 0.7952,
+      "unit": "m/s"
+     }
+    },
+    "r200": {
+     "z_of_exhaust_max": {
+      "value": 383.2777,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 0.0026,
+      "unit": "%"
+     },
+     "T": {
+      "value": 25.001,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 0.0321,
+      "unit": "m/s"
+     }
+    },
+    "r70": {
+     "z_of_exhaust_max": {
+      "value": 26.0013,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 99.2898,
+      "unit": "%"
+     },
+     "T": {
+      "value": 62.7268,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 4.8947,
+      "unit": "m/s"
+     }
+    },
+    "r80": {
+     "z_of_exhaust_max": {
+      "value": 32.7119,
+      "unit": "mm"
+     },
+     "exhaust_share": {
+      "value": 87.9727,
+      "unit": "%"
+     },
+     "T": {
+      "value": 58.6509,
+      "unit": "C"
+     },
+     "speed": {
+      "value": 3.958,
+      "unit": "m/s"
+     }
+    }
+   }
+  },
+  "robustness": [
+   {
+    "name": "fix_a30_fromB",
+    "label": "Drum 30 deg, started from the captured-jet state",
+    "start": "from captured state (fix_base10)",
+    "state": "escaped",
+    "exhaust_drawn_back": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "makeup_T": {
+     "value": 36.6696,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    }
+   },
+   {
+    "name": "fix_a30_cont",
+    "label": "Drum 30 deg, continuation of fix_a30_fromB by 3000 iterations (convergence of the head bubble)",
+    "start": "from escaped state (fix_a30_fromB)",
+    "state": "escaped",
+    "exhaust_drawn_back": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "makeup_T": {
+     "value": 36.6699,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    }
+   },
+   {
+    "name": "fix_a30_T45_fromB",
+    "label": "Drum 30 deg, exhaust 45 C, started captured",
+    "start": "from captured state (fix_base10)",
+    "state": "escaped",
+    "exhaust_drawn_back": {
+     "value": -0.0,
+     "unit": "% of the exhaust"
+    },
+    "makeup_T": {
+     "value": 36.6746,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    }
+   },
+   {
+    "name": "fix_a30_T30_fromB",
+    "label": "Drum 30 deg, exhaust 30 C (switch-on), started captured",
+    "start": "from captured state (fix_base10)",
+    "state": "escaped",
+    "exhaust_drawn_back": {
+     "value": -0.0,
+     "unit": "% of the exhaust"
+    },
+    "makeup_T": {
+     "value": 36.6879,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    }
+   },
+   {
+    "name": "fix_a30_Q3_fromB",
+    "label": "Drum 30 deg, Low 3 L/s, exhaust 75 C, started captured",
+    "start": "from captured state (fix_base10)",
+    "state": "escaped",
+    "exhaust_drawn_back": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "makeup_T": {
+     "value": 41.0232,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    }
+   },
+   {
+    "name": "fix_a30_Q6_fromB",
+    "label": "Drum 30 deg, High 6 L/s, exhaust 63 C, started captured",
+    "start": "from captured state (fix_base10)",
+    "state": "escaped",
+    "exhaust_drawn_back": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "makeup_T": {
+     "value": 32.4558,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    }
+   },
+   {
+    "name": "fix_a30_Q6_T45_fromB",
+    "label": "Drum 30 deg, High 6 L/s, exhaust 45 C, started captured",
+    "start": "from captured state (fix_base10)",
+    "state": "escaped",
+    "exhaust_drawn_back": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "makeup_T": {
+     "value": 32.4655,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    }
+   },
+   {
+    "name": "fix_a30_fine_fromB",
+    "label": "Drum 30 deg, mesh refined (all sizes / 1.5), started captured",
+    "start": "from captured state (fix_base10)",
+    "state": "escaped",
+    "exhaust_drawn_back": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "makeup_T": {
+     "value": 36.6629,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    }
+   },
+   {
+    "name": "fix_a30_duct_fromB",
+    "label": "Drum 30 deg, seam as a 6 mm inclined passage, started from the captured field of fix_duct10 (same mesh)",
+    "start": "from captured state (fix_duct10)",
+    "state": "escaped",
+    "exhaust_drawn_back": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "makeup_T": {
+     "value": 36.7287,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    }
+   },
+   {
+    "name": "fix_a30_duct",
+    "label": "Drum 30 deg, seam as a 6 mm inclined passage, cold start",
+    "start": "cold start",
+    "state": "escaped",
+    "exhaust_drawn_back": {
+     "value": -0.0,
+     "unit": "% of the exhaust"
+    },
+    "makeup_T": {
+     "value": 36.7313,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    }
+   },
+   {
+    "name": "fix_a30_intglass_fromB",
+    "label": "Drum 30 deg, glass and exhaust (60 C) of the interior fix study baseline, started captured",
+    "start": "from captured state (fix_base10)",
+    "state": "escaped",
+    "exhaust_drawn_back": {
+     "value": -0.0,
+     "unit": "% of the exhaust"
+    },
+    "makeup_T": {
+     "value": 37.544,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    }
+   },
+   {
+    "name": "fix_a30_warmcap",
+    "label": "Drum 30 deg, drum top, cap band and neck at 60 C (estimate of the exhaust-warmed shell)",
+    "start": "from escaped state (fix_a30_fromB)",
+    "state": "escaped",
+    "exhaust_drawn_back": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "makeup_T": {
+     "value": 36.6698,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    }
+   },
+   {
+    "name": "fix_a30_Q3_warmcap",
+    "label": "Drum 30 deg, Low 3 L/s, exhaust 75 C, drum top / cap band / neck at 65 C (battery worst case, estimate)",
+    "start": "from escaped state (fix_a30_Q3_fromB)",
+    "state": "escaped",
+    "exhaust_drawn_back": {
+     "value": 0.0,
+     "unit": "% of the exhaust"
+    },
+    "makeup_T": {
+     "value": 41.0233,
+     "unit": "C",
+     "note": "mass-flow average at the hub annulus top (interior inlet face)"
+    }
+   }
+  ],
+  "worst_case_drawn_back_pct": 0.0
+ },
+ "criterion": {
+  "target": "10 % or less of the exhaust drawn back into the inlet (lead decisions 10.3 item 4)",
+  "met": true,
+  "basis": "every 30-degree case run, including starts from the captured state of the 10-degree baseline"
+ },
+ "setup_checks": {
+  "reproduction_of_final_ext": {
+   "case": "fix_failed_repro",
+   "drawn_back_pct": 90.64,
+   "reviewed_value_pct": 90.64,
+   "note": "byte-identical gmsh input, same result to every printed digit"
+  },
+  "reproduction_of_73pct": {
+   "case": "fix_failed_repro_oldbc",
+   "drawn_back_pct": 72.72,
+   "note": "pre-review flowRateInletVelocity sink (superseded by the review); identical to cases/_prereview_final_ext"
+  },
+  "startup_initial_pressure": {
+   "finding": "uniform initial p (ext_case.py) puts the room about 5 Pa out of hydrostatic balance with the open boundaries; spurious 17 kg/s through-flow in the first iterations; drum cases diverged; fixed by a hydrostatic initial p",
+   "failed_geometry_70C_uniform_start_pct": 83.13,
+   "failed_geometry_70C_hydrostatic_start_pct": 0.0,
+   "failed_geometry_final_ext_inputs_hydrostatic_start_pct": 90.65
+  }
+ },
+ "angle_and_hysteresis": {
+  "summary": "Two patterns (escaped / captured). Hot (70 C): a captured pattern holds on at 15 deg and lets go at 20, 25 and 30 deg. Switch-on (30 C): 15 deg starts captured; 20 and 25 deg let go after 2 and 1 excursions; 30 deg lets go with none.",
+  "cases": [
+   {
+    "case": "fix_base10",
+    "angle_deg": 10.0,
+    "exhaust_C": 70.0,
+    "start": "cold start",
+    "final_pattern": "captured",
+    "drawn_back_pct": 83.75,
+    "history": {
+     "n_excursions": 1,
+     "s_max_after_100": 0.8692443086,
+     "last_iteration_above_0p1": 3000.0,
+     "final_s": 0.8692443086,
+     "iterations": 3000.0
+    }
+   },
+   {
+    "case": "fix_base15",
+    "angle_deg": 15.0,
+    "exhaust_C": 70.0,
+    "start": "cold start",
+    "final_pattern": "escaped",
+    "drawn_back_pct": 0.0,
+    "history": {
+     "n_excursions": 1,
+     "s_max_after_100": 0.78477402133,
+     "last_iteration_above_0p1": 660.0,
+     "final_s": 3.1619408712e-07,
+     "iterations": 3000.0
+    }
+   },
+   {
+    "case": "fix_base20",
+    "angle_deg": 20.0,
+    "exhaust_C": 70.0,
+    "start": "cold start",
+    "final_pattern": "escaped",
+    "drawn_back_pct": 0.0,
+    "history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.76290269951,
+     "last_iteration_above_0p1": 235.0,
+     "final_s": 1.5524066073e-08,
+     "iterations": 3000.0
+    }
+   },
+   {
+    "case": "fix_base15_fromB",
+    "angle_deg": 15.0,
+    "exhaust_C": 70.0,
+    "start": "from captured state (fix_base10)",
+    "final_pattern": "captured",
+    "drawn_back_pct": 81.78,
+    "history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.88976396213,
+     "last_iteration_above_0p1": 3000.0,
+     "final_s": 0.83877074381,
+     "iterations": 3000.0
+    }
+   },
+   {
+    "case": "fix_base20_fromB",
+    "angle_deg": 20.0,
+    "exhaust_C": 70.0,
+    "start": "from captured state (fix_base10)",
+    "final_pattern": "escaped",
+    "drawn_back_pct": 0.0,
+    "history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.11758334915,
+     "last_iteration_above_0p1": 255.0,
+     "final_s": -7.595274657e-08,
+     "iterations": 2400.0
+    }
+   },
+   {
+    "case": "fix_base15_T30",
+    "angle_deg": 15.0,
+    "exhaust_C": 30.0,
+    "start": "cold start",
+    "final_pattern": "captured",
+    "drawn_back_pct": 83.17,
+    "history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.8991022855,
+     "last_iteration_above_0p1": 3000.0,
+     "final_s": 0.85421290966,
+     "iterations": 3000.0
+    }
+   },
+   {
+    "case": "fix_base20_T30_fromB",
+    "angle_deg": 20.0,
+    "exhaust_C": 30.0,
+    "start": "from captured state (fix_base10)",
+    "final_pattern": "escaped",
+    "drawn_back_pct": 0.0,
+    "history": {
+     "n_excursions": 2,
+     "s_max_after_100": 0.50990994597,
+     "last_iteration_above_0p1": 810.0,
+     "final_s": -8.3044313373e-08,
+     "iterations": 2400.0
+    }
+   },
+   {
+    "case": "fix_a25_fromB",
+    "angle_deg": 25.0,
+    "exhaust_C": 70.0,
+    "start": "from captured state (fix_base10)",
+    "final_pattern": "escaped",
+    "drawn_back_pct": 0.0,
+    "history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.0023782194777,
+     "last_iteration_above_0p1": 55.0,
+     "final_s": 3.950122734e-08,
+     "iterations": 2400.0
+    }
+   },
+   {
+    "case": "fix_a25_T30_fromB",
+    "angle_deg": 25.0,
+    "exhaust_C": 30.0,
+    "start": "from captured state (fix_base10)",
+    "final_pattern": "escaped",
+    "drawn_back_pct": 0.0,
+    "history": {
+     "n_excursions": 1,
+     "s_max_after_100": 0.38402658516,
+     "last_iteration_above_0p1": 670.0,
+     "final_s": 7.0174499394e-09,
+     "iterations": 2400.0
+    }
+   },
+   {
+    "case": "fix_a30_fromB",
+    "angle_deg": 30.0,
+    "exhaust_C": 70.0,
+    "start": "from captured state (fix_base10)",
+    "final_pattern": "escaped",
+    "drawn_back_pct": 0.0,
+    "history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.00049059909802,
+     "last_iteration_above_0p1": 45.0,
+     "final_s": -1.3823159299e-08,
+     "iterations": 3000.0
+    }
+   },
+   {
+    "case": "fix_a30_T45_fromB",
+    "angle_deg": 30.0,
+    "exhaust_C": 45.0,
+    "start": "from captured state (fix_base10)",
+    "final_pattern": "escaped",
+    "drawn_back_pct": 0.0,
+    "history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.0009950956755,
+     "last_iteration_above_0p1": 45.0,
+     "final_s": 4.3095151501e-08,
+     "iterations": 2400.0
+    }
+   },
+   {
+    "case": "fix_a30_T30_fromB",
+    "angle_deg": 30.0,
+    "exhaust_C": 30.0,
+    "start": "from captured state (fix_base10)",
+    "final_pattern": "escaped",
+    "drawn_back_pct": 0.0,
+    "history": {
+     "n_excursions": 0,
+     "s_max_after_100": 0.0069345482353,
+     "last_iteration_above_0p1": 45.0,
+     "final_s": 2.9763337627e-08,
+     "iterations": 2400.0
+    }
+   }
+  ]
+ },
+ "not_run": [
+  {
+   "name": "fix_seamhi_fromB",
+   "reason": "lead fallback not needed once the 30-degree seam passed every test (case defined in ext_fix.py)"
+  },
+  {
+   "name": "fix_lip3_fromB",
+   "reason": "lead fallback not needed once the 30-degree seam passed every test (case defined in ext_fix.py)"
+  },
+  {
+   "name": "fix_shield_fromB",
+   "reason": "lead fallback not needed once the 30-degree seam passed every test (case defined in ext_fix.py)"
+  },
+  {
+   "name": "fix_flare_fromB",
+   "reason": "lead fallback not needed once the 30-degree seam passed every test (case defined in ext_fix.py)"
+  },
+  {
+   "name": "fix_a30",
+   "reason": "dropped for machine time; the stricter start from the captured pattern was run instead"
+  },
+  {
+   "name": "fix_a30_T30",
+   "reason": "dropped for machine time; the stricter start from the captured pattern was run instead"
+  },
+  {
+   "name": "fix_base10_fromA",
+   "reason": "dropped for machine time; the stricter start from the captured pattern was run instead"
+  },
+  {
+   "name": "fix_a30_hotglass",
+   "reason": "dropped for machine time; the interior fix glass (up to 110 C near the rim) was run instead"
+  }
+ ],
+ "limitations": [
+  "axisymmetric, steady RANS; continuous 360-degree seam; still air (no draughts, hood or hand); the two-pattern behaviour is a model result to be confirmed by a smoke test",
+  "hysteresis tested from one captured state (fix_base10) interpolated onto each case",
+  "no transient run",
+  "glass temperature estimated (swept-dome profile from the provisional runs); interior fix glass run as a check; one-way coupling",
+  "pan outer wall 180 C, cooktop adiabatic (no gas flame)",
+  "drum, neck, head adiabatic, no radiation in the room model; warm drum shell bounded by one run at 60 C",
+  "make-up path inside the drum is a placeholder",
+  "Low / High exhaust temperatures are estimates"
+ ]
+}

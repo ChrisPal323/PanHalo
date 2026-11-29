@@ -1,0 +1,37 @@
+[install 01:01:35] apt-get install in the chroot
+Hit:1 http://archive.ubuntu.com/ubuntu resolute InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu resolute-updates InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu resolute-security InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+kicad is already the newest version (9.0.8+dfsg-1).
+kicad-symbols is already the newest version (9.0.7-1).
+kicad-footprints is already the newest version (9.0.7-1).
+kicad-packages3d is already the newest version (9.0.7-1).
+kicad-templates is already the newest version (9.0.0-1).
+openjdk-25-jre-headless is already the newest version (25.0.5.1+2-1~26.04.1).
+gerbv is already the newest version (2.10.0-2build1).
+xsltproc is already the newest version (1.1.45-0.1).
+python3-pip is already the newest version (25.1.1+dfsg-1ubuntu2).
+python3-venv is already the newest version (3.14.3-0ubuntu2).
+ca-certificates is already the newest version (20260816ubuntu0.26.04.2).
+unzip is already the newest version (6.0-29ubuntu1).
+zip is already the newest version (3.0-15ubuntu3).
+Solving dependencies...
+0 upgraded, 0 newly installed, 0 to remove and 33 not upgraded.
+[install 01:01:44] versions
+9.0.8
+pcbnew 9.0.8+dfsg-1
+freerouting 2.5.0 runs
+openjdk version "25.0.5.1" 2026-11-17
+kikit, version 1.8.1
+gerbv version 
+gerbonara and easyeda2kicad import
+cadquery 2.8.0 (host)
+[install 01:01:50] done; next: bash /home/user/panhalo/proto/pcb/tools/../_flow_test/run_flow.sh
+
+real	0m15.089s
+user	0m9.828s
+sys	0m1.189s

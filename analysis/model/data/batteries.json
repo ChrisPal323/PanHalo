@@ -1,0 +1,14 @@
+{
+  "_meta": {
+    "status": "Generic cell-class values. Temperature windows of the 3000 mAh (Samsung INR18650-30Q) and 3500 mAh (Samsung INR18650-35E) classes taken from the datasheet copies cited in research/P03_power_electronics_web.md [WEB]; capacity and R_int are still class values. TODO: replace with the datasheet of the selected cell.",
+    "fields": "V_nom [V], capacity_Ah [Ah, rated at 0.2C to cut-off], mass_g, R_int_ohm (DC internal resistance), discharge/charge temperature windows [deg C]"
+  },
+  "cells": {
+    "liion_18650_3000": {"label": "1x 18650 Li-ion 3000 mAh (Samsung 30Q class)", "chem": "NMC/NCA", "V_nom": 3.6, "capacity_Ah": 3.0, "mass_g": 47, "R_int_ohm": 0.03, "T_dis_max_C": 75, "T_chg_max_C": 50, "n_series": 1, "status": "Temperature window per Samsung INR18650-30Q spec (research/P03 [WEB]): charge 0-50 C (re-charge release < 45 C), discharge -20 to 75 C. Capacity/R_int generic."},
+    "liion_18650_3500": {"label": "1x 18650 Li-ion 3500 mAh (Samsung 35E class; 3.4 Ah used)", "chem": "NMC/NCA", "V_nom": 3.6, "capacity_Ah": 3.4, "mass_g": 48, "R_int_ohm": 0.04, "T_dis_max_C": 60, "T_chg_max_C": 45, "n_series": 1, "status": "Temperature window per Samsung INR18650-35E spec (research/P03 [WEB]): charge 0-45 C, discharge -10 to 60 C. 3.4 Ah used (between the 3.35 Ah minimum and 3.5 Ah nominal [KNOWLEDGE]); R_int generic."},
+    "liion_21700_5000": {"label": "1x 21700 Li-ion 5000 mAh", "chem": "NMC/NCA", "V_nom": 3.6, "capacity_Ah": 4.9, "mass_g": 69, "R_int_ohm": 0.025, "T_dis_max_C": 60, "T_chg_max_C": 45, "n_series": 1, "status": "GENERIC-TODO"},
+    "lfp_18650_1500": {"label": "1x 18650 LiFePO4 1500 mAh", "chem": "LFP", "V_nom": 3.2, "capacity_Ah": 1.5, "mass_g": 41, "R_int_ohm": 0.035, "T_dis_max_C": 60, "T_chg_max_C": 45, "n_series": 1, "status": "GENERIC-TODO"},
+    "lfp_26650_3300": {"label": "1x 26650 LiFePO4 3300 mAh", "chem": "LFP", "V_nom": 3.2, "capacity_Ah": 3.3, "mass_g": 86, "R_int_ohm": 0.02, "T_dis_max_C": 60, "T_chg_max_C": 45, "n_series": 1, "status": "GENERIC-TODO"},
+    "liion_2s_18650_3000": {"label": "2S 18650 Li-ion 3000 mAh (7.2 V)", "chem": "NMC/NCA", "V_nom": 7.2, "capacity_Ah": 3.0, "mass_g": 94, "R_int_ohm": 0.06, "T_dis_max_C": 60, "T_chg_max_C": 45, "n_series": 2, "status": "GENERIC-TODO"}
+  }
+}

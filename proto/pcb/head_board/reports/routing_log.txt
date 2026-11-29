@@ -1,0 +1,53 @@
+VBAT F.Cu 3.2 mm: (-17.2, 14.2) -> (17.0, 14.2) -> (17.0, -16.6); tabs to F2 (-15.100000000000001, 22.4), F1 (19.200000000000003, -18.200000000000003), Q1 source (17.269999999999996, 16.159999999999997)
+VBATN B.Cu 3.0-4.0 mm: J2 pole 2 -> (-3.6, 21.5) -> (3.5, 4.0) -> (12.0, -15.6) -> J1 pin 2 (14.689999999999998, -22.5) (1.2 mm); 3 vias at Q2's drain
+U1 fan-out: 13 vias under the module (x 3.8 and y -32.4), 3 ground vias at x -3.5
+scripted +3V3 links: D14 and D16 anodes to their neighbours' anodes, U4 pin 21 to C24
+U6.2 (+3V3) linked to nearby +3V3 copper
+U6.10 (+3V3) linked to nearby +3V3 copper
+U4.25 (GND) linked to nearby GND copper
+U3.1 (+3V3) linked to nearby +3V3 copper
+U3.3 (GND) linked to nearby GND copper
+U2.15 (GND) linked to nearby GND copper
+J4.A1 (GND) linked to nearby GND copper
+J4.A12 (GND) linked to nearby GND copper
+C10.2 (GND) linked to nearby GND copper
+plane fan-out: 120 vias placed, 0 pads left to the fills
+fixup: removed 1 item(s): copper on R46's pads and the +3V3 links between R46, C24 and C23
+fixup: R46 turned 180: pad 1 (+3V3) at (5.75, -2.0150000000000006), pad 2 (AW_RST_N) at (5.75, -3.664999999999999)
+fixup: +3V3 C24.1 -> R46.1 -> plane via (4.015000000000001, -3.664999999999999)
+fixup: SDA from U4.20 up the channel x 8.05 to a via at (9.10, -2.20)
+fixup: U3 exposed pad tied straight to pins 3 and 9 (0.3 mm)
+widened to 0.3: VBUS B.Cu (1.1614999999999966, 26.9702) w 0.225
+widened to 0.3: VBUS B.Cu (1.3849000000000018, 26.9702) w 0.225
+widened to 0.3: VBUS B.Cu (-2.3999999999999986, 28.7631) w 0.225
+widened to 0.3: VBUS B.Cu (-2.000300000000003, 28.3634) w 0.225
+widened to 0.3: VBUS B.Cu (-2.3999999999999986, 29.3572) w 0.225
+widened to 0.3: VBUS B.Cu (-3.0397999999999996, 29.3538) w 0.225
+widened to 0.3: VBUS B.Cu (-3.0364000000000004, 29.3572) w 0.225
+widened to 0.3: VBUS B.Cu (-4.261099999999999, 29.3538) w 0.225
+widened to 0.3: VBUS B.Cu (-3.9072999999999993, 29.3538) w 0.225
+widened to 0.3: GND B.Cu (-3.903799999999997, -30.1913) w 0.225
+widened to 0.3: GND B.Cu (-3.903799999999997, -30.545100000000005) w 0.225
+widened to 0.3: /VSYS F.Cu (-8.449800000000003, 26.1001) w 0.240
+widened to 0.3: /VSYS F.Cu (-8.449800000000003, 25.5917) w 0.240
+widened to 0.3: /VSYS F.Cu (-9.275199999999998, 27.3252) w 0.240
+widened to 0.3: /VSYS F.Cu (-8.896700000000003, 27.3252) w 0.240
+widened to 0.3: /VSYS F.Cu (-8.592799999999997, 24.1511) w 0.240
+removed (inside same-net copper): /VSYS F.Cu (11.4621, 25.2254) w 0.250
+widened to 0.3: /VSYS F.Cu (12.191899999999997, 25.2254) w 0.250
+widened to 0.3: /VSYS In2.Cu (17.177000000000007, 16.768700000000003) w 0.150
+widened to 0.3: /VSYS In2.Cu (17.177000000000007, 16.556600000000003) w 0.150
+widened to 0.3: /VSYS In2.Cu (13.646299999999997, 20.7278) w 0.225
+widened to 0.3: /VSYS In2.Cu (14.230599999999995, 20.0689) w 0.225
+widened to 0.3: /VSYS In2.Cu (14.889499999999998, 19.41) w 0.225
+widened to 0.3: /VSYS In2.Cu (15.5484, 18.7511) w 0.225
+widened to 0.3: /VSYS In2.Cu (16.207300000000004, 18.0922) w 0.225
+widened to 0.3: /VSYS In2.Cu (16.276200000000003, 18.0233) w 0.225
+removed (inside same-net copper): /VBAT F.Cu (8.5379, 25.2254) w 0.250
+widened to 0.3: /VBAT F.Cu (7.808100000000003, 25.2254) w 0.250
+widened to 0.127: /LED_W_F In2.Cu (-4.915700000000001, -29.072199999999995) w 0.100
+widened to 0.127: /LED_W_F In2.Cu (-4.915700000000001, -28.834199999999996) w 0.100
+widened to 0.3: +3V3 In2.Cu (4.711100000000002, 28.2386) w 0.225
+widened to 0.3: +3V3 In2.Cu (4.403500000000001, 27.931) w 0.225
+0 dangling unlocked tracks/vias removed after the fill
+unconnected after fill: 18

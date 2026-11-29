@@ -1,0 +1,759 @@
+{
+ "gas_iH_Q3": {
+  "ext": "gas_cx_H_Q3",
+  "fan": "Q3",
+  "flame": "H",
+  "info": {
+   "exhaust_drawn_back_pct": 9.27324725643911e-08,
+   "makeup_flamegas_pct": 41.243830554145525,
+   "sf_seat": 0.96942982980897,
+   "sw_makeup": 0.020859761146810155,
+   "w_makeup": 0.0316155389441507,
+   "w_seat": 0.0624931190711666
+  },
+  "init_from": "gas_iH_Q4",
+  "kv": {
+   "Q_Ls": 3.0,
+   "T_floor": 250.0,
+   "T_makeup": 227.326,
+   "T_rim_out": 151.86,
+   "T_seat_in": 293.11,
+   "T_wall": 250.0,
+   "gas_ext": "gas_cx_H_Q3",
+   "gas_h": "H",
+   "w_in": 0.032645
+  },
+  "label": "Gas, high flame 3.5 kW, Low 3 L/s, V2 exterior",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_iH_Q3_c2": {
+  "ext": "gas_cx_H_Q3_c1",
+  "fan": "Q3",
+  "flame": "H",
+  "info": {
+   "exhaust_drawn_back_pct": 1.1672992212690099e-07,
+   "makeup_flamegas_pct": 41.25572327728616,
+   "sf_seat": 0.9694320736287892,
+   "sw_makeup": 0.020865845616869813,
+   "w_makeup": 0.03162201426414033,
+   "w_seat": 0.06249324718346202
+  },
+  "init_from": "gas_iH_Q3",
+  "kv": {
+   "Q_Ls": 3.0,
+   "T_floor": 250.0,
+   "T_makeup": 231.416,
+   "T_rim_out": 190.19,
+   "T_seat_in": 293.1,
+   "T_wall": 250.0,
+   "gas_ext": "gas_cx_H_Q3_c1",
+   "gas_h": "H",
+   "w_in": 0.032651
+  },
+  "label": "Gas, high flame 3.5 kW, Low 3 L/s, V2 exterior (coupling pass 2)",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "3",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_iH_Q4": {
+  "ext": "gas_H_Q4",
+  "fan": "Q4",
+  "flame": "H",
+  "info": {
+   "exhaust_drawn_back_pct": 2.529602480369074e-06,
+   "makeup_flamegas_pct": 38.64172157648605,
+   "sf_seat": 0.9693970479835671,
+   "sw_makeup": 0.019543596325885856,
+   "w_makeup": 0.030216735302631394,
+   "w_seat": 0.062491247375873034
+  },
+  "init_from": "fix_cpl_Q4",
+  "kv": {
+   "Q_Ls": 4.0,
+   "T_floor": 250.0,
+   "T_makeup": 218.274,
+   "T_rim_out": 149.41,
+   "T_seat_in": 293.1,
+   "T_wall": 250.0,
+   "gas_ext": "gas_H_Q4",
+   "gas_h": "H",
+   "w_in": 0.031024
+  },
+  "label": "Gas, high flame 3.5 kW, Medium 4 L/s, V2 exterior",
+  "note": ""
+ },
+ "gas_iH_Q4_c2": {
+  "ext": "gas_cx_H_Q4_c1",
+  "fan": "Q4",
+  "flame": "H",
+  "info": {
+   "exhaust_drawn_back_pct": 3.5135605757944605e-06,
+   "makeup_flamegas_pct": 38.66297691065784,
+   "sf_seat": 0.9694028730783667,
+   "sw_makeup": 0.019554346738378886,
+   "w_makeup": 0.030228145341906782,
+   "w_seat": 0.062491579962194684
+  },
+  "init_from": "gas_iH_Q4",
+  "kv": {
+   "Q_Ls": 4.0,
+   "T_floor": 250.0,
+   "T_makeup": 221.887,
+   "T_rim_out": 189.17,
+   "T_seat_in": 293.1,
+   "T_wall": 250.0,
+   "gas_ext": "gas_cx_H_Q4_c1",
+   "gas_h": "H",
+   "w_in": 0.031035
+  },
+  "label": "Gas, high flame 3.5 kW, Medium 4 L/s, V2 exterior (coupling pass 2)",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "4",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_iH_Q6": {
+  "ext": "gas_cx_H_Q6",
+  "fan": "Q6",
+  "flame": "H",
+  "info": {
+   "exhaust_drawn_back_pct": 1.8356079180543268e-05,
+   "makeup_flamegas_pct": 33.85200961307147,
+   "sf_seat": 0.9694199600010962,
+   "sw_makeup": 0.01712118155213794,
+   "w_makeup": 0.02765211410844769,
+   "w_seat": 0.062492555548682306
+  },
+  "init_from": "gas_iH_Q4",
+  "kv": {
+   "Q_Ls": 6.0,
+   "T_floor": 250.0,
+   "T_makeup": 197.682,
+   "T_rim_out": 145.54,
+   "T_seat_in": 293.1,
+   "T_wall": 250.0,
+   "gas_ext": "gas_cx_H_Q6",
+   "gas_h": "H",
+   "w_in": 0.028233
+  },
+  "label": "Gas, high flame 3.5 kW, High 6 L/s, V2 exterior",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_iH_Q6_c2": {
+  "ext": "gas_cx_H_Q6_c1",
+  "fan": "Q6",
+  "flame": "H",
+  "info": {
+   "exhaust_drawn_back_pct": 2.3667670872730746e-05,
+   "makeup_flamegas_pct": 33.87189399369237,
+   "sf_seat": 0.9694379891067988,
+   "sw_makeup": 0.017131261537676926,
+   "w_makeup": 0.027662759377632934,
+   "w_seat": 0.06249358493152539
+  },
+  "init_from": "gas_iH_Q6",
+  "kv": {
+   "Q_Ls": 6.0,
+   "T_floor": 250.0,
+   "T_makeup": 200.398,
+   "T_rim_out": 185.77,
+   "T_seat_in": 293.12,
+   "T_wall": 250.0,
+   "gas_ext": "gas_cx_H_Q6_c1",
+   "gas_h": "H",
+   "w_in": 0.028243
+  },
+  "label": "Gas, high flame 3.5 kW, High 6 L/s, V2 exterior (coupling pass 2)",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "3",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_iHv_Q3": {
+  "ext": "gas_cx_Hv_Q3",
+  "fan": "Q3",
+  "flame": "H",
+  "info": {
+   "exhaust_drawn_back_pct": 1.6899169919348958e-13,
+   "makeup_flamegas_pct": 30.541808018649125,
+   "sf_seat": 0.9672139445537817,
+   "sw_makeup": 0.015447016098213556,
+   "w_makeup": 0.025887116700149152,
+   "w_seat": 0.062366616795788025
+  },
+  "init_from": "gas_iHv_Q4",
+  "kv": {
+   "Q_Ls": 3.0,
+   "T_floor": 250.0,
+   "T_makeup": 194.988,
+   "T_rim_out": 142.63,
+   "T_seat_in": 293.25,
+   "T_wall": 250.0,
+   "gas_ext": "gas_cx_Hv_Q3",
+   "gas_h": "H",
+   "w_in": 0.027103
+  },
+  "label": "Gas, high flame 3.5 kW, Low 3 L/s, visor intake d2b",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_iHv_Q4": {
+  "ext": "gas_H_visor2",
+  "fan": "Q4",
+  "flame": "H",
+  "info": {
+   "exhaust_drawn_back_pct": 6.226601734425078e-14,
+   "makeup_flamegas_pct": 27.471077642861356,
+   "sf_seat": 0.9672070566384788,
+   "sw_makeup": 0.0138939342217258,
+   "w_makeup": 0.02425518454921609,
+   "w_seat": 0.062366223619791626
+  },
+  "init_from": "gas_iH_Q4",
+  "kv": {
+   "Q_Ls": 4.0,
+   "T_floor": 250.0,
+   "T_makeup": 179.152,
+   "T_rim_out": 139.91,
+   "T_seat_in": 293.24,
+   "T_wall": 250.0,
+   "gas_ext": "gas_H_visor2",
+   "gas_h": "H",
+   "w_in": 0.025208
+  },
+  "label": "Gas, high flame 3.5 kW, Medium 4 L/s, visor intake d2b",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_iHv_Q4_c2": {
+  "ext": "gas_cx_Hv_Q4_c1",
+  "fan": "Q4",
+  "flame": "H",
+  "info": {
+   "exhaust_drawn_back_pct": 3.384615350902613e-14,
+   "makeup_flamegas_pct": 27.482340046151123,
+   "sf_seat": 0.9672231045045595,
+   "sw_makeup": 0.013899665998019343,
+   "w_makeup": 0.024261197783479835,
+   "w_seat": 0.06236713966456923
+  },
+  "init_from": "gas_iHv_Q4",
+  "kv": {
+   "Q_Ls": 4.0,
+   "T_floor": 250.0,
+   "T_makeup": 179.785,
+   "T_rim_out": 176.23,
+   "T_seat_in": 293.27,
+   "T_wall": 250.0,
+   "gas_ext": "gas_cx_Hv_Q4_c1",
+   "gas_h": "H",
+   "w_in": 0.025214
+  },
+  "label": "Gas, high flame 3.5 kW, Medium 4 L/s, visor intake d2b (coupling pass 2)",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "3",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_iHv_Q6": {
+  "ext": "gas_cx_Hv_Q6",
+  "fan": "Q6",
+  "flame": "H",
+  "info": {
+   "exhaust_drawn_back_pct": 1.6169362705490165e-09,
+   "makeup_flamegas_pct": 22.04114823800378,
+   "sf_seat": 0.9672071181894548,
+   "sw_makeup": 0.011147754634508199,
+   "w_makeup": 0.02138225211261188,
+   "w_seat": 0.062366227133243295
+  },
+  "init_from": "gas_iHv_Q4",
+  "kv": {
+   "Q_Ls": 6.0,
+   "T_floor": 250.0,
+   "T_makeup": 149.733,
+   "T_rim_out": 135.74,
+   "T_seat_in": 293.24,
+   "T_wall": 250.0,
+   "gas_ext": "gas_cx_Hv_Q6",
+   "gas_h": "H",
+   "w_in": 0.022065
+  },
+  "label": "Gas, high flame 3.5 kW, High 6 L/s, visor intake d2b",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_iM_Q3": {
+  "ext": "gas_M_Q3",
+  "fan": "Q3",
+  "flame": "M",
+  "info": {
+   "exhaust_drawn_back_pct": 5.638003137405733e-09,
+   "makeup_flamegas_pct": 32.20894798891552,
+   "sf_seat": 0.879846377442682,
+   "sw_makeup": 0.013629101750718605,
+   "w_makeup": 0.023977424496736226,
+   "w_seat": 0.04933497403867821
+  },
+  "init_from": "gas_iM_Q4",
+  "kv": {
+   "Q_Ls": 3.0,
+   "T_floor": 230.0,
+   "T_makeup": 138.366,
+   "T_rim_out": 130.89,
+   "T_seat_in": 236.98,
+   "T_wall": 230.0,
+   "gas_ext": "gas_M_Q3",
+   "gas_h": "M",
+   "w_in": 0.024823
+  },
+  "label": "Gas, medium flame 1.8 kW, Low 3 L/s, V2 exterior",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_iM_Q3_c2": {
+  "ext": "gas_cx_M_Q3_c1",
+  "fan": "Q3",
+  "flame": "M",
+  "info": {
+   "exhaust_drawn_back_pct": 7.02691733425464e-09,
+   "makeup_flamegas_pct": 32.245649760526035,
+   "sf_seat": 0.8798115192327087,
+   "sw_makeup": 0.013644488863398746,
+   "w_makeup": 0.02399355859660207,
+   "w_seat": 0.04933334997688595
+  },
+  "init_from": "gas_iM_Q3",
+  "kv": {
+   "Q_Ls": 3.0,
+   "T_floor": 230.0,
+   "T_makeup": 141.059,
+   "T_rim_out": 157.28,
+   "T_seat_in": 236.98,
+   "T_wall": 230.0,
+   "gas_ext": "gas_cx_M_Q3_c1",
+   "gas_h": "M",
+   "w_in": 0.024838
+  },
+  "label": "Gas, medium flame 1.8 kW, Low 3 L/s, V2 exterior (coupling pass 2)",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "3",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_iM_Q4": {
+  "ext": "gas_M_Q4",
+  "fan": "Q4",
+  "flame": "M",
+  "info": {
+   "exhaust_drawn_back_pct": 4.149141830446298e-07,
+   "makeup_flamegas_pct": 29.5508155593437,
+   "sf_seat": 0.8798516145444001,
+   "sw_makeup": 0.012503735702359964,
+   "w_makeup": 0.022798802881466566,
+   "w_seat": 0.049335218038354334
+  },
+  "init_from": "fix_cpl_Q4",
+  "kv": {
+   "Q_Ls": 4.0,
+   "T_floor": 230.0,
+   "T_makeup": 130.51,
+   "T_rim_out": 128.25,
+   "T_seat_in": 236.98,
+   "T_wall": 230.0,
+   "gas_ext": "gas_M_Q4",
+   "gas_h": "M",
+   "w_in": 0.023462
+  },
+  "label": "Gas, medium flame 1.8 kW, Medium 4 L/s, V2 exterior",
+  "note": ""
+ },
+ "gas_iM_Q4_c2": {
+  "ext": "gas_cx_M_Q4_c1",
+  "fan": "Q4",
+  "flame": "M",
+  "info": {
+   "exhaust_drawn_back_pct": 5.364184258011438e-07,
+   "makeup_flamegas_pct": 29.58334964793395,
+   "sf_seat": 0.8798917716681438,
+   "sw_makeup": 0.01251793945431916,
+   "w_makeup": 0.02281366188927646,
+   "w_seat": 0.04933708898634503
+  },
+  "init_from": "gas_iM_Q4",
+  "kv": {
+   "Q_Ls": 4.0,
+   "T_floor": 230.0,
+   "T_makeup": 132.731,
+   "T_rim_out": 154.92,
+   "T_seat_in": 236.99,
+   "T_wall": 230.0,
+   "gas_ext": "gas_cx_M_Q4_c1",
+   "gas_h": "M",
+   "w_in": 0.023477
+  },
+  "label": "Gas, medium flame 1.8 kW, Medium 4 L/s, V2 exterior (coupling pass 2)",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "4",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_iM_Q6": {
+  "ext": "gas_M_Q6",
+  "fan": "Q6",
+  "flame": "M",
+  "info": {
+   "exhaust_drawn_back_pct": 2.274347072479918e-06,
+   "makeup_flamegas_pct": 24.651211917566982,
+   "sf_seat": 0.8797842890494912,
+   "sw_makeup": 0.010430370466439803,
+   "w_makeup": 0.02063440933965138,
+   "w_seat": 0.049332081312250524
+  },
+  "init_from": "gas_iM_Q4",
+  "kv": {
+   "Q_Ls": 6.0,
+   "T_floor": 230.0,
+   "T_makeup": 113.896,
+   "T_rim_out": 124.18,
+   "T_seat_in": 236.97,
+   "T_wall": 230.0,
+   "gas_ext": "gas_M_Q6",
+   "gas_h": "M",
+   "w_in": 0.021113
+  },
+  "label": "Gas, medium flame 1.8 kW, High 6 L/s, V2 exterior",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_iMv_Q3": {
+  "ext": "gas_cx_Mv_Q3",
+  "fan": "Q3",
+  "flame": "M",
+  "info": {
+   "exhaust_drawn_back_pct": 7.620740100176843e-19,
+   "makeup_flamegas_pct": 18.930561360841516,
+   "sf_seat": 0.8849819808591726,
+   "sw_makeup": 0.0080115826536831,
+   "w_makeup": 0.018120976050447532,
+   "w_seat": 0.04957429936436397
+  },
+  "init_from": "gas_iMv_Q4",
+  "kv": {
+   "Q_Ls": 3.0,
+   "T_floor": 230.0,
+   "T_makeup": 101.17,
+   "T_rim_out": 125.48,
+   "T_seat_in": 235.25,
+   "T_wall": 230.0,
+   "gas_ext": "gas_cx_Mv_Q3",
+   "gas_h": "M",
+   "w_in": 0.019169
+  },
+  "label": "Gas, medium flame 1.8 kW, Low 3 L/s, visor intake d2b",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_iMv_Q4": {
+  "ext": "gas_M_visor2",
+  "fan": "Q4",
+  "flame": "M",
+  "info": {
+   "exhaust_drawn_back_pct": 4.501369200989818e-14,
+   "makeup_flamegas_pct": 16.07889563818132,
+   "sf_seat": 0.8850400544549121,
+   "sw_makeup": 0.006804561221313203,
+   "w_makeup": 0.016871349114629425,
+   "w_seat": 0.04957700628832465
+  },
+  "init_from": "gas_iM_Q4",
+  "kv": {
+   "Q_Ls": 4.0,
+   "T_floor": 230.0,
+   "T_makeup": 90.048,
+   "T_rim_out": 122.75,
+   "T_seat_in": 235.25,
+   "T_wall": 230.0,
+   "gas_ext": "gas_M_visor2",
+   "gas_h": "M",
+   "w_in": 0.017689
+  },
+  "label": "Gas, medium flame 1.8 kW, Medium 4 L/s, visor intake d2b",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_iMv_Q6": {
+  "ext": "gas_M_visor2_Q6",
+  "fan": "Q6",
+  "flame": "M",
+  "info": {
+   "exhaust_drawn_back_pct": 2.078591571987551e-10,
+   "makeup_flamegas_pct": 11.179398536785996,
+   "sf_seat": 0.8856613757096783,
+   "sw_makeup": 0.0047305869046078705,
+   "w_makeup": 0.01473131622195081,
+   "w_seat": 0.049605968161916474
+  },
+  "init_from": "gas_iMv_Q4",
+  "kv": {
+   "Q_Ls": 6.0,
+   "T_floor": 230.0,
+   "T_makeup": 70.326,
+   "T_rim_out": 118.68,
+   "T_seat_in": 235.27,
+   "T_wall": 230.0,
+   "gas_ext": "gas_M_visor2_Q6",
+   "gas_h": "M",
+   "w_in": 0.015313
+  },
+  "label": "Gas, medium flame 1.8 kW, High 6 L/s, visor intake d2b",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_ioff_H": {
+  "ext": "gas_cx_H_Q4_c1",
+  "fan": "Q0p3",
+  "flame": "H",
+  "info": {
+   "exhaust_drawn_back_pct": 3.5135605757944605e-06,
+   "makeup_flamegas_pct": 38.66297691065784,
+   "sf_seat": 0.9694028730783667,
+   "sw_makeup": 0.019554346738378886,
+   "w_makeup": 0.030228145341906782,
+   "w_seat": 0.062491579962194684
+  },
+  "init_from": "gas_iH_Q4",
+  "kv": {
+   "Q_Ls": 0.3,
+   "T_floor": 250.0,
+   "T_makeup": 221.887,
+   "T_rim_out": 189.17,
+   "T_seat_in": 293.1,
+   "T_wall": 250.0,
+   "gas_ext": "gas_cx_H_Q4_c1",
+   "gas_h": "H",
+   "w_in": 0.040983
+  },
+  "label": "Fan stopped (plain-lid proxy: 0.3 L/s natural draught assumed), gas high flame, V2 exterior inputs of the Medium case",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_ioff_M": {
+  "ext": "gas_cx_M_Q4_c1",
+  "fan": "Q0p3",
+  "flame": "M",
+  "info": {
+   "exhaust_drawn_back_pct": 5.364184258011438e-07,
+   "makeup_flamegas_pct": 29.58334964793395,
+   "sf_seat": 0.8798917716681438,
+   "sw_makeup": 0.01251793945431916,
+   "w_makeup": 0.02281366188927646,
+   "w_seat": 0.04933708898634503
+  },
+  "init_from": "gas_iM_Q4",
+  "kv": {
+   "Q_Ls": 0.3,
+   "T_floor": 230.0,
+   "T_makeup": 132.731,
+   "T_rim_out": 154.92,
+   "T_seat_in": 236.99,
+   "T_wall": 230.0,
+   "gas_ext": "gas_cx_M_Q4_c1",
+   "gas_h": "M",
+   "w_in": 0.031655
+  },
+  "label": "Fan stopped (plain-lid proxy: 0.3 L/s natural draught assumed), gas medium flame, V2 exterior inputs of the Medium case",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "5",
+   "--it-rad",
+   "400",
+   "--it-final",
+   "600"
+  ]
+ },
+ "gas_ioff_ind": {
+  "ext": "gas_ind_Q4",
+  "fan": "Q0p3",
+  "flame": "ind",
+  "info": {
+   "exhaust_drawn_back_pct": 3.092990700820053e-07,
+   "makeup_flamegas_pct": 0.0,
+   "sf_seat": 0.0,
+   "sw_makeup": 3.010124442057177e-10,
+   "w_makeup": 0.009883597869637892,
+   "w_seat": 0.009883597562645872
+  },
+  "init_from": "fix_cpl_Q3",
+  "kv": {
+   "Q_Ls": 0.3,
+   "T_floor": 230.0,
+   "T_makeup": 36.67,
+   "T_rim_out": -1.0,
+   "T_seat_in": "None",
+   "T_wall": 180.0,
+   "gas_ext": "",
+   "gas_h": "",
+   "w_in": -1.0
+  },
+  "label": "Fan stopped (plain-lid proxy: 0.3 L/s natural draught assumed), induction (fix-study boundary conditions)",
+  "note": "",
+  "sched": [
+   "--it-main",
+   "300",
+   "--n-rad",
+   "7",
+   "--it-rad",
+   "500",
+   "--it-final",
+   "600"
+  ]
+ }
+}

@@ -1,0 +1,75 @@
+PANHALO PROJECT CHAT SUMMARY
+Prepared: November 22, 2026
+
+PROJECT DIRECTION
+PanHalo is a compact cooking-fume capture lid intended to reduce smoke, airborne grease, and cooking odors near the pan. The design pivoted away from a bulky air-curtain concept toward a transparent universal lid with a small central fan/filter module. Low cost, portability, simple assembly, and visual appeal are priorities.
+
+LID AND HOUSING
+- Explored flat glass lid with radial stand-offs, then universal silicone-rim glass lids covering roughly 8–12.5 inch pans.
+- Prototype evolved to a clear circular panel with a matte-black central blower housing and integrated handle.
+- Center mechanism was planned around a 4-inch opening, with module diameter constrained to roughly 5 inches or less.
+- Initial lid was tempered glass, which cannot safely be drilled or enlarged after tempering.
+- Supplier indicated that numerous holes near tempered-glass edges could lead to spontaneous breakage. A single smooth center cutout made before tempering was discussed as a possible production design, subject to supplier approval.
+- Clear polycarbonate, around 3 mm thick, was chosen as a practical cuttable prototype/low-volume alternative; note that heat suitability in actual cooking must be validated rather than assumed from lack of direct pan contact.
+- Discussed a bottom-side rubber perimeter ring or segmented pads rather than U-channel edge trim, since the panel edge is curved. Silicone sheet was preferred over neoprene for hot kitchen use. Perimeter makeup-air gaps and a ring of small drilled holes were both explored.
+- The final prototype photo shows a clear circular lid with a ring of small holes, matte-black center housing, radial slots, and an elongated black handle.
+
+BLOWER AND POWER
+- Compared several miniature blowers and a 120 mm axial fan.
+- Selected candidate blower specifications: 12 V DC, 0.25 A, 3 W, 3300 RPM, 18.50 CFM advertised free-air flow, 12.35 mm H2O advertised maximum static pressure, 48 dBA advertised noise; inlet diameter around 60 mm.
+- Considered one or two 18650 batteries for portable power.
+- These are catalog ratings, not measured installed airflow through the filter or capture performance.
+- Final prototype was described as somewhat loud. Potential noise sources include blower RPM, turbulence at radial slots, and airflow through small intake holes. Suggested testing lower voltage/speed, but capture must be measured at each speed.
+
+FILTER STACK DEVELOPMENT
+- Filter cartridge target: approximately 95 mm diameter, 12.5 mm total height.
+- Goal: intercept grease droplets, reduce fine smoke particles, and reduce odors.
+- Materials considered: 20-mesh metal screen; 40 PPI coarse foam; hygger 100-micron aquarium polishing pad; thin activated-carbon sheet.
+- Final proposed layer dimensions (pan to blower):
+  1. 20-mesh stainless screen: 0.75 mm
+  2. Spacer/air gap: 2.0 mm
+  3. 40 PPI foam: 4.0 mm
+  4. 100-micron pad: 3.0 mm
+  5. Activated-carbon sheet: 2.0 mm
+  6. Open support grid: 0.75 mm
+  TOTAL: 12.5 mm
+- Important technical caveat: this is a proposed prototype stack, not a validated high-efficiency smoke/odor solution. A nominal 100-micron aquarium pad is not equivalent to a fine-smoke/HEPA filter, and a 2 mm carbon sheet cannot be assumed to remove nearly all odors. Real performance depends on installed airflow, particle efficiency, carbon mass/contact time, grease loading, and bypass leakage. Filter and housing materials must also be checked for heat/fire suitability.
+- Washable metal/foam and replaceable fine media/carbon were discussed.
+
+AIRFLOW AND INTAKE
+- Goal was inward makeup-air flow under the lid toward the central suction module.
+- One design recommendation was 16 evenly spaced 5 mm holes on an outer ring; this was later reconsidered due to tempered-glass manufacturing constraints.
+- Alternative was a controlled perimeter intake through gaps in the silicone edge, potentially with segmented pads.
+- Actual flow direction and heat buildup must be tested under cooking conditions. Intake geometry alone does not guarantee that fumes cannot escape.
+
+MANUFACTURING
+- Early production target discussed: 200–300 units, with a smaller 25–50-unit test batch first.
+- Proposed low-volume approach: CNC-cut transparent polycarbonate panel, silicone perimeter contact, printed or low-volume-fabricated center module, off-the-shelf blower, and die-cut replaceable filters.
+- Longer-term option: custom tempered glass with holes cut and finished before tempering, if supplier approves geometry and safety requirements.
+
+VISUAL DESIGN AND ADVERTISING
+- Matte black was selected for the central printed module.
+- User supplied a photo of the assembled final advertising prototype on a white desk.
+- User requested an image edit changing only the large outer clear ring to black, representing the planned rubber perimeter pad.
+- The generated edited image preserves the black center module, handle, transparent inner lid, and workshop background while showing a broad matte-black outer ring.
+- The edited image is included in the accompanying ZIP archive as PanHalo_Black_Rim_Concept.png.
+
+WEBSITE / WAITLIST
+- PanHalo landing page built in Carrd, with domain getpanhalo.com registered at Network Solutions.
+- DNS setup discussed: edit Advanced DNS Records, follow the exact A/CNAME records Carrd displays, and avoid changing nameservers or domain transfer settings unnecessarily.
+- ActiveCampaign was being used to collect contacts but its trial was short. Free alternatives discussed: MailerLite, Kit/ConvertKit, beehiiv, and Tally.
+- ActiveCampaign API URL/key location discussed under Settings > Developer; API keys should be kept private.
+- Marketing goal included collecting early interest and potentially offering a $1 VIP price-lock option.
+
+CURRENT STATUS / NEXT STEPS
+- Physical prototype assembled and photographed for advertising.
+- Matte-black rim image concept generated.
+- Noise is a current concern.
+- Next engineering priorities: validate capture under real cooking, test filter pressure drop and particulate/odor removal, verify material temperatures and safety, and optimize acoustics without sacrificing capture.
+
+FILES IN ARCHIVE
+- PanHalo_Chat_Summary.txt (this document)
+- PanHalo_Black_Rim_Concept.png (generated edited advertising image)
+- PanHalo_Prototype_Original.jpeg (user-provided reference photograph)
+
+Note: This summary captures the visible conversation and design decisions, including ideas later revised. It is not a certified engineering specification or evidence of measured filtration performance.

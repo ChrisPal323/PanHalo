@@ -1,0 +1,568 @@
+{
+ "rows": [
+  {
+   "half": "lower lid",
+   "pn": "M-D01",
+   "name": "glass-dome",
+   "g": 527.99,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "M-D02",
+   "name": "seat-ring",
+   "g": 189.25,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "M-D05",
+   "name": "top-ring",
+   "g": 62.33,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "BP-17",
+   "name": "rim-screws",
+   "g": 7.79,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "S1",
+   "name": "pan-silicone",
+   "g": 78.78,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "S2",
+   "name": "seat-gasket",
+   "g": 16.56,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "S3",
+   "name": "edge-tube",
+   "g": 16.08,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "M-H01",
+   "name": "hub",
+   "g": 36.98,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "M-H02",
+   "name": "clamp-nut",
+   "g": 46.85,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "G1",
+   "name": "hub-gasket",
+   "g": 2.11,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "S7",
+   "name": "hub-spring-ring",
+   "g": 1.36,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "G2",
+   "name": "nut-gasket",
+   "g": 5.18,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "G6",
+   "name": "centring-band",
+   "g": 0.97,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "BP-50(lid)",
+   "name": "lock-screw",
+   "g": 0.3,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "M-C01",
+   "name": "cap",
+   "g": 76.41,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "M-C02",
+   "name": "nozzle-ring",
+   "g": 8.7,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "S4",
+   "name": "ring-pads",
+   "g": 0.22,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "BP-06",
+   "name": "carbon-plug",
+   "g": 24.5,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "G8",
+   "name": "carbon-wrap",
+   "g": 3.15,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "M-C04",
+   "name": "filter-frame",
+   "g": 15.43,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "BP-05",
+   "name": "pleat-pack",
+   "g": 21.0,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "G7",
+   "name": "frame-band",
+   "g": 1.69,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "S5",
+   "name": "basket-cord",
+   "g": 1.55,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "M-K01",
+   "name": "basket",
+   "g": 66.54,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "BP-28",
+   "name": "mesh-sleeve",
+   "g": 6.33,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-FW01",
+   "name": "lower-drum",
+   "g": 26.45,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-F01",
+   "name": "inlet-guard",
+   "g": 7.57,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-F02",
+   "name": "inlet-sleeve",
+   "g": 1.2,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-42",
+   "name": "seal-ring",
+   "g": 0.37,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-57",
+   "name": "guard-ring",
+   "g": 0.09,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-S01",
+   "name": "column-sleeve",
+   "g": 3.31,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-16",
+   "name": "column-screws",
+   "g": 2.85,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-T01",
+   "name": "drum-top",
+   "g": 26.7,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-18",
+   "name": "column-nuts",
+   "g": 1.0,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-18",
+   "name": "collar-nuts",
+   "g": 1.0,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-42",
+   "name": "pilaster-pads",
+   "g": 0.03,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-T02",
+   "name": "hat",
+   "g": 10.47,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-50",
+   "name": "motor",
+   "g": 16.6,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-50",
+   "name": "motor-leads",
+   "g": 0.0,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-59",
+   "name": "motor-screws",
+   "g": 0.56,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-FW03",
+   "name": "hub-cup",
+   "g": 5.83,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-59",
+   "name": "cup-screws",
+   "g": 0.24,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-FW05",
+   "name": "clamp-ring",
+   "g": 1.42,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-59",
+   "name": "clamp-screws",
+   "g": 0.42,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-FW02",
+   "name": "wheel",
+   "g": 9.41,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-16",
+   "name": "fan-board-screws",
+   "g": 1.48,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-30",
+   "name": "thermal-pad",
+   "g": 0.49,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-G01",
+   "name": "head-base",
+   "g": 9.19,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-G02",
+   "name": "head-cap",
+   "g": 9.53,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-G06",
+   "name": "light-arcs",
+   "g": 0.44,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-G03",
+   "name": "button-cap",
+   "g": 1.8,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-G05",
+   "name": "spreader-plate",
+   "g": 3.2,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-56",
+   "name": "aerogel-disc",
+   "g": 0.35,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-57",
+   "name": "head-silicone-ring",
+   "g": 0.33,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-52",
+   "name": "pack",
+   "g": 35.0,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-S02",
+   "name": "floor-spacer",
+   "g": 1.08,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-57",
+   "name": "floor-washers",
+   "g": 0.15,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-16",
+   "name": "collar-screws",
+   "g": 3.66,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-59",
+   "name": "cap-screws",
+   "g": 0.88,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-59",
+   "name": "post-nuts",
+   "g": 0.4,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-G07",
+   "name": "usb-cover",
+   "g": 0.25,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-54",
+   "name": "head-cable",
+   "g": 1.2,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-55",
+   "name": "supply-wires",
+   "g": 1.4,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-52",
+   "name": "pack-wires",
+   "g": 0.0,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-55",
+   "name": "J3-wire-link",
+   "g": 0.15,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-E02",
+   "name": "fan-board",
+   "g": 11.1,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-54",
+   "name": "fan-board-plugs",
+   "g": 0.0,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-E01",
+   "name": "head-board",
+   "g": 14.0,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "consumables",
+   "name": "sealant beads, foil tape under the head floor, polyimide tape, thread grease (est.)",
+   "g": 4.0,
+   "definition_g": 4.0,
+   "basis": "estimate (not drawn)"
+  },
+  {
+   "half": "lower lid",
+   "pn": "consumables",
+   "name": "RTV108 beads, DOWSIL 748 in the frame, PTFE grease, paint marks (est.)",
+   "g": 6.0,
+   "definition_g": 6.0,
+   "basis": "estimate (not drawn)"
+  }
+ ],
+ "total_g": 1439.65,
+ "total_g_glass_4mm": 1610.664526068001,
+ "accepted_g": 1420.0,
+ "note": "D-13: about 1.42 kg accepted for P1 with 3.0 mm glass; the 1,300 g target stays the product's"
+}

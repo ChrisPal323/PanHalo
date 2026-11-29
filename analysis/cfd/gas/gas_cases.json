@@ -1,0 +1,731 @@
+{
+ "gas_trap_M": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "rev_deg": 10.0,
+  "init_from": "fix_base10",
+  "soft_start": true,
+  "init_state_from_src": false,
+  "label": "Trap state, first attempt (exhaust estimate fed back in the captured loop ran away to about 185 C); kept as a record, not used"
+ },
+ "gas_trap": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "rev_deg": 10.0,
+  "T_exh": 75.0,
+  "init_from": "fix_base10",
+  "soft_start": true,
+  "init_state_from_src": false,
+  "label": "Trap state: medium flame, seam 10 deg (captured exhaust, exhaust held at 75 C), started from the captured field of fix_base10"
+ },
+ "gas_ind_Q4": {
+  "hob": "induction",
+  "fan": "Q4",
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction reference, Medium 4 L/s (same boundary conditions as the gas cases), started captured"
+ },
+ "gas_M_Q4": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame 1.8 kW, Medium 4 L/s"
+ },
+ "gas_H_Q4": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "init_from": "gas_trap",
+  "label": "Gas, high flame 3.5 kW, Medium 4 L/s"
+ },
+ "gas_M_Q3": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q3",
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame 1.8 kW, Low 3 L/s"
+ },
+ "gas_M_Q6": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q6",
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame 1.8 kW, High 6 L/s"
+ },
+ "gas_Ms_Q4": {
+  "hob": "gas",
+  "flame": "Ms",
+  "fan": "Q4",
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, sensitivity: 20 % more heat in the flue gas (base efficiency 30 %)"
+ },
+ "gas_ind_Q3": {
+  "hob": "induction",
+  "fan": "Q3",
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction reference, Low 3 L/s"
+ },
+ "gas_ind_Q6": {
+  "hob": "induction",
+  "fan": "Q6",
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction reference, High 6 L/s"
+ },
+ "gas_M_Q4_U20": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "U_in": 20.0,
+  "init_from": "gas_M_Q4",
+  "label": "Gas, medium flame, Medium, interior glass response 20 W/m2K (for h outside the glass)"
+ },
+ "gas_H_Q4_U20": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "U_in": 20.0,
+  "init_from": "gas_H_Q4",
+  "label": "Gas, high flame, Medium, interior glass response 20 W/m2K (for h outside the glass)"
+ },
+ "gas_M_R185": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "rim_R": 185.0,
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, Medium: flat rim deflector to r 185"
+ },
+ "gas_M_R185L": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "rim_R": 185.0,
+  "lip_drop": 15.0,
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, Medium: flat rim deflector to r 185 with a 15 mm turned-down lip"
+ },
+ "gas_H_R185": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "rim_R": 185.0,
+  "init_from": "gas_trap",
+  "label": "Gas, high flame, Medium: flat rim deflector to r 185"
+ },
+ "gas_H_R185L": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "rim_R": 185.0,
+  "lip_drop": 15.0,
+  "init_from": "gas_trap",
+  "label": "Gas, high flame, Medium: flat rim deflector to r 185 with a 15 mm turned-down lip"
+ },
+ "gas_ind_R185": {
+  "hob": "induction",
+  "fan": "Q4",
+  "rim_R": 185.0,
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction, Medium: flat rim deflector to r 185"
+ },
+ "gas_ind_R185L": {
+  "hob": "induction",
+  "fan": "Q4",
+  "rim_R": 185.0,
+  "lip_drop": 15.0,
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction, Medium: flat rim deflector to r 185 with a 15 mm turned-down lip"
+ },
+ "gas_M_R200": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "rim_R": 200.0,
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, Medium: flat rim deflector to r 200"
+ },
+ "gas_M_R200L": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "rim_R": 200.0,
+  "lip_drop": 15.0,
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, Medium: flat rim deflector to r 200 with a 15 mm turned-down lip"
+ },
+ "gas_H_R200": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "rim_R": 200.0,
+  "init_from": "gas_trap",
+  "label": "Gas, high flame, Medium: flat rim deflector to r 200"
+ },
+ "gas_H_R200L": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "rim_R": 200.0,
+  "lip_drop": 15.0,
+  "init_from": "gas_trap",
+  "label": "Gas, high flame, Medium: flat rim deflector to r 200 with a 15 mm turned-down lip"
+ },
+ "gas_ind_R200": {
+  "hob": "induction",
+  "fan": "Q4",
+  "rim_R": 200.0,
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction, Medium: flat rim deflector to r 200"
+ },
+ "gas_ind_R200L": {
+  "hob": "induction",
+  "fan": "Q4",
+  "rim_R": 200.0,
+  "lip_drop": 15.0,
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction, Medium: flat rim deflector to r 200 with a 15 mm turned-down lip"
+ },
+ "gas_M_top": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "intake": "top",
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, Medium: fresh-air intake under the grip head top cap (foot gap closed)"
+ },
+ "gas_H_top": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "intake": "top",
+  "init_from": "gas_trap",
+  "label": "Gas, high flame, Medium: fresh-air intake under the grip head top cap (foot gap closed)"
+ },
+ "gas_ind_top": {
+  "hob": "induction",
+  "fan": "Q4",
+  "intake": "top",
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction, Medium: fresh-air intake under the grip head top cap (foot gap closed)"
+ },
+ "gas_M_Q4_dr": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "draught": 0.3,
+  "init_from": "gas_M_Q4",
+  "label": "Gas, medium flame, Medium, draught: air drawn up at 0.3 m/s (range hood)"
+ },
+ "gas_ind_Q4_dr": {
+  "hob": "induction",
+  "fan": "Q4",
+  "draught": 0.3,
+  "init_from": "gas_ind_Q4",
+  "label": "Induction, Medium, draught: air drawn up at 0.3 m/s (range hood)"
+ },
+ "gas_M_Q4_fine": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "refine": 1.5,
+  "init_from": "gas_M_Q4",
+  "label": "Check: gas, medium flame, Medium, all mesh sizes divided by 1.5"
+ },
+ "gas_M_Q4_big": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "R_far": 600.0,
+  "Z_top": 700.0,
+  "init_from": "gas_M_Q4",
+  "label": "Check: gas, medium flame, Medium, larger room (r 600, top 700 mm above the glass)"
+ },
+ "gas_M_Q4_cold": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "label": "Check: gas, medium flame, Medium, cold start (from rest) instead of the trap state"
+ },
+ "gas_M_topdn": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "intake": "top",
+  "rev_deg": -30.0,
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, Medium: (d1) intake under the head top cap, seam aimed 30 deg DOWN along the dome (exhaust curtain)"
+ },
+ "gas_M_top0": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "intake": "top",
+  "rev_deg": 0.0,
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, Medium: (d2) intake under the head top cap, seam aimed horizontally"
+ },
+ "gas_M_topR200L": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "intake": "top",
+  "rim_R": 200.0,
+  "lip_drop": 15.0,
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, Medium: (d3) intake under the head top cap plus the r 200 deflector with a 15 mm lip"
+ },
+ "gas_H_topdn": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "intake": "top",
+  "rev_deg": -30.0,
+  "init_from": "gas_trap",
+  "label": "Gas, high flame, Medium: (d1) intake under the head top cap, seam aimed 30 deg DOWN along the dome (exhaust curtain)"
+ },
+ "gas_H_top0": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "intake": "top",
+  "rev_deg": 0.0,
+  "init_from": "gas_trap",
+  "label": "Gas, high flame, Medium: (d2) intake under the head top cap, seam aimed horizontally"
+ },
+ "gas_H_topR200L": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "intake": "top",
+  "rim_R": 200.0,
+  "lip_drop": 15.0,
+  "init_from": "gas_trap",
+  "label": "Gas, high flame, Medium: (d3) intake under the head top cap plus the r 200 deflector with a 15 mm lip"
+ },
+ "gas_ind_topdn": {
+  "hob": "induction",
+  "fan": "Q4",
+  "intake": "top",
+  "rev_deg": -30.0,
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction, Medium: (d1) intake under the head top cap, seam aimed 30 deg down along the dome"
+ },
+ "gas_ind_top0": {
+  "hob": "induction",
+  "fan": "Q4",
+  "intake": "top",
+  "rev_deg": 0.0,
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction, Medium: (d2) intake under the head top cap, seam aimed horizontally"
+ },
+ "gas_ind_topR200L": {
+  "hob": "induction",
+  "fan": "Q4",
+  "intake": "top",
+  "rim_R": 200.0,
+  "lip_drop": 15.0,
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction, Medium: (d3) intake under the head top cap plus the r 200 deflector with a 15 mm lip"
+ },
+ "gas_H_Q4_dr": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "draught": 0.3,
+  "init_from": "gas_H_Q4",
+  "label": "Gas, high flame, Medium, draught: air drawn up at 0.3 m/s (range hood)"
+ },
+ "gas_M_Q4_dr15": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "draught": 0.15,
+  "init_from": "gas_M_Q4",
+  "label": "Gas, medium flame, Medium, weak draught: air drawn up at 0.15 m/s"
+ },
+ "gas_M_R200L_dr": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "rim_R": 200.0,
+  "lip_drop": 15.0,
+  "draught": 0.3,
+  "init_from": "gas_M_R200L",
+  "label": "Gas, medium flame, Medium: r 200 deflector with lip, with the 0.3 m/s draught"
+ },
+ "gas_M_visor": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "intake": "visor",
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, Medium: (d2) visor intake: disc r 70-110 at z +10..+14 round the drum, inlet on its outer edge, drum foot sealed, 8.5 mm chimney gap"
+ },
+ "gas_H_visor": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "intake": "visor",
+  "init_from": "gas_trap",
+  "label": "Gas, high flame, Medium: (d2) visor intake: disc r 70-110 at z +10..+14 round the drum, inlet on its outer edge, drum foot sealed, 8.5 mm chimney gap"
+ },
+ "gas_ind_visor": {
+  "hob": "induction",
+  "fan": "Q4",
+  "intake": "visor",
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction, Medium: (d2) visor intake (disc r 70-110 at z +10..+14, inlet on its outer edge)"
+ },
+ "gas_M_visor2": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 125.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 105.0
+  },
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, Medium: (d2b) visor intake: disc r 85-125 at z +12..+16, inlet on its top face r 105-125, 23.5 mm chimney gap"
+ },
+ "gas_H_visor2": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 125.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 105.0
+  },
+  "init_from": "gas_trap",
+  "label": "Gas, high flame, Medium: (d2b) visor intake: disc r 85-125 at z +12..+16, inlet on its top face r 105-125, 23.5 mm chimney gap"
+ },
+ "gas_ind_visor2": {
+  "hob": "induction",
+  "fan": "Q4",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 125.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 105.0
+  },
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction, Medium: (d2b) visor intake: disc r 85-125, inlet on its top face r 105-125"
+ },
+ "gas_M_visor3": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 125.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 92.0,
+   "r_in2": 112.0,
+   "fence_h": 12.0,
+   "fence_t": 1.5
+  },
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, Medium: (d2c) visor intake: disc r 85-125 at z +12..+16, inlet on its top face r 92-112, 12 mm fence at the outer edge, 23.5 mm chimney"
+ },
+ "gas_H_visor3": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 125.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 92.0,
+   "r_in2": 112.0,
+   "fence_h": 12.0,
+   "fence_t": 1.5
+  },
+  "init_from": "gas_trap",
+  "label": "Gas, high flame, Medium: (d2c) visor intake: disc r 85-125 at z +12..+16, inlet on its top face r 92-112, 12 mm fence at the outer edge, 23.5 mm chimney"
+ },
+ "gas_ind_visor3": {
+  "hob": "induction",
+  "fan": "Q4",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 125.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 92.0,
+   "r_in2": 112.0,
+   "fence_h": 12.0,
+   "fence_t": 1.5
+  },
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction, Medium: (d2c) visor intake: disc r 85-125, inlet on its top face r 92-112, 12 mm fence at the outer edge"
+ },
+ "gas_M_visor2R": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 125.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 105.0
+  },
+  "rim_R": 200.0,
+  "lip_drop": 15.0,
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, Medium: (d2b) visor intake combined with the r 200 deflector and its 15 mm lip"
+ },
+ "gas_M_visor4": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 140.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 115.0
+  },
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, Medium: (d2d) larger visor: disc r 85-140 at z +12..+16, inlet on its top face r 115-140, 23.5 mm chimney"
+ },
+ "gas_ind_visor4": {
+  "hob": "induction",
+  "fan": "Q4",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 140.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 115.0
+  },
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction, Medium: (d2d) larger visor, disc r 85-140, inlet on its top face r 115-140"
+ },
+ "gas_H_visor4": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 140.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 115.0
+  },
+  "init_from": "gas_trap",
+  "label": "Gas, high flame, Medium: (d2d) larger visor: disc r 85-140, inlet on its top face r 115-140"
+ },
+ "gas_ind_visor2_Q3": {
+  "hob": "induction",
+  "fan": "Q3",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 125.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 105.0
+  },
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction, Low 3 L/s: (d2b) visor intake, started from the captured field of fix_base10"
+ },
+ "gas_ind_visor2_Q6": {
+  "hob": "induction",
+  "fan": "Q6",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 125.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 105.0
+  },
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction, High 6 L/s: (d2b) visor intake, started from the captured field of fix_base10"
+ },
+ "gas_M_visor2_Q6": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q6",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 125.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 105.0
+  },
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, High 6 L/s: (d2b) visor intake"
+ },
+ "gas_M_visor2_Q3": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q3",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 125.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 105.0
+  },
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, Low 3 L/s: (d2b) visor intake"
+ },
+ "gas_M_visor5": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 125.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 100.0,
+   "r_in2": 115.0
+  },
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame, Medium: (d2e) visor intake: disc r 85-125, inlet on its top face r 100-115, outer 10 mm solid, 23.5 mm chimney"
+ },
+ "gas_ind_visor5": {
+  "hob": "induction",
+  "fan": "Q4",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 125.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 100.0,
+   "r_in2": 115.0
+  },
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Induction, Medium: (d2e) visor intake: disc r 85-125, inlet on its top face r 100-115"
+ },
+ "gas_M_visor2_fine": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 125.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 105.0
+  },
+  "refine": 1.5,
+  "init_from": "gas_M_visor2",
+  "label": "Check: gas, medium flame, Medium, visor intake (d2b), all mesh sizes divided by 1.5"
+ },
+ "gas_M_plain": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "intake": "none",
+  "init_from": "gas_trap",
+  "label": "Plain lid on gas, medium flame: no fan, no exhaust, no inlet (the drum and head stand in for a knob)"
+ },
+ "gas_H_plain": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "intake": "none",
+  "init_from": "gas_trap",
+  "label": "Plain lid on gas, high flame: no fan, no exhaust, no inlet (the drum and head stand in for a knob)"
+ },
+ "gas_M_visor2_big": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "intake": "visor",
+  "visor": {
+   "r0": 85.0,
+   "r1": 125.0,
+   "z0": 12.0,
+   "z1": 16.0,
+   "face": "top",
+   "r_in": 105.0
+  },
+  "R_far": 600.0,
+  "Z_top": 700.0,
+  "init_from": "gas_M_visor2",
+  "label": "Check: gas, medium flame, Medium, visor intake (d2b), larger room (r 600, top 700 mm above the glass)"
+ },
+ "gas_H_Q4_big": {
+  "hob": "gas",
+  "flame": "H",
+  "fan": "Q4",
+  "R_far": 600.0,
+  "Z_top": 700.0,
+  "init_from": "gas_H_Q4",
+  "label": "Check: gas, high flame, Medium, larger room (r 600, top 700 mm above the glass)"
+ },
+ "gas_M_Q4_big2": {
+  "hob": "gas",
+  "flame": "M",
+  "fan": "Q4",
+  "R_far": 600.0,
+  "Z_top": 700.0,
+  "init_from": "gas_M_Q4_big",
+  "label": "Check: gas, medium flame, Medium, larger room (r 600, top 700 mm), continued from gas_M_Q4_big by a further 2400 iterations"
+ }
+}

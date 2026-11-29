@@ -1,0 +1,187 @@
+{
+ "desktop-light": {
+  "msgs": [
+   "error: Failed to load resource: net::ERR_FAILED"
+  ],
+  "failed": [
+   "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js net::ERR_FAILED"
+  ],
+  "overflow": {
+   "scrollWidth": 1440,
+   "clientWidth": 1440
+  },
+  "offenders": [],
+  "fonts": {
+   "plex": true,
+   "mono": true,
+   "archivo": true
+  },
+  "unfilled": [],
+  "theme": {
+   "dataTheme": "light",
+   "bg": "rgb(243, 239, 230)",
+   "ink": "rgb(28, 27, 24)"
+  },
+  "airflowAnimates": true,
+  "fixStamp": "Simulated (CFD), coupled final run · the fix · Medium 4.0 L/s · outline CAD v4",
+  "tooltip": "8.8 PaFlame-trap meshsmoky-air path · 7 % of the total",
+  "noiseTooltip": "4.00 L/s · Medium46.9 dBA production fan (43–51)prototype fan cannot reach this flow",
+  "demo1": "On at Medium (4.0 L/s).",
+  "demo2": "High (6.0 L/s).",
+  "demo3": "Off, but the lid is hot: the fan runs on at Low to cool it (slow breathing), until the air inside is below 45 °C or for at most 15 min.",
+  "viewerFallback": "pv pv-failed | 3D is not available here: the 3D library did not load. The still image stays in place."
+ },
+ "desktop-dark": {
+  "msgs": [
+   "error: Failed to load resource: net::ERR_FAILED"
+  ],
+  "failed": [
+   "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js net::ERR_FAILED"
+  ],
+  "overflow": {
+   "scrollWidth": 1440,
+   "clientWidth": 1440
+  },
+  "offenders": [],
+  "fonts": {
+   "plex": true,
+   "mono": true,
+   "archivo": true
+  },
+  "unfilled": [],
+  "theme": {
+   "dataTheme": "dark",
+   "bg": "rgb(21, 20, 18)",
+   "ink": "rgb(237, 231, 219)"
+  },
+  "airflowAnimates": true,
+  "fixStamp": "Simulated (CFD), coupled final run · the fix · Medium 4.0 L/s · outline CAD v4",
+  "tooltip": "8.8 PaFlame-trap meshsmoky-air path · 7 % of the total",
+  "noiseTooltip": "4.00 L/s · Medium46.9 dBA production fan (43–51)prototype fan cannot reach this flow",
+  "demo1": "On at Medium (4.0 L/s).",
+  "demo2": "High (6.0 L/s).",
+  "demo3": "Off, but the lid is hot: the fan runs on at Low to cool it (slow breathing), until the air inside is below 45 °C or for at most 15 min.",
+  "viewerFallback": "pv pv-failed | 3D is not available here: the 3D library did not load. The still image stays in place."
+ },
+ "phone-light": {
+  "msgs": [
+   "error: Failed to load resource: net::ERR_FAILED"
+  ],
+  "failed": [
+   "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js net::ERR_FAILED"
+  ],
+  "overflow": {
+   "scrollWidth": 390,
+   "clientWidth": 390
+  },
+  "offenders": [],
+  "fonts": {
+   "plex": true,
+   "mono": true,
+   "archivo": true
+  },
+  "unfilled": [],
+  "theme": {
+   "dataTheme": "light",
+   "bg": "rgb(243, 239, 230)",
+   "ink": "rgb(28, 27, 24)"
+  },
+  "airflowAnimates": true,
+  "fixStamp": "Simulated (CFD), coupled final run · the fix · Medium 4.0 L/s · outline CAD v4",
+  "tooltip": "8.8 PaFlame-trap meshsmoky-air path · 7 % of the total",
+  "noiseTooltip": "3.25 L/s44.1 dBA production fan (40–48)51.6 dBA prototype fan",
+  "demo1": "On at Medium (4.0 L/s).",
+  "demo2": "High (6.0 L/s).",
+  "demo3": "Off, but the lid is hot: the fan runs on at Low to cool it (slow breathing), until the air inside is below 45 °C or for at most 15 min.",
+  "viewerFallback": "pv pv-failed | 3D is not available here: the 3D library did not load. The still image stays in place."
+ },
+ "phone-dark": {
+  "msgs": [
+   "error: Failed to load resource: net::ERR_FAILED"
+  ],
+  "failed": [
+   "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js net::ERR_FAILED"
+  ],
+  "overflow": {
+   "scrollWidth": 390,
+   "clientWidth": 390
+  },
+  "offenders": [],
+  "fonts": {
+   "plex": true,
+   "mono": true,
+   "archivo": true
+  },
+  "unfilled": [],
+  "theme": {
+   "dataTheme": "dark",
+   "bg": "rgb(21, 20, 18)",
+   "ink": "rgb(237, 231, 219)"
+  },
+  "airflowAnimates": true,
+  "fixStamp": "Simulated (CFD), coupled final run · the fix · Medium 4.0 L/s · outline CAD v4",
+  "tooltip": "8.8 PaFlame-trap meshsmoky-air path · 7 % of the total",
+  "noiseTooltip": "3.25 L/s44.1 dBA production fan (40–48)51.6 dBA prototype fan",
+  "demo1": "On at Medium (4.0 L/s).",
+  "demo2": "High (6.0 L/s).",
+  "demo3": "Off, but the lid is hot: the fan runs on at Low to cool it (slow breathing), until the air inside is below 45 °C or for at most 15 min.",
+  "viewerFallback": "pv pv-failed | 3D is not available here: the 3D library did not load. The still image stays in place."
+ },
+ "narrow-light": {
+  "msgs": [
+   "error: Failed to load resource: net::ERR_FAILED"
+  ],
+  "failed": [
+   "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js net::ERR_FAILED"
+  ],
+  "overflow": {
+   "scrollWidth": 360,
+   "clientWidth": 360
+  },
+  "offenders": [],
+  "fonts": {
+   "plex": true,
+   "mono": true,
+   "archivo": true
+  },
+  "unfilled": [],
+  "theme": {
+   "dataTheme": "light",
+   "bg": "rgb(243, 239, 230)",
+   "ink": "rgb(28, 27, 24)"
+  },
+  "airflowAnimates": true,
+  "fixStamp": "Simulated (CFD), coupled final run · the fix · Medium 4.0 L/s · outline CAD v4",
+  "tooltip": "8.8 PaFlame-trap meshsmoky-air path · 7 % of the total",
+  "noiseTooltip": "3.25 L/s44.1 dBA production fan (40–48)51.6 dBA prototype fan",
+  "demo1": "On at Medium (4.0 L/s).",
+  "demo2": "High (6.0 L/s).",
+  "demo3": "Off, but the lid is hot: the fan runs on at Low to cool it (slow breathing), until the air inside is below 45 °C or for at most 15 min.",
+  "viewerFallback": "pv pv-failed | 3D is not available here: the 3D library did not load. The still image stays in place."
+ },
+ "viewer-desktop-light": {
+  "msgs": [],
+  "loadSeconds": 3.23,
+  "state": "pv pv-ready",
+  "explodeChanges": true,
+  "highlightChanges": true,
+  "dragChanges": true
+ },
+ "viewer-desktop-dark": {
+  "msgs": [],
+  "loadSeconds": 3.291,
+  "state": "pv pv-ready",
+  "explodeChanges": true,
+  "highlightChanges": true,
+  "dragChanges": true
+ },
+ "viewer-phone-light": {
+  "msgs": [],
+  "loadSeconds": 3.01,
+  "state": "pv pv-ready",
+  "explodeChanges": true,
+  "highlightChanges": true,
+  "dragChanges": true
+ },
+ "noWebGL": "pv pv-failed | This browser has no 3D graphics (WebGL), so the still image stays in place."
+}

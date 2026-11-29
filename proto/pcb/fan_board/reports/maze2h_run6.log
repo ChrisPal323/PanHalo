@@ -1,0 +1,12 @@
+maze: DRV_AVDD: joined [TP8.1] with 1.4 mm, 0 via(s), width 0.15
+maze: DRV_AVDD: joined [R16.1, TP8.1] with 3.8 mm, 1 via(s), width 0.15
+maze: DRV_AVDD: joined [C24.1, U1.27] with 5.4 mm, 0 via(s), width 0.15
+maze: DRV_SCL: joined [U1.31] with 34.5 mm, 3 via(s), width 0.15
+maze: DRV_SDA: joined [U1.30] with 5.7 mm, 0 via(s), width 0.15
+maze: FG_NFAULT: joined [R20.2, U1.29] with 6.2 mm, 2 via(s), width 0.15
+maze: HALL: NO PATH from [R15.1] (width 0.15)
+maze: SDA: NO PATH from [U4.6] (width 0.15)
+maze: SDA: NO PATH from [U4.6] (width 0.15)
+cleanup: removed 4 dangling track or via piece(s)
+maze2: nets still in pieces ['HALL', 'SDA']; 0 dangling removed; mask strips 114; unconnected after fill: 5
+DONE

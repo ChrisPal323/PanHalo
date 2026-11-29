@@ -1,0 +1,44 @@
+label 'J1' (F) at (18.00, 10.40) rot 0, 0.00 from its wanted place
+label '1' (F) at (17.89, 0.97) rot 0, 3.75 from its wanted place
+label 'J2 SUPPLY' (F) at (-0.10, 22.00) rot 0, 0.00 from its wanted place
+label '+' (F) at (-2.10, 20.00) rot 0, 0.00 from its wanted place
+label '-' (F) at (1.90, 20.00) rot 0, 0.00 from its wanted place
+label 'J3' (F) at (-10.80, -18.00) rot 90, 0.00 from its wanted place
+label 'J4 HEAD' (F) at (4.00, -18.00) rot 0, 0.00 from its wanted place
+label '1' (F) at (1.00, -9.55) rot 0, 1.25 from its wanted place
+label 'J5 DRUM' (F) at (14.93, -12.15) rot 0, 0.75 from its wanted place
+label '1' (F) at (11.47, -3.55) rot 0, 0.50 from its wanted place
+label 'J6' (F) at (-20.63, -3.26) rot 0, 0.75 from its wanted place
+label '1' (F) at (-11.97, 1.17) rot 90, 0.50 from its wanted place
+label 'ESC' (F) at (-10.28, 1.31) rot 90, 2.75 from its wanted place
+label 'M-E02 rev 1' (B) at (-2.88, 21.22) rot 0, 0.25 from its wanted place
+label '2026-11-28' (B) at (14.36, -14.23) rot 0, 1.00 from its wanted place
+label 'ESC PADS' (B) at (11.51, 17.75) rot 0, 2.50 from its wanted place
+label 'VBAT' (F) at (-9.24, 20.68) rot 90, 4.00 from its wanted place
+label '9V' (F) at (-11.08, 17.24) rot 90, 0.00 from its wanted place
+label '9VF' (B) at (-15.83, -8.52) rot 0, 3.00 from its wanted place
+label 'VM' (F) at (-7.53, -12.06) rot 90, 3.25 from its wanted place
+label 'GND' (F) at (15.04, 11.36) rot 90, 2.50 from its wanted place
+label 'GND' (B) at (15.54, 8.46) rot 0, 2.50 from its wanted place
+label '3V3' (F) at (-0.67, -7.49) rot 0, 2.00 from its wanted place
+LABEL NOT PLACED (no free spot within 4.0 mm): 'AVDD' (F) near (-4.180709538742193, -7.166930637843762)
+LABEL NOT PLACED (no free spot within 4.0 mm): 'SDA' (B) near (13.191206885853516, 5.095242581962861)
+label 'SCL' (B) at (13.32, -9.20) rot 90, 3.00 from its wanted place
+label 'FG' (F) at (-7.58, -10.16) rot 90, 3.75 from its wanted place
+label 'SPD' (B) at (-9.19, -14.82) rot 0, 3.00 from its wanted place
+LABEL NOT PLACED (no free spot within 4.0 mm): 'DRVOFF' (F) near (-4.771655941875377, 1.908662376750149)
+LABEL NOT PLACED (no free spot within 4.0 mm): 'SOX' (F) near (-7.759188975271457, -0.98711575720909)
+label 'EFEN' (F) at (-13.92, -11.31) rot 90, 2.50 from its wanted place
+LABEL NOT PLACED (no free spot within 4.0 mm): 'HALL' (F) near (16.607444443231678, -1.3111140349919745)
+label 'BUCK' (F) at (6.70, -3.67) rot 0, 1.00 from its wanted place
+label 'TEST' (F) at (-4.50, 20.12) rot 0, 3.25 from its wanted place
+label 'U' (B) at (14.75, 10.10) rot 0, 0.50 from its wanted place
+label 'V' (B) at (14.68, 12.43) rot 90, 0.50 from its wanted place
+label 'W' (B) at (18.80, -1.43) rot 0, 2.75 from its wanted place
+label 'VM' (B) at (2.34, -18.40) rot 0, 0.75 from its wanted place
+label 'G' (B) at (-17.42, 9.85) rot 0, 0.50 from its wanted place
+label 'SPD' (B) at (-0.31, -17.86) rot 0, 0.75 from its wanted place
+round 0: footprint silk of J2 moved to Fab (silk_overlap)
+round 0: footprint silk of L1 moved to Fab (silk_overlap)
+round 0: footprint silk of U5 moved to Fab (silk_over_copper)
+round 0: footprint silk of U1 moved to Fab (silk_over_copper)

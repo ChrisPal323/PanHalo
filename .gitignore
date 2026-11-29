@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+# raw CFD case data (5 GB): regenerable from the scripts; reports, scripts and figures are kept
+analysis/cfd/**
+!analysis/cfd/**/
+!analysis/cfd/**/*.md
+!analysis/cfd/**/*.py
+!analysis/cfd/**/*.png
+!analysis/cfd/**/*.svg
+!analysis/cfd/**/*.json
+!analysis/cfd/**/*.csv
+!analysis/cfd/**/*.txt
+analysis/cfd/**/cases/
+analysis/cfd/**/processor*/
+analysis/cfd/**/postProcessing/
+analysis/cfd/**/polyMesh/
+# big assembly STEPs: the zipped copies are kept, the parts' STEPs are kept, all regenerable by export.py
+cad/out_v3/panhalo_v3_assembly.step
+cad/out_v4/panhalo_v4_assembly.step
+proto/cad/p1/out/P1_assembly_r2.step
+proto/cad/p1/out/P1_assembly_r3.step
+proto/cad/p1/out/P1_upper_lid_r3.step

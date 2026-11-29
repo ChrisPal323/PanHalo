@@ -1,0 +1,11 @@
+NET T_RETURN  J1.2 RT1.1 TP2.1
+NET T_SENSE   J1.1 RT1.2 TP1.1
+ok   J1.1  want T_SENSE   have T_SENSE   probe cable pin 1 = sensor [DEF 5.5]; fan board J6.1 T_EXH, Hall board J2.1 T_INTAKE
+ok   J1.2  want T_RETURN  have T_RETURN  probe cable pin 2 = GND at the far end [DEF 5.5]
+ok   RT1.1  want T_RETURN  have T_RETURN  NTC end at the neck's tip, to the return wire (DESIGN 4)
+ok   RT1.2  want T_SENSE   have T_SENSE   NTC end to the signal wire
+ok   TP1.1  want T_SENSE   have T_SENSE   test pad
+ok   TP2.1  want T_RETURN  have T_RETURN  test pad
+ok   RT1  footprint sensor:NTC_0402_NCU15  LCSC C333993  NCU15XH103F6SRC
+ok   J1   footprint sensor:PicoBlade_53261-0271_EdgeMouth_W8  LCSC C177225  53261-0271
+RESULT: 6 pins and 2 parts checked, 0 differences

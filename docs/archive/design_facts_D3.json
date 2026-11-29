@@ -1,0 +1,3194 @@
+[
+ {
+  "id": "spec_revision",
+  "label": "Specification revision these facts belong to",
+  "value": "D3",
+  "unit": "-",
+  "basis": "decision",
+  "source": "docs/V2_design_spec.md header (23 Nov 2026)"
+ },
+ {
+  "id": "dim_height_above_glass",
+  "label": "Height of the power puck above the glass at the hole",
+  "value": 60,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §8.5; spec §2.4, §3.2"
+ },
+ {
+  "id": "dim_height_above_pan_rim",
+  "label": "Total height above the rim of a 10 in pan",
+  "value": 126,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §8.5; cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts) (126.0)"
+ },
+ {
+  "id": "dim_height_above_pan_rim_11in",
+  "label": "Total height above the rim of an 11 in pan",
+  "value": 133.0,
+  "unit": "mm",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "dim_height_above_pan_rim_12in",
+  "label": "Total height above the rim of a 12 in pan",
+  "value": 133.4,
+  "unit": "mm",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "dim_height_above_pan_rim_12p5in",
+  "label": "Total height above the rim of a 12.5 in pan",
+  "value": 133.9,
+  "unit": "mm",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "dim_proportion_ratio",
+  "label": "Height above the 10 in pan rim / lid diameter (rule: at most 0.38); 0.382 with a 330 mm lid",
+  "value": 0.38,
+  "unit": "-",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts) (332 mm lid); spec §1.3 R19; Issue 7"
+ },
+ {
+  "id": "dim_proportion_ratio_larger_pans",
+  "label": "Height above the pan rim / lid diameter on the 11 / 12 / 12.5 in seats",
+  "value": "0.401 / 0.402 / 0.403",
+  "unit": "-",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts); spec Issue 7"
+ },
+ {
+  "id": "dim_tray_below_glass",
+  "label": "Basket tray underside below the glass at the hole edge",
+  "value": 36,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §8.3, 9.2; spec §3.2"
+ },
+ {
+  "id": "dim_food_headroom",
+  "label": "Food headroom requirement: tray underside above the pan-rim plane, every pan (10 in worst case)",
+  "value": 30,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §8.1, 9.2; spec §1.3 R20"
+ },
+ {
+  "id": "dim_food_headroom_10in",
+  "label": "Food headroom on the 10 in seat (tray underside above the pan-rim plane)",
+  "value": 30.0,
+  "unit": "mm",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "dim_food_headroom_11in",
+  "label": "Food headroom on the 11 in seat",
+  "value": 37.0,
+  "unit": "mm",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "dim_food_headroom_12in",
+  "label": "Food headroom on the 12 in seat",
+  "value": 37.4,
+  "unit": "mm",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "dim_food_headroom_12p5in",
+  "label": "Food headroom on the 12.5 in seat",
+  "value": 37.9,
+  "unit": "mm",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "dim_glass_headroom_basket_edge",
+  "label": "Glass underside above the 10 in pan-rim plane at the basket edge (r 74)",
+  "value": 52.2,
+  "unit": "mm",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts) (52.2)"
+ },
+ {
+  "id": "dim_glass_headroom_r100",
+  "label": "Glass underside / top above the 10 in pan-rim plane at r 100 (rule: 38; holds to about r 98 on the underside)",
+  "value": "36.5 / 40.2",
+  "unit": "mm",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §3.2; Issue 6"
+ },
+ {
+  "id": "dim_lid_diameter",
+  "label": "Overall lid diameter (rim OD), about",
+  "value": 330,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §8.4"
+ },
+ {
+  "id": "dim_lid_diameter_cad",
+  "label": "Overall lid diameter as drawn",
+  "value": 332,
+  "unit": "mm",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "dim_rim_radius",
+  "label": "Rim radial extent",
+  "value": "126-165",
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §8.4"
+ },
+ {
+  "id": "dim_rim_seat_radii",
+  "label": "Rim seat radii for 10 / 11 / 12 / 12.5 in pans (about)",
+  "value": "128 / 139 / 149 / 158",
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §8.4"
+ },
+ {
+  "id": "dim_pan_rim_plane_z",
+  "label": "Pan-rim plane z on the 10 / 11 / 12 / 12.5 in seats (z = 0 at the glass top at the hole edge)",
+  "value": "-66.0 / -73.0 / -73.4 / -73.9",
+  "unit": "mm",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "dim_rim_trim",
+  "label": "Rim brushed-stainless trim band, thickness x width (baseline; rolled edge over a moulded bead, no adhesive)",
+  "value": "0.3 x 18-20",
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §8.4, 9.8"
+ },
+ {
+  "id": "dim_pan_sizes",
+  "label": "Pan sizes sealed",
+  "value": "10 / 11 / 12 / 12.5",
+  "unit": "in",
+  "basis": "decision",
+  "source": "lead decisions §8.4; spec §1.3 R28"
+ },
+ {
+  "id": "dim_pan_sizes_cm",
+  "label": "Pan sizes sealed, metric",
+  "value": "25.4 / 27.9 / 30.5 / 31.8",
+  "unit": "cm",
+  "basis": "calc",
+  "source": "spec §1.1"
+ },
+ {
+  "id": "dim_glass_diameter",
+  "label": "Glass diameter",
+  "value": 280,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions D2, §8.2; spec §3.1"
+ },
+ {
+  "id": "dim_glass_hole",
+  "label": "Glass centre hole diameter",
+  "value": 92,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions D2; spec §3.1"
+ },
+ {
+  "id": "dim_glass_thickness",
+  "label": "Glass thickness (baseline; 3.2 mm with the trim band exceeds the mass limit)",
+  "value": 3.0,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §8.2, 9.8; spec §3.1"
+ },
+ {
+  "id": "dim_glass_sphere_radius",
+  "label": "Glass dome sphere radius",
+  "value": 172,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §8.2; spec §3.1"
+ },
+ {
+  "id": "dim_glass_rise",
+  "label": "Glass drop from hole edge to glass edge",
+  "value": 65.8,
+  "unit": "mm",
+  "basis": "calc",
+  "source": "spec §3.1"
+ },
+ {
+  "id": "dim_hole_ratio",
+  "label": "Hole-to-glass diameter ratio (limit 0.333)",
+  "value": 0.329,
+  "unit": "-",
+  "basis": "calc",
+  "source": "spec §3.1"
+ },
+ {
+  "id": "dim_glass_slope_clamp",
+  "label": "Glass slope at the clamp, r 46 to 56",
+  "value": "15.5-19.0",
+  "unit": "deg",
+  "basis": "calc",
+  "source": "spec §3.1"
+ },
+ {
+  "id": "dim_puck_diameter",
+  "label": "Puck diameter",
+  "value": 123,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §4; spec §2.4"
+ },
+ {
+  "id": "dim_puck_top",
+  "label": "Puck top above the glass",
+  "value": 27,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §8.5; spec §3.2 row 7"
+ },
+ {
+  "id": "dim_puck_top_edge_radius",
+  "label": "Puck top-edge radius (about)",
+  "value": 6,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §4; spec §2.4"
+ },
+ {
+  "id": "dim_puck_crown",
+  "label": "Puck top crown",
+  "value": 1,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §4; spec §2.4"
+ },
+ {
+  "id": "dim_exhaust_reveal",
+  "label": "Clean-air outlet (exhaust reveal) height, 360 degrees",
+  "value": 5,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §4; spec §3.2 row 8"
+ },
+ {
+  "id": "dim_exhaust_reveal_cad",
+  "label": "Clean-air outlet height as drawn in CAD v3 (differs from the decision record; open)",
+  "value": 4.0,
+  "unit": "mm",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts); spec Issue 3"
+ },
+ {
+  "id": "dim_inlet_gap",
+  "label": "Fresh-air inlet (shadow gap) effective height, 360 degrees (CAD v3 shortest gap 10.3 mm)",
+  "value": 6.5,
+  "unit": "mm",
+  "basis": "estimate",
+  "source": "spec §3.2 row 16"
+ },
+ {
+  "id": "dim_grip_head",
+  "label": "Grip head disc, diameter x height (about)",
+  "value": "74 x 23",
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §4, §8.5; spec §2.4"
+ },
+ {
+  "id": "dim_neck",
+  "label": "Neck diameter x height (recessed, black)",
+  "value": "50 x 10",
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §4, §8.5; spec §2.4"
+ },
+ {
+  "id": "dim_finger_clearance",
+  "label": "Finger clearance under the grip head (K14 recommends 12-14)",
+  "value": "10.2-10.4",
+  "unit": "mm",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts); spec Issue 14"
+ },
+ {
+  "id": "dim_button_cap",
+  "label": "Flush floating cap button diameter",
+  "value": 44,
+  "unit": "mm",
+  "basis": "cad",
+  "source": "spec §3.2 row 3"
+ },
+ {
+  "id": "dim_halo_ring",
+  "label": "Halo chamfer ring, inner-outer diameter (45 degree face)",
+  "value": "66-74",
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions §3-4; spec §7.7"
+ },
+ {
+  "id": "dim_halo_segments",
+  "label": "Halo light-ring segments",
+  "value": 3,
+  "unit": "count",
+  "basis": "decision",
+  "source": "lead decisions §3"
+ },
+ {
+  "id": "dim_bands_elevation",
+  "label": "Bands in side elevation above the glass (maximum)",
+  "value": 3,
+  "unit": "count",
+  "basis": "decision",
+  "source": "lead decisions §4"
+ },
+ {
+  "id": "dim_basket_diameter",
+  "label": "Basket cup diameter",
+  "value": 148,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions 9.2; spec §3.2 row 34"
+ },
+ {
+  "id": "dim_basket_band",
+  "label": "Basket perforated band height (z -22.5 to -34), about 40 % open",
+  "value": 11.5,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions 9.2"
+ },
+ {
+  "id": "dim_basket_sheet",
+  "label": "Basket sheet thickness, 304",
+  "value": 0.35,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions 9.2"
+ },
+ {
+  "id": "dim_fan_wheel",
+  "label": "Fan wheel diameter (backward-curved, scroll-less)",
+  "value": 80,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions D6; spec §5.1"
+ },
+ {
+  "id": "dim_airwash_slot",
+  "label": "Air-wash slot vertical gap at r 42 / posts r 58 / exit r 74 (lead: exit about 4 mm)",
+  "value": "6.5 / 6.1 / 3.7",
+  "unit": "mm",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts); spec §3.2 row 26; Issue 5"
+ },
+ {
+  "id": "dim_slot_exit_radius",
+  "label": "Air-wash slot exit radius",
+  "value": 74,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions 9.2"
+ },
+ {
+  "id": "dim_cap_cone",
+  "label": "Cartridge cap top (slot floor): cone from (r 42, z -13.5) to (r 74, z -17.5)",
+  "value": "-13.5 to -17.5",
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions 9.2"
+ },
+ {
+  "id": "dim_down_gap",
+  "label": "Down-gap between basket wall and filter frame / clear of the flame-trap sleeve",
+  "value": "3.6 / 2.93",
+  "unit": "mm",
+  "basis": "calc",
+  "source": "lead decisions 9.2; analysis/spec_v2/v3_spec_results.json; CAD v3 2.85 mm clear; Issue 4"
+ },
+ {
+  "id": "dim_dirty_plenum",
+  "label": "Dirty plenum height under the pack (z -31 to -35; CAD v3 4.65 mm to the tray top)",
+  "value": 4.0,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions 9.2; Issue 8"
+ },
+ {
+  "id": "dim_chimney_foot",
+  "label": "Clean plenum height under the chimney foot (honeycomb face z -15.5 to pack top z -21)",
+  "value": 5.5,
+  "unit": "mm",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts) (5.5)"
+ },
+ {
+  "id": "dim_dome_air_volume",
+  "label": "Air under the dome with a 12.5 in pan (about)",
+  "value": 5,
+  "unit": "L",
+  "basis": "decision",
+  "source": "lead decisions §8.7; spec §0.2"
+ },
+ {
+  "id": "dim_dome_air_volume_10in",
+  "label": "Air under the dome with a 10 in pan (assumed 45 mm deep skillet)",
+  "value": 3.5,
+  "unit": "L",
+  "basis": "estimate",
+  "source": "analysis/model v2_final.dome_volume_L; spec §6.3"
+ },
+ {
+  "id": "dome_air_change_medium",
+  "label": "Dome air changes per second at Medium 4.0 L/s (5 L dome), design intent with the air-wash working",
+  "value": 1.02,
+  "unit": "1/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.3"
+ },
+ {
+  "id": "dome_air_change_medium_10in",
+  "label": "Dome air changes per second at Medium 4.0 L/s on a 10 in pan (3.5 L), design intent",
+  "value": 1.47,
+  "unit": "1/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.3"
+ },
+ {
+  "id": "mass_glass",
+  "label": "Glass, 3.0 mm, R 172, with frit",
+  "value": 541.4,
+  "unit": "g",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "mass_glass_3p2",
+  "label": "Glass, 3.2 mm option (calculated)",
+  "value": 569,
+  "unit": "g",
+  "basis": "calc",
+  "source": "spec §3.1"
+ },
+ {
+  "id": "mass_rim",
+  "label": "Silicone rim, 4 seats",
+  "value": 94.2,
+  "unit": "g",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "mass_rim_trim",
+  "label": "Rim stainless trim band",
+  "value": 45.1,
+  "unit": "g",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "mass_hub_nut_gaskets",
+  "label": "Hub, clamp nut and glass gaskets (gaskets at 1.2 mm)",
+  "value": 67.5,
+  "unit": "g",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "mass_gasket_allowance",
+  "label": "Added mass of 1.5-2 mm glass gaskets (lead 9.8) over the 1.2 mm drawn",
+  "value": "2.7-7.2",
+  "unit": "g",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §4.2; Issue 2"
+ },
+ {
+  "id": "mass_dome_assembly",
+  "label": "Dome assembly (glass, rim, trim, hub, nut, gaskets)",
+  "value": 748.1,
+  "unit": "g",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "mass_basket",
+  "label": "Basket and flame-trap sleeve, 148 mm",
+  "value": 64.0,
+  "unit": "g",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "mass_cartridge",
+  "label": "Cartridge (consumable): flat mini-pleat disc, frame, potting, cap, chimney, honeycomb",
+  "value": 83.2,
+  "unit": "g",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "mass_cartridge_estimate",
+  "label": "Cartridge, independent estimate (cross-check on CAD)",
+  "value": 85.0,
+  "unit": "g",
+  "basis": "estimate",
+  "source": "analysis/spec_v2/v3_spec_results.json"
+ },
+ {
+  "id": "mass_puck",
+  "label": "Puck (deck, fan, shell, felt, guard, 8 g not modelled)",
+  "value": 118.5,
+  "unit": "g",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "mass_grip_head",
+  "label": "Grip head and neck (cell pack, PCB, shells, light guide, button)",
+  "value": 83.8,
+  "unit": "g",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "mass_power_puck",
+  "label": "Power puck, twists off (puck + grip head)",
+  "value": 202.3,
+  "unit": "g",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "mass_total",
+  "label": "Complete lid, 3.0 mm glass, steel trim band",
+  "value": 1097.6,
+  "unit": "g",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts); spec §4.2"
+ },
+ {
+  "id": "mass_margin",
+  "label": "Margin to the 1,100 g hard limit",
+  "value": 2.4,
+  "unit": "g",
+  "basis": "calc",
+  "source": "spec §4.2; Issue 2"
+ },
+ {
+  "id": "mass_total_all_silicone",
+  "label": "Complete lid, 3.0 mm glass, all-silicone rim",
+  "value": 1052.5,
+  "unit": "g",
+  "basis": "calc",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts); spec §4.2"
+ },
+ {
+  "id": "mass_total_3p2_trim",
+  "label": "Complete lid, 3.2 mm glass with trim band (over the limit)",
+  "value": 1133.8,
+  "unit": "g",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §4.2"
+ },
+ {
+  "id": "mass_total_3p2_all_silicone",
+  "label": "Complete lid, 3.2 mm glass, all-silicone rim",
+  "value": 1088.7,
+  "unit": "g",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §4.2"
+ },
+ {
+  "id": "mass_expected",
+  "label": "Expected complete-lid mass, 3.0 mm glass (lead)",
+  "value": "1050-1090",
+  "unit": "g",
+  "basis": "decision",
+  "source": "lead decisions §8.6"
+ },
+ {
+  "id": "mass_limit",
+  "label": "Complete-lid hard mass limit (spec D3; lead 10.6 sets a 1,100 g target and a 1,120 g hard limit once the 10 in seal fin is extended)",
+  "value": 1100,
+  "unit": "g",
+  "basis": "decision",
+  "source": "lead decisions §8.6"
+ },
+ {
+  "id": "mass_ppsu_light",
+  "label": "Light version with moulded PPSU dome (later option)",
+  "value": 760,
+  "unit": "g",
+  "basis": "decision",
+  "source": "lead decisions §8.6, D1"
+ },
+ {
+  "id": "mass_dishwasher_load",
+  "label": "Dishwasher load (dome assembly + basket)",
+  "value": 812.1,
+  "unit": "g",
+  "basis": "cad",
+  "source": "cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "lid_weight",
+  "label": "Complete-lid weight",
+  "value": 10.8,
+  "unit": "N",
+  "basis": "calc",
+  "source": "spec §7.2"
+ },
+ {
+  "id": "flow_low",
+  "label": "Low: flow (room-air referred)",
+  "value": 3.0,
+  "unit": "L/s",
+  "basis": "decision",
+  "source": "lead decisions D5, 9.3; spec §1.2"
+ },
+ {
+  "id": "flow_low_cfm",
+  "label": "Low: flow",
+  "value": 6.4,
+  "unit": "CFM",
+  "basis": "calc",
+  "source": "spec §1.2"
+ },
+ {
+  "id": "flow_low_hot",
+  "label": "Low: hot volume flow at the fan (230 C pan, 0.3 g/s)",
+  "value": 4.02,
+  "unit": "L/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §1.2, §5.1"
+ },
+ {
+  "id": "pressure_system_low",
+  "label": "Low: system pressure, clean cartridge, hot",
+  "value": 81.0,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1"
+ },
+ {
+  "id": "pressure_dome_low",
+  "label": "Low: dome under-pressure",
+  "value": 7.5,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1"
+ },
+ {
+  "id": "fan_rpm_low",
+  "label": "Low: fan speed (80 mm wheel, target curve)",
+  "value": 3830,
+  "unit": "rpm",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "fan_power_low",
+  "label": "Low: fan electrical power (24 % wire-to-air)",
+  "value": 1.45,
+  "unit": "W",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "cell_current_low",
+  "label": "Low: cell current",
+  "value": 0.49,
+  "unit": "A",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "noise_low",
+  "label": "Low: noise at 1 m, bare fan, no installation credit (estimate, about +/-4 dB)",
+  "value": 42.2,
+  "unit": "dBA",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.2"
+ },
+ {
+  "id": "noise_low_fanlaw",
+  "label": "Low: noise at 1 m, fan-law cross-check",
+  "value": 42.2,
+  "unit": "dBA",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.2"
+ },
+ {
+  "id": "noise_low_target",
+  "label": "Low: noise goal at 1 m",
+  "value": 41,
+  "unit": "dBA",
+  "basis": "decision",
+  "source": "spec §1.3 R5 (goal; lead's binding target is Medium only); Issue 12"
+ },
+ {
+  "id": "flow_medium",
+  "label": "Medium 4.0 L/s: flow (room-air referred)",
+  "value": 4.0,
+  "unit": "L/s",
+  "basis": "decision",
+  "source": "lead decisions D5, 9.3; spec §1.2"
+ },
+ {
+  "id": "flow_medium_cfm",
+  "label": "Medium 4.0 L/s: flow",
+  "value": 8.5,
+  "unit": "CFM",
+  "basis": "calc",
+  "source": "spec §1.2"
+ },
+ {
+  "id": "flow_medium_hot",
+  "label": "Medium 4.0 L/s: hot volume flow at the fan (230 C pan, 0.3 g/s)",
+  "value": 5.12,
+  "unit": "L/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §1.2, §5.1"
+ },
+ {
+  "id": "pressure_system_medium",
+  "label": "Medium 4.0 L/s: system pressure, clean cartridge, hot",
+  "value": 112.8,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1"
+ },
+ {
+  "id": "pressure_dome_medium",
+  "label": "Medium 4.0 L/s: dome under-pressure",
+  "value": 12.9,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1"
+ },
+ {
+  "id": "fan_rpm_medium",
+  "label": "Medium 4.0 L/s: fan speed (80 mm wheel, target curve)",
+  "value": 4580,
+  "unit": "rpm",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "fan_power_medium",
+  "label": "Medium 4.0 L/s: fan electrical power (24 % wire-to-air)",
+  "value": 2.5,
+  "unit": "W",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "cell_current_medium",
+  "label": "Medium 4.0 L/s: cell current",
+  "value": 0.81,
+  "unit": "A",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "noise_medium",
+  "label": "Medium 4.0 L/s: noise at 1 m, bare fan, no installation credit (estimate, about +/-4 dB)",
+  "value": 46.1,
+  "unit": "dBA",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.2"
+ },
+ {
+  "id": "noise_medium_fanlaw",
+  "label": "Medium 4.0 L/s: noise at 1 m, fan-law cross-check",
+  "value": 46.1,
+  "unit": "dBA",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.2"
+ },
+ {
+  "id": "noise_medium_target",
+  "label": "Medium: noise requirement at 1 m (to be measured)",
+  "value": 45,
+  "unit": "dBA",
+  "basis": "decision",
+  "source": "lead decisions §5, 9.3; spec §1.3 R5"
+ },
+ {
+  "id": "flow_medium_setpoint",
+  "label": "Medium at the prototype firmware set-point 3.65 L/s: flow (room-air referred)",
+  "value": 3.65,
+  "unit": "L/s",
+  "basis": "decision",
+  "source": "lead decisions 9.3 (tunable 3.6-4.0 L/s); spec §1.2, §5.3.4"
+ },
+ {
+  "id": "flow_medium_setpoint_cfm",
+  "label": "Medium at the prototype firmware set-point 3.65 L/s: flow",
+  "value": 7.7,
+  "unit": "CFM",
+  "basis": "calc",
+  "source": "spec §1.2"
+ },
+ {
+  "id": "flow_medium_setpoint_hot",
+  "label": "Medium at the prototype firmware set-point 3.65 L/s: hot volume flow at the fan (230 C pan, 0.3 g/s)",
+  "value": 4.73,
+  "unit": "L/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §1.2, §5.1"
+ },
+ {
+  "id": "pressure_system_medium_setpoint",
+  "label": "Medium at the prototype firmware set-point 3.65 L/s: system pressure, clean cartridge, hot",
+  "value": 101.2,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1"
+ },
+ {
+  "id": "pressure_dome_medium_setpoint",
+  "label": "Medium at the prototype firmware set-point 3.65 L/s: dome under-pressure",
+  "value": 10.8,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1"
+ },
+ {
+  "id": "fan_rpm_medium_setpoint",
+  "label": "Medium at the prototype firmware set-point 3.65 L/s: fan speed (80 mm wheel, target curve)",
+  "value": 4320,
+  "unit": "rpm",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "fan_power_medium_setpoint",
+  "label": "Medium at the prototype firmware set-point 3.65 L/s: fan electrical power (24 % wire-to-air)",
+  "value": 2.1,
+  "unit": "W",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "cell_current_medium_setpoint",
+  "label": "Medium at the prototype firmware set-point 3.65 L/s: cell current",
+  "value": 0.68,
+  "unit": "A",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "noise_medium_setpoint",
+  "label": "Medium at the prototype firmware set-point 3.65 L/s: noise at 1 m, bare fan, no installation credit (estimate, about +/-4 dB)",
+  "value": 44.9,
+  "unit": "dBA",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.2"
+ },
+ {
+  "id": "noise_medium_setpoint_fanlaw",
+  "label": "Medium at the prototype firmware set-point 3.65 L/s: noise at 1 m, fan-law cross-check",
+  "value": 44.8,
+  "unit": "dBA",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.2"
+ },
+ {
+  "id": "flow_medium_range",
+  "label": "Medium firmware set-point range on the prototype (to meet 45 dBA)",
+  "value": "3.6-4.0",
+  "unit": "L/s",
+  "basis": "decision",
+  "source": "lead decisions 9.3"
+ },
+ {
+  "id": "flow_medium_45dBA",
+  "label": "Medium flow at which the noise estimate reaches 45.0 dBA",
+  "value": 3.689,
+  "unit": "L/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.2"
+ },
+ {
+  "id": "flow_high",
+  "label": "High: flow (room-air referred)",
+  "value": 6.0,
+  "unit": "L/s",
+  "basis": "decision",
+  "source": "lead decisions D5, 9.3; spec §1.2"
+ },
+ {
+  "id": "flow_high_cfm",
+  "label": "High: flow",
+  "value": 12.7,
+  "unit": "CFM",
+  "basis": "calc",
+  "source": "spec §1.2"
+ },
+ {
+  "id": "flow_high_hot",
+  "label": "High: hot volume flow at the fan (230 C pan, 0.3 g/s)",
+  "value": 7.29,
+  "unit": "L/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §1.2, §5.1"
+ },
+ {
+  "id": "pressure_system_high",
+  "label": "High: system pressure, clean cartridge, hot",
+  "value": 189.0,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1"
+ },
+ {
+  "id": "pressure_dome_high",
+  "label": "High: dome under-pressure",
+  "value": 27.5,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1"
+ },
+ {
+  "id": "fan_rpm_high",
+  "label": "High: fan speed (80 mm wheel, target curve)",
+  "value": 6050,
+  "unit": "rpm",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "fan_power_high",
+  "label": "High: fan electrical power (24 % wire-to-air)",
+  "value": 5.85,
+  "unit": "W",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "cell_current_high",
+  "label": "High: cell current",
+  "value": 1.84,
+  "unit": "A",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "noise_high",
+  "label": "High: noise at 1 m, bare fan, no installation credit (estimate, about +/-4 dB)",
+  "value": 52.2,
+  "unit": "dBA",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.2"
+ },
+ {
+  "id": "noise_high_fanlaw",
+  "label": "High: noise at 1 m, fan-law cross-check",
+  "value": 52.2,
+  "unit": "dBA",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.2"
+ },
+ {
+  "id": "noise_high_target",
+  "label": "High: noise goal at 1 m",
+  "value": 52,
+  "unit": "dBA",
+  "basis": "decision",
+  "source": "spec §1.3 R5 (goal); Issue 12"
+ },
+ {
+  "id": "noise_uncertainty",
+  "label": "Noise estimate uncertainty (no installation credit)",
+  "value": "+/-4",
+  "unit": "dB",
+  "basis": "decision",
+  "source": "lead decisions 9.3; spec §6.2"
+ },
+ {
+  "id": "pressure_system_medium_limit",
+  "label": "Medium: system pressure at 4.0 L/s where the noise estimate reaches 45 dBA (R2)",
+  "value": 99,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "spec §1.3 R2"
+ },
+ {
+  "id": "pressure_system_medium_d2",
+  "label": "Medium: system pressure in D2 (radial pack, for comparison)",
+  "value": 109,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "spec App. C"
+ },
+ {
+  "id": "pressure_system_medium_cold",
+  "label": "Medium 4.0: system pressure on the cold bench (25 C)",
+  "value": 84,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1"
+ },
+ {
+  "id": "pressure_system_cold",
+  "label": "Cold bench system pressure, Low / Medium 3.65 / Medium 4.0 / High",
+  "value": "57 / 74 / 84 / 151",
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1"
+ },
+ {
+  "id": "pressure_system_loaded",
+  "label": "System pressure at media x1.6, Low / Medium 3.65 / Medium 4.0 / High",
+  "value": "105 / 129 / 143 / 232",
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1"
+ },
+ {
+  "id": "pressure_system_filter_due",
+  "label": "System pressure at filter due (media x2, flow held), Low / Medium 3.65 / Medium 4.0 / High",
+  "value": "121 / 148 / 163 / 260",
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1"
+ },
+ {
+  "id": "filter_due_low",
+  "label": "Low at filter due (media x2, flow held): rpm / fan W / dBA",
+  "value": "4470 / 2.12 / 45.7",
+  "unit": "rpm / W / dBA",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1, §6.2"
+ },
+ {
+  "id": "filter_due_medium_setpoint",
+  "label": "Medium 3.65 at filter due (media x2, flow held): rpm / fan W / dBA",
+  "value": "4970 / 3.02 / 48.2",
+  "unit": "rpm / W / dBA",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1, §6.2"
+ },
+ {
+  "id": "filter_due_medium",
+  "label": "Medium 4.0 at filter due (media x2, flow held): rpm / fan W / dBA",
+  "value": "5240 / 3.58 / 49.3",
+  "unit": "rpm / W / dBA",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1, §6.2"
+ },
+ {
+  "id": "filter_due_high",
+  "label": "High at filter due (media x2, flow held): rpm / fan W / dBA",
+  "value": "6750 / 8.0 / 54.9",
+  "unit": "rpm / W / dBA",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1, §6.2"
+ },
+ {
+  "id": "noise_medium_setpoint_loaded",
+  "label": "Medium 3.65: noise at media x1.6",
+  "value": 47.0,
+  "unit": "dBA",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.2"
+ },
+ {
+  "id": "fan_rpm_cap_medium",
+  "label": "Medium speed cap as the filter loads (3.65 L/s set-point; 90 % flow at media x2)",
+  "value": 4690,
+  "unit": "rpm",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.3.4"
+ },
+ {
+  "id": "flow_medium_filter_due",
+  "label": "Medium flow at filter due (media x2, at the speed cap)",
+  "value": 3.29,
+  "unit": "L/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.3.4"
+ },
+ {
+  "id": "pressure_system_medium_filter_due",
+  "label": "Medium: system pressure at filter due at the speed cap",
+  "value": 133,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "noise_medium_filter_due",
+  "label": "Medium: noise at filter due at the speed cap (limit 48)",
+  "value": 46.8,
+  "unit": "dBA",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.2"
+ },
+ {
+  "id": "filter_held_to",
+  "label": "Medium flow is held to this media-resistance multiple before the cap is reached",
+  "value": 1.56,
+  "unit": "x",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.3.4"
+ },
+ {
+  "id": "fan_rpm_cap_medium_4",
+  "label": "Medium speed cap if Medium runs at 4.0 L/s; noise at filter due there",
+  "value": "4930 rpm / 48.0 dBA",
+  "unit": "-",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.2"
+ },
+ {
+  "id": "option_detail_fixes",
+  "label": "Medium 4.0 with the three CAD details (4.65 mm plenum, rounded frame edge, flared chimney foot): pressure / noise / 45 dBA set-point",
+  "value": "106.8 Pa / 45.7 dBA / 3.812 L/s",
+  "unit": "-",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1"
+ },
+ {
+  "id": "option_reveal_4mm",
+  "label": "Effect of the 4.0 mm reveal drawn in CAD v3 on Medium 4.0: pressure / noise",
+  "value": "+2.9 Pa / 46.4 dBA",
+  "unit": "-",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1; Issue 3"
+ },
+ {
+  "id": "pressure_system_medium_model_reading",
+  "label": "Medium 4.0 pressure with the 1-D model data's readings (3.6 mm gap, 6.5 mm chimney foot, no friction)",
+  "value": 107.1,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; analysis/model v2_final (107.0); Issue 4"
+ },
+ {
+  "id": "pressure_system_medium_gas",
+  "label": "Medium 4.0 on gas (45 C make-up assumed): pressure / rpm / fan W / dBA",
+  "value": "126 / 5010 / 3.01 / 47.4",
+  "unit": "Pa / rpm / W / dBA",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "pressure_system_high_gas_loaded",
+  "label": "High on gas, loaded filter: system pressure",
+  "value": 257,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "fan_rpm_high_gas_loaded",
+  "label": "High on gas, loaded filter: fan speed",
+  "value": 7090,
+  "unit": "rpm",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "fan_power_high_gas_loaded",
+  "label": "High on gas, loaded filter: fan electrical power (above the 8 W derating limit)",
+  "value": 8.59,
+  "unit": "W",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "fan_power_high_filter_due",
+  "label": "High at filter due, flow held: fan electrical power (at the 8 W derating limit)",
+  "value": 8.0,
+  "unit": "W",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.1"
+ },
+ {
+  "id": "cell_current_worst",
+  "label": "Worst-case cell current with derating (8 W at 3.5 V); 3.3 A unconstrained at 3.0 V",
+  "value": 2.6,
+  "unit": "A",
+  "basis": "calc",
+  "source": "spec §6.4"
+ },
+ {
+  "id": "velocity_walljet_medium",
+  "label": "Air-wash wall jet at the slot exit (r 74), Medium 4.0 (2.06 at 3.65)",
+  "value": 2.25,
+  "unit": "m/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §2.3, §3.3"
+ },
+ {
+  "id": "velocity_band_holes_medium",
+  "label": "Basket band, through the holes, Medium 4.0",
+  "value": 2.39,
+  "unit": "m/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §3.3"
+ },
+ {
+  "id": "velocity_down_gap_medium",
+  "label": "Down-gap (clear of the sleeve), at its bottom, Medium 4.0",
+  "value": 2.87,
+  "unit": "m/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §3.3"
+ },
+ {
+  "id": "velocity_plenum_entry_medium",
+  "label": "Dirty plenum entry (r 70), Medium 4.0",
+  "value": 2.91,
+  "unit": "m/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §3.3"
+ },
+ {
+  "id": "velocity_chimney_foot_medium",
+  "label": "Under the chimney foot (r 33.5), Medium 4.0",
+  "value": 3.28,
+  "unit": "m/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §3.3"
+ },
+ {
+  "id": "velocity_reveal_medium",
+  "label": "Clean-air outlet velocity, Medium 4.0 (5 mm reveal)",
+  "value": 2.94,
+  "unit": "m/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §3.3"
+ },
+ {
+  "id": "pressure_uturn_medium",
+  "label": "Down-gap + U-turn into the dirty plenum, Medium 4.0",
+  "value": 12.2,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1"
+ },
+ {
+  "id": "pressure_clean_plenum_medium",
+  "label": "Clean plenum + turn into the chimney, Medium 4.0",
+  "value": 5.4,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1"
+ },
+ {
+  "id": "makeup_calibration",
+  "label": "Make-up path K-sum factor, CFD-derived (band 1.0-1.76)",
+  "value": 1.315,
+  "unit": "-",
+  "basis": "calc",
+  "source": "analysis/model v2_final.makeup_calibration; spec App. B"
+ },
+ {
+  "id": "pressure_dome_band_medium",
+  "label": "Dome under-pressure band at Medium 4.0 (factor 1.0 to 1.76)",
+  "value": "9.9-16.9",
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §1.3 R3"
+ },
+ {
+  "id": "fan_rfq_medium_point",
+  "label": "Fan RFQ point 1 (Medium 4.0, clean, 0.98 kg/m3): pressure at flow, max rpm, max power",
+  "value": "113 Pa at 5.1 L/s, <= 4,850 rpm, <= 2.8 W",
+  "unit": "-",
+  "basis": "calc",
+  "source": "spec §5.1"
+ },
+ {
+  "id": "fan_rfq_high_loaded_point",
+  "label": "Fan RFQ point 2 (High, media x1.6)",
+  "value": "232 Pa at 7.3 L/s, <= 6,900 rpm",
+  "unit": "-",
+  "basis": "calc",
+  "source": "spec §5.1"
+ },
+ {
+  "id": "fan_rfq_high_gas_point",
+  "label": "Fan RFQ point 3 (High on gas, media x1.6, 0.93 kg/m3)",
+  "value": "257 Pa at 7.9 L/s, <= 7,300 rpm",
+  "unit": "-",
+  "basis": "calc",
+  "source": "spec §5.1"
+ },
+ {
+  "id": "fan_rfq_noise",
+  "label": "Fan RFQ noise point (must): bare noise at 1 m at the 3.65 L/s set-point duty",
+  "value": "<= 45 dBA at 101 Pa, 4.7 L/s",
+  "unit": "-",
+  "basis": "calc",
+  "source": "spec §5.1"
+ },
+ {
+  "id": "heat_pickup_fit",
+  "label": "Heat picked up by the air, fit to the reviewed CFD (Q in L/s)",
+  "value": "P = 89.0 Q^0.634",
+  "unit": "W",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; analysis/cfd/results.json"
+ },
+ {
+  "id": "temp_exhaust_low",
+  "label": "Low: exhaust (cartridge and fan inlet), 230 C pan, with steam, air-wash working",
+  "value": 78,
+  "unit": "C",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.3"
+ },
+ {
+  "id": "temp_exhaust_medium_setpoint",
+  "label": "Medium 3.65 L/s: exhaust, 230 C pan (limit 75)",
+  "value": 74.6,
+  "unit": "C",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.3; Issue 1"
+ },
+ {
+  "id": "temp_exhaust_medium",
+  "label": "Medium 4.0 L/s: exhaust, 230 C pan, air-wash working",
+  "value": 73,
+  "unit": "C",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.3"
+ },
+ {
+  "id": "temp_exhaust_medium_band",
+  "label": "Medium 4.0: exhaust band, dry CFD basis to near-sealed-rim heat",
+  "value": "70-75.5",
+  "unit": "C",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.3"
+ },
+ {
+  "id": "temp_exhaust_high",
+  "label": "High: exhaust, 230 C pan",
+  "value": 66,
+  "unit": "C",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.3"
+ },
+ {
+  "id": "temp_exhaust_medium_260",
+  "label": "Medium 4.0: exhaust, 260 C pan",
+  "value": 81,
+  "unit": "C",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.3"
+ },
+ {
+  "id": "temp_exhaust_medium_gas",
+  "label": "Medium 4.0: exhaust on gas (45 C make-up assumed, low confidence)",
+  "value": 103,
+  "unit": "C",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.3"
+ },
+ {
+  "id": "temp_exhaust_high_gas",
+  "label": "High: exhaust on gas (45 C make-up assumed, low confidence)",
+  "value": 95.5,
+  "unit": "C",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.3"
+ },
+ {
+  "id": "temp_exhaust_limit_medium",
+  "label": "Exhaust requirement at Medium, 230 C pan",
+  "value": 75,
+  "unit": "C",
+  "basis": "decision",
+  "source": "spec §1.3 R11"
+ },
+ {
+  "id": "temp_hotside_rating",
+  "label": "Hot-side parts rating (fan, deck, hub, nut, cartridge cap and potting), continuous",
+  "value": 120,
+  "unit": "C",
+  "basis": "decision",
+  "source": "lead decisions 9.4"
+ },
+ {
+  "id": "temp_hotside_survival",
+  "label": "Hot-side survival with the fan off",
+  "value": 150,
+  "unit": "C",
+  "basis": "decision",
+  "source": "spec §1.3 R12"
+ },
+ {
+  "id": "temp_potting_rating",
+  "label": "Cartridge perimeter potting compound rating (minimum)",
+  "value": 140,
+  "unit": "C",
+  "basis": "decision",
+  "source": "lead decisions 9.2"
+ },
+ {
+  "id": "temp_stepup_trigger",
+  "label": "Protective step-up: exhaust above this for 60 s gives one speed step above the user's choice (back below 82 C after at least 30 s)",
+  "value": 85,
+  "unit": "C",
+  "basis": "decision",
+  "source": "lead decisions 9.4; spec §5.3.4; firmware 0.3 T_STEPUP_ON_C / T_STEPUP_OFF_C"
+ },
+ {
+  "id": "temp_fire_stop_exhaust",
+  "label": "Firmware fire stop: exhaust level, provisional (set from the gas-stove test)",
+  "value": 150,
+  "unit": "C",
+  "basis": "decision",
+  "source": "lead decisions 9.4; spec §5.3.4"
+ },
+ {
+  "id": "temp_fire_rate_arm",
+  "label": "Firmware fire stop: rate-of-rise trip (5 K/s) armed only above",
+  "value": 120,
+  "unit": "C",
+  "basis": "decision",
+  "source": "lead decisions 9.4; spec §5.3.4"
+ },
+ {
+  "id": "temp_fire_thermostat",
+  "label": "Hardware fire cut: NC thermostat in the motor supply, provisional",
+  "value": 170,
+  "unit": "C",
+  "basis": "decision",
+  "source": "spec §5.3.1"
+ },
+ {
+  "id": "sensor_fault_rule",
+  "label": "Exhaust-sensor fault (open or short)",
+  "value": "fan to High, ring blinks red, user can still switch off",
+  "unit": "-",
+  "basis": "decision",
+  "source": "lead decisions 9.4"
+ },
+ {
+  "id": "temp_dewpoint_low",
+  "label": "Low: dew point of the dome air at 0.3 g/s water (design intent, air-wash working)",
+  "value": 51.8,
+  "unit": "C",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.3"
+ },
+ {
+  "id": "temp_dewpoint_medium",
+  "label": "Medium 4.0: dew point of the dome air at 0.3 g/s water (design intent, air-wash working)",
+  "value": 47.3,
+  "unit": "C",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.3"
+ },
+ {
+  "id": "temp_dewpoint_medium_setpoint",
+  "label": "Medium 3.65: dew point of the dome air (design intent)",
+  "value": 48.7,
+  "unit": "C",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.3"
+ },
+ {
+  "id": "temp_dewpoint_high",
+  "label": "High: dew point of the dome air (design intent)",
+  "value": 41.3,
+  "unit": "C",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.3"
+ },
+ {
+  "id": "rh_dome_air",
+  "label": "Relative humidity of the dome air (= at the carbon), Low / Medium 3.65 / Medium 4.0 / High (design intent)",
+  "value": "31 / 31 / 30 / 30",
+  "unit": "%",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.3"
+ },
+ {
+  "id": "temp_dewpoint_plain_lid",
+  "label": "Dew point under a plain closed lid (comparison)",
+  "value": "86-97",
+  "unit": "C",
+  "basis": "estimate",
+  "source": "analysis/model/README.md V2.10; spec §0.2, §6.3"
+ },
+ {
+  "id": "temp_cell_normal",
+  "label": "Cell temperature in normal use (grip head)",
+  "value": "30-46",
+  "unit": "C",
+  "basis": "estimate",
+  "source": "spec §1.3 R13 (K08/K09)"
+ },
+ {
+  "id": "temp_cell_gas_abuse",
+  "label": "Cell temperature, gas-like surroundings, fan off 60 min",
+  "value": 59,
+  "unit": "C",
+  "basis": "estimate",
+  "source": "spec §6.3 (K09)"
+ },
+ {
+  "id": "temp_cell_charge_window",
+  "label": "Cell charging allowed (firmware)",
+  "value": "5-43",
+  "unit": "C",
+  "basis": "decision",
+  "source": "lead decisions 9.5"
+ },
+ {
+  "id": "temp_cell_discharge_cutoff",
+  "label": "Cell discharge cut-off (firmware)",
+  "value": 65,
+  "unit": "C",
+  "basis": "decision",
+  "source": "lead decisions 9.5"
+ },
+ {
+  "id": "temp_cell_tco",
+  "label": "Cell pack resettable thermal cut-off (hardware)",
+  "value": "72-77",
+  "unit": "C",
+  "basis": "decision",
+  "source": "lead decisions 9.5"
+ },
+ {
+  "id": "temp_cell_live_test_abort",
+  "label": "Prototype live-cell tests abort at",
+  "value": 55,
+  "unit": "C",
+  "basis": "decision",
+  "source": "lead decisions 9.5"
+ },
+ {
+  "id": "cell_pcb_gap",
+  "label": "Insulation gap between cell and PCB (minimum; CAD v3 1.15 mm)",
+  "value": 1.0,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions 9.5; cad/out_v3/mass_table.json and checks.txt (23 Nov, 08:23 UTC; D3 parts)"
+ },
+ {
+  "id": "temp_grip_head",
+  "label": "Grip head surface in use",
+  "value": "30-37",
+  "unit": "C",
+  "basis": "estimate",
+  "source": "spec §1.3 R14 (K09)"
+ },
+ {
+  "id": "temp_cartridge_fanoff_soak",
+  "label": "Cartridge, burner on 60 min with the fan off",
+  "value": "120-130",
+  "unit": "C",
+  "basis": "estimate",
+  "source": "spec §6.3 (K09)"
+ },
+ {
+  "id": "temp_deck_fanoff_soak",
+  "label": "Fan deck, burner on 60 min with the fan off",
+  "value": 83,
+  "unit": "C",
+  "basis": "estimate",
+  "source": "spec §6.3 (K09)"
+ },
+ {
+  "id": "temp_tray_abuse",
+  "label": "Basket tray in fan-off abuse",
+  "value": "150-215",
+  "unit": "C",
+  "basis": "estimate",
+  "source": "spec §6.3 (K09)"
+ },
+ {
+  "id": "temp_tray_in_use",
+  "label": "Basket tray in use, fan on, 230 C pan",
+  "value": "75-105",
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_dome_pressure_3",
+  "label": "CFD 3 L/s: dome gauge pressure",
+  "value": -4.4,
+  "unit": "Pa",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_cartridge_face_3",
+  "label": "CFD 3 L/s: cartridge-face gas temperature, mass-flow mean, 230 C pan",
+  "value": 74.6,
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_glass_inner_3",
+  "label": "CFD 3 L/s: glass inner mean / max",
+  "value": "71.5 / 93.4",
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_heat_into_air_3",
+  "label": "CFD 3 L/s: heat picked up by the air",
+  "value": 178,
+  "unit": "W",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_tray_3",
+  "label": "CFD 3 L/s: tray temperature",
+  "value": 103,
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_dome_pressure_5",
+  "label": "CFD 5 L/s: dome gauge pressure",
+  "value": -11.0,
+  "unit": "Pa",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_cartridge_face_5",
+  "label": "CFD 5 L/s: cartridge-face gas temperature, mass-flow mean, 230 C pan",
+  "value": 66.5,
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_glass_inner_5",
+  "label": "CFD 5 L/s: glass inner mean / max",
+  "value": "62.4 / 84.5",
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_heat_into_air_5",
+  "label": "CFD 5 L/s: heat picked up by the air",
+  "value": 248,
+  "unit": "W",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_tray_5",
+  "label": "CFD 5 L/s: tray temperature",
+  "value": 87,
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_dome_pressure_7p5",
+  "label": "CFD 7.5 L/s: dome gauge pressure",
+  "value": -23.1,
+  "unit": "Pa",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_cartridge_face_7p5",
+  "label": "CFD 7.5 L/s: cartridge-face gas temperature, mass-flow mean, 230 C pan",
+  "value": 60.5,
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_glass_inner_7p5",
+  "label": "CFD 7.5 L/s: glass inner mean / max",
+  "value": "56.8 / 78.0",
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_heat_into_air_7p5",
+  "label": "CFD 7.5 L/s: heat picked up by the air",
+  "value": 318,
+  "unit": "W",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_tray_7p5",
+  "label": "CFD 7.5 L/s: tray temperature",
+  "value": 77,
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_glass_max_260",
+  "label": "CFD 5 L/s, 260 C pan: glass inner max / outer max",
+  "value": "102 / 99",
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_fog_margin",
+  "label": "CFD: minimum fog margin on the glass (all cases)",
+  "value": 12,
+  "unit": "K",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_escape",
+  "label": "CFD: fume escape or backflow through any opening, 3 to 7.5 L/s (seated lid, still air, axisymmetric)",
+  "value": 0,
+  "unit": "L/s",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_airwash_share_5",
+  "label": "CFD 5 L/s: air-wash share of make-up air (0.75 mm rim gap)",
+  "value": 70,
+  "unit": "%",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_jet_turn_height",
+  "label": "CFD: height above the pan floor where the air-wash jet turns inward",
+  "value": "31-37",
+  "unit": "mm",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_dome_pressure_sealed_5",
+  "label": "CFD 5 L/s, near-sealed rim (0.25 mm gap): dome gauge pressure",
+  "value": -21.8,
+  "unit": "Pa",
+  "basis": "cfd",
+  "source": "analysis/cfd/results.md (reviewed re-run); spec D3 §9.1 (older provisional geometry; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_cases",
+  "label": "CFD cases run (steady axisymmetric RANS), all re-converged by the CFD review",
+  "value": 11,
+  "unit": "count",
+  "basis": "cfd",
+  "source": "analysis/cfd/README.md §10, §13"
+ },
+ {
+  "id": "cfd_energy_imbalance",
+  "label": "CFD energy-balance error after the review fix (at most)",
+  "value": 0.1,
+  "unit": "%",
+  "basis": "cfd",
+  "source": "analysis/cfd/README.md §7, §13"
+ },
+ {
+  "id": "cfd_flow_for_70C_face",
+  "label": "CFD: flow for a 70 C mean cartridge face over a 230 C pan",
+  "value": 4.0,
+  "unit": "L/s",
+  "basis": "cfd",
+  "source": "analysis/cfd/README.md §1 (older provisional geometry)"
+ },
+ {
+  "id": "cfd_final_geometry_status",
+  "label": "Final-geometry CFD (lead 8.8): cases run",
+  "value": "Low, Medium, High, Medium with a leaky seat, Medium with a 260 C pan, cap lip +10 mm, lip +10 mm with band z -26 to -33, exterior room air (plus a 70 C exhaust check); not run: band from z -20.5, the D3 cartridge interior, the section-10 interior",
+  "unit": "-",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md, reviewed values (independent review 23 Nov 2026). Section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; steady axisymmetric RANS, still air, passive vapour (no condensation); dome-side flow quoted for D3 per lead 9.2"
+ },
+ {
+  "id": "cfd_final_short_circuit",
+  "label": "Final-geometry CFD: make-up air short-circuiting into the basket band (Low, Medium, High, leaky seat, 260 C pan and both fix variants)",
+  "value": 100,
+  "unit": "%",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md, reviewed values (independent review 23 Nov 2026). Section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; steady axisymmetric RANS, still air, passive vapour (no condensation); dome-side flow quoted for D3 per lead 9.2; spec Issue 1"
+ },
+ {
+  "id": "cfd_final_dome_pressure",
+  "label": "Final-geometry CFD: dome gauge pressure, Low / Medium / High",
+  "value": "-6.5 / -11.2 / -24.7",
+  "unit": "Pa",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md, reviewed values (independent review 23 Nov 2026). Section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; steady axisymmetric RANS, still air, passive vapour (no condensation); dome-side flow quoted for D3 per lead 9.2"
+ },
+ {
+  "id": "cfd_final_air_change",
+  "label": "Final-geometry CFD: dome air replaced every, Low / Medium / High (design intent about 1 s)",
+  "value": "31 / 28 / 22",
+  "unit": "s",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md, reviewed values (independent review 23 Nov 2026). Section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; steady axisymmetric RANS, still air, passive vapour (no condensation); dome-side flow quoted for D3 per lead 9.2"
+ },
+ {
+  "id": "cfd_final_dome_air_medium",
+  "label": "Final-geometry CFD, Medium: dome air mean temperature",
+  "value": 156,
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md (section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_final_dome_dewpoint_medium",
+  "label": "Final-geometry CFD, Medium: dome dew point (qualitative: passive vapour, no condensation; 96 C before the CFD review)",
+  "value": 90,
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md, reviewed values (independent review 23 Nov 2026). Section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; steady axisymmetric RANS, still air, passive vapour (no condensation); dome-side flow quoted for D3 per lead 9.2"
+ },
+ {
+  "id": "cfd_final_glass_medium",
+  "label": "Final-geometry CFD, Medium: glass inner mean / max; outer max",
+  "value": "103.3 / 118.1; 114.9",
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md (section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_final_glass_condensation_margin",
+  "label": "Final-geometry CFD, Medium: lowest condensation margin on the glass (negative = condenses; -24 K before the CFD review)",
+  "value": -18,
+  "unit": "K",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md, reviewed values (independent review 23 Nov 2026). Section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; steady axisymmetric RANS, still air, passive vapour (no condensation); dome-side flow quoted for D3 per lead 9.2"
+ },
+ {
+  "id": "cfd_final_exhaust_medium",
+  "label": "Final-geometry CFD, Medium: gas leaving the pack (cool because the fresh air bypasses the dome)",
+  "value": 32.3,
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md (section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_final_heat_to_air_medium",
+  "label": "Final-geometry CFD, Medium: heat carried away by the air",
+  "value": 35,
+  "unit": "W",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md (section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_final_tray_rim_medium",
+  "label": "Final-geometry CFD, Medium: tray mean / silicone rim max",
+  "value": "177 / 154",
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md (section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_final_escape",
+  "label": "Final-geometry CFD: fume escape through the openings (seated lid, still air)",
+  "value": "< 0.001",
+  "unit": "%",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md (section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_final_recirculation",
+  "label": "Final-geometry CFD, room air above the lid: exhaust drawn back into the fresh-air gap (first reported as 72.7 %; the review corrected the outflow boundary condition; lead 10.1: about 91 %)",
+  "value": 90.6,
+  "unit": "%",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md, reviewed values (independent review 23 Nov 2026). Section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; steady axisymmetric RANS, still air, passive vapour (no condensation); dome-side flow quoted for D3 per lead 9.2; spec Issue 2"
+ },
+ {
+  "id": "cfd_final_makeup_temp",
+  "label": "Final-geometry CFD, room air above the lid: make-up air temperature at the inlet gap (room 25 C, with the 32 C exhaust of the short-circuited case; 41.1 C before the review)",
+  "value": 35.6,
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md, reviewed values (independent review 23 Nov 2026). Section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; steady axisymmetric RANS, still air, passive vapour (no condensation); dome-side flow quoted for D3 per lead 9.2; spec Issue 2"
+ },
+ {
+  "id": "cfd_final_fix_lip",
+  "label": "Final-geometry CFD, cap lip +10 mm (with or without the band at z -26 to -33): short-circuit / air change",
+  "value": "100 % / 9.4-9.7 s",
+  "unit": "-",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md (section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; dome-side flow applies to D3, lead 9.2)"
+ },
+ {
+  "id": "cfd_final_condensing_water",
+  "label": "Final-geometry CFD, Medium: water that must condense inside the lid (of 0.3 g/s), because the cool exhaust cannot carry it",
+  "value": "0.20 (66 %)",
+  "unit": "g/s",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md, reviewed values (independent review 23 Nov 2026). Section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; steady axisymmetric RANS, still air, passive vapour (no condensation); dome-side flow quoted for D3 per lead 9.2"
+ },
+ {
+  "id": "cfd_final_closed_loop",
+  "label": "Final-geometry CFD, still air: make-up air / exhaust temperature once the recirculation loop is closed (order of magnitude only, extrapolated)",
+  "value": "about 97 / about 100",
+  "unit": "C",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md, reviewed values (independent review 23 Nov 2026). Section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; steady axisymmetric RANS, still air, passive vapour (no condensation); dome-side flow quoted for D3 per lead 9.2"
+ },
+ {
+  "id": "cfd_final_limits",
+  "label": "Limits of the final-geometry CFD",
+  "value": "steady axisymmetric RANS; still air (no draught, no hood, full-circle outlet); passive vapour without condensation (humidity qualitative); no mesh study or transient run; section-8 radial cartridge inside the basket (not the D3 flat disc or the section-10 stepped basket)",
+  "unit": "-",
+  "basis": "cfd",
+  "source": "analysis/cfd/final/final_results.md, reviewed values (independent review 23 Nov 2026). Section-8 geometry: radial pack in the 145 mm basket, band 0.7 mm below the slot exit; steady axisymmetric RANS, still air, passive vapour (no condensation); dome-side flow quoted for D3 per lead 9.2"
+ },
+ {
+  "id": "lead10_status",
+  "label": "Lead decisions section 10 (airflow fix after the final-geometry CFD)",
+  "value": "binding; supersedes sections 8 and 9 for the basket, cartridge, air-wash nozzle, puck, seat plane and mass limit; spec D4 and CAD V4 will carry it; D3 numbers stay until then",
+  "unit": "-",
+  "basis": "decision",
+  "source": "lead decisions section 10 (binding; supersedes sections 8 and 9 where they differ; not yet in spec D3 or CAD v3)"
+ },
+ {
+  "id": "lead10_seat_plane",
+  "label": "Section 10: all four pan seats in one plane (10 in seal fin about 7 mm longer)",
+  "value": -73,
+  "unit": "mm (z)",
+  "basis": "decision",
+  "source": "lead decisions section 10 (binding; supersedes sections 8 and 9 where they differ; not yet in spec D3 or CAD v3); 10.2 item 1"
+ },
+ {
+  "id": "lead10_height_above_pan_rim",
+  "label": "Section 10: lid height above every pan rim (one seat plane)",
+  "value": 133,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions section 10 (binding; supersedes sections 8 and 9 where they differ; not yet in spec D3 or CAD v3); 10.2 item 1"
+ },
+ {
+  "id": "lead10_proportion_ratio",
+  "label": "Section 10: height above the pan rim / lid diameter (133 / 332); over the 0.38 rule of lead 8.5, for the lead to rule",
+  "value": 0.4,
+  "unit": "-",
+  "basis": "calc",
+  "source": "lead decisions section 10 (binding; supersedes sections 8 and 9 where they differ; not yet in spec D3 or CAD v3); spec Issue 28"
+ },
+ {
+  "id": "lead10_food_headroom",
+  "label": "Section 10: food headroom under the basket dish / under the flange, every pan",
+  "value": "30 / 37",
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions section 10 (binding; supersedes sections 8 and 9 where they differ; not yet in spec D3 or CAD v3); 10.2 item 2"
+ },
+ {
+  "id": "lead10_basket",
+  "label": "Section 10: stepped basket",
+  "value": "solid 148 mm drum to z -36; solid flange r 64-74; perforated cone (r 64, z -36) to (r 60, z -43) lined with 2 x 40-mesh, about 31 cm2 gross; solid dish floor, underside z -43",
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions section 10 (binding; supersedes sections 8 and 9 where they differ; not yet in spec D3 or CAD v3); 10.2 item 2"
+ },
+ {
+  "id": "lead10_cartridge",
+  "label": "Section 10: cartridge frame / pleat field diameter; pack z -21 to -31; media about 0.108 m2; frame seals on a basket ledge (no down-gap)",
+  "value": "146 / 138",
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions section 10 (binding; supersedes sections 8 and 9 where they differ; not yet in spec D3 or CAD v3); 10.2 item 3"
+ },
+ {
+  "id": "lead10_nozzle",
+  "label": "Section 10: air-wash nozzle at the cap lip",
+  "value": "lip at r 76; exit 2.0 mm (CFD may choose 2-3) set by 12 ribs touching the glass; jet about 4 m/s at Medium; about +9 Pa fan pressure; dome suction about 20 Pa at Medium",
+  "unit": "-",
+  "basis": "decision",
+  "source": "lead decisions section 10 (binding; supersedes sections 8 and 9 where they differ; not yet in spec D3 or CAD v3); 10.2 item 4"
+ },
+ {
+  "id": "lead10_puck",
+  "label": "Section 10: one-drum puck, inlet and outlet",
+  "value": "drum 123 mm, z 0 to +27; fresh-air inlet = shadow gap about 5 mm (about 19 cm2); clean-air outlet = one 4 mm seam at z +19 to +23, aimed 10-20 deg up, sharp 1.5 mm lower lip",
+  "unit": "-",
+  "basis": "decision",
+  "source": "lead decisions section 10 (binding; supersedes sections 8 and 9 where they differ; not yet in spec D3 or CAD v3); 10.3"
+ },
+ {
+  "id": "mass_limit_lead10",
+  "label": "Section 10: complete-lid hard mass limit once the 10 in seal fin is extended (target stays 1,100 g)",
+  "value": 1120,
+  "unit": "g",
+  "basis": "decision",
+  "source": "lead decisions section 10 (binding; supersedes sections 8 and 9 where they differ; not yet in spec D3 or CAD v3); 10.6"
+ },
+ {
+  "id": "target_short_circuit",
+  "label": "Section 10 success criterion at Medium: make-up air short-circuiting into the basket (maximum)",
+  "value": 20,
+  "unit": "%",
+  "basis": "decision",
+  "source": "lead decisions section 10 (binding; supersedes sections 8 and 9 where they differ; not yet in spec D3 or CAD v3); 10.5"
+ },
+ {
+  "id": "target_dome_flushing",
+  "label": "Section 10 success criterion at Medium: effective dome flushing (minimum)",
+  "value": 2,
+  "unit": "L/s",
+  "basis": "decision",
+  "source": "lead decisions section 10 (binding; supersedes sections 8 and 9 where they differ; not yet in spec D3 or CAD v3); 10.5"
+ },
+ {
+  "id": "target_dome_dewpoint",
+  "label": "Section 10 success criterion at Medium: dome dew point (maximum); glass condensation margin at least 5 K",
+  "value": 65,
+  "unit": "C",
+  "basis": "decision",
+  "source": "lead decisions section 10 (binding; supersedes sections 8 and 9 where they differ; not yet in spec D3 or CAD v3); 10.5"
+ },
+ {
+  "id": "target_recirculation",
+  "label": "Section 10 target: exhaust drawn back into the fresh-air inlet, still air (maximum)",
+  "value": 10,
+  "unit": "%",
+  "basis": "decision",
+  "source": "lead decisions section 10 (binding; supersedes sections 8 and 9 where they differ; not yet in spec D3 or CAD v3); 10.3"
+ },
+ {
+  "id": "filter_type",
+  "label": "Particulate stage",
+  "value": "flat round mini-pleat disc, up-flow",
+  "unit": "-",
+  "basis": "decision",
+  "source": "lead decisions 9.2"
+ },
+ {
+  "id": "filter_pack_size",
+  "label": "Pleat field / frame diameter / pleat depth / pitch",
+  "value": "132 / 140 / 10 / 2.5",
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions 9.2; spec §3.2 row 30"
+ },
+ {
+  "id": "filter_media_area",
+  "label": "Particulate media area, net (90 % usable, assumed)",
+  "value": 0.099,
+  "unit": "m2",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.2"
+ },
+ {
+  "id": "filter_media_area_gross",
+  "label": "Particulate media area, gross (disc formula)",
+  "value": 0.11,
+  "unit": "m2",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.2"
+ },
+ {
+  "id": "filter_media_area_lead",
+  "label": "Particulate media area per lead 9.2 (about)",
+  "value": 0.1,
+  "unit": "m2",
+  "basis": "decision",
+  "source": "lead decisions 9.2"
+ },
+ {
+  "id": "filter_pleat_mouth",
+  "label": "Pleat channel mouth width (pitch minus two media thicknesses)",
+  "value": 1.4,
+  "unit": "mm",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.2"
+ },
+ {
+  "id": "filter_pleat_count",
+  "label": "Pleats across the 132 mm field (about)",
+  "value": 53,
+  "unit": "count",
+  "basis": "calc",
+  "source": "spec §5.2"
+ },
+ {
+  "id": "filter_channel_factor",
+  "label": "Pleat-channel factor, clean / media x2",
+  "value": "1.082 / 1.042",
+  "unit": "-",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.2"
+ },
+ {
+  "id": "filter_media_velocity_low",
+  "label": "Low: media velocity",
+  "value": 4.04,
+  "unit": "cm/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §3.3"
+ },
+ {
+  "id": "filter_media_velocity_medium_setpoint",
+  "label": "Medium setpoint: media velocity",
+  "value": 4.77,
+  "unit": "cm/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §3.3"
+ },
+ {
+  "id": "filter_media_velocity_medium",
+  "label": "Medium: media velocity",
+  "value": 5.15,
+  "unit": "cm/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §3.3"
+ },
+ {
+  "id": "filter_media_velocity_high",
+  "label": "High: media velocity",
+  "value": 7.35,
+  "unit": "cm/s",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §3.3"
+ },
+ {
+  "id": "filter_media_dp_medium",
+  "label": "Medium 4.0: media + pleat-channel pressure drop, hot",
+  "value": "50 + 4",
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.2"
+ },
+ {
+  "id": "filter_pack_dp_cold_medium",
+  "label": "Pack (media + channels) at 4.0 L/s cold (F1 limit 42)",
+  "value": 38.1,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §9.3 F1"
+ },
+ {
+  "id": "filter_capture_smoke_mass",
+  "label": "Particulate single-pass efficiency by smoke mass (after oil discharge)",
+  "value": "65-85",
+  "unit": "%",
+  "basis": "estimate",
+  "source": "spec §5.2; lead decisions §6"
+ },
+ {
+  "id": "filter_capture_mpps",
+  "label": "Particulate single-pass efficiency at MPPS",
+  "value": "50-75",
+  "unit": "%",
+  "basis": "estimate",
+  "source": "spec §5.2"
+ },
+ {
+  "id": "filter_media_grade",
+  "label": "Particulate media grade",
+  "value": "F9/E10-low glass (mechanical)",
+  "unit": "-",
+  "basis": "decision",
+  "source": "lead decisions D3"
+ },
+ {
+  "id": "carbon_honeycomb",
+  "label": "Carbon honeycomb plug, diameter x length, 200 cpsi",
+  "value": "66 x 22",
+  "unit": "mm",
+  "basis": "decision",
+  "source": "lead decisions 9.2; spec §5.2"
+ },
+ {
+  "id": "carbon_mass",
+  "label": "Carbon honeycomb block mass",
+  "value": 26,
+  "unit": "g",
+  "basis": "estimate",
+  "source": "spec §5.2"
+ },
+ {
+  "id": "carbon_dp_medium",
+  "label": "Medium 4.0: carbon honeycomb pressure drop",
+  "value": 14.7,
+  "unit": "Pa",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.1"
+ },
+ {
+  "id": "carbon_removal_low",
+  "label": "Low: carbon initial single-pass removal, well-adsorbed probe",
+  "value": 58.0,
+  "unit": "%",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.2"
+ },
+ {
+  "id": "carbon_removal_medium_setpoint",
+  "label": "Medium 3.65: carbon initial single-pass removal",
+  "value": 51.0,
+  "unit": "%",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.2"
+ },
+ {
+  "id": "carbon_removal_medium",
+  "label": "Medium 4.0: carbon initial single-pass removal ('about half per pass')",
+  "value": 48.0,
+  "unit": "%",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.2; lead decisions §6"
+ },
+ {
+  "id": "carbon_removal_high",
+  "label": "High: carbon initial single-pass removal",
+  "value": 36.0,
+  "unit": "%",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.2"
+ },
+ {
+  "id": "carbon_ebct_medium",
+  "label": "Medium 4.0: carbon empty-bed contact time",
+  "value": 14.7,
+  "unit": "ms",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.2"
+ },
+ {
+  "id": "cartridge_life",
+  "label": "Cartridge life (rating)",
+  "value": 30,
+  "unit": "cooks",
+  "basis": "estimate",
+  "source": "spec §5.2"
+ },
+ {
+  "id": "cartridge_life_particulate",
+  "label": "Cartridge life, particulate-limited",
+  "value": "19-37",
+  "unit": "cooks",
+  "basis": "estimate",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §5.2"
+ },
+ {
+  "id": "cartridge_life_carbon",
+  "label": "Cartridge life, carbon-limited",
+  "value": "18-36",
+  "unit": "cooks",
+  "basis": "estimate",
+  "source": "spec §5.2"
+ },
+ {
+  "id": "filter_due_threshold",
+  "label": "Filter due: inferred media resistance vs clean",
+  "value": 2,
+  "unit": "x",
+  "basis": "decision",
+  "source": "spec §5.3.4"
+ },
+ {
+  "id": "flame_trap_aperture",
+  "label": "Flame trap: 2 x 40-mesh 304, aperture",
+  "value": 0.455,
+  "unit": "mm",
+  "basis": "decision",
+  "source": "spec §5.2"
+ },
+ {
+  "id": "room_smoke_fraction",
+  "label": "Room sees this fraction of an open pan's smoke, lid down (before deposition)",
+  "value": "20-35",
+  "unit": "%",
+  "basis": "estimate",
+  "source": "spec §5.2"
+ },
+ {
+  "id": "check_skirt",
+  "label": "Check-skirt on the air-wash slot",
+  "value": "removed from the baseline; optional experiment only",
+  "unit": "-",
+  "basis": "decision",
+  "source": "lead decisions 9.2"
+ },
+ {
+  "id": "battery_energy",
+  "label": "Cell energy, one 18650 3.0 Ah (30Q class)",
+  "value": 10.8,
+  "unit": "Wh",
+  "basis": "web",
+  "source": "spec §6.4; P03 (30Q datasheet)"
+ },
+ {
+  "id": "battery_usable",
+  "label": "Usable energy (85 %)",
+  "value": 9.2,
+  "unit": "Wh",
+  "basis": "calc",
+  "source": "spec §6.4"
+ },
+ {
+  "id": "battery_reserve",
+  "label": "Protected reserve (15 %)",
+  "value": 1.6,
+  "unit": "Wh",
+  "basis": "calc",
+  "source": "spec §6.4"
+ },
+ {
+  "id": "battery_user_visible",
+  "label": "User-visible energy",
+  "value": 7.6,
+  "unit": "Wh",
+  "basis": "calc",
+  "source": "spec §6.4"
+ },
+ {
+  "id": "energy_typical_cook",
+  "label": "Typical cook (10 min Medium + 2 min High + 5 min run-on at Low), Medium at 3.65 / 4.0 L/s",
+  "value": "0.78 / 0.85",
+  "unit": "Wh",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.4"
+ },
+ {
+  "id": "cooks_per_charge",
+  "label": "Typical cooks per charge, new cell, Medium at 3.65 L/s",
+  "value": 9.7,
+  "unit": "cooks",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.4"
+ },
+ {
+  "id": "cooks_per_charge_eol",
+  "label": "Typical cooks per charge, end-of-life cell (80 %), Medium at 3.65 L/s",
+  "value": 7.4,
+  "unit": "cooks",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.4"
+ },
+ {
+  "id": "cooks_per_charge_medium4",
+  "label": "Typical cooks per charge new / end of life, Medium at 4.0 L/s",
+  "value": "8.9 / 6.7",
+  "unit": "cooks",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.4"
+ },
+ {
+  "id": "cooks_per_charge_hard",
+  "label": "Hard cooks per charge (loaded filter, 4 min High), Medium at 3.65 / 4.0 L/s",
+  "value": "6.9 / 6.5",
+  "unit": "cooks",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.4"
+ },
+ {
+  "id": "runtime_low",
+  "label": "Continuous runtime at Low",
+  "value": 4.3,
+  "unit": "h",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.4"
+ },
+ {
+  "id": "runtime_medium_setpoint",
+  "label": "Continuous runtime at Medium 3.65 L/s (requirement 3 h)",
+  "value": 3.1,
+  "unit": "h",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.4"
+ },
+ {
+  "id": "runtime_medium",
+  "label": "Continuous runtime at Medium 4.0 L/s (requirement 3 h)",
+  "value": 2.6,
+  "unit": "h",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.4"
+ },
+ {
+  "id": "runtime_high",
+  "label": "Continuous runtime at High",
+  "value": 1.1,
+  "unit": "h",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.4"
+ },
+ {
+  "id": "runtime_reserve_low",
+  "label": "Reserve runtime at Low (run-on, guardian)",
+  "value": 56,
+  "unit": "min",
+  "basis": "calc",
+  "source": "analysis/spec_v2/v3_spec_results.json; spec §6.4"
+ },
+ {
+  "id": "charge_time",
+  "label": "Charge time at 1.0 A (USB-C 5 V)",
+  "value": 3.3,
+  "unit": "h",
+  "basis": "calc",
+  "source": "spec §6.4"
+ },
+ {
+  "id": "pcm_trip",
+  "label": "Pack protection over-current trip (minimum)",
+  "value": 5,
+  "unit": "A",
+  "basis": "decision",
+  "source": "lead decisions 9.5"
+ },
+ {
+  "id": "pack_connector_rating",
+  "label": "Pack connector rating per contact (minimum; not JST-PH)",
+  "value": 3,
+  "unit": "A",
+  "basis": "decision",
+  "source": "lead decisions 9.6"
+ },
+ {
+  "id": "halo_leds",
+  "label": "Halo LEDs white / amber / red (4 / 2 / 1 per segment)",
+  "value": "12 / 6 / 3",
+  "unit": "count",
+  "basis": "decision",
+  "source": "lead decisions 9.6"
+ },
+ {
+  "id": "mcu_pins",
+  "label": "MCU package pin count",
+  "value": "24-32",
+  "unit": "pins",
+  "basis": "decision",
+  "source": "lead decisions 9.6"
+ },
+ {
+  "id": "proto_ring_pixels",
+  "label": "Prototype light ring pixels (8 per segment)",
+  "value": 24,
+  "unit": "count",
+  "basis": "decision",
+  "source": "lead decisions 9.6"
+ },
+ {
+  "id": "cost_materials_1k",
+  "label": "Materials per unit at 1k units",
+  "value": 38.07,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_materials_10k",
+  "label": "Materials per unit at 10k units",
+  "value": 27.5,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_exworks_1k",
+  "label": "Ex-works cost at 1k units",
+  "value": 49.26,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_exworks_5k",
+  "label": "Ex-works cost at 5k units",
+  "value": 37.9,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_exworks_10k",
+  "label": "Ex-works cost at 10k units",
+  "value": 33.58,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_exworks_10k_costdown",
+  "label": "Ex-works cost at 10k units after the cost-down",
+  "value": 30.42,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_landed_1k_25pct",
+  "label": "Landed cost at 1k units, 25 % tariff (floor for a China-made first run; tariff unverified)",
+  "value": 69.6,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_landed_5k_25pct",
+  "label": "Landed cost at 5k units, 25 % tariff",
+  "value": 52.08,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_landed_10k_25pct",
+  "label": "Landed cost at 10k units, 25 % tariff",
+  "value": 45.97,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_landed_10k_costdown_25pct",
+  "label": "Landed cost at 10k units after the cost-down, 25 % tariff",
+  "value": 42.02,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_landed_1k_10pct",
+  "label": "Landed cost at 1k units, 10 % tariff (policy-change case only)",
+  "value": 60.73,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_landed_5k_10pct",
+  "label": "Landed cost at 5k units, 10 % tariff (policy-change case only)",
+  "value": 44.93,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_landed_10k_10pct",
+  "label": "Landed cost at 10k units, 10 % tariff (policy-change case only)",
+  "value": 39.47,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_landed_10k_costdown_10pct",
+  "label": "Landed cost at 10k units after the cost-down, 10 % tariff",
+  "value": 36.0,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_landed_1k_35pct",
+  "label": "Landed cost at 1k units, 35 % tariff",
+  "value": 75.52,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_landed_1k_25pct_plan",
+  "label": "Landed cost at 1k units, 25 % tariff, with K12's Plan premium (+11 % ex-works)",
+  "value": 76.41,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_delivered_1k_25pct",
+  "label": "Delivered cost (landed + fulfilment + reserve) at 1k / 5k / 10k units, 25 %",
+  "value": "88.62 / 70.40 / 64.05",
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_tooling",
+  "label": "Production tooling (+/-30 %)",
+  "value": 94000,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_one_time_total",
+  "label": "All one-time costs to first production, contract-manufacturer route",
+  "value": 202204,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "contribution_5k_25pct",
+  "label": "Contribution per backer at 5k units, 25 % tariff, at $79 / $89 / $99",
+  "value": "3.07 / 11.02 / 18.97",
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "contribution_1k_25pct",
+  "label": "Contribution per backer at 1k units, 25 % tariff, at $79 / $89 / $99",
+  "value": "-15.16 / -7.21 / 0.74",
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "backers_to_fund_delivery",
+  "label": "Backers needed to fund delivery at $89 / $99 / lead's price mix, 25 % tariff",
+  "value": "9,575 / 7,225 / 9,650",
+  "unit": "backers",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_cartridge_factory",
+  "label": "Cartridge factory price at the 1k / 10k tiers (flat mini-pleat disc build-up; misses spec R10; a filter-OEM quote replaces it)",
+  "value": "2.83 / 2.00",
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "cost_cartridge_landed",
+  "label": "Cartridge landed each at the 1k / 10k tiers",
+  "value": "3.67 / 2.63",
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026)"
+ },
+ {
+  "id": "price_retail",
+  "label": "Retail price (MSRP)",
+  "value": 99,
+  "unit": "USD",
+  "basis": "decision",
+  "source": "lead decisions D8"
+ },
+ {
+  "id": "price_launch",
+  "label": "Launch price (Kickstarter)",
+  "value": 89,
+  "unit": "USD",
+  "basis": "decision",
+  "source": "lead decisions D8"
+ },
+ {
+  "id": "price_early_bird",
+  "label": "Limited early-bird price (about 300 units, marketing cost)",
+  "value": 79,
+  "unit": "USD",
+  "basis": "decision",
+  "source": "lead decisions D8; spec §4.3"
+ },
+ {
+  "id": "price_cartridge",
+  "label": "Cartridge price, each",
+  "value": 9.99,
+  "unit": "USD",
+  "basis": "decision",
+  "source": "lead decisions D8"
+ },
+ {
+  "id": "price_cartridge_3pack",
+  "label": "Cartridge price, three",
+  "value": 24.99,
+  "unit": "USD",
+  "basis": "decision",
+  "source": "lead decisions D8"
+ },
+ {
+  "id": "price_per_cook",
+  "label": "Consumable cost per cook (about 30 cooks per cartridge)",
+  "value": "0.28-0.33",
+  "unit": "USD",
+  "basis": "calc",
+  "source": "docs/BOM_and_cost.md §8; spec §4.3"
+ },
+ {
+  "id": "price_per_year_4_cooks_week",
+  "label": "Consumable cost per year at 4 cooks a week (30 cooks per cartridge, 3-packs)",
+  "value": 58,
+  "unit": "USD",
+  "basis": "calc",
+  "source": "docs/BOM_and_cost.md §8"
+ },
+ {
+  "id": "price_79_max_landed",
+  "label": "Most landed cost a $79 price can carry, by channel",
+  "value": "23-36",
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026) §9, table max_landed (crowdfunding $20/backer, organic or ad-driven; own site 20 % margin; Amazon 15 %)"
+ },
+ {
+  "id": "price_89_max_landed",
+  "label": "Most landed cost an $89 price can carry, by channel",
+  "value": "29-43",
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md appendix formulas applied at $89 with the same channel minimums (audit calculation, 23 Nov 2026)"
+ },
+ {
+  "id": "price_99_max_landed",
+  "label": "Most landed cost a $99 price can carry, by channel",
+  "value": "35-51",
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026) §9, table max_landed"
+ },
+ {
+  "id": "proto_budget_gate0",
+  "label": "Prototype spend, Gate 0 (filter rig)",
+  "value": 660,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026) §3 (line-by-line lists, required items; Delta bench blower included)"
+ },
+ {
+  "id": "proto_budget_reva",
+  "label": "Prototype spend, Rev A (works-like mule)",
+  "value": 1014,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026) §3 (line-by-line lists, required items; Delta bench blower included)"
+ },
+ {
+  "id": "proto_budget_revb",
+  "label": "Prototype spend, Rev B and glass samples",
+  "value": 2949,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026) §3 (line-by-line lists, required items; Delta bench blower included)"
+ },
+ {
+  "id": "proto_budget_lineitem_total",
+  "label": "Prototype spend, Gate 0 + Rev A + Rev B, incl. duty and reusable instruments",
+  "value": 4623,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026) §3 (line-by-line lists, required items; Delta bench blower included)"
+ },
+ {
+  "id": "proto_budget_instruments",
+  "label": "Reusable instruments, tools and safety gear (in the total)",
+  "value": 635,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026) §3 (line-by-line lists, required items; Delta bench blower included)"
+ },
+ {
+  "id": "proto_budget_duty",
+  "label": "Import duty and handling on China parcels (in the total)",
+  "value": 738,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026) §3 (line-by-line lists, required items; Delta bench blower included)"
+ },
+ {
+  "id": "proto_budget_optional",
+  "label": "Optional extras (not in the total)",
+  "value": 597,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "docs/BOM_and_cost.md (cost authority, lead 9.1; D3 parts, revision of 23 Nov 2026) §3 (line-by-line lists, required items; Delta bench blower included)"
+ },
+ {
+  "id": "proto_bench_blower",
+  "label": "Delta BFB1012VH-AF00 bench blower: required for the filter rig (part web-confirmed P01; price not seen)",
+  "value": 35,
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "lead decisions 9.7; docs/BOM_and_cost.md G0-20 (unverified)"
+ },
+ {
+  "id": "proto_reach_v1_blower",
+  "label": "V1 blower through the full D3 stack at full speed, cold / hot",
+  "value": "3.9 / 2.55",
+  "unit": "L/s",
+  "basis": "calc",
+  "source": "spec §4.4 (advertised curve)"
+ },
+ {
+  "id": "proto_reach_cbm7530",
+  "label": "CBM-7530BF-150 through the full D3 stack at full speed, cold / hot",
+  "value": "5.25 / 3.9",
+  "unit": "L/s",
+  "basis": "calc",
+  "source": "spec §4.4 (P01 end points, K04 shape)"
+ },
+ {
+  "id": "proto_reach_delta_vh",
+  "label": "Delta BFB1012VH through the full D3 stack at full speed, cold / hot",
+  "value": "9.2 / 7.55",
+  "unit": "L/s",
+  "basis": "calc",
+  "source": "spec §4.4 (P01 end points, K04 shape)"
+ },
+ {
+  "id": "proto_price_cbm7530_150",
+  "label": "Same Sky CBM-7530BF-150-493-20, one piece (SGD 29.74)",
+  "value": 23,
+  "unit": "USD",
+  "basis": "web",
+  "source": "P01 §1, §3.2"
+ },
+ {
+  "id": "proto_price_cbm7530_140",
+  "label": "Same Sky CBM-7530BF-140-454-20, one piece",
+  "value": 13.39,
+  "unit": "USD",
+  "basis": "web",
+  "source": "P01 §1"
+ },
+ {
+  "id": "proto_price_nidec_24h",
+  "label": "Nidec 24H motor with built-in driver (surplus, eBay); bench option for the printed wheel",
+  "value": "13.49-18.81",
+  "unit": "USD",
+  "basis": "web",
+  "source": "P01 §1, §3.6"
+ },
+ {
+  "id": "proto_price_wheel_print",
+  "label": "Printed 80 mm wheel (high-temp SLA or MJF PA12-GF)",
+  "value": "10-40",
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "P04 (recalled)"
+ },
+ {
+  "id": "proto_price_pc_dome",
+  "label": "Clear PC dome LightBulbSurplus 12013-CL",
+  "value": 96.61,
+  "unit": "USD",
+  "basis": "web",
+  "source": "P04"
+ },
+ {
+  "id": "proto_price_basting_cover",
+  "label": "12 in stainless basting cover (Rev A dome mule)",
+  "value": "9.50-25.97",
+  "unit": "USD",
+  "basis": "web",
+  "source": "P04"
+ },
+ {
+  "id": "proto_price_mesh",
+  "label": "40 x 40 mesh 304 cloth (Alcobra)",
+  "value": "13.62-37.48",
+  "unit": "USD",
+  "basis": "web",
+  "source": "P04"
+ },
+ {
+  "id": "proto_price_charger",
+  "label": "Adafruit bq24074 charger #4755",
+  "value": 14.95,
+  "unit": "USD",
+  "basis": "web",
+  "source": "P03"
+ },
+ {
+  "id": "proto_price_boost_12v",
+  "label": "Pololu U3V70F12 12 V boost",
+  "value": 22.95,
+  "unit": "USD",
+  "basis": "web",
+  "source": "P03"
+ },
+ {
+  "id": "proto_price_neopixel24",
+  "label": "Adafruit NeoPixel 24-pixel ring (65.5 mm OD), RGB / RGBW",
+  "value": "16.95 / 19.95",
+  "unit": "USD",
+  "basis": "web",
+  "source": "P03"
+ },
+ {
+  "id": "proto_price_35e_protected",
+  "label": "Protected Samsung 35E (cold bench only)",
+  "value": 11.99,
+  "unit": "USD",
+  "basis": "web",
+  "source": "P03"
+ },
+ {
+  "id": "proto_price_keystone_1043",
+  "label": "Keystone 1043 18650 holder",
+  "value": 2.9,
+  "unit": "USD",
+  "basis": "web",
+  "source": "P03"
+ },
+ {
+  "id": "proto_price_xiao_rp2040",
+  "label": "Seeed XIAO RP2040 (about)",
+  "value": 5.4,
+  "unit": "USD",
+  "basis": "web",
+  "source": "P03"
+ },
+ {
+  "id": "proto_price_glass_sample",
+  "label": "Tempered glass sample, each (plus 100-300 set-up)",
+  "value": "10-30",
+  "unit": "USD",
+  "basis": "estimate",
+  "source": "spec §4.4 (K10)"
+ },
+ {
+  "id": "proto_minipleat_source",
+  "label": "Prototype cartridge discs: cut from an off-the-shelf mini-pleat panel (10-12 mm pleats), potted into a printed ring",
+  "value": "no listing web-checked",
+  "unit": "-",
+  "basis": "decision",
+  "source": "lead decisions 9.2; spec §4.4"
+ },
+ {
+  "id": "schedule_week0",
+  "label": "Week 0 start: RFQs and parts orders",
+  "value": "2026-11-23",
+  "unit": "date",
+  "basis": "estimate",
+  "source": "spec §9.4"
+ },
+ {
+  "id": "schedule_gate0",
+  "label": "Gate 0: filter rig with the Delta and V1 blowers (weeks 1-2)",
+  "value": "2026-11-30",
+  "unit": "date",
+  "basis": "estimate",
+  "source": "spec §9.4"
+ },
+ {
+  "id": "schedule_reva",
+  "label": "Rev A works-like mule tests (week 3)",
+  "value": "2026-12-14",
+  "unit": "date",
+  "basis": "estimate",
+  "source": "spec §9.4"
+ },
+ {
+  "id": "schedule_gate_week4",
+  "label": "Decision gate: media, carbon, Medium noise and set-point, fan RFQ (week 4)",
+  "value": "2026-12-21",
+  "unit": "date",
+  "basis": "estimate",
+  "source": "spec §9.4"
+ },
+ {
+  "id": "schedule_revb",
+  "label": "Rev B looks-like works-like (weeks 4-8)",
+  "value": "2026-12-21 to 2027-01-18",
+  "unit": "date",
+  "basis": "estimate",
+  "source": "spec §9.4"
+ },
+ {
+  "id": "schedule_freeze",
+  "label": "Freeze for tooling quotes (week 8; dates slip with the holiday break)",
+  "value": "2027-01-18",
+  "unit": "date",
+  "basis": "estimate",
+  "source": "spec §9.4"
+ },
+ {
+  "id": "ip_grace_period_end",
+  "label": "US grace period end for what the V1 landing page showed (file provisional before)",
+  "value": "2027-03-12",
+  "unit": "date",
+  "basis": "estimate",
+  "source": "K11 §1 item 11; spec header"
+ },
+ {
+  "id": "v1_module_size",
+  "label": "V1 module size as given in the programme brief (not found in the V1 STEP)",
+  "value": "141 x 112",
+  "unit": "mm",
+  "basis": "estimate",
+  "source": "programme brief; spec §1.4, Issue 25"
+ },
+ {
+  "id": "v1_handle_arm",
+  "label": "V1 handle arm length as given in the programme brief",
+  "value": 90,
+  "unit": "mm",
+  "basis": "estimate",
+  "source": "programme brief; spec §1.4, Issue 25"
+ },
+ {
+  "id": "v1_housing_cad",
+  "label": "V1 housing, diameter x height above its base flange (measured from the V1 STEP)",
+  "value": "130 x 80",
+  "unit": "mm",
+  "basis": "cad",
+  "source": "reference/v1_Main_Studio.step; spec §1.4"
+ },
+ {
+  "id": "v1_overall_height_cad",
+  "label": "V1 module overall height incl. the under-lid filter holder (V1 STEP)",
+  "value": 112,
+  "unit": "mm",
+  "basis": "cad",
+  "source": "reference/v1_Main_Studio.step; spec §1.4"
+ },
+ {
+  "id": "v1_arm_cad",
+  "label": "V1 handle arm, reach past the housing edge (50 mm wide; V1 STEP)",
+  "value": 95,
+  "unit": "mm",
+  "basis": "cad",
+  "source": "reference/v1_Main_Studio.step; spec §1.4"
+ },
+ {
+  "id": "v1_filter_stack",
+  "label": "V1 filter stack target, diameter x height (founder's V1 design)",
+  "value": "95 x 12.5",
+  "unit": "mm",
+  "basis": "decision",
+  "source": "reference/chat_summary_engineering.txt; spec §1.4"
+ },
+ {
+  "id": "v1_filter_face",
+  "label": "V1 effective filter face",
+  "value": 57,
+  "unit": "cm2",
+  "basis": "calc",
+  "source": "K04 §3; spec §1.4"
+ },
+ {
+  "id": "v1_blower_voltage",
+  "label": "V1 blower voltage (advertised)",
+  "value": 12,
+  "unit": "V",
+  "basis": "estimate",
+  "source": "reference/chat_summary_engineering.txt (advertised, unverified)"
+ },
+ {
+  "id": "v1_blower_power",
+  "label": "V1 blower power (advertised, 0.25 A)",
+  "value": 3,
+  "unit": "W",
+  "basis": "estimate",
+  "source": "reference/chat_summary_engineering.txt (advertised, unverified)"
+ },
+ {
+  "id": "v1_blower_rpm",
+  "label": "V1 blower speed (advertised)",
+  "value": 3300,
+  "unit": "rpm",
+  "basis": "estimate",
+  "source": "reference/chat_summary_engineering.txt (advertised, unverified)"
+ },
+ {
+  "id": "v1_blower_free_air",
+  "label": "V1 blower free-air flow (advertised; 8.7 L/s)",
+  "value": 18.5,
+  "unit": "CFM",
+  "basis": "estimate",
+  "source": "reference/chat_summary_engineering.txt (advertised, unverified)"
+ },
+ {
+  "id": "v1_blower_shutoff",
+  "label": "V1 blower shut-off pressure (advertised 12.35 mmH2O)",
+  "value": 121,
+  "unit": "Pa",
+  "basis": "estimate",
+  "source": "reference/chat_summary_engineering.txt (advertised, unverified)"
+ },
+ {
+  "id": "v1_blower_noise",
+  "label": "V1 blower noise (advertised, bare, 1 m)",
+  "value": 48,
+  "unit": "dBA",
+  "basis": "estimate",
+  "source": "reference/chat_summary_engineering.txt (advertised, unverified)"
+ },
+ {
+  "id": "v1_blower_class",
+  "label": "V1 blower class (inferred from ratings; no listing found)",
+  "value": "97 x 33 mm class",
+  "unit": "-",
+  "basis": "estimate",
+  "source": "P01 §3.3"
+ },
+ {
+  "id": "v1_installed_flow",
+  "label": "V1 installed flow, estimated (not measured)",
+  "value": "0.9-2.3",
+  "unit": "L/s",
+  "basis": "estimate",
+  "source": "K04 §3 (central 1.7); 1-D model 2.3-3.3"
+ },
+ {
+  "id": "v1_blower_on_v2_cold",
+  "label": "V1 blower through the full cold D3 stack (advertised curve)",
+  "value": 3.9,
+  "unit": "L/s",
+  "basis": "calc",
+  "source": "spec §4.4"
+ },
+ {
+  "id": "v2_vs_v1_media_ratio",
+  "label": "V2 media area (net) vs V1 effective filter face",
+  "value": 17,
+  "unit": "x",
+  "basis": "calc",
+  "source": "spec §1.4 (993 / 57 cm2)"
+ },
+ {
+  "id": "v2_vs_v1_noise_medium",
+  "label": "Noise at Medium: V2 estimate at 3.65 L/s vs V1 blower's advertised rating",
+  "value": "44.9 vs 48",
+  "unit": "dBA",
+  "basis": "calc",
+  "source": "spec §1.4"
+ },
+ {
+  "id": "revision_notes_2026_11_23_d3",
+  "label": "Revision notes, 23 Nov 2026 (spec revision D3)",
+  "value": "Rewritten for spec D3 (lead decisions 8 and 9) and the final-geometry CFD (100 % air-wash short-circuit, 72.7 % exhaust recirculation, since corrected to 90.6 % by the CFD review; dome-side facts labelled design intent): flat mini-pleat cartridge (0.099 m2 net) in a 148 mm basket, no check-skirt; budgets from analysis/spec_v2/v3_spec_sizing.py on the reviewed CFD heat pickup (single basis; the D2 budget-basis duplicates removed); Medium at 4.0 L/s and at the 3.65 L/s firmware set-point; filter-due rows; food headroom per pan and heights per seat from CAD v3; masses from CAD v3 (D3 parts); cost and price from docs/BOM_and_cost.md (the spec's own D1-basis cost facts removed); prototype budget from the line-by-line lists; lead 9.4 to 9.7 thresholds, cell limits, LEDs, connector, MCU and prototype items; D2 fix-option facts removed.",
+  "unit": "-",
+  "basis": "decision",
+  "source": "this file; docs/V2_design_spec.md Revision notes"
+ },
+ {
+  "id": "revision_notes_2026_11_23_audit",
+  "label": "Revision notes, 23 Nov 2026 (cross-document consistency and safety audit)",
+  "value": "Final-geometry CFD facts moved to the reviewed values (recirculation 72.7 -> 90.6 %, make-up air 41.1 -> 35.6 C, dome dew point 96 -> 90 C qualitative, glass margin -24 -> -18 K; High, leaky seat and 260 C pan were run; High added); CFD limits, condensing water and the closed-loop estimate added; cost facts moved to docs/BOM_and_cost.md on the D3 parts (ex-works 49.26 / 37.90 / 33.58, landed 25 % 69.60 / 52.08 / 45.97, tooling 94,000, cartridge 2.83 / 2.00, backers 9,575 / 7,225, prototype 660 / 1,014 / 2,949 = 4,623); price ceilings by channel from the BOM tables; step-up label aligned with lead 9.4 and firmware 0.3 (no rate trigger); High filter-due rpm 6,750 as in the spec; lead section 10 decisions and success criteria added (lead10_*, mass_limit_lead10, target_*). D3 numbers otherwise unchanged.",
+  "unit": "-",
+  "basis": "decision",
+  "source": "this file; docs/V2_design_spec.md Revision notes"
+ }
+]

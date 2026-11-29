@@ -1,0 +1,4 @@
+HEIGHT CHECK, M-E04 (board frame: x from the neck's tip, y across; parts face)
+  RT1  x   1.20 y   0.00  model 0.55  part 0.55 (0.5 +-0.05 [Murata NCU15])
+  J1   x  19.40 y   0.00  model 3.40  part 3.40 (3.4 [KiCad model; R8])
+  intake probe: underside z 5.3 + 0.8 board = parts face z 6.1; sensor top z 6.60 nominal, 6.65 max [DEF 3.3: z 6.1 to 6.6]: ok; socket top z 9.5, mated plug about z 10.0 (est.) under the deck's underside z 10.2

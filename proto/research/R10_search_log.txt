@@ -1,0 +1,943 @@
+R10 search log: MCF8316A open designs and drivers on GitHub
+===========================================================
+Tool: GitHub CLI (gh search repos / gh search code), no login. Queries contain chip and part names only.
+ti.com, lcsc.com, jlcpcb.com, easyeda.com are blocked from this machine and were not tried.
+Each entry: UTC time, query, hits (repository | path or description).
+
+[2026-11-28T04:41:57Z] gh search repos "MCF8316A" (limit 100)
+  pfostenberg/MCF8316Json2C | licence=mit | stars=7 | updated=2025-07-18 | Converts a TI MCF8316A config (JSON) to a C file.
+  tettou771/MCF8316A_I2C | licence=other | stars=3 | updated=2025-11-19 | Arduino library for MCF8316A BLDC motor controller via I2C
+  Toxicable/MCF8316A | licence= | stars=0 | updated=2026-01-03 | 
+  hkesoglu/MCF8316A_GUI | licence= | stars=0 | updated=2025-04-26 | 
+  sqrtmo/MCF8316A_driver | licence= | stars=1 | updated=2025-08-14 | 
+  sqrtmo/MCF8316A_test_PCB | licence= | stars=0 | updated=2024-05-25 | 
+  hits: 6
+
+[2026-11-28T04:42:00Z] gh search repos "MCF8316" (limit 100)
+  sdvcn/mcf8316_gui_stm32 | licence= | stars=7 | updated=2025-08-04 | 重写了一份MCF8316AEVM的固件以实现在stm32f401下实现调试
+  pfostenberg/MCF8316Json2C | licence=mit | stars=7 | updated=2025-07-18 | Converts a TI MCF8316A config (JSON) to a C file.
+  tettou771/MCF8316A_I2C | licence=other | stars=3 | updated=2025-11-19 | Arduino library for MCF8316A BLDC motor controller via I2C
+  brown-studios/esphome-mcf8316 | licence=mit | stars=2 | updated=2026-10-30 | MCF8316 BLDC motor driver for ESPHome
+  Toxicable/MCF8316A | licence= | stars=0 | updated=2026-01-03 | 
+  JuKimpfler/MCF8316_Lib | licence= | stars=0 | updated=2026-03-27 | 
+  hkesoglu/MCF8316A_GUI | licence= | stars=0 | updated=2025-04-26 | 
+  sqrtmo/MCF8316A_driver | licence= | stars=1 | updated=2025-08-14 | 
+  CrystalKeck27/mcf8316c-rs | licence=apache-2.0 | stars=0 | updated=2025-08-05 | Rust I2C Driver for the TI MCF8316C-Q1 Brushless DC Motor Driver IC
+  sqrtmo/MCF8316A_test_PCB | licence= | stars=0 | updated=2024-05-25 | 
+  hits: 10
+
+[2026-11-28T04:42:03Z] gh search repos "MCF8316AEVM" (limit 100)
+  sdvcn/mcf8316_gui_stm32 | licence= | stars=7 | updated=2025-08-04 | 重写了一份MCF8316AEVM的固件以实现在stm32f401下实现调试
+  hits: 1
+
+[2026-11-28T04:42:05Z] gh search repos "MCF8316A1V" (limit 100)
+  hits: 0
+
+[2026-11-28T04:42:08Z] gh search repos "mcf8316c" (limit 100)
+  CrystalKeck27/mcf8316c-rs | licence=apache-2.0 | stars=0 | updated=2025-08-05 | Rust I2C Driver for the TI MCF8316C-Q1 Brushless DC Motor Driver IC
+  hits: 1
+
+[2026-11-28T04:42:10Z] gh search repos "mcf8316d" (limit 100)
+  hits: 0
+
+[2026-11-28T04:42:12Z] gh search repos "MCF8315" (limit 100)
+  daliebaa/mcf8315d-esp32c3-driver | licence=mit | stars=2 | updated=2026-11-04 | MCF8315D 无感 FOC 驱动器的完整寄存器配置与 I2C 通信参考实现（ESP32-C3，含 SPEED 引脚 PWM 调速）
+  ologush/MCF8315D | licence= | stars=0 | updated=2026-03-28 | Library for the MCF8315D
+  ologush/MCF8315D_Breakout_Bringup | licence= | stars=0 | updated=2026-02-25 | 
+  hits: 3
+
+[2026-11-28T04:42:15Z] gh search repos "MCT8316" (limit 100)
+  Gehtschon/MCT8316Z-Driver | licence=mit | stars=2 | updated=2026-08-03 | Driver for the SPI variant of the MCT8316Z
+  hits: 1
+
+[2026-11-28T04:42:17Z] gh search repos "MCF8329" (limit 100)
+  dbrown2k/MCF8329A | licence=gpl-3.0 | stars=0 | updated=2025-05-09 | macros for the MCF8329A motor controller
+  IzharHaq1986/MCF8329A_SPI_Firmware | licence=mit | stars=0 | updated=2025-09-18 | Simulation-ready STM32 firmware project to configure the TI MCF8329A BLDC motor driver via SPI.
+  IzharHaq1986/MCF8329A_SPI_Init | licence=mit | stars=0 | updated=2025-07-18 | Firmware example for initializing and communicating with the TI MCF8329A BLDC motor driver over SPI. Includes register s
+  hits: 3
+
+[2026-11-28T04:42:20Z] gh search repos "mcf8316 in:readme" (limit 100)
+  sdvcn/mcf8316_gui_stm32 | licence= | stars=7 | updated=2025-08-04 | 重写了一份MCF8316AEVM的固件以实现在stm32f401下实现调试
+  brown-studios/esphome-mcf8316 | licence=mit | stars=2 | updated=2026-10-30 | MCF8316 BLDC motor driver for ESPHome
+  brown-studios/minuet-firmware | licence=mit | stars=4 | updated=2026-11-20 | Firmware for the Minuet fan controller.
+  hits: 3
+
+[2026-11-28T04:42:22Z] gh search repos "MCF8316A in:readme" (limit 100)
+  pfostenberg/MCF8316Json2C | licence=mit | stars=7 | updated=2025-07-18 | Converts a TI MCF8316A config (JSON) to a C file.
+  sdvcn/mcf8316_gui_stm32 | licence= | stars=7 | updated=2025-08-04 | 重写了一份MCF8316AEVM的固件以实现在stm32f401下实现调试
+  tettou771/MCF8316A_I2C | licence=other | stars=3 | updated=2025-11-19 | Arduino library for MCF8316A BLDC motor controller via I2C
+  hkesoglu/MCF8316A_GUI | licence= | stars=0 | updated=2025-04-26 | 
+  sqrtmo/MCF8316A_driver | licence= | stars=1 | updated=2025-08-14 | 
+  sqrtmo/MCF8316A_test_PCB | licence= | stars=0 | updated=2024-05-25 | 
+  brown-studios/esphome-mcf8316 | licence=mit | stars=2 | updated=2026-10-30 | MCF8316 BLDC motor driver for ESPHome
+  Toxicable/MCF8316A | licence= | stars=0 | updated=2026-01-03 | 
+  UWMedTechRobotics/uwmtr-thruster-control-board | licence=gpl-3.0 | stars=1 | updated=2026-09-08 | Fork of ESC_V1 repo created because I, @AdrianTarantino, lost access to my old GitHub account @AdrianTheHacker.
+  shobhitsinha04/battlebot | licence= | stars=0 | updated=2026-09-28 | 2 lb combat robot with custom ESP32 PCB, ECE 445 UIUC
+  himanew2021/EAG-V3-Assignment-7-RAG- | licence= | stars=0 | updated=2026-06-02 | A four-role RAG agent that embeds documents into a FAISS index and answers by meaning, grounded in a private 56-document
+  hits: 11
+
+[2026-11-28T04:42:28Z] gh search code "MCF8316A" (limit 100)
+  sqrtmo/MCF8316A_driver | MCF8316A_drv.py
+  pfostenberg/MCF8316Json2C | MCF8316A_example.c
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.kicad_prl
+  tettou771/MCF8316A_I2C | src/MCF8316A_I2C.h
+  tettou771/MCF8316A_I2C | src/MCF8316A_I2C.cpp
+  tettou771/MCF8316A_I2C | src/MCF8316A_registers.h
+  dfieschko/Breakouts | MCF8316A PCBA/MCF8316A.kicad_prl
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-top.pos
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-job.gbrjob
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/SCH/MCF8316A_V10_211228.DRC
+  murexrobotics/electrical | archives/MCF8316A/MCF8316A.kicad_sch
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.kicad_pro
+  jnavudu2/ECE445Battlebots | code/battle_bot/main/mcf8316a.c
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.csv
+  comedy1982-spec/pcb-viewer | datasheets/db/MCF8316A.html
+  dfieschko/Breakouts | MCF8316A PCBA/MCF8316A.kicad_pro
+  jnavudu2/ECE445Battlebots | code/battle_bot/main/includes/mcf8316a.h
+  jnavudu2/ECE445Battlebots | code/battle_bot/main/includes/mcf8316a_config.h
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/MCF8316A_V10_211228-1-2.drl
+  dfieschko/Breakouts | MCF8316A PCBA/README.md
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/OUTLINE.art
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.xml
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-B_Mask.gbr
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-B_Paste.gbr
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-Edge_Cuts.gbr
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/PasteMask_Bottom.art
+  devodog/stm32 | Nucleo-F302R8/foc-i2c/Core/Inc/mcf8316a.h
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/fp-lib-table
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/SolderMask_Bottom.art
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.kicad_sch
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/PasteMask_Top.art
+  comedy1982-spec/pcb-viewer | datasheets/records/MCF8316A.json
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-F_Paste.gbr
+  dfieschko/Breakouts | MCF8316A PCBA/MCF8316A.kicad_sch
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-F_Mask.gbr
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/SolderMask_Top.art
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/SilkScreen_Bottom.art
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/SCH/allegro/last_import_time.txt
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/SCH/allegro/netlist.log
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/TOP.art
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/BOTTOM.art
+  dfieschko/Breakouts | MCF8316A PCBA/MCF8316A.kicad_pcb
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/assertions/spice/MCF8316A.kicad_sch.json
+  timblakely/pino-rs | notes/ee_components.md
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-B_Silkscreen.gbr
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-B_Cu.gbr
+  pfostenberg/MCF8316Json2C | readme.md
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-F_Cu.gbr
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/Drill_Legend.art
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/SilkScreen_Top.art
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/assertions/pcb/MCF8316A.kicad_pcb_structural.json
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-F_Silkscreen.gbr
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/assertions/pcb/MCF8316A.kicad_pcb.json
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/assertions/spice/MCF8316A.kicad_sch_structural.json
+  murexrobotics/docs | pages/elec/notes/5-5-23.md
+  sdvcn/mcf8316_gui_stm32 | readme.md
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/SCH/allegro/pstxprt.dat
+  rich21044/Openmower-for-Landroid-WR141E | Changelog
+  tettou771/MCF8316A_I2C | README.md
+  pfostenberg/MCF8316Json2C | mcx8316a.cpp
+  pfostenberg/MCF8316Json2C | mu_bldc_ti.h
+  tettou771/MCF8316A_I2C | keywords.txt
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/assertions/emc/MCF8316A.kicad_sch.json
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/SCH/allegro/pstxnet.dat
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/baselines/emc.json
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/baselines/pcb.json
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/baselines/spice.json
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/assertions/schematic/MCF8316A.kicad_sch_structural.json
+  brown-studios/esphome-mcf8316 | README.md
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/baselines/thermal.json
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/baselines/metadata.json
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/assertions/schematic/MCF8316A.kicad_sch.json
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/baselines/schematic.json
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/assertions/emc/MCF8316A.kicad_sch_structural.json
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/lib/MCF8316A/KiCADv6/2026-01-25_03-09-15.kicad_sym
+  mwuerms/bldc-driver-pcbs | docs/drivers.md
+  sqrtmo/MCF8316A_driver | README.md
+  dulatello08/neodrone | hardware/design/MCF8316A.pretty/MCF8316A_RGF0040E_VQFN-40-1EP_7x5mm_P0.5mm_EP5.5x3.5mm.kicad_mod
+  jnavudu2/ECE445Battlebots | code/log.md
+  EdgeAI-Lab/notebook | docs/Robot/motor_control/brushless_motor.md
+  tettou771/MCF8316A_I2C | examples/read_status/read_status.ino
+  tettou771/MCF8316A_I2C | examples/basic_control/basic_control.ino
+  tettou771/MCF8316A_I2C | examples/speed_control/speed_control.ino
+  devodog/stm32 | Nucleo-F302R8/foc-i2c/README.md
+  MikroElektronika/mikrosdk_click_v2 | clicks/brushless33/example/manifest.exm
+  jnavudu2/ECE445Battlebots | notebooks/avikv2/notebook.md
+  dulatello08/neodrone | hardware/design/sym-lib-table
+  ziteh/ziteh.github.io | src/data/blog/bldc-driver.md
+  jnavudu2/ECE445Battlebots | code/battle_bot/main/main.c
+  devodog/stm32 | Nucleo-F302R8/Documentation/foc-i2c/readme.md
+  jnavudu2/ECE445Battlebots | notebooks/kteal2/notebook.md
+  benjibst/equilibot | pcb/lib/TMC5240/TMC5240.bak
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/2023-11-29_06-42-13.kicad_sym
+  sqrtmo/MCF8316A_driver | main.py
+  jnavudu2/ECE445Battlebots | code/battle_bot/main/CMakeLists.txt
+  xxxlzjxxx/MotorDriver | HARDWARE/DRV8313_V10_220621/SCH/allegro/pstxnet.dat
+  tettou771/MCF8316A_I2C | library.properties
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/FAB/BOM.csv
+  RRoSierra/Brushless-MIKROE-33-Click-Test-for-Arduino | main.txt
+  xxxlzjxxx/MotorDriver | HARDWARE/EG2124A_V10_220802/SCH/allegro/pstxnet.dat
+  hits: 100
+
+[2026-11-28T04:42:36Z] gh search code "MCF8316A1V" (limit 100)
+  mwuerms/bldc-driver-pcbs | docs/drivers.md
+  dulatello08/neodrone | README.md
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.csv
+  steewbsd/honiq | fmu/sym-lib-table
+  benjibst/equilibot | pcb/lib/TMC5240/TMC5240.bak
+  Averyy/pcbparts-mcp | data/catalog/parts/motor-driver-ics/1627.jsonl
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/2023-11-29_06-42-13.kicad_sym
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.xml
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/FAB/BOM.csv
+  comedy1982-spec/pcb-viewer | datasheets/db/MCF8316A.html
+  dulatello08/neodrone | bom.csv
+  williamthayer/DaisyBoards | PaneledKit/production/bom.csv
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A.pretty/VQFN40_RGF_TEX.kicad_mod
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.kicad_sch
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/VQFN40_RGF_TEX.kicad_mod
+  steewbsd/honiq | fmu/fp-lib-table
+  williamthayer/DaisyBoards | Daisy_Board_Brushless/production/bom.csv
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/VQFN40_RGF_TEX-M.kicad_mod
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/VQFN40_RGF_TEX-L.kicad_mod
+  dulatello08/neodrone | docs/bom-digikey.csv
+  opulo-inc/lumen-layout | public/parts-db/mfr/p_MCF.tsv
+  benjibst/equilibot | pcb/lib/TMC5240/TMC5240.kicad_sym
+  jnavudu2/ECE445Battlebots | boards/revB/Drivesystem/picknplacedrivesystem.csv
+  AbhinavGarg90/ece445-pcb | local_symbol.kicad_sym
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/ul_MCF8316A1VRGFR/KiCADv6/2026-02-24_23-47-42.kicad_sym
+  benjibst/equilibot | pcb/stepper_driver.kicad_sch
+  comedy1982-spec/pcb-viewer | datasheets/records/MCF8316A.json
+  hyweric/Electronic-Volumetric-Display | Electronic-Hourglass.PrjPcb
+  williamthayer/DaisyBoards | PaneledKit/PaneledKit-backups/PaneledKit-2025-04-01_110829/production/bom.csv
+  steewbsd/honiq | fmu/motor1.kicad_sch
+  AbhinavGarg90/ece445-pcb | battlebot.kicad_sch
+  williamthayer/DaisyBoards | PaneledKit/pcbway_production/2025-05-08-08-59-39/PaneledKitDNP Variant 4-15.kicad_pcb_bom.csv
+  williamthayer/DaisyBoards | Daisy_Board_Brushless/Daisy_Board_Brushless.kicad_sch
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/RGF0040E-IPC_C.kicad_mod
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/RGF0040E-IPC_A.kicad_mod
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/RGF0040E-IPC_B.kicad_mod
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/RGF0040E-MFG.kicad_mod
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/FAB/Positions.csv
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/ul_MCF8316A1VRGFR/KiCADv6/footprints.pretty/RGF0040E-IPC_C.kicad_mod
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/ul_MCF8316A1VRGFR/KiCADv6/footprints.pretty/RGF0040E-IPC_A.kicad_mod
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/ul_MCF8316A1VRGFR/KiCADv6/footprints.pretty/RGF0040E-IPC_B.kicad_mod
+  johntron/astrophotography | telescope/tracking-mount/controller/sym-lib-table
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/ul_MCF8316A1VRGFR/KiCADv6/footprints.pretty/RGF0040E-MFG.kicad_mod
+  williamthayer/DaisyBoards | PaneledKit/pcbway_production/2025-05-08-08-59-39/PaneledKitDNP Variant 4-15.kicad_pcb_positions.csv
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/lib/MCF8316A/KiCADv6/2026-01-25_03-09-15.kicad_sym
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/EDA.kicad_sch
+  opulo-inc/lumen-layout | public/parts-db/mfr/p_PM.tsv
+  johntron/astrophotography | telescope/tracking-mount/controller/fp-lib-table
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/lib/MCF8316A/KiCADv6/footprints.pretty/RGF0040E-IPC_C.kicad_mod
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/lib/MCF8316A/KiCADv6/footprints.pretty/RGF0040E-IPC_A.kicad_mod
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/lib/MCF8316A/KiCADv6/footprints.pretty/RGF0040E-IPC_B.kicad_mod
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/lib/MCF8316A/KiCADv6/footprints.pretty/RGF0040E-MFG.kicad_mod
+  johntron/astrophotography | telescope/tracking-mount/controller/symbols/PMCF8316A1VRGFR/2023-09-30_20-37-12.kicad_sym
+  johntron/astrophotography | telescope/tracking-mount/controller/telescope.kicad_sch
+  johntron/astrophotography | telescope/tracking-mount/controller/telescope.kicad_pcb
+  johntron/astrophotography | telescope/tracking-mount/controller/symbols/PMCF8316A1VRGFR/footprints.pretty/QFN_A1VRGFR_TEX.kicad_mod
+  johntron/astrophotography | telescope/tracking-mount/controller/symbols/PMCF8316A1VRGFR/footprints.pretty/QFN_A1VRGFR_TEX-M.kicad_mod
+  johntron/astrophotography | telescope/tracking-mount/controller/symbols/PMCF8316A1VRGFR/footprints.pretty/QFN_A1VRGFR_TEX-L.kicad_mod
+  hits: 58
+
+[2026-11-28T04:42:43Z] gh search code "MCF8316AEVM" (limit 100)
+  murexrobotics/docs | pages/elec/notes/5-5-23.md
+  sdvcn/mcf8316_gui_stm32 | readme.md
+  athineama/athineama.github.io | HTML/si8awpVwS.html
+  athineama/athineama.github.io | HTML/d9kNkayrJN.html
+  denterne/denterne.github.io | HTML/6BCP0dqTx.html
+  atritant/atritant.github.io | HTML/V6XdEB6xi.html
+  denterne/denterne.github.io | HTML/uoDY96s7dD.html
+  beceting/beceting.github.io | HTML/qkOMHbL62w.html
+  beceting/beceting.github.io | HTML/WsOZAUHF32.html
+  hits: 9
+
+[2026-11-28T04:42:51Z] gh search code "MCF8316C" (limit 100)
+  jagersefriz/Bodensee-Adler-2vs2-Vision-2026-Software | lib/MCF8316C-Q1/mcf8316c-q1.h
+  jagersefriz/Bodensee-Adler-2vs2-Vision-2026-Software | lib/MCF8316C-Q1/mcf8316c-q1.cpp
+  jagersefriz/Bodensee-Adler-2vs2-Vision-2026-Software | lib/MCF8316C-Q1/Hardware_Config.cpp
+  jagersefriz/Bodensee-Adler-2vs2-Vision-2026-Software | lib/MCF8316C-Q1/Internal_Algorithm_Config.cpp
+  pfostenberg/MCF8316Json2C | readme.md
+  jagersefriz/Bodensee-Adler-2vs2-Vision-2026-Software | lib/MCF8316C-Q1/Fault_Config.cpp
+  jagersefriz/Bodensee-Adler-2vs2-Vision-2026-Software | lib/MCF8316C-Q1/Algorithm_Config.cpp
+  ThunderFly-aerospace/docs | avionics/TFESC03/index.md
+  brown-studios/esphome-mcf8316 | README.md
+  CrystalKeck27/mcf8316c-rs | README.md
+  CrystalKeck27/mcf8316c-rs | src/lib.rs
+  tettou771/MCF8316A_I2C | README.md
+  CrystalKeck27/mcf8316c-rs | examples/mcp2221.rs
+  CrystalKeck27/mcf8316c-rs | src/protocol/mod.rs
+  CrystalKeck27/mcf8316c-rs | src/registers/mod.rs
+  CrystalKeck27/mcf8316c-rs | src/protocol/device.rs
+  CrystalKeck27/mcf8316c-rs | src/protocol/control_word.rs
+  robocup-junior/rcj-soccer-tdp-2026 | md_out/Bodensee Adler.md
+  CrystalKeck27/mcf8316c-rs | Cargo.toml
+  comedy1982-spec/pcb-viewer | datasheets/db/MCF8316A.html
+  comedy1982-spec/pcb-viewer | datasheets/REVIEW.md
+  Toxicable/esphome-components | components/mcf8329a/datasheets/i2c_guide.compact.txt
+  JuKimpfler/MCF8316_Lib | MCF8316_lib.cpp
+  opulo-inc/lumen-layout | public/parts-db/mfr/p_MCF.tsv
+  Toxicable/esphome-components | components/mcf8329a/datasheets/pre-startup-tuning-guide.compact.txt
+  Toxicable/esphome-components | components/mcf8329a/datasheets/pre-startup-tuning-guide.index.md
+  mwuerms/bldc-driver-pcbs | docs/drivers.md
+  Toxicable/esphome-components | components/mcf8329a/datasheets/open-loop-to-closed-loop-handoff-guide.compact.txt
+  comedy1982-spec/pcb-viewer | datasheets/records/MCF8316A.json
+  brown-studios/minuet-firmware | config/minuet/fan.h
+  brown-studios/esphome-mcf8316 | components/mcf8316/__init__.py
+  brown-studios/esphome-mcf8316 | components/mcf8316/automation.h
+  brown-studios/esphome-mcf8316 | components/mcf8316/mcf8316.cpp
+  brown-studios/esphome-mcf8316 | components/mcf8316/mcf8316.h
+  MLAB-project/kicad-mlab | footprints/Mlab_IO.pretty/VQFN40_RGF_TEX.kicad_mod
+  ToGit09/Code-KarlGustavIII | test/ablage/debug/ConfigBLDC.cpp
+  CrystalKeck27/mcf8316c-rs | Cargo.lock
+  hits: 37
+
+[2026-11-28T04:42:58Z] gh search code "MCF8316D" (limit 100)
+  jeremie5/ozealis | docs/mcf8316d-bringup.md
+  jeremie5/ozealis | docs/mcf8316d-commissioning.md
+  brown-studios/minuet | hardware/minuet/v3/library/MCF8316D/MCF8316D.kicad_sym
+  brown-studios/minuet | hardware/minuet/v4/library/MCF8316D/MCF8316D.kicad_sym
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d.h
+  brown-studios/minuet | hardware/minuet/v3/library/MCF8316D/MCF8316D.kicad_mod
+  brown-studios/minuet | hardware/minuet/v4/library/MCF8316D/MCF8316D.kicad_mod
+  jeremie5/ozealis | docs/mcf8316d-register-manifest.json
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d_bus.h
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d_tuning.h
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d_service.h
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d_service.cpp
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d_registers.h
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d_protocol.cpp
+  brown-studios/minuet | hardware/minuet/v4/sym-lib-table
+  brown-studios/minuet | hardware/minuet/v3/sym-lib-table
+  brown-studios/minuet | README.md
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d.cpp
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d_protocol.h
+  brown-studios/minuet | docs/assembly-guide.md
+  Toxicable/esphome-components | components/mcf8316d/README.md
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d_tuning.cpp
+  brown-studios/minuet | hardware/minuet/v3/design-and-errata.md
+  brown-studios/minuet | hardware/minuet/v4/design-and-errata.md
+  Toxicable/esphome-components | components/mcf8316d/AGENTS_KNOWLEDGE.md
+  Toxicable/esphome-components | components/mcf8316d/__init__.py
+  jeremie5/ozealis | README.md
+  jeremie5/ozealis | firmware/Rev 2/README.md
+  jeremie5/ozealis | docs/rev3-motor-driver.md
+  brown-studios/minuet | hardware/minuet/v4/fp-lib-table
+  brown-studios/minuet | hardware/minuet/v3/fp-lib-table
+  jeremie5/ozealis | SECURITY.md
+  jeremie5/ozealis | docs/release-checklist.md
+  jeremie5/ozealis | firmware/Rev 2/ozealis/motor.h
+  jeremie5/ozealis | firmware/Rev 2/ozealis/diag.h
+  brown-studios/esphome-mcf8316 | README.md
+  jeremie5/ozealis | firmware/Rev 2/ozealis/motor.cpp
+  jeremie5/ozealis | docs/mobile-app.md
+  jeremie5/ozealis | docs/ble-protocol.md
+  jeremie5/ozealis | docs/motor-calibration.md
+  brown-studios/minuet-firmware | config/minuet/fan.h
+  brown-studios/minuet | hardware/minuet/v3/fan.kicad_sch
+  brown-studios/minuet | hardware/minuet/v4/fan.kicad_sch
+  Toxicable/esphome-components | COMPONENTS.md
+  jeremie5/ozealis | mobile/App.tsx
+  jeremie5/ozealis | scripts/verify-repo-hygiene.mjs
+  Toxicable/esphome-components | REGISTER_MIGRATION.md
+  Toxicable/esphome-components | check_host.bash
+  jeremie5/ozealis | mobile/src/validation.ts
+  jeremie5/ozealis | scripts/verify-release-text.mjs
+  Toxicable/esphome-components | components/mcf83xx_common/README.md
+  jeremie5/ozealis | firmware/Rev 2/platformio.ini
+  Toxicable/esphome-components | tools/check_register_models.py
+  brown-studios/esphome-mcf8316 | pyproject.toml
+  Toxicable/esphome-components | ARCHITECTURE.md
+  brown-studios/esphome-mcf8316 | components/mcf8316/registers.h
+  comedy1982-spec/pcb-viewer | datasheets/REVIEW.md
+  comedy1982-spec/pcb-viewer | datasheets/db/MCF8316A.html
+  Toxicable/esphome-components | components/mcf8329a/notes/historical-notes.md
+  Toxicable/esphome-components | components/mcf8329a/datasheets/i2c_guide.compact.txt
+  Toxicable/esphome-components | components/mcf8329a/datasheets/pre-startup-tuning-guide.compact.txt
+  comedy1982-spec/pcb-viewer | datasheets/records/MCF8316A.json
+  Toxicable/esphome-components | components/mcf8329a/datasheets/open-loop-to-closed-loop-handoff-guide.compact.txt
+  Averyy/pcbparts-mcp | data/catalog/parts/motor-driver-ics/1627.jsonl
+  opulo-inc/lumen-layout | public/parts-db/mfr/p_MCF.tsv
+  chenyan159/investment | 基本面/行业调研/备份/工业自动化_机器人_感知/u87709dad40_2026-10-22T05_07_17-07_00-e243a673ae/行业调研_工业机器视觉与精密感知_2026-10-10.md
+  rischanlab/selective_imputation_recap | results/VizPut-Ranking-Aware impact k/plot/u_gap.svg
+  Toxicable/esphome-components | components/mcf8316d/test_config.yaml
+  jeremie5/ozealis | scripts/test-mobile-validation.mjs
+  Toxicable/esphome-components | tests/mcf83xx_services_test.cpp
+  Toxicable/esphome-components | .github/workflows/compile.yml
+  Toxicable/esphome-components | .github/workflows/finalize-register-migration.yml
+  hits: 72
+
+[2026-11-28T04:43:06Z] gh search code "MCF8316 kicad_sch" (limit 100)
+  hits: 0
+
+[2026-11-28T04:43:13Z] gh search code "RGF0040E" (limit 100)
+  RocketryVT/active-drag-system | hardware/footprints/active-drag-system.pretty/RGF0040E-IPC_C.kicad_mod
+  RocketryVT/active-drag-system | hardware/footprints/active-drag-system.pretty/RGF0040E-IPC_A.kicad_mod
+  RocketryVT/active-drag-system | hardware/footprints/active-drag-system.pretty/RGF0040E-IPC_B.kicad_mod
+  sbarisic/MagMouse | hardware/common/MagMouse.pretty/Texas_RGF0040E.kicad_mod
+  RocketryVT/active-drag-system | hardware/footprints/active-drag-system.pretty/RGF0040E-MFG.kicad_mod
+  SHKinsem/shkinsem-kicad-library | 3dmodels/SHKinsem.3dshapes/TI_RGF0040E_VQFN40_5x7_P0.5_EP3.7x5.7.step
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/lib/MCF8316A/KiCADv6/footprints.pretty/RGF0040E-IPC_C.kicad_mod
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/lib/MCF8316A/KiCADv6/footprints.pretty/RGF0040E-IPC_A.kicad_mod
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/lib/MCF8316A/KiCADv6/footprints.pretty/RGF0040E-IPC_B.kicad_mod
+  Ethancao123/ECE395 | Libraries/RGF0040E-IPC_A.kicad_mod
+  Ethancao123/ECE395 | Libraries/RGF0040E-IPC_C.kicad_mod
+  Ethancao123/ECE395 | Libraries/RGF0040E-IPC_B.kicad_mod
+  SHKinsem/shkinsem-kicad-library | footprints/SHKinsem.pretty/TI_RGF0040E_VQFN40_5x7_P0.5_EP3.7x5.7.kicad_mod
+  LiU-SeeGoals/Electronics | pwr_v3/libaray/motorDriver/RGF0040E-IPC_C.kicad_mod
+  LiU-SeeGoals/Electronics | pwr_v3/libaray/motorDriver/RGF0040E-IPC_A.kicad_mod
+  LiU-SeeGoals/Electronics | pwr_v3/libaray/motorDriver/RGF0040E-IPC_B.kicad_mod
+  LiU-SeeGoals/Electronics | md_v1/libraries/motorDriver/RGF0040E-IPC_A.kicad_mod
+  LiU-SeeGoals/Electronics | md_v1/libraries/motorDriver/RGF0040E-IPC_C.kicad_mod
+  LiU-SeeGoals/Electronics | md_v1/libraries/motorDriver/RGF0040E-IPC_B.kicad_mod
+  Ethancao123/ECE395 | Libraries/RGF0040E-MFG.kicad_mod
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/lib/MCF8316A/KiCADv6/footprints.pretty/RGF0040E-MFG.kicad_mod
+  LiU-SeeGoals/Electronics | pwr_v3/libaray/motorDriver/RGF0040E-MFG.kicad_mod
+  LiU-SeeGoals/Electronics | md_v1/libraries/motorDriver/RGF0040E-MFG.kicad_mod
+  sivakov512/kicad-library | footprints/SKC_Package_QFN.pretty/Texas_RGF0040E_VQFN-40-1EP_5x7mm_P0.5mm_EP3.8x5.8mm.kicad_mod
+  13022591351/KicadLib | footprints/TexasInstruments.pretty/RGF0040E_VQFN-40-1EP_5x7mm_P0.5mm_EP3.7x5.7mm.kicad_mod
+  SHKinsem/shkinsem-kicad-library | NOTICE.md
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/RGF0040E-IPC_C.kicad_mod
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/RGF0040E-IPC_A.kicad_mod
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/RGF0040E-IPC_B.kicad_mod
+  CarbonLattice/Updated-FOC | FOC/ul_DRV8316RRGFR/KiCADv6/footprints.pretty/RGF0040E-IPC_C.kicad_mod
+  CarbonLattice/Updated-FOC | FOC/ul_DRV8316RRGFR/KiCADv6/footprints.pretty/RGF0040E-IPC_A.kicad_mod
+  CarbonLattice/Updated-FOC | FOC/ul_DRV8316RRGFR/KiCADv6/footprints.pretty/RGF0040E-IPC_B.kicad_mod
+  SHKinsem/shkinsem-kicad-library | README.md
+  CarbonLattice/Updated-FOC | FOC/ul_DRV8316RRGFR/KiCADv6/footprints.pretty/RGF0040E-MFG.kicad_mod
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/RGF0040E-MFG.kicad_mod
+  dulatello08/neodrone | hardware/design/MCF8316A.pretty/MCF8316A_RGF0040E_VQFN-40-1EP_7x5mm_P0.5mm_EP5.5x3.5mm.kicad_mod
+  SHKinsem/shkinsem-kicad-library | CATALOG.md
+  seralexeev/rabbit | pcb/rabbit-body/lib/rabbit_body.pretty/TI_RGF0040E_VQFN-40_5x7mm_P0.5mm_EP3.7x5.7mm.kicad_mod
+  sivakov512/kicad-library | README.md
+  aryanthomare/SmartKnob | hardware/smartknob_driver/smartknob.pretty/TI_RGF0040E_VQFN-40-1EP_5x7mm_P0.5mm_EP3.7x5.7mm_ThermalVias.kicad_mod
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/ul_MCF8316A1VRGFR/KiCADv6/footprints.pretty/RGF0040E-IPC_C.kicad_mod
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/ul_MCF8316A1VRGFR/KiCADv6/footprints.pretty/RGF0040E-IPC_A.kicad_mod
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/ul_MCF8316A1VRGFR/KiCADv6/footprints.pretty/RGF0040E-IPC_B.kicad_mod
+  RocketryVT/active-drag-system | hardware/symbols/MCT8316Z0RRGFR.kicad_sym
+  simplefoc/SimpleFOCMini | EasyEDA/PCB_simplefocmini_v2_2026-08-14.json
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/ul_MCF8316A1VRGFR/KiCADv6/footprints.pretty/RGF0040E-MFG.kicad_mod
+  seralexeev/rabbit | pcb/rabbit-body/gen/footprints.py
+  sbarisic/MagMouse | docs/history/electronics/WHEEL_REVIEW.md
+  SHKinsem/shkinsem-kicad-library | catalog.json
+  SHKinsem/shkinsem-kicad-library | validation/library.json
+  AnasSarkiz/rp2040-bldc-servo-controller | evidence/drv8316.pdf.txt
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/FAB/BOM.csv
+  qwertpas/pennyesc | pennyesc.kicad_sym
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/FAB/Positions.csv
+  dulatello08/neodrone | hardware/design/neodrone-v1.dsn.txt
+  dulatello08/neodrone | hardware/design/freerouting.dsn
+  SHKinsem/shkinsem-kicad-library | validation/native-footprints.json
+  RocketryVT/active-drag-system | hardware/motor_driver.kicad_sch
+  LiU-SeeGoals/Electronics | md_v1/production/bom.csv
+  stanford-ssi/samwise-avionics | symbol_libraries/ssi_IC.kicad_sym
+  dulatello08/neodrone | hardware/design/neodrone-v1.net
+  seralexeev/rabbit | pcb/rabbit-body/gen/design.py
+  BenjaminM25/UiActuatorProject | KiCad/production/UiActPCBv2.0_bom.csv
+  BenjaminM25/UiActuatorProject | KiCad/production/UiActPCBv1.0_bom.csv
+  seralexeev/rabbit | docs/reports/2026-10-03-body-pcb-rev-b.md
+  stanford-ssi/samwise-avionics | ADCS/ADCS-v1-samwise/motor_driver.kicad_sch
+  qwertpas/pennyesc | pennyesc.pretty/MCT8316Z0RRGFR-IPC_B.kicad_mod
+  qwertpas/pennyesc | pennyesc.pretty/MCT8316Z0RRGFR-IPC_A.kicad_mod
+  qwertpas/pennyesc | pennyesc.kicad_sch
+  Ethancao123/ECE395 | FinalBoard/FinalBoard.csv
+  RocketryVT/active-drag-system | hardware/symbols/active-drag-system.kicad_sym
+  Ethancao123/ECE395 | TestBoard/ECE395.kicad_sym
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/lib/MCF8316A/KiCADv6/2026-01-25_03-09-15.kicad_sym
+  LiU-SeeGoals/Electronics | md_v1/Docs and Images/md_v1_bom.csv
+  qwertpas/pennyesc | pennyesc.pretty/MCT8316Z0RRGFR-MFG.kicad_mod
+  stanford-ssi/samwise-avionics | ADCS/ADCS-motors-v1-samwise/individual_motor.kicad_sch
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/EDA.kicad_sch
+  sbarisic/MagMouse | hardware/two-layer/sandwich/quote-package/Wheel/Wheel-BOM.csv
+  sivakov512/kicad-library | symbols/SKC_Motor_Driver.kicad_sym
+  AbhinavGarg90/ece445-pcb | local_symbol.kicad_sym
+  cydrollinger1968/MotorDrive | hardware/manufacturing/motorDRVjlc (2)_top_bom.csv
+  qwertpas/pennyesc | pennyesc.pretty/MCT8316Z0RRGFR-IPC_C.kicad_mod
+  jnavudu2/ECE445Battlebots | boards/revB/Drivesystem/picknplacedrivesystem.csv
+  CarbonLattice/Updated-FOC | FOC.kicad_sch
+  LiU-SeeGoals/Electronics | pwr_v3/libaray/motorDriver/MCT8316Z0TQRGFRQ1.kicad_sym
+  LiU-SeeGoals/Electronics | md_v1/libraries/motorDriver/MCT8316Z0TQRGFRQ1.kicad_sym
+  CarbonLattice/Updated-FOC | FOC/ul_DRV8316RRGFR/KiCADv6/2025-08-31_00-54-44.kicad_sym
+  sbarisic/MagMouse | hardware/common/MagMouse.kicad_sym
+  oosan1/OU_simpleMotorDriver | Circuit/MotorDriver/lib/symbols/OU_power.kicad_sym
+  SHKinsem/shkinsem-kicad-library | symbols/SHKinsem.kicad_sym
+  BenjaminM25/UiActuatorProject | KiCad/MotorDrive.kicad_sch
+  sbarisic/MagMouse | hardware/two-layer/sandwich/quotes/2026-11-05-layout/panel-BOM.csv
+  aryanthomare/SmartKnob | hardware/smartknob_driver/fab/smartknob_driver_BOM_JLC.csv
+  sbarisic/MagMouse | hardware/two-layer/sandwich/quote-package/combined-BOM.csv
+  LiU-SeeGoals/Electronics | md_v1/md_v1.kicad_sch
+  pete4radio/SAMWISE-1-2-HW-Training | ADCS-v01b-samwise/ssi_adcs.kicad_sym
+  cydrollinger1968/MotorDrive | hardware/motorDRVMF.b#1
+  cydrollinger1968/MotorDrive | hardware/motorDRVMF.brd
+  sbarisic/MagMouse | hardware/simulation/brake/inputs/Wheel-netlist.xml
+  sbarisic/MagMouse | hardware/two-layer/sandwich/routing-review/Wheel.xml
+  hits: 100
+
+[2026-11-28T04:43:21Z] gh search code "MCF8316 extension:SchDoc" (limit 100)
+  hits: 0
+
+[2026-11-28T04:43:28Z] gh search code "MCF8316 extension:sch" (limit 100)
+  hits: 0
+
+[2026-11-28T04:44:00Z] gh search code "MCF8316" (limit 100)
+  brown-studios/esphome-mcf8316 | components/mcf8316/mcf8316.h
+  brown-studios/esphome-mcf8316 | components/mcf8316/mcf8316.cpp
+  JuKimpfler/MCF8316_Lib | MCF8316_lib.cpp
+  brown-studios/esphome-mcf8316 | mcf8316-example.yaml
+  brown-studios/esphome-mcf8316 | components/mcf8316/__init__.py
+  brown-studios/esphome-mcf8316 | components/mcf8316/automation.h
+  brown-studios/esphome-mcf8316 | components/mcf8316/registers.cpp
+  brown-studios/esphome-mcf8316 | components/mcf8316/automation.cpp
+  brown-studios/esphome-mcf8316 | components/mcf8316/registers_log.cpp
+  brown-studios/minuet | hardware/minuet/v3/design-and-errata.md
+  brown-studios/minuet | hardware/minuet/v4/design-and-errata.md
+  brown-studios/esphome-mcf8316 | components/mcf8316/registers.h
+  brown-studios/minuet-firmware | README.md
+  sdvcn/mcf8316_gui_stm32 | readme.md
+  brown-studios/esphome-mcf8316 | README.md
+  jeremie5/ozealis | docs/mcf8316d-bringup.md
+  jeremie5/ozealis | docs/mcf8316d-commissioning.md
+  brown-studios/minuet-firmware | config/minuet/fan.h
+  pfostenberg/MCF8316Json2C | MCF8316A_example.c
+  brown-studios/minuet | hardware/minuet/v3/library/MCF8316D/MCF8316D.kicad_sym
+  brown-studios/minuet | hardware/minuet/v4/library/MCF8316D/MCF8316D.kicad_sym
+  brown-studios/minuet | hardware/minuet/v4/sym-lib-table
+  brown-studios/minuet | hardware/minuet/v3/sym-lib-table
+  dfieschko/Breakouts | MCF8316A PCBA/MCF8316A.kicad_sch
+  brown-studios/minuet | README.md
+  sdvcn/mcf8316_gui_stm32 | m2.c
+  tettou771/MCF8316A_I2C | src/MCF8316A_I2C.h
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.kicad_prl
+  tettou771/MCF8316A_I2C | src/MCF8316A_I2C.cpp
+  brown-studios/minuet | docs/assembly-guide.md
+  MikroElektronika/mikrosdk_click_v2 | clicks/brushless33/example/manifest.exm
+  tettou771/MCF8316A_I2C | src/MCF8316A_registers.h
+  dfieschko/Breakouts | MCF8316A PCBA/MCF8316A.kicad_pcb
+  brown-studios/minuet-firmware | config/minuet/fan.yaml
+  dfieschko/Breakouts | MCF8316A PCBA/MCF8316A.kicad_prl
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-top.pos
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-job.gbrjob
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/SCH/MCF8316A_V10_211228.DRC
+  brown-studios/esphome-mcf8316 | pyproject.toml
+  dfieschko/Breakouts | MCF8316A PCBA/README.md
+  jeremie5/ozealis | README.md
+  murexrobotics/electrical | archives/MCF8316A/MCF8316A.kicad_sch
+  jagersefriz/Bodensee-Adler-2vs2-Vision-2026-Software | lib/MCF8316C-Q1/mcf8316c-q1.h
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d.h
+  jagersefriz/Bodensee-Adler-2vs2-Vision-2026-Software | lib/MCF8316C-Q1/mcf8316c-q1.cpp
+  brown-studios/minuet | hardware/minuet/v3/library/MCF8316D/MCF8316D.kicad_mod
+  brown-studios/minuet | hardware/minuet/v4/library/MCF8316D/MCF8316D.kicad_mod
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d_bus.h
+  timblakely/pino-rs | notes/ee_components.md
+  jeremie5/ozealis | docs/mcf8316d-register-manifest.json
+  jnavudu2/ECE445Battlebots | code/battle_bot/main/mcf8316a.c
+  pfostenberg/MCF8316Json2C | readme.md
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.kicad_pro
+  jeremie5/ozealis | firmware/Rev 2/README.md
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d_tuning.h
+  comedy1982-spec/pcb-viewer | datasheets/db/MCF8316A.html
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.csv
+  jeremie5/ozealis | docs/rev3-motor-driver.md
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d_service.h
+  brown-studios/minuet | hardware/minuet/v4/fp-lib-table
+  brown-studios/minuet | hardware/minuet/v3/fp-lib-table
+  dulatello08/neodrone | hardware/design/neodrone-v1.dsn.txt
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d_service.cpp
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d_registers.h
+  seralexeev/rabbit | docs/log/2026-10-03-bldc-drive.md
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d_protocol.cpp
+  dfieschko/Breakouts | MCF8316A PCBA/MCF8316A.kicad_pro
+  jeremie5/ozealis | SECURITY.md
+  murexrobotics/docs | pages/elec/notes/5-5-23.md
+  Toxicable/esphome-components | components/mcf8316d/README.md
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/OUTLINE.art
+  jnavudu2/ECE445Battlebots | code/battle_bot/main/includes/mcf8316a.h
+  seralexeev/rabbit | docs/reports/2026-10-03-bldc-drive.md
+  jeremie5/ozealis | docs/release-checklist.md
+  dulatello08/neodrone | hardware/design/freerouting.dsn
+  pfostenberg/MCF8316Json2C | qtget.cmd
+  sqrtmo/MCF8316A_driver | MCF8316A_drv.py
+  rich21044/Openmower-for-Landroid-WR141E | Changelog
+  tettou771/MCF8316A_I2C | README.md
+  dulatello08/neodrone | hardware/design/neodrone-v1.net
+  pfostenberg/MCF8316Json2C | mcx8316a.cpp
+  pfostenberg/MCF8316Json2C | mu_bldc_ti.h
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/fp-lib-table
+  tettou771/MCF8316A_I2C | keywords.txt
+  jnavudu2/ECE445Battlebots | code/battle_bot/main/includes/mcf8316a_config.h
+  dulatello08/neodrone | hardware/design/fp-lib-table
+  jeremie5/ozealis | firmware/Rev 2/ozealis/motor.h
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/PasteMask_Bottom.art
+  magnetic-trowel/HaslamPCB | haslam/src/haslam/circuit/structures.py
+  jeremie5/ozealis | firmware/Rev 2/ozealis/diag.h
+  Toxicable/esphome-components | components/mcf8316d/AGENTS_KNOWLEDGE.md
+  jeremie5/ozealis | firmware/Rev 2/ozealis/motor.cpp
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/MCF8316A_V10_211228-1-2.drl
+  Toxicable/esphome-components | components/mcf8316d/__init__.py
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/SCH/allegro/last_import_time.txt
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.xml
+  jeremie5/ozealis | docs/mobile-app.md
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/SCH/allegro/netlist.log
+  ThunderFly-aerospace/docs | avionics/TFESC03/index.md
+  vsavytsk1/SpiderEngineering | aracnium/hardware/grimoir/ELECTENG_MAGIC_4to5.md
+  hits: 100
+
+[2026-11-28T04:44:09Z] gh search code "mcf8316a" (limit 100)
+  sqrtmo/MCF8316A_driver | MCF8316A_drv.py
+  pfostenberg/MCF8316Json2C | MCF8316A_example.c
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.kicad_prl
+  tettou771/MCF8316A_I2C | src/MCF8316A_I2C.h
+  tettou771/MCF8316A_I2C | src/MCF8316A_I2C.cpp
+  tettou771/MCF8316A_I2C | src/MCF8316A_registers.h
+  dfieschko/Breakouts | MCF8316A PCBA/MCF8316A.kicad_prl
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-top.pos
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-job.gbrjob
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/SCH/MCF8316A_V10_211228.DRC
+  murexrobotics/electrical | archives/MCF8316A/MCF8316A.kicad_sch
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.kicad_pro
+  jnavudu2/ECE445Battlebots | code/battle_bot/main/mcf8316a.c
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.csv
+  comedy1982-spec/pcb-viewer | datasheets/db/MCF8316A.html
+  dfieschko/Breakouts | MCF8316A PCBA/MCF8316A.kicad_pro
+  jnavudu2/ECE445Battlebots | code/battle_bot/main/includes/mcf8316a.h
+  jnavudu2/ECE445Battlebots | code/battle_bot/main/includes/mcf8316a_config.h
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/MCF8316A_V10_211228-1-2.drl
+  dfieschko/Breakouts | MCF8316A PCBA/README.md
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/OUTLINE.art
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.xml
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-B_Mask.gbr
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-B_Paste.gbr
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-Edge_Cuts.gbr
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/PasteMask_Bottom.art
+  devodog/stm32 | Nucleo-F302R8/foc-i2c/Core/Inc/mcf8316a.h
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/fp-lib-table
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/SolderMask_Bottom.art
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.kicad_sch
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/PasteMask_Top.art
+  comedy1982-spec/pcb-viewer | datasheets/records/MCF8316A.json
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-F_Paste.gbr
+  dfieschko/Breakouts | MCF8316A PCBA/MCF8316A.kicad_sch
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-F_Mask.gbr
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/SolderMask_Top.art
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/SilkScreen_Bottom.art
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/SCH/allegro/last_import_time.txt
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/SCH/allegro/netlist.log
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/TOP.art
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/BOTTOM.art
+  dfieschko/Breakouts | MCF8316A PCBA/MCF8316A.kicad_pcb
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/assertions/spice/MCF8316A.kicad_sch.json
+  timblakely/pino-rs | notes/ee_components.md
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-B_Silkscreen.gbr
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-B_Cu.gbr
+  pfostenberg/MCF8316Json2C | readme.md
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-F_Cu.gbr
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/Drill_Legend.art
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/PCB/MCF8316A_V10_211228_ART/SilkScreen_Top.art
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/assertions/pcb/MCF8316A.kicad_pcb_structural.json
+  dfieschko/Breakouts | MCF8316A PCBA/gerbers/MCF8316A-F_Silkscreen.gbr
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/assertions/pcb/MCF8316A.kicad_pcb.json
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/assertions/spice/MCF8316A.kicad_sch_structural.json
+  murexrobotics/docs | pages/elec/notes/5-5-23.md
+  sdvcn/mcf8316_gui_stm32 | readme.md
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/SCH/allegro/pstxprt.dat
+  rich21044/Openmower-for-Landroid-WR141E | Changelog
+  tettou771/MCF8316A_I2C | README.md
+  pfostenberg/MCF8316Json2C | mcx8316a.cpp
+  pfostenberg/MCF8316Json2C | mu_bldc_ti.h
+  tettou771/MCF8316A_I2C | keywords.txt
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/assertions/emc/MCF8316A.kicad_sch.json
+  xxxlzjxxx/MotorDriver | HARDWARE/MCF8316A_V10_211228/SCH/allegro/pstxnet.dat
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/baselines/emc.json
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/baselines/pcb.json
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/baselines/spice.json
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/assertions/schematic/MCF8316A.kicad_sch_structural.json
+  brown-studios/esphome-mcf8316 | README.md
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/baselines/thermal.json
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/baselines/metadata.json
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/assertions/schematic/MCF8316A.kicad_sch.json
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/baselines/schematic.json
+  aklofas/kicad-happy-testharness | reference/dfieschko/Breakouts/MCF8316A PCBA_MCF8316A/assertions/emc/MCF8316A.kicad_sch_structural.json
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/lib/MCF8316A/KiCADv6/2026-01-25_03-09-15.kicad_sym
+  mwuerms/bldc-driver-pcbs | docs/drivers.md
+  sqrtmo/MCF8316A_driver | README.md
+  dulatello08/neodrone | hardware/design/MCF8316A.pretty/MCF8316A_RGF0040E_VQFN-40-1EP_7x5mm_P0.5mm_EP5.5x3.5mm.kicad_mod
+  jnavudu2/ECE445Battlebots | code/log.md
+  EdgeAI-Lab/notebook | docs/Robot/motor_control/brushless_motor.md
+  tettou771/MCF8316A_I2C | examples/read_status/read_status.ino
+  tettou771/MCF8316A_I2C | examples/basic_control/basic_control.ino
+  tettou771/MCF8316A_I2C | examples/speed_control/speed_control.ino
+  devodog/stm32 | Nucleo-F302R8/foc-i2c/README.md
+  MikroElektronika/mikrosdk_click_v2 | clicks/brushless33/example/manifest.exm
+  jnavudu2/ECE445Battlebots | notebooks/avikv2/notebook.md
+  dulatello08/neodrone | hardware/design/sym-lib-table
+  ziteh/ziteh.github.io | src/data/blog/bldc-driver.md
+  jnavudu2/ECE445Battlebots | code/battle_bot/main/main.c
+  devodog/stm32 | Nucleo-F302R8/Documentation/foc-i2c/readme.md
+  jnavudu2/ECE445Battlebots | notebooks/kteal2/notebook.md
+  benjibst/equilibot | pcb/lib/TMC5240/TMC5240.bak
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/2023-11-29_06-42-13.kicad_sym
+  sqrtmo/MCF8316A_driver | main.py
+  jnavudu2/ECE445Battlebots | code/battle_bot/main/CMakeLists.txt
+  xxxlzjxxx/MotorDriver | HARDWARE/DRV8313_V10_220621/SCH/allegro/pstxnet.dat
+  tettou771/MCF8316A_I2C | library.properties
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/FAB/BOM.csv
+  RRoSierra/Brushless-MIKROE-33-Click-Test-for-Arduino | main.txt
+  xxxlzjxxx/MotorDriver | HARDWARE/EG2124A_V10_220802/SCH/allegro/pstxnet.dat
+  hits: 100
+
+[2026-11-28T04:44:18Z] gh search code "DIGITAL_SPEED_CTRL" (limit 100)
+  divergentvtt/--df | 060825_withLockRotor/181224_1/KeilProject/HT32F65xxx_BLDCM_FOC/USER/User.c
+  jeremie5/ozealis | docs/rev3-motor-driver.md
+  jeremie5/ozealis | docs/ble-protocol.md
+  devodog/stm32 | Nucleo-F302R8/foc-i2c/README.md
+  Toxicable/esphome-components | components/mcf8329a/mcf8329a_service.h
+  CrystalKeck27/mcf8316c-rs | src/registers/hardware_configuration/pin_config.rs
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d_service.cpp
+  Toxicable/esphome-components | components/mcf8329a/mcf8329a_service.cpp
+  brown-studios/esphome-mcf8316 | components/mcf8316/mcf8316.cpp
+  sqrtmo/MCF8316A_driver | regs.py
+  brown-studios/esphome-mcf8316 | components/mcf8316/registers.h
+  Toxicable/esphome-components | components/mcf8329a/mcf8329a.cpp
+  jagersefriz/Bodensee-Adler-2vs2-Vision-2026-Software | lib/MCF8316C-Q1/mcf8316c-q1.cpp
+  Toxicable/esphome-components | components/mcf8329a/mcf8329a_protocol.h
+  jagersefriz/Bodensee-Adler-2vs2-Vision-2026-Software | lib/MCF8316C-Q1/Hardware_Config.cpp
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d.cpp
+  Toxicable/esphome-components | components/mcf8316d/mcf8316d_protocol.h
+  Toxicable/esphome-components | components/mcf8329a/datasheets/mcf8329a.compact.txt
+  AmanPriyanshu/long-context-understanding-benchmark-raw-files-only | longbench_v2_long_in_context_learning_user_guide_qa/contexts/ed0a3c4f.txt
+  evoforgelabs/iced | devices/mcf8329a.yml
+  Toxicable/esphome-components | tests/mcf83xx_services_test.cpp
+  hits: 21
+
+[2026-11-28T04:44:26Z] gh search code "ALGO_CTRL1 ISD_CONFIG MOTOR_STARTUP1" (limit 100)
+  hits: 0
+
+[2026-11-28T04:44:34Z] gh search code "MPET_IPD_CURRENT_LIMIT" (limit 100)
+  sqrtmo/MCF8316A_driver | main.py
+  sqrtmo/MCF8316A_driver | regs.py
+  CrystalKeck27/mcf8316c-rs | src/registers/internal_algorithm_configuration/int_algo2.rs
+  jagersefriz/Bodensee-Adler-2vs2-Vision-2026-Software | lib/MCF8316C-Q1/Internal_Algorithm_Config.cpp
+  CrystalKeck27/mcf8316c-rs | src/registers/internal_algorithm_configuration/int_algo1.rs
+  hits: 5
+
+[2026-11-28T04:44:43Z] gh search code "CLOSED_LOOP1 DEVICE_CONFIG1 PERI_CONFIG1" (limit 100)
+  hits: 0
+
+[2026-11-28T04:46:43Z] gh search code "org:TexasInstruments MCF8316" (limit 100)
+  hits: 0
+
+[2026-11-28T04:46:51Z] gh search code "org:TexasInstruments-Sandbox MCF8316" (limit 100)
+  hits: 0
+
+[2026-11-28T04:47:00Z] gh search code "org:zephyrproject-rtos mcf8316" (limit 100)
+  hits: 0
+
+[2026-11-28T04:47:08Z] gh search code "org:PX4 MCF8316" (limit 100)
+  hits: 0
+
+[2026-11-28T04:47:16Z] gh search code "org:esphome mcf8316" (limit 100)
+  hits: 0
+
+[2026-11-28T04:47:25Z] gh search code "org:simplefoc MCF8316" (limit 100)
+  hits: 0
+
+[2026-11-28T04:47:33Z] gh search code "org:espressif MCF8316" (limit 100)
+  hits: 0
+
+[2026-11-28T04:47:41Z] gh search code "MCF8316 extension:kicad_sym" (limit 100)
+  brown-studios/minuet | hardware/minuet/v3/library/MCF8316D/MCF8316D.kicad_sym
+  brown-studios/minuet | hardware/minuet/v4/library/MCF8316D/MCF8316D.kicad_sym
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/2023-11-29_06-42-13.kicad_sym
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/lib/MCF8316A/KiCADv6/2026-01-25_03-09-15.kicad_sym
+  benjibst/equilibot | pcb/lib/TMC5240/TMC5240.kicad_sym
+  AbhinavGarg90/ece445-pcb | local_symbol.kicad_sym
+  AbhinavGarg90/ece445-pcb | local_footprints.pretty/ul_MCF8316A1VRGFR/KiCADv6/2026-02-24_23-47-42.kicad_sym
+  johntron/astrophotography | telescope/tracking-mount/controller/symbols/PMCF8316A1VRGFR/2023-09-30_20-37-12.kicad_sym
+  hits: 8
+
+[2026-11-28T04:47:50Z] gh search code "MCF8316 extension:kicad_sch" (limit 100)
+  dfieschko/Breakouts | MCF8316A PCBA/MCF8316A.kicad_sch
+  murexrobotics/electrical | archives/MCF8316A/MCF8316A.kicad_sch
+  brown-studios/minuet | hardware/minuet/v3/fan.kicad_sch
+  brown-studios/minuet | hardware/minuet/v4/fan.kicad_sch
+  rich21044/Openmower-for-Landroid-WR141E | Hardware/MCF8316A/MCF8316A Module/MCF8316A Module.kicad_sch
+  dulatello08/neodrone | hardware/design/motor_esc2.kicad_sch
+  dulatello08/neodrone | hardware/design/motor_esc3.kicad_sch
+  dulatello08/neodrone | hardware/design/motor_esc4.kicad_sch
+  dulatello08/neodrone | hardware/design/motor_esc1.kicad_sch
+  IaMaAVerYRANdOmPerSoN/WROFutureEngineer | EDA/EDA.kicad_sch
+  benjibst/equilibot | pcb/stepper_driver.kicad_sch
+  steewbsd/honiq | fmu/motor1.kicad_sch
+  AbhinavGarg90/ece445-pcb | battlebot.kicad_sch
+  williamthayer/DaisyBoards | Daisy_Board_Brushless/Daisy_Board_Brushless.kicad_sch
+  johntron/astrophotography | telescope/tracking-mount/controller/telescope.kicad_sch
+  hits: 15
+
+== query: MCF8316 is:issue total 2
+   [repository name left out: tracker of a command-line coding-assistant tool] #72724 closed 2026-09-06 c=3 | Unverified claims stated as fact; destructive EEPROM write on second chip before root-causing first chip's failu
+   esphome/esphome #10346 closed 2025-09-04 c=5 | I2C not working in 2025.8.0
+== query: MCF8316 is:pull-request total 4
+   codystansky-hue/van-firmware #1 open 2026-11-11 c=0 | MaxxFan v4: FOC board (MCF8316D) support
+   JuKimpfler/MCF8316_Lib #1 open 2026-03-27 c=0 | [WIP] Add BLDC motor control code via I2C
+   JuKimpfler/MCF8316_Lib #3 closed 2026-03-27 c=0 | Ensure MCF8316 exits standby by pulsing SPEED/WAKE before PWM drive
+   JuKimpfler/MCF8316_Lib #2 closed 2026-03-27 c=0 | Fix MCF8316 BLDC: motor unresponsive due to all-zero EEPROM defaults
+== query: MCF8316A is:issue total 3
+   UWMedTechRobotics/uwmtr-thruster-control-board #8 open 2026-09-18 c=0 | Controls Board - Design Revision 3 Hardware
+   UWMedTechRobotics/uwmtr-thruster-control-board #5 closed 2026-09-07 c=1 | Design breakout board for TI MCF8316A BLDC driver chip.
+   [repository name left out: tracker of a command-line coding-assistant tool] #72724 closed 2026-09-06 c=3 | Unverified claims stated as fact; destructive EEPROM write on second chip before root-causing first chip's failu
+== query: MCF8315 is:issue total 0
+== query: MCT8316 is:issue total 5
+   alaudequest/Robocon-2024 #10 open 2023-08-09 c=0 | MCT8316 sai chân 27 và chân 26
+   IoTVision/HardwareLibrary #14 open 2023-08-04 c=0 | Sửa MxT thành MCT8316 vì mỗi symbol tương ứng với mỗi IC
+   alaudequest/Robocon-2024 #13 open 2023-08-31 c=0 | Note board V2
+   alaudequest/Robocon-2024 #2 closed 2023-08-09 c=0 | Note lỗi
+   alaudequest/Robocon-2024 #1 closed 2023-08-09 c=0 | Hardware Note
+[2026-11-28T05:06:11Z] gh search code "TPS61088 extension:kicad_sym" (limit 30)
+  laforestlabs/KiCraft | kicraft/parts_library/tps61088/tps61088.kicad_sym
+  CrashOverride85/zc95 | pcb-project/MainBoard/zc95.kicad_sym
+  fngksafrw/Elproj-2-Grupp-11 | Schematics/Elproj2V1/Lib/TPS61088RHLR.kicad_sym
+  ayush-nobody99/a2audio | A2Audio_Parts_list/TPS61088RHLR/TPS61088RHLR.kicad_sym
+  plus381-robotics/kicad-parts | symbols/Plus381_Power.kicad_symdir/TPS61088RHLT.kicad_sym
+  paradise-fi/RoFI | hardwareModules/common/rofi.kicad_sym
+  budabalint/T.E.E.M.O | Circuit/CanSat/panel.symbols/TPS61088RHLT.kicad_sym
+  [user name left out]/Micromouse-Lula-and-Rejoice | EEE3088F_PCB_Project/Imported components/TPS61088RHLR KiCad/TPS61088RHLR.kicad_sym
+  m4rkw/l0destar | hardware/l0destar_battery_backup_v1.2/libs/lodestar_backup.kicad_sym
+  m4rkw/l0destar | hardware/l0destar_battery_backup_v1.1/libs/lodestar_backup.kicad_sym
+  m4rkw/l0destar | hardware/l0destar_battery_backup_v1.0/libs/lodestar_backup.kicad_sym
+  m4rkw/l0destar | hardware/l0destar_battery_backup_v1.3/libs/lodestar_backup.kicad_sym
+  kyletyni/mercury | main_pcb/TPS61088RHLR.kicad_sym
+  levirbl/esp32-pluto-sdr-portable | hardware/kicad/proj.kicad_sym
+  tylerreckart/arthur | hardware/rev-a/intercom.kicad_sym
+  tylerreckart/arthur | hardware/rev-b/intercom.kicad_sym
+  RoboticsBrno/Robotarna_KiCad_Library | Robotarna_KiCad_Library/RKL-DcDcConverters.kicad_sym
+  raulizahi/klayout-linux-release | example/KiChad.kicad_sym
+  SuperChange001/kicad-lib | symbols/power.kicad_sym
+  jacksterb1234/Portable_Charger | Charger_Kicad/Component Libraries/ul_TPS61088RHLR/KiCADv6/2026-02-10_20-55-32.kicad_sym
+  Iloke-Alusala/Micromouse_Gerber | KiCad_Schematics/gerber/TPS61088/TPS61088RHLR.kicad_sym
+  KacperParaniuk/MonARCH-Electrical-Payload | hw/PIB/monarch_payload_interface_board_rev2/TPS61088QRHLRQ1/KiCADv6/2026-02-22_18-46-26.kicad_sym
+  KacperParaniuk/MonARCH-Electrical-Payload | hw/PIB/monarch_payload_interface_board_rev1/TPS61088QRHLRQ1/KiCADv6/2026-02-22_18-46-26.kicad_sym
+  itspolly/kicad-libs-vape | ul_TPS61088RHLR/KiCADv6/2025-12-11_13-21-50.kicad_sym
+  Iloke-Alusala/Micromouse_Gerber | KiCad_Schematics/gerber/Backup-25-03/TPS61088/TPS61088RHLR.kicad_sym
+  Sirawit7205/led-fan-control | lib/fan_charger.kicad_sym
+  faoziaziz/qioters | library/KiCADv6/TPS61088RHLR.kicad_sym
+  ripaaf/ups-orangepizero3w | library/TPS61088RHLR/TPS61088RHLR.kicad_sym
+  wallComputer/PiZumo_Robot | ZUMO_PiZero/Zumo_PiZero/projectLibs/TPS61088RHLR/TPS61088RHLR.kicad_sym
+  nanshenwei/RLX_KiCAD_Library | TPS61088RHLR/TPS61088RHLR.kicad_sym
+  hits: 30
+
+[2026-11-28T05:06:20Z] gh search code "TPS259621 extension:kicad_sym" (limit 30)
+  Hardware7253/BreadBat | breadbat.kicad_sym
+  deepin-community/kicad-symbols | Power_Management.kicad_symdir/TPS2596xx.kicad_sym
+  Student-Satellite-IITB/Electrical-Power-System | Libraries/PDB_components/TPS259621DDAT/TPS259621DDAT.kicad_sym
+  SkaveRat/Cyberpi_Mainboard | Project_Symbols.kicad_sym
+  lolwutboi987/evleda | backend/kicad_compile/human_schematic/sources/tps2596xx.kicad_sym
+  LStranc/WeatherStation | PCB/WeatherStation/libraries/symbols/TPS259621DDAT.kicad_sym
+  OutPost-Immobile/ElectronicHandyman | kicad-symbols-master-7058584a0fbe9aa2f1c9ff2acf7847726ff6922c/Power_Management.kicad_symdir/TPS2596xx.kicad_sym
+  ooyang0325/Hi-Res-DAC | hardware/DAC_HPA.kicad_sym
+  SkCubeSat/radsat-v1 | kicad/lib/oresat-symbols/oresat-ics.kicad_sym
+  SkCubeSat/radsat-v1 | oresat-kicad-master/oresat-symbols/oresat-ics.kicad_sym
+  buildwithtrace/trace-kicad-symbols-lib | Power_Management.kicad_symdir/TPS2596xx.kicad_sym
+  bdebyl/kicad-symbols | Power_Management.kicad_symdir/TPS2596xx.kicad_sym
+  edprojekt/kicad-symbols | Power_Management.kicad_symdir/TPS2596xx.kicad_sym
+  circuitly/kicad-symbols | Power_Management.kicad_symdir/TPS2596xx.kicad_sym
+  hits: 14
+
+[2026-11-28T05:06:29Z] gh search code "TPS63802 extension:kicad_sym" (limit 30)
+  fabbit-dev/fabbit | hardware/mainboard/symbols/TPS63802DLAR.kicad_sym
+  Catalysxt/hazard | local_libs/symbols/a_TPS63802.kicad_sym
+  VJSchneid/kicad-components | power/tps63802.kicad_sym
+  mohamedboubaker/Battery-Powered-STM32-Board-With-USB | Hardware/Project Symbols/TPS63802DLAR.kicad_sym
+  ErichZimmer/OpenSync | electronics/opensync/library/TPS63802DLAR/2026-09-04_00-40-19.kicad_sym
+  BlueJayRacing/23xt_kicad | WSG_1.0/WSG_1.0/tps63802dlar.kicad_sym
+  greghulette/KiCad-Files-Public | Custom Libraries/TPS63802DLAR/TPS63802DLAR.kicad_sym
+  BlueJayRacing/23xt_kicad | WSG_1.0/WSG_1.0/ul_TPS63802DLAR/KiCADv6/tps63802dlar.kicad_sym
+  Guilleloma/[repository name left out] | Hardware/FurbyBoard/lib/FurbyBoard.kicad_sym
+  CoryPearl/opencalc | hardware/pcb/opencalc_pcb_V5/kikad_parts/TPS63802DLAR/2026-08-06_01-31-57.kicad_sym
+  afonsus1997/Inercia-floppy-badge | Hardware/2023/mod-badge-inercia/libraries/mod.kicad_sym
+  IvanIkra/tablo-t75 | pcb/tablo.kicad_sym
+  afonsus1997/Inercia-floppy-badge | Hardware/2024/mod-badge-inercia/libraries/mod.kicad_sym
+  ISSUIUC/ISS-PCB | libs/symbols/Regulator_Texas.kicad_sym
+  afonsus1997/Bongo-Cat-Fidget-Toy | Hardware/Bongo-Cat-Fidget-Toy/libs/Bongo-Cat-Fidget-Toy.kicad_sym
+  McGill-AI-Lab/sEMG-Hardware | [folder name left out]/v1.3/V13_Power.kicad_sym
+  calebhabesh/doorlink | pcb/smart-doorbell/smart-doorbell-power.kicad_sym
+  ALVAROI12/esp-fc-next | hardware/lib/ESPFC.kicad_sym
+  rundb/dictofun | pcb/lib/df_symbols/TPS63802DLAR.kicad_sym
+  eihli/morse-mesh | hardware/kicad/morse-mesh/libs/morse_mesh_symbols.kicad_sym
+  Catalysxt/hazard | local_libs/symbols/PMIC/a_PMIC.kicad_sym
+  eihli/morse-mesh | hardware/kicad/morse-mesh-v2/libs/morse_mesh_symbols.kicad_sym
+  danieltyukov/owltunes | hardware/lib/owltunes.kicad_sym
+  Polarix/kicad_libs_append | symbols/Power_IC.kicad_sym
+  afonsus1997/Bongo-Cat-Fidget-Toy | Hardware/Bongo-Cat-Fidget-Toy-Lite/Bongo-Cat-Fidget-Toy-Lite/libs/Bongo-Cat-Fidget-Toy.kicad_sym
+  [user name left out]/openring | design/ecad/case/case.kicad_sym
+  teehee567/Aevia | hardware/v2_mini_pcb/v2_mini.kicad_sym
+  BlueJayRacing/23xt_kicad | WSG_1.0/WSG_1.0/my-symbols/tps6380dlar.kicad_sym
+  vmshade/Pinecone | Pinecone V1/Symbols/2026-10-11_13-32-07.kicad_sym
+  teehee567/Aevia | hardware/v2_mini_pcb/all.pretty/TPS63802DLAR.kicad_sym
+  hits: 30
+
+[2026-11-28T05:06:37Z] gh search code "LIS2DH12 extension:kicad_sym" (limit 30)
+  golioth/elixir-hw | input/sch/LIS2DH12.kicad_sym
+  golioth/ostentus-hw | lib/LIS2DH12.kicad_sym
+  i2hm/micro_climate_station | kicad/rak3172_board/Librairies KiCad RAK/LIS2DH12/LIS2DH12.kicad_sym
+  Nicholas-L-Johnson/flip-card | kicad-pcb/LIS2DH12TR.kicad_sym
+  laforestlabs/KiCraft | kicraft/parts_library/lis2dh12/lis2dh12.kicad_sym
+  TheThingsIndustries/generic-node-se | Hardware/lib/node-lib-v1.kicad_sym
+  TheThingsIndustries/generic-node-se | Hardware/pcb-stm32wl/pcb-stm32wl-rescue.kicad_sym
+  rcldesign/ntp-server-stm32 | hardware/libraries/LIS2DH12TR.kicad_sym
+  RobDeGeorge/OCTAVE | hardware/obd-adapter/lib/OCTAVE.kicad_sym
+  Stratolink-hq/Stratolink | hardware/pcb/lib/LIS2DH12TR.kicad_sym
+  Nicholas-L-Johnson/flip-card | kicad-pcb/user_symbols.kicad_sym
+  RoboticsBrno/Robotarna_KiCad_Library | Robotarna_KiCad_Library/RKL-MEMS.kicad_sym
+  aijayadams/wayzn-afterlife | hardware/carrier/lib/Carrier.kicad_sym
+  mverdon/kicad-library | symbols/Sensor_Motion.kicad_sym
+  aijayadams/wayzn-afterlife | hardware/control-board/lib/Control.kicad_sym
+  korken89/kicad_libs | symbols/imu.kicad_sym
+  ditschi/looping_louie | hardware/lib/louie.kicad_sym
+  Lenka-12/OpenEmbedded | Kicad/MyLib/symbol/LIS2DH12TR.kicad_sym
+  uwrealitylabs/vitracker-v0 | library/symbols/imu.kicad_sym
+  seiken-dev/TinyStick | KiCad/JSB01_Lib.kicad_sym
+  mbush91/RoomSensor | libs/LIS2DH12TR/LIS2DH12TR.kicad_sym
+  vayun-mathur/Modern-Apps | things/hardware/scale/libs/lcsc/symbols/lcsc_imported.kicad_sym
+  TranDangKhoaAutomation/KICAD_MEGA_LIBRARY | Sources/DigiKey/digikey-symbols-kicad/LIS2DH12TR.kicad_sym
+  yoann-dufresne/gameboy-destructuree | manette/materiel/carte-manette/carte-manette.kicad_sym
+  Lucas-Poulos/uwb-rescue-locator | wristband/libs/wristband.kicad_sym
+  cheyao/ckl | symbols/ckl-sensor.kicad_sym
+  TanmayChhatbar/cadence_sensor | KiCAD/downloads/ul_LIS2DH12TR/2024-08-31_21-27-03.kicad_sym
+  emaneric/EN_Designs-KiCad-Lib | Symbols/EN_Designs-Symbols.kicad_sym
+  nguyen-van-phuong-19/Home_health_care | Design/wearable_device/lib/LIS2DH12TR/LIS2DH12TR.kicad_sym
+  Z-Elektrik/LIB | symbols/Sensor_STM.kicad_sym
+  hits: 30
+
+[2026-11-28T05:06:46Z] gh search code "ESP32-C3-MINI-1 extension:kicad_sym" (limit 30)
+  EnriqueNeyra/Aeroq | Aeroq Hardware/v3/Symbols/ESP32-C3-MINI-1-N4.kicad_sym
+  Envious-Data/EnvOpenPico | RP2040/EnvPicoLiPo/Resources/ESP32_C3_MINI.pretty/esp32-c3-mini-1.kicad_sym
+  golioth/elixir-hw | input/sch/ESP32-C3-MINI-1-N4.kicad_sym
+  martinberlin/H-spi-adapters | 1.54-watch-pcb/parts/Symbols/ESP32-C3-MINI-1-N4.kicad_sym
+  martinberlin/H-spi-adapters | 1.54-sharp-lcd/parts/Symbols/ESP32-C3-MINI-1-N4.kicad_sym
+  Mew463/esp32-caliper | ESP32-C3-MINI-1-N4/ESP32-C3-MINI-1-N4.kicad_sym
+  bootsie123/echo-button-thing | library/ESP32-C3-MINI-1-N4.kicad_sym
+  sini6a/internet-radio-speaker | KiCad/symbols/ESP32-C3-MINI-1-N4.kicad_sym
+  electronet-au/Smart-DoorWindow-sensor | lib/ESP32-C3-MINI-1-N4.kicad_sym
+  open-tags/opentag | Hardware/ESP32-C3-MINI-1-N4/ESP32-C3-MINI-1-N4.kicad_sym
+  quirkz/ESP32-_C3_-MINI-_1 | esp32-c3-mini-1.kicad_sym
+  Mitchlol/Open-Pixel-Poi | Hardware/Electronics/OpenPixelPoi/ESP32_C3_MINI_1_N4 (v2)/ESP32-C3-MINI-1-N4.kicad_sym
+  KPEKEP/BlueJamma | symbols_fps/esp32-c3-mini-1.kicad_sym
+  SlugTPU/gf180mcu-slugtpu | kicad/symbols/esp32-c3-mini-1-n4x.kicad_sym
+  17jwk3/ECG_Li | KiCad symbols and foorprints/ESP32-C3-MINI-1-N4/ESP32-C3-MINI-1-N4.kicad_sym
+  manvalan/mikilab-kicad-library | symbols/microcontrollers/ESP32-C3-MINI-1.kicad_sym
+  Somerset-Recon/bsides-badge-2024 | kiCad/libraries/rps_v4.0_libraries/SYMBOLS/ESP32-C3-MINI-1-N4.kicad_sym
+  mikelawrence/esphome-rgbcct-led-controller | pcb/libraries/ESP32-C3-MINI/ESP32-C3-MINI-1-N4X.kicad_sym
+  LilypadVR/LilypadVR | V5/PCB/CustomSymbols/ESP32-C3-MINI-1-N4.kicad_sym
+  kwartzlab/Environmental-Sensor | pcb/kicad/ESP32-C3-MINI.pretty/ESP32-C3-MINI-1-N4.kicad_sym
+  dazed-16/Murmur | Kicad-Libraries/ESP32-C3-MINI-1-N4.kicad_sym
+  dazed-16/Murmur | PCB/Kicad-Libraries/ESP32-C3-MINI-1-N4.kicad_sym
+  lxdinh/Piano_Prof | hardware/shared-libs/ESP32-C3-MINI-1.kicad_sym
+  dazed-16/Murmur | PCB/Mic/Kicad-Libraries/ESP32-C3-MINI-1-N4.kicad_sym
+  alexandru-mot/SAVITAR-V2-PCB | symbols/SAVITAR/ESP32-C3-MINI-1-H4X.kicad_sym
+  TinoCoda/sensor-node | Datalogger_Symb/ESP32-C3-MINI-1-N4/ESP32-C3-MINI-1-N4.kicad_sym
+  wb1016/BlueSlime-C3 | LSM6DSR/32c3/ESP32-C3-MINI-1-H4.kicad_sym
+  zachmorr/f1c200s | hardware/library/esp32-c3-mini-1.kicad_sym
+  Shadowner/Wled-5V-controller | Components/ESP32-C3-MINI1/ESP32-C3-MINI-1-N4.kicad_sym
+  atopile/packages | packages/espressif-esp32-c3/parts/Espressif_Systems_ESP32_C3_MINI_1_N4/ESP32-C3-MINI-1-N4.kicad_sym
+  hits: 30
+

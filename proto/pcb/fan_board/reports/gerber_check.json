@@ -1,0 +1,82 @@
+[
+ {
+  "check": "gerber files present",
+  "status": "PASS",
+  "detail": "missing: none; unexpected: none"
+ },
+ {
+  "check": "outline size and origin",
+  "status": "PASS",
+  "detail": "Gerber outline 49.843 x 50.000 mm from (0.000, 0.000); board file 49.843 x 50.000 mm from (0, 0)"
+ },
+ {
+  "check": "top copper: copper to board edge",
+  "status": "PASS",
+  "detail": "closest copper 0.301 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+ },
+ {
+  "check": "top copper: thinnest drawn line",
+  "status": "PASS",
+  "detail": "line widths used: [0.127, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0, 1.6, 2.0] mm (rule min 0.127 mm)"
+ },
+ {
+  "check": "bottom copper: copper to board edge",
+  "status": "PASS",
+  "detail": "closest copper 0.301 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+ },
+ {
+  "check": "bottom copper: thinnest drawn line",
+  "status": "PASS",
+  "detail": "line widths used: [0.127, 0.15, 0.2, 0.3, 0.4, 0.6] mm (rule min 0.127 mm)"
+ },
+ {
+  "check": "inner copper 1 (In1.Cu): copper to board edge",
+  "status": "PASS",
+  "detail": "closest copper 0.301 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+ },
+ {
+  "check": "inner copper 1 (In1.Cu): thinnest drawn line",
+  "status": "PASS",
+  "detail": "line widths used: [0.15] mm (rule min 0.127 mm)"
+ },
+ {
+  "check": "inner copper 2 (In2.Cu): copper to board edge",
+  "status": "PASS",
+  "detail": "closest copper 0.301 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+ },
+ {
+  "check": "inner copper 2 (In2.Cu): thinnest drawn line",
+  "status": "PASS",
+  "detail": "line widths used: [0.127, 0.15, 0.25, 0.3, 0.8, 1.0] mm (rule min 0.127 mm)"
+ },
+ {
+  "check": "top paste layer matches SMD parts",
+  "status": "PASS",
+  "detail": "217 paste openings; 49 SMD parts on top"
+ },
+ {
+  "check": "drill files present",
+  "status": "PASS",
+  "detail": "P1_M-E02_fan-board-NPTH.drl, P1_M-E02_fan-board-PTH.drl"
+ },
+ {
+  "check": "hole count equals the board's",
+  "status": "PASS",
+  "detail": "215 holes in the drill files, 215 in the board file (215 plated, 0 plain)"
+ },
+ {
+  "check": "every board hole is in the drill files at the same place, size and plating",
+  "status": "PASS",
+  "detail": "unmatched: none"
+ },
+ {
+  "check": "drill sizes within the rules",
+  "status": "PASS",
+  "detail": "sizes [0.3, 3.4] mm; smallest plated 0.3, smallest plain None; rules: plated >= 0.3, plain >= 0.5, all <= 6.3"
+ },
+ {
+  "check": "every hole inside the outline",
+  "status": "PASS",
+  "detail": "0 outside"
+ }
+]

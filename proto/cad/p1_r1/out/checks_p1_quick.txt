@@ -1,0 +1,171 @@
+CHECKS  (PanHalo P1, Module B)  2026-11-24 02:38
+check                                                                                                               value unit   requirement
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+[clearances]
+M-FB01 / M-H01: drum (hooks) to hub (lugs): class M                                                                  0.60 mm     ok   >= 0.59
+M-FB04 / M-C03: guard clamp ring to chimney (the drum turns over it): class M                                        0.60 mm     ok   >= 0.59
+SR-06 / M-C03: G3 ring to chimney: class M                                                                           0.60 mm     ok   >= 0.59
+M-F01 / BP-06: guard to carbon (spec D1: 3 mm)                                                                       3.28 mm     ok   >= 3.00
+M-F01 / M-C03: guard to chimney bosses                                                                               0.65 mm     ok   >= 0.60
+M-E03 / BP-11: sensor tab to magnets (Hall sits 4.3 above the magnet face)                                           3.33 mm     FAIL >= 3.50
+BP-01 / M-FB01: worst-case blower to the drum (datum ribs: class S)                                                  0.00 mm     FAIL >= 0.29
+BP-01 / M-E03: worst-case blower bottom to the sensor tab's Hall                                                     0.82 mm     ok   >= 0.40
+BP-01 / BP-12: blower to the fire thermostat                                                                         0.00 mm     FAIL >= 1.50
+M-E02 / M-T01: power board envelope to the neck bore                                                                 0.50 mm     ok   >= 0.40
+M-E02 / M-G01: power board envelope to the head floor                                                                0.50 mm     ok   >= 0.40
+M-E01 / M-G01: head board to the shell (it sits on the posts)                                                        0.00 mm     FAIL >= 0.03
+BP-03 / M-G01: worst-case battery pack to the head shell                                                             0.27 mm     ok   >= 0.20
+BP-03 / M-E01: battery pack top to the head board (1.5 insulation gap)                                               1.50 mm     ok   >= 1.40
+M-E01 / M-G04: head board (LEDs) to the light ring                                                                   0.20 mm     ok   >= 0.15
+M-K01 / M-D01: basket to the dome                                                                                    4.72 mm     ok   >= 2.00
+M-K01 / M-C04: basket wall to the filter frame                                                                       0.05 mm     FAIL >= 0.20
+M-K01 / M-C01: basket to the cap                                                                                     0.00 mm     FAIL >= 0.03
+M-D05 / M-D01: clamp ring inner edge to the dome's curved surface (centring +-1.5)                                   1.17 mm     FAIL >= 1.20
+SR-03 / M-D01: upper gasket to the dome                                                                              0.03 mm     ok   >= 0.03
+M-H02 / M-C01: nut posts to the cap (the 12 ribs are the only stop)                                                  0.69 mm     ok   >= 0.69
+BP-16/18/19 / M-D01: inner rim nuts to the dome                                                                     13.44 mm     ok   >= 3.00
+[process rules]
+M-D01 dome (CNC_PLASTIC): declared wall                                                                              3.00 mm     ok   >= 1.50
+M-D01 dome (CNC_PLASTIC): declared hole                                                                             10.00 mm     ok   >= 1.00
+M-D01 dome: thinnest wall of profile 'dome' (at r,z (129.79, -52.9); 1 mm from corners ignored)                      2.98 mm     ok   >= 1.50 (CNC_PLASTIC)
+M-D01 dome: size 300 x 300 x 68 in the CNC_PLASTIC envelope 950 x 560 x 120                                          fits        ok   fits
+M-D02 seat-ring (SHEET): declared wall                                                                               1.00 mm     ok   >= 0.50
+M-D02 seat-ring (SHEET): declared hole                                                                               3.40 mm     ok   >= 1.00
+M-D02 seat-ring: thinnest wall of profile '' (at r,z (115.0, -71.0); 1 mm from corners ignored)                      1.00 mm     ok   >= 0.50 (SHEET)
+M-D02 seat-ring: size 336 x 336 x 1 in the SHEET envelope 800 x 800 x 6                                              fits        ok   fits
+M-D03 band-inner (SHEET): declared wall                                                                              1.00 mm     ok   >= 0.50
+M-D03 band-inner (SHEET): declared hole                                                                              3.40 mm     ok   >= 1.00
+M-D03 band-inner: thinnest wall of profile '' (at r,z (115.0, -73.5); 1 mm from corners ignored)                     1.00 mm     ok   >= 0.50 (SHEET)
+M-D03 band-inner: size 242 x 242 x 1 in the SHEET envelope 800 x 800 x 6                                             fits        ok   fits
+M-D04 band-outer (SHEET): declared wall                                                                              1.00 mm     ok   >= 0.50
+M-D04 band-outer (SHEET): declared hole                                                                              3.40 mm     ok   >= 1.00
+M-D04 band-outer: thinnest wall of profile '' (at r,z (163.5, -73.5); 1 mm from corners ignored)                     1.00 mm     ok   >= 0.50 (SHEET)
+M-D04 band-outer: size 336 x 336 x 1 in the SHEET envelope 800 x 800 x 6                                             fits        ok   fits
+M-D05 clamp-ring (SHEET): declared wall                                                                              1.00 mm     ok   >= 0.50
+M-D05 clamp-ring (SHEET): declared hole                                                                              3.40 mm     ok   >= 1.00
+M-D05 clamp-ring: thinnest wall of profile '' (at r,z (141.5, -64.5); 1 mm from corners ignored)                     1.00 mm     ok   >= 0.50 (SHEET)
+M-D05 clamp-ring: size 336 x 336 x 1 in the SHEET envelope 800 x 800 x 6                                             fits        ok   fits
+M-H01 hub (MJF): declared wall                                                                                       1.20 mm     ok   >= 1.00
+M-H01 hub (MJF): declared hole                                                                                       0.00 mm     ok   >= 0.00
+M-H01 hub: thinnest wall of profile 'hub_sleeve_flange' (at r,z (50.93, -0.21); 1 mm from corner                     0.84 mm     OPEN >= 1.00 (MJF)
+M-H01 hub: thinnest wall of profile 'hub_well' (at r,z (36.5, -4.5); 1 mm from corners ignored)                      1.30 mm     ok   >= 1.00 (MJF)
+M-H01 hub: size 110 x 108 x 16 in the MJF envelope 370 x 360 x 276                                                   fits        ok   fits
+M-H02 clamp-nut: thinnest wall of profile 'nut' (at r,z (49.0, -4.43); 1 mm from corners ignored                     5.10 mm     ok   >= 1.00 (MJF)
+M-H02 clamp-nut: size 133 x 133 x 15 in the MJF envelope 370 x 360 x 276                                             fits        ok   fits
+M-C03 chimney (MJF): declared wall                                                                                   1.50 mm     ok   >= 1.00
+M-C03 chimney: thinnest wall of profile 'chimney' (at r,z (35.0, -12.75); 1 mm from corners igno                     1.50 mm     ok   >= 1.00 (MJF)
+M-C03 chimney: size 71 x 71 x 23 in the MJF envelope 370 x 360 x 276                                                 fits        ok   fits
+M-C01 cartridge-cap (CNC_PLASTIC): declared wall                                                                     1.50 mm     ok   >= 1.50
+M-C01 cartridge-cap (CNC_PLASTIC): declared rib                                                                      1.50 mm     ok   >= 1.50
+M-C01 cartridge-cap: thinnest wall of profile 'cap' (at r,z (74.74, -17.23); 1 mm from corners i                     0.91 mm     OPEN >= 1.50 (CNC_PLASTIC)
+M-C01 cartridge-cap: size 152 x 152 x 8 in the CNC_PLASTIC envelope 950 x 560 x 120                                  fits        ok   fits
+M-C04 filter-frame (MJF): declared wall                                                                              1.00 mm     ok   >= 1.00
+M-C04 filter-frame: thinnest wall of profile 'frame' (at r,z (73.0, -29.75); 1 mm from corners i                     1.00 mm     ok   >= 1.00 (MJF)
+M-C04 filter-frame: size 146 x 146 x 10 in the MJF envelope 370 x 360 x 276                                          fits        ok   fits
+M-K01 basket (CNC_METAL): declared wall                                                                              1.00 mm     ok   >= 0.80
+M-K01 basket (CNC_METAL): declared web                                                                               0.81 mm     ok   >= 0.80
+M-K01 basket (CNC_METAL): declared hole                                                                              1.50 mm     ok   >= 1.00
+M-K01 basket: thinnest wall of profile 'basket' (at r,z (72.19, -37.57); 1 mm from corners ignor                     1.00 mm     ok   >= 0.80 (CNC_METAL)
+M-K01 basket: size 149 x 149 x 24 in the CNC_METAL envelope 950 x 560 x 120                                          fits        ok   fits
+M-K02 mesh-retainer (SHEET): declared wall                                                                           0.50 mm     ok   >= 0.50
+M-K02 mesh-retainer: size 96 x 96 x 1 in the SHEET envelope 800 x 800 x 6                                            fits        ok   fits
+M-FB01 lower-drum-B (MJF): declared wall                                                                             1.50 mm     ok   >= 1.00
+M-FB01 lower-drum-B (MJF): declared hole                                                                             3.50 mm     ok   >= 1.00
+M-FB01 lower-drum-B (MJF): declared lip                                                                              1.50 mm     ok   >= 1.00
+M-FB01 lower-drum-B: thinnest wall of profile 'drum_base' (at r,z (61.5, 1.39); 1 mm from corner                     1.12 mm     ok   >= 1.00 (MJF)
+M-FB01 lower-drum-B: size 123 x 123 x 45 in the MJF envelope 370 x 360 x 276                                         fits        ok   fits
+M-F01 guard (SHEET): declared wall                                                                                   0.50 mm     ok   >= 0.50
+M-F01 guard (SHEET): declared hole                                                                                   4.00 mm     ok   >= 1.00
+M-F01 guard (SHEET): declared web                                                                                    0.80 mm     ok   >= 0.80
+M-F01 guard: size 74 x 74 x 0 in the SHEET envelope 800 x 800 x 6                                                    fits        ok   fits
+M-FB04 guard-clamp-ring (MJF): declared wall                                                                         1.80 mm     ok   >= 1.00
+M-FB04 guard-clamp-ring: size 75 x 75 x 3 in the MJF envelope 370 x 360 x 276                                        fits        ok   fits
+M-T01 drum-top-neck-B (MJF): declared wall                                                                           1.50 mm     ok   >= 1.00
+M-T01 drum-top-neck-B (MJF): declared strut                                                                          1.50 mm     ok   >= 1.00
+M-T01 drum-top-neck-B (MJF): declared hole                                                                           3.50 mm     ok   >= 1.00
+M-T01 drum-top-neck-B: thinnest wall of profile 'drum_top' (at r,z (45.71, 46.35); 1 mm from cor                     1.49 mm     ok   >= 1.00 (MJF)
+M-T01 drum-top-neck-B: size 123 x 123 x 35 in the MJF envelope 370 x 360 x 276                                       fits        ok   fits
+M-T02 plate (CNC_METAL): declared wall                                                                               0.80 mm     ok   >= 0.80
+M-T02 plate (CNC_METAL): declared hole                                                                               2.50 mm     ok   >= 1.00
+M-T02 plate: size 58 x 58 x 2 in the CNC_METAL envelope 950 x 560 x 120                                              fits        ok   fits
+M-G01 head-shell (MJF): declared wall                                                                                1.50 mm     ok   >= 1.00
+M-G01 head-shell (MJF): declared hole                                                                                3.50 mm     ok   >= 1.00
+M-G01 head-shell: thinnest wall of profile 'head_shell' (at r,z (1.0, 60.0); 1 mm from corners i                     1.50 mm     ok   >= 1.00 (MJF)
+M-G01 head-shell: size 86 x 86 x 25 in the MJF envelope 370 x 360 x 276                                              fits        ok   fits
+M-G04 light-ring (CNC_PLASTIC): declared wall                                                                        1.10 mm     FAIL >= 1.50
+M-G04 light-ring: thinnest wall of profile 'ring' (at r,z (41.59, 86.91); 1 mm from corners igno                     0.55 mm     FAIL >= 1.50 (CNC_PLASTIC)
+M-G04 light-ring: size 86 x 86 x 4 in the CNC_PLASTIC envelope 950 x 560 x 120                                       fits        ok   fits
+M-G02 top-cap (MJF): declared wall                                                                                   1.50 mm     ok   >= 1.00
+M-G02 top-cap: size 77 x 77 x 2 in the MJF envelope 370 x 360 x 276                                                  fits        ok   fits
+M-G03 button-cap (MJF): declared wall                                                                                1.50 mm     ok   >= 1.00
+M-G03 button-cap (MJF): declared gap                                                                                 0.60 mm     ok   >= 0.60
+M-G03 button-cap: size 44 x 44 x 2 in the MJF envelope 370 x 360 x 276                                               fits        ok   fits
+[flow areas]
+shadow gap - drum foot z 0.14 at r 61.5, 5.25 vertical                                                              18.93 cm2    ok   V4 18.93, -0.00 (-0.0 %), kept within 1 %
+inlet path under the skirt - narrowest at r 49.2, 0.55 mm                                                            1.69 cm2    FAIL V4 17.90, -16.21 (-90.6 %), kept within 1 %
+under-deck channel r 42                                                                                             17.15 cm2    ok   V4 17.15, +0.00 (+0.0 %), kept within 1 %
+hub annulus                                                                                                         13.17 cm2    ok   V4 13.17, -0.00 (-0.0 %), kept within 1 %
+slot inlet r 42                                                                                                     17.15 cm2    ok   V4 17.15, +0.00 (+0.0 %), kept within 1 %
+slot at the posts r 58 - nut lip line from the P1 collar (lid engineer to confirm)                                  21.46 cm2    ok   V4 21.98, -0.52 (-2.4 %), moved
+air-wash nozzle - ribs 1.0 -> 1.5 wide (R1 6.6)                                                                      9.13 cm2    ok   V4 9.25, -0.12 (-1.3 %), moved
+cone open area - 116 radial slots 1.5 wide, surface area (V4 measure); through-area normal to th                    12.89 cm2    ok   V4 12.67, +0.22 (+1.7 %), moved
+dirty plenum over the dish r 41 - dish 1.0 thick grows upward (food room kept)                                      28.34 cm2    ok   V4 30.01, -1.67 (-5.6 %), moved
+dirty plenum over the flange r 50                                                                                   14.61 cm2    ok   V4 14.61, -0.00 (-0.0 %), kept within 1 %
+pleat media - 46 pleats at 3.0 (rule 8.6), gross (net about 855)                                                   904.44 cm2    ok   V4 1082.27, -177.83 (-16.4 %), moved
+clean plenum entry r 33                                                                                             15.03 cm2    ok   V4 15.03, +0.00 (+0.0 %), kept within 1 %
+honeycomb face                                                                                                      34.21 cm2    ok   V4 34.21, +0.00 (+0.0 %), kept within 1 %
+carbon top to guard (V4 1.25; spec D1 3.0)                                                                           3.25 mm     ok   >= 3.0
+fan eye - Module B: guard open area under the dia 47 inlet + the 3.5 mm radial approach (blower                     16.09 cm2    ok   V4 13.19, +2.90 (+22.0 %), moved
+seam entry - 120 deg arc at r 55.2, 11.25 normal                                                                    13.01 cm2    ok   V4 13.04, -0.03 (-0.3 %), moved
+seam net - at r 58.35, net of 2 struts of 1.5                                                                       13.41 cm2    ok   V4 13.43, -0.02 (-0.1 %), moved
+seam exit - on the drum face r 61.5                                                                                 14.49 cm2    ok   V4 14.36, +0.13 (+0.9 %), moved
+blower corner gaps (feed the seam beyond the corners): each                                                          1.83 cm2    ok   info
+[seam (rule 8)]
+seam arc (120 to 180 deg, centred away from the pan handle at +x)                                                  120.00 deg    ok   120-180, centre 180
+seam passage angle                                                                                                  30.00 deg    ok   30 +-3
+seam passage length along the flow                                                                                   7.27 mm     ok   >= 6 (CFD B)
+seam net area at the struts / at the entry / at the exit                                            13.41 / 13.01 / 14.49 cm2    ok   >= 13.0 everywhere
+seam lower lip: wall normal to the passage / edge as printed                                                1.5 / 0.3-0.5 mm     ok   1.5 / sharp (rule 8.13: as printed accepted)
+ramp from the blower outlet's lower edge to the seam floor                                                          30.03 deg    ok   about 30
+[drum and heights (rule 8)]
+drum outside diameter                                                                                              123.00 mm     ok   123 (131 at most)
+drum height over CAD V4 (cap-band edge z 45.0 vs 27.0)                                                              18.00 mm     ok   about 17-18
+blower corner (with tolerance) to the drum's inner wall                                                              5.76 mm     ok   >= 1.5 (class K)
+blower inlet face above the guard (axial clearance; datasheet value UNCONFIRMED)                                     3.50 mm     ok   info (>= 3, est.)
+crawl space over the blower for the drum wires (inside r 40)                                                         2.00 mm     ok   >= 1.8
+power board parts top / head underside                                                                        59.5 / 60.0 mm     ok   parts below the head
+GRIP-HEAD TOP above the pan rim (seat plane)                                                                       162.50 mm     ok   <= about 163
+finger room under the head at r 40 (drum top to head underside)                                                     13.00 mm     ok   >= 10
+neck outside diameter / head diameter x height                                                             56 / 86 x 29.5 mm     ok   <= 56 / <= 86 x 29.5
+[basket (rule 8)]
+wall                                                                                                                 1.00 mm     ok   1.0-1.2
+radial slots: count / width / length along the cone                                                      116 / 1.5 / 7.81        ok   1.5 wide
+cone open area (surface, as V4 measured its holes)                                                                  12.89 cm2    ok   >= 12.7
+cone through-area for a flow crossing the 1.0 wall along its normal (thick-wall effect)                             11.53 cm2    ok   info (+about 2 Pa at Medium, est.)
+web between slots at their inner end / outer end                                                              0.81 / 1.07 mm     ok   >= 0.8 (machined metal wall)
+lowest slot edge above the dish floor (inner surface, vertical)                                                      1.00 mm     ok   >= 1.0 (V4 rule)
+highest slot edge below the cone/flange corner (along the cone)                                                      0.90 mm     ok   >= 0.9 (V4 rule)
+food room under the dish (seat plane to the dish underside)                                                         30.00 mm     ok   >= 30.0 (rule 7.2)
+food room under the flange, inner / outer edge                                                              36.35 / 35.35 mm     OPEN V4 37.0 / 36.0 (0.65 less: OPEN for the lead)
+POM cap skirt over the 6061 basket, +80 K: extra squeeze on the seal / detent (radial)                               0.51 mm     ok   info: cold 0.6, hot 1.1 on the 3.18 cord
+[rim (rule 8)]
+stack: silicone / seat ring / bands / clamp ring                                                    2.0 / 1.0 / 1.0 / 1.0 mm     ok   2.0 / 1.0 / 1.0 / 1.0
+seat plane (silicone underside in the pan band)                                                                    -73.00 mm     ok   -73.0 kept
+no screw head, nut or band inside the pan-contact band r 125-162                                            121.0 / 162.5 mm     ok   inner <= 125, outer >= 162
+dome flange r (inner surface meets it) / outer                                                             138.40 / 150.0 mm     ok   info (arch 136.7-150)
+spacer + washer = gap between the rings over the flange                                                              5.50 mm     ok   5.5
+[mass (rule 8)]
+dome: Dome (machined PC)                                                                                           280.30 g      ok   info
+rim: Rim stack (rings, silicone, gaskets, hardware)                                                                421.30 g      ok   info
+hub: Hub, clamp nut, G1, G2                                                                                         48.70 g      ok   info
+cartridge: Cartridge (cap, chimney, frame, carbon, pack, magnets)                                                   91.30 g      ok   info
+basket: Basket, mesh, retainer                                                                                      78.10 g      ok   info
+drum: Module B drum (lower drum, drum top + neck, guard, seals, blower, plate, sensors)                            203.40 g      ok   info
+power: Power board and its screws                                                                                   14.20 g      ok   info
+head: Grip head (shell, ring, caps, head board, battery, cable, screws)                                            113.40 g      ok   info
+not_drawn: Not drawn (estimates)                                                                                    27.50 g      ok   info
+MASS of P1 with Module B (blower at its worst-case 100 g)                                                         1278.20 g      ok   <= 1,300
+[run]
+time                                                                                                                54.92 s      ok   info
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+157 checks, 10 failed, 3 open (tracked)

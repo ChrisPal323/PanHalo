@@ -1,0 +1,121 @@
+{
+ "_note": "The author's numbers as this check read them from P1_r2_lid_numbers.json of 28 November 04:25 (the version that was checked), copied from the comparison this script printed at 06:07 (3 decimals; the table 2 decimals). The author's own file has been rewritten since 06:33 for the corrections, so the comparison uses this copy.",
+ "NUM": {
+  "glass.zc": -165.735,
+  "glass.edge_theta": 54.772,
+  "glass.outer_corner_z": -66.519,
+  "glass.inner_corner_r": 138.049,
+  "glass.inner_corner_z": -68.25,
+  "glass.full_cap_height": 72.784,
+  "glass.slope_at_hole": 15.512,
+  "glass.V4_real_edge_inner_corner_z": -67.558,
+  "glass.mass_t3.0": 528.909,
+  "glass.mass_t3.2": 563.446,
+  "glass.mass_t4.0": 700.692,
+  "glass.mass_t4.2": 734.78,
+  "rim.z_roof": -61.319,
+  "rim.gland_incircle": 4.281,
+  "rim.tube_squeeze_min": 18.887,
+  "rim.tube_squeeze_max": 43.894,
+  "rim.top_ring_to_glass_gap_nominal": 2.265,
+  "thread.int_minor_d": 85.976,
+  "thread.ext_root_d": 85.76,
+  "hub.flange_top_at_r54": 0.269,
+  "float.worst": 0.786,
+  "float.rss": 0.292,
+  "hall.gap_nominal": 4.05,
+  "hall.field_nominal_25C": 20.101,
+  "flow.shadow": 19.51,
+  "flow.underdeck": 17.15,
+  "flow.annulus": 13.01,
+  "flow.slot_in": 17.0,
+  "flow.posts": 21.98,
+  "flow.up_lip": 19.08,
+  "flow.nozzle": 9.13,
+  "flow.dish": 28.34,
+  "flow.flange": 14.61,
+  "flow.entry": 15.03,
+  "flow.mouth": 15.52,
+  "flow.honey": 33.91,
+  "height.tallest_with_target_head": 132.086,
+  "food.room_lowest_dome_no_shim": 27.308,
+  "rim.section_I_with_wall": 248.12,
+  "rim.brim_stress_hand_lift_x2": 57.086,
+  "rim.top_ring_span_between_screws": 76.969,
+  "mass.rim": 328.973,
+  "mass.lower_lid_t3.0": 1180.757,
+  "mass.lower_lid_t4.0": 1352.54,
+  "tol.table": [
+   [
+    "design: 3.0 mm, OD 281.0, nominal height",
+    -73.0,
+    128.0,
+    30.0
+   ],
+   [
+    "3.2 mm",
+    -73.11,
+    128.11,
+    29.9
+   ],
+   [
+    "4.0 mm",
+    -73.58,
+    128.58,
+    29.52
+   ],
+   [
+    "4.2 mm",
+    -73.69,
+    128.69,
+    29.42
+   ],
+   [
+    "height +2 mm",
+    -75.0,
+    130.0,
+    32.0
+   ],
+   [
+    "height -2 mm",
+    -71.0,
+    126.0,
+    28.0
+   ],
+   [
+    "diameter +1 mm",
+    -73.7,
+    128.7,
+    30.7
+   ],
+   [
+    "diameter -1 mm",
+    -72.31,
+    127.31,
+    29.31
+   ],
+   [
+    "tallest: 4.2 mm, +2 mm, +1 mm",
+    -76.39,
+    131.39,
+    32.12
+   ],
+   [
+    "lowest: 3.0 mm, -2 mm, -1 mm",
+    -70.31,
+    125.31,
+    27.31
+   ],
+   [
+    "4.0 mm, -2 mm, -1 mm",
+    -70.89,
+    125.89,
+    26.83
+   ]
+  ],
+  "rim.tube_total_force_nominal": 365.6,
+  "pad.preload_nominal": 10.1,
+  "nut.axial_force_at_4Nm": 228.3,
+  "basket.pull_off_force": 37.1
+ }
+}

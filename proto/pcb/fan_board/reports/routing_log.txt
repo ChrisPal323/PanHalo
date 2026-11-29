@@ -1,0 +1,869 @@
+phases: MOT_W F.Cu 0.8 mm from U1 via (x -2.40, y 3.15) to J1 pole 3; MOT_V, MOT_U one via each to In2 1.0 mm, two vias each between J1's pads, F.Cu 1.0 mm to poles 2 and 1
+VBAT_SW F.Cu 2.0 mm J2 pole 1 long pad -> L1 pin 1 (-7.719999999999999, 12.424999999999997)
+SW_STEPUP F.Cu: pins 4-7 joined, 1.0 / 1.6 mm to L1 pin 2 (-7.719999999999999, 6.375)
+3 ground vias in U2's thermal pad
+U1 ground lands 2, 4, 12, 15, 18, 26, 32, 33 joined to the thermal pad (0.3 mm stubs)
+VM: bar on pins 9-11, C15 at the pins, lane y -0.3 to C16, C23 and two feed vias (7.0, -0.4), (7.1, -1.3)
+U1 right side: CP, CPH, CPL straight to C23 / C22; BUCK_SW lane y -3.45, BUCK lane y -4.15 (0.4 mm) to R13 and C20; DVDD round the corner to C19
+U1 left: AVDD and AGND straight to C24
+VM feed: J3 pole 2 -> vias (-7.15, -3.5), (-7.15, -4.4) -> In2 1.0 mm, also over U1 (y 1.175) -> vias (7.0, -0.4), (7.1, -1.3)
+U2: VIN to C3 and L1, SS to C6, BOOT to a via under L1's edge
+U2 right: VCC to C4 (ground pad to the thermal pad's foot), EN to R6, FSW to R1, R1 and C5 to L1's SW pad; BOOT via In2 to C5; VBAT via In2 to R6
+U2 left: FB, COMP, ILIM to vias (-16.2, 6.85), (-16.2, 5.95), (-15.9, 4.75); R3, R4, C8, R5, C7, R2 on the underside below; +9V for R3 through a via on the bar (-17.4, 7.75)
++9V: C10 -> vias (-23.0, 4.15), (-23.3, 3.4) -> In2 1.0 mm down the left edge -> via (-16.2, -12.2) -> U3 pin 4
+9V_FUSED: U3 pin 5 -> via (-15.9, -5.2) -> B.Cu 0.6 mm along y -3.6 -> R12 pad 1 -> NT1
+TSTAT_OUT: R12 pad 2 -> via (-22.4, -8.9) -> In2 0.8/1.0 mm under U3 -> via (-14.3, -13.5) -> J3 pole 1 front pad
+U3.1 (GND) linked to nearby GND copper
+U3.9 (GND) linked to nearby GND copper
+U2.13 (GND) linked to nearby GND copper
+U2.21 (GND) linked to nearby GND copper
+U2.21 (GND) linked to nearby GND copper
+R7.2 (GND) linked to nearby GND copper
+R29.2 (GND) linked to nearby GND copper
+C7.2 (GND) linked to nearby GND copper
+C26.2 (GND) linked to nearby GND copper
+plane fan-out: 57 vias placed, 0 pads left to the fills
+Freerouting: started with 166 unrouted nets, completed in 1130.02 seconds, final score: 723.13 (33 unrouted and 156 violations), using 1103.66 total CPU seconds, 996.83 GB total allocated, and 488.9 MB peak heap usage.
+widened to 0.127: /VM_SENSE F.Cu (21.626199999999997, -7.807099999999998) w 0.112
+widened to 0.127: /VM_SENSE F.Cu (21.626199999999997, -9.773200000000003) w 0.112
+widened to 0.3: /VM B.Cu (20.329300000000003, -9.656500000000001) w 0.225
+widened to 0.3: /VM B.Cu (20.329300000000003, -9.277500000000003) w 0.225
+widened to 0.3: /VM B.Cu (21.0634, -8.543399999999998) w 0.225
+widened to 0.3: /VBAT_SW F.Cu (-2.1000000000000014, 15.950000000000003) w 0.225
+widened to 0.3: /VBAT_SW F.Cu (-4.2988, 18.4018) w 0.225
+widened to 0.3: /VBAT_SW F.Cu (-4.323, 18.426) w 0.225
+widened to 0.3: /VBAT_SW F.Cu (-2.474899999999998, 18.8393) w 0.225
+widened to 0.3: /VBAT_SW F.Cu (-3.186, 18.8393) w 0.225
+widened to 0.127: /T_TEST F.Cu (15.1006, 18.3635) w 0.112
+widened to 0.127: /T_TEST F.Cu (14.888199999999998, 18.3635) w 0.112
+removed (inside same-net copper): /T_TEST F.Cu (10.075499999999998, 19.8755) w 0.112
+widened to 0.127: /T_TEST F.Cu (8.9225, 19.8755) w 0.112
+widened to 0.127: /T_INTAKE F.Cu (4.849499999999999, 21.0322) w 0.112
+widened to 0.127: /T_INTAKE F.Cu (4.849499999999999, 21.8899) w 0.112
+widened to 0.127: /T_INTAKE F.Cu (17.575400000000002, 3.3537000000000035) w 0.112
+widened to 0.127: /T_INTAKE F.Cu (17.275000000000006, 3.6540999999999997) w 0.112
+widened to 0.127: /T_INTAKE F.Cu (7.575200000000002, 15.6203) w 0.112
+widened to 0.127: /T_INTAKE F.Cu (7.575200000000002, 17.589799999999997) w 0.112
+widened to 0.127: /T_INTAKE F.Cu (4.3399, 19.6245) w 0.112
+widened to 0.127: /T_INTAKE F.Cu (5.038699999999999, 19.5935) w 0.112
+removed (inside same-net copper): /T_INTAKE F.Cu (5.270000000000003, 19.5) w 0.112
+widened to 0.127: /T_DECK F.Cu (17.726200000000006, -4.926299999999998) w 0.112
+removed (inside same-net copper): /T_DECK F.Cu (17.726200000000006, -4.778500000000001) w 0.112
+widened to 0.127: /T_DECK In2.Cu (23.431200000000004, -1.3414000000000001) w 0.112
+widened to 0.127: /T_DECK In2.Cu (23.573300000000003, -1.4834999999999994) w 0.112
+widened to 0.127: /T_DECK B.Cu (19.1695, 2.078800000000001) w 0.112
+widened to 0.127: /T_DECK B.Cu (19.601399999999998, 2.078800000000001) w 0.112
+widened to 0.127: /T_DECK B.Cu (17.2693, 3.747799999999998) w 0.112
+widened to 0.127: /T_DECK B.Cu (18.988299999999995, 2.028799999999997) w 0.112
+widened to 0.127: /T_DECK F.Cu (13.0184, 15.553199999999997) w 0.112
+widened to 0.127: /T_DECK F.Cu (13.0184, 15.340800000000002) w 0.112
+widened to 0.127: /T_BOARD B.Cu (14.712299999999999, 5.300400000000003) w 0.112
+widened to 0.127: /T_BOARD B.Cu (13.258899999999997, 6.753799999999998) w 0.112
+widened to 0.127: /T_BOARD B.Cu (17.144999999999996, 3.4476000000000013) w 0.112
+widened to 0.127: /T_BOARD B.Cu (17.0287, 3.4476000000000013) w 0.112
+widened to 0.127: /T_BOARD B.Cu (21.804500000000004, 0.16559999999999775) w 0.112
+widened to 0.127: /T_BOARD B.Cu (21.592100000000002, 0.16559999999999775) w 0.112
+widened to 0.127: /T_BOARD B.Cu (22.137100000000004, -0.0876000000000019) w 0.090
+widened to 0.127: /T_BOARD B.Cu (22.137100000000004, 0.25900000000000034) w 0.090
+widened to 0.127: /T_BOARD B.Cu (22.1447, -0.0951999999999984) w 0.112
+widened to 0.127: /T_BOARD B.Cu (18.3258, 1.731900000000003) w 0.112
+widened to 0.127: /SPEED B.Cu (-8.396500000000003, -18.455200000000005) w 0.112
+widened to 0.127: /SPEED B.Cu (-8.246299999999998, -18.305000000000007) w 0.112
+widened to 0.127: /SHUNT_P B.Cu (-24.0207, -4.071300000000001) w 0.112
+widened to 0.127: /SHUNT_P B.Cu (-24.2694, -3.8226000000000013) w 0.112
+widened to 0.127: /SHUNT_N B.Cu (-19.9098, -10.0135) w 0.112
+widened to 0.127: /SHUNT_N B.Cu (-19.9097, -10.0135) w 0.112
+widened to 0.127: /SCL B.Cu (-12.764000000000003, 12.143799999999999) w 0.112
+widened to 0.127: /SCL B.Cu (-12.914200000000001, 11.9936) w 0.112
+widened to 0.127: /SCL B.Cu (-11.524000000000001, 16.139400000000002) w 0.112
+widened to 0.127: /SCL B.Cu (-11.524000000000001, 12.793500000000002) w 0.112
+widened to 0.127: /SCL B.Cu (19.556200000000004, -3.676499999999997) w 0.112
+widened to 0.127: /SCL B.Cu (19.556200000000004, -3.0227000000000004) w 0.112
+widened to 0.127: /SCL F.Cu (5.484900000000003, -10.174) w 0.112
+widened to 0.127: /SCL F.Cu (5.048900000000003, -10.174) w 0.112
+widened to 0.127: /SCL In2.Cu (23.592299999999994, 4.032800000000002) w 0.112
+widened to 0.127: /SCL In2.Cu (23.592299999999994, 6.805399999999999) w 0.112
+widened to 0.127: /SCL In2.Cu (21.5955, 8.8022) w 0.112
+widened to 0.127: /SCL In2.Cu (18.949200000000005, 8.8022) w 0.112
+widened to 0.3: /MOT_W In2.Cu (18.6828, 1.8247) w 0.225
+widened to 0.3: /MOT_W F.Cu (9.048699999999997, 9.448300000000003) w 0.225
+widened to 0.3: /MOT_W F.Cu (7.774999999999999, 8.174599999999998) w 0.225
+widened to 0.127: /HALL F.Cu (-7.188200000000002, -2.6077999999999975) w 0.112
+widened to 0.127: /HALL F.Cu (-6.2757000000000005, -1.6953000000000031) w 0.112
+widened to 0.127: /HALL In2.Cu (19.594399999999993, -3.5527000000000015) w 0.112
+widened to 0.127: /HALL In2.Cu (18.510900000000007, -3.5527000000000015) w 0.112
+widened to 0.127: /FG_NFAULT F.Cu (0.04899999999999949, -12.5582) w 0.112
+widened to 0.127: /FG_NFAULT F.Cu (-0.557699999999997, -11.951500000000003) w 0.112
+widened to 0.127: /FG_NFAULT F.Cu (-3.825400000000002, -4.032499999999999) w 0.112
+widened to 0.127: /FG_NFAULT F.Cu (-3.825400000000002, -3.916400000000003) w 0.112
+widened to 0.127: /FG_NFAULT F.Cu (-3.4517999999999986, -3.5427999999999997) w 0.112
+removed (inside same-net copper): /FG_NFAULT F.Cu (-3.407200000000003, -3.5427999999999997) w 0.112
+widened to 0.127: /FG_NFAULT F.Cu (-6.3226999999999975, -9.7695) w 0.112
+widened to 0.127: /FG_NFAULT F.Cu (-6.339399999999998, -8.810299999999998) w 0.112
+widened to 0.127: /FG_NFAULT F.Cu (-5.4193, -7.8902) w 0.112
+widened to 0.127: /FG_NFAULT F.Cu (-4.786999999999999, -5.435699999999997) w 0.112
+widened to 0.127: /FG_NFAULT F.Cu (-5.255000000000003, -5.789999999999999) w 0.112
+widened to 0.127: /EFUSE_FLT B.Cu (-16.044199999999996, -3.3130000000000024) w 0.112
+widened to 0.127: /EFUSE_FLT B.Cu (-16.044199999999996, -3.2250000000000014) w 0.112
+widened to 0.127: /EFUSE_EN B.Cu (-15.04, -14.988699999999994) w 0.112
+widened to 0.127: /EFUSE_EN B.Cu (-15.495399999999997, -14.533299999999997) w 0.112
+widened to 0.127: /EFUSE_EN B.Cu (-14.149799999999999, -16.126400000000004) w 0.112
+widened to 0.127: /EFUSE_EN B.Cu (-13.296199999999999, -16.980000000000004) w 0.112
+removed (inside same-net copper): /EFUSE_EN B.Cu (-12.6875, -16.980000000000004) w 0.112
+widened to 0.127: /DRV_SPEED F.Cu (-6.985199999999999, -1.1351999999999975) w 0.112
+widened to 0.127: /DRV_SPEED F.Cu (-6.575899999999997, -1.1351999999999975) w 0.112
+widened to 0.127: /DRV_SPEED F.Cu (-5.231299999999997, 0.09570000000000078) w 0.112
+widened to 0.127: /DRV_SPEED F.Cu (-4.695599999999999, -3.3947999999999965) w 0.112
+widened to 0.127: /DRV_SPEED F.Cu (-4.662500000000001, -3.3947999999999965) w 0.112
+widened to 0.127: /DRV_SPEED F.Cu (-4.8857, -3.0741999999999976) w 0.112
+widened to 0.127: /DRV_SPEED F.Cu (-4.8857, -3.2047000000000025) w 0.112
+widened to 0.127: /DRV_SPEED F.Cu (-4.1462999999999965, -3.9288999999999987) w 0.112
+widened to 0.127: /DRV_SPEED F.Cu (-4.1462999999999965, -3.6850999999999985) w 0.112
+widened to 0.127: /DRV_BRAKE F.Cu (-0.6933000000000007, -10.071599999999997) w 0.112
+widened to 0.127: /DRV_BRAKE F.Cu (-0.9057000000000031, -10.071599999999997) w 0.112
+widened to 0.127: /DRV_AVDD B.Cu (-10.074599999999997, 20.0039) w 0.112
+widened to 0.127: /DRV_AVDD B.Cu (-9.5109, 20.5676) w 0.112
+widened to 0.127: /DRV_AVDD B.Cu (-8.7941, 18.6208) w 0.112
+widened to 0.127: /DRV_AVDD B.Cu (-8.2151, 18.6208) w 0.112
+widened to 0.127: /DRV_AVDD In2.Cu (-11.729799999999997, 10.312899999999999) w 0.112
+widened to 0.127: /DRV_AVDD In2.Cu (-11.2849, 10.757800000000003) w 0.112
+widened to 0.127: /DRV_AVDD In2.Cu (-12.175199999999997, 6.789200000000001) w 0.112
+widened to 0.127: /DRV_AVDD In2.Cu (-12.175199999999997, 10.198) w 0.112
+widened to 0.127: /DRV_AVDD F.Cu (-1.6657999999999973, -11.572499999999998) w 0.112
+widened to 0.127: /DRV_AVDD F.Cu (-1.5885000000000034, -11.649799999999999) w 0.112
+removed (inside same-net copper): /DRVOFF F.Cu (-3.3425999999999974, 0.30740000000000123) w 0.112
+removed (inside same-net copper): /DRVOFF F.Cu (-3.299999999999997, 0.3500000000000014) w 0.112
+widened to 0.3: /+9V F.Cu (-17.367800000000003, 11.194299999999998) w 0.225
+widened to 0.3: /+9V F.Cu (-18.8248, 12.651299999999999) w 0.225
+widened to 0.3: /+9V F.Cu (-18.8248, 14.137099999999997) w 0.225
+removed (inside same-net copper): /+3V3_SW F.Cu (10.537100000000002, 20.3755) w 0.112
+widened to 0.127: /+3V3_SW F.Cu (11.477200000000003, 20.3755) w 0.112
+widened to 0.127: /+3V3_SW In2.Cu (-11.8752, 11.341500000000003) w 0.112
+widened to 0.127: /+3V3_SW In2.Cu (-12.731299999999997, 17.521900000000002) w 0.112
+widened to 0.127: /+3V3_SW In2.Cu (-12.881500000000003, 17.6721) w 0.112
+widened to 0.127: /+3V3_SW In2.Cu (-11.524000000000001, 15.238399999999999) w 0.112
+widened to 0.127: /+3V3_SW In2.Cu (-11.524000000000001, 16.777099999999997) w 0.112
+widened to 0.127: /+3V3_SW In2.Cu (-11.769300000000001, 13.226500000000001) w 0.112
+widened to 0.127: /+3V3_SW In2.Cu (-10.640700000000002, 14.3551) w 0.112
+widened to 0.127: /+3V3_SW In2.Cu (-11.822299999999998, 11.394399999999997) w 0.112
+widened to 0.127: /+3V3_SW In2.Cu (-11.822299999999998, 11.394399999999997) w 0.090
+widened to 0.127: /+3V3_SW F.Cu (17.237899999999996, -2.763399999999997) w 0.112
+widened to 0.127: /+3V3_SW F.Cu (17.0968, -2.9044999999999987) w 0.112
+widened to 0.127: /+3V3_SW B.Cu (21.432299999999998, -6.944000000000003) w 0.112
+removed (inside same-net copper): /+3V3_SW B.Cu (21.432299999999998, -6.645200000000003) w 0.112
+widened to 0.127: /+3V3_SW B.Cu (-19.1297, -5.257199999999997) w 0.112
+widened to 0.127: /+3V3_SW B.Cu (-19.1297, -5.1691999999999965) w 0.112
+widened to 0.127: /+3V3_SW B.Cu (-19.1854, -5.525300000000001) w 0.112
+widened to 0.127: /+3V3_SW B.Cu (-18.0564, -9.627699999999997) w 0.112
+widened to 0.127: /+3V3_SW B.Cu (-18.7294, -9.627699999999997) w 0.112
+removed (inside same-net copper): /+3V3_SW B.Cu (21.432299999999998, -5.682400000000001) w 0.112
+removed (inside same-net copper): /+3V3_SW B.Cu (21.432299999999998, -5.8947999999999965) w 0.112
+widened to 0.127: /+3V3_SW F.Cu (15.165000000000006, 13.6248) w 0.112
+widened to 0.127: /+3V3_SW F.Cu (15.637600000000006, 13.6248) w 0.112
+removed (inside same-net copper): /+3V3_SW F.Cu (10.075499999999998, 20.6245) w 0.112
+widened to 0.127: /+3V3_SW F.Cu (9.347999999999999, 20.6245) w 0.112
+vias made through: 56; vias set to 0.6/0.3: 9
+removed GND via at (21.53, -10.45) (0.48 mm hole to hole)
+removed GND via at (17.55, -6.50) (0.46 mm hole to hole)
+removed GND via at (-14.71, -14.58) (0.47 mm hole to hole)
+5 dangling unlocked tracks/vias removed after the fill; unconnected before the grid router: 14
+maze: 9V_FUSED: joined [C13.1] with 2.8 mm, 0 via(s), width 0.3; ripped up parts of ['+3V3_SW']
+maze: DRV_AVDD: joined [C24.1, U1.27] with 3.6 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED', 'FG_NFAULT']
+maze: DRV_BUCK: NO PATH from [TP17.1, C21.1] (width 0.15)
+maze: DRV_SCL: joined [U1.31] with 80.9 mm, 3 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'FG_NFAULT', 'SCL']
+maze: DRV_SDA: joined [U1.30] with 53.0 mm, 5 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_AVDD', 'DRV_SCL', 'FG_NFAULT', 'HALL', 'SCL', 'SPEED', 'VM']
+maze: DRV_SOX: joined [U1.38] with 18.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_BRAKE', 'DRV_SCL']
+maze: DRV_SPEED: joined [R19.1] with 2.0 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [R19.1, U1.28] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: EFUSE_ILM: joined [R7.1] with 0.2 mm, 1 via(s), width 0.15
+maze: FG_NFAULT: removed 7 dangling piece(s)
+maze: FG_NFAULT: joined [R20.2] with 2.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'DRV_SPEED']
+maze: FG_NFAULT: joined [R20.2, U1.29] with 7.4 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL', 'DRV_SDA', 'DRV_SOX']
+maze: HALL: joined [R15.1] with 21.6 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', '9V_FUSED']
+maze: SCL: joined [Q2.3] with 1.7 mm, 0 via(s), width 0.15
+maze: SCL: joined [U4.5, Q2.3] with 5.5 mm, 0 via(s), width 0.15
+maze: SDA: joined [TP9.1] with 20.0 mm, 1 via(s), width 0.15
+maze: SDA: joined [Q1.3] with 30.0 mm, 3 via(s), width 0.15; ripped up parts of ['T_BOARD']
+maze: SDA: NO PATH from [U4.6] (width 0.15)
+maze: SPEED: removed 1 dangling piece(s)
+maze: SPEED: joined [R18.1] with 32.7 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRVOFF', 'DRV_SPEED']
+maze: T_BOARD: joined [RT1.1] with 7.5 mm, 0 via(s), width 0.15
+maze: T_TEST: joined [TP18.1] with 18.7 mm, 1 via(s), width 0.15; ripped up parts of ['SCL', 'T_EXH', 'VBAT_SW']
+maze: T_TEST: joined [R26.2] with 2.4 mm, 1 via(s), width 0.15
+maze: VBAT_SW: joined [TP1.1] with 2.1 mm, 0 via(s), width 0.3
+maze: VM: NO PATH from [TP4.1, J3.2, C17.1, P4.1, R28.1] (width 0.3)
+maze: +3V3_SW: removed 6 dangling piece(s)
+maze: +3V3_SW: joined [R10.1] with 6.1 mm, 2 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: +3V3_SW: joined [R20.1] with 5.9 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL', 'DRV_SOX', 'FG_NFAULT']
+maze: +3V3_SW: joined [R14.1] with 5.3 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_AVDD: joined [TP8.1] with 1.5 mm, 0 via(s), width 0.15
+maze: DRV_AVDD: joined [R16.1, TP8.1] with 2.1 mm, 0 via(s), width 0.15
+maze: DRV_AVDD: joined [C24.1, U1.27] with 2.6 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED', 'FG_NFAULT']
+maze: DRV_SCL: removed 1 dangling piece(s)
+maze: DRV_SCL: joined [U1.31] with 11.4 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_AVDD', 'DRV_SDA', 'DRV_SOX']
+maze: DRV_BRAKE: NO PATH from [R17.1] (width 0.15)
+maze: DRV_SDA: removed 3 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 30.6 mm, 1 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SCL']
+maze: DRV_SPEED: removed 5 dangling piece(s)
+maze: DRV_SPEED: joined [R19.1, R18.2] with 2.0 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [R19.1, R18.2, U1.28] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: DRV_SOX: removed 1 dangling piece(s)
+maze: DRV_SOX: joined [U1.38] with 6.6 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL', 'DRV_SDA']
+maze: 9V_FUSED: joined [TP3.1] with 13.0 mm, 0 via(s), width 0.3
+maze: DRVOFF: joined [U1.21] with 3.2 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SCL: joined [U4.5, Q2.3] with 3.0 mm, 0 via(s), width 0.15
+maze: T_EXH: joined [R23.2, C27.1, U5.4] with 0.1 mm, 1 via(s), width 0.15
+maze: FG_NFAULT: joined [R20.2] with 31.2 mm, 3 via(s), width 0.15; ripped up parts of ['DRV_SOX', 'HALL']
+maze: FG_NFAULT: joined [U1.29] with 1.5 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'DRV_SPEED']
+maze: SPEED: joined [R18.1] with 3.1 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRVOFF']
+maze: +3V3_SW: joined [R20.1] with 4.8 mm, 0 via(s), width 0.15
+maze: +3V3_SW: joined [R14.1] with 5.3 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_AVDD: joined [TP8.1] with 1.4 mm, 0 via(s), width 0.15
+maze: DRV_AVDD: joined [R16.1, TP8.1] with 2.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SOX']
+maze: DRV_AVDD: joined [C24.1, U1.27] with 3.6 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED', 'FG_NFAULT']
+maze: DRV_SCL: joined [U1.31] with 9.2 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_AVDD']
+maze: HALL: joined [Q3.1, R11.2] with 0.1 mm, 1 via(s), width 0.15
+maze: HALL: joined [R15.1] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: DRV_SDA: removed 3 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 10.8 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SCL', 'FG_NFAULT', 'SPEED']
+maze: DRV_SOX: joined [U1.38] with 34.5 mm, 4 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SCL', 'FG_NFAULT', 'SPEED', 'VM']
+maze: DRV_SPEED: joined [R19.1, R18.2] with 2.0 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [R19.1, R18.2, U1.28] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: DRVOFF: joined [U1.21] with 1.2 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: removed 17 dangling piece(s)
+maze: SPEED: joined [TP12.1] with 3.7 mm, 0 via(s), width 0.15
+maze: SPEED: joined [R18.1] with 27.3 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRVOFF', 'HALL']
+maze: FG_NFAULT: removed 2 dangling piece(s)
+maze: FG_NFAULT: joined [TP11.1] with 5.8 mm, 2 via(s), width 0.15; ripped up parts of ['+3V3_SW']
+maze: FG_NFAULT: joined [R20.2] with 12.0 mm, 2 via(s), width 0.15
+maze: FG_NFAULT: joined [U1.29] with 1.5 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'DRV_SPEED']
+maze: +3V3_SW: joined [TP7.1, J5.1, C25.1, J4.1, U6.1, U6.8, R30.1, C31.1, R27.1] with 2.1 mm, 0 via(s), width 0.15
+maze: +3V3_SW: joined [R20.1] with 4.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL', 'DRV_SDA']
+maze: +3V3_SW: joined [R14.1] with 5.3 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_AVDD: joined [R16.1, TP8.1] with 4.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SOX']
+maze: DRV_AVDD: joined [C24.1, U1.27] with 3.6 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED', 'FG_NFAULT']
+maze: DRV_SCL: removed 3 dangling piece(s)
+maze: DRV_SCL: joined [U1.31] with 9.8 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_AVDD', 'DRV_SDA']
+maze: VM: joined [TP4.1, J3.2, P4.1, R28.1] with 4.3 mm, 0 via(s), width 0.3
+maze: VM: NO PATH from [TP4.1, J3.2, C17.1, P4.1, R28.1] (width 0.3)
+maze: HALL: removed 10 dangling piece(s)
+maze: HALL: joined [R15.1] with 19.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED', 'SPEED']
+maze: DRVOFF: joined [U1.21] with 1.2 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_SDA: joined [U1.30] with 10.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SCL']
+maze: DRV_SPEED: joined [R19.1, R18.2] with 2.0 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [R19.1, R18.2, U1.28] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: SPEED: removed 14 dangling piece(s)
+maze: SPEED: joined [R18.1] with 19.1 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRVOFF']
+maze: DRV_SOX: joined [U1.38] with 2.9 mm, 0 via(s), width 0.15
+maze: FG_NFAULT: joined [U1.29] with 1.5 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'DRV_SPEED']
+maze: +3V3_SW: joined [R20.1] with 4.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: +3V3_SW: joined [R14.1] with 5.3 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_AVDD: joined [TP8.1] with 1.4 mm, 0 via(s), width 0.15
+maze: DRV_AVDD: given up after 10 attempts
+maze: DRV_SCL: joined [U1.31] with 16.6 mm, 0 via(s), width 0.15; ripped up parts of ['VM']
+maze: HALL: joined [R15.1] with 1.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: DRVOFF: joined [U1.21] with 1.2 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_SDA: removed 4 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 14.6 mm, 1 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SCL', 'FG_NFAULT']
+maze: DRV_SPEED: joined [R19.1, R18.2] with 1.7 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [R19.1, R18.2, U1.28] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: SPEED: joined [R18.1] with 3.1 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRVOFF']
+maze: VM: joined [TP4.1, C17.1, P4.1, R28.1] with 0.2 mm, 1 via(s), width 0.3; ripped up parts of ['DRV_SCL']
+maze: VM: NO PATH from [TP4.1, J3.2, C17.1, P4.1, R28.1] (width 0.3)
+maze: DRV_AVDD: given up after 10 attempts
+maze: DRV_SCL: removed 1 dangling piece(s)
+maze: DRV_SCL: joined [U1.31] with 17.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SDA', 'FG_NFAULT']
+maze: FG_NFAULT: joined [U1.29] with 2.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL', 'DRV_SDA', 'DRV_SPEED']
+maze: HALL: joined [R15.1] with 1.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: +3V3_SW: given up after 10 attempts
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_AVDD: given up after 10 attempts
+maze: DRV_SDA: removed 4 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 11.3 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SCL', 'FG_NFAULT']
+maze: DRV_SCL: removed 2 dangling piece(s)
+maze: DRV_SCL: joined [U1.31] with 15.1 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SDA', 'FG_NFAULT']
+maze: DRV_SPEED: given up after 10 attempts
+maze: SPEED: joined [R18.1] with 2.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: +3V3_SW: given up after 10 attempts
+maze: FG_NFAULT: joined [U1.29] with 2.1 mm, 0 via(s), width 0.15
+maze: DRV_SDA: removed 3 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 11.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL', 'FG_NFAULT']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_SCL: joined [U1.31] with 2.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: FG_NFAULT: given up after 10 attempts
+maze: SPEED: joined [R18.1] with 1.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: DRV_SDA: joined [U1.30] with 3.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_SCL: joined [U1.31] with 2.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: SPEED: joined [R18.1] with 1.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: DRV_SDA: joined [U1.30] with 3.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_SCL: joined [U1.31] with 2.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: SPEED: joined [R18.1] with 1.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: DRV_SDA: joined [U1.30] with 3.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_SCL: given up after 10 attempts
+maze: SPEED: given up after 10 attempts
+cleanup: removed 134 dangling track or via piece(s)
+grid router: nets still in pieces ['+3V3_SW', 'DRV_AVDD', 'DRV_BRAKE', 'DRV_BUCK', 'DRV_SCL', 'DRV_SPEED', 'FG_NFAULT', 'SDA', 'SPEED', 'VM']; 17 dangling removed
+vias made through: 0; vias set to 0.6/0.3: 0
+30 stitching vias; bare pad area 585 mm2 in 104 mask strips; unconnected after fill: 22
+maze: +3V3_SW: joined [R20.1] with 10.3 mm, 1 via(s), width 0.15
+maze: +3V3_SW: joined [R14.1] with 13.0 mm, 1 via(s), width 0.15; ripped up parts of ['DRV_AVDD']
+maze: DRV_AVDD: removed 1 dangling piece(s)
+maze: DRV_AVDD: joined [TP8.1] with 5.2 mm, 0 via(s), width 0.15
+maze: DRV_AVDD: joined [C24.1, U1.27, TP8.1] with 35.0 mm, 3 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: DRV_AVDD: joined [R16.1] with 1.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: DRV_BRAKE: joined [U1.35] with 9.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SOX']
+maze: DRV_BUCK: NO PATH from [TP17.1, C21.1] (width 0.15)
+maze: DRV_SCL: removed 5 dangling piece(s)
+maze: DRV_SCL: joined [U1.31] with 11.6 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_AVDD']
+maze: DRV_SDA: removed 10 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 20.0 mm, 1 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SCL', 'DRV_SOX']
+maze: DRV_SOX: removed 25 dangling piece(s)
+maze: DRV_SOX: NO PATH from [U1.38] (width 0.15)
+maze: DRV_SPEED: joined [R19.1, R18.2] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: DRV_SPEED: joined [U1.28] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SCL']
+maze: FG_NFAULT: joined [R20.2] with 2.8 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'DRV_SPEED']
+maze: FG_NFAULT: joined [R20.2, U1.29] with 6.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SCL', 'DRV_SDA']
+maze: HALL: joined [R15.1] with 1.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: SDA: NO PATH from [U4.6] (width 0.15)
+maze: SPEED: removed 5 dangling piece(s)
+maze: SPEED: joined [R18.1] with 36.4 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRVOFF', 'DRV_AVDD']
+maze: T_EXH: joined [J6.1] with 30.3 mm, 2 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: VM: NO PATH from [TP4.1, J3.2, C17.1, P4.1, R28.1] (width 0.3)
+maze: +3V3_SW: joined [R20.1] with 2.6 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: +3V3_SW: joined [R14.1] with 5.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_AVDD: removed 5 dangling piece(s)
+maze: DRV_AVDD: joined [TP8.1] with 21.2 mm, 3 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'SPEED']
+maze: DRV_AVDD: joined [C24.1, U1.27] with 3.6 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'FG_NFAULT']
+maze: DRV_AVDD: joined [C24.1, R16.1, U1.27] with 1.7 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SCL: joined [U1.31] with 10.5 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_AVDD']
+maze: DRV_SDA: removed 13 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 22.1 mm, 1 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SCL', 'FG_NFAULT']
+maze: DRV_SPEED: joined [R19.1, R18.2] with 2.5 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [JP1.1] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: removed 17 dangling piece(s)
+maze: SPEED: joined [R18.1] with 26.3 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRVOFF', 'HALL', 'SHUNT_N']
+maze: FG_NFAULT: joined [R20.2] with 2.5 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'DRV_SPEED']
+maze: FG_NFAULT: joined [R20.2, U1.29] with 2.5 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: +3V3_SW: joined [R20.1] with 2.6 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: +3V3_SW: joined [R14.1] with 5.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_AVDD: joined [TP8.1] with 9.6 mm, 2 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'SPEED']
+maze: DRV_AVDD: joined [C24.1, U1.27] with 3.6 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED', 'FG_NFAULT']
+maze: DRV_AVDD: joined [C24.1, R16.1, U1.27] with 1.2 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SCL: removed 1 dangling piece(s)
+maze: DRV_SCL: joined [U1.31] with 10.1 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_AVDD', 'DRV_SDA']
+maze: HALL: removed 8 dangling piece(s)
+maze: HALL: joined [R15.1] with 17.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED', 'SPEED']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SHUNT_N: joined [U4.2] with 9.3 mm, 0 via(s), width 0.15
+maze: DRV_SDA: joined [U1.30] with 12.4 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: DRV_SPEED: joined [R19.1, R18.2] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: DRV_SPEED: joined [U1.28] with 2.5 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'FG_NFAULT']
+maze: SPEED: removed 19 dangling piece(s)
+maze: SPEED: joined [R18.1] with 26.3 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRVOFF', 'HALL', 'SHUNT_N']
+maze: +3V3_SW: joined [R20.1] with 2.9 mm, 1 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SCL', 'DRV_SDA']
+maze: +3V3_SW: joined [R14.1] with 5.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: FG_NFAULT: joined [R20.2] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'DRV_SPEED']
+maze: FG_NFAULT: joined [R20.2, U1.29] with 2.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SCL', 'DRV_SDA']
+maze: DRV_AVDD: joined [TP8.1] with 0.2 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW']
+maze: DRV_AVDD: given up after 10 attempts
+maze: DRV_SCL: joined [U1.31] with 10.2 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SDA', 'FG_NFAULT']
+maze: HALL: removed 2 dangling piece(s)
+maze: HALL: joined [R15.1] with 17.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED', 'SPEED']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SHUNT_N: joined [U4.2] with 3.2 mm, 0 via(s), width 0.15
+maze: DRV_SDA: removed 6 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 10.4 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL', 'FG_NFAULT']
+maze: SPEED: removed 14 dangling piece(s)
+maze: SPEED: joined [R18.1] with 19.2 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRVOFF', 'DRV_SDA']
+maze: DRV_SPEED: joined [R19.1, R18.2] with 2.5 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [JP1.1] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: +3V3_SW: joined [R20.1] with 6.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SCL', 'DRV_SDA']
+maze: +3V3_SW: joined [R14.1] with 5.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: FG_NFAULT: joined [R20.2] with 6.5 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SCL']
+maze: FG_NFAULT: joined [U1.29] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'DRV_SPEED']
+maze: DRV_SCL: removed 5 dangling piece(s)
+maze: DRV_SCL: joined [U1.31] with 26.2 mm, 1 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_SDA: removed 13 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 19.4 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SCL', 'FG_NFAULT']
+maze: HALL: joined [R15.1] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: DRV_AVDD: given up after 10 attempts
+maze: SPEED: joined [R18.1] with 3.0 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRVOFF']
+maze: +3V3_SW: given up after 10 attempts
+maze: DRV_SPEED: joined [R19.1, R18.2] with 2.2 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [JP1.1] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: FG_NFAULT: joined [R20.2] with 3.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL', 'DRV_SDA']
+maze: FG_NFAULT: joined [U1.29] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'DRV_SPEED']
+maze: DRV_SCL: removed 17 dangling piece(s)
+maze: DRV_SCL: joined [U1.31] with 9.8 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: HALL: joined [R15.1] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: DRV_SDA: removed 3 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 7.5 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL', 'FG_NFAULT']
+maze: DRV_SPEED: given up after 10 attempts
+maze: FG_NFAULT: given up after 10 attempts
+maze: SPEED: joined [R18.1] with 1.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: DRV_SCL: joined [U1.31] with 2.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_SDA: joined [U1.30] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: SPEED: joined [R18.1] with 1.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: DRV_SCL: joined [U1.31] with 3.0 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_SDA: joined [U1.30] with 1.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: SPEED: joined [R18.1] with 1.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: DRV_SCL: joined [U1.31] with 1.4 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_SDA: joined [U1.30] with 1.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: SPEED: joined [R18.1] with 1.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: DRV_SCL: joined [U1.31] with 1.4 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_SDA: joined [U1.30] with 1.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: SPEED: joined [R18.1] with 1.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: DRV_SCL: given up after 10 attempts
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: given up after 10 attempts
+cleanup: removed 88 dangling track or via piece(s)
+maze2: nets still in pieces ['+3V3_SW', 'DRV_AVDD', 'DRV_BUCK', 'DRV_SCL', 'DRV_SOX', 'DRV_SPEED', 'FG_NFAULT', 'SDA', 'SPEED', 'VM']; 5 dangling removed; mask strips 104; unconnected after fill: 18
+maze: +3V3_SW: joined [R20.1] with 8.2 mm, 1 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: +3V3_SW: joined [R14.1] with 12.7 mm, 1 via(s), width 0.15
+maze: DRV_AVDD: joined [TP8.1] with 1.7 mm, 0 via(s), width 0.15
+maze: DRV_AVDD: joined [R16.1, TP8.1] with 37.6 mm, 4 via(s), width 0.15; ripped up parts of ['HALL']
+maze: DRV_AVDD: joined [C24.1, U1.27] with 4.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: DRV_BUCK: NO PATH from [TP17.1, C21.1] (width 0.15)
+maze: DRV_SCL: joined [U1.31] with 15.4 mm, 1 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SDA', 'SPEED']
+maze: DRV_SDA: removed 3 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 10.1 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW']
+maze: DRV_SOX: NO PATH from [U1.38] (width 0.15)
+maze: DRV_SPEED: joined [R19.1, R18.2] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: DRV_SPEED: joined [U1.28] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD']
+maze: FG_NFAULT: joined [R20.2] with 14.3 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_AVDD', 'DRV_SDA']
+maze: FG_NFAULT: joined [U1.29] with 2.8 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SDA', 'DRV_SPEED']
+maze: HALL: removed 2 dangling piece(s)
+maze: HALL: joined [R15.1] with 17.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: SDA: NO PATH from [U4.6] (width 0.15)
+maze: SPEED: removed 6 dangling piece(s)
+maze: SPEED: joined [R18.1] with 67.3 mm, 2 via(s), width 0.15; ripped up parts of ['DRVOFF', 'DRV_AVDD', 'T_BOARD']
+maze: T_BOARD: joined [RT1.1] with 9.3 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED', 'VBAT_SW']
+maze: VBAT_SW: joined [J2.1] with 4.2 mm, 0 via(s), width 0.3; ripped up parts of ['T_BOARD']
+maze: VM: NO PATH from [TP4.1, J3.2, C17.1, P4.1, R28.1] (width 0.3)
+maze: DRV_AVDD: removed 11 dangling piece(s)
+maze: DRV_AVDD: joined [TP8.1] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: DRV_AVDD: NO PATH from [R16.1, TP8.1] (width 0.15)
+maze: +3V3_SW: joined [R20.1] with 6.3 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SDA: removed 1 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 6.7 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SPEED: joined [R19.1, R18.2] with 2.3 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [JP1.1] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: removed 2 dangling piece(s)
+maze: SPEED: joined [R18.1] with 10.5 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF', 'T_BOARD']
+maze: T_BOARD: joined [RT1.1] with 8.2 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED', 'VBAT_SW']
+maze: DRV_SCL: joined [U1.31] with 4.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD']
+maze: FG_NFAULT: joined [R20.2] with 4.5 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SDA']
+maze: FG_NFAULT: joined [U1.29] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'DRV_SPEED']
+maze: HALL: joined [R15.1] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: removed 6 dangling piece(s)
+maze: SPEED: joined [R18.1] with 28.6 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: VBAT_SW: joined [J2.1] with 4.2 mm, 0 via(s), width 0.3; ripped up parts of ['SPEED', 'T_BOARD']
+maze: DRV_AVDD: joined [TP8.1] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: DRV_AVDD: NO PATH from [R16.1, TP8.1] (width 0.15)
+maze: +3V3_SW: joined [R20.1] with 2.9 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SDA: removed 1 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 6.7 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SPEED: joined [R19.1, R18.2] with 1.8 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [JP1.1] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: removed 4 dangling piece(s)
+maze: SPEED: joined [R18.1] with 5.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: T_BOARD: joined [RT1.1] with 6.4 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED', 'VBAT_SW']
+maze: DRV_SCL: joined [U1.31] with 3.9 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD']
+maze: FG_NFAULT: joined [R20.2] with 4.5 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SDA']
+maze: FG_NFAULT: joined [U1.29] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'DRV_SPEED']
+maze: HALL: joined [R15.1] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: removed 3 dangling piece(s)
+maze: SPEED: joined [R18.1] with 10.5 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: VBAT_SW: joined [J2.1] with 4.2 mm, 0 via(s), width 0.3; ripped up parts of ['SPEED', 'T_BOARD']
+maze: DRV_AVDD: joined [TP8.1] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: DRV_AVDD: NO PATH from [R16.1, TP8.1] (width 0.15)
+maze: +3V3_SW: joined [R20.1] with 2.9 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SDA: removed 1 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 6.7 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SPEED: joined [R19.1, R18.2] with 1.8 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [JP1.1] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: removed 4 dangling piece(s)
+maze: SPEED: joined [R18.1] with 5.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: T_BOARD: joined [RT1.1] with 6.4 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED', 'VBAT_SW']
+maze: DRV_SCL: joined [U1.31] with 3.9 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD']
+maze: FG_NFAULT: joined [R20.2] with 4.5 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SDA']
+maze: FG_NFAULT: joined [U1.29] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'DRV_SPEED']
+maze: HALL: joined [R15.1] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: removed 3 dangling piece(s)
+maze: SPEED: joined [R18.1] with 10.5 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: VBAT_SW: joined [J2.1] with 4.2 mm, 0 via(s), width 0.3; ripped up parts of ['SPEED', 'T_BOARD']
+maze: DRV_AVDD: joined [TP8.1] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: DRV_AVDD: given up after 10 attempts
+maze: +3V3_SW: joined [R20.1] with 2.9 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SDA: removed 1 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 6.7 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SPEED: joined [R19.1, R18.2] with 1.8 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [JP1.1] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: removed 4 dangling piece(s)
+maze: SPEED: joined [R18.1] with 5.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: T_BOARD: joined [RT1.1] with 6.4 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED', 'VBAT_SW']
+maze: DRV_SCL: joined [U1.31] with 3.9 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD']
+maze: FG_NFAULT: joined [R20.2] with 4.5 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SDA']
+maze: FG_NFAULT: joined [U1.29] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'DRV_SPEED']
+maze: HALL: joined [R15.1] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: removed 3 dangling piece(s)
+maze: SPEED: joined [R18.1] with 10.5 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: VBAT_SW: joined [J2.1] with 4.2 mm, 0 via(s), width 0.3; ripped up parts of ['SPEED', 'T_BOARD']
+maze: DRV_AVDD: given up after 10 attempts
+maze: +3V3_SW: joined [R20.1] with 2.9 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SDA: removed 1 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 6.7 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SPEED: given up after 10 attempts
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: removed 4 dangling piece(s)
+maze: SPEED: joined [R18.1] with 5.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: T_BOARD: joined [RT1.1] with 6.4 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED', 'VBAT_SW']
+maze: FG_NFAULT: given up after 10 attempts
+maze: DRVOFF: joined [U1.21] with 0.7 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: removed 3 dangling piece(s)
+maze: SPEED: given up after 10 attempts
+maze: VBAT_SW: joined [J2.1] with 4.2 mm, 0 via(s), width 0.3; ripped up parts of ['T_BOARD']
+maze: T_BOARD: joined [RT1.1] with 6.4 mm, 0 via(s), width 0.15; ripped up parts of ['VBAT_SW']
+maze: VBAT_SW: joined [J2.1] with 4.2 mm, 0 via(s), width 0.3; ripped up parts of ['T_BOARD']
+maze: T_BOARD: joined [RT1.1] with 6.4 mm, 0 via(s), width 0.15; ripped up parts of ['VBAT_SW']
+maze: VBAT_SW: joined [J2.1] with 4.2 mm, 0 via(s), width 0.3; ripped up parts of ['T_BOARD']
+maze: T_BOARD: joined [RT1.1] with 6.4 mm, 0 via(s), width 0.15; ripped up parts of ['VBAT_SW']
+maze: VBAT_SW: joined [J2.1] with 4.2 mm, 0 via(s), width 0.3; ripped up parts of ['T_BOARD']
+maze: T_BOARD: joined [RT1.1] with 6.4 mm, 0 via(s), width 0.15; ripped up parts of ['VBAT_SW']
+maze: VBAT_SW: joined [J2.1] with 4.2 mm, 0 via(s), width 0.3; ripped up parts of ['T_BOARD']
+maze: T_BOARD: given up after 10 attempts
+cleanup: removed 80 dangling track or via piece(s)
+maze2: nets still in pieces ['DRV_AVDD', 'DRV_BUCK', 'DRV_SOX', 'DRV_SPEED', 'FG_NFAULT', 'SDA', 'SPEED', 'T_BOARD', 'VM']; 5 dangling removed; mask strips 104; unconnected after fill: 16
+maze: DRV_AVDD: NO PATH from [TP8.1] (width 0.15)
+maze: DRV_BUCK: NO PATH from [TP17.1, C21.1] (width 0.15)
+maze: DRV_SOX: joined [U1.38] with 32.0 mm, 2 via(s), width 0.15; ripped up parts of ['DRV_BRAKE', 'DRV_SCL', 'HALL']
+maze: DRV_SPEED: joined [R19.1, R18.2] with 2.5 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [JP1.1] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: FG_NFAULT: joined [R20.2] with 17.1 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SDA', 'DRV_SOX']
+maze: FG_NFAULT: joined [U1.29] with 2.8 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'DRV_SPEED']
+maze: HALL: removed 2 dangling piece(s)
+maze: HALL: joined [R15.1] with 24.2 mm, 2 via(s), width 0.15; ripped up parts of ['DRV_SOX', 'DRV_SPEED']
+maze: SDA: NO PATH from [U4.6] (width 0.15)
+maze: SPEED: NO PATH from [R18.1] (width 0.15)
+maze: T_BOARD: joined [RT1.1] with 44.3 mm, 1 via(s), width 0.15
+maze: VM: NO PATH from [TP4.1, J3.2, C17.1, P4.1, R28.1] (width 0.3)
+maze: DRV_BRAKE: NO PATH from [R17.1] (width 0.15)
+maze: DRV_SCL: joined [U1.31] with 1.1 mm, 0 via(s), width 0.15
+maze: +3V3_SW: joined [R20.1] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SDA: removed 1 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 6.7 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SOX: removed 5 dangling piece(s)
+maze: DRV_SOX: joined [TP14.1] with 15.9 mm, 2 via(s), width 0.15; ripped up parts of ['FG_NFAULT', 'HALL']
+maze: DRV_SPEED: joined [R19.1, R18.2] with 2.4 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [JP1.1] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: FG_NFAULT: removed 1 dangling piece(s)
+maze: FG_NFAULT: joined [R20.2] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: FG_NFAULT: joined [R20.2, U1.29] with 11.5 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SDA', 'DRV_SOX']
+maze: HALL: joined [R15.1] with 10.5 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: DRV_SPEED: joined [R19.1, R18.2] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: DRV_SPEED: joined [U1.28] with 2.1 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: +3V3_SW: joined [R20.1] with 6.5 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SDA: removed 1 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 8.7 mm, 1 via(s), width 0.15; ripped up parts of ['DRV_SOX']
+maze: DRV_SOX: removed 1 dangling piece(s)
+maze: DRV_SOX: joined [U1.38] with 1.0 mm, 1 via(s), width 0.15
+maze: HALL: joined [R15.1] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: FG_NFAULT: joined [R20.2] with 1.4 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: FG_NFAULT: joined [R20.2, U1.29] with 6.1 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SCL', 'DRV_SDA', 'DRV_SOX']
+maze: DRV_SPEED: joined [R19.1, R18.2] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: DRV_SPEED: joined [U1.28] with 1.8 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: +3V3_SW: joined [R20.1] with 3.0 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SCL: joined [U1.31] with 18.6 mm, 1 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRV_SDA: joined [U1.30] with 5.3 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SOX: joined [U1.38] with 5.6 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: HALL: joined [R15.1] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: FG_NFAULT: joined [R20.2] with 1.4 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: FG_NFAULT: joined [R20.2, U1.29] with 6.8 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SDA', 'DRV_SOX']
+maze: SPEED: joined [TP12.1] with 2.6 mm, 0 via(s), width 0.15
+maze: SPEED: joined [R18.1] with 13.4 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SPEED']
+maze: DRV_SCL: joined [U1.31] with 2.2 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [R18.2] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: DRV_SPEED: joined [R19.1] with 1.8 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SPEED: given up after 10 attempts
+maze: +3V3_SW: joined [R11.1] with 1.6 mm, 1 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: +3V3_SW: joined [R20.1] with 1.9 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT', 'SPEED']
+maze: DRV_SDA: joined [U1.30] with 5.3 mm, 0 via(s), width 0.15
+maze: DRV_SOX: joined [U1.38] with 6.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: HALL: joined [R15.1] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: FG_NFAULT: joined [R20.2] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'DRV_SPEED']
+maze: FG_NFAULT: joined [R20.2, U1.29] with 5.3 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SDA', 'DRV_SOX']
+maze: SPEED: joined [R18.1] with 9.7 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'FG_NFAULT']
+maze: DRV_SCL: joined [U1.31] with 2.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SOX']
+maze: DRV_SPEED: given up after 10 attempts
+maze: DRV_SDA: removed 1 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 9.1 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'FG_NFAULT', 'SPEED']
+maze: +3V3_SW: removed 3 dangling piece(s)
+maze: +3V3_SW: joined [R11.1] with 0.1 mm, 1 via(s), width 0.15
+maze: +3V3_SW: joined [R20.1] with 6.0 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: DRV_SOX: removed 3 dangling piece(s)
+maze: DRV_SOX: joined [U1.38] with 36.0 mm, 2 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SCL']
+maze: FG_NFAULT: given up after 10 attempts
+maze: SPEED: joined [R18.1] with 3.0 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SDA']
+maze: DRV_SDA: removed 1 dangling piece(s)
+maze: DRV_SDA: joined [U1.30] with 3.5 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'SPEED']
+maze: +3V3_SW: joined [J5.1, U6.1, U6.8, R30.1, C31.1, R27.1] with 1.2 mm, 0 via(s), width 0.15
+maze: +3V3_SW: joined [R20.1] with 6.0 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: DRV_SCL: joined [U1.31] with 2.2 mm, 0 via(s), width 0.15
+maze: SPEED: joined [R18.1] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW']
+maze: DRV_SDA: joined [U1.30] with 3.5 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'SPEED']
+maze: +3V3_SW: joined [R20.1] with 6.0 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: SPEED: joined [R18.1] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW']
+maze: DRV_SDA: joined [U1.30] with 3.5 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'SPEED']
+maze: +3V3_SW: given up after 10 attempts
+maze: SPEED: joined [R18.1] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: DRV_SDA: joined [U1.30] with 3.5 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: joined [R18.1] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: DRV_SDA: joined [U1.30] with 3.5 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: joined [R18.1] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: DRV_SDA: given up after 10 attempts
+cleanup: removed 39 dangling track or via piece(s)
+maze2: nets still in pieces ['+3V3_SW', 'DRV_AVDD', 'DRV_BRAKE', 'DRV_BUCK', 'DRV_SDA', 'DRV_SPEED', 'FG_NFAULT', 'SDA', 'VM']; 4 dangling removed; mask strips 104; unconnected after fill: 17
+patch: removed 2 piece(s) of DRV_SPEED near (-4.5, -3.0)
+patch: removed 3 piece(s) of FG_NFAULT near (-4.5, -4.5)
+patch: removed 0 piece(s) of DRV_SDA near (-4.5, -4.5)
+patch: removed 2 piece(s) of DRV_AVDD near (-4.5, -4.0)
+patch: removed 0 piece(s) of DRV_BRAKE near (-3.0, -7.0)
+patch: removed 1 piece(s) of DRV_AVDD near (-3.8, -2.64)
+patch: removed 1 piece(s) of GND near (-3.8, -1.9)
+patch: C24 moved to (-4.45, -2.15) rot 90
+patch: DRV_AVDD F 0.2 mm [(-3.45, -2.65), (-4.3, -2.63)]
+patch: DRV_AVDD F 0.15 mm [(-3.87, -2.65), (-3.87, -0.8), (-4.25, -0.45)]
+patch: via DRV_AVDD at (-4.25, -0.45)
+patch: GND F 0.3 mm [(-4.6, -1.67), (-5.25, -1.1)]
+patch: via GND at (-5.25, -1.1)
+patch: DRV_SPEED F 0.15 mm [(-3.45, -3.15), (-5.15, -3.15), (-5.15, -2.05), (-5.45, -2.05)]
+patch: DRV_SPEED F 0.15 mm [(-6.0, -2.0), (-6.85, -1.75)]
+patch: DRV_SPEED F 0.15 mm [(-6.0, -2.25), (-6.35, -2.6), (-6.35, -4.95), (-6.05, -4.95)]
+patch: FG_NFAULT F 0.15 mm [(-3.45, -3.65), (-4.85, -3.65), (-4.85, -5.8), (-5.6, -5.8)]
+patch: DRV_SDA F 0.15 mm [(-3.45, -4.15), (-4.4, -4.15), (-4.4, -5.9), (-4.25, -6.15)]
+patch: via DRV_SDA at (-4.25, -6.15)
+patch: DRV_BRAKE F 0.15 mm [(-1.65, -5.95), (-1.65, -6.5), (-2.2, -8.6), (-3.99, -8.6), (-3.99, -8.1)]
+patch: VM F 0.5 mm [(-8.75, -13.6), (-8.75, -8.8)]
+vias made through: 0; vias set to 0.6/0.3: 0
+patch: 2 dangling removed; mask strips 106; unconnected after fill: 11
+patch: removed 2 piece(s) of DRV_SPEED near (-4.5, -3.0)
+patch: removed 3 piece(s) of FG_NFAULT near (-4.5, -4.5)
+patch: removed 0 piece(s) of DRV_SDA near (-4.5, -4.5)
+patch: removed 2 piece(s) of DRV_AVDD near (-4.5, -4.0)
+patch: removed 0 piece(s) of DRV_BRAKE near (-3.0, -7.0)
+patch: removed 4 piece(s) of HALL near (-6.2, -1.7)
+patch: removed 2 piece(s) of SPEED near (-6.2, -3.4)
+patch: removed 3 piece(s) of DRV_SCL near (-4.1, -5.3)
+patch: removed 2 piece(s) of GND near (-4.9, -3.92)
+patch: removed 2 piece(s) of GND near (-2.3, -7.92)
+patch: removed 1 piece(s) of DRV_AVDD near (-3.8, -2.64)
+patch: removed 1 piece(s) of GND near (-3.8, -1.9)
+patch: C24 moved to (-4.45, -2.15) rot 90
+patch: DRV_AVDD F 0.2 mm [(-3.45, -2.65), (-4.3, -2.63)]
+patch: DRV_AVDD F 0.15 mm [(-3.87, -2.65), (-3.87, -0.8), (-4.25, -0.45)]
+patch: via DRV_AVDD at (-4.25, -0.45)
+patch: GND F 0.3 mm [(-4.6, -1.67), (-5.25, -1.1)]
+patch: via GND at (-5.25, -1.1)
+patch: DRV_SPEED F 0.15 mm [(-3.45, -3.15), (-5.15, -3.15), (-5.15, -2.05), (-5.45, -2.05)]
+patch: DRV_SPEED F 0.15 mm [(-6.0, -2.0), (-6.85, -1.75)]
+patch: DRV_SPEED F 0.15 mm [(-5.15, -3.15), (-5.15, -4.95), (-5.5, -4.95)]
+patch: FG_NFAULT F 0.15 mm [(-3.45, -3.65), (-4.8, -3.65), (-4.8, -5.8), (-5.6, -5.8)]
+patch: DRV_SDA F 0.15 mm [(-3.45, -4.15), (-4.4, -4.15), (-4.4, -5.9), (-4.25, -6.15)]
+patch: via DRV_SDA at (-4.25, -6.15)
+patch: DRV_BRAKE F 0.15 mm [(-1.65, -5.95), (-1.65, -6.5), (-2.2, -8.6), (-3.99, -8.6), (-3.99, -8.1)]
+patch: VM F 0.5 mm [(-8.75, -13.6), (-8.75, -8.8)]
+vias made through: 0; vias set to 0.6/0.3: 0
+patch: 5 dangling removed; mask strips 104; unconnected after fill: 16
+patch: removed 2 piece(s) of DRV_SPEED near (-4.5, -3.0)
+patch: removed 3 piece(s) of FG_NFAULT near (-4.5, -4.5)
+patch: removed 0 piece(s) of DRV_SDA near (-4.5, -4.5)
+patch: removed 2 piece(s) of DRV_AVDD near (-4.5, -4.0)
+patch: removed 0 piece(s) of DRV_BRAKE near (-3.0, -7.0)
+patch: removed 4 piece(s) of HALL near (-6.2, -1.7)
+patch: removed 2 piece(s) of SPEED near (-6.2, -3.4)
+patch: removed 3 piece(s) of DRV_SCL near (-4.1, -5.3)
+patch: removed 2 piece(s) of GND near (-4.9, -3.92)
+patch: removed 2 piece(s) of GND near (-2.3, -7.92)
+patch: removed 1 piece(s) of DRV_AVDD near (-3.8, -2.64)
+patch: removed 1 piece(s) of GND near (-3.8, -1.9)
+patch: C24 moved to (-4.45, -2.15) rot 90
+patch: DRV_AVDD F 0.2 mm [(-3.45, -2.65), (-4.3, -2.63)]
+patch: DRV_AVDD F 0.15 mm [(-3.87, -2.65), (-3.87, -0.8), (-4.25, -0.45)]
+patch: via DRV_AVDD at (-4.25, -0.45)
+patch: GND F 0.3 mm [(-4.6, -1.67), (-5.25, -1.1)]
+patch: via GND at (-5.25, -1.1)
+patch: DRV_SPEED F 0.15 mm [(-3.45, -3.15), (-5.15, -3.15), (-5.15, -2.05), (-5.45, -2.05)]
+patch: DRV_SPEED F 0.15 mm [(-6.0, -2.0), (-6.85, -1.75)]
+patch: DRV_SPEED F 0.15 mm [(-5.15, -3.15), (-5.15, -4.95), (-5.5, -4.95)]
+patch: FG_NFAULT F 0.15 mm [(-3.45, -3.65), (-4.8, -3.65), (-4.8, -5.8), (-5.6, -5.8)]
+patch: DRV_SDA F 0.15 mm [(-3.45, -4.15), (-4.4, -4.15), (-4.4, -5.9), (-4.25, -6.15)]
+patch: via DRV_SDA at (-4.25, -6.15)
+patch: DRV_BRAKE F 0.15 mm [(-1.65, -5.95), (-1.65, -6.5), (-2.2, -8.6), (-3.99, -8.6), (-3.99, -8.1)]
+patch: removed 3 piece(s) of +9V near (-17.0, 17.4)
+patch: VM F 0.5 mm [(-8.75, -13.6), (-8.75, -8.8)]
+vias made through: 0; vias set to 0.6/0.3: 0
+patch: 7 dangling removed; mask strips 104; unconnected after fill: 17
+maze: +3V3_SW: NO PATH from [R20.1] (width 0.15)
+maze: +9V: joined [TP2.1] with 9.5 mm, 0 via(s), width 0.3
+maze: DRV_AVDD: joined [TP8.1] with 1.7 mm, 0 via(s), width 0.15
+maze: DRV_AVDD: NO PATH from [R16.1, TP8.1] (width 0.15)
+maze: DRV_BUCK: NO PATH from [TP17.1, C21.1] (width 0.15)
+maze: DRV_SCL: NO PATH from [U1.31] (width 0.15)
+maze: DRV_SDA: joined [U1.30] with 15.3 mm, 1 via(s), width 0.15
+maze: FG_NFAULT: NO PATH from [R20.2, U1.29] (width 0.15)
+maze: HALL: NO PATH from [R15.1] (width 0.15)
+maze: SDA: NO PATH from [U4.6] (width 0.15)
+maze: SPEED: joined [R18.1] with 3.8 mm, 0 via(s), width 0.15
+cleanup: removed 84 dangling track or via piece(s)
+maze2: nets still in pieces ['+3V3_SW', 'DRV_AVDD', 'DRV_BUCK', 'DRV_SCL', 'FG_NFAULT', 'HALL', 'SDA']; 2 dangling removed; mask strips 104; unconnected after fill: 14
+maze: +3V3_SW: joined [R20.1] with 3.6 mm, 1 via(s), width 0.15
+maze: DRV_AVDD: joined [R16.1, TP8.1] with 6.0 mm, 1 via(s), width 0.15
+maze: DRV_AVDD: joined [R22.1, Q1.1, Q2.1, R21.1] with 26.4 mm, 1 via(s), width 0.15
+maze: DRV_BUCK: joined [TP17.1, C21.1] with 5.3 mm, 2 via(s), width 0.15
+maze: DRV_SCL: NO PATH from [U1.31] (width 0.15)
+maze: DRV_SDA: joined [U1.30] with 26.0 mm, 3 via(s), width 0.15
+maze: FG_NFAULT: joined [R20.2, U1.29] with 6.2 mm, 2 via(s), width 0.15
+maze: HALL: NO PATH from [R15.1] (width 0.15)
+maze: SDA: NO PATH from [U4.6] (width 0.15)
+cleanup: removed 10 dangling track or via piece(s)
+maze2: nets still in pieces ['DRV_SCL', 'HALL', 'SDA']; 0 dangling removed; mask strips 111; unconnected after fill: 7
+maze: DRV_SCL: joined [U1.31] with 57.2 mm, 5 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_AVDD', 'SPEED']
+maze: HALL: NO PATH from [R15.1] (width 0.15)
+maze: SDA: NO PATH from [U4.6] (width 0.15)
+maze: +3V3_SW: joined [TP7.1, J5.1, C25.1, J4.1, U6.1, U6.8, R30.1, R11.1, C31.1, R27.1] with 5.0 mm, 0 via(s), width 0.15
+maze: +3V3_SW: joined [TP7.1, J5.1, C25.1, R20.1, J4.1, U6.1, U6.8, R30.1, R11.1, C31.1, R27.1] with 11.4 mm, 0 via(s), width 0.15
+maze: DRV_AVDD: joined [R16.1, TP8.1] with 9.0 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW']
+maze: DRV_AVDD: joined [C24.1, U1.27] with 4.4 mm, 0 via(s), width 0.15
+maze: SPEED: joined [R18.1] with 4.7 mm, 0 via(s), width 0.15
+maze: +3V3_SW: joined [R20.1] with 0.6 mm, 1 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: joined [R18.1] with 2.8 mm, 0 via(s), width 0.15
+cleanup: removed 28 dangling track or via piece(s)
+maze2: nets still in pieces ['HALL', 'SDA']; 2 dangling removed; mask strips 113; unconnected after fill: 11
+gnd: island ['R29.2', 'R31.2'] : no via spot within 4.0 mm
+gnd: island ['R17.2'] : no via spot within 4.0 mm
+gnd: island ['R19.2'] : no via spot within 4.0 mm
+gnd: mask strips 111; unconnected after fill: 7
+patch: removed 2 piece(s) of DRV_SPEED in box (-5.6, -5.5, -4.9, -3.5)
+patch: removed 6 piece(s) of FG_NFAULT in box (-6.2, -9.0, -3.45, -1.9)
+patch: removed 5 piece(s) of DRV_SDA in box (-6.2, -9.0, -3.45, -1.9)
+patch: removed 0 piece(s) of DRV_SCL in box (-6.2, -9.0, -3.45, -1.9)
+patch: removed 6 piece(s) of DRV_AVDD in box (-6.2, -9.0, -3.3, -2.9)
+patch: removed 4 piece(s) of DRV_BRAKE in box (-4.5, -9.0, -1.4, -5.6)
+patch: removed 2 piece(s) of DRV_DIR in box (-3.3, -8.0, -1.9, -5.6)
+patch: removed 0 piece(s) of GND in box (-4.5, -9.0, -2.4, -7.3)
+patch: R19 moved to (-5.79, -4.43) rot 270
+patch: R16 moved to (-3.4, -7.25) rot 0
+patch: R17 moved to (-3.48, -8.25) rot 180
+patch: DRV_SPEED F 0.15 mm [(-5.15, -3.15), (-5.15, -3.92), (-5.55, -3.92)]
+patch: FG_NFAULT F 0.15 mm [(-3.45, -3.65), (-4.6, -3.65), (-4.6, -5.79), (-5.7, -5.79)]
+patch: DRV_SDA F 0.15 mm [(-3.45, -4.15), (-4.2, -4.15), (-4.2, -6.15), (-4.4, -6.35)]
+patch: via DRV_SDA at (-4.4, -6.35)
+patch: DRV_SCL F 0.15 mm [(-3.45, -4.65), (-3.85, -4.65), (-3.85, -5.85), (-3.6, -6.1)]
+patch: via DRV_SCL at (-3.6, -6.1)
+patch: GND F 0.3 mm [(-5.65, -4.94), (-5.2, -5.15)]
+patch: via GND at (-5.2, -5.15)
+patch: DRV_BRAKE F 0.15 mm [(-1.65, -5.95), (-1.65, -7.9), (-2.0, -8.25), (-2.85, -8.25)]
+patch: DRV_DIR F 0.15 mm [(-2.15, -5.95), (-2.15, -6.6), (-2.75, -7.2), (-2.89, -7.25)]
+vias made through: 0; vias set to 0.6/0.3: 0
+patch: 3 dangling removed; mask strips 109; unconnected after fill: 11
+patch: removed 2 piece(s) of DRV_SPEED in box (-5.6, -5.5, -4.9, -3.5)
+patch: removed 6 piece(s) of FG_NFAULT in box (-6.2, -9.0, -3.45, -1.9)
+patch: removed 5 piece(s) of DRV_SDA in box (-6.2, -9.0, -3.45, -1.9)
+patch: removed 0 piece(s) of DRV_SCL in box (-6.2, -9.0, -3.45, -1.9)
+patch: removed 6 piece(s) of DRV_AVDD in box (-6.2, -9.0, -3.3, -2.9)
+patch: removed 4 piece(s) of DRV_BRAKE in box (-4.5, -9.0, -1.4, -5.6)
+patch: removed 2 piece(s) of DRV_DIR in box (-3.3, -8.0, -1.9, -5.6)
+patch: removed 0 piece(s) of GND in box (-4.5, -9.0, -2.4, -7.3)
+patch: R19 moved to (-5.79, -4.43) rot 270
+patch: R16 moved to (-3.4, -7.25) rot 0
+patch: R17 moved to (-3.25, -8.25) rot 180
+patch: DRV_SPEED F 0.15 mm [(-5.15, -3.15), (-5.15, -3.92), (-5.55, -3.92)]
+patch: FG_NFAULT F 0.15 mm [(-3.45, -3.65), (-4.6, -3.65), (-4.6, -5.79), (-5.7, -5.79)]
+patch: DRV_SDA F 0.15 mm [(-3.45, -4.15), (-4.2, -4.15), (-4.2, -6.15), (-4.4, -6.35)]
+patch: via DRV_SDA at (-4.4, -6.35)
+patch: DRV_SCL F 0.15 mm [(-3.45, -4.65), (-3.85, -4.65), (-3.85, -5.85), (-3.6, -6.1)]
+patch: via DRV_SCL at (-3.6, -6.1)
+patch: GND F 0.3 mm [(-5.65, -4.94), (-5.2, -5.15)]
+patch: via GND at (-5.2, -5.15)
+patch: DRV_BRAKE F 0.15 mm [(-1.65, -5.95), (-1.65, -7.9), (-2.0, -8.25), (-2.65, -8.25)]
+patch: DRV_DIR F 0.15 mm [(-2.15, -5.95), (-2.15, -6.6), (-2.75, -7.2), (-2.89, -7.25)]
+vias made through: 0; vias set to 0.6/0.3: 0
+patch: 3 dangling removed; mask strips 109; unconnected after fill: 11
+maze: DRV_AVDD: joined [TP8.1] with 1.4 mm, 0 via(s), width 0.15
+maze: DRV_AVDD: joined [R16.1, TP8.1] with 3.8 mm, 1 via(s), width 0.15
+maze: DRV_AVDD: joined [C24.1, U1.27] with 5.4 mm, 0 via(s), width 0.15
+maze: DRV_SCL: joined [U1.31] with 34.5 mm, 3 via(s), width 0.15
+maze: DRV_SDA: joined [U1.30] with 5.7 mm, 0 via(s), width 0.15
+maze: FG_NFAULT: joined [R20.2, U1.29] with 6.2 mm, 2 via(s), width 0.15
+maze: HALL: NO PATH from [R15.1] (width 0.15)
+maze: SDA: NO PATH from [U4.6] (width 0.15)
+cleanup: removed 4 dangling track or via piece(s)
+maze2: nets still in pieces ['HALL', 'SDA']; 0 dangling removed; mask strips 114; unconnected after fill: 5
+gnd: island ['R29.2', 'R31.2'] : no via spot within 4.0 mm
+gnd: mask strips 114; unconnected after fill: 5
+patch: via GND at (17.65, -6.5)
+vias made through: 0; vias set to 0.6/0.3: 0
+patch: 0 dangling removed; mask strips 114; unconnected after fill: 4
+maze: HALL: NO PATH from [R15.1] (width 0.15)
+maze: SDA: NO PATH from [U4.6] (width 0.15)
+cleanup: removed 0 dangling track or via piece(s)
+maze2: nets still in pieces ['HALL', 'SDA']; 0 dangling removed; mask strips 114; unconnected after fill: 4
+patch: removed 2 piece(s) of DRV_AVDD near (-4.25, -0.45)
+patch: DRV_AVDD F 0.15 mm [(-3.87, -0.8), (-4.07, -0.45)]
+patch: via DRV_AVDD at (-4.07, -0.45)
+patch: DRV_AVDD I2 0.15 mm [(-4.07, -0.45), (-4.33, -0.73)]
+patch: HALL F 0.15 mm [(-5.6, -0.4), (-4.9, -0.25)]
+patch: via HALL at (-4.9, -0.25)
+patch: SDA B 0.15 mm [(-18.6, 4.265), (-18.17, 4.265), (-18.17, 2.3), (-18.38, 1.95)]
+patch: via SDA at (-18.38, 1.82)
+vias made through: 0; vias set to 0.6/0.3: 0
+patch: 0 dangling removed; mask strips 115; unconnected after fill: 4
+maze: HALL: joined [R15.1] with 19.2 mm, 2 via(s), width 0.15
+maze: SDA: joined [U4.6] with 25.9 mm, 1 via(s), width 0.15
+maze: SDA: NO PATH from [U5.9] (width 0.15)
+cleanup: removed 0 dangling track or via piece(s)
+maze2: nets still in pieces ['SDA']; 0 dangling removed; mask strips 116; unconnected after fill: 2
+patch: H1 pads joined solid to the pours
+patch: H2 pads joined solid to the pours
+patch: H3 pads joined solid to the pours
+patch: GND B 0.3 mm [(-21.0, 4.265), (-20.22, 4.265)]
+patch: removed 2 piece(s) of +3V3_SW in box (9.25, 20.5, 9.45, 20.7)
+patch: SDA F 0.15 mm [(9.6, 21.0), (8.62, 20.85), (8.38, 20.77)]
+patch: via SDA at (8.38, 20.77)
+vias made through: 0; vias set to 0.6/0.3: 0
+patch: 1 dangling removed; mask strips 116; unconnected after fill: 3
+patch: zone connection of ('U4', '3', 'none') set
+vias made through: 0; vias set to 0.6/0.3: 0
+patch: 0 dangling removed; mask strips 116; unconnected after fill: 3
+maze: +3V3_SW: joined [C26.1, U5.8] with 0.8 mm, 1 via(s), width 0.15
+maze: SDA: joined [U5.9] with 5.0 mm, 0 via(s), width 0.15
+cleanup: removed 0 dangling track or via piece(s)
+maze2: nets still in pieces []; 0 dangling removed; mask strips 116; unconnected after fill: 1
+gnd: island ['R17.2'] on F.Cu: 0.41 mm track + via at (-2.52, -9.07)
+gnd: mask strips 117; unconnected after fill: 0
+patch: P1 excluded from BOM and placement
+patch: P2 excluded from BOM and placement
+patch: P3 excluded from BOM and placement
+patch: P4 excluded from BOM and placement
+patch: P5 excluded from BOM and placement
+patch: P6 excluded from BOM and placement
+vias made through: 0; vias set to 0.6/0.3: 0
+patch: 0 dangling removed; mask strips 117; unconnected after fill: 0

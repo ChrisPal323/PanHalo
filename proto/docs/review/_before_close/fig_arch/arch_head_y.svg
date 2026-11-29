@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="330" viewBox="0 0 1880 330" font-family="Helvetica,Arial,sans-serif" font-size="11">
+<rect width="100%" height="100%" fill="white"/>
+<text x="10" y="18" font-size="14" font-weight="bold">P1 r2: the head, section along y (USB-C at +y, on the right); mm</text>
+<polygon points="850.0,320.0 870.0,320.0 870.0,250.0 850.0,250.0" fill="#4a4f57" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<polygon points="310.0,320.0 330.0,320.0 330.0,250.0 310.0,250.0" fill="#4a4f57" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<polygon points="870.0,290.0 940.0,270.0 940.0,250.0 870.0,250.0" fill="#4a4f57" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<polygon points="310.0,290.0 240.0,270.0 240.0,250.0 310.0,250.0" fill="#4a4f57" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<polygon points="860.0,250.0 980.0,250.0 990.0,240.0 990.0,86.0 975.0,86.0 975.0,235.0 860.0,235.0" fill="#4a4f57" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<polygon points="320.0,250.0 200.0,250.0 190.0,240.0 190.0,86.0 205.0,86.0 205.0,235.0 320.0,235.0" fill="#4a4f57" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<polygon points="320.0,250.0 860.0,250.0 860.0,240.0 320.0,240.0" fill="#4a4f57" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<polygon points="325.0,240.0 855.0,240.0 855.0,230.0 325.0,230.0" fill="#f2b7a0" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="860.0,235.0 965.0,235.0 965.0,230.0 860.0,230.0" fill="#e9e2d0" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="215.0,235.0 320.0,235.0 320.0,230.0 215.0,230.0" fill="#e9e2d0" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="215.0,230.0 965.0,230.0 965.0,225.0 215.0,225.0" fill="#b9c2cc" stroke="#111" stroke-width="0.4" fill-opacity="1.0"/>
+<polygon points="387.5,225.0 792.5,225.0 792.5,125.0 387.5,125.0" fill="#e8c96a" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<polygon points="387.5,125.0 792.5,125.0 792.5,111.0 387.5,111.0" fill="none" stroke="#111" stroke-width="0.5" fill-opacity="1.0" stroke-dasharray="2,2"/>
+<polygon points="217.0,111.0 963.0,111.0 963.0,101.0 217.0,101.0" fill="#2e7d4f" stroke="#111" stroke-width="0.5" fill-opacity="1.0"/>
+<polygon points="564.5,101.0 615.5,101.0 615.5,86.0 564.5,86.0" fill="#222" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="350.0,86.0 830.0,86.0 830.0,74.0 350.0,74.0" fill="#4a4f57" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<polygon points="833.0,86.0 990.0,86.0 990.0,82.0 982.0,74.0 833.0,74.0" fill="#fff3b0" stroke="#111" stroke-width="0.7" fill-opacity="1.0"/>
+<polygon points="347.0,86.0 190.0,86.0 190.0,82.0 198.0,74.0 347.0,74.0" fill="#fff3b0" stroke="#111" stroke-width="0.7" fill-opacity="1.0"/>
+<polygon points="943.0,101.0 959.0,101.0 959.0,90.0 943.0,90.0" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="221.0,101.0 237.0,101.0 237.0,90.0 221.0,90.0" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="797.5,225.0 807.5,225.0 807.5,190.0 797.5,190.0" fill="#4a4f57" stroke="#111" stroke-width="0.4" fill-opacity="1.0"/>
+<polygon points="372.5,225.0 382.5,225.0 382.5,190.0 372.5,190.0" fill="#4a4f57" stroke="#111" stroke-width="0.4" fill-opacity="1.0"/>
+<polygon points="889.0,144.1 972.0,144.1 972.0,111.0 889.0,111.0" fill="#9e9e9e" stroke="#111" stroke-width="0.4" fill-opacity="1.0"/>
+<polygon points="815.0,156.0 885.0,156.0 885.0,111.0 815.0,111.0" fill="#d9d9d9" stroke="#111" stroke-width="0.4" fill-opacity="1.0"/>
+<polygon points="220.0,135.0 365.0,135.0 365.0,111.0 220.0,111.0" fill="#607d8b" stroke="#111" stroke-width="0.4" fill-opacity="1.0"/>
+<polygon points="807.5,252.0 850.0,252.0 850.0,228.0 807.5,228.0" fill="white" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="330.0,252.0 372.5,252.0 372.5,228.0 330.0,228.0" fill="white" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<line x1="825.0" y1="285.0" x2="825.0" y2="157.0" stroke="#c0392b" stroke-width="1.4"/>
+<line x1="355.0" y1="285.0" x2="355.0" y2="171.0" stroke="#c0392b" stroke-width="1.0"/>
+<line x1="910.0" y1="80.0" x2="1090.0" y2="50.0" stroke="#555" stroke-width="0.5"/>
+<text x="1094.0" y="52.0" font-size="11" text-anchor="start" fill="#111">top ring = light ring (frosted polycarbonate, 1.2): 4 screws through its bosses into the posts</text>
+<line x1="690.0" y1="80.0" x2="1090.0" y2="70.0" stroke="#555" stroke-width="0.5"/>
+<text x="1094.0" y="72.0" font-size="11" text-anchor="start" fill="#111">button cap dia 48 (nylon, 1.2): rests on the switch; three feet stop it after 0.5</text>
+<line x1="590.0" y1="94.0" x2="1090.0" y2="90.0" stroke="#555" stroke-width="0.5"/>
+<text x="1094.0" y="92.0" font-size="11" text-anchor="start" fill="#111">button switch 1.5 at the centre; BOOT and RESET beside it</text>
+<line x1="951.0" y1="95.0" x2="1090.0" y2="110.0" stroke="#555" stroke-width="0.5"/>
+<text x="1094.0" y="112.0" font-size="11" text-anchor="start" fill="#111">18 LEDs at r 36.1 under the ring</text>
+<line x1="890.0" y1="106.0" x2="1090.0" y2="130.0" stroke="#555" stroke-width="0.5"/>
+<text x="1094.0" y="132.0" font-size="11" text-anchor="start" fill="#111">head board dia 74.6 x 1.0 on 4 posts at the wall</text>
+<line x1="290.0" y1="123.0" x2="1090.0" y2="150.0" stroke="#555" stroke-width="0.5"/>
+<text x="1094.0" y="152.0" font-size="11" text-anchor="start" fill="#111">ESP32-C3-MINI-1 (left), antenna at the -y edge</text>
+<line x1="930.0" y1="127.0" x2="1090.0" y2="170.0" stroke="#555" stroke-width="0.5"/>
+<text x="1094.0" y="172.0" font-size="11" text-anchor="start" fill="#111">USB-C socket under the board edge (+y)</text>
+<line x1="850.0" y1="134.0" x2="1090.0" y2="190.0" stroke="#555" stroke-width="0.5"/>
+<text x="1094.0" y="192.0" font-size="11" text-anchor="start" fill="#111">WAGO terminals and sockets hang in the D-spaces</text>
+<line x1="982.0" y1="150.0" x2="1090.0" y2="210.0" stroke="#555" stroke-width="0.5"/>
+<text x="1094.0" y="212.0" font-size="11" text-anchor="start" fill="#111">wall dia 80; head top z 54.6 = 127.6 mm above the pan rim</text>
+<line x1="590.0" y1="170.0" x2="1090.0" y2="230.0" stroke="#555" stroke-width="0.5"/>
+<text x="1094.0" y="232.0" font-size="11" text-anchor="start" fill="#111">pack 62 x 40.5 x 10.0 in a pocket 63 x 41.5; 1.4 free above</text>
+<line x1="930.0" y1="227.5" x2="1090.0" y2="250.0" stroke="#555" stroke-width="0.5"/>
+<text x="1094.0" y="252.0" font-size="11" text-anchor="start" fill="#111">spreader plate 0.5 (5052) under the pack</text>
+<line x1="920.0" y1="232.5" x2="1090.0" y2="270.0" stroke="#555" stroke-width="0.5"/>
+<text x="1094.0" y="272.0" font-size="11" text-anchor="start" fill="#111">silicone sheet 0.5 on the outer floor</text>
+<line x1="590.0" y1="235.0" x2="1090.0" y2="290.0" stroke="#555" stroke-width="0.5"/>
+<text x="1094.0" y="292.0" font-size="11" text-anchor="start" fill="#111">aerogel disc 1.0 in the floor recess over the neck</text>
+<line x1="970.0" y1="244.0" x2="1090.0" y2="310.0" stroke="#555" stroke-width="0.5"/>
+<text x="1094.0" y="312.0" font-size="11" text-anchor="start" fill="#111">floor 1.5 (1.0 over the neck bore); bright foil tape underneath</text>
+<line x1="15.0" y1="250.0" x2="45.0" y2="250.0" stroke="#1565c0" stroke-width="0.6" stroke-dasharray="3,2"/>
+<text x="50.0" y="253.0" font-size="10" text-anchor="start" fill="#1565c0">z 37.0</text>
+<line x1="15.0" y1="235.0" x2="45.0" y2="235.0" stroke="#1565c0" stroke-width="0.6" stroke-dasharray="3,2"/>
+<text x="50.0" y="238.0" font-size="10" text-anchor="start" fill="#1565c0">z 38.5</text>
+<line x1="15.0" y1="225.0" x2="45.0" y2="225.0" stroke="#1565c0" stroke-width="0.6" stroke-dasharray="3,2"/>
+<text x="50.0" y="228.0" font-size="10" text-anchor="start" fill="#1565c0">z 39.5</text>
+<line x1="15.0" y1="125.0" x2="45.0" y2="125.0" stroke="#1565c0" stroke-width="0.6" stroke-dasharray="3,2"/>
+<text x="50.0" y="128.0" font-size="10" text-anchor="start" fill="#1565c0">z 49.5</text>
+<line x1="15.0" y1="111.0" x2="45.0" y2="111.0" stroke="#1565c0" stroke-width="0.6" stroke-dasharray="3,2"/>
+<text x="50.0" y="114.0" font-size="10" text-anchor="start" fill="#1565c0">z 50.9</text>
+<line x1="15.0" y1="101.0" x2="45.0" y2="101.0" stroke="#1565c0" stroke-width="0.6" stroke-dasharray="3,2"/>
+<text x="50.0" y="104.0" font-size="10" text-anchor="start" fill="#1565c0">z 51.9</text>
+<line x1="15.0" y1="86.0" x2="45.0" y2="86.0" stroke="#1565c0" stroke-width="0.6" stroke-dasharray="3,2"/>
+<text x="50.0" y="89.0" font-size="10" text-anchor="start" fill="#1565c0">z 53.4</text>
+<line x1="15.0" y1="74.0" x2="45.0" y2="74.0" stroke="#1565c0" stroke-width="0.6" stroke-dasharray="3,2"/>
+<text x="50.0" y="77.0" font-size="10" text-anchor="start" fill="#1565c0">z 54.6</text>
+</svg>

@@ -1,0 +1,205 @@
+CHECKS  PanHalo P1 (revision 2 design)  2026-11-29 02:56
+check                                                                                                                 value unit   result  requirement
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+[L1 lower lid: glass tolerances (real solids)]
+design 3.0 / 281.0: seat plane z -73.00, height 127.60 above it (lid 5: -)                                          127.600 mm     ok      <= 133.0 with the puck's +1.15 [brief 10.1]
+design 3.0 / 281.0: edge tube squeezed by the glass (free circle to glass, solids) (lid script 1.61)                  1.613 mm     ok      0.4 to 3.0 (its bore is 4.0)
+design 3.0 / 281.0: top ring to the glass, least distance (lid script 1.77)                                           2.049 mm     ok      >= 0.40 [lid 4.1]
+design 3.0 / 281.0: gland wall (r 144.3) to the glass's corner, least distance                                        3.800 mm     ok      >= 1.5 [lid script; 3.8 nominal]
+design 3.0 / 281.0: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6                   1.550 mm     ok      info (waviness +-0.5 is taken by S2 and the tube)
+design 3.0 / 281.0: nut (pitch-diameter envelope) to hub, least distance (nut 0.00 lower)                             0.120 mm     ok      >= 0.10 (thread flanks); spokes 1.0 / 0.79 at 2.8 [lid 7.3]
+design 3.0 / 281.0: centring band G6 to the glass hole (dia 92.0, smallest)                                           0.230 mm     ok      >= 0.15
+design 3.0 / 281.0: thread engaged, collar top to the sleeve's end                                                    4.267 turns  ok      >= 3.0 [lid script]
+[L2 lower lid: lock screw]
+3.0 glass: lock screw against the nut outside its tapped hole (solids)                                                0.000 mm3    ok      = 0
+3.0 glass: thread engaged in the lump (screw fixed by the notch roof, nut 0.00 lower)                                 3.000 mm     ok      >= 2.5 [lid 4.4: 2.7 to 3.0]
+3.0 glass: dog in the notch (tip 0.125 under its roof)                                                                1.075 mm     ok      >= 1.0 and the dog (1.5-1.75) longer than the notch (1.2)
+3.0 glass: screw's lower end to the cap pushed up to the slot roof (+0.6)                                             0.682 mm     ok      >= 0.4 [lid 4.4: 0.53 at 2.8]
+[L3 lower lid: floating nozzle ring]
+design 3.0 / 281.0: ring moved -0.003 from its locked place on the cap (ribs on the glass, bisection                 -0.003 mm     ok      -1.0 to +1.2 [lid 4.6]
+design 3.0 / 281.0: nozzle gap at the crest r 75.5 (ring floated)                                                     2.006 mm     ok      2.00 +0.08 / -0.05 [lid 7.1]
+design 3.0 / 281.0: pad squeeze (free 3.0)                                                                            1.003 mm     ok      0.3 to 1.8 (flat at 1.8) [lid 4.6]
+[L1 lower lid: glass tolerances (real solids)]
+2.8 mm: seat plane z -72.88, height 127.48 above it (lid 5: -72.88 / 127.48)                                        127.484 mm     ok      <= 133.0 with the puck's +1.15 [brief 10.1]
+2.8 mm: edge tube squeezed by the glass (free circle to glass, solids) (lid script 1.55)                              1.546 mm     ok      0.4 to 3.0 (its bore is 4.0)
+2.8 mm: top ring to the glass, least distance (lid script 1.84)                                                       2.119 mm     ok      >= 0.40 [lid 4.1]
+2.8 mm: gland wall (r 144.3) to the glass's corner, least distance                                                    3.800 mm     ok      >= 1.5 [lid script; 3.8 nominal]
+2.8 mm: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the                   1.550 mm     ok      info (waviness +-0.5 is taken by S2 and the tube)
+2.8 mm: nut (pitch-diameter envelope) to hub, least distance (nut -0.21 lower)                                        0.120 mm     ok      >= 0.10 (thread flanks); spokes 1.0 / 0.79 at 2.8 [lid 7.3]
+2.8 mm: centring band G6 to the glass hole (dia 92.0, smallest)                                                       0.230 mm     ok      >= 0.15
+2.8 mm: thread engaged, collar top to the sleeve's end                                                                4.405 turns  ok      >= 3.0 [lid script]
+[L2 lower lid: lock screw]
+2.8 glass: lock screw against the nut outside its tapped hole (solids)                                                0.000 mm3    ok      = 0
+2.8 glass: thread engaged in the lump (screw fixed by the notch roof, nut -0.21 lower)                                3.000 mm     ok      >= 2.5 [lid 4.4: 2.7 to 3.0]
+2.8 glass: dog in the notch (tip 0.125 under its roof)                                                                1.075 mm     ok      >= 1.0 and the dog (1.5-1.75) longer than the notch (1.2)
+2.8 glass: screw's lower end to the cap pushed up to the slot roof (+0.6)                                             0.489 mm     ok      >= 0.4 [lid 4.4: 0.53 at 2.8]
+[L3 lower lid: floating nozzle ring]
+2.8 mm: ring moved +0.010 from its locked place on the cap (ribs on the glass, bisection on solids)                   0.010 mm     ok      -1.0 to +1.2 [lid 4.6]
+2.8 mm: nozzle gap at the crest r 75.5 (ring floated)                                                                 2.009 mm     ok      2.00 +0.08 / -0.05 [lid 7.1]
+2.8 mm: pad squeeze (free 3.0)                                                                                        0.990 mm     ok      0.3 to 1.8 (flat at 1.8) [lid 4.6]
+[L1 lower lid: glass tolerances (real solids)]
+3.2 mm: seat plane z -73.11, height 127.71 above it (lid 5: -73.11 / 127.71)                                        127.715 mm     ok      <= 133.0 with the puck's +1.15 [brief 10.1]
+3.2 mm: edge tube squeezed by the glass (free circle to glass, solids) (lid script 1.68)                              1.680 mm     ok      0.4 to 3.0 (its bore is 4.0)
+3.2 mm: top ring to the glass, least distance (lid script 1.71)                                                       1.980 mm     ok      >= 0.40 [lid 4.1]
+3.2 mm: gland wall (r 144.3) to the glass's corner, least distance                                                    3.800 mm     ok      >= 1.5 [lid script; 3.8 nominal]
+3.2 mm: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the                   1.550 mm     ok      info (waviness +-0.5 is taken by S2 and the tube)
+[L3 lower lid: floating nozzle ring]
+3.2 mm: ring moved -0.019 from its locked place on the cap (ribs on the glass, bisection on solids)                  -0.019 mm     ok      -1.0 to +1.2 [lid 4.6]
+3.2 mm: nozzle gap at the crest r 75.5 (ring floated)                                                                 2.007 mm     ok      2.00 +0.08 / -0.05 [lid 7.1]
+3.2 mm: pad squeeze (free 3.0)                                                                                        1.019 mm     ok      0.3 to 1.8 (flat at 1.8) [lid 4.6]
+[L1 lower lid: glass tolerances (real solids)]
+4.0 mm: seat plane z -73.58, height 128.18 above it (lid 5: -73.58 / 128.18)                                        128.176 mm     ok      <= 133.0 with the puck's +1.15 [brief 10.1]
+4.0 mm: edge tube squeezed by the glass (free circle to glass, solids) (lid script 1.95)                              1.947 mm     ok      0.4 to 3.0 (its bore is 4.0)
+4.0 mm: top ring to the glass, least distance (lid script 1.44)                                                       1.703 mm     ok      >= 0.40 [lid 4.1]
+4.0 mm: gland wall (r 144.3) to the glass's corner, least distance                                                    3.800 mm     ok      >= 1.5 [lid script; 3.8 nominal]
+4.0 mm: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the                   1.550 mm     ok      info (waviness +-0.5 is taken by S2 and the tube)
+[L3 lower lid: floating nozzle ring]
+4.0 mm: ring moved -0.082 from its locked place on the cap (ribs on the glass, bisection on solids)                  -0.082 mm     ok      -1.0 to +1.2 [lid 4.6]
+4.0 mm: nozzle gap at the crest r 75.5 (ring floated)                                                                 2.006 mm     ok      2.00 +0.08 / -0.05 [lid 7.1]
+4.0 mm: pad squeeze (free 3.0)                                                                                        1.082 mm     ok      0.3 to 1.8 (flat at 1.8) [lid 4.6]
+[L1 lower lid: glass tolerances (real solids)]
+4.2 mm: seat plane z -73.69, height 128.29 above it (lid 5: -73.69 / 128.29)                                        128.292 mm     ok      <= 133.0 with the puck's +1.15 [brief 10.1]
+4.2 mm: edge tube squeezed by the glass (free circle to glass, solids) (lid script 2.01)                              2.014 mm     ok      0.4 to 3.0 (its bore is 4.0)
+4.2 mm: top ring to the glass, least distance (lid script 1.38)                                                       1.634 mm     ok      >= 0.40 [lid 4.1]
+4.2 mm: gland wall (r 144.3) to the glass's corner, least distance                                                    3.800 mm     ok      >= 1.5 [lid script; 3.8 nominal]
+4.2 mm: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the                   1.550 mm     ok      info (waviness +-0.5 is taken by S2 and the tube)
+4.2 mm: nut (pitch-diameter envelope) to hub, least distance (nut 1.25 lower)                                         0.120 mm     ok      >= 0.10 (thread flanks); spokes 1.0 / 0.79 at 2.8 [lid 7.3]
+4.2 mm: centring band G6 to the glass hole (dia 92.0, smallest)                                                       0.230 mm     ok      >= 0.15
+4.2 mm: thread engaged, collar top to the sleeve's end                                                                3.435 turns  ok      >= 3.0 [lid script]
+[L2 lower lid: lock screw]
+4.2 glass: lock screw against the nut outside its tapped hole (solids)                                                0.000 mm3    ok      = 0
+4.2 glass: thread engaged in the lump (screw fixed by the notch roof, nut 1.25 lower)                                 2.678 mm     ok      >= 2.5 [lid 4.4: 2.7 to 3.0]
+4.2 glass: dog in the notch (tip 0.125 under its roof)                                                                1.075 mm     ok      >= 1.0 and the dog (1.5-1.75) longer than the notch (1.2)
+4.2 glass: screw's lower end to the cap pushed up to the slot roof (+0.6)                                             1.841 mm     ok      >= 0.4 [lid 4.4: 0.53 at 2.8]
+control, 3.0 glass: with the lump tapped only through itself (the definition), the dog and screw cut                  1.706 mm3    ok      > 0 (why correction L-2 is needed)
+control, 4.2 glass: with the lump tapped only through itself (the definition), the dog and screw cut                  4.980 mm3    ok      > 0 (why correction L-2 is needed)
+[L3 lower lid: floating nozzle ring]
+4.2 mm: ring moved -0.099 from its locked place on the cap (ribs on the glass, bisection on solids)                  -0.099 mm     ok      -1.0 to +1.2 [lid 4.6]
+4.2 mm: nozzle gap at the crest r 75.5 (ring floated)                                                                 2.007 mm     ok      2.00 +0.08 / -0.05 [lid 7.1]
+4.2 mm: pad squeeze (free 3.0)                                                                                        1.099 mm     ok      0.3 to 1.8 (flat at 1.8) [lid 4.6]
+[L1 lower lid: glass tolerances (real solids)]
+dia 282: seat plane z -73.70, height 128.30 above it (lid 5: -)                                                     128.299 mm     ok      <= 133.0 with the puck's +1.15 [brief 10.1]
+dia 282: edge tube squeezed by the glass (free circle to glass, solids) (lid script 2.02)                             2.018 mm     ok      0.4 to 3.0 (its bore is 4.0)
+dia 282: top ring to the glass, least distance (lid script 1.35)                                                      1.630 mm     ok      >= 0.40 [lid 4.1]
+dia 282: gland wall (r 144.3) to the glass's corner, least distance                                                   3.300 mm     ok      >= 1.5 [lid script; 3.8 nominal]
+dia 282: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the                  1.550 mm     ok      info (waviness +-0.5 is taken by S2 and the tube)
+[L3 lower lid: floating nozzle ring]
+dia 282: ring moved -0.003 from its locked place on the cap (ribs on the glass, bisection on solids)                 -0.003 mm     ok      -1.0 to +1.2 [lid 4.6]
+dia 282: nozzle gap at the crest r 75.5 (ring floated)                                                                2.006 mm     ok      2.00 +0.08 / -0.05 [lid 7.1]
+dia 282: pad squeeze (free 3.0)                                                                                       1.003 mm     ok      0.3 to 1.8 (flat at 1.8) [lid 4.6]
+[L1 lower lid: glass tolerances (real solids)]
+dia 280: seat plane z -72.31, height 126.91 above it (lid 5: -)                                                     126.908 mm     ok      <= 133.0 with the puck's +1.15 [brief 10.1]
+dia 280: edge tube squeezed by the glass (free circle to glass, solids) (lid script 1.21)                             1.211 mm     ok      0.4 to 3.0 (its bore is 4.0)
+dia 280: top ring to the glass, least distance (lid script 2.20)                                                      2.466 mm     ok      >= 0.40 [lid 4.1]
+dia 280: gland wall (r 144.3) to the glass's corner, least distance                                                   4.300 mm     ok      >= 1.5 [lid script; 3.8 nominal]
+dia 280: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the                  1.550 mm     ok      info (waviness +-0.5 is taken by S2 and the tube)
+[L3 lower lid: floating nozzle ring]
+dia 280: ring moved -0.003 from its locked place on the cap (ribs on the glass, bisection on solids)                 -0.003 mm     ok      -1.0 to +1.2 [lid 4.6]
+dia 280: nozzle gap at the crest r 75.5 (ring floated)                                                                2.006 mm     ok      2.00 +0.08 / -0.05 [lid 7.1]
+dia 280: pad squeeze (free 3.0)                                                                                       1.003 mm     ok      0.3 to 1.8 (flat at 1.8) [lid 4.6]
+[L1 lower lid: glass tolerances (real solids)]
+tightest: 282, 4.2, edge +0.5: seat plane z -74.39, height 128.99 above it (lid 5: -)                               128.986 mm     ok      <= 133.0 with the puck's +1.15 [brief 10.1]
+tightest: 282, 4.2, edge +0.5: edge tube squeezed by the glass (free circle to glass, solids) (lid s                  2.685 mm     ok      0.4 to 3.0 (its bore is 4.0)
+tightest: 282, 4.2, edge +0.5: top ring to the glass, least distance (lid script 0.67)                                0.922 mm     ok      >= 0.40 [lid 4.1]
+tightest: 282, 4.2, edge +0.5: gland wall (r 144.3) to the glass's corner, least distance                             3.300 mm     ok      >= 1.5 [lid script; 3.8 nominal]
+tightest: 282, 4.2, edge +0.5: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally                  1.050 mm     ok      info (waviness +-0.5 is taken by S2 and the tube)
+tightest: 282, 4.2, edge +0.5: nut (pitch-diameter envelope) to hub, least distance (nut 1.25 lower)                  0.120 mm     ok      >= 0.10 (thread flanks); spokes 1.0 / 0.79 at 2.8 [lid 7.3]
+tightest: 282, 4.2, edge +0.5: centring band G6 to the glass hole (dia 92.0, smallest)                                0.230 mm     ok      >= 0.15
+tightest: 282, 4.2, edge +0.5: thread engaged, collar top to the sleeve's end                                         3.435 turns  ok      >= 3.0 [lid script]
+[L3 lower lid: floating nozzle ring]
+tightest: 282, 4.2, edge +0.5: ring moved -0.099 from its locked place on the cap (ribs on the glass                 -0.099 mm     ok      -1.0 to +1.2 [lid 4.6]
+tightest: 282, 4.2, edge +0.5: nozzle gap at the crest r 75.5 (ring floated)                                          2.007 mm     ok      2.00 +0.08 / -0.05 [lid 7.1]
+tightest: 282, 4.2, edge +0.5: pad squeeze (free 3.0)                                                                 1.099 mm     ok      0.3 to 1.8 (flat at 1.8) [lid 4.6]
+[L1 lower lid: glass tolerances (real solids)]
+loosest: 280, 2.8, edge -0.5: seat plane z -72.19, height 126.79 above it (lid 5: -)                                126.791 mm     ok      <= 133.0 with the puck's +1.15 [brief 10.1]
+loosest: 280, 2.8, edge -0.5: edge tube squeezed by the glass (free circle to glass, solids) (lid sc                  0.852 mm     ok      0.4 to 3.0 (its bore is 4.0)
+loosest: 280, 2.8, edge -0.5: top ring to the glass, least distance (lid script 2.56)                                 2.839 mm     ok      >= 0.40 [lid 4.1]
+loosest: 280, 2.8, edge -0.5: gland wall (r 144.3) to the glass's corner, least distance                              4.300 mm     ok      >= 1.5 [lid script; 3.8 nominal]
+loosest: 280, 2.8, edge -0.5: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally;                  2.050 mm     ok      info (waviness +-0.5 is taken by S2 and the tube)
+[L3 lower lid: floating nozzle ring]
+loosest: 280, 2.8, edge -0.5: ring moved +0.010 from its locked place on the cap (ribs on the glass,                  0.010 mm     ok      -1.0 to +1.2 [lid 4.6]
+loosest: 280, 2.8, edge -0.5: nozzle gap at the crest r 75.5 (ring floated)                                           2.009 mm     ok      2.00 +0.08 / -0.05 [lid 7.1]
+loosest: 280, 2.8, edge -0.5: pad squeeze (free 3.0)                                                                  0.990 mm     ok      0.3 to 1.8 (flat at 1.8) [lid 4.6]
+[L1 lower lid: glass tolerances (real solids)]
+tall mould (C +2), 4.2, dia 282, edge +0.5: seat plane z -76.31, height 130.91 above it (lid 5: -)                  130.905 mm     ok      <= 133.0 with the puck's +1.15 [brief 10.1]
+tall mould (C +2), 4.2, dia 282, edge +0.5: edge tube squeezed by the glass (free circle to glass, s                  2.652 mm     ok      0.4 to 3.0 (its bore is 4.0)
+tall mould (C +2), 4.2, dia 282, edge +0.5: top ring to the glass, least distance (lid script 0.61)                   0.863 mm     ok      >= 0.40 [lid 4.1]
+tall mould (C +2), 4.2, dia 282, edge +0.5: gland wall (r 144.3) to the glass's corner, least distan                  3.300 mm     ok      >= 1.5 [lid script; 3.8 nominal]
+tall mould (C +2), 4.2, dia 282, edge +0.5: room under the glass's edge for S2 (1.6 sheet, 1.55 nomi                  1.050 mm     ok      info (waviness +-0.5 is taken by S2 and the tube)
+[L3 lower lid: floating nozzle ring]
+tall mould (C +2), 4.2, dia 282, edge +0.5: ring moved -0.320 from its locked place on the cap (ribs                 -0.320 mm     ok      -1.0 to +1.2 [lid 4.6]
+tall mould (C +2), 4.2, dia 282, edge +0.5: nozzle gap at the crest r 75.5 (ring floated)                             2.006 mm     ok      2.00 +0.08 / -0.05 [lid 7.1]
+tall mould (C +2), 4.2, dia 282, edge +0.5: pad squeeze (free 3.0)                                                    1.320 mm     ok      0.3 to 1.8 (flat at 1.8) [lid 4.6]
+[L1 lower lid: glass tolerances (real solids)]
+low mould (C -2), 2.8, dia 280, edge -0.5: seat plane z -70.25, height 124.85 above it (lid 5: -)                   124.846 mm     ok      <= 133.0 with the puck's +1.15 [brief 10.1]
+low mould (C -2), 2.8, dia 280, edge -0.5: edge tube squeezed by the glass (free circle to glass, so                  0.867 mm     ok      0.4 to 3.0 (its bore is 4.0)
+low mould (C -2), 2.8, dia 280, edge -0.5: top ring to the glass, least distance (lid script 2.65)                    2.930 mm     ok      >= 0.40 [lid 4.1]
+low mould (C -2), 2.8, dia 280, edge -0.5: gland wall (r 144.3) to the glass's corner, least distanc                  4.300 mm     ok      >= 1.5 [lid script; 3.8 nominal]
+low mould (C -2), 2.8, dia 280, edge -0.5: room under the glass's edge for S2 (1.6 sheet, 1.55 nomin                  2.050 mm     ok      info (waviness +-0.5 is taken by S2 and the tube)
+low mould (C -2), 2.8, dia 280, edge -0.5: nut (pitch-diameter envelope) to hub, least distance (nut                  0.120 mm     ok      >= 0.10 (thread flanks); spokes 1.0 / 0.79 at 2.8 [lid 7.3]
+low mould (C -2), 2.8, dia 280, edge -0.5: centring band G6 to the glass hole (dia 92.0, smallest)                    0.230 mm     ok      >= 0.15
+low mould (C -2), 2.8, dia 280, edge -0.5: thread engaged, collar top to the sleeve's end                             4.408 turns  ok      >= 3.0 [lid script]
+[L3 lower lid: floating nozzle ring]
+low mould (C -2), 2.8, dia 280, edge -0.5: ring moved +0.212 from its locked place on the cap (ribs                   0.212 mm     ok      -1.0 to +1.2 [lid 4.6]
+low mould (C -2), 2.8, dia 280, edge -0.5: nozzle gap at the crest r 75.5 (ring floated)                              2.040 mm     ok      2.00 +0.08 / -0.05 [lid 7.1]
+low mould (C -2), 2.8, dia 280, edge -0.5: pad squeeze (free 3.0)                                                     0.788 mm     ok      0.3 to 1.8 (flat at 1.8) [lid 4.6]
+ring float over the cases: -0.320 to 0.212; the definition's stack +-1.10 worst, +-0.32 statistical                   0.320 mm     ok      inside the travel 1.0 down / 1.2 up
+[L4 lower lid: bayonet path]
+nut posts' tips to the cap, locked (the 12 nozzle ribs are the only stop of a pushed cartridge)                       0.724 mm     ok      >= 0.69 [lid 4.4: 0.7]
+cap with its ears: up the entry legs (turned -20), up 0.45, turned 20 deg in 1 deg steps, down into                   0.000 mm3    ok      = 0
+the whole cartridge with the basket at five points of that path                                                       0.000 mm3    ok      = 0
+control: locked cartridge pulled down 1.0 without turning (the bayonet holds)                                         4.563 mm3    ok      > 0
+control: locked cartridge turned back 3 deg without lifting (the detent holds)                                        0.355 mm3    ok      > 0
+control: lifted 0.65 the ears meet the slot roof (0.3 of play on the floor + 0.3 dip, lid 4.5)                        0.258 mm3    ok      > 0
+ring's travel used while turning (cap lifted 0.45; the glass holds the ring)                                          0.450 mm     ok      <= 1.0 down [lid 4.6]
+lock screw to the cap while turning (lifted 0.45)                                                                     0.822 mm     ok      >= 0.4
+chimney top to the guard floor z 9.5, 2.8 glass, locked [brief 10.10 item 10]                                         1.042 mm     ok      >= 0.55 (accepted)
+chimney top to the guard floor z 9.5, 2.8 glass, while turning (lifted 0.45) [brief 10.10 item 10]                    0.592 mm     ok      >= 0.55 (accepted)
+chimney top to the guard floor z 9.5, 3.0 glass, locked [brief 10.10 item 10]                                         1.250 mm     ok      >= 0.55 (accepted)
+chimney top to the guard floor z 9.5, 3.0 glass, while turning (lifted 0.45) [brief 10.10 item 10]                    0.800 mm     ok      >= 0.55 (accepted)
+[L5 lower lid: tools at their fasteners]
+nut key M-X06b on the six posts (top face z -12.29): common volume with the nut                                       0.000 mm3    ok      = 0
+nut key to the nut (posts in the dia 3.6 holes; lumps, spokes, ring above)                                            0.300 mm     ok      >= 0.25
+nut key to the glass (disc edge r 64 and the bent tongue)                                                             2.130 mm     ok      >= 2.0 [lid 4.9: 3.0]
+posts through the key: tips below its underside                                                                       0.500 mm     ok      > 0 (the full 2.0 engaged)
+nut key slid fully up the posts (1.29 until it meets the nut): still clear of the glass                               0.946 mm     ok      >= 0.5
+nut key to the glass with 4.2 mm glass (nut 1.25 lower)                                                               2.073 mm     ok      >= 2.0
+nut key to the glass with 2.8 mm glass (nut -0.21 lower)                                                              2.139 mm     ok      >= 2.0
+hub spanner M-X06a resting on the hub (underside z 3.08): height over which it bears on the lugs' fl                  1.118 mm     ok      >= 1.0
+hub spanner: notches to the lugs (0.5 deg a side, r 56.5 over 55.5)                                                   0.419 mm     ok      >= 0.3
+hub spanner to the glass                                                                                              3.508 mm     ok      >= 2.0
+control: the spanner turned 3 deg on the hub bears on the lugs                                                       56.810 mm3    ok      > 0
+[L6 lower lid: flow areas on the model]
+hub annulus: slab at z -2 between well and sleeve, net of the hub's ribs and their corner radii R1.5                 12.890 cm2    ok      within 3 % of the definition
+slot inlet r 42: shell r 42 from the cap's floor to the sleeve's end, net of spokes and lumps (defin                 16.794 cm2    ok      within 3 % of the definition
+slot at the posts r 58: shell r 58 from the cap's floor to the nut's roof, net of the posts (definit                 22.142 cm2    ok      within 3 % of the definition
+slot upstream of the lip r 74: shell r 74 from the ring's top to the glass (definition 19.08; V4 19.                 18.479 cm2    ok      within 5 % of the definition
+air-wash nozzle: shell just inside the crest (r 75.49), net of the 12 ribs, as the definition counts                  9.224 cm2    ok      within 6 % of the definition
+carbon face: slab through the three plug stops over the plug (r 33) (definition 33.65; V4 34.21, -1.                 33.657 cm2    ok      within 3 % of the definition
+clean plenum entry: shell r 33 from the pack's top to the plug's bottom (definition 15.03; V4 15.03,                 15.046 cm2    ok      within 3 % of the definition
+the nozzle is the narrowest section of the fresh-air path (model)                                                     9.224 cm2    ok      < 12.89
+nozzle ring: the lip's root measured square to its upper slope (the definition's lip, 4.6; the ring                   1.130 mm     ok      KEPT as intended (job step 1): 1.5 needs the undercut under the nose (r 75.5-76.0) filled, which changes the nozzle's exit edge [lid 4.6]; 1.5 is JLCCNC's starting point, not a rule [R9 1]; in remark P and on the drawing, to be confirmed in the quote
+[L7 lower lid: the rim as one band (brief 10.14 item 4)]
+UNCHANGED: seat ring inside r 144.9 (glass seat on the web, gland wall's inner face dia 288.6 and it                  0.000 mm3    ok      = 0 (solid against solid)
+UNCHANGED: seat ring below z -71.0 inside r 163.3 (the recess for S1 and the inner lip): volume that                  0.000 mm3    ok      = 0
+UNCHANGED: top ring inside r 151.0 (bore 278.0 and its edges, thickness, 12 holes and countersinks):                  0.000 mm3    ok      = 0
+the old boss dia 6.5 at a screw lies wholly inside the new web (metal round the M3 thread as before)                  0.000 mm3    ok      = 0
+band flush: outside radius of the seat ring's band 152.000 against the top ring's 152.000 (both dia                   0.000 mm     ok      = 0 nominal (0.05 at the worst of both tolerances; the 0.6 wide V-line hides 0.1)
+top ring on the seat ring: common volume / least distance (it sits on the gland wall, the 12 webs an          0.000 / 0.000 mm3/mm ok      0 / 0: metal on metal
+outer wall's top land (0.7 wide) under the top ring: share of the circumference that carries (the re                  0.962        ok      = 0.962 (1 less the slots)
+share of the channel between the two walls that is open: the 12 pockets (0.902 by their lengths) and                  0.913        ok      = 0.913
+band closed from outside: share of the outer face (root to the joint) that is metal / metal of eithe        1.0000 / 0.0000 -/mm3  ok      1 / 0 (no opening, no post, no step)
+rim screw head against the ring's top face with the largest real head dia 5.81 (flush within 0.1 pro                  0.110 mm     ok      -0.5 to +0.1 [brief 10.9]
+rim screw cannot bottom: tip to the bonded S1 under the tapped-through hole, nominal / worst (head 0            1.79 / 0.89 mm     ok      >= 0.5 at the worst
+rim screw: thread in the web (from the hard stop down to the tip)                                                     7.890 mm     ok      >= 4.5 (1.5 d in 6061)
+rim metal: seat ring 189.2 g + top ring 62.3 g against 221.6 g before                                                29.976 g      ok      <= +40 g [brief 10.14 item 4]
+seat ring alone, out-of-plane bending: section I 265 -> 494 mm4 (est., pocket and web sections in se                  1.863 x      ok      info (est.): stiffer
+screwed-up rim, bending and rolling: section I 1828 -> 1903 mm4 (est.; the top ring already carried                   1.041 x      ok      info (est.)
+screwed-up rim, twisting: open section J 63 -> closed cell 708 mm4 (est., upper bound: the cell clos                 11.156 x      ok      info (est.): up to
+brim: free width beyond the band 19.0 -> 12.5 mm; stiffness at its edge (est.)                                        3.512 x      ok      info (est.); still: carry the lid by its head [lid 9 C2]
+pockets: 12, 5.3 wide x 8.48 deep, ends R2.65; depth to width                                                         1.600        ok      <= 4 [R1 6.3: pockets no deeper than 4 to 6 x their width]
+smallest inside corner radius in the seat ring's plan (pocket ends) / floor radius                              2.65 / 0.50 mm     ok      >= 0.5 [R1 6.3]
+[L5 lower lid: tools at their fasteners]
+lower-lid checks time                                                                                               561.812 s      ok      info
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+170 checks: 170 ok, 0 FAILED, 0 open (tracked), 0 pending (parts not modelled yet)

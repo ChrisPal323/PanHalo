@@ -1,0 +1,9 @@
+widened to 0.3: +3V3 In2.Cu (-0.056699999999999307, 27.0738) w 0.225
+widened to 0.3: +3V3 In2.Cu (-2.1702000000000012, 25.1566) w 0.225
+widened to 0.3: +3V3 In2.Cu (-2.1702000000000012, 27.2989) w 0.225
+removed (inside same-net copper): +3V3 F.Cu (-12.424999999999997, -2.75) w 0.225
+widened to 0.3: +3V3 In2.Cu (15.095500000000001, 26.684) w 0.225
+widened to 0.3: +3V3 In2.Cu (15.710099999999997, 26.0694) w 0.225
+3 dangling unlocked tracks/vias removed after the fill
+unconnected after fill: 29
+exit 0

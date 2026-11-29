@@ -1,0 +1,320 @@
+
+====================================================================================================
+A. AIR PATH AND FAN DUTY (induction; hot gas at the fan)
+====================================================================================================
+  pleat pack 3.0 mm pitch, 10 deep: net media 0.0855 m2 (V4 0.1023 at 2.5 mm)
+  Low    clean: system   97.0 Pa (arch 97)  wheel   4295 rpm (arch 4295)  air 0.39 W  shaft 1.12 W  torque 2.48 mN m
+  Low    due  : system  143.6 Pa (arch 144)  wheel   5037 rpm (arch 5037)  air 0.58 W  shaft 1.65 W  torque 3.13 mN m
+  Medium clean: system  136.0 Pa (arch 136)  wheel   5116 rpm (arch 5116)  air 0.69 W  shaft 1.98 W  torque 3.70 mN m
+  Medium due  : system  194.1 Pa (arch 194)  wheel   5887 rpm (arch 5887)  air 0.99 W  shaft 2.83 W  torque 4.59 mN m
+  High   clean: system  232.2 Pa (arch 232)  wheel   6756 rpm (arch 6756)  air 1.67 W  shaft 4.78 W  torque 6.76 mN m
+  High   due  : system  312.7 Pa (arch 313)  wheel   7557 rpm (arch 7557)  air 2.25 W  shaft 6.44 W  torque 8.14 mN m
+  Medium adders: pack +8.1 Pa (media 58.2 + channels 2.6), nozzle +0.40, slots +1.7, carbon +0.4
+  gas 125 C Low    clean:   116 Pa at 4.55 L/s hot,   4952 rpm, shaft 1.50 W
+  gas 125 C Low    due  :   173 Pa at 4.55 L/s hot,   5846 rpm, shaft 2.25 W
+  gas 125 C Medium clean:   167 Pa at 5.88 L/s hot,   6041 rpm, shaft 2.80 W
+  gas 125 C Medium due  :   241 Pa at 5.88 L/s hot,   6997 rpm, shaft 4.05 W
+  gas 125 C High   clean:   293 Pa at 8.55 L/s hot,   8188 rpm, shaft 7.15 W
+  gas 125 C High   due  :   401 Pa at 8.55 L/s hot,   9243 rpm, shaft 9.80 W
+  gas 150 C Low    clean:   126 Pa at 4.83 L/s hot,   5321 rpm, shaft 1.74 W
+  gas 150 C Low    due  :   190 Pa at 4.83 L/s hot,   6302 rpm, shaft 2.62 W
+  gas 150 C Medium clean:   182 Pa at 6.25 L/s hot,   6484 rpm, shaft 3.24 W
+  gas 150 C Medium due  :   264 Pa at 6.25 L/s hot,   7531 rpm, shaft 4.72 W
+  gas 150 C High   clean:   318 Pa at 9.09 L/s hot,   8771 rpm, shaft 8.26 W
+  gas 150 C High   due  :   438 Pa at 9.09 L/s hot,   9933 rpm, shaft 11.39 W
+  wheel at 0.75 of the target curve: High clean   7070 rpm
+  wheel at 0.85 of the target curve: High clean   6756 rpm
+  wheel at 0.95 of the target curve: High clean   6497 rpm
+  media check: face velocity at Medium 5.97 cm/s -> 46 Pa x 1.126 x mu(72 C)/mu(20 C) 1.131 = 58.6 Pa (model 58.2 Pa)
+
+====================================================================================================
+B. MOTOR, DRIVER, SUPPLY VOLTAGE, ELECTRICAL FREQUENCY
+====================================================================================================
+  Low    clean: 0.61 A rms (arch 0.61), motor loss 0.72 W (arch 0.72), driver 0.26 W (arch 0.26), at 9 V 2.10 W (arch 2.1), 501 Hz el.; 2nd source 0.77 A rms, 2.04 W
+  Low    due  : 0.73 A rms (arch 0.73), motor loss 0.93 W (arch 0.93), driver 0.31 W (arch 0.31), at 9 V 2.90 W (arch 2.9), 588 Hz el.; 2nd source 0.94 A rms, 2.84 W
+  Medium clean: 0.81 A rms (arch 0.81), motor loss 0.99 W (arch 0.99), driver 0.35 W (arch 0.35), at 9 V 3.32 W (arch 3.32), 597 Hz el.; 2nd source 1.05 A rms, 3.29 W
+  Medium due  : 0.97 A rms (arch 0.97), motor loss 1.27 W (arch 1.27), driver 0.43 W (arch 0.43), at 9 V 4.53 W (arch 4.53), 687 Hz el.; 2nd source 1.26 A rms, 4.52 W
+  High   clean: 1.32 A rms (arch 1.32), motor loss 1.73 W (arch 1.73), driver 0.65 W (arch 0.65), at 9 V 7.16 W (arch 7.16), 788 Hz el.; 2nd source 1.73 A rms, 7.28 W
+  High   due  : 1.55 A rms (arch 1.55), motor loss 2.16 W (arch 2.16), driver 0.83 W (arch 0.83), at 9 V 9.43 W (arch 9.43), 882 Hz el.; 2nd source 2.04 A rms, 9.66 W
+  MCF8316A standing loss with 47 uH buck (11 mA, TI typ. at 24 V): about 0.10 W at 9 V (R6 used 0.15 W)
+  MCF8316A standing loss with 22 ohm resistor (27.5 mA): about 0.25 W at 9 V (R6 used 0.15 W)
+  Flash 2004 1800KV: headroom speed  12016 rpm,  1402 Hz el.; VM needed cautious 9.02 V, realistic 7.93 V (+5 %: 8.33)
+  boost output with FB 200 k / 30.9 k: 8.997 V nominal; with VREF -2 % (UNCONFIRMED tolerance) 8.82 V -> headroom in the cautious corner 27.1 % instead of 30 %
+  Flash 1804 2450KV: headroom speed  12016 rpm,  1402 Hz el.; VM needed cautious 7.03 V, realistic 6.24 V (+5 %: 6.55)
+  MAX_SPEED 8,404 -> 1400.7 Hz el. = 12006 rpm; TI range ends at 9,000 (1,500 Hz) [R10]
+  PWM 40 kHz, L_ph 18.5 uH: worst ripple about 1.52 A pk-pk (VM/(8 L f), est.), rms 0.44 A -> extra copper 0.052 W
+  PWM 60 kHz, L_ph 18.5 uH: worst ripple about 1.01 A pk-pk (VM/(8 L f), est.), rms 0.29 A -> extra copper 0.023 W
+  PWM 75 kHz, L_ph 18.5 uH: worst ripple about 0.81 A pk-pk (VM/(8 L f), est.), rms 0.23 A -> extra copper 0.015 W
+  gas 125 C High clean: 8188 rpm, 1.74 A rms, 10.90 W at 9 V, 955 Hz
+  gas 125 C High due: 9243 rpm, 2.07 A rms, 14.69 W at 9 V, 1078 Hz
+  gas 150 C High clean: 8771 rpm, 1.93 A rms, 12.73 W at 9 V, 1023 Hz
+  gas 150 C Medium clean: 6484 rpm, 1.14 A rms, 5.41 W at 9 V, 757 Hz
+  rotor J about 86 g cm2 (est.): kinetic energy at 6756 rpm 2.15 J: a 2 s linear ramp needs up to 2.15 W at the top of the ramp, on top of the steady power
+  rotor J about 86 g cm2 (est.): kinetic energy at 9000 rpm 3.81 J: a 2 s linear ramp needs up to 3.81 W at the top of the ramp, on top of the steady power
+  rotor J about 86 g cm2 (est.): kinetic energy at 12000 rpm 6.77 J: a 2 s linear ramp needs up to 6.77 W at the top of the ramp, on top of the steady power
+
+====================================================================================================
+C. POWER TREE: CURRENTS, LOSSES, EFFICIENCY (first-choice motor, clean filter unless stated)
+====================================================================================================
+  path resistance 202 mohm: cell 60, pcm 27, leads 41, plug 20, board 34, wires 20
+  check: pack leads 2 x 153 mm of 26 AWG (133.9 mohm/m) = 41 mohm; supply wires 2 x 110 mm of 22 AWG (52.9 mohm/m) = 11.6 mohm + 4 WAGO contacts
+  Low    3.9 V: speed 100.0 % ( 4295 rpm, 3.0 L/s room air)  battery 0.64 A  at 9 V 2.10 W  boost eta 0.910 loss 0.21 W  9 V path 0.009 W  FAN BOARD 0.49 W  HEAD 0.16 W (cell 0.024)  battery-to-shaft 45 %
+  Low    3.7 V: speed 100.0 % ( 4295 rpm, 3.0 L/s room air)  battery 0.67 A  at 9 V 2.10 W  boost eta 0.909 loss 0.21 W  9 V path 0.009 W  FAN BOARD 0.49 W  HEAD 0.17 W (cell 0.027)  battery-to-shaft 45 %
+  Low    3.3 V: speed 100.0 % ( 4295 rpm, 3.0 L/s room air)  battery 0.78 A  at 9 V 2.10 W  boost eta 0.895 loss 0.25 W  9 V path 0.009 W  FAN BOARD 0.53 W  HEAD 0.20 W (cell 0.036)  battery-to-shaft 44 %
+  Medium 3.9 V: speed 100.0 % ( 5116 rpm, 4.0 L/s room air)  battery 1.01 A  at 9 V 3.32 W  boost eta 0.920 loss 0.29 W  9 V path 0.023 W  FAN BOARD 0.67 W  HEAD 0.30 W (cell 0.061)  battery-to-shaft 50 %
+  Medium 3.7 V: speed 100.0 % ( 5116 rpm, 4.0 L/s room air)  battery 1.08 A  at 9 V 3.32 W  boost eta 0.916 loss 0.31 W  9 V path 0.023 W  FAN BOARD 0.69 W  HEAD 0.32 W (cell 0.070)  battery-to-shaft 50 %
+  Medium 3.3 V: speed 100.0 % ( 5116 rpm, 4.0 L/s room air)  battery 1.25 A  at 9 V 3.32 W  boost eta 0.902 loss 0.37 W  9 V path 0.023 W  FAN BOARD 0.75 W  HEAD 0.40 W (cell 0.094)  battery-to-shaft 48 %
+  High   3.9 V: speed  95.0 % ( 6415 rpm, 5.7 L/s room air)  battery 2.00 A  at 9 V 6.22 W  boost eta 0.917 loss 0.57 W  9 V path 0.081 W  FAN BOARD 1.26 W  HEAD 0.89 W (cell 0.240)  battery-to-shaft 53 %
+  High   3.7 V: speed  92.6 % ( 6259 rpm, 5.6 L/s room air)  battery 2.00 A  at 9 V 5.82 W  boost eta 0.910 loss 0.58 W  9 V path 0.071 W  FAN BOARD 1.23 W  HEAD 0.89 W (cell 0.240)  battery-to-shaft 51 %
+  High   3.3 V: speed  87.9 % ( 5937 rpm, 5.3 L/s room air)  battery 2.00 A  at 9 V 5.05 W  boost eta 0.900 loss 0.57 W  9 V path 0.053 W  FAN BOARD 1.14 W  HEAD 0.89 W (cell 0.240)  battery-to-shaft 49 %
+  High clean at 2.0 A, 3.9 V: 5.70 L/s room air (95 % of the speed asked)
+  High clean at 2.0 A, 3.7 V: 5.56 L/s room air (93 % of the speed asked)
+  High clean at 2.0 A, 3.3 V: 5.27 L/s room air (88 % of the speed asked)
+  High due   at 2.0 A, 3.9 V: 5.16 L/s room air (86 % of the speed asked)
+  High due   at 2.0 A, 3.7 V: 5.03 L/s room air (84 % of the speed asked)
+  High due   at 2.0 A, 3.3 V: 4.77 L/s room air (80 % of the speed asked)
+  gas 150 C at the fan, cell 3.9 V: Medium at 100 % (1.70 A); High at 2.0 A gives 4.63 L/s room-air equivalent
+  gas 150 C at the fan, cell 3.6 V: Medium at 100 % (1.91 A); High at 2.0 A gives 4.46 L/s room-air equivalent
+  gas 150 C at the fan, cell 3.4 V: Medium at 99 % (2.00 A); High at 2.0 A gives 4.34 L/s room-air equivalent
+  gas 150 C at the fan, cell 3.3 V: Medium at 98 % (2.00 A); High at 2.0 A gives 4.28 L/s room-air equivalent
+  0.6 W in the head at High needs 1.58 A -> High gives 5.14 L/s at 3.7 V (arch: 1.58 A, 5.1 L/s)
+  runtime USE-104060 (2,950 mAh min): 7.64 Wh -> Low 3.1 h, Medium 1.9 h, High 1.0 h, 6.8 cooks (arch: 3.1 / 1.9 / 1.0 h, 6.8 cooks; Jauch 2.0 / 1.2 / 0.7 h, 4.4)
+  runtime Jauch LP103450JH (1,920 mAh): 4.97 Wh -> Low 2.0 h, Medium 1.2 h, High 0.7 h, 4.4 cooks (arch: 3.1 / 1.9 / 1.0 h, 6.8 cooks; Jauch 2.0 / 1.2 / 0.7 h, 4.4)
+  BATSENSE 3.10 V at 2.0 A (High): the cell terminal (before PCM, leads, plug) is at 3.28 V; USE PCM over-discharge 3.0 V typical [R7]
+  BATSENSE 3.10 V at 0.7 A (Low): the cell terminal (before PCM, leads, plug) is at 3.16 V; USE PCM over-discharge 3.0 V typical [R7]
+  BATSENSE 3.00 V at 0.7 A (Low): the cell terminal (before PCM, leads, plug) is at 3.06 V; USE PCM over-discharge 3.0 V typical [R7]
+
+====================================================================================================
+C2. THE 8 W POINT AND THE HARDWARE CURRENT CAPS
+====================================================================================================
+  8.0 W at 9 V, cell 4.1 V (open): battery 2.49 A, boost input 3.60 V, head heat 1.31 W, cell I2R 0.37 W, boost loss 0.71 W
+  8.0 W at 9 V, cell 3.7 V (open): battery 2.93 A, boost input 3.11 V, head heat 1.77 W, cell I2R 0.52 W, boost loss 0.87 W
+  8.0 W at 9 V, cell 3.5 V (open): battery 3.21 A, boost input 2.85 V, head heat 2.10 W, cell I2R 0.62 W, boost loss 0.90 W
+  8.0 W at 9 V, cell 3.3 V (open): battery 3.54 A, boost input 2.58 V, head heat 2.53 W, cell I2R 0.75 W, boost loss 0.90 W
+  8.0 W at 9 V, cell 3.1 V (open): battery 3.99 A, boost input 2.29 V, head heat 3.18 W, cell I2R 0.96 W, boost loss 0.90 W
+  8.3 W at 9 V, cell 4.1 V (open): battery 2.60 A, boost input 3.57 V, head heat 1.42 W, cell I2R 0.41 W, boost loss 0.74 W
+  8.3 W at 9 V, cell 3.7 V (open): battery 3.08 A, boost input 3.08 V, head heat 1.94 W, cell I2R 0.57 W, boost loss 0.91 W
+  8.3 W at 9 V, cell 3.5 V (open): battery 3.37 A, boost input 2.82 V, head heat 2.30 W, cell I2R 0.68 W, boost loss 0.94 W
+  8.3 W at 9 V, cell 3.3 V (open): battery 3.73 A, boost input 2.55 V, head heat 2.79 W, cell I2R 0.83 W, boost loss 0.94 W
+  8.3 W at 9 V, cell 3.1 V (open): battery 4.23 A, boost input 2.25 V, head heat 3.55 W, cell I2R 1.07 W, boost loss 0.94 W
+  eFuse limit at -10.5 %: 0.82 A at 9 V = 7.41 W; battery current that lets through at 3.3 V open: 3.19 A, at 3.1 V: 3.56 A
+  nominal: 0.92 A at 9 V = 8.28 W; battery current that lets through at 3.3 V open: 3.72 A, at 3.1 V: 4.21 A
+  eFuse limit at +10.5 %: 1.02 A at 9 V = 9.15 W; battery current that lets through at 3.3 V open: 4.31 A, at 3.1 V: 5.02 A
+  R_ILM for 0.92 A from [PB]'s points (909 ohm -> 1.01 A, 453 ohm -> 2.01 A): about 989 ohm
+
+====================================================================================================
+D. HAT AND FAN BOARD TEMPERATURE ON INDUCTION (no heat taken upward, as the document)
+====================================================================================================
+  Low   : fan board 0.49 W, motor 0.72 W, gas 80.0 C | hat with the back plate taken at gas temperature (document method): 88.2 (91.3) | with the back plate and its underside film in series: 90.6 (94.4) C | motor 90.0 (94.4) C
+  Medium: fan board 0.69 W, motor 0.99 W, gas 72.0 C | hat with the back plate taken at gas temperature (document method): 83.5 (87.7) | with the back plate and its underside film in series: 86.8 (92.1) C | motor 85.9 (92.0) C
+  High  : fan board 1.23 W, motor 1.48 W, gas 62.5 C | hat with the back plate taken at gas temperature (document method): 81.7 (88.4) | with the back plate and its underside film in series: 87.2 (95.6) C | motor 84.4 (94.2) C
+  hottest hat, pessimistic, back plate in series: 95.6 C against the 95 C ruling limit [brief 10.7: 90-97 C expected]
+  fan board over the hat at High: +0.6 K (pad, pessimistic) -> board 96.2 C; MCF8316A junction about 102 C (10 K/W to the board, est.), TPS61088 junction about 104 C (70 % of the converter loss in the chip, 20 K/W, est.), inductor about 102 C
+  RT1 (the "hat" sensor) sits at (0, 8) between the driver (x -3) and the inductor (x +3): it reads the board between its two hottest parts, est. 2 to 6 K above the hat at High
+  thermostat 130 C +-5 on the hat: margin to its lowest opening (125 C) from the hottest induction hat (96 C): 29 K; its reset (closes 30-45 K lower, UNCONFIRMED) at 85-100 C
+  firmware hat stop 115 C: board then about 115 C, i.e. 10 K over the 105 C rating of WAGO 2060 and PicoBlade; the commercial TPS61088RHLR (C87357, TJ 125 C [PB]) junction about 124 C at High
+  flange r 20.0 (658 mm2): hottest pessimistic hat 106.8 C (series back plate)
+  flange r 23.4 (1122 mm2): hottest pessimistic hat 99.9 C (series back plate)
+  flange r 25.9 (1509 mm2): hottest pessimistic hat 95.6 C (series back plate)
+
+====================================================================================================
+E. HEAD HEAT BALANCE ON INDUCTION, STILL AIR (four-node model, B7 air and coefficients)
+====================================================================================================
+  neck bore, fan board top -> plate: 15.5 mW/K (3 WAGO 2060-453 (35.7 x 13.1) 7.1, inductor 7.0 x 6.6 0.4, driver, step-up chip, Z3 chips, 3 screw heads, wires in the corridor 1.8, bare board and the ring outside it 5.2; radiation 0.97); kidney slots with sponge plugs 0.91 mW/K into the board side
+  arch 5.9: bore 15.6 mW/K (terminals 6.9, inductor 0.4, others 1.7, bare 5.9, radiation 0.7)
+  if the terminal tops touch the floor (tolerance stack 0.4 -0.5): bore 19.1 mW/K
+  wires: 2 x 22 AWG over 110 mm + 6 x 28 AWG over 100 mm = 4.2 mW/K (the document takes 150 mm: 3.0)
+  USE-104060 (runtime pack): cell->shell 0.184 W/K (over the ring 551 mm2, free ring 1099 mm2 at fin efficiency 0.93, U 118 W/m2K); cell->board 0.215 W/K (gap 1.4 mm: air 0.052, RT2 pad 0.15, radiation 0.013); board->shell 0.287 W/K
+  Jauch LP103450JH (first heat tests): cell->shell 0.181 W/K (over the ring 136 mm2, free ring 1514 mm2 at fin efficiency 0.93, U 118 W/m2K); cell->board 0.219 W/K (gap 0.9 mm: air 0.060, RT2 pad 0.15, radiation 0.009); board->shell 0.287 W/K
+  dummy pack M-X09 (aluminium): cell->shell 0.184 W/K (over the ring 551 mm2, free ring 1099 mm2 at fin efficiency 0.93, U 118 W/m2K); cell->board 0.023 W/K (gap 3.4 mm: air 0.021, RT2 pad 0.00, radiation 0.002); board->shell 0.287 W/K
+  head underside to the drum top by radiation: black (as the document builds it: foil only over the bore) 12.1 mW/K; bright foil (as the document's model assumes) 0.73 mW/K
+
+  Low: steady cell (USE pack), C:
+    as the document models it (foil under the head, 150 mm wires, back plate at gas temperature): 57.8; hat 83.2
+    as the document builds it (black underside, real wire lengths, back plate in series): central 59.4 (optimistic 58.0, pessimistic 60.9); board 58.8; shell 57.6; hat 83.9 (85.6); motor 87.1 (89.0); heat up the bore and wires 0.51 W
+    same with foil added on the whole underside (r 28-40): 58.1
+    Jauch pack (smaller footprint, PTC, 70 mm wires): central 59.5, pessimistic 61.0
+    after 20 / 60 min (central, USE): 49.4 / 58.8; minutes to 50 C 20.966666666666665, to 55 C 31.85
+
+  Medium: steady cell (USE pack), C:
+    as the document models it (foil under the head, 150 mm wires, back plate at gas temperature): 53.9; hat 78.6
+    as the document builds it (black underside, real wire lengths, back plate in series): central 55.3 (optimistic 53.2, pessimistic 57.8); board 54.7; shell 53.2; hat 80.1 (83.1); motor 82.9 (86.4); heat up the bore and wires 0.51 W
+    same with foil added on the whole underside (r 28-40): 54.3
+    Jauch pack (smaller footprint, PTC, 70 mm wires): central 55.6, pessimistic 58.2
+    after 20 / 60 min (central, USE): 46.4 / 54.8; minutes to 50 C 27.35, to 55 C 67.83333333333333
+
+  High: steady cell (USE pack), C:
+    as the document models it (foil under the head, 150 mm wires, back plate at gas temperature): 54.1; hat 77.1
+    as the document builds it (black underside, real wire lengths, back plate in series): central 55.3 (optimistic 51.9, pessimistic 59.6); board 54.2; shell 51.6; hat 80.4 (86.1); motor 81.4 (88.4); heat up the bore and wires 0.52 W
+    same with foil added on the whole underside (r 28-40): 54.9
+    Jauch pack (smaller footprint, PTC, 70 mm wires): central 56.4, pessimistic 60.9
+    after 20 / 60 min (central, USE): 46.6 / 54.8; minutes to 50 C 27.2, to 55 C 68.6
+
+  90 minutes started at Low with the cell step-up rule (Low -> Medium):
+    Jauch LP103450JH (first heat tests), central: steps up at 26 min, peak 55.7 C, end 55.6 C at Medium, stop (60 C) never
+    Jauch LP103450JH (first heat tests), pessimistic: steps up at 27 min, peak 58.2 C, end 58.2 C at Medium, stop (60 C) never
+    USE-104060 (runtime pack), central: steps up at 21 min, peak 55.3 C, end 55.3 C at Medium, stop (55 C) at 60 min
+    USE-104060 (runtime pack), pessimistic: steps up at 23 min, peak 57.7 C, end 57.7 C at Medium, stop (55 C) at 39 min
+    USE-104060 (runtime pack), central, with foil on the whole underside: steps up at 24 min, peak 54.3 C, stop never
+    Jauch LP103450JH (first heat tests), central, with foil on the whole underside: steps up at 31 min, peak 55.4 C, stop never
+
+  outside convection x3 / x5 on induction (central, as built):
+    x3: Low 61.0, Medium 55.3, High 52.5
+    x5: Low 61.7, Medium 55.3, High 51.5
+
+====================================================================================================
+F. GAS: MINUTES TO THE CELL LIMITS (dummy pack in the pocket, fan at Medium until the hat rule stops it)
+====================================================================================================
+  exhaust from the air round the head as [gasI] (130.5 C in -> 149.7 C out): t_exh = t_air + 19.2 x (t_air - 25) / 105.5
+  air 80 C, exhaust 90 C | document basis: x1 outside, 0.70 W in the head (USB bench), cell-size pack: fan stopped by the hat rule at never; pocket 55 C at 15.05 min, 60 C at 19.116666666666667 min; hat after 60 min 98 C
+  air 80 C, exhaust 90 C | x1 outside, supply at E1-J2 (0.15 W), dummy pack: fan stopped by the hat rule at never; pocket 55 C at 17.0 min, 60 C at 21.983333333333334 min; hat after 60 min 97 C
+  air 80 C, exhaust 90 C | x4 / x1.7 outside [gasT], supply at E1-J2 (0.15 W), dummy pack: fan stopped by the hat rule at never; pocket 55 C at 8.833333333333334 min, 60 C at 10.983333333333333 min; hat after 60 min 99 C
+  air 80 C, exhaust 90 C | x4 / x1.7 outside, live USE cell at 0.32 W (NOT allowed on gas; for scale): fan stopped by the hat rule at never; pocket 55 C at 8.2 min, 60 C at 10.25 min; hat after 60 min 99 C
+  air 100 C, exhaust 114 C | document basis: x1 outside, 0.70 W in the head (USB bench), cell-size pack: fan stopped by the hat rule at 19.5 min; pocket 55 C at 10.65 min, 60 C at 12.85 min; hat after 60 min 101 C
+  air 100 C, exhaust 114 C | x1 outside, supply at E1-J2 (0.15 W), dummy pack: fan stopped by the hat rule at 20.1 min; pocket 55 C at 11.65 min, 60 C at 14.033333333333333 min; hat after 60 min 101 C
+  air 100 C, exhaust 114 C | x4 / x1.7 outside [gasT], supply at E1-J2 (0.15 W), dummy pack: fan stopped by the hat rule at 15.9 min; pocket 55 C at 6.233333333333333 min, 60 C at 7.383333333333334 min; hat after 60 min 103 C
+  air 100 C, exhaust 114 C | x4 / x1.7 outside, live USE cell at 0.32 W (NOT allowed on gas; for scale): fan stopped by the hat rule at 15.8 min; pocket 55 C at 5.75 min, 60 C at 6.833333333333333 min; hat after 60 min 103 C
+  air 130 C, exhaust 149 C | document basis: x1 outside, 0.70 W in the head (USB bench), cell-size pack: fan stopped by the hat rule at 7.8 min; pocket 55 C at 7.7 min, 60 C at 9.1 min; hat after 60 min 129 C
+  air 130 C, exhaust 149 C | x1 outside, supply at E1-J2 (0.15 W), dummy pack: fan stopped by the hat rule at 7.8 min; pocket 55 C at 8.333333333333334 min, 60 C at 9.733333333333333 min; hat after 60 min 129 C
+  air 130 C, exhaust 149 C | x4 / x1.7 outside [gasT], supply at E1-J2 (0.15 W), dummy pack: fan stopped by the hat rule at 7.3 min; pocket 55 C at 4.55 min, 60 C at 5.233333333333333 min; hat after 60 min 133 C
+  air 130 C, exhaust 149 C | x4 / x1.7 outside, live USE cell at 0.32 W (NOT allowed on gas; for scale): fan stopped by the hat rule at 7.3 min; pocket 55 C at 4.166666666666667 min, 60 C at 4.816666666666666 min; hat after 60 min 132 C
+
+====================================================================================================
+G. ESP32-C3 PIN MAP, I2C BUS, CHARGER WINDOW, INTERLOCK
+====================================================================================================
+  pins used: 15 of the 15 the MINI-1 brings out; duplicates: 0; not available on the module: none
+    GPIO0  NTC_BOARD (analogue)   ADC1 ok
+    GPIO1  NTC_CELL (analogue)    ADC1 ok
+    GPIO2  SCL                    strapping: needs high at reset; the SCL pull-up gives it (no slave holds SCL)
+    GPIO3  BATSENSE (analogue)    ADC1 ok
+    GPIO4  BTN                    
+    GPIO5  PGOOD_N                
+    GPIO6  CHG_CE                 
+    GPIO7  FG_IN                  FG up to 1,400 Hz: the ESP32-C3 has no pulse-counter unit: count by GPIO interrupt (1.4 k/s) or RMT
+    GPIO8  SDA                    strapping: must be high for download mode; a slave stuck mid-read can hold SDA low (clock 9 pulses at start; SPI boot is not affected)
+    GPIO9  BOOT                   strapping: BOOT button with pull-up
+    GPIO10 FAN_EN                 
+    GPIO18 USB D-                 built-in USB: correct pin
+    GPIO19 USB D+                 built-in USB: correct pin
+    GPIO20 ACC_INT                U0RXD
+    GPIO21 SPEED_PWM              U0TXD (boot ROM prints here); toggles the SPEED wire at reset while the driver is unpowered (harmless; 10 k series on the fan board limits the current to 0.3 mA)
+  I2C addresses: AW9523B 0x58, LIS2DH12 0x19, INA219 0x40, ADS1115 #1 0x48, ADS1115 #2 0x49, MCF8316A 0x01; clash: none; 0x01 lies in the reserved block 0x00-0x07: most scanners skip it, so `i2c scan` must probe it explicitly
+  cable-side bus: cable 100 mm about 10 pF, tracks 8, four 2N7002 about 20 pF each at low Vds, INA219 + 2 x ADS1115 about 8 each, connectors 10 -> 132 pF; rise 0.8473 x 4.7 k x C = 526 ns (standard mode 1,000 ns): 100 kHz ok
+  MCF8316A (A variant) [R10 4.3]: no clock stretching, TI asks 100 us between bytes; I2C traffic while the motor turns is reported to stop the A variant -> configure only while stopped, command by PWM on SPEED, read speed from FG
+
+====================================================================================================
+G2. CHARGER TEMPERATURE WINDOW (BQ24075 TS)
+====================================================================================================
+  NTC B 3380: TS alone (B2 design, TH1 under the pack): charges 0.2 to 51.2 C (V_TS at 25 C 0.75 V) | TS shared with a 10 k pull-up to 3.3 V for GPIO0 (as the architecture writes RT1): charges 23.1 to 110.5 C (V_TS at 25 C 2.02 V)
+  NTC B 3950: TS alone (B2 design, TH1 under the pack): charges 3.5 to 47.2 C (V_TS at 25 C 0.75 V) | TS shared with a 10 k pull-up to 3.3 V for GPIO0 (as the architecture writes RT1): charges 23.3 to 95.2 C (V_TS at 25 C 2.02 V)
+  RT1 sits on the board's top face beside the charger (charger loss 0.6-1.25 W while charging [HB 3.2]); B2 had the TS thermistor TH1 under the pack on a gap pad. The hardware window should read the cell, not the charger.
+
+====================================================================================================
+G3. INTERLOCK AND FALL-BACK
+====================================================================================================
+  Hall output (push-pull, low = magnet) -> 1 k -> DRVOFF with 10 k to AVDD: cartridge in 3.3 x 1/11 = 0.30 V (low); out: 3.3 V (high, bridge off). Drum cable unplugged: DRVOFF pulled high: off. Good.
+  Fall-back ESC on pads P1-P6 takes 9 V after the thermostat and drives the motor directly: DRVOFF does not act on it, so the hardware cartridge interlock of brief 10.7 is lost in the fall-back.
+  With +3V3_SW on and VM off (fan off), the Hall output high drives 3.3 V through 1 k into DRVOFF of an unpowered MCF8316A; whether DRVOFF has a clamp to AVDD (which would back-power AVDD and the isolator gates) is UNCONFIRMED [R10 pins: internal pull-down unconfirmed]: 2.7 mA at most through the 1 k.
+
+====================================================================================================
+H. MATERIALS AND PARTS AGAINST THEIR LIMITS (induction central / pessimistic; and at the firmware gas limits)
+====================================================================================================
+  hat on induction: 80-84 C central, 86 C pessimistic with the head taking heat, 96 C with none taken (the document's table method)
+  motor (magnets N52SH 150 C, bearings and grease UNCONFIRMED): 89 C pessimistic on induction
+  hat rule (115 C on RT1) fires at about 98 C of gas at the fan (Medium, central; the document says about 100 C); motor then 112 C
+  gas 120 C at the fan with the fan running (if the hat rule did not fire): hat 135 C, motor 134 C (magnet limit 150 C, 145 C with 5 K margin)
+  gas 130 C at the fan with the fan running (if the hat rule did not fire): hat 145 C, motor 144 C (magnet limit 150 C, 145 C with 5 K margin)
+  gas 150 C at the fan with the fan running (if the hat rule did not fire): hat 165 C, motor 164 C (magnet limit 150 C, 145 C with 5 K margin)
+  wheel at 6756 rpm (High, induction): hoop stress about 0.81 MPa at the rim, 0.46 MPa at the shroud lip (PA12 48 MPa at 23 C, about 10 MPa at 130 C est.); radial growth at the lip with E 300 MPa (hot) 0.046 mm against 1.09 mm worst clearance
+  wheel at 9000 rpm (bench step P4): hoop stress about 1.44 MPa at the rim, 0.81 MPa at the shroud lip (PA12 48 MPa at 23 C, about 10 MPa at 130 C est.); radial growth at the lip with E 300 MPa (hot) 0.082 mm against 1.09 mm worst clearance
+  wheel at 12000 rpm (headroom / bench E6 speed): hoop stress about 2.55 MPa at the rim, 1.45 MPa at the shroud lip (PA12 48 MPa at 23 C, about 10 MPa at 130 C est.); radial growth at the lip with E 300 MPa (hot) 0.145 mm against 1.09 mm worst clearance
+  hub ring PA12 (CTE about 1.0e-4/K) on the aluminium spigot (2.3e-5/K): at +80 K the 0.15 mm side play grows by 0.09 mm; the wheel is then centred only by the clamp of 3 x M2 countersunk heads in nylon
+  - PA12 drum, drum top, wheel, seam (110 C continuous, 150 C minutes) | 62-80 C (exhaust) | exhaust 130 C rule: 130 C; after a stop the drum soaks at the air round it (130 C on a medium flame in still air) | minutes only on gas
+  - PA12 neck and pilasters round the hat | 80-86 C | hat stop 115 C, soak above it after the stop | over 110 C continuous at the hat stop
+  - WAGO 2060 and PicoBlade on the fan board (105 C) | about 86-96 C at worst | 115 C at the hat stop; more in the soak | margin 9-15 K on induction; over the rating on gas before the firmware stops
+  - TPS259621 eFuse, INA219, ADS1115 (125 C), commercial TPS61088RHLR (TJ 125 C) | about 95-105 C | about 120-130 C | at or over the rating at the hat stop
+  - Thermostat 130 +-5 C (opens 125 C at the earliest) | 96 C worst | opens before the exhaust 130 C rule | 29 K or more on induction
+  - Motor magnets N52SH (150 C stated by seller) | 89 C | 112 C at the hat stop; 144 C at 130 C gas if the hat rule were missing | ok if the hat rule works
+  - Head board 85 C parts (BQ24075, AW9523B, LIS2DH12, TPS63001, JST PH, switches) | 55-60 C | cell stop 60 C; a dummy pack has no stop: head settles 90-112 C on gas if the lid stays on | no rule on the board sensor RT1
+  - Ready-made PicoBlade cables 15134 (insulation rating UNCONFIRMED, often 80 C PVC) | slack in the neck at 80-95 C | on gas: neck and drum above 100 C | check the wire rating; PTFE or silicone wire if 80 C
+
+====================================================================================================
+I. FIRMWARE PLAN: ESTIMATES THE FIRMWARE DEPENDS ON
+====================================================================================================
+  unbalance 1.0 g mm at 9000 rpm: 0.89 N; 1.0 g mm at r 24 = 41.7 mg (arch 0.89 N, 8.3 mg)
+  unbalance 0.2 g mm at 9000 rpm: 0.18 N; 0.2 g mm at r 24 = 8.3 mg (arch 0.89 N, 8.3 mg)
+  High at 3.9 V open: true battery current 2.00 A; firmware estimate with the open-circuit voltage 1.76 A (-12 %), with the loaded voltage at the board 1.91 A (-5 %)
+  High at 3.5 V open: true battery current 2.00 A; firmware estimate with the open-circuit voltage 1.71 A (-14 %), with the loaded voltage at the board 1.87 A (-6 %)
+  High at 3.3 V open: true battery current 2.00 A; firmware estimate with the open-circuit voltage 1.69 A (-15 %), with the loaded voltage at the board 1.86 A (-7 %)
+  balance at 4800 rpm (1x = 80 Hz), accelerometer ODR 400 Hz: 7x electrical 560 Hz -> 160 Hz; 11x blade pass 880 Hz -> 80 Hz; 2x 160 Hz -> 160 Hz
+  balance at 4800 rpm (1x = 80 Hz), accelerometer ODR 1344 Hz: 7x electrical 560 Hz -> 560 Hz; 11x blade pass 880 Hz -> 464 Hz; 2x 160 Hz -> 160 Hz
+  balance at 6000 rpm (1x = 100 Hz), accelerometer ODR 400 Hz: 7x electrical 700 Hz -> 100 Hz; 11x blade pass 1100 Hz -> 100 Hz; 2x 200 Hz -> 200 Hz
+  balance at 6000 rpm (1x = 100 Hz), accelerometer ODR 1344 Hz: 7x electrical 700 Hz -> 644 Hz; 11x blade pass 1100 Hz -> 244 Hz; 2x 200 Hz -> 200 Hz
+  LIS2DH12 output data rate is a nominal value (internal oscillator; tolerance about +-10 %, recalled): an alias that lands near 1x moves with it, so choose a speed and rate where no order falls within 15 % of 1x
+  heat-rule order on a medium flame (Medium, central): the hat rule (115 C) fires first at about 100 C of gas at the fan; the exhaust 110 C "go to High" and 130 C stop, and the intake 120 C stop, can then only act on a stopped fan
+  gas 100 C at the fan: hat at Medium 114 C, at High (2.0 A) 123 C: "go to High" makes the hat +9 K hotter and adds 0.57 W in the head
+  gas 110 C at the fan: hat at Medium 124 C, at High (2.0 A) 133 C: "go to High" makes the hat +9 K hotter and adds 0.57 W in the head
+
+====================================================================================================
+SUMMARY: MY NUMBER AGAINST THE DOCUMENT'S
+====================================================================================================
+  agrees   system pressure Low clean (Pa): mine 97.0, document 97.0
+  agrees   wheel speed Low clean (rpm): mine 4295, document 4295
+  agrees   system pressure Low due (Pa): mine 143.6, document 144.0
+  agrees   wheel speed Low due (rpm): mine 5037, document 5037
+  agrees   system pressure Medium clean (Pa): mine 136.0, document 136.0
+  agrees   wheel speed Medium clean (rpm): mine 5116, document 5116
+  agrees   system pressure Medium due (Pa): mine 194.1, document 194.0
+  agrees   wheel speed Medium due (rpm): mine 5887, document 5887
+  agrees   system pressure High clean (Pa): mine 232.2, document 232.0
+  agrees   wheel speed High clean (rpm): mine 6756, document 6756
+  agrees   system pressure High due (Pa): mine 312.7, document 313.0
+  agrees   wheel speed High due (rpm): mine 7557, document 7557
+  agrees   motor current Low clean (A rms): mine 0.61, document 0.61
+  agrees   W at 9 V Low clean: mine 2.10, document 2.10
+  agrees   motor current Low due (A rms): mine 0.73, document 0.73
+  agrees   W at 9 V Low due: mine 2.90, document 2.90
+  agrees   motor current Medium clean (A rms): mine 0.81, document 0.81
+  agrees   W at 9 V Medium clean: mine 3.32, document 3.32
+  agrees   motor current Medium due (A rms): mine 0.97, document 0.97
+  agrees   W at 9 V Medium due: mine 4.53, document 4.53
+  agrees   motor current High clean (A rms): mine 1.32, document 1.32
+  agrees   W at 9 V High clean: mine 7.16, document 7.16
+  agrees   motor current High due (A rms): mine 1.55, document 1.55
+  agrees   W at 9 V High due: mine 9.43, document 9.43
+  agrees   headroom speed (rpm): mine 12016, document 12016
+  agrees   VM cautious, first choice (V): mine 9.02, document 9.02
+  agrees   electrical Hz at headroom: mine 1402, document 1402
+  agrees   battery current Low 3.7 V (A): mine 0.67, document 0.67
+  agrees   fan-board heat Low 3.7 V (W): mine 0.49, document 0.49
+  agrees   head heat Low 3.7 V (W): mine 0.17, document 0.17
+  agrees   battery current Medium 3.9 V (A): mine 1.01, document 1.01
+  agrees   fan-board heat Medium 3.9 V (W): mine 0.67, document 0.67
+  agrees   head heat Medium 3.9 V (W): mine 0.30, document 0.30
+  agrees   battery current Medium 3.7 V (A): mine 1.08, document 1.08
+  agrees   fan-board heat Medium 3.7 V (W): mine 0.69, document 0.69
+  agrees   head heat Medium 3.7 V (W): mine 0.32, document 0.32
+  agrees   battery current Medium 3.3 V (A): mine 1.25, document 1.25
+  agrees   fan-board heat Medium 3.3 V (W): mine 0.75, document 0.75
+  agrees   head heat Medium 3.3 V (W): mine 0.40, document 0.40
+  agrees   battery current High 3.7 V (A): mine 2.00, document 2.00
+  agrees   fan-board heat High 3.7 V (W): mine 1.23, document 1.23
+  agrees   head heat High 3.7 V (W): mine 0.89, document 0.89
+  agrees   hat Low central, document method (C): mine 88.2, document 88.0
+  agrees   hat Low pessimistic, document method (C): mine 91.3, document 91.0
+  agrees   hat Medium central, document method (C): mine 83.5, document 83.0
+  agrees   hat Medium pessimistic, document method (C): mine 87.7, document 88.0
+  agrees   hat High central, document method (C): mine 81.7, document 82.0
+  agrees   hat High pessimistic, document method (C): mine 88.4, document 88.0
+  agrees   neck-bore conductance (mW/K): mine 16.4, document 15.6
+  agrees   cell steady Low, document model rebuilt (C): mine 57.8, document 57.7
+  DIFFERS  cell steady Low, as built, central (C): mine 59.4, document 57.7  (four-node, black underside)
+  agrees   cell steady Medium, document model rebuilt (C): mine 53.9, document 53.9
+  DIFFERS  cell steady Medium, as built, central (C): mine 55.3, document 53.9  (four-node, black underside)
+  agrees   cell steady High, document model rebuilt (C): mine 54.1, document 54.3
+  DIFFERS  cell steady High, as built, central (C): mine 55.3, document 54.3  (four-node, black underside)
+  agrees   gas 80 C air: minutes to 60 C, document basis: mine 19.1, document 20.0
+  agrees   gas 100 C air: minutes to 60 C, document basis: mine 12.8, document 13.0
+  agrees   gas 130 C air: minutes to 60 C, document basis: mine 9.1, document 9.0
+
+  58 comparisons, 55 agree, 3 differ

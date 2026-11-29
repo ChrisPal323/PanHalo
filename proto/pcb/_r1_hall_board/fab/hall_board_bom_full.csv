@@ -1,0 +1,4 @@
+"Value","Reference","Footprint","LCSC","Qty","MPN","Manufacturer","JLC_Tier","LCSC_Status","JLC_Assemble","JLC_Rotation"
+"100nF","C1","Capacitor_SMD:C_0402_1005Metric","C1525","1","CL05B104KO5NNNC","Samsung Electro-Mechanics","basic","unverified (recalled; check jlcpcb.com/parts before ordering)","",""
+"S3B-PH-SM4-TB (to power board J4)","J1","lib_power:PWR_JST_PH_S3B-PH-SM4-TB_withHousing","C157929","1","S3B-PH-SM4-TB(LF)(SN)","JST","extended","unverified (recalled, LOW confidence: search the MPN on jlcpcb.com/parts and correct this field)","",""
+"TMAG5231C1DQDMRR","U1","lib_power:PWR_TMAG5231_X2SON-4","C5220594","1","TMAG5231C1DQDMRR","Texas Instruments","extended","unverified (seen in a web search 2026-11-27; check jlcpcb.com/parts before ordering)","",""

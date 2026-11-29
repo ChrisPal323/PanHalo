@@ -1,0 +1,3 @@
+#!/bin/bash
+# kicad-cli on the host: runs KiCad 9's command-line tool inside the chroot.
+exec /usr/local/bin/k9root /usr/bin/kicad-cli "$@"

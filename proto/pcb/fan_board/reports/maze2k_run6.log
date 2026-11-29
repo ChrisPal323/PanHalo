@@ -1,0 +1,8 @@
+maze: +3V3_SW: joined [C26.1, U5.8] with 0.8 mm, 1 via(s), width 0.15
+maze: SDA: joined [U5.9] with 5.0 mm, 0 via(s), width 0.15
+maze: SDA: joined [U5.9] with 5.0 mm, 0 via(s), width 0.15
+cleanup: removed 0 dangling track or via piece(s)
+maze2: nets still in pieces []; 0 dangling removed; mask strips 116; unconnected after fill: 1
+gnd: island ['R17.2'] on F.Cu: 0.41 mm track + via at (-2.52, -9.07)
+gnd: mask strips 117; unconnected after fill: 0
+DONE

@@ -1,0 +1,4 @@
+#!/bin/bash
+# kpython: Python 3 inside the KiCad chroot, with KiCad's "pcbnew" module and
+# the tool venv (KiKit and friends) on the path.  kpython script.py [args]
+exec /usr/local/bin/k9root /opt/kicad-venv/bin/python3 "$@"

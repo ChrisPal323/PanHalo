@@ -1,0 +1,4805 @@
+{
+ "file": "/home/user/panhalo/proto/pcb/hall_board/panel/P1_M-E03_hall-board_panel.kicad_pcb",
+ "copper_layers": 2,
+ "thickness_mm": 0.8,
+ "aux_origin_mm": [
+  100.0,
+  154.0
+ ],
+ "outline_mm": {
+  "left": 100.0,
+  "top": 100.0001,
+  "right": 139.9997,
+  "bottom": 153.9997,
+  "width": 39.9997,
+  "height": 53.9996
+ },
+ "footprints": [
+  {
+   "ref": "TP3_2",
+   "value": "HALL",
+   "fpid": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "Top",
+   "page_xy_mm": [
+    109.0,
+    108.4
+   ],
+   "xy_mm": [
+    9.0,
+    45.6
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "TP3_2",
+    "Value": "HALL",
+    "Datasheet": "",
+    "Description": "",
+    "JLC_Assemble": "no"
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_2-/HALL",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    9.0,
+    45.6
+   ]
+  },
+  {
+   "ref": "TP4_0",
+   "value": "DECK",
+   "fpid": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "Top",
+   "page_xy_mm": [
+    117.8,
+    138.4
+   ],
+   "xy_mm": [
+    17.8,
+    15.6
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "TP4_0",
+    "Value": "DECK",
+    "Datasheet": "",
+    "Description": "",
+    "JLC_Assemble": "no"
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_0-/T_DECK",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    17.8,
+    15.6
+   ]
+  },
+  {
+   "ref": "TP2_2",
+   "value": "GND",
+   "fpid": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "Top",
+   "page_xy_mm": [
+    113.4,
+    117.0
+   ],
+   "xy_mm": [
+    13.4,
+    37.0
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "TP2_2",
+    "Value": "GND",
+    "Datasheet": "",
+    "Description": "",
+    "JLC_Assemble": "no"
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_2-GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    13.4,
+    37.0
+   ]
+  },
+  {
+   "ref": "KiKit_MB_2_3",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    114.5,
+    135.25
+   ],
+   "xy_mm": [
+    14.5,
+    18.75
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_2_3",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    14.5,
+    18.75
+   ]
+  },
+  {
+   "ref": "TP5_0",
+   "value": "INTAKE",
+   "fpid": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "Top",
+   "page_xy_mm": [
+    118.0,
+    143.6
+   ],
+   "xy_mm": [
+    18.0,
+    10.4
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "TP5_0",
+    "Value": "INTAKE",
+    "Datasheet": "",
+    "Description": "",
+    "JLC_Assemble": "no"
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_0-/T_INTAKE",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    18.0,
+    10.4
+   ]
+  },
+  {
+   "ref": "KiKit_MB_2_4",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    115.5,
+    135.25
+   ],
+   "xy_mm": [
+    15.5,
+    18.75
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_2_4",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    15.5,
+    18.75
+   ]
+  },
+  {
+   "ref": "KiKit_TO_3",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    102.5,
+    151.5
+   ],
+   "xy_mm": [
+    2.5,
+    2.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": false,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_TO_3",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    2.5,
+    2.5
+   ]
+  },
+  {
+   "ref": "KiKit_TO_2",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    137.5,
+    102.5
+   ],
+   "xy_mm": [
+    37.5,
+    51.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": false,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_TO_2",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    37.5,
+    51.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_7_3",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    113.5,
+    118.75
+   ],
+   "xy_mm": [
+    13.5,
+    35.25
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_7_3",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    13.5,
+    35.25
+   ]
+  },
+  {
+   "ref": "TP3_1",
+   "value": "HALL",
+   "fpid": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "Top",
+   "page_xy_mm": [
+    109.0,
+    122.4
+   ],
+   "xy_mm": [
+    9.0,
+    31.6
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "TP3_1",
+    "Value": "HALL",
+    "Datasheet": "",
+    "Description": "",
+    "JLC_Assemble": "no"
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_1-/HALL",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    9.0,
+    31.6
+   ]
+  },
+  {
+   "ref": "KiKit_FID_T_1",
+   "value": "Fiducial",
+   "fpid": "Fiducial",
+   "side": "Top",
+   "page_xy_mm": [
+    102.5,
+    108.0
+   ],
+   "xy_mm": [
+    2.5,
+    46.0
+   ],
+   "rot_deg": 0.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_FID_T_1",
+    "Value": "Fiducial",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    2.5,
+    46.0
+   ]
+  },
+  {
+   "ref": "KiKit_MB_7_4",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    112.5,
+    118.75
+   ],
+   "xy_mm": [
+    12.5,
+    35.25
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_7_4",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    12.5,
+    35.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_2_1",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    112.5,
+    135.25
+   ],
+   "xy_mm": [
+    12.5,
+    18.75
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_2_1",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    12.5,
+    18.75
+   ]
+  },
+  {
+   "ref": "TP3_0",
+   "value": "HALL",
+   "fpid": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "Top",
+   "page_xy_mm": [
+    109.0,
+    136.4
+   ],
+   "xy_mm": [
+    9.0,
+    17.6
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "TP3_0",
+    "Value": "HALL",
+    "Datasheet": "",
+    "Description": "",
+    "JLC_Assemble": "no"
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_0-/HALL",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    9.0,
+    17.6
+   ]
+  },
+  {
+   "ref": "KiKit_MB_9_3",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    132.75,
+    113.5
+   ],
+   "xy_mm": [
+    32.75,
+    40.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_9_3",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    32.75,
+    40.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_9_2",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    132.75,
+    112.5
+   ],
+   "xy_mm": [
+    32.75,
+    41.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_9_2",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    32.75,
+    41.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_8_4",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    115.5,
+    107.25
+   ],
+   "xy_mm": [
+    15.5,
+    46.75
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_8_4",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    15.5,
+    46.75
+   ]
+  },
+  {
+   "ref": "KiKit_MB_1_2",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    114.5,
+    146.75
+   ],
+   "xy_mm": [
+    14.5,
+    7.25
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_1_2",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    14.5,
+    7.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_7_1",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    115.5,
+    118.75
+   ],
+   "xy_mm": [
+    15.5,
+    35.25
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_7_1",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    15.5,
+    35.25
+   ]
+  },
+  {
+   "ref": "U1_0",
+   "value": "TMAG5231C1DQDMRR",
+   "fpid": "sensor:TMAG5231_X2SON-4_DMR0004A",
+   "side": "Top",
+   "page_xy_mm": [
+    108.6,
+    141.0
+   ],
+   "xy_mm": [
+    8.6,
+    13.0
+   ],
+   "rot_deg": 180.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "U1_0",
+    "Value": "TMAG5231C1DQDMRR",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C5220594",
+    "MPN": "TMAG5231C1DQDMRR",
+    "Manufacturer": "Texas Instruments",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (seen in a web search 2026-11-28; check jlcpcb.com/parts before ordering)",
+    "JLC_Rotation": "0",
+    "Temp_Rating": "-40..125 C ambient, TJ 150 C [TI SLYS042D]; X2SON-4 0.4 mm tall",
+    "Second_Choice": "TMAG5231C1GQDMRR (C5220595 [web]): same pins and thresholds, 216 Hz, 16 uA"
+   },
+   "models": [
+    {
+     "file": "${KIPRJMOD}/../lib_sensor/3d/X2SON4_DMR0004A_envelope.step",
+     "resolved": "/home/user/panhalo/proto/pcb/hall_board/lib_sensor/3d/X2SON4_DMR0004A_envelope.step",
+     "exists": false,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "smd"
+    },
+    {
+     "number": "1",
+     "net": "Board_0-GND",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "Board_0-unconnected-(U1-NC-Pad2)",
+     "attr": "smd"
+    },
+    {
+     "number": "3",
+     "net": "Board_0-/HALL",
+     "attr": "smd"
+    },
+    {
+     "number": "4",
+     "net": "Board_0-/+3V3_SW",
+     "attr": "smd"
+    },
+    {
+     "number": "5",
+     "net": "Board_0-GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    8.6,
+    13.0
+   ]
+  },
+  {
+   "ref": "KiKit_MB_1_4",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    112.5,
+    146.75
+   ],
+   "xy_mm": [
+    12.5,
+    7.25
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_1_4",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    12.5,
+    7.25
+   ]
+  },
+  {
+   "ref": "U1_2",
+   "value": "TMAG5231C1DQDMRR",
+   "fpid": "sensor:TMAG5231_X2SON-4_DMR0004A",
+   "side": "Top",
+   "page_xy_mm": [
+    108.6,
+    113.0
+   ],
+   "xy_mm": [
+    8.6,
+    41.0
+   ],
+   "rot_deg": 180.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "U1_2",
+    "Value": "TMAG5231C1DQDMRR",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C5220594",
+    "MPN": "TMAG5231C1DQDMRR",
+    "Manufacturer": "Texas Instruments",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (seen in a web search 2026-11-28; check jlcpcb.com/parts before ordering)",
+    "JLC_Rotation": "0",
+    "Temp_Rating": "-40..125 C ambient, TJ 150 C [TI SLYS042D]; X2SON-4 0.4 mm tall",
+    "Second_Choice": "TMAG5231C1GQDMRR (C5220595 [web]): same pins and thresholds, 216 Hz, 16 uA"
+   },
+   "models": [
+    {
+     "file": "${KIPRJMOD}/../lib_sensor/3d/X2SON4_DMR0004A_envelope.step",
+     "resolved": "/home/user/panhalo/proto/pcb/hall_board/lib_sensor/3d/X2SON4_DMR0004A_envelope.step",
+     "exists": false,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "smd"
+    },
+    {
+     "number": "1",
+     "net": "Board_2-GND",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "Board_2-unconnected-(U1-NC-Pad2)",
+     "attr": "smd"
+    },
+    {
+     "number": "3",
+     "net": "Board_2-/HALL",
+     "attr": "smd"
+    },
+    {
+     "number": "4",
+     "net": "Board_2-/+3V3_SW",
+     "attr": "smd"
+    },
+    {
+     "number": "5",
+     "net": "Board_2-GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    8.6,
+    41.0
+   ]
+  },
+  {
+   "ref": "KiKit_MB_7_2",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    114.5,
+    118.75
+   ],
+   "xy_mm": [
+    14.5,
+    35.25
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_7_2",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    14.5,
+    35.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_1_3",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    113.5,
+    146.75
+   ],
+   "xy_mm": [
+    13.5,
+    7.25
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_1_3",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    13.5,
+    7.25
+   ]
+  },
+  {
+   "ref": "KiKit_TO_4",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    137.5,
+    151.5
+   ],
+   "xy_mm": [
+    37.5,
+    2.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": false,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_TO_4",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    37.5,
+    2.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_3_3",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    132.75,
+    141.5
+   ],
+   "xy_mm": [
+    32.75,
+    12.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_3_3",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    32.75,
+    12.5
+   ]
+  },
+  {
+   "ref": "TP4_1",
+   "value": "DECK",
+   "fpid": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "Top",
+   "page_xy_mm": [
+    117.8,
+    124.4
+   ],
+   "xy_mm": [
+    17.8,
+    29.6
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "TP4_1",
+    "Value": "DECK",
+    "Datasheet": "",
+    "Description": "",
+    "JLC_Assemble": "no"
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_1-/T_DECK",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    17.8,
+    29.6
+   ]
+  },
+  {
+   "ref": "KiKit_MB_6_2",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    132.75,
+    126.5
+   ],
+   "xy_mm": [
+    32.75,
+    27.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_6_2",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    32.75,
+    27.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_3_4",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    132.75,
+    142.5
+   ],
+   "xy_mm": [
+    32.75,
+    11.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_3_4",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    32.75,
+    11.5
+   ]
+  },
+  {
+   "ref": "TP2_0",
+   "value": "GND",
+   "fpid": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "Top",
+   "page_xy_mm": [
+    113.4,
+    145.0
+   ],
+   "xy_mm": [
+    13.4,
+    9.0
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "TP2_0",
+    "Value": "GND",
+    "Datasheet": "",
+    "Description": "",
+    "JLC_Assemble": "no"
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_0-GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    13.4,
+    9.0
+   ]
+  },
+  {
+   "ref": "TP1_1",
+   "value": "3V3",
+   "fpid": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "Top",
+   "page_xy_mm": [
+    109.0,
+    131.6
+   ],
+   "xy_mm": [
+    9.0,
+    22.4
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "TP1_1",
+    "Value": "3V3",
+    "Datasheet": "",
+    "Description": "",
+    "JLC_Assemble": "no"
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_1-/+3V3_SW",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    9.0,
+    22.4
+   ]
+  },
+  {
+   "ref": "U1_1",
+   "value": "TMAG5231C1DQDMRR",
+   "fpid": "sensor:TMAG5231_X2SON-4_DMR0004A",
+   "side": "Top",
+   "page_xy_mm": [
+    108.6,
+    127.0
+   ],
+   "xy_mm": [
+    8.6,
+    27.0
+   ],
+   "rot_deg": 180.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "U1_1",
+    "Value": "TMAG5231C1DQDMRR",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C5220594",
+    "MPN": "TMAG5231C1DQDMRR",
+    "Manufacturer": "Texas Instruments",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (seen in a web search 2026-11-28; check jlcpcb.com/parts before ordering)",
+    "JLC_Rotation": "0",
+    "Temp_Rating": "-40..125 C ambient, TJ 150 C [TI SLYS042D]; X2SON-4 0.4 mm tall",
+    "Second_Choice": "TMAG5231C1GQDMRR (C5220595 [web]): same pins and thresholds, 216 Hz, 16 uA"
+   },
+   "models": [
+    {
+     "file": "${KIPRJMOD}/../lib_sensor/3d/X2SON4_DMR0004A_envelope.step",
+     "resolved": "/home/user/panhalo/proto/pcb/hall_board/lib_sensor/3d/X2SON4_DMR0004A_envelope.step",
+     "exists": false,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "smd"
+    },
+    {
+     "number": "1",
+     "net": "Board_1-GND",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "Board_1-unconnected-(U1-NC-Pad2)",
+     "attr": "smd"
+    },
+    {
+     "number": "3",
+     "net": "Board_1-/HALL",
+     "attr": "smd"
+    },
+    {
+     "number": "4",
+     "net": "Board_1-/+3V3_SW",
+     "attr": "smd"
+    },
+    {
+     "number": "5",
+     "net": "Board_1-GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    8.6,
+    27.0
+   ]
+  },
+  {
+   "ref": "KiKit_MB_4_4",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    112.5,
+    132.75
+   ],
+   "xy_mm": [
+    12.5,
+    21.25
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_4_4",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    12.5,
+    21.25
+   ]
+  },
+  {
+   "ref": "RT1_1",
+   "value": "10k B3380 NTC",
+   "fpid": "sensor:NTC_0402_NCU15",
+   "side": "Top",
+   "page_xy_mm": [
+    116.5,
+    127.0
+   ],
+   "xy_mm": [
+    16.5,
+    27.0
+   ],
+   "rot_deg": -90.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "RT1_1",
+    "Value": "10k B3380 NTC",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C333993",
+    "MPN": "NCU15XH103F6SRC",
+    "Manufacturer": "Murata",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (seen in a web search 2026-11-28; check jlcpcb.com/parts before ordering)",
+    "JLC_Rotation": "0",
+    "Temp_Rating": "-55..150 C [web]; 0.5 mm tall",
+    "Second_Choice": "NCP15XH103F03RC (125 C), C77131 (recalled)"
+   },
+   "models": [
+    {
+     "file": "${KIPRJMOD}/../lib_sensor/3d/NTC_0402_NCU15_envelope.step",
+     "resolved": "/home/user/panhalo/proto/pcb/hall_board/lib_sensor/3d/NTC_0402_NCU15_envelope.step",
+     "exists": false,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_1-/T_DECK",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "Board_1-GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    16.5,
+    27.0
+   ]
+  },
+  {
+   "ref": "TP1_0",
+   "value": "3V3",
+   "fpid": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "Top",
+   "page_xy_mm": [
+    109.0,
+    145.6
+   ],
+   "xy_mm": [
+    9.0,
+    8.4
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "TP1_0",
+    "Value": "3V3",
+    "Datasheet": "",
+    "Description": "",
+    "JLC_Assemble": "no"
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_0-/+3V3_SW",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    9.0,
+    8.4
+   ]
+  },
+  {
+   "ref": "KiKit_MB_5_3",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    114.5,
+    121.25
+   ],
+   "xy_mm": [
+    14.5,
+    32.75
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_5_3",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    14.5,
+    32.75
+   ]
+  },
+  {
+   "ref": "KiKit_MB_6_4",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    132.75,
+    128.5
+   ],
+   "xy_mm": [
+    32.75,
+    25.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_6_4",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    32.75,
+    25.5
+   ]
+  },
+  {
+   "ref": "J1_0",
+   "value": "DRUM CABLE (to fan board E2-J5)",
+   "fpid": "sensor:PicoBlade_53261-0571_EdgeMouth",
+   "side": "Top",
+   "page_xy_mm": [
+    125.2,
+    137.6
+   ],
+   "xy_mm": [
+    25.2,
+    16.4
+   ],
+   "rot_deg": 180.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "J1_0",
+    "Value": "DRUM CABLE (to fan board E2-J5)",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C392176",
+    "MPN": "53261-0571",
+    "Manufacturer": "Molex",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (seen in a web search by the fan-board job 2026-11-28; check jlcpcb.com/parts before ordering)",
+    "JLC_Rotation": "0",
+    "Temp_Rating": "-40..105 C [R8]"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_PicoBlade_53261-0571_1x05-1MP_P1.25mm_Horizontal.step",
+     "resolved": "/usr/share/kicad/3dmodels/Connector_Molex.3dshapes/Molex_PicoBlade_53261-0571_1x05-1MP_P1.25mm_Horizontal.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_0-/+3V3_SW",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "Board_0-GND",
+     "attr": "smd"
+    },
+    {
+     "number": "3",
+     "net": "Board_0-/HALL",
+     "attr": "smd"
+    },
+    {
+     "number": "4",
+     "net": "Board_0-/T_INTAKE",
+     "attr": "smd"
+    },
+    {
+     "number": "5",
+     "net": "Board_0-/T_DECK",
+     "attr": "smd"
+    },
+    {
+     "number": "MP",
+     "net": "",
+     "attr": "smd"
+    },
+    {
+     "number": "MP",
+     "net": "",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    25.2,
+    15.8
+   ]
+  },
+  {
+   "ref": "TP5_1",
+   "value": "INTAKE",
+   "fpid": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "Top",
+   "page_xy_mm": [
+    118.0,
+    129.6
+   ],
+   "xy_mm": [
+    18.0,
+    24.4
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "TP5_1",
+    "Value": "INTAKE",
+    "Datasheet": "",
+    "Description": "",
+    "JLC_Assemble": "no"
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_1-/T_INTAKE",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    18.0,
+    24.4
+   ]
+  },
+  {
+   "ref": "C1_2",
+   "value": "100nF",
+   "fpid": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "Top",
+   "page_xy_mm": [
+    108.6,
+    115.05
+   ],
+   "xy_mm": [
+    8.6,
+    38.95
+   ],
+   "rot_deg": 0.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "C1_2",
+    "Value": "100nF",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung Electro-Mechanics",
+    "JLC_Tier": "basic",
+    "LCSC_Status": "unverified (recalled; check jlcpcb.com/parts before ordering)",
+    "JLC_Rotation": "0",
+    "Temp_Rating": "-55..125 C (X7R); 0.5 mm tall"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+     "resolved": "/usr/share/kicad/3dmodels/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_2-/+3V3_SW",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "Board_2-GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    8.6,
+    38.95
+   ]
+  },
+  {
+   "ref": "KiKit_MB_9_4",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    132.75,
+    114.5
+   ],
+   "xy_mm": [
+    32.75,
+    39.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_9_4",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    32.75,
+    39.5
+   ]
+  },
+  {
+   "ref": "C1_1",
+   "value": "100nF",
+   "fpid": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "Top",
+   "page_xy_mm": [
+    108.6,
+    129.05
+   ],
+   "xy_mm": [
+    8.6,
+    24.95
+   ],
+   "rot_deg": 0.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "C1_1",
+    "Value": "100nF",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung Electro-Mechanics",
+    "JLC_Tier": "basic",
+    "LCSC_Status": "unverified (recalled; check jlcpcb.com/parts before ordering)",
+    "JLC_Rotation": "0",
+    "Temp_Rating": "-55..125 C (X7R); 0.5 mm tall"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+     "resolved": "/usr/share/kicad/3dmodels/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_1-/+3V3_SW",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "Board_1-GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    8.6,
+    24.95
+   ]
+  },
+  {
+   "ref": "KiKit_FID_T_2",
+   "value": "Fiducial",
+   "fpid": "Fiducial",
+   "side": "Top",
+   "page_xy_mm": [
+    137.5,
+    108.0
+   ],
+   "xy_mm": [
+    37.5,
+    46.0
+   ],
+   "rot_deg": 0.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_FID_T_2",
+    "Value": "Fiducial",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    37.5,
+    46.0
+   ]
+  },
+  {
+   "ref": "KiKit_MB_5_1",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    112.5,
+    121.25
+   ],
+   "xy_mm": [
+    12.5,
+    32.75
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_5_1",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    12.5,
+    32.75
+   ]
+  },
+  {
+   "ref": "J1_1",
+   "value": "DRUM CABLE (to fan board E2-J5)",
+   "fpid": "sensor:PicoBlade_53261-0571_EdgeMouth",
+   "side": "Top",
+   "page_xy_mm": [
+    125.2,
+    123.6
+   ],
+   "xy_mm": [
+    25.2,
+    30.4
+   ],
+   "rot_deg": 180.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "J1_1",
+    "Value": "DRUM CABLE (to fan board E2-J5)",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C392176",
+    "MPN": "53261-0571",
+    "Manufacturer": "Molex",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (seen in a web search by the fan-board job 2026-11-28; check jlcpcb.com/parts before ordering)",
+    "JLC_Rotation": "0",
+    "Temp_Rating": "-40..105 C [R8]"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_PicoBlade_53261-0571_1x05-1MP_P1.25mm_Horizontal.step",
+     "resolved": "/usr/share/kicad/3dmodels/Connector_Molex.3dshapes/Molex_PicoBlade_53261-0571_1x05-1MP_P1.25mm_Horizontal.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_1-/+3V3_SW",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "Board_1-GND",
+     "attr": "smd"
+    },
+    {
+     "number": "3",
+     "net": "Board_1-/HALL",
+     "attr": "smd"
+    },
+    {
+     "number": "4",
+     "net": "Board_1-/T_INTAKE",
+     "attr": "smd"
+    },
+    {
+     "number": "5",
+     "net": "Board_1-/T_DECK",
+     "attr": "smd"
+    },
+    {
+     "number": "MP",
+     "net": "",
+     "attr": "smd"
+    },
+    {
+     "number": "MP",
+     "net": "",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    25.2,
+    29.8
+   ]
+  },
+  {
+   "ref": "KiKit_MB_6_1",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    132.75,
+    125.5
+   ],
+   "xy_mm": [
+    32.75,
+    28.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_6_1",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    32.75,
+    28.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_4_2",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    114.5,
+    132.75
+   ],
+   "xy_mm": [
+    14.5,
+    21.25
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_4_2",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    14.5,
+    21.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_3_2",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    132.75,
+    140.5
+   ],
+   "xy_mm": [
+    32.75,
+    13.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_3_2",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    32.75,
+    13.5
+   ]
+  },
+  {
+   "ref": "RT1_0",
+   "value": "10k B3380 NTC",
+   "fpid": "sensor:NTC_0402_NCU15",
+   "side": "Top",
+   "page_xy_mm": [
+    116.5,
+    141.0
+   ],
+   "xy_mm": [
+    16.5,
+    13.0
+   ],
+   "rot_deg": -90.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "RT1_0",
+    "Value": "10k B3380 NTC",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C333993",
+    "MPN": "NCU15XH103F6SRC",
+    "Manufacturer": "Murata",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (seen in a web search 2026-11-28; check jlcpcb.com/parts before ordering)",
+    "JLC_Rotation": "0",
+    "Temp_Rating": "-55..150 C [web]; 0.5 mm tall",
+    "Second_Choice": "NCP15XH103F03RC (125 C), C77131 (recalled)"
+   },
+   "models": [
+    {
+     "file": "${KIPRJMOD}/../lib_sensor/3d/NTC_0402_NCU15_envelope.step",
+     "resolved": "/home/user/panhalo/proto/pcb/hall_board/lib_sensor/3d/NTC_0402_NCU15_envelope.step",
+     "exists": false,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_0-/T_DECK",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "Board_0-GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    16.5,
+    13.0
+   ]
+  },
+  {
+   "ref": "TP2_1",
+   "value": "GND",
+   "fpid": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "Top",
+   "page_xy_mm": [
+    113.4,
+    131.0
+   ],
+   "xy_mm": [
+    13.4,
+    23.0
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "TP2_1",
+    "Value": "GND",
+    "Datasheet": "",
+    "Description": "",
+    "JLC_Assemble": "no"
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_1-GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    13.4,
+    23.0
+   ]
+  },
+  {
+   "ref": "KiKit_MB_5_4",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    115.5,
+    121.25
+   ],
+   "xy_mm": [
+    15.5,
+    32.75
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_5_4",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    15.5,
+    32.75
+   ]
+  },
+  {
+   "ref": "J2_1",
+   "value": "INTAKE PROBE (M-E04)",
+   "fpid": "sensor:PicoBlade_53261-0271_EdgeMouth",
+   "side": "Top",
+   "page_xy_mm": [
+    123.325,
+    130.4
+   ],
+   "xy_mm": [
+    23.325,
+    23.6
+   ],
+   "rot_deg": 0.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "J2_1",
+    "Value": "INTAKE PROBE (M-E04)",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C177225",
+    "MPN": "53261-0271",
+    "Manufacturer": "Molex",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (seen in a web search by the fan-board job 2026-11-28; check jlcpcb.com/parts before ordering)",
+    "JLC_Rotation": "0",
+    "Temp_Rating": "-40..105 C [R8]"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal.step",
+     "resolved": "/usr/share/kicad/3dmodels/Connector_Molex.3dshapes/Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_1-/T_INTAKE",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "Board_1-GND",
+     "attr": "smd"
+    },
+    {
+     "number": "MP",
+     "net": "",
+     "attr": "smd"
+    },
+    {
+     "number": "MP",
+     "net": "",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    23.325,
+    24.2
+   ]
+  },
+  {
+   "ref": "KiKit_FID_T_3",
+   "value": "Fiducial",
+   "fpid": "Fiducial",
+   "side": "Top",
+   "page_xy_mm": [
+    102.5,
+    146.0
+   ],
+   "xy_mm": [
+    2.5,
+    8.0
+   ],
+   "rot_deg": 0.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_FID_T_3",
+    "Value": "Fiducial",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    2.5,
+    8.0
+   ]
+  },
+  {
+   "ref": "C1_0",
+   "value": "100nF",
+   "fpid": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "Top",
+   "page_xy_mm": [
+    108.6,
+    143.05
+   ],
+   "xy_mm": [
+    8.6,
+    10.95
+   ],
+   "rot_deg": 0.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "C1_0",
+    "Value": "100nF",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung Electro-Mechanics",
+    "JLC_Tier": "basic",
+    "LCSC_Status": "unverified (recalled; check jlcpcb.com/parts before ordering)",
+    "JLC_Rotation": "0",
+    "Temp_Rating": "-55..125 C (X7R); 0.5 mm tall"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+     "resolved": "/usr/share/kicad/3dmodels/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_0-/+3V3_SW",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "Board_0-GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    8.6,
+    10.95
+   ]
+  },
+  {
+   "ref": "KiKit_MB_9_1",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    132.75,
+    111.5
+   ],
+   "xy_mm": [
+    32.75,
+    42.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_9_1",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    32.75,
+    42.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_4_3",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    113.5,
+    132.75
+   ],
+   "xy_mm": [
+    13.5,
+    21.25
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_4_3",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    13.5,
+    21.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_5_2",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    113.5,
+    121.25
+   ],
+   "xy_mm": [
+    13.5,
+    32.75
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_5_2",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    13.5,
+    32.75
+   ]
+  },
+  {
+   "ref": "J1_2",
+   "value": "DRUM CABLE (to fan board E2-J5)",
+   "fpid": "sensor:PicoBlade_53261-0571_EdgeMouth",
+   "side": "Top",
+   "page_xy_mm": [
+    125.2,
+    109.6
+   ],
+   "xy_mm": [
+    25.2,
+    44.4
+   ],
+   "rot_deg": 180.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "J1_2",
+    "Value": "DRUM CABLE (to fan board E2-J5)",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C392176",
+    "MPN": "53261-0571",
+    "Manufacturer": "Molex",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (seen in a web search by the fan-board job 2026-11-28; check jlcpcb.com/parts before ordering)",
+    "JLC_Rotation": "0",
+    "Temp_Rating": "-40..105 C [R8]"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_PicoBlade_53261-0571_1x05-1MP_P1.25mm_Horizontal.step",
+     "resolved": "/usr/share/kicad/3dmodels/Connector_Molex.3dshapes/Molex_PicoBlade_53261-0571_1x05-1MP_P1.25mm_Horizontal.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_2-/+3V3_SW",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "Board_2-GND",
+     "attr": "smd"
+    },
+    {
+     "number": "3",
+     "net": "Board_2-/HALL",
+     "attr": "smd"
+    },
+    {
+     "number": "4",
+     "net": "Board_2-/T_INTAKE",
+     "attr": "smd"
+    },
+    {
+     "number": "5",
+     "net": "Board_2-/T_DECK",
+     "attr": "smd"
+    },
+    {
+     "number": "MP",
+     "net": "",
+     "attr": "smd"
+    },
+    {
+     "number": "MP",
+     "net": "",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    25.2,
+    43.8
+   ]
+  },
+  {
+   "ref": "KiKit_MB_8_3",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    114.5,
+    107.25
+   ],
+   "xy_mm": [
+    14.5,
+    46.75
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_8_3",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    14.5,
+    46.75
+   ]
+  },
+  {
+   "ref": "TP1_2",
+   "value": "3V3",
+   "fpid": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "Top",
+   "page_xy_mm": [
+    109.0,
+    117.6
+   ],
+   "xy_mm": [
+    9.0,
+    36.4
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "TP1_2",
+    "Value": "3V3",
+    "Datasheet": "",
+    "Description": "",
+    "JLC_Assemble": "no"
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_2-/+3V3_SW",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    9.0,
+    36.4
+   ]
+  },
+  {
+   "ref": "KiKit_MB_8_2",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    113.5,
+    107.25
+   ],
+   "xy_mm": [
+    13.5,
+    46.75
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_8_2",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    13.5,
+    46.75
+   ]
+  },
+  {
+   "ref": "KiKit_MB_4_1",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    115.5,
+    132.75
+   ],
+   "xy_mm": [
+    15.5,
+    21.25
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_4_1",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    15.5,
+    21.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_2_2",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    113.5,
+    135.25
+   ],
+   "xy_mm": [
+    13.5,
+    18.75
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_2_2",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    13.5,
+    18.75
+   ]
+  },
+  {
+   "ref": "KiKit_MB_6_3",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    132.75,
+    127.5
+   ],
+   "xy_mm": [
+    32.75,
+    26.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_6_3",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    32.75,
+    26.5
+   ]
+  },
+  {
+   "ref": "KiKit_TO_1",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    102.5,
+    102.5
+   ],
+   "xy_mm": [
+    2.5,
+    51.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": false,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_TO_1",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    2.5,
+    51.5
+   ]
+  },
+  {
+   "ref": "TP4_2",
+   "value": "DECK",
+   "fpid": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "Top",
+   "page_xy_mm": [
+    117.8,
+    110.4
+   ],
+   "xy_mm": [
+    17.8,
+    43.6
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "TP4_2",
+    "Value": "DECK",
+    "Datasheet": "",
+    "Description": "",
+    "JLC_Assemble": "no"
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_2-/T_DECK",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    17.8,
+    43.6
+   ]
+  },
+  {
+   "ref": "TP5_2",
+   "value": "INTAKE",
+   "fpid": "TestPoint:TestPoint_Pad_D1.0mm",
+   "side": "Top",
+   "page_xy_mm": [
+    118.0,
+    115.6
+   ],
+   "xy_mm": [
+    18.0,
+    38.4
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "TP5_2",
+    "Value": "INTAKE",
+    "Datasheet": "",
+    "Description": "",
+    "JLC_Assemble": "no"
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_2-/T_INTAKE",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    18.0,
+    38.4
+   ]
+  },
+  {
+   "ref": "KiKit_MB_1_1",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    115.5,
+    146.75
+   ],
+   "xy_mm": [
+    15.5,
+    7.25
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_1_1",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    15.5,
+    7.25
+   ]
+  },
+  {
+   "ref": "J2_2",
+   "value": "INTAKE PROBE (M-E04)",
+   "fpid": "sensor:PicoBlade_53261-0271_EdgeMouth",
+   "side": "Top",
+   "page_xy_mm": [
+    123.325,
+    116.4
+   ],
+   "xy_mm": [
+    23.325,
+    37.6
+   ],
+   "rot_deg": 0.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "J2_2",
+    "Value": "INTAKE PROBE (M-E04)",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C177225",
+    "MPN": "53261-0271",
+    "Manufacturer": "Molex",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (seen in a web search by the fan-board job 2026-11-28; check jlcpcb.com/parts before ordering)",
+    "JLC_Rotation": "0",
+    "Temp_Rating": "-40..105 C [R8]"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal.step",
+     "resolved": "/usr/share/kicad/3dmodels/Connector_Molex.3dshapes/Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_2-/T_INTAKE",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "Board_2-GND",
+     "attr": "smd"
+    },
+    {
+     "number": "MP",
+     "net": "",
+     "attr": "smd"
+    },
+    {
+     "number": "MP",
+     "net": "",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    23.325,
+    38.2
+   ]
+  },
+  {
+   "ref": "KiKit_MB_8_1",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    112.5,
+    107.25
+   ],
+   "xy_mm": [
+    12.5,
+    46.75
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_8_1",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    12.5,
+    46.75
+   ]
+  },
+  {
+   "ref": "J2_0",
+   "value": "INTAKE PROBE (M-E04)",
+   "fpid": "sensor:PicoBlade_53261-0271_EdgeMouth",
+   "side": "Top",
+   "page_xy_mm": [
+    123.325,
+    144.4
+   ],
+   "xy_mm": [
+    23.325,
+    9.6
+   ],
+   "rot_deg": 0.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "J2_0",
+    "Value": "INTAKE PROBE (M-E04)",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C177225",
+    "MPN": "53261-0271",
+    "Manufacturer": "Molex",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (seen in a web search by the fan-board job 2026-11-28; check jlcpcb.com/parts before ordering)",
+    "JLC_Rotation": "0",
+    "Temp_Rating": "-40..105 C [R8]"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal.step",
+     "resolved": "/usr/share/kicad/3dmodels/Connector_Molex.3dshapes/Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_0-/T_INTAKE",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "Board_0-GND",
+     "attr": "smd"
+    },
+    {
+     "number": "MP",
+     "net": "",
+     "attr": "smd"
+    },
+    {
+     "number": "MP",
+     "net": "",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    23.325,
+    10.2
+   ]
+  },
+  {
+   "ref": "RT1_2",
+   "value": "10k B3380 NTC",
+   "fpid": "sensor:NTC_0402_NCU15",
+   "side": "Top",
+   "page_xy_mm": [
+    116.5,
+    113.0
+   ],
+   "xy_mm": [
+    16.5,
+    41.0
+   ],
+   "rot_deg": -90.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "RT1_2",
+    "Value": "10k B3380 NTC",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C333993",
+    "MPN": "NCU15XH103F6SRC",
+    "Manufacturer": "Murata",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (seen in a web search 2026-11-28; check jlcpcb.com/parts before ordering)",
+    "JLC_Rotation": "0",
+    "Temp_Rating": "-55..150 C [web]; 0.5 mm tall",
+    "Second_Choice": "NCP15XH103F03RC (125 C), C77131 (recalled)"
+   },
+   "models": [
+    {
+     "file": "${KIPRJMOD}/../lib_sensor/3d/NTC_0402_NCU15_envelope.step",
+     "resolved": "/home/user/panhalo/proto/pcb/hall_board/lib_sensor/3d/NTC_0402_NCU15_envelope.step",
+     "exists": false,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "Board_2-/T_DECK",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "Board_2-GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    16.5,
+    41.0
+   ]
+  },
+  {
+   "ref": "KiKit_MB_3_1",
+   "value": "NPTH",
+   "fpid": "NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    132.75,
+    139.5
+   ],
+   "xy_mm": [
+    32.75,
+    14.5
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": true,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_MB_3_1",
+    "Value": "NPTH",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    32.75,
+    14.5
+   ]
+  },
+  {
+   "ref": "KiKit_FID_B_1",
+   "value": "Fiducial",
+   "fpid": "Fiducial",
+   "side": "Bottom",
+   "page_xy_mm": [
+    102.5,
+    108.0
+   ],
+   "xy_mm": [
+    2.5,
+    46.0
+   ],
+   "rot_deg": 180.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_FID_B_1",
+    "Value": "Fiducial",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    2.5,
+    46.0
+   ]
+  },
+  {
+   "ref": "KiKit_FID_B_3",
+   "value": "Fiducial",
+   "fpid": "Fiducial",
+   "side": "Bottom",
+   "page_xy_mm": [
+    102.5,
+    146.0
+   ],
+   "xy_mm": [
+    2.5,
+    8.0
+   ],
+   "rot_deg": 180.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_FID_B_3",
+    "Value": "Fiducial",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    2.5,
+    8.0
+   ]
+  },
+  {
+   "ref": "KiKit_FID_B_2",
+   "value": "Fiducial",
+   "fpid": "Fiducial",
+   "side": "Bottom",
+   "page_xy_mm": [
+    137.5,
+    108.0
+   ],
+   "xy_mm": [
+    37.5,
+    46.0
+   ],
+   "rot_deg": 180.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "KiKit_FID_B_2",
+    "Value": "Fiducial",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    37.5,
+    46.0
+   ]
+  }
+ ],
+ "holes": [
+  {
+   "ref": "KiKit_MB_2_3",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    14.5,
+    18.75
+   ]
+  },
+  {
+   "ref": "KiKit_MB_2_4",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    15.5,
+    18.75
+   ]
+  },
+  {
+   "ref": "KiKit_TO_3",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    1.152,
+    1.152
+   ],
+   "at_mm": [
+    2.5,
+    2.5
+   ]
+  },
+  {
+   "ref": "KiKit_TO_2",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    1.152,
+    1.152
+   ],
+   "at_mm": [
+    37.5,
+    51.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_7_3",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    13.5,
+    35.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_7_4",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    12.5,
+    35.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_2_1",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    12.5,
+    18.75
+   ]
+  },
+  {
+   "ref": "KiKit_MB_9_3",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    32.75,
+    40.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_9_2",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    32.75,
+    41.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_8_4",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    15.5,
+    46.75
+   ]
+  },
+  {
+   "ref": "KiKit_MB_1_2",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    14.5,
+    7.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_7_1",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    15.5,
+    35.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_1_4",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    12.5,
+    7.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_7_2",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    14.5,
+    35.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_1_3",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    13.5,
+    7.25
+   ]
+  },
+  {
+   "ref": "KiKit_TO_4",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    1.152,
+    1.152
+   ],
+   "at_mm": [
+    37.5,
+    2.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_3_3",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    32.75,
+    12.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_6_2",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    32.75,
+    27.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_3_4",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    32.75,
+    11.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_4_4",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    12.5,
+    21.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_5_3",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    14.5,
+    32.75
+   ]
+  },
+  {
+   "ref": "KiKit_MB_6_4",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    32.75,
+    25.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_9_4",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    32.75,
+    39.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_5_1",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    12.5,
+    32.75
+   ]
+  },
+  {
+   "ref": "KiKit_MB_6_1",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    32.75,
+    28.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_4_2",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    14.5,
+    21.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_3_2",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    32.75,
+    13.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_5_4",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    15.5,
+    32.75
+   ]
+  },
+  {
+   "ref": "KiKit_MB_9_1",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    32.75,
+    42.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_4_3",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    13.5,
+    21.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_5_2",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    13.5,
+    32.75
+   ]
+  },
+  {
+   "ref": "KiKit_MB_8_3",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    14.5,
+    46.75
+   ]
+  },
+  {
+   "ref": "KiKit_MB_8_2",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    13.5,
+    46.75
+   ]
+  },
+  {
+   "ref": "KiKit_MB_4_1",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    15.5,
+    21.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_2_2",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    13.5,
+    18.75
+   ]
+  },
+  {
+   "ref": "KiKit_MB_6_3",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    32.75,
+    26.5
+   ]
+  },
+  {
+   "ref": "KiKit_TO_1",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    1.152,
+    1.152
+   ],
+   "at_mm": [
+    2.5,
+    51.5
+   ]
+  },
+  {
+   "ref": "KiKit_MB_1_1",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    15.5,
+    7.25
+   ]
+  },
+  {
+   "ref": "KiKit_MB_8_1",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    12.5,
+    46.75
+   ]
+  },
+  {
+   "ref": "KiKit_MB_3_1",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    0.5,
+    0.5
+   ],
+   "at_mm": [
+    32.75,
+    14.5
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    8.1,
+    9.6
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    27.7,
+    15.45
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    8.6,
+    16.4
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    25.2,
+    15.45
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    21.6,
+    12.0
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    23.95,
+    15.45
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    30.0,
+    10.5
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    21.0,
+    13.0
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    26.45,
+    15.45
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    11.6,
+    13.0
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    30.5,
+    13.8
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    10.0,
+    10.95
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    14.5,
+    10.8
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    23.95,
+    10.55
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    32.0,
+    17.6
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    14.5,
+    15.2
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    27.7,
+    29.45
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    8.1,
+    23.6
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    8.6,
+    30.4
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    25.2,
+    29.45
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    23.95,
+    29.45
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    21.6,
+    26.0
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    14.5,
+    24.8
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    14.5,
+    29.2
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    21.0,
+    27.0
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    26.45,
+    29.45
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    30.0,
+    24.5
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    11.6,
+    27.0
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    30.5,
+    27.8
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    23.95,
+    24.55
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    10.0,
+    24.95
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    32.0,
+    31.6
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    8.1,
+    37.6
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    27.7,
+    43.45
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    25.2,
+    43.45
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    8.6,
+    44.4
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    21.6,
+    40.0
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    23.95,
+    43.45
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    14.5,
+    38.8
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    10.0,
+    38.95
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    30.5,
+    41.8
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    32.0,
+    45.6
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    14.5,
+    43.2
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    21.0,
+    41.0
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    26.45,
+    43.45
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    11.6,
+    41.0
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    30.0,
+    38.5
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    23.95,
+    38.55
+   ]
+  }
+ ],
+ "track_widths_mm": [
+  0.2,
+  0.3
+ ],
+ "vias": [
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_0-/+3V3_SW"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_0-/+3V3_SW"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_0-/HALL"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_0-/HALL"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_0-/T_INTAKE"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_0-/T_INTAKE"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_0-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_0-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_0-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_0-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_0-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_0-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_0-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_0-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_0-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_0-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_1-/+3V3_SW"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_1-/+3V3_SW"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_1-/HALL"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_1-/HALL"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_1-/T_INTAKE"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_1-/T_INTAKE"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_1-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_1-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_1-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_1-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_1-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_1-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_1-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_1-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_1-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_1-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_2-/+3V3_SW"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_2-/+3V3_SW"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_2-/HALL"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_2-/HALL"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_2-/T_INTAKE"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_2-/T_INTAKE"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_2-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_2-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_2-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_2-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_2-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_2-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_2-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_2-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_2-GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "Board_2-GND"
+  }
+ ],
+ "stackup_source": "KiCad default (no stack-up in the board file)",
+ "stackup": [],
+ "dielectric_mm": 0.71,
+ "zones": [
+  {
+   "net": "Board_1-GND",
+   "layer": "F.Cu",
+   "filled": true
+  },
+  {
+   "net": "Board_2-GND",
+   "layer": "F.Cu",
+   "filled": true
+  },
+  {
+   "net": "Board_0-GND",
+   "layer": "F.Cu",
+   "filled": true
+  },
+  {
+   "net": "Board_0-GND",
+   "layer": "B.Cu",
+   "filled": true
+  },
+  {
+   "net": "Board_1-GND",
+   "layer": "B.Cu",
+   "filled": true
+  },
+  {
+   "net": "Board_2-GND",
+   "layer": "B.Cu",
+   "filled": true
+  }
+ ]
+}

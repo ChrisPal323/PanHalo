@@ -1,0 +1,463 @@
+{
+  "_meta": {
+    "title": "PanHalo V2 after the airflow fix (lead decisions sections 10 and 12; CAD V4 as built)",
+    "date": "2026-11-23",
+    "coordinates": "z = 0 at the glass top surface at the hole edge (r = 46 mm), z positive up; r from the lid axis. SI units (m, Pa, W, kg) unless a key says otherwise.",
+    "sources": "LD = docs/V2_lead_decisions.md (binding; section 12 supersedes 10 and 11, section 10 supersedes 8 and 9 where they differ). CAD = cad/out_v4/checks.txt and cad/PARAMS_v4.md (as built; LD 12.2 item 10 makes them the authority for dimensions and areas). FIX-INT = analysis/cfd/fix interior study (cases fix_int_*, interior_results.md, winner_geometry.json; winner fix_int_step50w). FIX-EXT = analysis/cfd/fix exterior study (exterior_results.json, 30-degree seam). SD = docs/V2_design_spec.md. ASSUMED = chosen here, listed in README V2F.6 with its range. ESTIMATE values are marked as such.",
+    "flow_convention": "Q (L/s) = room air drawn into the lid, referred to 25 C / 50 % RH room air (as the D3 configuration). The make-up air reaches the hub warmer than the room (FIX-EXT) but carries the room's water content; the exhaust mass flow is rho_room * Q + evaporated water.",
+    "variants": "This file is the baseline ('fix_10_12'). The D3 configuration (LD 9.2 flat mini-pleat cartridge behind a radial perforated band, down-gap and U-turn, 4 mm slot exit at r 74, 5 mm reveal) is kept for the record in data/v2_final.json: v2_final.load_v2(variant='d3_radial_band'); the superseded LD 8.3 radial pack as variant 'radial_8_3'."
+  },
+  "configuration": "fix_10_12",
+  "ambient": {
+    "T_C": 25.0,
+    "p_Pa": 101325.0,
+    "RH": 0.5,
+    "T_makeup_C": null,
+    "makeup_model": "exterior_cfd",
+    "_note": "makeup_model 'exterior_cfd': the make-up air temperature at the hub follows the exterior fix study (makeup_air below), as LD 12.1 item 3 rules. T_makeup_C (a number) overrides it (used for the 25 C comparison with the interior CFD and for the gas-hob corner)."
+  },
+  "makeup_air": {
+    "results": "../cfd/fix/exterior_results.json",
+    "cases": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "Q_out_Lps": {
+      "low": 3.0,
+      "medium": 4.0,
+      "high": 6.0
+    },
+    "Q_makeup_Lps": {
+      "low": 2.9,
+      "medium": 3.9,
+      "high": 5.9
+    },
+    "_source": "FIX-EXT recommended drum (seam aimed 30 degrees up), still 25 C room, pan wall 180 C: make-up air mass-flow mean at the hub annulus top 41.0 / 36.7 / 32.5 C at Low / Medium / High, 0.0 % exhaust drawn back (LD 12.1). The rise over the room comes from the pan's outer wall (about 69 W into the air at Medium) and is fitted here as rise = c Q_makeup^d through the three runs (d about -1.06: nearly a constant heat into a varying flow). Read from the results file at run time; between the runs it is an interpolation, outside 2.9-5.9 L/s an extrapolation (flagged)."
+  },
+  "duty_Lps": {
+    "Low": 3.0,
+    "Medium": 4.0,
+    "High": 6.0,
+    "_source": "LD D5, 9.3: Low 3.0, Medium 4.0, High 6.0 L/s; Medium is a firmware set-point tunable between 3.6 and 4.0 L/s (LD 9.3, 11.5)"
+  },
+  "medium_tuning_Lps": [
+    3.6,
+    3.65,
+    3.7,
+    3.75,
+    3.8,
+    3.85,
+    3.9,
+    3.95,
+    4.0
+  ],
+  "pan": {
+    "T_floor_C": 230.0,
+    "T_wall_C": 180.0,
+    "evap_gps": 0.3,
+    "T_vapour_C": 100.0,
+    "T_gas_cap_C": 150.0,
+    "_source": "Design state of LD 10.5 and the fix CFD: 230 C pan floor, 180 C pan wall, seated rim, 0.3 g/s water. Vapour enters the gas at 100 C (as the D3 model). T_gas_cap_C as data/v2_final.json."
+  },
+  "glass": {
+    "D_m": 0.28,
+    "t_m": 0.003,
+    "R_sphere_m": 0.172,
+    "r_hole_m": 0.046,
+    "_source": "LD 8.2; CAD glass check: R 172, edge z -65.81 (top) / -71.07 (underside)"
+  },
+  "rim_seats": {
+    "r_m": [
+      0.128,
+      0.139,
+      0.149,
+      0.158
+    ],
+    "label": [
+      "10 in",
+      "11 in",
+      "12 in",
+      "12.5 in"
+    ],
+    "z_plane_10in_m": -0.073,
+    "z_plane_m": [
+      -0.073,
+      -0.073,
+      -0.073,
+      -0.073
+    ],
+    "_source": "LD 10.2 item 1: one seat plane z -73 for all pans (CAD: spread of the four seat planes 0.00 mm)"
+  },
+  "dome_volume": {
+    "V_ref_L": 5.0,
+    "pan_depth_m": [
+      0.045,
+      0.048,
+      0.052,
+      0.055
+    ],
+    "pan_floor_r_m": [
+      0.1,
+      0.11,
+      0.12,
+      0.128
+    ],
+    "_source": "V_ref = LD 8.7 ('about 5 litres'); the fix CFD dome is 4.86 L on its 12 in pan (50 mm deep). Pan depths and floor radii ASSUMED as data/v2_final.json; basket underside = dish z -43 inside r 41, cone to (50, -36), flange -36 -> -37 at r 74 (CAD)."
+  },
+  "makeup": {
+    "layout": "drum_nozzle",
+    "shadow_gap": {
+      "r_m": 0.0615,
+      "A_m2": 0.001893,
+      "h_vertical_m": 0.0052,
+      "K": 0.5,
+      "_source": "CAD: shadow gap drum edge / glass at r 61.5, 5.2 mm vertical (4.90 normal), 18.93 cm2. K 0.5: sharp-edged entry from the room (Idelchik), as the D3 inlet gap"
+    },
+    "skirt_path": {
+      "A_min_m2": 0.00179,
+      "K": 0.3,
+      "K_range": [
+        0.15,
+        1.0
+      ],
+      "_source": "CAD: path under the drum skirt and over the hub step, narrowest 17.90 cm2 at r 61.0 (4.74 mm); hub step rounded R3 (LD 12.1 item 2, CAD step_round 3.0). K 0.3 on the narrowest velocity for the turn under the skirt chamfer and the rounded step (ESTIMATE, Idelchik smooth-step range 0.15-0.4; 1.0 = sharp corners like the exterior CFD's placeholder path, which lost about 10 Pa at Medium in total)"
+    },
+    "deck_channel": {
+      "r_in_m": 0.042,
+      "r_out_m": 0.054,
+      "h_m": 0.0065,
+      "_source": "CAD V4: deck underside z +10.2 outboard of r 38.5, hub flange top z +3.7 -> 6.5 mm (17.15 cm2 at r 42), from the hub flange edge r 54 in to the annulus r 42"
+    },
+    "annulus": {
+      "r_i_m": 0.0365,
+      "r_o_m": 0.042,
+      "L_m": 0.0107,
+      "ribs": 6,
+      "rib_t_m": 0.0012,
+      "K_entry": 0.5,
+      "_source": "CAD: hub annulus r 36.5-42 net of 6 ribs 13.17 cm2 (LD 12.2 item 10), z +3.7 to -7.0; K_entry 0.5 = 90-degree turn down into the annulus with the R3 round on the sleeve top (as D3)"
+    },
+    "slot": {
+      "profile": "geometric",
+      "r_in_m": 0.042,
+      "r_out_m": 0.074,
+      "roof": {
+        "sleeve_r_m": 0.04475,
+        "sleeve_z_m": -0.007,
+        "nut_r_m": 0.056,
+        "nut_z_m": -0.009,
+        "nut_lip_r_m": 0.0657
+      },
+      "floor": {
+        "r0_m": 0.042,
+        "z0_m": -0.0135,
+        "r1_m": 0.074,
+        "z1_m": -0.0179
+      },
+      "h_in_m": 0.0065,
+      "h_out_m": null,
+      "K_turn": 0.7,
+      "K_exit": 0.0,
+      "posts": 6,
+      "post_d_m": 0.003,
+      "r_posts_m": 0.058,
+      "K_posts": 0.3,
+      "_source": "CAD V4: cap cone straight from (42, -13.5) to (74, -17.9) so the slot stays 4 mm or more upstream of the lip (LD 10.2 item 4); slot 6.50 mm at r 42, 6.34 mm at the posts r 58 (21.98 cm2 net), 4.10 mm at r 74 (19.08 cm2). Roof as D3 (sleeve end z -7.0 with an R2.4 inner round, nut line to z -9.0 at r 56, nut lip meets the glass at r 65.7). K_turn 0.7 under the sleeve end (as D3); the exit loss moves to the nozzle element (K_exit 0 here)"
+    },
+    "nozzle": {
+      "r_m": 0.0755,
+      "gap_m": 0.002,
+      "ribs": 12,
+      "rib_w_m": 0.001,
+      "A_net_m2": 0.000925,
+      "K_contraction": 0.05,
+      "K_ribs": 0.05,
+      "K_exit": 1.0,
+      "_source": "LD 12.2 item 4 and CAD: 2.00 mm at the lip crest r 75.5, set by 12 ribs 1.0 mm wide that touch the glass, 9.25 cm2 net (4.33 m/s at 4 L/s on the room-air basis). Contraction from the 4.10 mm slot (19.08 cm2) to 2.0 mm: K 0.05 on the exit velocity (Idelchik smooth convergent, area ratio 0.48); rib blockage drag K 0.05 (ESTIMATE, 2.5 % blockage); exit K 1.0 (the jet's dynamic pressure is lost in the dome). The make-up K-sum is calibrated against the interior fix CFD (calibration below)"
+    },
+    "check_skirt": {
+      "fitted": false,
+      "dp_open_Pa": 1.5,
+      "Q_full_open_Lps": 0.5,
+      "_source": "LD 9.2: not in the baseline"
+    },
+    "calibration": {
+      "results_dir": "../cfd/fix/cases",
+      "case": "fix_int_step50w",
+      "check_cases": [
+        "fix_int_step50_Q3",
+        "fix_int_step50",
+        "fix_int_base",
+        "fix_int_step40",
+        "fix_int_step50_fine",
+        "fix_int_noz15",
+        "fix_int_noz3",
+        "fix_cpl_Q4",
+        "fix_cpl_Q3"
+      ],
+      "applies_to": "resolved",
+      "_source": "C on the part of the make-up K-sum the interior fix CFD resolves (annulus friction, turn under the sleeve end, slot friction, nozzle contraction and exit); the shadow gap, skirt path, deck channel and the turn into the annulus are the CFD's own lumped entry (K 0.94 on the annulus velocity, an assumption it shares with this model) and stay uncalibrated. C = (CFD dome mean under-pressure - CFD entry loss) / (the same rules applied to the CFD's geometry at the CFD's 25 C make-up air); computed in v2_final.makeup_calibration_fix"
+    }
+  },
+  "cfd_fix_as_modelled": {
+    "_source": "Geometry and conditions of the interior fix CFD (FIX-INT: interior_geom.py FIXDEF, interior_run.py, winner_geometry.json 'as_modelled'), used only to calibrate this model against it",
+    "T_makeup_C": 25.0,
+    "Q_seep_Lps": 0.1,
+    "entry_K": 0.94,
+    "annulus": {
+      "r_i_m": 0.0365,
+      "r_o_m": 0.042,
+      "L_m": 0.0107,
+      "ribs": 0,
+      "rib_t_m": 0.0
+    },
+    "sleeve_z_m": -0.007,
+    "slot_profile_from": "../cfd/fix/winner_geometry.json",
+    "nozzle": {
+      "r_m": 0.076,
+      "gap_m": 0.002,
+      "ribs": 0,
+      "land_m": 0.0025
+    },
+    "cone": {
+      "top": [
+        0.05,
+        -0.036
+      ],
+      "bottom": [
+        0.041,
+        -0.043
+      ],
+      "open_frac": 0.4,
+      "hole_d_m": 0.003,
+      "sheet_t_m": 0.00035,
+      "mesh_on": "gross"
+    },
+    "flange_underside_z_m": [
+      -0.036,
+      -0.036
+    ],
+    "dish_top_z_m": -0.042,
+    "media_area_m2": 0.108,
+    "pleat_factor": 1.082,
+    "pack_channel_contraction": false,
+    "t_cap_m": 0.001,
+    "cap_flat_inside_r_m": 0.042,
+    "chimney_entry_r_m": 0.033,
+    "chimney_entry_h_m": 0.0065,
+    "honeycomb_L_m": 0.022
+  },
+  "rim": {
+    "seep_Lps_at_10Pa": 0.1,
+    "seep_range_Lps_at_10Pa": [
+      0.05,
+      0.25
+    ],
+    "_source": "As data/v2_final.json (laminar seepage, ESTIMATE). The fix CFD fixed the seepage at 0.10 L/s."
+  },
+  "basket": {
+    "type": "stepped_cone",
+    "r_m": 0.074,
+    "sheet_t_m": 0.00035,
+    "cone_top": [
+      0.05,
+      -0.036
+    ],
+    "cone_bottom": [
+      0.041,
+      -0.043
+    ],
+    "flange_underside_z_m": [
+      -0.036,
+      -0.037
+    ],
+    "dish_underside_z_m": -0.043,
+    "perforation": {
+      "hole_d_m": 0.0015,
+      "pitch_m": 0.002,
+      "rows": 5,
+      "holes": 717,
+      "band_from_top_m": 0.00106,
+      "band_length_m": 0.00875,
+      "_source": "LD 12.2 items 1-2, CAD: cone (50, -36) to (41, -43), 38 degrees, 11.40 mm slant, 32.6 cm2 gross; R1.5 T2.0 (60-degree staggered), 5 rows, 717 holes, 12.67 cm2 open in an 8.75 mm band starting 1.06 mm below the bend; 0.35 mm 304 sheet. Loss: Idelchik thick-edged perforated plate (panhalo_model.K_perforated) at the band's own open fraction (0.504), on the band approach velocity"
+    },
+    "K_turn": 0.0,
+    "_source": "LD 12.2 item 1: drum dia 148 solid to z -36, flange r 50-74 (underside -36 at r 50, -37 at r 74), perforated cone r 50 -> 41, solid dish r < 41 (underside z -43). No down-gap: the frame seals on the basket ledge (LD 10.2 item 3)"
+  },
+  "flame_trap": {
+    "layers": 2,
+    "mesh_per_inch": 40.0,
+    "wire_d_m": 0.00018,
+    "mesh_face_m2": 0.002868,
+    "flow_area": "holed_band",
+    "_source": "LD 12.2 item 2, CAD: 2 x 40-mesh 304 sleeve on the inside of the cone, mesh face 28.68 cm2. Central: the flow crosses the mesh over the holed band (25.1 cm2; the 0.5 mm webs between holes are bridged within the 0.6 mm sleeve). Bound: the whole mesh face (28.68 cm2). Idelchik screen (low-Re form), as D3"
+  },
+  "cartridge": {
+    "type": "flat_minipleat_updraft",
+    "media": "MERV15_glass",
+    "t_media_m": 0.00055,
+    "tip_min_m": 0.0002,
+    "field_d_m": 0.138,
+    "frame_d_m": 0.146,
+    "pleat_depth_m": 0.01,
+    "pleat_pitch_m": 0.0025,
+    "A_gross_m2": 0.1082,
+    "A_gross_source": "CAD V4 (checks.txt 'pleat media (field dia 138, pitch 2.5, depth 10)' 1082.27 cm2): mid-surface of the folded media inside the 138 mm field = solid volume / thickness, folds with their real radius (LD 12.2 item 10: 0.108 m2). The sharp-fold formula A_face 2 s / pitch would give 0.1206 m2",
+    "potting_wick_m": 0.0015,
+    "potting_wick_range_m": [
+      0.0005,
+      0.003
+    ],
+    "comb": {
+      "n": 2,
+      "w_m": 0.0014,
+      "y_m": 0.03,
+      "blocked_frac": 0.5,
+      "blocked_frac_range": [
+        0.0,
+        1.0
+      ]
+    },
+    "usable_frac": null,
+    "_net_area": "Net media = gross x (1 - perimeter potting band - comb teeth). Potting: the PU/silicone potting (CAD ring r 69-69.9) wicks into the pleat ends; a 1.5 mm band inside the field edge is taken as blanked (ASSUMED, range 0.5-3 mm). Comb teeth: two moulded ribs 1.4 mm wide across the pleats at y = +-30 mm (CAD) sit in the dirty-side grooves; half the media they cover is taken as blanked (ASSUMED, range none to all). Replaces the D3 model's flat 90 % usable fraction.",
+    "z_pack_top_m": -0.021,
+    "z_pack_bottom_m": -0.031,
+    "dish_top_z_m": -0.04265,
+    "K_plenum": 0.5,
+    "plenum_inner_frac": "geometric",
+    "r_chimney_m": 0.033,
+    "chimney_entry_A_m2": 0.001503,
+    "chimney_narrowest_A_m2": 0.001552,
+    "r_chimney_out_m": 0.035,
+    "t_cap_m": 0.0012,
+    "cap_inner_top_z_m": -0.0127,
+    "cap_inner_flat_r_m": 0.04,
+    "K_clean": "calibrated",
+    "distributed_friction": true,
+    "_source": "LD 10.2 item 3, 12.2, CAD: flat mini-pleat pack, field dia 138 (r 69), z -31 to -21 (10 mm), pitch 2.5 mm, frame dia 146 sealing on the basket ledge (no annular down-gap). Media F9/E10-low glass laminate with two PET scrims, 0.55 mm (SD 5.2 / row 31; CAD draws 0.40 mm). Dirty plenum: 4.65 mm over the flange at r 50 rising to 5.65 mm at r 74, 11.6 mm over the dish (CAD). Clean plenum: wedge between the pack top and the cap underside (cap 1.2 mm, CAD cap_t; cap top raised to z -12.7 inside r 40 for the flared mouth), chimney entry 15.03 cm2 at r 33 (7.25 mm), narrowest 15.52 cm2 at r 37.9 (CAD). K_plenum 0.5 on the entry velocity of the flange ring plenum (ESTIMATE, as D3's plenum distribution); K_clean of the turn up into the chimney fitted to the interior fix CFD (v2_final.fume_calibration_fix)"
+  },
+  "honeycomb": {
+    "d_m": 0.066,
+    "L_m": 0.022,
+    "cpsi": 200.0,
+    "wall_m": 0.0003,
+    "fRe_coeff": 28.45,
+    "K_minor": 1.0,
+    "Sh": 3.5,
+    "D_25_m2s": 8e-06,
+    "bulk_density_gcm3": 0.35,
+    "_source": "CAD: honeycomb face dia 66, 34.21 cm2, 22 mm long (z -13.75 to +8.25); 200 cpsi as SD 5.2 / data/v2_final.json"
+  },
+  "guard": {
+    "d_m": 0.0739,
+    "open_frac": 0.63,
+    "hole_d_m": 0.004,
+    "t_m": 0.0005,
+    "_source": "CAD: perforated 304 guard r 36.95, 4 mm holes on 4.8 mm hex pitch (63 % open), 0.5 mm"
+  },
+  "eye": {
+    "d_m": 0.052,
+    "hub_d_m": 0.032,
+    "K": 0.15,
+    "_source": "LD 12.2 item 10, CAD: impeller eye dia 52 net of the hub cup dia 32 = 13.19 cm2 (the D3 model used the full 21.2 cm2); bellmouth K 0.15 on the net eye velocity (as D3)"
+  },
+  "seam": {
+    "r_m": 0.0615,
+    "A_net_m2": 0.001348,
+    "angle_deg": 30.0,
+    "L_m": 0.0065,
+    "w_normal_m": 0.00372,
+    "K": 1.2,
+    "_source": "LD 12.1 item 1, 12.2 item 9, CAD: one seam round the drum, passage 30 degrees above horizontal, 6.5 mm long, 3.72 mm wide normal to the flow, 13.48 cm2 net of 4 struts (face opening z +18.45 to +23.0). Collector + exit K 1.2 on the net seam velocity (as D3's collector + reveal) plus laminar friction in the passage"
+  },
+  "heat_pickup": {
+    "source": "fix_cfd",
+    "results_dir": "../cfd/fix/cases",
+    "level_case": "fix_int_step50w",
+    "exponent_cases": [
+      "fix_int_step50_Q3",
+      "fix_int_step50"
+    ],
+    "check_cases": [
+      "fix_int_step50_fine",
+      "fix_int_step50_hot",
+      "fix_int_step50_sc",
+      "fix_int_base",
+      "fix_int_noz15",
+      "fix_int_noz3",
+      "fix_int_step40"
+    ],
+    "coupled_cases": [
+      "fix_cpl_Q3",
+      "fix_cpl_Q4"
+    ],
+    "drive_cases": {
+      "180": "T_Q5_pan180",
+      "230": "T_Q5",
+      "260": "T_Q5_pan260"
+    },
+    "cfd_results": "../cfd/results.json",
+    "older_exponent_cases": [
+      "T_Q3",
+      "T_Q5",
+      "T_Q7p5"
+    ],
+    "_source": "FIX-INT. Basis, when present and closed (energy imbalance < 0.1 %): the coupled runs fix_cpl_Q3 / fix_cpl_Q4 (winner geometry fix_int_step50w with the exterior CFD's warm make-up air, 41.0 / 36.7 C, LD 12.1 item 3): in-lid heat (H_net_out) 127.5 / 152.9 W at 3 / 4 L/s, reproduced exactly; their flow exponent is taken after converting both to 25 C make-up air with the drive exponent. Fallback: the interior study's 25 C runs (164.6 W at 4 L/s on the winner, 145.1 / 164.0 W at 3 / 4 L/s on the same-pattern step50). Warmer or cooler make-up air than the run's and other pan temperatures: P x ((T_floor - T_makeup) / (230 - 25))^n with n fitted to the reviewed older-geometry runs at 180 / 230 / 260 C (pan floor and wall raised together, room 25 C): an ESTIMATE that the make-up temperature acts like the pan temperature on the heat flow; the coupled and the 25 C runs check it (each other within about 1-3 %). Above 4 L/s the flow exponent is extrapolated (band: the older-geometry exponent). Band on the heat: +10 % (ESTIMATE of the RANS heat-transfer uncertainty) with steam; low edge: dry (no steam).",
+    "coupled_level_case": "fix_cpl_Q4",
+    "coupled_max_imbalance_pct": 0.1
+  },
+  "gas_hob": {
+    "T_makeup_C": 45.0,
+    "heat_factor": 1.3,
+    "_source": "SD 6.3 assumption (LOW confidence). Gas is not validated (LD 12.1 item 4): the warm-air mechanism of FIX-EXT would carry flame gases to the inlet more strongly"
+  },
+  "electrical": {
+    "cell": "liion_18650_3000",
+    "usable_window": 0.8,
+    "spec_window": 0.7,
+    "eol_frac": 0.8,
+    "boost_eff_5V": 0.9,
+    "boost_eff_12V": 0.88,
+    "driver_eff": 0.9,
+    "electronics_W": 0.12,
+    "derating_limit_W": 8.0,
+    "cook_min": 15.0,
+    "typical_cook": {
+      "Medium": 10.0,
+      "High": 2.0,
+      "Low": 5.0
+    },
+    "_source": "As data/v2_final.json (one 3.0 Ah 18650, 80 % window; spec 6.4 user-visible window 70 % reported alongside; docs/electronics.md B7: fan + 0.12 W auxiliary, cell power = load / 90 %; 8 W fan derating limit). The boost converter moves to the deck board (LD 12.1 item 5); the path efficiency is unchanged in B7"
+  },
+  "custom_fan": {
+    "id": "custom_bc80_v2",
+    "wire_to_air": 0.24,
+    "wire_to_air_range": [
+      0.18,
+      0.28
+    ],
+    "P_fixed_W": 0.1,
+    "medium_speed_cap_rpm": null,
+    "medium_setpoint_Lps": 3.65,
+    "setpoint_speed_cap_rpm": null,
+    "cap_rule_frac": 0.9,
+    "_source": "As data/v2_final.json. Speed caps are recomputed for this geometry with the spec rule (SD 5.3.4): the cap is the speed at which Medium still delivers 90 % of its set-point with the media resistance doubled. 3.65 L/s = the D3 prototype set-point (LD 9.3: Medium tunable 3.6-4.0 L/s)"
+  },
+  "fans_compare": [
+    "custom_bc80_v2",
+    "samesky_cbm7530bf_150",
+    "samesky_cbm7530bf_160",
+    "delta_bfb1012l",
+    "delta_bfb1012m",
+    "delta_bfb1012vh",
+    "delta_bfb0712hh",
+    "v1_blower"
+  ],
+  "v1": {
+    "hole_d_m": 0.006,
+    "filter_face_m2": 0.0057,
+    "pad_dense_Pa_s_m": 186.0,
+    "_source": "As data/v2_final.json"
+  }
+}

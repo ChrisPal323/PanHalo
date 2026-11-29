@@ -1,0 +1,2053 @@
+{
+ "checks": [
+  {
+   "cat": "interference",
+   "name": "M-E02:power-board / BP-35:cable-12way",
+   "value": 214.5646089767685,
+   "unit": "mm3",
+   "requirement": "allowed: the cable's plug sits inside the power board's parts envelope",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "interference",
+   "name": "pairs with a common volume over 0.02 mm3 (111 pairs tested of 1035, 6 s)",
+   "value": 0,
+   "unit": "pairs",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "sweeps",
+   "name": "step 23: hub lifts out of the dome (G1 with it), nut off, worst common volume",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "sweeps",
+   "name": "step 23: clamp nut screws off downward (thread not drawn: straight pull), worst common volume",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "sweeps",
+   "name": "step 29: cartridge + basket: turn -20 deg, pull down 0.5..60, worst common volume",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "sweeps",
+   "name": "  control: same without the turn (the bayonet must hold)",
+   "value": 6.588966992129282,
+   "unit": "mm3",
+   "requirement": "> 0",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "sweeps",
+   "name": "step 28: basket pulled down off the cartridge (detent not drawn), worst common volume",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "sweeps",
+   "name": "step 37: drum (whole puck) off the hub: turn +30 deg, lift 0.5..30, worst common volume",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "sweeps",
+   "name": "  control: same without the turn (the bayonet must hold)",
+   "value": 78.80161572754409,
+   "unit": "mm3",
+   "requirement": "> 0",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "sweeps",
+   "name": "step 32: drum top (with plate, power board, probe) lifts off the lower drum, worst common volume",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "sweeps",
+   "name": "step 30: blower lifts out of the lower drum, worst common volume",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "sweeps",
+   "name": "step 35: head (shell, board, ring, caps, pack) lifts off the neck, worst common volume",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "sweeps",
+   "name": "step 36: head board lifts out of the head shell, worst common volume",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "sweeps",
+   "name": "sweep time",
+   "value": 79.71969151496887,
+   "unit": "s",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "M-FB01 / M-H01: drum (hooks) to hub (lugs): class M",
+   "value": 0.6000000000000001,
+   "unit": "mm",
+   "requirement": ">= 0.59",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "M-FB04 / M-C03: guard clamp ring to chimney (the drum turns over it): class M",
+   "value": 0.5999999999999979,
+   "unit": "mm",
+   "requirement": ">= 0.59",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "SR-06 / M-C03: G3 ring to chimney: class M",
+   "value": 0.5999999999999929,
+   "unit": "mm",
+   "requirement": ">= 0.59",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "M-F01 / BP-06: guard to carbon (spec D1: 3 mm)",
+   "value": 3.280000000000001,
+   "unit": "mm",
+   "requirement": ">= 3.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "M-F01 / M-C03: guard to chimney bosses",
+   "value": 0.6500000000000004,
+   "unit": "mm",
+   "requirement": ">= 0.60",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "M-E03 / BP-11: sensor tab underside to the magnets (the Hall element sits 4.3 above the magnet face)",
+   "value": 3.3299999999999983,
+   "unit": "mm",
+   "requirement": ">= 3.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "BP-01 / M-FB01: worst-case blower to the drum (datum ribs: class S)",
+   "value": 0.29999999999999716,
+   "unit": "mm",
+   "requirement": ">= 0.29",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "BP-01 / M-E03: worst-case blower bottom to the sensor tab's Hall",
+   "value": 1.1000000000000014,
+   "unit": "mm",
+   "requirement": ">= 0.40",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "BP-01 / BP-12: blower to the fire thermostat",
+   "value": 1.9108572613788937,
+   "unit": "mm",
+   "requirement": ">= 1.50",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "M-E02 / M-T01: power board envelope to the neck bore",
+   "value": 0.4999999999999962,
+   "unit": "mm",
+   "requirement": ">= 0.40",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "BP-17 / BP-01: countersunk board screws to the blower's top face (flush heads)",
+   "value": 0.05000000000000426,
+   "unit": "mm",
+   "requirement": ">= 0.02",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "M-E02 / M-G01: power board envelope to the head floor",
+   "value": 0.5,
+   "unit": "mm",
+   "requirement": ">= 0.40",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "M-E01 / M-G01: head board to the shell (it sits on the posts)",
+   "value": 0.030000000000001137,
+   "unit": "mm",
+   "requirement": ">= 0.02",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "BP-03 / M-G01: worst-case battery pack to the head shell",
+   "value": 0.2689437438233926,
+   "unit": "mm",
+   "requirement": ">= 0.20",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "BP-03 / M-E01: battery pack top to the head board (1.5 insulation gap)",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.40",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "M-E01 / M-G04: head board (LEDs) to the light ring",
+   "value": 0.20000000000000284,
+   "unit": "mm",
+   "requirement": ">= 0.15",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "M-K01 / M-D01: basket to the dome",
+   "value": 4.9915727026378915,
+   "unit": "mm",
+   "requirement": ">= 2.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "M-K01 / M-C04: basket ledge to the filter frame (G10 joint: gap 0.05, land 2.0)",
+   "value": 0.05000000000000071,
+   "unit": "mm",
+   "requirement": ">= 0.02",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "M-K01 / M-C01: basket rim to the cap (V4: 0.3)",
+   "value": 0.3000000000000007,
+   "unit": "mm",
+   "requirement": ">= 0.25",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "M-D05 / M-D01: clamp ring inner edge to the dome's curved surface, normal to it (radial gap 1.45: centring +-1.5)",
+   "value": 1.1725154676327783,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "SR-03 / M-D01: upper gasket to the dome",
+   "value": 0.030000000000001137,
+   "unit": "mm",
+   "requirement": ">= 0.03",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "M-H02 / M-C01: nut posts to the cap (the 12 ribs are the only stop)",
+   "value": 0.6934751878917089,
+   "unit": "mm",
+   "requirement": ">= 0.69",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "clearances",
+   "name": "BP-16/18/19 / M-D01: inner rim nuts to the dome",
+   "value": 13.440132614684387,
+   "unit": "mm",
+   "requirement": ">= 3.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D01 dome (CNC_PLASTIC): declared wall",
+   "value": 3.0,
+   "unit": "mm",
+   "requirement": ">= 1.50",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D01 dome (CNC_PLASTIC): declared hole",
+   "value": 10.0,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D01 dome: thinnest wall of profile 'dome' (at r,z (129.79, -52.9); 1 mm from corners ignored)",
+   "value": 2.980830842469207,
+   "unit": "mm",
+   "requirement": ">= 1.50 (CNC_PLASTIC)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D01 dome: size 300 x 300 x 68 in the CNC_PLASTIC envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D02 seat-ring (SHEET): declared wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D02 seat-ring (SHEET): declared hole",
+   "value": 3.4,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D02 seat-ring: thinnest wall of profile '' (at r,z (115.0, -71.0); 1 mm from corners ignored)",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 0.50 (SHEET)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D02 seat-ring: size 336 x 336 x 1 in the SHEET envelope 800 x 800 x 6",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D03 band-inner (SHEET): declared wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D03 band-inner (SHEET): declared hole",
+   "value": 3.4,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D03 band-inner: thinnest wall of profile '' (at r,z (115.0, -73.5); 1 mm from corners ignored)",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 0.50 (SHEET)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D03 band-inner: size 242 x 242 x 1 in the SHEET envelope 800 x 800 x 6",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D04 band-outer (SHEET): declared wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D04 band-outer (SHEET): declared hole",
+   "value": 3.4,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D04 band-outer: thinnest wall of profile '' (at r,z (163.5, -73.5); 1 mm from corners ignored)",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 0.50 (SHEET)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D04 band-outer: size 336 x 336 x 1 in the SHEET envelope 800 x 800 x 6",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D05 clamp-ring (SHEET): declared wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D05 clamp-ring (SHEET): declared hole",
+   "value": 3.4,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D05 clamp-ring: thinnest wall of profile '' (at r,z (141.5, -64.5); 1 mm from corners ignored)",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 0.50 (SHEET)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-D05 clamp-ring: size 336 x 336 x 1 in the SHEET envelope 800 x 800 x 6",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-H01 hub (MJF): declared wall",
+   "value": 1.2,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-H01 hub (MJF): declared hole",
+   "value": 0.0,
+   "unit": "mm",
+   "requirement": ">= 0.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-H01 hub: thinnest wall of profile 'hub_sleeve_flange' (at r,z (52.84, -0.81); 1 mm from corners ignored)",
+   "value": 1.054149756776796,
+   "unit": "mm",
+   "requirement": ">= 1.00 (MJF)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-H01 hub: thinnest wall of profile 'hub_well' (at r,z (36.5, -4.5); 1 mm from corners ignored)",
+   "value": 1.2999999999999972,
+   "unit": "mm",
+   "requirement": ">= 1.00 (MJF)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-H01 hub: size 110 x 108 x 16 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-H02 clamp-nut: thinnest wall of profile 'nut' (at r,z (49.0, -4.43); 1 mm from corners ignored)",
+   "value": 5.100000000000001,
+   "unit": "mm",
+   "requirement": ">= 1.00 (MJF)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-H02 clamp-nut: size 133 x 133 x 15 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-C03 chimney (MJF): declared wall",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-C03 chimney: thinnest wall of profile 'chimney' (at r,z (35.0, -12.75); 1 mm from corners ignored)",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.00 (MJF)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-C03 chimney: size 71 x 71 x 23 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-C01 cartridge-cap (CNC_PLASTIC): declared wall",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.50",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-C01 cartridge-cap (CNC_PLASTIC): declared rib",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.50",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-C01 cartridge-cap: thinnest wall of profile 'cap' (at r,z (74.74, -17.23); 1 mm from corners ignored)",
+   "value": 0.9100133371724604,
+   "unit": "mm",
+   "requirement": ">= 1.50 (CNC_PLASTIC)",
+   "ok": false,
+   "tracked": true
+  },
+  {
+   "cat": "process rules",
+   "name": "M-C01 cartridge-cap: size 152 x 152 x 8 in the CNC_PLASTIC envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-C04 filter-frame (MJF): declared wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-C04 filter-frame: thinnest wall of profile 'frame' (at r,z (73.0, -29.75); 1 mm from corners ignored)",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 1.00 (MJF)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-C04 filter-frame: size 146 x 146 x 10 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-K01 basket (CNC_METAL): declared wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-K01 basket (CNC_METAL): declared web",
+   "value": 0.8124617078405976,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-K01 basket (CNC_METAL): declared hole",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-K01 basket: thinnest wall of profile 'basket' (at r,z (72.19, -37.57); 1 mm from corners ignored)",
+   "value": 0.999133073092347,
+   "unit": "mm",
+   "requirement": ">= 0.80 (CNC_METAL)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-K01 basket: size 149 x 149 x 23 in the CNC_METAL envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-K02 mesh-retainer (SHEET): declared wall",
+   "value": 0.5,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-K02 mesh-retainer: size 96 x 96 x 1 in the SHEET envelope 800 x 800 x 6",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-FB01 lower-drum-B (MJF): declared wall",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-FB01 lower-drum-B (MJF): declared hole",
+   "value": 3.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-FB01 lower-drum-B (MJF): declared lip",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-FB01 lower-drum-B: thinnest wall of profile 'drum_base' (at r,z (61.5, 1.39); 1 mm from corners ignored)",
+   "value": 1.125,
+   "unit": "mm",
+   "requirement": ">= 1.00 (MJF)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-FB01 lower-drum-B: size 123 x 123 x 45 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-F01 guard (SHEET): declared wall",
+   "value": 0.5,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-F01 guard (SHEET): declared hole",
+   "value": 4.0,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-F01 guard (SHEET): declared web",
+   "value": 0.7999999999999998,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-F01 guard: size 74 x 74 x 0 in the SHEET envelope 800 x 800 x 6",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-FB04 guard-clamp-ring (MJF): declared wall",
+   "value": 1.7999999999999972,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-FB04 guard-clamp-ring: size 75 x 75 x 3 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-T01 drum-top-neck-B (MJF): declared wall",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-T01 drum-top-neck-B (MJF): declared strut",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-T01 drum-top-neck-B (MJF): declared hole",
+   "value": 3.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-T01 drum-top-neck-B: thinnest wall of profile 'drum_top' (at r,z (45.71, 46.35); 1 mm from corners ignored)",
+   "value": 1.4902990089846024,
+   "unit": "mm",
+   "requirement": ">= 1.00 (MJF)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-T01 drum-top-neck-B: size 123 x 123 x 35 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-T02 plate (CNC_METAL): declared wall",
+   "value": 2.0,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-T02 plate (CNC_METAL): declared hole",
+   "value": 3.4,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-T02 plate: size 58 x 58 x 2 in the CNC_METAL envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-G01 head-shell (MJF): declared wall",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-G01 head-shell (MJF): declared hole",
+   "value": 3.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-G01 head-shell: thinnest wall of profile 'head_shell' (at r,z (1.0, 60.0); 1 mm from corners ignored)",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.00 (MJF)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-G01 head-shell: size 86 x 86 x 26 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-G04 light-ring: thinnest wall of profile 'ring' (at r,z (42.0, 86.6); 1 mm from corners ignored)",
+   "value": 2.0000000000000036,
+   "unit": "mm",
+   "requirement": ">= 1.50 (CNC_PLASTIC)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-G04 light-ring: size 86 x 86 x 3 in the CNC_PLASTIC envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-G02 top-cap (MJF): declared wall",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-G02 top-cap: size 77 x 77 x 2 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-G03 button-cap (MJF): declared wall",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-G03 button-cap (MJF): declared gap",
+   "value": 0.6,
+   "unit": "mm",
+   "requirement": ">= 0.60",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "process rules",
+   "name": "M-G03 button-cap: size 44 x 44 x 2 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "shadow gap - drum foot z 0.14 at r 61.5, 5.25 vertical",
+   "value": 18.929437426783924,
+   "unit": "cm2",
+   "requirement": "V4 18.93, -0.00 (-0.0 %), kept within 1 %",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "inlet path under the skirt - narrowest at r 61.0, 4.74 mm",
+   "value": 17.89569342481287,
+   "unit": "cm2",
+   "requirement": "V4 17.90, -0.00 (-0.0 %), kept within 1 %",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "under-deck channel r 42",
+   "value": 17.15309588860027,
+   "unit": "cm2",
+   "requirement": "V4 17.15, +0.00 (+0.0 %), kept within 1 %",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "hub annulus",
+   "value": 13.167826281873934,
+   "unit": "cm2",
+   "requirement": "V4 13.17, -0.00 (-0.0 %), kept within 1 %",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "slot inlet r 42",
+   "value": 17.153095888600273,
+   "unit": "cm2",
+   "requirement": "V4 17.15, +0.00 (+0.0 %), kept within 1 %",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "slot at the posts r 58 - nut lip line from the P1 collar (lid engineer to confirm)",
+   "value": 21.455239381430022,
+   "unit": "cm2",
+   "requirement": "V4 21.98, -0.52 (-2.4 %), moved",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "air-wash nozzle - ribs 1.0 -> 1.5 wide (R1 6.6)",
+   "value": 9.127609813841175,
+   "unit": "cm2",
+   "requirement": "V4 9.25, -0.12 (-1.3 %), moved",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "cone open area - 116 radial slots 1.5 wide, surface area (V4 measure); through-area normal to the 1.0 wall 11.53",
+   "value": 12.887298639857399,
+   "unit": "cm2",
+   "requirement": "V4 12.67, +0.22 (+1.7 %), moved",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "dirty plenum over the dish r 41 - dish 1.0 thick grows upward (food room kept)",
+   "value": 28.33716573537993,
+   "unit": "cm2",
+   "requirement": "V4 30.01, -1.67 (-5.6 %), moved",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "dirty plenum over the flange r 50",
+   "value": 14.608405839192535,
+   "unit": "cm2",
+   "requirement": "V4 14.61, -0.00 (-0.0 %), kept within 1 %",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "pleat media - 46 pleats at 3.0 (rule 8.6), gross (net about 855)",
+   "value": 904.442364066709,
+   "unit": "cm2",
+   "requirement": "V4 1082.27, -177.83 (-16.4 %), moved",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "clean plenum entry r 33",
+   "value": 15.032520847427161,
+   "unit": "cm2",
+   "requirement": "V4 15.03, +0.00 (+0.0 %), kept within 1 %",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "honeycomb face",
+   "value": 34.21194399759285,
+   "unit": "cm2",
+   "requirement": "V4 34.21, +0.00 (+0.0 %), kept within 1 %",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "carbon top to guard (V4 1.25; spec D1 3.0)",
+   "value": 3.25,
+   "unit": "mm",
+   "requirement": ">= 3.0",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "fan eye - Module B: guard open area under the dia 47 inlet + the 3.5 mm radial approach (blower inlet itself 17.3, UNCONFIRMED)",
+   "value": 16.094452237985767,
+   "unit": "cm2",
+   "requirement": "V4 13.19, +2.90 (+22.0 %), moved",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "seam entry - 120 deg arc at r 55.2, 11.25 normal",
+   "value": 13.006193585861743,
+   "unit": "cm2",
+   "requirement": "V4 13.04, -0.03 (-0.3 %), moved",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "seam net - at r 58.35, net of 2 struts of 1.5",
+   "value": 13.410894850272332,
+   "unit": "cm2",
+   "requirement": "V4 13.43, -0.02 (-0.1 %), moved",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "seam exit - on the drum face r 61.5",
+   "value": 14.49059611468292,
+   "unit": "cm2",
+   "requirement": "V4 14.36, +0.13 (+0.9 %), moved",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow areas",
+   "name": "blower corner gaps (feed the seam beyond the corners): each",
+   "value": 1.8332413427913952,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "seam (rule 8)",
+   "name": "seam arc (120 to 180 deg, centred away from the pan handle at +x)",
+   "value": 120.0,
+   "unit": "deg",
+   "requirement": "120-180, centre 180",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "seam (rule 8)",
+   "name": "seam passage angle",
+   "value": 30.0,
+   "unit": "deg",
+   "requirement": "30 +-3",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "seam (rule 8)",
+   "name": "seam passage length along the flow",
+   "value": 7.274613391789281,
+   "unit": "mm",
+   "requirement": ">= 6 (CFD B)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "seam (rule 8)",
+   "name": "seam net area at the struts / at the entry / at the exit",
+   "value": "13.41 / 13.01 / 14.49",
+   "unit": "cm2",
+   "requirement": ">= 13.0 everywhere",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "seam (rule 8)",
+   "name": "seam lower lip: wall normal to the passage / edge as printed",
+   "value": "1.5 / 0.3-0.5",
+   "unit": "mm",
+   "requirement": "1.5 / sharp (rule 8.13: as printed accepted)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "seam (rule 8)",
+   "name": "ramp from the blower outlet's lower edge to the seam floor",
+   "value": 30.027946536576188,
+   "unit": "deg",
+   "requirement": "about 30",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "drum and heights (rule 8)",
+   "name": "drum outside diameter",
+   "value": 123.0,
+   "unit": "mm",
+   "requirement": "123 (131 at most)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "drum and heights (rule 8)",
+   "name": "drum height over CAD V4 (cap-band edge z 45.0 vs 27.0)",
+   "value": 18.0,
+   "unit": "mm",
+   "requirement": "about 17-18",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "drum and heights (rule 8)",
+   "name": "blower corner (with tolerance) to the drum's inner wall",
+   "value": 5.764909882991809,
+   "unit": "mm",
+   "requirement": ">= 1.5 (class K)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "drum and heights (rule 8)",
+   "name": "blower inlet face above the guard (axial clearance; datasheet value UNCONFIRMED)",
+   "value": 3.5,
+   "unit": "mm",
+   "requirement": "info (>= 3, est.)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "drum and heights (rule 8)",
+   "name": "crawl space over the blower for the drum wires (inside r 40)",
+   "value": 2.0,
+   "unit": "mm",
+   "requirement": ">= 1.8",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "drum and heights (rule 8)",
+   "name": "power board parts top / head underside",
+   "value": "59.5 / 60.0",
+   "unit": "mm",
+   "requirement": "parts below the head",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "drum and heights (rule 8)",
+   "name": "GRIP-HEAD TOP above the pan rim (seat plane)",
+   "value": 162.5,
+   "unit": "mm",
+   "requirement": "<= about 163",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "drum and heights (rule 8)",
+   "name": "finger room under the head at r 40 (drum top to head underside)",
+   "value": 13.0,
+   "unit": "mm",
+   "requirement": ">= 10",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "drum and heights (rule 8)",
+   "name": "neck outside diameter / head diameter x height",
+   "value": "56 / 86 x 29.5",
+   "unit": "mm",
+   "requirement": "<= 56 / <= 86 x 29.5",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "basket (rule 8)",
+   "name": "wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": "1.0-1.2",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "basket (rule 8)",
+   "name": "radial slots: count / width / length along the cone",
+   "value": "116 / 1.5 / 7.81",
+   "unit": "",
+   "requirement": "1.5 wide",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "basket (rule 8)",
+   "name": "cone open area (surface, as V4 measured its holes)",
+   "value": 12.887298639857399,
+   "unit": "cm2",
+   "requirement": ">= 12.7",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "basket (rule 8)",
+   "name": "cone through-area for a flow crossing the 1.0 wall along its normal (thick-wall effect)",
+   "value": 11.53378815165078,
+   "unit": "cm2",
+   "requirement": "info (+about 2 Pa at Medium, est.)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "basket (rule 8)",
+   "name": "web between slots at their inner end / outer end",
+   "value": "0.81 / 1.07",
+   "unit": "mm",
+   "requirement": ">= 0.8 (machined metal wall)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "basket (rule 8)",
+   "name": "lowest slot edge above the dish floor (inner surface, vertical)",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 1.0 (V4 rule)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "basket (rule 8)",
+   "name": "highest slot edge below the cone/flange corner (along the cone)",
+   "value": 0.9000000000000004,
+   "unit": "mm",
+   "requirement": ">= 0.9 (V4 rule)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "basket (rule 8)",
+   "name": "food room under the dish (seat plane to the dish underside)",
+   "value": 30.0,
+   "unit": "mm",
+   "requirement": ">= 30.0 (rule 7.2)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "basket (rule 8)",
+   "name": "food room under the flange, inner / outer edge",
+   "value": "36.35 / 35.35",
+   "unit": "mm",
+   "requirement": "V4 37.0 / 36.0 (0.65 less: OPEN for the lead)",
+   "ok": false,
+   "tracked": true
+  },
+  {
+   "cat": "basket (rule 8)",
+   "name": "POM cap skirt over the 6061 basket, +80 K: extra squeeze on the seal / detent (radial)",
+   "value": 0.50808,
+   "unit": "mm",
+   "requirement": "info: cold 0.6, hot 1.1 on the 3.18 cord",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "rim (rule 8)",
+   "name": "stack: silicone / seat ring / bands / clamp ring",
+   "value": "2.0 / 1.0 / 1.0 / 1.0",
+   "unit": "mm",
+   "requirement": "2.0 / 1.0 / 1.0 / 1.0",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "rim (rule 8)",
+   "name": "seat plane (silicone underside in the pan band)",
+   "value": -73.0,
+   "unit": "mm",
+   "requirement": "-73.0 kept",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "rim (rule 8)",
+   "name": "no screw head, nut or band inside the pan-contact band r 125-162",
+   "value": "121.0 / 162.5",
+   "unit": "mm",
+   "requirement": "inner <= 125, outer >= 162",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "rim (rule 8)",
+   "name": "dome flange r (inner surface meets it) / outer",
+   "value": "138.40 / 150.0",
+   "unit": "mm",
+   "requirement": "info (arch 136.7-150)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "rim (rule 8)",
+   "name": "spacer + washer = gap between the rings over the flange",
+   "value": 5.5,
+   "unit": "mm",
+   "requirement": "5.5",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "mass (rule 8)",
+   "name": "dome: Dome (machined PC)",
+   "value": 280.3,
+   "unit": "g",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "mass (rule 8)",
+   "name": "rim: Rim stack (rings, silicone, gaskets, hardware)",
+   "value": 421.3,
+   "unit": "g",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "mass (rule 8)",
+   "name": "hub: Hub, clamp nut, G1, G2",
+   "value": 47.3,
+   "unit": "g",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "mass (rule 8)",
+   "name": "cartridge: Cartridge (cap, chimney, frame, carbon, pack, magnets)",
+   "value": 91.3,
+   "unit": "g",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "mass (rule 8)",
+   "name": "basket: Basket, mesh, retainer",
+   "value": 77.8,
+   "unit": "g",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "mass (rule 8)",
+   "name": "drum: Module B drum (lower drum, drum top + neck, guard, seals, blower, plate, sensors)",
+   "value": 203.8,
+   "unit": "g",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "mass (rule 8)",
+   "name": "power: Power board and its screws",
+   "value": 15.9,
+   "unit": "g",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "mass (rule 8)",
+   "name": "head: Grip head (shell, ring, caps, head board, battery, cable, screws)",
+   "value": 115.0,
+   "unit": "g",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "mass (rule 8)",
+   "name": "not_drawn: Not drawn (estimates)",
+   "value": 27.5,
+   "unit": "g",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "mass (rule 8)",
+   "name": "MASS of P1 with Module B (blower at its worst-case 100 g)",
+   "value": 1280.2,
+   "unit": "g",
+   "requirement": "<= 1,300",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "run",
+   "name": "time",
+   "value": 144.03112721443176,
+   "unit": "s",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  }
+ ],
+ "flow_areas": [
+  {
+   "section": "shadow gap",
+   "p1": 18.93,
+   "v4": 18.93,
+   "diff": "-0.00 (-0.0 %)",
+   "kept": true,
+   "note": "drum foot z 0.14 at r 61.5, 5.25 vertical"
+  },
+  {
+   "section": "inlet path under the skirt",
+   "p1": 17.9,
+   "v4": 17.9,
+   "diff": "-0.00 (-0.0 %)",
+   "kept": true,
+   "note": "narrowest at r 61.0, 4.74 mm"
+  },
+  {
+   "section": "under-deck channel r 42",
+   "p1": 17.15,
+   "v4": 17.15,
+   "diff": "+0.00 (+0.0 %)",
+   "kept": true,
+   "note": ""
+  },
+  {
+   "section": "hub annulus",
+   "p1": 13.17,
+   "v4": 13.17,
+   "diff": "-0.00 (-0.0 %)",
+   "kept": true,
+   "note": ""
+  },
+  {
+   "section": "slot inlet r 42",
+   "p1": 17.15,
+   "v4": 17.15,
+   "diff": "+0.00 (+0.0 %)",
+   "kept": true,
+   "note": ""
+  },
+  {
+   "section": "slot at the posts r 58",
+   "p1": 21.46,
+   "v4": 21.98,
+   "diff": "-0.52 (-2.4 %)",
+   "kept": false,
+   "note": "nut lip line from the P1 collar (lid engineer to confirm)"
+  },
+  {
+   "section": "air-wash nozzle",
+   "p1": 9.13,
+   "v4": 9.25,
+   "diff": "-0.12 (-1.3 %)",
+   "kept": false,
+   "note": "ribs 1.0 -> 1.5 wide (R1 6.6)"
+  },
+  {
+   "section": "cone open area",
+   "p1": 12.89,
+   "v4": 12.67,
+   "diff": "+0.22 (+1.7 %)",
+   "kept": false,
+   "note": "116 radial slots 1.5 wide, surface area (V4 measure); through-area normal to the 1.0 wall 11.53"
+  },
+  {
+   "section": "dirty plenum over the dish r 41",
+   "p1": 28.34,
+   "v4": 30.01,
+   "diff": "-1.67 (-5.6 %)",
+   "kept": false,
+   "note": "dish 1.0 thick grows upward (food room kept)"
+  },
+  {
+   "section": "dirty plenum over the flange r 50",
+   "p1": 14.61,
+   "v4": 14.61,
+   "diff": "-0.00 (-0.0 %)",
+   "kept": true,
+   "note": ""
+  },
+  {
+   "section": "pleat media",
+   "p1": 904.44,
+   "v4": 1082.27,
+   "diff": "-177.83 (-16.4 %)",
+   "kept": false,
+   "note": "46 pleats at 3.0 (rule 8.6), gross (net about 855)"
+  },
+  {
+   "section": "clean plenum entry r 33",
+   "p1": 15.03,
+   "v4": 15.03,
+   "diff": "+0.00 (+0.0 %)",
+   "kept": true,
+   "note": ""
+  },
+  {
+   "section": "honeycomb face",
+   "p1": 34.21,
+   "v4": 34.21,
+   "diff": "+0.00 (+0.0 %)",
+   "kept": true,
+   "note": ""
+  },
+  {
+   "section": "fan eye",
+   "p1": 16.09,
+   "v4": 13.19,
+   "diff": "+2.90 (+22.0 %)",
+   "kept": false,
+   "note": "Module B: guard open area under the dia 47 inlet + the 3.5 mm radial approach (blower inlet itself 17.3, UNCONFIRMED)"
+  },
+  {
+   "section": "seam entry",
+   "p1": 13.01,
+   "v4": 13.04,
+   "diff": "-0.03 (-0.3 %)",
+   "kept": false,
+   "note": "120 deg arc at r 55.2, 11.25 normal"
+  },
+  {
+   "section": "seam net",
+   "p1": 13.41,
+   "v4": 13.43,
+   "diff": "-0.02 (-0.1 %)",
+   "kept": false,
+   "note": "at r 58.35, net of 2 struts of 1.5"
+  },
+  {
+   "section": "seam exit",
+   "p1": 14.49,
+   "v4": 14.36,
+   "diff": "+0.13 (+0.9 %)",
+   "kept": false,
+   "note": "on the drum face r 61.5"
+  }
+ ],
+ "mass_budget": [
+  {
+   "group": "dome",
+   "label": "Dome (machined PC)",
+   "items": [
+    [
+     "M-D01",
+     "dome",
+     280.3,
+     "CAD volume"
+    ]
+   ],
+   "mass": 280.3
+  },
+  {
+   "group": "rim",
+   "label": "Rim stack (rings, silicone, gaskets, hardware)",
+   "items": [
+    [
+     "M-D02",
+     "seat-ring",
+     127.5,
+     "CAD volume"
+    ],
+    [
+     "M-D03",
+     "band-inner",
+     13.6,
+     "CAD volume"
+    ],
+    [
+     "M-D04",
+     "band-outer",
+     14.9,
+     "CAD volume"
+    ],
+    [
+     "M-D05",
+     "clamp-ring",
+     71.0,
+     "CAD volume"
+    ],
+    [
+     "SR-01",
+     "silicone-ring",
+     105.6,
+     "CAD volume"
+    ],
+    [
+     "SR-02",
+     "dome-gasket-lower",
+     15.6,
+     "CAD volume"
+    ],
+    [
+     "SR-03",
+     "dome-gasket-upper",
+     13.3,
+     "CAD volume"
+    ],
+    [
+     "BP-16/18/19",
+     "rim-hardware-inner",
+     20.0,
+     "fixed (bought / estimate)"
+    ],
+    [
+     "BP-16/19/29",
+     "rim-hardware-outer",
+     39.8,
+     "fixed (bought / estimate)"
+    ]
+   ],
+   "mass": 421.3
+  },
+  {
+   "group": "hub",
+   "label": "Hub, clamp nut, G1, G2",
+   "items": [
+    [
+     "M-H01",
+     "hub",
+     19.1,
+     "CAD volume"
+    ],
+    [
+     "M-H02",
+     "clamp-nut",
+     20.5,
+     "CAD volume"
+    ],
+    [
+     "SR-04",
+     "hub-gasket-G1",
+     2.1,
+     "CAD volume"
+    ],
+    [
+     "SR-05",
+     "hub-gasket-G2",
+     5.6,
+     "CAD volume"
+    ]
+   ],
+   "mass": 47.3
+  },
+  {
+   "group": "cartridge",
+   "label": "Cartridge (cap, chimney, frame, carbon, pack, magnets)",
+   "items": [
+    [
+     "M-C01",
+     "cartridge-cap",
+     33.8,
+     "CAD volume"
+    ],
+    [
+     "M-C03",
+     "chimney",
+     7.2,
+     "CAD volume"
+    ],
+    [
+     "M-C04",
+     "filter-frame",
+     6.2,
+     "CAD volume"
+    ],
+    [
+     "BP-06",
+     "carbon-plug",
+     24.0,
+     "fixed (bought / estimate)"
+    ],
+    [
+     "BP-05",
+     "pleat-pack",
+     20.0,
+     "fixed (bought / estimate)"
+    ],
+    [
+     "BP-11",
+     "magnets",
+     0.1,
+     "fixed (bought / estimate)"
+    ]
+   ],
+   "mass": 91.3
+  },
+  {
+   "group": "basket",
+   "label": "Basket, mesh, retainer",
+   "items": [
+    [
+     "M-K01",
+     "basket",
+     70.5,
+     "CAD volume"
+    ],
+    [
+     "BP-28",
+     "mesh-sleeve",
+     4.3,
+     "CAD volume"
+    ],
+    [
+     "M-K02",
+     "mesh-retainer",
+     3.0,
+     "CAD volume"
+    ]
+   ],
+   "mass": 77.8
+  },
+  {
+   "group": "drum",
+   "label": "Module B drum (lower drum, drum top + neck, guard, seals, blower, plate, sensors)",
+   "items": [
+    [
+     "M-FB01",
+     "lower-drum-B",
+     47.9,
+     "CAD volume"
+    ],
+    [
+     "M-FB04",
+     "guard-clamp-ring",
+     1.4,
+     "CAD volume"
+    ],
+    [
+     "SR-06",
+     "G3-seal",
+     0.5,
+     "CAD volume"
+    ],
+    [
+     "M-F01",
+     "guard",
+     7.2,
+     "CAD volume"
+    ],
+    [
+     "BP-01",
+     "blower",
+     100.0,
+     "fixed (bought / estimate)"
+    ],
+    [
+     "BP-42",
+     "blower-sponge",
+     1.2,
+     "CAD volume"
+    ],
+    [
+     "M-E03",
+     "sensor-tab",
+     1.0,
+     "fixed (bought / estimate)"
+    ],
+    [
+     "BP-12",
+     "fire-thermostat",
+     2.0,
+     "fixed (bought / estimate)"
+    ],
+    [
+     "BP-04",
+     "exhaust-probe",
+     3.0,
+     "fixed (bought / estimate)"
+    ],
+    [
+     "M-T01",
+     "drum-top-neck-B",
+     24.7,
+     "CAD volume"
+    ],
+    [
+     "M-T02",
+     "plate",
+     13.3,
+     "CAD volume"
+    ],
+    [
+     "BP-30",
+     "gap-pad",
+     1.6,
+     "CAD volume"
+    ]
+   ],
+   "mass": 203.8
+  },
+  {
+   "group": "power",
+   "label": "Power board and its screws",
+   "items": [
+    [
+     "M-E02",
+     "power-board",
+     12.0,
+     "fixed (bought / estimate)"
+    ],
+    [
+     "BP-17",
+     "power-board-screws",
+     3.9,
+     "fixed (bought / estimate)"
+    ]
+   ],
+   "mass": 15.9
+  },
+  {
+   "group": "head",
+   "label": "Grip head (shell, ring, caps, head board, battery, cable, screws)",
+   "items": [
+    [
+     "M-G01",
+     "head-shell",
+     22.9,
+     "CAD volume"
+    ],
+    [
+     "M-G04",
+     "light-ring",
+     3.3,
+     "CAD volume"
+    ],
+    [
+     "M-G02",
+     "top-cap",
+     4.6,
+     "CAD volume"
+    ],
+    [
+     "M-G03",
+     "button-cap",
+     2.3,
+     "CAD volume"
+    ],
+    [
+     "M-E01",
+     "head-board",
+     15.0,
+     "fixed (bought / estimate)"
+    ],
+    [
+     "BP-03",
+     "battery-pack",
+     56.0,
+     "fixed (bought / estimate)"
+    ],
+    [
+     "SR-07",
+     "pack-foam",
+     0.5,
+     "CAD volume"
+    ],
+    [
+     "BP-35",
+     "cable-12way",
+     6.0,
+     "fixed (bought / estimate)"
+    ],
+    [
+     "BP-16",
+     "head-screws",
+     4.4,
+     "fixed (bought / estimate)"
+    ]
+   ],
+   "mass": 115.0
+  },
+  {
+   "group": "not_drawn",
+   "label": "Not drawn (estimates)",
+   "items": [
+    [
+     "-",
+     "wires in the drum (blower leads, tab cable) and probe lead spare",
+     6.0,
+     "estimate"
+    ],
+    [
+     "-",
+     "screws, nuts and washers outside the rim: drum top x5, guard ring, tab peg, plate hooks spare, head board x4",
+     12.0,
+     "estimate"
+    ],
+    [
+     "-",
+     "cartridge small parts: O-ring cord, chimney and frame gaskets, 6 x M3 screws",
+     4.0,
+     "estimate"
+    ],
+    [
+     "-",
+     "cell probe (in the head), foil tape, polyimide sheet, cable ties",
+     4.0,
+     "estimate"
+    ],
+    [
+     "-",
+     "light-ring dividers, exhaust-probe clip, grommet",
+     1.5,
+     "estimate"
+    ]
+   ],
+   "mass": 27.5
+  }
+ ],
+ "mass_total_g": 1280.2
+}

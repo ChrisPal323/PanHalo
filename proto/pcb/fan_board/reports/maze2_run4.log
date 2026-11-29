@@ -1,0 +1,66 @@
+maze: +3V3_SW: joined [J5.1, U6.1, U6.8, R30.1, R27.1, C31.1] with 24.6 mm, 1 via(s), width 0.15
+maze: +3V3_SW: joined [R10.1, U4.4, C14.1, R24.1, R23.1] with 0.2 mm, 1 via(s), width 0.15; ripped up parts of ['T_INTAKE']
+maze: +3V3_SW: joined [R10.1, U4.4, C14.1, R24.1, R26.1, R23.1] with 4.7 mm, 0 via(s), width 0.15
+maze: +3V3_SW: joined [R10.1, U5.8, U4.4, C14.1, R24.1, R26.1, R23.1, C26.1] with 13.3 mm, 1 via(s), width 0.15
+maze: +3V3_SW: joined [J5.1, J4.1, C25.1, U6.1, U6.8, R30.1, R27.1, C31.1] with 10.9 mm, 0 via(s), width 0.15
+maze: +3V3_SW: joined [R20.1, R10.1, U5.8, U4.4, C14.1, R24.1, R26.1, R23.1, C26.1] with 10.2 mm, 1 via(s), width 0.15
+maze: +3V3_SW: joined [R25.1] with 1.5 mm, 0 via(s), width 0.15; ripped up parts of ['T_DECK']
+maze: +3V3_SW: joined [R14.1] with 30.5 mm, 2 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: +3V3_SW: joined [R11.1] with 7.1 mm, 0 via(s), width 0.15
+maze: DRVOFF: joined [R15.2] with 1.2 mm, 0 via(s), width 0.15
+maze: DRVOFF: joined [R15.2, R14.2] with 2.3 mm, 0 via(s), width 0.15
+maze: DRVOFF: joined [U1.21] with 1.0 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: DRV_AVDD: joined [TP8.1] with 1.8 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: DRV_AVDD: joined [R16.1, TP8.1] with 56.6 mm, 4 via(s), width 0.15; ripped up parts of ['DRVOFF', 'DRV_SDA', 'SHUNT_P']
+maze: DRV_AVDD: joined [U1.27, C24.1] with 10.4 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'SPEED']
+maze: DRV_BRAKE: joined [U1.35] with 9.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SOX']
+maze: DRV_SCL: joined [U1.31] with 1.5 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD']
+maze: DRV_SDA: joined [U1.30] with 5.6 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD']
+maze: DRV_SOX: joined [U1.38] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_BRAKE']
+maze: DRV_SPEED: joined [U1.28, R19.1] with 2.7 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [JP1.1] with 0.8 mm, 0 via(s), width 0.15
+maze: EFUSE_EN: joined [TP15.1] with 38.0 mm, 2 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'T_DECK', 'T_INTAKE']
+maze: FG_NFAULT: joined [R20.2] with 13.9 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_AVDD', 'DRV_SDA']
+maze: FG_NFAULT: joined [U1.40] with 14.4 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL', 'DRV_SOX']
+maze: FG_NFAULT: joined [U1.29] with 2.9 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'DRV_SPEED']
+maze: HALL: joined [R15.1] with 1.7 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF']
+maze: SCL: joined [J4.4] with 6.8 mm, 1 via(s), width 0.15
+maze: SDA: joined [J4.3] with 18.6 mm, 1 via(s), width 0.15; ripped up parts of ['T_INTAKE']
+maze: SDA: joined [U4.6] with 2.3 mm, 0 via(s), width 0.15; ripped up parts of ['SCL']
+maze: SDA: joined [U5.9, U4.6] with 24.6 mm, 1 via(s), width 0.15; ripped up parts of ['+9V', 'EFUSE_EN', 'STEPUP_COMP', 'T_EXH']
+maze: SHUNT_P: joined [U4.1] with 7.5 mm, 2 via(s), width 0.15; ripped up parts of ['DRV_AVDD']
+maze: SPEED: joined [R18.1] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED']
+maze: STEPUP_COMP: joined [U2.18] with 1.5 mm, 1 via(s), width 0.15; ripped up parts of ['SDA', 'STEPUP_FB', 'STEPUP_ILIM']
+maze: STEPUP_FB: joined [U2.17] with 1.6 mm, 0 via(s), width 0.15; ripped up parts of ['STEPUP_COMP']
+maze: STEPUP_ILIM: joined [U2.19] with 1.6 mm, 0 via(s), width 0.15
+maze: T_DECK: joined [U5.6] with 3.1 mm, 0 via(s), width 0.15
+maze: T_DECK: joined [R25.2, U5.6] with 1.9 mm, 1 via(s), width 0.15
+maze: T_DECK: joined [C29.1] with 1.8 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW']
+maze: T_EXH: joined [U5.4, C27.1, R23.2] with 0.7 mm, 1 via(s), width 0.15
+maze: T_INTAKE: joined [J5.4] with 60.6 mm, 2 via(s), width 0.15
+maze: T_INTAKE: joined [U5.5] with 6.5 mm, 0 via(s), width 0.15
+maze: T_TEST: joined [U5.7] with 22.6 mm, 2 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'T_DECK']
+maze: T_TEST: joined [TP18.1] with 27.4 mm, 1 via(s), width 0.15; ripped up parts of ['EFUSE_EN', 'GND', 'T_DECK']
+maze: T_TEST: joined [R26.2] with 1.9 mm, 0 via(s), width 0.15; ripped up parts of ['T_INTAKE']
+maze: DRVOFF: joined [R15.2, R14.2] with 13.7 mm, 2 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: DRVOFF: joined [U1.21] with 1.1 mm, 0 via(s), width 0.15; ripped up parts of ['HALL']
+maze: +3V3_SW: joined [R14.1] with 32.3 mm, 2 via(s), width 0.15; ripped up parts of ['EFUSE_EN']
+maze: DRV_AVDD: joined [TP8.1] with 1.5 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SCL']
+maze: DRV_AVDD: joined [R16.1, TP8.1] with 27.3 mm, 1 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'FG_NFAULT']
+maze: DRV_AVDD: joined [U1.27, C24.1] with 7.8 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED', 'FG_NFAULT', 'SPEED']
+maze: DRV_BRAKE: joined [R17.1] with 2.4 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SDA: joined [U1.30] with 13.9 mm, 1 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SCL', 'FG_NFAULT', 'T_DECK']
+maze: DRV_SCL: joined [U1.31] with 12.0 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SDA']
+maze: DRV_SOX: joined [U1.38] with 7.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_BRAKE', 'FG_NFAULT']
+maze: DRV_SPEED: joined [R18.2] with 0.9 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD']
+maze: DRV_SPEED: joined [R19.1] with 1.6 mm, 0 via(s), width 0.15
+maze: DRV_SPEED: joined [U1.28, R19.1] with 2.7 mm, 0 via(s), width 0.15
+maze: SCL: joined [U5.10] with 1.0 mm, 0 via(s), width 0.15; ripped up parts of ['SDA']
+maze: +9V: joined [TP2.1] with 26.1 mm, 1 via(s), width 0.3; ripped up parts of ['DRV_SCL']
+maze: EFUSE_EN: joined [TP15.1] with 32.1 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'T_TEST']
+maze: SDA: joined [U4.6] with 6.5 mm, 0 via(s), width 0.15
+maze: SDA: joined [U5.9] with 1.6 mm, 0 via(s), width 0.15; ripped up parts of ['SCL']
+maze: STEPUP_COMP: joined [U2.18] with 0.6 mm, 1 via(s), width 0.15; ripped up parts of ['SDA', 'STEPUP_FB', 'STEPUP_ILIM', 'T_INTAKE']
+maze: T_DECK: joined [R25.2, C29.1] with 3.2 mm, 0 via(s), width 0.15; ripped up parts of ['T_TEST']
+maze: T_DECK: joined [R25.2, U5.6, C29.1] with 22.4 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'EFUSE_EN', 'STEPUP_COMP', 'T_TEST']
+DONE

@@ -1,0 +1,2 @@
+intended nets 51, exported named nets 51, differences 0
+independent pin table: 128 pins checked, 0 differ

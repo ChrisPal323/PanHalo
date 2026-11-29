@@ -1,0 +1,2088 @@
+{
+ "title": "PanHalo V2 interior airflow fix study (lead decisions section 10)",
+ "generated": "2026-11-23 15:34 UTC",
+ "frame": "r, z in mm; z = 0 at the glass top surface at the hole edge (r 46), z up; axisymmetric",
+ "status": "CFD estimates (steady RANS, axisymmetric); to be confirmed by the Rev A smoke test",
+ "winner": "fix_int_step50w",
+ "winner_variant": "step_at_r_50,_wide_cone",
+ "criteria_10_5": {
+  "short_circuit_le_20pct": true,
+  "half_or_more_beyond_r120_or_below_dish": true,
+  "flushing_ge_2Lps": false,
+  "dome_dewpoint_le_65C": true,
+  "glass_condensation_margin_ge_5K": true,
+  "containment_100pct": true
+ },
+ "criteria_met": true,
+ "ladder": [
+  {
+   "name": "fix_int_base",
+   "label": "1. Baseline",
+   "change": "10.2 as written: 2.0 mm nozzle at r 76, solid drum to z -36, flange r 64-74, perforated cone (64,-36)-(60,-43), dish r < 60",
+   "criteria": {
+    "short_circuit_le_20pct": true,
+    "half_or_more_beyond_r120_or_below_dish": true,
+    "flushing_ge_2Lps": false,
+    "dome_dewpoint_le_65C": true,
+    "glass_condensation_margin_ge_5K": true,
+    "containment_100pct": true
+   },
+   "meets_all_medium": false,
+   "results": {
+    "Q_out_Ls": 4.0,
+    "Q_makeup_Ls": 3.9,
+    "Q_ring_Ls": 0.0,
+    "Q_seep_Ls": 0.1,
+    "split_ring_pct_of_makeup": 0.0,
+    "backflow_total_Ls": 0.0,
+    "u_slot_exit_bulk_ms": 4.08,
+    "u_slot_exit_peak_ms": 5.26,
+    "short_circuit_pct": 0.5,
+    "short_circuit_rel_exit14_pct": 0.5,
+    "makeup_frac_rmax_below_100_pct": 0.5,
+    "makeup_frac_rmax_below_110_pct": 0.5,
+    "makeup_frac_beyond_r120_pct": 0.0,
+    "makeup_frac_below_dish_pct": 99.5,
+    "makeup_frac_below_dish10_pct": 99.5,
+    "makeup_frac_r120_or_below_dish_pct": 99.5,
+    "makeup_zmin_lowest_mm": -71.2,
+    "walljet_attached_to_r_mm": 108.2,
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_ms_at_r": {
+     "100": 3.64,
+     "110": 2.93,
+     "120": 2.18,
+     "80": 5.08,
+     "90": 4.36
+    },
+    "Q_effective_dome_Ls": 1.96,
+    "air_change_time_effective_s": 2.46,
+    "air_change_time_nominal_s": 1.2,
+    "removal_effectiveness": 0.489,
+    "V_dome_L": 4.82,
+    "s_dome_volavg": 2.045,
+    "s_dome_below_dish_volavg": 2.193,
+    "s_glass_areaavg": 0.923,
+    "s_glass_max": 2.91,
+    "dewpoint_dome_mean_C": 57.5,
+    "dewpoint_dome_max_C": 89.8,
+    "RH_dome_massavg_pct": 35.5,
+    "RH_dome_max_pct": 73.5,
+    "dome_volume_above_saturation_pct": 0.0,
+    "condensation_margin_glass_K": 11.3,
+    "condensation_margin_min_dome_walls_K": 10.5,
+    "RH_cart_inlet_pct": 55.2,
+    "dewpoint_cart_inlet_C": 47.1,
+    "dewpoint_exhaust_C": 47.1,
+    "water_exhaust_can_carry_gs": 0.3,
+    "water_must_condense_gs": 0.0,
+    "p_dome_volavg_Pa": -22.15,
+    "p_least_negative_glass_or_rim_Pa": -12.16,
+    "dp_band_Pa": 15.0,
+    "dp_pack_Pa": 40.9,
+    "dp_honeycomb_Pa": 12.9,
+    "dp_room_to_core_Pa": 84.8,
+    "dp_room_to_outlet_static_Pa": 97.7,
+    "T_cart_inlet_massavg_C": 59.4,
+    "T_cart_inlet_max_C": 79.0,
+    "T_exhaust_massavg_C": 60.0,
+    "T_glass_areaavg_C": 67.2,
+    "T_glass_max_C": 112.8,
+    "T_glass_outer_max_C": 109.7,
+    "T_dome_volavg_C": 87.6,
+    "T_flange_areaavg_C": 57.7,
+    "T_flange_max_C": 58.2,
+    "T_dish_areaavg_C": 87.2,
+    "T_dish_max_C": 101.6,
+    "T_drum_areaavg_C": 51.4,
+    "T_cap_max_C": 81.3,
+    "T_hub_areaavg_C": 25.0,
+    "T_nut_areaavg_C": 25.1,
+    "T_rim_silicone_max_C": 153.8,
+    "Q_air_heat_W": 167.3,
+    "Q_glass_to_room_W": 21.4,
+    "Q_rad_emit_pan_W": 94.0,
+    "capture_pct": 100.02,
+    "mass_imbalance_pct": -0.0,
+    "energy_imbalance_pct": -0.018,
+    "scalar_imbalance_pct": -0.021,
+    "monitor_T_glass_last_pk2pk": 0.122,
+    "monitor_T_exhaust_last_pk2pk": 0.033,
+    "monitor_s_glass_last_pk2pk": 0.0073,
+    "ncells": 34342,
+    "iterations": 7400,
+    "residuals_final": {
+     "Ux": 3.8e-07,
+     "Uz": 3.27e-07,
+     "h": 0.000116,
+     "k": 0.00105,
+     "omega": 0.000236,
+     "p_rgh": 0.000208,
+     "s": 0.000425
+    },
+    "s_dome_history": [
+     [
+      300,
+      7.055
+     ],
+     [
+      1600,
+      2.6527
+     ],
+     [
+      2000,
+      2.6253
+     ],
+     [
+      2400,
+      2.4534
+     ],
+     [
+      2800,
+      2.347
+     ],
+     [
+      3200,
+      2.2743
+     ],
+     [
+      3600,
+      2.2116
+     ],
+     [
+      4200,
+      2.1279
+     ],
+     [
+      5200,
+      2.0856
+     ],
+     [
+      5600,
+      2.0726
+     ],
+     [
+      6000,
+      2.0646
+     ],
+     [
+      6400,
+      2.0524
+     ],
+     [
+      6800,
+      2.046
+     ],
+     [
+      7400,
+      2.0394
+     ]
+    ]
+   }
+  },
+  {
+   "name": "fix_int_noz3",
+   "label": "2. Nozzle 3.0 mm",
+   "change": "exit gap 3.0 mm (jet 2.7 m/s)",
+   "criteria": {
+    "short_circuit_le_20pct": true,
+    "half_or_more_beyond_r120_or_below_dish": true,
+    "flushing_ge_2Lps": false,
+    "dome_dewpoint_le_65C": true,
+    "glass_condensation_margin_ge_5K": true,
+    "containment_100pct": true
+   },
+   "meets_all_medium": false,
+   "results": {
+    "Q_out_Ls": 4.0,
+    "Q_makeup_Ls": 3.9,
+    "Q_ring_Ls": 0.0,
+    "Q_seep_Ls": 0.1,
+    "split_ring_pct_of_makeup": 0.0,
+    "backflow_total_Ls": 0.0,
+    "u_slot_exit_bulk_ms": 2.72,
+    "u_slot_exit_peak_ms": 3.8,
+    "short_circuit_pct": 0.0,
+    "short_circuit_rel_exit14_pct": 0.0,
+    "makeup_frac_rmax_below_100_pct": 0.0,
+    "makeup_frac_rmax_below_110_pct": 100.0,
+    "makeup_frac_beyond_r120_pct": 0.0,
+    "makeup_frac_below_dish_pct": 100.0,
+    "makeup_frac_below_dish10_pct": 100.0,
+    "makeup_frac_r120_or_below_dish_pct": 100.0,
+    "makeup_zmin_lowest_mm": -66.1,
+    "walljet_attached_to_r_mm": 103.6,
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_ms_at_r": {
+     "100": 2.68,
+     "110": 2.11,
+     "120": 0.29,
+     "80": 3.56,
+     "90": 3.11
+    },
+    "Q_effective_dome_Ls": 1.48,
+    "air_change_time_effective_s": 3.26,
+    "air_change_time_nominal_s": 1.2,
+    "removal_effectiveness": 0.369,
+    "V_dome_L": 4.82,
+    "s_dome_volavg": 2.708,
+    "s_dome_below_dish_volavg": 2.922,
+    "s_glass_areaavg": 1.458,
+    "s_glass_max": 3.669,
+    "dewpoint_dome_mean_C": 62.0,
+    "dewpoint_dome_max_C": 91.0,
+    "RH_dome_massavg_pct": 34.7,
+    "RH_dome_max_pct": 84.9,
+    "dome_volume_above_saturation_pct": 0.0,
+    "condensation_margin_glass_K": 11.5,
+    "condensation_margin_min_dome_walls_K": 9.4,
+    "RH_cart_inlet_pct": 70.5,
+    "dewpoint_cart_inlet_C": 47.2,
+    "dewpoint_exhaust_C": 47.1,
+    "water_exhaust_can_carry_gs": 0.3,
+    "water_must_condense_gs": 0.0,
+    "p_dome_volavg_Pa": -14.08,
+    "p_least_negative_glass_or_rim_Pa": -12.01,
+    "dp_band_Pa": 14.6,
+    "dp_pack_Pa": 39.8,
+    "dp_honeycomb_Pa": 12.7,
+    "dp_room_to_core_Pa": 75.3,
+    "dp_room_to_outlet_static_Pa": 88.0,
+    "T_cart_inlet_massavg_C": 54.3,
+    "T_cart_inlet_max_C": 76.9,
+    "T_exhaust_massavg_C": 54.9,
+    "T_glass_areaavg_C": 74.4,
+    "T_glass_max_C": 115.7,
+    "T_glass_outer_max_C": 112.5,
+    "T_dome_volavg_C": 93.0,
+    "T_flange_areaavg_C": 49.6,
+    "T_flange_max_C": 50.1,
+    "T_dish_areaavg_C": 88.2,
+    "T_dish_max_C": 102.5,
+    "T_drum_areaavg_C": 46.4,
+    "T_cap_max_C": 80.3,
+    "T_hub_areaavg_C": 25.1,
+    "T_nut_areaavg_C": 25.4,
+    "T_rim_silicone_max_C": 153.9,
+    "Q_air_heat_W": 142.9,
+    "Q_glass_to_room_W": 25.1,
+    "Q_rad_emit_pan_W": 91.7,
+    "capture_pct": 100.06,
+    "mass_imbalance_pct": -0.0,
+    "energy_imbalance_pct": -0.037,
+    "scalar_imbalance_pct": -0.062,
+    "monitor_T_glass_last_pk2pk": 0.374,
+    "monitor_T_exhaust_last_pk2pk": 0.17,
+    "monitor_s_glass_last_pk2pk": 0.0329,
+    "ncells": 33307,
+    "iterations": 4200,
+    "residuals_final": {
+     "Ux": 4.93e-07,
+     "Uz": 4.13e-07,
+     "h": 0.000134,
+     "k": 0.00106,
+     "omega": 0.000208,
+     "p_rgh": 0.000277,
+     "s": 0.000636
+    },
+    "s_dome_history": [
+     [
+      300,
+      6.0425
+     ],
+     [
+      1600,
+      3.2522
+     ],
+     [
+      2000,
+      3.1504
+     ],
+     [
+      2400,
+      2.9374
+     ],
+     [
+      2800,
+      2.8135
+     ],
+     [
+      3200,
+      2.751
+     ],
+     [
+      3600,
+      2.7268
+     ],
+     [
+      4200,
+      2.6892
+     ]
+    ]
+   }
+  },
+  {
+   "name": "fix_int_step50",
+   "label": "3a. Step at r 50",
+   "change": "perforated cone moved inboard to (50,-36)-(46,-43), flange r 50-74, dish r < 46 (cone 24 cm2)",
+   "criteria": {
+    "short_circuit_le_20pct": true,
+    "half_or_more_beyond_r120_or_below_dish": true,
+    "flushing_ge_2Lps": false,
+    "dome_dewpoint_le_65C": true,
+    "glass_condensation_margin_ge_5K": true,
+    "containment_100pct": true
+   },
+   "meets_all_medium": false,
+   "results": {
+    "Q_out_Ls": 4.0,
+    "Q_makeup_Ls": 3.9,
+    "Q_ring_Ls": 0.0,
+    "Q_seep_Ls": 0.1,
+    "split_ring_pct_of_makeup": 0.0,
+    "backflow_total_Ls": 0.0,
+    "u_slot_exit_bulk_ms": 4.08,
+    "u_slot_exit_peak_ms": 5.26,
+    "short_circuit_pct": 0.5,
+    "short_circuit_rel_exit14_pct": 0.5,
+    "makeup_frac_rmax_below_100_pct": 0.5,
+    "makeup_frac_rmax_below_110_pct": 0.5,
+    "makeup_frac_beyond_r120_pct": 99.5,
+    "makeup_frac_below_dish_pct": 99.5,
+    "makeup_frac_below_dish10_pct": 99.5,
+    "makeup_frac_r120_or_below_dish_pct": 99.5,
+    "makeup_zmin_lowest_mm": -91.1,
+    "walljet_attached_to_r_mm": 117.8,
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_ms_at_r": {
+     "100": 3.49,
+     "110": 3.2,
+     "120": 2.73,
+     "80": 5.08,
+     "90": 4.45
+    },
+    "Q_effective_dome_Ls": 1.82,
+    "air_change_time_effective_s": 2.67,
+    "air_change_time_nominal_s": 1.21,
+    "removal_effectiveness": 0.454,
+    "V_dome_L": 4.85,
+    "s_dome_volavg": 2.2,
+    "s_dome_below_dish_volavg": 2.383,
+    "s_glass_areaavg": 0.023,
+    "s_glass_max": 0.092,
+    "dewpoint_dome_mean_C": 57.6,
+    "dewpoint_dome_max_C": 91.9,
+    "RH_dome_massavg_pct": 44.2,
+    "RH_dome_max_pct": 70.0,
+    "dome_volume_above_saturation_pct": 0.0,
+    "condensation_margin_glass_K": 11.2,
+    "condensation_margin_min_dome_walls_K": 11.0,
+    "RH_cart_inlet_pct": 56.4,
+    "dewpoint_cart_inlet_C": 47.1,
+    "dewpoint_exhaust_C": 47.1,
+    "water_exhaust_can_carry_gs": 0.3,
+    "water_must_condense_gs": 0.0,
+    "p_dome_volavg_Pa": -22.86,
+    "p_least_negative_glass_or_rim_Pa": -12.17,
+    "dp_band_Pa": 23.6,
+    "dp_pack_Pa": 44.0,
+    "dp_honeycomb_Pa": 12.9,
+    "dp_room_to_core_Pa": 96.1,
+    "dp_room_to_outlet_static_Pa": 108.9,
+    "T_cart_inlet_massavg_C": 58.9,
+    "T_cart_inlet_max_C": 68.8,
+    "T_exhaust_massavg_C": 59.3,
+    "T_glass_areaavg_C": 51.8,
+    "T_glass_max_C": 82.5,
+    "T_glass_outer_max_C": 80.5,
+    "T_dome_volavg_C": 79.2,
+    "T_flange_areaavg_C": 60.2,
+    "T_flange_max_C": 61.2,
+    "T_dish_areaavg_C": 83.0,
+    "T_dish_max_C": 91.3,
+    "T_drum_areaavg_C": 50.0,
+    "T_cap_max_C": 78.0,
+    "T_hub_areaavg_C": 25.0,
+    "T_nut_areaavg_C": 25.1,
+    "T_rim_silicone_max_C": 153.7,
+    "Q_air_heat_W": 164.0,
+    "Q_glass_to_room_W": 13.6,
+    "Q_rad_emit_pan_W": 101.3,
+    "capture_pct": 100.0,
+    "mass_imbalance_pct": -0.0,
+    "energy_imbalance_pct": -0.009,
+    "scalar_imbalance_pct": 0.001,
+    "monitor_T_glass_last_pk2pk": 0.001,
+    "monitor_T_exhaust_last_pk2pk": 0.002,
+    "monitor_s_glass_last_pk2pk": 0.0,
+    "ncells": 34423,
+    "iterations": 7400,
+    "residuals_final": {
+     "Ux": 1.83e-07,
+     "Uz": 1.37e-07,
+     "h": 0.000129,
+     "k": 0.000918,
+     "omega": 0.000246,
+     "p_rgh": 0.000178,
+     "s": 0.00071
+    },
+    "s_dome_history": [
+     [
+      300,
+      4.5335
+     ],
+     [
+      1600,
+      2.359
+     ],
+     [
+      2000,
+      2.2227
+     ],
+     [
+      2400,
+      2.0402
+     ],
+     [
+      2800,
+      1.9266
+     ],
+     [
+      3200,
+      1.8655
+     ],
+     [
+      3600,
+      1.9837
+     ],
+     [
+      4200,
+      2.0525
+     ],
+     [
+      5200,
+      2.1917
+     ],
+     [
+      5600,
+      2.1953
+     ],
+     [
+      6000,
+      2.1975
+     ],
+     [
+      6400,
+      2.1998
+     ],
+     [
+      6800,
+      2.2004
+     ],
+     [
+      7400,
+      2.2006
+     ]
+    ]
+   }
+  },
+  {
+   "name": "fix_int_step40",
+   "label": "3b. Step at r 40",
+   "change": "perforated cone at (40,-36)-(36,-43), flange r 40-74, dish r < 36 (cone 19 cm2)",
+   "criteria": {
+    "short_circuit_le_20pct": true,
+    "half_or_more_beyond_r120_or_below_dish": true,
+    "flushing_ge_2Lps": false,
+    "dome_dewpoint_le_65C": true,
+    "glass_condensation_margin_ge_5K": true,
+    "containment_100pct": true
+   },
+   "meets_all_medium": false,
+   "results": {
+    "Q_out_Ls": 4.0,
+    "Q_makeup_Ls": 3.9,
+    "Q_ring_Ls": 0.0,
+    "Q_seep_Ls": 0.1,
+    "split_ring_pct_of_makeup": 0.0,
+    "backflow_total_Ls": 0.0,
+    "u_slot_exit_bulk_ms": 4.08,
+    "u_slot_exit_peak_ms": 5.26,
+    "short_circuit_pct": 0.5,
+    "short_circuit_rel_exit14_pct": 0.5,
+    "makeup_frac_rmax_below_100_pct": 0.5,
+    "makeup_frac_rmax_below_110_pct": 0.5,
+    "makeup_frac_beyond_r120_pct": 99.5,
+    "makeup_frac_below_dish_pct": 99.5,
+    "makeup_frac_below_dish10_pct": 99.5,
+    "makeup_frac_r120_or_below_dish_pct": 99.5,
+    "makeup_zmin_lowest_mm": -91.2,
+    "walljet_attached_to_r_mm": 118.7,
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_ms_at_r": {
+     "100": 3.46,
+     "110": 3.21,
+     "120": 2.7,
+     "80": 5.07,
+     "90": 4.48
+    },
+    "Q_effective_dome_Ls": 1.89,
+    "air_change_time_effective_s": 2.58,
+    "air_change_time_nominal_s": 1.22,
+    "removal_effectiveness": 0.472,
+    "V_dome_L": 4.87,
+    "s_dome_volavg": 2.117,
+    "s_dome_below_dish_volavg": 2.299,
+    "s_glass_areaavg": 0.021,
+    "s_glass_max": 0.083,
+    "dewpoint_dome_mean_C": 57.0,
+    "dewpoint_dome_max_C": 91.8,
+    "RH_dome_massavg_pct": 43.0,
+    "RH_dome_max_pct": 67.3,
+    "dome_volume_above_saturation_pct": 0.0,
+    "condensation_margin_glass_K": 11.2,
+    "condensation_margin_min_dome_walls_K": 11.2,
+    "RH_cart_inlet_pct": 54.8,
+    "dewpoint_cart_inlet_C": 47.1,
+    "dewpoint_exhaust_C": 47.1,
+    "water_exhaust_can_carry_gs": 0.3,
+    "water_must_condense_gs": 0.0,
+    "p_dome_volavg_Pa": -22.73,
+    "p_least_negative_glass_or_rim_Pa": -12.14,
+    "dp_band_Pa": 36.5,
+    "dp_pack_Pa": 55.6,
+    "dp_honeycomb_Pa": 12.8,
+    "dp_room_to_core_Pa": 114.5,
+    "dp_room_to_outlet_static_Pa": 127.2,
+    "T_cart_inlet_massavg_C": 59.5,
+    "T_cart_inlet_max_C": 68.6,
+    "T_exhaust_massavg_C": 59.8,
+    "T_glass_areaavg_C": 52.1,
+    "T_glass_max_C": 82.8,
+    "T_glass_outer_max_C": 80.8,
+    "T_dome_volavg_C": 78.7,
+    "T_flange_areaavg_C": 60.8,
+    "T_flange_max_C": 62.3,
+    "T_dish_areaavg_C": 81.8,
+    "T_dish_max_C": 85.7,
+    "T_drum_areaavg_C": 49.7,
+    "T_cap_max_C": 77.7,
+    "T_hub_areaavg_C": 25.0,
+    "T_nut_areaavg_C": 25.1,
+    "T_rim_silicone_max_C": 153.8,
+    "Q_air_heat_W": 166.3,
+    "Q_glass_to_room_W": 13.8,
+    "Q_rad_emit_pan_W": 101.0,
+    "capture_pct": 99.99,
+    "mass_imbalance_pct": -0.0,
+    "energy_imbalance_pct": -0.006,
+    "scalar_imbalance_pct": 0.01,
+    "monitor_T_glass_last_pk2pk": 0.001,
+    "monitor_T_exhaust_last_pk2pk": 0.048,
+    "monitor_s_glass_last_pk2pk": 0.0001,
+    "ncells": 34374,
+    "iterations": 4100,
+    "residuals_final": {
+     "Ux": 1.94e-07,
+     "Uz": 2.28e-07,
+     "h": 0.000168,
+     "k": 0.000882,
+     "omega": 0.000296,
+     "p_rgh": 0.000189,
+     "s": 0.000585
+    },
+    "s_dome_history": [
+     [
+      1500,
+      1.9727
+     ],
+     [
+      1900,
+      2.0777
+     ],
+     [
+      2300,
+      2.1011
+     ],
+     [
+      2700,
+      2.0997
+     ],
+     [
+      3100,
+      2.1055
+     ],
+     [
+      3500,
+      2.112
+     ],
+     [
+      4100,
+      2.121
+     ]
+    ]
+   }
+  },
+  {
+   "name": "fix_int_noz15",
+   "label": "4. Nozzle 1.5 mm",
+   "change": "exit gap 1.5 mm (jet 5.4 m/s)",
+   "criteria": {
+    "short_circuit_le_20pct": true,
+    "half_or_more_beyond_r120_or_below_dish": true,
+    "flushing_ge_2Lps": true,
+    "dome_dewpoint_le_65C": true,
+    "glass_condensation_margin_ge_5K": true,
+    "containment_100pct": true
+   },
+   "meets_all_medium": true,
+   "results": {
+    "Q_out_Ls": 4.0,
+    "Q_makeup_Ls": 3.9,
+    "Q_ring_Ls": 0.0,
+    "Q_seep_Ls": 0.1,
+    "split_ring_pct_of_makeup": 0.0,
+    "backflow_total_Ls": 0.0,
+    "u_slot_exit_bulk_ms": 5.44,
+    "u_slot_exit_peak_ms": 6.86,
+    "short_circuit_pct": 0.5,
+    "short_circuit_rel_exit14_pct": 0.5,
+    "makeup_frac_rmax_below_100_pct": 0.5,
+    "makeup_frac_rmax_below_110_pct": 0.5,
+    "makeup_frac_beyond_r120_pct": 0.0,
+    "makeup_frac_below_dish_pct": 99.5,
+    "makeup_frac_below_dish10_pct": 99.5,
+    "makeup_frac_r120_or_below_dish_pct": 99.5,
+    "makeup_zmin_lowest_mm": -70.9,
+    "walljet_attached_to_r_mm": 108.2,
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_ms_at_r": {
+     "100": 4.37,
+     "110": 3.53,
+     "120": 2.52,
+     "80": 6.83,
+     "90": 5.67
+    },
+    "Q_effective_dome_Ls": 2.17,
+    "air_change_time_effective_s": 2.23,
+    "air_change_time_nominal_s": 1.2,
+    "removal_effectiveness": 0.541,
+    "V_dome_L": 4.82,
+    "s_dome_volavg": 1.847,
+    "s_dome_below_dish_volavg": 1.97,
+    "s_glass_areaavg": 0.85,
+    "s_glass_max": 2.594,
+    "dewpoint_dome_mean_C": 56.0,
+    "dewpoint_dome_max_C": 89.0,
+    "RH_dome_massavg_pct": 33.6,
+    "RH_dome_max_pct": 71.8,
+    "dome_volume_above_saturation_pct": 0.0,
+    "condensation_margin_glass_K": 11.2,
+    "condensation_margin_min_dome_walls_K": 11.1,
+    "RH_cart_inlet_pct": 48.8,
+    "dewpoint_cart_inlet_C": 47.1,
+    "dewpoint_exhaust_C": 47.1,
+    "water_exhaust_can_carry_gs": 0.3,
+    "water_must_condense_gs": 0.0,
+    "p_dome_volavg_Pa": -34.15,
+    "p_least_negative_glass_or_rim_Pa": -12.13,
+    "dp_band_Pa": 15.1,
+    "dp_pack_Pa": 41.4,
+    "dp_honeycomb_Pa": 13.1,
+    "dp_room_to_core_Pa": 97.2,
+    "dp_room_to_outlet_static_Pa": 110.3,
+    "T_cart_inlet_massavg_C": 62.0,
+    "T_cart_inlet_max_C": 81.4,
+    "T_exhaust_massavg_C": 62.6,
+    "T_glass_areaavg_C": 66.0,
+    "T_glass_max_C": 111.9,
+    "T_glass_outer_max_C": 108.9,
+    "T_dome_volavg_C": 87.2,
+    "T_flange_areaavg_C": 61.5,
+    "T_flange_max_C": 62.0,
+    "T_dish_areaavg_C": 87.1,
+    "T_dish_max_C": 101.0,
+    "T_drum_areaavg_C": 54.9,
+    "T_cap_max_C": 82.7,
+    "T_hub_areaavg_C": 25.0,
+    "T_nut_areaavg_C": 25.1,
+    "T_rim_silicone_max_C": 153.8,
+    "Q_air_heat_W": 180.0,
+    "Q_glass_to_room_W": 20.8,
+    "Q_rad_emit_pan_W": 94.3,
+    "capture_pct": 100.02,
+    "mass_imbalance_pct": -0.0,
+    "energy_imbalance_pct": -0.02,
+    "scalar_imbalance_pct": -0.023,
+    "monitor_T_glass_last_pk2pk": 0.363,
+    "monitor_T_exhaust_last_pk2pk": 0.103,
+    "monitor_s_glass_last_pk2pk": 0.0178,
+    "ncells": 36006,
+    "iterations": 4100,
+    "residuals_final": {
+     "Ux": 4.83e-07,
+     "Uz": 9.86e-07,
+     "h": 0.00014,
+     "k": 0.00124,
+     "omega": 0.00036,
+     "p_rgh": 0.000238,
+     "s": 0.000524
+    },
+    "s_dome_history": [
+     [
+      1500,
+      1.9357
+     ],
+     [
+      1900,
+      1.9077
+     ],
+     [
+      2300,
+      1.8887
+     ],
+     [
+      2700,
+      1.8763
+     ],
+     [
+      3100,
+      1.8639
+     ],
+     [
+      3500,
+      1.8543
+     ],
+     [
+      4100,
+      1.842
+     ]
+    ]
+   }
+  },
+  {
+   "name": "fix_int_step50w",
+   "label": "3c. Step at r 50, wide cone (lead)",
+   "change": "perforated cone (50,-36)-(41,-43), 32.6 cm2; flange r 50-74; dish r < 41",
+   "criteria": {
+    "short_circuit_le_20pct": true,
+    "half_or_more_beyond_r120_or_below_dish": true,
+    "flushing_ge_2Lps": false,
+    "dome_dewpoint_le_65C": true,
+    "glass_condensation_margin_ge_5K": true,
+    "containment_100pct": true
+   },
+   "meets_all_medium": false,
+   "results": {
+    "Q_out_Ls": 4.0,
+    "Q_makeup_Ls": 3.9,
+    "Q_ring_Ls": 0.0,
+    "Q_seep_Ls": 0.1,
+    "split_ring_pct_of_makeup": 0.0,
+    "backflow_total_Ls": 0.0,
+    "u_slot_exit_bulk_ms": 4.08,
+    "u_slot_exit_peak_ms": 5.26,
+    "short_circuit_pct": 0.5,
+    "short_circuit_rel_exit14_pct": 0.5,
+    "makeup_frac_rmax_below_100_pct": 0.5,
+    "makeup_frac_rmax_below_110_pct": 0.5,
+    "makeup_frac_beyond_r120_pct": 99.5,
+    "makeup_frac_below_dish_pct": 99.5,
+    "makeup_frac_below_dish10_pct": 99.5,
+    "makeup_frac_r120_or_below_dish_pct": 99.5,
+    "makeup_zmin_lowest_mm": -91.4,
+    "walljet_attached_to_r_mm": 117.8,
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_ms_at_r": {
+     "100": 3.47,
+     "110": 3.18,
+     "120": 2.7,
+     "80": 5.08,
+     "90": 4.47
+    },
+    "Q_effective_dome_Ls": 1.79,
+    "air_change_time_effective_s": 2.72,
+    "air_change_time_nominal_s": 1.21,
+    "removal_effectiveness": 0.447,
+    "V_dome_L": 4.86,
+    "s_dome_volavg": 2.239,
+    "s_dome_below_dish_volavg": 2.429,
+    "s_glass_areaavg": 0.021,
+    "s_glass_max": 0.085,
+    "dewpoint_dome_mean_C": 57.8,
+    "dewpoint_dome_max_C": 91.9,
+    "RH_dome_massavg_pct": 43.9,
+    "RH_dome_max_pct": 68.9,
+    "dome_volume_above_saturation_pct": 0.0,
+    "condensation_margin_glass_K": 11.2,
+    "condensation_margin_min_dome_walls_K": 11.2,
+    "RH_cart_inlet_pct": 57.0,
+    "dewpoint_cart_inlet_C": 47.1,
+    "dewpoint_exhaust_C": 47.1,
+    "water_exhaust_can_carry_gs": 0.3,
+    "water_must_condense_gs": 0.0,
+    "p_dome_volavg_Pa": -22.8,
+    "p_least_negative_glass_or_rim_Pa": -12.16,
+    "dp_band_Pa": 13.0,
+    "dp_pack_Pa": 43.8,
+    "dp_honeycomb_Pa": 12.9,
+    "dp_room_to_core_Pa": 85.1,
+    "dp_room_to_outlet_static_Pa": 97.9,
+    "T_cart_inlet_massavg_C": 58.7,
+    "T_cart_inlet_max_C": 68.9,
+    "T_exhaust_massavg_C": 59.4,
+    "T_glass_areaavg_C": 51.8,
+    "T_glass_max_C": 82.5,
+    "T_glass_outer_max_C": 80.5,
+    "T_dome_volavg_C": 79.4,
+    "T_flange_areaavg_C": 60.1,
+    "T_flange_max_C": 61.5,
+    "T_dish_areaavg_C": 84.4,
+    "T_dish_max_C": 92.5,
+    "T_drum_areaavg_C": 49.4,
+    "T_cap_max_C": 77.8,
+    "T_hub_areaavg_C": 25.0,
+    "T_nut_areaavg_C": 25.1,
+    "T_rim_silicone_max_C": 153.7,
+    "Q_air_heat_W": 164.6,
+    "Q_glass_to_room_W": 13.6,
+    "Q_rad_emit_pan_W": 102.4,
+    "capture_pct": 100.0,
+    "mass_imbalance_pct": -0.0,
+    "energy_imbalance_pct": -0.007,
+    "scalar_imbalance_pct": 0.0,
+    "monitor_T_glass_last_pk2pk": 0.001,
+    "monitor_T_exhaust_last_pk2pk": 0.002,
+    "monitor_s_glass_last_pk2pk": 0.0,
+    "ncells": 35719,
+    "iterations": 5000,
+    "residuals_final": {
+     "Ux": 2.4e-07,
+     "Uz": 1.96e-07,
+     "h": 0.000119,
+     "k": 0.000854,
+     "omega": 0.00026,
+     "p_rgh": 0.000181,
+     "s": 0.000719
+    },
+    "s_dome_history": [
+     [
+      2000,
+      2.2434
+     ],
+     [
+      2400,
+      2.235
+     ],
+     [
+      2800,
+      2.2369
+     ],
+     [
+      3200,
+      2.2378
+     ],
+     [
+      3600,
+      2.2384
+     ],
+     [
+      4000,
+      2.2388
+     ],
+     [
+      4400,
+      2.2389
+     ],
+     [
+      5000,
+      2.2389
+     ]
+    ]
+   }
+  }
+ ],
+ "winner_checks": {
+  "hot": {
+   "name": "fix_int_step50w_hot",
+   "label": "started from a still, hot dome",
+   "results": null
+  },
+  "sc": {
+   "name": "fix_int_step50w_sc",
+   "label": "started from the short-circuited final_Q4 field",
+   "results": null
+  },
+  "fine": {
+   "name": "fix_int_step50w_fine",
+   "label": "finer mesh (sizes / 1.5)",
+   "results": null
+  },
+  "Q3": {
+   "name": "fix_int_step50w_Q3",
+   "label": "Low 3 L/s",
+   "results": null
+  },
+  "Q6": {
+   "name": "fix_int_step50w_Q6",
+   "label": "High 6 L/s",
+   "results": null
+  }
+ },
+ "hysteresis_and_mesh": {},
+ "failed_final_reference": {
+  "name": "final_Q4",
+  "short_circuit_pct": 100.0,
+  "Q_effective_dome_Ls": 0.18,
+  "air_change_time_effective_s": 27.8,
+  "dewpoint_dome_mean_C": 89.9,
+  "T_exhaust_massavg_C": 32.3,
+  "T_glass_areaavg_C": 103.3,
+  "T_glass_max_C": 118.1,
+  "p_dome_volavg_Pa": -11.22,
+  "dp_room_to_core_Pa": 70.9
+ },
+ "recirculation_included": {
+  "0.1": {
+   "recirculated_share_of_makeup": 0.1,
+   "T_makeup_C": 28.8,
+   "T_exhaust_C": 63.2,
+   "T_cart_inlet_C": 62.5,
+   "dome_dewpoint_C": 60.7,
+   "exhaust_dewpoint_C": 48.7
+  },
+  "0.25": {
+   "recirculated_share_of_makeup": 0.25,
+   "T_makeup_C": 36.5,
+   "T_exhaust_C": 70.9,
+   "T_cart_inlet_C": 70.1,
+   "dome_dewpoint_C": 62.2,
+   "exhaust_dewpoint_C": 51.6
+  }
+ },
+ "units": {
+  "Q_out_Ls": "L/s",
+  "Q_makeup_Ls": "L/s",
+  "Q_ring_Ls": "L/s",
+  "Q_seep_Ls": "L/s",
+  "split_ring_pct_of_makeup": "%",
+  "backflow_total_Ls": "L/s",
+  "u_slot_exit_bulk_ms": "m/s",
+  "u_slot_exit_peak_ms": "m/s",
+  "short_circuit_pct": "%",
+  "short_circuit_rel_exit14_pct": "%",
+  "makeup_frac_rmax_below_100_pct": "%",
+  "makeup_frac_rmax_below_110_pct": "%",
+  "makeup_frac_beyond_r120_pct": "%",
+  "makeup_frac_below_dish_pct": "%",
+  "makeup_frac_below_dish10_pct": "%",
+  "makeup_frac_r120_or_below_dish_pct": "%",
+  "makeup_zmin_lowest_mm": "mm",
+  "walljet_attached_to_r_mm": "mm",
+  "walljet_attached_full_length": "",
+  "walljet_peak_speed_ms_at_r": "m/s",
+  "Q_effective_dome_Ls": "L/s",
+  "air_change_time_effective_s": "s",
+  "air_change_time_nominal_s": "s",
+  "removal_effectiveness": "",
+  "V_dome_L": "L",
+  "s_dome_volavg": "",
+  "s_dome_below_dish_volavg": "",
+  "s_glass_areaavg": "",
+  "s_glass_max": "",
+  "dewpoint_dome_mean_C": "C",
+  "dewpoint_dome_max_C": "C",
+  "RH_dome_massavg_pct": "%",
+  "RH_dome_max_pct": "%",
+  "dome_volume_above_saturation_pct": "%",
+  "condensation_margin_glass_K": "K",
+  "condensation_margin_min_dome_walls_K": "K",
+  "RH_cart_inlet_pct": "%",
+  "dewpoint_cart_inlet_C": "C",
+  "dewpoint_exhaust_C": "C",
+  "water_exhaust_can_carry_gs": "g/s",
+  "water_must_condense_gs": "g/s",
+  "p_dome_volavg_Pa": "Pa",
+  "p_least_negative_glass_or_rim_Pa": "Pa",
+  "dp_band_Pa": "Pa",
+  "dp_pack_Pa": "Pa",
+  "dp_honeycomb_Pa": "Pa",
+  "dp_room_to_core_Pa": "Pa",
+  "dp_room_to_outlet_static_Pa": "Pa",
+  "T_cart_inlet_massavg_C": "C",
+  "T_cart_inlet_max_C": "C",
+  "T_exhaust_massavg_C": "C",
+  "T_glass_areaavg_C": "C",
+  "T_glass_max_C": "C",
+  "T_glass_outer_max_C": "C",
+  "T_dome_volavg_C": "C",
+  "T_flange_areaavg_C": "C",
+  "T_flange_max_C": "C",
+  "T_dish_areaavg_C": "C",
+  "T_dish_max_C": "C",
+  "T_drum_areaavg_C": "C",
+  "T_cap_max_C": "C",
+  "T_hub_areaavg_C": "C",
+  "T_nut_areaavg_C": "C",
+  "T_rim_silicone_max_C": "C",
+  "Q_air_heat_W": "W",
+  "Q_glass_to_room_W": "W",
+  "Q_rad_emit_pan_W": "W",
+  "capture_pct": "%",
+  "mass_imbalance_pct": "%",
+  "energy_imbalance_pct": "%",
+  "scalar_imbalance_pct": "%",
+  "monitor_T_glass_last_pk2pk": "K",
+  "monitor_T_exhaust_last_pk2pk": "K",
+  "monitor_s_glass_last_pk2pk": "",
+  "ncells": "",
+  "iterations": ""
+ },
+ "criteria_10_5_as_written": {
+  "short_circuit_le_20pct": true,
+  "half_or_more_beyond_r120_or_below_dish": true,
+  "flushing_ge_2Lps": false,
+  "dome_dewpoint_le_65C": true,
+  "glass_condensation_margin_ge_5K": true,
+  "containment_100pct": true,
+  "dome_suction_ge_5Pa_at_low": true
+ },
+ "criteria_10_5_as_ruled": {
+  "short_circuit_le_20pct": true,
+  "half_or_more_beyond_r120_or_below_dish": true,
+  "flushing_ge_2Lps": true,
+  "dome_dewpoint_le_65C": true,
+  "glass_condensation_margin_ge_5K": true,
+  "containment_100pct": true,
+  "dome_suction_ge_5Pa_at_low": true,
+  "fume_at_glass_le_0p1": true,
+  "jet_attached_to_r115": true
+ },
+ "criteria_met_as_written": false,
+ "hysteresis_ok": true,
+ "fine_mesh_washed_glass": true,
+ "low_washed_glass": true,
+ "flushing_uncertainty_Ls": 0.088,
+ "ruling": "lead engineer 23 Nov (fix/00_LEAD_RULING_READ_ME.md): flushing >= 1.8 L/s with a dome dew point <= 60 C counts as met; no glass hole-ring variants; winner chosen on hysteresis, glass wash, Low, fan pressure, simplicity; step50w if it meets band <= 15 Pa, room to core <= 90 Pa, fume at the glass <= 0.1, jet on the glass to r >= 115, flushing >= 1.8 L/s, dew point <= 60 C, short-circuit <= 20 %; else step50",
+ "make_up_air_note": "all runs breathe 25 C make-up air; exterior study: 36.7 / 41.0 / 32.5 C at Medium / Low / High, no exhaust recirculation",
+ "warm_makeup_estimate_medium": {
+  "T_makeup_C": 36.7,
+  "T_exhaust_C": [
+   67.6,
+   71.1
+  ],
+  "T_cart_inlet_C": [
+   66.8,
+   70.4
+  ],
+  "method": "25 C result + 70-100 % of the make-up rise (estimate)"
+ },
+ "other_cases": {
+  "fix_int_step50_hot": {
+   "label": "step at r 50, started from a still hot dome (hysteresis check)",
+   "results": {
+    "Q_out_Ls": 4.0,
+    "Q_makeup_Ls": 3.9,
+    "Q_ring_Ls": 0.0,
+    "Q_seep_Ls": 0.1,
+    "split_ring_pct_of_makeup": 0.0,
+    "backflow_total_Ls": 0.0,
+    "u_slot_exit_bulk_ms": 4.08,
+    "u_slot_exit_peak_ms": 5.26,
+    "short_circuit_pct": 0.5,
+    "short_circuit_rel_exit14_pct": 0.5,
+    "makeup_frac_rmax_below_100_pct": 0.5,
+    "makeup_frac_rmax_below_110_pct": 0.5,
+    "makeup_frac_beyond_r120_pct": 99.5,
+    "makeup_frac_below_dish_pct": 99.5,
+    "makeup_frac_below_dish10_pct": 99.5,
+    "makeup_frac_r120_or_below_dish_pct": 99.5,
+    "makeup_zmin_lowest_mm": -91.1,
+    "walljet_attached_to_r_mm": 117.8,
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_ms_at_r": {
+     "100": 3.49,
+     "110": 3.2,
+     "120": 2.73,
+     "80": 5.08,
+     "90": 4.45
+    },
+    "Q_effective_dome_Ls": 1.82,
+    "air_change_time_effective_s": 2.67,
+    "air_change_time_nominal_s": 1.21,
+    "removal_effectiveness": 0.454,
+    "V_dome_L": 4.85,
+    "s_dome_volavg": 2.2,
+    "s_dome_below_dish_volavg": 2.383,
+    "s_glass_areaavg": 0.023,
+    "s_glass_max": 0.092,
+    "dewpoint_dome_mean_C": 57.6,
+    "dewpoint_dome_max_C": 91.9,
+    "RH_dome_massavg_pct": 44.1,
+    "RH_dome_max_pct": 70.0,
+    "dome_volume_above_saturation_pct": 0.0,
+    "condensation_margin_glass_K": 11.2,
+    "condensation_margin_min_dome_walls_K": 11.0,
+    "RH_cart_inlet_pct": 56.4,
+    "dewpoint_cart_inlet_C": 47.1,
+    "dewpoint_exhaust_C": 47.1,
+    "water_exhaust_can_carry_gs": 0.3,
+    "water_must_condense_gs": 0.0,
+    "p_dome_volavg_Pa": -22.86,
+    "p_least_negative_glass_or_rim_Pa": -12.17,
+    "dp_band_Pa": 23.6,
+    "dp_pack_Pa": 44.0,
+    "dp_honeycomb_Pa": 12.9,
+    "dp_room_to_core_Pa": 96.1,
+    "dp_room_to_outlet_static_Pa": 109.0,
+    "T_cart_inlet_massavg_C": 58.9,
+    "T_cart_inlet_max_C": 68.8,
+    "T_exhaust_massavg_C": 59.3,
+    "T_glass_areaavg_C": 51.8,
+    "T_glass_max_C": 82.6,
+    "T_glass_outer_max_C": 80.6,
+    "T_dome_volavg_C": 79.3,
+    "T_flange_areaavg_C": 60.2,
+    "T_flange_max_C": 61.2,
+    "T_dish_areaavg_C": 83.0,
+    "T_dish_max_C": 91.3,
+    "T_drum_areaavg_C": 50.0,
+    "T_cap_max_C": 78.1,
+    "T_hub_areaavg_C": 25.0,
+    "T_nut_areaavg_C": 25.1,
+    "T_rim_silicone_max_C": 153.8,
+    "Q_air_heat_W": 164.0,
+    "Q_glass_to_room_W": 13.6,
+    "Q_rad_emit_pan_W": 101.3,
+    "capture_pct": 99.99,
+    "mass_imbalance_pct": -0.0,
+    "energy_imbalance_pct": -0.008,
+    "scalar_imbalance_pct": 0.005,
+    "monitor_T_glass_last_pk2pk": 0.0,
+    "monitor_T_exhaust_last_pk2pk": 0.005,
+    "monitor_s_glass_last_pk2pk": 0.0,
+    "ncells": 34423,
+    "iterations": 6800,
+    "residuals_final": {
+     "Ux": 1.99e-07,
+     "Uz": 1.57e-07,
+     "h": 0.000127,
+     "k": 0.000917,
+     "omega": 0.000245,
+     "p_rgh": 0.000175,
+     "s": 0.000696
+    },
+    "s_dome_history": [
+     [
+      300,
+      5.8265
+     ],
+     [
+      3000,
+      1.8796
+     ],
+     [
+      3400,
+      1.9067
+     ],
+     [
+      3800,
+      1.9281
+     ],
+     [
+      4200,
+      2.0492
+     ],
+     [
+      4600,
+      2.1432
+     ],
+     [
+      5000,
+      2.1802
+     ],
+     [
+      5400,
+      2.1925
+     ],
+     [
+      5800,
+      2.1981
+     ],
+     [
+      6200,
+      2.1997
+     ],
+     [
+      6800,
+      2.2006
+     ]
+    ]
+   }
+  },
+  "fix_int_step50_sc": {
+   "label": "step at r 50, started from the short-circuited final_Q4 field (hysteresis check)",
+   "results": {
+    "Q_out_Ls": 4.0,
+    "Q_makeup_Ls": 3.9,
+    "Q_ring_Ls": 0.0,
+    "Q_seep_Ls": 0.1,
+    "split_ring_pct_of_makeup": 0.0,
+    "backflow_total_Ls": 0.0,
+    "u_slot_exit_bulk_ms": 4.08,
+    "u_slot_exit_peak_ms": 5.26,
+    "short_circuit_pct": 0.5,
+    "short_circuit_rel_exit14_pct": 0.5,
+    "makeup_frac_rmax_below_100_pct": 0.5,
+    "makeup_frac_rmax_below_110_pct": 0.5,
+    "makeup_frac_beyond_r120_pct": 99.5,
+    "makeup_frac_below_dish_pct": 99.5,
+    "makeup_frac_below_dish10_pct": 99.5,
+    "makeup_frac_r120_or_below_dish_pct": 99.5,
+    "makeup_zmin_lowest_mm": -91.1,
+    "walljet_attached_to_r_mm": 117.8,
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_ms_at_r": {
+     "100": 3.49,
+     "110": 3.2,
+     "120": 2.73,
+     "80": 5.08,
+     "90": 4.45
+    },
+    "Q_effective_dome_Ls": 1.82,
+    "air_change_time_effective_s": 2.67,
+    "air_change_time_nominal_s": 1.21,
+    "removal_effectiveness": 0.454,
+    "V_dome_L": 4.85,
+    "s_dome_volavg": 2.201,
+    "s_dome_below_dish_volavg": 2.383,
+    "s_glass_areaavg": 0.023,
+    "s_glass_max": 0.092,
+    "dewpoint_dome_mean_C": 57.6,
+    "dewpoint_dome_max_C": 91.9,
+    "RH_dome_massavg_pct": 44.1,
+    "RH_dome_max_pct": 70.0,
+    "dome_volume_above_saturation_pct": 0.0,
+    "condensation_margin_glass_K": 11.2,
+    "condensation_margin_min_dome_walls_K": 11.0,
+    "RH_cart_inlet_pct": 56.4,
+    "dewpoint_cart_inlet_C": 47.1,
+    "dewpoint_exhaust_C": 47.1,
+    "water_exhaust_can_carry_gs": 0.3,
+    "water_must_condense_gs": 0.0,
+    "p_dome_volavg_Pa": -22.86,
+    "p_least_negative_glass_or_rim_Pa": -12.17,
+    "dp_band_Pa": 23.6,
+    "dp_pack_Pa": 44.0,
+    "dp_honeycomb_Pa": 12.9,
+    "dp_room_to_core_Pa": 96.1,
+    "dp_room_to_outlet_static_Pa": 109.0,
+    "T_cart_inlet_massavg_C": 58.9,
+    "T_cart_inlet_max_C": 68.8,
+    "T_exhaust_massavg_C": 59.3,
+    "T_glass_areaavg_C": 51.8,
+    "T_glass_max_C": 82.6,
+    "T_glass_outer_max_C": 80.6,
+    "T_dome_volavg_C": 79.3,
+    "T_flange_areaavg_C": 60.2,
+    "T_flange_max_C": 61.2,
+    "T_dish_areaavg_C": 83.0,
+    "T_dish_max_C": 91.3,
+    "T_drum_areaavg_C": 50.0,
+    "T_cap_max_C": 78.1,
+    "T_hub_areaavg_C": 25.0,
+    "T_nut_areaavg_C": 25.1,
+    "T_rim_silicone_max_C": 153.8,
+    "Q_air_heat_W": 164.0,
+    "Q_glass_to_room_W": 13.6,
+    "Q_rad_emit_pan_W": 101.3,
+    "capture_pct": 100.0,
+    "mass_imbalance_pct": -0.0,
+    "energy_imbalance_pct": -0.008,
+    "scalar_imbalance_pct": 0.001,
+    "monitor_T_glass_last_pk2pk": 0.001,
+    "monitor_T_exhaust_last_pk2pk": 0.003,
+    "monitor_s_glass_last_pk2pk": 0.0,
+    "ncells": 34423,
+    "iterations": 6800,
+    "residuals_final": {
+     "Ux": 1.95e-07,
+     "Uz": 1.69e-07,
+     "h": 0.000126,
+     "k": 0.000952,
+     "omega": 0.000241,
+     "p_rgh": 0.000176,
+     "s": 0.00072
+    },
+    "s_dome_history": [
+     [
+      3000,
+      1.8733
+     ],
+     [
+      3400,
+      1.9376
+     ],
+     [
+      3800,
+      2.0436
+     ],
+     [
+      4200,
+      2.1242
+     ],
+     [
+      4600,
+      2.1749
+     ],
+     [
+      5000,
+      2.1901
+     ],
+     [
+      5400,
+      2.1972
+     ],
+     [
+      5800,
+      2.1994
+     ],
+     [
+      6200,
+      2.2004
+     ],
+     [
+      6800,
+      2.2007
+     ]
+    ]
+   }
+  },
+  "fix_int_step50w": {
+   "label": "step at r 50 with a wider cone (50,-36)-(41,-43)",
+   "results": {
+    "Q_out_Ls": 4.0,
+    "Q_makeup_Ls": 3.9,
+    "Q_ring_Ls": 0.0,
+    "Q_seep_Ls": 0.1,
+    "split_ring_pct_of_makeup": 0.0,
+    "backflow_total_Ls": 0.0,
+    "u_slot_exit_bulk_ms": 4.08,
+    "u_slot_exit_peak_ms": 5.26,
+    "short_circuit_pct": 0.5,
+    "short_circuit_rel_exit14_pct": 0.5,
+    "makeup_frac_rmax_below_100_pct": 0.5,
+    "makeup_frac_rmax_below_110_pct": 0.5,
+    "makeup_frac_beyond_r120_pct": 99.5,
+    "makeup_frac_below_dish_pct": 99.5,
+    "makeup_frac_below_dish10_pct": 99.5,
+    "makeup_frac_r120_or_below_dish_pct": 99.5,
+    "makeup_zmin_lowest_mm": -91.4,
+    "walljet_attached_to_r_mm": 117.8,
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_ms_at_r": {
+     "100": 3.47,
+     "110": 3.18,
+     "120": 2.7,
+     "80": 5.08,
+     "90": 4.47
+    },
+    "Q_effective_dome_Ls": 1.79,
+    "air_change_time_effective_s": 2.72,
+    "air_change_time_nominal_s": 1.21,
+    "removal_effectiveness": 0.447,
+    "V_dome_L": 4.86,
+    "s_dome_volavg": 2.239,
+    "s_dome_below_dish_volavg": 2.429,
+    "s_glass_areaavg": 0.021,
+    "s_glass_max": 0.085,
+    "dewpoint_dome_mean_C": 57.8,
+    "dewpoint_dome_max_C": 91.9,
+    "RH_dome_massavg_pct": 43.9,
+    "RH_dome_max_pct": 68.9,
+    "dome_volume_above_saturation_pct": 0.0,
+    "condensation_margin_glass_K": 11.2,
+    "condensation_margin_min_dome_walls_K": 11.2,
+    "RH_cart_inlet_pct": 57.0,
+    "dewpoint_cart_inlet_C": 47.1,
+    "dewpoint_exhaust_C": 47.1,
+    "water_exhaust_can_carry_gs": 0.3,
+    "water_must_condense_gs": 0.0,
+    "p_dome_volavg_Pa": -22.8,
+    "p_least_negative_glass_or_rim_Pa": -12.16,
+    "dp_band_Pa": 13.0,
+    "dp_pack_Pa": 43.8,
+    "dp_honeycomb_Pa": 12.9,
+    "dp_room_to_core_Pa": 85.1,
+    "dp_room_to_outlet_static_Pa": 97.9,
+    "T_cart_inlet_massavg_C": 58.7,
+    "T_cart_inlet_max_C": 68.9,
+    "T_exhaust_massavg_C": 59.4,
+    "T_glass_areaavg_C": 51.8,
+    "T_glass_max_C": 82.5,
+    "T_glass_outer_max_C": 80.5,
+    "T_dome_volavg_C": 79.4,
+    "T_flange_areaavg_C": 60.1,
+    "T_flange_max_C": 61.5,
+    "T_dish_areaavg_C": 84.4,
+    "T_dish_max_C": 92.5,
+    "T_drum_areaavg_C": 49.4,
+    "T_cap_max_C": 77.8,
+    "T_hub_areaavg_C": 25.0,
+    "T_nut_areaavg_C": 25.1,
+    "T_rim_silicone_max_C": 153.7,
+    "Q_air_heat_W": 164.6,
+    "Q_glass_to_room_W": 13.6,
+    "Q_rad_emit_pan_W": 102.4,
+    "capture_pct": 100.0,
+    "mass_imbalance_pct": -0.0,
+    "energy_imbalance_pct": -0.007,
+    "scalar_imbalance_pct": 0.0,
+    "monitor_T_glass_last_pk2pk": 0.001,
+    "monitor_T_exhaust_last_pk2pk": 0.002,
+    "monitor_s_glass_last_pk2pk": 0.0,
+    "ncells": 35719,
+    "iterations": 5000,
+    "residuals_final": {
+     "Ux": 2.4e-07,
+     "Uz": 1.96e-07,
+     "h": 0.000119,
+     "k": 0.000854,
+     "omega": 0.00026,
+     "p_rgh": 0.000181,
+     "s": 0.000719
+    },
+    "s_dome_history": [
+     [
+      2000,
+      2.2434
+     ],
+     [
+      2400,
+      2.235
+     ],
+     [
+      2800,
+      2.2369
+     ],
+     [
+      3200,
+      2.2378
+     ],
+     [
+      3600,
+      2.2384
+     ],
+     [
+      4000,
+      2.2388
+     ],
+     [
+      4400,
+      2.2389
+     ],
+     [
+      5000,
+      2.2389
+     ]
+    ]
+   }
+  },
+  "fix_int_step50_Q3": {
+   "label": "step at r 50, Low 3 L/s",
+   "results": {
+    "Q_out_Ls": 3.0,
+    "Q_makeup_Ls": 2.9,
+    "Q_ring_Ls": 0.0,
+    "Q_seep_Ls": 0.1,
+    "split_ring_pct_of_makeup": 0.0,
+    "backflow_total_Ls": 0.0,
+    "u_slot_exit_bulk_ms": 3.04,
+    "u_slot_exit_peak_ms": 3.95,
+    "short_circuit_pct": 0.5,
+    "short_circuit_rel_exit14_pct": 0.5,
+    "makeup_frac_rmax_below_100_pct": 0.5,
+    "makeup_frac_rmax_below_110_pct": 0.5,
+    "makeup_frac_beyond_r120_pct": 99.5,
+    "makeup_frac_below_dish_pct": 99.5,
+    "makeup_frac_below_dish10_pct": 99.5,
+    "makeup_frac_r120_or_below_dish_pct": 99.5,
+    "makeup_zmin_lowest_mm": -90.4,
+    "walljet_attached_to_r_mm": 118.7,
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_ms_at_r": {
+     "100": 2.55,
+     "110": 2.35,
+     "120": 1.99,
+     "80": 3.86,
+     "90": 3.31
+    },
+    "Q_effective_dome_Ls": 1.5,
+    "air_change_time_effective_s": 3.24,
+    "air_change_time_nominal_s": 1.62,
+    "removal_effectiveness": 0.499,
+    "V_dome_L": 4.85,
+    "s_dome_volavg": 2.004,
+    "s_dome_below_dish_volavg": 2.174,
+    "s_glass_areaavg": 0.019,
+    "s_glass_max": 0.074,
+    "dewpoint_dome_mean_C": 60.9,
+    "dewpoint_dome_max_C": 92.7,
+    "RH_dome_massavg_pct": 40.3,
+    "RH_dome_max_pct": 69.8,
+    "dome_volume_above_saturation_pct": 0.0,
+    "condensation_margin_glass_K": 11.3,
+    "condensation_margin_min_dome_walls_K": 11.2,
+    "RH_cart_inlet_pct": 53.7,
+    "dewpoint_cart_inlet_C": 51.6,
+    "dewpoint_exhaust_C": 51.6,
+    "water_exhaust_can_carry_gs": 0.3,
+    "water_must_condense_gs": 0.0,
+    "p_dome_volavg_Pa": -13.17,
+    "p_least_negative_glass_or_rim_Pa": -6.85,
+    "dp_band_Pa": 13.9,
+    "dp_pack_Pa": 33.7,
+    "dp_honeycomb_Pa": 9.5,
+    "dp_room_to_core_Pa": 64.0,
+    "dp_room_to_outlet_static_Pa": 73.5,
+    "T_cart_inlet_massavg_C": 64.9,
+    "T_cart_inlet_max_C": 78.5,
+    "T_exhaust_massavg_C": 65.4,
+    "T_glass_areaavg_C": 55.1,
+    "T_glass_max_C": 87.1,
+    "T_glass_outer_max_C": 84.9,
+    "T_dome_volavg_C": 84.8,
+    "T_flange_areaavg_C": 64.6,
+    "T_flange_max_C": 65.9,
+    "T_dish_areaavg_C": 94.3,
+    "T_dish_max_C": 101.1,
+    "T_drum_areaavg_C": 52.9,
+    "T_cap_max_C": 81.3,
+    "T_hub_areaavg_C": 25.0,
+    "T_nut_areaavg_C": 25.1,
+    "T_rim_silicone_max_C": 153.8,
+    "Q_air_heat_W": 145.1,
+    "Q_glass_to_room_W": 15.3,
+    "Q_rad_emit_pan_W": 99.9,
+    "capture_pct": 100.01,
+    "mass_imbalance_pct": -0.0,
+    "energy_imbalance_pct": -0.003,
+    "scalar_imbalance_pct": -0.006,
+    "monitor_T_glass_last_pk2pk": 0.001,
+    "monitor_T_exhaust_last_pk2pk": 0.004,
+    "monitor_s_glass_last_pk2pk": 0.0,
+    "ncells": 34423,
+    "iterations": 11100,
+    "residuals_final": {
+     "Ux": 1.07e-07,
+     "Uz": 1.04e-07,
+     "h": 5.43e-05,
+     "k": 0.000777,
+     "omega": 0.00018,
+     "p_rgh": 0.000102,
+     "s": 0.000328
+    },
+    "s_dome_history": [
+     [
+      8900,
+      2.1729
+     ],
+     [
+      9300,
+      2.0632
+     ],
+     [
+      9700,
+      2.0187
+     ],
+     [
+      10100,
+      2.0081
+     ],
+     [
+      10500,
+      2.0051
+     ],
+     [
+      11100,
+      2.004
+     ]
+    ]
+   }
+  },
+  "fix_int_step50_fine": {
+   "label": "step at r 50, finer mesh",
+   "results": {
+    "Q_out_Ls": 4.0,
+    "Q_makeup_Ls": 3.9,
+    "Q_ring_Ls": 0.0,
+    "Q_seep_Ls": 0.1,
+    "split_ring_pct_of_makeup": 0.0,
+    "backflow_total_Ls": 0.0,
+    "u_slot_exit_bulk_ms": 4.08,
+    "u_slot_exit_peak_ms": 5.27,
+    "short_circuit_pct": 0.5,
+    "short_circuit_rel_exit14_pct": 0.5,
+    "makeup_frac_rmax_below_100_pct": 0.5,
+    "makeup_frac_rmax_below_110_pct": 0.5,
+    "makeup_frac_beyond_r120_pct": 99.5,
+    "makeup_frac_below_dish_pct": 99.5,
+    "makeup_frac_below_dish10_pct": 99.5,
+    "makeup_frac_r120_or_below_dish_pct": 99.5,
+    "makeup_zmin_lowest_mm": -91.0,
+    "walljet_attached_to_r_mm": 118.9,
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_ms_at_r": {
+     "100": 3.5,
+     "110": 3.23,
+     "120": 2.68,
+     "80": 5.1,
+     "90": 4.53
+    },
+    "Q_effective_dome_Ls": 1.73,
+    "air_change_time_effective_s": 2.8,
+    "air_change_time_nominal_s": 1.21,
+    "removal_effectiveness": 0.433,
+    "V_dome_L": 4.85,
+    "s_dome_volavg": 2.312,
+    "s_dome_below_dish_volavg": 2.508,
+    "s_glass_areaavg": 0.023,
+    "s_glass_max": 0.091,
+    "dewpoint_dome_mean_C": 58.3,
+    "dewpoint_dome_max_C": 91.9,
+    "RH_dome_massavg_pct": 43.5,
+    "RH_dome_max_pct": 69.3,
+    "dome_volume_above_saturation_pct": 0.0,
+    "condensation_margin_glass_K": 11.2,
+    "condensation_margin_min_dome_walls_K": 11.2,
+    "RH_cart_inlet_pct": 57.0,
+    "dewpoint_cart_inlet_C": 47.1,
+    "dewpoint_exhaust_C": 47.1,
+    "water_exhaust_can_carry_gs": 0.3,
+    "water_must_condense_gs": 0.0,
+    "p_dome_volavg_Pa": -22.83,
+    "p_least_negative_glass_or_rim_Pa": -12.14,
+    "dp_band_Pa": 24.0,
+    "dp_pack_Pa": 44.0,
+    "dp_honeycomb_Pa": 12.8,
+    "dp_room_to_core_Pa": 96.6,
+    "dp_room_to_outlet_static_Pa": 109.4,
+    "T_cart_inlet_massavg_C": 58.6,
+    "T_cart_inlet_max_C": 69.0,
+    "T_exhaust_massavg_C": 59.1,
+    "T_glass_areaavg_C": 51.5,
+    "T_glass_max_C": 81.3,
+    "T_glass_outer_max_C": 79.3,
+    "T_dome_volavg_C": 80.5,
+    "T_flange_areaavg_C": 59.4,
+    "T_flange_max_C": 60.4,
+    "T_dish_areaavg_C": 82.8,
+    "T_dish_max_C": 92.3,
+    "T_drum_areaavg_C": 49.5,
+    "T_cap_max_C": 78.2,
+    "T_hub_areaavg_C": 25.0,
+    "T_nut_areaavg_C": 25.1,
+    "T_rim_silicone_max_C": 153.8,
+    "Q_air_heat_W": 163.1,
+    "Q_glass_to_room_W": 13.5,
+    "Q_rad_emit_pan_W": 101.4,
+    "capture_pct": 100.0,
+    "mass_imbalance_pct": 0.0,
+    "energy_imbalance_pct": -0.006,
+    "scalar_imbalance_pct": -0.001,
+    "monitor_T_glass_last_pk2pk": 0.0,
+    "monitor_T_exhaust_last_pk2pk": 0.006,
+    "monitor_s_glass_last_pk2pk": 0.0,
+    "ncells": 60783,
+    "iterations": 5000,
+    "residuals_final": {
+     "Ux": 1.09e-07,
+     "Uz": 1.03e-07,
+     "h": 3.9e-05,
+     "k": 0.000367,
+     "omega": 0.000111,
+     "p_rgh": 8.33e-05,
+     "s": 0.000304
+    },
+    "s_dome_history": [
+     [
+      2000,
+      2.1186
+     ],
+     [
+      2400,
+      2.2204
+     ],
+     [
+      2800,
+      2.3147
+     ],
+     [
+      3200,
+      2.3136
+     ],
+     [
+      3600,
+      2.3127
+     ],
+     [
+      4000,
+      2.3126
+     ],
+     [
+      4400,
+      2.3121
+     ],
+     [
+      5000,
+      2.312
+     ]
+    ]
+   }
+  },
+  "fix_int_noz15": {
+   "label": "1.5 mm nozzle",
+   "results": {
+    "Q_out_Ls": 4.0,
+    "Q_makeup_Ls": 3.9,
+    "Q_ring_Ls": 0.0,
+    "Q_seep_Ls": 0.1,
+    "split_ring_pct_of_makeup": 0.0,
+    "backflow_total_Ls": 0.0,
+    "u_slot_exit_bulk_ms": 5.44,
+    "u_slot_exit_peak_ms": 6.86,
+    "short_circuit_pct": 0.5,
+    "short_circuit_rel_exit14_pct": 0.5,
+    "makeup_frac_rmax_below_100_pct": 0.5,
+    "makeup_frac_rmax_below_110_pct": 0.5,
+    "makeup_frac_beyond_r120_pct": 0.0,
+    "makeup_frac_below_dish_pct": 99.5,
+    "makeup_frac_below_dish10_pct": 99.5,
+    "makeup_frac_r120_or_below_dish_pct": 99.5,
+    "makeup_zmin_lowest_mm": -70.9,
+    "walljet_attached_to_r_mm": 108.2,
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_ms_at_r": {
+     "100": 4.37,
+     "110": 3.53,
+     "120": 2.52,
+     "80": 6.83,
+     "90": 5.67
+    },
+    "Q_effective_dome_Ls": 2.17,
+    "air_change_time_effective_s": 2.23,
+    "air_change_time_nominal_s": 1.2,
+    "removal_effectiveness": 0.541,
+    "V_dome_L": 4.82,
+    "s_dome_volavg": 1.847,
+    "s_dome_below_dish_volavg": 1.97,
+    "s_glass_areaavg": 0.85,
+    "s_glass_max": 2.594,
+    "dewpoint_dome_mean_C": 56.0,
+    "dewpoint_dome_max_C": 89.0,
+    "RH_dome_massavg_pct": 33.6,
+    "RH_dome_max_pct": 71.8,
+    "dome_volume_above_saturation_pct": 0.0,
+    "condensation_margin_glass_K": 11.2,
+    "condensation_margin_min_dome_walls_K": 11.1,
+    "RH_cart_inlet_pct": 48.8,
+    "dewpoint_cart_inlet_C": 47.1,
+    "dewpoint_exhaust_C": 47.1,
+    "water_exhaust_can_carry_gs": 0.3,
+    "water_must_condense_gs": 0.0,
+    "p_dome_volavg_Pa": -34.15,
+    "p_least_negative_glass_or_rim_Pa": -12.13,
+    "dp_band_Pa": 15.1,
+    "dp_pack_Pa": 41.4,
+    "dp_honeycomb_Pa": 13.1,
+    "dp_room_to_core_Pa": 97.2,
+    "dp_room_to_outlet_static_Pa": 110.3,
+    "T_cart_inlet_massavg_C": 62.0,
+    "T_cart_inlet_max_C": 81.4,
+    "T_exhaust_massavg_C": 62.6,
+    "T_glass_areaavg_C": 66.0,
+    "T_glass_max_C": 111.9,
+    "T_glass_outer_max_C": 108.9,
+    "T_dome_volavg_C": 87.2,
+    "T_flange_areaavg_C": 61.5,
+    "T_flange_max_C": 62.0,
+    "T_dish_areaavg_C": 87.1,
+    "T_dish_max_C": 101.0,
+    "T_drum_areaavg_C": 54.9,
+    "T_cap_max_C": 82.7,
+    "T_hub_areaavg_C": 25.0,
+    "T_nut_areaavg_C": 25.1,
+    "T_rim_silicone_max_C": 153.8,
+    "Q_air_heat_W": 180.0,
+    "Q_glass_to_room_W": 20.8,
+    "Q_rad_emit_pan_W": 94.3,
+    "capture_pct": 100.02,
+    "mass_imbalance_pct": -0.0,
+    "energy_imbalance_pct": -0.02,
+    "scalar_imbalance_pct": -0.023,
+    "monitor_T_glass_last_pk2pk": 0.363,
+    "monitor_T_exhaust_last_pk2pk": 0.103,
+    "monitor_s_glass_last_pk2pk": 0.0178,
+    "ncells": 36006,
+    "iterations": 4100,
+    "residuals_final": {
+     "Ux": 4.83e-07,
+     "Uz": 9.86e-07,
+     "h": 0.00014,
+     "k": 0.00124,
+     "omega": 0.00036,
+     "p_rgh": 0.000238,
+     "s": 0.000524
+    },
+    "s_dome_history": [
+     [
+      1500,
+      1.9357
+     ],
+     [
+      1900,
+      1.9077
+     ],
+     [
+      2300,
+      1.8887
+     ],
+     [
+      2700,
+      1.8763
+     ],
+     [
+      3100,
+      1.8639
+     ],
+     [
+      3500,
+      1.8543
+     ],
+     [
+      4100,
+      1.842
+     ]
+    ]
+   }
+  }
+ },
+ "hand_checks": {
+  "fix_int_step50w": {
+   "nozzle_exit_bulk_ms": {
+    "cfd": 4.083580777167269,
+    "hand": 4.083580777167269,
+    "method": "Q_makeup / (2 pi r_lip gap)"
+   },
+   "dome_pressure_Pa": {
+    "cfd": -22.800760197666076,
+    "hand": [
+     -21.190045517519273,
+     -17.09230533960696
+    ],
+    "method": "entry K 0.94 x q_annulus (4.9 Pa) + annulus friction 0.3-0.8 + turn into the slot K 0.5-0.9 x q (3.1 Pa) + slot friction 0.3-0.7 + nozzle exit 1.05-1.25 x q_exit (9.9 Pa; kinetic-energy factor of the exit profile)"
+   },
+   "pack_dp_Pa": {
+    "cfd": 43.785121051577896,
+    "hand": 42.24862618371087,
+    "method": "Darcy mu d U L, uniform face velocity 0.298 m/s at 58.7 C (46 Pa at 5.3 cm/s, 23 C on 0.108 m2, x 1.082)"
+   },
+   "band_dp_Pa": {
+    "cfd": 13.02708567138697,
+    "hand": 13.050046178500546,
+    "method": "perforated plate K 8.37 + 2 x 40-mesh on the gross cone area 32.6 cm2, approach 1.37 m/s"
+   },
+   "honeycomb_dp_Pa": {
+    "cfd": 12.868520317908818,
+    "hand": 12.3402782546951,
+    "method": "laminar channels fRe 28.45 + K 1.0 (v3_spec_sizing.py), face 1.30 m/s"
+   },
+   "exhaust_T_C": {
+    "cfd": 59.4147151925647,
+    "hand": 59.412088480053,
+    "method": "25 C + (wall convection - conduction out of the openings) / (mdot cp)"
+   },
+   "dome_dewpoint_C": {
+    "cfd": 57.838301520139055,
+    "hand": 59.91724769984097,
+    "method": "mixing ratio 0.0099 + s_dome 2.24 x 0.3 g/s / 4.73 g/s (dome flushed by Q / s_dome)"
+   },
+   "exhaust_dewpoint_C": {
+    "cfd": 47.08858704081695,
+    "hand": 47.08859626551282,
+    "method": "mixing ratio 0.0099 + 0.3 / mdot"
+   },
+   "sink_speed_20mm_ms": {
+    "hand": 0.1634212639392545,
+    "method": "half-plane line sink of 4 L/s spread round r 62 mm: q / (pi d) at d 20 mm",
+    "compare": "nozzle jet 4.1 m/s"
+   },
+   "jet_Froude_exit": {
+    "hand": 68.2590152161729,
+    "method": "U / sqrt(g' h) with g' from the 25 C jet in 79 C dome air"
+   }
+  },
+  "fix_int_step50": {
+   "nozzle_exit_bulk_ms": {
+    "cfd": 4.083580755654108,
+    "hand": 4.083580755654108,
+    "method": "Q_makeup / (2 pi r_lip gap)"
+   },
+   "dome_pressure_Pa": {
+    "cfd": -22.859600486926595,
+    "hand": [
+     -21.190045310056686,
+     -17.092305165837104
+    ],
+    "method": "entry K 0.94 x q_annulus (4.9 Pa) + annulus friction 0.3-0.8 + turn into the slot K 0.5-0.9 x q (3.1 Pa) + slot friction 0.3-0.7 + nozzle exit 1.05-1.25 x q_exit (9.9 Pa; kinetic-energy factor of the exit profile)"
+   },
+   "pack_dp_Pa": {
+    "cfd": 44.046673831231956,
+    "hand": 42.29843473765803,
+    "method": "Darcy mu d U L, uniform face velocity 0.298 m/s at 58.9 C (46 Pa at 5.3 cm/s, 23 C on 0.108 m2, x 1.082)"
+   },
+   "band_dp_Pa": {
+    "cfd": 23.57945608459558,
+    "hand": 22.687397977243066,
+    "method": "perforated plate K 8.37 + 2 x 40-mesh on the gross cone area 24.3 cm2, approach 1.83 m/s"
+   },
+   "honeycomb_dp_Pa": {
+    "cfd": 12.855463504317413,
+    "hand": 12.353874945176042,
+    "method": "laminar channels fRe 28.45 + K 1.0 (v3_spec_sizing.py), face 1.30 m/s"
+   },
+   "exhaust_T_C": {
+    "cfd": 59.29589573188855,
+    "hand": 59.2928664387356,
+    "method": "25 C + (wall convection - conduction out of the openings) / (mdot cp)"
+   },
+   "dome_dewpoint_C": {
+    "cfd": 57.602853844738775,
+    "hand": 59.636406566479195,
+    "method": "mixing ratio 0.0099 + s_dome 2.20 x 0.3 g/s / 4.73 g/s (dome flushed by Q / s_dome)"
+   },
+   "exhaust_dewpoint_C": {
+    "cfd": 47.08848791776302,
+    "hand": 47.08859626551282,
+    "method": "mixing ratio 0.0099 + 0.3 / mdot"
+   },
+   "sink_speed_20mm_ms": {
+    "hand": 0.1634212639392545,
+    "method": "half-plane line sink of 4 L/s spread round r 62 mm: q / (pi d) at d 20 mm",
+    "compare": "nozzle jet 4.1 m/s"
+   },
+   "jet_Froude_exit": {
+    "hand": 68.3486391096484,
+    "method": "U / sqrt(g' h) with g' from the 25 C jet in 79 C dome air"
+   }
+  },
+  "fix_int_base": {
+   "nozzle_exit_bulk_ms": {
+    "cfd": 4.083580725866654,
+    "hand": 4.083580725866654,
+    "method": "Q_makeup / (2 pi r_lip gap)"
+   },
+   "dome_pressure_Pa": {
+    "cfd": -22.149904458674634,
+    "hand": [
+     -21.190045022800803,
+     -17.092304925232696
+    ],
+    "method": "entry K 0.94 x q_annulus (4.9 Pa) + annulus friction 0.3-0.8 + turn into the slot K 0.5-0.9 x q (3.1 Pa) + slot friction 0.3-0.7 + nozzle exit 1.05-1.25 x q_exit (9.9 Pa; kinetic-energy factor of the exit profile)"
+   },
+   "pack_dp_Pa": {
+    "cfd": 40.8518230391814,
+    "hand": 42.409607298008794,
+    "method": "Darcy mu d U L, uniform face velocity 0.298 m/s at 59.4 C (46 Pa at 5.3 cm/s, 23 C on 0.108 m2, x 1.082)"
+   },
+   "band_dp_Pa": {
+    "cfd": 14.980261245498408,
+    "hand": 14.022632107367595,
+    "method": "perforated plate K 8.37 + 2 x 40-mesh on the gross cone area 31.4 cm2, approach 1.42 m/s"
+   },
+   "honeycomb_dp_Pa": {
+    "cfd": 12.933060288577437,
+    "hand": 12.384220757537978,
+    "method": "laminar channels fRe 28.45 + K 1.0 (v3_spec_sizing.py), face 1.30 m/s"
+   },
+   "exhaust_T_C": {
+    "cfd": 59.99007273109612,
+    "hand": 59.98357523729648,
+    "method": "25 C + (wall convection - conduction out of the openings) / (mdot cp)"
+   },
+   "dome_dewpoint_C": {
+    "cfd": 57.530587688412936,
+    "hand": 58.4433887668759,
+    "method": "mixing ratio 0.0099 + s_dome 2.04 x 0.3 g/s / 4.73 g/s (dome flushed by Q / s_dome)"
+   },
+   "exhaust_dewpoint_C": {
+    "cfd": 47.09185244466812,
+    "hand": 47.08859626551282,
+    "method": "mixing ratio 0.0099 + 0.3 / mdot"
+   },
+   "sink_speed_20mm_ms": {
+    "hand": 0.1634212639392545,
+    "method": "half-plane line sink of 4 L/s spread round r 62 mm: q / (pi d) at d 20 mm",
+    "compare": "nozzle jet 4.1 m/s"
+   },
+   "jet_Froude_exit": {
+    "hand": 63.63166915344212,
+    "method": "U / sqrt(g' h) with g' from the 25 C jet in 88 C dome air"
+   }
+  },
+  "fix_int_noz15": {
+   "nozzle_exit_bulk_ms": {
+    "cfd": 5.444774356062895,
+    "hand": 5.444774356062895,
+    "method": "Q_makeup / (2 pi r_lip gap)"
+   },
+   "dome_pressure_Pa": {
+    "cfd": -34.14725483141887,
+    "hand": [
+     -30.78545755406318,
+     -25.152451450538447
+    ],
+    "method": "entry K 0.94 x q_annulus (4.9 Pa) + annulus friction 0.3-0.8 + turn into the slot K 0.5-0.9 x q (3.1 Pa) + slot friction 0.3-0.7 + nozzle exit 1.05-1.25 x q_exit (17.5 Pa; kinetic-energy factor of the exit profile)"
+   },
+   "pack_dp_Pa": {
+    "cfd": 41.40276202355996,
+    "hand": 43.00315145182398,
+    "method": "Darcy mu d U L, uniform face velocity 0.301 m/s at 62.0 C (46 Pa at 5.3 cm/s, 23 C on 0.108 m2, x 1.082)"
+   },
+   "band_dp_Pa": {
+    "cfd": 15.115679571112487,
+    "hand": 14.144738074854246,
+    "method": "perforated plate K 8.37 + 2 x 40-mesh on the gross cone area 31.4 cm2, approach 1.43 m/s"
+   },
+   "honeycomb_dp_Pa": {
+    "cfd": 13.109666952111738,
+    "hand": 12.546189841289475,
+    "method": "laminar channels fRe 28.45 + K 1.0 (v3_spec_sizing.py), face 1.31 m/s"
+   },
+   "exhaust_T_C": {
+    "cfd": 62.63920392055644,
+    "hand": 62.631342495539954,
+    "method": "25 C + (wall convection - conduction out of the openings) / (mdot cp)"
+   },
+   "dome_dewpoint_C": {
+    "cfd": 55.9979979561075,
+    "hand": 56.7974775374405,
+    "method": "mixing ratio 0.0099 + s_dome 1.85 x 0.3 g/s / 4.73 g/s (dome flushed by Q / s_dome)"
+   },
+   "exhaust_dewpoint_C": {
+    "cfd": 47.09209204297156,
+    "hand": 47.08859626551282,
+    "method": "mixing ratio 0.0099 + 0.3 / mdot"
+   },
+   "sink_speed_20mm_ms": {
+    "hand": 0.1634212639392545,
+    "method": "half-plane line sink of 4 L/s spread round r 62 mm: q / (pi d) at d 20 mm",
+    "compare": "nozzle jet 5.4 m/s"
+   },
+   "jet_Froude_exit": {
+    "hand": 98.30421315698764,
+    "method": "U / sqrt(g' h) with g' from the 25 C jet in 87 C dome air"
+   }
+  }
+ }
+}

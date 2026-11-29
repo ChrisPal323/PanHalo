@@ -1,0 +1,5258 @@
+{
+ "title": "PanHalo V2 final geometry - axisymmetric CFD results",
+ "date": "2026-11-23",
+ "frame": "r, z in mm; z = 0 at the glass top surface at the hole edge (r 46), z up",
+ "value_format": "every number is {\"value\": x, \"unit\": u}; null = not computed",
+ "scalars": {
+  "fume": "passive scalar from the pan floor; 1 = the fully mixed exhaust concentration",
+  "water": "0.3 g/s from the pan floor carried like the fume scalar (post-processed, no condensation or latent heat)",
+  "room": "25 C, 50 % RH, 101325 Pa"
+ },
+ "model": "steady RANS k-omega SST, buoyant perfect-gas air, 5-degree axisymmetric wedge, own surface-to-surface radiation, pleat pack and under-deck entry loss as porous zones; fields averaged over the last 600 iterations",
+ "cases": {
+  "final_Q4": {
+   "description": "Medium, seated rim (0.1 L/s seepage), pan floor 230 C, pan wall 180 C",
+   "operating_point": {
+    "Q_exhaust": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "pan_floor": {
+     "value": 230.0,
+     "unit": "C"
+    },
+    "pan_wall": {
+     "value": 180.0,
+     "unit": "C"
+    },
+    "rim": "fixed"
+   },
+   "pressure": {
+    "dome_mean_gauge": {
+     "value": -11.222,
+     "unit": "Pa",
+     "note": "volume mean of the dome air, relative to the room at the same height"
+    },
+    "dome_least_negative_gauge": {
+     "value": -7.7958,
+     "unit": "Pa",
+     "note": "highest gauge pressure anywhere in the dome air"
+    },
+    "glass_least_negative_gauge": {
+     "value": -11.044,
+     "unit": "Pa"
+    },
+    "glass_least_negative_at_rz": {
+     "value": [
+      106.81428750000525,
+      -34.77085252500432
+     ],
+     "unit": "mm"
+    },
+    "rim_least_negative_gauge": {
+     "value": -11.115,
+     "unit": "Pa",
+     "note": "silicone rim underside"
+    },
+    "glass_or_rim_least_negative_gauge": {
+     "value": -11.044,
+     "unit": "Pa"
+    },
+    "inside_rim_opening_gauge": {
+     "value": -11.182,
+     "unit": "Pa"
+    },
+    "room_to_clean_core_static": {
+     "value": 70.858,
+     "unit": "Pa",
+     "note": "make-up path + dome + band + pleat pack (fan sees this plus carbon, guard, wheel, collector)"
+    },
+    "pleat_pack_drop": {
+     "value": 53.713,
+     "unit": "Pa"
+    },
+    "band_drop": {
+     "value": 3.9534,
+     "unit": "Pa"
+    }
+   },
+   "flow": {
+    "makeup_airwash": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "rim_seepage": {
+     "value": 0.1,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_share": {
+     "value": 97.5,
+     "unit": "%"
+    },
+    "seepage_share": {
+     "value": 2.5,
+     "unit": "%"
+    },
+    "backflow_at_openings": {
+     "value": 0.0,
+     "unit": "L/s"
+    },
+    "rim_inward_velocity_mean": {
+     "value": 0.14101,
+     "unit": "m/s"
+    },
+    "rim_inward_velocity_min": {
+     "value": 0.14101,
+     "unit": "m/s",
+     "note": "negative would mean outflow somewhere on the rim opening"
+    },
+    "slot_exit_velocity_bulk": {
+     "value": 1.9158,
+     "unit": "m/s",
+     "note": "make-up flow / (2 pi 72 mm x 4.5 mm)"
+    },
+    "slot_exit_velocity_peak": {
+     "value": 4.331,
+     "unit": "m/s"
+    },
+    "walljet_attached_to_r": {
+     "value": 73.835,
+     "unit": "mm",
+     "note": "first radius beyond the slot exit where the near-glass flow reverses; fin face at 124.3"
+    },
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_at_r": {
+     "100": {
+      "value": 0.39728,
+      "unit": "m/s"
+     },
+     "110": {
+      "value": 0.23185,
+      "unit": "m/s"
+     },
+     "120": {
+      "value": 0.17584,
+      "unit": "m/s"
+     },
+     "80": {
+      "value": 1.5618,
+      "unit": "m/s"
+     },
+     "90": {
+      "value": 0.40594,
+      "unit": "m/s"
+     }
+    },
+    "short_circuit": {
+     "value": 100.0,
+     "unit": "% of make-up air",
+     "note": "mean-flow streamlines from the hub annulus that never get beyond r 90 mm before entering the band"
+    },
+    "makeup_reach_below_r80": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reach_below_r100": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reach_below_r120": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reaching_below_tray": {
+     "value": 0.0,
+     "unit": "%",
+     "note": "make-up streamlines that dip below the tray underside z -36 before entering the band"
+    },
+    "makeup_reaching_below_rim_plane": {
+     "value": 0.0,
+     "unit": "%",
+     "note": "below the seat plane z -73.4, i.e. into the pan"
+    },
+    "makeup_lowest_z": {
+     "value": -31.657,
+     "unit": "mm"
+    },
+    "band_slot_flow_share_top_to_bottom": {
+     "value": [
+      22.62159524177524,
+      32.077880339838636,
+      23.513444627307088,
+      21.787078031610427
+     ],
+     "unit": "%"
+    },
+    "dome_volume": {
+     "value": 5.0073,
+     "unit": "L"
+    },
+    "air_change_time_nominal": {
+     "value": 1.2518,
+     "unit": "s",
+     "note": "dome volume / Q at 25 C"
+    },
+    "air_change_time_hot": {
+     "value": 0.87523,
+     "unit": "s",
+     "note": "dome volume / volume flow at the dome mean density"
+    },
+    "air_change_time_effective": {
+     "value": 27.814,
+     "unit": "s",
+     "note": "nominal time x dome mean fume concentration (what the dome air actually sees)"
+    },
+    "removal_effectiveness": {
+     "value": 0.045007,
+     "unit": "-",
+     "note": "exhaust / dome mean fume concentration; 1 = fully mixed dome"
+    },
+    "effective_dome_flushing_flow": {
+     "value": 0.18003,
+     "unit": "L/s at 25 C"
+    }
+   },
+   "temperature": {
+    "cartridge_inlet_massavg": {
+     "value": 32.077,
+     "unit": "C",
+     "note": "gas entering the pleat pack (outer face r 70)"
+    },
+    "cartridge_inlet_local_max": {
+     "value": 54.401,
+     "unit": "C"
+    },
+    "exhaust_massavg": {
+     "value": 32.264,
+     "unit": "C",
+     "note": "clean core leaving the pack (to carbon and fan)"
+    },
+    "exhaust_local_max": {
+     "value": 47.246,
+     "unit": "C",
+     "note": "outlet-face maximum; sits in a boundary-condition artefact of the model outlet (review), not usable"
+    },
+    "glass_inner_mean": {
+     "value": 103.33,
+     "unit": "C"
+    },
+    "glass_inner_max": {
+     "value": 118.13,
+     "unit": "C"
+    },
+    "glass_outer_mean": {
+     "value": 100.61,
+     "unit": "C"
+    },
+    "glass_outer_max": {
+     "value": 114.89,
+     "unit": "C"
+    },
+    "hub_mean": {
+     "value": 25.435,
+     "unit": "C"
+    },
+    "hub_max": {
+     "value": 26.747,
+     "unit": "C"
+    },
+    "nut_mean": {
+     "value": 26.336,
+     "unit": "C"
+    },
+    "nut_max": {
+     "value": 31.133,
+     "unit": "C"
+    },
+    "cartridge_cap_slotfloor_mean": {
+     "value": 25.62,
+     "unit": "C"
+    },
+    "cartridge_cap_max": {
+     "value": 30.486,
+     "unit": "C"
+    },
+    "basket_outer_mean": {
+     "value": 43.679,
+     "unit": "C"
+    },
+    "tray_mean": {
+     "value": 177.32,
+     "unit": "C"
+    },
+    "tray_max": {
+     "value": 185.91,
+     "unit": "C"
+    },
+    "rim_silicone_mean": {
+     "value": 126.43,
+     "unit": "C"
+    },
+    "rim_silicone_max": {
+     "value": 153.48,
+     "unit": "C"
+    },
+    "dome_air_mean": {
+     "value": 155.6,
+     "unit": "C"
+    },
+    "slot_exit_air": {
+     "value": 25.53,
+     "unit": "C"
+    }
+   },
+   "heat": {
+    "picked_up_by_air": {
+     "value": 34.739,
+     "unit": "W",
+     "note": "mdot cp (T_exhaust - 25 C)"
+    },
+    "convective_by_wall": {
+     "band": {
+      "value": 0.41276,
+      "unit": "W"
+     },
+     "basket_out": {
+      "value": 1.4998,
+      "unit": "W"
+     },
+     "cap": {
+      "value": 0.5027,
+      "unit": "W"
+     },
+     "cart_wall": {
+      "value": 1.3727,
+      "unit": "W"
+     },
+     "glass": {
+      "value": 0.15637,
+      "unit": "W"
+     },
+     "hub": {
+      "value": 0.068254,
+      "unit": "W"
+     },
+     "nut": {
+      "value": 0.24672,
+      "unit": "W"
+     },
+     "pan_floor": {
+      "value": 19.367,
+      "unit": "W"
+     },
+     "pan_rim": {
+      "value": 22.378,
+      "unit": "W"
+     },
+     "pan_wall": {
+      "value": -2.6222,
+      "unit": "W"
+     },
+     "rim_seal": {
+      "value": -5.0443,
+      "unit": "W"
+     },
+     "tray": {
+      "value": 2.2222,
+      "unit": "W"
+     }
+    },
+    "radiation_absorbed_by_wall": {
+     "band": {
+      "value": 0.41276,
+      "unit": "W"
+     },
+     "basket_out": {
+      "value": 1.4998,
+      "unit": "W"
+     },
+     "cap": {
+      "value": 0.5027,
+      "unit": "W"
+     },
+     "cart_wall": {
+      "value": 1.3727,
+      "unit": "W"
+     },
+     "glass": {
+      "value": 39.887,
+      "unit": "W"
+     },
+     "hub": {
+      "value": 0.068254,
+      "unit": "W"
+     },
+     "nut": {
+      "value": 0.24672,
+      "unit": "W"
+     },
+     "pan_floor": {
+      "value": -68.675,
+      "unit": "W"
+     },
+     "pan_rim": {
+      "value": -2.4836,
+      "unit": "W"
+     },
+     "pan_wall": {
+      "value": -9.1198,
+      "unit": "W"
+     },
+     "rim_seal": {
+      "value": 31.82,
+      "unit": "W"
+     },
+     "tray": {
+      "value": 2.2221,
+      "unit": "W"
+     }
+    },
+    "glass_to_room": {
+     "value": 39.731,
+     "unit": "W"
+    }
+   },
+   "fume": {
+    "capture": {
+     "value": 100.09,
+     "unit": "%",
+     "note": "scalar leaving through the cartridge / emitted"
+    },
+    "escape_via_makeup": {
+     "value": -6.0343e-41,
+     "unit": "%"
+    },
+    "escape_via_rim": {
+     "value": 6.3743e-12,
+     "unit": "%"
+    },
+    "glass_mean": {
+     "value": 12.247,
+     "unit": "fraction of mixed exhaust concentration"
+    },
+    "glass_max": {
+     "value": 14.839,
+     "unit": "fraction of mixed exhaust concentration"
+    },
+    "dome_mean": {
+     "value": 22.219,
+     "unit": "fraction of mixed exhaust concentration"
+    }
+   },
+   "humidity_at_0p3_gs": {
+    "method": "passive scalar as a mixing ratio w = w_amb + s * water / mdot (kg water / kg dry air), x_v = w / (w + 0.622), IAPWS-IF97 saturation line (review fix; no cap)",
+    "dome_vapour_massfrac_mean": {
+     "value": 0.58011,
+     "unit": "kg water / kg gas",
+     "note": "passive scalar read as a mixing ratio (review fix, no cap); above about 0.3 the passive model is no longer valid (read: the dome fills with steam)"
+    },
+    "dome_vapour_mixing_ratio_mean": {
+     "value": 1.3816,
+     "unit": "kg water / kg dry air"
+    },
+    "dome_vapour_molefrac_mean": {
+     "value": 0.68954,
+     "unit": "mol water / mol gas"
+    },
+    "water_exhaust_can_carry": {
+     "value": 0.10065,
+     "unit": "g/s",
+     "note": "as vapour, at the (dry-model) exhaust temperature, net of the room humidity"
+    },
+    "water_must_condense_inside_lid": {
+     "value": 0.19935,
+     "unit": "g/s",
+     "note": "of the 0.3 g/s evaporated; water mass balance at the exhaust temperature"
+    },
+    "latent_heat_of_that_condensate": {
+     "value": 478.43,
+     "unit": "W",
+     "note": "released on the parts where it condenses; not in the (dry) CFD"
+    },
+    "dome_RH_mean": {
+     "value": 18.749,
+     "unit": "%"
+    },
+    "dome_RH_local_max": {
+     "value": 278.32,
+     "unit": "%"
+    },
+    "dome_RH_at_mean_state": {
+     "value": 12.657,
+     "unit": "%",
+     "note": "from the mass-mean vapour content at the mean dome temperature"
+    },
+    "dome_volume_above_saturation": {
+     "value": 0.60156,
+     "unit": "% of dome volume",
+     "note": "passive vapour above saturation = would condense (fog)"
+    },
+    "dome_dewpoint_mean": {
+     "value": 89.882,
+     "unit": "C"
+    },
+    "dome_dewpoint_local_max": {
+     "value": 96.138,
+     "unit": "C"
+    },
+    "cartridge_inlet_RH": {
+     "value": 223.78,
+     "unit": "%"
+    },
+    "cartridge_inlet_dewpoint": {
+     "value": 47.131,
+     "unit": "C"
+    },
+    "exhaust_RH": {
+     "value": 221.1,
+     "unit": "%"
+    },
+    "condensation_margin_min_by_wall": {
+     "band": {
+      "value": -19.877,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "basket_out": {
+      "value": -18.366,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "cap": {
+      "value": 11.311,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "cart_wall": {
+      "value": -24.92,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "glass": {
+      "value": -18.259,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "hub": {
+      "value": 11.137,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "nut": {
+      "value": 11.968,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_floor": {
+      "value": 133.86,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_rim": {
+      "value": 166.1,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_wall": {
+      "value": 84.495,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "rim_seal": {
+      "value": 15.416,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "tray": {
+      "value": 19.74,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     }
+    }
+   },
+   "numerics": {
+    "cells": {
+     "value": 27032,
+     "unit": "cells"
+    },
+    "iterations": {
+     "value": 4200,
+     "unit": "SIMPLE iterations"
+    },
+    "fields": "iteration-averaged over the final 600 iterations",
+    "mass_imbalance": {
+     "value": 6.2443e-06,
+     "unit": "%"
+    },
+    "energy_imbalance": {
+     "value": -0.048235,
+     "unit": "%"
+    },
+    "energy_imbalance_W": {
+     "value": -0.019564,
+     "unit": "W"
+    },
+    "scalar_imbalance": {
+     "value": -0.086312,
+     "unit": "%"
+    },
+    "exhaust_T_pk2pk_last600": {
+     "value": 0.49064,
+     "unit": "K"
+    },
+    "glass_T_pk2pk_last600": {
+     "value": 3.7659,
+     "unit": "K"
+    },
+    "makeup_flow_pk2pk_last600": {
+     "value": 1.0012e-05,
+     "unit": "L/s"
+    },
+    "residuals_final_initial": {
+     "Ux": {
+      "value": 1.8561e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "Uy": {
+      "value": 0.0048248,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "Uz": {
+      "value": 3.865e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "cont_global": {
+      "value": 4.5482e-07,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "cont_local": {
+      "value": 0.00010465,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "h": {
+      "value": 0.00059005,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "k": {
+      "value": 0.0014533,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "omega": {
+      "value": 0.00018219,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "p_rgh": {
+      "value": 0.017787,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "s": {
+      "value": 0.0050422,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     }
+    },
+    "radiation_last_update": {
+     "glass_absorbed": {
+      "value": 40.342,
+      "unit": "W"
+     },
+     "glass_absorbed_unrelaxed": {
+      "value": 40.597,
+      "unit": "W"
+     },
+     "max_flux_change": {
+      "value": 37.517,
+      "unit": "W/m2"
+     },
+     "enclosure_balance": {
+      "value": 2.8361e-10,
+      "unit": "W"
+     }
+    },
+    "snapshot_last_iteration": {
+     "Q_makeup_Ls": {
+      "value": 3.9,
+      "unit": "L/s"
+     },
+     "Q_seep_Ls": {
+      "value": 0.1,
+      "unit": "L/s"
+     },
+     "T_exhaust_massavg_C": {
+      "value": 32.217,
+      "unit": "C"
+     },
+     "T_glass_areaavg_C": {
+      "value": 103.13,
+      "unit": "C"
+     },
+     "T_glass_max_C": {
+      "value": 117.89,
+      "unit": "C"
+     },
+     "capture_pct": {
+      "value": 102.15,
+      "unit": "%"
+     },
+     "energy_imbalance_pct": {
+      "value": 0.45222,
+      "unit": "%"
+     },
+     "p_dome_volavg_Pa": {
+      "value": -11.221,
+      "unit": "Pa"
+     },
+     "p_least_negative_glass_or_rim_Pa": {
+      "value": -11.042,
+      "unit": "Pa"
+     },
+     "s_glass_areaavg": {
+      "value": 12.573,
+      "unit": "fraction of mixed exhaust concentration"
+     },
+     "short_circuit_pct": {
+      "value": 100.0,
+      "unit": "%"
+     }
+    }
+   },
+   "label": "Medium 4 L/s (baseline)"
+  },
+  "final_Q3": {
+   "description": "Low, otherwise as baseline",
+   "operating_point": {
+    "Q_exhaust": {
+     "value": 3.0,
+     "unit": "L/s at 25 C"
+    },
+    "pan_floor": {
+     "value": 230.0,
+     "unit": "C"
+    },
+    "pan_wall": {
+     "value": 180.0,
+     "unit": "C"
+    },
+    "rim": "fixed"
+   },
+   "pressure": {
+    "dome_mean_gauge": {
+     "value": -6.4521,
+     "unit": "Pa",
+     "note": "volume mean of the dome air, relative to the room at the same height"
+    },
+    "dome_least_negative_gauge": {
+     "value": -4.629,
+     "unit": "Pa",
+     "note": "highest gauge pressure anywhere in the dome air"
+    },
+    "glass_least_negative_gauge": {
+     "value": -6.2804,
+     "unit": "Pa"
+    },
+    "glass_least_negative_at_rz": {
+     "value": [
+      105.64168750001352,
+      -33.82502500001085
+     ],
+     "unit": "mm"
+    },
+    "rim_least_negative_gauge": {
+     "value": -6.3471,
+     "unit": "Pa",
+     "note": "silicone rim underside"
+    },
+    "glass_or_rim_least_negative_gauge": {
+     "value": -6.2804,
+     "unit": "Pa"
+    },
+    "inside_rim_opening_gauge": {
+     "value": -6.4174,
+     "unit": "Pa"
+    },
+    "room_to_clean_core_static": {
+     "value": 50.48,
+     "unit": "Pa",
+     "note": "make-up path + dome + band + pleat pack (fan sees this plus carbon, guard, wheel, collector)"
+    },
+    "pleat_pack_drop": {
+     "value": 40.842,
+     "unit": "Pa"
+    },
+    "band_drop": {
+     "value": 2.1393,
+     "unit": "Pa"
+    }
+   },
+   "flow": {
+    "makeup_airwash": {
+     "value": 2.9,
+     "unit": "L/s at 25 C"
+    },
+    "rim_seepage": {
+     "value": 0.1,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_share": {
+     "value": 96.667,
+     "unit": "%"
+    },
+    "seepage_share": {
+     "value": 3.3333,
+     "unit": "%"
+    },
+    "backflow_at_openings": {
+     "value": 0.0,
+     "unit": "L/s"
+    },
+    "rim_inward_velocity_mean": {
+     "value": 0.14101,
+     "unit": "m/s"
+    },
+    "rim_inward_velocity_min": {
+     "value": 0.14101,
+     "unit": "m/s",
+     "note": "negative would mean outflow somewhere on the rim opening"
+    },
+    "slot_exit_velocity_bulk": {
+     "value": 1.4245,
+     "unit": "m/s",
+     "note": "make-up flow / (2 pi 72 mm x 4.5 mm)"
+    },
+    "slot_exit_velocity_peak": {
+     "value": 3.1248,
+     "unit": "m/s"
+    },
+    "walljet_attached_to_r": {
+     "value": 73.835,
+     "unit": "mm",
+     "note": "first radius beyond the slot exit where the near-glass flow reverses; fin face at 124.3"
+    },
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_at_r": {
+     "100": {
+      "value": 0.29348,
+      "unit": "m/s"
+     },
+     "110": {
+      "value": 0.16098,
+      "unit": "m/s"
+     },
+     "120": {
+      "value": 0.14691,
+      "unit": "m/s"
+     },
+     "80": {
+      "value": 1.1892,
+      "unit": "m/s"
+     },
+     "90": {
+      "value": 0.31412,
+      "unit": "m/s"
+     }
+    },
+    "short_circuit": {
+     "value": 100.0,
+     "unit": "% of make-up air",
+     "note": "mean-flow streamlines from the hub annulus that never get beyond r 90 mm before entering the band"
+    },
+    "makeup_reach_below_r80": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reach_below_r100": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reach_below_r120": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reaching_below_tray": {
+     "value": 0.0,
+     "unit": "%",
+     "note": "make-up streamlines that dip below the tray underside z -36 before entering the band"
+    },
+    "makeup_reaching_below_rim_plane": {
+     "value": 0.0,
+     "unit": "%",
+     "note": "below the seat plane z -73.4, i.e. into the pan"
+    },
+    "makeup_lowest_z": {
+     "value": -31.599,
+     "unit": "mm"
+    },
+    "band_slot_flow_share_top_to_bottom": {
+     "value": [
+      22.810848810325204,
+      32.1722148844785,
+      23.407491413088692,
+      21.60942411664024
+     ],
+     "unit": "%"
+    },
+    "dome_volume": {
+     "value": 5.0073,
+     "unit": "L"
+    },
+    "air_change_time_nominal": {
+     "value": 1.6691,
+     "unit": "s",
+     "note": "dome volume / Q at 25 C"
+    },
+    "air_change_time_hot": {
+     "value": 1.1568,
+     "unit": "s",
+     "note": "dome volume / volume flow at the dome mean density"
+    },
+    "air_change_time_effective": {
+     "value": 31.293,
+     "unit": "s",
+     "note": "nominal time x dome mean fume concentration (what the dome air actually sees)"
+    },
+    "removal_effectiveness": {
+     "value": 0.053338,
+     "unit": "-",
+     "note": "exhaust / dome mean fume concentration; 1 = fully mixed dome"
+    },
+    "effective_dome_flushing_flow": {
+     "value": 0.16001,
+     "unit": "L/s at 25 C"
+    }
+   },
+   "temperature": {
+    "cartridge_inlet_massavg": {
+     "value": 33.197,
+     "unit": "C",
+     "note": "gas entering the pleat pack (outer face r 70)"
+    },
+    "cartridge_inlet_local_max": {
+     "value": 58.235,
+     "unit": "C"
+    },
+    "exhaust_massavg": {
+     "value": 33.467,
+     "unit": "C",
+     "note": "clean core leaving the pack (to carbon and fan)"
+    },
+    "exhaust_local_max": {
+     "value": 49.189,
+     "unit": "C",
+     "note": "outlet-face maximum; sits in a boundary-condition artefact of the model outlet (review), not usable"
+    },
+    "glass_inner_mean": {
+     "value": 106.64,
+     "unit": "C"
+    },
+    "glass_inner_max": {
+     "value": 122.16,
+     "unit": "C"
+    },
+    "glass_outer_mean": {
+     "value": 103.81,
+     "unit": "C"
+    },
+    "glass_outer_max": {
+     "value": 118.78,
+     "unit": "C"
+    },
+    "hub_mean": {
+     "value": 25.48,
+     "unit": "C"
+    },
+    "hub_max": {
+     "value": 26.744,
+     "unit": "C"
+    },
+    "nut_mean": {
+     "value": 26.734,
+     "unit": "C"
+    },
+    "nut_max": {
+     "value": 31.856,
+     "unit": "C"
+    },
+    "cartridge_cap_slotfloor_mean": {
+     "value": 25.741,
+     "unit": "C"
+    },
+    "cartridge_cap_max": {
+     "value": 31.251,
+     "unit": "C"
+    },
+    "basket_outer_mean": {
+     "value": 46.579,
+     "unit": "C"
+    },
+    "tray_mean": {
+     "value": 180.78,
+     "unit": "C"
+    },
+    "tray_max": {
+     "value": 191.4,
+     "unit": "C"
+    },
+    "rim_silicone_mean": {
+     "value": 127.64,
+     "unit": "C"
+    },
+    "rim_silicone_max": {
+     "value": 153.52,
+     "unit": "C"
+    },
+    "dome_air_mean": {
+     "value": 158.94,
+     "unit": "C"
+    },
+    "slot_exit_air": {
+     "value": 25.722,
+     "unit": "C"
+    }
+   },
+   "heat": {
+    "picked_up_by_air": {
+     "value": 30.369,
+     "unit": "W",
+     "note": "mdot cp (T_exhaust - 25 C)"
+    },
+    "convective_by_wall": {
+     "band": {
+      "value": 0.42576,
+      "unit": "W"
+     },
+     "basket_out": {
+      "value": 1.5158,
+      "unit": "W"
+     },
+     "cap": {
+      "value": 0.51917,
+      "unit": "W"
+     },
+     "cart_wall": {
+      "value": 1.4269,
+      "unit": "W"
+     },
+     "glass": {
+      "value": -2.3563,
+      "unit": "W"
+     },
+     "hub": {
+      "value": 0.069517,
+      "unit": "W"
+     },
+     "nut": {
+      "value": 0.24796,
+      "unit": "W"
+     },
+     "pan_floor": {
+      "value": 18.452,
+      "unit": "W"
+     },
+     "pan_rim": {
+      "value": 22.377,
+      "unit": "W"
+     },
+     "pan_wall": {
+      "value": -2.9969,
+      "unit": "W"
+     },
+     "rim_seal": {
+      "value": -5.4398,
+      "unit": "W"
+     },
+     "tray": {
+      "value": 1.9584,
+      "unit": "W"
+     }
+    },
+    "radiation_absorbed_by_wall": {
+     "band": {
+      "value": 0.42576,
+      "unit": "W"
+     },
+     "basket_out": {
+      "value": 1.5158,
+      "unit": "W"
+     },
+     "cap": {
+      "value": 0.51917,
+      "unit": "W"
+     },
+     "cart_wall": {
+      "value": 1.4269,
+      "unit": "W"
+     },
+     "glass": {
+      "value": 39.054,
+      "unit": "W"
+     },
+     "hub": {
+      "value": 0.069517,
+      "unit": "W"
+     },
+     "nut": {
+      "value": 0.24796,
+      "unit": "W"
+     },
+     "pan_floor": {
+      "value": -67.353,
+      "unit": "W"
+     },
+     "pan_rim": {
+      "value": -2.4838,
+      "unit": "W"
+     },
+     "pan_wall": {
+      "value": -8.343,
+      "unit": "W"
+     },
+     "rim_seal": {
+      "value": 31.865,
+      "unit": "W"
+     },
+     "tray": {
+      "value": 1.9584,
+      "unit": "W"
+     }
+    },
+    "glass_to_room": {
+     "value": 41.41,
+     "unit": "W"
+    }
+   },
+   "fume": {
+    "capture": {
+     "value": 100.0,
+     "unit": "%",
+     "note": "scalar leaving through the cartridge / emitted"
+    },
+    "escape_via_makeup": {
+     "value": -5.1222e-40,
+     "unit": "%"
+    },
+    "escape_via_rim": {
+     "value": 6.5379e-12,
+     "unit": "%"
+    },
+    "glass_mean": {
+     "value": 11.74,
+     "unit": "fraction of mixed exhaust concentration"
+    },
+    "glass_max": {
+     "value": 14.283,
+     "unit": "fraction of mixed exhaust concentration"
+    },
+    "dome_mean": {
+     "value": 18.749,
+     "unit": "fraction of mixed exhaust concentration"
+    }
+   },
+   "humidity_at_0p3_gs": {
+    "method": "passive scalar as a mixing ratio w = w_amb + s * water / mdot (kg water / kg dry air), x_v = w / (w + 0.622), IAPWS-IF97 saturation line (review fix; no cap)",
+    "dome_vapour_massfrac_mean": {
+     "value": 0.6097,
+     "unit": "kg water / kg gas",
+     "note": "passive scalar read as a mixing ratio (review fix, no cap); above about 0.3 the passive model is no longer valid (read: the dome fills with steam)"
+    },
+    "dome_vapour_mixing_ratio_mean": {
+     "value": 1.5621,
+     "unit": "kg water / kg dry air"
+    },
+    "dome_vapour_molefrac_mean": {
+     "value": 0.71519,
+     "unit": "mol water / mol gas"
+    },
+    "water_exhaust_can_carry": {
+     "value": 0.083639,
+     "unit": "g/s",
+     "note": "as vapour, at the (dry-model) exhaust temperature, net of the room humidity"
+    },
+    "water_must_condense_inside_lid": {
+     "value": 0.21636,
+     "unit": "g/s",
+     "note": "of the 0.3 g/s evaporated; water mass balance at the exhaust temperature"
+    },
+    "latent_heat_of_that_condensate": {
+     "value": 519.27,
+     "unit": "W",
+     "note": "released on the parts where it condenses; not in the (dry) CFD"
+    },
+    "dome_RH_mean": {
+     "value": 16.746,
+     "unit": "%"
+    },
+    "dome_RH_local_max": {
+     "value": 314.06,
+     "unit": "%"
+    },
+    "dome_RH_at_mean_state": {
+     "value": 12.045,
+     "unit": "%",
+     "note": "from the mass-mean vapour content at the mean dome temperature"
+    },
+    "dome_volume_above_saturation": {
+     "value": 0.53053,
+     "unit": "% of dome volume",
+     "note": "passive vapour above saturation = would condense (fog)"
+    },
+    "dome_dewpoint_mean": {
+     "value": 90.846,
+     "unit": "C"
+    },
+    "dome_dewpoint_local_max": {
+     "value": 96.459,
+     "unit": "C"
+    },
+    "cartridge_inlet_RH": {
+     "value": 262.52,
+     "unit": "%"
+    },
+    "cartridge_inlet_dewpoint": {
+     "value": 51.598,
+     "unit": "C"
+    },
+    "exhaust_RH": {
+     "value": 258.21,
+     "unit": "%"
+    },
+    "condensation_margin_min_by_wall": {
+     "band": {
+      "value": -22.519,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "basket_out": {
+      "value": -21.303,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "cap": {
+      "value": 11.364,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "cart_wall": {
+      "value": -27.449,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "glass": {
+      "value": -19.226,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "hub": {
+      "value": 11.137,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "nut": {
+      "value": 12.302,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_floor": {
+      "value": 133.54,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_rim": {
+      "value": 166.1,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_wall": {
+      "value": 84.304,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "rim_seal": {
+      "value": 15.417,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "tray": {
+      "value": 25.765,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     }
+    }
+   },
+   "numerics": {
+    "cells": {
+     "value": 27032,
+     "unit": "cells"
+    },
+    "iterations": {
+     "value": 6100,
+     "unit": "SIMPLE iterations"
+    },
+    "fields": "iteration-averaged over the final 600 iterations",
+    "mass_imbalance": {
+     "value": 4.3507e-06,
+     "unit": "%"
+    },
+    "energy_imbalance": {
+     "value": -0.027682,
+     "unit": "%"
+    },
+    "energy_imbalance_W": {
+     "value": -0.010021,
+     "unit": "W"
+    },
+    "scalar_imbalance": {
+     "value": 7.948e-05,
+     "unit": "%"
+    },
+    "exhaust_T_pk2pk_last600": {
+     "value": 0.40471,
+     "unit": "K"
+    },
+    "glass_T_pk2pk_last600": {
+     "value": 3.1566,
+     "unit": "K"
+    },
+    "makeup_flow_pk2pk_last600": {
+     "value": 1.0443e-05,
+     "unit": "L/s"
+    },
+    "residuals_final_initial": {
+     "Ux": {
+      "value": 3.0612e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "Uy": {
+      "value": 0.030901,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "Uz": {
+      "value": 0.00013551,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "cont_global": {
+      "value": -2.4396e-07,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "cont_local": {
+      "value": 9.5661e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "h": {
+      "value": 0.0005639,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "k": {
+      "value": 0.0014402,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "omega": {
+      "value": 0.00012348,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "p_rgh": {
+      "value": 0.024446,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "s": {
+      "value": 0.0042033,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     }
+    },
+    "radiation_last_update": {
+     "glass_absorbed": {
+      "value": 38.964,
+      "unit": "W"
+     },
+     "glass_absorbed_unrelaxed": {
+      "value": 39.006,
+      "unit": "W"
+     },
+     "max_flux_change": {
+      "value": 38.743,
+      "unit": "W/m2"
+     },
+     "enclosure_balance": {
+      "value": 2.8899e-10,
+      "unit": "W"
+     }
+    },
+    "snapshot_last_iteration": {
+     "Q_makeup_Ls": {
+      "value": 2.9,
+      "unit": "L/s"
+     },
+     "Q_seep_Ls": {
+      "value": 0.1,
+      "unit": "L/s"
+     },
+     "T_exhaust_massavg_C": {
+      "value": 33.457,
+      "unit": "C"
+     },
+     "T_glass_areaavg_C": {
+      "value": 106.42,
+      "unit": "C"
+     },
+     "T_glass_max_C": {
+      "value": 121.81,
+      "unit": "C"
+     },
+     "capture_pct": {
+      "value": 101.28,
+      "unit": "%"
+     },
+     "energy_imbalance_pct": {
+      "value": -0.00053073,
+      "unit": "%"
+     },
+     "p_dome_volavg_Pa": {
+      "value": -6.4522,
+      "unit": "Pa"
+     },
+     "p_least_negative_glass_or_rim_Pa": {
+      "value": -6.2797,
+      "unit": "Pa"
+     },
+     "s_glass_areaavg": {
+      "value": 11.875,
+      "unit": "fraction of mixed exhaust concentration"
+     },
+     "short_circuit_pct": {
+      "value": 100.0,
+      "unit": "%"
+     }
+    }
+   },
+   "label": "Low 3 L/s"
+  },
+  "final_Q6": {
+   "description": "High, otherwise as baseline",
+   "operating_point": {
+    "Q_exhaust": {
+     "value": 6.0,
+     "unit": "L/s at 25 C"
+    },
+    "pan_floor": {
+     "value": 230.0,
+     "unit": "C"
+    },
+    "pan_wall": {
+     "value": 180.0,
+     "unit": "C"
+    },
+    "rim": "fixed"
+   },
+   "pressure": {
+    "dome_mean_gauge": {
+     "value": -24.653,
+     "unit": "Pa",
+     "note": "volume mean of the dome air, relative to the room at the same height"
+    },
+    "dome_least_negative_gauge": {
+     "value": -16.447,
+     "unit": "Pa",
+     "note": "highest gauge pressure anywhere in the dome air"
+    },
+    "glass_least_negative_gauge": {
+     "value": -24.449,
+     "unit": "Pa"
+    },
+    "glass_least_negative_at_rz": {
+     "value": [
+      108.86633750000846,
+      -36.474483470007115
+     ],
+     "unit": "mm"
+    },
+    "rim_least_negative_gauge": {
+     "value": -24.535,
+     "unit": "Pa",
+     "note": "silicone rim underside"
+    },
+    "glass_or_rim_least_negative_gauge": {
+     "value": -24.449,
+     "unit": "Pa"
+    },
+    "inside_rim_opening_gauge": {
+     "value": -24.601,
+     "unit": "Pa"
+    },
+    "room_to_clean_core_static": {
+     "value": 117.34,
+     "unit": "Pa",
+     "note": "make-up path + dome + band + pleat pack (fan sees this plus carbon, guard, wheel, collector)"
+    },
+    "pleat_pack_drop": {
+     "value": 78.821,
+     "unit": "Pa"
+    },
+    "band_drop": {
+     "value": 9.3258,
+     "unit": "Pa"
+    }
+   },
+   "flow": {
+    "makeup_airwash": {
+     "value": 5.9,
+     "unit": "L/s at 25 C"
+    },
+    "rim_seepage": {
+     "value": 0.1,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_share": {
+     "value": 98.333,
+     "unit": "%"
+    },
+    "seepage_share": {
+     "value": 1.6667,
+     "unit": "%"
+    },
+    "backflow_at_openings": {
+     "value": 0.0,
+     "unit": "L/s"
+    },
+    "rim_inward_velocity_mean": {
+     "value": 0.14103,
+     "unit": "m/s"
+    },
+    "rim_inward_velocity_min": {
+     "value": 0.14103,
+     "unit": "m/s",
+     "note": "negative would mean outflow somewhere on the rim opening"
+    },
+    "slot_exit_velocity_bulk": {
+     "value": 2.8982,
+     "unit": "m/s",
+     "note": "make-up flow / (2 pi 72 mm x 4.5 mm)"
+    },
+    "slot_exit_velocity_peak": {
+     "value": 6.8157,
+     "unit": "m/s"
+    },
+    "walljet_attached_to_r": {
+     "value": 73.835,
+     "unit": "mm",
+     "note": "first radius beyond the slot exit where the near-glass flow reverses; fin face at 124.3"
+    },
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_at_r": {
+     "100": {
+      "value": 0.58817,
+      "unit": "m/s"
+     },
+     "110": {
+      "value": 0.42661,
+      "unit": "m/s"
+     },
+     "120": {
+      "value": 0.24349,
+      "unit": "m/s"
+     },
+     "80": {
+      "value": 2.3046,
+      "unit": "m/s"
+     },
+     "90": {
+      "value": 0.56112,
+      "unit": "m/s"
+     }
+    },
+    "short_circuit": {
+     "value": 100.0,
+     "unit": "% of make-up air",
+     "note": "mean-flow streamlines from the hub annulus that never get beyond r 90 mm before entering the band"
+    },
+    "makeup_reach_below_r80": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reach_below_r100": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reach_below_r120": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reaching_below_tray": {
+     "value": 0.0,
+     "unit": "%",
+     "note": "make-up streamlines that dip below the tray underside z -36 before entering the band"
+    },
+    "makeup_reaching_below_rim_plane": {
+     "value": 0.0,
+     "unit": "%",
+     "note": "below the seat plane z -73.4, i.e. into the pan"
+    },
+    "makeup_lowest_z": {
+     "value": -31.743,
+     "unit": "mm"
+    },
+    "band_slot_flow_share_top_to_bottom": {
+     "value": [
+      22.01723052571293,
+      32.05778336802299,
+      23.9132828057442,
+      22.01173382941294
+     ],
+     "unit": "%"
+    },
+    "dome_volume": {
+     "value": 5.0073,
+     "unit": "L"
+    },
+    "air_change_time_nominal": {
+     "value": 0.83456,
+     "unit": "s",
+     "note": "dome volume / Q at 25 C"
+    },
+    "air_change_time_hot": {
+     "value": 0.59228,
+     "unit": "s",
+     "note": "dome volume / volume flow at the dome mean density"
+    },
+    "air_change_time_effective": {
+     "value": 22.392,
+     "unit": "s",
+     "note": "nominal time x dome mean fume concentration (what the dome air actually sees)"
+    },
+    "removal_effectiveness": {
+     "value": 0.037271,
+     "unit": "-",
+     "note": "exhaust / dome mean fume concentration; 1 = fully mixed dome"
+    },
+    "effective_dome_flushing_flow": {
+     "value": 0.22363,
+     "unit": "L/s at 25 C"
+    }
+   },
+   "temperature": {
+    "cartridge_inlet_massavg": {
+     "value": 30.895,
+     "unit": "C",
+     "note": "gas entering the pleat pack (outer face r 70)"
+    },
+    "cartridge_inlet_local_max": {
+     "value": 50.238,
+     "unit": "C"
+    },
+    "exhaust_massavg": {
+     "value": 31.035,
+     "unit": "C",
+     "note": "clean core leaving the pack (to carbon and fan)"
+    },
+    "exhaust_local_max": {
+     "value": 45.009,
+     "unit": "C",
+     "note": "outlet-face maximum; sits in a boundary-condition artefact of the model outlet (review), not usable"
+    },
+    "glass_inner_mean": {
+     "value": 99.144,
+     "unit": "C"
+    },
+    "glass_inner_max": {
+     "value": 113.44,
+     "unit": "C"
+    },
+    "glass_outer_mean": {
+     "value": 96.567,
+     "unit": "C"
+    },
+    "glass_outer_max": {
+     "value": 110.37,
+     "unit": "C"
+    },
+    "hub_mean": {
+     "value": 25.366,
+     "unit": "C"
+    },
+    "hub_max": {
+     "value": 26.731,
+     "unit": "C"
+    },
+    "nut_mean": {
+     "value": 25.954,
+     "unit": "C"
+    },
+    "nut_max": {
+     "value": 30.256,
+     "unit": "C"
+    },
+    "cartridge_cap_slotfloor_mean": {
+     "value": 25.469,
+     "unit": "C"
+    },
+    "cartridge_cap_max": {
+     "value": 29.348,
+     "unit": "C"
+    },
+    "basket_outer_mean": {
+     "value": 40.654,
+     "unit": "C"
+    },
+    "tray_mean": {
+     "value": 175.15,
+     "unit": "C"
+    },
+    "tray_max": {
+     "value": 183.47,
+     "unit": "C"
+    },
+    "rim_silicone_mean": {
+     "value": 125.41,
+     "unit": "C"
+    },
+    "rim_silicone_max": {
+     "value": 153.47,
+     "unit": "C"
+    },
+    "dome_air_mean": {
+     "value": 149.68,
+     "unit": "C"
+    },
+    "slot_exit_air": {
+     "value": 25.345,
+     "unit": "C"
+    }
+   },
+   "heat": {
+    "picked_up_by_air": {
+     "value": 43.292,
+     "unit": "W",
+     "note": "mdot cp (T_exhaust - 25 C)"
+    },
+    "convective_by_wall": {
+     "band": {
+      "value": 0.40618,
+      "unit": "W"
+     },
+     "basket_out": {
+      "value": 1.483,
+      "unit": "W"
+     },
+     "cap": {
+      "value": 0.47804,
+      "unit": "W"
+     },
+     "cart_wall": {
+      "value": 1.4079,
+      "unit": "W"
+     },
+     "glass": {
+      "value": 4.3212,
+      "unit": "W"
+     },
+     "hub": {
+      "value": 0.065605,
+      "unit": "W"
+     },
+     "nut": {
+      "value": 0.24326,
+      "unit": "W"
+     },
+     "pan_floor": {
+      "value": 22.073,
+      "unit": "W"
+     },
+     "pan_rim": {
+      "value": 22.379,
+      "unit": "W"
+     },
+     "pan_wall": {
+      "value": -2.2349,
+      "unit": "W"
+     },
+     "rim_seal": {
+      "value": -4.326,
+      "unit": "W"
+     },
+     "tray": {
+      "value": 2.7711,
+      "unit": "W"
+     }
+    },
+    "radiation_absorbed_by_wall": {
+     "band": {
+      "value": 0.40618,
+      "unit": "W"
+     },
+     "basket_out": {
+      "value": 1.483,
+      "unit": "W"
+     },
+     "cap": {
+      "value": 0.47804,
+      "unit": "W"
+     },
+     "cart_wall": {
+      "value": 1.4079,
+      "unit": "W"
+     },
+     "glass": {
+      "value": 41.927,
+      "unit": "W"
+     },
+     "hub": {
+      "value": 0.065605,
+      "unit": "W"
+     },
+     "nut": {
+      "value": 0.24326,
+      "unit": "W"
+     },
+     "pan_floor": {
+      "value": -69.628,
+      "unit": "W"
+     },
+     "pan_rim": {
+      "value": -2.4848,
+      "unit": "W"
+     },
+     "pan_wall": {
+      "value": -9.7349,
+      "unit": "W"
+     },
+     "rim_seal": {
+      "value": 32.169,
+      "unit": "W"
+     },
+     "tray": {
+      "value": 2.7711,
+      "unit": "W"
+     }
+    },
+    "glass_to_room": {
+     "value": 37.606,
+     "unit": "W"
+    }
+   },
+   "fume": {
+    "capture": {
+     "value": 100.1,
+     "unit": "%",
+     "note": "scalar leaving through the cartridge / emitted"
+    },
+    "escape_via_makeup": {
+     "value": 4.7543e-43,
+     "unit": "%"
+    },
+    "escape_via_rim": {
+     "value": 6.406e-12,
+     "unit": "%"
+    },
+    "glass_mean": {
+     "value": 12.635,
+     "unit": "fraction of mixed exhaust concentration"
+    },
+    "glass_max": {
+     "value": 15.084,
+     "unit": "fraction of mixed exhaust concentration"
+    },
+    "dome_mean": {
+     "value": 26.83,
+     "unit": "fraction of mixed exhaust concentration"
+    }
+   },
+   "humidity_at_0p3_gs": {
+    "method": "passive scalar as a mixing ratio w = w_amb + s * water / mdot (kg water / kg dry air), x_v = w / (w + 0.622), IAPWS-IF97 saturation line (review fix; no cap)",
+    "dome_vapour_massfrac_mean": {
+     "value": 0.52552,
+     "unit": "kg water / kg gas",
+     "note": "passive scalar read as a mixing ratio (review fix, no cap); above about 0.3 the passive model is no longer valid (read: the dome fills with steam)"
+    },
+    "dome_vapour_mixing_ratio_mean": {
+     "value": 1.1076,
+     "unit": "kg water / kg dry air"
+    },
+    "dome_vapour_molefrac_mean": {
+     "value": 0.64035,
+     "unit": "mol water / mol gas"
+    },
+    "water_exhaust_can_carry": {
+     "value": 0.1354,
+     "unit": "g/s",
+     "note": "as vapour, at the (dry-model) exhaust temperature, net of the room humidity"
+    },
+    "water_must_condense_inside_lid": {
+     "value": 0.1646,
+     "unit": "g/s",
+     "note": "of the 0.3 g/s evaporated; water mass balance at the exhaust temperature"
+    },
+    "latent_heat_of_that_condensate": {
+     "value": 395.04,
+     "unit": "W",
+     "note": "released on the parts where it condenses; not in the (dry) CFD"
+    },
+    "dome_RH_mean": {
+     "value": 21.662,
+     "unit": "%"
+    },
+    "dome_RH_local_max": {
+     "value": 230.3,
+     "unit": "%"
+    },
+    "dome_RH_at_mean_state": {
+     "value": 13.744,
+     "unit": "%",
+     "note": "from the mass-mean vapour content at the mean dome temperature"
+    },
+    "dome_volume_above_saturation": {
+     "value": 0.70775,
+     "unit": "% of dome volume",
+     "note": "passive vapour above saturation = would condense (fog)"
+    },
+    "dome_dewpoint_mean": {
+     "value": 87.946,
+     "unit": "C"
+    },
+    "dome_dewpoint_local_max": {
+     "value": 95.764,
+     "unit": "C"
+    },
+    "cartridge_inlet_RH": {
+     "value": 175.26,
+     "unit": "%"
+    },
+    "cartridge_inlet_dewpoint": {
+     "value": 41.112,
+     "unit": "C"
+    },
+    "exhaust_RH": {
+     "value": 174.0,
+     "unit": "%"
+    },
+    "condensation_margin_min_by_wall": {
+     "band": {
+      "value": -15.489,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "basket_out": {
+      "value": -14.19,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "cap": {
+      "value": 11.251,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "cart_wall": {
+      "value": -20.161,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "glass": {
+      "value": -15.498,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "hub": {
+      "value": 11.137,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "nut": {
+      "value": 11.67,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_floor": {
+      "value": 134.24,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_rim": {
+      "value": 166.1,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_wall": {
+      "value": 85.053,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "rim_seal": {
+      "value": 15.415,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "tray": {
+      "value": 15.35,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     }
+    }
+   },
+   "numerics": {
+    "cells": {
+     "value": 27032,
+     "unit": "cells"
+    },
+    "iterations": {
+     "value": 6100,
+     "unit": "SIMPLE iterations"
+    },
+    "fields": "iteration-averaged over the final 600 iterations",
+    "mass_imbalance": {
+     "value": -4.0447e-06,
+     "unit": "%"
+    },
+    "energy_imbalance": {
+     "value": -0.13483,
+     "unit": "%"
+    },
+    "energy_imbalance_W": {
+     "value": -0.066159,
+     "unit": "W"
+    },
+    "scalar_imbalance": {
+     "value": -0.099706,
+     "unit": "%"
+    },
+    "exhaust_T_pk2pk_last600": {
+     "value": 0.51695,
+     "unit": "K"
+    },
+    "glass_T_pk2pk_last600": {
+     "value": 4.3884,
+     "unit": "K"
+    },
+    "makeup_flow_pk2pk_last600": {
+     "value": 1.5073e-05,
+     "unit": "L/s"
+    },
+    "residuals_final_initial": {
+     "Ux": {
+      "value": 1.7943e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "Uy": {
+      "value": 0.018893,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "Uz": {
+      "value": 8.275e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "cont_global": {
+      "value": -9.7185e-08,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "cont_local": {
+      "value": 2.1378e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "h": {
+      "value": 0.00017191,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "k": {
+      "value": 0.0016402,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "omega": {
+      "value": 0.00028806,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "p_rgh": {
+      "value": 0.0034856,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "s": {
+      "value": 0.0005321,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     }
+    },
+    "radiation_last_update": {
+     "glass_absorbed": {
+      "value": 41.792,
+      "unit": "W"
+     },
+     "glass_absorbed_unrelaxed": {
+      "value": 41.727,
+      "unit": "W"
+     },
+     "max_flux_change": {
+      "value": 76.039,
+      "unit": "W/m2"
+     },
+     "enclosure_balance": {
+      "value": 2.8058e-10,
+      "unit": "W"
+     }
+    },
+    "snapshot_last_iteration": {
+     "Q_makeup_Ls": {
+      "value": 5.9,
+      "unit": "L/s"
+     },
+     "Q_seep_Ls": {
+      "value": 0.1,
+      "unit": "L/s"
+     },
+     "T_exhaust_massavg_C": {
+      "value": 30.894,
+      "unit": "C"
+     },
+     "T_glass_areaavg_C": {
+      "value": 97.841,
+      "unit": "C"
+     },
+     "T_glass_max_C": {
+      "value": 112.16,
+      "unit": "C"
+     },
+     "capture_pct": {
+      "value": 99.865,
+      "unit": "%"
+     },
+     "energy_imbalance_pct": {
+      "value": -0.14778,
+      "unit": "%"
+     },
+     "p_dome_volavg_Pa": {
+      "value": -24.656,
+      "unit": "Pa"
+     },
+     "p_least_negative_glass_or_rim_Pa": {
+      "value": -24.452,
+      "unit": "Pa"
+     },
+     "s_glass_areaavg": {
+      "value": 12.533,
+      "unit": "fraction of mixed exhaust concentration"
+     },
+     "short_circuit_pct": {
+      "value": 100.0,
+      "unit": "%"
+     }
+    }
+   },
+   "label": "High 6 L/s"
+  },
+  "final_Q4_leaky": {
+   "description": "Medium with a 0.75 mm gap all round the seat, open to the room",
+   "operating_point": {
+    "Q_exhaust": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "pan_floor": {
+     "value": 230.0,
+     "unit": "C"
+    },
+    "pan_wall": {
+     "value": 180.0,
+     "unit": "C"
+    },
+    "rim": "gap"
+   },
+   "pressure": {
+    "dome_mean_gauge": {
+     "value": -6.061,
+     "unit": "Pa",
+     "note": "volume mean of the dome air, relative to the room at the same height"
+    },
+    "dome_least_negative_gauge": {
+     "value": -3.8278,
+     "unit": "Pa",
+     "note": "highest gauge pressure anywhere in the dome air"
+    },
+    "glass_least_negative_gauge": {
+     "value": -5.7799,
+     "unit": "Pa"
+    },
+    "glass_least_negative_at_rz": {
+     "value": [
+      83.80201250001049,
+      -18.977876345006
+     ],
+     "unit": "mm"
+    },
+    "rim_least_negative_gauge": {
+     "value": -5.7363,
+     "unit": "Pa",
+     "note": "silicone rim underside"
+    },
+    "glass_or_rim_least_negative_gauge": {
+     "value": -5.7363,
+     "unit": "Pa"
+    },
+    "inside_rim_opening_gauge": {
+     "value": -6.1255,
+     "unit": "Pa"
+    },
+    "room_to_clean_core_static": {
+     "value": 72.551,
+     "unit": "Pa",
+     "note": "make-up path + dome + band + pleat pack (fan sees this plus carbon, guard, wheel, collector)"
+    },
+    "pleat_pack_drop": {
+     "value": 63.249,
+     "unit": "Pa"
+    },
+    "band_drop": {
+     "value": 2.8382,
+     "unit": "Pa"
+    }
+   },
+   "flow": {
+    "makeup_airwash": {
+     "value": 2.7754,
+     "unit": "L/s at 25 C"
+    },
+    "rim_seepage": {
+     "value": 1.2246,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_share": {
+     "value": 69.385,
+     "unit": "%"
+    },
+    "seepage_share": {
+     "value": 30.615,
+     "unit": "%"
+    },
+    "backflow_at_openings": {
+     "value": 0.0,
+     "unit": "L/s"
+    },
+    "rim_inward_velocity_mean": {
+     "value": 1.7267,
+     "unit": "m/s"
+    },
+    "rim_inward_velocity_min": {
+     "value": 1.4016,
+     "unit": "m/s",
+     "note": "negative would mean outflow somewhere on the rim opening"
+    },
+    "slot_exit_velocity_bulk": {
+     "value": 1.3633,
+     "unit": "m/s",
+     "note": "make-up flow / (2 pi 72 mm x 4.5 mm)"
+    },
+    "slot_exit_velocity_peak": {
+     "value": 3.1472,
+     "unit": "m/s"
+    },
+    "walljet_attached_to_r": {
+     "value": 73.542,
+     "unit": "mm",
+     "note": "first radius beyond the slot exit where the near-glass flow reverses; fin face at 124.3"
+    },
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_at_r": {
+     "100": {
+      "value": 0.38862,
+      "unit": "m/s"
+     },
+     "110": {
+      "value": 0.37313,
+      "unit": "m/s"
+     },
+     "120": {
+      "value": 0.30379,
+      "unit": "m/s"
+     },
+     "80": {
+      "value": 0.6678,
+      "unit": "m/s"
+     },
+     "90": {
+      "value": 0.28911,
+      "unit": "m/s"
+     }
+    },
+    "short_circuit": {
+     "value": 100.0,
+     "unit": "% of make-up air",
+     "note": "mean-flow streamlines from the hub annulus that never get beyond r 90 mm before entering the band"
+    },
+    "makeup_reach_below_r80": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reach_below_r100": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reach_below_r120": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reaching_below_tray": {
+     "value": 0.0,
+     "unit": "%",
+     "note": "make-up streamlines that dip below the tray underside z -36 before entering the band"
+    },
+    "makeup_reaching_below_rim_plane": {
+     "value": 0.0,
+     "unit": "%",
+     "note": "below the seat plane z -73.4, i.e. into the pan"
+    },
+    "makeup_lowest_z": {
+     "value": -27.324,
+     "unit": "mm"
+    },
+    "band_slot_flow_share_top_to_bottom": {
+     "value": [
+      29.83500059991373,
+      28.190570450936168,
+      22.56877453897479,
+      19.405651930857953
+     ],
+     "unit": "%"
+    },
+    "dome_volume": {
+     "value": 5.0073,
+     "unit": "L"
+    },
+    "air_change_time_nominal": {
+     "value": 1.2518,
+     "unit": "s",
+     "note": "dome volume / Q at 25 C"
+    },
+    "air_change_time_hot": {
+     "value": 0.94126,
+     "unit": "s",
+     "note": "dome volume / volume flow at the dome mean density"
+    },
+    "air_change_time_effective": {
+     "value": 3.9746,
+     "unit": "s",
+     "note": "nominal time x dome mean fume concentration (what the dome air actually sees)"
+    },
+    "removal_effectiveness": {
+     "value": 0.31496,
+     "unit": "-",
+     "note": "exhaust / dome mean fume concentration; 1 = fully mixed dome"
+    },
+    "effective_dome_flushing_flow": {
+     "value": 1.2598,
+     "unit": "L/s at 25 C"
+    }
+   },
+   "temperature": {
+    "cartridge_inlet_massavg": {
+     "value": 56.471,
+     "unit": "C",
+     "note": "gas entering the pleat pack (outer face r 70)"
+    },
+    "cartridge_inlet_local_max": {
+     "value": 136.23,
+     "unit": "C"
+    },
+    "exhaust_massavg": {
+     "value": 56.477,
+     "unit": "C",
+     "note": "clean core leaving the pack (to carbon and fan)"
+    },
+    "exhaust_local_max": {
+     "value": 107.82,
+     "unit": "C",
+     "note": "outlet-face maximum; sits in a boundary-condition artefact of the model outlet (review), not usable"
+    },
+    "glass_inner_mean": {
+     "value": 102.72,
+     "unit": "C"
+    },
+    "glass_inner_max": {
+     "value": 115.24,
+     "unit": "C"
+    },
+    "glass_outer_mean": {
+     "value": 100.02,
+     "unit": "C"
+    },
+    "glass_outer_max": {
+     "value": 112.11,
+     "unit": "C"
+    },
+    "hub_mean": {
+     "value": 25.487,
+     "unit": "C"
+    },
+    "hub_max": {
+     "value": 26.788,
+     "unit": "C"
+    },
+    "nut_mean": {
+     "value": 26.718,
+     "unit": "C"
+    },
+    "nut_max": {
+     "value": 31.581,
+     "unit": "C"
+    },
+    "cartridge_cap_slotfloor_mean": {
+     "value": 25.759,
+     "unit": "C"
+    },
+    "cartridge_cap_max": {
+     "value": 31.232,
+     "unit": "C"
+    },
+    "basket_outer_mean": {
+     "value": 84.838,
+     "unit": "C"
+    },
+    "tray_mean": {
+     "value": 170.07,
+     "unit": "C"
+    },
+    "tray_max": {
+     "value": 196.27,
+     "unit": "C"
+    },
+    "rim_silicone_mean": {
+     "value": 99.626,
+     "unit": "C"
+    },
+    "rim_silicone_max": {
+     "value": 123.4,
+     "unit": "C"
+    },
+    "dome_air_mean": {
+     "value": 124.73,
+     "unit": "C"
+    },
+    "slot_exit_air": {
+     "value": 25.748,
+     "unit": "C"
+    }
+   },
+   "heat": {
+    "picked_up_by_air": {
+     "value": 150.53,
+     "unit": "W",
+     "note": "mdot cp (T_exhaust - 25 C)"
+    },
+    "convective_by_wall": {
+     "band": {
+      "value": 0.42342,
+      "unit": "W"
+     },
+     "basket_out": {
+      "value": 0.70548,
+      "unit": "W"
+     },
+     "cap": {
+      "value": 0.52614,
+      "unit": "W"
+     },
+     "cart_wall": {
+      "value": -0.037497,
+      "unit": "W"
+     },
+     "glass": {
+      "value": 1.87,
+      "unit": "W"
+     },
+     "hub": {
+      "value": 0.069632,
+      "unit": "W"
+     },
+     "nut": {
+      "value": 0.23447,
+      "unit": "W"
+     },
+     "pan_floor": {
+      "value": 64.341,
+      "unit": "W"
+     },
+     "pan_rim": {
+      "value": 61.338,
+      "unit": "W"
+     },
+     "pan_wall": {
+      "value": 4.4401,
+      "unit": "W"
+     },
+     "rim_seal": {
+      "value": 15.288,
+      "unit": "W"
+     },
+     "tray": {
+      "value": 2.9896,
+      "unit": "W"
+     }
+    },
+    "radiation_absorbed_by_wall": {
+     "band": {
+      "value": 0.42342,
+      "unit": "W"
+     },
+     "basket_out": {
+      "value": 0.70548,
+      "unit": "W"
+     },
+     "cap": {
+      "value": 0.52614,
+      "unit": "W"
+     },
+     "cart_wall": {
+      "value": -0.037513,
+      "unit": "W"
+     },
+     "glass": {
+      "value": 41.291,
+      "unit": "W"
+     },
+     "hub": {
+      "value": 0.069632,
+      "unit": "W"
+     },
+     "nut": {
+      "value": 0.23447,
+      "unit": "W"
+     },
+     "pan_floor": {
+      "value": -71.615,
+      "unit": "W"
+     },
+     "pan_rim": {
+      "value": -3.8733,
+      "unit": "W"
+     },
+     "pan_wall": {
+      "value": -14.724,
+      "unit": "W"
+     },
+     "rim_seal": {
+      "value": 42.41,
+      "unit": "W"
+     },
+     "tray": {
+      "value": 2.9896,
+      "unit": "W"
+     }
+    },
+    "glass_to_room": {
+     "value": 39.421,
+     "unit": "W"
+    }
+   },
+   "fume": {
+    "capture": {
+     "value": 99.988,
+     "unit": "%",
+     "note": "scalar leaving through the cartridge / emitted"
+    },
+    "escape_via_makeup": {
+     "value": 7.3253e-41,
+     "unit": "%"
+    },
+    "escape_via_rim": {
+     "value": 1.7432e-22,
+     "unit": "%"
+    },
+    "glass_mean": {
+     "value": 1.6707,
+     "unit": "fraction of mixed exhaust concentration"
+    },
+    "glass_max": {
+     "value": 1.9089,
+     "unit": "fraction of mixed exhaust concentration"
+    },
+    "dome_mean": {
+     "value": 3.175,
+     "unit": "fraction of mixed exhaust concentration"
+    }
+   },
+   "humidity_at_0p3_gs": {
+    "method": "passive scalar as a mixing ratio w = w_amb + s * water / mdot (kg water / kg dry air), x_v = w / (w + 0.622), IAPWS-IF97 saturation line (review fix; no cap)",
+    "dome_vapour_massfrac_mean": {
+     "value": 0.16874,
+     "unit": "kg water / kg gas",
+     "note": "passive scalar read as a mixing ratio (review fix, no cap); above about 0.3 the passive model is no longer valid (read: the dome fills with steam)"
+    },
+    "dome_vapour_mixing_ratio_mean": {
+     "value": 0.20299,
+     "unit": "kg water / kg dry air"
+    },
+    "dome_vapour_molefrac_mean": {
+     "value": 0.24603,
+     "unit": "mol water / mol gas"
+    },
+    "water_exhaust_can_carry": {
+     "value": 0.3,
+     "unit": "g/s",
+     "note": "as vapour, at the (dry-model) exhaust temperature, net of the room humidity"
+    },
+    "water_must_condense_inside_lid": {
+     "value": 0.0,
+     "unit": "g/s",
+     "note": "of the 0.3 g/s evaporated; water mass balance at the exhaust temperature"
+    },
+    "latent_heat_of_that_condensate": {
+     "value": 0.0,
+     "unit": "W",
+     "note": "released on the parts where it condenses; not in the (dry) CFD"
+    },
+    "dome_RH_mean": {
+     "value": 10.72,
+     "unit": "%"
+    },
+    "dome_RH_local_max": {
+     "value": 67.717,
+     "unit": "%"
+    },
+    "dome_RH_at_mean_state": {
+     "value": 10.825,
+     "unit": "%",
+     "note": "from the mass-mean vapour content at the mean dome temperature"
+    },
+    "dome_volume_above_saturation": {
+     "value": 0.0,
+     "unit": "% of dome volume",
+     "note": "passive vapour above saturation = would condense (fog)"
+    },
+    "dome_dewpoint_mean": {
+     "value": 64.9,
+     "unit": "C"
+    },
+    "dome_dewpoint_local_max": {
+     "value": 95.211,
+     "unit": "C"
+    },
+    "cartridge_inlet_RH": {
+     "value": 63.033,
+     "unit": "%"
+    },
+    "cartridge_inlet_dewpoint": {
+     "value": 47.057,
+     "unit": "C"
+    },
+    "exhaust_RH": {
+     "value": 63.112,
+     "unit": "%"
+    },
+    "condensation_margin_min_by_wall": {
+     "band": {
+      "value": 7.2736,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "basket_out": {
+      "value": 8.2982,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "cap": {
+      "value": 11.372,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "cart_wall": {
+      "value": 15.91,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "glass": {
+      "value": 13.602,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "hub": {
+      "value": 11.137,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "nut": {
+      "value": 12.313,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_floor": {
+      "value": 134.79,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_rim": {
+      "value": 161.32,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_wall": {
+      "value": 90.511,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "rim_seal": {
+      "value": 14.226,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "tray": {
+      "value": 77.066,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     }
+    }
+   },
+   "numerics": {
+    "cells": {
+     "value": 27032,
+     "unit": "cells"
+    },
+    "iterations": {
+     "value": 6400,
+     "unit": "SIMPLE iterations"
+    },
+    "fields": "iteration-averaged over the final 600 iterations",
+    "mass_imbalance": {
+     "value": -3.2901e-07,
+     "unit": "%"
+    },
+    "energy_imbalance": {
+     "value": -0.0052556,
+     "unit": "%"
+    },
+    "energy_imbalance_W": {
+     "value": -0.0079984,
+     "unit": "W"
+    },
+    "scalar_imbalance": {
+     "value": 0.011947,
+     "unit": "%"
+    },
+    "exhaust_T_pk2pk_last600": {
+     "value": 0.19669,
+     "unit": "K"
+    },
+    "glass_T_pk2pk_last600": {
+     "value": 0.072545,
+     "unit": "K"
+    },
+    "makeup_flow_pk2pk_last600": {
+     "value": 0.0003601,
+     "unit": "L/s"
+    },
+    "residuals_final_initial": {
+     "Ux": {
+      "value": 2.4266e-06,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "Uy": {
+      "value": 2.8246e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "Uz": {
+      "value": 4.617e-06,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "cont_global": {
+      "value": 1.0169e-08,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "cont_local": {
+      "value": 6.5067e-07,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "h": {
+      "value": 4.4907e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "k": {
+      "value": 0.0027891,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "omega": {
+      "value": 0.00017711,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "p_rgh": {
+      "value": 0.00016556,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "s": {
+      "value": 0.00017278,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     }
+    },
+    "radiation_last_update": {
+     "glass_absorbed": {
+      "value": 41.397,
+      "unit": "W"
+     },
+     "glass_absorbed_unrelaxed": {
+      "value": 41.342,
+      "unit": "W"
+     },
+     "max_flux_change": {
+      "value": 102.93,
+      "unit": "W/m2"
+     },
+     "enclosure_balance": {
+      "value": 6.3855e-10,
+      "unit": "W"
+     }
+    },
+    "snapshot_last_iteration": {
+     "Q_makeup_Ls": {
+      "value": 2.7755,
+      "unit": "L/s"
+     },
+     "Q_seep_Ls": {
+      "value": 1.2245,
+      "unit": "L/s"
+     },
+     "T_exhaust_massavg_C": {
+      "value": 56.387,
+      "unit": "C"
+     },
+     "T_glass_areaavg_C": {
+      "value": 102.71,
+      "unit": "C"
+     },
+     "T_glass_max_C": {
+      "value": 115.24,
+      "unit": "C"
+     },
+     "capture_pct": {
+      "value": 99.988,
+      "unit": "%"
+     },
+     "energy_imbalance_pct": {
+      "value": 5.0532e-05,
+      "unit": "%"
+     },
+     "p_dome_volavg_Pa": {
+      "value": -6.0601,
+      "unit": "Pa"
+     },
+     "p_least_negative_glass_or_rim_Pa": {
+      "value": -5.7353,
+      "unit": "Pa"
+     },
+     "s_glass_areaavg": {
+      "value": 1.6896,
+      "unit": "fraction of mixed exhaust concentration"
+     },
+     "short_circuit_pct": {
+      "value": 100.0,
+      "unit": "%"
+     }
+    }
+   },
+   "label": "Medium, leaky seat"
+  },
+  "final_Q4_pan260": {
+   "description": "Medium with the pan floor at 260 C (wall 210 C)",
+   "operating_point": {
+    "Q_exhaust": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "pan_floor": {
+     "value": 260.0,
+     "unit": "C"
+    },
+    "pan_wall": {
+     "value": 210.0,
+     "unit": "C"
+    },
+    "rim": "fixed"
+   },
+   "pressure": {
+    "dome_mean_gauge": {
+     "value": -11.251,
+     "unit": "Pa",
+     "note": "volume mean of the dome air, relative to the room at the same height"
+    },
+    "dome_least_negative_gauge": {
+     "value": -7.7561,
+     "unit": "Pa",
+     "note": "highest gauge pressure anywhere in the dome air"
+    },
+    "glass_least_negative_gauge": {
+     "value": -11.053,
+     "unit": "Pa"
+    },
+    "glass_least_negative_at_rz": {
+     "value": [
+      106.52113749998927,
+      -34.53337251999132
+     ],
+     "unit": "mm"
+    },
+    "rim_least_negative_gauge": {
+     "value": -11.131,
+     "unit": "Pa",
+     "note": "silicone rim underside"
+    },
+    "glass_or_rim_least_negative_gauge": {
+     "value": -11.053,
+     "unit": "Pa"
+    },
+    "inside_rim_opening_gauge": {
+     "value": -11.209,
+     "unit": "Pa"
+    },
+    "room_to_clean_core_static": {
+     "value": 71.396,
+     "unit": "Pa",
+     "note": "make-up path + dome + band + pleat pack (fan sees this plus carbon, guard, wheel, collector)"
+    },
+    "pleat_pack_drop": {
+     "value": 54.235,
+     "unit": "Pa"
+    },
+    "band_drop": {
+     "value": 3.9522,
+     "unit": "Pa"
+    }
+   },
+   "flow": {
+    "makeup_airwash": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "rim_seepage": {
+     "value": 0.1,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_share": {
+     "value": 97.5,
+     "unit": "%"
+    },
+    "seepage_share": {
+     "value": 2.5,
+     "unit": "%"
+    },
+    "backflow_at_openings": {
+     "value": 0.0,
+     "unit": "L/s"
+    },
+    "rim_inward_velocity_mean": {
+     "value": 0.14101,
+     "unit": "m/s"
+    },
+    "rim_inward_velocity_min": {
+     "value": 0.14101,
+     "unit": "m/s",
+     "note": "negative would mean outflow somewhere on the rim opening"
+    },
+    "slot_exit_velocity_bulk": {
+     "value": 1.9158,
+     "unit": "m/s",
+     "note": "make-up flow / (2 pi 72 mm x 4.5 mm)"
+    },
+    "slot_exit_velocity_peak": {
+     "value": 4.3365,
+     "unit": "m/s"
+    },
+    "walljet_attached_to_r": {
+     "value": 73.835,
+     "unit": "mm",
+     "note": "first radius beyond the slot exit where the near-glass flow reverses; fin face at 124.3"
+    },
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_at_r": {
+     "100": {
+      "value": 0.39517,
+      "unit": "m/s"
+     },
+     "110": {
+      "value": 0.22067,
+      "unit": "m/s"
+     },
+     "120": {
+      "value": 0.17509,
+      "unit": "m/s"
+     },
+     "80": {
+      "value": 1.5655,
+      "unit": "m/s"
+     },
+     "90": {
+      "value": 0.41528,
+      "unit": "m/s"
+     }
+    },
+    "short_circuit": {
+     "value": 100.0,
+     "unit": "% of make-up air",
+     "note": "mean-flow streamlines from the hub annulus that never get beyond r 90 mm before entering the band"
+    },
+    "makeup_reach_below_r80": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reach_below_r100": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reach_below_r120": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reaching_below_tray": {
+     "value": 0.0,
+     "unit": "%",
+     "note": "make-up streamlines that dip below the tray underside z -36 before entering the band"
+    },
+    "makeup_reaching_below_rim_plane": {
+     "value": 0.0,
+     "unit": "%",
+     "note": "below the seat plane z -73.4, i.e. into the pan"
+    },
+    "makeup_lowest_z": {
+     "value": -31.653,
+     "unit": "mm"
+    },
+    "band_slot_flow_share_top_to_bottom": {
+     "value": [
+      22.867239937251398,
+      32.09373107205462,
+      23.518716555321284,
+      21.520311699444107
+     ],
+     "unit": "%"
+    },
+    "dome_volume": {
+     "value": 5.0073,
+     "unit": "L"
+    },
+    "air_change_time_nominal": {
+     "value": 1.2518,
+     "unit": "s",
+     "note": "dome volume / Q at 25 C"
+    },
+    "air_change_time_hot": {
+     "value": 0.82717,
+     "unit": "s",
+     "note": "dome volume / volume flow at the dome mean density"
+    },
+    "air_change_time_effective": {
+     "value": 28.051,
+     "unit": "s",
+     "note": "nominal time x dome mean fume concentration (what the dome air actually sees)"
+    },
+    "removal_effectiveness": {
+     "value": 0.044627,
+     "unit": "-",
+     "note": "exhaust / dome mean fume concentration; 1 = fully mixed dome"
+    },
+    "effective_dome_flushing_flow": {
+     "value": 0.17851,
+     "unit": "L/s at 25 C"
+    }
+   },
+   "temperature": {
+    "cartridge_inlet_massavg": {
+     "value": 33.652,
+     "unit": "C",
+     "note": "gas entering the pleat pack (outer face r 70)"
+    },
+    "cartridge_inlet_local_max": {
+     "value": 61.067,
+     "unit": "C"
+    },
+    "exhaust_massavg": {
+     "value": 33.893,
+     "unit": "C",
+     "note": "clean core leaving the pack (to carbon and fan)"
+    },
+    "exhaust_local_max": {
+     "value": 52.255,
+     "unit": "C",
+     "note": "outlet-face maximum; sits in a boundary-condition artefact of the model outlet (review), not usable"
+    },
+    "glass_inner_mean": {
+     "value": 123.08,
+     "unit": "C"
+    },
+    "glass_inner_max": {
+     "value": 141.67,
+     "unit": "C"
+    },
+    "glass_outer_mean": {
+     "value": 119.67,
+     "unit": "C"
+    },
+    "glass_outer_max": {
+     "value": 137.61,
+     "unit": "C"
+    },
+    "hub_mean": {
+     "value": 25.546,
+     "unit": "C"
+    },
+    "hub_max": {
+     "value": 27.093,
+     "unit": "C"
+    },
+    "nut_mean": {
+     "value": 26.727,
+     "unit": "C"
+    },
+    "nut_max": {
+     "value": 32.974,
+     "unit": "C"
+    },
+    "cartridge_cap_slotfloor_mean": {
+     "value": 25.775,
+     "unit": "C"
+    },
+    "cartridge_cap_max": {
+     "value": 32.024,
+     "unit": "C"
+    },
+    "basket_outer_mean": {
+     "value": 48.148,
+     "unit": "C"
+    },
+    "tray_mean": {
+     "value": 208.21,
+     "unit": "C"
+    },
+    "tray_max": {
+     "value": 217.25,
+     "unit": "C"
+    },
+    "rim_silicone_mean": {
+     "value": 151.44,
+     "unit": "C"
+    },
+    "rim_silicone_max": {
+     "value": 181.19,
+     "unit": "C"
+    },
+    "dome_air_mean": {
+     "value": 180.8,
+     "unit": "C"
+    },
+    "slot_exit_air": {
+     "value": 25.692,
+     "unit": "C"
+    }
+   },
+   "heat": {
+    "picked_up_by_air": {
+     "value": 42.529,
+     "unit": "W",
+     "note": "mdot cp (T_exhaust - 25 C)"
+    },
+    "convective_by_wall": {
+     "band": {
+      "value": 0.53134,
+      "unit": "W"
+     },
+     "basket_out": {
+      "value": 1.9785,
+      "unit": "W"
+     },
+     "cap": {
+      "value": 0.63531,
+      "unit": "W"
+     },
+     "cart_wall": {
+      "value": 1.7501,
+      "unit": "W"
+     },
+     "glass": {
+      "value": 1.762,
+      "unit": "W"
+     },
+     "hub": {
+      "value": 0.086174,
+      "unit": "W"
+     },
+     "nut": {
+      "value": 0.31848,
+      "unit": "W"
+     },
+     "pan_floor": {
+      "value": 20.601,
+      "unit": "W"
+     },
+     "pan_rim": {
+      "value": 26.938,
+      "unit": "W"
+     },
+     "pan_wall": {
+      "value": -2.5149,
+      "unit": "W"
+     },
+     "rim_seal": {
+      "value": -5.1588,
+      "unit": "W"
+     },
+     "tray": {
+      "value": 2.775,
+      "unit": "W"
+     }
+    },
+    "radiation_absorbed_by_wall": {
+     "band": {
+      "value": 0.53134,
+      "unit": "W"
+     },
+     "basket_out": {
+      "value": 1.9785,
+      "unit": "W"
+     },
+     "cap": {
+      "value": 0.63531,
+      "unit": "W"
+     },
+     "cart_wall": {
+      "value": 1.7501,
+      "unit": "W"
+     },
+     "glass": {
+      "value": 51.51,
+      "unit": "W"
+     },
+     "hub": {
+      "value": 0.086174,
+      "unit": "W"
+     },
+     "nut": {
+      "value": 0.31848,
+      "unit": "W"
+     },
+     "pan_floor": {
+      "value": -86.742,
+      "unit": "W"
+     },
+     "pan_rim": {
+      "value": -3.3673,
+      "unit": "W"
+     },
+     "pan_wall": {
+      "value": -14.628,
+      "unit": "W"
+     },
+     "rim_seal": {
+      "value": 40.795,
+      "unit": "W"
+     },
+     "tray": {
+      "value": 2.7751,
+      "unit": "W"
+     }
+    },
+    "glass_to_room": {
+     "value": 49.748,
+     "unit": "W"
+    }
+   },
+   "fume": {
+    "capture": {
+     "value": 99.976,
+     "unit": "%",
+     "note": "scalar leaving through the cartridge / emitted"
+    },
+    "escape_via_makeup": {
+     "value": 3.7363e-41,
+     "unit": "%"
+    },
+    "escape_via_rim": {
+     "value": 1.249e-11,
+     "unit": "%"
+    },
+    "glass_mean": {
+     "value": 12.485,
+     "unit": "fraction of mixed exhaust concentration"
+    },
+    "glass_max": {
+     "value": 15.181,
+     "unit": "fraction of mixed exhaust concentration"
+    },
+    "dome_mean": {
+     "value": 22.408,
+     "unit": "fraction of mixed exhaust concentration"
+    }
+   },
+   "humidity_at_0p3_gs": {
+    "method": "passive scalar as a mixing ratio w = w_amb + s * water / mdot (kg water / kg dry air), x_v = w / (w + 0.622), IAPWS-IF97 saturation line (review fix; no cap)",
+    "dome_vapour_massfrac_mean": {
+     "value": 0.58213,
+     "unit": "kg water / kg gas",
+     "note": "passive scalar read as a mixing ratio (review fix, no cap); above about 0.3 the passive model is no longer valid (read: the dome fills with steam)"
+    },
+    "dome_vapour_mixing_ratio_mean": {
+     "value": 1.3931,
+     "unit": "kg water / kg dry air"
+    },
+    "dome_vapour_molefrac_mean": {
+     "value": 0.6913,
+     "unit": "mol water / mol gas"
+    },
+    "water_exhaust_can_carry": {
+     "value": 0.11554,
+     "unit": "g/s",
+     "note": "as vapour, at the (dry-model) exhaust temperature, net of the room humidity"
+    },
+    "water_must_condense_inside_lid": {
+     "value": 0.18446,
+     "unit": "g/s",
+     "note": "of the 0.3 g/s evaporated; water mass balance at the exhaust temperature"
+    },
+    "latent_heat_of_that_condensate": {
+     "value": 442.7,
+     "unit": "W",
+     "note": "released on the parts where it condenses; not in the (dry) CFD"
+    },
+    "dome_RH_mean": {
+     "value": 10.727,
+     "unit": "%"
+    },
+    "dome_RH_local_max": {
+     "value": 239.25,
+     "unit": "%"
+    },
+    "dome_RH_at_mean_state": {
+     "value": 6.8588,
+     "unit": "%",
+     "note": "from the mass-mean vapour content at the mean dome temperature"
+    },
+    "dome_volume_above_saturation": {
+     "value": 0.38414,
+     "unit": "% of dome volume",
+     "note": "passive vapour above saturation = would condense (fog)"
+    },
+    "dome_dewpoint_mean": {
+     "value": 89.949,
+     "unit": "C"
+    },
+    "dome_dewpoint_local_max": {
+     "value": 96.247,
+     "unit": "C"
+    },
+    "cartridge_inlet_RH": {
+     "value": 204.55,
+     "unit": "%"
+    },
+    "cartridge_inlet_dewpoint": {
+     "value": 47.104,
+     "unit": "C"
+    },
+    "exhaust_RH": {
+     "value": 201.62,
+     "unit": "%"
+    },
+    "condensation_margin_min_by_wall": {
+     "band": {
+      "value": -16.682,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "basket_out": {
+      "value": -15.391,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "cap": {
+      "value": 11.35,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "cart_wall": {
+      "value": -20.761,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "glass": {
+      "value": -10.713,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "hub": {
+      "value": 11.137,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "nut": {
+      "value": 12.206,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_floor": {
+      "value": 163.75,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_rim": {
+      "value": 196.1,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_wall": {
+      "value": 114.6,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "rim_seal": {
+      "value": 16.769,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "tray": {
+      "value": 36.829,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     }
+    }
+   },
+   "numerics": {
+    "cells": {
+     "value": 27032,
+     "unit": "cells"
+    },
+    "iterations": {
+     "value": 6100,
+     "unit": "SIMPLE iterations"
+    },
+    "fields": "iteration-averaged over the final 600 iterations",
+    "mass_imbalance": {
+     "value": 1.3628e-06,
+     "unit": "%"
+    },
+    "energy_imbalance": {
+     "value": -0.064901,
+     "unit": "%"
+    },
+    "energy_imbalance_W": {
+     "value": -0.032257,
+     "unit": "W"
+    },
+    "scalar_imbalance": {
+     "value": 0.024413,
+     "unit": "%"
+    },
+    "exhaust_T_pk2pk_last600": {
+     "value": 0.509,
+     "unit": "K"
+    },
+    "glass_T_pk2pk_last600": {
+     "value": 3.8099,
+     "unit": "K"
+    },
+    "makeup_flow_pk2pk_last600": {
+     "value": 1.1141e-05,
+     "unit": "L/s"
+    },
+    "residuals_final_initial": {
+     "Ux": {
+      "value": 1.2238e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "Uy": {
+      "value": 0.018952,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "Uz": {
+      "value": 6.4909e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "cont_global": {
+      "value": -2.145e-07,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "cont_local": {
+      "value": 2.004e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "h": {
+      "value": 0.0002084,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "k": {
+      "value": 0.0015813,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "omega": {
+      "value": 0.00015877,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "p_rgh": {
+      "value": 0.0048105,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "s": {
+      "value": 0.00093883,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     }
+    },
+    "radiation_last_update": {
+     "glass_absorbed": {
+      "value": 52.662,
+      "unit": "W"
+     },
+     "glass_absorbed_unrelaxed": {
+      "value": 52.344,
+      "unit": "W"
+     },
+     "max_flux_change": {
+      "value": 67.363,
+      "unit": "W/m2"
+     },
+     "enclosure_balance": {
+      "value": 3.8032e-10,
+      "unit": "W"
+     }
+    },
+    "snapshot_last_iteration": {
+     "Q_makeup_Ls": {
+      "value": 3.9,
+      "unit": "L/s"
+     },
+     "Q_seep_Ls": {
+      "value": 0.1,
+      "unit": "L/s"
+     },
+     "T_exhaust_massavg_C": {
+      "value": 33.851,
+      "unit": "C"
+     },
+     "T_glass_areaavg_C": {
+      "value": 122.5,
+      "unit": "C"
+     },
+     "T_glass_max_C": {
+      "value": 140.88,
+      "unit": "C"
+     },
+     "capture_pct": {
+      "value": 99.71,
+      "unit": "%"
+     },
+     "energy_imbalance_pct": {
+      "value": -0.10202,
+      "unit": "%"
+     },
+     "p_dome_volavg_Pa": {
+      "value": -11.253,
+      "unit": "Pa"
+     },
+     "p_least_negative_glass_or_rim_Pa": {
+      "value": -11.056,
+      "unit": "Pa"
+     },
+     "s_glass_areaavg": {
+      "value": 12.427,
+      "unit": "fraction of mixed exhaust concentration"
+     },
+     "short_circuit_pct": {
+      "value": 100.0,
+      "unit": "%"
+     }
+    }
+   },
+   "label": "Medium, 260 C pan"
+  },
+  "final_Q4_lip": {
+   "description": "Fix study: cartridge cap (slot floor) extended 10 mm beyond r 72 parallel to the glass, overhanging the band",
+   "operating_point": {
+    "Q_exhaust": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "pan_floor": {
+     "value": 230.0,
+     "unit": "C"
+    },
+    "pan_wall": {
+     "value": 180.0,
+     "unit": "C"
+    },
+    "rim": "fixed"
+   },
+   "pressure": {
+    "dome_mean_gauge": {
+     "value": -11.417,
+     "unit": "Pa",
+     "note": "volume mean of the dome air, relative to the room at the same height"
+    },
+    "dome_least_negative_gauge": {
+     "value": -9.826,
+     "unit": "Pa",
+     "note": "highest gauge pressure anywhere in the dome air"
+    },
+    "glass_least_negative_gauge": {
+     "value": -11.199,
+     "unit": "Pa"
+    },
+    "glass_least_negative_at_rz": {
+     "value": [
+      92.7430875000044,
+      -24.458550370002886
+     ],
+     "unit": "mm"
+    },
+    "rim_least_negative_gauge": {
+     "value": -11.283,
+     "unit": "Pa",
+     "note": "silicone rim underside"
+    },
+    "glass_or_rim_least_negative_gauge": {
+     "value": -11.199,
+     "unit": "Pa"
+    },
+    "inside_rim_opening_gauge": {
+     "value": -11.313,
+     "unit": "Pa"
+    },
+    "room_to_clean_core_static": {
+     "value": 75.143,
+     "unit": "Pa",
+     "note": "make-up path + dome + band + pleat pack (fan sees this plus carbon, guard, wheel, collector)"
+    },
+    "pleat_pack_drop": {
+     "value": 56.157,
+     "unit": "Pa"
+    },
+    "band_drop": {
+     "value": 4.0144,
+     "unit": "Pa"
+    }
+   },
+   "flow": {
+    "makeup_airwash": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "rim_seepage": {
+     "value": 0.1,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_share": {
+     "value": 97.5,
+     "unit": "%"
+    },
+    "seepage_share": {
+     "value": 2.5,
+     "unit": "%"
+    },
+    "backflow_at_openings": {
+     "value": 0.0,
+     "unit": "L/s"
+    },
+    "rim_inward_velocity_mean": {
+     "value": 0.14102,
+     "unit": "m/s"
+    },
+    "rim_inward_velocity_min": {
+     "value": 0.14102,
+     "unit": "m/s",
+     "note": "negative would mean outflow somewhere on the rim opening"
+    },
+    "slot_exit_velocity_bulk": {
+     "value": 1.9158,
+     "unit": "m/s",
+     "note": "make-up flow / (2 pi 72 mm x 4.5 mm)"
+    },
+    "slot_exit_velocity_peak": {
+     "value": 3.2139,
+     "unit": "m/s"
+    },
+    "walljet_attached_to_r": {
+     "value": 83.655,
+     "unit": "mm",
+     "note": "first radius beyond the slot exit where the near-glass flow reverses; fin face at 124.3"
+    },
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_at_r": {
+     "100": {
+      "value": 0.18208,
+      "unit": "m/s"
+     },
+     "110": {
+      "value": 0.10277,
+      "unit": "m/s"
+     },
+     "120": {
+      "value": 0.096205,
+      "unit": "m/s"
+     },
+     "80": {
+      "value": 2.9036,
+      "unit": "m/s"
+     },
+     "90": {
+      "value": 2.286,
+      "unit": "m/s"
+     }
+    },
+    "short_circuit": {
+     "value": 100.0,
+     "unit": "% of make-up air",
+     "note": "mean-flow streamlines from the hub annulus that never get beyond r 90 mm before entering the band"
+    },
+    "makeup_reach_below_r80": {
+     "value": 0.0,
+     "unit": "%"
+    },
+    "makeup_reach_below_r100": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reach_below_r120": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reaching_below_tray": {
+     "value": 0.0,
+     "unit": "%",
+     "note": "make-up streamlines that dip below the tray underside z -36 before entering the band"
+    },
+    "makeup_reaching_below_rim_plane": {
+     "value": 0.0,
+     "unit": "%",
+     "note": "below the seat plane z -73.4, i.e. into the pan"
+    },
+    "makeup_lowest_z": {
+     "value": -34.973,
+     "unit": "mm"
+    },
+    "band_slot_flow_share_top_to_bottom": {
+     "value": [
+      26.95247223897516,
+      15.409186655993782,
+      21.007949376196844,
+      36.63027842544393
+     ],
+     "unit": "%"
+    },
+    "dome_volume": {
+     "value": 5.0024,
+     "unit": "L"
+    },
+    "air_change_time_nominal": {
+     "value": 1.2506,
+     "unit": "s",
+     "note": "dome volume / Q at 25 C"
+    },
+    "air_change_time_hot": {
+     "value": 0.91475,
+     "unit": "s",
+     "note": "dome volume / volume flow at the dome mean density"
+    },
+    "air_change_time_effective": {
+     "value": 9.738,
+     "unit": "s",
+     "note": "nominal time x dome mean fume concentration (what the dome air actually sees)"
+    },
+    "removal_effectiveness": {
+     "value": 0.12842,
+     "unit": "-",
+     "note": "exhaust / dome mean fume concentration; 1 = fully mixed dome"
+    },
+    "effective_dome_flushing_flow": {
+     "value": 0.5137,
+     "unit": "L/s at 25 C"
+    }
+   },
+   "temperature": {
+    "cartridge_inlet_massavg": {
+     "value": 40.265,
+     "unit": "C",
+     "note": "gas entering the pleat pack (outer face r 70)"
+    },
+    "cartridge_inlet_local_max": {
+     "value": 61.991,
+     "unit": "C"
+    },
+    "exhaust_massavg": {
+     "value": 40.604,
+     "unit": "C",
+     "note": "clean core leaving the pack (to carbon and fan)"
+    },
+    "exhaust_local_max": {
+     "value": 55.608,
+     "unit": "C",
+     "note": "outlet-face maximum; sits in a boundary-condition artefact of the model outlet (review), not usable"
+    },
+    "glass_inner_mean": {
+     "value": 99.501,
+     "unit": "C"
+    },
+    "glass_inner_max": {
+     "value": 126.35,
+     "unit": "C"
+    },
+    "glass_outer_mean": {
+     "value": 96.912,
+     "unit": "C"
+    },
+    "glass_outer_max": {
+     "value": 122.82,
+     "unit": "C"
+    },
+    "hub_mean": {
+     "value": 25.122,
+     "unit": "C"
+    },
+    "hub_max": {
+     "value": 25.567,
+     "unit": "C"
+    },
+    "nut_mean": {
+     "value": 25.678,
+     "unit": "C"
+    },
+    "nut_max": {
+     "value": 27.468,
+     "unit": "C"
+    },
+    "cartridge_cap_slotfloor_mean": {
+     "value": 25.138,
+     "unit": "C"
+    },
+    "cartridge_cap_max": {
+     "value": 63.261,
+     "unit": "C"
+    },
+    "basket_outer_mean": {
+     "value": 50.154,
+     "unit": "C"
+    },
+    "tray_mean": {
+     "value": 145.2,
+     "unit": "C"
+    },
+    "tray_max": {
+     "value": 168.99,
+     "unit": "C"
+    },
+    "rim_silicone_mean": {
+     "value": 130.45,
+     "unit": "C"
+    },
+    "rim_silicone_max": {
+     "value": 153.56,
+     "unit": "C"
+    },
+    "dome_air_mean": {
+     "value": 135.9,
+     "unit": "C"
+    },
+    "slot_exit_air": {
+     "value": 25.097,
+     "unit": "C"
+    }
+   },
+   "heat": {
+    "picked_up_by_air": {
+     "value": 74.621,
+     "unit": "W",
+     "note": "mdot cp (T_exhaust - 25 C)"
+    },
+    "convective_by_wall": {
+     "band": {
+      "value": 0.36403,
+      "unit": "W"
+     },
+     "basket_out": {
+      "value": 1.2235,
+      "unit": "W"
+     },
+     "cap": {
+      "value": 6.4402,
+      "unit": "W"
+     },
+     "cart_wall": {
+      "value": 1.0312,
+      "unit": "W"
+     },
+     "glass": {
+      "value": -3.4687,
+      "unit": "W"
+     },
+     "hub": {
+      "value": 0.021128,
+      "unit": "W"
+     },
+     "nut": {
+      "value": 0.14175,
+      "unit": "W"
+     },
+     "pan_floor": {
+      "value": 52.327,
+      "unit": "W"
+     },
+     "pan_rim": {
+      "value": 22.385,
+      "unit": "W"
+     },
+     "pan_wall": {
+      "value": 2.8783,
+      "unit": "W"
+     },
+     "rim_seal": {
+      "value": -8.1973,
+      "unit": "W"
+     },
+     "tray": {
+      "value": 5.2876,
+      "unit": "W"
+     }
+    },
+    "radiation_absorbed_by_wall": {
+     "band": {
+      "value": 0.36403,
+      "unit": "W"
+     },
+     "basket_out": {
+      "value": 1.2235,
+      "unit": "W"
+     },
+     "cap": {
+      "value": 6.4402,
+      "unit": "W"
+     },
+     "cart_wall": {
+      "value": 1.0312,
+      "unit": "W"
+     },
+     "glass": {
+      "value": 34.318,
+      "unit": "W"
+     },
+     "hub": {
+      "value": 0.021128,
+      "unit": "W"
+     },
+     "nut": {
+      "value": 0.14175,
+      "unit": "W"
+     },
+     "pan_floor": {
+      "value": -68.744,
+      "unit": "W"
+     },
+     "pan_rim": {
+      "value": -2.4831,
+      "unit": "W"
+     },
+     "pan_wall": {
+      "value": -8.8704,
+      "unit": "W"
+     },
+     "rim_seal": {
+      "value": 30.129,
+      "unit": "W"
+     },
+     "tray": {
+      "value": 5.2876,
+      "unit": "W"
+     }
+    },
+    "glass_to_room": {
+     "value": 37.787,
+     "unit": "W"
+    }
+   },
+   "fume": {
+    "capture": {
+     "value": 100.04,
+     "unit": "%",
+     "note": "scalar leaving through the cartridge / emitted"
+    },
+    "escape_via_makeup": {
+     "value": 7.1203e-70,
+     "unit": "%"
+    },
+    "escape_via_rim": {
+     "value": 7.1342e-12,
+     "unit": "%"
+    },
+    "glass_mean": {
+     "value": 6.4086,
+     "unit": "fraction of mixed exhaust concentration"
+    },
+    "glass_max": {
+     "value": 8.4373,
+     "unit": "fraction of mixed exhaust concentration"
+    },
+    "dome_mean": {
+     "value": 7.7867,
+     "unit": "fraction of mixed exhaust concentration"
+    }
+   },
+   "humidity_at_0p3_gs": {
+    "method": "passive scalar as a mixing ratio w = w_amb + s * water / mdot (kg water / kg dry air), x_v = w / (w + 0.622), IAPWS-IF97 saturation line (review fix; no cap)",
+    "dome_vapour_massfrac_mean": {
+     "value": 0.33099,
+     "unit": "kg water / kg gas",
+     "note": "passive scalar read as a mixing ratio (review fix, no cap); above about 0.3 the passive model is no longer valid (read: the dome fills with steam)"
+    },
+    "dome_vapour_mixing_ratio_mean": {
+     "value": 0.49474,
+     "unit": "kg water / kg dry air"
+    },
+    "dome_vapour_molefrac_mean": {
+     "value": 0.44299,
+     "unit": "mol water / mol gas"
+    },
+    "water_exhaust_can_carry": {
+     "value": 0.1929,
+     "unit": "g/s",
+     "note": "as vapour, at the (dry-model) exhaust temperature, net of the room humidity"
+    },
+    "water_must_condense_inside_lid": {
+     "value": 0.1071,
+     "unit": "g/s",
+     "note": "of the 0.3 g/s evaporated; water mass balance at the exhaust temperature"
+    },
+    "latent_heat_of_that_condensate": {
+     "value": 257.04,
+     "unit": "W",
+     "note": "released on the parts where it condenses; not in the (dry) CFD"
+    },
+    "dome_RH_mean": {
+     "value": 15.982,
+     "unit": "%"
+    },
+    "dome_RH_local_max": {
+     "value": 157.85,
+     "unit": "%"
+    },
+    "dome_RH_at_mean_state": {
+     "value": 13.962,
+     "unit": "%",
+     "note": "from the mass-mean vapour content at the mean dome temperature"
+    },
+    "dome_volume_above_saturation": {
+     "value": 0.50963,
+     "unit": "% of dome volume",
+     "note": "passive vapour above saturation = would condense (fog)"
+    },
+    "dome_dewpoint_mean": {
+     "value": 78.653,
+     "unit": "C"
+    },
+    "dome_dewpoint_local_max": {
+     "value": 93.719,
+     "unit": "C"
+    },
+    "cartridge_inlet_RH": {
+     "value": 141.23,
+     "unit": "%"
+    },
+    "cartridge_inlet_dewpoint": {
+     "value": 46.909,
+     "unit": "C"
+    },
+    "exhaust_RH": {
+     "value": 140.01,
+     "unit": "%"
+    },
+    "condensation_margin_min_by_wall": {
+     "band": {
+      "value": -7.9554,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "basket_out": {
+      "value": -7.5214,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "cap": {
+      "value": 11.2,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "cart_wall": {
+      "value": -10.186,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "glass": {
+      "value": -0.43431,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "hub": {
+      "value": 11.137,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "nut": {
+      "value": 11.64,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_floor": {
+      "value": 136.28,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_rim": {
+      "value": 166.1,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_wall": {
+      "value": 87.754,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "rim_seal": {
+      "value": 15.416,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "tray": {
+      "value": 14.826,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     }
+    }
+   },
+   "numerics": {
+    "cells": {
+     "value": 29346,
+     "unit": "cells"
+    },
+    "iterations": {
+     "value": 4200,
+     "unit": "SIMPLE iterations"
+    },
+    "fields": "iteration-averaged over the final 600 iterations",
+    "mass_imbalance": {
+     "value": -2.2722e-07,
+     "unit": "%"
+    },
+    "energy_imbalance": {
+     "value": -0.035084,
+     "unit": "%"
+    },
+    "energy_imbalance_W": {
+     "value": -0.028219,
+     "unit": "W"
+    },
+    "scalar_imbalance": {
+     "value": -0.035415,
+     "unit": "%"
+    },
+    "exhaust_T_pk2pk_last600": {
+     "value": 0.12485,
+     "unit": "K"
+    },
+    "glass_T_pk2pk_last600": {
+     "value": 0.0070537,
+     "unit": "K"
+    },
+    "makeup_flow_pk2pk_last600": {
+     "value": 1.2206e-06,
+     "unit": "L/s"
+    },
+    "residuals_final_initial": {
+     "Ux": {
+      "value": 1.4322e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "Uy": {
+      "value": 0.006015,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "Uz": {
+      "value": 7.4733e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "cont_global": {
+      "value": -5.9644e-08,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "cont_local": {
+      "value": 4.0041e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "h": {
+      "value": 0.00011637,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "k": {
+      "value": 0.0014234,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "omega": {
+      "value": 0.00022236,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "p_rgh": {
+      "value": 0.0092203,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "s": {
+      "value": 0.00043965,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     }
+    },
+    "radiation_last_update": {
+     "glass_absorbed": {
+      "value": 34.302,
+      "unit": "W"
+     },
+     "glass_absorbed_unrelaxed": {
+      "value": 34.372,
+      "unit": "W"
+     },
+     "max_flux_change": {
+      "value": 7.4332,
+      "unit": "W/m2"
+     },
+     "enclosure_balance": {
+      "value": 1.4303e-09,
+      "unit": "W"
+     }
+    },
+    "snapshot_last_iteration": {
+     "Q_makeup_Ls": {
+      "value": 3.9,
+      "unit": "L/s"
+     },
+     "Q_seep_Ls": {
+      "value": 0.1,
+      "unit": "L/s"
+     },
+     "T_exhaust_massavg_C": {
+      "value": 40.609,
+      "unit": "C"
+     },
+     "T_glass_areaavg_C": {
+      "value": 99.502,
+      "unit": "C"
+     },
+     "T_glass_max_C": {
+      "value": 126.35,
+      "unit": "C"
+     },
+     "capture_pct": {
+      "value": 100.04,
+      "unit": "%"
+     },
+     "energy_imbalance_pct": {
+      "value": -0.059278,
+      "unit": "%"
+     },
+     "p_dome_volavg_Pa": {
+      "value": -11.417,
+      "unit": "Pa"
+     },
+     "p_least_negative_glass_or_rim_Pa": {
+      "value": -11.199,
+      "unit": "Pa"
+     },
+     "s_glass_areaavg": {
+      "value": 6.4077,
+      "unit": "fraction of mixed exhaust concentration"
+     },
+     "short_circuit_pct": {
+      "value": 100.0,
+      "unit": "%"
+     }
+    }
+   },
+   "label": "Medium, cap lip +10 mm"
+  },
+  "final_Q4_lipband": {
+   "description": "Fix study: 10 mm cap lip plus the band reduced to z -26 to -33 (2 rows, 40 % open); view factors with 3 x 96 quadrature. The model also closed the gap behind the band above z -26, which halves the pleat area in use: its room-to-core pressure drop (and pack loss) is not representative, while the flow outside the basket is not affected by it",
+   "operating_point": {
+    "Q_exhaust": {
+     "value": 4.0,
+     "unit": "L/s at 25 C"
+    },
+    "pan_floor": {
+     "value": 230.0,
+     "unit": "C"
+    },
+    "pan_wall": {
+     "value": 180.0,
+     "unit": "C"
+    },
+    "rim": "fixed"
+   },
+   "pressure": {
+    "dome_mean_gauge": {
+     "value": -11.412,
+     "unit": "Pa",
+     "note": "volume mean of the dome air, relative to the room at the same height"
+    },
+    "dome_least_negative_gauge": {
+     "value": -10.201,
+     "unit": "Pa",
+     "note": "highest gauge pressure anywhere in the dome air"
+    },
+    "glass_least_negative_gauge": {
+     "value": -11.193,
+     "unit": "Pa"
+    },
+    "glass_least_negative_at_rz": {
+     "value": [
+      93.18281249998924,
+      -24.747541749992926
+     ],
+     "unit": "mm"
+    },
+    "rim_least_negative_gauge": {
+     "value": -11.271,
+     "unit": "Pa",
+     "note": "silicone rim underside"
+    },
+    "glass_or_rim_least_negative_gauge": {
+     "value": -11.193,
+     "unit": "Pa"
+    },
+    "inside_rim_opening_gauge": {
+     "value": -11.301,
+     "unit": "Pa"
+    },
+    "room_to_clean_core_static": {
+     "value": 122.16,
+     "unit": "Pa",
+     "note": "make-up path + dome + band + pleat pack (fan sees this plus carbon, guard, wheel, collector)"
+    },
+    "pleat_pack_drop": {
+     "value": 94.495,
+     "unit": "Pa"
+    },
+    "band_drop": {
+     "value": 12.915,
+     "unit": "Pa"
+    }
+   },
+   "flow": {
+    "makeup_airwash": {
+     "value": 3.9,
+     "unit": "L/s at 25 C"
+    },
+    "rim_seepage": {
+     "value": 0.1,
+     "unit": "L/s at 25 C"
+    },
+    "makeup_share": {
+     "value": 97.5,
+     "unit": "%"
+    },
+    "seepage_share": {
+     "value": 2.5,
+     "unit": "%"
+    },
+    "backflow_at_openings": {
+     "value": 0.0,
+     "unit": "L/s"
+    },
+    "rim_inward_velocity_mean": {
+     "value": 0.14102,
+     "unit": "m/s"
+    },
+    "rim_inward_velocity_min": {
+     "value": 0.14102,
+     "unit": "m/s",
+     "note": "negative would mean outflow somewhere on the rim opening"
+    },
+    "slot_exit_velocity_bulk": {
+     "value": 1.9158,
+     "unit": "m/s",
+     "note": "make-up flow / (2 pi 72 mm x 4.5 mm)"
+    },
+    "slot_exit_velocity_peak": {
+     "value": 3.2146,
+     "unit": "m/s"
+    },
+    "walljet_attached_to_r": {
+     "value": 83.509,
+     "unit": "mm",
+     "note": "first radius beyond the slot exit where the near-glass flow reverses; fin face at 124.3"
+    },
+    "walljet_attached_full_length": false,
+    "walljet_peak_speed_at_r": {
+     "100": {
+      "value": 0.18852,
+      "unit": "m/s"
+     },
+     "110": {
+      "value": 0.10866,
+      "unit": "m/s"
+     },
+     "120": {
+      "value": 0.14016,
+      "unit": "m/s"
+     },
+     "80": {
+      "value": 2.9086,
+      "unit": "m/s"
+     },
+     "90": {
+      "value": 2.3199,
+      "unit": "m/s"
+     }
+    },
+    "short_circuit": {
+     "value": 100.0,
+     "unit": "% of make-up air",
+     "note": "mean-flow streamlines from the hub annulus that never get beyond r 90 mm before entering the band"
+    },
+    "makeup_reach_below_r80": {
+     "value": 0.0,
+     "unit": "%"
+    },
+    "makeup_reach_below_r100": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reach_below_r120": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "makeup_reaching_below_tray": {
+     "value": 0.0,
+     "unit": "%",
+     "note": "make-up streamlines that dip below the tray underside z -36 before entering the band"
+    },
+    "makeup_reaching_below_rim_plane": {
+     "value": 0.0,
+     "unit": "%",
+     "note": "below the seat plane z -73.4, i.e. into the pan"
+    },
+    "makeup_lowest_z": {
+     "value": -35.608,
+     "unit": "mm"
+    },
+    "band_slot_flow_share_top_to_bottom": {
+     "value": [
+      44.90448948786733,
+      55.095510525363956
+     ],
+     "unit": "%"
+    },
+    "dome_volume": {
+     "value": 5.0024,
+     "unit": "L"
+    },
+    "air_change_time_nominal": {
+     "value": 1.2506,
+     "unit": "s",
+     "note": "dome volume / Q at 25 C"
+    },
+    "air_change_time_hot": {
+     "value": 0.91489,
+     "unit": "s",
+     "note": "dome volume / volume flow at the dome mean density"
+    },
+    "air_change_time_effective": {
+     "value": 9.4128,
+     "unit": "s",
+     "note": "nominal time x dome mean fume concentration (what the dome air actually sees)"
+    },
+    "removal_effectiveness": {
+     "value": 0.13286,
+     "unit": "-",
+     "note": "exhaust / dome mean fume concentration; 1 = fully mixed dome"
+    },
+    "effective_dome_flushing_flow": {
+     "value": 0.53145,
+     "unit": "L/s at 25 C"
+    }
+   },
+   "temperature": {
+    "cartridge_inlet_massavg": {
+     "value": 40.573,
+     "unit": "C",
+     "note": "gas entering the pleat pack (outer face r 70)"
+    },
+    "cartridge_inlet_local_max": {
+     "value": 60.437,
+     "unit": "C"
+    },
+    "exhaust_massavg": {
+     "value": 40.911,
+     "unit": "C",
+     "note": "clean core leaving the pack (to carbon and fan)"
+    },
+    "exhaust_local_max": {
+     "value": 53.772,
+     "unit": "C",
+     "note": "outlet-face maximum; sits in a boundary-condition artefact of the model outlet (review), not usable"
+    },
+    "glass_inner_mean": {
+     "value": 99.717,
+     "unit": "C"
+    },
+    "glass_inner_max": {
+     "value": 126.86,
+     "unit": "C"
+    },
+    "glass_outer_mean": {
+     "value": 97.121,
+     "unit": "C"
+    },
+    "glass_outer_max": {
+     "value": 123.32,
+     "unit": "C"
+    },
+    "hub_mean": {
+     "value": 25.134,
+     "unit": "C"
+    },
+    "hub_max": {
+     "value": 25.577,
+     "unit": "C"
+    },
+    "nut_mean": {
+     "value": 25.689,
+     "unit": "C"
+    },
+    "nut_max": {
+     "value": 27.483,
+     "unit": "C"
+    },
+    "cartridge_cap_slotfloor_mean": {
+     "value": 25.144,
+     "unit": "C"
+    },
+    "cartridge_cap_max": {
+     "value": 108.83,
+     "unit": "C"
+    },
+    "basket_outer_mean": {
+     "value": 58.987,
+     "unit": "C"
+    },
+    "tray_mean": {
+     "value": 139.1,
+     "unit": "C"
+    },
+    "tray_max": {
+     "value": 172.3,
+     "unit": "C"
+    },
+    "rim_silicone_mean": {
+     "value": 130.65,
+     "unit": "C"
+    },
+    "rim_silicone_max": {
+     "value": 153.5,
+     "unit": "C"
+    },
+    "dome_air_mean": {
+     "value": 135.83,
+     "unit": "C"
+    },
+    "slot_exit_air": {
+     "value": 25.099,
+     "unit": "C"
+    }
+   },
+   "heat": {
+    "picked_up_by_air": {
+     "value": 76.09,
+     "unit": "W",
+     "note": "mdot cp (T_exhaust - 25 C)"
+    },
+    "convective_by_wall": {
+     "band": {
+      "value": 0.1857,
+      "unit": "W"
+     },
+     "basket_out": {
+      "value": 1.4596,
+      "unit": "W"
+     },
+     "cap": {
+      "value": 6.1734,
+      "unit": "W"
+     },
+     "cart_wall": {
+      "value": 0.57204,
+      "unit": "W"
+     },
+     "glass": {
+      "value": -3.4763,
+      "unit": "W"
+     },
+     "hub": {
+      "value": 0.023268,
+      "unit": "W"
+     },
+     "nut": {
+      "value": 0.14429,
+      "unit": "W"
+     },
+     "pan_floor": {
+      "value": 53.759,
+      "unit": "W"
+     },
+     "pan_rim": {
+      "value": 22.376,
+      "unit": "W"
+     },
+     "pan_wall": {
+      "value": 3.1632,
+      "unit": "W"
+     },
+     "rim_seal": {
+      "value": -8.1694,
+      "unit": "W"
+     },
+     "tray": {
+      "value": 5.7071,
+      "unit": "W"
+     }
+    },
+    "radiation_absorbed_by_wall": {
+     "band": {
+      "value": 0.1857,
+      "unit": "W"
+     },
+     "basket_out": {
+      "value": 1.4596,
+      "unit": "W"
+     },
+     "cap": {
+      "value": 6.1734,
+      "unit": "W"
+     },
+     "cart_wall": {
+      "value": 0.57204,
+      "unit": "W"
+     },
+     "glass": {
+      "value": 34.42,
+      "unit": "W"
+     },
+     "hub": {
+      "value": 0.023268,
+      "unit": "W"
+     },
+     "nut": {
+      "value": 0.14429,
+      "unit": "W"
+     },
+     "pan_floor": {
+      "value": -68.559,
+      "unit": "W"
+     },
+     "pan_rim": {
+      "value": -2.4785,
+      "unit": "W"
+     },
+     "pan_wall": {
+      "value": -8.6107,
+      "unit": "W"
+     },
+     "rim_seal": {
+      "value": 30.227,
+      "unit": "W"
+     },
+     "tray": {
+      "value": 5.7071,
+      "unit": "W"
+     }
+    },
+    "glass_to_room": {
+     "value": 37.897,
+     "unit": "W"
+    }
+   },
+   "fume": {
+    "capture": {
+     "value": 99.997,
+     "unit": "%",
+     "note": "scalar leaving through the cartridge / emitted"
+    },
+    "escape_via_makeup": {
+     "value": 7.3009e-70,
+     "unit": "%"
+    },
+    "escape_via_rim": {
+     "value": 6.3328e-12,
+     "unit": "%"
+    },
+    "glass_mean": {
+     "value": 6.1938,
+     "unit": "fraction of mixed exhaust concentration"
+    },
+    "glass_max": {
+     "value": 8.1653,
+     "unit": "fraction of mixed exhaust concentration"
+    },
+    "dome_mean": {
+     "value": 7.5266,
+     "unit": "fraction of mixed exhaust concentration"
+    }
+   },
+   "humidity_at_0p3_gs": {
+    "method": "passive scalar as a mixing ratio w = w_amb + s * water / mdot (kg water / kg dry air), x_v = w / (w + 0.622), IAPWS-IF97 saturation line (review fix; no cap)",
+    "dome_vapour_massfrac_mean": {
+     "value": 0.32365,
+     "unit": "kg water / kg gas",
+     "note": "passive scalar read as a mixing ratio (review fix, no cap); above about 0.3 the passive model is no longer valid (read: the dome fills with steam)"
+    },
+    "dome_vapour_mixing_ratio_mean": {
+     "value": 0.47852,
+     "unit": "kg water / kg dry air"
+    },
+    "dome_vapour_molefrac_mean": {
+     "value": 0.43478,
+     "unit": "mol water / mol gas"
+    },
+    "water_exhaust_can_carry": {
+     "value": 0.19716,
+     "unit": "g/s",
+     "note": "as vapour, at the (dry-model) exhaust temperature, net of the room humidity"
+    },
+    "water_must_condense_inside_lid": {
+     "value": 0.10284,
+     "unit": "g/s",
+     "note": "of the 0.3 g/s evaporated; water mass balance at the exhaust temperature"
+    },
+    "latent_heat_of_that_condensate": {
+     "value": 246.81,
+     "unit": "W",
+     "note": "released on the parts where it condenses; not in the (dry) CFD"
+    },
+    "dome_RH_mean": {
+     "value": 15.533,
+     "unit": "%"
+    },
+    "dome_RH_local_max": {
+     "value": 154.34,
+     "unit": "%"
+    },
+    "dome_RH_at_mean_state": {
+     "value": 13.732,
+     "unit": "%",
+     "note": "from the mass-mean vapour content at the mean dome temperature"
+    },
+    "dome_volume_above_saturation": {
+     "value": 0.44175,
+     "unit": "% of dome volume",
+     "note": "passive vapour above saturation = would condense (fog)"
+    },
+    "dome_dewpoint_mean": {
+     "value": 78.195,
+     "unit": "C"
+    },
+    "dome_dewpoint_local_max": {
+     "value": 93.704,
+     "unit": "C"
+    },
+    "cartridge_inlet_RH": {
+     "value": 137.86,
+     "unit": "%"
+    },
+    "cartridge_inlet_dewpoint": {
+     "value": 46.757,
+     "unit": "C"
+    },
+    "exhaust_RH": {
+     "value": 137.71,
+     "unit": "%"
+    },
+    "condensation_margin_min_by_wall": {
+     "band": {
+      "value": -6.3821,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "basket_out": {
+      "value": -5.2747,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "cap": {
+      "value": 11.206,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "cart_wall": {
+      "value": -8.2298,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "glass": {
+      "value": 0.3987,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "hub": {
+      "value": 11.136,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "nut": {
+      "value": 11.65,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_floor": {
+      "value": 136.3,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_rim": {
+      "value": 166.1,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "pan_wall": {
+      "value": 88.129,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "rim_seal": {
+      "value": 15.41,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     },
+     "tray": {
+      "value": 14.766,
+      "unit": "K",
+      "note": "wall T minus local dew point; < 0 = condensation"
+     }
+    }
+   },
+   "numerics": {
+    "cells": {
+     "value": 28951,
+     "unit": "cells"
+    },
+    "iterations": {
+     "value": 3500,
+     "unit": "SIMPLE iterations"
+    },
+    "fields": "iteration-averaged over the final 600 iterations",
+    "mass_imbalance": {
+     "value": -4.7763e-08,
+     "unit": "%"
+    },
+    "energy_imbalance": {
+     "value": -0.015813,
+     "unit": "%"
+    },
+    "energy_imbalance_W": {
+     "value": -0.012953,
+     "unit": "W"
+    },
+    "scalar_imbalance": {
+     "value": 0.0025268,
+     "unit": "%"
+    },
+    "exhaust_T_pk2pk_last600": {
+     "value": 0.015138,
+     "unit": "K"
+    },
+    "glass_T_pk2pk_last600": {
+     "value": 0.0055368,
+     "unit": "K"
+    },
+    "makeup_flow_pk2pk_last600": {
+     "value": 2.7482e-07,
+     "unit": "L/s"
+    },
+    "residuals_final_initial": {
+     "Ux": {
+      "value": 9.5769e-07,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "Uy": {
+      "value": 1.1239e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "Uz": {
+      "value": 3.6816e-06,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "cont_global": {
+      "value": -3.6641e-09,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "cont_local": {
+      "value": 1.796e-06,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "h": {
+      "value": 9.2911e-05,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "k": {
+      "value": 0.0013352,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "omega": {
+      "value": 0.00024776,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "p_rgh": {
+      "value": 0.00018322,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     },
+     "s": {
+      "value": 0.00038962,
+      "unit": "-",
+      "note": "initial residual of the last iteration"
+     }
+    },
+    "radiation_last_update": {
+     "glass_absorbed": {
+      "value": 34.237,
+      "unit": "W"
+     },
+     "glass_absorbed_unrelaxed": {
+      "value": 34.357,
+      "unit": "W"
+     },
+     "max_flux_change": {
+      "value": 14.174,
+      "unit": "W/m2"
+     },
+     "enclosure_balance": {
+      "value": 1.4949e-09,
+      "unit": "W"
+     }
+    },
+    "snapshot_last_iteration": {
+     "Q_makeup_Ls": {
+      "value": 3.9,
+      "unit": "L/s"
+     },
+     "Q_seep_Ls": {
+      "value": 0.1,
+      "unit": "L/s"
+     },
+     "T_exhaust_massavg_C": {
+      "value": 40.905,
+      "unit": "C"
+     },
+     "T_glass_areaavg_C": {
+      "value": 99.72,
+      "unit": "C"
+     },
+     "T_glass_max_C": {
+      "value": 126.87,
+      "unit": "C"
+     },
+     "capture_pct": {
+      "value": 99.979,
+      "unit": "%"
+     },
+     "energy_imbalance_pct": {
+      "value": -0.011059,
+      "unit": "%"
+     },
+     "p_dome_volavg_Pa": {
+      "value": -11.412,
+      "unit": "Pa"
+     },
+     "p_least_negative_glass_or_rim_Pa": {
+      "value": -11.193,
+      "unit": "Pa"
+     },
+     "s_glass_areaavg": {
+      "value": 6.1963,
+      "unit": "fraction of mixed exhaust concentration"
+     },
+     "short_circuit_pct": {
+      "value": 100.0,
+      "unit": "%"
+     }
+    }
+   },
+   "label": "Medium, lip +10 mm and band z -26..-33"
+  }
+ },
+ "not_run": [
+  {
+   "name": "final_Q4_band205",
+   "label": "Medium, band top at z -20.5",
+   "description": "Fix study: perforated band starts at z -20.5 instead of -18 (as CAD v3); started, then stopped during its view-factor computation in favour of the cap-lip studies (time box)"
+  }
+ ],
+ "exterior": {
+  "description": "room air above the lid at Medium: exhaust reveal jet (r 61.5, z +19..+24, 15 deg up) and the make-up inlet gap (r 61.5, z +3.7..+9.5) as a sink; warm glass, hot pan outer wall, buoyancy, open room",
+  "exhaust_drawn_back_into_inlet": {
+   "value": 90.645,
+   "unit": "% of the exhaust mass flow"
+  },
+  "exhaust_fraction_in_makeup_air": {
+   "value": 92.968,
+   "unit": "% of the make-up air"
+  },
+  "makeup_air_temperature": {
+   "value": 35.592,
+   "unit": "C"
+  },
+  "makeup_air_temperature_rise": {
+   "value": 10.592,
+   "unit": "K"
+  },
+  "makeup_air_local_max": {
+   "value": 40.09,
+   "unit": "C"
+  },
+  "rise_explained_by_recirculation": {
+   "value": 6.7534,
+   "unit": "K"
+  },
+  "exhaust_temperature_used": {
+   "value": 32.264,
+   "unit": "C"
+  },
+  "cells": {
+   "value": 13057,
+   "unit": "cells"
+  },
+  "fields": "iteration-averaged",
+  "mass_imbalance": {
+   "value": -8.7894e-06,
+   "unit": "g/s"
+  },
+  "tracer_pk2pk_last600": {
+   "value": 3.6104e-05,
+   "unit": "fraction"
+  },
+  "T_makeup_pk2pk_last600": {
+   "value": 0.0013603,
+   "unit": "K"
+  },
+  "tracer_imbalance": {
+   "value": 0.0050321,
+   "unit": "%"
+  },
+  "inlet_gap_static_gauge": {
+   "value": -2.8598,
+   "unit": "Pa"
+  },
+  "max_speed_in_room_domain": {
+   "value": 2.529,
+   "unit": "m/s"
+  },
+  "residuals_final_initial": {
+   "Ux": {
+    "value": 2.0263e-05,
+    "unit": "-",
+    "note": "initial residual of the last iteration"
+   },
+   "Uy": {
+    "value": 0.034942,
+    "unit": "-",
+    "note": "initial residual of the last iteration"
+   },
+   "Uz": {
+    "value": 2.1253e-05,
+    "unit": "-",
+    "note": "initial residual of the last iteration"
+   },
+   "cont_global": {
+    "value": 7.6503e-10,
+    "unit": "-",
+    "note": "initial residual of the last iteration"
+   },
+   "cont_local": {
+    "value": 9.8978e-08,
+    "unit": "-",
+    "note": "initial residual of the last iteration"
+   },
+   "h": {
+    "value": 0.00018635,
+    "unit": "-",
+    "note": "initial residual of the last iteration"
+   },
+   "k": {
+    "value": 0.001416,
+    "unit": "-",
+    "note": "initial residual of the last iteration"
+   },
+   "omega": {
+    "value": 0.00021014,
+    "unit": "-",
+    "note": "initial residual of the last iteration"
+   },
+   "p_rgh": {
+    "value": 1.4439e-05,
+    "unit": "-",
+    "note": "initial residual of the last iteration"
+   },
+   "s": {
+    "value": 0.00070661,
+    "unit": "-",
+    "note": "initial residual of the last iteration"
+   }
+  },
+  "sink_boundary_condition": "flowRateOutletVelocity (review fix; pre-review flowRateInletVelocity with negative flow, see review notes)",
+  "variants": {
+   "_prereview_final_ext": {
+    "description": "pre-review sink boundary condition (flowRateInletVelocity): superseded",
+    "exhaust_temperature_used": {
+     "value": 32.264,
+     "unit": "C"
+    },
+    "exhaust_drawn_back_into_inlet": {
+     "value": 72.718,
+     "unit": "% of the exhaust mass flow"
+    },
+    "exhaust_fraction_in_makeup_air": {
+     "value": 74.583,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature": {
+     "value": 41.053,
+     "unit": "C"
+    },
+    "rise_explained_by_recirculation": {
+     "value": 5.4179,
+     "unit": "K"
+    },
+    "max_speed_in_room_domain": {
+     "value": 7.7486,
+     "unit": "m/s"
+    }
+   },
+   "_review_final_ext_hot": {
+    "description": "review check: exhaust imposed at 70 C (a working air-wash)",
+    "exhaust_temperature_used": {
+     "value": 70.0,
+     "unit": "C"
+    },
+    "exhaust_drawn_back_into_inlet": {
+     "value": 90.272,
+     "unit": "% of the exhaust mass flow"
+    },
+    "exhaust_fraction_in_makeup_air": {
+     "value": 92.585,
+     "unit": "% of the make-up air"
+    },
+    "makeup_air_temperature": {
+     "value": 70.089,
+     "unit": "C"
+    },
+    "rise_explained_by_recirculation": {
+     "value": 41.663,
+     "unit": "K"
+    },
+    "max_speed_in_room_domain": {
+     "value": 2.8386,
+     "unit": "m/s"
+    }
+   }
+  },
+  "closed_loop_estimate": {
+   "note": "closed loop of lid + own recirculation in still air (review): exterior shares interpolated between the 32 C and 70 C exhaust runs, interior heat pick-up between the 25 C and 70 C make-up runs, linear extrapolation beyond; order of magnitude only, not a coupled CFD run",
+   "interior_with_70C_makeup": {
+    "exhaust": {
+     "value": 74.371,
+     "unit": "C"
+    },
+    "glass_inner_mean": {
+     "value": 114.03,
+     "unit": "C"
+    },
+    "glass_inner_max": {
+     "value": 125.13,
+     "unit": "C"
+    },
+    "dome_air_mean": {
+     "value": 160.12,
+     "unit": "C"
+    },
+    "dome_mean_gauge": {
+     "value": -13.028,
+     "unit": "Pa"
+    },
+    "short_circuit": {
+     "value": 100.0,
+     "unit": "%"
+    },
+    "case": "_review_final_Q4_makeup70"
+   },
+   "loop_gain_1_over_1_minus_f": {
+    "value": 12.964,
+    "unit": "-"
+   },
+   "exhaust_share_at_fixed_point": {
+    "value": 92.286,
+    "unit": "%"
+   },
+   "makeup_air_temperature": {
+    "value": 96.867,
+    "unit": "C"
+   },
+   "exhaust_temperature": {
+    "value": 99.511,
+    "unit": "C"
+   },
+   "exhaust_dewpoint": {
+    "value": 85.039,
+    "unit": "C"
+   },
+   "beyond_computed_range": true
+  }
+ }
+}

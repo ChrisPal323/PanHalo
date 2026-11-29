@@ -1,0 +1,42 @@
+Head inside diameter 77.0 mm; pack corners must stay within r 37.5 (1 mm spare)
+Lead zone: 5 mm beyond the PCM end, within +/-8 mm of the centre line
+
+id         L     W     T   diag  corner    lead  fits  min ID  D sag  D chd
+B7-1    62.0  40.5  10.0   74.1    1.47    1.62   yes    76.1   17.8   64.9
+B7-2    62.0  40.0   8.0   73.8    1.61    1.62   yes    75.8   18.0   65.2
+B7-3    54.0  40.5  10.2   67.5    4.75    5.52   yes    69.5   17.8   64.9
+B7-4    52.0  50.5  10.2   72.5    2.26    6.48   yes    74.5   12.8   57.2
+B7-R1   60.0  50.0   7.3   78.1   -0.55    2.60    NO    80.1   13.0   57.7
+B7-R2   60.0  50.0   7.5   78.1   -0.55    2.60    NO    80.1   13.0   57.7
+B7-R3   54.0  34.5  10.5   64.1    6.46    5.52   yes    66.1   20.8   68.3
+B7-R4   52.8  33.8  10.5   62.6    7.18    6.12   yes    64.6   21.1   68.7
+
+Runtime on 70 % of the MINIMUM rated capacity at nominal voltage (Low 2.2 / Med 3.6 / High 6.5 W)
+id        mAh  Wh use  Low h  Med h High h  cooks15
+B7-1     2950    7.64   3.47   2.12   1.18      8.5
+B7-2     2500    6.47   2.94   1.80   1.00      7.2
+B7-3     2500    6.47   2.94   1.80   1.00      7.2
+B7-4     3000    7.77   3.53   2.16   1.20      8.6
+B7-R1    2500    6.47   2.94   1.80   1.00      7.2
+B7-R2    3000    7.77   3.53   2.16   1.20      8.6
+B7-R3    1920    4.97   2.26   1.38   0.77      5.5
+B7-R4    2270    5.72   2.60   1.59   0.88      6.4
+B7-1 at its typical 3000 mAh: Low 3.53 h, Med 2.16 h, High 1.20 h, 8.6 cooks
+
+Battery current (A) = P / V
+  Low    2.2 W: 0.59 A at 3.7 V, 0.67 A at 3.3 V, 0.73 A at 3.0 V
+  Medium 3.6 W: 0.97 A at 3.7 V, 1.09 A at 3.3 V, 1.20 A at 3.0 V
+  High   6.5 W: 1.76 A at 3.7 V, 1.97 A at 3.3 V, 2.17 A at 3.0 V
+  2.0 A is 0.67C of 3000 mAh and 0.80C of 2500 mAh
+  If B7-1 is limited to 0.5C (1.5 A): High at most 5.6 W at 3.7 V, 4.9 W at 3.3 V
+
+Charging from the head board (BQ24075: 0.89 A on a wall charger, about 0.41 A from a computer port) [report: DESIGN.md]
+  3000 mAh: 0.89 A = 0.30C, about 3.9 h; 0.41 A = 0.14C, about 8.4 h (x1.15 for the CV tail, est)
+  2500 mAh: 0.89 A = 0.36C, about 3.2 h; 0.41 A = 0.16C, about 7.0 h (x1.15 for the CV tail, est)
+
+Pocket that takes B7-1, B7-2 and B7-3: 63.0 x 41.5 mm between ribs; 12.0 mm floor top to board underside
+  growth room above a 10.0 mm pack on a 0.5 mm pad: 1.5 mm = 15 % (Jauch: up to 15 %)
+  head lowering possible with the 8.0 mm pack (0.5 pad + 8.0 + 15 %): 2.3 mm
+  26 AWG leads 2 x 153 mm: 41 mOhm, 82 mV and 0.16 W at 2.0 A (26 AWG 133.9 mOhm/m [recalled])
+
+wrote R7_battery_candidates.csv

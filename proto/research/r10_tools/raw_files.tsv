@@ -1,0 +1,14 @@
+golioth/elixir-hw	input/sch/ESP32-C3-MINI-1-N4.kicad_sym	1c3eb36d54a1bab86ad76087e3a7d3f3b6e6bcdf	200	14944
+golioth/elixir-hw	input/sch/LIS2DH12.kicad_sym	1c3eb36d54a1bab86ad76087e3a7d3f3b6e6bcdf	200	5287
+jacksterb1234/Portable_Charger	Charger_Kicad/Component Libraries/ul_TPS61088RHLR/KiCADv6/2026-02-10_20-55-32.kicad_sym	d0047f3d06754a638a679969aeae42045b8ab266	200	5456
+plus381-robotics/kicad-parts	symbols/Plus381_Power.kicad_symdir/TPS61088RHLT.kicad_sym	103a8ac7bae7b2a15bbad9a33a86a621b8f44680	200	7614
+RoboticsBrno/Robotarna_KiCad_Library	Robotarna_KiCad_Library/RKL-DcDcConverters.kicad_sym	bfcc846318c8684558b9db894252323557716c26	200	15965
+RoboticsBrno/Robotarna_KiCad_Library	Robotarna_KiCad_Library/RKL-MEMS.kicad_sym	bfcc846318c8684558b9db894252323557716c26	200	3021
+bdebyl/kicad-symbols	Power_Management.kicad_symdir/TPS2596xx.kicad_sym	20b08bdfbb344fdc829e88a57d53bd6266b83c19	200	4013
+Student-Satellite-IITB/Electrical-Power-System	Libraries/PDB_components/TPS259621DDAT/TPS259621DDAT.kicad_sym	40207fad4fdc3b16927c460d73ae466a9143e608	200	3705
+BlueJayRacing/23xt_kicad	WSG_1.0/WSG_1.0/ul_TPS63802DLAR/KiCADv6/tps63802dlar.kicad_sym	8227fdc4f3944897506e985d32818f64520e75cc	200	3499
+VJSchneid/kicad-components	power/tps63802.kicad_sym	61ac99c5fc575363fef16e7f186eb4d891d1dd47	200	2538
+ISSUIUC/ISS-PCB	libs/symbols/Regulator_Texas.kicad_sym	d84591ad47bd57c4e7759e0f63c9a5ba544b369d	200	48860
+korken89/kicad_libs	symbols/imu.kicad_sym	5e032682f03c08860172e07250579f7f555dc936	200	38696
+mverdon/kicad-library	symbols/Sensor_Motion.kicad_sym	3b83edc7d60c89d672f2573107f9404e338319c1	200	6225
+Averyy/pcbparts-mcp	data/catalog/parts/motor-driver-ics/1627.jsonl	c5780bd11ad7355d697a62dc3f2a4a3c8c2b4b56	200	137972

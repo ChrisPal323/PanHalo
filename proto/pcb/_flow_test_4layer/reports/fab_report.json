@@ -1,0 +1,470 @@
+{
+ "project": "/home/user/panhalo/proto/pcb/_flow_test_4layer/flow_test.kicad_pro",
+ "date": "2026-11-24T01:00:24+00:00",
+ "kicad": "9.0.8",
+ "verdict": "PASS with items for a person to check",
+ "counts": {
+  "PASS": 43,
+  "WARN": 4,
+  "FAIL": 0,
+  "INFO": 2
+ },
+ "checks": [
+  {
+   "group": "rules",
+   "check": "rules file parses",
+   "status": "PASS",
+   "detail": "11 rules"
+  },
+  {
+   "group": "rules",
+   "check": "rules file matches tools/jlc/jlcpcb_4layer.kicad_dru",
+   "status": "PASS",
+   "detail": "missing: none; changed: none; project-only rules: none"
+  },
+  {
+   "group": "rules",
+   "check": "board-setup minimums not looser than jlc_rules.json",
+   "status": "PASS",
+   "detail": "all at or above"
+  },
+  {
+   "group": "schematic",
+   "check": "ERC (errors and warnings)",
+   "status": "PASS",
+   "detail": "0 findings"
+  },
+  {
+   "group": "board",
+   "check": "DRC (errors and warnings)",
+   "status": "PASS",
+   "detail": "0 findings"
+  },
+  {
+   "group": "board",
+   "check": "DRC: every connection routed",
+   "status": "PASS",
+   "detail": "0 unconnected"
+  },
+  {
+   "group": "board",
+   "check": "DRC: board matches schematic",
+   "status": "PASS",
+   "detail": "0 differences"
+  },
+  {
+   "group": "rules",
+   "check": "rules canary: DRC applies the custom JLC rules",
+   "status": "PASS",
+   "detail": "seeded fault (track on GND narrowed to 0.25 mm) was caught"
+  },
+  {
+   "group": "board",
+   "check": "copper layers",
+   "status": "PASS",
+   "detail": "4 in the board, 4 expected"
+  },
+  {
+   "group": "board",
+   "check": "drill/place origin at the outline's bottom-left corner",
+   "status": "PASS",
+   "detail": "origin (100.0, 130.0); outline left 100.0, bottom 130.0; board 46.0 x 30.0 mm"
+  },
+  {
+   "group": "board",
+   "check": "copper pours filled",
+   "status": "PASS",
+   "detail": "4 pours, 0 unfilled"
+  },
+  {
+   "group": "gerbers",
+   "check": "gerber files present",
+   "status": "PASS",
+   "detail": "missing: none; unexpected: none"
+  },
+  {
+   "group": "gerbers",
+   "check": "outline size and origin",
+   "status": "PASS",
+   "detail": "Gerber outline 46.000 x 30.000 mm from (0.000, 0.000); board file 46.000 x 30.000 mm from (0, 0)"
+  },
+  {
+   "group": "gerbers",
+   "check": "top copper: copper to board edge",
+   "status": "PASS",
+   "detail": "closest copper 0.300 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+  },
+  {
+   "group": "gerbers",
+   "check": "top copper: thinnest drawn line",
+   "status": "PASS",
+   "detail": "line widths used: [0.15, 0.2, 0.375, 0.5] mm (rule min 0.127 mm)"
+  },
+  {
+   "group": "gerbers",
+   "check": "bottom copper: copper to board edge",
+   "status": "PASS",
+   "detail": "closest copper 0.300 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+  },
+  {
+   "group": "gerbers",
+   "check": "bottom copper: thinnest drawn line",
+   "status": "PASS",
+   "detail": "line widths used: [] mm (rule min 0.127 mm)"
+  },
+  {
+   "group": "gerbers",
+   "check": "inner copper 1 (In1.Cu): copper to board edge",
+   "status": "PASS",
+   "detail": "closest copper 0.300 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+  },
+  {
+   "group": "gerbers",
+   "check": "inner copper 1 (In1.Cu): thinnest drawn line",
+   "status": "PASS",
+   "detail": "line widths used: [0.2, 0.5] mm (rule min 0.127 mm)"
+  },
+  {
+   "group": "gerbers",
+   "check": "inner copper 2 (In2.Cu): copper to board edge",
+   "status": "PASS",
+   "detail": "closest copper 0.300 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+  },
+  {
+   "group": "gerbers",
+   "check": "inner copper 2 (In2.Cu): thinnest drawn line",
+   "status": "PASS",
+   "detail": "line widths used: [0.2, 0.5] mm (rule min 0.127 mm)"
+  },
+  {
+   "group": "gerbers",
+   "check": "top paste layer matches SMD parts",
+   "status": "PASS",
+   "detail": "40 paste openings; 10 SMD parts on top"
+  },
+  {
+   "group": "gerbers",
+   "check": "drill files present",
+   "status": "PASS",
+   "detail": "flow_test-NPTH.drl, flow_test-PTH.drl"
+  },
+  {
+   "group": "gerbers",
+   "check": "hole count equals the board's",
+   "status": "PASS",
+   "detail": "21 holes in the drill files, 21 in the board file (17 plated, 4 plain)"
+  },
+  {
+   "group": "gerbers",
+   "check": "every board hole is in the drill files at the same place, size and plating",
+   "status": "PASS",
+   "detail": "unmatched: none"
+  },
+  {
+   "group": "gerbers",
+   "check": "drill sizes within the rules",
+   "status": "PASS",
+   "detail": "sizes [0.3, 0.4, 0.6, 0.65, 0.95, 2.2] mm; smallest plated 0.3, smallest plain 0.65; rules: plated >= 0.3, plain >= 0.5, all <= 6.3"
+  },
+  {
+   "group": "gerbers",
+   "check": "every hole inside the outline",
+   "status": "PASS",
+   "detail": "0 outside"
+  },
+  {
+   "group": "gerbers",
+   "check": "slot width",
+   "status": "PASS",
+   "detail": "4 slots, narrowest 0.6 mm (JLC plated slot minimum 0.5 mm, recalled)"
+  },
+  {
+   "group": "gerbers",
+   "check": "zip for upload",
+   "status": "PASS",
+   "detail": "flow_test_gerbers.zip: flow_test-B_Cu.gbl, flow_test-B_Mask.gbs, flow_test-B_Paste.gbp, flow_test-B_Silkscreen.gbo, flow_test-Edge_Cuts.gm1, flow_test-F_Cu.gtl, flow_test-F_Mask.gts, flow_test-F_Paste.gtp, flow_test-F_Silkscreen.gto, flow_test-In1_Cu.g1, flow_test-In2_Cu.g2, flow_test-NPTH.drl, flow_test-PTH.drl"
+  },
+  {
+   "group": "bom",
+   "check": "every assembled part has an LCSC number",
+   "status": "PASS",
+   "detail": "11 parts in 10 lines; missing or malformed: none"
+  },
+  {
+   "group": "bom",
+   "check": "LCSC numbers checked against jlcpcb.com/parts",
+   "status": "WARN",
+   "detail": "11 not marked verified: C1, C2, D1, J1, J2, J3, R1, R2, R3, SW1, U1 (stock, price and the part behind each number must be confirmed on the website)"
+  },
+  {
+   "group": "bom",
+   "check": "basic vs extended parts",
+   "status": "INFO",
+   "detail": "7 basic lines, 3 extended or unmarked (JLC charges a set-up fee per extended part type; recalled, about USD 3 each)"
+  },
+  {
+   "group": "bom",
+   "check": "BOM and board hold the same parts",
+   "status": "PASS",
+   "detail": "only in BOM: none; only on board: none"
+  },
+  {
+   "group": "bom",
+   "check": "LCSC numbers the same in schematic and board",
+   "status": "PASS",
+   "detail": "all equal (update the board from the schematic if not)"
+  },
+  {
+   "group": "cpl",
+   "check": "placement file and JLC BOM hold the same parts",
+   "status": "PASS",
+   "detail": "11 placed; only in BOM: none; only placed: none"
+  },
+  {
+   "group": "cpl",
+   "check": "every placement inside the board outline",
+   "status": "PASS",
+   "detail": "outside: none (origin at the bottom-left corner, mm, Y up)"
+  },
+  {
+   "group": "cpl",
+   "check": "all parts on one side",
+   "status": "PASS",
+   "detail": "bottom-side parts: none (JLC's economic assembly places one side; recalled)"
+  },
+  {
+   "group": "cpl",
+   "check": "through-hole parts in the JLC order",
+   "status": "WARN",
+   "detail": "J2: JLC fits these only on its standard assembly service, at extra cost per joint (recalled); otherwise mark JLC_Assemble = no and solder by hand"
+  },
+  {
+   "group": "cpl",
+   "check": "parts whose footprint origin is not the pad centre",
+   "status": "WARN",
+   "detail": "J1: origin (3.65, 15.00), pad centre (5.11, 15.00), used origin; J2: origin (10.00, 4.50), pad centre (13.75, 4.50), used pad centre. Check each in JLC's placement preview; correct with JLC_Offset"
+  },
+  {
+   "group": "cpl",
+   "check": "orientation to confirm in JLC's placement preview",
+   "status": "WARN",
+   "detail": "6 parts with a polarity or pin 1: D1 180, J1 270, J2 0, J3 0, SW1 0, U1 0. JLC's own footprints often differ from KiCad's by 90 or 180 degrees; fix with the JLC_Rotation field, never by hand in the CSV"
+  },
+  {
+   "group": "step",
+   "check": "every assembled part has a 3D model file",
+   "status": "PASS",
+   "detail": "missing: none"
+  },
+  {
+   "group": "step",
+   "check": "STEP export without missing-model messages",
+   "status": "PASS",
+   "detail": "0.77 MB"
+  },
+  {
+   "group": "step",
+   "check": "STEP imports into CadQuery",
+   "status": "PASS",
+   "detail": "13 solids, CadQuery 2.8.0"
+  },
+  {
+   "group": "step",
+   "check": "one solid or more per part model, plus the board",
+   "status": "PASS",
+   "detail": "13 solids for 11 part models + 1 board"
+  },
+  {
+   "group": "step",
+   "check": "box covers the board outline",
+   "status": "PASS",
+   "detail": "STEP box 46.00 x 30.00 x 10.40 mm (x -0.00..46.00, y -0.00..30.00, z -1.81..8.60); board 46.00 x 30.00 mm"
+  },
+  {
+   "group": "step",
+   "check": "board body size and thickness",
+   "status": "PASS",
+   "detail": "largest solid 46.00 x 30.00 x 1.510 mm, z 0.000..1.510; expected the dielectric, 1.510 mm (KiCad default (no stack-up in the board file)). KiCad's STEP body leaves out copper and mask: the real board is 1.6 mm nominal, so CAD fits must use the full thickness and its tolerance"
+  },
+  {
+   "group": "step",
+   "check": "board corner at the origin (same frame as the placement file)",
+   "status": "PASS",
+   "detail": "board body from (-0.00, -0.00); expected (0, 0): exported with --drill-origin"
+  },
+  {
+   "group": "step",
+   "check": "every part's model sits at its placement position",
+   "status": "PASS",
+   "detail": "parts with no model solid over their position: none"
+  },
+  {
+   "group": "step",
+   "check": "tallest part above the board top",
+   "status": "INFO",
+   "detail": "7.09 mm above the top face; 1.81 mm below the bottom face (leads, pegs)"
+  }
+ ],
+ "files": [
+  {
+   "file": "fab/flow_test.step",
+   "bytes": 766714,
+   "sha256": "c6955b418a4980c11dfc27de9bd182c59822716cd479a68c0f8de469aecd6af7"
+  },
+  {
+   "file": "fab/flow_test_bom_full.csv",
+   "bytes": 1971,
+   "sha256": "a05453acaed86305d2c12e35bd2637259954455607bb86cad0c4b297ed68b7b1"
+  },
+  {
+   "file": "fab/flow_test_bom_jlc.csv",
+   "bytes": 509,
+   "sha256": "60b571d9ab5a40c29b119db0f6628cfda87c22f18e38f4034e8a5d0c33bda3f0"
+  },
+  {
+   "file": "fab/flow_test_cpl_jlc.csv",
+   "bytes": 331,
+   "sha256": "dbd8bad7d6774120507dcaccfe4b63431055b8ba5bc909dcf3e16873452bccc3"
+  },
+  {
+   "file": "fab/flow_test_gerbers.zip",
+   "bytes": 48725,
+   "sha256": "d90224e7a6cfc2b66233c797d0906809469cba628ad1036fa97f3202484964ec"
+  },
+  {
+   "file": "fab/plots/flow_test_board_fab.pdf",
+   "bytes": 29347,
+   "sha256": "207803ff80e6856d2e4f22923da56fc017c12eef52f58126918a0b92aabf7a6e"
+  },
+  {
+   "file": "fab/plots/flow_test_bottom.svg",
+   "bytes": 30627,
+   "sha256": "8582a8b0fe9659cd94fff28c67f22ff2d1a4cb8eeb83306c8156170dcbba8f33"
+  },
+  {
+   "file": "fab/plots/flow_test_gerber_bottom_seen_from_top.png",
+   "bytes": 6340,
+   "sha256": "c0928eba49a54965d26dce2fb2f13392be67eb80a2d42af0ab33d52672dfdea0"
+  },
+  {
+   "file": "fab/plots/flow_test_gerber_top.png",
+   "bytes": 11633,
+   "sha256": "822150f2694b1d1f3f973d8778c5742f685cdf479c860a709799063937101a98"
+  },
+  {
+   "file": "fab/plots/flow_test_schematic.pdf",
+   "bytes": 106359,
+   "sha256": "b8324f28b1151372b59e44f7cdbb9634c658f63659cfcee67c4035312030fd3a"
+  },
+  {
+   "file": "fab/plots/flow_test_top.svg",
+   "bytes": 106798,
+   "sha256": "f0d0ccf63b0e63c9f76118ce70e249d148b6b39f345f70a37bc74932c78d3688"
+  },
+  {
+   "file": "fab/gerbers/flow_test-B_Cu.gbl",
+   "bytes": 23789,
+   "sha256": "4c7a534b3f01a7924e5aa98791ecc6775a8860669d5e50aae6c6f2af09bc2734"
+  },
+  {
+   "file": "fab/gerbers/flow_test-B_Mask.gbs",
+   "bytes": 1586,
+   "sha256": "5f23acc4df4ac92cc13ff3fab3dabf9dcb4a120e88315fbbf91fa28ec899841d"
+  },
+  {
+   "file": "fab/gerbers/flow_test-B_Paste.gbp",
+   "bytes": 499,
+   "sha256": "e66ebe5132fceb7c3bdc76068818735f469266133c75c479ba913c1f64d42300"
+  },
+  {
+   "file": "fab/gerbers/flow_test-B_Silkscreen.gbo",
+   "bytes": 8680,
+   "sha256": "686d4a1ee2f0dd587a4f66fca1a398f7ea96d5af6887354730eb6bd2ec47ebea"
+  },
+  {
+   "file": "fab/gerbers/flow_test-Edge_Cuts.gm1",
+   "bytes": 941,
+   "sha256": "9d59066fe26f95ce39cc09c0792ff26df57b95b6ddb7d6603647a12041d5ec43"
+  },
+  {
+   "file": "fab/gerbers/flow_test-F_Cu.gtl",
+   "bytes": 56282,
+   "sha256": "b30bb07127bb859a27356983bfd35736e4044520181867e16f9510c44bc8b92d"
+  },
+  {
+   "file": "fab/gerbers/flow_test-F_Mask.gts",
+   "bytes": 3495,
+   "sha256": "1fc18cb3eb3f7b69410988d082c3f5d3c5a1ebe8004555998d1638a99f6d9249"
+  },
+  {
+   "file": "fab/gerbers/flow_test-F_Paste.gtp",
+   "bytes": 2948,
+   "sha256": "674236eea2af7a3f7bb16cc46e50765444c7c0ff3451fd6c0e8d304a9cffa549"
+  },
+  {
+   "file": "fab/gerbers/flow_test-F_Silkscreen.gto",
+   "bytes": 24535,
+   "sha256": "6568a6832a394d1da4ec930d1608f6b879412b2a23fda4a8dc3df3c1e1ad8691"
+  },
+  {
+   "file": "fab/gerbers/flow_test-In1_Cu.g1",
+   "bytes": 22037,
+   "sha256": "af75217781361773cb2d2c8303bf7d614acceeb04e5f4cafade0920f0acdf6c4"
+  },
+  {
+   "file": "fab/gerbers/flow_test-In2_Cu.g2",
+   "bytes": 24654,
+   "sha256": "7f80c9a5668e34d89ec589c32536a83c94ada589c0f4ed40ddfd0799d7a0bc7d"
+  },
+  {
+   "file": "fab/gerbers/flow_test-NPTH-drl_map.gbr",
+   "bytes": 37816,
+   "sha256": "73fadfa514b9be2b8a53e5f10148fd9fcbaf00b8b14f8cdbd8fe672500db8842"
+  },
+  {
+   "file": "fab/gerbers/flow_test-NPTH.drl",
+   "bytes": 456,
+   "sha256": "6c21a43832ae063d21a2d46e1e1d441dad4a20fcb280587ede0a327a8cdd544b"
+  },
+  {
+   "file": "fab/gerbers/flow_test-PTH-drl_map.gbr",
+   "bytes": 55603,
+   "sha256": "67923335ec617c6ea5c255386df6560cc9a8a54888f8beb8e34ed45243502486"
+  },
+  {
+   "file": "fab/gerbers/flow_test-PTH.drl",
+   "bytes": 786,
+   "sha256": "9ba5a8b190ab3469fe73236877be24e3f9326caca7efa36ff065334e4a65d14c"
+  },
+  {
+   "file": "fab/gerbers/flow_test-job.gbrjob",
+   "bytes": 3694,
+   "sha256": "4b8560d8511dc45ddbc4eee38a284da7e662b9655a47eaabae0535d8dbe38a5f"
+  },
+  {
+   "file": "fab/gerbers/flow_test_pos_kicad.csv",
+   "bytes": 874,
+   "sha256": "0145e275aeb474b148b90233a3bb58e126aca58d6acf6ef48bed7033cf1a28d8"
+  }
+ ],
+ "commands": [
+  "kicad-cli sch erc --format json --severity-all --exit-code-violations -o reports/erc.json flow_test.kicad_sch",
+  "kicad-cli pcb drc --format json --severity-all --schematic-parity --exit-code-violations -o reports/drc.json flow_test.kicad_pcb",
+  "kpython /home/user/panhalo/proto/pcb/tools/jlc/seed_fault.py /home/user/panhalo/proto/pcb/_canary_flow_test/flow_test.kicad_pcb power_track_0p25",
+  "kicad-cli pcb drc --format json --severity-error -o /home/user/panhalo/proto/pcb/_flow_test_4layer/reports/rules_canary_drc.json /home/user/panhalo/proto/pcb/_canary_flow_test/flow_test.kicad_pcb",
+  "kpython /home/user/panhalo/proto/pcb/tools/jlc/board_info.py flow_test.kicad_pcb /home/user/panhalo/proto/pcb/_flow_test_4layer/reports/board_info.json",
+  "kicad-cli pcb export gerbers -o fab/gerbers/ --layers F.Cu,B.Cu,In1.Cu,In2.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts --subtract-soldermask --no-x2 --no-netlist --use-drill-file-origin --precision 6 flow_test.kicad_pcb",
+  "kicad-cli pcb export drill -o fab/gerbers/ --format excellon --drill-origin plot --excellon-units mm --excellon-zeros-format decimal --excellon-oval-format alternate --excellon-separate-th --generate-map --map-format gerberx2 flow_test.kicad_pcb",
+  "kpython -I -W ignore /home/user/panhalo/proto/pcb/tools/jlc/check_gerbers.py fab/gerbers reports/board_info.json /home/user/panhalo/proto/pcb/tools/jlc/jlc_rules.json 4 reports/gerber_check.json",
+  "kicad-cli sch export bom -o fab/flow_test_bom_full.csv --fields Value,Reference,Footprint,LCSC,${QUANTITY},MPN,Manufacturer,JLC_Tier,LCSC_Status,JLC_Assemble,JLC_Rotation --labels Value,Reference,Footprint,LCSC,Qty,MPN,Manufacturer,JLC_Tier,LCSC_Status,JLC_Assemble,JLC_Rotation --group-by Value,Footprint,LCSC,JLC_Assemble --ref-range-delimiter  --exclude-dnp flow_test.kicad_sch",
+  "kicad-cli pcb export pos -o fab/gerbers/flow_test_pos_kicad.csv --format csv --units mm --side both --use-drill-file-origin --exclude-dnp flow_test.kicad_pcb",
+  "kicad-cli pcb export step --force --subst-models --no-dnp --drill-origin -o /home/user/panhalo/proto/pcb/_flow_test_4layer/fab/flow_test.step flow_test.kicad_pcb",
+  "python3 /home/user/panhalo/proto/pcb/tools/jlc/check_step.py /home/user/panhalo/proto/pcb/_flow_test_4layer/fab/flow_test.step reports/board_info.json reports/step_check.json",
+  "kicad-cli pcb export svg -o fab/plots/flow_test_top.svg --layers F.Cu,F.Paste,F.Silkscreen,F.Mask,Edge.Cuts --mode-single --page-size-mode 2 --exclude-drawing-sheet flow_test.kicad_pcb",
+  "kicad-cli pcb export svg -o fab/plots/flow_test_bottom.svg --layers B.Cu,B.Silkscreen,B.Mask,Edge.Cuts --mode-single --page-size-mode 2 --mirror --exclude-drawing-sheet flow_test.kicad_pcb",
+  "kicad-cli pcb export pdf -o fab/plots/flow_test_board_fab.pdf --layers F.Fab,F.Silkscreen,Edge.Cuts flow_test.kicad_pcb",
+  "kicad-cli sch export pdf -o fab/plots/flow_test_schematic.pdf flow_test.kicad_sch",
+  "k9root gerbv --export=png --dpi=400 --border=2 --background=#202020 --output=fab/plots/flow_test_gerber_top.png --foreground=#c0c0c0 fab/gerbers/flow_test-Edge_Cuts.gm1 --foreground=#ffffff fab/gerbers/flow_test-F_Silkscreen.gto --foreground=#d4a017 fab/gerbers/flow_test-F_Cu.gtl --foreground=#000000 fab/gerbers/flow_test-PTH.drl fab/gerbers/flow_test-NPTH.drl",
+  "k9root gerbv --export=png --dpi=400 --border=2 --background=#202020 --output=fab/plots/flow_test_gerber_bottom_seen_from_top.png --foreground=#c0c0c0 fab/gerbers/flow_test-Edge_Cuts.gm1 --foreground=#ffffff fab/gerbers/flow_test-B_Silkscreen.gbo --foreground=#d4a017 fab/gerbers/flow_test-B_Cu.gbl --foreground=#000000 fab/gerbers/flow_test-PTH.drl fab/gerbers/flow_test-NPTH.drl"
+ ]
+}

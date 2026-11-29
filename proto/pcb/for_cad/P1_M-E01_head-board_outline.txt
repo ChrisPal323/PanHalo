@@ -1,0 +1,32 @@
+M-E01 head board, revision 2 (28 Nov 2026): mechanical summary for the CAD job
+Frame: design definition 5.2 (mm from the board centre, +x right, +y = back of the head, seen from above).
+STEP file P1_M-E01_head-board.step: origin at the outline box's bottom-left corner, so the board centre is at
+STEP (37.3, 37.3). STEP z = 0 is the underside of KiCad's board body, which is the dielectric only (0.91 mm):
+top-face parts stand on z 0.91, underside parts hang below z 0 (lowest z -5.59, J1). The real board is 1.0 mm
+(+-10 %) with copper and mask: in the head its underside is at z 50.9 and its top face at z 51.9.
+The STEP's box is 75.25 long in y because the USB-C mouth stands 0.7 beyond the board edge at +y.
+
+OUTLINE: circle dia 74.6 centred (0, 0).
+SLOTS (cap tabs): 3.4 wide, from r 23.1 to r 26.5, centred on 90, 210 and 330 degrees; corners R0.5.
+HOLES: 4 x dia 2.4 plain, at (24.7, 24.7), (-24.7, 24.7), (-24.7, -24.7), (24.7, -24.7); no copper within r 1.9.
+
+UNDERSIDE PARTS (body box x0..x1, y0..y1, height below the board; mating):
+  U1   ESP32-C3-MINI-1-H4X      x  -10.90..   5.70  y  -35.10.. -21.90  h 2.40  antenna at x -10.9..-5.5
+  J1   PACK PH2                 x   11.74..  19.64  y  -29.75.. -22.15  h 5.50  PH plug enters from -y (mouth at y -29.75)
+  J2   PACK WIRES               x  -19.20..  -6.10  y   22.20..  30.10  h 4.50  wires enter from +x at x -6.1 (pole 1 + at y 24.15)
+  J3   FAN SUPPLY               x    6.10..  19.20  y   22.20..  30.10  h 4.50  wires enter from -x at x +6.1 (pole 1 + at y 28.15)
+  J4   USB4105-GF-A             x   -4.47..   4.47  y   30.60..  37.95  h 3.31  USB-C plug from +y (mouth at y 38.0)
+  J5   HEAD CABLE               x    6.59..  10.29  y  -34.62.. -21.97  h 4.40  PicoBlade plug from BELOW (vertical socket); pin 1 at (10.44, -31.42)
+  BZ1  MLT-5020                 x  -20.05.. -14.55  y  -27.75.. -22.75  h 2.30  sound hole downward
+  D20  SMAJ22A                  x  -11.60..  -7.00  y   30.95..  33.95  h 2.30  
+  U5   USBLC6-2SC6              x    6.10..   9.00  y   31.75..  33.35  h 1.45  
+  U7   SN74LVC1G132DBVR         x   11.20..  12.80  y   30.75..  33.65  h 1.45  
+  RT2  10k B3950                x   17.73..  18.27  y   -2.53..  -1.47  h 0.40  
+  TH1  10k B3950                x   17.73..  18.27  y    1.47..   2.53  h 0.40  
+
+TALLEST ON THE TOP FACE: SW1 1.50, D21 1.10, Q2 1.05, Q1 1.05, U6 1.00, U3 1.00
+TALLEST ON THE UNDERSIDE: J1 5.50, J3 4.50, J2 4.50, J5 4.40, J4 3.31, U1 2.40
+Top face: nothing over 1.1 mm except SW1 (1.5) at (0, 0); LEDs 0.8 at r 36.1.
+Underside over the pack (|y| < 21.9): only RT2 (18, -2) and TH1 (18, 2), 0402, 0.4 mm.
+Keep metal away from the antenna: x -14.3..-5.5, y < -21.9 (the module's antenna end and its keep-out).
+

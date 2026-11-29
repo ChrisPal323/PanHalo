@@ -1,0 +1,119 @@
+R4 search log (raw notes from search-result text; kept so a restart loses nothing)
+S1 "tempered glass lid factory custom center hole sample order MOQ 28cm 30cm high dome"
+ - Yiwugo listing (Jieyang, Guangdong): 28 cm CNY 7.4, 30 cm CNY 8.0 per piece, MOQ 1,200, lots of 24. No custom hole / high dome mentioned. en.yiwugo.com/product/detail/925063358.html
+ - Meanco Glass (made-in-china): "Volcano Shape Tempered Glass Lid", 28 cm, 5 mm, stainless rim; no MOQ/sample terms. Separate Meanco normal-dome listing MOQ 3,000. meancoglass.en.made-in-china.com/product/oZUtCjzcArfq/
+ - Nantong Hengjia (HKTDC 1X10BLEV): tempered glass lid MOQ 3,000 pcs, lead time 15 days. sourcing.hktdc.com/en/Product-Detail/Tempered-Glass-Lid-1X10BLEV
+ - Shixing Tempered Glass Lid Factory (Chaoan, Guangdong): "one of the largest manufacturers of tempered glass lids in China", est. 1999. shixingcn.en.alibaba.com/company_profile.html ; a profile reports about 21 million lids/yr (which factory unclear)
+ - Master Xiao (masterxiao.en.alibaba.com) appeared again
+ - No sample policy or custom-hole price in snippets.
+S2 "glass lid manufacturer sample free samples OEM tempered glass lid silicone rim customized hole drawing lead time days"
+ - One listing: free samples from existing moulds; special sizes need paying for a new mould; sample time about 5 days for existing items.
+ - A made-in-china maker: existing samples usually free; custom designs carry a small sample charge, refundable once order reaches a quantity.
+ - Nantong supplier (HKTDC): production lead time 15 days. A Chaozhou supplier: 7-10 days for a 20GP container after samples confirmed and 30 % deposit.
+ - Shixing (Chaozhou): OEM, design service, buyer labelling; US$50-100 million annual output range.
+ - Guangdong Xiangxingfa: OEM/ODM, samples available.
+ - Meanco has a "Drawings for Glass Lid Types" page: meancoglass.en.made-in-china.com/product/UqlmaLZHJCTR/
+ - For custom-sized lids expect new glass mould costs. A Taiwanese custom maker on Alibaba (12 years).
+ - No drilled-hole or custom-drawing lead time found.
+S3 "28cm high dome tempered glass lid height mm wok lid dome height specification"
+ - Roesle glass lid 28 cm: height 100 mm, width/length 300 mm (roesle.com/en/glass-lid-oe-28-cm). Probably includes the knob (not stated).
+ - Riess "Glass lid high 28 cm" (0698108): outer height 8.4 cm (riess.at/en-GB/product/0698108-glass-lid-high-o-28cm); also 0698057 with steel knob.
+ - Fissler Adamant 28 cm glass lid: 55.0 mm tall. AEG 28 cm glass lid: 54 mm.
+ - Staub domed 28 cm glass lid 40501-028: "spacious domed shape", no height in snippet.
+ - Heights may include the knob.
+S4 "custom borosilicate glass dome slumped Borofloat mold scientific glassblowing 300 mm dome with center hole"
+ - Rayotek (rayotek.com/borosilicate_molding.htm, glass_molding.htm): slumping and moulding of borosilicate; "glass gravity & vacuum assist slumping"; "for custom sizes a mold & tooling charge will apply"; precision moulding faster and cheaper than grinding. Also makes fireplace shields (page title).
+ - McDanel Ceramics: custom moulded glass dome capability (mcdanelceramics.com/glass-dome-molding).
+ - findlight.net: custom glass domes 1 mm to 350 mm incl. borosilicate, by machining or moulding.
+ - Avantier: large optical domes over 300 mm (globalspec).
+ - A Chinese glass maker: holes generally 4 to 240 mm, bigger on request (made-in-china Moulded Glass 698804102).
+ - Edmund Optics sells flat Borofloat windows (e.g. 200 mm dia x 6.5 mm).
+ - No scientific glassblower found offering a 300 mm slumped dome with hole in a snippet.
+S5 "desiccator lid DN 300 borosilicate spare lid diameter price OR watch glass 300 mm borosilicate"
+ - VWR (Avantor) spare desiccator cover 300 DN with knob: 137.00 EUR (avantorsciences.com/export/en/product/3619563/vwr-desiccators); login for stock.
+ - DWK DURAN desiccator lid 300 DN, GL 32 threaded outlet: 155.00 EUR (fishersci.fi p-7189203).
+ - DWK DURAN lid 300 DN with NOVUS NS 24/29 stopcock joint: 293.09 EUR (fishersci.nl p-7189283); page dated.
+ - DWK DURAN lid DN 300 with knob: about 148 EUR (fishersci.ie p-7189505), row unclear.
+ - Sigma-Aldrich Z317837: DN 300 DURAN replacement lid with NS 24/29, not available in USA/Canada.
+ - Fisher US: "DURAN DN 300 desiccator lids" 09841081 (price not in snippet).
+ - No 300 mm watch glass found.
+ - Dimensions (flange OD, rise, wall, mass) NOT in snippets.
+S6 "DURAN desiccator DN 250 DN 300 dimensions flange outer diameter lid height weight kg"
+ - DWK DURAN base, no outlet: DN 250 flange ID 274 mm, flange OD 320 +/-2 mm, total height 235 (h1 120). DN 300: flange ID 332, OD 380 +/-2, height 283 (h1 150). (dwk.com duran-desiccator-base-without-outlet)
+ - Knobbed lid: height 122 mm (DN 250), 150 mm (DN 300), same flange diameters as the base (dwk.com duran-desiccator-lid-with-knob; fishersci.co.uk 10199080 / 10007770). Avantor DN 250: 122 mm, "320 x 344 mm".
+ - No weights found.
+S7 "JLCCNC materials PEI Ultem PSU polysulfone PPSU PEEK CNC machining available plastics list"
+ - NO JLCCNC result: JLCCNC stock of PEI/PSU/PPSU not confirmed.
+ - Protolabs CNC plastics: Ultem 1000, 2200, 2300; PEEK; PPSU (Radel R 5500, "excellent hydrolytic stability"); PSU ("transparent plastic with chemical and high-temperature resistance"). protolabs.com/services/cnc-machining/plastics
+ - Xometry: Ultem 1000 machining page (xometry.com/capabilities/cnc-machining-service/ultem-1000).
+ - RapidDirect PEI: mainly amber and black (rapiddirect.com/materials/pei-cnc-machining/). Hubs (3DHubs) PEI page. WayKen Ultem blog. RJC Mold lists PSU. 3ERP lists PPSU.
+S8 "polysulfone PSU sheet clear 3 inch thick 12 x 12 price OR Ultem 1000 plate 3 thick 12 x 12 price"
+ - Zoro: Professional Plastics natural polysulfone 12 x 3 x 3 in block (RSULFNA3000) $316.99 each (zoro.com ... G800932027). = 108 in3 -> about $2.9/in3.
+ - Interstate Plastics: PSU natural sheet 0.375 x 12 x 12 in $161.19 plus shipping (interstateplastics.com/Polysulfone-Natural-Sheet-PSUNE~~SH.php). = 54 in3 -> about $3.0/in3.
+ - McMaster polysulfone plates incl. 12 x 12 (prices not in snippet). Curbell PSU sheets 1/2-3/4 in; price on request. Boedeker Udel page.
+ - No Ultem price found.
+S9 "Neoceram Robax ceramic glass cut to size custom shape circle with hole price 5mm stove glass"
+ - Capska (capska.com/en/glass-with-drilling/14414-...): round drilled ROBAX panel for fireplace inserts, EUR 80 incl. tax, ref VC-rond-4mm-P (4 mm), heat-resistant to 760 C, made by SCHOTT ROBAX. Diameter and hole size not in snippet.
+ - Buyglass (buyglass.co): custom-cut 4 mm NeoCeram-CR for stoves and burners, priced by area, "GBP 700 sale price" (unit unclear, probably per m2), minimum chargeable size 0.05 m2 per panel; no circle/hole option shown.
+ - SCHOTT ROBAX: round cut-to-size panels available; stock sheets 1,954 x 1,100 mm, 4 or 5 mm (schott.com/en-gb/products/robax-p1000332/product-variants).
+ - One Day Glass sells 3/16 in Neoceram shapes: half-circle with notch, ellipse (onedayglass.com/our-products/...).
+ - Fast Replacement Glass: Pyroceram and Robax cut to spec; Pyroceram 3 in circle $155.21 (fastreplacementglass.com).
+S10 "BOROFLOAT 33 resistance to temperature gradients RTG K thermal shock resistance RTS by thickness maximum operating temperature"
+ - SCHOTT Borofloat technical details: max operating temperature 500 C short-term (<10 h), 450 C long-term (>=10 h); transformation temperature 525 C. (schott.com/en-gb/products/borofloat/technical-details)
+ - Low expansion lets it take "the temperature difference between a hot panel centre and cold panel edge" (no number in snippet).
+ - Standard thickness 0.7-25.4 mm; thermal semi-toughening possible from 3.3 to 15 mm.
+ - RTG/RTS numbers NOT in snippets.
+S11 "high borosilicate glass lamp cover dome custom pressed 280mm 300mm diameter center hole manufacturer sample"
+ - Alibaba: several suppliers of custom-size mould-pressed borosilicate covers, MOQ 50 to 500 pcs (mainly headlamp lenses).
+ - Jinan Honhai Glass (directindustry; m.made-in-china.com/company-honhai060306/): lamp shades, chimneys, borosilicate sheet and tube.
+ - china.org.ru listings: borosilicate explosion-proof glass dome for industrial lights, MOQ 500; "pressed clear tempered glass lamp cover / explosion proof borosilicate half round lampshade"; "hardened/tempered DIN7080 BF33 borofloat glass light cover" (1600648765745).
+ - Lukas Light (lukaslight.com/products/custom-molded-explosion-proof-lights-cover/): pressed borosilicate lens covers, custom size and shape.
+ - Yaoglass: moulded glass incl. "Dome"; pressed with a plunger.
+ - Boglass / shboglass on Alibaba (borosilicate).
+ - No 280-300 mm dome with centre hole found.
+S12 "metal spinning prototype one-off aluminum dome 12 inch shallow dome price lead time stainless spun dome small quantity"
+ - Helander Metal Spinning (helandermetal.com): 1 to 50k units, 2 to 12 weeks; hardwood mandrels often sufficient for prototype/low volume/soft material; spin tooling typically 10 % of stamping/casting/forging tooling.
+ - Century Metal Spinning (Thomasnet): lead 1 to 8 weeks.
+ - engineering.com: well-planned project as short as 4 weeks.
+ - Royal Metal Spinning: spins stainless and parts up to 1/4 in thick.
+ - Xometry offers metal spinning (xometry.com/capabilities/cnc-machining-service/metal-spinning/).
+ - No per-part price found.
+S13 "cost to have a glass shop drill a 4 inch hole in glass price per hole diamond core drill large hole annealed glass"
+ - Angi: glass cutters typically charge $20-40 per hole (angi.com/articles/how-much-glass-cutting-cost.htm). howmuchisit.org: $20-30 average per hole.
+ - Airtasker (AU): $7-55 per hole by diameter and thickness.
+ - Reefcentral forum: quote $120 to drill three 1-3/4 in holes in 3/8 in glass ($40/hole); another aquarium shop $25/hole (monsterfishkeepers).
+ - No 4 in-specific price, and no price for a hole in a curved part.
+S14 "thermoforming polysulfone PSU sheet transparent forming temperature drying PPSU sheet thermoformable clear amber"
+ - Solvay Sulfones Processing Guide: dry Udel (PSU) sheet at 140 C, Radel (PPSU) sheet at 174 C; drying time 4 h at 0.8 mm, 8 h at 1.6 mm, 12 h at 3.2 mm; undried sheet foams/blisters.
+ - Radel R-7700 thermoforming bulletin: dry about 171 C; ready when it begins to sag; good forming latitude (high modulus when hot).
+ - Udel PSU Design Guide: sheet surface 232-260 C for thermoforming.
+ - Solvay: colour lowered, "approaching water white for specific grades of polysulfone".
+S15 "custom glass slumping service commission kiln formed dome drape mold 12 inch borosilicate slumping temperature studio"
+ - No commission slumping service found. Bullseye: schedule depends on mould profile, diameter, depth and glass weight; test a cheap blank first; their shallow-form slumps about 1180-1265 F (638-685 C) for fusing glass (bullseyeglass.com suggested-slumping-schedules).
+ - Draping = convex mould (artglasssupplies.com blog). Schedules found are for fusing glass (COE 90/96), not borosilicate.
+S16 "high borosilicate glass pot lid 28cm heat resistant borosilicate cookware lid knob hole manufacturer"
+ - Kuechenprofi "Glass lid high" (culinaris.de/en/Kuechenprofi-Glass-lid-high/2309): BOROSILICATE glass, heat resistant to 250 C, stainless knob; size seen 24 cm (other sizes not in snippet).
+ - IKOO (ikooglass.en.alibaba.com): borosilicate casserole lid with silicone knob, 24 cm.
+ - Hebei Xingchen Glass Technology (made-in-china): all products high borosilicate 3.3 (cooking pots etc.).
+ - Centurion Household (globalsources): ODM/OEM.
+ - Riess high glass lid with stainless knob 28 cm (culinaris 58064); Berghoff 28 cm (silicone rim, drain hole); Brunbeste BB-5529 28 cm tempered; Zwilling TWIN Specials 28 cm tempered; Swiss Diamond C28SD tempered.
+ - No 28 cm borosilicate lid found.
+S17 "tempered glass lid large center hole 90mm 100mm customized hole size cookware lid glass ring with big hole"
+ - Dulles Glass round table tops: tempered, centre hole options 1 in, 2 in up to 4 in (about 100 mm); customizer URLs ...60rd6mmfptemh, 42rd6mmfptemh (6 mm, flat polish, tempered, with hole) (dullesglass.com/table-tops/round/customizer/...).
+ - Nantong Hengjia round glass lid, glass + stainless, diameter 10-40 cm, MOQ 3,000; no centre-hole mention.
+ - Retail lids: small steam vents only; no cookware lid with a 90-100 mm hole found.
+S18 "glass lid factory new mold cost custom size tempered glass lid bending mould fee USD sample charge refundable"
+ - No lid bending-mould price found.
+ - NewBuyingAgent sourcing wiki (newbuyingagent.com/wiki/sample-mold-fees): buyer usually pays 100 % of a custom mould; avoid paying all upfront (50 % / 40 % at first sample / 10 % at golden sample); sample fee commonly 3-5x unit price plus express shipping; refund of sample fee against a later PO is negotiable, not universal.
+ - Garbo Glass (garboglass.com news): ordinary glass-bottle mould about $700, precise/good-finish about double (bottle moulds, loose reference only).
+S19 "Kuechenprofi glass lid high borosilicate 28 cm OR 30 cm sizes"
+ - Kuechenprofi "Glass lid high" 2309: 24 cm only found; borosilicate; to 250 C; stainless knob.
+ - Kuechenprofi "Universal lid COOK" (culinaris.de/en/Kuechenprofi-Universal-lid-COOK/47301 and /47343): GRADUATED (stepped) lid of heat-resistant BOROSILICATE glass; size chart: 28 cm lid fits cookware 24-28 cm. Height, knob fixing, tempered or not: NOT in snippet.
+ - Kuechenprofi 28 cm glass lid art. 2383301028 (skroutz.eu): glass type not stated.
+ - "Braising pot lid Provence 28 cm": approx 30 cm x H 10 cm, glass (culinaris).
+ - Roesle 28 cm glass lid on galaxus 5993090. Silit, WMF, Woll, GRAEWE 28 cm lids: tempered/metal rim types.
+S20 "Kuechenprofi Universal lid COOK borosilicate glass 28 cm height knob dimensions"
+ - Universal lid COOK: graduated shape, 28 cm version for cookware 24-28 cm; BOROSILICATE glass body with a SILICONE RIM and steam outlet; heat resistant to 250 C (culinaris.de 47301/47343). Total height, knob size and whether tempered: NOT stated.
+ - "Glass lid 28cm classic Pyrex" listed at kitchenshop.eu (glass type not in snippet).
+ - Other universal 28 cm lids: Stoneline (glass/plastic), GreenPan universal 28 cm (coolblue), cookandpan glass lid 28 cm universal.
+SEARCHES USED: 20 of 20.

@@ -1,0 +1,2 @@
+- 00:55 audit: per-part run (validity, STEP, slivers, knife edges, ray walls/gaps) running -> review/audit_out/parts.json
+- 01:10 audit: parts run done (audit_out/parts.json), pairs done (only designed overlaps + 1 touch). Holes run started. Candidates: G01 loose ribs, T01 text upside down + floating arrow + collar boss slit, FW03 0.01 collar, T02 0.6 floor, FW05 0.3 lands, G05 spikes, C04 comb-end slivers, wheel slivers, FW01 0.05 slit.

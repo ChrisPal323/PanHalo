@@ -1,0 +1,544 @@
+{
+ "handle": "grip",
+ "checks": [
+  {
+   "name": "glass sphere radius (outer)",
+   "value": 215.99809063102856,
+   "unit": "mm",
+   "requirement": "info (V2b: edge r 135, 40 mm drop)",
+   "ok": true
+  },
+  {
+   "name": "glass slope at hole edge",
+   "value": 15.026524368991984,
+   "unit": "deg",
+   "requirement": "info (0 would be a flat seat)",
+   "ok": true
+  },
+  {
+   "name": "glass slope at glass edge",
+   "value": 38.68225315889761,
+   "unit": "deg",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "NOMINAL clamp stack vs glass (negative = intersects glass)",
+   "value": -0.26662697910945177,
+   "unit": "mm",
+   "requirement": ">= 0 for the provisional numbers to fit",
+   "ok": true
+  },
+  {
+   "name": "seat auto-fit: under-glass stack lowered by",
+   "value": 0.3,
+   "unit": "mm",
+   "requirement": "info (0 = provisional z values used)",
+   "ok": true
+  },
+  {
+   "name": "top gasket thickness inner / outer",
+   "value": "1.30 / 2.00",
+   "unit": "mm",
+   "requirement": ">= 0.8",
+   "ok": true
+  },
+  {
+   "name": "bottom gasket thickness inner / outer",
+   "value": "2.52 / 1.22",
+   "unit": "mm",
+   "requirement": ">= 0.8",
+   "ok": true
+  },
+  {
+   "name": "glass hole to sleeve radial clearance",
+   "value": 2.3000000000000043,
+   "unit": "mm",
+   "requirement": ">= 1.0",
+   "ok": true
+  },
+  {
+   "name": "cartridge radial clearance in basket",
+   "value": 0.8000000000000043,
+   "unit": "mm",
+   "requirement": ">= 0.7",
+   "ok": true
+  },
+  {
+   "name": "mesh sleeve radial clearance in basket",
+   "value": 0.30000000000000426,
+   "unit": "mm",
+   "requirement": ">= 0.1",
+   "ok": true
+  },
+  {
+   "name": "cartridge seat gap above mesh-sleeve hem",
+   "value": 0.0,
+   "unit": "mm",
+   "requirement": "= 0 (cartridge stands on the hem)",
+   "ok": true
+  },
+  {
+   "name": "cartridge gasket to fan deck gap",
+   "value": 0.0,
+   "unit": "mm",
+   "requirement": "= 0 (sealed)",
+   "ok": true
+  },
+  {
+   "name": "hanger tab seat: tab underside - rest lug top",
+   "value": 0.0,
+   "unit": "mm",
+   "requirement": "= 0",
+   "ok": true
+  },
+  {
+   "name": "annulus area collar sleeve / basket (gross)",
+   "value": 22.77309098660705,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "annulus net of tabs + lugs/hooks",
+   "value": 16.995702096655418,
+   "unit": "cm2",
+   "requirement": ">= air-wash slot throat",
+   "ok": true
+  },
+  {
+   "name": "intake shadow gap height",
+   "value": 6.4,
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "intake gap area at puck edge (r = 61)",
+   "value": 24.529555439229107,
+   "unit": "cm2",
+   "requirement": ">= 20",
+   "ok": true
+  },
+  {
+   "name": "collar flange inside the puck footprint (flange r / puck r)",
+   "value": "60.0 / 61.0",
+   "unit": "mm",
+   "requirement": "flange r <= 60 and < puck r",
+   "ok": true
+  },
+  {
+   "name": "top gasket hidden under the flange lip (gasket r_out / lip inner r)",
+   "value": "59.0 / 59.6",
+   "unit": "mm",
+   "requirement": "gasket inside the lip",
+   "ok": true
+  },
+  {
+   "name": "intake throat at collar bore (r = 53.3)",
+   "value": 21.433201719851002,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "air-wash slot area at exit (r = 64)",
+   "value": 16.326228702175435,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "air-wash slot net at post circle",
+   "value": 14.57503940828947,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "air-wash slot throat at sleeve OD",
+   "value": 13.698726270419074,
+   "unit": "cm2",
+   "requirement": "info (smallest section of the make-up path)",
+   "ok": true
+  },
+  {
+   "name": "leak gap deflector ID / basket",
+   "value": 2.9216811678385075,
+   "unit": "cm2",
+   "requirement": "< 25 % of slot throat (short-circuit to band)",
+   "ok": true
+  },
+  {
+   "name": "glass underside above slot roof at exit",
+   "value": 0.7333730208905482,
+   "unit": "mm",
+   "requirement": "> 0 (jet meets the descending glass)",
+   "ok": true
+  },
+  {
+   "name": "perforated band open area (240 holes d 2.5)",
+   "value": 11.780972450961723,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "perforated band open fraction",
+   "value": 29.114906832298136,
+   "unit": "%",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "pleated media area",
+   "value": 793.0321764673727,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "cartridge face area (r <= 41.5)",
+   "value": 54.10607947645021,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "bellmouth throat area",
+   "value": 16.619025137490006,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "impeller eye throat (hub nose to shroud lip)",
+   "value": 7.970881291901494,
+   "unit": "cm2",
+   "requirement": "info (smallest section of the fume path)",
+   "ok": true
+  },
+  {
+   "name": "impeller blade inlet area",
+   "value": 20.420352248333657,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "exhaust slot height (vertical / normal to the 14 deg jet)",
+   "value": "5.0 / 4.85",
+   "unit": "mm",
+   "requirement": "about 5",
+   "ok": true
+  },
+  {
+   "name": "exhaust slot area at the vent-lip inner edge (r = 55.5)",
+   "value": 16.91792028640425,
+   "unit": "cm2",
+   "requirement": "within 10 % of V2 (17.3)",
+   "ok": true
+  },
+  {
+   "name": "exhaust area at the strut circle, same slot height, minus struts",
+   "value": 15.434999347660204,
+   "unit": "cm2",
+   "requirement": "info (the diffuser is taller there)",
+   "ok": true
+  },
+  {
+   "name": "jet angle above horizontal (both lips sloped)",
+   "value": 14.0,
+   "unit": "deg",
+   "requirement": "10-15",
+   "ok": true
+  },
+  {
+   "name": "strut recess behind the puck surface",
+   "value": 6.0,
+   "unit": "mm",
+   "requirement": ">= 6",
+   "ok": true
+  },
+  {
+   "name": "exhaust slot within impeller outlet height",
+   "value": "17.5..22.5 in 12.0..26.0",
+   "unit": "mm",
+   "requirement": "slot inside blade span",
+   "ok": true
+  },
+  {
+   "name": "impeller tip to strut circle clearance",
+   "value": 12.0,
+   "unit": "mm",
+   "requirement": ">= 8 (vaneless diffuser)",
+   "ok": true
+  },
+  {
+   "name": "shroud / inlet-lip running clearance",
+   "value": 0.5999999999999996,
+   "unit": "mm",
+   "requirement": ">= 0.5",
+   "ok": true
+  },
+  {
+   "name": "back-plate / top-plate running clearance",
+   "value": 0.8,
+   "unit": "mm",
+   "requirement": ">= 0.6",
+   "ok": true
+  },
+  {
+   "name": "velocity at 5.0 L/s through perforated band",
+   "value": 4.244131815783875,
+   "unit": "m/s",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "velocity at 5.0 L/s through impeller eye",
+   "value": 6.272832095843727,
+   "unit": "m/s",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "velocity at 5.0 L/s through exhaust slot",
+   "value": 2.9554460095299957,
+   "unit": "m/s",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "velocity at 5.0 L/s through annulus (net)",
+   "value": 2.9419202405200724,
+   "unit": "m/s",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "velocity at 5.0 L/s through air-wash slot throat",
+   "value": 3.6499743854265945,
+   "unit": "m/s",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "media face velocity at 5.0 L/s",
+   "value": 6.304914413779416,
+   "unit": "cm/s",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "cell to handle outer surface (min wall)",
+   "value": 1.8456769727603657,
+   "unit": "mm",
+   "requirement": ">= 1.5",
+   "ok": true
+  },
+  {
+   "name": "round PCB (dia 58) to head inner wall",
+   "value": 3.6000000000000014,
+   "unit": "mm",
+   "requirement": ">= 0.5",
+   "ok": true
+  },
+  {
+   "name": "cell top to light pipe / button underside",
+   "value": 0.3999999999999915,
+   "unit": "mm",
+   "requirement": ">= 0.2",
+   "ok": true
+  },
+  {
+   "name": "radial undercut head / neck (finger hook)",
+   "value": 11.100000000000001,
+   "unit": "mm",
+   "requirement": ">= 10",
+   "ok": true
+  },
+  {
+   "name": "finger height under the head (at the neck)",
+   "value": 12.809852787691689,
+   "unit": "mm",
+   "requirement": ">= 12",
+   "ok": true
+  },
+  {
+   "name": "light ring mean diameter / width",
+   "value": "46.0 / 2.5",
+   "unit": "mm",
+   "requirement": "44-48 / about 2.5",
+   "ok": true
+  },
+  {
+   "name": "top plate edge to the pebble's inner skin (10 mm top fillet)",
+   "value": 0.9602518231168676,
+   "unit": "mm",
+   "requirement": ">= 0.5",
+   "ok": true
+  },
+  {
+   "name": "overall height above glass (z = 0 at hole edge)",
+   "value": 73.19999999999999,
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "puck height above glass (cap top)",
+   "value": 36.199999999999996,
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "depth below glass top (basket tray underside)",
+   "value": 38.0,
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "depth below glass underside at hole",
+   "value": 34.68491200563494,
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "overall lid height (rim underside to handle top)",
+   "value": 120.17112363655123,
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "puck: base / slot / top (z)",
+   "value": "8.0 / 17.5-22.5 / 36.2",
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "handle head underside / top (z)",
+   "value": "48.7 / 73.2",
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "overall lid diameter",
+   "value": 322.0,
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "glass diameter",
+   "value": 270.0,
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "rim rib r = 144: tip z, land starts at r",
+   "value": "-46.32 / 145.8",
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "rim rib r = 133: tip z, land starts at r",
+   "value": "-46.83 / 134.3",
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "rim rib r = 121: tip z, land starts at r",
+   "value": "-37.81 / 122.4",
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "silicone rim mass",
+   "value": 110.59081049527032,
+   "unit": "g",
+   "requirement": "<= 120",
+   "ok": true
+  },
+  {
+   "name": "pan rim contact height (z of pan rim top)",
+   "value": -44.56611633800924,
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true
+  },
+  {
+   "name": "basket bottom above pan floor (50 mm deep pan)",
+   "value": 56.56611633800924,
+   "unit": "mm",
+   "requirement": ">= 40",
+   "ok": true
+  },
+  {
+   "name": "basket bottom above steak top",
+   "value": 30.566116338009238,
+   "unit": "mm",
+   "requirement": ">= 15",
+   "ok": true
+  },
+  {
+   "name": "basket bottom above floor of a 50 deep 10 in pan (rim r = 125)",
+   "value": 50.16764880068973,
+   "unit": "mm",
+   "requirement": ">= 40",
+   "ok": true
+  },
+  {
+   "name": "basket bottom above floor of a 50 deep 11 in / 28 cm pan (rim r = 139)",
+   "value": 55.02630384576739,
+   "unit": "mm",
+   "requirement": ">= 40",
+   "ok": true
+  },
+  {
+   "name": "basket bottom above floor of a 50 deep 12 in / 30 cm pan (rim r = 149)",
+   "value": 56.61014824901275,
+   "unit": "mm",
+   "requirement": ">= 40",
+   "ok": true
+  },
+  {
+   "name": "CAD volume vs Pappus (worst revolved part)",
+   "value": 0.11937582928035742,
+   "unit": "%",
+   "requirement": "< 0.2",
+   "ok": true
+  },
+  {
+   "name": "part-to-part interference (pairs with common volume)",
+   "value": 0,
+   "unit": "pairs",
+   "requirement": "= 0",
+   "ok": true
+  },
+  {
+   "name": "MASS dome assembly incl. glass",
+   "value": 604.6,
+   "unit": "g",
+   "requirement": "<= 620",
+   "ok": true
+  },
+  {
+   "name": "MASS complete lid",
+   "value": 947.3,
+   "unit": "g",
+   "requirement": "<= 950",
+   "ok": true
+  }
+ ]
+}

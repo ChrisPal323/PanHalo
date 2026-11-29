@@ -1,0 +1,621 @@
+{
+ "parts": [
+  {
+   "name": "pan",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/pan.stl",
+   "material": "pan",
+   "group": "context",
+   "role": "context",
+   "explode": [
+    0,
+    0,
+    -60
+   ],
+   "explode_radial": 0.0,
+   "label": "Pan, 12 in cast iron (context)"
+  },
+  {
+   "name": "pan_handle",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/pan_handle.stl",
+   "material": "pan",
+   "group": "context",
+   "role": "context",
+   "explode": [
+    0,
+    0,
+    -60
+   ],
+   "explode_radial": 0.0,
+   "label": "Pan handle (context)"
+  },
+  {
+   "name": "food",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/food.stl",
+   "material": "food",
+   "group": "context",
+   "role": "context",
+   "explode": [
+    0,
+    0,
+    -60
+   ],
+   "explode_radial": 0.0,
+   "label": "Roast, 78 mm tall (context)"
+  },
+  {
+   "name": "glass",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/glass.stl",
+   "material": "glass",
+   "group": "dome",
+   "role": "dome",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "explode_radial": 0.0,
+   "label": "Glass dome 280 x 3.0, R 172"
+  },
+  {
+   "name": "frit_hole",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/frit_hole.stl",
+   "material": "frit",
+   "group": "dome",
+   "role": "dome",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "explode_radial": 0.0,
+   "label": "Graphite frit band at the hole (12 mm)"
+  },
+  {
+   "name": "frit_edge",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/frit_edge.stl",
+   "material": "frit",
+   "group": "dome",
+   "role": "dome",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "explode_radial": 0.0,
+   "label": "Graphite frit band at the edge (8 mm)"
+  },
+  {
+   "name": "rim",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/rim.stl",
+   "material": "silicone_warm",
+   "group": "dome",
+   "role": "dome",
+   "explode": [
+    0,
+    0,
+    -6
+   ],
+   "explode_radial": 0.1,
+   "label": "Stepped silicone rim (4 pan seats)"
+  },
+  {
+   "name": "rim_trim",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/rim_trim.stl",
+   "material": "steel",
+   "group": "dome",
+   "role": "dome",
+   "explode": [
+    0,
+    0,
+    6
+   ],
+   "explode_radial": 0.1,
+   "label": "Brushed-steel trim band 0.3 mm"
+  },
+  {
+   "name": "gasket_top",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/gasket_top.stl",
+   "material": "silicone",
+   "group": "dome",
+   "role": "fresh_air",
+   "explode": [
+    0,
+    0,
+    22
+   ],
+   "explode_radial": 0.0,
+   "label": "G1 top gasket"
+  },
+  {
+   "name": "hub",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/hub.stl",
+   "material": "pps",
+   "group": "dome",
+   "role": "fresh_air",
+   "explode": [
+    0,
+    0,
+    36
+   ],
+   "explode_radial": 0.0,
+   "label": "Hub: flange, lugs, sleeve, well, ribs"
+  },
+  {
+   "name": "gasket_bottom",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/gasket_bottom.stl",
+   "material": "silicone",
+   "group": "dome",
+   "role": "fresh_air",
+   "explode": [
+    0,
+    0,
+    -16
+   ],
+   "explode_radial": 0.0,
+   "label": "G2 bottom gasket"
+  },
+  {
+   "name": "nut",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/nut.stl",
+   "material": "pps",
+   "group": "dome",
+   "role": "fresh_air",
+   "explode": [
+    0,
+    0,
+    -34
+   ],
+   "explode_radial": 0.0,
+   "label": "Clamp nut + 6 posts (slot roof)"
+  },
+  {
+   "name": "cart_seal_g4",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/cart_seal_g4.stl",
+   "material": "silicone",
+   "group": "cartridge",
+   "role": "filter",
+   "explode": [
+    0,
+    0,
+    -78
+   ],
+   "explode_radial": 0.0,
+   "label": "G4 chimney lip seal"
+  },
+  {
+   "name": "cart_chimney",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/cart_chimney.stl",
+   "material": "graphite",
+   "group": "cartridge",
+   "role": "filter",
+   "explode": [
+    0,
+    0,
+    -78
+   ],
+   "explode_radial": 0.0,
+   "label": "Chimney + bayonet ears"
+  },
+  {
+   "name": "cart_honeycomb",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/cart_honeycomb.stl",
+   "material": "honeycomb",
+   "group": "cartridge",
+   "role": "filter",
+   "explode": [
+    0,
+    0,
+    -60
+   ],
+   "explode_radial": 0.0,
+   "label": "Carbon honeycomb 66 x 22, 200 cpsi"
+  },
+  {
+   "name": "cart_cap",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/cart_cap.stl",
+   "material": "cap_orange",
+   "group": "cartridge",
+   "role": "filter",
+   "explode": [
+    0,
+    0,
+    -78
+   ],
+   "explode_radial": 0.0,
+   "label": "Top cap (slot floor), ember orange"
+  },
+  {
+   "name": "cart_seal_g5",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/cart_seal_g5.stl",
+   "material": "silicone",
+   "group": "cartridge",
+   "role": "filter",
+   "explode": [
+    0,
+    0,
+    -78
+   ],
+   "explode_radial": 0.0,
+   "label": "G5 cap / basket bead"
+  },
+  {
+   "name": "cart_potting",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/cart_potting.stl",
+   "material": "graphite",
+   "group": "cartridge",
+   "role": "filter",
+   "explode": [
+    0,
+    0,
+    -78
+   ],
+   "explode_radial": 0.0,
+   "label": "Perimeter potting (dirty / clean seal)"
+  },
+  {
+   "name": "cart_frame",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/cart_frame.stl",
+   "material": "graphite",
+   "group": "cartridge",
+   "role": "filter",
+   "explode": [
+    0,
+    0,
+    -92
+   ],
+   "explode_radial": 0.0,
+   "label": "Pack frame dia 140 + comb ribs"
+  },
+  {
+   "name": "cart_pleats",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/cart_pleats.stl",
+   "material": "filter",
+   "group": "cartridge",
+   "role": "filter",
+   "explode": [
+    0,
+    0,
+    -92
+   ],
+   "explode_radial": 0.0,
+   "label": "Flat mini-pleat pack, pitch 2.5, depth 10"
+  },
+  {
+   "name": "mesh_sleeve",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/mesh_sleeve.stl",
+   "material": "steel_dark",
+   "group": "basket",
+   "role": "fume",
+   "explode": [
+    0,
+    0,
+    -118
+   ],
+   "explode_radial": 0.0,
+   "label": "Flame-trap sleeve, 2 x 40 mesh"
+  },
+  {
+   "name": "basket",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/basket.stl",
+   "material": "steel",
+   "group": "basket",
+   "role": "fume",
+   "explode": [
+    0,
+    0,
+    -128
+   ],
+   "explode_radial": 0.0,
+   "label": "Basket: perforated band, solid tray"
+  },
+  {
+   "name": "guard",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/guard.stl",
+   "material": "steel_dark",
+   "group": "puck",
+   "role": "fume",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "explode_radial": 0.0,
+   "label": "Inlet guard (perforated 304)"
+  },
+  {
+   "name": "g3_seal",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/g3_seal.stl",
+   "material": "silicone",
+   "group": "puck",
+   "role": "fresh_air",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "explode_radial": 0.0,
+   "label": "G3 deck seal lip"
+  },
+  {
+   "name": "puck_deck",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/puck_deck.stl",
+   "material": "shell",
+   "group": "puck",
+   "role": "fresh_air",
+   "explode": [
+    0,
+    0,
+    52
+   ],
+   "explode_radial": 0.0,
+   "label": "Deck + skirt + bellmouth + hooks"
+  },
+  {
+   "name": "puck_hooks",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/puck_hooks.stl",
+   "material": "pps",
+   "group": "puck",
+   "role": "fresh_air",
+   "explode": [
+    0,
+    0,
+    52
+   ],
+   "explode_radial": 0.0,
+   "label": "Bayonet hooks (black PPS)"
+  },
+  {
+   "name": "felt_lower",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/felt_lower.stl",
+   "material": "felt",
+   "group": "puck",
+   "role": "fume",
+   "explode": [
+    0,
+    0,
+    64
+   ],
+   "explode_radial": 0.0,
+   "label": "Felt liner, lower"
+  },
+  {
+   "name": "impeller",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/impeller.stl",
+   "material": "fan",
+   "group": "puck",
+   "role": "fan",
+   "explode": [
+    0,
+    0,
+    78
+   ],
+   "explode_radial": 0.0,
+   "label": "Wheel 80 mm, 11 backward-curved blades"
+  },
+  {
+   "name": "motor",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/motor.stl",
+   "material": "copper",
+   "group": "puck",
+   "role": "fan",
+   "explode": [
+    0,
+    0,
+    92
+   ],
+   "explode_radial": 0.0,
+   "label": "Outer-rotor BLDC motor"
+  },
+  {
+   "name": "felt_upper",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/felt_upper.stl",
+   "material": "felt",
+   "group": "puck",
+   "role": "fume",
+   "explode": [
+    0,
+    0,
+    104
+   ],
+   "explode_radial": 0.0,
+   "label": "Felt liner, upper"
+  },
+  {
+   "name": "reveal_liners",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/reveal_liners.stl",
+   "material": "black",
+   "group": "puck",
+   "role": "fume",
+   "explode": [
+    0,
+    0,
+    116
+   ],
+   "explode_radial": 0.0,
+   "label": "Reveal lip liners (matte black)"
+  },
+  {
+   "name": "struts",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/struts.stl",
+   "material": "black",
+   "group": "puck",
+   "role": "fume",
+   "explode": [
+    0,
+    0,
+    112
+   ],
+   "explode_radial": 0.0,
+   "label": "8 recessed struts (matte black)"
+  },
+  {
+   "name": "puck_shell",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/puck_shell.stl",
+   "material": "shell",
+   "group": "puck",
+   "role": "body",
+   "explode": [
+    0,
+    0,
+    118
+   ],
+   "explode_radial": 0.0,
+   "label": "Upper shell (crown, reveal lip, boss)"
+  },
+  {
+   "name": "neck",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/neck.stl",
+   "material": "satin",
+   "group": "head",
+   "role": "body",
+   "explode": [
+    0,
+    0,
+    142
+   ],
+   "explode_radial": 0.0,
+   "label": "Neck dia 50 (recessed, black)"
+  },
+  {
+   "name": "usb_c",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/usb_c.stl",
+   "material": "steel",
+   "group": "head",
+   "role": "electronics",
+   "explode": [
+    0,
+    0,
+    142
+   ],
+   "explode_radial": 0.0,
+   "label": "USB-C receptacle (back of the neck)"
+  },
+  {
+   "name": "head_shell",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/head_shell.stl",
+   "material": "shell",
+   "group": "head",
+   "role": "body",
+   "explode": [
+    0,
+    0,
+    160
+   ],
+   "explode_radial": 0.0,
+   "label": "Grip head shell 74 x 23"
+  },
+  {
+   "name": "pcb",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/pcb.stl",
+   "material": "pcb",
+   "group": "head",
+   "role": "electronics",
+   "explode": [
+    0,
+    0,
+    172
+   ],
+   "explode_radial": 0.0,
+   "label": "PCB dia 66, split beside the cell"
+  },
+  {
+   "name": "cell_pack",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/cell_pack.stl",
+   "material": "cell",
+   "group": "head",
+   "role": "electronics",
+   "explode": [
+    0,
+    0,
+    186
+   ],
+   "explode_radial": 0.0,
+   "label": "18650 pack (across the head)"
+  },
+  {
+   "name": "halo_on",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/halo_on.stl",
+   "material": "lightpipe",
+   "group": "head",
+   "role": "electronics",
+   "explode": [
+    0,
+    0,
+    202
+   ],
+   "explode_radial": 0.0,
+   "label": "Halo segments (lit)"
+  },
+  {
+   "name": "halo_off",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/halo_off.stl",
+   "material": "white",
+   "group": "head",
+   "role": "electronics",
+   "explode": [
+    0,
+    0,
+    202
+   ],
+   "explode_radial": 0.0,
+   "label": "Halo segment (unlit)"
+  },
+  {
+   "name": "halo_dividers",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/halo_dividers.stl",
+   "material": "satin",
+   "group": "head",
+   "role": "body",
+   "explode": [
+    0,
+    0,
+    202
+   ],
+   "explode_radial": 0.0,
+   "label": "Halo segment dividers (black)"
+  },
+  {
+   "name": "head_top",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/head_top.stl",
+   "material": "shell",
+   "group": "head",
+   "role": "body",
+   "explode": [
+    0,
+    0,
+    210
+   ],
+   "explode_radial": 0.0,
+   "label": "Service top cap: top land (icons); with the halo and button it unscrews for battery access"
+  },
+  {
+   "name": "button",
+   "stl": "/home/user/panhalo/cad/out_v3/stl_viewer/button.stl",
+   "material": "shell",
+   "group": "head",
+   "role": "body",
+   "explode": [
+    0,
+    0,
+    220
+   ],
+   "explode_radial": 0.0,
+   "label": "Floating cap button dia 44"
+  }
+ ],
+ "translate": [
+  0.0,
+  0.0,
+  123.4167
+ ],
+ "notes": "PanHalo V3. CAD origin is the glass top at the hole edge; meshes are translated by 'translate' so that the pan floor is z = 0 as viewer.js expects. explode_radial scales a part about the axis (rim outward).",
+ "groups": [
+  "context",
+  "dome",
+  "cartridge",
+  "basket",
+  "puck",
+  "head"
+ ],
+ "explode_scale": 0.8
+}

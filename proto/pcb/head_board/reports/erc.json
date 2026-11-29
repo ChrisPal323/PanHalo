@@ -1,0 +1,19 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-28T18:04:04+0000",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/9e4e3826-9fa6-44be-9f77-a09220c8c009",
+            "violations": []
+        }
+    ],
+    "source": "P1_M-E01_head-board.kicad_sch"
+}

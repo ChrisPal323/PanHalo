@@ -1,0 +1,947 @@
+{
+ "results": [
+  {
+   "id": "H1",
+   "group": "height",
+   "what": "nominal seat plane to head top (sum of layers)",
+   "value": "127.6 mm",
+   "verdict": "OK",
+   "note": "arch 127.6; target 128, limit 133.0"
+  },
+  {
+   "id": "H2",
+   "group": "height",
+   "what": "drum rides up until the hook feet meet the lugs",
+   "value": "+0.05 mm above the nominal stack",
+   "verdict": "INFO",
+   "note": "hook top z 2.95 [arch 3.2] vs lug underside 3.0 [lid 10]"
+  },
+  {
+   "id": "H3",
+   "group": "height",
+   "what": "worst case, author's chain",
+   "value": "133.0 mm",
+   "verdict": "OK",
+   "note": "arch 133.0"
+  },
+  {
+   "id": "H4",
+   "group": "height",
+   "what": "worst case with the printed button cap at +-0.3 (MJF), board +-0.1, switch +-0.1 (est.)",
+   "value": "133.35 mm (133.15 if the lid's 4.1 already holds the hub's 0.2)",
+   "verdict": "OVER",
+   "note": "limit 133.0 [brief 10.1]; the author takes board+switch+cap together as 0.2"
+  },
+  {
+   "id": "H5",
+   "group": "height",
+   "what": "worst case with the design glass 3.0 to 3.2 mm (lid adds 3.5)",
+   "value": "132.75 mm",
+   "verdict": "OK",
+   "note": "arch 132.4"
+  },
+  {
+   "id": "H7",
+   "group": "height",
+   "what": "worst case if the head top is the ring (cap held by the ring, FIT-08 fix): wall top +-0.3, ring +-0.05",
+   "value": "132.90 mm (132.70 without the hub 0.2)",
+   "verdict": "OK",
+   "note": ""
+  },
+  {
+   "id": "H6",
+   "group": "height",
+   "what": "likely spread (RSS) of the head top",
+   "value": "+-2.1 mm",
+   "verdict": "INFO",
+   "note": "arch +-4.1 (that is the sum of the lid alone)"
+  },
+  {
+   "id": "P1",
+   "group": "pack",
+   "what": "room to swell, USE-104060 (R7: 62.0 x 40.5 x 10.0 max)",
+   "value": "1.34 nominal, 0.56 worst; 15 % growth = 1.50",
+   "verdict": "SHORT",
+   "note": "brief 10.7: 1.5; brief 10.3: 1.0; R7 9.1 15 %"
+  },
+  {
+   "id": "P2",
+   "group": "pack",
+   "what": "room to swell, Jauch LP103450JH (R7: 54.0 x 34.5 x 10.5, UNCONFIRMED)",
+   "value": "0.84 nominal, 0.06 worst; 15 % growth = 1.57",
+   "verdict": "SHORT",
+   "note": "brief 10.7: 1.5; brief 10.3: 1.0; R7 9.1 15 %"
+  },
+  {
+   "id": "P3",
+   "group": "pack",
+   "what": "pack corner to the shell wall, USE-104060 (R7: 62.0 x 40.5 x 10.0 max)",
+   "value": "1.47 mm",
+   "verdict": "OK",
+   "note": "R7: 1 mm spare"
+  },
+  {
+   "id": "P4",
+   "group": "pack",
+   "what": "pack corner to the shell wall, Jauch LP103450JH (R7: 54.0 x 34.5 x 10.5, UNCONFIRMED)",
+   "value": "6.46 mm",
+   "verdict": "OK",
+   "note": "R7: 1 mm spare"
+  },
+  {
+   "id": "P5",
+   "group": "pack",
+   "what": "pocket corner (63.0 x 41.5) to the wall",
+   "value": "0.78 mm",
+   "verdict": "INFO",
+   "note": "ribs on the sides only, as R7 5 asks"
+  },
+  {
+   "id": "P6",
+   "group": "pack",
+   "what": "longest 40.5-wide pack with 1 mm to the wall",
+   "value": "63.1 mm",
+   "verdict": "INFO",
+   "note": "R7: 63.1 (77 mm wall); arch wall is 77.0 too"
+  },
+  {
+   "id": "P7",
+   "group": "pack",
+   "what": "RT2 pad stack 3 x 0.5 in a gap of 0.99 (USE-104060 (R7: 62.0 x 40.5 x 10.0 max))",
+   "value": "34 % compression",
+   "verdict": "PRESSES",
+   "note": "brief 10.3 / R7 9.2: nothing presses on the pack"
+  },
+  {
+   "id": "P8",
+   "group": "pack",
+   "what": "RT2 pad stack 3 x 0.5 in a gap of 0.49 (Jauch LP103450JH (R7: 54.0 x 34.5 x 10.5, UNCONFIRMED))",
+   "value": "67 % compression",
+   "verdict": "PRESSES",
+   "note": "brief 10.3 / R7 9.2: nothing presses on the pack"
+  },
+  {
+   "id": "B1",
+   "group": "button",
+   "what": "vertical gap flange-to-ring with the cap resting on the switch",
+   "value": "0.00 nominal, -0.8 to +0.8 with tolerance",
+   "verdict": "CONFLICT",
+   "note": "switch travel 0.25 [arch] or 0.15+-0.05 [R8 3.5, UNCONFIRMED]: a stack 0.15 high holds the button pressed"
+  },
+  {
+   "id": "B2",
+   "group": "button",
+   "what": "feet stop 0.5 down vs switch travel 0.25",
+   "value": "switch bottoms first; the 10 N press goes through the switch",
+   "verdict": "MINOR",
+   "note": "feet do nothing; set them 0.05 under the travel end or delete"
+  },
+  {
+   "id": "B3",
+   "group": "ring",
+   "what": "top ring: boss length vs wall-top-to-board, both must touch",
+   "value": "2.70 vs 2.70+-0.4",
+   "verdict": "OVERCON",
+   "note": "a 0.4 mismatch either leaves a 0.4 gap at the wall or bends the 1.2 PC ring about 82 MPa at the boss (est.)"
+  },
+  {
+   "id": "B4",
+   "group": "rules",
+   "what": "top ring PC machined 1.2 thick, bosses 0.9 wall (Dia 8 with Dia 6.2 counterbore), spigot 0.6",
+   "value": "1.2 / 0.9 / 0.6 mm",
+   "verdict": "RULE",
+   "note": "R1 6.3: machined plastic wall >= 1.5; brief 10.9 last line of the cartridge list repeats it"
+  },
+  {
+   "id": "B5",
+   "group": "rules",
+   "what": "button cap: pocket roof 1.2 - 0.7 = 0.5, rim flange 0.5",
+   "value": "0.5 / 0.5 mm",
+   "verdict": "RULE",
+   "note": "R1 6.1: MJF wall >= 1.0"
+  },
+  {
+   "id": "B6",
+   "group": "rules",
+   "what": "head post Dia 7.0 with a 5.8 nut slot: side walls",
+   "value": "0.60 mm",
+   "verdict": "RULE",
+   "note": "R1 6.1: >= 1.0"
+  },
+  {
+   "id": "B7",
+   "group": "rules",
+   "what": "column head 7.8 wide with a 5.8 nut slot: side walls",
+   "value": "1.00 nominal, 0.70 worst",
+   "verdict": "LIMIT",
+   "note": "R1 6.1: >= 1.0"
+  },
+  {
+   "id": "B8",
+   "group": "usb",
+   "what": "USB-C overmould bottom vs notch bottom z 45.7",
+   "value": "0.29 nominal, -0.01 worst",
+   "verdict": "TIGHT",
+   "note": "width 13.1 vs 12.5: 0.30/side nominal, 0.15 worst"
+  },
+  {
+   "id": "B9",
+   "group": "usb",
+   "what": "USB-C socket corners vs shell wall where there is no notch",
+   "value": "mouth corner r 38.26 vs wall 38.5",
+   "verdict": "OK",
+   "note": "the corners are inside the 13.1 notch, so they never meet the wall"
+  },
+  {
+   "id": "B10",
+   "group": "headboard",
+   "what": "room in front of the PH socket mouth (y -29.8) at x 12.05",
+   "value": "6.8 mm",
+   "verdict": "OK",
+   "note": "mated PHR-2 (about 4.5 deep, R7 recalled) plus the bend of 26 AWG leads"
+  },
+  {
+   "id": "B11",
+   "group": "headboard",
+   "what": "room in front of the PH socket mouth (y -29.8) at x 18.05",
+   "value": "4.2 mm",
+   "verdict": "TIGHT",
+   "note": "mated PHR-2 (about 4.5 deep, R7 recalled) plus the bend of 26 AWG leads"
+  },
+  {
+   "id": "B12",
+   "group": "headboard",
+   "what": "J5 at x -13.0 to -8.8 inside the stated keep-out x -11 to -0.5, y < -21.9",
+   "value": "overlap 2.2 mm",
+   "verdict": "CONTRA",
+   "note": "arch 5.2 table contradicts itself"
+  },
+  {
+   "id": "B13",
+   "group": "headboard",
+   "what": "collar screw head (top z 43.5) under J2 WAGO",
+   "value": "2.9 mm vertical",
+   "verdict": "OK",
+   "note": ""
+  },
+  {
+   "id": "B13",
+   "group": "headboard",
+   "what": "collar screw head (top z 43.5) under J3 WAGO",
+   "value": "2.9 mm vertical",
+   "verdict": "OK",
+   "note": ""
+  },
+  {
+   "id": "B13",
+   "group": "headboard",
+   "what": "collar screw head (top z 43.5) under J1 PH",
+   "value": "1.9 mm vertical",
+   "verdict": "OK",
+   "note": ""
+  },
+  {
+   "id": "F1",
+   "group": "fanboard",
+   "what": "WAGO tops to the head floor (foil 0.1 counted)",
+   "value": "0.40 nominal, -0.15 worst, 0.06 at RSS",
+   "verdict": "TOUCH",
+   "note": "arch 0.5 (no tolerance, no foil); a touch pushes the hat down off the pilasters"
+  },
+  {
+   "id": "F2",
+   "group": "fanboard",
+   "what": "thermal pad 0.5 in a gap of",
+   "value": "0.50 mm: 0 % squeeze nominal, -10 to +10 % with tolerance",
+   "verdict": "NO SQUEEZE",
+   "note": "gap pads need about 10 to 30 % to make contact; the 0.26 K/W of arch 5.7 assumes contact"
+  },
+  {
+   "id": "F3",
+   "group": "fanboard",
+   "what": "J4 (6) socket outer corner vs pilaster inner face r 23.3",
+   "value": "+0.33 mm (overlap)",
+   "verdict": "CLASH",
+   "note": "board float 0.2 + pilaster print 0.3 not yet counted"
+  },
+  {
+   "id": "F3",
+   "group": "fanboard",
+   "what": "J6 (2) socket outer corner vs pilaster inner face r 23.3",
+   "value": "-0.08 mm (clear)",
+   "verdict": "TIGHT",
+   "note": "board float 0.2 + pilaster print 0.3 not yet counted"
+  },
+  {
+   "id": "F4",
+   "group": "fanboard",
+   "what": "J7 outer corner vs notch N1",
+   "value": "corner at 153.6 deg r 23.22: 1.04 off the notch centre line (half width 2.25), 0.39 past its bottom",
+   "verdict": "CLASH",
+   "note": "a socket pad over a board cut-out"
+  },
+  {
+   "id": "F4b",
+   "group": "fanboard",
+   "what": "fix check: N1 at 146 deg",
+   "value": "J7 corner 0.81 outside the notch side; notch side at 140.6 deg vs post edge 138.2 deg at r 24 (1.0 mm)",
+   "verdict": "OK",
+   "note": ""
+  },
+  {
+   "id": "F5",
+   "group": "fanboard",
+   "what": "washer Dia 7 on the 255 deg post to the terminal row",
+   "value": "0.28 mm (board float 0.2 in Dia 3.4 holes)",
+   "verdict": "TIGHT",
+   "note": ""
+  },
+  {
+   "id": "F6",
+   "group": "fanboard",
+   "what": "terminal row corner radius vs board r 25.0",
+   "value": "24.31 (0.69 to the edge)",
+   "verdict": "OK",
+   "note": ""
+  },
+  {
+   "id": "F7",
+   "group": "thermostat",
+   "what": "KSD9700 in the R8 CAD envelope 20.5 x 10.0 x 4.2 on the 0.4 seat",
+   "value": "top z 30.8 vs board underside 31.0; inner face r 14.2 vs boss r 15.0; outer corner r 26.3 vs bore r 26.0",
+   "verdict": "NO FIT",
+   "note": "the 7.4-wide metal can of arch BP-12 fits (top z 30.2 to 30.4); any other body does not"
+  },
+  {
+   "id": "F8",
+   "group": "fits",
+   "what": "hat flange Dia 51.8 in the printed skin opening Dia 52.1",
+   "value": "0.15/side nominal; hole -0.3 gives 0.00",
+   "verdict": "NO FIT AT -0.3",
+   "note": "class L is for machined pairs; a printed hole needs class S (0.3/side)"
+  },
+  {
+   "id": "F9",
+   "group": "fits",
+   "what": "hat key: printed key 3.0 in a machined notch 3.2",
+   "value": "0.10/side; key +0.3 gives -0.05",
+   "verdict": "NO FIT AT +0.3",
+   "note": ""
+  },
+  {
+   "id": "F10",
+   "group": "hat",
+   "what": "post thread 5.5 deep in post 4.0 + flange 1.5",
+   "value": "through the flange into the fan chamber",
+   "verdict": "LEAK",
+   "note": "seal with threadlocker, or blind 4.5"
+  },
+  {
+   "id": "F11",
+   "group": "screws",
+   "what": "fan board M3 x 6: engagement in the post",
+   "value": "4.5 mm (5.5 tapped)",
+   "verdict": "OK",
+   "note": ""
+  },
+  {
+   "id": "F12",
+   "group": "fanboard",
+   "what": "pilaster sponge 3.2 (+-0.3 sheet, est.) to 2.0 (+-0.3 print)",
+   "value": "21 to 51 % (38 nominal)",
+   "verdict": "OK",
+   "note": "arch 28 to 47 %"
+  },
+  {
+   "id": "W0",
+   "group": "drum",
+   "what": "V4 crown: skin underside at r 26 / r 40 / r 59, skin top at r 26",
+   "value": "25.40 / 25.26 / 24.97; 26.90",
+   "verdict": "NOTE",
+   "note": "arch 3.2 says underside 25.5 at r 26 and the flange flush at 25.5-27.0"
+  },
+  {
+   "id": "W1",
+   "group": "wheel",
+   "what": "back plate to the hat flange underside (r < 25.9)",
+   "value": "1.00 nominal, 0.45 worst",
+   "verdict": "LOW",
+   "note": "arch 1.00 / 0.55 (stack 0.45 omits the printed wheel's +-0.3)"
+  },
+  {
+   "id": "W2",
+   "group": "wheel",
+   "what": "back plate to the skin underside at the wheel rim r 40 (crowned skin)",
+   "value": "0.76 nominal, -0.34 worst, 0.25 RSS",
+   "verdict": "RUB RISK",
+   "note": "not checked in the arch; V4 with a 0.8 plate had 0.96 here"
+  },
+  {
+   "id": "W3",
+   "group": "wheel",
+   "what": "shroud lip to bellmouth, true least distance (P1 lip r 29.6 / V4 r 29.1)",
+   "value": "1.39 / 1.09",
+   "verdict": "NUMBER",
+   "note": "arch 1.94 is the horizontal distance at z 13.8 (1.94); it compares it with V4's true 1.09"
+  },
+  {
+   "id": "W4",
+   "group": "wheel",
+   "what": "shroud lip clearance, worst with the two drum halves free to shift",
+   "value": "-0.11 worst, 0.66 RSS",
+   "verdict": "LOW",
+   "note": "rule 0.5 [arch 3.4]; no spigot between M-FW01 and M-T01 (R1 6.6 asks for one)"
+  },
+  {
+   "id": "W5",
+   "group": "wheel",
+   "what": "shroud underside to deck top z 12.0 at r 31",
+   "value": "1.81 nominal, 0.71 worst",
+   "verdict": "OK",
+   "note": "arch quotes 2.50 (tip only)"
+  },
+  {
+   "id": "W5",
+   "group": "wheel",
+   "what": "shroud underside to M-E03 parts (to z 12.0) at r 32.75",
+   "value": "1.85 nominal, 0.75 worst",
+   "verdict": "OK",
+   "note": "arch quotes 2.50 (tip only)"
+  },
+  {
+   "id": "W5",
+   "group": "wheel",
+   "what": "shroud underside to deck top z 11.5 at the tip r 40",
+   "value": "2.50 nominal, 1.40 worst",
+   "verdict": "OK",
+   "note": "arch quotes 2.50 (tip only)"
+  },
+  {
+   "id": "W6",
+   "group": "wheel",
+   "what": "cup nose z 14.0 / shaft tip 12.2 to the guard top 10.0",
+   "value": "4.0 / 2.2",
+   "verdict": "OK",
+   "note": "R6 nose >= 13.5, tip >= 11.0"
+  },
+  {
+   "id": "W7",
+   "group": "fits",
+   "what": "wheel hub-ring bore Dia 30.3 (printed) on the cup spigot Dia 30.0",
+   "value": "0.15/side; bore -0.3 gives 0.00",
+   "verdict": "NO FIT AT -0.3",
+   "note": "arch calls it class S, which it defines as 0.3/side"
+  },
+  {
+   "id": "W8",
+   "group": "fits",
+   "what": "guard Dia 73.9 laser cut in the printed recess r 37.0",
+   "value": "0.05/side; recess -0.3 gives -0.10",
+   "verdict": "NO FIT AT -0.3",
+   "note": "V4 moulded value kept"
+  },
+  {
+   "id": "W9",
+   "group": "fits",
+   "what": "guard 0.5 trapped between pips (z 10.0) and sleeve flange (z 9.5)",
+   "value": "0.0 nominal, +-0.6 with two prints",
+   "verdict": "RATTLE/JAM",
+   "note": "arch D1 check: \"held without rattle\""
+  },
+  {
+   "id": "W10",
+   "group": "fits",
+   "what": "Hall board 26 x 12 (+-0.2 outline) in pocket 26.4 x 12.4 (printed)",
+   "value": "0.2/side; worst -0.05",
+   "verdict": "TIGHT",
+   "note": ""
+  },
+  {
+   "id": "W11",
+   "group": "fits",
+   "what": "hub cup bore Dia 1.50 H7 (+0.010/0) after Type II anodise 8-15 um (brief 10.8)",
+   "value": "bore shrinks 0.008 to 0.015: Dia 1.485 to 1.502",
+   "verdict": "NO FIT",
+   "note": "the 1.50 stub may not enter; mask the bore and the threads, or bore after anodising"
+  },
+  {
+   "id": "W12",
+   "group": "hat",
+   "what": "cup floor: M2 countersinks Dia 4.0 on 5.0 centres vs the Dia 1.5 bore",
+   "value": "countersink edge 0.50 from the axis, bore wall at 0.75: 0.25 deep notch into the bore",
+   "verdict": "MINOR",
+   "note": "the H7 bore keeps 0.95 of its 1.2 length (0.65 with the 0.3 recess)"
+  },
+  {
+   "id": "W13",
+   "group": "drum",
+   "what": "skin hole round the two cables: open area to the taped groove (est.)",
+   "value": "38 mm2 open",
+   "verdict": "LEAK",
+   "note": "the groove runs to the neck foot under the head: hot exhaust into the finger room and the neck (not in R-14)"
+  },
+  {
+   "id": "S1",
+   "group": "seam",
+   "what": "normal width / entry area",
+   "value": "3.715 mm / 13.04 cm2",
+   "verdict": "OK",
+   "note": "V4 3.715 / 13.04"
+  },
+  {
+   "id": "S2",
+   "group": "seam",
+   "what": "normal width the 13.0 cm2 rule needs",
+   "value": "3.703 mm (margin 0.012)",
+   "verdict": "TIGHT",
+   "note": "one MJF tolerance is 0.3"
+  },
+  {
+   "id": "S3",
+   "group": "seam",
+   "what": "arrival check accepts 4.29 +-0.3 vertical (arch 6.2)",
+   "value": "entry area 12.13 to 13.95 cm2",
+   "verdict": "RULE",
+   "note": "brief 10.7: 13.0 or more"
+  },
+  {
+   "id": "S4",
+   "group": "seam",
+   "what": "two prints at their limits (roof -0.3, floor +0.3)",
+   "value": "11.22 cm2",
+   "verdict": "RULE",
+   "note": ""
+  },
+  {
+   "id": "L1",
+   "group": "lid",
+   "what": "sponge ring r 35.6-37.2 under a sleeve foot r 36.0-37.2 on the rim r 35.45-36.6",
+   "value": "sponge on rim 1.00 wide, of which backed by the foot 0.60",
+   "verdict": "NARROW",
+   "note": "brief 10.8: foot and sponge cover r 35.5 to 37.0"
+  },
+  {
+   "id": "L2",
+   "group": "lid",
+   "what": "drum radial float on the hub (no centring face; sleeve tube r 36.0 meets the chimney r 35.25)",
+   "value": "up to 0.75 mm",
+   "verdict": "UNDEF",
+   "note": "hook legs sit beside the lugs, not outside them (V4 build_puck_hooks)"
+  },
+  {
+   "id": "L3",
+   "group": "lid",
+   "what": "backed seal width on the far side at full float",
+   "value": "-0.15 mm",
+   "verdict": "LEAK RISK",
+   "note": "and the sponge (0.35 from the chimney) rubs the cartridge at the near side"
+  },
+  {
+   "id": "L4",
+   "group": "lid",
+   "what": "fresh-air sponge squeeze (hook-to-land print, sleeve print, hub, sheet +-0.3 est.)",
+   "value": "1.00 nominal (31 %); worst 0.05 to 1.95 (2 to 61 %); RSS 15 to 48 %",
+   "verdict": "WIDE",
+   "note": "arch 22 to 41 %"
+  },
+  {
+   "id": "L5",
+   "group": "lid",
+   "what": "guard holes over r 31 to 35",
+   "value": "Dia 4.0 [arch M-F01, V4]",
+   "verdict": "RULE",
+   "note": "brief 10.8: 2.5 or smaller (a Dia 3.18 magnet passes a 4.0 hole)"
+  },
+  {
+   "id": "L6",
+   "group": "lid",
+   "what": "lug sweep with the drum locked clockwise (arch 3.2, D6)",
+   "value": "50-100, 165-215, 290-340; clear of the probe",
+   "verdict": "OK",
+   "note": "probe rails hang to z 4.5 (4.0 pressed), lug tops z 4.2"
+  },
+  {
+   "id": "L6",
+   "group": "lid",
+   "what": "lug sweep with the drum locked counter-clockwise (brief 10.8)",
+   "value": "80-130, 195-245, 320-370; overlaps the intake probe 231-255",
+   "verdict": "CLASH",
+   "note": "probe rails hang to z 4.5 (4.0 pressed), lug tops z 4.2"
+  },
+  {
+   "id": "L7",
+   "group": "lid",
+   "what": "hook foot underside when pressed 0.5 to turn",
+   "value": "z 1.45",
+   "verdict": "MINOR",
+   "note": "lid 10: hook feet above z 1.5 inside r 54"
+  },
+  {
+   "id": "L8",
+   "group": "lid",
+   "what": "top skin ring plate at the 45 N load case of brief 10.8 (arch stress at 15 N x 3)",
+   "value": "6.7 MPa, factor 1.5 on 10 MPa at 130 C",
+   "verdict": "INFO",
+   "note": "arch reports factors 4.5 / 4.7 / 6.2 at 15 N"
+  },
+  {
+   "id": "L8",
+   "group": "lid",
+   "what": "hook foot at the 45 N load case of brief 10.8 (arch stress at 15 N x 3)",
+   "value": "6.4 MPa, factor 1.6 on 10 MPa at 130 C",
+   "verdict": "INFO",
+   "note": "arch reports factors 4.5 / 4.7 / 6.2 at 15 N"
+  },
+  {
+   "id": "L8",
+   "group": "lid",
+   "what": "cap band at the 45 N load case of brief 10.8 (arch stress at 15 N x 3)",
+   "value": "4.9 MPa, factor 2.1 on 10 MPa at 130 C",
+   "verdict": "INFO",
+   "note": "arch reports factors 4.5 / 4.7 / 6.2 at 15 N"
+  },
+  {
+   "id": "C1",
+   "group": "screws",
+   "what": "column M3 x 14: tip z 24.2, beyond the nut 2.8, to the blind end z 24.5",
+   "value": "0.30 nominal, -0.65 worst",
+   "verdict": "BOTTOMS",
+   "note": "ISO 7380 length +-0.35 (est. js15)"
+  },
+  {
+   "id": "C1",
+   "group": "screws",
+   "what": "column M3 x 12: tip z 22.2, beyond the nut 0.8, to the blind end z 24.5",
+   "value": "2.30 nominal, 1.35 worst",
+   "verdict": "OK",
+   "note": "ISO 7380 length +-0.35 (est. js15)"
+  },
+  {
+   "id": "C2",
+   "group": "screws",
+   "what": "column screws carry the lid while hot with no metal spacer",
+   "value": "4 x M3 through 6.8 mm of nylon",
+   "verdict": "RULE",
+   "note": "brief 10.5 item 4; R1 6.1 hot parts"
+  },
+  {
+   "id": "C3",
+   "group": "screws",
+   "what": "head shell M3 x 8: tip z vs nut (33.0-35.4) and boss bottom 32.5",
+   "value": "tip 32.5: full nut, flush with the boss bottom",
+   "verdict": "OK",
+   "note": ""
+  },
+  {
+   "id": "C4",
+   "group": "screws",
+   "what": "head-floor spacer 3.0 (bought) vs printed boss 3.0 +-0.3",
+   "value": "boss 2.7: head floor free to lift 0.3; boss 3.3: spacer loose, nylon clamped",
+   "verdict": "RATTLE/CREEP",
+   "note": ""
+  },
+  {
+   "id": "C5",
+   "group": "screws",
+   "what": "top ring M3 x 10: head seat z 52.85, tip z",
+   "value": "42.85: through the nut (44.3-46.7) by 1.45, 0.95 above the hole bottom",
+   "verdict": "OK",
+   "note": ""
+  },
+  {
+   "id": "C6",
+   "group": "screws",
+   "what": "head-post nuts: insertion step",
+   "value": "none in 6.4 (B1 lists column and collar nuts only)",
+   "verdict": "MISSING",
+   "note": "12 nuts in the count, 8 in the steps"
+  },
+  {
+   "id": "C7",
+   "group": "screws",
+   "what": "M2 x 3 bell-face screws: reach into the bell",
+   "value": "1.8 mm vs R6 limit \"depth - 0.3\" (depth about 2, est.)",
+   "verdict": "RISK",
+   "note": "choose at G1 as for the base screws"
+  },
+  {
+   "id": "C8",
+   "group": "screws",
+   "what": "M2 countersunk lengths 3.5 and 4.5 (arch 3.4)",
+   "value": "not standard lengths",
+   "verdict": "BUY",
+   "note": "DIN 7991 / ISO 10642 list 3, 4, 5, 6; ISO 10642 starts at M3"
+  },
+  {
+   "id": "C9",
+   "group": "screws",
+   "what": "wheel to cup: 3 x M2 countersunk heads in the printed hub ring",
+   "value": "cone in nylon, hot, 12,000 rpm",
+   "verdict": "CREEP",
+   "note": "brief 10.5 item 4: metal under screws loaded hot; balance 8 mg"
+  },
+  {
+   "id": "K1",
+   "group": "cables",
+   "what": "front kidney slot width at the ends of a 6-circuit plug (5-circuit 8.75 + 1.25, est.)",
+   "value": "3.76 nominal, 3.46 with the slot printed small, plug 3.6",
+   "verdict": "TIGHT",
+   "note": ""
+  },
+  {
+   "id": "K1",
+   "group": "cables",
+   "what": "front kidney slot width at the ends of a 6-circuit plug as the arch says (9.2)",
+   "value": "3.84 nominal, 3.54 with the slot printed small, plug 3.6",
+   "verdict": "TIGHT",
+   "note": ""
+  },
+  {
+   "id": "K2",
+   "group": "cables",
+   "what": "skin hole / neck hole (nominal): 5-circuit plug past the 2-wire exhaust cable already in it",
+   "value": "0.85 beside the plug; the cable needs 1.6 flat or 0.8 on edge",
+   "verdict": "TIGHT",
+   "note": "D4 and B6 push the plug past the other cable"
+  },
+  {
+   "id": "K2",
+   "group": "cables",
+   "what": "skin hole / neck hole (printed -0.3): 5-circuit plug past the 2-wire exhaust cable already in it",
+   "value": "0.55 beside the plug; the cable needs 1.6 flat or 0.8 on edge",
+   "verdict": "JAM",
+   "note": "D4 and B6 push the plug past the other cable"
+  },
+  {
+   "id": "K3",
+   "group": "cables",
+   "what": "M-E03 J1 (5-circuit) plug, header r 43.0-54.4: plug r 44.3-53.1 vs channel inner wall r 49.5-50.5",
+   "value": "1.0 mm overlap",
+   "verdict": "CLASH?",
+   "note": "plug bodies stand about 4.6 beyond the mouth (est.) and the mouths are 0.5 and 3.5 from the open end t +9.5"
+  },
+  {
+   "id": "K3",
+   "group": "cables",
+   "what": "exhaust probe plug, header r 47.2-54.85: plug r 48.9-53.2 vs channel inner wall r 49.5-50.5",
+   "value": "1.0 mm overlap",
+   "verdict": "CLASH?",
+   "note": "plug bodies stand about 4.6 beyond the mouth (est.) and the mouths are 0.5 and 3.5 from the open end t +9.5"
+  },
+  {
+   "id": "K4",
+   "group": "cables",
+   "what": "drum cable path J5 -> neck hole -> groove -> skin hole -> channel -> M-E03 J1",
+   "value": "58 mm of 100 (arch 64)",
+   "verdict": "OK",
+   "note": "slack 36 must let the halves open about 30 mm to plug J1, then go back through the neck hole into a neck closed by the head"
+  },
+  {
+   "id": "K5",
+   "group": "cables",
+   "what": "300 mm spare-probe cable in J7 in the normal build",
+   "value": "no stated stowage of 300 mm and the free plug",
+   "verdict": "MISSING",
+   "note": "it is a 10th plug in step B7"
+  },
+  {
+   "id": "K6",
+   "group": "cables",
+   "what": "pack leads: USE 153 mm to J1 in the front D-space (path about 35)",
+   "value": "about 118 mm slack to fold; not in arch 3.8",
+   "verdict": "MISSING",
+   "note": "R7 3.2"
+  },
+  {
+   "id": "K7",
+   "group": "cables",
+   "what": "Jauch leads 70 mm, gauge UNCONFIRMED, into WAGO 2060 (24-18 AWG only)",
+   "value": "26 AWG would not hold (R8 3.1)",
+   "verdict": "RISK",
+   "note": ""
+  },
+  {
+   "id": "K8",
+   "group": "cables",
+   "what": "motor leads up through the board slot into J1 entries 1.0 from the slot edge",
+   "value": "bend radius up to 5.3 if the leads use the +y side of the slot",
+   "verdict": "OK",
+   "note": "fiddly; say it in the guide"
+  },
+  {
+   "id": "K9",
+   "group": "cables",
+   "what": "supply wires: path 66 + about 40 to hold the board beside the head while pushing them in",
+   "value": "106 of 110 mm",
+   "verdict": "TIGHT",
+   "note": "the 44 mm of slack is used up by the step itself"
+  },
+  {
+   "id": "K10",
+   "group": "cables",
+   "what": "Jauch 70 mm leads: pack end (x -23.5) round to the E1-J2 entries at x -5.5 (entries face +x)",
+   "value": "about 50 mm: 20 mm left to lift the board",
+   "verdict": "TIGHT",
+   "note": "est.; the board can only be tilted, not held beside the head"
+  },
+  {
+   "id": "Z1",
+   "group": "zones",
+   "what": "fan board Z1 \"motor driver with its capacitors\": limit 1.0",
+   "value": "VM bulk 10 uF 25 V 1206 X7R 1.8, 0805 X5R 10 uF 1.25",
+   "verdict": "OVER",
+   "note": "R8 3.10 heights (several recalled); physical room exists (floor 5.0 above the fan board, ring 1.5 above the head board)"
+  },
+  {
+   "id": "Z1",
+   "group": "zones",
+   "what": "fan board Z3 \"fuse chip, monitor, converters, isolator\": limit 1.2",
+   "value": "TPS259621 HSOIC-8 1.7, INA219 SOT-23-8 1.45",
+   "verdict": "OVER",
+   "note": "R8 3.10 heights (several recalled); physical room exists (floor 5.0 above the fan board, ring 1.5 above the head board)"
+  },
+  {
+   "id": "Z1",
+   "group": "zones",
+   "what": "head board top \"1.0 elsewhere\": limit 1.0",
+   "value": "USBLC6-2SC6 SOT-23-6 1.45, AO3401A SOT-23 1.45, 2N7002 SOT-23 1.1",
+   "verdict": "OVER",
+   "note": "R8 3.10 heights (several recalled); physical room exists (floor 5.0 above the fan board, ring 1.5 above the head board)"
+  },
+  {
+   "id": "D1",
+   "group": "button",
+   "what": "board deflection, edges simply supported (lower bound), E 18 GPa",
+   "value": "0.18 mm",
+   "verdict": "INFO",
+   "note": "arch 0.22"
+  },
+  {
+   "id": "D1",
+   "group": "button",
+   "what": "board deflection, edges simply supported (lower bound), E 24 GPa",
+   "value": "0.14 mm",
+   "verdict": "INFO",
+   "note": "arch 0.22"
+  },
+  {
+   "id": "D1",
+   "group": "button",
+   "what": "board deflection, four corner points (upper bound, est.), E 18 GPa",
+   "value": "0.39 mm",
+   "verdict": "INFO",
+   "note": "arch 0.22"
+  },
+  {
+   "id": "D1",
+   "group": "button",
+   "what": "board deflection, four corner points (upper bound, est.), E 24 GPa",
+   "value": "0.29 mm",
+   "verdict": "INFO",
+   "note": "arch 0.22"
+  },
+  {
+   "id": "D2",
+   "group": "fits",
+   "what": "button cap Dia 48.0 (printed) in the ring bore Dia 48.6 (machined): a moving part",
+   "value": "0.30/side nominal, 0.15 worst",
+   "verdict": "RULE",
+   "note": "R1 6.1 and arch 2.2 class M: 0.6/side for a button"
+  },
+  {
+   "id": "D3",
+   "group": "hall",
+   "what": "M-E03 inboard end r 30.5 to 31 sits in the bellmouth root (top surface z 12.03, lip surface z 11.03 at r 30.5)",
+   "value": "board z 10.7 to 11.5",
+   "verdict": "NOTE",
+   "note": "the window joins the fan chamber to the inlet plenum: vias on M-E03 must be tented or filled, sealant all round"
+  },
+  {
+   "id": "D4",
+   "group": "hat",
+   "what": "thermostat pocket inner edge r 15.2 vs boss r 15.0",
+   "value": "0.2 mm land, cutter corner R >= 0.5 (R1 6.3)",
+   "verdict": "MINOR",
+   "note": "the boss foot fillet enters the pocket"
+  },
+  {
+   "id": "D5",
+   "group": "tools",
+   "what": "tools the steps need that 6.1 or BP-22 do not list",
+   "value": "1.3 mm key (BP-22 lists 2.0 and 2.5), small flat screwdriver for the WAGO buttons, pin for re-pinning a PH plug (R7 11), 3.3 ohm 5 W resistor (R7 11)",
+   "verdict": "MISSING",
+   "note": ""
+  },
+  {
+   "id": "N1",
+   "group": "counts",
+   "what": "made designs / fitted pieces / tools",
+   "value": "16 / 16 / 3",
+   "verdict": "OK",
+   "note": "arch 16 / 16 / 3"
+  },
+  {
+   "id": "N2",
+   "group": "counts",
+   "what": "M3 screws / nuts / M2 screws / washers / spacers",
+   "value": "15 / 12 / 9 / 7 / 4",
+   "verdict": "OK",
+   "note": "arch 15 / 12 / 9"
+  },
+  {
+   "id": "N3",
+   "group": "counts",
+   "what": "plugs pushed in by the steps",
+   "value": "10 (the arch counts 9; B7 also fits the 300 mm probe cable)",
+   "verdict": "DIFF",
+   "note": ""
+  },
+  {
+   "id": "N4",
+   "group": "counts",
+   "what": "wire ends into push-in terminals",
+   "value": "9 (+2 with the Jauch pack, +2 bench supply)",
+   "verdict": "OK",
+   "note": "arch 9"
+  }
+ ],
+ "summary": {
+  "OK": 29,
+  "INFO": 11,
+  "OVER": 4,
+  "SHORT": 2,
+  "PRESSES": 2,
+  "CONFLICT": 1,
+  "MINOR": 4,
+  "OVERCON": 1,
+  "RULE": 8,
+  "LIMIT": 1,
+  "TIGHT": 11,
+  "CONTRA": 1,
+  "TOUCH": 1,
+  "NO SQUEEZE": 1,
+  "CLASH": 3,
+  "NO FIT": 2,
+  "NO FIT AT -0.3": 3,
+  "NO FIT AT +0.3": 1,
+  "LEAK": 2,
+  "NOTE": 2,
+  "LOW": 2,
+  "RUB RISK": 1,
+  "NUMBER": 1,
+  "RATTLE/JAM": 1,
+  "NARROW": 1,
+  "UNDEF": 1,
+  "LEAK RISK": 1,
+  "WIDE": 1,
+  "BOTTOMS": 1,
+  "RATTLE/CREEP": 1,
+  "MISSING": 4,
+  "RISK": 2,
+  "BUY": 1,
+  "CREEP": 1,
+  "JAM": 1,
+  "CLASH?": 2,
+  "DIFF": 1
+ }
+}

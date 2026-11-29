@@ -1,0 +1,87 @@
+[
+ {
+  "check": "gerber files present",
+  "status": "PASS",
+  "detail": "missing: none; unexpected: none"
+ },
+ {
+  "check": "outline size and origin",
+  "status": "PASS",
+  "detail": "Gerber outline 46.000 x 30.000 mm from (0.000, 0.000); board file 46.000 x 30.000 mm from (0, 0)"
+ },
+ {
+  "check": "top copper: copper to board edge",
+  "status": "PASS",
+  "detail": "closest copper 0.300 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+ },
+ {
+  "check": "top copper: thinnest drawn line",
+  "status": "PASS",
+  "detail": "line widths used: [0.15, 0.2, 0.375, 0.5] mm (rule min 0.127 mm)"
+ },
+ {
+  "check": "bottom copper: copper to board edge",
+  "status": "PASS",
+  "detail": "closest copper 0.300 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+ },
+ {
+  "check": "bottom copper: thinnest drawn line",
+  "status": "PASS",
+  "detail": "line widths used: [] mm (rule min 0.127 mm)"
+ },
+ {
+  "check": "inner copper 1 (In1.Cu): copper to board edge",
+  "status": "PASS",
+  "detail": "closest copper 0.300 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+ },
+ {
+  "check": "inner copper 1 (In1.Cu): thinnest drawn line",
+  "status": "PASS",
+  "detail": "line widths used: [0.2, 0.5] mm (rule min 0.127 mm)"
+ },
+ {
+  "check": "inner copper 2 (In2.Cu): copper to board edge",
+  "status": "PASS",
+  "detail": "closest copper 0.300 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+ },
+ {
+  "check": "inner copper 2 (In2.Cu): thinnest drawn line",
+  "status": "PASS",
+  "detail": "line widths used: [0.2, 0.5] mm (rule min 0.127 mm)"
+ },
+ {
+  "check": "top paste layer matches SMD parts",
+  "status": "PASS",
+  "detail": "40 paste openings; 10 SMD parts on top"
+ },
+ {
+  "check": "drill files present",
+  "status": "PASS",
+  "detail": "flow_test-NPTH.drl, flow_test-PTH.drl"
+ },
+ {
+  "check": "hole count equals the board's",
+  "status": "PASS",
+  "detail": "21 holes in the drill files, 21 in the board file (17 plated, 4 plain)"
+ },
+ {
+  "check": "every board hole is in the drill files at the same place, size and plating",
+  "status": "PASS",
+  "detail": "unmatched: none"
+ },
+ {
+  "check": "drill sizes within the rules",
+  "status": "PASS",
+  "detail": "sizes [0.3, 0.4, 0.6, 0.65, 0.95, 2.2] mm; smallest plated 0.3, smallest plain 0.65; rules: plated >= 0.3, plain >= 0.5, all <= 6.3"
+ },
+ {
+  "check": "every hole inside the outline",
+  "status": "PASS",
+  "detail": "0 outside"
+ },
+ {
+  "check": "slot width",
+  "status": "PASS",
+  "detail": "4 slots, narrowest 0.6 mm (JLC plated slot minimum 0.5 mm, recalled)"
+ }
+]

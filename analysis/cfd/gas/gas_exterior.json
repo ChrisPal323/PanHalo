@@ -1,0 +1,5655 @@
+{
+ "title": "PanHalo V2 on a gas hob: exterior (room air round the lid)",
+ "date": "2026-11-27",
+ "status": "complete",
+ "note": "Every number is a model estimate (axisymmetric steady RANS), not a measurement.",
+ "units": {
+  "temperatures": "C",
+  "shares": "percent of the air (mass)",
+  "CO2": "ppm by volume above the room",
+  "heat_flux": "W/m2",
+  "heat": "W",
+  "lengths": "mm"
+ },
+ "burner_bc": {
+  "M": {
+   "M_dry_products": 29.172300518134712,
+   "Q_flue_edge_W": 989.9999999999999,
+   "Q_fuel_kW": 1.8,
+   "Q_loss_W": 90.0,
+   "Q_pan_base_W": 720.0,
+   "T_adiabatic_at_lambda_C": 856.293593348603,
+   "T_edge_model_C": 539.789543514605,
+   "T_edge_phys_C": 497.4523775499124,
+   "T_wall_C": 230.0,
+   "X_CO2": 0.033305154952139225,
+   "X_CO2_dry": 0.036269430051813475,
+   "X_H2O": 0.0817292991767329,
+   "X_O2": 0.13322061980855687,
+   "Y_CO2": 0.0518661703222103,
+   "Y_H2O": 0.052099480892959994,
+   "Y_O2": 0.1508444066476171,
+   "Y_w_room": 0.009786868096976657,
+   "cp_products_mean": 1100.5076144310906,
+   "dY_H2O_over_room": 0.042312612795983334,
+   "dew_point_edge_C": 42.16677350232703,
+   "energy_check_W": 0.0,
+   "eta_base": 0.4,
+   "f_loss": 0.05,
+   "label": "medium flame 1.8 kW",
+   "lambda_edge": 3.0,
+   "m_air_burner_gs": 1.8680752325890455,
+   "m_flue_gs": 1.9040752325890455,
+   "m_fuel_gs": 0.036000000000000004,
+   "w_room": 0.009883597562645872
+  },
+  "H": {
+   "M_dry_products": 29.23940918580376,
+   "Q_flue_edge_W": 2134.9999999999995,
+   "Q_fuel_kW": 3.5,
+   "Q_loss_W": 175.0,
+   "Q_pan_base_W": 1190.0,
+   "T_adiabatic_at_lambda_C": 997.7372382279063,
+   "T_edge_model_C": 707.5572473964824,
+   "T_edge_phys_C": 638.4680528986314,
+   "T_wall_C": 250.0,
+   "X_CO2": 0.03970173147881305,
+   "X_CO2_dry": 0.043841336116910226,
+   "X_H2O": 0.09442241055469287,
+   "X_O2": 0.11910519443643915,
+   "Y_CO2": 0.06200495574393486,
+   "Y_H2O": 0.060363572620025334,
+   "Y_O2": 0.13524857388208394,
+   "Y_w_room": 0.009786868096976657,
+   "cp_products_mean": 1123.746895397599,
+   "dY_H2O_over_room": 0.050576704523048674,
+   "dew_point_edge_C": 44.94513090682847,
+   "energy_check_W": -4.547473508864641e-13,
+   "eta_base": 0.34,
+   "f_loss": 0.05,
+   "label": "high flame 3.5 kW",
+   "lambda_edge": 2.5,
+   "m_air_burner_gs": 3.0269730292977437,
+   "m_flue_gs": 3.0969730292977435,
+   "m_fuel_gs": 0.06999999999999999,
+   "w_room": 0.009883597562645872
+  },
+  "Ms": {
+   "M_dry_products": 29.172300518134712,
+   "Q_flue_edge_W": 1169.9999999999998,
+   "Q_fuel_kW": 1.8,
+   "Q_loss_W": 90.0,
+   "Q_pan_base_W": 540.0,
+   "T_adiabatic_at_lambda_C": 856.293593348603,
+   "T_edge_model_C": 633.3876423354423,
+   "T_edge_phys_C": 579.1716048923711,
+   "T_wall_C": 230.0,
+   "X_CO2": 0.033305154952139225,
+   "X_CO2_dry": 0.036269430051813475,
+   "X_H2O": 0.0817292991767329,
+   "X_O2": 0.13322061980855687,
+   "Y_CO2": 0.0518661703222103,
+   "Y_H2O": 0.052099480892959994,
+   "Y_O2": 0.1508444066476171,
+   "Y_w_room": 0.009786868096976657,
+   "cp_products_mean": 1108.810905023069,
+   "dY_H2O_over_room": 0.042312612795983334,
+   "dew_point_edge_C": 42.16677350232703,
+   "energy_check_W": -2.2737367544323206e-13,
+   "eta_base": 0.3,
+   "f_loss": 0.05,
+   "label": "medium flame, low-efficiency sensitivity",
+   "lambda_edge": 3.0,
+   "m_air_burner_gs": 1.8680752325890455,
+   "m_flue_gs": 1.9040752325890455,
+   "m_fuel_gs": 0.036000000000000004,
+   "w_room": 0.009883597562645872
+  }
+ },
+ "burner_uncertainty_band": {
+  "medium": [
+   {
+    "Q_flue_edge_W": 1169.9999999999998,
+    "T_edge_phys_C": 814.5584437327182,
+    "eta_base": 0.3,
+    "lam": 2.0,
+    "m_flue_gs": 1.2813827404029199
+   },
+   {
+    "Q_flue_edge_W": 1169.9999999999998,
+    "T_edge_phys_C": 579.1716048923711,
+    "eta_base": 0.3,
+    "lam": 3.0,
+    "m_flue_gs": 1.9040752325890455
+   },
+   {
+    "Q_flue_edge_W": 1169.9999999999998,
+    "T_edge_phys_C": 451.5849848616531,
+    "eta_base": 0.3,
+    "lam": 4.0,
+    "m_flue_gs": 2.5267677247751714
+   },
+   {
+    "Q_flue_edge_W": 989.9999999999999,
+    "T_edge_phys_C": 700.4682409739792,
+    "eta_base": 0.4,
+    "lam": 2.0,
+    "m_flue_gs": 1.2813827404029199
+   },
+   {
+    "Q_flue_edge_W": 989.9999999999999,
+    "T_edge_phys_C": 497.4523775499124,
+    "eta_base": 0.4,
+    "lam": 3.0,
+    "m_flue_gs": 1.9040752325890455
+   },
+   {
+    "Q_flue_edge_W": 989.9999999999999,
+    "T_edge_phys_C": 387.9971629093018,
+    "eta_base": 0.4,
+    "lam": 4.0,
+    "m_flue_gs": 2.5267677247751714
+   },
+   {
+    "Q_flue_edge_W": 810.0,
+    "T_edge_phys_C": 583.9443399188367,
+    "eta_base": 0.5,
+    "lam": 2.0,
+    "m_flue_gs": 1.2813827404029199
+   },
+   {
+    "Q_flue_edge_W": 810.0,
+    "T_edge_phys_C": 414.51150180040145,
+    "eta_base": 0.5,
+    "lam": 3.0,
+    "m_flue_gs": 1.9040752325890455
+   },
+   {
+    "Q_flue_edge_W": 810.0,
+    "T_edge_phys_C": 323.6794295145535,
+    "eta_base": 0.5,
+    "lam": 4.0,
+    "m_flue_gs": 2.5267677247751714
+   }
+  ],
+  "high": [
+   {
+    "Q_flue_edge_W": 2450.0,
+    "T_edge_phys_C": 948.4906324953445,
+    "eta_base": 0.25,
+    "lam": 1.8,
+    "m_flue_gs": 2.2494193593777387
+   },
+   {
+    "Q_flue_edge_W": 2450.0,
+    "T_edge_phys_C": 723.4030510467855,
+    "eta_base": 0.25,
+    "lam": 2.5,
+    "m_flue_gs": 3.0969730292977435
+   },
+   {
+    "Q_flue_edge_W": 2450.0,
+    "T_edge_phys_C": 542.5424936326531,
+    "eta_base": 0.25,
+    "lam": 3.5,
+    "m_flue_gs": 4.3077639863263215
+   },
+   {
+    "Q_flue_edge_W": 2134.9999999999995,
+    "T_edge_phys_C": 838.3861589997059,
+    "eta_base": 0.34,
+    "lam": 1.8,
+    "m_flue_gs": 2.2494193593777387
+   },
+   {
+    "Q_flue_edge_W": 2134.9999999999995,
+    "T_edge_phys_C": 638.4680528986314,
+    "eta_base": 0.34,
+    "lam": 2.5,
+    "m_flue_gs": 3.0969730292977435
+   },
+   {
+    "Q_flue_edge_W": 2134.9999999999995,
+    "T_edge_phys_C": 478.6128647346884,
+    "eta_base": 0.34,
+    "lam": 3.5,
+    "m_flue_gs": 4.3077639863263215
+   },
+   {
+    "Q_flue_edge_W": 1750.0,
+    "T_edge_phys_C": 700.7537441420302,
+    "eta_base": 0.45,
+    "lam": 1.8,
+    "m_flue_gs": 2.2494193593777387
+   },
+   {
+    "Q_flue_edge_W": 1750.0,
+    "T_edge_phys_C": 532.8656514046029,
+    "eta_base": 0.45,
+    "lam": 2.5,
+    "m_flue_gs": 3.0969730292977435
+   },
+   {
+    "Q_flue_edge_W": 1750.0,
+    "T_edge_phys_C": 399.47536541769523,
+    "eta_base": 0.45,
+    "lam": 3.5,
+    "m_flue_gs": 4.3077639863263215
+   }
+  ]
+ },
+ "headline": {
+  "gas_ind_Q4": {
+   "label": "Induction reference, Medium 4 L/s (same boundary conditions as the gas cases), started captured",
+   "makeup_T_C": 36.8,
+   "makeup_flamegas_pct": 0.0,
+   "makeup_dew_point_C": 13.9,
+   "exhaust_drawn_back_pct": 0.0,
+   "head_air_C": 47.0,
+   "glass_outer_max_C": 87.0,
+   "silicone_brim_max_C": 169.3,
+   "silicone_lip_max_C": 96.4
+  },
+  "gas_M_Q4": {
+   "label": "Gas, medium flame 1.8 kW, Medium 4 L/s",
+   "makeup_T_C": 130.5,
+   "makeup_flamegas_pct": 29.6,
+   "makeup_dew_point_C": 27.1,
+   "exhaust_drawn_back_pct": 0.0,
+   "head_air_C": 130.3,
+   "glass_outer_max_C": 154.1,
+   "silicone_brim_max_C": 243.8,
+   "silicone_lip_max_C": 137.4
+  },
+  "gas_H_Q4": {
+   "label": "Gas, high flame 3.5 kW, Medium 4 L/s",
+   "makeup_T_C": 218.3,
+   "makeup_flamegas_pct": 38.6,
+   "makeup_dew_point_C": 31.8,
+   "exhaust_drawn_back_pct": 0.0,
+   "head_air_C": 218.2,
+   "glass_outer_max_C": 215.0,
+   "silicone_brim_max_C": 352.1,
+   "silicone_lip_max_C": 170.3
+  },
+  "gas_Ms_Q4": {
+   "label": "Gas, medium flame, sensitivity: 20 % more heat in the flue gas (base efficiency 30 %)",
+   "makeup_T_C": 143.0,
+   "makeup_flamegas_pct": 29.1,
+   "makeup_dew_point_C": 26.9,
+   "exhaust_drawn_back_pct": 0.0,
+   "head_air_C": 141.5,
+   "glass_outer_max_C": 163.3,
+   "silicone_brim_max_C": 263.9,
+   "silicone_lip_max_C": 141.7
+  },
+  "gas_M_Q3": {
+   "label": "Gas, medium flame 1.8 kW, Low 3 L/s",
+   "makeup_T_C": 138.4,
+   "makeup_flamegas_pct": 32.2,
+   "makeup_dew_point_C": 27.9,
+   "exhaust_drawn_back_pct": 0.0,
+   "head_air_C": 160.6,
+   "glass_outer_max_C": 158.7,
+   "silicone_brim_max_C": 243.8,
+   "silicone_lip_max_C": 140.9
+  },
+  "gas_M_Q6": {
+   "label": "Gas, medium flame 1.8 kW, High 6 L/s",
+   "makeup_T_C": 113.9,
+   "makeup_flamegas_pct": 24.7,
+   "makeup_dew_point_C": 25.4,
+   "exhaust_drawn_back_pct": 0.0,
+   "head_air_C": 84.2,
+   "glass_outer_max_C": 144.4,
+   "silicone_brim_max_C": 243.8,
+   "silicone_lip_max_C": 132.4
+  },
+  "gas_M_Q4_dr": {
+   "label": "Gas, medium flame, Medium, draught: air drawn up at 0.3 m/s (range hood)",
+   "makeup_T_C": 131.4,
+   "makeup_flamegas_pct": 29.9,
+   "makeup_dew_point_C": 27.2,
+   "exhaust_drawn_back_pct": 0.0,
+   "head_air_C": 130.9,
+   "glass_outer_max_C": 154.5,
+   "silicone_brim_max_C": 243.9,
+   "silicone_lip_max_C": 137.4
+  },
+  "gas_M_visor3": {
+   "label": "Gas, medium flame, Medium: (d2c) visor intake: disc r 85-125 at z +12..+16, inlet on its top face r 92-112, 12 mm fence at the outer edge, 23.5 mm chimney",
+   "makeup_T_C": 95.8,
+   "makeup_flamegas_pct": 17.6,
+   "makeup_dew_point_C": 26.3,
+   "exhaust_drawn_back_pct": 6.22,
+   "head_air_C": 75.1,
+   "glass_outer_max_C": 141.3,
+   "silicone_brim_max_C": 246.0,
+   "silicone_lip_max_C": 133.4
+  },
+  "gas_ind_visor3": {
+   "label": "Induction, Medium: (d2c) visor intake: disc r 85-125, inlet on its top face r 92-112, 12 mm fence at the outer edge",
+   "makeup_T_C": 33.6,
+   "makeup_flamegas_pct": 0.0,
+   "makeup_dew_point_C": 24.0,
+   "exhaust_drawn_back_pct": 11.82,
+   "head_air_C": 36.5,
+   "glass_outer_max_C": 87.7,
+   "silicone_brim_max_C": 170.7,
+   "silicone_lip_max_C": 96.4
+  },
+  "gas_M_visor2": {
+   "label": "Gas, medium flame, Medium: (d2b) visor intake: disc r 85-125 at z +12..+16, inlet on its top face r 105-125, 23.5 mm chimney gap",
+   "makeup_T_C": 90.0,
+   "makeup_flamegas_pct": 16.1,
+   "makeup_dew_point_C": 22.2,
+   "exhaust_drawn_back_pct": 0.0,
+   "head_air_C": 127.8,
+   "glass_outer_max_C": 127.4,
+   "silicone_brim_max_C": 246.3,
+   "silicone_lip_max_C": 127.2
+  },
+  "gas_M_R200L": {
+   "label": "Gas, medium flame, Medium: flat rim deflector to r 200 with a 15 mm turned-down lip",
+   "makeup_T_C": 120.2,
+   "makeup_flamegas_pct": 28.1,
+   "makeup_dew_point_C": 26.6,
+   "exhaust_drawn_back_pct": 0.0,
+   "head_air_C": 125.4,
+   "glass_outer_max_C": 138.8,
+   "silicone_brim_max_C": 232.4,
+   "silicone_lip_max_C": 131.4
+  },
+  "gas_H_R200L": {
+   "label": "Gas, high flame, Medium: flat rim deflector to r 200 with a 15 mm turned-down lip",
+   "makeup_T_C": 196.5,
+   "makeup_flamegas_pct": 36.4,
+   "makeup_dew_point_C": 31.1,
+   "exhaust_drawn_back_pct": 0.0,
+   "head_air_C": 205.7,
+   "glass_outer_max_C": 189.2,
+   "silicone_brim_max_C": 321.2,
+   "silicone_lip_max_C": 162.6
+  },
+  "best_option_M": {
+   "option": "(d2b) visor intake, inlet on the disc top, wide chimney",
+   "makeup_T_C": 90.0
+  },
+  "best_option_H": {
+   "option": "(d2b) visor intake, inlet on the disc top, wide chimney",
+   "makeup_T_C": 179.2
+  }
+ },
+ "cases": {
+  "gas_trap": {
+   "makeup_T_C": 87.90838616536996,
+   "makeup_T_max_C": 88.33639670000002,
+   "makeup_flamegas_pct": 38.40908248841073,
+   "makeup_CO2_ppm_above_room": 12792.204438460167,
+   "makeup_dew_point_C": 64.8345135288576,
+   "exhaust_drawn_back_pct": 79.18138435455154,
+   "makeup_exhaust_share_pct": 81.21097672182161,
+   "T_exh_est_C": 75.0,
+   "head_shell_T_mean_C": 125.23224585115037,
+   "head_shell_T_max_C": 125.80983530000003,
+   "under_head_T_mean_C": 125.73251919717299,
+   "head_shell_flamegas_mean_pct": 31.35463211937567,
+   "forearm_T_max_C": 126.37923540000003,
+   "glass_outer_T_mean_C": 100.3914734576096,
+   "glass_outer_T_max_C": 114.82333300000005,
+   "glass_Q_from_outside_W": 11.061468415735618,
+   "glass_bands": [
+    {
+     "T_gas10_C": 81.64009085971445,
+     "T_gas3_C": 89.407346377903,
+     "T_outer_C": 80.35978793750273,
+     "q_Wm2": 621.242177657885,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.38384430502181494
+    },
+    {
+     "T_gas10_C": 104.99865973406008,
+     "T_gas3_C": 102.24858588001496,
+     "T_outer_C": 91.01253632173977,
+     "q_Wm2": 427.13518403212396,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.3796451414711745
+    },
+    {
+     "T_gas10_C": 120.84852090401397,
+     "T_gas3_C": 109.84997785081742,
+     "T_outer_C": 97.65664058452363,
+     "q_Wm2": 136.1173718312793,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.38007421381759354
+    },
+    {
+     "T_gas10_C": 117.76189320185479,
+     "T_gas3_C": 109.83162813860541,
+     "T_outer_C": 110.8114869159426,
+     "q_Wm2": -74.24286636586595,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.3808019932194964
+    },
+    {
+     "T_gas10_C": 113.07456103677956,
+     "T_gas3_C": 109.54247050661685,
+     "T_outer_C": 113.22674512198458,
+     "q_Wm2": -37.97628807471007,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.3818443632711012
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 111.97582612004803,
+    "T_outer_max_C": 114.82333300000005,
+    "q_max_Wm2": 37.2999401225109,
+    "sf3_max": 0.3828543073804596
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 30.790093215435213,
+     "T_gas3_max_C": 299.00805015134324,
+     "T_gas3_mean_C": 171.97013460414712,
+     "T_max_C": 242.26120600000002,
+     "T_mean_C": 132.7432533189318
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -3.651916590767165,
+     "T_gas3_max_C": 104.93046358267148,
+     "T_gas3_mean_C": 88.96997989080121,
+     "T_max_C": 118.90430040000001,
+     "T_mean_C": 115.65239597490627
+    }
+   },
+   "eta_total": 0.5106233137080273,
+   "Q_pan_wall_from_gas_W": 199.1219646744491,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Trap state: medium flame, seam 10 deg (captured exhaust, exhaust held at 75 C), started from the captured field of fix_base10"
+  },
+  "gas_ind_Q4": {
+   "makeup_T_C": 36.79113428372267,
+   "makeup_T_max_C": 47.255289600000026,
+   "makeup_flamegas_pct": 0.0,
+   "makeup_CO2_ppm_above_room": 0.0,
+   "makeup_dew_point_C": 13.862327867470185,
+   "exhaust_drawn_back_pct": 3.092990700820053e-07,
+   "makeup_exhaust_share_pct": 3.17228938658422e-07,
+   "T_exh_est_C": 70.63704034429492,
+   "head_shell_T_mean_C": 47.03314625502254,
+   "head_shell_T_max_C": 47.45223970000001,
+   "under_head_T_mean_C": 47.449090601263286,
+   "head_shell_flamegas_mean_pct": 0.0,
+   "forearm_T_max_C": 61.21322900000001,
+   "glass_outer_T_mean_C": 68.83897616955227,
+   "glass_outer_T_max_C": 86.98114450000003,
+   "glass_Q_from_outside_W": 3.1226352844584055,
+   "glass_bands": [
+    {
+     "T_gas10_C": 27.181624639943838,
+     "T_gas3_C": 47.867285909929265,
+     "T_outer_C": 45.488130764790625,
+     "q_Wm2": 408.63563006276445,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 35.36198089941296,
+     "T_gas3_C": 62.04452520384367,
+     "T_outer_C": 56.01516591389526,
+     "q_Wm2": 183.37456367361855,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 35.78335695973484,
+     "T_gas3_C": 65.74991856485198,
+     "T_outer_C": 67.07744925527288,
+     "q_Wm2": 64.11119099446333,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 36.795246928927035,
+     "T_gas3_C": 67.61432541108135,
+     "T_outer_C": 81.40380487054595,
+     "q_Wm2": -127.4504496506298,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 59.47006572884712,
+     "T_gas3_C": 73.76717749265522,
+     "T_outer_C": 83.17819720424487,
+     "q_Wm2": -125.13923988233617,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.0
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 77.81053460013342,
+    "T_outer_max_C": 86.98114450000003,
+    "q_max_Wm2": 44.06979150510745,
+    "sf3_max": 0.0
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 11.702499478605143,
+     "T_gas3_max_C": 166.56135332707714,
+     "T_gas3_mean_C": 86.25269291625142,
+     "T_max_C": 169.27996310000003,
+     "T_mean_C": 80.88297481785963
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -2.166251291414084,
+     "T_gas3_max_C": 85.63786126710333,
+     "T_gas3_mean_C": 79.79790274301673,
+     "T_max_C": 96.43265250000002,
+     "T_mean_C": 94.37713507916297
+    }
+   },
+   "eta_total": null,
+   "Q_pan_wall_from_gas_W": null,
+   "T_wall_C": 180.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": null,
+   "hob": "induction",
+   "label": "Induction reference, Medium 4 L/s (same boundary conditions as the gas cases), started captured"
+  },
+  "gas_M_Q4": {
+   "makeup_T_C": 130.51026587310815,
+   "makeup_T_max_C": 137.90940170000005,
+   "makeup_flamegas_pct": 29.5508155593437,
+   "makeup_CO2_ppm_above_room": 9841.944911660288,
+   "makeup_dew_point_C": 27.068608419461896,
+   "exhaust_drawn_back_pct": 4.149141830446298e-07,
+   "makeup_exhaust_share_pct": 4.2555201450686075e-07,
+   "T_exh_est_C": 171.90849659262477,
+   "head_shell_T_mean_C": 130.2559014066609,
+   "head_shell_T_max_C": 132.19393510000003,
+   "under_head_T_mean_C": 132.1685057066071,
+   "head_shell_flamegas_mean_pct": 22.28062188630585,
+   "forearm_T_max_C": 157.6103137,
+   "glass_outer_T_mean_C": 134.93377059481807,
+   "glass_outer_T_max_C": 154.09723860000003,
+   "glass_Q_from_outside_W": 48.911244621760225,
+   "glass_bands": [
+    {
+     "T_gas10_C": 118.30629779093351,
+     "T_gas3_C": 145.0881820045064,
+     "T_outer_C": 111.28429806780665,
+     "q_Wm2": 956.2231108806219,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.3371417983995573
+    },
+    {
+     "T_gas10_C": 127.87580641105455,
+     "T_gas3_C": 154.72124732010573,
+     "T_outer_C": 119.41898395196023,
+     "q_Wm2": 671.731329705927,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.38467912759227524
+    },
+    {
+     "T_gas10_C": 132.57710026218842,
+     "T_gas3_C": 167.07744479387412,
+     "T_outer_C": 133.42919722431253,
+     "q_Wm2": 753.6294395006288,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.40521397397047987
+    },
+    {
+     "T_gas10_C": 178.9381495129934,
+     "T_gas3_C": 185.76547885716846,
+     "T_outer_C": 150.18565239136043,
+     "q_Wm2": 768.6634886159534,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.4780477100774946
+    },
+    {
+     "T_gas10_C": 190.78680012997452,
+     "T_gas3_C": 185.53652343867145,
+     "T_outer_C": 148.14804390145673,
+     "q_Wm2": 589.880496334651,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5051288921899947
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 189.31676486037765,
+    "T_outer_max_C": 150.73578150000003,
+    "q_max_Wm2": 719.6359369554737,
+    "sf3_max": 0.5065702948012007
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 39.09894163752663,
+     "T_gas3_max_C": 298.96617948314537,
+     "T_gas3_mean_C": 205.97679978585543,
+     "T_max_C": 243.77981080000006,
+     "T_mean_C": 153.19362415397873
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 2.1946573901517787,
+     "T_gas3_max_C": 181.02637188717298,
+     "T_gas3_mean_C": 152.30925572661437,
+     "T_max_C": 137.4486003,
+     "T_mean_C": 128.250602117007
+    }
+   },
+   "eta_total": 0.5106843900185727,
+   "Q_pan_wall_from_gas_W": 199.2319020334308,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame 1.8 kW, Medium 4 L/s"
+  },
+  "gas_H_Q4": {
+   "makeup_T_C": 218.27436285101572,
+   "makeup_T_max_C": 222.81012660000005,
+   "makeup_flamegas_pct": 38.64172157648605,
+   "makeup_CO2_ppm_above_room": 15341.432539087056,
+   "makeup_dew_point_C": 31.75554206368713,
+   "exhaust_drawn_back_pct": 2.529602480369074e-06,
+   "makeup_exhaust_share_pct": 2.5944558534021604e-06,
+   "T_exh_est_C": 262.5532472543702,
+   "head_shell_T_mean_C": 218.1937494399389,
+   "head_shell_T_max_C": 220.55534040000003,
+   "under_head_T_mean_C": 220.54263990100236,
+   "head_shell_flamegas_mean_pct": 32.42224839413006,
+   "forearm_T_max_C": 247.93147220000003,
+   "glass_outer_T_mean_C": 194.3513112504037,
+   "glass_outer_T_max_C": 214.98946650000005,
+   "glass_Q_from_outside_W": 109.18429762509388,
+   "glass_bands": [
+    {
+     "T_gas10_C": 207.36808259967245,
+     "T_gas3_C": 236.637229877111,
+     "T_outer_C": 171.01884714301377,
+     "q_Wm2": 1722.9560117072508,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.4260434629571836
+    },
+    {
+     "T_gas10_C": 219.52654305078136,
+     "T_gas3_C": 247.99522346590766,
+     "T_outer_C": 177.14862173885754,
+     "q_Wm2": 1382.7483304787245,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.47079942902598176
+    },
+    {
+     "T_gas10_C": 236.29338481986926,
+     "T_gas3_C": 271.6644893396519,
+     "T_outer_C": 195.5527950327943,
+     "q_Wm2": 1800.6915344118086,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.5033356334374304
+    },
+    {
+     "T_gas10_C": 297.63028639728066,
+     "T_gas3_C": 294.05878001510126,
+     "T_outer_C": 211.08551715467763,
+     "q_Wm2": 1870.09945406447,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.5782549138673543
+    },
+    {
+     "T_gas10_C": 298.63714477210596,
+     "T_gas3_C": 283.5048644164977,
+     "T_outer_C": 203.2884975613202,
+     "q_Wm2": 1346.0343851555563,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5953951220961159
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 293.406779688606,
+    "T_outer_max_C": 208.99045440000003,
+    "q_max_Wm2": 1671.7208421937344,
+    "sf3_max": 0.5972491207558428
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 71.11471973386482,
+     "T_gas3_max_C": 476.0558008181253,
+     "T_gas3_mean_C": 302.7692328695645,
+     "T_max_C": 352.07150480000007,
+     "T_mean_C": 203.60580868977993
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 7.882248482540191,
+     "T_gas3_max_C": 272.4954164196318,
+     "T_gas3_mean_C": 212.94040640071432,
+     "T_max_C": 170.34372060000004,
+     "T_mean_C": 149.41120444824807
+    }
+   },
+   "eta_total": 0.42907221109761357,
+   "Q_pan_wall_from_gas_W": 311.7527388416475,
+   "T_wall_C": 250.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "H",
+   "hob": "gas",
+   "label": "Gas, high flame 3.5 kW, Medium 4 L/s"
+  },
+  "gas_M_Q3": {
+   "makeup_T_C": 138.36607525793448,
+   "makeup_T_max_C": 140.82844350000005,
+   "makeup_flamegas_pct": 32.20894798891552,
+   "makeup_CO2_ppm_above_room": 10727.240036162244,
+   "makeup_dew_point_C": 27.899013697384476,
+   "exhaust_drawn_back_pct": 5.638003137405733e-09,
+   "makeup_exhaust_share_pct": 5.832404061018682e-09,
+   "T_exh_est_C": 190.23846135233526,
+   "head_shell_T_mean_C": 160.57121094943017,
+   "head_shell_T_max_C": 162.1305201,
+   "under_head_T_mean_C": 162.12722454673425,
+   "head_shell_flamegas_mean_pct": 28.50420113685928,
+   "forearm_T_max_C": 180.68915270000002,
+   "glass_outer_T_mean_C": 139.84566344763232,
+   "glass_outer_T_max_C": 158.67579540000003,
+   "glass_Q_from_outside_W": 43.13835252838862,
+   "glass_bands": [
+    {
+     "T_gas10_C": 129.78887191733963,
+     "T_gas3_C": 148.8074369668262,
+     "T_outer_C": 113.32254227820819,
+     "q_Wm2": 843.6731938800867,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.35532838768833047
+    },
+    {
+     "T_gas10_C": 131.3761839837464,
+     "T_gas3_C": 155.98723085695104,
+     "T_outer_C": 123.80980924012673,
+     "q_Wm2": 597.4473427655223,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.38998072084815266
+    },
+    {
+     "T_gas10_C": 133.46795251584317,
+     "T_gas3_C": 168.13369583093936,
+     "T_outer_C": 138.95155917327213,
+     "q_Wm2": 668.5430517719623,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.4059861660414841
+    },
+    {
+     "T_gas10_C": 179.7972493029415,
+     "T_gas3_C": 186.87833603191342,
+     "T_outer_C": 155.3312360689153,
+     "q_Wm2": 674.8223668774359,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.47790950259875525
+    },
+    {
+     "T_gas10_C": 192.48847106600422,
+     "T_gas3_C": 187.42723206399035,
+     "T_outer_C": 154.42592666208847,
+     "q_Wm2": 513.9615711860765,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5050196711423005
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 190.80013052882302,
+    "T_outer_max_C": 156.70999970000003,
+    "q_max_Wm2": 627.795926227795,
+    "sf3_max": 0.5064769637765489
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 39.49432425395603,
+     "T_gas3_max_C": 298.9671758910504,
+     "T_gas3_mean_C": 207.3280028905631,
+     "T_max_C": 243.77725800000007,
+     "T_mean_C": 154.03334821882024
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 2.393174870501309,
+     "T_gas3_max_C": 183.38926729598913,
+     "T_gas3_mean_C": 154.9189347684034,
+     "T_max_C": 140.89553090000004,
+     "T_mean_C": 130.88949245947347
+    }
+   },
+   "eta_total": 0.5106905904360622,
+   "Q_pan_wall_from_gas_W": 199.24306278491207,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q3",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame 1.8 kW, Low 3 L/s"
+  },
+  "gas_M_Q6": {
+   "makeup_T_C": 113.89589668824271,
+   "makeup_T_max_C": 131.582741,
+   "makeup_flamegas_pct": 24.651211917566982,
+   "makeup_CO2_ppm_above_room": 8210.124326725894,
+   "makeup_dew_point_C": 25.436279770576107,
+   "exhaust_drawn_back_pct": 2.274347072479918e-06,
+   "makeup_exhaust_share_pct": 2.312891350266633e-06,
+   "T_exh_est_C": 145.31727074888042,
+   "head_shell_T_mean_C": 84.19253134932264,
+   "head_shell_T_max_C": 85.21699140000004,
+   "under_head_T_mean_C": 85.2027356876138,
+   "head_shell_flamegas_mean_pct": 12.294470214653618,
+   "forearm_T_max_C": 121.93119820000004,
+   "glass_outer_T_mean_C": 125.31125892930388,
+   "glass_outer_T_max_C": 144.42484030000003,
+   "glass_Q_from_outside_W": 60.72816398354081,
+   "glass_bands": [
+    {
+     "T_gas10_C": 95.67820016990183,
+     "T_gas3_C": 137.0291899807296,
+     "T_outer_C": 106.58481827595425,
+     "q_Wm2": 1179.6709284425838,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.3070713428376653
+    },
+    {
+     "T_gas10_C": 120.94622004103621,
+     "T_gas3_C": 152.70106106469194,
+     "T_outer_C": 111.05403409065308,
+     "q_Wm2": 826.1591673230417,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.37682653456565696
+    },
+    {
+     "T_gas10_C": 130.4704719789716,
+     "T_gas3_C": 165.63035653833987,
+     "T_outer_C": 123.5333009653199,
+     "q_Wm2": 920.0702594667921,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.4054501631304733
+    },
+    {
+     "T_gas10_C": 177.55575853727694,
+     "T_gas3_C": 183.97134176638932,
+     "T_outer_C": 139.7256388871909,
+     "q_Wm2": 967.362248054579,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.47976130498302816
+    },
+    {
+     "T_gas10_C": 187.67270347741842,
+     "T_gas3_C": 182.03726188842896,
+     "T_outer_C": 135.3560214223358,
+     "q_Wm2": 749.2235885410873,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5063116758223082
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 186.66722776232294,
+    "T_outer_max_C": 138.55451050000005,
+    "q_max_Wm2": 911.8800105148375,
+    "sf3_max": 0.5077061953716887
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 38.36210243775533,
+     "T_gas3_max_C": 298.96528046099627,
+     "T_gas3_mean_C": 203.35394067644174,
+     "T_max_C": 243.757203,
+     "T_mean_C": 151.54269159411135
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 1.6152987993759058,
+     "T_gas3_max_C": 176.53850341165708,
+     "T_gas3_mean_C": 147.44392964247794,
+     "T_max_C": 132.4369433,
+     "T_mean_C": 124.17909217993979
+    }
+   },
+   "eta_total": 0.5106733632474181,
+   "Q_pan_wall_from_gas_W": 199.21205384535259,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q6",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame 1.8 kW, High 6 L/s"
+  },
+  "gas_Ms_Q4": {
+   "makeup_T_C": 142.95812079816932,
+   "makeup_T_max_C": 150.39669250000003,
+   "makeup_flamegas_pct": 29.11717068969842,
+   "makeup_CO2_ppm_above_room": 9697.518815882924,
+   "makeup_dew_point_C": 26.930597445284434,
+   "exhaust_drawn_back_pct": 2.680716700175342e-07,
+   "makeup_exhaust_share_pct": 2.7494442567571964e-07,
+   "T_exh_est_C": 184.49913788331367,
+   "head_shell_T_mean_C": 141.53716312767412,
+   "head_shell_T_max_C": 143.58450670000002,
+   "under_head_T_mean_C": 143.55937133539794,
+   "head_shell_flamegas_mean_pct": 22.248988316471692,
+   "forearm_T_max_C": 170.16436530000004,
+   "glass_outer_T_mean_C": 143.73215814813037,
+   "glass_outer_T_max_C": 163.26827360000004,
+   "glass_Q_from_outside_W": 57.59055644706764,
+   "glass_bands": [
+    {
+     "T_gas10_C": 130.0657714593804,
+     "T_gas3_C": 158.67458712127467,
+     "T_outer_C": 120.02145878317326,
+     "q_Wm2": 1063.0251426115717,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.33190168161375455
+    },
+    {
+     "T_gas10_C": 140.32819914405533,
+     "T_gas3_C": 168.59606883428282,
+     "T_outer_C": 127.78947637472439,
+     "q_Wm2": 767.5909956133864,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.37724253091770493
+    },
+    {
+     "T_gas10_C": 146.24593945819797,
+     "T_gas3_C": 182.54117516175722,
+     "T_outer_C": 142.3971854191355,
+     "q_Wm2": 891.006112527989,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.3979327964155895
+    },
+    {
+     "T_gas10_C": 196.47742001811457,
+     "T_gas3_C": 202.37274677012516,
+     "T_outer_C": 159.36588270163452,
+     "q_Wm2": 933.2169424805925,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.4692592970024875
+    },
+    {
+     "T_gas10_C": 207.52997339463926,
+     "T_gas3_C": 201.37816335701092,
+     "T_outer_C": 156.66268885835714,
+     "q_Wm2": 718.1215561460579,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.495908755167614
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 205.82215354983248,
+    "T_outer_max_C": 159.75761680000005,
+    "q_max_Wm2": 876.4706954084356,
+    "sf3_max": 0.4973337853369315
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 44.25592735703921,
+     "T_gas3_max_C": 330.20591820711604,
+     "T_gas3_mean_C": 222.8719459880282,
+     "T_max_C": 263.92562740000005,
+     "T_mean_C": 162.40210685707356
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 3.271741916176868,
+     "T_gas3_max_C": 196.10905058859248,
+     "T_gas3_mean_C": 162.24593143947774,
+     "T_max_C": 141.70967900000005,
+     "T_mean_C": 130.53399733613955
+    }
+   },
+   "eta_total": 0.4484445754161847,
+   "Q_pan_wall_from_gas_W": 267.2002357491325,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "Ms",
+   "hob": "gas",
+   "label": "Gas, medium flame, sensitivity: 20 % more heat in the flue gas (base efficiency 30 %)"
+  },
+  "gas_M_Q4_U20": {
+   "makeup_T_C": 134.82597558083177,
+   "makeup_T_max_C": 146.69380060000003,
+   "makeup_flamegas_pct": 29.613961401175665,
+   "makeup_CO2_ppm_above_room": 9862.975732128256,
+   "makeup_dew_point_C": 27.08879047544508,
+   "exhaust_drawn_back_pct": 4.246312451553345e-07,
+   "makeup_exhaust_share_pct": 4.3551812958628096e-07,
+   "T_exh_est_C": 169.22939731127735,
+   "head_shell_T_mean_C": 128.59576040526392,
+   "head_shell_T_max_C": 130.47702660000004,
+   "under_head_T_mean_C": 130.44528504919785,
+   "head_shell_flamegas_mean_pct": 22.29711995513614,
+   "forearm_T_max_C": 155.4571904,
+   "glass_outer_T_mean_C": 159.1311259880408,
+   "glass_outer_T_max_C": 175.1040486,
+   "glass_Q_from_outside_W": 26.554572892081026,
+   "glass_bands": [
+    {
+     "T_gas10_C": 119.11218211167903,
+     "T_gas3_C": 149.80631837446475,
+     "T_outer_C": 137.91754255376927,
+     "q_Wm2": 566.0513045492164,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.33894655199528256
+    },
+    {
+     "T_gas10_C": 128.9477445480748,
+     "T_gas3_C": 161.84477950816776,
+     "T_outer_C": 145.8546221330349,
+     "q_Wm2": 387.05209728107934,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.38720023841817036
+    },
+    {
+     "T_gas10_C": 133.31227420819457,
+     "T_gas3_C": 171.51148497684952,
+     "T_outer_C": 157.62695114921516,
+     "q_Wm2": 404.51454173622216,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.4072766240678073
+    },
+    {
+     "T_gas10_C": 182.0135119330825,
+     "T_gas3_C": 190.18059714425453,
+     "T_outer_C": 172.11564042663412,
+     "q_Wm2": 387.4272539951642,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.4796546736073552
+    },
+    {
+     "T_gas10_C": 197.03234184274913,
+     "T_gas3_C": 192.79738023868632,
+     "T_outer_C": 171.50873159083375,
+     "q_Wm2": 312.56368532673787,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5068923461140532
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 194.93324130321716,
+    "T_outer_max_C": 173.3134283,
+    "q_max_Wm2": 380.6572661528401,
+    "sf3_max": 0.5083700017496124
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 40.29513451674391,
+     "T_gas3_max_C": 298.9511139149579,
+     "T_gas3_mean_C": 210.19082716178474,
+     "T_max_C": 243.83049019999999,
+     "T_mean_C": 155.61413784475292
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 3.797596212728254,
+     "T_gas3_max_C": 190.1704219014617,
+     "T_gas3_mean_C": 160.50228435581013,
+     "T_max_C": 147.52391370000004,
+     "T_mean_C": 131.63758937104242
+    }
+   },
+   "eta_total": 0.5106829778263259,
+   "Q_pan_wall_from_gas_W": 199.22936008738665,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame, Medium, interior glass response 20 W/m2K (for h outside the glass)"
+  },
+  "gas_H_Q4_U20": {
+   "makeup_T_C": 225.20114582052582,
+   "makeup_T_max_C": 235.92567660000003,
+   "makeup_flamegas_pct": 38.72935289145782,
+   "makeup_CO2_ppm_above_room": 15376.223688448501,
+   "makeup_dew_point_C": 31.781701404169496,
+   "exhaust_drawn_back_pct": 2.723143689477515e-06,
+   "makeup_exhaust_share_pct": 2.7929583656441366e-06,
+   "T_exh_est_C": 255.9390813555463,
+   "head_shell_T_mean_C": 214.4383127980266,
+   "head_shell_T_max_C": 216.64271260000004,
+   "under_head_T_mean_C": 216.59528556142334,
+   "head_shell_flamegas_mean_pct": 32.53338799228377,
+   "forearm_T_max_C": 242.45864130000007,
+   "glass_outer_T_mean_C": 230.62647168419886,
+   "glass_outer_T_max_C": 247.59313510000004,
+   "glass_Q_from_outside_W": 70.93536212812771,
+   "glass_bands": [
+    {
+     "T_gas10_C": 209.2750578866985,
+     "T_gas3_C": 243.9349496646205,
+     "T_outer_C": 210.43769297680544,
+     "q_Wm2": 1081.0558222604225,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.42823626540149173
+    },
+    {
+     "T_gas10_C": 221.87283827676356,
+     "T_gas3_C": 257.92390216602683,
+     "T_outer_C": 216.39625859362798,
+     "q_Wm2": 887.2160629062591,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.4737302205512695
+    },
+    {
+     "T_gas10_C": 238.4565769140739,
+     "T_gas3_C": 277.94863183118895,
+     "T_outer_C": 231.42700331085612,
+     "q_Wm2": 1163.5368050177406,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.5054906554448582
+    },
+    {
+     "T_gas10_C": 303.7356936698817,
+     "T_gas3_C": 300.9439094542615,
+     "T_outer_C": 244.67131928565328,
+     "q_Wm2": 1234.1424883945297,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.5795522741934267
+    },
+    {
+     "T_gas10_C": 307.364913565356,
+     "T_gas3_C": 294.56838314987317,
+     "T_outer_C": 238.62447046985037,
+     "q_Wm2": 894.7410098696379,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5962602285469706
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 301.92905419478996,
+    "T_outer_max_C": 243.52997100000005,
+    "q_max_Wm2": 1127.023738117103,
+    "sf3_max": 0.5981451171966174
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 73.39918937229483,
+     "T_gas3_max_C": 476.06547218285056,
+     "T_gas3_mean_C": 308.7339761137911,
+     "T_max_C": 352.1519786,
+     "T_mean_C": 206.48055855717828
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 10.325870923131845,
+     "T_gas3_max_C": 286.3355186339366,
+     "T_gas3_mean_C": 224.74655147322045,
+     "T_max_C": 186.18551710000003,
+     "T_mean_C": 154.31817603207145
+    }
+   },
+   "eta_total": 0.42907728029847064,
+   "Q_pan_wall_from_gas_W": 311.77048104464734,
+   "T_wall_C": 250.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "H",
+   "hob": "gas",
+   "label": "Gas, high flame, Medium, interior glass response 20 W/m2K (for h outside the glass)"
+  },
+  "gas_M_R185": {
+   "makeup_T_C": 124.07053873747361,
+   "makeup_T_max_C": 129.7841841,
+   "makeup_flamegas_pct": 27.924632697931358,
+   "makeup_CO2_ppm_above_room": 9300.342189861774,
+   "makeup_dew_point_C": 26.544312732798176,
+   "exhaust_drawn_back_pct": 7.141542706656491e-07,
+   "makeup_exhaust_share_pct": 7.324616773846367e-07,
+   "T_exh_est_C": 163.88570231428466,
+   "head_shell_T_mean_C": 127.53394032716275,
+   "head_shell_T_max_C": 129.49699660000005,
+   "under_head_T_mean_C": 129.47156728702595,
+   "head_shell_flamegas_mean_pct": 21.91251329781308,
+   "forearm_T_max_C": 151.82405140000003,
+   "glass_outer_T_mean_C": 126.84091626413196,
+   "glass_outer_T_max_C": 143.7724134,
+   "glass_Q_from_outside_W": 33.67336107270066,
+   "glass_bands": [
+    {
+     "T_gas10_C": 115.95327278119635,
+     "T_gas3_C": 136.15414724497467,
+     "T_outer_C": 105.20520010944466,
+     "q_Wm2": 839.094245620849,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.3144029481232488
+    },
+    {
+     "T_gas10_C": 127.07160812239607,
+     "T_gas3_C": 143.04499236809417,
+     "T_outer_C": 113.22569795815728,
+     "q_Wm2": 544.8669738800605,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.350343687811496
+    },
+    {
+     "T_gas10_C": 134.84863180426981,
+     "T_gas3_C": 151.85629174513207,
+     "T_outer_C": 125.17950038701198,
+     "q_Wm2": 519.4373122385575,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.36796543878770266
+    },
+    {
+     "T_gas10_C": 161.89894802829272,
+     "T_gas3_C": 162.17138921056278,
+     "T_outer_C": 139.90080026595223,
+     "q_Wm2": 419.794990797398,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.4051513920167149
+    },
+    {
+     "T_gas10_C": 168.30470275344317,
+     "T_gas3_C": 163.04975319364073,
+     "T_outer_C": 139.96793353513073,
+     "q_Wm2": 346.8633973415929,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.42241330917934305
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 164.4931478712595,
+    "T_outer_max_C": 141.06479280000002,
+    "q_max_Wm2": 400.6209599550212,
+    "sf3_max": 0.42340092444483385
+   },
+   "rim": {
+    "deflector": {
+     "Q_into_wall_W": 22.243115726032585,
+     "T_gas3_max_C": 283.31000700755703,
+     "T_gas3_mean_C": 193.91441735401187,
+     "T_max_C": 247.72347850000006,
+     "T_mean_C": 173.41391619584104
+    },
+    "rim_brim": {
+     "Q_into_wall_W": 34.95675347457153,
+     "T_gas3_max_C": 299.97613570351996,
+     "T_gas3_mean_C": 200.80898371953154,
+     "T_max_C": 234.6983164,
+     "T_mean_C": 149.21769085197877
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 1.2046590887180908,
+     "T_gas3_max_C": 161.3453433857464,
+     "T_gas3_mean_C": 141.82613661478223,
+     "T_max_C": 132.92184020000002,
+     "T_mean_C": 126.14450890180173
+    }
+   },
+   "eta_total": 0.511226686012553,
+   "Q_pan_wall_from_gas_W": 200.2080348225955,
+   "T_wall_C": 230.0,
+   "rim_R": 185.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame, Medium: flat rim deflector to r 185"
+  },
+  "gas_M_R185L": {
+   "makeup_T_C": 124.21461478395275,
+   "makeup_T_max_C": 129.95958660000002,
+   "makeup_flamegas_pct": 28.95435548880657,
+   "makeup_CO2_ppm_above_room": 9643.292960940258,
+   "makeup_dew_point_C": 26.87727580445369,
+   "exhaust_drawn_back_pct": 3.565632136540944e-08,
+   "makeup_exhaust_share_pct": 3.657040385121362e-08,
+   "T_exh_est_C": 164.27197155639178,
+   "head_shell_T_mean_C": 125.81602848162439,
+   "head_shell_T_max_C": 127.82404070000001,
+   "under_head_T_mean_C": 127.79537335887963,
+   "head_shell_flamegas_mean_pct": 22.062829078321684,
+   "forearm_T_max_C": 151.09317600000003,
+   "glass_outer_T_mean_C": 126.98285821080316,
+   "glass_outer_T_max_C": 143.05029150000001,
+   "glass_Q_from_outside_W": 33.582681686258695,
+   "glass_bands": [
+    {
+     "T_gas10_C": 114.03577900674496,
+     "T_gas3_C": 136.47009333256764,
+     "T_outer_C": 105.06800269988038,
+     "q_Wm2": 824.089729700889,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.3322548792756315
+    },
+    {
+     "T_gas10_C": 121.51487360943018,
+     "T_gas3_C": 142.71374411819235,
+     "T_outer_C": 112.92492409433855,
+     "q_Wm2": 521.9576142362293,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.38140895421373877
+    },
+    {
+     "T_gas10_C": 117.8317682316685,
+     "T_gas3_C": 150.26286266580408,
+     "T_outer_C": 124.79157638354452,
+     "q_Wm2": 492.1609022194677,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.3876479626886299
+    },
+    {
+     "T_gas10_C": 123.92807132277592,
+     "T_gas3_C": 159.6603698552163,
+     "T_outer_C": 140.0458221041713,
+     "q_Wm2": 418.1570667225093,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.41016267594097794
+    },
+    {
+     "T_gas10_C": 156.00212403971753,
+     "T_gas3_C": 164.74274365662538,
+     "T_outer_C": 141.47746479086257,
+     "q_Wm2": 412.82766113427283,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.4649652763800141
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 166.01954168675385,
+    "T_outer_max_C": 142.29128200000002,
+    "q_max_Wm2": 452.9055962072068,
+    "sf3_max": 0.48291468007332405
+   },
+   "rim": {
+    "deflector": {
+     "Q_into_wall_W": 48.959041763837064,
+     "T_gas3_max_C": 292.94982153125966,
+     "T_gas3_mean_C": 218.22291800612282,
+     "T_max_C": 239.8330869,
+     "T_mean_C": 177.53707431301905
+    },
+    "rim_brim": {
+     "Q_into_wall_W": 31.22328925418551,
+     "T_gas3_max_C": 298.53365212985517,
+     "T_gas3_mean_C": 190.0011953540084,
+     "T_max_C": 227.89341610000002,
+     "T_mean_C": 140.06237439319014
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 1.980443711982158,
+     "T_gas3_max_C": 161.37350273275553,
+     "T_gas3_mean_C": 146.15980103144503,
+     "T_max_C": 133.7474158,
+     "T_mean_C": 127.81180330390646
+    }
+   },
+   "eta_total": 0.5084762154543847,
+   "Q_pan_wall_from_gas_W": 195.25718781789246,
+   "T_wall_C": 230.0,
+   "rim_R": 185.0,
+   "lip_drop": 15.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame, Medium: flat rim deflector to r 185 with a 15 mm turned-down lip"
+  },
+  "gas_H_R185": {
+   "makeup_T_C": 200.83619545472413,
+   "makeup_T_max_C": 203.62391530000002,
+   "makeup_flamegas_pct": 34.90000559461032,
+   "makeup_CO2_ppm_above_room": 13855.906507262922,
+   "makeup_dew_point_C": 30.603420555844934,
+   "exhaust_drawn_back_pct": 1.4542493217292578e-05,
+   "makeup_exhaust_share_pct": 1.4915300940839108e-05,
+   "T_exh_est_C": 243.56523889883084,
+   "head_shell_T_mean_C": 207.53096975627187,
+   "head_shell_T_max_C": 209.4319987,
+   "under_head_T_mean_C": 209.418523634999,
+   "head_shell_flamegas_mean_pct": 30.516948906881264,
+   "forearm_T_max_C": 232.35989540000003,
+   "glass_outer_T_mean_C": 178.318900372963,
+   "glass_outer_T_max_C": 195.65409770000002,
+   "glass_Q_from_outside_W": 79.29818973054539,
+   "glass_bands": [
+    {
+     "T_gas10_C": 194.96561550058937,
+     "T_gas3_C": 215.03685117061278,
+     "T_outer_C": 157.81015240994066,
+     "q_Wm2": 1466.5588399958453,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.37837030386244647
+    },
+    {
+     "T_gas10_C": 208.36798665299486,
+     "T_gas3_C": 222.84461411603394,
+     "T_outer_C": 163.78138368577794,
+     "q_Wm2": 1108.5226015834603,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.41095456625164667
+    },
+    {
+     "T_gas10_C": 225.33326597039922,
+     "T_gas3_C": 239.4210986379498,
+     "T_outer_C": 178.45419731038416,
+     "q_Wm2": 1293.4042931640295,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.4357789750103372
+    },
+    {
+     "T_gas10_C": 260.8111114029596,
+     "T_gas3_C": 252.83369137968435,
+     "T_outer_C": 192.00018162740716,
+     "q_Wm2": 1217.758319064351,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.47585536274306556
+    },
+    {
+     "T_gas10_C": 261.97609663453983,
+     "T_gas3_C": 247.17802502149294,
+     "T_outer_C": 188.26764287808757,
+     "q_Wm2": 935.6980428822002,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.4873715898456378
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 253.05471126535,
+    "T_outer_max_C": 191.68463690000004,
+    "q_max_Wm2": 1123.4402037057969,
+    "sf3_max": 0.48811952024731015
+   },
+   "rim": {
+    "deflector": {
+     "Q_into_wall_W": 51.692399748546784,
+     "T_gas3_max_C": 468.9981941604606,
+     "T_gas3_mean_C": 314.46463361297697,
+     "T_max_C": 372.7048724,
+     "T_mean_C": 254.47381546767022
+    },
+    "rim_brim": {
+     "Q_into_wall_W": 61.281665708573804,
+     "T_gas3_max_C": 469.66744712449406,
+     "T_gas3_mean_C": 285.70853935139036,
+     "T_max_C": 325.79944780000005,
+     "T_mean_C": 195.28462553534115
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 6.107690121018431,
+     "T_gas3_max_C": 241.38785046854755,
+     "T_gas3_mean_C": 196.50255838684524,
+     "T_max_C": 162.2982227,
+     "T_mean_C": 145.79029440554538
+    }
+   },
+   "eta_total": 0.42555879376560785,
+   "Q_pan_wall_from_gas_W": 299.4557781796276,
+   "T_wall_C": 250.0,
+   "rim_R": 185.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "H",
+   "hob": "gas",
+   "label": "Gas, high flame, Medium: flat rim deflector to r 185"
+  },
+  "gas_H_R185L": {
+   "makeup_T_C": 209.6852343887366,
+   "makeup_T_max_C": 211.9190491,
+   "makeup_flamegas_pct": 38.18089300130386,
+   "makeup_CO2_ppm_above_room": 15158.475615590582,
+   "makeup_dew_point_C": 31.617595791946997,
+   "exhaust_drawn_back_pct": 1.0983123730237463e-07,
+   "makeup_exhaust_share_pct": 1.1264687141614342e-07,
+   "T_exh_est_C": 252.64221047197023,
+   "head_shell_T_mean_C": 212.81103615921927,
+   "head_shell_T_max_C": 215.09003660000002,
+   "under_head_T_mean_C": 215.0660299963019,
+   "head_shell_flamegas_mean_pct": 32.212080164549164,
+   "forearm_T_max_C": 239.6033774,
+   "glass_outer_T_mean_C": 183.51934729634308,
+   "glass_outer_T_max_C": 201.64921560000005,
+   "glass_Q_from_outside_W": 82.39885887401884,
+   "glass_bands": [
+    {
+     "T_gas10_C": 201.873116137015,
+     "T_gas3_C": 223.69220559393963,
+     "T_outer_C": 161.78507850780485,
+     "q_Wm2": 1432.4870876403456,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.42565788785627084
+    },
+    {
+     "T_gas10_C": 209.55215833870233,
+     "T_gas3_C": 226.57013148084454,
+     "T_outer_C": 166.51250895596266,
+     "q_Wm2": 1011.7584245409166,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.47326971515102934
+    },
+    {
+     "T_gas10_C": 203.6224576143963,
+     "T_gas3_C": 243.12763417063832,
+     "T_outer_C": 180.66486729890931,
+     "q_Wm2": 1173.9220537113442,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.4782118155923356
+    },
+    {
+     "T_gas10_C": 219.00025235983918,
+     "T_gas3_C": 261.9516933989478,
+     "T_outer_C": 198.30217108464586,
+     "q_Wm2": 1332.2524482052556,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.5062327965065911
+    },
+    {
+     "T_gas10_C": 267.29353394617505,
+     "T_gas3_C": 267.24730748135613,
+     "T_outer_C": 199.41682385483253,
+     "q_Wm2": 1319.5792723317377,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5621565185660141
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 270.53379372359336,
+    "T_outer_max_C": 201.64921560000005,
+    "q_max_Wm2": 1445.089130896578,
+    "sf3_max": 0.5800987674408569
+   },
+   "rim": {
+    "deflector": {
+     "Q_into_wall_W": 115.21084393913598,
+     "T_gas3_max_C": 461.3336300505929,
+     "T_gas3_mean_C": 344.7287363343901,
+     "T_max_C": 362.22075630000006,
+     "T_mean_C": 259.89599767033826
+    },
+    "rim_brim": {
+     "Q_into_wall_W": 50.81299458335785,
+     "T_gas3_max_C": 418.5201515505777,
+     "T_gas3_mean_C": 256.9011865744061,
+     "T_max_C": 299.65611680000006,
+     "T_mean_C": 176.66445956266222
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 9.838966417847502,
+     "T_gas3_max_C": 259.0403033537644,
+     "T_gas3_mean_C": 222.40126788057012,
+     "T_max_C": 170.082398,
+     "T_mean_C": 153.4859928249536
+    }
+   },
+   "eta_total": 0.4148325387498738,
+   "Q_pan_wall_from_gas_W": 261.9138856245584,
+   "T_wall_C": 250.0,
+   "rim_R": 185.0,
+   "lip_drop": 15.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "H",
+   "hob": "gas",
+   "label": "Gas, high flame, Medium: flat rim deflector to r 185 with a 15 mm turned-down lip"
+  },
+  "gas_ind_R185": {
+   "makeup_T_C": 36.91190805260635,
+   "makeup_T_max_C": 46.520806300000004,
+   "makeup_flamegas_pct": 0.0,
+   "makeup_CO2_ppm_above_room": 0.0,
+   "makeup_dew_point_C": 13.862326181443677,
+   "exhaust_drawn_back_pct": -1.2753868240715493e-08,
+   "makeup_exhaust_share_pct": -1.3080826166118926e-08,
+   "T_exh_est_C": 70.36169625800554,
+   "head_shell_T_mean_C": 47.28528159582285,
+   "head_shell_T_max_C": 47.77644140000001,
+   "under_head_T_mean_C": 47.768122909060985,
+   "head_shell_flamegas_mean_pct": 0.0,
+   "forearm_T_max_C": 60.625466200000005,
+   "glass_outer_T_mean_C": 67.78496805433932,
+   "glass_outer_T_max_C": 86.30012780000004,
+   "glass_Q_from_outside_W": -0.11179509639057095,
+   "glass_bands": [
+    {
+     "T_gas10_C": 28.2200958130138,
+     "T_gas3_C": 47.174635191807816,
+     "T_outer_C": 44.69416501761211,
+     "q_Wm2": 372.60381139020814,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 37.19536990370819,
+     "T_gas3_C": 59.4592723990209,
+     "T_outer_C": 55.39731092235351,
+     "q_Wm2": 154.24578076553885,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 38.27166266829718,
+     "T_gas3_C": 62.25232528235926,
+     "T_outer_C": 66.22314695717137,
+     "q_Wm2": 24.33032558180818,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 41.21046851099108,
+     "T_gas3_C": 62.4282410611286,
+     "T_outer_C": 80.04585757896515,
+     "q_Wm2": -190.2977835560631,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 58.154449544753575,
+     "T_gas3_C": 65.89800244219641,
+     "T_outer_C": 81.645720610113,
+     "q_Wm2": -195.83310163208773,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.0
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 70.87571468982804,
+    "T_outer_max_C": 86.30012780000004,
+    "q_max_Wm2": 10.7467221474431,
+    "sf3_max": 0.0
+   },
+   "rim": {
+    "deflector": {
+     "Q_into_wall_W": 4.009402759744028,
+     "T_gas3_max_C": 96.04515369063236,
+     "T_gas3_mean_C": 73.35264247966798,
+     "T_max_C": 96.5615861,
+     "T_mean_C": 70.38199543113475
+    },
+    "rim_brim": {
+     "Q_into_wall_W": 10.330557993474105,
+     "T_gas3_max_C": 166.6856621515277,
+     "T_gas3_mean_C": 85.58726121605721,
+     "T_max_C": 169.14571520000004,
+     "T_mean_C": 78.2965208212538
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -2.481185913704047,
+     "T_gas3_max_C": 81.45681897293404,
+     "T_gas3_mean_C": 74.89932655153753,
+     "T_max_C": 95.75356370000003,
+     "T_mean_C": 93.66862892665499
+    }
+   },
+   "eta_total": null,
+   "Q_pan_wall_from_gas_W": null,
+   "T_wall_C": 180.0,
+   "rim_R": 185.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": null,
+   "hob": "induction",
+   "label": "Induction, Medium: flat rim deflector to r 185"
+  },
+  "gas_ind_R185L": {
+   "makeup_T_C": 35.4731122636411,
+   "makeup_T_max_C": 44.370986000000016,
+   "makeup_flamegas_pct": 0.0,
+   "makeup_CO2_ppm_above_room": 0.0,
+   "makeup_dew_point_C": 13.862327438679017,
+   "exhaust_drawn_back_pct": -2.2777132706801124e-07,
+   "makeup_exhaust_share_pct": -2.3361048291128208e-07,
+   "T_exh_est_C": 68.82371303231946,
+   "head_shell_T_mean_C": 46.330472895081435,
+   "head_shell_T_max_C": 46.797201900000005,
+   "under_head_T_mean_C": 46.789627222228376,
+   "head_shell_flamegas_mean_pct": 0.0,
+   "forearm_T_max_C": 59.31751230000003,
+   "glass_outer_T_mean_C": 66.51679611958991,
+   "glass_outer_T_max_C": 85.70332400000001,
+   "glass_Q_from_outside_W": -1.3636524115768278,
+   "glass_bands": [
+    {
+     "T_gas10_C": 27.485778978135475,
+     "T_gas3_C": 44.81501399120629,
+     "T_outer_C": 43.34901280953009,
+     "q_Wm2": 352.533279772313,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 35.2910542555367,
+     "T_gas3_C": 57.064460046719596,
+     "T_outer_C": 54.21082497973263,
+     "q_Wm2": 139.94431878286613,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 36.19013763915291,
+     "T_gas3_C": 59.756134117342086,
+     "T_outer_C": 65.0354731419881,
+     "q_Wm2": 9.099139745734975,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 37.267027661532424,
+     "T_gas3_C": 59.064061839383434,
+     "T_outer_C": 78.82199528362402,
+     "q_Wm2": -208.32283969509103,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 48.18608093575479,
+     "T_gas3_C": 60.67973541923506,
+     "T_outer_C": 80.17648198447627,
+     "q_Wm2": -224.78114901888466,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.0
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 66.72868344286952,
+    "T_outer_max_C": 85.70332400000001,
+    "q_max_Wm2": 19.98218039431236,
+    "sf3_max": 0.0
+   },
+   "rim": {
+    "deflector": {
+     "Q_into_wall_W": 8.969873076359901,
+     "T_gas3_max_C": 112.78158069698425,
+     "T_gas3_mean_C": 80.4429397657126,
+     "T_max_C": 100.50381820000001,
+     "T_mean_C": 72.69080667833585
+    },
+    "rim_brim": {
+     "Q_into_wall_W": 9.996990753267045,
+     "T_gas3_max_C": 169.51776110946022,
+     "T_gas3_mean_C": 89.14221835277989,
+     "T_max_C": 169.98182510000004,
+     "T_mean_C": 77.17272663577467
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -2.7410762122993795,
+     "T_gas3_max_C": 77.17216244998335,
+     "T_gas3_mean_C": 70.72906218678335,
+     "T_max_C": 95.0969796,
+     "T_mean_C": 93.08351933994994
+    }
+   },
+   "eta_total": null,
+   "Q_pan_wall_from_gas_W": null,
+   "T_wall_C": 180.0,
+   "rim_R": 185.0,
+   "lip_drop": 15.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": null,
+   "hob": "induction",
+   "label": "Induction, Medium: flat rim deflector to r 185 with a 15 mm turned-down lip"
+  },
+  "gas_M_R200": {
+   "makeup_T_C": 118.13220719472264,
+   "makeup_T_max_C": 122.82398210000002,
+   "makeup_flamegas_pct": 26.47232676769238,
+   "makeup_CO2_ppm_above_room": 8816.649449416576,
+   "makeup_dew_point_C": 26.058936170786808,
+   "exhaust_drawn_back_pct": 8.536706575341936e-06,
+   "makeup_exhaust_share_pct": 8.75554821296206e-06,
+   "T_exh_est_C": 158.26887539067297,
+   "head_shell_T_mean_C": 126.70467258418441,
+   "head_shell_T_max_C": 128.19859360000004,
+   "under_head_T_mean_C": 128.17420252682555,
+   "head_shell_flamegas_mean_pct": 21.713905719788475,
+   "forearm_T_max_C": 147.83983090000004,
+   "glass_outer_T_mean_C": 121.70161956831478,
+   "glass_outer_T_max_C": 138.22951880000005,
+   "glass_Q_from_outside_W": 25.62393274365239,
+   "glass_bands": [
+    {
+     "T_gas10_C": 112.52488534772651,
+     "T_gas3_C": 128.36929449545198,
+     "T_outer_C": 100.20500203324731,
+     "q_Wm2": 734.8073235519109,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.2943840662705649
+    },
+    {
+     "T_gas10_C": 123.30141876475196,
+     "T_gas3_C": 133.79031978170312,
+     "T_outer_C": 108.62412318550199,
+     "q_Wm2": 455.2864382561619,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.32432161102539947
+    },
+    {
+     "T_gas10_C": 130.0755232263539,
+     "T_gas3_C": 140.92721607876013,
+     "T_outer_C": 119.87362026757677,
+     "q_Wm2": 391.29925730276074,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.3384127488355206
+    },
+    {
+     "T_gas10_C": 149.23269534936392,
+     "T_gas3_C": 149.14409752506057,
+     "T_outer_C": 134.29997836775522,
+     "q_Wm2": 269.5331911892781,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.36525323904918205
+    },
+    {
+     "T_gas10_C": 155.88640574103763,
+     "T_gas3_C": 150.9526735245909,
+     "T_outer_C": 135.05263969680252,
+     "q_Wm2": 230.0248248187181,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.3802677077539928
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 151.58642721367676,
+    "T_outer_max_C": 135.6280183,
+    "q_max_Wm2": 257.6916534421036,
+    "sf3_max": 0.3815593783011729
+   },
+   "rim": {
+    "deflector": {
+     "Q_into_wall_W": 38.02057086982015,
+     "T_gas3_max_C": 285.46702503623953,
+     "T_gas3_mean_C": 187.97252248147575,
+     "T_max_C": 248.04203210000003,
+     "T_mean_C": 166.866015361649
+    },
+    "rim_brim": {
+     "Q_into_wall_W": 34.60595677192172,
+     "T_gas3_max_C": 301.7744837167566,
+     "T_gas3_mean_C": 198.16467116579946,
+     "T_max_C": 234.82509050000004,
+     "T_mean_C": 148.1141912882547
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 0.6304199589031926,
+     "T_gas3_max_C": 150.42194189185946,
+     "T_gas3_mean_C": 135.55780986174915,
+     "T_max_C": 130.26955830000003,
+     "T_mean_C": 124.91703433351717
+    }
+   },
+   "eta_total": 0.5101739499912108,
+   "Q_pan_wall_from_gas_W": 198.31310998417948,
+   "T_wall_C": 230.0,
+   "rim_R": 200.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame, Medium: flat rim deflector to r 200"
+  },
+  "gas_M_R200L": {
+   "makeup_T_C": 120.22972211697913,
+   "makeup_T_max_C": 125.13105110000004,
+   "makeup_flamegas_pct": 28.138522243194785,
+   "makeup_CO2_ppm_above_room": 9371.578434338186,
+   "makeup_dew_point_C": 26.612434784385073,
+   "exhaust_drawn_back_pct": 4.6983512162129943e-08,
+   "makeup_exhaust_share_pct": 4.818794711637653e-08,
+   "T_exh_est_C": 159.75268080034198,
+   "head_shell_T_mean_C": 125.42483767170698,
+   "head_shell_T_max_C": 127.06692770000001,
+   "under_head_T_mean_C": 127.04142540342848,
+   "head_shell_flamegas_mean_pct": 22.221923021255467,
+   "forearm_T_max_C": 148.9719316,
+   "glass_outer_T_mean_C": 123.02950414300791,
+   "glass_outer_T_max_C": 138.82275860000004,
+   "glass_Q_from_outside_W": 27.532976010659592,
+   "glass_bands": [
+    {
+     "T_gas10_C": 112.06406323565189,
+     "T_gas3_C": 131.10288411047117,
+     "T_outer_C": 101.27831971720968,
+     "q_Wm2": 748.8934197777111,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.3202669682285769
+    },
+    {
+     "T_gas10_C": 119.19648078831112,
+     "T_gas3_C": 136.0326281974747,
+     "T_outer_C": 109.59740662745168,
+     "q_Wm2": 465.634258340841,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.3617757859246557
+    },
+    {
+     "T_gas10_C": 116.22180149443678,
+     "T_gas3_C": 142.50955454967885,
+     "T_outer_C": 121.14881617742307,
+     "q_Wm2": 417.1174071464978,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.367082577248107
+    },
+    {
+     "T_gas10_C": 124.22167903089151,
+     "T_gas3_C": 149.89349846300627,
+     "T_outer_C": 135.69849565084314,
+     "q_Wm2": 303.0569355866151,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.38819839728345035
+    },
+    {
+     "T_gas10_C": 150.08838512700538,
+     "T_gas3_C": 153.7419289600006,
+     "T_outer_C": 136.89213065122544,
+     "q_Wm2": 285.39340286428086,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.4274717073897346
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 154.35765446125066,
+    "T_outer_max_C": 137.4118431,
+    "q_max_Wm2": 310.62133358466116,
+    "sf3_max": 0.43882920676335807
+   },
+   "rim": {
+    "deflector": {
+     "Q_into_wall_W": 59.70337181079774,
+     "T_gas3_max_C": 288.5856214830021,
+     "T_gas3_mean_C": 196.85203726387277,
+     "T_max_C": 245.52221020000002,
+     "T_mean_C": 163.34421774032995
+    },
+    "rim_brim": {
+     "Q_into_wall_W": 32.02401971667215,
+     "T_gas3_max_C": 299.89339782060455,
+     "T_gas3_mean_C": 191.27628390182002,
+     "T_max_C": 232.40549810000005,
+     "T_mean_C": 141.92849287749465
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 1.3623494449056,
+     "T_gas3_max_C": 152.58627730236628,
+     "T_gas3_mean_C": 140.61336436279257,
+     "T_max_C": 131.4199706,
+     "T_mean_C": 126.49195730775146
+    }
+   },
+   "eta_total": 0.508985488859136,
+   "Q_pan_wall_from_gas_W": 196.17387994644483,
+   "T_wall_C": 230.0,
+   "rim_R": 200.0,
+   "lip_drop": 15.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame, Medium: flat rim deflector to r 200 with a 15 mm turned-down lip"
+  },
+  "gas_H_R200": {
+   "makeup_T_C": 188.40950723446855,
+   "makeup_T_max_C": 190.36527340000004,
+   "makeup_flamegas_pct": 32.638164197332294,
+   "makeup_CO2_ppm_above_room": 12957.916309238964,
+   "makeup_dew_point_C": 29.87206531489221,
+   "exhaust_drawn_back_pct": 0.00010382171921677633,
+   "makeup_exhaust_share_pct": 0.0001064831825567116,
+   "T_exh_est_C": 230.48890563682633,
+   "head_shell_T_mean_C": 200.7756206890165,
+   "head_shell_T_max_C": 202.2640488,
+   "under_head_T_mean_C": 202.2486944511618,
+   "head_shell_flamegas_mean_pct": 29.512768276199647,
+   "forearm_T_max_C": 221.05506680000002,
+   "glass_outer_T_mean_C": 168.12368763601089,
+   "glass_outer_T_max_C": 184.51863970000005,
+   "glass_Q_from_outside_W": 63.64606827817653,
+   "glass_bands": [
+    {
+     "T_gas10_C": 184.98889969391175,
+     "T_gas3_C": 200.19365454792367,
+     "T_outer_C": 148.17968823099466,
+     "q_Wm2": 1284.1254723759673,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.35032135194031
+    },
+    {
+     "T_gas10_C": 197.88807631081886,
+     "T_gas3_C": 205.74921089862963,
+     "T_outer_C": 154.55647055914872,
+     "q_Wm2": 940.1714349340524,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.37652846008812035
+    },
+    {
+     "T_gas10_C": 212.09509147567272,
+     "T_gas3_C": 218.91132643049025,
+     "T_outer_C": 167.56100023585486,
+     "q_Wm2": 1021.3310229918785,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.3959812011174465
+    },
+    {
+     "T_gas10_C": 237.94609034270493,
+     "T_gas3_C": 229.58271729192737,
+     "T_outer_C": 180.90664207741474,
+     "q_Wm2": 916.6936496729329,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.4246949380748328
+    },
+    {
+     "T_gas10_C": 240.69486112796656,
+     "T_gas3_C": 226.6178148309178,
+     "T_outer_C": 178.89529431391793,
+     "q_Wm2": 732.1858467860824,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.43520941452280854
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 230.54955716286938,
+    "T_outer_max_C": 181.4111618,
+    "q_max_Wm2": 867.1953317898827,
+    "sf3_max": 0.43595696288172353
+   },
+   "rim": {
+    "deflector": {
+     "Q_into_wall_W": 86.72586032767545,
+     "T_gas3_max_C": 468.06962409028614,
+     "T_gas3_mean_C": 298.2153930841604,
+     "T_max_C": 362.3331118,
+     "T_mean_C": 243.94245088686068
+    },
+    "rim_brim": {
+     "Q_into_wall_W": 59.18688814311572,
+     "T_gas3_max_C": 468.887951671119,
+     "T_gas3_mean_C": 278.5453931641744,
+     "T_max_C": 324.573269,
+     "T_mean_C": 191.55598038361182
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 4.9477049463695675,
+     "T_gas3_max_C": 222.82299268861658,
+     "T_gas3_mean_C": 185.25753621605483,
+     "T_max_C": 158.02556620000001,
+     "T_mean_C": 143.40210527421914
+    }
+   },
+   "eta_total": 0.42514910607545764,
+   "Q_pan_wall_from_gas_W": 298.02187126410183,
+   "T_wall_C": 250.0,
+   "rim_R": 200.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "H",
+   "hob": "gas",
+   "label": "Gas, high flame, Medium: flat rim deflector to r 200"
+  },
+  "gas_H_R200L": {
+   "makeup_T_C": 196.52402923010055,
+   "makeup_T_max_C": 197.95271410000004,
+   "makeup_flamegas_pct": 36.396560141175975,
+   "makeup_CO2_ppm_above_room": 14450.064574774384,
+   "makeup_dew_point_C": 31.072551059724333,
+   "exhaust_drawn_back_pct": 2.2527284278829846e-07,
+   "makeup_exhaust_share_pct": 2.3104775419763465e-07,
+   "T_exh_est_C": 238.7147696679491,
+   "head_shell_T_mean_C": 205.65314532954108,
+   "head_shell_T_max_C": 207.39437830000003,
+   "under_head_T_mean_C": 207.3737316017609,
+   "head_shell_flamegas_mean_pct": 31.707808288667177,
+   "forearm_T_max_C": 228.31385170000004,
+   "glass_outer_T_mean_C": 172.78241871463817,
+   "glass_outer_T_max_C": 189.23606640000003,
+   "glass_Q_from_outside_W": 65.70975342275526,
+   "glass_bands": [
+    {
+     "T_gas10_C": 191.48807124972953,
+     "T_gas3_C": 207.93140934581027,
+     "T_outer_C": 151.6755997187567,
+     "q_Wm2": 1242.548795330055,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.4019585177360627
+    },
+    {
+     "T_gas10_C": 198.67725162630558,
+     "T_gas3_C": 208.9067551290701,
+     "T_outer_C": 157.26204074702065,
+     "q_Wm2": 860.5152050521019,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.44132057194054575
+    },
+    {
+     "T_gas10_C": 194.37474192772746,
+     "T_gas3_C": 222.77157211783117,
+     "T_outer_C": 170.58835290167568,
+     "q_Wm2": 963.1671174285402,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.4452098577145308
+    },
+    {
+     "T_gas10_C": 209.07041081441918,
+     "T_gas3_C": 236.81160840077757,
+     "T_outer_C": 186.63209436135767,
+     "q_Wm2": 1011.0510837615402,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.46921176416264543
+    },
+    {
+     "T_gas10_C": 243.26226639775564,
+     "T_gas3_C": 239.54100895349646,
+     "T_outer_C": 187.1154506637581,
+     "q_Wm2": 961.872047145849,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5098581029256566
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 242.0159005961572,
+    "T_outer_max_C": 188.93405870000004,
+    "q_max_Wm2": 1061.0297223235711,
+    "sf3_max": 0.5217498064110521
+   },
+   "rim": {
+    "deflector": {
+     "Q_into_wall_W": 141.74899289840454,
+     "T_gas3_max_C": 467.7741922522209,
+     "T_gas3_mean_C": 314.7292059811893,
+     "T_max_C": 357.76761380000005,
+     "T_mean_C": 242.78847207654553
+    },
+    "rim_brim": {
+     "Q_into_wall_W": 54.843274076586724,
+     "T_gas3_max_C": 467.24182552664956,
+     "T_gas3_mean_C": 267.5146662434733,
+     "T_max_C": 321.24049360000004,
+     "T_mean_C": 183.2620683068387
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 7.586526516306041,
+     "T_gas3_max_C": 234.4384003099005,
+     "T_gas3_mean_C": 204.0620639674315,
+     "T_max_C": 162.60869540000004,
+     "T_mean_C": 148.88186397832612
+    }
+   },
+   "eta_total": 0.42245665057059995,
+   "Q_pan_wall_from_gas_W": 288.59827699709984,
+   "T_wall_C": 250.0,
+   "rim_R": 200.0,
+   "lip_drop": 15.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "H",
+   "hob": "gas",
+   "label": "Gas, high flame, Medium: flat rim deflector to r 200 with a 15 mm turned-down lip"
+  },
+  "gas_ind_R200": {
+   "makeup_T_C": 36.85021338677166,
+   "makeup_T_max_C": 45.72285900000003,
+   "makeup_flamegas_pct": 0.0,
+   "makeup_CO2_ppm_above_room": 0.0,
+   "makeup_dew_point_C": 13.862327414950755,
+   "exhaust_drawn_back_pct": 1.241533672226029e-07,
+   "makeup_exhaust_share_pct": 1.273360685683597e-07,
+   "T_exh_est_C": 70.08367915303862,
+   "head_shell_T_mean_C": 47.575002717214346,
+   "head_shell_T_max_C": 48.006406500000026,
+   "under_head_T_mean_C": 48.00209528226401,
+   "head_shell_flamegas_mean_pct": 0.0,
+   "forearm_T_max_C": 60.58347710000004,
+   "glass_outer_T_mean_C": 67.11526025684111,
+   "glass_outer_T_max_C": 86.11971040000003,
+   "glass_Q_from_outside_W": -1.9245571238124421,
+   "glass_bands": [
+    {
+     "T_gas10_C": 29.15059420340156,
+     "T_gas3_C": 46.33969708542281,
+     "T_outer_C": 43.89728071796744,
+     "q_Wm2": 341.05195775448095,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 38.06098854454332,
+     "T_gas3_C": 57.51028729724804,
+     "T_outer_C": 54.88293079784837,
+     "q_Wm2": 134.0688139938129,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 39.31681024030942,
+     "T_gas3_C": 59.852516173851775,
+     "T_outer_C": 65.60808005605344,
+     "q_Wm2": -0.5664428907049052,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 42.62878671985455,
+     "T_gas3_C": 59.24399262275753,
+     "T_outer_C": 79.3165653369452,
+     "q_Wm2": -220.82659525444552,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 54.63854887864207,
+     "T_gas3_C": 61.593194011243554,
+     "T_outer_C": 80.91413011317498,
+     "q_Wm2": -226.5434865719297,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.0
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 67.28642979025426,
+    "T_outer_max_C": 86.11971040000003,
+    "q_max_Wm2": 4.259532480419105,
+    "sf3_max": 0.0
+   },
+   "rim": {
+    "deflector": {
+     "Q_into_wall_W": 6.373987966781317,
+     "T_gas3_max_C": 98.72837126302782,
+     "T_gas3_mean_C": 70.41136693026043,
+     "T_max_C": 96.76571140000004,
+     "T_mean_C": 66.06967149739312
+    },
+    "rim_brim": {
+     "Q_into_wall_W": 10.065624109112658,
+     "T_gas3_max_C": 166.93891803718094,
+     "T_gas3_mean_C": 84.42610080768027,
+     "T_max_C": 169.3835424,
+     "T_mean_C": 77.33437906516302
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -2.68644326235997,
+     "T_gas3_max_C": 78.58396977107297,
+     "T_gas3_mean_C": 71.7770762198225,
+     "T_max_C": 95.31009460000001,
+     "T_mean_C": 93.2063539813563
+    }
+   },
+   "eta_total": null,
+   "Q_pan_wall_from_gas_W": null,
+   "T_wall_C": 180.0,
+   "rim_R": 200.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": null,
+   "hob": "induction",
+   "label": "Induction, Medium: flat rim deflector to r 200"
+  },
+  "gas_ind_R200L": {
+   "makeup_T_C": 35.474760145937694,
+   "makeup_T_max_C": 43.842157799999995,
+   "makeup_flamegas_pct": 0.0,
+   "makeup_CO2_ppm_above_room": 0.0,
+   "makeup_dew_point_C": 13.862327520234885,
+   "exhaust_drawn_back_pct": -3.824315081304238e-09,
+   "makeup_exhaust_share_pct": -3.922350935456193e-09,
+   "T_exh_est_C": 68.67559317550672,
+   "head_shell_T_mean_C": 46.559403151276236,
+   "head_shell_T_max_C": 46.961751400000026,
+   "under_head_T_mean_C": 46.95872650391685,
+   "head_shell_flamegas_mean_pct": 0.0,
+   "forearm_T_max_C": 58.85685470000004,
+   "glass_outer_T_mean_C": 66.14433046765393,
+   "glass_outer_T_max_C": 86.19421720000003,
+   "glass_Q_from_outside_W": -2.38371857442488,
+   "glass_bands": [
+    {
+     "T_gas10_C": 28.254902462728644,
+     "T_gas3_C": 44.295368239491715,
+     "T_outer_C": 42.717131709148504,
+     "q_Wm2": 326.87148612827497,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 36.111918601863515,
+     "T_gas3_C": 55.61252585479886,
+     "T_outer_C": 53.84640342840111,
+     "q_Wm2": 125.11261779689937,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 37.121539453303896,
+     "T_gas3_C": 57.992256193210444,
+     "T_outer_C": 64.60687165136908,
+     "q_Wm2": -8.760691691626299,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 38.77894314902949,
+     "T_gas3_C": 56.87447298792742,
+     "T_outer_C": 78.38219058383093,
+     "q_Wm2": -227.08987091120468,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 47.190882059423494,
+     "T_gas3_C": 58.436102946402706,
+     "T_outer_C": 80.14652009428988,
+     "q_Wm2": -225.54762654791386,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.0
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 65.4950418251778,
+    "T_outer_max_C": 86.19421720000003,
+    "q_max_Wm2": 42.32985425993312,
+    "sf3_max": 0.0
+   },
+   "rim": {
+    "deflector": {
+     "Q_into_wall_W": 10.987269081285529,
+     "T_gas3_max_C": 111.81992048248216,
+     "T_gas3_mean_C": 74.45007562080508,
+     "T_max_C": 100.77423050000004,
+     "T_mean_C": 67.37729712438755
+    },
+    "rim_brim": {
+     "Q_into_wall_W": 9.376430690589952,
+     "T_gas3_max_C": 169.35658741300233,
+     "T_gas3_mean_C": 85.02301921641256,
+     "T_max_C": 169.54844000000003,
+     "T_mean_C": 74.86593721739625
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -3.0156444395752877,
+     "T_gas3_max_C": 71.90787019807146,
+     "T_gas3_mean_C": 66.55316045254649,
+     "T_max_C": 94.23404220000003,
+     "T_mean_C": 92.46471832604104
+    }
+   },
+   "eta_total": null,
+   "Q_pan_wall_from_gas_W": null,
+   "T_wall_C": 180.0,
+   "rim_R": 200.0,
+   "lip_drop": 15.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": null,
+   "hob": "induction",
+   "label": "Induction, Medium: flat rim deflector to r 200 with a 15 mm turned-down lip"
+  },
+  "gas_M_top": {
+   "makeup_T_C": 195.73721961573665,
+   "makeup_T_max_C": 207.1591052,
+   "makeup_flamegas_pct": 38.75253938665503,
+   "makeup_CO2_ppm_above_room": 12906.593290614243,
+   "makeup_dew_point_C": 68.04076147985904,
+   "exhaust_drawn_back_pct": 74.01182930894805,
+   "makeup_exhaust_share_pct": 75.90871796299903,
+   "T_exh_est_C": 210.23824189019018,
+   "head_shell_T_mean_C": 192.1802762214131,
+   "head_shell_T_max_C": 208.50273550000003,
+   "under_head_T_mean_C": 207.55130893558172,
+   "head_shell_flamegas_mean_pct": 37.948504878547126,
+   "forearm_T_max_C": 208.91327520000004,
+   "glass_outer_T_mean_C": 153.58084196909542,
+   "glass_outer_T_max_C": 171.83086410000004,
+   "glass_Q_from_outside_W": 28.21879442729933,
+   "glass_bands": [
+    {
+     "T_gas10_C": 155.14656215430773,
+     "T_gas3_C": 136.27533901463528,
+     "T_outer_C": 121.3912649455282,
+     "q_Wm2": 233.942129311401,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.4292908816501167
+    },
+    {
+     "T_gas10_C": 152.67412289917638,
+     "T_gas3_C": 157.8165776421985,
+     "T_outer_C": 137.18934400984543,
+     "q_Wm2": 343.18540904449463,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.4318807974973711
+    },
+    {
+     "T_gas10_C": 144.47633672572618,
+     "T_gas3_C": 175.4276193832029,
+     "T_outer_C": 152.77265615563994,
+     "q_Wm2": 528.2799420292382,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.4346645864896432
+    },
+    {
+     "T_gas10_C": 186.3112918968995,
+     "T_gas3_C": 191.017318555931,
+     "T_outer_C": 168.29938906074958,
+     "q_Wm2": 513.1039332575724,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.49222707345838945
+    },
+    {
+     "T_gas10_C": 196.7844366809115,
+     "T_gas3_C": 192.77053812219322,
+     "T_outer_C": 167.95118392932352,
+     "q_Wm2": 423.9493997741965,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5170916519055762
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 194.67549166019637,
+    "T_outer_max_C": 169.52067270000003,
+    "q_max_Wm2": 505.36847308035794,
+    "sf3_max": 0.5183983053268767
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 40.52262607395636,
+     "T_gas3_max_C": 301.7318004398369,
+     "T_gas3_mean_C": 210.30702870338231,
+     "T_max_C": 244.4327538,
+     "T_mean_C": 156.15324455840886
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 3.726566963577188,
+     "T_gas3_max_C": 190.06898643913422,
+     "T_gas3_mean_C": 160.0217304094846,
+     "T_max_C": 149.42606970000003,
+     "T_mean_C": 131.50047926794693
+    }
+   },
+   "eta_total": 0.5108468867810101,
+   "Q_pan_wall_from_gas_W": 199.52439620581808,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "top",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame, Medium: fresh-air intake under the grip head top cap (foot gap closed)"
+  },
+  "gas_H_top": {
+   "makeup_T_C": 257.2030973280831,
+   "makeup_T_max_C": 263.3173296,
+   "makeup_flamegas_pct": 46.54561093123747,
+   "makeup_CO2_ppm_above_room": 18479.413467092952,
+   "makeup_dew_point_C": 69.6622873133822,
+   "exhaust_drawn_back_pct": 75.1878574777128,
+   "makeup_exhaust_share_pct": 77.11481293883179,
+   "T_exh_est_C": 264.7062373772125,
+   "head_shell_T_mean_C": 254.52877077861817,
+   "head_shell_T_max_C": 263.87796230000004,
+   "under_head_T_mean_C": 263.36883788934136,
+   "head_shell_flamegas_mean_pct": 45.76677791321767,
+   "forearm_T_max_C": 264.0819854,
+   "glass_outer_T_mean_C": 195.51430722473205,
+   "glass_outer_T_max_C": 218.7662952,
+   "glass_Q_from_outside_W": 90.0151737563889,
+   "glass_bands": [
+    {
+     "T_gas10_C": 227.58329352748032,
+     "T_gas3_C": 186.41149278713246,
+     "T_outer_C": 153.84220793659202,
+     "q_Wm2": 551.8066115527455,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.49418704511672423
+    },
+    {
+     "T_gas10_C": 242.42317884128667,
+     "T_gas3_C": 230.54235503551203,
+     "T_outer_C": 174.12380563795634,
+     "q_Wm2": 952.786922161785,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.4983985284988902
+    },
+    {
+     "T_gas10_C": 246.60798477864446,
+     "T_gas3_C": 273.2028770797908,
+     "T_outer_C": 198.99809882977345,
+     "q_Wm2": 1714.838273218329,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.5149902101098243
+    },
+    {
+     "T_gas10_C": 299.7150489295454,
+     "T_gas3_C": 294.3561871825354,
+     "T_outer_C": 214.87948559180734,
+     "q_Wm2": 1809.549519521729,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.5852027178348946
+    },
+    {
+     "T_gas10_C": 299.3633962080315,
+     "T_gas3_C": 283.4357186625684,
+     "T_outer_C": 207.57773656129507,
+     "q_Wm2": 1319.6033426651402,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5990564125169311
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 293.20851089033505,
+    "T_outer_max_C": 212.83607240000003,
+    "q_max_Wm2": 1619.2268622838994,
+    "sf3_max": 0.6010751347768859
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 71.35903975256014,
+     "T_gas3_max_C": 474.4050721944793,
+     "T_gas3_mean_C": 301.1269288969819,
+     "T_max_C": 351.47487420000004,
+     "T_mean_C": 203.6939141300097
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 8.061449927092491,
+     "T_gas3_max_C": 272.3796176657628,
+     "T_gas3_mean_C": 212.33046981766333,
+     "T_max_C": 175.97300840000003,
+     "T_mean_C": 149.8009841069851
+    }
+   },
+   "eta_total": 0.42833880227031274,
+   "Q_pan_wall_from_gas_W": 309.18580794609466,
+   "T_wall_C": 250.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "top",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "H",
+   "hob": "gas",
+   "label": "Gas, high flame, Medium: fresh-air intake under the grip head top cap (foot gap closed)"
+  },
+  "gas_ind_top": {
+   "makeup_T_C": 98.87188761178277,
+   "makeup_T_max_C": 111.32700620000003,
+   "makeup_flamegas_pct": 0.0,
+   "makeup_CO2_ppm_above_room": 0.0,
+   "makeup_dew_point_C": 58.55176260606845,
+   "exhaust_drawn_back_pct": 70.48254269029067,
+   "makeup_exhaust_share_pct": 72.28900046487297,
+   "T_exh_est_C": 116.15461719428903,
+   "head_shell_T_mean_C": 97.24160327485006,
+   "head_shell_T_max_C": 113.66686760000005,
+   "under_head_T_mean_C": 112.3536825980082,
+   "head_shell_flamegas_mean_pct": 0.0,
+   "forearm_T_max_C": 114.37843960000004,
+   "glass_outer_T_mean_C": 93.67931623712299,
+   "glass_outer_T_max_C": 108.68937550000004,
+   "glass_Q_from_outside_W": -12.465220589646052,
+   "glass_bands": [
+    {
+     "T_gas10_C": 68.40007220492768,
+     "T_gas3_C": 73.43561737498017,
+     "T_outer_C": 68.32009345142824,
+     "q_Wm2": 69.03279536100185,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 47.234847375584394,
+     "T_gas3_C": 77.5188460926997,
+     "T_outer_C": 82.03350016576259,
+     "q_Wm2": 13.232513049383396,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 38.483794360887984,
+     "T_gas3_C": 75.22212446152878,
+     "T_outer_C": 92.38256118995933,
+     "q_Wm2": -115.31633054579235,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 37.879287220891264,
+     "T_gas3_C": 71.67239591887683,
+     "T_outer_C": 104.63827581327953,
+     "q_Wm2": -374.2776608022348,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 59.23422601024069,
+     "T_gas3_C": 76.58679708450474,
+     "T_outer_C": 105.50829150987654,
+     "q_Wm2": -405.5650331973568,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.0
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 84.72167239204282,
+    "T_outer_max_C": 107.37554300000005,
+    "q_max_Wm2": -319.4058616921109,
+    "sf3_max": 0.0
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 11.954500406978655,
+     "T_gas3_max_C": 166.52441407936163,
+     "T_gas3_mean_C": 87.49002175102777,
+     "T_max_C": 169.28857700000003,
+     "T_mean_C": 81.71482357213034
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -1.2138879229055697,
+     "T_gas3_max_C": 89.44252924167269,
+     "T_gas3_mean_C": 83.9913655776014,
+     "T_max_C": 102.36491130000002,
+     "T_mean_C": 96.51364213793786
+    }
+   },
+   "eta_total": null,
+   "Q_pan_wall_from_gas_W": null,
+   "T_wall_C": 180.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "top",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": null,
+   "hob": "induction",
+   "label": "Induction, Medium: fresh-air intake under the grip head top cap (foot gap closed)"
+  },
+  "gas_M_Q4_dr": {
+   "makeup_T_C": 131.40328173791602,
+   "makeup_T_max_C": 139.10307040000004,
+   "makeup_flamegas_pct": 29.873779446728253,
+   "makeup_CO2_ppm_above_room": 9949.508534793165,
+   "makeup_dew_point_C": 27.171526120566057,
+   "exhaust_drawn_back_pct": 1.4071342564766998e-07,
+   "makeup_exhaust_share_pct": 1.4432109810326935e-07,
+   "T_exh_est_C": 172.7494155931418,
+   "head_shell_T_mean_C": 130.92600393313805,
+   "head_shell_T_max_C": 132.86295990000002,
+   "under_head_T_mean_C": 132.82162490704133,
+   "head_shell_flamegas_mean_pct": 22.455121321576463,
+   "forearm_T_max_C": 158.33259230000004,
+   "glass_outer_T_mean_C": 135.4956072401743,
+   "glass_outer_T_max_C": 154.51183890000004,
+   "glass_Q_from_outside_W": 49.30855141582795,
+   "glass_bands": [
+    {
+     "T_gas10_C": 118.68128311414733,
+     "T_gas3_C": 146.42792079430515,
+     "T_outer_C": 112.01549383984819,
+     "q_Wm2": 968.9621107515572,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.3422166496436947
+    },
+    {
+     "T_gas10_C": 128.34725610756354,
+     "T_gas3_C": 156.12043628952492,
+     "T_outer_C": 120.11343956657848,
+     "q_Wm2": 683.3278986106437,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.3903743971709731
+    },
+    {
+     "T_gas10_C": 133.48294399249613,
+     "T_gas3_C": 168.62518482125523,
+     "T_outer_C": 134.15042535112252,
+     "q_Wm2": 767.4933314773502,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.4115339851331974
+    },
+    {
+     "T_gas10_C": 180.7441661033671,
+     "T_gas3_C": 186.65358405384933,
+     "T_outer_C": 150.60464324413385,
+     "q_Wm2": 768.5632482857048,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.4830156483012482
+    },
+    {
+     "T_gas10_C": 191.2268236574525,
+     "T_gas3_C": 185.69347261850132,
+     "T_outer_C": 148.43539480017114,
+     "q_Wm2": 583.0904876032021,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5074582219061943
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 189.62751473858248,
+    "T_outer_max_C": 151.0387892,
+    "q_max_Wm2": 713.7201594902112,
+    "sf3_max": 0.5088922138040385
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 39.017915377563604,
+     "T_gas3_max_C": 299.0126005966111,
+     "T_gas3_mean_C": 205.71483382976473,
+     "T_max_C": 243.8509219,
+     "T_mean_C": 152.9253606909443
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 2.183249343064308,
+     "T_gas3_max_C": 181.02493563672465,
+     "T_gas3_mean_C": 152.0956614518748,
+     "T_max_C": 137.41612930000002,
+     "T_mean_C": 128.22584168219944
+    }
+   },
+   "eta_total": 0.5106787482975746,
+   "Q_pan_wall_from_gas_W": 199.22174693563446,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.3,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame, Medium, draught: air drawn up at 0.3 m/s (range hood)"
+  },
+  "gas_M_Q4_fine": {
+   "makeup_T_C": 129.94303206689744,
+   "makeup_T_max_C": 137.17839610000004,
+   "makeup_flamegas_pct": 29.263902106504432,
+   "makeup_CO2_ppm_above_room": 9746.387941613635,
+   "makeup_dew_point_C": 26.976798285654922,
+   "exhaust_drawn_back_pct": 6.933047152486445e-07,
+   "makeup_exhaust_share_pct": 7.110779745565316e-07,
+   "T_exh_est_C": 170.42881119112903,
+   "head_shell_T_mean_C": 129.5129433002303,
+   "head_shell_T_max_C": 131.8047115,
+   "under_head_T_mean_C": 131.75631007057842,
+   "head_shell_flamegas_mean_pct": 22.157675432073873,
+   "forearm_T_max_C": 159.21852750000005,
+   "glass_outer_T_mean_C": 134.02224798542298,
+   "glass_outer_T_max_C": 153.11358920000004,
+   "glass_Q_from_outside_W": 48.02444054135072,
+   "glass_bands": [
+    {
+     "T_gas10_C": 118.14009751001099,
+     "T_gas3_C": 144.4575318261812,
+     "T_outer_C": 110.10175403629768,
+     "q_Wm2": 931.5051422697932,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.33338999824187654
+    },
+    {
+     "T_gas10_C": 127.77524916401428,
+     "T_gas3_C": 154.08336691321648,
+     "T_outer_C": 118.86562380063542,
+     "q_Wm2": 668.6526280315895,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.37817928259635647
+    },
+    {
+     "T_gas10_C": 133.14253854787285,
+     "T_gas3_C": 166.34770585927956,
+     "T_outer_C": 132.8825753459155,
+     "q_Wm2": 755.6736512538046,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.40015355514951834
+    },
+    {
+     "T_gas10_C": 179.07167725497195,
+     "T_gas3_C": 184.5526213945438,
+     "T_outer_C": 149.19596008193437,
+     "q_Wm2": 747.9826696673649,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.471873467107325
+    },
+    {
+     "T_gas10_C": 189.52532560351398,
+     "T_gas3_C": 183.40987754219893,
+     "T_outer_C": 147.00938382695728,
+     "q_Wm2": 564.0914121633747,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.49668298070054
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 187.38364230238517,
+    "T_outer_max_C": 149.55974690000005,
+    "q_max_Wm2": 691.553685293961,
+    "sf3_max": 0.49804958420948314
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 39.00050445332401,
+     "T_gas3_max_C": 299.75541452888507,
+     "T_gas3_mean_C": 204.26239258306327,
+     "T_max_C": 245.12229969999999,
+     "T_mean_C": 152.87661012145284
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 2.086971832951031,
+     "T_gas3_max_C": 179.06034028294462,
+     "T_gas3_mean_C": 150.66417758905158,
+     "T_max_C": 136.93448600000005,
+     "T_mean_C": 128.02330313494755
+    }
+   },
+   "eta_total": 0.511724085595653,
+   "Q_pan_wall_from_gas_W": 201.1033540721753,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Check: gas, medium flame, Medium, all mesh sizes divided by 1.5"
+  },
+  "gas_M_Q4_big": {
+   "makeup_T_C": 128.97411764542267,
+   "makeup_T_max_C": 136.1332468,
+   "makeup_flamegas_pct": 29.094304090068597,
+   "makeup_CO2_ppm_above_room": 9689.903059443925,
+   "makeup_dew_point_C": 26.92043551178506,
+   "exhaust_drawn_back_pct": 2.1640169353156893e-06,
+   "makeup_exhaust_share_pct": 2.2194939640812836e-06,
+   "T_exh_est_C": 165.8826341763535,
+   "head_shell_T_mean_C": 127.60294412772461,
+   "head_shell_T_max_C": 129.40842130000004,
+   "under_head_T_mean_C": 129.38094143542827,
+   "head_shell_flamegas_mean_pct": 22.21678216249896,
+   "forearm_T_max_C": 153.1512654,
+   "glass_outer_T_mean_C": 132.45561832123326,
+   "glass_outer_T_max_C": 151.41331000000002,
+   "glass_Q_from_outside_W": 48.911211196271815,
+   "glass_bands": [
+    {
+     "T_gas10_C": 117.75640201100545,
+     "T_gas3_C": 143.36214128169223,
+     "T_outer_C": 108.38349632808098,
+     "q_Wm2": 941.717211506709,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.33212845712048594
+    },
+    {
+     "T_gas10_C": 127.6388642275216,
+     "T_gas3_C": 152.70939190525698,
+     "T_outer_C": 117.18350203585736,
+     "q_Wm2": 687.3189002296784,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.37784273160909887
+    },
+    {
+     "T_gas10_C": 133.0846490007205,
+     "T_gas3_C": 165.2166936222765,
+     "T_outer_C": 131.16662713681967,
+     "q_Wm2": 764.4616449462666,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.39975986236838706
+    },
+    {
+     "T_gas10_C": 178.3100679567581,
+     "T_gas3_C": 183.1144582219725,
+     "T_outer_C": 147.55644920324178,
+     "q_Wm2": 757.1047441367898,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.4701896956631122
+    },
+    {
+     "T_gas10_C": 188.55279527395575,
+     "T_gas3_C": 182.42047453381613,
+     "T_outer_C": 145.62991602842007,
+     "q_Wm2": 585.2196245454402,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.49452435854606375
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 186.15339178167596,
+    "T_outer_max_C": 148.23213750000002,
+    "q_max_Wm2": 714.4523550620839,
+    "sf3_max": 0.4959161172922713
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 38.352046734227244,
+     "T_gas3_max_C": 296.79453586157524,
+     "T_gas3_mean_C": 203.4815211188096,
+     "T_max_C": 241.83809559999997,
+     "T_mean_C": 151.9925153009338
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 1.9082624352164048,
+     "T_gas3_max_C": 177.88701374201827,
+     "T_gas3_mean_C": 149.7156026234049,
+     "T_max_C": 136.28433390000004,
+     "T_mean_C": 127.6454724402622
+    }
+   },
+   "eta_total": 0.510803666258198,
+   "Q_pan_wall_from_gas_W": 199.44659926475634,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Check: gas, medium flame, Medium, larger room (r 600, top 700 mm above the glass)"
+  },
+  "gas_M_Q4_cold": {
+   "makeup_T_C": 130.52183742975325,
+   "makeup_T_max_C": 137.9270143,
+   "makeup_flamegas_pct": 29.552219128859647,
+   "makeup_CO2_ppm_above_room": 9842.412372662435,
+   "makeup_dew_point_C": 27.068988769306088,
+   "exhaust_drawn_back_pct": 4.0796833676509624e-07,
+   "makeup_exhaust_share_pct": 4.184279079270004e-07,
+   "T_exh_est_C": 171.95430314580872,
+   "head_shell_T_mean_C": 130.1958733710697,
+   "head_shell_T_max_C": 132.129003,
+   "under_head_T_mean_C": 132.09704461615348,
+   "head_shell_flamegas_mean_pct": 22.263538268217275,
+   "forearm_T_max_C": 157.64540550000004,
+   "glass_outer_T_mean_C": 134.96369662064276,
+   "glass_outer_T_max_C": 154.12131470000003,
+   "glass_Q_from_outside_W": 48.88918502840443,
+   "glass_bands": [
+    {
+     "T_gas10_C": 118.3115826043674,
+     "T_gas3_C": 145.10154446537186,
+     "T_outer_C": 111.31727773281817,
+     "q_Wm2": 955.9708516486157,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.33716771372653453
+    },
+    {
+     "T_gas10_C": 127.87964772593106,
+     "T_gas3_C": 154.73517795047974,
+     "T_outer_C": 119.45329852758942,
+     "q_Wm2": 671.571992330907,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.38469960894259303
+    },
+    {
+     "T_gas10_C": 132.59026104453102,
+     "T_gas3_C": 167.08789282119358,
+     "T_outer_C": 133.45907977696356,
+     "q_Wm2": 753.3064090958372,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.40524399519759974
+    },
+    {
+     "T_gas10_C": 178.95298326176822,
+     "T_gas3_C": 185.76216320905283,
+     "T_outer_C": 150.2103808529243,
+     "q_Wm2": 768.110663108719,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.4780414290531725
+    },
+    {
+     "T_gas10_C": 190.78244298699005,
+     "T_gas3_C": 185.5286190393128,
+     "T_outer_C": 148.1786264148682,
+     "q_Wm2": 589.6054753518896,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5050851048496575
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 189.30666556660898,
+    "T_outer_max_C": 150.76278870000004,
+    "q_max_Wm2": 719.1843050141304,
+    "sf3_max": 0.5065250599449421
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 39.097137510169134,
+     "T_gas3_max_C": 298.9441580522564,
+     "T_gas3_mean_C": 205.9680386902798,
+     "T_max_C": 243.74361410000006,
+     "T_mean_C": 153.1933087259801
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 2.1970719881887346,
+     "T_gas3_max_C": 181.0211947113957,
+     "T_gas3_mean_C": 152.31045486554564,
+     "T_max_C": 137.45462660000004,
+     "T_mean_C": 128.25590751728691
+    }
+   },
+   "eta_total": 0.5106781990842044,
+   "Q_pan_wall_from_gas_W": 199.22075835156795,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Check: gas, medium flame, Medium, cold start (from rest) instead of the trap state"
+  },
+  "gas_M_topdn": {
+   "makeup_T_C": 137.8250318603586,
+   "makeup_T_max_C": 145.39059960000003,
+   "makeup_flamegas_pct": 23.744296165767242,
+   "makeup_CO2_ppm_above_room": 7908.074630303633,
+   "makeup_dew_point_C": 47.34100201769729,
+   "exhaust_drawn_back_pct": 42.47992455830047,
+   "makeup_exhaust_share_pct": 43.56859481686352,
+   "T_exh_est_C": 170.21085711396293,
+   "head_shell_T_mean_C": 139.4769907373019,
+   "head_shell_T_max_C": 147.49306640000003,
+   "under_head_T_mean_C": 146.53925900826854,
+   "head_shell_flamegas_mean_pct": 24.007686706910146,
+   "forearm_T_max_C": 158.42552980000005,
+   "glass_outer_T_mean_C": 132.51670574465388,
+   "glass_outer_T_max_C": 153.48993060000004,
+   "glass_Q_from_outside_W": 34.477246009765835,
+   "glass_bands": [
+    {
+     "T_gas10_C": 142.17830749368468,
+     "T_gas3_C": 127.19443222976732,
+     "T_outer_C": 100.02753962880539,
+     "q_Wm2": 380.7676196074635,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.42532781073483356
+    },
+    {
+     "T_gas10_C": 158.54207762102675,
+     "T_gas3_C": 129.6069091543139,
+     "T_outer_C": 110.81392359423253,
+     "q_Wm2": 225.35764973831465,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.43427807863446394
+    },
+    {
+     "T_gas10_C": 159.54667387642712,
+     "T_gas3_C": 170.02163193361943,
+     "T_outer_C": 132.04917702807217,
+     "q_Wm2": 642.8079388057885,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.44561434907403846
+    },
+    {
+     "T_gas10_C": 187.9789476492954,
+     "T_gas3_C": 186.95201422988583,
+     "T_outer_C": 149.77378024350682,
+     "q_Wm2": 702.2169644846032,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.49305281760741454
+    },
+    {
+     "T_gas10_C": 191.90270696308923,
+     "T_gas3_C": 185.3127475201735,
+     "T_outer_C": 148.45692029538318,
+     "q_Wm2": 564.5637978638235,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5113934865217026
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 188.99138163855397,
+    "T_outer_max_C": 150.67909990000004,
+    "q_max_Wm2": 675.7757480303435,
+    "sf3_max": 0.5125786241061545
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 39.15807913089713,
+     "T_gas3_max_C": 301.6442659345436,
+     "T_gas3_mean_C": 205.629000330244,
+     "T_max_C": 244.20942620000005,
+     "T_mean_C": 152.93689855776086
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 2.141153373662273,
+     "T_gas3_max_C": 180.66040156232333,
+     "T_gas3_mean_C": 151.30687262828977,
+     "T_max_C": 137.7946152,
+     "T_mean_C": 128.13711203882073
+    }
+   },
+   "eta_total": 0.5107651404030386,
+   "Q_pan_wall_from_gas_W": 199.37725272546936,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "top",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame, Medium: (d1) intake under the head top cap, seam aimed 30 deg DOWN along the dome (exhaust curtain)"
+  },
+  "gas_H_topdn": {
+   "makeup_T_C": 234.64612675490815,
+   "makeup_T_max_C": 244.0211508,
+   "makeup_flamegas_pct": 35.256092824192386,
+   "makeup_CO2_ppm_above_room": 13997.279302981937,
+   "makeup_dew_point_C": 53.952465437979185,
+   "exhaust_drawn_back_pct": 50.39592451398132,
+   "makeup_exhaust_share_pct": 51.6870976909806,
+   "T_exh_est_C": 257.9432787283245,
+   "head_shell_T_mean_C": 235.87788758648898,
+   "head_shell_T_max_C": 246.61978,
+   "under_head_T_mean_C": 245.1306026622159,
+   "head_shell_flamegas_mean_pct": 35.39334015387357,
+   "forearm_T_max_C": 252.7443167,
+   "glass_outer_T_mean_C": 185.505966396007,
+   "glass_outer_T_max_C": 203.82617980000003,
+   "glass_Q_from_outside_W": 64.61276767039388,
+   "glass_bands": [
+    {
+     "T_gas10_C": 248.542262850981,
+     "T_gas3_C": 212.7136843454258,
+     "T_outer_C": 156.54497657518127,
+     "q_Wm2": 851.3588554628134,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.4674131441786728
+    },
+    {
+     "T_gas10_C": 261.13659578676953,
+     "T_gas3_C": 224.8522033922845,
+     "T_outer_C": 168.1085791254003,
+     "q_Wm2": 799.2342204690538,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.47923595784222783
+    },
+    {
+     "T_gas10_C": 282.70365460296836,
+     "T_gas3_C": 260.631028161454,
+     "T_outer_C": 187.86331969167705,
+     "q_Wm2": 1265.1945691757273,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.5110357692613258
+    },
+    {
+     "T_gas10_C": 288.71349942613733,
+     "T_gas3_C": 267.6839377952936,
+     "T_outer_C": 200.22526261701105,
+     "q_Wm2": 1137.6402378531993,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.5368986038805574
+    },
+    {
+     "T_gas10_C": 282.4218682744769,
+     "T_gas3_C": 249.06797939979856,
+     "T_outer_C": 194.8070557131678,
+     "q_Wm2": 765.6211991845013,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5381748139523019
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 261.1474713344152,
+    "T_outer_max_C": 198.9542409,
+    "q_max_Wm2": 994.8958911279977,
+    "sf3_max": 0.5396569155098828
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 66.32084256991429,
+     "T_gas3_max_C": 474.2220425889949,
+     "T_gas3_mean_C": 288.15184376173045,
+     "T_max_C": 350.7091927,
+     "T_mean_C": 195.17348297306714
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 5.365532367094435,
+     "T_gas3_max_C": 236.58579727263208,
+     "T_gas3_mean_C": 188.48418905086777,
+     "T_max_C": 165.82862290000003,
+     "T_mean_C": 144.27432022298171
+    }
+   },
+   "eta_total": 0.4282502357906161,
+   "Q_pan_wall_from_gas_W": 308.8758252671564,
+   "T_wall_C": 250.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "top",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "H",
+   "hob": "gas",
+   "label": "Gas, high flame, Medium: (d1) intake under the head top cap, seam aimed 30 deg DOWN along the dome (exhaust curtain)"
+  },
+  "gas_ind_topdn": {
+   "makeup_T_C": 48.26914585706493,
+   "makeup_T_max_C": 49.9866935,
+   "makeup_flamegas_pct": 0.0,
+   "makeup_CO2_ppm_above_room": 0.0,
+   "makeup_dew_point_C": 37.677780299551955,
+   "exhaust_drawn_back_pct": 33.93195936445277,
+   "makeup_exhaust_share_pct": 34.80180206642049,
+   "T_exh_est_C": 78.28755952999606,
+   "head_shell_T_mean_C": 48.325310914657145,
+   "head_shell_T_max_C": 50.15179020000005,
+   "under_head_T_mean_C": 50.13847492575039,
+   "head_shell_flamegas_mean_pct": 0.0,
+   "forearm_T_max_C": 57.02832540000003,
+   "glass_outer_T_mean_C": 74.36546399917493,
+   "glass_outer_T_max_C": 91.2415231,
+   "glass_Q_from_outside_W": 1.4360318412186945,
+   "glass_bands": [
+    {
+     "T_gas10_C": 70.99371537249344,
+     "T_gas3_C": 66.09833908368716,
+     "T_outer_C": 48.11726252396111,
+     "q_Wm2": 285.8828163479187,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 67.65972433716524,
+     "T_gas3_C": 72.47557137731904,
+     "T_outer_C": 64.90404006774256,
+     "q_Wm2": 340.810510290733,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 59.11499939129054,
+     "T_gas3_C": 68.7791151528014,
+     "T_outer_C": 70.61643533006266,
+     "q_Wm2": -2.09576312154,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 65.56153545218757,
+     "T_gas3_C": 73.8172082758074,
+     "T_outer_C": 85.87123271364784,
+     "q_Wm2": -150.02794843764912,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 69.75747253376171,
+     "T_gas3_C": 73.7330588774182,
+     "T_outer_C": 87.10765749947818,
+     "q_Wm2": -166.94176515915038,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.0
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 76.54482486766616,
+    "T_outer_max_C": 91.2415231,
+    "q_max_Wm2": 18.254107634113623,
+    "sf3_max": 0.0
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 11.537866604835724,
+     "T_gas3_max_C": 166.54528470184152,
+     "T_gas3_mean_C": 85.02649470179426,
+     "T_max_C": 169.29058230000004,
+     "T_mean_C": 80.1601016428387
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -2.333554544116396,
+     "T_gas3_max_C": 81.52172503625277,
+     "T_gas3_mean_C": 77.17700953612056,
+     "T_max_C": 95.6712761,
+     "T_mean_C": 94.00328842391973
+    }
+   },
+   "eta_total": null,
+   "Q_pan_wall_from_gas_W": null,
+   "T_wall_C": 180.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "top",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": null,
+   "hob": "induction",
+   "label": "Induction, Medium: (d1) intake under the head top cap, seam aimed 30 deg down along the dome"
+  },
+  "gas_M_visor": {
+   "makeup_T_C": 120.06495162219358,
+   "makeup_T_max_C": 150.40754610000005,
+   "makeup_flamegas_pct": 24.362180638215253,
+   "makeup_CO2_ppm_above_room": 8113.862011277651,
+   "makeup_dew_point_C": 25.334822939701837,
+   "exhaust_drawn_back_pct": -4.908678374030085e-18,
+   "makeup_exhaust_share_pct": -5.034506646244986e-18,
+   "T_exh_est_C": 159.67568157264006,
+   "head_shell_T_mean_C": 132.80797883842874,
+   "head_shell_T_max_C": 134.59172490000003,
+   "under_head_T_mean_C": 134.56623203061278,
+   "head_shell_flamegas_mean_pct": 22.31923645883421,
+   "forearm_T_max_C": 155.12069300000002,
+   "glass_outer_T_mean_C": 125.66981763549576,
+   "glass_outer_T_max_C": 146.78073340000003,
+   "glass_Q_from_outside_W": 32.49278002344281,
+   "glass_bands": [
+    {
+     "T_gas10_C": 153.3664104325211,
+     "T_gas3_C": 131.2401768620701,
+     "T_outer_C": 94.95420958992263,
+     "q_Wm2": 451.0793103977665,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.40276352469034316
+    },
+    {
+     "T_gas10_C": 151.65100982588595,
+     "T_gas3_C": 123.59010508852072,
+     "T_outer_C": 104.09896515949676,
+     "q_Wm2": 213.19093363006,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.40820762068890787
+    },
+    {
+     "T_gas10_C": 165.29489912865762,
+     "T_gas3_C": 162.42671440633012,
+     "T_outer_C": 124.44922481991263,
+     "q_Wm2": 578.4329464822614,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.43180734137661103
+    },
+    {
+     "T_gas10_C": 186.50856753193165,
+     "T_gas3_C": 181.83826137714186,
+     "T_outer_C": 143.02970892621417,
+     "q_Wm2": 665.7028573790932,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.47197778164353055
+    },
+    {
+     "T_gas10_C": 187.6446514825381,
+     "T_gas3_C": 177.81674619997528,
+     "T_outer_C": 141.4518079552396,
+     "q_Wm2": 515.5789825221552,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.48393313637813784
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 182.5972266461,
+    "T_outer_max_C": 144.1652952,
+    "q_max_Wm2": 649.8632118842766,
+    "sf3_max": 0.48536996566320756
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 37.77729331046243,
+     "T_gas3_max_C": 298.92615545972717,
+     "T_gas3_mean_C": 201.20698384944436,
+     "T_max_C": 243.86513839999998,
+     "T_mean_C": 150.11745658440253
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 1.357409021563786,
+     "T_gas3_max_C": 172.3530276300826,
+     "T_gas3_mean_C": 144.71318765451048,
+     "T_max_C": 134.221855,
+     "T_mean_C": 126.46706236247913
+    }
+   },
+   "eta_total": 0.5104685581211178,
+   "Q_pan_wall_from_gas_W": 198.84340461801193,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "visor",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame, Medium: (d2) visor intake: disc r 70-110 at z +10..+14 round the drum, inlet on its outer edge, drum foot sealed, 8.5 mm chimney gap"
+  },
+  "gas_M_visor2": {
+   "makeup_T_C": 90.04767421370309,
+   "makeup_T_max_C": 120.20948180000005,
+   "makeup_flamegas_pct": 16.07889563818132,
+   "makeup_CO2_ppm_above_room": 5355.101106889044,
+   "makeup_dew_point_C": 22.186940597828254,
+   "exhaust_drawn_back_pct": 4.501369200989818e-14,
+   "makeup_exhaust_share_pct": 4.61675732786677e-14,
+   "T_exh_est_C": 132.23357703647363,
+   "head_shell_T_mean_C": 127.81815916055014,
+   "head_shell_T_max_C": 128.41372710000002,
+   "under_head_T_mean_C": 128.27422699363382,
+   "head_shell_flamegas_mean_pct": 20.596463243726422,
+   "forearm_T_max_C": 144.7178558,
+   "glass_outer_T_mean_C": 111.48158525134178,
+   "glass_outer_T_max_C": 127.37669830000004,
+   "glass_Q_from_outside_W": 35.99741031986747,
+   "glass_bands": [
+    {
+     "T_gas10_C": 156.27415526501846,
+     "T_gas3_C": 123.52701873102323,
+     "T_outer_C": 79.77743419542684,
+     "q_Wm2": 507.1234627400272,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.3922202443158352
+    },
+    {
+     "T_gas10_C": 165.48415198425087,
+     "T_gas3_C": 153.02002262232125,
+     "T_outer_C": 99.8373111913102,
+     "q_Wm2": 751.1572442149651,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.40060468481744976
+    },
+    {
+     "T_gas10_C": 174.34446341905922,
+     "T_gas3_C": 160.459925378081,
+     "T_outer_C": 111.57279811060462,
+     "q_Wm2": 700.9702180858857,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.4197862629937352
+    },
+    {
+     "T_gas10_C": 176.54789177163792,
+     "T_gas3_C": 160.82426453865097,
+     "T_outer_C": 123.6692603046827,
+     "q_Wm2": 454.2849744625476,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.4354966697266822
+    },
+    {
+     "T_gas10_C": 172.61177887395107,
+     "T_gas3_C": 151.96021895254188,
+     "T_outer_C": 123.0230798068795,
+     "q_Wm2": 351.8439850725511,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.43739216086779925
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 158.13872030652234,
+    "T_outer_max_C": 124.59701530000001,
+    "q_max_Wm2": 426.4729905370314,
+    "sf3_max": 0.4382973330197839
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 35.46885945580386,
+     "T_gas3_max_C": 300.8111103076514,
+     "T_gas3_mean_C": 193.07969141932912,
+     "T_max_C": 246.2705889,
+     "T_mean_C": 144.64443275925427
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -0.3803616449680137,
+     "T_gas3_max_C": 146.12525650200115,
+     "T_gas3_mean_C": 127.86240348026834,
+     "T_max_C": 127.15738170000003,
+     "T_mean_C": 122.74503886674586
+    }
+   },
+   "eta_total": 0.5101425023152183,
+   "Q_pan_wall_from_gas_W": 198.25650416739288,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "visor",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame, Medium: (d2b) visor intake: disc r 85-125 at z +12..+16, inlet on its top face r 105-125, 23.5 mm chimney gap"
+  },
+  "gas_H_visor2": {
+   "makeup_T_C": 179.15188290635774,
+   "makeup_T_max_C": 218.40328150000005,
+   "makeup_flamegas_pct": 27.471077642861356,
+   "makeup_CO2_ppm_above_room": 10906.493480105062,
+   "makeup_dew_point_C": 28.089280910068396,
+   "exhaust_drawn_back_pct": 6.226601734425078e-14,
+   "makeup_exhaust_share_pct": 6.386210089972576e-14,
+   "T_exh_est_C": 221.35966064375316,
+   "head_shell_T_mean_C": 215.15977378445396,
+   "head_shell_T_max_C": 215.9014907,
+   "under_head_T_mean_C": 215.71883286523428,
+   "head_shell_flamegas_mean_pct": 30.64705611695257,
+   "forearm_T_max_C": 237.7536996,
+   "glass_outer_T_mean_C": 167.00178830263184,
+   "glass_outer_T_max_C": 179.62065190000004,
+   "glass_Q_from_outside_W": 69.917478914928,
+   "glass_bands": [
+    {
+     "T_gas10_C": 254.77298137968776,
+     "T_gas3_C": 213.9954325139032,
+     "T_outer_C": 138.64848107488834,
+     "q_Wm2": 1033.087242458198,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.4694209248904827
+    },
+    {
+     "T_gas10_C": 266.7923098780956,
+     "T_gas3_C": 248.73949805298346,
+     "T_outer_C": 161.25207389990067,
+     "q_Wm2": 1519.7284742778968,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.4764398282772997
+    },
+    {
+     "T_gas10_C": 273.3816916871279,
+     "T_gas3_C": 252.5243909460196,
+     "T_outer_C": 169.7325383466074,
+     "q_Wm2": 1370.8941763385062,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.4894901610022392
+    },
+    {
+     "T_gas10_C": 269.99501574782744,
+     "T_gas3_C": 239.87742902941054,
+     "T_outer_C": 175.96869353612212,
+     "q_Wm2": 884.7255779607642,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.4957991791266846
+    },
+    {
+     "T_gas10_C": 261.4589012479633,
+     "T_gas3_C": 218.62793169553404,
+     "T_outer_C": 171.5851618222746,
+     "q_Wm2": 580.513203177163,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.49640293224304266
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 230.3074230717494,
+    "T_outer_max_C": 174.87031790000003,
+    "q_max_Wm2": 754.0691608755992,
+    "sf3_max": 0.49658809895759204
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 63.84791351297177,
+     "T_gas3_max_C": 475.81900601987195,
+     "T_gas3_mean_C": 280.2998471570008,
+     "T_max_C": 354.282905,
+     "T_mean_C": 190.24823625629836
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 3.2621108789972033,
+     "T_gas3_max_C": 208.2333689308632,
+     "T_gas3_mean_C": 171.63536197697707,
+     "T_max_C": 150.78876740000004,
+     "T_mean_C": 139.90772839307374
+    }
+   },
+   "eta_total": 0.42809039268612364,
+   "Q_pan_wall_from_gas_W": 308.31637440143265,
+   "T_wall_C": 250.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "visor",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "H",
+   "hob": "gas",
+   "label": "Gas, high flame, Medium: (d2b) visor intake: disc r 85-125 at z +12..+16, inlet on its top face r 105-125, 23.5 mm chimney gap"
+  },
+  "gas_ind_visor2": {
+   "makeup_T_C": 25.31585127276429,
+   "makeup_T_max_C": 27.64481040000004,
+   "makeup_flamegas_pct": 0.0,
+   "makeup_CO2_ppm_above_room": 0.0,
+   "makeup_dew_point_C": 13.862327401449818,
+   "exhaust_drawn_back_pct": 7.936258761128075e-09,
+   "makeup_exhaust_share_pct": 8.139723676181407e-09,
+   "T_exh_est_C": 59.40747705399702,
+   "head_shell_T_mean_C": 48.03963014184522,
+   "head_shell_T_max_C": 48.44407970000003,
+   "under_head_T_mean_C": 48.44146124306859,
+   "head_shell_flamegas_mean_pct": 0.0,
+   "forearm_T_max_C": 57.35052030000003,
+   "glass_outer_T_mean_C": 62.93664371762787,
+   "glass_outer_T_max_C": 82.8995089,
+   "glass_Q_from_outside_W": 2.2409443297864775,
+   "glass_bands": [
+    {
+     "T_gas10_C": 55.32916229410417,
+     "T_gas3_C": 42.421960343762265,
+     "T_outer_C": 31.748725280995625,
+     "q_Wm2": 114.02956172231418,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 49.75480092566018,
+     "T_gas3_C": 57.93277035299748,
+     "T_outer_C": 47.93582055319163,
+     "q_Wm2": 127.963276693161,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 38.79025031399306,
+     "T_gas3_C": 64.66485327319685,
+     "T_outer_C": 61.39565498785638,
+     "q_Wm2": 105.18371673702302,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 37.8688396651668,
+     "T_gas3_C": 67.1752123614845,
+     "T_outer_C": 76.32123317865744,
+     "q_Wm2": -68.2202088245379,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 60.36050782272049,
+     "T_gas3_C": 73.2320606685908,
+     "T_outer_C": 78.22256875762287,
+     "q_Wm2": -56.475767781474104,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.0
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 76.23719741193386,
+    "T_outer_max_C": 82.8995089,
+    "q_max_Wm2": 149.8867378255436,
+    "sf3_max": 0.0
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 11.632423132418516,
+     "T_gas3_max_C": 166.40190743998673,
+     "T_gas3_mean_C": 85.93511070600445,
+     "T_max_C": 170.00441820000003,
+     "T_mean_C": 80.63639805647678
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -2.3756363553889734,
+     "T_gas3_max_C": 84.5843927549453,
+     "T_gas3_mean_C": 78.83021134830076,
+     "T_max_C": 96.24518160000002,
+     "T_mean_C": 93.90558532477516
+    }
+   },
+   "eta_total": null,
+   "Q_pan_wall_from_gas_W": null,
+   "T_wall_C": 180.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "visor",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": null,
+   "hob": "induction",
+   "label": "Induction, Medium: (d2b) visor intake: disc r 85-125, inlet on its top face r 105-125"
+  },
+  "gas_M_visor3": {
+   "makeup_T_C": 95.75444394963245,
+   "makeup_T_max_C": 107.06943440000003,
+   "makeup_flamegas_pct": 17.57231148643771,
+   "makeup_CO2_ppm_above_room": 5852.485569230638,
+   "makeup_dew_point_C": 26.297463812697117,
+   "exhaust_drawn_back_pct": 6.223882851289112,
+   "makeup_exhaust_share_pct": 6.383466837522575,
+   "T_exh_est_C": 138.2983804015596,
+   "head_shell_T_mean_C": 75.13453188030464,
+   "head_shell_T_max_C": 75.61312880000003,
+   "under_head_T_mean_C": 75.60614949649245,
+   "head_shell_flamegas_mean_pct": 10.525808955465287,
+   "forearm_T_max_C": 101.0651441,
+   "glass_outer_T_mean_C": 119.27176715086952,
+   "glass_outer_T_max_C": 141.3171309,
+   "glass_Q_from_outside_W": 52.41858205286006,
+   "glass_bands": [
+    {
+     "T_gas10_C": 142.755040519649,
+     "T_gas3_C": 109.55944567400348,
+     "T_outer_C": 78.9633469357508,
+     "q_Wm2": 353.95664798047534,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.4121096896455553
+    },
+    {
+     "T_gas10_C": 134.40872039266424,
+     "T_gas3_C": 148.064805591582,
+     "T_outer_C": 101.51081430760857,
+     "q_Wm2": 710.9508761544046,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.40155613517297745
+    },
+    {
+     "T_gas10_C": 135.84726413769673,
+     "T_gas3_C": 166.58773012039873,
+     "T_outer_C": 119.74467545170695,
+     "q_Wm2": 968.3842274369321,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.41332095355166965
+    },
+    {
+     "T_gas10_C": 180.4404053903374,
+     "T_gas3_C": 183.87477533274352,
+     "T_outer_C": 137.08848524582248,
+     "q_Wm2": 986.5255751858421,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.48284465642508284
+    },
+    {
+     "T_gas10_C": 186.77018928310153,
+     "T_gas3_C": 179.9731651648912,
+     "T_outer_C": 133.25513664875444,
+     "q_Wm2": 727.7453670674463,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5030054759885343
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 184.86188961802253,
+    "T_outer_max_C": 136.70075560000004,
+    "q_max_Wm2": 895.3455212963953,
+    "sf3_max": 0.504441708960341
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 38.383856576409066,
+     "T_gas3_max_C": 300.8301716971624,
+     "T_gas3_mean_C": 203.09785345268946,
+     "T_max_C": 245.97737640000003,
+     "T_mean_C": 151.51170734231965
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 1.0781652219158837,
+     "T_gas3_max_C": 174.1818779689583,
+     "T_gas3_mean_C": 145.85136101750635,
+     "T_max_C": 133.43253300000003,
+     "T_mean_C": 125.87298117471575
+    }
+   },
+   "eta_total": 0.5097648720606212,
+   "Q_pan_wall_from_gas_W": 197.57676970911814,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "visor",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame, Medium: (d2c) visor intake: disc r 85-125 at z +12..+16, inlet on its top face r 92-112, 12 mm fence at the outer edge, 23.5 mm chimney"
+  },
+  "gas_ind_visor3": {
+   "makeup_T_C": 33.55931934365458,
+   "makeup_T_max_C": 40.14486700000003,
+   "makeup_flamegas_pct": 0.0,
+   "makeup_CO2_ppm_above_room": 0.0,
+   "makeup_dew_point_C": 23.97186972378762,
+   "exhaust_drawn_back_pct": 11.820482027370934,
+   "makeup_exhaust_share_pct": 12.1234875069838,
+   "T_exh_est_C": 67.28168960977756,
+   "head_shell_T_mean_C": 36.50995579537737,
+   "head_shell_T_max_C": 36.59793810000002,
+   "under_head_T_mean_C": 36.59667792297487,
+   "head_shell_flamegas_mean_pct": 0.0,
+   "forearm_T_max_C": 49.41079810000002,
+   "glass_outer_T_mean_C": 67.30874922442534,
+   "glass_outer_T_max_C": 87.68062700000002,
+   "glass_Q_from_outside_W": 0.8695626059366548,
+   "glass_bands": [
+    {
+     "T_gas10_C": 51.070909520817665,
+     "T_gas3_C": 50.54150656908341,
+     "T_outer_C": 37.45761370235354,
+     "q_Wm2": 139.6832867268302,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 35.10173603410585,
+     "T_gas3_C": 61.0124346909396,
+     "T_outer_C": 53.76791104289703,
+     "q_Wm2": 163.9359904098441,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 33.54077824192118,
+     "T_gas3_C": 64.24497528106482,
+     "T_outer_C": 65.4872982419831,
+     "q_Wm2": 71.98786312533201,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 36.02192785529496,
+     "T_gas3_C": 66.80561615802237,
+     "T_outer_C": 79.90122544667307,
+     "q_Wm2": -119.48495386612286,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 60.18548823002731,
+     "T_gas3_C": 73.62061203324524,
+     "T_outer_C": 81.89447887101056,
+     "q_Wm2": -103.13219384973831,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.0
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 77.43696836144625,
+    "T_outer_max_C": 87.68062700000002,
+    "q_max_Wm2": 153.94099368417662,
+    "sf3_max": 0.0
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 11.716842420481882,
+     "T_gas3_max_C": 166.18080470021954,
+     "T_gas3_mean_C": 86.17403277200854,
+     "T_max_C": 170.74072510000002,
+     "T_mean_C": 80.919153545016
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -2.2570623438002557,
+     "T_gas3_max_C": 85.26520876266918,
+     "T_gas3_mean_C": 79.42873391645911,
+     "T_max_C": 96.36413780000004,
+     "T_mean_C": 94.172467709583
+    }
+   },
+   "eta_total": null,
+   "Q_pan_wall_from_gas_W": null,
+   "T_wall_C": 180.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "visor",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": null,
+   "hob": "induction",
+   "label": "Induction, Medium: (d2c) visor intake: disc r 85-125, inlet on its top face r 92-112, 12 mm fence at the outer edge"
+  },
+  "gas_M_visor2R": {
+   "makeup_T_C": 97.70059413264738,
+   "makeup_T_max_C": 120.51259860000005,
+   "makeup_flamegas_pct": 18.884918952229732,
+   "makeup_CO2_ppm_above_room": 6289.65151962602,
+   "makeup_dew_point_C": 23.31349919883013,
+   "exhaust_drawn_back_pct": 1.7794506105720445e-15,
+   "makeup_exhaust_share_pct": 1.825065635993154e-15,
+   "T_exh_est_C": 136.77180044704542,
+   "head_shell_T_mean_C": 125.46219942155336,
+   "head_shell_T_max_C": 126.2182995,
+   "under_head_T_mean_C": 126.20876402908566,
+   "head_shell_flamegas_mean_pct": 21.457838003812764,
+   "forearm_T_max_C": 135.42976750000003,
+   "glass_outer_T_mean_C": 109.67205732573126,
+   "glass_outer_T_max_C": 129.39846160000002,
+   "glass_Q_from_outside_W": 19.963307671701134,
+   "glass_bands": [
+    {
+     "T_gas10_C": 124.37664260741867,
+     "T_gas3_C": 117.75181386944749,
+     "T_outer_C": 83.19562473698366,
+     "q_Wm2": 487.31473041424573,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.37770191102867073
+    },
+    {
+     "T_gas10_C": 116.66253057748916,
+     "T_gas3_C": 103.0253159207343,
+     "T_outer_C": 89.96926121798364,
+     "q_Wm2": 134.21232182498954,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.3784240496206689
+    },
+    {
+     "T_gas10_C": 137.42877238295893,
+     "T_gas3_C": 122.32870730589921,
+     "T_outer_C": 104.93003489070769,
+     "q_Wm2": 224.3563154421636,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.3924237199154663
+    },
+    {
+     "T_gas10_C": 134.2079930415652,
+     "T_gas3_C": 149.2823127742651,
+     "T_outer_C": 125.92475048817654,
+     "q_Wm2": 392.247557212139,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.4017165696149638
+    },
+    {
+     "T_gas10_C": 152.54556787795912,
+     "T_gas3_C": 152.42757539664038,
+     "T_outer_C": 127.75048523259927,
+     "q_Wm2": 408.18934408132344,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.4319509430438166
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 153.32725446900744,
+    "T_outer_max_C": 128.30808380000002,
+    "q_max_Wm2": 434.657394888129,
+    "sf3_max": 0.44109472269039207
+   },
+   "rim": {
+    "deflector": {
+     "Q_into_wall_W": 60.14945004414774,
+     "T_gas3_max_C": 289.0717789198501,
+     "T_gas3_mean_C": 196.90797437101162,
+     "T_max_C": 245.74454450000007,
+     "T_mean_C": 163.45593658103144
+    },
+    "rim_brim": {
+     "Q_into_wall_W": 31.69183786259339,
+     "T_gas3_max_C": 300.0686242627735,
+     "T_gas3_mean_C": 189.8223792823289,
+     "T_max_C": 232.3975335,
+     "T_mean_C": 141.06950664231096
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 0.8039819887954213,
+     "T_gas3_max_C": 150.81236340807692,
+     "T_gas3_mean_C": 138.19778615868103,
+     "T_max_C": 129.7220461,
+     "T_mean_C": 125.29609693023613
+    }
+   },
+   "eta_total": 0.5075553476761865,
+   "Q_pan_wall_from_gas_W": 193.59962581713572,
+   "T_wall_C": 230.0,
+   "rim_R": 200.0,
+   "lip_drop": 15.0,
+   "intake": "visor",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame, Medium: (d2b) visor intake combined with the r 200 deflector and its 15 mm lip"
+  },
+  "gas_M_visor4": {
+   "makeup_T_C": 88.31125007094482,
+   "makeup_T_max_C": 118.96084180000003,
+   "makeup_flamegas_pct": 15.693984609162015,
+   "makeup_CO2_ppm_above_room": 5226.905892246291,
+   "makeup_dew_point_C": 22.026070925422346,
+   "exhaust_drawn_back_pct": 8.18073294214066e-16,
+   "makeup_exhaust_share_pct": 8.390471329596506e-16,
+   "T_exh_est_C": 129.9849881336529,
+   "head_shell_T_mean_C": 125.34823621557598,
+   "head_shell_T_max_C": 125.91811690000003,
+   "under_head_T_mean_C": 125.91388070261499,
+   "head_shell_flamegas_mean_pct": 20.193587072848423,
+   "forearm_T_max_C": 145.07040840000002,
+   "glass_outer_T_mean_C": 109.74229925445061,
+   "glass_outer_T_max_C": 124.4432481,
+   "glass_Q_from_outside_W": 34.57069635861683,
+   "glass_bands": [
+    {
+     "T_gas10_C": 154.78686058960892,
+     "T_gas3_C": 123.46175276253922,
+     "T_outer_C": 78.70713290524876,
+     "q_Wm2": 520.0325956254925,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.3779553600814971
+    },
+    {
+     "T_gas10_C": 163.14977401660224,
+     "T_gas3_C": 153.15954222770142,
+     "T_outer_C": 99.7655508548633,
+     "q_Wm2": 807.7785188859718,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.38434687873022505
+    },
+    {
+     "T_gas10_C": 170.48937612038577,
+     "T_gas3_C": 158.92876543675308,
+     "T_outer_C": 110.68720657606397,
+     "q_Wm2": 719.6189451596472,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.3991712249090851
+    },
+    {
+     "T_gas10_C": 169.7285973231063,
+     "T_gas3_C": 153.45135284668996,
+     "T_outer_C": 120.70138472220792,
+     "q_Wm2": 372.783548622348,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.40620069587595814
+    },
+    {
+     "T_gas10_C": 165.01773547069078,
+     "T_gas3_C": 141.63133722535378,
+     "T_outer_C": 119.74807788464476,
+     "q_Wm2": 255.93182614667188,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.4060580543703482
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 148.1886701345135,
+    "T_outer_max_C": 121.08517330000001,
+    "q_max_Wm2": 318.89707461215835,
+    "sf3_max": 0.4064429800336888
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 33.93854423214187,
+     "T_gas3_max_C": 300.12703404107265,
+     "T_gas3_mean_C": 187.7580463170638,
+     "T_max_C": 244.58200820000002,
+     "T_mean_C": 140.98942357060048
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -0.978169725112433,
+     "T_gas3_max_C": 136.28172664590227,
+     "T_gas3_mean_C": 120.1054464539653,
+     "T_max_C": 125.2212495,
+     "T_mean_C": 121.45514619800285
+    }
+   },
+   "eta_total": 0.5110411594221396,
+   "Q_pan_wall_from_gas_W": 199.8740869598513,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "visor",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame, Medium: (d2d) larger visor: disc r 85-140 at z +12..+16, inlet on its top face r 115-140, 23.5 mm chimney"
+  },
+  "gas_ind_visor2_Q3": {
+   "makeup_T_C": 25.49522636799628,
+   "makeup_T_max_C": 28.544019900000023,
+   "makeup_flamegas_pct": 0.0,
+   "makeup_CO2_ppm_above_room": 0.0,
+   "makeup_dew_point_C": 13.862340016059193,
+   "exhaust_drawn_back_pct": 9.22106488343917e-06,
+   "makeup_exhaust_share_pct": 9.53900001439283e-06,
+   "T_exh_est_C": 62.52027264345356,
+   "head_shell_T_mean_C": 55.23039458036347,
+   "head_shell_T_max_C": 55.716290500000014,
+   "under_head_T_mean_C": 55.71212894101379,
+   "head_shell_flamegas_mean_pct": 0.0,
+   "forearm_T_max_C": 61.08529760000005,
+   "glass_outer_T_mean_C": 65.72560453695978,
+   "glass_outer_T_max_C": 86.40595260000003,
+   "glass_Q_from_outside_W": 0.8227325196115016,
+   "glass_bands": [
+    {
+     "T_gas10_C": 56.36686090411623,
+     "T_gas3_C": 43.60700655845899,
+     "T_outer_C": 32.423484330119635,
+     "q_Wm2": 120.0370222673467,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 50.32851695445409,
+     "T_gas3_C": 59.51960773853263,
+     "T_outer_C": 50.02822679059621,
+     "q_Wm2": 124.37940335694964,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 38.91954532545404,
+     "T_gas3_C": 65.90946703143933,
+     "T_outer_C": 64.67729217097313,
+     "q_Wm2": 82.03583774926767,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 38.02852877995639,
+     "T_gas3_C": 67.82154878056822,
+     "T_outer_C": 79.36639198036539,
+     "q_Wm2": -97.44255680772835,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 60.198960521151164,
+     "T_gas3_C": 73.79960813573067,
+     "T_outer_C": 81.78783399669983,
+     "q_Wm2": -100.90339133686601,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.0
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 77.54805125449887,
+    "T_outer_max_C": 86.40595260000003,
+    "q_max_Wm2": 106.3627916004664,
+    "sf3_max": 0.0
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 11.76603242624482,
+     "T_gas3_max_C": 166.39677304821964,
+     "T_gas3_mean_C": 86.579124411772,
+     "T_max_C": 170.00383060000001,
+     "T_mean_C": 81.06811066344856
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -2.4122378834626885,
+     "T_gas3_max_C": 86.36827848967467,
+     "T_gas3_mean_C": 80.32773360927341,
+     "T_max_C": 98.4702287,
+     "T_mean_C": 96.16035424704674
+    }
+   },
+   "eta_total": null,
+   "Q_pan_wall_from_gas_W": null,
+   "T_wall_C": 180.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "visor",
+   "draught": 0.0,
+   "fan": "Q3",
+   "flame": null,
+   "hob": "induction",
+   "label": "Induction, Low 3 L/s: (d2b) visor intake, started from the captured field of fix_base10"
+  },
+  "gas_ind_visor2_Q6": {
+   "makeup_T_C": 25.123553083695697,
+   "makeup_T_max_C": 26.117306000000042,
+   "makeup_flamegas_pct": 0.0,
+   "makeup_CO2_ppm_above_room": 0.0,
+   "makeup_dew_point_C": 13.862327391478743,
+   "exhaust_drawn_back_pct": 2.6451577300965366e-08,
+   "makeup_exhaust_share_pct": 2.6899756290837968e-08,
+   "T_exh_est_C": 55.153388861281535,
+   "head_shell_T_mean_C": 40.69084359426094,
+   "head_shell_T_max_C": 40.8807668,
+   "under_head_T_mean_C": 40.87757320707998,
+   "head_shell_flamegas_mean_pct": 0.0,
+   "forearm_T_max_C": 51.40361950000005,
+   "glass_outer_T_mean_C": 58.15067358290518,
+   "glass_outer_T_max_C": 76.48964130000002,
+   "glass_Q_from_outside_W": 4.5793202482761055,
+   "glass_bands": [
+    {
+     "T_gas10_C": 54.14254767185734,
+     "T_gas3_C": 40.87782231097139,
+     "T_outer_C": 30.68122192483261,
+     "q_Wm2": 105.63359842899406,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 48.30942019792506,
+     "T_gas3_C": 55.69785871733323,
+     "T_outer_C": 44.88240366934476,
+     "q_Wm2": 136.18757211021386,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 38.335127705237696,
+     "T_gas3_C": 62.33711127447934,
+     "T_outer_C": 56.52063772720723,
+     "q_Wm2": 129.7474283105959,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 37.3471045917677,
+     "T_gas3_C": 65.8325009100726,
+     "T_outer_C": 70.4224714723829,
+     "q_Wm2": -15.771611844176283,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 60.729498693935355,
+     "T_gas3_C": 72.10176476994923,
+     "T_outer_C": 71.38723959511584,
+     "q_Wm2": 26.679163226700577,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.0
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 73.64660643727004,
+    "T_outer_max_C": 76.48964130000002,
+    "q_max_Wm2": 242.8867748758687,
+    "sf3_max": 0.0
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 11.417007199510527,
+     "T_gas3_max_C": 166.41642759955934,
+     "T_gas3_mean_C": 84.82606373680217,
+     "T_max_C": 170.00649350000003,
+     "T_mean_C": 79.93191081160136
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -2.44434976715414,
+     "T_gas3_max_C": 81.70606312822252,
+     "T_gas3_mean_C": 76.20855907975167,
+     "T_max_C": 93.28189070000002,
+     "T_mean_C": 90.76699720350327
+    }
+   },
+   "eta_total": null,
+   "Q_pan_wall_from_gas_W": null,
+   "T_wall_C": 180.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "visor",
+   "draught": 0.0,
+   "fan": "Q6",
+   "flame": null,
+   "hob": "induction",
+   "label": "Induction, High 6 L/s: (d2b) visor intake, started from the captured field of fix_base10"
+  },
+  "gas_M_visor2_Q6": {
+   "makeup_T_C": 70.32638803202593,
+   "makeup_T_max_C": 114.45590190000001,
+   "makeup_flamegas_pct": 11.179398536785996,
+   "makeup_CO2_ppm_above_room": 3723.3160053937613,
+   "makeup_dew_point_C": 20.032997816964098,
+   "exhaust_drawn_back_pct": 2.078591571987551e-10,
+   "makeup_exhaust_share_pct": 2.113805054082103e-10,
+   "T_exh_est_C": 105.1370258256041,
+   "head_shell_T_mean_C": 89.98711768484755,
+   "head_shell_T_max_C": 90.76891080000001,
+   "under_head_T_mean_C": 90.76363968167341,
+   "head_shell_flamegas_mean_pct": 12.706928659824865,
+   "forearm_T_max_C": 123.2001156,
+   "glass_outer_T_mean_C": 98.3836922970428,
+   "glass_outer_T_max_C": 115.03184730000004,
+   "glass_Q_from_outside_W": 45.283890752246464,
+   "glass_bands": [
+    {
+     "T_gas10_C": 153.47638982460904,
+     "T_gas3_C": 115.34622733627084,
+     "T_outer_C": 68.00709887641348,
+     "q_Wm2": 536.972450035824,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.39535809886032647
+    },
+    {
+     "T_gas10_C": 163.01761196677543,
+     "T_gas3_C": 148.89181161812598,
+     "T_outer_C": 87.79602533810778,
+     "q_Wm2": 851.2209383405113,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.40366232579778766
+    },
+    {
+     "T_gas10_C": 172.87170907044606,
+     "T_gas3_C": 158.12283518851373,
+     "T_outer_C": 99.11768673660768,
+     "q_Wm2": 866.0569933628423,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.4254403292325475
+    },
+    {
+     "T_gas10_C": 175.50801925528643,
+     "T_gas3_C": 159.394299444492,
+     "T_outer_C": 110.41733739698356,
+     "q_Wm2": 645.7756589094715,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.44473028036083423
+    },
+    {
+     "T_gas10_C": 171.2872558276899,
+     "T_gas3_C": 148.18400092038183,
+     "T_outer_C": 107.48166168784462,
+     "q_Wm2": 510.20406126405516,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.4469569500337357
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 156.0291923878568,
+    "T_outer_max_C": 109.57057910000003,
+    "q_max_Wm2": 613.1809936251404,
+    "sf3_max": 0.44809986422174447
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 34.986539080094474,
+     "T_gas3_max_C": 301.04158272475905,
+     "T_gas3_mean_C": 190.98906386687074,
+     "T_max_C": 246.3643876,
+     "T_mean_C": 143.3859527846914
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -0.9355025440314734,
+     "T_gas3_max_C": 140.56334747383715,
+     "T_gas3_mean_C": 122.84130244083251,
+     "T_max_C": 122.31612610000002,
+     "T_mean_C": 118.68347268144947
+    }
+   },
+   "eta_total": 0.5101322145157592,
+   "Q_pan_wall_from_gas_W": 198.2379861283666,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "visor",
+   "draught": 0.0,
+   "fan": "Q6",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame, High 6 L/s: (d2b) visor intake"
+  },
+  "gas_M_visor5": {
+   "makeup_T_C": 85.82119320644449,
+   "makeup_T_max_C": 112.6554539,
+   "makeup_flamegas_pct": 14.983187835079917,
+   "makeup_CO2_ppm_above_room": 4990.173925243441,
+   "makeup_dew_point_C": 21.725366571386303,
+   "exhaust_drawn_back_pct": 1.341196711604403e-08,
+   "makeup_exhaust_share_pct": 1.375578882346831e-08,
+   "T_exh_est_C": 127.38048166868869,
+   "head_shell_T_mean_C": 126.29272237329695,
+   "head_shell_T_max_C": 126.75933380000004,
+   "under_head_T_mean_C": 126.49639679829642,
+   "head_shell_flamegas_mean_pct": 20.496224770191617,
+   "forearm_T_max_C": 142.8399273,
+   "glass_outer_T_mean_C": 112.02931396487425,
+   "glass_outer_T_max_C": 132.80672050000004,
+   "glass_Q_from_outside_W": 43.39372118859548,
+   "glass_bands": [
+    {
+     "T_gas10_C": 148.19060605135664,
+     "T_gas3_C": 105.97677126281414,
+     "T_outer_C": 74.85157260721199,
+     "q_Wm2": 376.9015360980253,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.41004990561592036
+    },
+    {
+     "T_gas10_C": 161.26429480296827,
+     "T_gas3_C": 136.67477538529846,
+     "T_outer_C": 93.2078941545022,
+     "q_Wm2": 536.0928462530748,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.4178170688856024
+    },
+    {
+     "T_gas10_C": 169.81657374347884,
+     "T_gas3_C": 164.55505511583965,
+     "T_outer_C": 112.36753069220242,
+     "q_Wm2": 821.7096989974106,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.43751536652447304
+    },
+    {
+     "T_gas10_C": 185.80645765331218,
+     "T_gas3_C": 177.1848494485732,
+     "T_outer_C": 128.96787125371307,
+     "q_Wm2": 791.4192931106809,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.47513733213352494
+    },
+    {
+     "T_gas10_C": 184.34308938832518,
+     "T_gas3_C": 169.85648899847484,
+     "T_outer_C": 126.83395267859686,
+     "q_Wm2": 618.2683266924342,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.48233225866427726
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 176.1064641066561,
+    "T_outer_max_C": 129.3577416,
+    "q_max_Wm2": 738.4204983054592,
+    "sf3_max": 0.4838101593451216
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 36.93778555503494,
+     "T_gas3_max_C": 300.7651538611474,
+     "T_gas3_mean_C": 198.96438318497704,
+     "T_max_C": 246.50922390000005,
+     "T_mean_C": 148.8397012941366
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 0.32561259555758004,
+     "T_gas3_max_C": 162.92652510352542,
+     "T_gas3_mean_C": 137.7155276355444,
+     "T_max_C": 130.35559110000003,
+     "T_mean_C": 124.26394379615896
+    }
+   },
+   "eta_total": 0.5103725907457817,
+   "Q_pan_wall_from_gas_W": 198.670663342407,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "visor",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Gas, medium flame, Medium: (d2e) visor intake: disc r 85-125, inlet on its top face r 100-115, outer 10 mm solid, 23.5 mm chimney"
+  },
+  "gas_ind_visor5": {
+   "makeup_T_C": 28.20480369822377,
+   "makeup_T_max_C": 36.0681993,
+   "makeup_flamegas_pct": 0.0,
+   "makeup_CO2_ppm_above_room": 0.0,
+   "makeup_dew_point_C": 17.42244385293708,
+   "exhaust_drawn_back_pct": 3.7419813417408228,
+   "makeup_exhaust_share_pct": 3.8379098621943974,
+   "T_exh_est_C": 62.22303374106616,
+   "head_shell_T_mean_C": 34.15853615956161,
+   "head_shell_T_max_C": 34.20878860000005,
+   "under_head_T_mean_C": 34.20750429263479,
+   "head_shell_flamegas_mean_pct": 0.0,
+   "forearm_T_max_C": 39.24291920000002,
+   "glass_outer_T_mean_C": 64.46797478098252,
+   "glass_outer_T_max_C": 84.14967910000001,
+   "glass_Q_from_outside_W": 1.7036096521531983,
+   "glass_bands": [
+    {
+     "T_gas10_C": 47.86590599510408,
+     "T_gas3_C": 48.232794438869476,
+     "T_outer_C": 34.40003910015912,
+     "q_Wm2": 149.31761296727504,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 32.694314854360464,
+     "T_gas3_C": 58.345849299758164,
+     "T_outer_C": 50.88154940175627,
+     "q_Wm2": 177.62381779727187,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 32.059469548348446,
+     "T_gas3_C": 61.527055558721685,
+     "T_outer_C": 62.53546056513893,
+     "q_Wm2": 80.6352612944278,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 35.88534615436257,
+     "T_gas3_C": 65.24975062726038,
+     "T_outer_C": 77.0911297410016,
+     "q_Wm2": -107.7472040742605,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.0
+    },
+    {
+     "T_gas10_C": 62.88301005686749,
+     "T_gas3_C": 73.08346659856188,
+     "T_outer_C": 79.32540273230488,
+     "q_Wm2": -81.24164231828543,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.0
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 76.34981970384695,
+    "T_outer_max_C": 84.14967910000001,
+    "q_max_Wm2": 132.0466863141405,
+    "sf3_max": 0.0
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 11.677531819645054,
+     "T_gas3_max_C": 166.47199400369857,
+     "T_gas3_mean_C": 85.5107073754237,
+     "T_max_C": 170.01657190000003,
+     "T_mean_C": 80.79829155018291
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -2.373514014950785,
+     "T_gas3_max_C": 84.37733351469234,
+     "T_gas3_mean_C": 77.9522605466175,
+     "T_max_C": 96.15390580000002,
+     "T_mean_C": 93.91046816880278
+    }
+   },
+   "eta_total": null,
+   "Q_pan_wall_from_gas_W": null,
+   "T_wall_C": 180.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "visor",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": null,
+   "hob": "induction",
+   "label": "Induction, Medium: (d2e) visor intake: disc r 85-125, inlet on its top face r 100-115"
+  },
+  "gas_M_visor2_fine": {
+   "makeup_T_C": 90.6838037929113,
+   "makeup_T_max_C": 120.39066170000001,
+   "makeup_flamegas_pct": 16.36846827430909,
+   "makeup_CO2_ppm_above_room": 5451.543722050393,
+   "makeup_dew_point_C": 22.30541706096426,
+   "exhaust_drawn_back_pct": 1.4037729151365209e-15,
+   "makeup_exhaust_share_pct": 1.439759430104071e-15,
+   "T_exh_est_C": 131.9060488696669,
+   "head_shell_T_mean_C": 127.2430114183028,
+   "head_shell_T_max_C": 127.79717740000001,
+   "under_head_T_mean_C": 127.79045679926493,
+   "head_shell_flamegas_mean_pct": 20.550798705299812,
+   "forearm_T_max_C": 144.4627954,
+   "glass_outer_T_mean_C": 110.99304666885753,
+   "glass_outer_T_max_C": 127.17564370000002,
+   "glass_Q_from_outside_W": 34.834698099237485,
+   "glass_bands": [
+    {
+     "T_gas10_C": 151.93875454293698,
+     "T_gas3_C": 119.32413013791546,
+     "T_outer_C": 78.97529714501422,
+     "q_Wm2": 476.10522747035463,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.3767437063682733
+    },
+    {
+     "T_gas10_C": 161.4222339231686,
+     "T_gas3_C": 149.42340490391828,
+     "T_outer_C": 98.8902361370482,
+     "q_Wm2": 709.8002059248056,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.38450895317488915
+    },
+    {
+     "T_gas10_C": 170.8711902291908,
+     "T_gas3_C": 158.09605476238255,
+     "T_outer_C": 111.16522441851446,
+     "q_Wm2": 687.0477921456095,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.4042991931458997
+    },
+    {
+     "T_gas10_C": 173.4701154562334,
+     "T_gas3_C": 159.28491674051799,
+     "T_outer_C": 123.41305231171218,
+     "q_Wm2": 449.44742061008765,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.4210246506528955
+    },
+    {
+     "T_gas10_C": 169.41827820843963,
+     "T_gas3_C": 150.64663705280597,
+     "T_outer_C": 122.72829923118638,
+     "q_Wm2": 342.16190948480715,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.42308739955900404
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 156.5151294674834,
+    "T_outer_max_C": 124.25914720000003,
+    "q_max_Wm2": 414.69802964934433,
+    "sf3_max": 0.42386150076666396
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 34.96126237830825,
+     "T_gas3_max_C": 299.7857642057271,
+     "T_gas3_mean_C": 191.04336720431988,
+     "T_max_C": 242.45415200000002,
+     "T_mean_C": 143.6843043835017
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -0.4135305699703625,
+     "T_gas3_max_C": 145.072736722784,
+     "T_gas3_mean_C": 127.1628000961214,
+     "T_max_C": 126.97881660000002,
+     "T_mean_C": 122.67369710284511
+    }
+   },
+   "eta_total": 0.5132446947727453,
+   "Q_pan_wall_from_gas_W": 203.84045059094132,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "visor",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Check: gas, medium flame, Medium, visor intake (d2b), all mesh sizes divided by 1.5"
+  },
+  "gas_M_visor2_big": {
+   "makeup_T_C": 91.69580356303385,
+   "makeup_T_max_C": 121.33199280000002,
+   "makeup_flamegas_pct": 16.467624333132417,
+   "makeup_CO2_ppm_above_room": 5484.567801085935,
+   "makeup_dew_point_C": 22.345870207980113,
+   "exhaust_drawn_back_pct": 1.7461006917781825e-14,
+   "makeup_exhaust_share_pct": 1.7908615058692898e-14,
+   "T_exh_est_C": 134.2805172212304,
+   "head_shell_T_mean_C": 128.28202766212354,
+   "head_shell_T_max_C": 128.89517030000002,
+   "under_head_T_mean_C": 128.88137496604497,
+   "head_shell_flamegas_mean_pct": 20.613991146960238,
+   "forearm_T_max_C": 144.7399583,
+   "glass_outer_T_mean_C": 111.55728726013186,
+   "glass_outer_T_max_C": 127.11061030000002,
+   "glass_Q_from_outside_W": 33.43890084564997,
+   "glass_bands": [
+    {
+     "T_gas10_C": 155.0491649492834,
+     "T_gas3_C": 124.48212759793905,
+     "T_outer_C": 80.72808638958494,
+     "q_Wm2": 506.05422061104025,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.3845980674468316
+    },
+    {
+     "T_gas10_C": 163.76666563258726,
+     "T_gas3_C": 151.7972620985987,
+     "T_outer_C": 100.2533941488747,
+     "q_Wm2": 727.4192927432346,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.39265573805964615
+    },
+    {
+     "T_gas10_C": 171.4367211220219,
+     "T_gas3_C": 158.13449581808342,
+     "T_outer_C": 111.57299725158529,
+     "q_Wm2": 658.1672018131758,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.41001308332866293
+    },
+    {
+     "T_gas10_C": 172.7830487756202,
+     "T_gas3_C": 157.45647955941985,
+     "T_outer_C": 123.3844465236358,
+     "q_Wm2": 397.4677966719813,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.42340800977771337
+    },
+    {
+     "T_gas10_C": 168.8200024436485,
+     "T_gas3_C": 148.68815524046826,
+     "T_outer_C": 122.89544788928298,
+     "q_Wm2": 302.44201095495544,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.42483753305918037
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 154.42423917531082,
+    "T_outer_max_C": 124.20637820000002,
+    "q_max_Wm2": 364.5821640394199,
+    "sf3_max": 0.4255520344268965
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 34.71883424656833,
+     "T_gas3_max_C": 297.7792247125163,
+     "T_gas3_mean_C": 190.71603947051264,
+     "T_max_C": 241.75419480000005,
+     "T_mean_C": 142.78954132519323
+    },
+    "rim_lip": {
+     "Q_into_wall_W": -0.5088852789006909,
+     "T_gas3_max_C": 143.28774671200955,
+     "T_gas3_mean_C": 126.17430958339001,
+     "T_max_C": 126.6185595,
+     "T_mean_C": 122.46838954090654
+    }
+   },
+   "eta_total": 0.51030103932316,
+   "Q_pan_wall_from_gas_W": 198.54187078168798,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "visor",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Check: gas, medium flame, Medium, visor intake (d2b), larger room (r 600, top 700 mm above the glass)"
+  },
+  "gas_H_Q4_big": {
+   "makeup_T_C": 218.1835290911007,
+   "makeup_T_max_C": 222.91033530000004,
+   "makeup_flamegas_pct": 38.67829635090067,
+   "makeup_CO2_ppm_above_room": 15355.953357814133,
+   "makeup_dew_point_C": 31.766454349853234,
+   "exhaust_drawn_back_pct": 3.279234295901496e-06,
+   "makeup_exhaust_share_pct": 3.363301847028603e-06,
+   "T_exh_est_C": 262.84579303888006,
+   "head_shell_T_mean_C": 217.76309821707892,
+   "head_shell_T_max_C": 220.04338160000003,
+   "under_head_T_mean_C": 220.02669762778893,
+   "head_shell_flamegas_mean_pct": 32.29498654458849,
+   "forearm_T_max_C": 248.02139550000004,
+   "glass_outer_T_mean_C": 194.3296109678363,
+   "glass_outer_T_max_C": 215.1832513,
+   "glass_Q_from_outside_W": 108.96794334837799,
+   "glass_bands": [
+    {
+     "T_gas10_C": 207.20240968471293,
+     "T_gas3_C": 236.6241183032467,
+     "T_outer_C": 170.13418134700783,
+     "q_Wm2": 1673.5658477513864,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.42723726507183285
+    },
+    {
+     "T_gas10_C": 219.23734224455936,
+     "T_gas3_C": 248.11432660253865,
+     "T_outer_C": 177.27306203163602,
+     "q_Wm2": 1386.8746468780944,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.4720134214643988
+    },
+    {
+     "T_gas10_C": 235.9443070439974,
+     "T_gas3_C": 271.93229435060414,
+     "T_outer_C": 195.53819878618597,
+     "q_Wm2": 1797.3886403458075,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.505075294683123
+    },
+    {
+     "T_gas10_C": 298.1990633101837,
+     "T_gas3_C": 294.906191676015,
+     "T_outer_C": 211.2425961000274,
+     "q_Wm2": 1876.9305712867265,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.5807075859916944
+    },
+    {
+     "T_gas10_C": 299.00866061440644,
+     "T_gas3_C": 284.5427524782834,
+     "T_outer_C": 203.46289680591948,
+     "q_Wm2": 1353.506410358534,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5976058141424905
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 294.3116488040313,
+    "T_outer_max_C": 209.45810260000002,
+    "q_max_Wm2": 1696.4415302227062,
+    "sf3_max": 0.5993702215108954
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 71.51792447224796,
+     "T_gas3_max_C": 475.7109430580729,
+     "T_gas3_mean_C": 302.6475149105934,
+     "T_max_C": 350.6866533,
+     "T_mean_C": 203.95963132173225
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 7.878626393000645,
+     "T_gas3_max_C": 273.52531993839784,
+     "T_gas3_mean_C": 213.03375783898204,
+     "T_max_C": 170.39983870000003,
+     "T_mean_C": 149.39729710688965
+    }
+   },
+   "eta_total": 0.4285324627188575,
+   "Q_pan_wall_from_gas_W": 309.863619516001,
+   "T_wall_C": 250.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "H",
+   "hob": "gas",
+   "label": "Check: gas, high flame, Medium, larger room (r 600, top 700 mm above the glass)"
+  },
+  "gas_M_Q4_big2": {
+   "makeup_T_C": 130.5962246407969,
+   "makeup_T_max_C": 138.04497960000003,
+   "makeup_flamegas_pct": 29.58278620206567,
+   "makeup_CO2_ppm_above_room": 9852.592783758033,
+   "makeup_dew_point_C": 27.078844207579948,
+   "exhaust_drawn_back_pct": 5.787796448795781e-07,
+   "makeup_exhaust_share_pct": 5.936175893097348e-07,
+   "T_exh_est_C": 171.93184714293915,
+   "head_shell_T_mean_C": 129.95426078036095,
+   "head_shell_T_max_C": 131.95044030000003,
+   "under_head_T_mean_C": 131.9211023054671,
+   "head_shell_flamegas_mean_pct": 22.211773408514063,
+   "forearm_T_max_C": 157.9684727,
+   "glass_outer_T_mean_C": 134.84778324137932,
+   "glass_outer_T_max_C": 153.8492013,
+   "glass_Q_from_outside_W": 48.49111399108021,
+   "glass_bands": [
+    {
+     "T_gas10_C": 118.36877845841035,
+     "T_gas3_C": 145.24116602986717,
+     "T_outer_C": 110.74093297661504,
+     "q_Wm2": 928.6861051984673,
+     "r0": 56,
+     "r1": 75,
+     "sf3": 0.3379482457630535
+    },
+    {
+     "T_gas10_C": 127.82069453452655,
+     "T_gas3_C": 154.8113178005801,
+     "T_outer_C": 119.58804209577926,
+     "q_Wm2": 677.5434580676942,
+     "r0": 75,
+     "r1": 95,
+     "sf3": 0.38462293387559987
+    },
+    {
+     "T_gas10_C": 132.67008824553056,
+     "T_gas3_C": 167.1732489747711,
+     "T_outer_C": 133.48664864867104,
+     "q_Wm2": 754.2541118368566,
+     "r0": 95,
+     "r1": 115,
+     "sf3": 0.4056354214788004
+    },
+    {
+     "T_gas10_C": 179.11941158507906,
+     "T_gas3_C": 185.54702682092022,
+     "T_outer_C": 149.99354668397496,
+     "q_Wm2": 756.8769466148933,
+     "r0": 115,
+     "r1": 130,
+     "sf3": 0.47840902634212285
+    },
+    {
+     "T_gas10_C": 190.82965719773185,
+     "T_gas3_C": 185.3087956158434,
+     "T_outer_C": 148.07096471174296,
+     "q_Wm2": 583.910856166508,
+     "r0": 130,
+     "r1": 139,
+     "sf3": 0.5049767458857476
+    }
+   ],
+   "dome_edge": {
+    "T_gas3_max_C": 188.90123617695295,
+    "T_outer_max_C": 150.69734170000004,
+    "q_max_Wm2": 715.5968757941625,
+    "sf3_max": 0.5063410542807135
+   },
+   "rim": {
+    "rim_brim": {
+     "Q_into_wall_W": 39.080793444708334,
+     "T_gas3_max_C": 298.4718220831357,
+     "T_gas3_mean_C": 205.42536989699957,
+     "T_max_C": 242.70489240000006,
+     "T_mean_C": 152.99115883370075
+    },
+    "rim_lip": {
+     "Q_into_wall_W": 2.1616399126445853,
+     "T_gas3_max_C": 180.94820491383976,
+     "T_gas3_mean_C": 151.969508943256,
+     "T_max_C": 137.3108876,
+     "T_mean_C": 128.1793590567443
+    }
+   },
+   "eta_total": 0.5109459346122069,
+   "Q_pan_wall_from_gas_W": 199.7026823019725,
+   "T_wall_C": 230.0,
+   "rim_R": 166.0,
+   "lip_drop": 0.0,
+   "intake": "foot",
+   "draught": 0.0,
+   "fan": "Q4",
+   "flame": "M",
+   "hob": "gas",
+   "label": "Check: gas, medium flame, Medium, larger room (r 600, top 700 mm), continued from gas_M_Q4_big by a further 2400 iterations"
+  }
+ },
+ "glass_outside_h": {
+  "gas_M_Q4": [
+   {
+    "r0": 56,
+    "r1": 75,
+    "h_Wm2K": 14.152457900096945,
+    "T_ref_C": 176.729178929751,
+    "n": 73
+   },
+   {
+    "r0": 75,
+    "r1": 95,
+    "h_Wm2K": 10.695022293930272,
+    "T_ref_C": 181.88007629142692,
+    "n": 77
+   },
+   {
+    "r0": 95,
+    "r1": 115,
+    "h_Wm2K": 14.371519265458648,
+    "T_ref_C": 185.03674618275204,
+    "n": 77
+   },
+   {
+    "r0": 115,
+    "r1": 130,
+    "h_Wm2K": 17.780571421428867,
+    "T_ref_C": 193.5130319723072,
+    "n": 72
+   },
+   {
+    "r0": 130,
+    "r1": 139,
+    "h_Wm2K": 12.52133444752571,
+    "T_ref_C": 200.07618863739464,
+    "n": 43
+   }
+  ],
+  "gas_H_Q4": [
+   {
+    "r0": 56,
+    "r1": 75,
+    "h_Wm2K": 15.691402285106443,
+    "T_ref_C": 277.2826930799254,
+    "n": 73
+   },
+   {
+    "r0": 75,
+    "r1": 95,
+    "h_Wm2K": 12.406285618379165,
+    "T_ref_C": 286.54898391005247,
+    "n": 77
+   },
+   {
+    "r0": 95,
+    "r1": 115,
+    "h_Wm2K": 17.885968361652314,
+    "T_ref_C": 295.98746814158886,
+    "n": 77
+   },
+   {
+    "r0": 115,
+    "r1": 130,
+    "h_Wm2K": 19.39285802592083,
+    "T_ref_C": 309.29954952791525,
+    "n": 72
+   },
+   {
+    "r0": 130,
+    "r1": 139,
+    "h_Wm2K": 13.449733600418298,
+    "T_ref_C": 315.58686214362956,
+    "n": 43
+   }
+  ]
+ },
+ "for_interior": {
+  "gas_M_Q4": {
+   "makeup_T_C": 130.51026587310815,
+   "makeup_T_max_C": 137.90940170000005,
+   "makeup_flamegas_pct": 29.5508155593437,
+   "makeup_water_excess_massfrac": 0.012503735702359964,
+   "makeup_dew_point_C": 27.068608419461896,
+   "exhaust_flamegas_pct": 31.011541162906127,
+   "makeup_CO2_ppm_above_room": 9841.944911660288,
+   "exhaust_drawn_back_pct": 4.149141830446298e-07,
+   "exhaust_T_assumed_C": 171.90849659262477,
+   "silicone_lip_outside_mean_C": 128.250602117007,
+   "pan_wall_C": 230.0,
+   "glass_bands": [
+    {
+     "r0": 56,
+     "r1": 75,
+     "T_glass_outside_C": 111.28429806780665,
+     "T_gas_3mm_C": 145.0881820045064,
+     "q_into_glass_Wm2": 956.2231108806219
+    },
+    {
+     "r0": 75,
+     "r1": 95,
+     "T_glass_outside_C": 119.41898395196023,
+     "T_gas_3mm_C": 154.72124732010573,
+     "q_into_glass_Wm2": 671.731329705927
+    },
+    {
+     "r0": 95,
+     "r1": 115,
+     "T_glass_outside_C": 133.42919722431253,
+     "T_gas_3mm_C": 167.07744479387412,
+     "q_into_glass_Wm2": 753.6294395006288
+    },
+    {
+     "r0": 115,
+     "r1": 130,
+     "T_glass_outside_C": 150.18565239136043,
+     "T_gas_3mm_C": 185.76547885716846,
+     "q_into_glass_Wm2": 768.6634886159534
+    },
+    {
+     "r0": 130,
+     "r1": 139,
+     "T_glass_outside_C": 148.14804390145673,
+     "T_gas_3mm_C": 185.53652343867145,
+     "q_into_glass_Wm2": 589.880496334651
+    }
+   ],
+   "glass_outside_h_Tref": [
+    {
+     "r0": 56,
+     "r1": 75,
+     "h_Wm2K": 14.152457900096945,
+     "T_ref_C": 176.729178929751,
+     "n": 73
+    },
+    {
+     "r0": 75,
+     "r1": 95,
+     "h_Wm2K": 10.695022293930272,
+     "T_ref_C": 181.88007629142692,
+     "n": 77
+    },
+    {
+     "r0": 95,
+     "r1": 115,
+     "h_Wm2K": 14.371519265458648,
+     "T_ref_C": 185.03674618275204,
+     "n": 77
+    },
+    {
+     "r0": 115,
+     "r1": 130,
+     "h_Wm2K": 17.780571421428867,
+     "T_ref_C": 193.5130319723072,
+     "n": 72
+    },
+    {
+     "r0": 130,
+     "r1": 139,
+     "h_Wm2K": 12.52133444752571,
+     "T_ref_C": 200.07618863739464,
+     "n": 43
+    }
+   ],
+   "seat_seepage_note": "the 0.1 L/s seeping in at the seated rim is flame gas at 200-300 C on gas (estimate)"
+  },
+  "gas_H_Q4": {
+   "makeup_T_C": 218.27436285101572,
+   "makeup_T_max_C": 222.81012660000005,
+   "makeup_flamegas_pct": 38.64172157648605,
+   "makeup_water_excess_massfrac": 0.019543596325885856,
+   "makeup_dew_point_C": 31.75554206368713,
+   "exhaust_flamegas_pct": 40.098990871705205,
+   "makeup_CO2_ppm_above_room": 15341.432539087056,
+   "exhaust_drawn_back_pct": 2.529602480369074e-06,
+   "exhaust_T_assumed_C": 262.5532472543702,
+   "silicone_lip_outside_mean_C": 149.41120444824807,
+   "pan_wall_C": 250.0,
+   "glass_bands": [
+    {
+     "r0": 56,
+     "r1": 75,
+     "T_glass_outside_C": 171.01884714301377,
+     "T_gas_3mm_C": 236.637229877111,
+     "q_into_glass_Wm2": 1722.9560117072508
+    },
+    {
+     "r0": 75,
+     "r1": 95,
+     "T_glass_outside_C": 177.14862173885754,
+     "T_gas_3mm_C": 247.99522346590766,
+     "q_into_glass_Wm2": 1382.7483304787245
+    },
+    {
+     "r0": 95,
+     "r1": 115,
+     "T_glass_outside_C": 195.5527950327943,
+     "T_gas_3mm_C": 271.6644893396519,
+     "q_into_glass_Wm2": 1800.6915344118086
+    },
+    {
+     "r0": 115,
+     "r1": 130,
+     "T_glass_outside_C": 211.08551715467763,
+     "T_gas_3mm_C": 294.05878001510126,
+     "q_into_glass_Wm2": 1870.09945406447
+    },
+    {
+     "r0": 130,
+     "r1": 139,
+     "T_glass_outside_C": 203.2884975613202,
+     "T_gas_3mm_C": 283.5048644164977,
+     "q_into_glass_Wm2": 1346.0343851555563
+    }
+   ],
+   "glass_outside_h_Tref": [
+    {
+     "r0": 56,
+     "r1": 75,
+     "h_Wm2K": 15.691402285106443,
+     "T_ref_C": 277.2826930799254,
+     "n": 73
+    },
+    {
+     "r0": 75,
+     "r1": 95,
+     "h_Wm2K": 12.406285618379165,
+     "T_ref_C": 286.54898391005247,
+     "n": 77
+    },
+    {
+     "r0": 95,
+     "r1": 115,
+     "h_Wm2K": 17.885968361652314,
+     "T_ref_C": 295.98746814158886,
+     "n": 77
+    },
+    {
+     "r0": 115,
+     "r1": 130,
+     "h_Wm2K": 19.39285802592083,
+     "T_ref_C": 309.29954952791525,
+     "n": 72
+    },
+    {
+     "r0": 130,
+     "r1": 139,
+     "h_Wm2K": 13.449733600418298,
+     "T_ref_C": 315.58686214362956,
+     "n": 43
+    }
+   ],
+   "seat_seepage_note": "the 0.1 L/s seeping in at the seated rim is flame gas at 200-300 C on gas (estimate)"
+  },
+  "gas_M_Q3": {
+   "makeup_T_C": 138.36607525793448,
+   "makeup_T_max_C": 140.82844350000005,
+   "makeup_flamegas_pct": 32.20894798891552,
+   "makeup_water_excess_massfrac": 0.013629101750718605,
+   "makeup_dew_point_C": 27.899013697384476,
+   "exhaust_flamegas_pct": 34.06801767787256,
+   "makeup_CO2_ppm_above_room": 10727.240036162244,
+   "exhaust_drawn_back_pct": 5.638003137405733e-09,
+   "exhaust_T_assumed_C": 190.23846135233526,
+   "silicone_lip_outside_mean_C": 130.88949245947347,
+   "pan_wall_C": 230.0,
+   "glass_bands": [
+    {
+     "r0": 56,
+     "r1": 75,
+     "T_glass_outside_C": 113.32254227820819,
+     "T_gas_3mm_C": 148.8074369668262,
+     "q_into_glass_Wm2": 843.6731938800867
+    },
+    {
+     "r0": 75,
+     "r1": 95,
+     "T_glass_outside_C": 123.80980924012673,
+     "T_gas_3mm_C": 155.98723085695104,
+     "q_into_glass_Wm2": 597.4473427655223
+    },
+    {
+     "r0": 95,
+     "r1": 115,
+     "T_glass_outside_C": 138.95155917327213,
+     "T_gas_3mm_C": 168.13369583093936,
+     "q_into_glass_Wm2": 668.5430517719623
+    },
+    {
+     "r0": 115,
+     "r1": 130,
+     "T_glass_outside_C": 155.3312360689153,
+     "T_gas_3mm_C": 186.87833603191342,
+     "q_into_glass_Wm2": 674.8223668774359
+    },
+    {
+     "r0": 130,
+     "r1": 139,
+     "T_glass_outside_C": 154.42592666208847,
+     "T_gas_3mm_C": 187.42723206399035,
+     "q_into_glass_Wm2": 513.9615711860765
+    }
+   ],
+   "glass_outside_h_Tref": null,
+   "seat_seepage_note": "the 0.1 L/s seeping in at the seated rim is flame gas at 200-300 C on gas (estimate)"
+  },
+  "gas_M_Q6": {
+   "makeup_T_C": 113.89589668824271,
+   "makeup_T_max_C": 131.582741,
+   "makeup_flamegas_pct": 24.651211917566982,
+   "makeup_water_excess_massfrac": 0.010430370466439803,
+   "makeup_dew_point_C": 25.436279770576107,
+   "exhaust_flamegas_pct": 25.706558439892742,
+   "makeup_CO2_ppm_above_room": 8210.124326725894,
+   "exhaust_drawn_back_pct": 2.274347072479918e-06,
+   "exhaust_T_assumed_C": 145.31727074888042,
+   "silicone_lip_outside_mean_C": 124.17909217993979,
+   "pan_wall_C": 230.0,
+   "glass_bands": [
+    {
+     "r0": 56,
+     "r1": 75,
+     "T_glass_outside_C": 106.58481827595425,
+     "T_gas_3mm_C": 137.0291899807296,
+     "q_into_glass_Wm2": 1179.6709284425838
+    },
+    {
+     "r0": 75,
+     "r1": 95,
+     "T_glass_outside_C": 111.05403409065308,
+     "T_gas_3mm_C": 152.70106106469194,
+     "q_into_glass_Wm2": 826.1591673230417
+    },
+    {
+     "r0": 95,
+     "r1": 115,
+     "T_glass_outside_C": 123.5333009653199,
+     "T_gas_3mm_C": 165.63035653833987,
+     "q_into_glass_Wm2": 920.0702594667921
+    },
+    {
+     "r0": 115,
+     "r1": 130,
+     "T_glass_outside_C": 139.7256388871909,
+     "T_gas_3mm_C": 183.97134176638932,
+     "q_into_glass_Wm2": 967.362248054579
+    },
+    {
+     "r0": 130,
+     "r1": 139,
+     "T_glass_outside_C": 135.3560214223358,
+     "T_gas_3mm_C": 182.03726188842896,
+     "q_into_glass_Wm2": 749.2235885410873
+    }
+   ],
+   "glass_outside_h_Tref": null,
+   "seat_seepage_note": "the 0.1 L/s seeping in at the seated rim is flame gas at 200-300 C on gas (estimate)"
+  },
+  "gas_Ms_Q4": {
+   "makeup_T_C": 142.95812079816932,
+   "makeup_T_max_C": 150.39669250000003,
+   "makeup_flamegas_pct": 29.11717068969842,
+   "makeup_water_excess_massfrac": 0.012321423343925594,
+   "makeup_dew_point_C": 26.930597445284434,
+   "exhaust_flamegas_pct": 30.576481696855367,
+   "makeup_CO2_ppm_above_room": 9697.518815882924,
+   "exhaust_drawn_back_pct": 2.680716700175342e-07,
+   "exhaust_T_assumed_C": 184.49913788331367,
+   "silicone_lip_outside_mean_C": 130.53399733613955,
+   "pan_wall_C": 230.0,
+   "glass_bands": [
+    {
+     "r0": 56,
+     "r1": 75,
+     "T_glass_outside_C": 120.02145878317326,
+     "T_gas_3mm_C": 158.67458712127467,
+     "q_into_glass_Wm2": 1063.0251426115717
+    },
+    {
+     "r0": 75,
+     "r1": 95,
+     "T_glass_outside_C": 127.78947637472439,
+     "T_gas_3mm_C": 168.59606883428282,
+     "q_into_glass_Wm2": 767.5909956133864
+    },
+    {
+     "r0": 95,
+     "r1": 115,
+     "T_glass_outside_C": 142.3971854191355,
+     "T_gas_3mm_C": 182.54117516175722,
+     "q_into_glass_Wm2": 891.006112527989
+    },
+    {
+     "r0": 115,
+     "r1": 130,
+     "T_glass_outside_C": 159.36588270163452,
+     "T_gas_3mm_C": 202.37274677012516,
+     "q_into_glass_Wm2": 933.2169424805925
+    },
+    {
+     "r0": 130,
+     "r1": 139,
+     "T_glass_outside_C": 156.66268885835714,
+     "T_gas_3mm_C": 201.37816335701092,
+     "q_into_glass_Wm2": 718.1215561460579
+    }
+   ],
+   "glass_outside_h_Tref": null,
+   "seat_seepage_note": "the 0.1 L/s seeping in at the seated rim is flame gas at 200-300 C on gas (estimate)"
+  },
+  "gas_M_visor3": {
+   "makeup_T_C": 95.75444394963245,
+   "makeup_T_max_C": 107.06943440000003,
+   "makeup_flamegas_pct": 17.57231148643771,
+   "makeup_water_excess_massfrac": 0.011501876509618945,
+   "makeup_dew_point_C": 26.297463812697117,
+   "exhaust_flamegas_pct": 19.34586204338058,
+   "makeup_CO2_ppm_above_room": 5852.485569230638,
+   "exhaust_drawn_back_pct": 6.223882851289112,
+   "exhaust_T_assumed_C": 138.2983804015596,
+   "silicone_lip_outside_mean_C": 125.87298117471575,
+   "pan_wall_C": 230.0,
+   "glass_bands": [
+    {
+     "r0": 56,
+     "r1": 75,
+     "T_glass_outside_C": 78.9633469357508,
+     "T_gas_3mm_C": 109.55944567400348,
+     "q_into_glass_Wm2": 353.95664798047534
+    },
+    {
+     "r0": 75,
+     "r1": 95,
+     "T_glass_outside_C": 101.51081430760857,
+     "T_gas_3mm_C": 148.064805591582,
+     "q_into_glass_Wm2": 710.9508761544046
+    },
+    {
+     "r0": 95,
+     "r1": 115,
+     "T_glass_outside_C": 119.74467545170695,
+     "T_gas_3mm_C": 166.58773012039873,
+     "q_into_glass_Wm2": 968.3842274369321
+    },
+    {
+     "r0": 115,
+     "r1": 130,
+     "T_glass_outside_C": 137.08848524582248,
+     "T_gas_3mm_C": 183.87477533274352,
+     "q_into_glass_Wm2": 986.5255751858421
+    },
+    {
+     "r0": 130,
+     "r1": 139,
+     "T_glass_outside_C": 133.25513664875444,
+     "T_gas_3mm_C": 179.9731651648912,
+     "q_into_glass_Wm2": 727.7453670674463
+    }
+   ],
+   "glass_outside_h_Tref": null,
+   "seat_seepage_note": "the 0.1 L/s seeping in at the seated rim is flame gas at 200-300 C on gas (estimate)"
+  }
+ },
+ "issues_for_lead": [
+  "On a gas hob the fixed V2 exterior breathes flame gas: the model gives 131 C air at the inlet with 30 % flame gas on a medium flame and 218 C / 39 % on a high flame (induction 37 C). Every part temperature in the design and in P1 was set for about 37 C inlet air.",
+  "The research round (R3 motor, R5 filter and fan) designed for 85 to 125 C gas through the fan. With the V2 exterior the air entering the lid is already 131 to 218 C, before the dome adds its heat (exhaust estimated 172 to 263 C). That basis does not hold unless the exterior changes.",
+  "The battery in the grip head sits in the pocket of the lid's own exhaust: on gas 130 / 218 C air round the head (medium / high flame, with the estimated exhaust temperature). Far past the 60 to 65 C cell stop.",
+  "Silicone rim on gas: the brim's underside face reaches 244 / 352 C and the gas under it 299 / 476 C; its contact with the pan rim runs at the pan rim temperature (230 to 250 C on gas). Platinum-cured silicone is usually rated about 200 C continuous (one sheet supplier: 230 C maximum, 250 C intermittent; web search, grade not chosen yet), so on gas the rim is at or over its rating at the pan contact and on the brim.",
+  "Outer glass on gas: up to 154 / 215 C with about 49 W flowing into it from outside at the medium flame; a polycarbonate dome (P1) is not usable on gas (as the brief already assumed).",
+  "A range hood drawing evenly upward (0.3 m/s) does not change the result in this model (131 C, 30 % flame gas). Only a test on a real gas hob can say how much a real, three-dimensional kitchen helps.",
+  "The visor intake (d2b, a disc r 85-125 round the drum at z +12 to +16, intake on its top face r 105-125, 23.5 mm chimney gap, drum foot closed) is the only option that works on both hobs: gas 90 C at the medium flame and 179 C at the high flame (instead of 131 / 218 C), and on induction 25.3 C instead of 36.8 C, with no exhaust drawn back at Low, Medium or High from the captured start. The brief (10.5) set it aside because it covers the glass; note that it also cools the induction design basis by about 11 K (exhaust and filter cooler by roughly 0.77 K per kelvin), and that its disc runs at 134 C underneath on a medium gas flame (metal or a plastic rated well over 150 C). Height: it adds nothing above the drum.",
+  "Correction to the brief's summary (10.5): the best deflector rim gains 12 K at the medium flame (flat deflector to r 200) but 30 K at the high flame (flat deflector to r 200: 188 C instead of 218 C); still far from room air, it runs hot itself, and it widens the lid by up to 68 mm.",
+  "For the founder's quick test (brief 10.5 item 11): the model predicts about 129 C of air 20 to 30 mm above the knob of a plain lid on a medium flame (section 5.1). The brief's thresholds (60 / 90 C) sit far below that, so the test also measures how pessimistic this axisymmetric model is.",
+  "The interior study should breathe the inlet air of this report (temperature, flame-gas share, water) and use the outside glass coefficients of section 6; the 0.1 L/s seat seepage is flame gas at 200 to 300 C on gas.",
+  "Decision needed: either PanHalo is specified for induction, ceramic and electric hobs only (as lead decisions 12.1 item 4 says today), or the gas version changes its air intake (see options) and every hot-side part is rated for the inlet temperatures here. The Rev A gas test must log the inlet-gap temperature first, before anything else is said about gas."
+ ]
+}

@@ -1,0 +1,13 @@
+  lid_glass       1 parts    0.0 s
+  lid_rim         6 parts    9.2 s
+  lid_hub_nut     7 parts   20.9 s
+  lid_cartridge   9 parts    6.6 s
+  lid_basket      2 parts    7.1 s
+  lid_tools       0 parts    1.9 s
+  puck_drum       7 parts    2.2 s
+  puck_top        4 parts    3.6 s
+  puck_fan       11 parts    6.8 s
+  puck_head      14 parts    6.3 s
+  harness         4 parts    0.0 s
+  boards          3 parts    9.5 s
+  built 68 parts in 74.0 s; modules pending: none

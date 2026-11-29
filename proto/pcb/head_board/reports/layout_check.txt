@@ -1,0 +1,8 @@
+INFO module centre (-2.60, -28.50); antenna toward (-1, +0); antenna end at x -10.90
+PASS U1 antenna at the module's -x end
+INFO antenna area x -10.90..-5.50, y -35.10..-21.9; keep-out extension: x -14.30..-10.90 and the strip from the antenna to the board edge (the light-ring LEDs may sit in the extension on the top face)
+INFO J4 mouth at y 38.00 (definition: 38.0, 0.5 inside the shell wall)
+PASS U6 accelerometer on top at r 16.77 (definition: 15 to 30), rotation 0 (x axis along the board's x)
+PASS all parts: board edge, faces, heights, pack zone, posts, slots, antenna keep-out, courtyards (0 findings above)
+INFO tallest on top: SW1 1.5, D21 1.1, Q2 1.05
+INFO tallest on underside: J1 5.5, J3 4.5, J2 4.5

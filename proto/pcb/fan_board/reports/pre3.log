@@ -1,0 +1,19 @@
+phases: MOT_W F.Cu 0.8 mm from U1 via (x -2.40, y 3.15) to J1 pole 3; MOT_V, MOT_U one via each to In2 1.0 mm, two vias each between J1's pads, F.Cu 1.0 mm to poles 2 and 1
+VBAT_SW F.Cu 2.0 mm J2 pole 1 long pad -> L1 pin 1 (-7.719999999999999, 12.424999999999997)
+SW_STEPUP F.Cu: pins 4-7 joined, 1.0 / 1.6 mm to L1 pin 2 (-7.719999999999999, 6.375)
+3 ground vias in U2's thermal pad
+U1 ground lands 2, 4, 12, 15, 18, 26, 32, 33 joined to the thermal pad (0.3 mm stubs)
+VM: bar on pins 9-11, C15 at the pins, lane y -0.3 to C16, C23 and two feed vias (7.0, -0.4), (7.1, -1.3)
+U1 right side: CP, CPH, CPL straight to C23 / C22; BUCK_SW lane y -3.45, BUCK lane y -4.15 (0.4 mm) to R13 and C20; DVDD round the corner to C19
+U1 left: AVDD and AGND straight to C24
+VM feed: J3 pole 2 -> vias (-7.15, -3.5), (-7.15, -4.4) -> In2 1.0 mm, also over U1 (y 1.175) -> vias (7.0, -0.4), (7.1, -1.3)
+U2: VIN to C3 and L1, SS to C6, BOOT to a via under L1's edge
+U2 right: VCC to C4 (ground pad to the thermal pad's foot), EN to R6, FSW to R1, R1 and C5 to L1's SW pad; BOOT via In2 to C5; VBAT via In2 to R6
+U2 left: FB, COMP, ILIM to vias (-16.2, 6.85), (-16.2, 5.95), (-15.9, 4.75); R3, R4, C8, R5, C7, R2 on the underside below; +9V for R3 through a via on the bar (-17.4, 7.75)
++9V: C10 -> vias (-23.0, 4.15), (-23.3, 3.4) -> In2 1.0 mm down the left edge -> via (-16.2, -12.2) -> U3 pin 4
+9V_FUSED: U3 pin 5 -> via (-15.9, -5.2) -> B.Cu 0.6 mm along y -3.6 -> R12 pad 1 -> NT1
+TSTAT_OUT: R12 pad 2 -> via (-22.4, -8.9) -> In2 0.8/1.0 mm under U3 -> via (-14.3, -13.5) -> J3 pole 1 front pad
+Found 216 violations
+Found 170 unconnected items
+Saved DRC Report to reports/drc_pre6.json
+DONE

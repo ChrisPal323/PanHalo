@@ -1,0 +1,1287 @@
+{
+ "revision": "r3, 28 Nov 2026 (closed)",
+ "P": {
+  "seat_z": -73.0,
+  "seat_r": [
+   128.0,
+   139.0,
+   149.0,
+   158.0
+  ],
+  "pan_band": [
+   125.0,
+   162.0
+  ],
+  "gl_R": 172.0,
+  "gl_t": 3.0,
+  "gl_hole_d": 92.0,
+  "gl_od": 281.0,
+  "gl_t_accept": [
+   2.8,
+   4.2
+  ],
+  "s1_t": 2.0,
+  "web_t": 1.2,
+  "s2_t": 1.6,
+  "s2_squeezed": 1.55,
+  "ring_r": [
+   123.0,
+   164.5
+  ],
+  "lip_w": 1.2,
+  "lip_h": 1.0,
+  "wall_r": [
+   144.3,
+   145.5
+  ],
+  "roof_above_corner": 5.2,
+  "boss_n": 12,
+  "boss_r": 148.0,
+  "boss_d": 6.5,
+  "s2_r": [
+   133.0,
+   144.1
+  ],
+  "tube_od": 6.0,
+  "tube_id": 4.0,
+  "top_r": [
+   139.0,
+   152.0
+  ],
+  "top_t": 2.0,
+  "csk_d": [
+   6.5,
+   6.6
+  ],
+  "g1_t": 1.6,
+  "g1_sq": 1.5,
+  "g2_t": 0.8,
+  "g2_sq": 0.75,
+  "g1_r": [
+   50.0,
+   54.0
+  ],
+  "g2_r": [
+   46.3,
+   62.0
+  ],
+  "spring_r": 48.0,
+  "spring_groove": [
+   4.4,
+   0.2
+  ],
+  "hub_top_z": 3.7,
+  "hub_flange_r": 54.0,
+  "hub_skirt_t": 1.2,
+  "sleeve_r_in": 42.0,
+  "thread_major_d": 87.6,
+  "thread_pitch": 1.5,
+  "sleeve_z_bot": -7.0,
+  "relief_groove_d": 85.8,
+  "notch_n": 12,
+  "notch": [
+   2.2,
+   1.2
+  ],
+  "collar_r_out": 45.0,
+  "collar_top_below_glass_top": 0.6,
+  "well_r": [
+   35.45,
+   36.6
+  ],
+  "well_z_bot": -7.0,
+  "rib_n": 6,
+  "rib_t": 1.0,
+  "lug_angles": [
+   90.0,
+   205.0,
+   330.0
+  ],
+  "lug_w_deg": 20.0,
+  "lug_r": [
+   47.5,
+   55.5
+  ],
+  "lug_z": [
+   3.0,
+   4.2
+  ],
+  "nut_lip_r": 62.0,
+  "nut_lip_t": 0.8,
+  "nut_roof": [
+   44.75,
+   -7.0,
+   56.0,
+   -9.0
+  ],
+  "post_n": 6,
+  "post_d": 3.0,
+  "post_r": 58.0,
+  "post_clear": 0.7,
+  "spoke_angles": [
+   105.0,
+   235.0,
+   5.0
+  ],
+  "spoke_w": 3.0,
+  "spoke_z": [
+   -10.5,
+   -8.0
+  ],
+  "spoke_r": [
+   37.4,
+   43.95
+  ],
+  "lump_d": 6.0,
+  "lump_r": 42.9,
+  "lump_z": [
+   -11.0,
+   -8.0
+  ],
+  "lock_screw_len": 6.0,
+  "lock_dog": [
+   2.0,
+   1.5
+  ],
+  "sight_angles": [
+   135.0,
+   265.0,
+   35.0
+  ],
+  "sight_notch": [
+   2.2,
+   0.5
+  ],
+  "bay_r": [
+   35.5,
+   37.4
+  ],
+  "bay_z": [
+   -12.0,
+   -8.3
+  ],
+  "bay_slot_z": [
+   -10.8,
+   -9.2
+  ],
+  "bay_dip": 0.3,
+  "bay_slot_depth": 1.1,
+  "lslot_angles": [
+   45.0,
+   165.0,
+   285.0
+  ],
+  "lslot_turn": 20.0,
+  "key_disc_d": 128.0,
+  "key_t": 2.0,
+  "cap_cone": [
+   [
+    42.0,
+    -13.5
+   ],
+   [
+    74.0,
+    -17.9
+   ]
+  ],
+  "cap_inner_top": -12.7,
+  "cap_t": 1.2,
+  "chim_r": [
+   33.75,
+   35.25
+  ],
+  "chim_z": [
+   -13.75,
+   8.25
+  ],
+  "honey_r": 33.0,
+  "honey_z": [
+   -13.75,
+   5.75
+  ],
+  "ear": [
+   2.0,
+   1.3,
+   1.1
+  ],
+  "ear_under_z": -11.1,
+  "magnet_d": 3.18,
+  "magnet_t": 1.59,
+  "magnet_r": 32.1,
+  "magnet_top_z": 7.45,
+  "magnet_angles": [
+   270.0,
+   30.0,
+   150.0
+  ],
+  "boss_mag": [
+   29.6,
+   5.5,
+   5.75,
+   8.25
+  ],
+  "pocket_mag": [
+   3.25,
+   1.7
+  ],
+  "nozzle_r": 76.0,
+  "nozzle_gap": 2.0,
+  "rib_n_noz": 12,
+  "rib_w": 1.5,
+  "rib_r0": 72.5,
+  "ring_r_in": 68.9,
+  "ring_land_r": 68.8,
+  "land_wall_r_in": 67.6,
+  "ring_bottom_z": -19.4,
+  "ring_bore_d": 137.8,
+  "bead_in_d": {
+   "acetal": 137.3,
+   "peek": 137.4
+  },
+  "relief_z": [
+   -20.4,
+   -17.9
+  ],
+  "bead": [
+   0.2,
+   0.3
+  ],
+  "flat_z": -20.4,
+  "ledge_z": -21.4,
+  "ledge_r": [
+   71.2,
+   75.5
+  ],
+  "flange_bottom_z": -22.2,
+  "pad_od": 3.0,
+  "pad_id": 2.0,
+  "pad_n": 6,
+  "pad_len": 8.0,
+  "pad_r": 73.3,
+  "skirt_r": [
+   70.85,
+   73.0
+  ],
+  "skirt_z_bot": -27.0,
+  "cap_shoulder_z": -21.4,
+  "cord_d": 2.0,
+  "cord_groove_bottom_d": 143.3,
+  "cord_z": -25.2,
+  "key_r_out": 74.2,
+  "key_z": [
+   -24.2,
+   -22.2
+  ],
+  "frame_r": [
+   69.2,
+   70.1
+  ],
+  "frame_z": [
+   -31.0,
+   -21.4
+  ],
+  "band_groove": 0.1,
+  "frame_flange_r": 73.0,
+  "frame_flange_t": 1.0,
+  "band_t": 0.8,
+  "comb_w": 2.0,
+  "pack_r": 69.0,
+  "pack_z": [
+   -31.0,
+   -21.0
+  ],
+  "pleat_pitch": 3.0,
+  "pleat_n": 46,
+  "media_t": 0.45,
+  "bk_r_in": 73.65,
+  "bk_t": 1.0,
+  "bk_top_z": -22.5,
+  "bk_bead": [
+   0.4,
+   1.0,
+   -23.4
+  ],
+  "bk_bead_arcs": [
+   3,
+   10.0
+  ],
+  "bk_ledge": [
+   71.0,
+   -31.05
+  ],
+  "bk_dish_under_z": -43.0,
+  "bk_flange_top_z": -35.65,
+  "bk_slots": 116,
+  "bk_slot_w": 1.5,
+  "puck_r": 61.5,
+  "drum_z0": 0.3,
+  "deck_z0_outer": 10.2,
+  "guard_z": [
+   9.5,
+   10.0
+  ],
+  "hall_r": 32.1,
+  "hall_z": 11.5,
+  "head_top_z": 54.6
+ },
+ "NUM": {
+  "glass.edge_slope": 54.771738003870496,
+  "glass.outer_corner_r": 140.5,
+  "glass.outer_corner_z": -66.51905363827548,
+  "glass.inner_corner_r": 138.04941860465115,
+  "glass.inner_corner_z": -68.2495595830125,
+  "glass.plate_to_frame_zero": 68.2495595830125,
+  "glass.hole_wall_slope": 15.794587507109297,
+  "glass.hole_d_outer_face_3.0": 93.63313609467455,
+  "glass.hole_d_outer_face_4.2": 94.30274135876043,
+  "glass.hole_upper_edge_z": -0.2288096121279466,
+  "glass.C_on_drawing": 68.02074997088455,
+  "glass.height_at_r100": 42.45767725610209,
+  "glass.standing_height_to_apex": 74.51483177981488,
+  "glass.hole_ratio": 0.3274021352313167,
+  "glass.mass_t3.0": 527.9858379486291,
+  "glass.mass_t3.2": 562.3932452159652,
+  "glass.mass_t4.0": 699.0375715078054,
+  "glass.mass_t4.2": 732.9526397909463,
+  "rim.z_web_top": -69.8,
+  "rim.z_roof": -61.31905363827548,
+  "rim.wall_height": 8.48094636172452,
+  "rim.mould_radii_low_tall": {
+   "low mould (C -2), 4.2, dia 280, edge -0.5 (F25)": 175.0,
+   "low mould (C -2), 2.8, dia 280, edge -0.5": 175.0,
+   "tall mould (C +2), 4.2, dia 282, edge +0.5": 169.3
+  },
+  "rim.gland_cases": [
+   [
+    "nominal 3.0 / 281.0",
+    1.61,
+    26.9,
+    0.174,
+    1.77
+   ],
+   [
+    "dia 282",
+    2.02,
+    33.7,
+    0.225,
+    1.35
+   ],
+   [
+    "dia 280",
+    1.21,
+    20.2,
+    0.133,
+    2.2
+   ],
+   [
+    "2.8 mm",
+    1.55,
+    25.8,
+    0.167,
+    1.84
+   ],
+   [
+    "3.2 mm",
+    1.68,
+    28.0,
+    0.181,
+    1.71
+   ],
+   [
+    "4.0 mm",
+    1.95,
+    32.4,
+    0.214,
+    1.44
+   ],
+   [
+    "4.2 mm",
+    2.01,
+    33.6,
+    0.224,
+    1.38
+   ],
+   [
+    "edge +0.5",
+    1.9,
+    31.7,
+    0.208,
+    1.49
+   ],
+   [
+    "edge -0.5",
+    1.33,
+    22.1,
+    0.145,
+    2.06
+   ],
+   [
+    "tightest: 282, 4.2, edge +0.5",
+    2.69,
+    44.8,
+    0.35,
+    0.67
+   ],
+   [
+    "loosest: 280, 2.8, edge -0.5",
+    0.85,
+    14.2,
+    0.097,
+    2.56
+   ],
+   [
+    "S2 2.4 under thin narrow glass (3.4, 281.5)",
+    1.95,
+    32.5,
+    0.215,
+    0.97
+   ],
+   [
+    "hot, gas medium, nominal glass",
+    1.26,
+    21.0,
+    0.139,
+    2.13
+   ],
+   [
+    "hot, gas upper bound, loosest glass",
+    0.38,
+    6.4,
+    0.045,
+    3.03
+   ],
+   [
+    "low mould (C -2), 4.2, dia 280, edge -0.5 (F25)",
+    1.37,
+    22.9,
+    0.15,
+    2.15
+   ],
+   [
+    "low mould (C -2), 2.8, dia 280, edge -0.5",
+    0.87,
+    14.5,
+    0.099,
+    2.65
+   ],
+   [
+    "tall mould (C +2), 4.2, dia 282, edge +0.5",
+    2.65,
+    44.2,
+    0.341,
+    0.61
+   ]
+  ],
+  "rim.tube_squeeze_nominal": 1.6142226247600044,
+  "rim.tube_squeeze_min_cold": 0.8535485153943516,
+  "rim.tube_squeeze_max": 2.68541573934063,
+  "rim.tube_length": 887.8140839044756,
+  "rim.tube_radial_force_nominal_60A": 154.6211056850695,
+  "rim.tube_radial_force_nominal_70A": 237.08569538377324,
+  "rim.glass_hold_down_nominal_60A": 85.04160812678823,
+  "rim.glass_minus_bore_cold": 1.8,
+  "rim.glass_minus_bore_induction": 1.4,
+  "rim.glass_minus_bore_gas medium": 0.95,
+  "rim.glass_minus_bore_gas upper bound": 0.65,
+  "rim.head_proud_largest _6.5": 0.11,
+  "rim.head_proud_largest _6.6": 0.06,
+  "rim.head_proud_smallest_6.5": -0.45,
+  "rim.head_proud_smallest_6.6": -0.5,
+  "rim.screw_reach_below_ring_max": 8.399999999999999,
+  "rim.thread_path_boss_and_web": 9.68094636172452,
+  "rim.tube_squeeze_loosest_if_pushed_up_to_the_roof": 0.312733802316592,
+  "thread.ext_root_d": 85.75971,
+  "hub.sleeve_wall_under_thread_root": 0.8798549999999992,
+  "hub.neck_at_relief_groove": 0.8999999999999986,
+  "nut.collar_wall_outside_thread": 1.0500000000000043,
+  "nut.turns_t2.8": 4.41,
+  "nut.shift_t2.8": -0.208,
+  "nut.turns_t3.0": 4.27,
+  "nut.shift_t3.0": 0.0,
+  "nut.turns_t3.2": 4.13,
+  "nut.shift_t3.2": 0.208,
+  "nut.turns_t4.0": 3.57,
+  "nut.shift_t4.0": 1.039,
+  "nut.turns_t4.2": 3.44,
+  "nut.shift_t4.2": 1.247,
+  "nut.clear_spoke_t3.0": 1.0,
+  "nut.clear_ring_t3.0": 1.3,
+  "nut.clear_spoke_t2.8": 0.79,
+  "nut.clear_ring_t2.8": 1.09,
+  "lock.screw_offsets_within_a_notch_pitch": "[5.0, 15.0, 25.0] deg",
+  "lock.nut_travel_per_10_deg": 0.041666666666666664,
+  "lock.engaged_t2.8": 3.0,
+  "lock.in_notch_t2.8": 1.08,
+  "lock.engaged_t3.0": 3.0,
+  "lock.in_notch_t3.0": 1.08,
+  "lock.engaged_t4.2": 2.68,
+  "lock.in_notch_t4.2": 1.08,
+  "lock.dog_bearing_at_12Nm": 139.86013986013987,
+  "hub.spring_ring_squeeze": 1.3,
+  "hub.spring_ring_length": 301.59289474462014,
+  "hub.spring_ring_force_60A": 48.24279944334943,
+  "hub.torque_before_it_turns_in_the_hole_dry": 3.0103506852650046,
+  "nut.clamp_at_4Nm": 115.0,
+  "nut.thread_torque_at_the_clamp": 0.7175933360607861,
+  "hub.grip_on_the_glass_dry": 3.45,
+  "nut.pressure_on_glass_at_4Nm": 0.17904931097838225,
+  "nut.roof_step_at_lip": 1.55,
+  "nut.post_tip_z": -14.79375,
+  "key.top_face_z": -12.29375,
+  "key.edge_to_glass": 2.9719372645805997,
+  "key.to_nut_lip": 2.227083333333333,
+  "ear.underside_locked": -11.1,
+  "ear.axial_play_on_the_slot_floor": 0.3000000000000007,
+  "ear.top_below_slot_roof_locked": 0.5999999999999996,
+  "ear.radial_engagement": 0.8500000000000014,
+  "ear.tip_to_slot_bottom": 0.25,
+  "ear.bending_at_hard_set_down": 95.0,
+  "cap.inner_top_to_bayonet_ring_locked": 0.6999999999999993,
+  "cap.inner_top_to_bayonet_ring_while_turning": 0.3999999999999993,
+  "lock.screw_end_to_cap_t2.8": [
+   1.13,
+   0.83,
+   0.53
+  ],
+  "lock.screw_end_to_cap_t3.0": [
+   1.33,
+   1.03,
+   0.73
+  ],
+  "lock.screw_end_to_cap_t4.2": [
+   2.58,
+   2.28,
+   1.98
+  ],
+  "lock.lump_to_cap_while_turning": 1.3999999999999986,
+  "lock.room_for_a_parked_screw_t3.0": 5.56,
+  "float.worst": 1.101,
+  "float.rss": 0.32441485785950064,
+  "ring.travel_up_locked": 1.1999999999999993,
+  "ring.travel_down_locked": 1.0,
+  "ring.shortfall_at_the_arithmetic_worst": 0.10099999999999998,
+  "ring.sideways_play_on_land": 0.10000000000000853,
+  "pad.squeeze_locked": 1.0,
+  "fullring.push": {
+   "locked, nominal": [
+    53,
+    79
+   ],
+   "while turning (0.3 higher), nominal": [
+    76,
+    115
+   ],
+   "while turning, root-sum-square high": [
+    122,
+    186
+   ],
+   "while turning, arithmetic worst": [
+    297,
+    454
+   ]
+  },
+  "fullring.meets_40N_at_the_worst_stack": "NO",
+  "pads.force": {
+   "locked, nominal": [
+    5.2,
+    8.0
+   ],
+   "locked, root-sum-square low": [
+    3.5,
+    5.4
+   ],
+   "locked, root-sum-square high": [
+    8.0,
+    12.3
+   ],
+   "while turning, nominal": [
+    7.7,
+    11.8
+   ],
+   "while turning, root-sum-square high": [
+    12.4,
+    19.1
+   ],
+   "pads flat (1.8)": [
+    16.6,
+    25.4
+   ]
+  },
+  "lock.push_force_worst_with_pads": 27.918496,
+  "lock.push_force_nominal_with_pads": 10.17808,
+  "ring.leak_share_percent": {
+   "PEEK or acetal cold (0.10 per side)": 0.7,
+   "PEEK 100 C": 6,
+   "PEEK 138 C": 9,
+   "acetal 100 C (bore 137.8)": 25
+  },
+  "ring.fit_on_land": {
+   "acetal": {
+    "gap20": 0.1,
+    "per_K": 0.00594,
+    "grips_below_C": 3,
+    "bead_overlap": 0.15,
+    "bead_lets_go_above_C": 45,
+    "gap_20C": 0.1,
+    "leak_20C_percent": 0.7,
+    "gap_60C": 0.34,
+    "leak_60C_percent": 11.3,
+    "gap_100C": 0.58,
+    "leak_100C_percent": 25.0,
+    "gap_138C": 0.8,
+    "leak_138C_percent": 40.9
+   },
+   "peek": {
+    "gap20": 0.1,
+    "per_K": 0.00161,
+    "grips_below_C": -42,
+    "bead_overlap": 0.1,
+    "bead_lets_go_above_C": 82,
+    "gap_20C": 0.1,
+    "leak_20C_percent": 0.7,
+    "gap_60C": 0.16,
+    "leak_60C_percent": 2.5,
+    "gap_100C": 0.23,
+    "leak_100C_percent": 6.0,
+    "gap_138C": 0.29,
+    "leak_138C_percent": 9.0
+   }
+  },
+  "ring.acetal_bore_138.0_instead": {
+   "leak_20C": 4.2,
+   "leak_60C": 16.6,
+   "leak_100C": 31.7,
+   "grips_below_C": -14
+  },
+  "ring.temperature_induction_C": {
+   "low": {
+    "ring": 54.9,
+    "cap": 72.0,
+    "fresh": 37.0,
+    "dome": 87.0,
+    "h_top": 50.0,
+    "G_W_per_K": {
+     "top": 0.182,
+     "bore": 0.061,
+     "bottom": 0.063,
+     "nose": 0.035
+    }
+   },
+   "mid": {
+    "ring": 63.6,
+    "cap": 87.0,
+    "fresh": 39.0,
+    "dome": 95.0,
+    "h_top": 42.0,
+    "G_W_per_K": {
+     "top": 0.153,
+     "bore": 0.05,
+     "bottom": 0.063,
+     "nose": 0.035
+    }
+   },
+   "high": {
+    "ring": 73.3,
+    "cap": 102.0,
+    "fresh": 41.0,
+    "dome": 104.0,
+    "h_top": 35.0,
+    "G_W_per_K": {
+     "top": 0.127,
+     "bore": 0.043,
+     "bottom": 0.063,
+     "nose": 0.035
+    }
+   }
+  },
+  "ring.gap_for_10_percent_bypass": 0.311,
+  "ring.material_decision_numbers": {
+   "acetal, bore sized for 15 C": {
+    "bore": 137.68,
+    "tight_gap_15C": 0.01,
+    "low": {
+     "gap_nominal": 0.245,
+     "bypass_nominal": 6.7,
+     "gap_loose": 0.27,
+     "bypass_loose": 7.9
+    },
+    "mid": {
+     "gap_nominal": 0.286,
+     "bypass_nominal": 8.8,
+     "gap_loose": 0.311,
+     "bypass_loose": 10.0
+    },
+    "high": {
+     "gap_nominal": 0.335,
+     "bypass_nominal": 11.2,
+     "gap_loose": 0.36,
+     "bypass_loose": 12.4
+    },
+    "gas_medium_loose": {
+     "gap": 0.746,
+     "bypass": 36.7
+    }
+   },
+   "PEEK, bore 137.80": {
+    "bore": 137.8,
+    "tight_gap_15C": 0.092,
+    "low": {
+     "gap_nominal": 0.153,
+     "bypass_nominal": 2.1,
+     "gap_loose": 0.178,
+     "bypass_loose": 3.1
+    },
+    "mid": {
+     "gap_nominal": 0.157,
+     "bypass_nominal": 2.3,
+     "gap_loose": 0.182,
+     "bypass_loose": 3.3
+    },
+    "high": {
+     "gap_nominal": 0.164,
+     "bypass_nominal": 2.5,
+     "gap_loose": 0.189,
+     "bypass_loose": 3.7
+    },
+    "gas_medium_loose": {
+     "gap": 0.295,
+     "bypass": 9.2
+    }
+   },
+   "acetal, bore 137.80 (cold-check ring)": {
+    "bore": 137.8,
+    "tight_gap_15C": 0.07,
+    "low": {
+     "gap_nominal": 0.305,
+     "bypass_nominal": 9.7,
+     "gap_loose": 0.33,
+     "bypass_loose": 10.9
+    },
+    "mid": {
+     "gap_nominal": 0.346,
+     "bypass_nominal": 11.7,
+     "gap_loose": 0.371,
+     "bypass_loose": 13.0
+    },
+    "high": {
+     "gap_nominal": 0.395,
+     "bypass_nominal": 14.3,
+     "gap_loose": 0.42,
+     "bypass_loose": 15.6
+    },
+    "gas_medium_loose": {
+     "gap": 0.806,
+     "bypass": 41.2
+    }
+   }
+  },
+  "ring.decision": "PEEK baseline (outside shop); acetal for cold fit checks",
+  "nozzle.gap_min": 1.9994790435328866,
+  "nozzle.gap_max": 2.0312956709421144,
+  "hall.gap_nominal": 4.05,
+  "hall.cases": [
+   [
+    "3.0 mm glass, cold, nominal",
+    4.05,
+    20.6,
+    5.14
+   ],
+   [
+    "3.0 mm, worst (0.5 further, 1.0 off axis, 125 C)",
+    4.55,
+    12.8,
+    3.21
+   ],
+   [
+    "4.2 mm, worst",
+    5.82,
+    7.2,
+    1.8
+   ]
+  ],
+  "hall.magnet_moves_when_unlocked": 11.148213006216928,
+  "magnet.pocket_inner_wall": 0.875,
+  "magnet.pocket_roof": 0.7999999999999998,
+  "magnet.pocket_tangent_to_bore": 0.02499999999999858,
+  "chimney.to_guard_3.0 mm glass": 1.25,
+  "chimney.to_guard_2.8 mm glass and thin gaskets": 0.55,
+  "chimney.to_guard_4.2 mm glass": 2.5,
+  "basket.cord_outer_radius": 73.65,
+  "basket.cord_squeeze_over_bead": 0.4000000000000057,
+  "basket.radial_force_on_the_three_arcs_60A": 30.18240000000079,
+  "basket.pull_off_force_low": 36.218880000000944,
+  "basket.pull_off_force_high": 74.04748800000195,
+  "basket.bead_to_skirt_clearance": 0.25,
+  "basket.key_engagement_in_notch": 0.5499999999999972,
+  "basket.rim_top_below_cap_flange": 0.3000000000000007,
+  "frame.G10_gap_hanging_on_the_cord": 0.05000000000000071,
+  "frame.slip_fit_in_skirt": 0.04999999999999716,
+  "food.room_under_dish": 30.0,
+  "walls": [
+   [
+    "seat ring web",
+    1.2,
+    0.8
+   ],
+   [
+    "seat ring gland wall",
+    1.2,
+    0.8
+   ],
+   [
+    "seat ring lips",
+    1.2,
+    0.8
+   ],
+   [
+    "seat ring boss wall round the M3 thread",
+    1.75,
+    0.8
+   ],
+   [
+    "top ring under the countersink (plain dia 3.4 left)",
+    0.4,
+    0.3
+   ],
+   [
+    "hub sleeve under the thread root",
+    0.88,
+    0.8
+   ],
+   [
+    "hub neck at the relief groove",
+    0.9,
+    0.8
+   ],
+   [
+    "hub well wall",
+    1.15,
+    0.8
+   ],
+   [
+    "hub ribs",
+    1.0,
+    0.8
+   ],
+   [
+    "nut collar outside the thread",
+    1.05,
+    0.8
+   ],
+   [
+    "nut lip edge",
+    0.8,
+    0.8
+   ],
+   [
+    "nut bayonet ring behind the slots",
+    0.8,
+    0.8
+   ],
+   [
+    "nut bayonet ring above the slots",
+    0.9,
+    0.8
+   ],
+   [
+    "nut bayonet ring under the detent",
+    0.9,
+    0.8
+   ],
+   [
+    "nut lump wall round the M3 thread",
+    1.5,
+    0.8
+   ],
+   [
+    "cap wall under the slot floor",
+    1.2,
+    0.8
+   ],
+   [
+    "cap chimney wall",
+    1.5,
+    0.8
+   ],
+   [
+    "cap land wall at the relief",
+    0.95,
+    0.8
+   ],
+   [
+    "cap shelf between the flat and the skirt-bore shoulder",
+    1.0,
+    0.8
+   ],
+   [
+    "cap flange under the pad ledge",
+    0.8,
+    0.8
+   ],
+   [
+    "cap skirt under the cord groove",
+    0.8,
+    0.8
+   ],
+   [
+    "magnet pocket inner wall",
+    0.875,
+    0.8
+   ],
+   [
+    "magnet pocket roof",
+    0.8,
+    0.8
+   ],
+   [
+    "frame wall at the band groove",
+    0.8,
+    0.8
+   ],
+   [
+    "frame flange",
+    1.0,
+    0.8
+   ],
+   [
+    "basket wall",
+    1.0,
+    0.8
+   ],
+   [
+    "basket slot webs (first CAD run)",
+    0.81,
+    0.8
+   ],
+   [
+    "nozzle ring section at r 74 (plastic)",
+    1.5,
+    1.5
+   ],
+   [
+    "nozzle ring ribs (plastic)",
+    1.5,
+    1.5
+   ]
+  ],
+  "flow.shadow": 19.51,
+  "flow.skirt": 18.47,
+  "flow.underdeck": 17.15,
+  "flow.annulus": 13.01,
+  "flow.turn_under_the_sleeve_end": 12.918960295693346,
+  "flow.slot_in": 16.84,
+  "flow.posts": 21.98,
+  "flow.up_lip": 19.08,
+  "flow.nozzle": 9.13,
+  "flow.cone": 12.89,
+  "flow.mesh": 25.98,
+  "flow.dish": 28.34,
+  "flow.flange": 14.61,
+  "flow.entry": 15.03,
+  "flow.entry_with_a_12_mm_pack": 10.885618544688635,
+  "flow.mouth": 15.52,
+  "flow.honey": 33.65,
+  "flow.table": [
+   [
+    "shadow gap at the drum foot (z 0.30, no frit)",
+    18.93,
+    19.51,
+    3.0,
+    "V4 had a 0.16 frit"
+   ],
+   [
+    "inlet path under the drum skirt",
+    17.9,
+    18.47,
+    3.2,
+    "check A recomputed it without the frit (+3.2 %)"
+   ],
+   [
+    "under-deck channel at r 42",
+    17.15,
+    17.15,
+    0.0,
+    ""
+   ],
+   [
+    "hub annulus net of 6 ribs",
+    13.17,
+    13.01,
+    -1.2,
+    ""
+   ],
+   [
+    "slot inlet r 42, net of 3 spokes and lumps",
+    17.15,
+    16.84,
+    -1.8,
+    ""
+   ],
+   [
+    "slot at the posts r 58",
+    21.98,
+    21.98,
+    -0.0,
+    ""
+   ],
+   [
+    "slot upstream of the lip r 74",
+    19.08,
+    19.08,
+    -0.0,
+    ""
+   ],
+   [
+    "air-wash nozzle 2.0, net of 12 ribs 1.5 wide",
+    9.25,
+    9.13,
+    -1.3,
+    "ribs 1.5 (plastic minimum)"
+   ],
+   [
+    "basket cone: 116 slots 1.5 wide",
+    12.67,
+    12.89,
+    1.7,
+    ""
+   ],
+   [
+    "flame-trap mesh face",
+    25.98,
+    25.98,
+    0.0,
+    ""
+   ],
+   [
+    "dirty plenum over the dish",
+    30.01,
+    28.34,
+    -5.6,
+    "1.0 mm aluminium dish, food room kept"
+   ],
+   [
+    "dirty plenum over the flange r 50",
+    14.61,
+    14.61,
+    -0.0,
+    ""
+   ],
+   [
+    "clean plenum entry at the carbon rim (10 mm pack)",
+    15.03,
+    15.03,
+    0.0,
+    ""
+   ],
+   [
+    "clean plenum under the flared mouth",
+    15.52,
+    15.52,
+    0.0,
+    ""
+   ],
+   [
+    "carbon face dia 66, less 3 magnet bosses",
+    34.21,
+    33.65,
+    -1.6,
+    ""
+   ]
+  ],
+  "tol.table": [
+   [
+    "design: 3.0 mm, dia 281.0, nominal height",
+    -73.0,
+    127.6,
+    30.0
+   ],
+   [
+    "2.8 mm",
+    -72.88,
+    127.48,
+    30.09
+   ],
+   [
+    "3.2 mm",
+    -73.11,
+    127.71,
+    29.91
+   ],
+   [
+    "4.0 mm",
+    -73.58,
+    128.18,
+    29.54
+   ],
+   [
+    "4.2 mm",
+    -73.69,
+    128.29,
+    29.44
+   ],
+   [
+    "height +2",
+    -75.0,
+    129.6,
+    32.0
+   ],
+   [
+    "height -2",
+    -71.0,
+    125.6,
+    28.0
+   ],
+   [
+    "dia +1",
+    -73.7,
+    128.3,
+    30.7
+   ],
+   [
+    "dia -1",
+    -72.31,
+    126.91,
+    29.31
+   ],
+   [
+    "tallest: 4.2, +2, +1",
+    -76.39,
+    130.99,
+    32.14
+   ],
+   [
+    "lowest: 2.8, -2, -1",
+    -70.19,
+    124.79,
+    27.4
+   ],
+   [
+    "lowest with S1 3.0 and S2 2.4",
+    -71.99,
+    126.59,
+    29.2
+   ],
+   [
+    "low and thick: 4.2, -2, -1",
+    -71.0,
+    125.6,
+    26.76
+   ],
+   [
+    "low and thick with S1 3.0",
+    -72.0,
+    126.6,
+    27.76
+   ]
+  ],
+  "height.tallest_glass": 130.98624629074365,
+  "height.tallest_with_our_sheet_tolerances": 131.82624629074365,
+  "height.margin_left": 1.173753709256349,
+  "food.room_smallest_no_shim": 26.76,
+  "food.room_low_thick_with_S1_3.0": 27.757223702378624,
+  "food.room_low_thin_with_both_shims": 29.199201682779844,
+  "food.rule_constant": 1.055,
+  "rim.brim_cantilever": 19.0,
+  "rim.brim_stress_vertical_pull_x2": 38.831250000000004,
+  "rim.brim_stress_held_level_by_one_side": 91.57021875,
+  "rim.section_I_with_wall": 264.96715094045436,
+  "rim.top_ring_span_between_screws": 77.49261878854823,
+  "rim.top_ring_sag_if_the_tube_pushes_up": 0.03145348755807532,
+  "rim.seat_leak_at_0.25_mm_mean_gap": 0.75,
+  "mass.table": [
+   [
+    "M-D02",
+    "seat ring, 6061",
+    158.4
+   ],
+   [
+    "M-D05",
+    "top ring, 6061",
+    63.5
+   ],
+   [
+    "S1",
+    "pan silicone 2.0",
+    83.5
+   ],
+   [
+    "S2",
+    "seat gasket 1.6",
+    18.6
+   ],
+   [
+    "S3",
+    "edge tube 6 x 4",
+    16.7
+   ],
+   [
+    "BP-17",
+    "12 x M3 x 10 countersunk, RTV",
+    14.0
+   ],
+   [
+    "M-H01",
+    "hub, 6061",
+    36.1
+   ],
+   [
+    "M-H02",
+    "clamp nut with bayonet ring, 6061",
+    44.8
+   ],
+   [
+    "G1 G2 G6 S7",
+    "gaskets, band, spring ring, lock screw",
+    10.0
+   ],
+   [
+    "M-C01",
+    "cap with chimney, 6061",
+    80.7
+   ],
+   [
+    "M-C02",
+    "nozzle ring, POM-C (PEEK: x 0.93)",
+    8.5
+   ],
+   [
+    "M-C04",
+    "filter frame, 6061",
+    16.4
+   ],
+   [
+    "BP-06",
+    "carbon plug dia 66 x 19.5",
+    24.5
+   ],
+   [
+    "BP-05",
+    "pleat pack and sealant",
+    21.0
+   ],
+   [
+    "-",
+    "pads, cord, bands, magnets",
+    5.0
+   ],
+   [
+    "M-K01",
+    "basket, 6061 (first CAD run, rim 2.8 shorter)",
+    67.3
+   ],
+   [
+    "BP-28",
+    "mesh sleeve bonded with RTV",
+    5.5
+   ]
+  ],
+  "mass.rim": 354.6337157140976,
+  "mass.hub_nut": 90.9438295516897,
+  "mass.cartridge": 156.10743756342418,
+  "mass.basket": 72.77780967961311,
+  "mass.lower_lid_t3.0": 1202.4486304574536,
+  "mass.lower_lid_t3.2": 1236.8560377247898,
+  "mass.lower_lid_t4.0": 1373.5003640166299,
+  "mass.lower_lid_t4.2": 1407.4154322997708
+ }
+}

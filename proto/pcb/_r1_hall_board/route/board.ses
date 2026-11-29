@@ -1,0 +1,156 @@
+(session board
+  (base_design board)
+  (placement
+    (resolution um 10)
+    (component "lib_power:PWR_TMAG5231_X2SON-4"
+      (place U1 1032500 -1060000 front 0)
+    )
+    (component "lib_power:PWR_JST_PH_S3B-PH-SM4-TB_withHousing"
+      (place J1 1189000 -1060000 front 90)
+    )
+    (component "MountingHole:MountingHole_3.2mm_M3"
+      (place H1 1110000 -1060000 front 0)
+    )
+    (component "Capacitor_SMD:C_0402_1005Metric"
+      (place C1 1032500 -1039000 front 0)
+    )
+  )
+  (was_is
+  )
+  (routes 
+    (resolution um 10)
+    (parser
+      (host_cad "KiCad's Pcbnew")
+      (host_version "9.0.8+dfsg-1")
+    )
+    (library_out 
+      (padstack "Via[0-1]_600:300_um"
+        (shape
+          (circle F.Cu 6000 0 0)
+        )
+        (shape
+          (circle B.Cu 6000 0 0)
+        )
+        (attach off)
+      )
+      (padstack "Via[0-1]_800:400_um"
+        (shape
+          (circle F.Cu 8000 0 0)
+        )
+        (shape
+          (circle B.Cu 8000 0 0)
+        )
+        (attach off)
+      )
+    )
+    (network_out 
+      (net "/HALL_OUT"
+        (wire
+          (path F.Cu 2000
+            1160500 -1040000
+            1153235 -1032735
+            1074620 -1032735
+            1041353 -1066002
+          )
+        )
+        (wire
+          (path F.Cu 1500
+            1041353 -1066002
+            1036748 -1066002
+            1035000 -1067750
+          )
+        )
+      )
+      (net "/HALL_VCC"
+        (wire
+          (path F.Cu 5000
+            1160500 -1080000
+            1149415 -1091085
+            1081700 -1091085
+          )
+        )
+        (wire
+          (path B.Cu 5000
+            1043462 -1052847
+            1081700 -1091085
+          )
+        )
+        (wire
+          (path F.Cu 5000
+            1042865 -1052250
+            1043462 -1052847
+          )
+        )
+        (wire
+          (path F.Cu 5000
+            1042865 -1052250
+            1054824 -1040291
+            1054824 -1031782
+            1050042 -1027000
+            1037178 -1027000
+            1027700 -1036478
+            1027700 -1039000
+          )
+        )
+        (wire
+          (path F.Cu 5000
+            1042865 -1052250
+            1035771 -1052250
+          )
+        )
+        (wire
+          (path F.Cu 2502
+            1035771 -1052250
+            1035000 -1052250
+          )
+        )
+        (via "Via[0-1]_800:400_um" 1043462 -1052847
+        )
+        (via "Via[0-1]_800:400_um" 1081700 -1091085
+        )
+      )
+      (net GND
+        (wire
+          (path B.Cu 5000
+            1184350 -1060000
+            1155786 -1031436
+            1050447 -1031436
+            1046283 -1035600
+          )
+        )
+        (wire
+          (path B.Cu 5000
+            1046283 -1035600
+            1029633 -1052250
+            1022293 -1052250
+          )
+        )
+        (wire
+          (path F.Cu 2502
+            1022293 -1052250
+            1030000 -1052250
+          )
+        )
+        (via "Via[0-1]_800:400_um" 1022293 -1052250
+        )
+        (wire
+          (path F.Cu 5000
+            1037300 -1039000
+            1040700 -1035600
+            1046283 -1035600
+          )
+        )
+        (via "Via[0-1]_800:400_um" 1046283 -1035600
+        )
+        (wire
+          (path F.Cu 5000
+            1184350 -1060000
+            1160500 -1060000
+          )
+        )
+        (via "Via[0-1]_800:400_um" 1184350 -1060000
+        )
+      )
+    )
+  )
+)

@@ -1,0 +1,1271 @@
+{
+ "units": "mm",
+ "z_floor": -127.4166507575032,
+ "z_pan_floor": -123.4166507575032,
+ "z_pan_rim": -73.4166507575032,
+ "z_rim_low": -78.62484346593871,
+ "z_top": 60.0,
+ "seat_z": [
+  -66.0,
+  -73.0,
+  -73.39305834462282,
+  -73.86472835817018
+ ],
+ "tray_z": -36.0,
+ "pans": [
+  {
+   "name": "10in",
+   "seat_r": 128.0,
+   "rim_z": -66.02,
+   "floor_z": -116.02,
+   "bottom_z": -120.02,
+   "stl": "/home/user/panhalo/cad/out_v3/stl/pan_10in.stl",
+   "stl_handle": "/home/user/panhalo/cad/out_v3/stl/pan_10in_handle.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/pan_10in.stl",
+   "food_top_z": -40.019999999999996
+  },
+  {
+   "name": "11in",
+   "seat_r": 139.0,
+   "rim_z": -73.06367467464277,
+   "floor_z": -123.06367467464277,
+   "bottom_z": -127.06367467464277,
+   "stl": "/home/user/panhalo/cad/out_v3/stl/pan_11in.stl",
+   "stl_handle": "/home/user/panhalo/cad/out_v3/stl/pan_11in_handle.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/pan_11in.stl"
+  },
+  {
+   "name": "12in",
+   "seat_r": 149.0,
+   "rim_z": -73.4166507575032,
+   "floor_z": -123.4166507575032,
+   "bottom_z": -127.4166507575032,
+   "stl": "/home/user/panhalo/cad/out_v3/stl/pan_12in.stl",
+   "stl_handle": "/home/user/panhalo/cad/out_v3/stl/pan_12in_handle.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/pan_12in.stl"
+  },
+  {
+   "name": "12_5in",
+   "seat_r": 158.0,
+   "rim_z": -73.88832077105086,
+   "floor_z": -123.88832077105086,
+   "bottom_z": -127.88832077105086,
+   "stl": "/home/user/panhalo/cad/out_v3/stl/pan_12_5in.stl",
+   "stl_handle": "/home/user/panhalo/cad/out_v3/stl/pan_12_5in_handle.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/pan_12_5in.stl"
+  }
+ ],
+ "food_clearance": {
+  "stl": "/home/user/panhalo/cad/out_v3/stl/food_clearance.stl",
+  "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/food_clearance.stl",
+  "h": 76.0
+ },
+ "parts": [
+  {
+   "name": "pan",
+   "label": "Pan, 12 in cast iron (context)",
+   "material": "pan_iron",
+   "group": "context",
+   "mgroup": "context",
+   "role": "context",
+   "explode": [
+    0,
+    0,
+    -60
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/pan.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/pan.stl",
+   "bbox": [
+    [
+     -151.03486976497132,
+     -151.03486976497132,
+     -127.47510075138186
+    ],
+    [
+     151.03486976497132,
+     151.02987828212812,
+     -73.08996600650649
+    ]
+   ],
+   "tris": 67108
+  },
+  {
+   "name": "pan_handle",
+   "label": "Pan handle (context)",
+   "material": "pan_iron",
+   "group": "context",
+   "mgroup": "context",
+   "role": "context",
+   "explode": [
+    0,
+    0,
+    -60
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/pan_handle.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/pan_handle.stl",
+   "bbox": [
+    [
+     146.07769090111827,
+     -23.096002660450637,
+     -92.44898766770794
+    ],
+    [
+     338.87680922533224,
+     23.096002660450633,
+     -60.077095115083175
+    ]
+   ],
+   "tris": 11428
+  },
+  {
+   "name": "food",
+   "label": "Roast, 78 mm tall (context)",
+   "material": "food",
+   "group": "context",
+   "mgroup": "context",
+   "role": "context",
+   "explode": [
+    0,
+    0,
+    -60
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/food.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/food.stl",
+   "bbox": [
+    [
+     -95.42949833851746,
+     -87.31560725893557,
+     -123.43915387284618
+    ],
+    [
+     51.42550903200287,
+     27.31599349367929,
+     -45.30896125546521
+    ]
+   ],
+   "tris": 35947
+  },
+  {
+   "name": "glass",
+   "label": "Glass dome 280 x 3.0, R 172",
+   "material": "glass",
+   "group": "dome",
+   "mgroup": "glass",
+   "role": "dome",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/glass.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/glass.stl",
+   "bbox": [
+    [
+     -140.0120512465984,
+     -140.0120512465984,
+     -71.08417208024635
+    ],
+    [
+     140.0120512465984,
+     140.0120512465984,
+     0.012051246598386965
+    ]
+   ],
+   "tris": 96442
+  },
+  {
+   "name": "frit_hole",
+   "label": "Graphite frit band at the hole (12 mm)",
+   "material": "frit",
+   "group": "dome",
+   "mgroup": "glass",
+   "role": "dome",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/frit_hole.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/frit_hole.stl",
+   "bbox": [
+    [
+     -58.01802754395267,
+     -58.00000010000002,
+     -3.794980294515058
+    ],
+    [
+     58.01802754395267,
+     58.00000010000001,
+     0.15232276088306868
+    ]
+   ],
+   "tris": 3528
+  },
+  {
+   "name": "frit_edge",
+   "label": "Graphite frit band at the edge (8 mm)",
+   "material": "frit",
+   "group": "dome",
+   "mgroup": "glass",
+   "role": "dome",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/frit_edge.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/frit_edge.stl",
+   "bbox": [
+    [
+     -140.04066919769042,
+     -140.0206999560498,
+     -65.80352292765934
+    ],
+    [
+     140.04066919769042,
+     140.02069995604978,
+     -55.21900757587424
+    ]
+   ],
+   "tris": 3680
+  },
+  {
+   "name": "rim",
+   "label": "Stepped silicone rim (4 pan seats)",
+   "material": "silicone_warmgrey",
+   "group": "dome",
+   "mgroup": "rim",
+   "role": "dome",
+   "explode": [
+    0,
+    0,
+    -6,
+    0.1
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/rim.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/rim.stl",
+   "bbox": [
+    [
+     -166.0000097143076,
+     -166.01491829123125,
+     -78.64535241678053
+    ],
+    [
+     166.0198879160579,
+     166.01491829123125,
+     -51.29408416407821
+    ]
+   ],
+   "tris": 48674
+  },
+  {
+   "name": "rim_trim",
+   "label": "Brushed-steel trim band 0.3 mm",
+   "material": "steel_brushed",
+   "group": "dome",
+   "mgroup": "rim",
+   "role": "dome",
+   "explode": [
+    0,
+    0,
+    6,
+    0.1
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/rim_trim.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/rim_trim.stl",
+   "bbox": [
+    [
+     -162.46279946887566,
+     -162.47767641778822,
+     -73.04795808872916
+    ],
+    [
+     162.4826355017136,
+     162.47767641778825,
+     -71.55122257324282
+    ]
+   ],
+   "tris": 2692
+  },
+  {
+   "name": "gasket_top",
+   "label": "G1 top gasket",
+   "material": "silicone_dark",
+   "group": "dome",
+   "mgroup": "hub",
+   "role": "fresh_air",
+   "explode": [
+    0,
+    0,
+    22
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/gasket_top.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/gasket_top.stl",
+   "bbox": [
+    [
+     -56.03665392973604,
+     -56.019248121781764,
+     -2.9734051617920776
+    ],
+    [
+     56.03665392973604,
+     56.01924812178175,
+     1.396653929736048
+    ]
+   ],
+   "tris": 3616
+  },
+  {
+   "name": "hub",
+   "label": "Hub: flange, lugs, sleeve, well, ribs",
+   "material": "pps_black",
+   "group": "dome",
+   "mgroup": "hub",
+   "role": "fresh_air",
+   "explode": [
+    0,
+    0,
+    36
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/hub.stl",
+   "stl_section": null,
+   "bbox": [
+    [
+     -56.03665392973604,
+     -56.019248121781764,
+     -12.014469057755385
+    ],
+    [
+     56.03665392973604,
+     56.01924812178175,
+     4.217250498954709
+    ]
+   ],
+   "tris": 73574
+  },
+  {
+   "name": "gasket_bottom",
+   "label": "G2 bottom gasket",
+   "material": "silicone_dark",
+   "group": "dome",
+   "mgroup": "hub",
+   "role": "fresh_air",
+   "explode": [
+    0,
+    0,
+    -16
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/gasket_bottom.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/gasket_bottom.stl",
+   "bbox": [
+    [
+     -56.03595281452311,
+     -56.01854700656883,
+     -7.548493426700987
+    ],
+    [
+     56.03595281452311,
+     56.01854700656882,
+     -1.8012523399450626
+    ]
+   ],
+   "tris": 3356
+  },
+  {
+   "name": "nut",
+   "label": "Clamp nut + 6 posts (slot roof)",
+   "material": "pps_black",
+   "group": "dome",
+   "mgroup": "hub",
+   "role": "fresh_air",
+   "explode": [
+    0,
+    0,
+    -34
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/nut.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/nut.stl",
+   "bbox": [
+    [
+     -65.7223733034177,
+     -65.7223733034177,
+     -15.262947958515678
+    ],
+    [
+     65.7223733034177,
+     65.7223733034177,
+     -4.390114516974133
+    ]
+   ],
+   "tris": 24328
+  },
+  {
+   "name": "cart_seal_g4",
+   "label": "G4 chimney lip seal",
+   "material": "silicone_dark",
+   "group": "cartridge",
+   "mgroup": "cartridge",
+   "role": "filter",
+   "explode": [
+    0,
+    0,
+    -78
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cart_seal_g4.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/cart_seal_g4.stl",
+   "bbox": [
+    [
+     -35.181087563821755,
+     -35.17015609479047,
+     0.9889124361782474
+    ],
+    [
+     35.181087563821755,
+     35.170156094790464,
+     2.011087563821746
+    ]
+   ],
+   "tris": 1008
+  },
+  {
+   "name": "cart_chimney",
+   "label": "Chimney + bayonet ears",
+   "material": "graphite",
+   "group": "cartridge",
+   "mgroup": "cartridge",
+   "role": "filter",
+   "explode": [
+    0,
+    0,
+    -78
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cart_chimney.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/cart_chimney.stl",
+   "bbox": [
+    [
+     -35.34832602165529,
+     -35.34832602165529,
+     -15.519825558326335
+    ],
+    [
+     35.01982555832634,
+     35.00894692835491,
+     6.511600881029884
+    ]
+   ],
+   "tris": 9420
+  },
+  {
+   "name": "cart_honeycomb",
+   "label": "Carbon honeycomb 66 x 22, 200 cpsi",
+   "material": "honeycomb",
+   "group": "cartridge",
+   "mgroup": "cartridge",
+   "role": "filter",
+   "explode": [
+    0,
+    0,
+    -60
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cart_honeycomb.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/cart_honeycomb.stl",
+   "bbox": [
+    [
+     -33.01025709397307,
+     -33.00000010000001,
+     -15.510257093973069
+    ],
+    [
+     33.01025709397307,
+     33.0000001,
+     6.5102570939730695
+    ]
+   ],
+   "tris": 31220
+  },
+  {
+   "name": "cart_cap",
+   "label": "Top cap (slot floor), ember orange",
+   "material": "cap_orange",
+   "group": "cartridge",
+   "mgroup": "cartridge",
+   "role": "filter",
+   "explode": [
+    0,
+    0,
+    -78
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cart_cap.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/cart_cap.stl",
+   "bbox": [
+    [
+     -74.11507244704617,
+     -74.11507244704617,
+     -21.019975851837025
+    ],
+    [
+     74.11507244704617,
+     74.11507244704617,
+     -13.36639697505774
+    ]
+   ],
+   "tris": 40900
+  },
+  {
+   "name": "cart_seal_g5",
+   "label": "G5 cap / basket bead",
+   "material": "silicone_dark",
+   "group": "cartridge",
+   "mgroup": "cartridge",
+   "role": "filter",
+   "explode": [
+    0,
+    0,
+    -78
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cart_seal_g5.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/cart_seal_g5.stl",
+   "bbox": [
+    [
+     -73.62012105882455,
+     -73.63507083842956,
+     -20.72005432319259
+    ],
+    [
+     73.64005432319259,
+     73.63507083842956,
+     -19.779945676807422
+    ]
+   ],
+   "tris": 1080
+  },
+  {
+   "name": "cart_potting",
+   "label": "Perimeter potting (dirty / clean seal)",
+   "material": "graphite",
+   "group": "cartridge",
+   "mgroup": "cartridge",
+   "role": "filter",
+   "explode": [
+    0,
+    0,
+    -78
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cart_potting.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/cart_potting.stl",
+   "bbox": [
+    [
+     -72.4192146447517,
+     -72.3993262911491,
+     -20.98988845360264
+    ],
+    [
+     72.4192146447517,
+     72.3993262911491,
+     -17.999535355248295
+    ]
+   ],
+   "tris": 1060
+  },
+  {
+   "name": "cart_frame",
+   "label": "Pack frame dia 140 + comb ribs",
+   "material": "graphite",
+   "group": "cartridge",
+   "mgroup": "cartridge",
+   "role": "filter",
+   "explode": [
+    0,
+    0,
+    -92
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cart_frame.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/cart_frame.stl",
+   "bbox": [
+    [
+     -70.06995900079951,
+     -70.06995900079951,
+     -32.0000001
+    ],
+    [
+     70.06995900079951,
+     70.06995900079951,
+     -20.980161368253675
+    ]
+   ],
+   "tris": 10036
+  },
+  {
+   "name": "cart_pleats",
+   "label": "Flat mini-pleat pack, pitch 2.5, depth 10",
+   "material": "filter_white",
+   "group": "cartridge",
+   "mgroup": "cartridge",
+   "role": "filter",
+   "explode": [
+    0,
+    0,
+    -92
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cart_pleats.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/cart_pleats.stl",
+   "bbox": [
+    [
+     -66.00823724390933,
+     -66.00816829650344,
+     -31.008242795853494
+    ],
+    [
+     66.00824279585349,
+     66.00816829650344,
+     -20.991757204146506
+    ]
+   ],
+   "tris": 9716
+  },
+  {
+   "name": "mesh_sleeve",
+   "label": "Flame-trap sleeve, 2 x 40 mesh",
+   "material": "steel_mesh",
+   "group": "basket",
+   "mgroup": "basket",
+   "role": "fume",
+   "explode": [
+    0,
+    0,
+    -118
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/mesh_sleeve.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/mesh_sleeve.stl",
+   "bbox": [
+    [
+     -73.50000010000002,
+     -73.5149255115861,
+     -34.01990087330958
+    ],
+    [
+     73.51990087330958,
+     73.5149255115861,
+     -22.480099126690416
+    ]
+   ],
+   "tris": 1080
+  },
+  {
+   "name": "basket",
+   "label": "Basket: perforated band, solid tray",
+   "material": "steel_bead",
+   "group": "basket",
+   "mgroup": "basket",
+   "role": "fume",
+   "explode": [
+    0,
+    0,
+    -128
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/basket.stl",
+   "stl_section": null,
+   "bbox": [
+    [
+     -75.77000240427222,
+     -75.77000240427222,
+     -36.26774050953766
+    ],
+    [
+     75.77087255941898,
+     75.7659165147481,
+     -18.529345013180468
+    ]
+   ],
+   "tris": 388042
+  },
+  {
+   "name": "guard",
+   "label": "Inlet guard (perforated 304)",
+   "material": "steel_dark",
+   "group": "puck",
+   "mgroup": "puck",
+   "role": "fume",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/guard.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/guard.stl",
+   "bbox": [
+    [
+     -36.96148482506985,
+     -36.95000010000002,
+     9.488515174930154
+    ],
+    [
+     36.96148482506985,
+     36.95000010000001,
+     10.011484825069846
+    ]
+   ],
+   "tris": 95496
+  },
+  {
+   "name": "g3_seal",
+   "label": "G3 deck seal lip",
+   "material": "silicone_dark",
+   "group": "puck",
+   "mgroup": "puck",
+   "role": "fresh_air",
+   "explode": [
+    0,
+    0,
+    40
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/g3_seal.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/g3_seal.stl",
+   "bbox": [
+    [
+     -37.41374457258118,
+     -37.402119979411715,
+     3.716255427418818
+    ],
+    [
+     37.41374457258118,
+     37.40211997941171,
+     9.482307022383527
+    ]
+   ],
+   "tris": 1512
+  },
+  {
+   "name": "puck_deck",
+   "label": "Deck + skirt + bellmouth + hooks",
+   "material": "graphite_warm",
+   "group": "puck",
+   "mgroup": "puck",
+   "role": "fresh_air",
+   "explode": [
+    0,
+    0,
+    52
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/puck_deck.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/puck_deck.stl",
+   "bbox": [
+    [
+     -61.51935613429759,
+     -61.5002408273478,
+     8.980643865702412
+    ],
+    [
+     61.51935613429759,
+     61.50024082734779,
+     16.01014987695779
+    ]
+   ],
+   "tris": 37044
+  },
+  {
+   "name": "puck_hooks",
+   "label": "Bayonet hooks (black PPS)",
+   "material": "pps_black",
+   "group": "puck",
+   "mgroup": "puck",
+   "role": "fresh_air",
+   "explode": [
+    0,
+    0,
+    52
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/puck_hooks.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/puck_hooks.stl",
+   "bbox": [
+    [
+     -55.555111249956525,
+     -38.11502901074001,
+     1.7356237616648957
+    ],
+    [
+     55.9256466612015,
+     57.51382887977734,
+     9.484376238335106
+    ]
+   ],
+   "tris": 324
+  },
+  {
+   "name": "felt_lower",
+   "label": "Felt liner, lower",
+   "material": "felt",
+   "group": "puck",
+   "mgroup": "puck",
+   "role": "fume",
+   "explode": [
+    0,
+    0,
+    64
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/felt_lower.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/felt_lower.stl",
+   "bbox": [
+    [
+     -50.51569640895879,
+     -50.50000010000002,
+     10.814303591041215
+    ],
+    [
+     50.51569640895879,
+     50.50000010000001,
+     13.315696408958786
+    ]
+   ],
+   "tris": 1008
+  },
+  {
+   "name": "impeller",
+   "label": "Wheel 80 mm, 11 backward-curved blades",
+   "material": "fan_grey",
+   "group": "puck",
+   "mgroup": "puck",
+   "role": "fan",
+   "explode": [
+    0,
+    0,
+    78
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/impeller.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/impeller.stl",
+   "bbox": [
+    [
+     -40.08610874819173,
+     -40.085311430696294,
+     13.719354281363955
+    ],
+    [
+     40.08704364834062,
+     40.086686155131346,
+     24.31252309199281
+    ]
+   ],
+   "tris": 44340
+  },
+  {
+   "name": "motor",
+   "label": "Outer-rotor BLDC motor",
+   "material": "copper",
+   "group": "puck",
+   "mgroup": "puck",
+   "role": "fan",
+   "explode": [
+    0,
+    0,
+    92
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/motor.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/motor.stl",
+   "bbox": [
+    [
+     -14.004652485486469,
+     -14.0003010334979,
+     16.595347514513534
+    ],
+    [
+     14.004652485486469,
+     14.000301033497896,
+     24.80139878099633
+    ]
+   ],
+   "tris": 17132
+  },
+  {
+   "name": "felt_upper",
+   "label": "Felt liner, upper",
+   "material": "felt",
+   "group": "puck",
+   "mgroup": "puck",
+   "role": "fume",
+   "explode": [
+    0,
+    0,
+    104
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/felt_upper.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/felt_upper.stl",
+   "bbox": [
+    [
+     -54.516939680955524,
+     -54.50000010000002,
+     21.971748559278247
+    ],
+    [
+     54.516939680955524,
+     54.50000010000001,
+     24.505627921189294
+    ]
+   ],
+   "tris": 1008
+  },
+  {
+   "name": "reveal_liners",
+   "label": "Reveal lip liners (matte black)",
+   "material": "interior_dark",
+   "group": "puck",
+   "mgroup": "puck",
+   "role": "fume",
+   "explode": [
+    0,
+    0,
+    116
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/reveal_liners.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/reveal_liners.stl",
+   "bbox": [
+    [
+     -61.091726045790075,
+     -61.07275060693992,
+     14.06384924032255
+    ],
+    [
+     61.091726045790075,
+     61.072750606939906,
+     18.89114890919607
+    ]
+   ],
+   "tris": 2016
+  },
+  {
+   "name": "struts",
+   "label": "8 recessed struts (matte black)",
+   "material": "interior_dark",
+   "group": "puck",
+   "mgroup": "puck",
+   "role": "fume",
+   "explode": [
+    0,
+    0,
+    112
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/struts.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/struts.stl",
+   "bbox": [
+    [
+     -54.57966010553084,
+     -54.57966010553084,
+     10.803370300667709
+    ],
+    [
+     54.57966010553084,
+     54.579660105530834,
+     17.92551316199125
+    ]
+   ],
+   "tris": 560
+  },
+  {
+   "name": "puck_shell",
+   "label": "Upper shell (crown, reveal lip, boss)",
+   "material": "graphite_warm",
+   "group": "puck",
+   "mgroup": "puck",
+   "role": "body",
+   "explode": [
+    0,
+    0,
+    118
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/puck_shell.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/puck_shell.stl",
+   "bbox": [
+    [
+     -61.58787773268262,
+     -61.572355393666825,
+     15.375054346458558
+    ],
+    [
+     61.58787773268262,
+     61.57235539366683,
+     27.10666451612198
+    ]
+   ],
+   "tris": 43424
+  },
+  {
+   "name": "neck",
+   "label": "Neck dia 50 (recessed, black)",
+   "material": "satin_black",
+   "group": "head",
+   "mgroup": "head",
+   "role": "body",
+   "explode": [
+    0,
+    0,
+    142
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/neck.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/neck.stl",
+   "bbox": [
+    [
+     -25.007770549979597,
+     -25.00000010000001,
+     26.861365054833342
+    ],
+    [
+     25.007770549979597,
+     25.001244487839337,
+     38.46568265126674
+    ]
+   ],
+   "tris": 1676
+  },
+  {
+   "name": "usb_c",
+   "label": "USB-C receptacle (back of the neck)",
+   "material": "steel",
+   "group": "head",
+   "mgroup": "head",
+   "role": "electronics",
+   "explode": [
+    0,
+    0,
+    142
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/usb_c.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/usb_c.stl",
+   "bbox": [
+    [
+     -4.500000100000005,
+     17.19948705030134,
+     30.25161837213451
+    ],
+    [
+     4.500000100000006,
+     24.70051294969866,
+     33.552644271531825
+    ]
+   ],
+   "tris": 1036
+  },
+  {
+   "name": "head_shell",
+   "label": "Grip head shell 74 x 23",
+   "material": "graphite_warm",
+   "group": "head",
+   "mgroup": "head",
+   "role": "body",
+   "explode": [
+    0,
+    0,
+    160
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/head_shell.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/head_shell.stl",
+   "bbox": [
+    [
+     -37.01210221905002,
+     -37.00060195308023,
+     36.98789778094998
+    ],
+    [
+     37.01210221905002,
+     37.00060195308022,
+     55.911590638076234
+    ]
+   ],
+   "tris": 25704
+  },
+  {
+   "name": "pcb",
+   "label": "PCB dia 66, split beside the cell",
+   "material": "pcb",
+   "group": "head",
+   "mgroup": "head",
+   "role": "electronics",
+   "explode": [
+    0,
+    0,
+    172
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/pcb.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/pcb.stl",
+   "bbox": [
+    [
+     -31.192792416661206,
+     -33.010104912214125,
+     47.93989508778587
+    ],
+    [
+     31.19279241666121,
+     33.010104912214125,
+     58.100497408798695
+    ]
+   ],
+   "tris": 920
+  },
+  {
+   "name": "cell_pack",
+   "label": "18650 pack (across the head)",
+   "material": "cell",
+   "group": "head",
+   "mgroup": "head",
+   "role": "electronics",
+   "explode": [
+    0,
+    0,
+    186
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cell_pack.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/cell_pack.stl",
+   "bbox": [
+    [
+     -33.50330043952169,
+     -9.653300439521688,
+     38.79969895417043
+    ],
+    [
+     33.50330043952169,
+     9.653300439521688,
+     58.10030104582956
+    ]
+   ],
+   "tris": 16628
+  },
+  {
+   "name": "halo_on",
+   "label": "Halo segments (lit)",
+   "material": "halo_lit",
+   "group": "head",
+   "mgroup": "head",
+   "role": "electronics",
+   "explode": [
+    0,
+    0,
+    202
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/halo_on.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/halo_on.stl",
+   "bbox": [
+    [
+     -31.40935016282828,
+     -37.02029362854865,
+     54.78910776919461
+    ],
+    [
+     37.031688581690545,
+     37.00914918139709,
+     58.931688581690544
+    ]
+   ],
+   "tris": 1000
+  },
+  {
+   "name": "halo_off",
+   "label": "Halo segment (unlit)",
+   "material": "halo_unlit",
+   "group": "head",
+   "mgroup": "head",
+   "role": "electronics",
+   "explode": [
+    0,
+    0,
+    202
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/halo_off.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/halo_off.stl",
+   "bbox": [
+    [
+     -37.031087857246554,
+     -17.402018428118474,
+     54.78918009823077
+    ],
+    [
+     -1.175951980866005,
+     37.009031204747075,
+     58.93157060504053
+    ]
+   ],
+   "tris": 500
+  },
+  {
+   "name": "halo_dividers",
+   "label": "Halo segment dividers (black)",
+   "material": "satin_black",
+   "group": "head",
+   "mgroup": "head",
+   "role": "body",
+   "explode": [
+    0,
+    0,
+    202
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/halo_dividers.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/halo_dividers.stl",
+   "bbox": [
+    [
+     -32.620946356927426,
+     -19.510083063899796,
+     54.798053412475674
+    ],
+    [
+     32.62094635692742,
+     37.01068989704665,
+     58.91271863052272
+    ]
+   ],
+   "tris": 132
+  },
+  {
+   "name": "head_top",
+   "label": "Service top cap: top land (icons); with the halo and button it unscrews for battery access",
+   "material": "graphite_warm",
+   "group": "head",
+   "mgroup": "head",
+   "role": "body",
+   "explode": [
+    0,
+    0,
+    210
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/head_top.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/head_top.stl",
+   "bbox": [
+    [
+     -32.91031628441391,
+     -32.90009037224077,
+     58.48977398782685
+    ],
+    [
+     32.91031628441391,
+     32.90009037224076,
+     60.0103162844139
+    ]
+   ],
+   "tris": 17136
+  },
+  {
+   "name": "button",
+   "label": "Floating cap button dia 44",
+   "material": "satin_graphite",
+   "group": "head",
+   "mgroup": "head",
+   "role": "body",
+   "explode": [
+    0,
+    0,
+    220
+   ],
+   "stl": "/home/user/panhalo/cad/out_v3/stl/button.stl",
+   "stl_section": "/home/user/panhalo/cad/out_v3/stl_section/button.stl",
+   "bbox": [
+    [
+     -22.00695846056083,
+     -22.000120464578792,
+     58.49316190401795
+    ],
+    [
+     22.00695846056083,
+     22.00012046457879,
+     60.006958460560824
+    ]
+   ],
+   "tris": 8564
+  }
+ ]
+}

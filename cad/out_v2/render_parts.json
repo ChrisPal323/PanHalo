@@ -1,0 +1,901 @@
+{
+ "handle": "grip",
+ "units": "mm",
+ "z_floor": -98.56611633800924,
+ "z_pan_floor": -94.56611633800924,
+ "z_rim_low": -46.97112363655124,
+ "z_top": 73.19999999999999,
+ "parts": [
+  {
+   "name": "pan",
+   "label": "Pan (context)",
+   "material": "pan_iron",
+   "group": "context",
+   "subassy": "context",
+   "explode": [
+    0,
+    0,
+    -70
+   ],
+   "stl": "out_v2/stl/pan.stl",
+   "stl_section": "out_v2/stl_section/pan.stl",
+   "bbox": [
+    [
+     -150.48651334212292,
+     -150.48651334212292,
+     -98.62144408261925
+    ],
+    [
+     150.48651334212292,
+     150.48154052315493,
+     -44.22426834129556
+    ]
+   ],
+   "tris": 59180
+  },
+  {
+   "name": "pan_handle",
+   "label": "Pan handle (context)",
+   "material": "pan_iron",
+   "group": "context",
+   "subassy": "context",
+   "explode": [
+    0,
+    0,
+    -70
+   ],
+   "stl": "out_v2/stl/pan_handle.stl",
+   "stl_section": "out_v2/stl_section/pan_handle.stl",
+   "bbox": [
+    [
+     141.0953035833319,
+     -24.436848933916234,
+     -60.21665498994211
+    ],
+    [
+     339.11385553906655,
+     24.436848933916295,
+     -27.226560695589093
+    ]
+   ],
+   "tris": 11430
+  },
+  {
+   "name": "steak",
+   "label": "Steak (context)",
+   "material": "food",
+   "group": "context",
+   "subassy": "context",
+   "explode": [
+    0,
+    0,
+    -70
+   ],
+   "stl": "out_v2/stl/steak.stl",
+   "stl_section": "out_v2/stl_section/steak.stl",
+   "bbox": [
+    [
+     -89.37091404238808,
+     -80.17969784812817,
+     -94.60792364696921
+    ],
+    [
+     61.10408746160779,
+     20.174633750907223,
+     -68.52430902904926
+    ]
+   ],
+   "tris": 23470
+  },
+  {
+   "name": "glass",
+   "label": "Glass dome",
+   "material": "glass",
+   "group": "dome",
+   "subassy": "dome",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "stl": "out_v2/stl/glass.stl",
+   "stl_section": "out_v2/stl_section/glass.stl",
+   "bbox": [
+    [
+     -135.00817539087606,
+     -135.01116225520641,
+     -44.13141371567837
+    ],
+    [
+     135.01215788154502,
+     135.01116225520641,
+     0.012074334800554842
+    ]
+   ],
+   "tris": 73474
+  },
+  {
+   "name": "rim",
+   "label": "Silicone rim (slim, stepped)",
+   "material": "silicone_warm",
+   "group": "dome",
+   "subassy": "dome",
+   "explode": [
+    0,
+    0,
+    -30
+   ],
+   "stl": "out_v2/stl/rim.stl",
+   "stl_section": "out_v2/stl_section/rim.stl",
+   "bbox": [
+    [
+     -161.01986169499858,
+     -161.01986169499858,
+     -46.99182167522459
+    ],
+    [
+     161.01986169499858,
+     161.01986169499858,
+     -33.21738779568192
+    ]
+   ],
+   "tris": 63970
+  },
+  {
+   "name": "gasket_top",
+   "label": "Top gasket",
+   "material": "silicone_dark",
+   "group": "dome",
+   "subassy": "dome",
+   "explode": [
+    0,
+    0,
+    10
+   ],
+   "stl": "out_v2/stl/gasket_top.stl",
+   "stl_section": "out_v2/stl_section/gasket_top.stl",
+   "bbox": [
+    [
+     -59.03668656422764,
+     -59.01834830227581,
+     -0.8340380747879501
+    ],
+    [
+     59.03668656422764,
+     59.0183483022758,
+     1.2183383619518453
+    ]
+   ],
+   "tris": 1012
+  },
+  {
+   "name": "collar",
+   "label": "Collar (flange + sleeve, 0.4 mm, black PVD)",
+   "material": "steel_black_pvd",
+   "group": "dome",
+   "subassy": "dome",
+   "explode": [
+    0,
+    0,
+    22
+   ],
+   "stl": "out_v2/stl/collar.stl",
+   "stl_section": "out_v2/stl_section/collar.stl",
+   "bbox": [
+    [
+     -60.01879963351168,
+     -60.000150553560665,
+     -6.416691026556173
+    ],
+    [
+     60.01879963351168,
+     60.00015055356065,
+     1.7676765827625094
+    ]
+   ],
+   "tris": 20542
+  },
+  {
+   "name": "gasket_bottom",
+   "label": "Bottom gasket",
+   "material": "silicone_dark",
+   "group": "dome",
+   "subassy": "dome",
+   "explode": [
+    0,
+    0,
+    -14
+   ],
+   "stl": "out_v2/stl/gasket_bottom.stl",
+   "stl_section": "out_v2/stl_section/gasket_bottom.stl",
+   "bbox": [
+    [
+     -61.0614472317144,
+     -61.04248733376421,
+     -6.01895999795022
+    ],
+    [
+     61.0614472317144,
+     61.04248733376419,
+     -3.421799879348376
+    ]
+   ],
+   "tris": 1012
+  },
+  {
+   "name": "clamp_ring",
+   "label": "Clamp ring (0.5 mm)",
+   "material": "steel_brushed",
+   "group": "dome",
+   "subassy": "dome",
+   "explode": [
+    0,
+    0,
+    -26
+   ],
+   "stl": "out_v2/stl/clamp_ring.stl",
+   "stl_section": "out_v2/stl_section/clamp_ring.stl",
+   "bbox": [
+    [
+     -64.01995263290786,
+     -64.00006028096011,
+     -6.4199526329078545
+    ],
+    [
+     64.01995263290786,
+     64.0000602809601,
+     -5.980047367092147
+    ]
+   ],
+   "tris": 16884
+  },
+  {
+   "name": "deflector",
+   "label": "Deflector ring + posts (0.5 mm)",
+   "material": "steel_brushed",
+   "group": "dome",
+   "subassy": "dome",
+   "explode": [
+    0,
+    0,
+    -40
+   ],
+   "stl": "out_v2/stl/deflector.stl",
+   "stl_section": "out_v2/stl_section/deflector.stl",
+   "bbox": [
+    [
+     -65.05134036320756,
+     -65.06625488197825,
+     -11.815332514712003
+    ],
+    [
+     65.07122664175715,
+     65.06625488197825,
+     -6.3995336730012164
+    ]
+   ],
+   "tris": 14310
+  },
+  {
+   "name": "basket",
+   "label": "Basket (perforated band, solid tray)",
+   "material": "steel_brushed",
+   "group": "module",
+   "subassy": "filter",
+   "explode": [
+    0,
+    0,
+    66
+   ],
+   "stl": "out_v2/stl/basket.stl",
+   "stl_section": "out_v2/stl_section/basket.stl",
+   "bbox": [
+    [
+     -49.82018235560989,
+     -53.00000010000001,
+     -38.014598640952016
+    ],
+    [
+     49.82018235560989,
+     46.01129333506618,
+     1.8164734539567435
+    ]
+   ],
+   "tris": 162340
+  },
+  {
+   "name": "mesh_sleeve",
+   "label": "Mesh sleeve",
+   "material": "steel_mesh",
+   "group": "module",
+   "subassy": "filter",
+   "explode": [
+    0,
+    0,
+    112
+   ],
+   "stl": "out_v2/stl/mesh_sleeve.stl",
+   "stl_section": "out_v2/stl_section/mesh_sleeve.stl",
+   "bbox": [
+    [
+     -45.3142607009363,
+     -45.300180645573285,
+     -37.514260700936305
+    ],
+    [
+     45.3142607009363,
+     45.30018064557328,
+     -21.985919844636964
+    ]
+   ],
+   "tris": 9072
+  },
+  {
+   "name": "cart_pleats_carbon",
+   "label": "Pleated media (carbon-loaded part)",
+   "material": "carbon",
+   "group": "module",
+   "subassy": "filter",
+   "explode": [
+    0,
+    0,
+    124
+   ],
+   "stl": "out_v2/stl/cart_pleats_carbon.stl",
+   "stl_section": "out_v2/stl_section/cart_pleats_carbon.stl",
+   "bbox": [
+    [
+     -41.23481138930418,
+     -41.49471630986517,
+     -22.014132513370583
+    ],
+    [
+     41.23481138930419,
+     41.49471630986517,
+     -13.985867486629417
+    ]
+   ],
+   "tris": 3720
+  },
+  {
+   "name": "cart_pleats",
+   "label": "Pleated media",
+   "material": "filter_white",
+   "group": "module",
+   "subassy": "filter",
+   "explode": [
+    0,
+    0,
+    124
+   ],
+   "stl": "out_v2/stl/cart_pleats.stl",
+   "stl_section": "out_v2/stl_section/cart_pleats.stl",
+   "bbox": [
+    [
+     -41.50546382551249,
+     -41.501045971773124,
+     -14.00803633052957
+    ],
+    [
+     41.50534731473461,
+     41.50104597177312,
+     2.008036330529456
+    ]
+   ],
+   "tris": 4260
+  },
+  {
+   "name": "cart_frame",
+   "label": "Cartridge frame (charcoal: reads as shadow through the intake gap)",
+   "material": "graphite",
+   "group": "module",
+   "subassy": "filter",
+   "explode": [
+    0,
+    0,
+    160
+   ],
+   "stl": "out_v2/stl/cart_frame.stl",
+   "stl_section": "out_v2/stl_section/cart_frame.stl",
+   "bbox": [
+    [
+     -44.814105291975665,
+     -44.800180645612244,
+     -22.01410529197567
+    ],
+    [
+     44.814105291975665,
+     44.80018064561223,
+     6.0139247463634415
+    ]
+   ],
+   "tris": 9072
+  },
+  {
+   "name": "cart_gasket",
+   "label": "Cartridge gasket",
+   "material": "silicone_dark",
+   "group": "module",
+   "subassy": "filter",
+   "explode": [
+    0,
+    0,
+    170
+   ],
+   "stl": "out_v2/stl/cart_gasket.stl",
+   "stl_section": "out_v2/stl_section/cart_gasket.stl",
+   "bbox": [
+    [
+     -44.81404510931746,
+     -44.80012046295404,
+     5.985954890682539
+    ],
+    [
+     44.81404510931746,
+     44.80012046295403,
+     8.014045109317461
+    ]
+   ],
+   "tris": 33264
+  },
+  {
+   "name": "cart_pull_tab",
+   "label": "Pull tab",
+   "material": "accent",
+   "group": "module",
+   "subassy": "filter",
+   "explode": [
+    0,
+    0,
+    170
+   ],
+   "stl": "out_v2/stl/cart_pull_tab.stl",
+   "stl_section": "out_v2/stl_section/cart_pull_tab.stl",
+   "bbox": [
+    [
+     -5.511133922334418,
+     24.999999899999995,
+     6.488866077665577
+    ],
+    [
+     5.511133922334428,
+     38.01113392233442,
+     7.511133922334423
+    ]
+   ],
+   "tris": 788
+  },
+  {
+   "name": "shell_lower",
+   "label": "Pebble, lower ring",
+   "material": "shell_graphite",
+   "group": "module",
+   "subassy": "puck",
+   "explode": [
+    0,
+    0,
+    186
+   ],
+   "stl": "out_v2/stl/shell_lower.stl",
+   "stl_section": "out_v2/stl_section/shell_lower.stl",
+   "bbox": [
+    [
+     -61.01971230084402,
+     -61.00075240289382,
+     7.980287699155979
+    ],
+    [
+     61.01971230084402,
+     61.00075240289381,
+     17.37913923226329
+    ]
+   ],
+   "tris": 18900
+  },
+  {
+   "name": "vent_lip_lower",
+   "label": "Vent lip insert, lower (dark)",
+   "material": "interior_dark",
+   "group": "module",
+   "subassy": "puck",
+   "explode": [
+    0,
+    0,
+    196
+   ],
+   "stl": "out_v2/stl/vent_lip_lower.stl",
+   "stl_section": "out_v2/stl_section/vent_lip_lower.stl",
+   "bbox": [
+    [
+     -59.55296770515187,
+     -59.53447403420045,
+     15.045114649860738
+    ],
+    [
+     59.55296770515187,
+     59.534474034200436,
+     17.175451002593228
+    ]
+   ],
+   "tris": 7812
+  },
+  {
+   "name": "fan_deck",
+   "label": "Fan deck (bellmouth, bayonet hooks)",
+   "material": "graphite",
+   "group": "module",
+   "subassy": "puck",
+   "explode": [
+    0,
+    0,
+    206
+   ],
+   "stl": "out_v2/stl/fan_deck.stl",
+   "stl_section": "out_v2/stl_section/fan_deck.stl",
+   "bbox": [
+    [
+     -57.017716725953484,
+     -57.00000010000002,
+     -0.8114045593080375
+    ],
+    [
+     57.017716725953484,
+     57.00000010000001,
+     11.407890299137225
+    ]
+   ],
+   "tris": 25920
+  },
+  {
+   "name": "struts",
+   "label": "Struts (recessed, bridge the exhaust slot)",
+   "material": "graphite",
+   "group": "module",
+   "subassy": "puck",
+   "explode": [
+    0,
+    0,
+    214
+   ],
+   "stl": "out_v2/stl/struts.stl",
+   "stl_section": "out_v2/stl_section/struts.stl",
+   "bbox": [
+    [
+     -48.38600609987112,
+     -55.0000001,
+     10.497597960980208
+    ],
+    [
+     48.38600609987111,
+     55.0000001,
+     28.002402039019792
+    ]
+   ],
+   "tris": 168
+  },
+  {
+   "name": "impeller",
+   "label": "Impeller (backward-curved)",
+   "material": "fan_grey",
+   "group": "module",
+   "subassy": "puck",
+   "explode": [
+    0,
+    0,
+    232
+   ],
+   "stl": "out_v2/stl/impeller.stl",
+   "stl_section": "out_v2/stl_section/impeller.stl",
+   "bbox": [
+    [
+     -40.01480315208845,
+     -40.01445144451931,
+     11.985196847911554
+    ],
+    [
+     40.01480315208845,
+     40.013178476899256,
+     27.214803152088443
+    ]
+   ],
+   "tris": 47304
+  },
+  {
+   "name": "motor",
+   "label": "Motor",
+   "material": "copper",
+   "group": "module",
+   "subassy": "puck",
+   "explode": [
+    0,
+    0,
+    250
+   ],
+   "stl": "out_v2/stl/motor.stl",
+   "stl_section": "out_v2/stl_section/motor.stl",
+   "bbox": [
+    [
+     -16.505128596986534,
+     -16.500000100000005,
+     15.798601219003672
+    ],
+    [
+     16.505128596986534,
+     16.5000001,
+     28.005128596986534
+    ]
+   ],
+   "tris": 18140
+  },
+  {
+   "name": "top_plate",
+   "label": "Top plate",
+   "material": "graphite",
+   "group": "module",
+   "subassy": "puck",
+   "explode": [
+    0,
+    0,
+    262
+   ],
+   "stl": "out_v2/stl/top_plate.stl",
+   "stl_section": "out_v2/stl_section/top_plate.stl",
+   "bbox": [
+    [
+     -57.018017637122696,
+     -57.000301011169235,
+     27.98228327404652
+    ],
+    [
+     57.018017637122696,
+     57.00030101116922,
+     30.018017637122693
+    ]
+   ],
+   "tris": 8564
+  },
+  {
+   "name": "vent_lip_upper",
+   "label": "Vent lip insert, upper (dark)",
+   "material": "interior_dark",
+   "group": "module",
+   "subassy": "puck",
+   "explode": [
+    0,
+    0,
+    284
+   ],
+   "stl": "out_v2/stl/vent_lip_upper.stl",
+   "stl_section": "out_v2/stl_section/vent_lip_upper.stl",
+   "bbox": [
+    [
+     -59.552967705151865,
+     -59.53447403420044,
+     21.205340310998448
+    ],
+    [
+     59.552967705151865,
+     59.53447403420043,
+     23.20958933023699
+    ]
+   ],
+   "tris": 10332
+  },
+  {
+   "name": "shell_cap",
+   "label": "Pebble, upper cap",
+   "material": "shell_graphite",
+   "group": "module",
+   "subassy": "puck",
+   "explode": [
+    0,
+    0,
+    300
+   ],
+   "stl": "out_v2/stl/shell_cap.stl",
+   "stl_section": "out_v2/stl_section/shell_cap.stl",
+   "bbox": [
+    [
+     -61.021944416538055,
+     -61.00298451858786,
+     22.102689682924186
+    ],
+    [
+     61.021944416538055,
+     61.002984518587844,
+     36.04421442364765
+    ]
+   ],
+   "tris": 27888
+  },
+  {
+   "name": "pcb",
+   "label": "PCB (round, charger, driver, LEDs)",
+   "material": "pcb",
+   "group": "module",
+   "subassy": "puck",
+   "explode": [
+    0,
+    0,
+    320.0
+   ],
+   "stl": "out_v2/stl/pcb.stl",
+   "stl_section": "out_v2/stl_section/pcb.stl",
+   "bbox": [
+    [
+     -29.009013821976332,
+     -29.00000010000001,
+     50.690986178023664
+    ],
+    [
+     29.009013821976332,
+     29.0000001,
+     51.70901382197633
+    ]
+   ],
+   "tris": 500
+  },
+  {
+   "name": "handle_housing",
+   "label": "Grip housing (head + neck)",
+   "material": "shell_graphite",
+   "group": "module",
+   "subassy": "puck",
+   "explode": [
+    0,
+    0,
+    330.0
+   ],
+   "stl": "out_v2/stl/handle_housing.stl",
+   "stl_section": "out_v2/stl_section/handle_housing.stl",
+   "bbox": [
+    [
+     -35.112565117605655,
+     -35.101655405834315,
+     35.868683982680714
+    ],
+    [
+     35.112565117605655,
+     35.10165540583431,
+     73.21256511760565
+    ]
+   ],
+   "tris": 36556
+  },
+  {
+   "name": "usb_c",
+   "label": "USB-C receptacle",
+   "material": "steel",
+   "group": "module",
+   "subassy": "puck",
+   "explode": [
+    0,
+    0,
+    305.0
+   ],
+   "stl": "out_v2/stl/usb_c.stl",
+   "stl_section": "out_v2/stl_section/usb_c.stl",
+   "bbox": [
+    [
+     -4.500000100000004,
+     16.19948705030134,
+     40.79948705030134
+    ],
+    [
+     4.500000100000008,
+     23.70051294969866,
+     44.100512949698654
+    ]
+   ],
+   "tris": 1036
+  },
+  {
+   "name": "cell_18650",
+   "label": "18650 Li-ion cell",
+   "material": "cell",
+   "group": "module",
+   "subassy": "puck",
+   "explode": [
+    0,
+    0,
+    360.0
+   ],
+   "stl": "out_v2/stl/cell_18650.stl",
+   "stl_section": "out_v2/stl_section/cell_18650.stl",
+   "bbox": [
+    [
+     -32.10314601560723,
+     -9.253146015607237,
+     52.29972905088521
+    ],
+    [
+     33.1009947175974,
+     9.253146015607237,
+     70.80027094911479
+    ]
+   ],
+   "tris": 17132
+  },
+  {
+   "name": "button",
+   "label": "Push button (flush, top face)",
+   "material": "satin_graphite",
+   "group": "module",
+   "subassy": "puck",
+   "explode": [
+    0,
+    0,
+    392.0
+   ],
+   "stl": "out_v2/stl/button.stl",
+   "stl_section": "out_v2/stl_section/button.stl",
+   "bbox": [
+    [
+     -16.00506346149516,
+     -16.000090373508222,
+     71.69502681201304
+    ],
+    [
+     16.00506346149516,
+     16.00009037350822,
+     73.20506346149514
+    ]
+   ],
+   "tris": 8564
+  },
+  {
+   "name": "light_on",
+   "label": "Speed light ring (lit segments)",
+   "material": "light_warm",
+   "group": "module",
+   "subassy": "puck",
+   "explode": [
+    0,
+    0,
+    385.0
+   ],
+   "stl": "out_v2/stl/light_on.stl",
+   "stl_section": "out_v2/stl_section/light_on.stl",
+   "bbox": [
+    [
+     -20.229099994023322,
+     -24.257368808894498,
+     71.19263119110549
+    ],
+    [
+     24.253100649097306,
+     24.212137670624767,
+     73.20736880889449
+    ]
+   ],
+   "tris": 648
+  },
+  {
+   "name": "light_off",
+   "label": "Speed light ring (unlit segment)",
+   "material": "light_off",
+   "group": "module",
+   "subassy": "puck",
+   "explode": [
+    0,
+    0,
+    385.0
+   ],
+   "stl": "out_v2/stl/light_off.stl",
+   "stl_section": "out_v2/stl_section/light_off.stl",
+   "bbox": [
+    [
+     -24.253100649097302,
+     -10.82766577680736,
+     71.19263119110549
+    ],
+    [
+     -1.3211965866994129,
+     24.21213767062477,
+     73.20736880889449
+    ]
+   ],
+   "tris": 324
+  }
+ ]
+}

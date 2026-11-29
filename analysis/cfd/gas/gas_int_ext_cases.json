@@ -1,0 +1,387 @@
+{
+ "gas_cx_H_Q3": {
+  "fan": "Q3",
+  "flame": "H",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "label": "Gas, high flame 3.5 kW, Low 3 L/s, V2 exterior (first pass, estimated exhaust)"
+ },
+ "gas_cx_H_Q3_c1": {
+  "T_exh": 224.269,
+  "T_rim_back": 223.874,
+  "fan": "Q3",
+  "flame": "H",
+  "glass_ref": "gas_iH_Q3",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "label": "Gas, high flame 3.5 kW, Low 3 L/s, V2 exterior, coupled to gas_iH_Q3"
+ },
+ "gas_cx_H_Q4_c1": {
+  "T_exh": 219.341,
+  "T_rim_back": 222.391,
+  "fan": "Q4",
+  "flame": "H",
+  "glass_ref": "gas_iH_Q4",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "label": "Gas, high flame 3.5 kW, Medium 4 L/s, V2 exterior, coupled to gas_iH_Q4"
+ },
+ "gas_cx_H_Q4_c2": {
+  "T_exh": 222.417,
+  "T_rim_back": 229.964,
+  "fan": "Q4",
+  "flame": "H",
+  "glass_ref": "gas_iH_Q4_c2",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "label": "Gas, high flame 3.5 kW, Medium 4 L/s, V2 exterior, exterior check of pass 2"
+ },
+ "gas_cx_H_Q6": {
+  "fan": "Q6",
+  "flame": "H",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "label": "Gas, high flame 3.5 kW, High 6 L/s, V2 exterior (first pass, estimated exhaust)"
+ },
+ "gas_cx_H_Q6_c1": {
+  "T_exh": 205.176,
+  "T_rim_back": 217.742,
+  "fan": "Q6",
+  "flame": "H",
+  "glass_ref": "gas_iH_Q6",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "label": "Gas, high flame 3.5 kW, High 6 L/s, V2 exterior, coupled to gas_iH_Q6"
+ },
+ "gas_cx_Hv_Q3": {
+  "fan": "Q3",
+  "flame": "H",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "intake": "visor",
+  "label": "Gas, high flame 3.5 kW, Low 3 L/s, visor intake d2b (first pass, estimated exhaust)",
+  "visor": {
+   "face": "top",
+   "r0": 85.0,
+   "r1": 125.0,
+   "r_in": 105.0,
+   "z0": 12.0,
+   "z1": 16.0
+  }
+ },
+ "gas_cx_Hv_Q3_c1": {
+  "T_exh": 202.054,
+  "T_rim_back": 214.55,
+  "fan": "Q3",
+  "flame": "H",
+  "glass_ref": "gas_iHv_Q3",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "intake": "visor",
+  "label": "Gas, high flame 3.5 kW, Low 3 L/s, visor intake d2b, coupled to gas_iHv_Q3",
+  "visor": {
+   "face": "top",
+   "r0": 85.0,
+   "r1": 125.0,
+   "r_in": 105.0,
+   "z0": 12.0,
+   "z1": 16.0
+  }
+ },
+ "gas_cx_Hv_Q4_c1": {
+  "T_exh": 190.98,
+  "T_rim_back": 210.913,
+  "fan": "Q4",
+  "flame": "H",
+  "glass_ref": "gas_iHv_Q4",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "intake": "visor",
+  "label": "Gas, high flame 3.5 kW, Medium 4 L/s, visor intake d2b, coupled to gas_iHv_Q4",
+  "visor": {
+   "face": "top",
+   "r0": 85.0,
+   "r1": 125.0,
+   "r_in": 105.0,
+   "z0": 12.0,
+   "z1": 16.0
+  }
+ },
+ "gas_cx_Hv_Q4_c2": {
+  "T_exh": 192.566,
+  "T_rim_back": 218.078,
+  "fan": "Q4",
+  "flame": "H",
+  "glass_ref": "gas_iHv_Q4_c2",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "intake": "visor",
+  "label": "Gas, high flame 3.5 kW, Medium 4 L/s, visor intake d2b, exterior check of pass 2",
+  "visor": {
+   "face": "top",
+   "r0": 85.0,
+   "r1": 125.0,
+   "r_in": 105.0,
+   "z0": 12.0,
+   "z1": 16.0
+  }
+ },
+ "gas_cx_Hv_Q6": {
+  "fan": "Q6",
+  "flame": "H",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "intake": "visor",
+  "label": "Gas, high flame 3.5 kW, High 6 L/s, visor intake d2b (first pass, estimated exhaust)",
+  "visor": {
+   "face": "top",
+   "r0": 85.0,
+   "r1": 125.0,
+   "r_in": 105.0,
+   "z0": 12.0,
+   "z1": 16.0
+  }
+ },
+ "gas_cx_M_Q3_c1": {
+  "T_exh": 157.122,
+  "T_rim_back": 186.763,
+  "fan": "Q3",
+  "flame": "M",
+  "glass_ref": "gas_iM_Q3",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame 1.8 kW, Low 3 L/s, V2 exterior, coupled to gas_iM_Q3"
+ },
+ "gas_cx_M_Q4_c1": {
+  "T_exh": 149.661,
+  "T_rim_back": 183.75,
+  "fan": "Q4",
+  "flame": "M",
+  "glass_ref": "gas_iM_Q4",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame 1.8 kW, Medium 4 L/s, V2 exterior, coupled to gas_iM_Q4"
+ },
+ "gas_cx_M_Q4_c2": {
+  "T_exh": 151.776,
+  "T_rim_back": 189.265,
+  "fan": "Q4",
+  "flame": "M",
+  "glass_ref": "gas_iM_Q4_c2",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame 1.8 kW, Medium 4 L/s, V2 exterior, exterior check of pass 2"
+ },
+ "gas_cx_M_Q6_c1": {
+  "T_exh": 134.309,
+  "T_rim_back": 177.446,
+  "fan": "Q6",
+  "flame": "M",
+  "glass_ref": "gas_iM_Q6",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "label": "Gas, medium flame 1.8 kW, High 6 L/s, V2 exterior, coupled to gas_iM_Q6"
+ },
+ "gas_cx_Mv_Q3": {
+  "fan": "Q3",
+  "flame": "M",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "intake": "visor",
+  "label": "Gas, medium flame 1.8 kW, Low 3 L/s, visor intake d2b (first pass, estimated exhaust)",
+  "visor": {
+   "face": "top",
+   "r0": 85.0,
+   "r1": 125.0,
+   "r_in": 105.0,
+   "z0": 12.0,
+   "z1": 16.0
+  }
+ },
+ "gas_cx_Mv_Q3_c1": {
+  "T_exh": 131.267,
+  "T_rim_back": 177.758,
+  "fan": "Q3",
+  "flame": "M",
+  "glass_ref": "gas_iMv_Q3",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "intake": "visor",
+  "label": "Gas, medium flame 1.8 kW, Low 3 L/s, visor intake d2b, coupled to gas_iMv_Q3",
+  "visor": {
+   "face": "top",
+   "r0": 85.0,
+   "r1": 125.0,
+   "r_in": 105.0,
+   "z0": 12.0,
+   "z1": 16.0
+  }
+ },
+ "gas_cx_Mv_Q4_c1": {
+  "T_exh": 119.622,
+  "T_rim_back": 173.097,
+  "fan": "Q4",
+  "flame": "M",
+  "glass_ref": "gas_iMv_Q4",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "intake": "visor",
+  "label": "Gas, medium flame 1.8 kW, Medium 4 L/s, visor intake d2b, coupled to gas_iMv_Q4",
+  "visor": {
+   "face": "top",
+   "r0": 85.0,
+   "r1": 125.0,
+   "r_in": 105.0,
+   "z0": 12.0,
+   "z1": 16.0
+  }
+ },
+ "gas_cx_Mv_Q6_c1": {
+  "T_exh": 99.326,
+  "T_rim_back": 164.622,
+  "fan": "Q6",
+  "flame": "M",
+  "glass_ref": "gas_iMv_Q6",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "intake": "visor",
+  "label": "Gas, medium flame 1.8 kW, High 6 L/s, visor intake d2b, coupled to gas_iMv_Q6",
+  "visor": {
+   "face": "top",
+   "r0": 85.0,
+   "r1": 125.0,
+   "r_in": 105.0,
+   "z0": 12.0,
+   "z1": 16.0
+  }
+ },
+ "gas_op_H": {
+  "T_floor_in": 250.0,
+  "boxes": [
+   {
+    "h": 1.2,
+    "r0": 36.0,
+    "r1": 150.0,
+    "th": 40.0,
+    "z0": -14.0,
+    "z1": 80.0
+   },
+   {
+    "h": 2.5,
+    "r0": 100.0,
+    "r1": 235.0,
+    "th": 40.0,
+    "z0": -170.0,
+    "z1": 10.0
+   },
+   {
+    "h": 4.5,
+    "r0": 0.0,
+    "r1": 260.0,
+    "th": 60.0,
+    "z0": -20.0,
+    "z1": 260.0
+   },
+   {
+    "h": 2.0,
+    "r0": 0.0,
+    "r1": 152.0,
+    "th": 30.0,
+    "z0": -127.0,
+    "z1": -20.0
+   }
+  ],
+  "fan": "Q4",
+  "flame": "H",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "label": "Open pan, gas high flame 3.5 kW (floor and wall 250 C)",
+  "open_pan": true
+ },
+ "gas_op_M": {
+  "T_floor_in": 230.0,
+  "boxes": [
+   {
+    "h": 1.2,
+    "r0": 36.0,
+    "r1": 150.0,
+    "th": 40.0,
+    "z0": -14.0,
+    "z1": 80.0
+   },
+   {
+    "h": 2.5,
+    "r0": 100.0,
+    "r1": 235.0,
+    "th": 40.0,
+    "z0": -170.0,
+    "z1": 10.0
+   },
+   {
+    "h": 4.5,
+    "r0": 0.0,
+    "r1": 260.0,
+    "th": 60.0,
+    "z0": -20.0,
+    "z1": 260.0
+   },
+   {
+    "h": 2.0,
+    "r0": 0.0,
+    "r1": 152.0,
+    "th": 30.0,
+    "z0": -127.0,
+    "z1": -20.0
+   }
+  ],
+  "fan": "Q4",
+  "flame": "M",
+  "hob": "gas",
+  "init_from": "gas_trap",
+  "label": "Open pan, gas medium flame 1.8 kW (floor and wall 230 C)",
+  "open_pan": true
+ },
+ "gas_op_ind": {
+  "T_floor_in": 230.0,
+  "boxes": [
+   {
+    "h": 1.2,
+    "r0": 36.0,
+    "r1": 150.0,
+    "th": 40.0,
+    "z0": -14.0,
+    "z1": 80.0
+   },
+   {
+    "h": 2.5,
+    "r0": 100.0,
+    "r1": 235.0,
+    "th": 40.0,
+    "z0": -170.0,
+    "z1": 10.0
+   },
+   {
+    "h": 4.5,
+    "r0": 0.0,
+    "r1": 260.0,
+    "th": 60.0,
+    "z0": -20.0,
+    "z1": 260.0
+   },
+   {
+    "h": 2.0,
+    "r0": 0.0,
+    "r1": 152.0,
+    "th": 30.0,
+    "z0": -127.0,
+    "z1": -20.0
+   }
+  ],
+  "fan": "Q4",
+  "hob": "induction",
+  "init_from": "fix_base10",
+  "init_state_from_src": false,
+  "label": "Open pan, induction (floor 230 C, wall 180 C)",
+  "open_pan": true
+ }
+}

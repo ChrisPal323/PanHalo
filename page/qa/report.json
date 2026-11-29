@@ -1,0 +1,343 @@
+{
+ "desktop-light": {
+  "msgs": [
+   "warning: [.WebGL-0x24ec00d0fe00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x24ec00d0fe00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x24ec00d0fe00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x24ec00d0fe00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "failed": [],
+  "overflow": {
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "bodyScroll": 1440
+  },
+  "offenders": [],
+  "fonts": {
+   "plex": true,
+   "mono": true,
+   "archivo": true
+  },
+  "unfilled": [],
+  "theme": {
+   "bg": "rgb(243, 239, 230)",
+   "ink": "rgb(28, 27, 24)"
+  },
+  "viewerState": "pv pv-ready",
+  "scrollingTables": [],
+  "airflowAnimates": true,
+  "fixStamp": "Simulated (CFD), coupled final run · the fix · Medium 4.0 L/s · outline CAD v4",
+  "flowLabelsInside": true,
+  "pauseStops": true,
+  "tips": {
+   "chBudget": "8.8 PaFlame-trap meshsmoky-air path · 7 % of the total",
+   "chNoise": "4.00 L/s · Medium46.9 dBA production fan (43–51)prototype fan cannot reach this flow",
+   "chRuntime": "2.7 hMedium, 4 L/scontinuous, new cell, 80 % of the battery; 2.3 h on the 70 % window",
+   "chCapture": "36–58 %Smell (test gas), High to Low48 % at Medium 4.0 L/sestimate, not measured",
+   "chCost": "$42.31Parts and materials1,000 units · 55 % of landed",
+   "chBackers": "9,400 backersRecommended: 300 at $89, the rest $993.0 × the best campaign in the category",
+   "noiseKey": "4.25 L/s47.7 dBA production fan (43–52)prototype fan cannot reach this flow"
+  },
+  "demo": {
+   "off": "Off. Press the cap.",
+   "medium": "On at Medium (4.0 L/s).",
+   "high": "High (6.0 L/s).",
+   "low": "Low (3.0 L/s).",
+   "offHold": "Off.",
+   "hot": "Off, but the lid is hot: the fan runs on at Low to cool it (slow breathing), until the air inside is below 45 °C or for at most 15 min.",
+   "filter": "Three amber pulses: filter due. Then Medium (4.0 L/s).",
+   "redSeen": true,
+   "lowbatt": "On at Medium (4.0 L/s). Battery low: the lit segments blink red twice every 10 s (faster here).",
+   "fault": "Sensor fault: the fan runs at High to be safe and the ring blinks red and white. Hold the cap to switch off.",
+   "fire": "Fire stop: fan off and latched; the whole ring flashes red.",
+   "charging": "Charging: one segment moves round the ring. The fan cannot run while the cable is in."
+  },
+  "markers": 6
+ },
+ "desktop-dark": {
+  "msgs": [],
+  "failed": [],
+  "overflow": {
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "bodyScroll": 1440
+  },
+  "offenders": [],
+  "fonts": {
+   "plex": true,
+   "mono": true,
+   "archivo": true
+  },
+  "unfilled": [],
+  "theme": {
+   "bg": "rgb(21, 20, 18)",
+   "ink": "rgb(237, 231, 219)"
+  },
+  "viewerState": "pv pv-ready",
+  "scrollingTables": [],
+  "airflowAnimates": true,
+  "fixStamp": "Simulated (CFD), coupled final run · the fix · Medium 4.0 L/s · outline CAD v4",
+  "flowLabelsInside": true,
+  "pauseStops": true,
+  "tips": {
+   "chBudget": "8.8 PaFlame-trap meshsmoky-air path · 7 % of the total",
+   "chNoise": "4.00 L/s · Medium46.9 dBA production fan (43–51)prototype fan cannot reach this flow",
+   "chRuntime": "2.7 hMedium, 4 L/scontinuous, new cell, 80 % of the battery; 2.3 h on the 70 % window",
+   "chCapture": "36–58 %Smell (test gas), High to Low48 % at Medium 4.0 L/sestimate, not measured",
+   "chCost": "$42.31Parts and materials1,000 units · 55 % of landed",
+   "chBackers": "9,400 backersRecommended: 300 at $89, the rest $993.0 × the best campaign in the category",
+   "noiseKey": "4.25 L/s47.7 dBA production fan (43–52)prototype fan cannot reach this flow"
+  },
+  "demo": {
+   "off": "Off. Press the cap.",
+   "medium": "On at Medium (4.0 L/s).",
+   "high": "High (6.0 L/s).",
+   "low": "Low (3.0 L/s).",
+   "offHold": "Off.",
+   "hot": "Off, but the lid is hot: the fan runs on at Low to cool it (slow breathing), until the air inside is below 45 °C or for at most 15 min.",
+   "filter": "Three amber pulses: filter due. Then Medium (4.0 L/s).",
+   "redSeen": true,
+   "lowbatt": "On at Medium (4.0 L/s). Battery low: the lit segments blink red twice every 10 s (faster here).",
+   "fault": "Sensor fault: the fan runs at High to be safe and the ring blinks red and white. Hold the cap to switch off.",
+   "fire": "Fire stop: fan off and latched; the whole ring flashes red.",
+   "charging": "Charging: one segment moves round the ring. The fan cannot run while the cable is in."
+  },
+  "markers": 6
+ },
+ "tablet-light": {
+  "msgs": [],
+  "failed": [],
+  "overflow": {
+   "scrollWidth": 1024,
+   "clientWidth": 1024,
+   "bodyScroll": 1024
+  },
+  "offenders": [],
+  "fonts": {
+   "plex": true,
+   "mono": true,
+   "archivo": true
+  },
+  "unfilled": [],
+  "theme": {
+   "bg": "rgb(243, 239, 230)",
+   "ink": "rgb(28, 27, 24)"
+  },
+  "viewerState": "pv pv-ready",
+  "scrollingTables": [],
+  "airflowAnimates": true,
+  "fixStamp": "Simulated (CFD), interim: interior study of the chosen basket · Medium · outline CAD v4",
+  "flowLabelsInside": true,
+  "pauseStops": true,
+  "tips": {
+   "chBudget": "50.3 PaPleated filtersmoky-air path · 45 % of the total",
+   "chNoise": "4.00 L/s · Medium46.1 dBA production fan (42–50)prototype fan cannot reach this flow",
+   "chRuntime": "3.1 hMedium, 3.65 L/s (prototype)continuous, new cell",
+   "chCapture": "36–58 %Smell (test gas), High to Low48 % at Medium 4.0 L/sestimate, not measured",
+   "chCost": "$38.07Parts and materials1,000 units · 55 % of landed",
+   "chBackers": "7,225 backers$992.3 × the best campaign in the category",
+   "noiseKey": "4.25 L/s47.0 dBA production fan (43–51)prototype fan cannot reach this flow"
+  },
+  "demo": {
+   "off": "Off. Press the cap.",
+   "medium": "On at Medium (4.0 L/s, 3.65 L/s on the prototype).",
+   "high": "High (6.0 L/s).",
+   "low": "Low (3.0 L/s).",
+   "offHold": "Off.",
+   "hot": "Off, but the lid is hot: the fan runs on at Low to cool it (slow breathing), until the air inside is below 45 °C or for at most 15 min.",
+   "filter": "Three amber pulses: filter due. Then Medium (4.0 L/s, 3.65 L/s on the prototype).",
+   "redSeen": true,
+   "lowbatt": "On at Medium (4.0 L/s, 3.65 L/s on the prototype). Battery low: the lit segments blink red twice every 10 s (faster here).",
+   "fault": "Sensor fault: the fan runs at High to be safe and the ring blinks red and white. Hold the cap to switch off.",
+   "fire": "Fire stop: fan off and latched; the whole ring flashes red.",
+   "charging": "Charging: one segment moves round the ring. The fan cannot run while the cable is in."
+  },
+  "markers": 6
+ },
+ "tablet-dark": {
+  "msgs": [],
+  "failed": [],
+  "overflow": {
+   "scrollWidth": 1024,
+   "clientWidth": 1024,
+   "bodyScroll": 1024
+  },
+  "offenders": [],
+  "fonts": {
+   "plex": true,
+   "mono": true,
+   "archivo": true
+  },
+  "unfilled": [],
+  "theme": {
+   "bg": "rgb(21, 20, 18)",
+   "ink": "rgb(237, 231, 219)"
+  },
+  "viewerState": "pv pv-ready",
+  "scrollingTables": [],
+  "airflowAnimates": true,
+  "fixStamp": "Simulated (CFD), interim: interior study of the chosen basket · Medium · outline CAD v4",
+  "flowLabelsInside": true,
+  "pauseStops": true,
+  "tips": {
+   "chBudget": "50.3 PaPleated filtersmoky-air path · 45 % of the total",
+   "chNoise": "4.00 L/s · Medium46.1 dBA production fan (42–50)prototype fan cannot reach this flow",
+   "chRuntime": "3.1 hMedium, 3.65 L/s (prototype)continuous, new cell",
+   "chCapture": "36–58 %Smell (test gas), High to Low48 % at Medium 4.0 L/sestimate, not measured",
+   "chCost": "$38.07Parts and materials1,000 units · 55 % of landed",
+   "chBackers": "7,225 backers$992.3 × the best campaign in the category",
+   "noiseKey": "4.25 L/s47.0 dBA production fan (43–51)prototype fan cannot reach this flow"
+  },
+  "demo": {
+   "off": "Off. Press the cap.",
+   "medium": "On at Medium (4.0 L/s, 3.65 L/s on the prototype).",
+   "high": "High (6.0 L/s).",
+   "low": "Low (3.0 L/s).",
+   "offHold": "Off.",
+   "hot": "Off, but the lid is hot: the fan runs on at Low to cool it (slow breathing), until the air inside is below 45 °C or for at most 15 min.",
+   "filter": "Three amber pulses: filter due. Then Medium (4.0 L/s, 3.65 L/s on the prototype).",
+   "redSeen": true,
+   "lowbatt": "On at Medium (4.0 L/s, 3.65 L/s on the prototype). Battery low: the lit segments blink red twice every 10 s (faster here).",
+   "fault": "Sensor fault: the fan runs at High to be safe and the ring blinks red and white. Hold the cap to switch off.",
+   "fire": "Fire stop: fan off and latched; the whole ring flashes red.",
+   "charging": "Charging: one segment moves round the ring. The fan cannot run while the cable is in."
+  },
+  "markers": 6
+ },
+ "phone-light": {
+  "msgs": [
+   "warning: [.WebGL-0x16f401ba3c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x16f401ba3c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x16f401ba3c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x16f401ba3c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "failed": [],
+  "overflow": {
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "bodyScroll": 390
+  },
+  "offenders": [],
+  "fonts": {
+   "plex": true,
+   "mono": true,
+   "archivo": true
+  },
+  "unfilled": [],
+  "theme": {
+   "bg": "rgb(243, 239, 230)",
+   "ink": "rgb(28, 27, 24)"
+  },
+  "viewerState": "pv pv-ready",
+  "scrollingTables": [
+   "chNoise 423>324",
+   "chRuntime 357>324",
+   "s8 640>358",
+   "chCost 645>324"
+  ],
+  "airflowAnimates": true,
+  "fixStamp": "Simulated (CFD), coupled final run · the fix · Medium 4.0 L/s · outline CAD v4",
+  "flowLabelsInside": true,
+  "pauseStops": true,
+  "tips": {
+   "chBudget": "8.8 PaFlame-trap meshsmoky-air path · 7 % of the total",
+   "chNoise": "3.50 L/s45.0 dBA production fan (41–49)52.6 dBA prototype fan",
+   "chRuntime": "2.7 hMedium, 4 L/scontinuous, new cell, 80 % of the battery; 2.3 h on the 70 % window",
+   "chCapture": "36–58 %Smell (test gas), High to Low48 % at Medium 4.0 L/sestimate, not measured",
+   "chCost": "$42.31Parts and materials1,000 units · 55 % of landed",
+   "chBackers": "9,400 backersRecommended: 300 at $89, the rest $993.0 × the best campaign in the category",
+   "noiseKey": "3.75 L/s46.0 dBA production fan (42–50)prototype fan cannot reach this flow"
+  },
+  "demo": {
+   "off": "Off. Press the cap.",
+   "medium": "On at Medium (4.0 L/s).",
+   "high": "High (6.0 L/s).",
+   "low": "Low (3.0 L/s).",
+   "offHold": "Off.",
+   "hot": "Off, but the lid is hot: the fan runs on at Low to cool it (slow breathing), until the air inside is below 45 °C or for at most 15 min.",
+   "filter": "Three amber pulses: filter due. Then Medium (4.0 L/s).",
+   "redSeen": true,
+   "lowbatt": "On at Medium (4.0 L/s). Battery low: the lit segments blink red twice every 10 s (faster here).",
+   "fault": "Sensor fault: the fan runs at High to be safe and the ring blinks red and white. Hold the cap to switch off.",
+   "fire": "Fire stop: fan off and latched; the whole ring flashes red.",
+   "charging": "Charging: one segment moves round the ring. The fan cannot run while the cable is in."
+  },
+  "markers": 6
+ },
+ "phone-dark": {
+  "msgs": [],
+  "failed": [],
+  "overflow": {
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "bodyScroll": 390
+  },
+  "offenders": [],
+  "fonts": {
+   "plex": true,
+   "mono": true,
+   "archivo": true
+  },
+  "unfilled": [],
+  "theme": {
+   "bg": "rgb(21, 20, 18)",
+   "ink": "rgb(237, 231, 219)"
+  },
+  "viewerState": "pv pv-ready",
+  "scrollingTables": [
+   "chNoise 423>324",
+   "s8 640>358",
+   "chCost 645>324"
+  ],
+  "airflowAnimates": true,
+  "fixStamp": "Simulated (CFD), interim: interior study of the chosen basket · Medium · outline CAD v4",
+  "flowLabelsInside": true,
+  "pauseStops": true,
+  "tips": {
+   "chBudget": "50.3 PaPleated filtersmoky-air path · 45 % of the total",
+   "chNoise": "3.50 L/s44.3 dBA production fan (40–49)51.9 dBA prototype fan",
+   "chRuntime": "3.1 hMedium, 3.65 L/s (prototype)continuous, new cell",
+   "chCapture": "36–58 %Smell (test gas), High to Low48 % at Medium 4.0 L/sestimate, not measured",
+   "chCost": "$38.07Parts and materials1,000 units · 55 % of landed",
+   "chBackers": "7,225 backers$992.3 × the best campaign in the category",
+   "noiseKey": "3.75 L/s · Medium, prototype set-point45.2 dBA production fan (41–49)52.9 dBA prototype fan"
+  },
+  "demo": {
+   "off": "Off. Press the cap.",
+   "medium": "On at Medium (4.0 L/s, 3.65 L/s on the prototype).",
+   "high": "High (6.0 L/s).",
+   "low": "Low (3.0 L/s).",
+   "offHold": "Off.",
+   "hot": "Off, but the lid is hot: the fan runs on at Low to cool it (slow breathing), until the air inside is below 45 °C or for at most 15 min.",
+   "filter": "Three amber pulses: filter due. Then Medium (4.0 L/s, 3.65 L/s on the prototype).",
+   "redSeen": true,
+   "lowbatt": "On at Medium (4.0 L/s, 3.65 L/s on the prototype). Battery low: the lit segments blink red twice every 10 s (faster here).",
+   "fault": "Sensor fault: the fan runs at High to be safe and the ring blinks red and white. Hold the cap to switch off.",
+   "fire": "Fire stop: fan off and latched; the whole ring flashes red.",
+   "charging": "Charging: one segment moves round the ring. The fan cannot run while the cable is in."
+  },
+  "markers": 6
+ },
+ "narrow-light": {
+  "msgs": [],
+  "failed": [],
+  "overflow": {
+   "scrollWidth": 360,
+   "clientWidth": 360,
+   "bodyScroll": 360
+  },
+  "offenders": [],
+  "fonts": {
+   "plex": true,
+   "mono": true,
+   "archivo": true
+  },
+  "unfilled": [],
+  "theme": {
+   "bg": "rgb(243, 239, 230)",
+   "ink": "rgb(28, 27, 24)"
+  }
+ },
+ "noWebGL": "pv pv-failed | This browser has no 3D graphics (WebGL), so the still image stays in place.",
+ "noLibrary": "pv pv-failed | 3D is not available here: the 3D library did not load. The still image stays in place."
+}

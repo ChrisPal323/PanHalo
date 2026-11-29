@@ -1,0 +1,89 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-28T01:19:23+0000",
+    "included_severities": [
+        "error"
+    ],
+    "kicad_version": "9.0.8",
+    "schematic_parity": [],
+    "source": "P1_M-E01_head-board.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Track width (board setup constraints min width 0.3000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [VBUS] on B.Cu, length 42.8500 mm",
+                    "pos": {
+                        "x": 134.1,
+                        "y": 139.15
+                    },
+                    "uuid": "0a0134f1-2aff-429c-b60a-ef6b8cf85ebb"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "The footprint library 'e1_head' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_M-E01_head-board/lib/e1_head.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 174.6,
+                        "y": 136.8
+                    },
+                    "uuid": "94e901f1-4eb4-4b83-92d1-710423fefa5c"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'e1_head' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_M-E01_head-board/lib/e1_head.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint U1",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 176.45
+                    },
+                    "uuid": "b5682357-f41b-4f2e-9643-363d4b0ff323"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'e1_head' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_M-E01_head-board/lib/e1_head.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 181.0,
+                        "y": 135.7
+                    },
+                    "uuid": "c3d2fd04-530b-4e33-b20e-aeb4ae27519e"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'e1_head' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_M-E01_head-board/lib/e1_head.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 171.0,
+                        "y": 167.0
+                    },
+                    "uuid": "fef56d8c-17c2-469f-bff1-2290d84bcb21"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "panhalo_p1")(type "KiCad")(uri "${KIPRJMOD}/../lib/panhalo_p1.kicad_sym")(options "")(descr "PanHalo P1 project symbols"))
+  (lib (name "e1_head")(type "KiCad")(uri "${KIPRJMOD}/lib/e1_head.kicad_sym")(options "")(descr "PanHalo head board footprints and symbols"))
+)

@@ -1,0 +1,76 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-28T16:49:01+0000",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.8",
+    "schematic_parity": [],
+    "source": "P1_M-E02_fan-board.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Footprint 'WAGO_2060-452_998-404' does not match copy in library 'fb'.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 49.9,
+                        "y": 38.05
+                    },
+                    "uuid": "1de26ce0-2fc5-4248-a383-0e91abbd616a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'L_Sunlord_MWSA0603S' does not match copy in library 'Inductor_SMD'.",
+            "items": [
+                {
+                    "description": "Footprint L1",
+                    "pos": {
+                        "x": 42.28,
+                        "y": 40.6
+                    },
+                    "uuid": "9773a489-4f24-45d1-9613-27da117a00e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'VSSOP-10_3x3mm_P0.5mm' does not match copy in library 'Package_SO'.",
+            "items": [
+                {
+                    "description": "Footprint U5",
+                    "pos": {
+                        "x": 58.0,
+                        "y": 29.5
+                    },
+                    "uuid": "db55391a-d213-4ae7-bd9c-68fdfa7e2707"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'TI_RGF0040E_MCF8316A' does not match copy in library 'fb'.",
+            "items": [
+                {
+                    "description": "Footprint U1",
+                    "pos": {
+                        "x": 49.1,
+                        "y": 52.4
+                    },
+                    "uuid": "e8a1d491-5a22-4369-9066-cbfc6577ad3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        }
+    ]
+}

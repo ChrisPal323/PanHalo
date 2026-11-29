@@ -1,0 +1,471 @@
+{
+ "glass_R": 172.0,
+ "glass_t": 3.0,
+ "glass_hole_r": 46.0,
+ "glass_edge_r": 140.0,
+ "contact_gap": 0.03,
+ "frit_t": 0.1,
+ "frit_hole_w": 20.0,
+ "frit_edge_w": 8.0,
+ "rim_r_out": 166.0,
+ "seat_r": [
+  128.0,
+  139.0,
+  149.0,
+  158.0
+ ],
+ "seat1_z": -73.0,
+ "rim_land_z": -73.0,
+ "rim_land_r0": 141.5,
+ "rim_land_slope_deg": 0.0,
+ "rim_lip_nose_r": 137.0,
+ "rim_lip_t": 1.2,
+ "rim_lip_nose_t": 0.3,
+ "rim_wrap_t": 1.2,
+ "rim_grip_t": 0.8,
+ "rim_flange_t": 1.1,
+ "rim_bullnose_R": 2.0,
+ "rim_bullnose_deg": 45,
+ "rim_land_plate_t": 1.2,
+ "rim_fin_t": 1.2,
+ "rim_fin_t_root": 2.4,
+ "rim_fin_r_out": 131.0,
+ "rim_foot_h": 1.4,
+ "rim_rib_h": 2.0,
+ "rim_rib1_h": 1.5,
+ "rim_rib_w": 1.0,
+ "rim_rib_lead_deg": 30.0,
+ "pan_wall_seat": 3.0,
+ "trim_r0": 157.4,
+ "trim_r1": 162.4,
+ "trim_t": 0.3,
+ "hub_flange_r": 54.0,
+ "hub_top_z": 3.7,
+ "hub_step_r": 50.0,
+ "step_round": 3.0,
+ "annulus_round": 3.0,
+ "hub_skirt_t": 1.6,
+ "gasket_t": 1.2,
+ "gasket_lip_h": 1.3,
+ "sleeve_r_in": 42.0,
+ "sleeve_r_out": 44.75,
+ "sleeve_z_bot": -7.0,
+ "sleeve_round": 2.4,
+ "well_r_in": 35.2,
+ "well_r_out": 36.5,
+ "well_r_out_low": 37.0,
+ "well_z_low": -6.0,
+ "well_z_bot": -12.0,
+ "hub_rib_n": 6,
+ "hub_rib_t": 1.2,
+ "hub_rib_z_top": 3.2,
+ "lug_angles": [
+  90.0,
+  205.0,
+  330.0
+ ],
+ "lug_w_deg": 20.0,
+ "lug_r": [
+  47.5,
+  55.5
+ ],
+ "lug_z": [
+  3.0,
+  4.2
+ ],
+ "lslot_angles": [
+  45.0,
+  165.0,
+  285.0
+ ],
+ "lslot_turn_deg": 20.0,
+ "lslot_w_deg": 10.0,
+ "lslot_depth": 1.0,
+ "lslot_z": [
+  -9.6,
+  -8.0
+ ],
+ "thread_pitch": 1.0,
+ "thread_depth": 0.65,
+ "thread_z": [
+  -5.0,
+  -6.0
+ ],
+ "nut_r_in": 44.8,
+ "nut_z_at_56": -9.0,
+ "nut_glass_gap": 0.3,
+ "nut_lip_min_t": 0.4,
+ "post_n": 6,
+ "post_d": 3.0,
+ "post_r": 58.0,
+ "post_angle0": 30.0,
+ "slot_r_in": 42.0,
+ "slot_h_in": 6.5,
+ "cap_cone": [
+  [
+   42.0,
+   -13.5
+  ],
+  [
+   74.0,
+   -17.9
+  ]
+ ],
+ "cap_inner_top": -12.7,
+ "nozzle_r": 76.0,
+ "nozzle_gap": 2.0,
+ "nozzle_rib_n": 12,
+ "nozzle_rib_w": 1.0,
+ "nozzle_rib_r0": 72.5,
+ "slot_r_exit": 76.0,
+ "cap_r_in": 35.03,
+ "cap_t": 1.2,
+ "cap_skirt_r": [
+  72.0,
+  73.2
+ ],
+ "cap_skirt_z_bot": -21.0,
+ "pack_r": 69.0,
+ "pack_z": [
+  -31.0,
+  -21.0
+ ],
+ "pleat_pitch": 2.5,
+ "pleat_t": 0.4,
+ "frame_r": [
+  72.0,
+  73.0
+ ],
+ "pot_w": 0.9,
+ "frame_flange_t": 1.0,
+ "comb_y": [
+  -30.0,
+  30.0
+ ],
+ "comb_w": 1.4,
+ "comb_h": 1.0,
+ "chimney_r": [
+  33.5,
+  35.0
+ ],
+ "chimney_z": [
+  -13.75,
+  8.25
+ ],
+ "honey_r": 33.0,
+ "honey_z": [
+  -13.75,
+  8.25
+ ],
+ "honey_cell": 1.8,
+ "honey_wall": 0.3,
+ "honey_pocket": 1.0,
+ "ear_w_deg": 8.0,
+ "ear_r_out": 36.0,
+ "g4_z": [
+  1.0,
+  2.0
+ ],
+ "basket_r": 74.0,
+ "basket_wall": 0.35,
+ "basket_curl_r": 0.7,
+ "basket_top_z": -19.4,
+ "basket_hem": [
+  73.3,
+  0.35
+ ],
+ "basket_keys": [
+  30.0,
+  150.0,
+  270.0
+ ],
+ "cap_key": [
+  1.0,
+  73.55,
+  -19.8
+ ],
+ "key_clear": 0.15,
+ "basket_corner_r": 1.0,
+ "step_variant": "step50w",
+ "flange_z_bot": -36.0,
+ "flange_slope": 1.0,
+ "step_r": [
+  50.0,
+  41.0
+ ],
+ "dish_z_bot": -43.0,
+ "ledge_z": -31.05,
+ "ledge_r_in": 71.0,
+ "ledge_t": 0.4,
+ "step_hole_d": 1.5,
+ "step_pitch": 2.0,
+ "step_rows": 0,
+ "step_row_clear": 1.0,
+ "step_top_margin": 0.9,
+ "step_fit": false,
+ "mesh_t": 0.6,
+ "puck_r": 61.5,
+ "puck_top_z": 27.0,
+ "crown": 0.5,
+ "edge_R": 4.0,
+ "edge_note": 0,
+ "shell_t": 1.5,
+ "drum_z0": 0.3,
+ "skirt_r_in": 60.0,
+ "skirt_chamfer": [
+  61.0,
+  2.3
+ ],
+ "deck_z0": 9.5,
+ "deck_z0_outer": 10.2,
+ "deck_step_r": 38.5,
+ "deck_top": 11.5,
+ "deck_skirt_r_in": 60.0,
+ "reveal_z": [
+  18.45,
+  23.0
+ ],
+ "reveal_deg": 30.0,
+ "reveal_len": 6.5,
+ "reveal_lip_t": 1.5,
+ "reveal_liner_t": 0.1,
+ "reveal_floor_r": 55.87,
+ "strut_angles": [
+  23.0,
+  107.0,
+  197.0,
+  289.0
+ ],
+ "strut_r": [
+  57.5,
+  59.5
+ ],
+ "strut_w": 1.2,
+ "strut_lean_deg": 0.0,
+ "strut_note": 0,
+ "drop_lip_r": [
+  54.5,
+  55.5
+ ],
+ "drop_lip_h": 0.0,
+ "bm_throat_r": 26.0,
+ "bm_top": 16.0,
+ "bm_lip_R": 5.0,
+ "bm_wall": 1.0,
+ "guard_r": 36.95,
+ "guard_z": [
+  9.5,
+  10.0
+ ],
+ "guard_hole_d": 4.0,
+ "guard_pitch": 4.8,
+ "g3_r": [
+  36.0,
+  37.4
+ ],
+ "felt_t": 2.5,
+ "felt_lo_r": [
+  44.0,
+  50.5
+ ],
+ "felt_up_r": [
+  44.0,
+  54.5
+ ],
+ "plate_r": 20.0,
+ "plate_z": [
+  25.5,
+  27.0
+ ],
+ "plate_hole_d": 2.6,
+ "fanboard_r": [
+  1.5,
+  16.5
+ ],
+ "fanboard_t": 0.8,
+ "gap_pad_t": 0.2,
+ "fanboard_tongue": [
+  22.0,
+  4.0
+ ],
+ "fanboard_parts_r": [
+  2.5,
+  16.0
+ ],
+ "fanboard_parts_h": 3.0,
+ "flex_y": -15.5,
+ "flex_w": 12.0,
+ "flex_t": 0.2,
+ "flex_fold": [
+  -21.5,
+  39.0,
+  39.3,
+  1.5
+ ],
+ "shield_ring_r": [
+  21.5,
+  23.75
+ ],
+ "shield_z": [
+  35.05,
+  36.05
+ ],
+ "shield_groove": [
+  23.8,
+  35.0,
+  36.1
+ ],
+ "shield_film_r": 23.0,
+ "shield_usb_notch": [
+  5.0,
+  17.0
+ ],
+ "lowe_film_r": [
+  25.05,
+  35.0
+ ],
+ "service_strut_deg": 289.0,
+ "service_strut_w": 2.5,
+ "service_slot": [
+  2.0,
+  0.4
+ ],
+ "tail_w": [
+  1.8,
+  1.8
+ ],
+ "tail_t": 0.1,
+ "deck_groove": [
+  2.0,
+  0.3
+ ],
+ "skin_groove": [
+  2.0,
+  0.5
+ ],
+ "skin_slot_r": 21.5,
+ "magnet_size": [
+  1.0,
+  2.0,
+  2.0
+ ],
+ "hall_size": [
+  1.4,
+  1.1,
+  0.4
+ ],
+ "hall_pocket_depth": 0.55,
+ "ntc_pos": [
+  6.0,
+  56.6,
+  1.2
+ ],
+ "post_clear": 0.4,
+ "mesh_open_above_dish": 1.0,
+ "m_fanboard_parts": 1.1,
+ "m_main_flex": 0.3,
+ "tstat_size": [
+  20.0,
+  7.3,
+  3.8
+ ],
+ "tstat_y0": 4.5,
+ "tstat_tim": 0.1,
+ "tstat_cut": 0.3,
+ "m_tstat": 1.0,
+ "rho_gap_pad": 2.5,
+ "rho_fr4": 1.85,
+ "rho_al": 2.7,
+ "rho_magnet": 7.5,
+ "imp_r": 40.0,
+ "imp_le_r": 27.0,
+ "imp_blades": 11,
+ "imp_blade_t": 1.0,
+ "imp_beta1": 25.0,
+ "imp_beta2": 40.0,
+ "imp_back_z": [
+  23.5,
+  24.3
+ ],
+ "imp_shroud_top_tip": 15.0,
+ "imp_shroud_lip_r": 29.1,
+ "imp_shroud_lip_z": 13.8,
+ "imp_hub_r": 16.0,
+ "imp_hub_z0": 14.5,
+ "motor_r": 14.0,
+ "neck_r": 25.0,
+ "neck_wall": 1.5,
+ "head_z0": 37.0,
+ "head_h": 23.0,
+ "head_r": 37.0,
+ "head_wall": 1.5,
+ "head_bot_round": 2.0,
+ "halo_w": 3.5,
+ "halo_gap": 0.6,
+ "halo_seg_gap_deg": 4.0,
+ "halo_on": 2,
+ "button_r": 22.0,
+ "button_t": 1.5,
+ "button_gap": 0.3,
+ "cell_d": 18.6,
+ "cell_len": 65.3,
+ "pack_d": 19.3,
+ "pack_len": 67.0,
+ "pack_pad": 0.3,
+ "pcb_r": 33.0,
+ "pcb_t": 1.0,
+ "pcb_slot_w": 21.6,
+ "door_half_deg": 17.3,
+ "door_z": [
+  39.5,
+  55.0
+ ],
+ "usb_w": 9.0,
+ "usb_h": 3.3,
+ "usb_d": 7.5,
+ "usb_deg": 90.0,
+ "pan_seat": 2,
+ "pan_depth": 50.0,
+ "pan_wall_t": 4.0,
+ "pan_floor_fillet": 14.0,
+ "pan_flare": 10.0,
+ "pan_handle_len": 190.0,
+ "food_h": 78.0,
+ "food_size": [
+  150.0,
+  110.0
+ ],
+ "food_xy": [
+  -22.0,
+  -30.0
+ ],
+ "clear_food_h": 76.0,
+ "rho_glass": 2.5,
+ "rho_silicone": 1.15,
+ "rho_steel": 7.9,
+ "rho_pps": 1.65,
+ "rho_pbt_gf30": 1.53,
+ "rho_pbt_gf20": 1.45,
+ "rho_pbt": 1.4,
+ "rho_pc": 1.2,
+ "rho_pa_gf": 1.36,
+ "rho_pp_gf": 1.12,
+ "rho_felt": 0.18,
+ "rho_mesh": 2.7,
+ "rho_cast_iron": 7.2,
+ "rho_food": 1.05,
+ "rho_frit": 2.9,
+ "m_motor": 18.0,
+ "m_pack": 50.0,
+ "m_pcb": 9.0,
+ "m_usb": 1.0,
+ "m_pleats": 18.0,
+ "m_honeycomb": 26.0,
+ "m_misc": 6.55,
+ "rho_potting": 1.15,
+ "q_normal_lps": 4.0,
+ "stl_tol": 0.04,
+ "stl_ang": 0.1,
+ "viewer_tol": 0.25,
+ "viewer_ang": 0.4
+}

@@ -1,0 +1,29 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-24T01:00:18+0000",
+    "included_severities": [
+        "error"
+    ],
+    "kicad_version": "9.0.8",
+    "schematic_parity": [],
+    "source": "flow_test.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Track width (board setup constraints min width 0.3000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 10.7834 mm",
+                    "pos": {
+                        "x": 118.8017,
+                        "y": 125.5
+                    },
+                    "uuid": "b8e2abb6-d342-4417-a140-48dbfa8d4df8"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        }
+    ]
+}

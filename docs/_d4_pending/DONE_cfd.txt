@@ -1,0 +1,5 @@
+The coupled final simulation report exists: /home/user/panhalo/analysis/cfd/fix/fix_final.md and fix_final.json (23 November, 19:08). Take every temperature, humidity and pressure inside the lid from it. The 1-D model is /home/user/panhalo/analysis/model/results/v2_fix.md.
+
+Status of the independent review of this simulation: NOT reported yet when this flag was written (19:40). The documents are closed on the final report's values. Each document says once, near its top, that the independent review of the airflow simulation had not reported when the document was closed, and that a dated review section at the end of fix_final.md, if present, wins over the values quoted. No per-value [pending review] marker is needed any more.
+
+Known differences from earlier quotes: the Low run was extended, so the dome dew point at Low is 62.1 C (not 63.0 C); decision record 12.5 item 2 now says so.

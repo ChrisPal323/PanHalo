@@ -1,0 +1,13 @@
+fixup: removed 1 item(s): autorouted copper where U2's ground vias go: TS_NTC
+final: two GND vias in U2's exposed pad at y 25.90
+fixup: removed 2 item(s): redundant +3V3 B.Cu link between plane vias under the module
+final: U1 pad 14 linked to the centre ground pad (B.Cu, 0.3 mm)
+maze: +3V3: joined [R26.1, R29.1, R30.1] with 2.3 mm, 0 via(s), width 0.3; ripped up parts of ['ESP_EN']
+maze: ESP_EN: joined [TP14.1] with 5.4 mm, 1 via(s), width 0.2; ripped up parts of ['+3V3']
+maze: TS_NTC: joined [U2.1] with 5.5 mm, 0 via(s), width 0.2
+maze: +3V3: joined [R26.1, R29.1, R30.1] with 2.3 mm, 0 via(s), width 0.3
+final: grid router after the fixes, nets still in pieces []
+fixup: removed 4 item(s): dangling signal copper: BOOT_N, CHG_CE, SDA, TS_NTC
+fixup: removed 4 item(s): dangling signal copper: BOOT_N, CHG_CE, SDA, TS_NTC
+fixup: removed 1 item(s): dangling signal copper: CHG_CE
+unconnected after the final fixes: 0

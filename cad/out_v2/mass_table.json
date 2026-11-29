@@ -1,0 +1,313 @@
+{
+ "handle": "grip",
+ "parts": [
+  {
+   "name": "pan",
+   "label": "Pan (context)",
+   "subassy": "context",
+   "volume_cm3": 380.103,
+   "density_g_cm3": 7.2,
+   "mass_g": 2736.74,
+   "basis": "volume"
+  },
+  {
+   "name": "pan_handle",
+   "label": "Pan handle (context)",
+   "subassy": "context",
+   "volume_cm3": 46.913,
+   "density_g_cm3": 7.2,
+   "mass_g": 337.77,
+   "basis": "volume"
+  },
+  {
+   "name": "steak",
+   "label": "Steak (context)",
+   "subassy": "context",
+   "volume_cm3": 300.882,
+   "density_g_cm3": 1.05,
+   "mass_g": 315.93,
+   "basis": "volume"
+  },
+  {
+   "name": "glass",
+   "label": "Glass dome",
+   "subassy": "dome",
+   "volume_cm3": 174.145,
+   "density_g_cm3": 2.5,
+   "mass_g": 435.36,
+   "basis": "volume"
+  },
+  {
+   "name": "rim",
+   "label": "Silicone rim (slim, stepped)",
+   "subassy": "dome",
+   "volume_cm3": 96.166,
+   "density_g_cm3": 1.15,
+   "mass_g": 110.59,
+   "basis": "volume"
+  },
+  {
+   "name": "gasket_top",
+   "label": "Top gasket",
+   "subassy": "dome",
+   "volume_cm3": 1.497,
+   "density_g_cm3": 1.15,
+   "mass_g": 1.72,
+   "basis": "volume"
+  },
+  {
+   "name": "collar",
+   "label": "Collar (flange + sleeve, 0.4 mm, black PVD)",
+   "subassy": "dome",
+   "volume_cm3": 2.521,
+   "density_g_cm3": 7.9,
+   "mass_g": 19.91,
+   "basis": "volume"
+  },
+  {
+   "name": "gasket_bottom",
+   "label": "Bottom gasket",
+   "subassy": "dome",
+   "volume_cm3": 3.108,
+   "density_g_cm3": 1.15,
+   "mass_g": 3.57,
+   "basis": "volume"
+  },
+  {
+   "name": "clamp_ring",
+   "label": "Clamp ring (0.5 mm)",
+   "subassy": "dome",
+   "volume_cm3": 1.517,
+   "density_g_cm3": 7.9,
+   "mass_g": 11.98,
+   "basis": "volume"
+  },
+  {
+   "name": "deflector",
+   "label": "Deflector ring + posts (0.5 mm)",
+   "subassy": "dome",
+   "volume_cm3": 2.72,
+   "density_g_cm3": 7.9,
+   "mass_g": 21.49,
+   "basis": "volume"
+  },
+  {
+   "name": "basket",
+   "label": "Basket (perforated band, solid tray)",
+   "subassy": "filter",
+   "volume_cm3": 6.897,
+   "density_g_cm3": 7.9,
+   "mass_g": 54.49,
+   "basis": "volume"
+  },
+  {
+   "name": "mesh_sleeve",
+   "label": "Mesh sleeve",
+   "subassy": "filter",
+   "volume_cm3": 7.337,
+   "density_g_cm3": 2.765,
+   "mass_g": 20.29,
+   "basis": "volume"
+  },
+  {
+   "name": "cart_pleats_carbon",
+   "label": "Pleated media (carbon-loaded part)",
+   "subassy": "filter",
+   "volume_cm3": 11.369,
+   "density_g_cm3": 0.727,
+   "mass_g": 8.26,
+   "basis": "envelope"
+  },
+  {
+   "name": "cart_pleats",
+   "label": "Pleated media",
+   "subassy": "filter",
+   "volume_cm3": 24.317,
+   "density_g_cm3": 0.727,
+   "mass_g": 17.68,
+   "basis": "envelope"
+  },
+  {
+   "name": "cart_frame",
+   "label": "Cartridge frame (charcoal: reads as shadow through the intake gap)",
+   "subassy": "filter",
+   "volume_cm3": 25.03,
+   "density_g_cm3": 0.727,
+   "mass_g": 18.2,
+   "basis": "envelope"
+  },
+  {
+   "name": "cart_gasket",
+   "label": "Cartridge gasket",
+   "subassy": "filter",
+   "volume_cm3": 3.502,
+   "density_g_cm3": 1.15,
+   "mass_g": 4.03,
+   "basis": "volume"
+  },
+  {
+   "name": "cart_pull_tab",
+   "label": "Pull tab",
+   "subassy": "filter",
+   "volume_cm3": 0.107,
+   "density_g_cm3": 1.15,
+   "mass_g": 0.12,
+   "basis": "volume"
+  },
+  {
+   "name": "shell_lower",
+   "label": "Pebble, lower ring",
+   "subassy": "puck",
+   "volume_cm3": 7.031,
+   "density_g_cm3": 1.15,
+   "mass_g": 8.09,
+   "basis": "volume"
+  },
+  {
+   "name": "vent_lip_lower",
+   "label": "Vent lip insert, lower (dark)",
+   "subassy": "puck",
+   "volume_cm3": 1.483,
+   "density_g_cm3": 1.15,
+   "mass_g": 1.71,
+   "basis": "volume"
+  },
+  {
+   "name": "fan_deck",
+   "label": "Fan deck (bellmouth, bayonet hooks)",
+   "subassy": "puck",
+   "volume_cm3": 21.823,
+   "density_g_cm3": 1.36,
+   "mass_g": 29.68,
+   "basis": "volume"
+  },
+  {
+   "name": "struts",
+   "label": "Struts (recessed, bridge the exhaust slot)",
+   "subassy": "puck",
+   "volume_cm3": 0.945,
+   "density_g_cm3": 1.36,
+   "mass_g": 1.29,
+   "basis": "volume"
+  },
+  {
+   "name": "impeller",
+   "label": "Impeller (backward-curved)",
+   "subassy": "puck",
+   "volume_cm3": 16.763,
+   "density_g_cm3": 1.36,
+   "mass_g": 22.8,
+   "basis": "volume"
+  },
+  {
+   "name": "motor",
+   "label": "Motor",
+   "subassy": "puck",
+   "volume_cm3": 7.466,
+   "density_g_cm3": null,
+   "mass_g": 30.0,
+   "basis": "fixed"
+  },
+  {
+   "name": "top_plate",
+   "label": "Top plate",
+   "subassy": "puck",
+   "volume_cm3": 20.338,
+   "density_g_cm3": 1.36,
+   "mass_g": 27.66,
+   "basis": "volume"
+  },
+  {
+   "name": "vent_lip_upper",
+   "label": "Vent lip insert, upper (dark)",
+   "subassy": "puck",
+   "volume_cm3": 1.469,
+   "density_g_cm3": 1.15,
+   "mass_g": 1.69,
+   "basis": "volume"
+  },
+  {
+   "name": "shell_cap",
+   "label": "Pebble, upper cap",
+   "subassy": "puck",
+   "volume_cm3": 19.372,
+   "density_g_cm3": 1.15,
+   "mass_g": 22.28,
+   "basis": "volume"
+  },
+  {
+   "name": "pcb",
+   "label": "PCB (round, charger, driver, LEDs)",
+   "subassy": "puck",
+   "volume_cm3": 2.642,
+   "density_g_cm3": 1.9,
+   "mass_g": 5.02,
+   "basis": "volume"
+  },
+  {
+   "name": "handle_housing",
+   "label": "Grip housing (head + neck)",
+   "subassy": "puck",
+   "volume_cm3": 17.022,
+   "density_g_cm3": 1.15,
+   "mass_g": 19.58,
+   "basis": "volume"
+  },
+  {
+   "name": "usb_c",
+   "label": "USB-C receptacle",
+   "subassy": "puck",
+   "volume_cm3": 0.097,
+   "density_g_cm3": null,
+   "mass_g": 0.6,
+   "basis": "fixed"
+  },
+  {
+   "name": "cell_18650",
+   "label": "18650 Li-ion cell",
+   "subassy": "puck",
+   "volume_cm3": 17.27,
+   "density_g_cm3": null,
+   "mass_g": 47.0,
+   "basis": "fixed"
+  },
+  {
+   "name": "button",
+   "label": "Push button (flush, top face)",
+   "subassy": "puck",
+   "volume_cm3": 1.204,
+   "density_g_cm3": 1.15,
+   "mass_g": 1.39,
+   "basis": "volume"
+  },
+  {
+   "name": "light_on",
+   "label": "Speed light ring (lit segments)",
+   "subassy": "puck",
+   "volume_cm3": 0.454,
+   "density_g_cm3": 1.2,
+   "mass_g": 0.54,
+   "basis": "volume"
+  },
+  {
+   "name": "light_off",
+   "label": "Speed light ring (unlit segment)",
+   "subassy": "puck",
+   "volume_cm3": 0.227,
+   "density_g_cm3": 1.2,
+   "mass_g": 0.27,
+   "basis": "volume"
+  }
+ ],
+ "totals": {
+  "a_module_twist_off_g": 219.6,
+  "a2_module_incl_basket_and_cartridge_g": 342.7,
+  "basket_and_cartridge_g": 123.1,
+  "b_dome_assembly_g": 604.6,
+  "b2_dome_assembly_incl_basket_g": 679.4,
+  "c_whole_lid_g": 947.3,
+  "context_pan_and_food_g": 3390.4,
+  "cartridge_envelope_cm3": 176.5,
+  "cartridge_frame_plus_media_g": 44.1
+ }
+}

@@ -1,0 +1,25 @@
+# M-S01 column-sleeve: order sheet
+
+Column sleeve dia 5.0 x 9.0, bore 3.2.
+
+| | |
+|---|---|
+| Service | JLCCNC machining |
+| Process | CNC turning |
+| Material | stainless steel SUS304 (A2) |
+| Colour | metal |
+| Finish | none (as machined) |
+| Quantity | 6 (4 used, 2 spare) |
+| Files to upload | `proto/cad/p1/out/step/P1_M-S01_column-sleeve_r2.step`, `proto/cad/p1/drawings/P1_M-S01_column-sleeve_r2.pdf` |
+
+## Remarks to paste
+
+> Stainless steel SUS304, no finish (as machined, clean, deburred; no plating, no blasting). Untoleranced sizes ISO 2768-m; length +-0.05 as drawn. Plain bore, no thread.
+
+## On arrival (by eye and ruler only; trying parts together by hand is allowed)
+
+- Look: ends square and free of burrs; six pieces the same.
+- Ruler: about 9 long, about 5 across.
+- Try: an M3 screw passes through the bore; the sleeve drops into the lower drum's column hole.
+
+Source: drawing and STEP above; PART_LIST.md; brief 10.12 (simplified design).

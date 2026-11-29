@@ -1,0 +1,11 @@
+#!/bin/bash
+# freerouting: the Freerouting autorouter (Java 25, inside the KiCad chroot),
+# headless, with telemetry, analytics and its network API switched off, and with
+# no proxy settings passed in, so it has no route to the internet.
+#   freerouting -de board.dsn -do board.ses [-mp 20] [more Freerouting options]
+exec /usr/local/bin/k9root /usr/bin/env -u HTTPS_PROXY -u https_proxy \
+  /usr/bin/java -Djava.awt.headless=true \
+  -jar /opt/freerouting/freerouting-executable.jar \
+  --gui.enabled=false --api_server.enabled=false --mcp_server.enabled=false \
+  --profile.allow_telemetry=false --usage_and_diagnostic_data.disable_analytics=true \
+  "$@"

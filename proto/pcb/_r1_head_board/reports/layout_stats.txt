@@ -1,0 +1,38 @@
+outline box: 82.10 x 81.70 mm; copper layers 4; thickness 1.60 mm
+footprints: 81 top, 66 bottom
+tracks on B.Cu: 378 segments, 638 mm
+tracks on F.Cu: 390 segments, 744 mm
+tracks on In1.Cu: 111 segments, 710 mm
+tracks on In2.Cu: 120 segments, 735 mm
+vias: 323 (0.6/0.3 mm)
+narrowest track on VBUS: 0.300 mm
+narrowest track on VSYS: 0.300 mm
+narrowest track on +3V3: 0.300 mm
+narrowest track on +3V3_SW: 0.150 mm
+narrowest track on BAT_P: 0.800 mm
+narrowest track on BAT_RAW_P: 0.800 mm
+narrowest track on GND: 0.300 mm
+narrowest track on BB_L1: 0.300 mm
+narrowest track on BB_L2: 0.300 mm
+zone VBAT_SW    on F.Cu: 27 mm2 filled
+zone BAT_P      on F.Cu: 6 mm2 filled
+zone BAT_RAW_N  on F.Cu: 26 mm2 filled
+zone GND        on F.Cu: 3894 mm2 filled
+zone BAT_P      on B.Cu: 33 mm2 filled
+zone VBAT_SW    on B.Cu: 43 mm2 filled
+zone GND        on B.Cu: 3847 mm2 filled
+zone BAT_RAW_P  on B.Cu: 42 mm2 filled
+zone GND        on In1.Cu: 4276 mm2 filled
+zone +3V3       on In2.Cu: 4134 mm2 filled
+test pads:
+  TP1   GND      at (  0.00,  -9.50)
+  TP11  CHG_CE   at (  8.25,  14.29)
+  TP12  PGOOD_N  at ( 14.29,   8.25)
+  TP13  CHG_N    at ( 14.29,  -8.25)
+  TP14  TS_NTC   at (  9.50,   0.00)
+  TP2   GND      at (-14.29,  -8.25)
+  TP20  GND      at (  6.72,  -6.72)
+  TP3   BAT_P    at ( 26.50,  23.50)
+  TP4   VSYS     at ( 16.50,   0.00)
+  TP5   +3V3     at ( -9.50,   0.00)
+  TP6   VBUS     at (  0.00,   9.50)

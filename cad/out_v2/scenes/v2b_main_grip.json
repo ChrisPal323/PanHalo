@@ -1,0 +1,235 @@
+{
+ "scale": 0.001,
+ "samples": 48,
+ "resolution": [
+  1000,
+  750
+ ],
+ "view_transform": "Standard",
+ "look": "None",
+ "exposure": 0.0,
+ "bevel_mm": 0.25,
+ "threads": 3,
+ "scene_offset_mm": [
+  0,
+  0,
+  98.56611633800924
+ ],
+ "parts": [
+  {
+   "name": "pan",
+   "stl": "out_v2/stl/pan.stl",
+   "material": "pan_iron"
+  },
+  {
+   "name": "pan_handle",
+   "stl": "out_v2/stl/pan_handle.stl",
+   "material": "pan_iron"
+  },
+  {
+   "name": "steak",
+   "stl": "out_v2/stl/steak.stl",
+   "material": "food"
+  },
+  {
+   "name": "glass",
+   "stl": "out_v2/stl/glass.stl",
+   "material": "glass"
+  },
+  {
+   "name": "rim",
+   "stl": "out_v2/stl/rim.stl",
+   "material": "silicone_warm"
+  },
+  {
+   "name": "gasket_top",
+   "stl": "out_v2/stl/gasket_top.stl",
+   "material": "silicone_dark"
+  },
+  {
+   "name": "collar",
+   "stl": "out_v2/stl/collar.stl",
+   "material": "steel_black_pvd"
+  },
+  {
+   "name": "gasket_bottom",
+   "stl": "out_v2/stl/gasket_bottom.stl",
+   "material": "silicone_dark"
+  },
+  {
+   "name": "clamp_ring",
+   "stl": "out_v2/stl/clamp_ring.stl",
+   "material": "steel_brushed"
+  },
+  {
+   "name": "deflector",
+   "stl": "out_v2/stl/deflector.stl",
+   "material": "steel_brushed"
+  },
+  {
+   "name": "basket",
+   "stl": "out_v2/stl/basket.stl",
+   "material": "steel_brushed"
+  },
+  {
+   "name": "mesh_sleeve",
+   "stl": "out_v2/stl/mesh_sleeve.stl",
+   "material": "steel_mesh"
+  },
+  {
+   "name": "cart_pleats_carbon",
+   "stl": "out_v2/stl/cart_pleats_carbon.stl",
+   "material": "carbon"
+  },
+  {
+   "name": "cart_pleats",
+   "stl": "out_v2/stl/cart_pleats.stl",
+   "material": "filter_white"
+  },
+  {
+   "name": "cart_frame",
+   "stl": "out_v2/stl/cart_frame.stl",
+   "material": "graphite"
+  },
+  {
+   "name": "cart_gasket",
+   "stl": "out_v2/stl/cart_gasket.stl",
+   "material": "silicone_dark"
+  },
+  {
+   "name": "cart_pull_tab",
+   "stl": "out_v2/stl/cart_pull_tab.stl",
+   "material": "accent"
+  },
+  {
+   "name": "shell_lower",
+   "stl": "out_v2/stl/shell_lower.stl",
+   "material": "shell_graphite"
+  },
+  {
+   "name": "vent_lip_lower",
+   "stl": "out_v2/stl/vent_lip_lower.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "fan_deck",
+   "stl": "out_v2/stl/fan_deck.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "struts",
+   "stl": "out_v2/stl/struts.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "impeller",
+   "stl": "out_v2/stl/impeller.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "motor",
+   "stl": "out_v2/stl/motor.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "top_plate",
+   "stl": "out_v2/stl/top_plate.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "vent_lip_upper",
+   "stl": "out_v2/stl/vent_lip_upper.stl",
+   "material": "interior_dark"
+  },
+  {
+   "name": "shell_cap",
+   "stl": "out_v2/stl/shell_cap.stl",
+   "material": "shell_graphite"
+  },
+  {
+   "name": "pcb",
+   "stl": "out_v2/stl/pcb.stl",
+   "material": "pcb"
+  },
+  {
+   "name": "handle_housing",
+   "stl": "out_v2/stl/handle_housing.stl",
+   "material": "shell_graphite"
+  },
+  {
+   "name": "usb_c",
+   "stl": "out_v2/stl/usb_c.stl",
+   "material": "steel"
+  },
+  {
+   "name": "cell_18650",
+   "stl": "out_v2/stl/cell_18650.stl",
+   "material": "cell"
+  },
+  {
+   "name": "button",
+   "stl": "out_v2/stl/button.stl",
+   "material": "satin_graphite"
+  },
+  {
+   "name": "light_on",
+   "stl": "out_v2/stl/light_on.stl",
+   "material": "light_warm"
+  },
+  {
+   "name": "light_off",
+   "stl": "out_v2/stl/light_off.stl",
+   "material": "light_off"
+  }
+ ],
+ "shots": [
+  {
+   "name": "hero",
+   "out": "/home/user/panhalo/cad/renders/v2b_hero_grip.png",
+   "lens": 80,
+   "target": [
+    0.045,
+    0.0,
+    0.07056611633800924
+   ],
+   "orbit": {
+    "az": -31,
+    "el": 30,
+    "dist": 1.16
+   }
+  },
+  {
+   "name": "side",
+   "out": "/home/user/panhalo/cad/renders/v2b_side_grip.png",
+   "lens": 135,
+   "target": [
+    0.0,
+    0.0,
+    0.08656611633800924
+   ],
+   "orbit": {
+    "az": 0,
+    "el": 4.0,
+    "dist": 2.05
+   },
+   "hide": [
+    "pan_handle"
+   ]
+  },
+  {
+   "name": "top",
+   "out": "/home/user/panhalo/cad/renders/v2b_top_grip.png",
+   "lens": 85,
+   "target": [
+    0.0,
+    0.0,
+    0.12856611633800924
+   ],
+   "orbit": {
+    "az": -28,
+    "el": 50,
+    "dist": 0.56
+   }
+  }
+ ]
+}

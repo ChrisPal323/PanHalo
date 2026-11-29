@@ -1,0 +1,15 @@
+maze: +3V3_SW: joined [R20.1] with 8.0 mm, 0 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: +9V: joined [TP2.1] with 9.5 mm, 0 via(s), width 0.3
+maze: DRV_AVDD: joined [TP8.1] with 1.7 mm, 0 via(s), width 0.15
+maze: DRV_AVDD: joined [R16.1, TP8.1] with 56.6 mm, 6 via(s), width 0.15; ripped up parts of ['DRV_SDA', 'GND', 'HALL', 'SPEED', 'VM']
+maze: DRV_AVDD: joined [R22.1, Q1.1, Q2.1, R21.1] with 37.0 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'GND']
+maze: DRV_BUCK: NO PATH from [TP17.1, C21.1] (width 0.15)
+maze: DRV_SCL: NO PATH from [U1.31] (width 0.15)
+maze: DRV_SDA: joined [U1.30] with 13.5 mm, 1 via(s), width 0.15
+maze: FG_NFAULT: joined [R20.2, U1.29] with 25.4 mm, 2 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SCL', 'HALL']
+maze: HALL: joined [R15.1] with 27.0 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRVOFF']
+maze: SDA: NO PATH from [U4.6] (width 0.15)
+maze: SPEED: joined [TP12.1] with 1.6 mm, 0 via(s), width 0.15
+maze: SPEED: joined [R18.1] with 33.5 mm, 1 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'FG_NFAULT', 'HALL']
+maze: VM: joined [C17.1] with 2.0 mm, 0 via(s), width 0.3
+DONE

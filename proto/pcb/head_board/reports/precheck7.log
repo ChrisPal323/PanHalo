@@ -1,0 +1,14 @@
+VBAT F.Cu 3.2 mm: (-17.2, 14.2) -> (17.0, 14.2) -> (17.0, -16.6); tabs to F2 (-15.100000000000001, 22.4), F1 (19.200000000000003, -18.200000000000003), Q1 source (17.269999999999996, 16.159999999999997)
+VBATN B.Cu 3.0-4.0 mm: J2 pole 2 -> (-3.6, 21.5) -> (3.5, 4.0) -> (12.0, -15.6) -> J1 pin 2 (14.689999999999998, -22.5) (1.2 mm); 3 vias at Q2's drain
+U1 fan-out: 13 vias under the module (x 3.8 and y -32.4), 3 ground vias at x -3.5
+scripted +3V3 links: D14 and D16 anodes to their neighbours' anodes, U4 pin 21 to C24
+U6.2 (+3V3) linked to nearby +3V3 copper
+U6.10 (+3V3) linked to nearby +3V3 copper
+U4.25 (GND) linked to nearby GND copper
+U3.1 (+3V3) linked to nearby +3V3 copper
+U3.3 (GND) linked to nearby GND copper
+U2.15 (GND) linked to nearby GND copper
+J4.A1 (GND) linked to nearby GND copper
+J4.A12 (GND) linked to nearby GND copper
+C10.2 (GND) linked to nearby GND copper
+plane fan-out: 120 vias placed, 0 pads left to the fills

@@ -1,0 +1,62 @@
+{
+ "status": "recommended exterior geometry from the CFD fix study (axisymmetric model); CAD to confirm the internal make-up path",
+ "frame": "r, z in mm; z = 0 at the glass top surface at the hole edge (r 46), z up; diameters in mm",
+ "drum": {
+  "outer_diameter": 123.0,
+  "z_bottom": 0.0,
+  "z_top": 27.0,
+  "top_edge_radius": 4.0,
+  "note": "one drum, near-vertical side; three bands in elevation: head, neck, drum"
+ },
+ "clean_air_outlet_seam": {
+  "z_bottom_on_drum_face": 19.0,
+  "z_top_on_drum_face": 23.0,
+  "height_on_face": 4.0,
+  "aim_above_horizontal_deg": 30.0,
+  "aim_tolerance_deg": "-3 / +3. Started from the captured pattern: 30 deg let go at every exhaust temperature tested with no excursion; 25 and 20 deg let go when hot but fell back for a while at switch-on (30 C exhaust); 15 deg stayed captured. Steeper than 30 deg was not run; it would warm the air round the head further",
+  "passage_normal_width": 3.46,
+  "passage_length_min": 6.0,
+  "lower_lip": "sharp: 1.5 mm wall, outer edge radius 0.2 mm or less, no chamfer or round on the outer face below the seam",
+  "upper_lip": "cap band above the seam is the R4 top edge (z 23..27)",
+  "struts": "recessed, matte black, as few and as thin as the moulding allows (the model is a continuous 360-degree slot)",
+  "bulk_speed_medium_m_s": 3.44
+ },
+ "fresh_air_inlet_shadow_gap": {
+  "drum_foot_z": 0.0,
+  "glass_top_z_at_drum_radius": -5.11,
+  "gap_height_vertical": 5.11,
+  "gap_area_cm2": 19.7,
+  "skirt_wall_thickness": 1.5,
+  "note": "open all round down to the glass, drawing inward along the glass; no ledge, skirt or proud lip needed"
+ },
+ "internal_make_up_path_as_modelled": {
+  "deck_underside_z": 10.0,
+  "hub_outer_face_r": 56.0,
+  "hub_top_z": 3.7,
+  "annulus_r": [
+   36.5,
+   42.0
+  ],
+  "note": "placeholder used only to place the model sink inside the drum; with its sharp hub step and 90-degree turn it loses about 10 Pa of total pressure at Medium (interior model budget 4.4 Pa including the slot posts): round the hub step and the turn into the annulus, keep the path area 17 cm2 or more"
+ },
+ "neck": {
+  "diameter": 50.0,
+  "z": [
+   27.0,
+   37.0
+  ]
+ },
+ "grip_head": {
+  "diameter": 74.0,
+  "z": [
+   37.0,
+   60.0
+  ],
+  "top_edge_chamfer_45deg": 2.0
+ },
+ "not_needed": [
+  "proud lip under the seam",
+  "inlet shield or downward skirt",
+  "higher seam"
+ ]
+}

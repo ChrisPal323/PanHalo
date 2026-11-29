@@ -1,0 +1,490 @@
+R9 search log: lower-lid parts and JLCCNC (researcher R9), started 2026-11-28
+==========================================================================
+Rules: queries name parts and facts only (no company, founder or product). Each entry: number, tool, query, then
+what it gave. "snippet" = seen only in the search-result text; "opened" = page fetched and read; "blocked" = fetch refused.
+
+PAGE OPENING: WebFetch of https://jlccnc.com/help/article/surface-treatment-for-cnc-machining -> refused (host does not resolve:
+outside this session's allowed network). WebFetch of https://cnc.jlcpcb.com/help/article/Surface-Treatment-for-CNC-Machining ->
+refused the same way. Per the tool's rule, no further page fetches were tried. EVERY fact below is from search-result text
+(the search tool's summary of result snippets), not from an opened page.
+
+Q1 WebSearch "JLCCNC CNC machining materials PEEK"
+ - No JLCCNC page in the results. Only other shops (Hubs, Fictiv, Xometry, Protolabs) offering PEEK machining.
+ - Natural PEEK heat deflection about 152-160 C (Protolabs / others, snippet). Xometry: ask for annealing to cut cracking.
+ -> PEEK at JLCCNC NOT confirmed by this query.
+Q2 WebSearch "JLCCNC anodizing surface finish options colors thickness"
+ - jlccnc.com/blog/how-to-anodize-aluminum: black most common; blue, red, gold, bronze also possible; colour depends on alloy
+   and prep (snippet).
+ - jlccnc.com/blog/anodized-aluminum-colors: same colour callout can look slightly different between batches (snippet).
+ - jlccnc.com/blog/sulfuric-acid-anodizing: Type II for appearance/corrosion/colour; hardcoat looks darker or grey (snippet).
+ - jlc3dp.com/help/answers/detail/227-What-is-the-thickness-of-your-different-anodizing-coating- (Jan 2024): about
+   0.008 mm natural (clear) anodizing, about 0.015 mm coloured (snippet; JLC3DP help, not JLCCNC).
+ - jlccnc.com/blog/surface-treatment-technologies: JLCCNC "currently offers anodizing for aluminum parts but not electroplating"
+   (snippet).
+ - jlccnc.com/help/article/appearance-standard-guidelines exists (updated April 2026), content not in snippet.
+ - Help page titles seen: jlccnc.com/help/article/surface-treatment-for-cnc-machining; cnc.jlcpcb.com/help/article/Surface-Treatment-for-CNC-Machining.
+Q3 WebSearch "jlccnc.com POM acetal machining material bar size"
+ - jlccnc.com/help/article/POM-CNC-Machining exists (snippet only showed a holiday notice); jlccnc.com/blog/acetal-pom-plastic-guide
+   says JLCCNC machines "commonly used acetal grades" (snippet). No bar sizes, no copolymer/homopolymer statement.
+Q4 WebSearch (extended) "jlccnc help materials list aluminum 6061 stainless 304 POM PEEK nylon PTFE"
+ - jlccnc.com (home page, title "Online CNC Machining Service - JLCCNC"), snippet: "JLCCNC supports a wide range of materials,
+   including: Metals: Aluminum (6061, 7075), Brass (H59), Copper (T2), Stainless Steel (SUS304), Steel Alloy (45#)
+   Plastics: ABS, FR4, Nylon-PA6, Polycarbonate (PC), PMMA, POM, Bakelite". No PEEK, no PTFE in that list.
+ - jlccnc.com/blog/low-volume-cnc-machining: a comparison table naming 6061-T6, 304, 316L, POM, PEEK, nylon (blog text, not
+   an offer).
+ - jlccnc.com/help/article/how-to-choose-the-right-material-for-your-cnc-project: mentions "Steel-POM" and PA6.
+ -> PEEK: NOT in JLCCNC's own material list (home page snippet). Treat as not offered until JLCCNC says otherwise.
+Q5 WebSearch "JLCCNC hard anodizing type III bead blasting masking threads"
+ - JLCCNC surface-treatment help page (cnc.jlcpcb.com/help/article/Surface-Treatment-for-CNC-Machining, snippet): "When anodizing
+   is selected but without selecting bead blasting, the parts will still be bead blasted (mesh 120) by default. If the parts do
+   not require any bead blasting but only anodizing, please specifically leave a note in the CNC remarks."
+ - JLCCNC appearance standard guidelines (jlccnc.com/help/article/appearance-standard-guidelines, snippet): bead blasting +
+   anodizing recommended for a uniform look; blasting media "may become trapped in fine threads, potentially affecting the
+   usability of threaded holes smaller than M5"; thin walls can deform under blasting, walls above 1.5 mm suggested when
+   blasting is needed; very small parts not recommended for blasting + anodizing (can come loose in the bath).
+ - No JLCCNC statement on masking threads or on hard (Type III) anodizing as an orderable option. General (non-JLC) guidance:
+   mask threads for Type III; hardcoat builds thickness.
+Q6 WebSearch "JLCCNC tolerance technical drawing PDF upload threads callout"
+ - jlccnc.com/help/article/cnc-machining-ordering-guidelines (snippet): tick the threads option when choosing machining
+   parameters; upload a 2D drawing that states the exact thread specification (pitch, depth, type); for custom or special
+   threads add a clear note or contact support.
+ - No JLCCNC rule on general tolerance fields in this snippet.
+Q7 WebSearch "JLCCNC CNC turning maximum diameter lathe capability"
+ - jlccnc.com/capabilities/cnc-machining-service: lists CNC turning; ISO 2768-m general tolerance for turned parts; NO turning
+   diameter limit in the snippet. jlccnc.com/blog/what-is-a-cnc-lathe: only general ("hundreds of millimeters").
+ - For comparison only: Protolabs network turning max 431 mm dia x 990 mm; Xometry 457 mm dia (snippets).
+ -> Largest turning diameter at JLCCNC: NOT FOUND.
+Q8 WebSearch "JLCCNC capabilities minimum wall thickness tolerance ISO 2768 maximum part size"
+ - Capabilities page (snippet): general tolerances ISO 2768-m; tighter such as +/-0.1 or +/-0.02 mm depending on geometry;
+   "up to 950 x 560 x 120 mm for selected 3-axis machining setups"; minimum part 5 x 5 x 1 mm.
+ - Help article (snippet): "if no specific tolerance class is provided, production defaults to ISO 2768 (Class M)".
+ - Ordering guidelines and a help article updated Feb 2025 (snippet): up to 1100 x 600 x 500 mm; parts exceeding it cannot be
+   processed. Another help article: minimum 30 x 20 x 5 mm for special shape parts, 30 x 10 x 3 mm for flat parts (Al, Cu).
+ - Blog cnc-machining-design-limitations (snippet): metal minimum wall about 0.8 mm, plastic about 1.5 mm (a general reference,
+   not a JLCCNC acceptance rule). Same as R1.
+Q9 WebSearch "JLCCNC undercut T-slot keyseat cutter design guide"
+ - jlccnc.com/blog/t-slot-milling (snippet): end mill cuts the opening first, the T-slot cutter then forms the hidden undercut;
+   deep slots reduce tool access, check reach.
+ - jlccnc.com/blog/undercut-machining (snippet): lollipop cutters, T-slot tools, keyseat cutters and custom tooling are the usual
+   options; longer reach lowers rigidity; chip evacuation a concern.
+ -> JLCCNC writes about T-slot / keyseat undercuts (blog); acceptance for a given part only by quote.
+Q10 WebSearch "JLCCNC 4-axis 5-axis machining radial holes cylinder capability"
+ - jlccnc.com home page (snippet): "3-, 4- & full 5-axis CNC milling". jlccnc.com/blog/4-axis-cnc-machining: rotary axis mills
+   round a cylinder / indexes features without re-fixturing; indexed (3+1) and continuous modes.
+ - Blog: parts with compound angles or true undercuts generally need 5-axis. Design guidance: thread depth within 3 x hole dia.
+ -> 4-axis offered (home page). Radial holes in a tube: no JLCCNC-specific rule; quote decides.
+Q11 WebSearch "JLCCNC inspection report CMM dimensional report order option"
+ - Only jlccnc.com/blog/cmm-inspection (snippet): "for components with critical dimensions, customers may request a full
+   dimensional report or a report covering specific key characteristics". No order option, no price seen.
+ -> Inspection report as an orderable JLCCNC option: NOT CONFIRMED (blog implies on request).
+Q12 WebSearch "JLCCNC sheet metal materials thickness aluminum 5052 stainless 304 laser cutting tolerance countersink"
+ - jlccnc.com/capabilities/sheet-metal-fabrication (snippet): Aluminum 5052, Stainless 304, Stainless 201, 0.5-6.0 mm.
+   Cutting tolerance +/-0.1 mm (material and thickness dependent); bending +/-0.3 mm; punched hole +/-0.1 mm; minimum cut hole
+   1 mm and at least half the sheet thickness.
+ - jlccnc.com/help/article/materials-supported-in-sheet-metal-fabrication (snippet): maximum length 800 mm.
+ - Countersink: NO JLCCNC statement found. PCBWay (not JLC): countersink dia 3.5-20 mm, 45 or 90 deg, +/-0.3 mm, must not cut
+   fully through the sheet.
+Q13 WebSearch "JLCCNC sheet metal countersink counterbore tapping option"
+ - No JLCCNC page. A JLCPCB Q&A titled "902 Sheet Metal Countersunk Holes" exists (jlcpcb.com/help/answers/detail/902-Sheet-Metal-
+   Countersunk-Holes): question whether countersunk holes in a STEP are priced in the sheet-metal calculator; answer not in snippet.
+ - jlcpcb.com/help/article/countersink-hole-process is about PCBs (conical countersinks only) - not sheet metal.
+Q14 WebSearch "JLCCNC custom thread non-standard large diameter thread milling fine pitch"
+ - jlccnc.com/blog/thread-milling (snippet): thread milling controls diameter, pitch, lead, depth; "Capable of machining custom or
+   non-standard thread forms"; single-point thread mills "extremely flexible for custom threads", indexable thread mills for large
+   threads (blog jlccnc.com/blog/thread-milling-vs-tapping...).
+ - Ordering guidelines (snippet): "for custom/special threads, please add a clear note or contact support".
+ - No JLCCNC maximum diameter, pitch range or tolerance class table for custom threads.
+Q15 WebSearch "JLCCNC thin wall machining deformation engineering review DFM feedback"
+ - jlccnc.com/blog/thin-wall-cnc-machining (snippet): shallow cuts and multiple passes; deformation as stiffness drops.
+ - jlccnc.com/blog/cnc-machining-design-limitations (snippet): metal ~0.8 mm, plastic ~1.5 mm are "a design-review starting
+   point, not a hard cutoff"; depend on wall height, support and stiffness.
+ - jlccnc.com/blog/aluminum-alloy-deformation-cncmachining (snippet): aluminium deformation mainly residual stress in stock and
+   clamping; first piece at low-stress parameters, CMM, reverse-correct the CAM program.
+ - No page on how JLCCNC's engineers review an uploaded part.
+Q16 WebSearch "\"Sheet Metal Countersunk Holes\" jlcpcb help answer"
+ - jlcpcb.com/help/answers/detail/902-Sheet-Metal-Countersunk-Holes (Nov 2025, snippet): a USER QUESTION whether countersinks in an
+   uploaded STEP are priced and made automatically or must be specified by hand; no answer in the snippet.
+ - jlccnc.com/help/answers/detail/231-Are countersunk holes possible? : title only (answer text not seen).
+ - PCBWay sheet-metal guide (not JLC): countersink depth about 60-70 % of sheet thickness.
+Q17 WebSearch "JLCCNC anodizing thread allowance tolerance after anodizing coating thickness clear anodized 6061"
+ - jlccnc.com/blog/black-anodizing-aluminum (snippet): coating grows about evenly outward and inward, so holes and threads need
+   tolerance compensation; typical Type II thickness 5 to 25 um.
+ - jlccnc.com/help/article/cnc-machining-ordering-guidelines (snippet): model tapped holes at the TAP DRILL size (example
+   dia 6.8 mm for M8 x 1.25) and note the thread spec on the 2D drawing; default tolerance ISO 2768 class m.
+ - Third party (Arbiser Machine blog): expect about 0.0006-0.0008 in (15-20 um) build-up on threads (on pitch diameter).
+Q18 WebSearch "JLCCNC sheet metal anodizing bead blasting surface finish options aluminum 5052"
+ - jlccnc.com/news/sheet-metal-online-announcement (snippet): sheet metal finishes "anodizing, hardcoat anodizing, conductive
+   anodizing, powder coating, brushing, and silkscreen printing".
+ - jlccnc.com/sheet-metal-fabrication product page (snippet): for 5052 "Finishing Options: Powder Coating, Silkscreen, Laser
+   marking". The two lists DISAGREE: check the quote tool.
+ - jlccnc.com/blog/what-is-bead-blasting: glass beads, smooth matte look.
+ - jlcpcb.com/help/answers/detail/870-Subject:-Question-about-Surface-Finish-on-Aluminum-6061 exists (content not seen).
+Q19 WebSearch "jlccnc \"Are countersunk holes possible\""
+ - jlccnc.com/help/answers/detail/231 (snippet): a customer question about countersunk holes for mounting a PCB; answer not seen.
+ - jlccnc.com/blog/countersink-hole-cnc: countersink callouts and machining (blog) - machined countersinks are a normal CNC feature.
+ -> Countersinks on LASER-CUT SHEET at JLCCNC: NOT CONFIRMED.
+Q20 WebSearch "JLCCNC hardcoat anodizing CNC machined parts option black hard anodized"
+ - jlccnc.com/cnc-machining (snippet): finishing options include "Hardcoat anodizing" and "Bead blasting + Hardcoat anodizing";
+   anodizing in black, red, gold most common.
+ - JLCCNC blog (snippet): Type III hardcoat 25-75 um, Type II 10-25 um; thicker coat leaves less room in bores, threads, fits.
+ - Hardcoat colour: no JLCCNC statement; trade (FirstMold) says dark grey, bronze or black.
+Q21 WebSearch (extended) "JLCCNC CNC materials plastic list PEEK PTFE PP PEI available quote 2026"
+ - jlccnc.com/blog/ptfe-cnc-machining-guide (snippet): "JLCCNC does not currently offer PTFE CNC machining".
+ - JLCCNC FAQ text names PEEK as a high-heat material (general); no statement that JLCCNC quotes PEEK.
+ - No JLCCNC source for PEI or PP.
+Q22 WebSearch "\"JLCCNC\" PEEK \"not currently\" OR \"does not offer\" OR \"now available\" PEEK machining"
+ - No JLCCNC PEEK statement. jlc3dp.com/news/jlc3dp-intamsys-peek-pekk-3d-printing and blog.intamsys.com (snippet): "PEEK and
+   PEKK 3D printing services are now available at jlc3dp.com" (Intamsys FDM printing, JLC3DP - additive, not machining).
+ - jlc3dp.com/help/article/peek-plastic exists. RapidDirect machines PEEK natural (beige) and black, about 8 days (snippet).
+Q23 WebSearch "jlccnc capabilities cnc machining service materials aluminum stainless steel POM ABS nylon PC PMMA bakelite list"
+ - jlccnc.com/cnc-machining (snippet): metals Aluminum 6061, Aluminum 7075, Stainless Steel SUS304, Steel Alloy, 45# Steel, Copper,
+   Brass H59, Copper T2; plastics Polycarbonate, PMMA, POM, Bakelite. (jlc3dp.com/cnc-machining adds ABS, FR4, Nylon-PA6.)
+ -> SECOND JLCCNC page whose material list has no PEEK. 6061 and SUS304 confirmed in the list. No 316 in this list.
+Q24 WebSearch "PEEK machining service online instant quote China PCBWay PEEK CNC natural rod"
+ - pcbway.com/rapid-prototyping/cnc-machining/plastic/peek/PEEK/ (snippet): PCBWay has a PEEK CNC page with an instant-quote
+   button (bushings, seals, valve parts). Xometry, Hubs, RapidDirect, RJC Mold also machine PEEK (natural, GF30, CF).
+ -> Off-JLC PEEK route exists (PCBWay page seen; stock/price not seen).
+
+--- BOUGHT PARTS ---
+Q25 WebSearch "silicone tubing 4mm ID 6mm OD food grade high temperature Amazon"
+ - No Amazon page in the results.
+ - zoro.com/usa-industrials-3a-silicone-tubing-4mm-id-x-6mm-od-x-50-ft-long-zusa-ht-3665/i/G300436650 (snippet): USA Industrials
+   "3A Silicone Tubing, 4mm ID x 6mm OD x 50 ft Long", ZUSA-HT-3665, Zoro G300436650; price seen "$52.19" (the summary says
+   "per foot" but the listing is sold "per ea" for the 50 ft length - AMBIGUOUS, check); origin China.
+ - Zoro "FDA and 3A Silicone Tubing, Clear" line (ZUSA-HT-3664/3666/3667/3670 pages): rated -80 to 420 F (216 C); standards
+   3-A 18-03, FDA, NSF 51 (snippet; whether this applies to the 4 x 6 size: check on the page).
+ - Walmart: Uxcell silicone tube 4 mm ID x 6 mm OD, 3 m, orange (walmart.com/ip/215268353); no food or temperature statement seen.
+ - Newegg 4 x 6 clear silicone (newegg.com/p/2ZU-0074-000P2 and similar): -76 F to +428 F (-60 to 220 C) on one; "200C
+   (intermittent)" on another; no certification seen.
+ - McMaster food-industry silicone hose: -90 to 390 F (snippet); 4 x 6 size not confirmed on that page.
+Q26 WebSearch "silicone tubing 2mm ID 3mm OD food grade 200C"
+ - desertcart (Amazon mirror) product 173052532 "Antrella silicone tube food grade 2mm ID x OD 3mm", 2 m, "up to 200C"; BUT the
+   listing gives material "Polyvinyl Chloride (PVC), Silicone" and buyer reviews dispute it is silicone or food grade. REJECT.
+ - Motion SKU 11450787 / USA Industrials ZUSA-HT-3656 (2 mm ID): platinum cured, FDA materials, 3-A; OD and temperature not seen.
+ - Polymax "white silicone tubing 3mm x 2mm x 7mm" title (polymax.co.uk): the summary read it as 3 mm ID x 7 mm OD, 200 C,
+   FDA/WRAS/NSF, platinum - size does not match. Polymax also lists "silicone tubing 2 ID x 1 wall 60sh peroxide cured"
+   (2 mm ID x 4 mm OD, 60 Shore A) - title only.
+ - RS PRO silicone tubing 2 mm ID x 6 mm OD translucent 5 m, RS 273-2516 (title only) - wrong OD.
+ - Tygon SPT-3350 food tubing to 200 C but 0.8 x 2.4 mm - wrong size.
+ -> No confirmed food-grade 2 x 3 mm silicone tube from a named maker yet.
+Q27 WebSearch "McMaster-Carr high-temperature silicone rubber tubing 4mm ID 6mm OD metric food grade"
+ - McMaster high-temperature soft silicone tubing (snippet): a 4 mm ID x 6 mm OD white row, part "3184K29" (the summary warns the
+   number may be cut short: CHECK), 1 mm wall, 22 mm bend radius, 20 psi at 72 F, FDA 21 CFR 177.2600 (no NSF 51 on that row);
+   section range -90 to 390 F (-68 to 199 C), durometer 50A.
+Q28 WebSearch "uxcell silicone tube 2mm ID x 3mm OD"
+ - Walmart: uxcell "2mm ID x 3mm OD pure silicone tube", 16 ft, $6.99 (was $11.49) (snippet; item page not opened; exact Walmart
+   item number not given in the summary - one of walmart.com/ip/15100170286 / 982691211 family, CHECK).
+ - desertcart.lk products 280960591 and 51556658 "uxcell silicone tube 2mm ID x 3mm OD 16.4'" (Amazon mirror): -76 to +428 F
+   (-60 to 220 C); 67175935 / desertcart.ie 283083635 "uxcell silicone tube 2mm ID x 3mm OD 3.3'" (1 m). No food statement.
+ - Newegg 2 x 3 mm transparent tube 3.3 ft $6.49 (newegg.com/p/2YK-005K-00DA9 class); another 4 m $9.37.
+Q29 WebSearch "McMaster 3184K silicone tubing metric 2mm ID 3mm OD high temperature white"
+ - McMaster has NO 2 x 3 mm in the 3184K family seen. Nearest: 3184K286 = 2 mm ID x 4 mm OD, 1 mm wall, white, FDA, 20 psi at
+   72 F; 3184K288 = 3 mm ID x 5 mm OD. Family range -60 to 350 F on one page (CONFLICTS with -90 to 390 F seen in Q27: check).
+Q30 WebSearch "silicone tube 4mm x 6mm food grade 200 degree Shore A hardness amazon.com"
+ - Polymax "black silicone tubing 4mm x 1mm x 6mm" (polymax.co.uk; datasheet ...-3044047.pdf): platinum cured, FDA, WRAS and NSF
+   approved, -40 to 200 C, hardness ShA 60 (snippet of the datasheet). UK seller.
+ - Zoro "FDA and 3A Silicone Tubing" 4 x 6 rows: Shore A 70, max 420 F (216 C) (snippet).
+ - Kamoer high-temp silicone rubber tube 4 mm ID x 6 mm OD (desertcart.co.za 312591215, an Amazon mirror): food grade,
+   -60 to 200 C; hardness not stated.
+ - Newegg 4 x 6 "Food Grade Translucent Silicone Tube" $6.99 per 1 m; no rating seen.
+ - Zoro ZUSA-HT-3656 "FDA and 3A Silicone Tubing, 14.5 psi, 1 ft" (G500436443) - the 2 mm ID item; OD not in snippet.
+Q31 WebSearch "Zoro ZUSA-HT-3656 silicone tubing 2mm ID OD"
+ - Motion SKU 11450787 = ZUSA-HT-3656 "3A SILICONE TUBING - 2MM ID", list $6.01 each (per foot) (snippet).
+ - Zoro G500436443 "FDA and 3A Silicone Tubing, 14.5 psi, 1 ft" ZUSA-HT-3656, $3.99 per ft: wall 1 mm, clear, -80 to 420 F,
+   Shore A 70 (snippet). OD NOT shown; 2 mm ID + 1 mm wall -> 4 mm OD (inferred). Neighbours ZUSA-HT-3650/3651/3655 are
+   2 mm ID x 4 mm OD. -> The USA Industrials 3A range has 2 x 4, NOT 2 x 3.
+Q32 WebSearch "Polymax platinum silicone tubing 2mm x 0.5mm x 3mm food grade"
+ - Polymax platinum-cured range (datasheet Platinum_Cured_Silicone_Tubing.pdf, snippet): ID 3-10 mm, wall 1-2 mm, OD 5-14 mm;
+   FDA 21 CFR 177.2600, WRAS, NSF; no peroxide by-products. -> no 2 x 3 mm in Polymax platinum range.
+ - Polymax datasheet "black silicone tubing 3mm x 1mm x 5mm" (3044044) exists.
+Q33 WebSearch "silicone rubber sheet 1/32\" thick 12\" x 12\" FDA food grade temperature rating"
+ - McMaster 86465K21 (mcmaster.com/product/86465K21, title "Extreme-Temperature Silicone Rubber"): translucent, plain back,
+   1/32 in thick, 12 x 12 in, -80 to 400 F (-62 to 204 C), FDA 21 CFR 177.2600, thickness tolerance -0.007 to +0.007 in
+   (+/-0.18 mm), 50A (snippet).
+ - Zoro G7808961, Zoro Select "Semi-Clear FDA Silicone Rubber Sheet - 60A - 1/32\" T x 12\" W x 12\" L" (BULK-RS-S60CLRFDA-8):
+   -80 to 450 F (232 C), FDA 21 CFR 177.2600, thickness tolerance 0.000 to +0.016 in (0 to +0.41 mm) (snippet).
+ - Zoro G7814001 USA Sealing semi-clear FDA 40A 1/32 x 12 x 12 (BULK-RS-S40CLRFDA-8).
+ - Global Industrial white FDA silicone 1/32 x 12 x 12, 50A and 60A: -80 to 450 F (snippet).
+ - Zoro red 60A commercial silicone 1/32 (G9724723 BULK-RS-S60-50 family): max 500 F, ASTM D2000 GE 607, FDA 177.2600 listed.
+ -> 0.8 mm FDA sheet CONFIRMED (two sellers). Thickness tolerance is +/-0.18 mm (McMaster) or 0/+0.41 mm (Zoro): wider than
+    the +/-0.08 assumed in lid doc 7.2.
+Q34 WebSearch "Zoro Select semi-clear FDA silicone rubber sheet 60A 1/16\" 12\" x 12\" BULK-RS-S60CLRFDA-9 thickness tolerance"
+ - Zoro G7806539, Zoro Select "Semi-Clear FDA Silicone Rubber Sheet - 60A - 1/16\" T x 12\" W x 12\" L", BULK-RS-S60CLRFDA-9:
+   -80 to 450 F (232 C) (snippet). Price not in this snippet (P04 had $11.65).
+ - Motion SKU 11462820, same maker number: thickness tolerance -0.011 to +0.011 in (+/-0.28 mm); "Factory Order", list
+   $39.37 each (snippet).
+ - Zoro also: semi-clear FDA 60A 1/16 x 36 x 24 in (BULK-RS-S60CLRFDA-58, G7806624) - big enough for S1 at 1.6 mm.
+ -> BP-08 confirmed (P04). Tolerance +/-0.28 mm (Motion), wider than the +/-0.15 in lid doc 7.4.
+Q35 WebSearch "food grade silicone rubber sheet 2mm 500mm x 500mm 230C FDA"
+ - RS PRO White Silicone Rubber Sheet 1 m x 1.2 m x 2 mm, -60 to 230 C, RS 205-543 (nz.rs-online.com/web/p/rubber-sheets/0205543)
+   (title); summary: "FDA and EC compliance for food and pharmaceutical use" (regulation number not on that listing).
+ - Other RS PRO sheets (snippet): "meet FDA 177.2600 and EC 1935/2004".
+ - RS PRO white 1 m x 1 m x 2 mm, 230 C, RS 205-440 (au.rs-online.com, title); white 1 m x 1.2 m x 2.5 mm 205-544; 3 mm 205-545;
+   translucent 1 mm 205-532; RS datasheets docs.rs-online.com/8e70/A700000012601342.pdf, /4754/A700000012601216.pdf.
+ - A seller (unnamed in summary) sells silicone sheeting per linear metre, 1200 mm wide, 0.5-6 mm, FDA and economy grades.
+Q36 WebSearch "FDA silicone rubber sheet rated 500F 260C food grade sheet 24\" x 24\""
+ - McMaster red high-temperature silicone sheet (snippet): "6 x 6 sheets: -60 to 450 F; all other sheets: -80 to 500 F";
+   its 1/32 in 70A sheet meets FDA 21 CFR 177.2600; adhesive-backed meet it for the silicone only. Part number not in snippet.
+ - Zoro 24 x 24 FDA sheets mostly 450 F (adhesive 500 F); one 400 F.
+Q37 WebSearch "McMaster high-temperature silicone rubber sheet red 500F FDA 1/16\" 24\" x 24\" part number"
+ - McMaster 8525T42 (mcmaster.com/product/8525T42, "Gasket Material"): 24 x 24 x 1/16 in high-temperature silicone gasket sheet,
+   red, -80 to 450 F, ASTM D2000; NO FDA entry in the snippet.
+ - McMaster food-industry FDA sheet table: a 24 x 24 in, 1/16 in, -0.010 to +0.010 in, 70A (hard) row, part 3606N143 (colour and
+   temperature not in snippet).
+ - McMaster AMS3304 page: red FDA-compliant sheets rated -80 to 500 F in 1/32 in and 1/2 in only (snippet). AMS3302: 1/4 in red FDA.
+ - McMaster 5773T21 "High-Temperature Silicone Rubber Sheet" (title only).
+ -> A 260 C (500 F) FDA silicone sheet in 1.5-2 mm and >= 350 mm square: NOT FOUND. 500 F FDA exists at 1/32 in (0.8 mm) at
+    McMaster (AMS3304, red), which suits G2/G6/G7/G8 (BP-45) but not S1.
+Q38 WebSearch "silicone O-ring cord 2mm diameter food grade 70A round cord stock"
+ - Zoro Select silicone round cord 2 mm D, 25 ft, 70A, ZUSA-RC-1457 (Zoro G302584434); also USA Industrials "FDA Silicone Cord
+   Stock, 2mm Cross Section x 25 ft Long" ZUSA-RC-1457 (Zoro G7947622), $21.25 each, US made (snippet); 50 ft ZUSA-RC-1469
+   (G7947674); red 100 ft ZUSA-RC-330 (G502584425) FDA 21 CFR 177.2600, 850 psi; blue 10/50/100 ft ZUSA-RC-1675/1633/1612
+   (metal detectable, China, 725 psi); 36 in ZUSA-RC-1696 (G902584810); 20 ft ZUSA-RC-1654.
+ - McMaster high-temperature silicone cord stock (snippet): FDA compliant for direct food contact; metal-detectable version
+   -60 to 450 F, FDA 21 CFR 177.2600. Inch sizes mostly.
+ - RobotShop "2mm silicone O-ring cord stock 10ft"; FST OCS70 silicone cord (Australia).
+Q39 WebSearch "silicone O-ring cord 4mm diameter FDA solid round cord meter"
+ - Zoro Select silicone round cord 4 mm D, 36 in, 70A, ZUSA-RC-1701 (Zoro G502585361), FDA 21 CFR 177.2600, $13.89 (snippet).
+ - Zoro 4 mm 100 ft 70A blue ZUSA-RC-1617 (G002585434). Motion SKU 11487199 FDA silicone cord stock 4 mm x 100 ft about $160.
+ - Polymax "FDA solid silicone cord diameter 4mm white 60 ShA", per metre, GBP 3.59-4.31 (snippet).
+ - RS 283-5670 Saint-Gobain silicone O-ring cord 4 mm, 50 m (no FDA on the listing).
+Q40 WebSearch "Zoro silicone round cord 2mm 70A FDA temperature range -80 to 450 ZUSA-RC"
+ - Zoro 2 mm BLUE cords ZUSA-RC-1612 (100 ft) and ZUSA-RC-1675 (10 ft): -55 to 350 F (-48 to 177 C), FDA 21 CFR 177.2600 (snippet).
+ - Zoro 2 mm RED 100 ft ZUSA-RC-330: 70A, FDA 177.2600; temperature NOT shown.
+ - Zoro 2.5 mm red ZUSA-RC-329 and 1 mm red ZUSA-RC-1525: -80 to 450 F (232 C).
+ -> The 2 mm blue (metal-detectable) cord is rated only 177 C: below the 200 C the lid doc assumes for S5 on gas (160-166 C seen
+    in P1_gas_thermal: margin 11-17 K only). Prefer the red grade after checking its rating.
+Q41 WebSearch "stainless steel dowel pin 2mm x 4mm ISO 2338 m6 A1 Amazon"
+ - No Amazon listing.
+ - Olander item .2R4DOWS M6 (olander.com/items/.2R4DOWS_M6): 2 x 4 mm, m6, 300-series stainless, point dia 1.9 mm, cross-ref
+   ISO 2338 (snippet).
+ - Westfield Fasteners (westfieldfasteners.co.uk/A1-Pin-Dowel-2.html): "2 x 4mm Dowel Pin Parallel Pin" m6, A1 stainless (price not
+   visible).
+ - Zoro G9094027 Huyett DOWMS-020-004: 2 mm x 4 mm, stainless (SS300), "unhardened", DIN 7, 1 pk; m6 not stated.
+ - Zoro 2 x 6 A1 pin: DIN 7 / ISO 2338 B h8 (not m6).
+ - McMaster note: "All metric pins meet ISO 2338-h8" on one page (applies to some pages; McMaster also has an ISO 2338-m6 filter).
+Q42 WebSearch "McMaster 18-8 stainless steel dowel pin 2 mm diameter 4 mm long metric m6"
+ - McMaster 91585A186: 18-8 stainless dowel pin, 2 mm dia x 4 mm long, ISO 2338-m6, diameter tolerance +0.002 to +0.008 mm,
+   pack of 100, material certificate available (snippet from mcmaster.com/products/dowel-pins/diameter~2mm). Price not seen.
+ - McMaster 91585A345: same family, 2 x 6 mm, pack of 50.
+ - McMaster/PEM MPP-2MM-4: 2 x 4 mm captive pin, A286 stainless, about $0.46 each in 25s (snippet).
+Q43 WebSearch "McMaster 91585A 18-8 stainless dowel pin 2 mm x 3 mm ISO 2338 m6"
+ - No 2 x 3 mm 18-8 m6 pin confirmed. The 2 mm 18-8 ISO 2338-m6 row seen is 4 mm (91585A186). 91585A349 (316, m6, pack 50)
+   length not clear.
+ -> BP-47 as written (2 x 3) NOT FOUND; 2 x 4 m6 is the buyable size (lid doc 4.5 ear pin: 1.1 proud + in a 1.5 wall = 2.6 mm,
+    so a 4 mm pin stands 2.5 mm proud inside the chimney or must sit deeper: designer to check).
+Q44 WebSearch "stainless steel slotted spring pin 2mm x 4mm ISO 8752 DIN 1481 A2"
+ - Zoro G2646187 "Spring Pin, Slotted, 2x4mm, PK100" (M391000200004): ISO 8752 / DIN 1481 but PLAIN STEEL, not stainless.
+ - Zoro A2 stainless 2 mm slotted spring pins: 6 mm (G3416467 / M514280200006, pk 25) and 8 mm (M514280200008, G2529250).
+ -> A2 2 x 4 spring pin NOT FOUND; 2 x 6 A2 is the shortest A2 seen.
+Q45 WebSearch "Loctite 648 retaining compound maximum operating temperature 180C datasheet"
+ - Henkel product pages for LOCTITE 648 (henkel-adhesives.com/.../loctite_648.html, many regions): "Operating temperature
+   -55.0 - 180.0 C (-65.0 - 355.0 F)"; "low viscosity, high strength retaining compound with high temperature resistance"
+   (snippets). Henkel: standard anaerobics -55 to +150 C; 648 is a higher-temperature grade. TDS May 2021 exists (values not
+   in snippet).
+ -> CONFIRMED: Loctite 648 = 180 C maximum (as the lid doc says).
+Q46 WebSearch "Loctite 620 retaining compound operating temperature 230C"
+ - Henkel LOCTITE 620 "High Temperature Retaining Compound" pages (US, JP regions): operating range -55 to 230 C (-65 to 450 F);
+   TH page "up to 232 C (450 F)"; TZ page "up to 200 C"; cures confined between close-fitting metal; fills gaps 0.15-0.25 mm;
+   anaerobics degrade with long exposure above 260 C (snippets).
+ -> A 230 C retaining compound of the same family EXISTS (620): better than 648 for the gas case (pins/magnets at 160-166 C).
+Q47 WebSearch "J-B Weld Original cold weld epoxy temperature resistance 550F continuous food safe statement"
+ - jbweld.com/faqs (snippet): Original rated 550 F / 288 C; proven to -67 F / -55 C; "when fully cured, J-B Weld is non-toxic"
+   but "not rated food-safe" and not recommended where it touches food or beverages. Wikipedia: 500 F constant, about 600 F for
+   10 minutes. jbweld.com/product/twin-tubes SKU 8265S.
+Q48 WebSearch "two part high temperature epoxy 500F continuous Amazon metal bonding magnets aluminum"
+ - No Amazon listing. Master Bond Supreme 46HT-2ND2 -100 to 500 F; Master Bond EP45 -80 to +500 F (long-term 400-450 F);
+   Aremco-Bond 805 aluminium-filled to 300 C; Aremco-Bond 568 to 204 C; 3M aluminium epoxies about 350 F (snippets).
+Q49 WebSearch "K&J Magnetics D21SH N42SH 1/8\" x 1/16\" disc magnet"
+ - kjmagnetics.com/d21sh-neodymium-high-temp-disc-magnet, title "1/8 x 1/16 Inch Neodymium Rare Earth High Temp Disc Magnet
+   N42SH (10 Pack)": grade N42SH; "SH grades have a maximum operating temperature of 302F (150C)" vs 176 F (80 C) for N grades;
+   sold in packs of 10; silver (nickel); $1.68 each for 1-24 (from a CACHED page: unit vs pack unclear, check); pull about
+   0.45 lb (0.2 kg) as D21 (snippet). Siblings: D21 (N42), D21B-N52.
+ -> BP-11 at the lid's size is K&J D21SH. bought_parts.csv names D41SH (1/4 x 1/16 in, 6.35 mm): WRONG SIZE for the lid doc's
+    3.18 x 1.59 magnet and its 3.25 mm pocket.
+Q50 WebSearch "samarium cobalt disc magnet 1/8\" x 1/16\" SmCo 3mm x 1.5mm buy"
+ - first4magnets.com/us/product/samarium-cobalt-disc-magnet-1-8-in-dia-x-1-16-in-thick-042lbs-pull-19981: SmCo 1/8 x 1/16 in
+   (F332SC), $23.40 (pack size not clear), 0.42 lb pull, "can operate in temperatures up to 300 degrees Celsius"; the page's metric
+   option reads "3mm dia x 2mm thick" (INCONSISTENT - check before ordering). Tolerance +/-0.1 mm on the 3 x 2 metric item.
+ - First4Magnets 3 x 1 mm SmCo (19664), 3 x 2 mm (p3784), 3 x 3 mm. McMaster SmCo: 1/8 in dia only in 1/8 in thick in results.
+ - Zoro G3022354 SmCo disc 1/8 x 1/8 in, 0.3 lb, $4.15 each (wrong thickness).
+Q51 WebSearch "neodymium disc magnet N42UH OR N38EH 3mm x 1.5mm 180C 200C"
+ - No UH or EH disc at 3 x 1.5 mm found. themagnetbaron.com: "100pcs N45 UH 3mm x 0.5mm" (180 C) - too thin.
+ - K&J SH discs only (150 C).
+Q52 WebSearch "\"1/8\" x 1/16\"\" magnet UH OR EH grade high temperature 180C neodymium disc supermagnetman OR magnet baron"
+ - No UH/EH 1/8 x 1/16 found. McMaster 5862K11 neodymium N35SH (summary: "1/8 in thick, 1/16 in OD" - likely swapped), max 300 F.
+ - Zoro G6111576 Mag-Mate N35 1/8 x 1/16 in: stability 180 F (82 C) - not hot grade.
+ - appliedmagnets.com N48 1/8 x 1/16 in disc (0.9 lb pull) - not hot grade.
+ -> In this size only SH (150 C) neodymium and SmCo (First4Magnets, 300 C) were found.
+Q53 WebSearch "M3 x 10 flat head countersunk socket cap screw A2 stainless ISO 10642 Amazon pack"
+ - No Amazon page. RS PRO hex socket countersunk M3 x 10, ISO 10642, A2: RS 232-8366 (uk.rs-online.com) and 266-8408, 266-8432,
+   264-6463, 232-8388 (titles); bags/boxes of 50, one 500.
+ - bolts.co.uk SKMCA203010 "M3 x 10mm - Socket Screw Countersunk DIN 7991 - A2 Stainless Steel - Pack of 100".
+ - Walmart uxcell "M3 x 10 mm Flat Head Socket Cap Screws, 100 Pack 304 Stainless Steel 18-8" (walmart.com/ip/13566568302).
+ - Farnell 2846508 TR Fastenings M3-10-M4A2MCCSK-T10SF (countersunk hex socket M3; note "T10" may mean Torx - check).
+ - ooznest CSB-M3-10 ISO 10642 A2. Accu SSK-M3-12-A2.
+ - Head size disagreement in snippets: 5.54 mm vs 6.72 mm with 1.86 mm countersink depth. ISO 10642 M3 head is 6.72 max
+   (theoretical sharp-edge 6.72, actual dk min 5.54) [memory, check]: the 6.4 mm countersink of lid doc 4.2 must be checked
+   against dk max 6.72.
+Q54 WebSearch "M3 stainless steel set screw brass tip OR nylon tip flat point hex socket"
+ - McMaster categories: Brass-Tip Stainless Steel Set Screws (18-8), Nylon-Tip Stainless Steel Set Screws (metric seen at M6).
+ - Zoro G606334209 Newport Fasteners brass-tip set screw M3-0.5 x 8 mm, ALLOY STEEL black oxide, 100 pk (not stainless).
+ -> M3 stainless brass-tip set screw: NOT FOUND in snippets.
+Q55 WebSearch "M3 x 4 set screw flat point A2 stainless ISO 4026 DIN 913 hex socket"
+ - Aspen Fasteners ME263-305X4 "M3-0.5 X 4mm DIN 913 / ISO 4026, Metric, Hex Socket Set Screws, Flat Point, A2 Stainless
+   Steel": 1.5 mm hex key, point width 1.75-2 mm, uncoated, sheet dated 2025-01-09 (snippet).
+ - Accu SSF-M3-3-A2, SSF-M3-5-A2, SSF-M3-6-A2 (M3 flat point A2), SSF-M4-4-A2 (M4 x 4 flat point A2) (titles).
+ - Fabory 51250030004 M3 x 4 A2 is DIN 914 CONE point (not flat).
+Q56 WebSearch "ISO 10642 M3 countersunk head diameter dk max 6.72 head height dimensions table"
+ - Standards table (engineersedge BS EN ISO 10642; ISO 10642:1997 sample): M3 dk THEORETICAL max 6.72 mm.
+ - Supplier ISO 10642 table (westfieldfasteners.co.uk ScrewBolt-SHCsk-M): M3 dk ACTUAL 5.54 min / 5.81 max; head height k max
+   1.86 / min 1.522; hex 2 mm (drive max 2.080); recess depth max 1.25; da max 3.3.
+ - ISO 10642:2019 listed as cancelled; a 2026 preview exists (current edition to check).
+ -> Consequence (calc): seated in a 90 deg countersink the head top sits where the cone is 6.72 mm wide. A countersink of
+    dia 6.4 at the face (lid doc 4.2) leaves the head about 0.16 mm PROUD; flush needs about dia 6.8-6.9 at the face, i.e. a
+    cone about 1.7-1.75 mm deep in the 2.0 mm top ring (0.25-0.3 mm of plain hole left).
+Q57 WebSearch "Momentive RTV108 operating temperature 204C 260C intermittent FDA 21 CFR 177.2600 NSF 51 datasheet"
+ - Knowde TDS (MG Chemicals RTV108 listing): max continuous 204 C (400 F), max intermittent 260 C (500 F).
+ - Techsil / GlobalSpec MOSI01037 "Momentive RTV108 Translucent FDA Silicone 85gm": -60 to +204 C, intermittent +260 C.
+ - Momentive RTV data sheet (snippet): RTV108 for food contact where FDA 21 CFR 177.2600 applies; NSF International lists
+   RTV102, 103, 106, 108, 109, 112, 116, 118 under NSF/ANSI 51 for food-contact surfaces.
+ - McMaster: -75 to 400 F; Farnell 3227348 RTV108-10.1 oz cartridge: 204 C max continuous.
+ -> CONFIRMED (R2/P04 values).
+Q58 WebSearch "Super Lube 21030 synthetic grease PTFE NSF H1 temperature range compatible silicone rubber"
+ - Super Lube 21030 "Multi-Purpose Synthetic Grease with Syncolon (PTFE)", 3 oz tube: -45 to +450 F (-43 to 232 C) (catalog and
+   distributors); NSF registered H1 (incidental food contact); manufacturer TDS (Knowde): "no Silicone in Super Lube
+   Multi-Purpose Grease with Syncolon"; a retailer names compatibility with nitrile, neoprene, Viton - silicone rubber NOT named.
+ - Zoro G5124366 (21030 3 oz tube); Applied 106507104; Motion 02497240.
+Q59 WebSearch "food grade anti-seize NSF H1 aluminum threads galling temperature rating Loctite LB 8014"
+ - Henkel LOCTITE LB 8014 food-grade anti-seize: NSF H1 No. 123004; -30 to 400 C (-20 to 750 F); prevents seizing and galling
+   in stainless and other metals; Zoro G4214917 (8 oz brush-top can) lists aluminium among materials and molybdenum as additive.
+Q60 WebSearch "silicone grease swells silicone rubber compatibility O-ring do not use silicone grease on silicone seals"
+ - Polymax (polymax.co.uk/o-rings/silicone-rubber-o-ring-grease): silicone grease "not compatible for silicone O-rings", use PTFE.
+ - DuPont/Molykote 55 O-ring grease (silicone): not compatible with silicone rubber (product information, snippet).
+ - Wikipedia "Silicone grease": contraindicated for silicone rubber.
+ -> CORRECTION to lid doc risk R-8 ("a drop of silicone grease" on the M87.6 thread): the thread sits against G1/G2/G6
+    silicone; use a silicone-free PTFE food-grade grease (Super Lube 21030 class, 232 C) or a food-grade anti-seize.
+Q61 WebSearch "linear polarizing film sheet A4 OR 8.5x11 polarizer sheet for stress test tempered glass"
+ - Edmund Optics high-temperature linear polarizing film XP40HT-40: 100 x 100 mm (#45854), 150 x 150 mm (#53030), 300 x 300 mm
+   (#42702), 600 x 500 mm (#53020); XP40HT-18 25 x 25 mm (#42295), 50 x 50 (#42296), 150 x 150 (#45848), 600 x 1000 (#53018)
+   (titles). Edmund: crossed linear polarizers "ideal for reducing glare or stress testing". 8.5 x 15 in laminated film #6139
+   (one page says no longer available).
+ - Flinn Scientific polarizing film 5-5/8 x 6 in laminated, AP8913 (flinnsci.com/polarizing-film-5-58-x-6/ap8913).
+ - Schneider Kreuznach polarizing film datasheet lists "mechanical stress test".
+Q62 WebSearch "metric pin gauge 1.40 1.50 1.60 2.00 mm single pin gage class ZZ steel"
+ - Zoro G2587256 Vermont Gage "Pin Gage, Minus, Class ZZ, 1.45mm" (112401450), tolerance +0/-0.005 mm (summary says "in" -
+   for metric ZZ Thread Check states .005 mm).
+ - Zoro G9975205 Vermont Gage "Pin Gage, Plus, Class ZZ, 2.00mm" (112102000).
+ - Zoro G0017357 Vermont Gage "Gage Pin Set, ZZ, Minus, 1.31mm-4.99mm" (102400200), 185 pins (covers 1.40, 1.50, 1.60, 2.00).
+ - Penn Tool SPI Class ZZ metric set 1.3-4.98 mm minus; Thread Check metric ZZ replacement pins; McMaster metric class Z /
+   ZZ plug gauges; McMaster 2326A73 plug gauge set with case.
+ -> Single 1.40/1.50/1.60 pin part numbers NOT seen (only 1.45 and 2.00); a set or a quote is needed.
+Q63 WebSearch "feeler gauge set metric 0.02 to 1.00 mm 32 blades stainless"
+ - Draper 51720 32-blade combination set 0.03-1.0 mm (drapertools.com); Vogel 411011 32 blades 0.03-1.00 mm; Holex 478100 32
+   (Zoro G709617346, steel, accuracy T3); Craftsman CMMT14105 32-blade; iGaging 32-piece (manganese steel); desertcart listing
+   32-blade stainless 0.02-1.00 mm (reviews: blades can be off by 0.01-0.02 mm, "not inspection gauges").
+
+--- GLASS LIDS ---
+Q64 WebSearch "tempered glass lid without rim bare glass for cookware lid supplier C-edge ground"
+ - Meanco listing "Glass Lid Available for Round & Square & Rectangular and Oval" (meancoglass.en.made-in-china.com/product/
+   abfENgHVvSGT): float glass; stainless rim OPTIONAL (SUS201, SUS202, SUS301, SUS304); "Steam Vent: Can Be Required"; tests
+   mention "vent hole / rivet hole"; min order 3,000 on one Meanco listing (snippets).
+ - Yiwugo 925063358 C-type lid: "more than ten steps including grinding and edge wrapping", automotive-grade float glass, 304 band.
+ - Shixing (est. 1999, "one of the largest"), Master Xiao, HKTDC 1X10BLEV, 1694642, 1X0SMTL0 (lid listings) - as R4.
+ - madeinchina.com/mall/show-838287.html "Glass Lid, Normal Dome Tempered Glass Lid for Cookware" (title).
+ -> Rim optional at Meanco: supports "bare glass on request". No listing seen that sells the glass bare as standard.
+Q65 WebSearch "tempered glass lid large center hole steam vent hole size manufacturer customized hole diameter"
+ - No hole-size range or limit stated by any maker. Vent hole "can be required" (Meanco). Retail lids: "large vent hole"
+   without a size.
+Q66 WebSearch "high dome tempered glass lid 28cm height mm 4mm 5mm thickness specification"
+ - Le Creuset "Glass Lid 28cm" (lecreuset.com.hk 96200828000000): total height 8.3 cm, weight 820 g, tempered.
+ - Roesle Art. 96064 glass lid 28 cm (roesle.com): 100 mm tall, functional dia 27.8 cm, tempered SODA-LIME glass, 18-10 rim,
+   RATED TO 180 C (snippet).
+ - Tafelberg AMT 28 cm lid: 280 x 280 x 80 mm, tempered, 240 C.
+ - Ballarini universal domed 28 cm: 290 x 290 x 115 mm overall.
+ - Moneta "Haut" domed 28 cm: borosilicate, 300 C. Smeg CKFL2801 tempered 28 cm (title).
+ - No glass thickness stated in any snippet.
+Q67 WebSearch "glass lid for silicone rim lid tempered glass insert supplier edge grinding flat edge C edge pencil edge"
+ - Master Xiao profile: designs and makes glass lids incl. special shapes and silicone-rim versions, 20+ years.
+ - Yiwugo 925063358: "formed through more than ten processes such as cutting, grinding, cleaning, high-temperature heating
+   treatment, edge wrapping" (C-type lid).
+ - Alibaba 62239522265 "Irregular Shape Square Oval Clear Glass" lid: "polished edges".
+ - No listing names flat / C / pencil edge profiles for lid glass.
+Q68 WebSearch "tempered glass hole diameter rule minimum hole size distance from edge thickness tempering EN 12150 hole larger than"
+ - glassonweb.com paper on near-edge holes: EN 12150-1 minimum edge distance 2t.
+ - Tecnoglass "Holes and notches": hole to edge >= 2t; >= 4t from a corner of 90 deg or more; hole dia >= thickness + 1/16 in,
+   minimum 6 mm; MAXIMUM hole dia <= 1/3 of the narrowest pane dimension (also Yalodomi tempered sheet).
+ - Bendheim: min hole 1/4 in (6 mm) or the thickness, whichever is greater. Viracon / Tecnoglass: glass with holes >= 8 in wide.
+ - GLASSource "Guide for Tempering Holes 2024" PDF exists (title).
+ - Schott processed flat glass (not tempering): larger of 2t or 1.5 x hole dia, max 50 mm.
+ -> The 1/3 rule is a FLAT-pane architectural rule; 92/281 = 0.327 meets it. No lid maker's own limit found.
+Q69 WebSearch "tempered glass lid manufacturing process cutting edging drilling bending tempering furnace pot lid production steps"
+ - EP0173418B1 "Method of making a tempered glass lid" (Google Patents) and JPS6158827A / JPH0138059B2: cut sheet heated to
+   soften, formed with a recessed centre, two-stage cooling with atomised water and cool air for uniform quench of a curved lid;
+   then a metal ring round the rim and a knob; lids pass a water-shower differential-temperature test (snippet summary).
+ - Trade article (insights.made-in-china.com): cut, then edge polishing BEFORE tempering (removes micro-cracks), wash, dry.
+ - Scientific American: edging or etching after heat treatment reduces strength or causes failure.
+Q70 WebSearch "glass lid rim types T type C type G type L type tempered glass lid stainless steel rim difference"
+ - Riess "Glass lid T-Type 20cm" (riess.at 0738000): T-type = lid with a high rim, oven-safe to 220 C. No source defines C/G/L.
+ - Guides: stainless rim protects the glass edge from chipping.
+Q71 WebSearch "tempered glass lid 3mm 3.2mm thickness pan lid glass thickness options factory"
+ - Shixing profile (shixingcn.en.alibaba.com, snippet): "glass thicknesses can be 3mm, 4mm and 5mm"; round, oval, square,
+   rectangle to customer requirements.
+ - Wholesale listing china.org.ru/product/1601035834029 ("tempered glass lid ... T Type G Type C Type"): thickness "3.2mm,
+   3.4mm, 3.6mm, 4mm etc."; buyer note asks for "type, color, thickness, quantity, edge of the glass and if you need deep
+   processing" (snippet).
+ - Jieyang (Yiwugo) and Misen lids: 4 mm. MOQ 1,200 (Jieyang), 3,000 (Nantong).
+Q72 WebSearch "PCBWay CNC machining PEEK natural material price lead time instant quote tolerance"
+ - PCBWay pages seen cover metals only; PEEK at PCBWay NOT confirmed by this query (contradicts the hint of Q24 - the PEEK page
+   exists but the snippet shows no stock or price).
+ - Benchmarks: Fictiv PEEK from 3 days, +/-0.005 mm with drawing; RapidDirect natural PEEK about 8 days, +/-0.05 mm; Hubs
+   < 10 days, +/-0.125 mm; Xometry from 3 business days.
+Q73 WebSearch "Zoro USA Industrials 3A silicone tubing 4mm ID x 6mm OD 10 ft OR 2 ft long ZUSA-HT"
+ - Zoro G600436688, Zoro Select "FDA and 3A Silicone Tubing, Clear" ZUSA-HT-3667: 4 mm ID x 6 mm OD, 10 ft, 22 mm bend radius,
+   $16.65 each; shared specs of the line: -80 to 420 F (-62 to 216 C), Shore A 70, standards 3-A 18-03, FDA, NSF 51, max
+   21.75 psi (snippet). 1 ft version ZUSA-HT-3670 (G800436488); 50 ft USA Industrials ZUSA-HT-3665 (G300436650) $52.19 each.
+ -> BP-43 CONFIRMED: Zoro ZUSA-HT-3667 (10 ft = 3.05 m covers 880 mm x 2 lids plus spares).
+Q74 WebSearch "platinum cured silicone tubing 2.0 mm ID 3.0 mm OD 0.5 mm wall medical food grade per meter"
+ - No 2.0 x 3.0 mm platinum tube found. Darwin Microfluidics 15 m platinum rolls: 2.0 ID x 4.0 OD x 1.0 wall; 1.0 ID x 3.0 OD
+   x 1.0 wall. Medline Scientific 6 x 2, 8 x 2 (ID x wall) food/medical. Chemglass Silcon Med-X USP Class VI.
+ -> BP-44 (2 x 3 mm, food grade, named maker): NOT FOUND. Only the uxcell 2 x 3 (no food statement) exists in listings.
+Q75 WebSearch "silicone foam OR sponge cord 3mm high temperature food grade alternative spring pad"
+ - Polymax silicone sponge cord 3 mm dia (polymax.co.uk/silicone-sponge-cord-3mm-diameter), white, 5 Shore A, datasheet
+   Sponge-Cord_Silicone.pdf -40 to +200 C; food status not stated; not for oils/solvents.
+ - Zoro 3 mm solid red cord ZUSA-RC-332 (100 ft) / ZUSA-RC-1459 (25 ft) / ZUSA-RC-572 (10 ft red): FDA 21 CFR 177.2600,
+   -80 to 450 F.
+ - McMaster silicone foam cord NSF/ANSI 51 (1 in and 2 in only seen). Zoro 3/16 in silicone foam cord to 500 F (ASTM D1056
+   2D3), not food.
+Q76 WebSearch "ZUSA-RC-1457 FDA silicone cord stock 2mm temperature range maximum"
+ - Zoro G302584434 ZUSA-RC-1457 2 mm x 25 ft, 70A, 850 psi, FDA 21 CFR 177.2600; temperature NOT in snippet.
+ - Zoro G502584425 ZUSA-RC-330 2 mm x 100 ft RED, 70A: max 450 F, min -80 F (snippet) -> the 2 mm cord at 232 C exists (red).
+ - Motion ZUSA-RC-1470 (2.5 mm) and ZUSA-RC-568 (1 mm): -80 to 450 F. DigiKey lists USA Industrials ZUSA-RC-355 (17750178).
+Q77 WebSearch "Momentive RTV106 high temperature red silicone 260C continuous NSF 51 FDA"
+ - Boeing Distribution RTV106 listings (RTV106-2-80Z, 2.8 oz; RTV106-30Z; RTV106-10-10Z 10.1 oz): red, high temperature, "up to
+   260 degrees Celsius"; FDA 21 CFR 177.2600, USDA, NSF 51; 3 days full cure at room temperature; some part numbers "superseded".
+ - McMaster: -75 to 500 F, FDA 177.2600, NSF/ANSI 51. Aircraft Spruce: max 500 F. MG Chemicals RTV106 page. Farnell datasheet
+   3770714: not for sections thicker than 6 mm. "Continuous" 260 C not stated explicitly.
+Q78 WebSearch "M2 low head socket cap screw A2 stainless DIN 7984 OR ISO 7380 button head M2 x 4"
+ - Aspen Fasteners "M2-0.4 X 4mm ISO 7380-1 ... Button Head Hex Socket Cap Screws, Full Thread, A2": head dia 3.8 mm, recess 1.3 mm.
+ - Accu NBK-SSTS-M2-4 ultra-low Torx cap head M2 x 4 A2: head 4 mm dia x 1.2 mm high, T5. Accu NBK-SSHS-M2-6 ultra-low socket
+   head M2 x 6 A2. McMaster 92855A408 18-8 low-profile socket head (size not in snippet).
+ - DIN 7984 A2 found for M3/M4 only (Accu SSCL-M3-10-A2).
+Q79 WebSearch "stainless steel grooved pin 2mm x 4mm ISO 8740 OR DIN 1473 A1 A2"
+ - Aspen Fasteners M2 x 4 DIN 1473 / ISO 8740 full-length parallel groove pin: STEEL, h9, uncoated (not stainless).
+ - Accu HPGP-2-8-A2 (2 x 8 mm, A2) and HHRGP-2-6-A1 / 2-8-A1 (half-length grooved, A1). Keller-Kalmbach DIN 1476 round-head
+   grooved pin 2 x 4 A2 (52147624) - round head, not a parallel pin. Fabory 47581020004 brass ISO 8746 2 x 4.
+ - McMaster "Fully Grooved Dowel Pins" ISO 8740 page (sizes not in snippet).
+ -> 2 x 4 stainless grooved PARALLEL pin: NOT FOUND (2 x 8 A2 is the nearest).
+Q80 WebSearch "Amazon silicone sheet 1/32 inch food grade 12x12 high temperature 500F listing"
+ - No Amazon listing. Zoro Select red 60A silicone sheet 1/32 x 12 x 12 in (Zoro G9724723, BULK-RS-S60-50): "Food Grade",
+   max 500 F (260 C), $11.25 each (snippet; Q33 showed this family cites ASTM D2000 GE 607, FDA 21 CFR 177.2600).
+ - Global Industrial white FDA 60A 1/32 x 12 x 12: -80 to 450 F. McMaster 86465K21: -80 to 400 F, +/-0.007 in.
+ - Rubber-Cal 36-005W-032 (Zoro G3212642) white 50A 0.032 x 12 x 12 (rating not seen).
+ -> A 260 C (500 F) food-grade 0.8 mm sheet EXISTS (Zoro red 60A); none found at 1.5-2 mm and >= 350 mm.
+END OF MAIN PASS: 80 web searches (one more, Q81, below), 2 page fetches attempted (both refused by the session's network).
+Q81 WebSearch "dowel pin stainless 2mm x 3mm m6 parallel pin ISO 2338 A1 2x3" (added after the main pass)
+ - Fabory product family 51565 "ISO 2338 m6 stainless steel A1 dowel pin" (fabory.com/en/iso-2338-m6-stainless-steel-a1-dowel-pin/p/51565);
+   the 2 mm variant seen is 2 x 5 mm (51565020005); "A2 can be supplied instead of A1"; 51565020006 = 2 x 6 (inferred from number).
+ - Vital Parts ISO 2338A A1 pins 1.0-12 mm dia, lengths up to 60 mm (2 x 3 not confirmed). PTS-UK ISO 2338A stainless.
+ - Zoro 2 mm stainless pins: h8 (DIN 7 / ISO 2338 B), A2.
+ -> 2 x 3 mm m6 stainless: still NOT FOUND. Search total now 81.

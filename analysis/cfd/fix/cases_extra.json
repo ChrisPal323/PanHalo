@@ -1,0 +1,88 @@
+{
+ "fix_rev_a27_T30_fromB": {
+  "rev_deg": 27.0,
+  "box": {
+   "r0": 36.0,
+   "r1": 150.0,
+   "z0": -14.0,
+   "z1": 80.0,
+   "h": 1.2,
+   "th": 40.0
+  },
+  "T_exh": 30.0,
+  "init_from": "fix_base10",
+  "label": "Review: seam 27 deg (lower tolerance of 12.1 item 1), exhaust 30 C (switch-on), started captured"
+ },
+ "fix_rev_a27_fromB": {
+  "rev_deg": 27.0,
+  "box": {
+   "r0": 36.0,
+   "r1": 150.0,
+   "z0": -14.0,
+   "z1": 80.0,
+   "h": 1.2,
+   "th": 40.0
+  },
+  "init_from": "fix_base10",
+  "label": "Review: seam 27 deg (lower tolerance), exhaust 70 C, started captured"
+ },
+ "fix_rev_a30_Q3_T30_fromB": {
+  "rev_deg": 30.0,
+  "box": {
+   "r0": 36.0,
+   "r1": 150.0,
+   "z0": -14.0,
+   "z1": 80.0,
+   "h": 1.2,
+   "th": 40.0
+  },
+  "Q_out": 3.0,
+  "Q_makeup": 2.9,
+  "T_exh": 30.0,
+  "init_from": "fix_base10",
+  "label": "Review: seam 30 deg, Low 3 L/s with a 30 C exhaust (switch-on at Low, weakest jet), started captured"
+ },
+ "fix_rev_a27_Q3_T30_fromB": {
+  "rev_deg": 27.0,
+  "box": {
+   "r0": 36.0,
+   "r1": 150.0,
+   "z0": -14.0,
+   "z1": 80.0,
+   "h": 1.2,
+   "th": 40.0
+  },
+  "Q_out": 3.0,
+  "Q_makeup": 2.9,
+  "T_exh": 30.0,
+  "init_from": "fix_base10",
+  "label": "Review: seam 27 deg, Low 3 L/s with a 30 C exhaust (switch-on at Low), started captured"
+ },
+ "fix_rev_a30_lam_fromB": {
+  "rev_deg": 30.0,
+  "box": {
+   "r0": 36.0,
+   "r1": 150.0,
+   "z0": -14.0,
+   "z1": 80.0,
+   "h": 1.2,
+   "th": 40.0
+  },
+  "init_from": "fix_base10",
+  "label": "Review: seam 30 deg, Medium, 70 C exhaust, LAMINAR (no turbulence model; lower bracket of the jet Reynolds-number question), started captured"
+ },
+ "fix_rev_a30_lam_T30_fromB": {
+  "rev_deg": 30.0,
+  "box": {
+   "r0": 36.0,
+   "r1": 150.0,
+   "z0": -14.0,
+   "z1": 80.0,
+   "h": 1.2,
+   "th": 40.0
+  },
+  "T_exh": 30.0,
+  "init_from": "fix_base10",
+  "label": "Review: seam 30 deg, Medium, 30 C exhaust (switch-on), LAMINAR, started captured"
+ }
+}

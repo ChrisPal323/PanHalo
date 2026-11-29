@@ -1,0 +1,338 @@
+{
+ "scale": 0.001,
+ "samples": 48,
+ "resolution": [
+  1000,
+  750
+ ],
+ "view_transform": "Standard",
+ "look": "None",
+ "exposure": 0.0,
+ "bevel_mm": 0.25,
+ "threads": 3,
+ "scene_offset_mm": [
+  0,
+  0,
+  95.5918216752246
+ ],
+ "parts": [
+  {
+   "name": "glass",
+   "stl": "out_v2/stl/glass.stl",
+   "material": "glass",
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "rim",
+   "stl": "out_v2/stl/rim.stl",
+   "material": "silicone_warm",
+   "offset": [
+    0.0,
+    0.0,
+    -18.6
+   ]
+  },
+  {
+   "name": "gasket_top",
+   "stl": "out_v2/stl/gasket_top.stl",
+   "material": "silicone_dark",
+   "offset": [
+    0.0,
+    0.0,
+    6.2
+   ]
+  },
+  {
+   "name": "collar",
+   "stl": "out_v2/stl/collar.stl",
+   "material": "steel_black_pvd",
+   "offset": [
+    0.0,
+    0.0,
+    13.64
+   ]
+  },
+  {
+   "name": "gasket_bottom",
+   "stl": "out_v2/stl/gasket_bottom.stl",
+   "material": "silicone_dark",
+   "offset": [
+    0.0,
+    0.0,
+    -8.68
+   ]
+  },
+  {
+   "name": "clamp_ring",
+   "stl": "out_v2/stl/clamp_ring.stl",
+   "material": "steel_brushed",
+   "offset": [
+    0.0,
+    0.0,
+    -16.12
+   ]
+  },
+  {
+   "name": "deflector",
+   "stl": "out_v2/stl/deflector.stl",
+   "material": "steel_brushed",
+   "offset": [
+    0.0,
+    0.0,
+    -24.8
+   ]
+  },
+  {
+   "name": "basket",
+   "stl": "out_v2/stl/basket.stl",
+   "material": "steel_brushed",
+   "offset": [
+    0.0,
+    0.0,
+    40.92
+   ]
+  },
+  {
+   "name": "mesh_sleeve",
+   "stl": "out_v2/stl/mesh_sleeve.stl",
+   "material": "steel_mesh",
+   "offset": [
+    0.0,
+    0.0,
+    69.44
+   ]
+  },
+  {
+   "name": "cart_pleats_carbon",
+   "stl": "out_v2/stl/cart_pleats_carbon.stl",
+   "material": "carbon",
+   "offset": [
+    0.0,
+    0.0,
+    76.88
+   ]
+  },
+  {
+   "name": "cart_pleats",
+   "stl": "out_v2/stl/cart_pleats.stl",
+   "material": "filter_white",
+   "offset": [
+    0.0,
+    0.0,
+    76.88
+   ]
+  },
+  {
+   "name": "cart_frame",
+   "stl": "out_v2/stl/cart_frame.stl",
+   "material": "graphite",
+   "offset": [
+    0.0,
+    0.0,
+    99.2
+   ]
+  },
+  {
+   "name": "cart_gasket",
+   "stl": "out_v2/stl/cart_gasket.stl",
+   "material": "silicone_dark",
+   "offset": [
+    0.0,
+    0.0,
+    105.4
+   ]
+  },
+  {
+   "name": "cart_pull_tab",
+   "stl": "out_v2/stl/cart_pull_tab.stl",
+   "material": "accent",
+   "offset": [
+    0.0,
+    0.0,
+    105.4
+   ]
+  },
+  {
+   "name": "shell_lower",
+   "stl": "out_v2/stl/shell_lower.stl",
+   "material": "shell_graphite",
+   "offset": [
+    0.0,
+    0.0,
+    115.32
+   ]
+  },
+  {
+   "name": "vent_lip_lower",
+   "stl": "out_v2/stl/vent_lip_lower.stl",
+   "material": "interior_dark",
+   "offset": [
+    0.0,
+    0.0,
+    121.52
+   ]
+  },
+  {
+   "name": "fan_deck",
+   "stl": "out_v2/stl/fan_deck.stl",
+   "material": "graphite",
+   "offset": [
+    0.0,
+    0.0,
+    127.72
+   ]
+  },
+  {
+   "name": "struts",
+   "stl": "out_v2/stl/struts.stl",
+   "material": "graphite",
+   "offset": [
+    0.0,
+    0.0,
+    132.68
+   ]
+  },
+  {
+   "name": "impeller",
+   "stl": "out_v2/stl/impeller.stl",
+   "material": "fan_grey",
+   "offset": [
+    0.0,
+    0.0,
+    143.84
+   ]
+  },
+  {
+   "name": "motor",
+   "stl": "out_v2/stl/motor.stl",
+   "material": "copper",
+   "offset": [
+    0.0,
+    0.0,
+    155.0
+   ]
+  },
+  {
+   "name": "top_plate",
+   "stl": "out_v2/stl/top_plate.stl",
+   "material": "graphite",
+   "offset": [
+    0.0,
+    0.0,
+    162.44
+   ]
+  },
+  {
+   "name": "vent_lip_upper",
+   "stl": "out_v2/stl/vent_lip_upper.stl",
+   "material": "interior_dark",
+   "offset": [
+    0.0,
+    0.0,
+    176.08
+   ]
+  },
+  {
+   "name": "shell_cap",
+   "stl": "out_v2/stl/shell_cap.stl",
+   "material": "shell_graphite",
+   "offset": [
+    0.0,
+    0.0,
+    186.0
+   ]
+  },
+  {
+   "name": "pcb",
+   "stl": "out_v2/stl/pcb.stl",
+   "material": "pcb",
+   "offset": [
+    0.0,
+    0.0,
+    198.4
+   ]
+  },
+  {
+   "name": "handle_housing",
+   "stl": "out_v2/stl/handle_housing.stl",
+   "material": "shell_graphite",
+   "offset": [
+    0.0,
+    0.0,
+    204.6
+   ]
+  },
+  {
+   "name": "usb_c",
+   "stl": "out_v2/stl/usb_c.stl",
+   "material": "steel",
+   "offset": [
+    0.0,
+    0.0,
+    189.1
+   ]
+  },
+  {
+   "name": "cell_18650",
+   "stl": "out_v2/stl/cell_18650.stl",
+   "material": "cell",
+   "offset": [
+    0.0,
+    0.0,
+    223.2
+   ]
+  },
+  {
+   "name": "button",
+   "stl": "out_v2/stl/button.stl",
+   "material": "satin_graphite",
+   "offset": [
+    0.0,
+    0.0,
+    243.04
+   ]
+  },
+  {
+   "name": "light_on",
+   "stl": "out_v2/stl/light_on.stl",
+   "material": "light_warm",
+   "offset": [
+    0.0,
+    0.0,
+    238.7
+   ]
+  },
+  {
+   "name": "light_off",
+   "stl": "out_v2/stl/light_off.stl",
+   "material": "light_off",
+   "offset": [
+    0.0,
+    0.0,
+    238.7
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "name": "exploded",
+   "out": "/home/user/panhalo/cad/renders/v2b_exploded_grip.png",
+   "lens": 85,
+   "target": [
+    0.0,
+    0.0,
+    0.20891844256835984
+   ],
+   "orbit": {
+    "az": -27,
+    "el": 14,
+    "dist": 1.5971317480804859
+   },
+   "rig_az": -27
+  }
+ ]
+}

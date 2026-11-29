@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "panhalo_p1")(type "KiCad")(uri "${KIPRJMOD}/../lib/panhalo_p1.pretty")(options "")(descr "PanHalo P1 project footprints"))
+  (lib (name "lib_power")(type "KiCad")(uri "${KIPRJMOD}/../lib_power/pwr.pretty")(options "")(descr "PanHalo power board and Hall board parts"))
+)

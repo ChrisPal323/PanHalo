@@ -1,0 +1,128 @@
+[
+ {
+  "group": "rules",
+  "check": "panel rule file equals tools/jlc/jlcpcb_2layer.kicad_dru",
+  "status": "PASS",
+  "detail": "identical"
+ },
+ {
+  "group": "panel",
+  "check": "DRC with the JLC rules (errors and warnings)",
+  "status": "PASS",
+  "detail": "0 findings"
+ },
+ {
+  "group": "panel",
+  "check": "DRC: every connection routed",
+  "status": "PASS",
+  "detail": "0 unconnected"
+ },
+ {
+  "group": "panel",
+  "check": "drill/place origin at the panel's bottom-left corner",
+  "status": "PASS",
+  "detail": "panel 39.9997 x 53.9996 mm"
+ },
+ {
+  "group": "gerbers",
+  "check": "gerber files present",
+  "status": "PASS",
+  "detail": "missing: none; unexpected: none"
+ },
+ {
+  "group": "gerbers",
+  "check": "outline size and origin",
+  "status": "PASS",
+  "detail": "Gerber outline 40.000 x 54.000 mm from (0.000, 0.000); board file 40.000 x 54.000 mm from (0, 0)"
+ },
+ {
+  "group": "gerbers",
+  "check": "top copper: copper to board edge",
+  "status": "PASS",
+  "detail": "closest copper 2.000 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+ },
+ {
+  "group": "gerbers",
+  "check": "top copper: thinnest drawn line",
+  "status": "PASS",
+  "detail": "line widths used: [0.2, 0.3] mm (rule min 0.15 mm)"
+ },
+ {
+  "group": "gerbers",
+  "check": "bottom copper: copper to board edge",
+  "status": "PASS",
+  "detail": "closest copper 2.000 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+ },
+ {
+  "group": "gerbers",
+  "check": "bottom copper: thinnest drawn line",
+  "status": "PASS",
+  "detail": "line widths used: [0.2] mm (rule min 0.15 mm)"
+ },
+ {
+  "group": "gerbers",
+  "check": "top paste layer matches SMD parts",
+  "status": "PASS",
+  "detail": "60 paste openings; 18 SMD parts on top"
+ },
+ {
+  "group": "gerbers",
+  "check": "drill files present",
+  "status": "PASS",
+  "detail": "P1_M-E03_hall-board_panel-NPTH.drl, P1_M-E03_hall-board_panel-PTH.drl"
+ },
+ {
+  "group": "gerbers",
+  "check": "hole count equals the board's",
+  "status": "PASS",
+  "detail": "88 holes in the drill files, 88 in the board file (48 plated, 40 plain)"
+ },
+ {
+  "group": "gerbers",
+  "check": "every board hole is in the drill files at the same place, size and plating",
+  "status": "PASS",
+  "detail": "unmatched: none"
+ },
+ {
+  "group": "gerbers",
+  "check": "drill sizes within the rules",
+  "status": "PASS",
+  "detail": "sizes [0.3, 0.5, 1.152] mm; smallest plated 0.3, smallest plain 0.5; rules: plated >= 0.3, plain >= 0.5, all <= 6.3"
+ },
+ {
+  "group": "gerbers",
+  "check": "every hole inside the outline",
+  "status": "PASS",
+  "detail": "0 outside"
+ },
+ {
+  "group": "gerbers",
+  "check": "zip for upload",
+  "status": "PASS",
+  "detail": "P1_M-E03_hall-board_panel_gerbers.zip: 11 files"
+ },
+ {
+  "group": "panel",
+  "check": "mouse-bite holes 0.5 mm, centred 0.25 mm inside a board's edge",
+  "status": "PASS",
+  "detail": "36 holes; wrong: none"
+ },
+ {
+  "group": "cpl",
+  "check": "panel placement = the single board's, 3 times, shifted by each board's place",
+  "status": "PASS",
+  "detail": "15 placements, 3 boards, rotations equal"
+ },
+ {
+  "group": "bom",
+  "check": "panel BOM: the single board's part numbers",
+  "status": "PASS",
+  "detail": "5 lines, 15 parts: C1525 x3; C333993 x3; C392176 x3; C177225 x3; C5220594 x3"
+ },
+ {
+  "group": "bom",
+  "check": "LCSC numbers checked against jlcpcb.com/parts",
+  "status": "WARN",
+  "detail": "none verified yet (as the single board's)"
+ }
+]

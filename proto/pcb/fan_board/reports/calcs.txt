@@ -1,0 +1,152 @@
+
+====================================================================================================
+1. Step-up output (TPS61088-Q1, FB 200 k / 30.9 k, 1 %)
+====================================================================================================
+VOUT = 1.204 x (1 + 200/30.9) = 8.997 V; with VREF +-1.5 % and 1 % resistors 8.71 .. 9.29 V
+(definition: 9.0 V +-2 %; the cautious corner 8.71 V leaves 26 % of the 30 % speed headroom if speed scales with VM [est])
+divider current 39 uA
+
+====================================================================================================
+2. Step-up operating points (efficiency from DEF 5.7 losses; board input = cell V - I x path)
+====================================================================================================
+case                     cell V  I bat V board     D ripple  I peak  (L-20%)
+Low                        3.70   0.67    3.57  0.65   1.41    1.37     1.55
+Low, filter due            3.70   0.94    3.52  0.66   1.40    1.64     1.81
+Medium                     3.90   1.01    3.71  0.64   1.43    1.73     1.90
+Medium                     3.70   1.08    3.49  0.66   1.39    1.78     1.95
+Medium                     3.30   1.25    3.06  0.70   1.30    1.90     2.06
+Medium, filter due         3.70   1.50    3.41  0.67   1.38    2.19     2.36
+High at 2.0 A              3.70   2.00    3.32  0.68   1.36    2.68     2.85
+High at 2.0 A, low cell    3.10   2.00    2.72  0.73   1.21    2.60     2.76
+highest normal peak switch current (L -20 %): 2.85 A
+
+Peak current limit (ILIM resistor), forced PWM (MODE to GND) [WEB, TI datasheets SLVSE52A / SLVSCM8D]:
+  TPS61088-Q1:  I_LIM = 549 k / R - 1.6 A  (49.9 k -> 11.0 A PFM, 9.4 A forced PWM); worst case up to 1.5 A lower
+  TPS61088:     I_LIM = 1.19 M / R - 1.6 A (100 k -> 11.9 A PFM, 10.3 A forced PWM); worst case up to 1.3 A lower
+  The two grades need DIFFERENT resistors for the same limit.
+  Q1 (fitted)  R   90.9 k: typ 4.44 A, min 2.94 A, max ~5.94 A (upper spread est. = lower)
+  Q1 (fitted)  R   82.0 k: typ 5.10 A, min 3.60 A, max ~6.60 A (upper spread est. = lower)
+  Q1 (fitted)  R  100.0 k: typ 3.89 A, min 2.39 A, max ~5.39 A (upper spread est. = lower)
+  commercial   R  196.0 k: typ 4.47 A, min 3.17 A, max ~5.77 A (upper spread est. = lower)
+  commercial   R  180.0 k: typ 5.01 A, min 3.71 A, max ~6.31 A (upper spread est. = lower)
+  commercial   R  220.0 k: typ 3.81 A, min 2.51 A, max ~5.11 A (upper spread est. = lower)
+Chosen: Q1 90.9 k (typ 4.44 A; min 2.94 A > 2.85 A normal peak). If the commercial grade is fitted,
+R_ILIM must be 196 k (typ 4.47 A). A '3 A peak' limit [DEF 5.3] is NOT possible: with a 1.5 A spread
+its minimum (1.5 A) would cut Medium. The hardware battery-current ceiling is the eFuse (section 4).
+Inductor Isat 9.5 A > highest limit ~5.9 A: OK. Rated -55..125 C incl. self-heating [R1 WEB].
+
+====================================================================================================
+3. Output capacitors and loop (type II on COMP) at 9 V
+====================================================================================================
+Vin 3.0 V, 5.82 W: f_c   8.2 kHz (Rc 10 k), RHPZ   57.8 kHz, ratio  7.0; ripple   51 mV p-p
+Vin 3.6 V, 3.32 W: f_c   9.9 kHz (Rc 10 k), RHPZ  145.8 kHz, ratio 14.7; ripple   27 mV p-p
+Vin 4.1 V, 2.10 W: f_c  11.3 kHz (Rc 10 k), RHPZ  299.0 kHz, ratio 26.5; ripple   16 mV p-p
+load pole at High 1272 Hz; Cc = Ro Cout / (2 Rc) = 12.5 nF -> 15 nF; Cp 100 pF (pole 159 kHz)
+Soft start 22 nF x 1.204 V / 5 uA = 5.3 ms [R1 WEB].
+EN: tied to VIN through 100 k (the head board switches the supply; no FAN_EN wire reaches this board).
+
+====================================================================================================
+4. eFuse TPS259621 (R_ILM 1.00 k), the battery-current ceiling, and the thermostat
+====================================================================================================
+data points [R1 WEB]: 453 Ohm 2.01 A, 909 Ohm 1.01 A -> I = 913/R; 1.00 k: 0.913 A +-10.4 % = 0.818 .. 1.008 A
+High needs 0.647 A at 9 V: margin to the minimum limit 26 %
+  limit at its maximum, cell 4.1 V: 9.1 W at 9 V -> about 2.57 A from the pack (eff 0.86 est.)
+  limit at its maximum, cell 3.7 V: 9.1 W at 9 V -> about 2.85 A from the pack (eff 0.86 est.)
+  limit at its maximum, cell 3.3 V: 9.1 W at 9 V -> about 3.20 A from the pack (eff 0.86 est.)
+  limit at its maximum, cell 3.1 V: 9.1 W at 9 V -> about 3.40 A from the pack (eff 0.86 est.)
+OVCSEL must stay OPEN: open = 13.7-13.8 V clamp; to GND = 3.8 V; 400 k to GND = 5.7 V [WEB TI TPS25962x].
+EN/UVLO divider 100 k / 22 k from the 9 V rail: on at 6.65 V rising if the threshold is 1.20 V [rec].
+Thermostat current at High 0.65 A, at the eFuse maximum 1.01 A (KSD9700 class: 5 A AC, DC UNCONFIRMED).
+Shunt 20 mOhm: 8 mW at High, 12.9 mV; INA219 PGA /1 (40 mV), CAL 0xA000 (Current_LSB 50 uA, max 1.6 A).
+
+====================================================================================================
+5. Motor driver losses and junction temperature (MCF8316A, VM 9.0 V)
+====================================================================================================
+speed               rpm  I rms  cond    sw  dead   own chip W  (+0.11 W in the 22 Ohm 1206)
+Low                4295   0.66  0.08  0.04  0.01  0.14   0.28
+Medium             5116   0.83  0.13  0.05  0.02  0.14   0.34
+High at 2.0 A      6756   1.05  0.21  0.07  0.02  0.14   0.44
+The definition's figures (0.26 / 0.35 / 0.54 W) are of the same size. R10 T16 gives about 1.5 W at 2.1 A rms (a heavier
+operating point); it is carried below as the pessimistic bound.
+junction to hat about 12 K/W (2.0 junction-pad [DS] + 4 vias and planes + 6 board and thermal pad share) [est]
+  hat 97 C: Low 100 C, Medium 101 C, High at 2.0 A 102 C; R10's 1.5 W case 115 C   (TJ max 150 C, warning 160, shutdown 175 min)
+  hat 105 C: Low 108 C, Medium 109 C, High at 2.0 A 110 C; R10's 1.5 W case 123 C   (TJ max 150 C, warning 160, shutdown 175 min)
+  hat 115 C: Low 118 C, Medium 119 C, High at 2.0 A 120 C; R10's 1.5 W case 133 C   (TJ max 150 C, warning 160, shutdown 175 min)
+Buck resistor 22 Ohm 1206: 0.11 W average, up to 0.7 W pulses [R10]. Ratings derated linearly from 70 C to 0 at 155 C:
+  standard 1206 (0.25 W)                         allowed at 105 / 110 / 115 C: 0.147 / 0.132 / 0.118 W -> load 75 / 83 / 94 %
+  Vishay CRCW1206..HP as listed by RS (0.5 W)    allowed at 105 / 110 / 115 C: 0.294 / 0.265 / 0.235 W -> load 37 / 42 / 47 %
+  same, as listed by LCSC (0.75 W)               allowed at 105 / 110 / 115 C: 0.441 / 0.397 / 0.353 W -> load 25 / 28 / 31 %
+  Chosen: Vishay CRCW120622R0FKEAHP, high-power 1206 (LCSC C844025 [WEB]): the standard 1206 would run at 93 % at 115 C.
+
+====================================================================================================
+6. Step-up converter loss split and temperatures (balance of section 7; split 65 % chip, 35 % inductor [est])
+====================================================================================================
+Low              loss 0.29 W, hat 97 C: U2 junction   101 C (22 K/W est.), L1   100 C (30 K/W est.)
+Low              loss 0.29 W, hat 105 C: U2 junction   109 C (22 K/W est.), L1   108 C (30 K/W est.)
+Low              loss 0.29 W, hat 115 C: U2 junction   119 C (22 K/W est.), L1   118 C (30 K/W est.)
+Medium           loss 0.44 W, hat 97 C: U2 junction   103 C (22 K/W est.), L1   102 C (30 K/W est.)
+Medium           loss 0.44 W, hat 105 C: U2 junction   111 C (22 K/W est.), L1   110 C (30 K/W est.)
+Medium           loss 0.44 W, hat 115 C: U2 junction   121 C (22 K/W est.), L1   120 C (30 K/W est.)
+High at 2.0 A    loss 0.76 W, hat 97 C: U2 junction   108 C (22 K/W est.), L1   105 C (30 K/W est.)
+High at 2.0 A    loss 0.76 W, hat 105 C: U2 junction   116 C (22 K/W est.), L1   113 C (30 K/W est.)
+High at 2.0 A    loss 0.76 W, hat 115 C: U2 junction   126 C (22 K/W est.), L1   123 C (30 K/W est.)
+Ratings: TPS61088-Q1 TJ 150 C (grade 1, TA 125 C) [R1 WEB]; inductor 125 C incl. self-heating [R1 WEB]. At a 115 C hat at
+High the inductor would reach about 123 C: the firmware's hat rule (stop at 105 C for 30 s / 110 C at once) keeps it below.
+
+====================================================================================================
+7. Heat released on the fan board (goes into the hat through the thermal pad)
+====================================================================================================
+speed                  driver buck R step-up fuse+shunt  total  (DEF 5.7 fan board column)
+Low                      0.26   0.11    0.29      0.006   0.66
+Low, filter due          0.31   0.11    0.40      0.011   0.83
+Medium                   0.35   0.11    0.41      0.015   0.88
+Medium                   0.35   0.11    0.44      0.015   0.91
+Medium                   0.35   0.11    0.49      0.015   0.96
+Medium, filter due       0.43   0.11    0.56      0.028   1.12
+High at 2.0 A            0.54   0.11    0.76      0.046   1.46
+Definition 5.7 (fan board column): Low 0.60, Medium 0.80 (at 3.7 V), High 1.34 W. The difference is the step-up: 5.7's
+own columns do not balance (at High 3.7 V x 2.0 A - 2.0^2 x 0.192 = 6.63 W reach the board, 5.82 W leave at 9 V, so the
+step-up and the eFuse/shunt take about 0.76 W, not 0.58 + 0.07). The energy balance is used here; High is +11 %,
+Medium +12 %, Low +12 %: the hat gets 0.06 to 0.12 W more than 5.8 assumed: up to +3.5 K at the hat (29 K/W flange to air,
+no other path, pessimistic): pessimistic hat at High 97 -> 100.5 C, still 4.5 K under the 105 C stop.
+(the motor's own loss goes into the hat through the motor's base, not through the board)
+
+====================================================================================================
+8. Copper widths (IPC-2221; outer 1 oz 35 um, inner 0.5 oz 17.5 um)
+====================================================================================================
+  VBAT_SW in (2.6 A design, eFuse ceiling)     outer 10 K  1.12 mm, 20 K  0.74 mm; inner 0.5 oz 10 K  5.84 mm
+  step-up switch node (rms ~2.3 A)             outer 10 K  0.95 mm, 20 K  0.62 mm; inner 0.5 oz 10 K  4.93 mm
+  9 V / VM line (1.0 A, eFuse max)             outer 10 K  0.30 mm, 20 K  0.20 mm; inner 0.5 oz 10 K  1.56 mm
+  motor phase (2.1 A rms, R10 bound)           outer 10 K  0.84 mm, 20 K  0.55 mm; inner 0.5 oz 10 K  4.35 mm
+  signals                                      outer 10 K  0.00 mm, 20 K  0.00 mm; inner 0.5 oz 10 K  0.03 mm
+Used: VBAT_SW, SW and GND as top pours >= 2.0 mm; 9 V/VM >= 0.8 mm; phases >= 1.0 mm top + parallel copper on In2.
+
+====================================================================================================
+9. I2C: rise times, isolators
+====================================================================================================
+  cable side (head 4.7 k pull-ups, 100 mm cable + tracks + 4 chips) : t_r = 0.8473 R C =  458 ns (100 kHz limit 1000 ns)
+  driver side (4.7 k to AVDD, ~15 pF)                               : t_r = 0.8473 R C =   60 ns (100 kHz limit 1000 ns)
+  Driver isolator Q1/Q2 (2N7002, gates on AVDD): AVDD 0 V -> Vgs <= 0 on both FETs whatever the bus does; the body
+  diodes point from the chip side to the bus side, so a chip side held low (unpowered chip) cannot pull the bus low.
+  With AVDD 3.3 V and Vth 1.0-2.5 V the FET conducts once the bus side is pulled below about 0.8 V (body diode first).
+
+====================================================================================================
+10. Temperature inputs (NTC 10 k, B 3380, 3.3 k 0.1 % pull-up to +3V3_SW, ADS1115 FSR 4.096 V)
+====================================================================================================
+    25 C: R   10000 Ohm, V 2.481 V,  23.6 mV/K =   188 LSB/K (16-bit, 125 uV)
+    60 C: R    3039 Ohm, V 1.582 V,  25.0 mV/K =   200 LSB/K (16-bit, 125 uV)
+   100 C: R    1024 Ohm, V 0.782 V,  14.3 mV/K =   115 LSB/K (16-bit, 125 uV)
+   105 C: R     909 Ohm, V 0.713 V,  13.1 mV/K =   105 LSB/K (16-bit, 125 uV)
+   110 C: R     809 Ohm, V 0.649 V,  11.9 mV/K =    95 LSB/K (16-bit, 125 uV)
+   125 C: R     580 Ohm, V 0.493 V,   8.9 mV/K =    71 LSB/K (16-bit, 125 uV)
+   130 C: R     522 Ohm, V 0.451 V,   8.0 mV/K =    64 LSB/K (16-bit, 125 uV)
+   150 C: R     351 Ohm, V 0.317 V,   5.4 mV/K =    43 LSB/K (16-bit, 125 uV)
+  Probe open: V -> 3.3 V (reads below -20 C: 'probe open'); short: 0 V.
+  VM divider 100 k / 33 k: 9.0 V -> 2.233 V; 13.3 V (TVS) -> 3.30 V; 20 V -> 4.96 V (above VDD + 0.3: clamped by the ADC's input diode through 100 k, 41 uA, harmless)
+
+====================================================================================================
+11. Interlock levels (Hall output push-pull, TMAG5231, on +3V3_SW)
+====================================================================================================
+  DRVOFF: 10 k to +3V3_SW, 1 k to HALL. Hall low -> DRVOFF = 3.3 x 1/11 = 0.30 V + V_OL (< 0.83 V logic low [R10 DS])
+  Hall output sink current when low: 3.3/11 k + 3.3/10 k (Q3 gate pull-up) = 0.63 mA
+  Hall high / unplugged: DRVOFF 3.3 V (> 2.15 V high), Q3 on -> eFuse EN at 0 V -> no 9 V on VM, no 9 V on the ESC pads

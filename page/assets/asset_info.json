@@ -1,0 +1,159 @@
+{
+ "built_at": "2026-11-23 19:17 UTC",
+ "cad_version_setting": "v4",
+ "assets": {
+  "assets/hero.webp": {
+   "version": "v4",
+   "source": "cad/renders/v4_hero.png",
+   "bytes": 23026,
+   "sha1": "03187616d2d5",
+   "width": 1600,
+   "height": 912
+  },
+  "assets/hero_silicone.webp": {
+   "version": "v4",
+   "source": "cad/renders/v4_hero_siliconerim.png",
+   "bytes": 15182,
+   "sha1": "c5f78661404f",
+   "width": 1200,
+   "height": 684
+  },
+  "assets/side.webp": {
+   "version": "v4",
+   "source": "cad/renders/v4_side.png",
+   "bytes": 14504,
+   "sha1": "93f85efad86f",
+   "width": 1200,
+   "height": 750
+  },
+  "assets/low.webp": {
+   "version": "v4",
+   "source": "cad/renders/v4_low.png",
+   "bytes": 22176,
+   "sha1": "b1821cd08ed6",
+   "width": 1200,
+   "height": 700
+  },
+  "assets/top.webp": {
+   "version": "v4",
+   "source": "cad/renders/v4_top.png",
+   "bytes": 29768,
+   "sha1": "384dee8aa7fe",
+   "width": 1200,
+   "height": 900
+  },
+  "assets/clearance.webp": {
+   "version": "v4",
+   "source": "cad/renders/v4_clearance.png",
+   "bytes": 16030,
+   "sha1": "4f8b7da1f212",
+   "width": 1200,
+   "height": 392
+  },
+  "assets/pan_sizes.webp": {
+   "version": "v4",
+   "source": "cad/renders/v4_pan_sizes.png",
+   "bytes": 23714,
+   "sha1": "86d3fb4ee4d9",
+   "width": 1200,
+   "height": 675
+  },
+  "assets/exploded.webp": {
+   "version": "v4",
+   "source": "cad/renders/v4_exploded.png",
+   "bytes": 36378,
+   "sha1": "80aa125a36e6",
+   "width": 980,
+   "height": 1383
+  },
+  "assets/groups.webp": {
+   "version": "v4",
+   "source": "cad/renders/v4_groups.png",
+   "bytes": 20050,
+   "sha1": "cd85ffe2881f",
+   "width": 1200,
+   "height": 432
+  },
+  "assets/vs_v1.webp": {
+   "version": "v4",
+   "source": "cad/renders/v4_vs_v1.png",
+   "bytes": 11058,
+   "sha1": "dd454af2f290",
+   "width": 1200,
+   "height": 432
+  },
+  "assets/model.bin": {
+   "version": "v4",
+   "source": "cad/out_v4/viewer/model.bin",
+   "bytes": 2999404,
+   "sha1": "a24ddccbb430"
+  },
+  "assets/model.json": {
+   "version": "v4",
+   "source": "cad/out_v4/viewer/model.json",
+   "bytes": 22567,
+   "sha1": "e511226ccba8"
+  },
+  "assets/viewer.js": {
+   "version": null,
+   "source": "cad/viewer.js",
+   "bytes": 17824,
+   "sha1": "1a9cec2eb3af",
+   "patched": true
+  },
+  "assets/section_failed.json": {
+   "version": "v3",
+   "source": "cad/out_v3/section_profiles.json",
+   "bytes": 38555,
+   "sha1": "bb6018b5d066",
+   "model": "PanHalo V3",
+   "parts": 43
+  },
+  "assets/section_current.json": {
+   "version": "v4",
+   "source": "cad/out_v4/section_profiles.json",
+   "bytes": 41566,
+   "sha1": "65c474c18d62",
+   "model": "PanHalo V4",
+   "parts": 58
+  },
+  "assets/streamlines_failed.json": {
+   "version": null,
+   "source": "analysis/cfd/final/streamlines_medium.json",
+   "bytes": 78610,
+   "sha1": "4d5da321b619",
+   "case": "final_Q4",
+   "lines": 30
+  },
+  "assets/streamlines_fixed.json": {
+   "version": null,
+   "source": "analysis/cfd/fix/streamlines_medium.json",
+   "bytes": 80500,
+   "sha1": "be415d26b1b3",
+   "case": "fix_cpl_Q4",
+   "lines": 30,
+   "status": "final"
+  },
+  "assets/bom_prototype.json": {
+   "version": null,
+   "source": "docs/bom_prototype.csv",
+   "bytes": 71375,
+   "sha1": "572be07e042f",
+   "rows": 117,
+   "links": 31
+  },
+  "assets/hero_callouts.json": {
+   "version": "v4",
+   "source": "cad/out_v4/scenes/v4_main.json",
+   "bytes": 540,
+   "sha1": "caa3da00c5b7",
+   "markers": 6,
+   "note": ""
+  }
+ },
+ "pending": [],
+ "cad_versions_in_use": [
+  "v3",
+  "v4"
+ ]
+}

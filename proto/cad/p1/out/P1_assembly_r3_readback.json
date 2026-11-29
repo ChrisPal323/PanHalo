@@ -1,0 +1,1104 @@
+{
+ "file": "P1_assembly_r3.step",
+ "size_mb": 79.8,
+ "roots": [
+  "PanHalo P1 lid"
+ ],
+ "groups": [
+  "Lower lid",
+  "Upper lid",
+  "Boards and wiring"
+ ],
+ "parts": [
+  {
+   "group": "Lower lid",
+   "name": "M-D01 glass dome",
+   "instance": "M-D01 glass dome",
+   "colour": [
+    0.8,
+    0.9,
+    0.95,
+    0.35
+   ],
+   "solids": 1,
+   "volume": 211194.335,
+   "pn": "M-D01",
+   "material": "tempered soda-lime glass",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-D02 rim seat ring",
+   "instance": "M-D02 rim seat ring",
+   "colour": [
+    0.8,
+    0.81,
+    0.83,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 70091.328,
+   "pn": "M-D02",
+   "material": "aluminium 6061-T651 plate, clear anodise Type II 8-15 um, NO bead blasting",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-D05 rim top ring",
+   "instance": "M-D05 rim top ring",
+   "colour": [
+    0.8,
+    0.81,
+    0.83,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 23084.909,
+   "pn": "M-D05",
+   "material": "aluminium 6061-T651 plate, clear anodise Type II 8-15 um, NO bead blasting",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "BP-17 rim screws M3 x 10 countersunk (12)",
+   "instance": "BP-17 rim screws M3 x 10 countersunk (12)",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 12,
+   "volume": 1100.872,
+   "pn": "BP-17",
+   "material": "stainless A2",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "S1 pan silicone ring",
+   "instance": "S1 pan silicone ring",
+   "colour": [
+    0.7,
+    0.2,
+    0.15,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 68503.802,
+   "pn": "S1",
+   "material": "silicone rubber 230 C, food grade (RS PRO 205-543)",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "S2 glass seat gasket",
+   "instance": "S2 glass seat gasket",
+   "colour": [
+    0.88,
+    0.86,
+    0.82,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 14397.784,
+   "pn": "S2",
+   "material": "silicone rubber 232 C, FDA (Zoro BULK-RS-S60CLRFDA-9)",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "S3 glass edge tube",
+   "instance": "S3 glass edge tube",
+   "colour": [
+    0.88,
+    0.86,
+    0.82,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 10917.721,
+   "pn": "S3",
+   "material": "silicone tube 70 Shore A, 216 C, FDA (Zoro ZUSA-HT-3667)",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-H01 hub",
+   "instance": "M-H01 hub",
+   "colour": [
+    0.12,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 13698.093,
+   "pn": "M-H01",
+   "material": "aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-H02 clamp nut",
+   "instance": "M-H02 clamp nut",
+   "colour": [
+    0.12,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 17352.1,
+   "pn": "M-H02",
+   "material": "aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "G1 hub gasket",
+   "instance": "G1 hub gasket",
+   "colour": [
+    0.34,
+    0.34,
+    0.33,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 1837.29,
+   "pn": "G1",
+   "material": "silicone rubber 232 C, FDA",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "S7 hub spring ring",
+   "instance": "S7 hub spring ring",
+   "colour": [
+    0.34,
+    0.34,
+    0.33,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 1622.764,
+   "pn": "S7",
+   "material": "silicone tube 2 x 3",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "G2 nut gasket",
+   "instance": "G2 nut gasket",
+   "colour": [
+    0.34,
+    0.34,
+    0.33,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 4507.739,
+   "pn": "G2",
+   "material": "silicone rubber 204 C, FDA",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "G6 nut centring band",
+   "instance": "G6 nut centring band",
+   "colour": [
+    0.34,
+    0.34,
+    0.33,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 844.36,
+   "pn": "G6",
+   "material": "silicone rubber 260 C (Zoro BULK-RS-S60-50)",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "BP-50(lid) nut lock screw M3 x 6 dog point",
+   "instance": "BP-50(lid) nut lock screw M3 x 6 dog point",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 35.539,
+   "pn": "BP-50(lid)",
+   "material": "stainless A2",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-C01 cartridge cap",
+   "instance": "M-C01 cartridge cap",
+   "colour": [
+    0.12,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 28300.885,
+   "pn": "M-C01",
+   "material": "aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-C02 nozzle ring",
+   "instance": "M-C02 nozzle ring",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 6168.125,
+   "pn": "M-C02",
+   "material": "acetal copolymer POM-C (JLCCNC), black",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "S4 nozzle ring pads (6)",
+   "instance": "S4 nozzle ring pads (6)",
+   "colour": [
+    0.34,
+    0.34,
+    0.33,
+    1.0
+   ],
+   "solids": 6,
+   "volume": 275.04,
+   "pn": "S4",
+   "material": "silicone tube 2 x 3",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "BP-06 carbon plug",
+   "instance": "BP-06 carbon plug",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 66610.655,
+   "pn": "BP-06",
+   "material": "activated-carbon honeycomb",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "G8 carbon wrap",
+   "instance": "G8 carbon wrap",
+   "colour": [
+    0.34,
+    0.34,
+    0.33,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 2740.503,
+   "pn": "G8",
+   "material": "silicone rubber",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-C04 filter frame",
+   "instance": "M-C04 filter frame",
+   "colour": [
+    0.8,
+    0.81,
+    0.83,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 5715.223,
+   "pn": "M-C04",
+   "material": "aluminium 6061-T6, clear anodise Type II, NO bead blasting",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "BP-05 pleat pack",
+   "instance": "BP-05 pleat pack",
+   "colour": [
+    0.95,
+    0.95,
+    0.92,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 41865.776,
+   "pn": "BP-05",
+   "material": "glass-fibre filter media 0.45",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "G7 filter frame band",
+   "instance": "G7 filter frame band",
+   "colour": [
+    0.88,
+    0.86,
+    0.82,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 1472.98,
+   "pn": "G7",
+   "material": "silicone rubber",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "S5 basket cord",
+   "instance": "S5 basket cord",
+   "colour": [
+    0.7,
+    0.2,
+    0.15,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 1349.301,
+   "pn": "S5",
+   "material": "silicone cord 70 Shore A",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-K01 basket",
+   "instance": "M-K01 basket",
+   "colour": [
+    0.8,
+    0.81,
+    0.83,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 24644.662,
+   "pn": "M-K01",
+   "material": "aluminium 6061-T6, clear anodise Type II, NO bead blasting",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "BP-28 flame-trap mesh",
+   "instance": "BP-28 flame-trap mesh",
+   "colour": [
+    0.55,
+    0.56,
+    0.58,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 2660.505,
+   "pn": "BP-28",
+   "material": "304 woven wire cloth 40 mesh",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-FW01 lower drum",
+   "instance": "M-FW01 lower drum",
+   "colour": [
+    0.16,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 26192.535,
+   "pn": "M-FW01",
+   "material": "MJF PA12, black, matte as printed",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-F01 inlet guard",
+   "instance": "M-F01 inlet guard",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 954.074,
+   "pn": "M-F01",
+   "material": "304 stainless 0.5, laser cut, deburred",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-F02 inlet sleeve",
+   "instance": "M-F02 inlet sleeve",
+   "colour": [
+    0.16,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 1192.626,
+   "pn": "M-F02",
+   "material": "MJF PA12, black",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-42 seal ring",
+   "instance": "BP-42 seal ring",
+   "colour": [
+    0.7,
+    0.2,
+    0.15,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 731.127,
+   "pn": "BP-42",
+   "material": "closed-cell silicone sponge (2.4 / 3.2 / 4.0 chosen at D1)",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-57 guard ring",
+   "instance": "BP-57 guard ring",
+   "colour": [
+    0.88,
+    0.86,
+    0.82,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 75.111,
+   "pn": "BP-57",
+   "material": "solid silicone 0.5",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-S01 column sleeve",
+   "instance": "M-S01 column sleeve",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 417.329,
+   "pn": "M-S01",
+   "material": "stainless steel SUS304, no finish (as machined, deburred)",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-16 column screws",
+   "instance": "BP-16 column screws",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 507.708,
+   "pn": "BP-16",
+   "material": "A2 stainless",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-T01 drum top",
+   "instance": "M-T01 drum top",
+   "colour": [
+    0.16,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 26444.741,
+   "pn": "M-T01",
+   "material": "MJF PA12, black, matte",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-18 column nuts",
+   "instance": "BP-18 column nuts",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 183.635,
+   "pn": "BP-18",
+   "material": "A2",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-18 collar nuts",
+   "instance": "BP-18 collar nuts",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 183.635,
+   "pn": "BP-18",
+   "material": "A2",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-42 pilaster pads",
+   "instance": "BP-42 pilaster pads",
+   "colour": [
+    0.7,
+    0.2,
+    0.15,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 66.63,
+   "pn": "BP-42",
+   "material": "closed-cell silicone sponge 3.2",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-T02 hat",
+   "instance": "M-T02 hat",
+   "colour": [
+    0.12,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 3876.106,
+   "pn": "M-T02",
+   "material": "aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting; seat, post tops and threads masked",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-50 fan motor",
+   "instance": "BP-50 fan motor",
+   "colour": [
+    0.15,
+    0.15,
+    0.16,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 7042.354,
+   "pn": "BP-50",
+   "material": "bought",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-50 motor leads",
+   "instance": "BP-50 motor leads",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 25.284,
+   "pn": "BP-50",
+   "material": "bought",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-59 motor screws",
+   "instance": "BP-59 motor screws",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 74.56,
+   "pn": "BP-59",
+   "material": "A2",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-FW03 hub cup",
+   "instance": "M-FW03 hub cup",
+   "colour": [
+    0.12,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 2160.287,
+   "pn": "M-FW03",
+   "material": "aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting; bore and threads masked",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-59 cup screws",
+   "instance": "BP-59 cup screws",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 2,
+   "volume": 30.997,
+   "pn": "BP-59",
+   "material": "A2",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-FW05 clamp ring",
+   "instance": "M-FW05 clamp ring",
+   "colour": [
+    0.12,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 526.448,
+   "pn": "M-FW05",
+   "material": "aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-59 clamp screws",
+   "instance": "BP-59 clamp screws",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 55.92,
+   "pn": "BP-59",
+   "material": "A2",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-FW02 wheel",
+   "instance": "M-FW02 wheel",
+   "colour": [
+    0.16,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 9313.399,
+   "pn": "M-FW02",
+   "material": "MJF PA12, black; printed standing on its back plate; two pieces",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-16 fan board screws",
+   "instance": "BP-16 fan board screws",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 6,
+   "volume": 278.004,
+   "pn": "BP-16",
+   "material": "A2",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-30 thermal pad",
+   "instance": "BP-30 thermal pad",
+   "colour": [
+    0.55,
+    0.55,
+    0.6,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 195.73,
+   "pn": "BP-30",
+   "material": "gap pad 0.5, 3 W/mK class, 150 C",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-G01 head base",
+   "instance": "M-G01 head base",
+   "colour": [
+    0.16,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 9103.216,
+   "pn": "M-G01",
+   "material": "MJF PA12, black, matte",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-G02 head cap",
+   "instance": "M-G02 head cap",
+   "colour": [
+    0.16,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 9434.814,
+   "pn": "M-G02",
+   "material": "MJF PA12, black, matte",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-G06 light arcs",
+   "instance": "M-G06 light arcs",
+   "colour": [
+    0.92,
+    0.92,
+    0.9,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 368.142,
+   "pn": "M-G06",
+   "material": "translucent resin (JLC3DP SLA) or natural PETG (home FDM): light diffuser, hidden under the cap",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-G03 button cap",
+   "instance": "M-G03 button cap",
+   "colour": [
+    0.16,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 1784.833,
+   "pn": "M-G03",
+   "material": "MJF PA12, black, matte",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-G05 spreader plate",
+   "instance": "M-G05 spreader plate",
+   "colour": [
+    0.85,
+    0.86,
+    0.88,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 1185.644,
+   "pn": "M-G05",
+   "material": "5052 aluminium 0.5, laser cut, deburred, edges broken, bright; polyimide tape on top",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-56 aerogel disc",
+   "instance": "BP-56 aerogel disc",
+   "colour": [
+    0.95,
+    0.95,
+    0.92,
+    1.0
+   ],
+   "solids": 2,
+   "volume": 1753.117,
+   "pn": "BP-56",
+   "material": "aerogel sheet 1.0",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-57 head silicone ring",
+   "instance": "BP-57 head silicone ring",
+   "colour": [
+    0.88,
+    0.86,
+    0.82,
+    1.0
+   ],
+   "solids": 2,
+   "volume": 290.855,
+   "pn": "BP-57",
+   "material": "solid silicone 0.5",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-52 battery pack",
+   "instance": "BP-52 battery pack",
+   "colour": [
+    0.55,
+    0.6,
+    0.75,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 19561.5,
+   "pn": "BP-52",
+   "material": "bought",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-S02 floor spacer",
+   "instance": "M-S02 floor spacer",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 136.791,
+   "pn": "M-S02",
+   "material": "stainless steel SUS304, no finish (as machined, deburred)",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-57 floor washers",
+   "instance": "BP-57 floor washers",
+   "colour": [
+    0.88,
+    0.86,
+    0.82,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 130.047,
+   "pn": "BP-57",
+   "material": "silicone",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-16 collar screws",
+   "instance": "BP-16 collar screws",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 8,
+   "volume": 572.178,
+   "pn": "BP-16",
+   "material": "A2",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-59 cap screws",
+   "instance": "BP-59 cap screws",
+   "colour": [
+    0.1,
+    0.1,
+    0.11,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 124.826,
+   "pn": "BP-59",
+   "material": "A2 stainless steel, black (black-oxide or black-coated)",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-59 post nuts",
+   "instance": "BP-59 post nuts",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 68.575,
+   "pn": "BP-59",
+   "material": "A2",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-G07 usb cover",
+   "instance": "M-G07 usb cover",
+   "colour": [
+    0.14,
+    0.14,
+    0.15,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 206.882,
+   "pn": "M-G07",
+   "material": "TPU 95A flexible filament, black (home FDM or JLC3DP)",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-52 battery wires",
+   "instance": "BP-52 battery wires",
+   "colour": [
+    0.8,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 11,
+   "volume": 110.307,
+   "pn": "BP-52",
+   "material": "pack wires",
+   "ok": true
+  },
+  {
+   "group": "Boards and wiring",
+   "name": "BP-54 head cable",
+   "instance": "BP-54 head cable",
+   "colour": [
+    0.92,
+    0.92,
+    0.88,
+    1.0
+   ],
+   "solids": 5,
+   "volume": 204.529,
+   "pn": "BP-54",
+   "material": "Molex 15134 class, 28 AWG",
+   "ok": true
+  },
+  {
+   "group": "Boards and wiring",
+   "name": "BP-55 supply wires",
+   "instance": "BP-55 supply wires",
+   "colour": [
+    0.8,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 8,
+   "volume": 89.227,
+   "pn": "BP-55",
+   "material": "22 AWG silicone wire",
+   "ok": true
+  },
+  {
+   "group": "Boards and wiring",
+   "name": "BP-55 J3 wire link",
+   "instance": "BP-55 J3 wire link",
+   "colour": [
+    0.8,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 5,
+   "volume": 27.043,
+   "pn": "BP-55",
+   "material": "22 AWG silicone wire",
+   "ok": true
+  },
+  {
+   "group": "Boards and wiring",
+   "name": "M-E02 fan board",
+   "instance": "M-E02 fan board",
+   "colour": [
+    0.1,
+    0.4,
+    0.2,
+    1.0
+   ],
+   "solids": 84,
+   "volume": 3814.111,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG",
+   "ok": true
+  },
+  {
+   "group": "Boards and wiring",
+   "name": "BP-54 fan board plugs",
+   "instance": "BP-54 fan board plugs",
+   "colour": [
+    0.92,
+    0.92,
+    0.88,
+    1.0
+   ],
+   "solids": 6,
+   "volume": 333.548,
+   "pn": "BP-54",
+   "material": "Molex 51021 housings on 28 AWG",
+   "ok": true
+  },
+  {
+   "group": "Boards and wiring",
+   "name": "M-E01 head board",
+   "instance": "M-E01 head board",
+   "colour": [
+    0.08,
+    0.08,
+    0.08,
+    1.0
+   ],
+   "solids": 538,
+   "volume": 5821.693,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, black mask",
+   "ok": true
+  }
+ ],
+ "problems": [],
+ "read_s": 23.2
+}

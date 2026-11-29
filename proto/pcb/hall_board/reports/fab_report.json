@@ -1,0 +1,430 @@
+{
+ "project": "/home/user/panhalo/proto/pcb/hall_board/P1_M-E03_hall-board.kicad_pro",
+ "date": "2026-11-28T17:15:31+00:00",
+ "kicad": "9.0.8",
+ "verdict": "PASS with items for a person to check",
+ "counts": {
+  "PASS": 39,
+  "WARN": 3,
+  "FAIL": 0,
+  "INFO": 2
+ },
+ "checks": [
+  {
+   "group": "rules",
+   "check": "rules file parses",
+   "status": "PASS",
+   "detail": "11 rules"
+  },
+  {
+   "group": "rules",
+   "check": "rules file matches tools/jlc/jlcpcb_2layer.kicad_dru",
+   "status": "PASS",
+   "detail": "missing: none; changed: none; project-only rules: none"
+  },
+  {
+   "group": "rules",
+   "check": "board-setup minimums not looser than jlc_rules.json",
+   "status": "PASS",
+   "detail": "all at or above"
+  },
+  {
+   "group": "schematic",
+   "check": "ERC (errors and warnings)",
+   "status": "PASS",
+   "detail": "0 findings"
+  },
+  {
+   "group": "board",
+   "check": "DRC (errors and warnings)",
+   "status": "PASS",
+   "detail": "0 findings"
+  },
+  {
+   "group": "board",
+   "check": "DRC: every connection routed",
+   "status": "PASS",
+   "detail": "0 unconnected"
+  },
+  {
+   "group": "board",
+   "check": "DRC: board matches schematic",
+   "status": "PASS",
+   "detail": "0 differences"
+  },
+  {
+   "group": "rules",
+   "check": "rules canary: DRC applies the custom JLC rules",
+   "status": "PASS",
+   "detail": "seeded fault (track on GND narrowed to 0.25 mm) was caught"
+  },
+  {
+   "group": "board",
+   "check": "copper layers",
+   "status": "PASS",
+   "detail": "2 in the board, 2 expected"
+  },
+  {
+   "group": "board",
+   "check": "drill/place origin at the outline's bottom-left corner",
+   "status": "PASS",
+   "detail": "origin (100.0, 106.0); outline left 100.0, bottom 106.0; board 26.0 x 12.0 mm"
+  },
+  {
+   "group": "board",
+   "check": "copper pours filled",
+   "status": "PASS",
+   "detail": "2 pours, 0 unfilled"
+  },
+  {
+   "group": "gerbers",
+   "check": "gerber files present",
+   "status": "PASS",
+   "detail": "missing: none; unexpected: none"
+  },
+  {
+   "group": "gerbers",
+   "check": "outline size and origin",
+   "status": "PASS",
+   "detail": "Gerber outline 26.000 x 12.000 mm from (0.000, 0.000); board file 26.000 x 12.000 mm from (0, 0)"
+  },
+  {
+   "group": "gerbers",
+   "check": "top copper: copper to board edge",
+   "status": "PASS",
+   "detail": "closest copper 0.300 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+  },
+  {
+   "group": "gerbers",
+   "check": "top copper: thinnest drawn line",
+   "status": "PASS",
+   "detail": "line widths used: [0.2, 0.3] mm (rule min 0.15 mm)"
+  },
+  {
+   "group": "gerbers",
+   "check": "bottom copper: copper to board edge",
+   "status": "PASS",
+   "detail": "closest copper 0.300 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+  },
+  {
+   "group": "gerbers",
+   "check": "bottom copper: thinnest drawn line",
+   "status": "PASS",
+   "detail": "line widths used: [0.2] mm (rule min 0.15 mm)"
+  },
+  {
+   "group": "gerbers",
+   "check": "top paste layer matches SMD parts",
+   "status": "PASS",
+   "detail": "20 paste openings; 5 SMD parts on top"
+  },
+  {
+   "group": "gerbers",
+   "check": "drill files present",
+   "status": "PASS",
+   "detail": "P1_M-E03_hall-board-NPTH.drl, P1_M-E03_hall-board-PTH.drl"
+  },
+  {
+   "group": "gerbers",
+   "check": "hole count equals the board's",
+   "status": "PASS",
+   "detail": "16 holes in the drill files, 16 in the board file (16 plated, 0 plain)"
+  },
+  {
+   "group": "gerbers",
+   "check": "every board hole is in the drill files at the same place, size and plating",
+   "status": "PASS",
+   "detail": "unmatched: none"
+  },
+  {
+   "group": "gerbers",
+   "check": "drill sizes within the rules",
+   "status": "PASS",
+   "detail": "sizes [0.3] mm; smallest plated 0.3, smallest plain None; rules: plated >= 0.3, plain >= 0.5, all <= 6.3"
+  },
+  {
+   "group": "gerbers",
+   "check": "every hole inside the outline",
+   "status": "PASS",
+   "detail": "0 outside"
+  },
+  {
+   "group": "gerbers",
+   "check": "zip for upload",
+   "status": "PASS",
+   "detail": "P1_M-E03_hall-board_gerbers.zip: P1_M-E03_hall-board-B_Cu.gbl, P1_M-E03_hall-board-B_Mask.gbs, P1_M-E03_hall-board-B_Paste.gbp, P1_M-E03_hall-board-B_Silkscreen.gbo, P1_M-E03_hall-board-Edge_Cuts.gm1, P1_M-E03_hall-board-F_Cu.gtl, P1_M-E03_hall-board-F_Mask.gts, P1_M-E03_hall-board-F_Paste.gtp, P1_M-E03_hall-board-F_Silkscreen.gto, P1_M-E03_hall-board-NPTH.drl, P1_M-E03_hall-board-PTH.drl"
+  },
+  {
+   "group": "bom",
+   "check": "every assembled part has an LCSC number",
+   "status": "PASS",
+   "detail": "5 parts in 5 lines; missing or malformed: none"
+  },
+  {
+   "group": "bom",
+   "check": "LCSC numbers checked against jlcpcb.com/parts",
+   "status": "WARN",
+   "detail": "5 not marked verified: C1, J1, J2, RT1, U1 (stock, price and the part behind each number must be confirmed on the website)"
+  },
+  {
+   "group": "bom",
+   "check": "basic vs extended parts",
+   "status": "INFO",
+   "detail": "1 basic lines, 4 extended or unmarked (JLC charges a set-up fee per extended part type; recalled, about USD 3 each)"
+  },
+  {
+   "group": "bom",
+   "check": "BOM and board hold the same parts",
+   "status": "PASS",
+   "detail": "only in BOM: none; only on board: none"
+  },
+  {
+   "group": "bom",
+   "check": "LCSC numbers the same in schematic and board",
+   "status": "PASS",
+   "detail": "all equal (update the board from the schematic if not)"
+  },
+  {
+   "group": "cpl",
+   "check": "placement file and JLC BOM hold the same parts",
+   "status": "PASS",
+   "detail": "5 placed; only in BOM: none; only placed: none"
+  },
+  {
+   "group": "cpl",
+   "check": "every placement inside the board outline",
+   "status": "PASS",
+   "detail": "outside: none (origin at the bottom-left corner, mm, Y up)"
+  },
+  {
+   "group": "cpl",
+   "check": "all parts on one side",
+   "status": "PASS",
+   "detail": "bottom-side parts: none (JLC's economic assembly places one side; recalled)"
+  },
+  {
+   "group": "cpl",
+   "check": "through-hole parts in the JLC order",
+   "status": "PASS",
+   "detail": "none: JLC fits these only on its standard assembly service, at extra cost per joint (recalled); otherwise mark JLC_Assemble = no and solder by hand"
+  },
+  {
+   "group": "cpl",
+   "check": "parts whose footprint origin is not the pad centre",
+   "status": "WARN",
+   "detail": "J1: origin (18.20, 9.40), pad centre (18.20, 8.80), used origin; J2: origin (16.32, 2.60), pad centre (16.32, 3.20), used origin. Check each in JLC's placement preview; correct with JLC_Offset"
+  },
+  {
+   "group": "cpl",
+   "check": "orientation to confirm in JLC's placement preview",
+   "status": "WARN",
+   "detail": "4 parts with a polarity or pin 1: J1 180, J2 0, RT1 270, U1 180. JLC's own footprints often differ from KiCad's by 90 or 180 degrees; fix with the JLC_Rotation field, never by hand in the CSV"
+  },
+  {
+   "group": "step",
+   "check": "every assembled part has a 3D model file",
+   "status": "PASS",
+   "detail": "missing: none"
+  },
+  {
+   "group": "step",
+   "check": "STEP export without missing-model messages",
+   "status": "PASS",
+   "detail": "0.64 MB"
+  },
+  {
+   "group": "step",
+   "check": "STEP imports into CadQuery",
+   "status": "PASS",
+   "detail": "6 solids, CadQuery 2.8.0"
+  },
+  {
+   "group": "step",
+   "check": "one solid or more per part model, plus the board",
+   "status": "PASS",
+   "detail": "6 solids for 5 part models + 1 board"
+  },
+  {
+   "group": "step",
+   "check": "box covers the board outline",
+   "status": "PASS",
+   "detail": "STEP box 26.00 x 12.00 x 4.20 mm (x -0.00..26.00, y -0.00..12.00, z 0.00..4.20); board 26.00 x 12.00 mm"
+  },
+  {
+   "group": "step",
+   "check": "board body size and thickness",
+   "status": "PASS",
+   "detail": "largest solid 26.00 x 12.00 x 0.710 mm, z 0.000..0.710; expected the dielectric, 0.710 mm (KiCad default (no stack-up in the board file)). KiCad's STEP body leaves out copper and mask: the real board is 0.8 mm nominal, so CAD fits must use the full thickness and its tolerance"
+  },
+  {
+   "group": "step",
+   "check": "board corner at the origin (same frame as the placement file)",
+   "status": "PASS",
+   "detail": "board body from (-0.00, -0.00); expected (0, 0): exported with --drill-origin"
+  },
+  {
+   "group": "step",
+   "check": "every part's model sits at its placement position",
+   "status": "PASS",
+   "detail": "parts with no model solid over their position: none"
+  },
+  {
+   "group": "step",
+   "check": "tallest part above the board top",
+   "status": "INFO",
+   "detail": "3.49 mm above the top face; 0.00 mm below the bottom face (leads, pegs)"
+  }
+ ],
+ "files": [
+  {
+   "file": "fab/P1_M-E03_hall-board.step",
+   "bytes": 644048,
+   "sha256": "a1f9d4596b34509bb41e4b80d5b04dcbec04ddeba046097f35ccc8ecaeb70fd0"
+  },
+  {
+   "file": "fab/P1_M-E03_hall-board_bom_full.csv",
+   "bytes": 1184,
+   "sha256": "98b72fffbf4703cfb8489bffa7051aeb0a22c34604e0c5588f75615572e5b5b9"
+  },
+  {
+   "file": "fab/P1_M-E03_hall-board_bom_jlc.csv",
+   "bytes": 313,
+   "sha256": "212ba050e9ef556648d3d49512e5e3adb8c0cc7b7d1716d8f02697aca15fa509"
+  },
+  {
+   "file": "fab/P1_M-E03_hall-board_cpl_jlc.csv",
+   "bytes": 168,
+   "sha256": "e57ebaa82799702e20a0bb358e5a327831e82ba914dfda357b6d1e05a0e39842"
+  },
+  {
+   "file": "fab/P1_M-E03_hall-board_gerbers.zip",
+   "bytes": 20431,
+   "sha256": "44a2c7431ce8744c4625acda67806037bad78a8e4fbdbe5e32c8c232ec298617"
+  },
+  {
+   "file": "fab/plots/P1_M-E03_hall-board_board_fab.pdf",
+   "bytes": 15774,
+   "sha256": "6769fdfddbb690d18a8cd462b2d65b65239e87a7a6d6977f652e927a69ced386"
+  },
+  {
+   "file": "fab/plots/P1_M-E03_hall-board_bottom.svg",
+   "bytes": 19997,
+   "sha256": "1aa57d099f02a8b1554165e6bcfc6932339f065cb394be5cafbde5587872212a"
+  },
+  {
+   "file": "fab/plots/P1_M-E03_hall-board_gerber_bottom_seen_from_top.png",
+   "bytes": 2859,
+   "sha256": "9c926897f62febb55be3fef75408d7e5deba139d30c789d1b26929156960c177"
+  },
+  {
+   "file": "fab/plots/P1_M-E03_hall-board_gerber_top.png",
+   "bytes": 5398,
+   "sha256": "e5ae11366e47d9e7933063ad52e5f83e84d6beceecbf9a822ce5a0520f7b2437"
+  },
+  {
+   "file": "fab/plots/P1_M-E03_hall-board_schematic.pdf",
+   "bytes": 118171,
+   "sha256": "3dfdee9d90f6ef0da6833d3749c03dc319da55bc9e370462f6dedf31700cbc98"
+  },
+  {
+   "file": "fab/plots/P1_M-E03_hall-board_top.svg",
+   "bytes": 55970,
+   "sha256": "84b1eedd95ac491fe2566aadfefcbc1359b7a3de2c4a0feebc08bc6efe0d02c2"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E03_hall-board-B_Cu.gbl",
+   "bytes": 9247,
+   "sha256": "9f710e802bc527b437b5dcdc57b07393ca243394be31d361f1b815dfda6c22c1"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E03_hall-board-B_Mask.gbs",
+   "bytes": 514,
+   "sha256": "f9bb97669b145a6ef17ef613ed09f2decf81ba788d8f4f2aed9099c48a0a8247"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E03_hall-board-B_Paste.gbp",
+   "bytes": 509,
+   "sha256": "e056fbdabaab4d587e2689b4489f4a6e0d190a7b0ed4ffb25539076e40629231"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E03_hall-board-B_Silkscreen.gbo",
+   "bytes": 8608,
+   "sha256": "14c38f4617c1f438622187cebead270dc8163fe8de5caecc88d718ebd41a7622"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E03_hall-board-Edge_Cuts.gm1",
+   "bytes": 951,
+   "sha256": "7e4d9411013a60fab9736e596e12ee3be311e9f9dc0b8c13dd03a3674aaafe76"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E03_hall-board-F_Cu.gtl",
+   "bytes": 27965,
+   "sha256": "63d1672cf8ea0fccb4d5dd77e7bfce8cd69bb426a81885929498aa8f3dcc1036"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E03_hall-board-F_Mask.gts",
+   "bytes": 2440,
+   "sha256": "3047f9e4f205d8830d4b3f5d200b3a627f44307d7221db48882c540ddc868fdb"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E03_hall-board-F_Paste.gtp",
+   "bytes": 2365,
+   "sha256": "7f71a22ca9af053631bf5a6c390e6e58c346716cc684c743d2c429372d08b644"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E03_hall-board-F_Silkscreen.gto",
+   "bytes": 10507,
+   "sha256": "bc535258b9abb6e1dc89a6a8d65255dbe525c96b669c6dc761f5712f5a8493b5"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E03_hall-board-NPTH-drl_map.gbr",
+   "bytes": 3738,
+   "sha256": "0cd576d9593b4fd6e6d57ce4345ffdf50f76215e9f9679a824cf3766759df51b"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E03_hall-board-NPTH.drl",
+   "bytes": 283,
+   "sha256": "85adf82909ab08917f8900be178f3b0540d68084770c727d496ef82653960ca7"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E03_hall-board-PTH-drl_map.gbr",
+   "bytes": 17298,
+   "sha256": "5366bcda89ca355bd8771490c63e44965ad3f7a739cced175ded6440bfe03dc0"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E03_hall-board-PTH.drl",
+   "bytes": 497,
+   "sha256": "37a527be30ecfc6640de8b61e6d409241efd7e67a4018659341ea918cdd4837d"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E03_hall-board-job.gbrjob",
+   "bytes": 2800,
+   "sha256": "f29ff810b85ab63f3b9f1b98681ef717d61312e0560bedbbf705608330b2eecc"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E03_hall-board_pos_kicad.csv",
+   "bytes": 455,
+   "sha256": "6c0080341e574ce68b445714d943db83bbb7e6b0ecfcde58d5615974d1a89181"
+  }
+ ],
+ "commands": [
+  "kicad-cli sch erc --format json --severity-all --exit-code-violations -o reports/erc.json P1_M-E03_hall-board.kicad_sch",
+  "kicad-cli pcb drc --format json --severity-all --schematic-parity --exit-code-violations -o reports/drc.json P1_M-E03_hall-board.kicad_pcb",
+  "kpython /home/user/panhalo/proto/pcb/tools/jlc/seed_fault.py /home/user/panhalo/proto/pcb/_canary_P1_M-E03_hall-board/P1_M-E03_hall-board.kicad_pcb power_track_0p25",
+  "kicad-cli pcb drc --format json --severity-error -o /home/user/panhalo/proto/pcb/hall_board/reports/rules_canary_drc.json /home/user/panhalo/proto/pcb/_canary_P1_M-E03_hall-board/P1_M-E03_hall-board.kicad_pcb",
+  "kpython /home/user/panhalo/proto/pcb/tools/jlc/board_info.py P1_M-E03_hall-board.kicad_pcb /home/user/panhalo/proto/pcb/hall_board/reports/board_info.json",
+  "kicad-cli pcb export gerbers -o fab/gerbers/ --layers F.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts --subtract-soldermask --no-x2 --no-netlist --use-drill-file-origin --precision 6 P1_M-E03_hall-board.kicad_pcb",
+  "kicad-cli pcb export drill -o fab/gerbers/ --format excellon --drill-origin plot --excellon-units mm --excellon-zeros-format decimal --excellon-oval-format alternate --excellon-separate-th --generate-map --map-format gerberx2 P1_M-E03_hall-board.kicad_pcb",
+  "kpython -I -W ignore /home/user/panhalo/proto/pcb/tools/jlc/check_gerbers.py fab/gerbers reports/board_info.json /home/user/panhalo/proto/pcb/tools/jlc/jlc_rules.json 2 reports/gerber_check.json",
+  "kicad-cli sch export bom -o fab/P1_M-E03_hall-board_bom_full.csv --fields Value,Reference,Footprint,LCSC,${QUANTITY},MPN,Manufacturer,JLC_Tier,LCSC_Status,JLC_Assemble,JLC_Rotation --labels Value,Reference,Footprint,LCSC,Qty,MPN,Manufacturer,JLC_Tier,LCSC_Status,JLC_Assemble,JLC_Rotation --group-by Value,Footprint,LCSC,JLC_Assemble --ref-range-delimiter  --exclude-dnp P1_M-E03_hall-board.kicad_sch",
+  "kicad-cli pcb export pos -o fab/gerbers/P1_M-E03_hall-board_pos_kicad.csv --format csv --units mm --side both --use-drill-file-origin --exclude-dnp P1_M-E03_hall-board.kicad_pcb",
+  "kicad-cli pcb export step --force --subst-models --no-dnp --drill-origin -o /home/user/panhalo/proto/pcb/hall_board/fab/P1_M-E03_hall-board.step P1_M-E03_hall-board.kicad_pcb",
+  "python3 /home/user/panhalo/proto/pcb/tools/jlc/check_step.py /home/user/panhalo/proto/pcb/hall_board/fab/P1_M-E03_hall-board.step reports/board_info.json reports/step_check.json",
+  "kicad-cli pcb export svg -o fab/plots/P1_M-E03_hall-board_top.svg --layers F.Cu,F.Paste,F.Silkscreen,F.Mask,Edge.Cuts --mode-single --page-size-mode 2 --exclude-drawing-sheet P1_M-E03_hall-board.kicad_pcb",
+  "kicad-cli pcb export svg -o fab/plots/P1_M-E03_hall-board_bottom.svg --layers B.Cu,B.Silkscreen,B.Mask,Edge.Cuts --mode-single --page-size-mode 2 --mirror --exclude-drawing-sheet P1_M-E03_hall-board.kicad_pcb",
+  "kicad-cli pcb export pdf -o fab/plots/P1_M-E03_hall-board_board_fab.pdf --layers F.Fab,F.Silkscreen,Edge.Cuts P1_M-E03_hall-board.kicad_pcb",
+  "kicad-cli sch export pdf -o fab/plots/P1_M-E03_hall-board_schematic.pdf P1_M-E03_hall-board.kicad_sch",
+  "k9root gerbv --export=png --dpi=400 --border=2 --background=#202020 --output=fab/plots/P1_M-E03_hall-board_gerber_top.png --foreground=#c0c0c0 fab/gerbers/P1_M-E03_hall-board-Edge_Cuts.gm1 --foreground=#ffffff fab/gerbers/P1_M-E03_hall-board-F_Silkscreen.gto --foreground=#d4a017 fab/gerbers/P1_M-E03_hall-board-F_Cu.gtl --foreground=#000000 fab/gerbers/P1_M-E03_hall-board-PTH.drl fab/gerbers/P1_M-E03_hall-board-NPTH.drl",
+  "k9root gerbv --export=png --dpi=400 --border=2 --background=#202020 --output=fab/plots/P1_M-E03_hall-board_gerber_bottom_seen_from_top.png --foreground=#c0c0c0 fab/gerbers/P1_M-E03_hall-board-Edge_Cuts.gm1 --foreground=#ffffff fab/gerbers/P1_M-E03_hall-board-B_Silkscreen.gbo --foreground=#d4a017 fab/gerbers/P1_M-E03_hall-board-B_Cu.gbl --foreground=#000000 fab/gerbers/P1_M-E03_hall-board-PTH.drl fab/gerbers/P1_M-E03_hall-board-NPTH.drl"
+ ]
+}

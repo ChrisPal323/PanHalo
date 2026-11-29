@@ -1,0 +1,122 @@
+{
+  "_what": "Design rules used for PanHalo boards made by JLCPCB (standard process, no extra-cost options). Units: mm.",
+  "_status": "JLCPCB's capability values below are RECALLED, not checked on jlcpcb.com in this workspace (no web access). The 'use' values are deliberately looser than the recalled JLC limits, so a small error in memory does not make a board unbuildable. Check https://jlcpcb.com/capabilities/pcb-capabilities before the first order and tighten or loosen here, never in a single project.",
+  "jlc_recalled_limits": {
+    "track_width_min_1_2_layer": 0.127,
+    "track_width_min_4_6_layer": 0.09,
+    "clearance_min_1_2_layer": 0.127,
+    "clearance_min_4_6_layer": 0.09,
+    "via_drill_min": 0.3,
+    "via_drill_min_multilayer_note": "0.2 mm (and 0.15 mm at extra cost) is offered for 4+ layers; not used here",
+    "via_diameter_min": 0.5,
+    "pth_drill_min": 0.2,
+    "pth_annular_ring_min": 0.13,
+    "npth_drill_min": 0.5,
+    "drill_max": 6.3,
+    "hole_to_hole_min": 0.5,
+    "copper_to_edge_min_routed": 0.2,
+    "copper_to_edge_min_vcut": 0.4,
+    "silk_line_min": 0.153,
+    "silk_text_height_min": 1.0,
+    "solder_mask_web_min_green": 0.1,
+    "board_thickness_default": 1.6,
+    "outer_copper_default_oz": 1,
+    "assembly_min_board_note": "about 10 x 10 mm; smaller boards need panel rails (recalled, unconfirmed)",
+    "plated_slot_width_min": 0.5
+  },
+  "use": {
+    "2layer": {
+      "min_track_width": 0.15,
+      "min_clearance": 0.15,
+      "min_via_diameter": 0.6,
+      "min_via_drill": 0.3,
+      "min_via_annular_width": 0.15,
+      "min_pth_annular_width": 0.15,
+      "min_through_hole_diameter": 0.3,
+      "min_npth_diameter": 0.5,
+      "max_drill": 6.3,
+      "min_hole_to_hole": 0.5,
+      "min_hole_clearance": 0.25,
+      "min_copper_edge_clearance": 0.3,
+      "min_silk_clearance": 0.0,
+      "min_text_height": 1.0,
+      "min_text_thickness": 0.15,
+      "solder_mask_min_web": 0.1,
+      "zone_clearance": 0.3,
+      "zone_min_width": 0.25
+    },
+    "4layer": {
+      "min_track_width": 0.127,
+      "min_clearance": 0.127,
+      "min_via_diameter": 0.6,
+      "min_via_drill": 0.3,
+      "min_via_annular_width": 0.15,
+      "min_pth_annular_width": 0.15,
+      "min_through_hole_diameter": 0.3,
+      "min_npth_diameter": 0.5,
+      "max_drill": 6.3,
+      "min_hole_to_hole": 0.5,
+      "min_hole_clearance": 0.25,
+      "min_copper_edge_clearance": 0.3,
+      "min_silk_clearance": 0.0,
+      "min_text_height": 1.0,
+      "min_text_thickness": 0.15,
+      "solder_mask_min_web": 0.1,
+      "zone_clearance": 0.3,
+      "zone_min_width": 0.25
+    }
+  },
+  "netclasses": {
+    "Default": {
+      "track_width": 0.2,
+      "clearance": 0.2,
+      "via_diameter": 0.6,
+      "via_drill": 0.3
+    },
+    "Power": {
+      "track_width": 0.5,
+      "clearance": 0.2,
+      "via_diameter": 0.8,
+      "via_drill": 0.4,
+      "patterns": [
+        "GND",
+        "VBUS",
+        "+3V3",
+        "+5V",
+        "+12V",
+        "VBAT*",
+        "VSYS",
+        "VIN*",
+        "PACK*"
+      ]
+    },
+    "HighCurrent": {
+      "track_width": 1.0,
+      "clearance": 0.25,
+      "via_diameter": 0.8,
+      "via_drill": 0.4,
+      "patterns": [
+        "BAT_*",
+        "VBAT_SW",
+        "FAN_12V",
+        "SW_*"
+      ]
+    },
+    "USB": {
+      "track_width": 0.2,
+      "clearance": 0.15,
+      "via_diameter": 0.6,
+      "via_drill": 0.3,
+      "diff_pair_width": 0.2,
+      "diff_pair_gap": 0.15,
+      "patterns": [
+        "USB_D*"
+      ]
+    }
+  },
+  "class_min_track_width": {
+    "_why": "DRC rule: an autorouter neck-down may not go below these on current-carrying nets. 1 oz outer copper, about 10 C rise (IPC-2221 estimate).",
+    "Power": 0.3,
+    "HighCurrent": 0.8
+  }
+}

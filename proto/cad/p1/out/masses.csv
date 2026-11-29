@@ -1,0 +1,84 @@
+pn,name,variant,half,owner,level,process,material,volume_cm3,density,mass_g,basis,in_assembly
+M-D01,glass-dome,,lid,lid,real,GLASS,tempered soda-lime glass,211.194,2.5,527.99,CAD volume x density,True
+M-D02,seat-ring,,lid,lid,real,CNC_AL,"aluminium 6061-T651 plate, clear anodise Type II 8-15 um, NO bead blasting",70.091,2.7,189.25,CAD volume x density,True
+M-D05,top-ring,,lid,lid,real,CNC_AL,"aluminium 6061-T651 plate, clear anodise Type II 8-15 um, NO bead blasting",23.085,2.7,62.33,CAD volume x density,True
+BP-17,rim-screws,,lid,lid,real,BOUGHT,stainless A2,1.101,,7.79,fixed (bought or estimate),True
+S1,pan-silicone,,lid,lid,real,CUT,"silicone rubber 230 C, food grade (RS PRO 205-543)",68.504,1.15,78.78,CAD volume x density,True
+S2,seat-gasket,,lid,lid,real,CUT,"silicone rubber 232 C, FDA (Zoro BULK-RS-S60CLRFDA-9)",14.398,1.15,16.56,CAD volume x density,True
+S3,edge-tube,,lid,lid,real,CUT,"silicone tube 70 Shore A, 216 C, FDA (Zoro ZUSA-HT-3667)",10.918,1.15,16.08,fixed (bought or estimate),True
+M-H01,hub,,lid,lid,real,CNC_AL,"aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting",13.698,2.7,36.98,CAD volume x density,True
+M-H02,clamp-nut,,lid,lid,real,CNC_AL,"aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting",17.352,2.7,46.85,CAD volume x density,True
+G1,hub-gasket,,lid,lid,real,CUT,"silicone rubber 232 C, FDA",1.837,1.15,2.11,CAD volume x density,True
+S7,hub-spring-ring,,lid,lid,real,CUT,silicone tube 2 x 3,1.623,1.15,1.36,fixed (bought or estimate),True
+G2,nut-gasket,,lid,lid,real,CUT,"silicone rubber 204 C, FDA",4.508,1.15,5.18,CAD volume x density,True
+G6,centring-band,,lid,lid,real,CUT,silicone rubber 260 C (Zoro BULK-RS-S60-50),0.844,1.15,0.97,CAD volume x density,True
+BP-50(lid),lock-screw,,lid,lid,real,BOUGHT,stainless A2,0.036,,0.3,fixed (bought or estimate),True
+M-C01,cap,,lid,lid,real,CNC_AL,"aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting",28.301,2.7,76.41,CAD volume x density,True
+M-C02,nozzle-ring,,lid,lid,real,CNC_PLASTIC,"acetal copolymer POM-C (JLCCNC), black",6.168,1.41,8.7,CAD volume x density,True
+S4,ring-pads,,lid,lid,real,CUT,silicone tube 2 x 3,0.275,1.15,0.22,fixed (bought or estimate),True
+BP-06,carbon-plug,,lid,lid,real,BOUGHT,activated-carbon honeycomb,66.611,,24.5,fixed (bought or estimate),True
+G8,carbon-wrap,,lid,lid,real,CUT,silicone rubber,2.741,1.15,3.15,CAD volume x density,True
+M-C04,filter-frame,,lid,lid,real,CNC_AL,"aluminium 6061-T6, clear anodise Type II, NO bead blasting",5.715,2.7,15.43,CAD volume x density,True
+BP-05,pleat-pack,,lid,lid,real,BOUGHT,glass-fibre filter media 0.45,41.866,,21.0,fixed (bought or estimate),True
+G7,frame-band,,lid,lid,real,CUT,silicone rubber,1.473,1.15,1.69,CAD volume x density,True
+S5,basket-cord,,lid,lid,real,CUT,silicone cord 70 Shore A,1.349,1.15,1.55,CAD volume x density,True
+M-K01,basket,,lid,lid,real,CNC_AL,"aluminium 6061-T6, clear anodise Type II, NO bead blasting",24.645,2.7,66.54,CAD volume x density,True
+BP-28,mesh-sleeve,,lid,lid,real,CUT,304 woven wire cloth 40 mesh,2.661,2.379,6.33,CAD volume x density,True
+M-FW01,lower-drum,,puck,puck,real,MJF,"MJF PA12, black, matte as printed",26.193,1.01,26.45,CAD volume x density,True
+M-F01,inlet-guard,,puck,puck,real,SHEET,"304 stainless 0.5, laser cut, deburred",0.954,7.93,7.57,CAD volume x density,True
+M-F02,inlet-sleeve,,puck,puck,real,MJF,"MJF PA12, black",1.193,1.01,1.2,CAD volume x density,True
+BP-42,seal-ring,,puck,puck,real,CUT,closed-cell silicone sponge (2.4 / 3.2 / 4.0 chosen at D1),0.731,0.5,0.37,CAD volume x density,True
+BP-57,guard-ring,,puck,puck,real,CUT,solid silicone 0.5,0.075,1.15,0.09,CAD volume x density,True
+M-S01,column-sleeve,,puck,puck,real,CNC_STEEL,"stainless steel SUS304, no finish (as machined, deburred)",0.417,7.93,3.31,CAD volume x density,True
+BP-16,column-screws,,puck,puck,real,BOUGHT,A2 stainless,0.508,,2.85,fixed (bought or estimate),True
+M-T01,drum-top,,puck,puck,real,MJF,"MJF PA12, black, matte",26.435,1.01,26.7,CAD volume x density,True
+BP-18,column-nuts,,puck,puck,real,BOUGHT,A2,0.184,,1.0,fixed (bought or estimate),True
+BP-18,collar-nuts,,puck,puck,real,BOUGHT,A2,0.184,,1.0,fixed (bought or estimate),True
+BP-42,pilaster-pads,,puck,puck,real,CUT,closed-cell silicone sponge 3.2,0.067,0.5,0.03,CAD volume x density,True
+M-T02,hat,nominal,puck,puck,real,CNC_AL,"aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting; seat, post tops and threads masked",3.876,2.7,10.47,CAD volume x density,True
+BP-50,motor,,puck,skeleton,envelope,BOUGHT,bought,7.042,,16.6,fixed (bought or estimate),True
+BP-50,motor-leads,,puck,skeleton,envelope,BOUGHT,bought,0.025,,0.0,fixed (bought or estimate),True
+BP-59,motor-screws,,puck,skeleton,envelope,BOUGHT,A2,0.075,,0.56,fixed (bought or estimate),True
+M-FW03,hub-cup,,puck,puck,real,CNC_AL,"aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting; bore and threads masked",2.16,2.7,5.83,CAD volume x density,True
+BP-59,cup-screws,,puck,puck,envelope,BOUGHT,A2,0.031,,0.24,fixed (bought or estimate),True
+M-FW05,clamp-ring,,puck,puck,real,CNC_AL,"aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting",0.526,2.7,1.42,CAD volume x density,True
+BP-59,clamp-screws,,puck,puck,real,BOUGHT,A2,0.056,,0.42,fixed (bought or estimate),True
+M-FW02,wheel,,puck,puck,real,MJF,"MJF PA12, black; printed standing on its back plate; two pieces",9.313,1.01,9.41,CAD volume x density,True
+BP-16,fan-board-screws,,puck,puck,real,BOUGHT,A2,0.278,,1.48,fixed (bought or estimate),True
+BP-30,thermal-pad,,puck,puck,real,CUT,"gap pad 0.5, 3 W/mK class, 150 C",0.196,2.5,0.49,CAD volume x density,True
+M-G01,head-base,,puck,puck,real,MJF,"MJF PA12, black, matte",9.103,1.01,9.19,CAD volume x density,True
+M-G02,head-cap,,puck,puck,real,MJF,"MJF PA12, black, matte",9.435,1.01,9.53,CAD volume x density,True
+M-G06,light-arcs,,puck,puck,real,RESIN,"translucent resin (JLC3DP SLA) or natural PETG (home FDM): light diffuser, hidden under the cap",0.368,1.2,0.44,CAD volume x density,True
+M-G03,button-cap,,puck,puck,real,MJF,"MJF PA12, black, matte",1.785,1.01,1.8,CAD volume x density,True
+M-G05,spreader-plate,,puck,puck,real,SHEET,"5052 aluminium 0.5, laser cut, deburred, edges broken, bright; polyimide tape on top",1.186,2.7,3.2,CAD volume x density,True
+BP-56,aerogel-disc,,puck,puck,real,CUT,aerogel sheet 1.0,1.753,0.2,0.35,CAD volume x density,True
+BP-57,head-silicone-ring,,puck,puck,real,CUT,solid silicone 0.5,0.291,1.15,0.33,CAD volume x density,True
+BP-52,pack,,puck,puck,envelope,BOUGHT,bought,19.561,,35.0,fixed (bought or estimate),True
+M-S02,floor-spacer,,puck,puck,real,CNC_STEEL,"stainless steel SUS304, no finish (as machined, deburred)",0.137,7.93,1.08,CAD volume x density,True
+BP-57,floor-washers,,puck,puck,real,CUT,silicone,0.13,1.15,0.15,CAD volume x density,True
+BP-16,collar-screws,,puck,puck,real,BOUGHT,A2,0.572,,3.66,fixed (bought or estimate),True
+BP-59,cap-screws,,puck,puck,real,BOUGHT,"A2 stainless steel, black (black-oxide or black-coated)",0.125,,0.88,fixed (bought or estimate),True
+BP-59,post-nuts,,puck,puck,real,BOUGHT,A2,0.069,,0.4,fixed (bought or estimate),True
+M-G07,usb-cover,,puck,puck,real,FDM_TPU,"TPU 95A flexible filament, black (home FDM or JLC3DP)",0.207,1.2,0.25,CAD volume x density,True
+BP-54,head-cable,,board,puck,envelope,BOUGHT,"Molex 15134 class, 28 AWG",0.205,,1.2,fixed (bought or estimate),True
+BP-55,supply-wires,,board,puck,envelope,BOUGHT,22 AWG silicone wire,0.089,,1.4,fixed (bought or estimate),True
+BP-52,pack-wires,,puck,puck,envelope,BOUGHT,pack wires,0.11,,0.0,fixed (bought or estimate),True
+BP-55,J3-wire-link,,board,puck,envelope,BOUGHT,22 AWG silicone wire,0.027,,0.15,fixed (bought or estimate),True
+M-E02,fan-board,,board,board,real,PCB,"FR-4 TG170 1.0, 4 layers, ENIG",3.814,,11.1,fixed (bought or estimate),True
+BP-54,fan-board-plugs,,board,puck,envelope,BOUGHT,Molex 51021 housings on 28 AWG,0.334,,0.0,fixed (bought or estimate),True
+M-E01,head-board,,board,board,real,PCB,"FR-4 TG155 1.0, 4 layers, ENIG, black mask",5.822,,14.0,fixed (bought or estimate),True
+S2b,seat-shim-0.8,shim,lid,lid,real,CUT,silicone rubber,7.151,1.15,8.22,CAD volume x density,False
+M-X03A,template-A,,lid,lid,real,SHEET,"aluminium 5052, 1.5 mm, laser cut, deburred",52.136,2.7,140.77,CAD volume x density,False
+M-X03B,template-B,,lid,lid,real,SHEET,"aluminium 5052, 1.5 mm, laser cut, deburred",14.47,2.7,39.07,CAD volume x density,False
+M-X03C,template-C,,lid,lid,real,SHEET,"aluminium 5052, 1.5 mm, laser cut, deburred",1.96,2.7,5.29,CAD volume x density,False
+M-X03D,template-D,,lid,lid,real,SHEET,"aluminium 5052, 1.5 mm, laser cut, deburred",7.988,2.7,21.57,CAD volume x density,False
+M-X03E,template-E,,lid,lid,real,SHEET,"aluminium 5052, 1.5 mm, laser cut, deburred",4.064,2.7,10.97,CAD volume x density,False
+M-X01,disc-guide,,lid,lid,real,SHEET,"aluminium 5052, 1.5 mm, laser cut, deburred",22.436,2.7,60.58,CAD volume x density,False
+M-X06a,hub-spanner,,lid,lid,real,SHEET,"stainless 304, 2.0 mm, laser cut, deburred",14.413,7.93,114.3,CAD volume x density,False
+M-X06b,nut-key,,lid,lid,real,SHEET,"stainless 304, 2.0 mm, laser cut and one bend (inside R 2.0)",18.472,7.93,146.48,CAD volume x density,False
+M-X02a,press-female,,lid,lid,real,MJF,"PA12 (JLC3DP MJF, black)",264.938,1.01,267.59,CAD volume x density,False
+M-X02b,press-male,,lid,lid,real,MJF,"PA12 (JLC3DP MJF, black)",262.476,1.01,265.1,CAD volume x density,False
+M-X02c,press-holding-comb,,lid,lid,real,MJF,"PA12 (JLC3DP MJF, black)",9.59,1.01,9.69,CAD volume x density,False
+M-X04a,coring-base,,lid,lid,real,MJF,"PA12 (JLC3DP MJF, black)",58.373,1.01,58.96,CAD volume x density,False
+M-X04b,coring-guide,,lid,lid,real,MJF,"PA12 (JLC3DP MJF, black)",72.381,1.01,73.11,CAD volume x density,False
+M-G07,usb-cover-open,open,puck,puck,real,FDM_TPU,"TPU 95A flexible filament, black",0.206,1.2,0.25,CAD volume x density,False

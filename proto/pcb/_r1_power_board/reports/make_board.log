@@ -1,0 +1,170 @@
+ground fan-out: 48 vias, 4 pads without one
+   C24.2 -> NO VIA
+   C33.2 -> NO VIA
+   R6.2 -> NO VIA
+   U5.3 -> NO VIA
+router neck-downs: 12 tracks widened or removed (reports/thin_tracks.txt)
+unconnected after pours: 31
+maze: +12V_BOOST: joined [R5.1] with 4.0 mm, 1 via(s), width 0.3
+maze: +12V_FAN: joined [U6.9, U6.10, U6.11, C33.1, R14.2, C34.1, NT2.1] with 2.8 mm, 1 via(s), width 0.3
+maze: +12V_FAN: joined [U6.9, U6.10, U6.11, C33.1, C35.2, R14.2, C34.1, NT2.1] with 0.9 mm, 0 via(s), width 0.3
+maze: +3V3_SW: joined [C21.1, J1.12, J1.12, J1.12, C16.1] with 1.2 mm, 0 via(s), width 0.2
+maze: +3V3_SW: joined [U4.8, C21.1, J1.12, J1.12, J1.12, C16.1] with 23.0 mm, 1 via(s), width 0.2
+maze: +3V3_SW: joined [C17.1, U5.1, U5.8] with 3.9 mm, 1 via(s), width 0.2; ripped up parts of ['ADC_NTC']
+maze: +3V3_SW: joined [R8.1] with 18.1 mm, 0 via(s), width 0.2
+maze: +3V3_SW: joined [U3.4] with 8.5 mm, 0 via(s), width 0.2
+maze: ADC_NTC: joined [U5.4] with 1.0 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: BOOST_SS: joined [U1.10] with 0.7 mm, 0 via(s), width 0.2
+maze: CART: joined [TP9.1, R15.2] with 27.3 mm, 1 via(s), width 0.2
+maze: FAN_EN: joined [U1.2, U2.3, Q3.1] with 8.0 mm, 0 via(s), width 0.2
+maze: FAN_PWM: joined [TP15.1] with 30.9 mm, 4 via(s), width 0.2; ripped up parts of ['MOT_CP', 'MOT_SDA']
+maze: FAN_PWM_OD: joined [Q1.3] with 29.5 mm, 3 via(s), width 0.2; ripped up parts of ['+3V3_SW', 'FAN_EN', 'MOT_AVDD', 'MOT_SDA']
+maze: MOT_AVDD: joined [TP11.1] with 2.9 mm, 0 via(s), width 0.2
+maze: MOT_AVDD: joined [C37.1] with 1.0 mm, 0 via(s), width 0.2; ripped up parts of ['MOT_SPEED']
+maze: MOT_AVDD: joined [U6.27, C37.1] with 6.8 mm, 2 via(s), width 0.2; ripped up parts of ['MOT_SPEED']
+maze: MOT_AVDD: joined [U6.27, C37.1, R30.1] with 22.4 mm, 1 via(s), width 0.2; ripped up parts of ['FAN_PWM', 'FAN_PWM_OD']
+maze: MOT_CP: joined [U6.8] with 5.5 mm, 1 via(s), width 0.2
+maze: MOT_FB_BK: joined [C40.1] with 1.3 mm, 0 via(s), width 0.2
+maze: MOT_SCL: joined [U6.31] with 26.5 mm, 1 via(s), width 0.2; ripped up parts of ['+12V_FAN', '+3V3_SW', 'MOT_SDA']
+maze: MOT_SDA: joined [R39.2] with 7.9 mm, 1 via(s), width 0.2; ripped up parts of ['FAN_PWM']
+maze: MOT_SDA: joined [Q4.2] with 6.4 mm, 2 via(s), width 0.2; ripped up parts of ['FAN_PWM_OD', 'MOT_AVDD', 'SDA']
+maze: MOT_SPEED: joined [U6.28] with 1.3 mm, 1 via(s), width 0.2; ripped up parts of ['MOT_FG']
+maze: NTC_EXH: joined [J1.8, J1.8, J1.8] with 18.9 mm, 0 via(s), width 0.2
+maze: NTC_EXH: joined [TP10.1, R17.1] with 26.1 mm, 1 via(s), width 0.2
+maze: PWM_GATE: joined [Q1.1] with 9.8 mm, 2 via(s), width 0.2; ripped up parts of ['+12V_BOOST']
+maze: SCL: joined [U4.2] with 7.6 mm, 0 via(s), width 0.2
+maze: SCL: joined [U3.5] with 17.1 mm, 2 via(s), width 0.2; ripped up parts of ['+3V3_SW', 'SENSE_P']
+maze: SDA: joined [U5.9, U3.6] with 27.6 mm, 2 via(s), width 0.2; ripped up parts of ['FAN_PWM', 'SENSE_N']
+maze: SDA: joined [U4.1, J1.10, J1.10, J1.10] with 38.5 mm, 3 via(s), width 0.2
+maze: SENSE_N: joined [NT2.2, NT2.shape] with 0.8 mm, 0 via(s), width 0.2
+maze: SENSE_P: joined [U3.1] with 13.2 mm, 2 via(s), width 0.2; ripped up parts of ['+3V3_SW', 'NTC_EXH']
+maze: TACH_RAW: joined [Q2.3, R11.2, C18.1] with 34.7 mm, 4 via(s), width 0.2; ripped up parts of ['MOT_AVDD']
+maze: TSTAT_A: joined [R19.1] with 43.6 mm, 4 via(s), width 0.3
+maze: VBAT_SW: joined [TP1.1] with 6.1 mm, 1 via(s), width 0.3
+maze: VBAT_SW: joined [R21.1] with 26.6 mm, 2 via(s), width 0.3
+maze: +3V3_SW: joined [U4.8, C21.1, J1.12, J1.12, J1.12, C16.1] with 11.8 mm, 3 via(s), width 0.2; ripped up parts of ['MOT_AVDD', 'TACH_RAW']
+maze: +3V3_SW: joined [R8.1] with 0.2 mm, 0 via(s), width 0.2
+maze: +3V3_SW: joined [C17.1, U5.1, U5.8] with 0.1 mm, 1 via(s), width 0.2
+maze: +3V3_SW: joined [U3.4] with 10.8 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: FAN_EN: joined [TP5.1] with 22.9 mm, 1 via(s), width 0.2
+maze: FAN_PWM: joined [TP15.1] with 14.3 mm, 3 via(s), width 0.2; ripped up parts of ['MOT_NFAULT', 'SDA']
+maze: FAN_PWM: joined [R9.1] with 15.1 mm, 1 via(s), width 0.2; ripped up parts of ['MOT_SCL', 'TACH_RAW']
+maze: FAN_PWM_OD: joined [Q1.3] with 27.6 mm, 4 via(s), width 0.2; ripped up parts of ['MOT_SCL']
+maze: +12V_FAN: joined [TP4.1] with 11.4 mm, 2 via(s), width 0.3; ripped up parts of ['MOT_SCL']
+maze: MOT_AVDD: joined [U6.27, C37.1, R30.1] with 12.2 mm, 3 via(s), width 0.2; ripped up parts of ['MOT_FG', 'MOT_NFAULT', 'MOT_SCL']
+maze: MOT_FG: joined [U6.29] with 1.5 mm, 1 via(s), width 0.2; ripped up parts of ['MOT_SPEED']
+maze: +12V_BOOST: joined [TP2.1] with 1.8 mm, 0 via(s), width 0.3
+maze: NTC_EXH: joined [TP10.1, R17.1] with 7.9 mm, 0 via(s), width 0.2
+maze: TACH_RAW: joined [Q2.3, R11.2, C18.1] with 13.8 mm, 2 via(s), width 0.2; ripped up parts of ['+12V_FAN', '+3V3_SW', 'FAN_PWM_OD']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: MOT_NFAULT: joined [R34.2] with 0.8 mm, 1 via(s), width 0.2
+maze: MOT_NFAULT: joined [U6.40, R34.2] with 6.7 mm, 0 via(s), width 0.2
+maze: SDA: joined [Q4.3] with 0.1 mm, 1 via(s), width 0.2
+maze: MOT_SCL: joined [U6.31] with 19.5 mm, 1 via(s), width 0.2
+maze: MOT_SPEED: joined [R32.1] with 2.4 mm, 0 via(s), width 0.2
+maze: +12V_FAN: joined [TP4.1] with 5.7 mm, 0 via(s), width 0.3
+maze: +3V3_SW: joined [U4.8, C21.1, J1.12, J1.12, J1.12, C16.1] with 27.8 mm, 0 via(s), width 0.2
+maze: FAN_PWM_OD: joined [Q1.3] with 1.7 mm, 0 via(s), width 0.2
+maze: GND: [C24.2] joined to the plane with 1.7 mm of track, 2 new via(s)
+maze: GND: [U2.9, U2.9, U2.9, U2.9] joined to the plane with 0.5 mm of track, 1 new via(s)
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: ADC_TSTAT: joined [U5.6] with 6.2 mm, 0 via(s), width 0.2
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: TSTAT_A: joined [R19.1] with 4.1 mm, 1 via(s), width 0.3
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+01:24:20: Debug: Adding duplicate image handler for 'PNG file'
+01:24:20: Debug: Adding duplicate image handler for 'JPEG file'
+01:24:20: Debug: Adding duplicate image handler for 'TIFF file'
+01:24:20: Debug: Adding duplicate image handler for 'GIF file'
+01:24:20: Debug: Adding duplicate image handler for 'PNM file'
+01:24:20: Debug: Adding duplicate image handler for 'PCX file'
+01:24:20: Debug: Adding duplicate image handler for 'IFF file'
+01:24:20: Debug: Adding duplicate image handler for 'Windows icon file'
+01:24:20: Debug: Adding duplicate image handler for 'Windows cursor file'
+01:24:20: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+01:24:20: Debug: Adding duplicate image handler for 'TGA file'
+01:24:20: Debug: Adding duplicate image handler for 'XPM file'
+grid router: 103 actions; nets still in pieces: ['+3V3_SW']; ground pieces unanchored: ['U5.3']
+round 1: dangling pieces removed: 24
+maze: +12V_BOOST: joined [TP2.1] with 11.3 mm, 1 via(s), width 0.3
+maze: +12V_FAN: joined [TP4.1] with 27.5 mm, 1 via(s), width 0.3
+maze: +3V3_SW: joined [U3.4] with 10.8 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: FAN_PWM_OD: joined [Q1.3] with 32.1 mm, 2 via(s), width 0.2; ripped up parts of ['MOT_AVDD']
+maze: MOT_AVDD: joined [TP11.1] with 1.4 mm, 0 via(s), width 0.2
+maze: MOT_NFAULT: joined [R34.2] with 0.0 mm, 0 via(s), width 0.2
+maze: MOT_NFAULT: joined [R34.2] with 0.0 mm, 0 via(s), width 0.2
+maze: MOT_NFAULT: joined [R34.2] with 0.0 mm, 0 via(s), width 0.2
+maze: MOT_NFAULT: joined [R34.2] with 0.0 mm, 0 via(s), width 0.2
+maze: MOT_NFAULT: joined [R34.2] with 0.0 mm, 0 via(s), width 0.2
+maze: MOT_NFAULT: joined [R34.2] with 0.0 mm, 0 via(s), width 0.2
+maze: MOT_NFAULT: joined [R34.2] with 0.0 mm, 0 via(s), width 0.2
+maze: MOT_NFAULT: joined [R34.2] with 0.0 mm, 0 via(s), width 0.2
+maze: MOT_NFAULT: joined [R34.2] with 0.0 mm, 0 via(s), width 0.2
+maze: MOT_NFAULT: joined [R34.2] with 0.0 mm, 0 via(s), width 0.2
+maze: MOT_SPEED: joined [R31.2] with 1.6 mm, 0 via(s), width 0.2
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: SCL: joined [U4.2] with 8.1 mm, 0 via(s), width 0.2
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+maze: SCL: joined [U3.5] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: +3V3_SW: joined [U3.4] with 1.3 mm, 0 via(s), width 0.2; ripped up parts of ['SCL']
+01:25:30: Debug: Adding duplicate image handler for 'PNG file'
+01:25:30: Debug: Adding duplicate image handler for 'JPEG file'
+01:25:30: Debug: Adding duplicate image handler for 'TIFF file'
+01:25:30: Debug: Adding duplicate image handler for 'GIF file'
+01:25:30: Debug: Adding duplicate image handler for 'PNM file'
+01:25:30: Debug: Adding duplicate image handler for 'PCX file'
+01:25:30: Debug: Adding duplicate image handler for 'IFF file'
+01:25:30: Debug: Adding duplicate image handler for 'Windows icon file'
+01:25:30: Debug: Adding duplicate image handler for 'Windows cursor file'
+01:25:30: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+01:25:30: Debug: Adding duplicate image handler for 'TGA file'
+01:25:30: Debug: Adding duplicate image handler for 'XPM file'
+01:25:31: Debug: Adding duplicate image handler for 'PNG file'
+01:25:31: Debug: Adding duplicate image handler for 'JPEG file'
+01:25:31: Debug: Adding duplicate image handler for 'TIFF file'
+01:25:31: Debug: Adding duplicate image handler for 'GIF file'
+01:25:31: Debug: Adding duplicate image handler for 'PNM file'
+01:25:31: Debug: Adding duplicate image handler for 'PCX file'
+01:25:31: Debug: Adding duplicate image handler for 'IFF file'
+01:25:31: Debug: Adding duplicate image handler for 'Windows icon file'
+01:25:31: Debug: Adding duplicate image handler for 'Windows cursor file'
+01:25:31: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+01:25:31: Debug: Adding duplicate image handler for 'TGA file'
+01:25:31: Debug: Adding duplicate image handler for 'XPM file'
+round 2: dangling pieces removed: 0
+final width check: 0 tracks widened or removed
+unconnected after the grid router: 2
+silkscreen: 17 labels moved or not placed (reports/silk.txt)
+final unconnected: 2
+exit 0

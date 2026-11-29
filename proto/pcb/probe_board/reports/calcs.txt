@@ -1,0 +1,18 @@
+1. NECK AS A FIN: reading error as a share of (body temperature - air temperature)
+   tracks (mm)    h= 30 W/m2K   h= 50 W/m2K   h=100 W/m2K   h=200 W/m2K
+    0.10                25.4 %         14.2 %          4.8 %          1.0 %
+    0.13                30.2 %         17.9 %          6.6 %          1.6 %
+    0.15                33.2 %         20.2 %          7.9 %          2.1 %
+    0.20                39.6 %         25.6 %         11.2 %          3.4 %
+   (h: about 30 in still air, 50-100 in the fan's air at 2-5 m/s, est.; the definition's 'within about 10 %')
+   0.15 mm tracks (the JLC rule file's minimum here) against 0.13: +2.3 points at h 50, +1.3 at h 100
+   example: exhaust air 110 C, probe body 95 C (est.): at h 100 the tip reads 108.8 C (0.15 mm tracks)
+
+2. SELF-HEATING AND RESPONSE
+   h 50: tip conductance to air about 1.35 mW/K (fin + the NTC's own faces); 0.82 mW (the NTC's highest, at 60 C) warms it 0.61 K (est.)
+   h 100: tip conductance to air about 1.98 mW/K (fin + the NTC's own faces); 0.82 mW (the NTC's highest, at 60 C) warms it 0.41 K (est.)
+   time constant of the neck's tip at h 50: about 12 s (est.; the rules act over 20 to 60 s)
+   time constant of the neck's tip at h 100: about 6 s (est.; the rules act over 20 to 60 s)
+
+3. CURRENT
+   largest current 0.8 mA (3.3 V over 3.3 k + the NTC at 60 C): any track width carries it

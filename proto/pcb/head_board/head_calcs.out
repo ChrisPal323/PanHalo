@@ -1,0 +1,60 @@
+1. Charger BQ24075 (constants as the first revision: K_ISET 890 A.ohm, K_ILIM 1550 A.ohm, K_TMR 48 s/kohm,
+   TS current 75 uA, TS window 0.30-2.10 V (DS, recalled; K08 audit agreed))
+   R12 1.0 k: fast charge 0.89 A; R15 1.2 k: input limit in ILIM mode 1.29 A; USB500 mode 0.50 A
+   on a 500 mA port: cell gets about 0.41 A (system load 0.09 A est.)
+   R16 68 k: precharge timer 54 min, fast-charge timer 9.1 h
+   TS: NTC between 4.0 k and 28.0 k allowed -> with TH1 10 k B3950: 3.5 C to 47.2 C (firmware narrows to 5-43 C)
+   charger loss at 5.0 V in, 0.89 A, cell 3.0 V: 1.78 W (fan off while charging)
+   charger loss at 5.0 V in, 0.89 A, cell 3.6 V: 1.25 W (fan off while charging)
+   charger loss at 5.0 V in, 0.89 A, cell 4.1 V: 0.80 W (fan off while charging)
+
+2. Battery path (2.0 A held by the firmware; 5 A fuses). Resistances (est., 25 C; copper +16 % at 65 C):
+   VBAT band F.Cu, F2 -> Q1 (34 mm x 3.2 mm): 10.6 squares = 5.2 mOhm
+   VBAT band F.Cu, F1 -> Q1 (35 mm x 3.2 mm): 10.9 squares = 5.4 mOhm
+   VBATN B.Cu, J2 -> Q2 (30 mm x 3.0-4.0 mm): 8.3 squares = 4.1 mOhm
+   VBATN B.Cu, J1 -> Q2 (27 mm x 4.0 / 1.2 mm): 9.7 squares = 4.7 mOhm
+   pad stubs, vias (2 x 2 vias, 4 tabs): 4.0 squares = 2.0 mOhm
+   Jauch on J2: fuse 11 + Q1 10 + Q2 4.6 + copper 11.2 = 36.8 mOhm (at 65 C copper: 38.6); definition: 34 or less
+      at 0.67 A: 17 mW in the path
+      at 1.08 A: 43 mW in the path
+      at 2.00 A: 147 mW in the path
+   USE on J1: fuse 11 + Q1 10 + Q2 4.6 + copper 12.1 = 37.7 mOhm (at 65 C copper: 39.6); definition: 34 or less
+      at 0.67 A: 17 mW in the path
+      at 1.08 A: 44 mW in the path
+      at 2.00 A: 151 mW in the path
+   IPC-2221 width for 2.0 A at 10 K rise, 1 oz outer: 0.78 mm (the bands are 3.0-4.0 mm; 1.2 mm stubs)
+   5 A fuse: I2t clears a short in ms; the 1.2 mm stub carries 5 A for that time (est. well within)
+
+3. Heat on the head board (definition 5.7; the cell's own resistance and leads are not on the board):
+   Low: battery 0.67 A -> path 16 mW + controller, 3.3 V converter, ring 0.08 W (def) = 0.10 W on the board
+   Medium: battery 1.08 A -> path 42 mW + controller, 3.3 V converter, ring 0.10 W (def) = 0.14 W on the board
+   High: battery 2.00 A -> path 142 mW + controller, 3.3 V converter, ring 0.12 W (def) = 0.26 W on the board
+
+4. Fan supply switch Q1 soft start (as the first revision): R5 100 k, R6 10 k, C4 47 nF gate-drain, Q8 2N7002W
+   gate drive at 3.7 V: 3.36 V (91 %); slew about I_g / C4 = 3.6 V/ms (plateau 2.0 V est.)
+   ramp to 3.7 V in about 1.02 ms; into the fan board's input capacitance (about 66 uF est.): 0.24 A
+
+5. Sensors RT1, RT2 (10 k B3950 0402) with 10 k 0.1 % to 3.3 V, ESP32-C3 ADC (11 dB, 0-2.5 V usable est.)
+     0 C: NTC  33.62 k -> 2.54 V, -30.9 mV/K
+    25 C: NTC  10.00 k -> 1.65 V, -36.7 mV/K
+    45 C: NTC   4.35 k -> 1.00 V, -27.2 mV/K
+    55 C: NTC   2.98 k -> 0.76 V, -21.4 mV/K
+    60 C: NTC   2.49 k -> 0.66 V, -18.7 mV/K
+    85 C: NTC   1.09 k -> 0.32 V, -9.0 mV/K
+   BATSENSE 100 k / 100 k: 4.2 V -> 2.10 V, 3.0 V -> 1.50 V; source 50 k with 100 nF (5 ms): sample slowly
+
+6. I2C: 4.7 k pull-ups both sides of the isolator (Q12/Q13 2N7002W, gates on +3V3_SW)
+   controller side about 40 pF (module, AW9523B, LIS2DH12, two FET drains, tracks; est.): rise 0.85 RC = 160 ns
+   cable side 115 pF (def): 459 ns (standard mode allows 1000 ns: 100 kHz)
+   +3V3_SW off: gate 0 V, the FETs are off and their body diodes point from cable side to controller side; an
+   unpowered fan board (lines at 0 V) cannot pull the controller's lines below about 3.3 V - 0 = no conduction
+
+7. Light ring (AW9523B, ISEL 1/2: 18.5 mA full scale per port, DS recalled): white port 10 mA = 4 x 2.5 mA,
+   amber and red 2.5 mA; all on: 45 mA from 3.3 V. Headroom white: 3.3 - 2.75 (Vf est.) - 0.08 (33 ohm) = 0.47 V
+
+8. Buzzer: SN74LVC1G132 NAND-Schmitt RC oscillator, R47 56 k, C28 4.7 nF (thresholds 1.75 / 1.0 V at 3.3 V, est.)
+   period 251 us -> 3.98 kHz typical; spread with hysteresis 0.4-1.2 V (VT+ 1.6 / VT- 1.2 to VT+ 2.0 / VT- 0.8, est.): 2.4 to 7.6 kHz (transducer peak 4 kHz: quieter off it, never silent)
+   coil current through Q9 + R49 22 ohm (coil about 16 ohm, est.): peak 0.087 A, average about 0.043 A while sounding
+
+9. 3.3 V buck-boost TPS63001 with L1 2.2 uH (DFE252010F, 2.3 A rated, 97 mOhm): load 80 mA typical, 0.35-0.43 A
+   radio peaks (est.); switch limit about 1.7 A (DS recalled); inductor loss at 0.1 A rms: 1.0 mW, at 0.43 A: 18 mW

@@ -1,0 +1,307 @@
+{
+  "_meta": {
+    "source": "research/K04_fans_acoustics.md (23 Nov 2026), sections 4.1 and 5.2 (recalled ratings, no web access), corrected where research/P01_fans_web.md (23 Nov 2026, web scouting) found datasheet values: Delta BFB0712HH-AF00, Delta BFB1012VH-AF00 and the new lead Same Sky CBM-7530BF-160-540-22; added for the V2 final configuration (v2_final.py): Same Sky CBM-7530BF-150, Delta BFB1012L and BFB1012M from P01 3.2 / 3.4, and the custom 80 mm wheel target of the V2 spec (custom_bc80_v2). Entries without a P01 citation are still K04 recall. The P-Q points are free-air flow and shut-off pressure combined with the K04 normalised curve shape; expect 15-25 % mid-range error.",
+    "status": "TODO: replace each curve with digitised datasheet P-Q points or a bench measurement (K04 section 19, P01 section 5). research/R04_fans.md named in the brief does not exist; K04 (recall) and P01 (web, partial) are the fan research that was delivered.",
+    "how_to_replace": "Edit 'curve': {'Q_Lps': [...], 'dP_Pa': [...]} (static pressure at rated speed, first point shut-off, last point free air), plus N_rated_rpm / P_rated_W / noise_dBA. A fan without 'curve' is built from Q_free_Lps, dP_shutoff_Pa and the normalised shape of its 'type'.",
+    "rating_convention": "dP = static pressure at 1.20 kg/m3; noise = catalog dBA at 1 m from the inlet, free field, fan in free air at rated speed; P_rated = electrical input at rated voltage (free air).",
+    "rho_catalog_kgm3": 1.2,
+    "kinds": "'catalog' = a real part (ratings recalled or web-checked as stated in 'status'); 'target' = design target; 'extrapolated' = fan-law extrapolation with no confirmed part behind it - shown in tables, never auto-selected."
+  },
+  "shapes": {
+    "scroll_fc": {
+      "description": "Forward-curved scroll blower, K04 section 5.1: y = 1 - 0.535 x - 0.415 x^2 - 0.049 x^3. Power-vs-flow shape (rising to rated power at free air) and the stall knee at 35 % of free-air flow are assumptions of this model.",
+      "phi": [0.0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.0],
+      "psi": [1.0, 0.9, 0.8, 0.68, 0.52, 0.34, 0.14, 0.0],
+      "power": [0.55, 0.6175, 0.685, 0.7525, 0.82, 0.8875, 0.955, 1.0],
+      "stall_q_frac": 0.35
+    },
+    "bc": {
+      "description": "Backward-curved scroll-less impeller, K04 section 5.1: y = 1 - 0.170 x - 0.830 x^2. Non-overloading power shape (peak near 85 % of free air) and stall boundary at 20 % of free-air flow are assumptions of this model.",
+      "phi": [0.0, 0.2, 0.4, 0.5, 0.6, 0.8, 1.0],
+      "psi": [1.0, 0.93, 0.8, 0.71, 0.6, 0.33, 0.0],
+      "power": [0.5, 0.712, 0.868, 0.925, 0.968, 1.012, 1.0],
+      "stall_q_frac": 0.2
+    }
+  },
+  "fans": {
+    "v1_blower": {
+      "label": "V1 blower (founder): 12 V 0.25 A, 3300 rpm",
+      "type": "scroll_fc",
+      "kind": "catalog",
+      "status": "Founder's catalog ratings (18.50 CFM free air, 12.35 mmH2O shut-off, 3 W, 48 dBA); curve = K04 table row 6 [MED for shut-off, LOW for flow]",
+      "V_rated": 12.0,
+      "P_rated_W": 3.0,
+      "N_rated_rpm": 3300.0,
+      "noise_dBA": 48.0,
+      "noise_distance_m": 1.0,
+      "impeller_d_mm": 60.0,
+      "inlet_d_mm": 60.0,
+      "envelope_mm": "uncertain: K04 identifies it as a generic 75 x 75 x 30 mm blower (60 mm wheel); the chat summary gives a ~60 mm inlet (97 x 33 class)",
+      "curve": {
+        "Q_Lps": [0, 1.31, 2.62, 3.93, 5.24, 6.55, 7.86, 8.73],
+        "dP_Pa": [121, 109, 97, 82, 63, 41, 17, 0]
+      }
+    },
+    "delta_bfb0512hh": {
+      "label": "50 x 15 mm scroll blower (Delta BFB0512HH class)",
+      "type": "scroll_fc",
+      "kind": "catalog",
+      "status": "K04 row 1, recalled [LOW]",
+      "V_rated": 12.0,
+      "P_rated_W": 3.8,
+      "N_rated_rpm": 6000.0,
+      "noise_dBA": 44.5,
+      "noise_distance_m": 1.0,
+      "impeller_d_mm": 42.0,
+      "inlet_d_mm": 30.0,
+      "envelope_mm": "50 x 50 x 15",
+      "curve": {
+        "Q_Lps": [0, 0.37, 0.74, 1.12, 1.49, 1.86, 2.23, 2.48],
+        "dP_Pa": [188, 169, 150, 128, 98, 64, 26, 0]
+      }
+    },
+    "class_6025": {
+      "label": "60 x 25/28 mm scroll blower (class-typical)",
+      "type": "scroll_fc",
+      "kind": "catalog",
+      "status": "K04 row 2, class-typical [LOW]; power and noise are mid-values of K04's class range (2-4.5 W, 40-48 dBA)",
+      "V_rated": 12.0,
+      "P_rated_W": 3.0,
+      "N_rated_rpm": 4800.0,
+      "noise_dBA": 44.0,
+      "noise_distance_m": 1.0,
+      "impeller_d_mm": 50.0,
+      "inlet_d_mm": 38.0,
+      "envelope_mm": "60 x 60 x 25-28",
+      "curve": {
+        "Q_Lps": [0, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6, 4.0],
+        "dP_Pa": [170, 153, 136, 116, 88, 58, 24, 0]
+      }
+    },
+    "delta_bfb0712h": {
+      "label": "75 x 30 mm scroll blower, H grade (Delta BFB0712H)",
+      "type": "scroll_fc",
+      "kind": "catalog",
+      "status": "K04 row 4, recalled [MED]",
+      "V_rated": 12.0,
+      "P_rated_W": 4.3,
+      "N_rated_rpm": 3400.0,
+      "noise_dBA": 43.5,
+      "noise_distance_m": 1.0,
+      "impeller_d_mm": 60.0,
+      "inlet_d_mm": 47.0,
+      "envelope_mm": "75 x 75 x 30",
+      "curve": {
+        "Q_Lps": [0, 0.87, 1.75, 2.62, 3.5, 4.37, 5.25, 5.83],
+        "dP_Pa": [152, 137, 122, 103, 79, 52, 21, 0]
+      }
+    },
+    "delta_bfb0712hh": {
+      "label": "75 x 30 mm scroll blower, HH grade (Delta BFB0712HH-AF00)",
+      "type": "scroll_fc",
+      "kind": "catalog",
+      "status": "Datasheet BFB0712HH-AF00 via research/P01 [WEB: Mouser BFB0712HH_AWPH-2199709.pdf]: 4,400 rpm, 15.33 CFM, 0.977 inH2O = 243 Pa (P01 prints 248 Pa - a conversion slip: 0.977 inH2O = 24.8 mmH2O = 243 Pa), 51.0 dBA. P_rated 8.4 W (0.70 A) is still K04 recall [MED], not in P01. Curve = K04 forward-curved shape on these end points.",
+      "V_rated": 12.0,
+      "P_rated_W": 8.4,
+      "N_rated_rpm": 4400.0,
+      "noise_dBA": 51.0,
+      "noise_distance_m": 1.0,
+      "impeller_d_mm": 60.0,
+      "inlet_d_mm": 47.0,
+      "envelope_mm": "75 x 75 x 30",
+      "Q_free_Lps": 7.235,
+      "dP_shutoff_Pa": 243.4
+    },
+    "samesky_cbm7530bf_160": {
+      "label": "75 x 30 mm scroll blower, Same Sky CBM-7530BF-160-540-22 (PWM)",
+      "type": "scroll_fc",
+      "kind": "catalog",
+      "status": "research/P01 [WEB, partly confirmed: Same Sky product page, Farnell datasheet 4783034.pdf]: 12 V, 6,000 rpm, 20.13 CFM, about 1.6 inH2O (398 Pa) shut-off (base-model figure), 0.97 A typical (11.6 W), 58 dBA (the part code suggests 54.0 dBA; 58 is used). Wheel and inlet diameters assumed equal to the Delta 7530. Curve = K04 forward-curved shape on these end points.",
+      "V_rated": 12.0,
+      "P_rated_W": 11.64,
+      "N_rated_rpm": 6000.0,
+      "noise_dBA": 58.0,
+      "noise_distance_m": 1.0,
+      "impeller_d_mm": 60.0,
+      "inlet_d_mm": 47.0,
+      "envelope_mm": "75 x 75 x 30",
+      "Q_free_Lps": 9.5,
+      "dP_shutoff_Pa": 398.5
+    },
+    "delta_bfb1012h": {
+      "label": "97 x 33 mm scroll blower, H grade (Delta BFB1012H)",
+      "type": "scroll_fc",
+      "kind": "catalog",
+      "status": "K04 row 7, recalled [MED]; not confirmed by research/P01. Note: fan-law scaling of these H ratings to the web-checked VH speed (4,500 rpm) gives 295 Pa shut-off against the VH datasheet's 486 Pa, so the H shut-off pressure may be understated.",
+      "V_rated": 12.0,
+      "P_rated_W": 10.8,
+      "N_rated_rpm": 3600.0,
+      "noise_dBA": 51.0,
+      "noise_distance_m": 1.0,
+      "impeller_d_mm": 76.0,
+      "inlet_d_mm": 60.0,
+      "envelope_mm": "97 x 94 x 33",
+      "curve": {
+        "Q_Lps": [0, 2.26, 4.51, 6.77, 9.03, 11.29, 13.55, 15.05],
+        "dP_Pa": [189, 170, 151, 129, 98, 64, 26, 0]
+      }
+    },
+    "delta_bfb1012vh": {
+      "label": "97 x 33 mm scroll blower, VH grade (Delta BFB1012VH-AF00)",
+      "type": "scroll_fc",
+      "kind": "catalog",
+      "status": "Datasheet values via research/P01 [WEB: DigiKey BFB1012VH-AF00, manualsonline]: 4,500 rpm, 37.97 CFM, 1.952 inH2O (49.58 mmH2O = 486 Pa), 1.50 A at 12 V (18 W), 60 dBA. Replaces K04's fan-law extrapolation (4,200 rpm, 257 Pa, 17 W, 54.5 dBA). Curve = K04 forward-curved shape on these end points.",
+      "V_rated": 12.0,
+      "P_rated_W": 18.0,
+      "N_rated_rpm": 4500.0,
+      "noise_dBA": 60.0,
+      "noise_distance_m": 1.0,
+      "impeller_d_mm": 76.0,
+      "inlet_d_mm": 60.0,
+      "envelope_mm": "97 x 94 x 33",
+      "Q_free_Lps": 17.92,
+      "dP_shutoff_Pa": 486.2
+    },
+    "delta_bfb1012eh": {
+      "label": "97 x 33 mm scroll blower, K04 'EH' extrapolation (not a confirmed part)",
+      "type": "scroll_fc",
+      "kind": "extrapolated",
+      "status": "K04 row 9: the H grade scaled to 5,100 rpm by the fan laws [LOW]; no datasheet behind it. research/P01 found Delta's EH suffix listed as the 4-pin PWM variant, not a faster grade. Shown for comparison only; excluded from fan selection.",
+      "V_rated": 12.0,
+      "P_rated_W": 30.0,
+      "N_rated_rpm": 5100.0,
+      "noise_dBA": 58.6,
+      "noise_distance_m": 1.0,
+      "impeller_d_mm": 76.0,
+      "inlet_d_mm": 60.0,
+      "envelope_mm": "97 x 94 x 33",
+      "curve": {
+        "Q_Lps": [0, 3.19, 6.39, 9.59, 12.78, 15.98, 19.17, 21.3],
+        "dP_Pa": [379, 341, 303, 258, 197, 129, 53, 0]
+      }
+    },
+    "class_12032_h": {
+      "label": "120 x 32 mm scroll blower (Delta BFB1212H class)",
+      "type": "scroll_fc",
+      "kind": "catalog",
+      "status": "K04 row 10 [LOW]; power (14 W) and noise (52 dBA) interpolated inside K04's class range (8-24 W, 48-57 dBA at 2400-3300 rpm) with the fan laws",
+      "V_rated": 12.0,
+      "P_rated_W": 14.0,
+      "N_rated_rpm": 2900.0,
+      "noise_dBA": 52.0,
+      "noise_distance_m": 1.0,
+      "impeller_d_mm": 98.0,
+      "inlet_d_mm": 75.0,
+      "envelope_mm": "120 x 120 x 32",
+      "curve": {
+        "Q_Lps": [0, 3.3, 6.6, 9.9, 13.2, 16.5, 19.8, 22.0],
+        "dP_Pa": [260, 234, 208, 177, 135, 88, 36, 0]
+      }
+    },
+    "bc_100x25_cots": {
+      "label": "100 x 25 mm backward-curved plug fan (off-the-shelf class)",
+      "type": "bc",
+      "kind": "catalog",
+      "status": "K04 row 11 [LOW]; about 5 W (ebm-papst RER 100-25 class); noise back-calculated from K04's 46 dBA at 3060 rpm; research/P01 [WEB] gives conflicting figures for the ebm-papst RER 100-25/12 (up to 5,400 rpm, 345 mA, 57 m3/h, 47 dB; discontinued, RER 101 N suggested) - not adopted until a datasheet curve is in hand.",
+      "V_rated": 12.0,
+      "P_rated_W": 5.0,
+      "N_rated_rpm": 3000.0,
+      "noise_dBA": 45.5,
+      "noise_distance_m": 1.0,
+      "impeller_d_mm": 100.0,
+      "inlet_d_mm": 62.0,
+      "envelope_mm": "100 dia x 25 (needs a 130 mm puck)",
+      "curve": {
+        "Q_Lps": [0, 5.0, 10.0, 12.5, 15.0, 20.0, 25.0],
+        "dP_Pa": [155, 144, 124, 110, 93, 51, 0]
+      }
+    },
+    "custom_bc80_target": {
+      "label": "Custom 80 mm backward-curved wheel (K04 design target)",
+      "type": "bc",
+      "kind": "target",
+      "status": "K04 row 12: DESIGN TARGET, NOT DATA. P_rated back-calculated so that the model gives K04's 2.9 W at 5 L/s / 150 Pa; noise = middle of K04's 45-48 dBA bare estimate at 4500 rpm",
+      "V_rated": 12.0,
+      "P_rated_W": 3.12,
+      "N_rated_rpm": 4500.0,
+      "noise_dBA": 46.5,
+      "noise_distance_m": 1.0,
+      "impeller_d_mm": 82.0,
+      "inlet_d_mm": 47.0,
+      "envelope_mm": "82 dia x 22",
+      "max_speed_ratio": 1.4,
+      "curve": {
+        "Q_Lps": [0, 2.0, 4.0, 5.0, 6.0, 8.0, 10.0],
+        "dP_Pa": [211, 196, 169, 150, 127, 70, 0]
+      }
+    },
+    "custom_bc80_v2": {
+      "label": "Custom 80 mm backward-curved wheel (V2 spec target curve)",
+      "type": "bc",
+      "kind": "target",
+      "status": "DESIGN TARGET, NOT DATA. K04's 82 mm target curve (custom_bc80_target) scaled to D2 = 80 mm by the fan laws (Q x (80/82)^3, dP x (80/82)^2), exactly as docs/V2_design_spec_draft.md 5.1 and analysis/spec_v2/v2_spec_sizing.py do. Noise 46.5 + 70 lg(80/82) = 45.75 dBA at 4,500 rpm (spec fan law). Electrical power in v2_final.py from the spec's 24 % wire-to-air (K04 range 18-28 %) + 0.10 W, not from P_rated (P_rated = 3.12 W x (80/82)^5, kept only for the generic Fan class). Maximum speed 7,400 rpm = D2 RFQ acceptance point 3.",
+      "V_rated": 5.0,
+      "P_rated_W": 2.758,
+      "N_rated_rpm": 4500.0,
+      "noise_dBA": 45.75,
+      "noise_distance_m": 1.0,
+      "impeller_d_mm": 80.0,
+      "inlet_d_mm": 52.0,
+      "envelope_mm": "80 dia x 10.5 (wheel), puck 123 dia",
+      "max_speed_ratio": 1.6444,
+      "power_model": "wire_to_air",
+      "curve": {
+        "Q_Lps": [0.0, 1.8572, 3.7144, 4.643, 5.5716, 7.4288, 9.286],
+        "dP_Pa": [200.833, 186.556, 160.857, 142.772, 120.88, 66.627, 0.0]
+      }
+    },
+    "samesky_cbm7530bf_150": {
+      "label": "75 x 30 mm scroll blower, Same Sky CBM-7530BF-150-493-22 (PWM)",
+      "type": "scroll_fc",
+      "kind": "catalog",
+      "status": "research/P01 3.2 [WEB, partly confirmed: Same Sky product page, Farnell datasheet 4783034.pdf]: 12 V, 5,000 rpm, 17.82 CFM (8.41 L/s), 1.03 inH2O (256.6 Pa) shut-off, 0.68 A typical (8.16 W), 53.5 dBA, -10 to +70 C. Lead D6 prototype fan (b). Wheel and inlet diameters assumed equal to the Delta 7530. Curve = K04 forward-curved shape on these end points.",
+      "V_rated": 12.0,
+      "P_rated_W": 8.16,
+      "N_rated_rpm": 5000.0,
+      "noise_dBA": 53.5,
+      "noise_distance_m": 1.0,
+      "impeller_d_mm": 60.0,
+      "inlet_d_mm": 47.0,
+      "envelope_mm": "75.7 x 75.7 x 30",
+      "Q_free_Lps": 8.41,
+      "dP_shutoff_Pa": 256.6
+    },
+    "delta_bfb1012l": {
+      "label": "97 x 33 mm scroll blower, Delta BFB1012L",
+      "type": "scroll_fc",
+      "kind": "catalog",
+      "status": "research/P01 3.4 [WEB, partly confirmed: Delta table via OCR mirrors, column alignment flagged as uncertain]: 12 V (4.0-13.8 V), 0.32 A (3.84 W), 2,700 rpm, 19.07 CFM (9.00 L/s), 12.70 mmH2O (124.5 Pa), 45.0 dBA. Plain L grade, not L-A. Curve = K04 forward-curved shape on these end points.",
+      "V_rated": 12.0,
+      "P_rated_W": 3.84,
+      "N_rated_rpm": 2700.0,
+      "noise_dBA": 45.0,
+      "noise_distance_m": 1.0,
+      "impeller_d_mm": 76.0,
+      "inlet_d_mm": 60.0,
+      "envelope_mm": "97.2 x 94.4 x 33",
+      "Q_free_Lps": 9.0,
+      "dP_shutoff_Pa": 124.5
+    },
+    "delta_bfb1012m": {
+      "label": "97 x 33 mm scroll blower, Delta BFB1012M",
+      "type": "scroll_fc",
+      "kind": "catalog",
+      "status": "research/P01 3.4 [WEB, partly confirmed: Delta table via OCR mirrors, column alignment flagged as uncertain]: 12 V (4.0-13.8 V), 0.57 A (6.84 W), 3,200 rpm, 22.60 CFM (10.67 L/s), 19.00 mmH2O (186.3 Pa), 49.0 dBA. Plain M grade, not M-A. Curve = K04 forward-curved shape on these end points.",
+      "V_rated": 12.0,
+      "P_rated_W": 6.84,
+      "N_rated_rpm": 3200.0,
+      "noise_dBA": 49.0,
+      "noise_distance_m": 1.0,
+      "impeller_d_mm": 76.0,
+      "inlet_d_mm": 60.0,
+      "envelope_mm": "97.2 x 94.4 x 33",
+      "Q_free_Lps": 10.666,
+      "dP_shutoff_Pa": 186.3
+    }
+  }
+}

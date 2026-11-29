@@ -1,0 +1,6 @@
+maze: HALL: NO PATH from [R15.1] (width 0.15)
+maze: SDA: NO PATH from [U4.6] (width 0.15)
+maze: SDA: NO PATH from [U4.6] (width 0.15)
+cleanup: removed 0 dangling track or via piece(s)
+maze2: nets still in pieces ['HALL', 'SDA']; 0 dangling removed; mask strips 114; unconnected after fill: 4
+DONE

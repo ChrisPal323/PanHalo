@@ -1,0 +1,2 @@
+1. 427 intended pin connections against 448 netlist pins: 0 mismatches
+2. independent pin-function table: 180 pins as required, 0 wrong

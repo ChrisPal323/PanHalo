@@ -1,0 +1,78 @@
+{
+ "M-T01 raised LOCK (drum top, 252 deg)": {
+  "letters": [
+   {
+    "a": 248.29,
+    "r": 46.44,
+    "wires": 1,
+    "area": 2.17
+   },
+   {
+    "a": 250.74,
+    "r": 46.34,
+    "wires": 1,
+    "area": 2.02
+   },
+   {
+    "a": 253.42,
+    "r": 46.34,
+    "wires": 2,
+    "area": 2.4
+   },
+   {
+    "a": 256.19,
+    "r": 46.21,
+    "wires": 1,
+    "area": 1.38
+   }
+  ],
+  "reads_with_increasing_angle": false,
+  "L_at": 256.19,
+  "K_at": 248.29,
+  "viewer": "the cook at -y, looking down: right = +x, up = +y",
+  "L_centroid_offset_right_up": [
+   0.095,
+   0.15
+  ],
+  "L_to_K_along_right": -0.1313,
+  "verdict": "turned 180 deg (upside down)"
+ },
+ "M-C01 engraved LOCK (cap, own frame, 180 deg)": {
+  "letters": [
+   {
+    "a": 177.11,
+    "r": 58.43,
+    "wires": 1,
+    "area": 1.45
+   },
+   {
+    "a": 179.04,
+    "r": 58.32,
+    "wires": 1,
+    "area": 1.4
+   },
+   {
+    "a": 181.16,
+    "r": 58.34,
+    "wires": 2,
+    "area": 1.66
+   },
+   {
+    "a": 183.35,
+    "r": 58.15,
+    "wires": 1,
+    "area": 0.88
+   }
+  ],
+  "reads_with_increasing_angle": false,
+  "L_at": 183.35,
+  "K_at": 177.11,
+  "viewer": "a person at the cap's 180 deg side, outside the lid, looking down: right = -y, up = +x",
+  "L_centroid_offset_right_up": [
+   0.334,
+   0.294
+  ],
+  "L_to_K_along_right": -0.1089,
+  "verdict": "turned 180 deg (upside down)"
+ }
+}

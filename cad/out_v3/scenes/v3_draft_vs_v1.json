@@ -1,0 +1,477 @@
+{
+ "scale": 0.001,
+ "view_transform": "Standard",
+ "look": "None",
+ "exposure": 0.0,
+ "bevel_mm": 0.25,
+ "threads": 3,
+ "scene_offset_mm": [
+  0,
+  0,
+  0
+ ],
+ "parts": [
+  {
+   "name": "gasket_top",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/gasket_top.stl",
+   "material": "matte_shadow",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "hub",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/hub.stl",
+   "material": "matte_shadow",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "gasket_bottom",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/gasket_bottom.stl",
+   "material": "silicone_dark",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "nut",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/nut.stl",
+   "material": "pps_black",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "cart_seal_g4",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cart_seal_g4.stl",
+   "material": "silicone_dark",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "cart_chimney",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cart_chimney.stl",
+   "material": "graphite",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "cart_honeycomb",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cart_honeycomb.stl",
+   "material": "honeycomb",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "cart_cap",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cart_cap.stl",
+   "material": "cap_orange",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "cart_seal_g5",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cart_seal_g5.stl",
+   "material": "silicone_dark",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "cart_potting",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cart_potting.stl",
+   "material": "graphite",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "cart_frame",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cart_frame.stl",
+   "material": "graphite",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "cart_pleats",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cart_pleats.stl",
+   "material": "filter_white",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "mesh_sleeve",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/mesh_sleeve.stl",
+   "material": "steel_mesh",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "basket",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/basket.stl",
+   "material": "steel_bead",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "guard",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/guard.stl",
+   "material": "interior_dark",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "g3_seal",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/g3_seal.stl",
+   "material": "interior_dark",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "puck_deck",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/puck_deck.stl",
+   "material": "graphite_warm",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "puck_hooks",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/puck_hooks.stl",
+   "material": "matte_shadow",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "felt_lower",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/felt_lower.stl",
+   "material": "interior_dark",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "impeller",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/impeller.stl",
+   "material": "interior_dark",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "motor",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/motor.stl",
+   "material": "interior_dark",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "felt_upper",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/felt_upper.stl",
+   "material": "interior_dark",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "reveal_liners",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/reveal_liners.stl",
+   "material": "interior_dark",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "struts",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/struts.stl",
+   "material": "interior_dark",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "puck_shell",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/puck_shell.stl",
+   "material": "graphite_warm",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "neck",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/neck.stl",
+   "material": "satin_black",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "usb_c",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/usb_c.stl",
+   "material": "steel",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "head_shell",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/head_shell.stl",
+   "material": "graphite_warm",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "pcb",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/pcb.stl",
+   "material": "pcb",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "cell_pack",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/cell_pack.stl",
+   "material": "cell",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "halo_on",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/halo_on.stl",
+   "material": "halo_lit",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "halo_off",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/halo_off.stl",
+   "material": "halo_unlit",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "halo_dividers",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/halo_dividers.stl",
+   "material": "satin_black",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "head_top",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/head_top.stl",
+   "material": "graphite_warm",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "button",
+   "stl": "/home/user/panhalo/cad/out_v3/stl/button.stl",
+   "material": "satin_graphite",
+   "offset": [
+    -95.0,
+    0,
+    36.26774050953766
+   ]
+  },
+  {
+   "name": "v1_Battery_Cover",
+   "stl": "/tmp/claude-0/-home-user/d1832691-431c-523d-af2d-73e2e4903385/scratchpad/v1_stl/v1_Battery_Cover.stl",
+   "material": "v1_grey",
+   "offset": [
+    110.0,
+    0.0,
+    16.0
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "name": "v1_Fan",
+   "stl": "/tmp/claude-0/-home-user/d1832691-431c-523d-af2d-73e2e4903385/scratchpad/v1_stl/v1_Fan.stl",
+   "material": "v1_grey",
+   "offset": [
+    110.0,
+    0.0,
+    16.0
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "name": "v1_Filter_Housing",
+   "stl": "/tmp/claude-0/-home-user/d1832691-431c-523d-af2d-73e2e4903385/scratchpad/v1_stl/v1_Filter_Housing.stl",
+   "material": "v1_grey",
+   "offset": [
+    110.0,
+    0.0,
+    16.0
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "name": "v1_Filter_Stack",
+   "stl": "/tmp/claude-0/-home-user/d1832691-431c-523d-af2d-73e2e4903385/scratchpad/v1_stl/v1_Filter_Stack.stl",
+   "material": "v1_grey",
+   "offset": [
+    110.0,
+    0.0,
+    16.0
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "name": "v1_Handle",
+   "stl": "/tmp/claude-0/-home-user/d1832691-431c-523d-af2d-73e2e4903385/scratchpad/v1_stl/v1_Handle.stl",
+   "material": "v1_grey",
+   "offset": [
+    110.0,
+    0.0,
+    16.0
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "name": "v1_Mesh_Clamp",
+   "stl": "/tmp/claude-0/-home-user/d1832691-431c-523d-af2d-73e2e4903385/scratchpad/v1_stl/v1_Mesh_Clamp.stl",
+   "material": "v1_grey",
+   "offset": [
+    110.0,
+    0.0,
+    16.0
+   ],
+   "rotation_deg": [
+    0,
+    0,
+    90
+   ]
+  }
+ ],
+ "samples": 24,
+ "shots": [
+  {
+   "name": "vs_v1",
+   "out": "/home/user/panhalo/cad/renders/v3_draft_vs_v1.png",
+   "lens": 70,
+   "target": [
+    0.06,
+    0.0,
+    0.055
+   ],
+   "orbit": {
+    "az": -8,
+    "el": 12,
+    "dist": 1.05
+   },
+   "resolution": [
+    800,
+    450
+   ]
+  }
+ ]
+}

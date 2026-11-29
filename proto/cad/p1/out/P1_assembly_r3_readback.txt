@@ -1,0 +1,75 @@
+Read-back of P1_assembly_r3.step (79.8 MB) with the OCCT XCAF STEP reader, 2026-11-29 04:32
+Root: PanHalo P1 lid. Groups: Lower lid, Upper lid, Boards and wiring.
+Colours are sRGB 0..1 as written in the file; alpha 1.00 = opaque.
+
+group              part name (instance = product)                       colour r g b / alpha     solids volume mm3  check
+Lower lid          M-D01 glass dome                                     0.80 0.90 0.95 / 0.35         1   211194.3  ok
+Lower lid          M-D02 rim seat ring                                  0.80 0.81 0.83 / 1.00         1    70091.3  ok
+Lower lid          M-D05 rim top ring                                   0.80 0.81 0.83 / 1.00         1    23084.9  ok
+Lower lid          BP-17 rim screws M3 x 10 countersunk (12)            0.62 0.63 0.65 / 1.00        12     1100.9  ok
+Lower lid          S1 pan silicone ring                                 0.70 0.20 0.15 / 1.00         1    68503.8  ok
+Lower lid          S2 glass seat gasket                                 0.88 0.86 0.82 / 1.00         1    14397.8  ok
+Lower lid          S3 glass edge tube                                   0.88 0.86 0.82 / 1.00         1    10917.7  ok
+Lower lid          M-H01 hub                                            0.12 0.12 0.13 / 1.00         1    13698.1  ok
+Lower lid          M-H02 clamp nut                                      0.12 0.12 0.13 / 1.00         1    17352.1  ok
+Lower lid          G1 hub gasket                                        0.34 0.34 0.33 / 1.00         1     1837.3  ok
+Lower lid          S7 hub spring ring                                   0.34 0.34 0.33 / 1.00         1     1622.8  ok
+Lower lid          G2 nut gasket                                        0.34 0.34 0.33 / 1.00         1     4507.7  ok
+Lower lid          G6 nut centring band                                 0.34 0.34 0.33 / 1.00         1      844.4  ok
+Lower lid          BP-50(lid) nut lock screw M3 x 6 dog point           0.62 0.63 0.65 / 1.00         1       35.5  ok
+Lower lid          M-C01 cartridge cap                                  0.12 0.12 0.13 / 1.00         1    28300.9  ok
+Lower lid          M-C02 nozzle ring                                    0.10 0.10 0.10 / 1.00         1     6168.1  ok
+Lower lid          S4 nozzle ring pads (6)                              0.34 0.34 0.33 / 1.00         6      275.0  ok
+Lower lid          BP-06 carbon plug                                    0.10 0.10 0.10 / 1.00         1    66610.7  ok
+Lower lid          G8 carbon wrap                                       0.34 0.34 0.33 / 1.00         1     2740.5  ok
+Lower lid          M-C04 filter frame                                   0.80 0.81 0.83 / 1.00         1     5715.2  ok
+Lower lid          BP-05 pleat pack                                     0.95 0.95 0.92 / 1.00         1    41865.8  ok
+Lower lid          G7 filter frame band                                 0.88 0.86 0.82 / 1.00         1     1473.0  ok
+Lower lid          S5 basket cord                                       0.70 0.20 0.15 / 1.00         1     1349.3  ok
+Lower lid          M-K01 basket                                         0.80 0.81 0.83 / 1.00         1    24644.7  ok
+Lower lid          BP-28 flame-trap mesh                                0.55 0.56 0.58 / 1.00         1     2660.5  ok
+Upper lid          M-FW01 lower drum                                    0.16 0.16 0.17 / 1.00         1    26192.5  ok
+Upper lid          M-F01 inlet guard                                    0.62 0.63 0.65 / 1.00         1      954.1  ok
+Upper lid          M-F02 inlet sleeve                                   0.16 0.16 0.17 / 1.00         1     1192.6  ok
+Upper lid          BP-42 seal ring                                      0.70 0.20 0.15 / 1.00         1      731.1  ok
+Upper lid          BP-57 guard ring                                     0.88 0.86 0.82 / 1.00         1       75.1  ok
+Upper lid          M-S01 column sleeve                                  0.62 0.63 0.65 / 1.00         4      417.3  ok
+Upper lid          BP-16 column screws                                  0.62 0.63 0.65 / 1.00         4      507.7  ok
+Upper lid          M-T01 drum top                                       0.16 0.16 0.17 / 1.00         1    26444.7  ok
+Upper lid          BP-18 column nuts                                    0.62 0.63 0.65 / 1.00         4      183.6  ok
+Upper lid          BP-18 collar nuts                                    0.62 0.63 0.65 / 1.00         4      183.6  ok
+Upper lid          BP-42 pilaster pads                                  0.70 0.20 0.15 / 1.00         4       66.6  ok
+Upper lid          M-T02 hat                                            0.12 0.12 0.13 / 1.00         1     3876.1  ok
+Upper lid          BP-50 fan motor                                      0.15 0.15 0.16 / 1.00         3     7042.4  ok
+Upper lid          BP-50 motor leads                                    0.10 0.10 0.10 / 1.00         1       25.3  ok
+Upper lid          BP-59 motor screws                                   0.62 0.63 0.65 / 1.00         4       74.6  ok
+Upper lid          M-FW03 hub cup                                       0.12 0.12 0.13 / 1.00         1     2160.3  ok
+Upper lid          BP-59 cup screws                                     0.62 0.63 0.65 / 1.00         2       31.0  ok
+Upper lid          M-FW05 clamp ring                                    0.12 0.12 0.13 / 1.00         1      526.4  ok
+Upper lid          BP-59 clamp screws                                   0.62 0.63 0.65 / 1.00         3       55.9  ok
+Upper lid          M-FW02 wheel                                         0.16 0.16 0.17 / 1.00         1     9313.4  ok
+Upper lid          BP-16 fan board screws                               0.62 0.63 0.65 / 1.00         6      278.0  ok
+Upper lid          BP-30 thermal pad                                    0.55 0.55 0.60 / 1.00         1      195.7  ok
+Upper lid          M-G01 head base                                      0.16 0.16 0.17 / 1.00         1     9103.2  ok
+Upper lid          M-G02 head cap                                       0.16 0.16 0.17 / 1.00         1     9434.8  ok
+Upper lid          M-G06 light arcs                                     0.92 0.92 0.90 / 1.00         3      368.1  ok
+Upper lid          M-G03 button cap                                     0.16 0.16 0.17 / 1.00         1     1784.8  ok
+Upper lid          M-G05 spreader plate                                 0.85 0.86 0.88 / 1.00         1     1185.6  ok
+Upper lid          BP-56 aerogel disc                                   0.95 0.95 0.92 / 1.00         2     1753.1  ok
+Upper lid          BP-57 head silicone ring                             0.88 0.86 0.82 / 1.00         2      290.9  ok
+Upper lid          BP-52 battery pack                                   0.55 0.60 0.75 / 1.00         1    19561.5  ok
+Upper lid          M-S02 floor spacer                                   0.62 0.63 0.65 / 1.00         4      136.8  ok
+Upper lid          BP-57 floor washers                                  0.88 0.86 0.82 / 1.00         4      130.0  ok
+Upper lid          BP-16 collar screws                                  0.62 0.63 0.65 / 1.00         8      572.2  ok
+Upper lid          BP-59 cap screws                                     0.10 0.10 0.11 / 1.00         4      124.8  ok
+Upper lid          BP-59 post nuts                                      0.62 0.63 0.65 / 1.00         4       68.6  ok
+Upper lid          M-G07 usb cover                                      0.14 0.14 0.15 / 1.00         1      206.9  ok
+Upper lid          BP-52 battery wires                                  0.80 0.10 0.10 / 1.00        11      110.3  ok
+Boards and wiring  BP-54 head cable                                     0.92 0.92 0.88 / 1.00         5      204.5  ok
+Boards and wiring  BP-55 supply wires                                   0.80 0.10 0.10 / 1.00         8       89.2  ok
+Boards and wiring  BP-55 J3 wire link                                   0.80 0.10 0.10 / 1.00         5       27.0  ok
+Boards and wiring  M-E02 fan board                                      0.10 0.40 0.20 / 1.00        84     3814.1  ok
+Boards and wiring  BP-54 fan board plugs                                0.92 0.92 0.88 / 1.00         6      333.5  ok
+Boards and wiring  M-E01 head board                                     0.08 0.08 0.08 / 1.00       538     5821.7  ok
+
+68 parts read; 68 with a matching name, colour, group and volume; see-through: M-D01 glass dome; problems: 0

@@ -1,0 +1,8 @@
+CAD is final (23 November, 18:35). Read /home/user/panhalo/cad/out_v4/mass_table.json, checks.json, checks.txt, parts.json and /home/user/panhalo/cad/PARAMS_v4.md for every value.
+
+What changed last:
+- Complete lid 1,094.7 g by CAD (all-silicone rim variant 1,084.8 g). Groups: glass 542.4, rim 119.2, hub 63.2, basket with sleeve 75.9, cartridge 84.4, power puck 125.0, grip head 84.6. Every basket mass reported before today 18:35 was 7 to 8 g too low (a fault in the rim profile). As built the lid is estimated at 1,100 to 1,108 g: the 1,100 g target is missed by a few grams on that estimate, the 1,120 g limit holds (decision record 12.6 item 9, final wording).
+- Fire thermostat: strip-type 20 x 7.3 x 3.8 mm in a cut-out of the fan board, against the aluminium plate (decision record 12.6 item 8, final wording).
+- Basket hold: the basket's rim is an inward hem that snaps over the G5 bead (0.32 mm interference); three notches in the hem take three ribs on the cap skirt (decision record 12.6 item 13). The ramp, the detent and the 1.5 mm spring travel are tracked open items.
+- Seam net area 13.43 cm2 (one 2.5 mm service strut); mesh face 25.98 cm2 (open mesh starts 1.0 mm above the dish floor); all other flow areas unchanged.
+- Renders redone: v4_section, v4_exploded, v4_clearance.

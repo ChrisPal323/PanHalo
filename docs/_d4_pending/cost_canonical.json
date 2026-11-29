@@ -1,0 +1,1164 @@
+{
+ "revision": "D4 final",
+ "date": "2026-11-23",
+ "source": "analysis/cost/cost_model.py --canonical (docs/cost_model.json, docs/BOM_and_cost.md revision D4); D3 and first-D4 values read from docs/archive/cost_model_D3.json and cost_model_D4_stage1.json",
+ "status": "Estimates, not quotes. Reference case: 25 % duty, organic-led campaign (10 % marketing), $12 shipping charged. Every price is recalled or unverified (see the document).",
+ "how_to_use": "Quote 'value' (final D4). 'd3_value' and 'd4_first_value' are the D3 and first-D4 costings of 23 Nov 2026 for comparison; the two 'why' fields say what moved each step. A backer count of null means no campaign size below 100,000 backers pays for it (the model searches up to 100,000). The lid mass is CAD V4 as installed (mass_table.json 1,094.7 g at 18:02).",
+ "numbers": {
+  "exworks_1k": {
+   "value": 54.31,
+   "unit": "USD per lid",
+   "meaning": "Factory price of one finished, boxed lid at 1,000 units (contract manufacturer in China, sum of nominal prices)",
+   "d3_value": 49.26,
+   "d4_first_value": 52.79,
+   "why_d3_to_d4_first": "sections 10 to 12.3 costed with CAD V4: the stepped basket with 717 laser-cut holes, a second board for the fan's power stage with 125 C parts, soft start and fold-back, the 2.6 A flex, the wider cartridge, rim and trim, lower drum and seam, plus scrap and overhead on them",
+   "why_d4_first_to_final": "lead 12.4 to 12.6 and electronics revision 4: aluminium plate insert (+$0.28 at 1k), neck shield and bright head underside (+$0.14), five-trace tail and its potting (+$0.12), gap pad (+$0.06), three magnets and a spring-travel allowance in the cartridge (+$0.11), continuous seam welds on the mesh sleeve (+$0.31), inlaid trim (+$0.05), the bigger box (+$0.40); the seam spray removed (-$0.15) and the PBT the plate displaces (-$0.04); the fire thermostat moves to the fan board at no change, plus scrap and overhead on them"
+  },
+  "exworks_5k": {
+   "value": 42.14,
+   "unit": "USD per lid",
+   "meaning": "Factory price of one finished, boxed lid at 5,000 units (contract manufacturer in China, sum of nominal prices)",
+   "d3_value": 37.9,
+   "d4_first_value": 40.88,
+   "why_d3_to_d4_first": "sections 10 to 12.3 costed with CAD V4: the stepped basket with 717 laser-cut holes, a second board for the fan's power stage with 125 C parts, soft start and fold-back, the 2.6 A flex, the wider cartridge, rim and trim, lower drum and seam, plus scrap and overhead on them",
+   "why_d4_first_to_final": "lead 12.4 to 12.6 and electronics revision 4: aluminium plate insert (+$0.28 at 1k), neck shield and bright head underside (+$0.14), five-trace tail and its potting (+$0.12), gap pad (+$0.06), three magnets and a spring-travel allowance in the cartridge (+$0.11), continuous seam welds on the mesh sleeve (+$0.31), inlaid trim (+$0.05), the bigger box (+$0.40); the seam spray removed (-$0.15) and the PBT the plate displaces (-$0.04); the fire thermostat moves to the fan board at no change, plus scrap and overhead on them"
+  },
+  "exworks_10k": {
+   "value": 37.5,
+   "unit": "USD per lid",
+   "meaning": "Factory price of one finished, boxed lid at 10,000 units (contract manufacturer in China, sum of nominal prices)",
+   "d3_value": 33.58,
+   "d4_first_value": 36.34,
+   "why_d3_to_d4_first": "sections 10 to 12.3 costed with CAD V4: the stepped basket with 717 laser-cut holes, a second board for the fan's power stage with 125 C parts, soft start and fold-back, the 2.6 A flex, the wider cartridge, rim and trim, lower drum and seam, plus scrap and overhead on them",
+   "why_d4_first_to_final": "lead 12.4 to 12.6 and electronics revision 4: aluminium plate insert (+$0.28 at 1k), neck shield and bright head underside (+$0.14), five-trace tail and its potting (+$0.12), gap pad (+$0.06), three magnets and a spring-travel allowance in the cartridge (+$0.11), continuous seam welds on the mesh sleeve (+$0.31), inlaid trim (+$0.05), the bigger box (+$0.40); the seam spray removed (-$0.15) and the PBT the plate displaces (-$0.04); the fire thermostat moves to the fan board at no change, plus scrap and overhead on them"
+  },
+  "landed_25pct_1k": {
+   "value": 77.07,
+   "unit": "USD per lid",
+   "meaning": "One lid in a US warehouse at 1,000 units: ex-works + sea freight + 25 % duty (incl. the tooling assist) + customs fees (reference case)",
+   "d3_value": 69.6,
+   "d4_first_value": 74.16,
+   "why_d3_to_d4_first": "the ex-works move; the tooling assist rose from $9.40 to $9.90 per lid",
+   "why_d4_first_to_final": "the ex-works move, the bigger box's sea freight (+$0.98 at 1k, +$0.26 at 10k) and the duty on the dearer lid and the larger tooling assist"
+  },
+  "landed_25pct_5k": {
+   "value": 57.93,
+   "unit": "USD per lid",
+   "meaning": "One lid in a US warehouse at 5,000 units: ex-works + sea freight + 25 % duty (incl. the tooling assist) + customs fees (reference case)",
+   "d3_value": 52.08,
+   "d4_first_value": 55.94,
+   "why_d3_to_d4_first": "the ex-works move; the tooling assist rose from $9.40 to $9.90 per lid",
+   "why_d4_first_to_final": "the ex-works move, the bigger box's sea freight (+$0.98 at 1k, +$0.26 at 10k) and the duty on the dearer lid and the larger tooling assist"
+  },
+  "landed_25pct_10k": {
+   "value": 51.3,
+   "unit": "USD per lid",
+   "meaning": "One lid in a US warehouse at 10,000 units: ex-works + sea freight + 25 % duty (incl. the tooling assist) + customs fees (reference case)",
+   "d3_value": 45.97,
+   "d4_first_value": 49.56,
+   "why_d3_to_d4_first": "the ex-works move; the tooling assist rose from $9.40 to $9.90 per lid",
+   "why_d4_first_to_final": "the ex-works move, the bigger box's sea freight (+$0.98 at 1k, +$0.26 at 10k) and the duty on the dearer lid and the larger tooling assist"
+  },
+  "delivered_25pct_1k": {
+   "value": 97.4,
+   "unit": "USD per lid",
+   "meaning": "Landed (25 %) + 3PL fulfilment and postage + 4 % replacement reserve, at 1,000 units: the cost of one lid in a backer's hands",
+   "d3_value": 88.62,
+   "d4_first_value": 93.36,
+   "why_d3_to_d4_first": "the landed move",
+   "why_d4_first_to_final": "the landed move plus fulfilment +$0.97 a parcel (9 lb dimensional weight on UPS/FedEx instead of 8 lb; storage by volume) and the 4 % reserve on both"
+  },
+  "delivered_25pct_5k": {
+   "value": 77.5,
+   "unit": "USD per lid",
+   "meaning": "Landed (25 %) + 3PL fulfilment and postage + 4 % replacement reserve, at 5,000 units: the cost of one lid in a backer's hands",
+   "d3_value": 70.4,
+   "d4_first_value": 74.41,
+   "why_d3_to_d4_first": "the landed move",
+   "why_d4_first_to_final": "the landed move plus fulfilment +$0.97 a parcel (9 lb dimensional weight on UPS/FedEx instead of 8 lb; storage by volume) and the 4 % reserve on both"
+  },
+  "delivered_25pct_10k": {
+   "value": 70.59,
+   "unit": "USD per lid",
+   "meaning": "Landed (25 %) + 3PL fulfilment and postage + 4 % replacement reserve, at 10,000 units: the cost of one lid in a backer's hands",
+   "d3_value": 64.05,
+   "d4_first_value": 67.78,
+   "why_d3_to_d4_first": "the landed move",
+   "why_d4_first_to_final": "the landed move plus fulfilment +$0.97 a parcel (9 lb dimensional weight on UPS/FedEx instead of 8 lb; storage by volume) and the 4 % reserve on both"
+  },
+  "landed_10pct_1k": {
+   "value": 67.35,
+   "unit": "USD per lid",
+   "meaning": "One lid in a US warehouse at 1,000 units: ex-works + sea freight + 10 % duty (incl. the tooling assist) + customs fees (policy-change case only; not available to a China-made first run while Section 301 stands)",
+   "d3_value": 60.73,
+   "d4_first_value": 64.68,
+   "why_d3_to_d4_first": "the ex-works move; the tooling assist rose from $9.40 to $9.90 per lid",
+   "why_d4_first_to_final": "the ex-works move, the bigger box's sea freight (+$0.98 at 1k, +$0.26 at 10k) and the duty on the dearer lid and the larger tooling assist"
+  },
+  "landed_10pct_5k": {
+   "value": 50.05,
+   "unit": "USD per lid",
+   "meaning": "One lid in a US warehouse at 5,000 units: ex-works + sea freight + 10 % duty (incl. the tooling assist) + customs fees (policy-change case only; not available to a China-made first run while Section 301 stands)",
+   "d3_value": 44.93,
+   "d4_first_value": 48.26,
+   "why_d3_to_d4_first": "the ex-works move; the tooling assist rose from $9.40 to $9.90 per lid",
+   "why_d4_first_to_final": "the ex-works move, the bigger box's sea freight (+$0.98 at 1k, +$0.26 at 10k) and the duty on the dearer lid and the larger tooling assist"
+  },
+  "landed_10pct_10k": {
+   "value": 44.12,
+   "unit": "USD per lid",
+   "meaning": "One lid in a US warehouse at 10,000 units: ex-works + sea freight + 10 % duty (incl. the tooling assist) + customs fees (policy-change case only; not available to a China-made first run while Section 301 stands)",
+   "d3_value": 39.47,
+   "d4_first_value": 42.57,
+   "why_d3_to_d4_first": "the ex-works move; the tooling assist rose from $9.40 to $9.90 per lid",
+   "why_d4_first_to_final": "the ex-works move, the bigger box's sea freight (+$0.98 at 1k, +$0.26 at 10k) and the duty on the dearer lid and the larger tooling assist"
+  },
+  "delivered_10pct_1k": {
+   "value": 87.28,
+   "unit": "USD per lid",
+   "meaning": "Landed (10 %) + 3PL fulfilment and postage + 4 % replacement reserve, at 1,000 units: the cost of one lid in a backer's hands",
+   "d3_value": 79.39,
+   "d4_first_value": 83.5,
+   "why_d3_to_d4_first": "the landed move",
+   "why_d4_first_to_final": "the landed move plus fulfilment +$0.97 a parcel (9 lb dimensional weight on UPS/FedEx instead of 8 lb; storage by volume) and the 4 % reserve on both"
+  },
+  "delivered_10pct_5k": {
+   "value": 69.3,
+   "unit": "USD per lid",
+   "meaning": "Landed (10 %) + 3PL fulfilment and postage + 4 % replacement reserve, at 5,000 units: the cost of one lid in a backer's hands",
+   "d3_value": 62.96,
+   "d4_first_value": 66.43,
+   "why_d3_to_d4_first": "the landed move",
+   "why_d4_first_to_final": "the landed move plus fulfilment +$0.97 a parcel (9 lb dimensional weight on UPS/FedEx instead of 8 lb; storage by volume) and the 4 % reserve on both"
+  },
+  "delivered_10pct_10k": {
+   "value": 63.13,
+   "unit": "USD per lid",
+   "meaning": "Landed (10 %) + 3PL fulfilment and postage + 4 % replacement reserve, at 10,000 units: the cost of one lid in a backer's hands",
+   "d3_value": 57.29,
+   "d4_first_value": 60.51,
+   "why_d3_to_d4_first": "the landed move",
+   "why_d4_first_to_final": "the landed move plus fulfilment +$0.97 a parcel (9 lb dimensional weight on UPS/FedEx instead of 8 lb; storage by volume) and the 4 % reserve on both"
+  },
+  "materials_1k": {
+   "value": 42.31,
+   "unit": "USD per lid",
+   "meaning": "Bill of materials per lid at 1,000 units (spec D1 prices + the lead's changes; 5k interpolated)",
+   "d3_value": 38.07,
+   "d4_first_value": 41.03,
+   "why_d3_to_d4_first": "sections 10 to 12.3 costed with CAD V4: the stepped basket with 717 laser-cut holes, a second board for the fan's power stage with 125 C parts, soft start and fold-back, the 2.6 A flex, the wider cartridge, rim and trim, lower drum and seam",
+   "why_d4_first_to_final": "lead 12.4 to 12.6 and electronics revision 4: aluminium plate insert (+$0.28 at 1k), neck shield and bright head underside (+$0.14), five-trace tail and its potting (+$0.12), gap pad (+$0.06), three magnets and a spring-travel allowance in the cartridge (+$0.11), continuous seam welds on the mesh sleeve (+$0.31), inlaid trim (+$0.05), the bigger box (+$0.40); the seam spray removed (-$0.15) and the PBT the plate displaces (-$0.04); the fire thermostat moves to the fan board at no change"
+  },
+  "materials_5k": {
+   "value": 34.02,
+   "unit": "USD per lid",
+   "meaning": "Bill of materials per lid at 5,000 units (spec D1 prices + the lead's changes; 5k interpolated)",
+   "d3_value": 30.32,
+   "d4_first_value": 32.92,
+   "why_d3_to_d4_first": "sections 10 to 12.3 costed with CAD V4: the stepped basket with 717 laser-cut holes, a second board for the fan's power stage with 125 C parts, soft start and fold-back, the 2.6 A flex, the wider cartridge, rim and trim, lower drum and seam",
+   "why_d4_first_to_final": "lead 12.4 to 12.6 and electronics revision 4: aluminium plate insert (+$0.28 at 1k), neck shield and bright head underside (+$0.14), five-trace tail and its potting (+$0.12), gap pad (+$0.06), three magnets and a spring-travel allowance in the cartridge (+$0.11), continuous seam welds on the mesh sleeve (+$0.31), inlaid trim (+$0.05), the bigger box (+$0.40); the seam spray removed (-$0.15) and the PBT the plate displaces (-$0.04); the fire thermostat moves to the fan board at no change"
+  },
+  "materials_10k": {
+   "value": 30.98,
+   "unit": "USD per lid",
+   "meaning": "Bill of materials per lid at 10,000 units (spec D1 prices + the lead's changes; 5k interpolated)",
+   "d3_value": 27.5,
+   "d4_first_value": 29.95,
+   "why_d3_to_d4_first": "sections 10 to 12.3 costed with CAD V4: the stepped basket with 717 laser-cut holes, a second board for the fan's power stage with 125 C parts, soft start and fold-back, the 2.6 A flex, the wider cartridge, rim and trim, lower drum and seam",
+   "why_d4_first_to_final": "lead 12.4 to 12.6 and electronics revision 4: aluminium plate insert (+$0.28 at 1k), neck shield and bright head underside (+$0.14), five-trace tail and its potting (+$0.12), gap pad (+$0.06), three magnets and a spring-travel allowance in the cartridge (+$0.11), continuous seam welds on the mesh sleeve (+$0.31), inlaid trim (+$0.05), the bigger box (+$0.40); the seam spray removed (-$0.15) and the PBT the plate displaces (-$0.04); the fire thermostat moves to the fan board at no change"
+  },
+  "exworks_10k_after_cost_down": {
+   "value": 34.35,
+   "unit": "USD per lid",
+   "meaning": "Ex-works at 10,000 after the spec D1 4.3 cost-down steps (no change to filtration, safety or materials)",
+   "d3_value": 30.42,
+   "d4_first_value": 33.19,
+   "why_d3_to_d4_first": "the D4 parts; same cost-down steps",
+   "why_d4_first_to_final": "the D4 parts of the reconcile; same cost-down steps"
+  },
+  "landed_25pct_10k_after_cost_down": {
+   "value": 47.35,
+   "unit": "USD per lid",
+   "meaning": "Landed at 25 % at 10,000 after the cost-down",
+   "d3_value": 42.02,
+   "d4_first_value": 45.61,
+   "why_d3_to_d4_first": "as above",
+   "why_d4_first_to_final": "as above, plus the bigger box's freight"
+  },
+  "landed_10pct_10k_after_cost_down": {
+   "value": 40.65,
+   "unit": "USD per lid",
+   "meaning": "Landed at 10 % at 10,000 after the cost-down (policy-change case)",
+   "d3_value": 36.0,
+   "d4_first_value": 39.1,
+   "why_d3_to_d4_first": "as above",
+   "why_d4_first_to_final": "as above"
+  },
+  "sea_freight_1k": {
+   "value": 6.25,
+   "unit": "USD per lid",
+   "meaning": "Sea freight China to a US warehouse per lid at 1,000 units (K12 4.2 volume rates x the box volume + fixed fees)",
+   "d3_value": 5.27,
+   "d4_first_value": 5.27,
+   "why_d3_to_d4_first": "unchanged (same 34 x 34 x 14.5 cm box)",
+   "why_d4_first_to_final": "box re-sized to 355 x 355 x 160 mm (20.2 L against 16.8 L; lead 12.4 item 16)"
+  },
+  "sea_freight_5k": {
+   "value": 2.46,
+   "unit": "USD per lid",
+   "meaning": "Sea freight China to a US warehouse per lid at 5,000 units (K12 4.2 volume rates x the box volume + fixed fees)",
+   "d3_value": 2.07,
+   "d4_first_value": 2.07,
+   "why_d3_to_d4_first": "unchanged (same 34 x 34 x 14.5 cm box)",
+   "why_d4_first_to_final": "box re-sized to 355 x 355 x 160 mm (20.2 L against 16.8 L; lead 12.4 item 16)"
+  },
+  "sea_freight_10k": {
+   "value": 1.64,
+   "unit": "USD per lid",
+   "meaning": "Sea freight China to a US warehouse per lid at 10,000 units (K12 4.2 volume rates x the box volume + fixed fees)",
+   "d3_value": 1.38,
+   "d4_first_value": 1.38,
+   "why_d3_to_d4_first": "unchanged (same 34 x 34 x 14.5 cm box)",
+   "why_d4_first_to_final": "box re-sized to 355 x 355 x 160 mm (20.2 L against 16.8 L; lead 12.4 item 16)"
+  },
+  "fulfilment_per_order": {
+   "value": 16.58,
+   "unit": "USD per parcel",
+   "meaning": "3PL pick and pack, postage, receiving and storage for one lid (K12 5.1 nominal plus the box allowances)",
+   "d3_value": 15.61,
+   "d4_first_value": 15.61,
+   "why_d3_to_d4_first": "unchanged",
+   "why_d4_first_to_final": "UPS/FedEx dimensional weight 9 lb instead of 8 lb (+$0.75) and storage by volume (+$0.22)"
+  },
+  "hard_tooling": {
+   "value": 99800.0,
+   "unit": "USD",
+   "meaning": "Production moulds, dies and fixtures paid after the campaign (+/-30 %)",
+   "d3_value": 94000,
+   "d4_first_value": 99000.0,
+   "why_d3_to_d4_first": "basket restrike die and laser and ledge fixtures +$500, cartridge cap tool +$1,000, deeper lower-drum tool +$1,500, cap-band lifters +$1,000 net, seam masking fixtures +$500, EOL fixtures +$500",
+   "why_d4_first_to_final": "strut lifters (-$2,000) and masking fixtures (-$500) removed; service-strut core pin and plate insert location (+$1,000), three magnet pockets (+$500), the frame's ledge lip in the 2K tool (+$1,000), small drum cores (+$300), larger pulp tool (+$500)"
+  },
+  "hard_tooling_bridge": {
+   "value": 74500.0,
+   "unit": "USD",
+   "meaning": "Cheaper bridge tooling for a first 1k to 3k run (estimate)",
+   "d3_value": 69300,
+   "d4_first_value": 73300.0,
+   "why_d3_to_d4_first": "same D4 tool changes",
+   "why_d4_first_to_final": "same reconcile tool changes"
+  },
+  "tooling_assist_per_unit": {
+   "value": 9.98,
+   "unit": "USD per lid",
+   "meaning": "Tooling value added to the customs value of each lid (tooling spread over 10,000 units)",
+   "d3_value": 9.4,
+   "d4_first_value": 9.9,
+   "why_d3_to_d4_first": "tooling above",
+   "why_d4_first_to_final": "tooling above"
+  },
+  "one_time_before_campaign": {
+   "value": 41821.11,
+   "unit": "USD",
+   "meaning": "Founder-funded before the campaign: prototypes, the 50-unit pilot with soft tools (25 %), company, provisional patent, trademark, pilot insurance, campaign video",
+   "d3_value": 39898.61,
+   "d4_first_value": 41337.81,
+   "why_d3_to_d4_first": "prototype lists +$545; dearer pilot lids and a $400 basket mandrel and fixture",
+   "why_d4_first_to_final": "prototype lists +$446; pilot lids slightly dearer (parts and a bigger short-run box)"
+  },
+  "one_time_after_campaign": {
+   "value": 168685.0,
+   "unit": "USD",
+   "meaning": "After the campaign, contract-manufacturer route: hard tooling, certification (crowdfunding minimum), IP, insurance, samples, legal, 10 % contingency",
+   "d3_value": 162305.0,
+   "d4_first_value": 167805.0,
+   "why_d3_to_d4_first": "tooling +$5,000 and its 10 % contingency",
+   "why_d4_first_to_final": "tooling +$800 and its 10 % contingency"
+  },
+  "one_time_total": {
+   "value": 210506.11,
+   "unit": "USD",
+   "meaning": "All one-time costs from prototypes to first production, contract-manufacturer route",
+   "d3_value": 202203.61,
+   "d4_first_value": 209142.81,
+   "why_d3_to_d4_first": "the two lines above",
+   "why_d4_first_to_final": "the two lines above"
+  },
+  "pilot_50_total": {
+   "value": 19707.13,
+   "unit": "USD",
+   "meaning": "The 50-unit pilot incl. its soft tools, landed at 25 % (part of the money before the campaign)",
+   "d3_value": 18775.13,
+   "d4_first_value": 19669.33,
+   "why_d3_to_d4_first": "stepped basket spun and laser-cut, the second board and flex, a $400 basket mandrel and fixture",
+   "why_d4_first_to_final": "dearer short-run box ($9.20 against $8.50); the pilot lids' own postage ($12.50 a parcel, was $11.75) is paid as they ship, not in this total"
+  },
+  "prototype_gate0": {
+   "value": 707.39,
+   "unit": "USD",
+   "meaning": "Prototype shopping list, Gate 0, required items incl. import duty",
+   "d3_value": 660.39,
+   "d4_first_value": 660.39,
+   "why_d3_to_d4_first": "no change (text only)",
+   "why_d4_first_to_final": "G0-24 protection kit (+$45); G0-13 now a food-grade neutral-cure silicone (+$2); +$47"
+  },
+  "prototype_revA": {
+   "value": 1454.17,
+   "unit": "USD",
+   "meaning": "Prototype shopping list, Rev A, required items incl. import duty",
+   "d3_value": 1014.17,
+   "d4_first_value": 1269.17,
+   "why_d3_to_d4_first": "D3 basket blanks removed; S1 heater, NTC test plugs, second logger, fog machine, seam inserts, 1.5 mm cap, stepped basket blanks, gas hob, CO alarm added",
+   "why_d4_first_to_final": "RA-56 fan-board stand-in, RA-57 shield, RA-58 film, RA-59 second bench supply, RA-60 line laser and goggles, RA-61 sampling pump, RA-62 gaussmeter and small magnets, RA-63 guard thermostats, RA-37 one more thermocouple; +$185"
+  },
+  "prototype_revB": {
+   "value": 3452.42,
+   "unit": "USD",
+   "meaning": "Prototype shopping list, Rev B, required items incl. import duty",
+   "d3_value": 2948.92,
+   "d4_first_value": 3238.92,
+   "why_d3_to_d4_first": "D3 basket removed; hole-ring drill and tape, fan boards and flexes, thermocouples, dummy cells, stepped basket second iteration added",
+   "why_d4_first_to_final": "RB-31 guard box, RB-32 machined seam-lip inserts (with duty), RB-28 four more thermocouples, RB-10 now nine strip thermostats for the plate position; +$214"
+  },
+  "prototype_total": {
+   "value": 5613.98,
+   "unit": "USD",
+   "meaning": "Prototype shopping list, all three stages, required items incl. import duty",
+   "d3_value": 4623.48,
+   "d4_first_value": 5168.48,
+   "why_d3_to_d4_first": "Rev A +$255, Rev B +$290",
+   "why_d4_first_to_final": "Gate 0 +$47, Rev A +$185, Rev B +$214"
+  },
+  "prototype_optional": {
+   "value": 747.0,
+   "unit": "USD",
+   "meaning": "Optional prototype items, not in the totals",
+   "d3_value": 597.0,
+   "d4_first_value": 597.0,
+   "why_d3_to_d4_first": "unchanged",
+   "why_d4_first_to_final": "RB-33 vacuum-formed dome ($150) added as optional (lead 12.5 item 14)"
+  },
+  "contribution_1k_25pct_79": {
+   "value": -23.93,
+   "unit": "USD per backer",
+   "meaning": "What one $79 backer leaves toward the one-time costs at 1,000 units, 25 % duty: pledge + $12 shipping less platform and payment fees, pledge manager, landed lid, fulfilment, 4 % reserve and 10 % marketing",
+   "d3_value": -15.16,
+   "d4_first_value": -19.9,
+   "why_d3_to_d4_first": "landed cost up and a slightly higher reserve",
+   "why_d4_first_to_final": "the delivered cost per lid rises (box, freight, postage, parts); the price does not"
+  },
+  "contribution_5k_25pct_79": {
+   "value": -4.03,
+   "unit": "USD per backer",
+   "meaning": "What one $79 backer leaves toward the one-time costs at 5,000 units, 25 % duty: pledge + $12 shipping less platform and payment fees, pledge manager, landed lid, fulfilment, 4 % reserve and 10 % marketing",
+   "d3_value": 3.07,
+   "d4_first_value": -0.95,
+   "why_d3_to_d4_first": "landed cost up and a slightly higher reserve",
+   "why_d4_first_to_final": "the delivered cost per lid rises (box, freight, postage, parts); the price does not"
+  },
+  "contribution_10k_25pct_79": {
+   "value": 2.87,
+   "unit": "USD per backer",
+   "meaning": "What one $79 backer leaves toward the one-time costs at 10,000 units, 25 % duty: pledge + $12 shipping less platform and payment fees, pledge manager, landed lid, fulfilment, 4 % reserve and 10 % marketing",
+   "d3_value": 9.42,
+   "d4_first_value": 5.69,
+   "why_d3_to_d4_first": "landed cost up and a slightly higher reserve",
+   "why_d4_first_to_final": "the delivered cost per lid rises (box, freight, postage, parts); the price does not"
+  },
+  "contribution_1k_25pct_89": {
+   "value": -15.98,
+   "unit": "USD per backer",
+   "meaning": "What one $89 backer leaves toward the one-time costs at 1,000 units, 25 % duty: pledge + $12 shipping less platform and payment fees, pledge manager, landed lid, fulfilment, 4 % reserve and 10 % marketing",
+   "d3_value": -7.21,
+   "d4_first_value": -11.95,
+   "why_d3_to_d4_first": "landed cost up and a slightly higher reserve",
+   "why_d4_first_to_final": "the delivered cost per lid rises (box, freight, postage, parts); the price does not"
+  },
+  "contribution_5k_25pct_89": {
+   "value": 3.92,
+   "unit": "USD per backer",
+   "meaning": "What one $89 backer leaves toward the one-time costs at 5,000 units, 25 % duty: pledge + $12 shipping less platform and payment fees, pledge manager, landed lid, fulfilment, 4 % reserve and 10 % marketing",
+   "d3_value": 11.02,
+   "d4_first_value": 7.0,
+   "why_d3_to_d4_first": "landed cost up and a slightly higher reserve",
+   "why_d4_first_to_final": "the delivered cost per lid rises (box, freight, postage, parts); the price does not"
+  },
+  "contribution_10k_25pct_89": {
+   "value": 10.82,
+   "unit": "USD per backer",
+   "meaning": "What one $89 backer leaves toward the one-time costs at 10,000 units, 25 % duty: pledge + $12 shipping less platform and payment fees, pledge manager, landed lid, fulfilment, 4 % reserve and 10 % marketing",
+   "d3_value": 17.37,
+   "d4_first_value": 13.64,
+   "why_d3_to_d4_first": "landed cost up and a slightly higher reserve",
+   "why_d4_first_to_final": "the delivered cost per lid rises (box, freight, postage, parts); the price does not"
+  },
+  "contribution_1k_25pct_99": {
+   "value": -8.03,
+   "unit": "USD per backer",
+   "meaning": "What one $99 backer leaves toward the one-time costs at 1,000 units, 25 % duty: pledge + $12 shipping less platform and payment fees, pledge manager, landed lid, fulfilment, 4 % reserve and 10 % marketing",
+   "d3_value": 0.74,
+   "d4_first_value": -4.0,
+   "why_d3_to_d4_first": "landed cost up and a slightly higher reserve",
+   "why_d4_first_to_final": "the delivered cost per lid rises (box, freight, postage, parts); the price does not"
+  },
+  "contribution_5k_25pct_99": {
+   "value": 11.87,
+   "unit": "USD per backer",
+   "meaning": "What one $99 backer leaves toward the one-time costs at 5,000 units, 25 % duty: pledge + $12 shipping less platform and payment fees, pledge manager, landed lid, fulfilment, 4 % reserve and 10 % marketing",
+   "d3_value": 18.97,
+   "d4_first_value": 14.95,
+   "why_d3_to_d4_first": "landed cost up and a slightly higher reserve",
+   "why_d4_first_to_final": "the delivered cost per lid rises (box, freight, postage, parts); the price does not"
+  },
+  "contribution_10k_25pct_99": {
+   "value": 18.77,
+   "unit": "USD per backer",
+   "meaning": "What one $99 backer leaves toward the one-time costs at 10,000 units, 25 % duty: pledge + $12 shipping less platform and payment fees, pledge manager, landed lid, fulfilment, 4 % reserve and 10 % marketing",
+   "d3_value": 25.32,
+   "d4_first_value": 21.59,
+   "why_d3_to_d4_first": "landed cost up and a slightly higher reserve",
+   "why_d4_first_to_final": "the delivered cost per lid rises (box, freight, postage, parts); the price does not"
+  },
+  "contribution_1k_25pct_109": {
+   "value": -0.08,
+   "unit": "USD per backer",
+   "meaning": "What one $109 backer leaves toward the one-time costs at 1,000 units, 25 % duty: pledge + $12 shipping less platform and payment fees, pledge manager, landed lid, fulfilment, 4 % reserve and 10 % marketing",
+   "d3_value": null,
+   "d4_first_value": 3.95,
+   "why_d3_to_d4_first": "new in D4",
+   "why_d4_first_to_final": "the delivered cost per lid rises (box, freight, postage, parts); the price does not"
+  },
+  "contribution_5k_25pct_109": {
+   "value": 19.82,
+   "unit": "USD per backer",
+   "meaning": "What one $109 backer leaves toward the one-time costs at 5,000 units, 25 % duty: pledge + $12 shipping less platform and payment fees, pledge manager, landed lid, fulfilment, 4 % reserve and 10 % marketing",
+   "d3_value": null,
+   "d4_first_value": 22.9,
+   "why_d3_to_d4_first": "new in D4",
+   "why_d4_first_to_final": "the delivered cost per lid rises (box, freight, postage, parts); the price does not"
+  },
+  "contribution_10k_25pct_109": {
+   "value": 26.72,
+   "unit": "USD per backer",
+   "meaning": "What one $109 backer leaves toward the one-time costs at 10,000 units, 25 % duty: pledge + $12 shipping less platform and payment fees, pledge manager, landed lid, fulfilment, 4 % reserve and 10 % marketing",
+   "d3_value": null,
+   "d4_first_value": 29.54,
+   "why_d3_to_d4_first": "new in D4",
+   "why_d4_first_to_final": "the delivered cost per lid rises (box, freight, postage, parts); the price does not"
+  },
+  "backers_to_fund_delivery_79_25pct": {
+   "value": 58775,
+   "unit": "backers",
+   "meaning": "Smallest campaign whose net pledges (after fees and 10 % marketing) pay every post-campaign one-time cost and every lid delivered, 25 % duty. Prices: a single $79 price",
+   "d3_value": 17250,
+   "d4_first_value": 29525,
+   "why_d3_to_d4_first": "less left per backer (higher landed cost) and more tooling to pay for",
+   "why_d4_first_to_final": "about $3.08 less left per backer at 5k and $880 more after the campaign"
+  },
+  "backers_to_fund_delivery_79_35pct": {
+   "value": null,
+   "unit": "backers",
+   "meaning": "Smallest campaign whose net pledges (after fees and 10 % marketing) pay every post-campaign one-time cost and every lid delivered, 35 % duty. Prices: a single $79 price",
+   "d3_value": 33050,
+   "d4_first_value": null,
+   "why_d3_to_d4_first": "less left per backer (higher landed cost) and more tooling to pay for",
+   "why_d4_first_to_final": "about $3.08 less left per backer at 5k and $880 more after the campaign"
+  },
+  "backers_to_repay_everything_79_25pct": {
+   "value": 73350,
+   "unit": "backers",
+   "meaning": "As backers_to_fund_delivery_79_25pct, also repaying the money spent before the campaign",
+   "d3_value": 21475,
+   "d4_first_value": 36800,
+   "why_d3_to_d4_first": "as above",
+   "why_d4_first_to_final": "as above"
+  },
+  "pledged_to_fund_delivery_79_25pct": {
+   "value": 4643225,
+   "unit": "USD",
+   "meaning": "Pledges (excl. shipping) at that campaign size, 25 % duty",
+   "d3_value": 1362750,
+   "d4_first_value": 2332475,
+   "why_d3_to_d4_first": "as above",
+   "why_d4_first_to_final": "as above"
+  },
+  "backers_to_fund_delivery_89_25pct": {
+   "value": 15600,
+   "unit": "backers",
+   "meaning": "Smallest campaign whose net pledges (after fees and 10 % marketing) pay every post-campaign one-time cost and every lid delivered, 25 % duty. Prices: a single $89 price",
+   "d3_value": 9575,
+   "d4_first_value": 12325,
+   "why_d3_to_d4_first": "less left per backer (higher landed cost) and more tooling to pay for",
+   "why_d4_first_to_final": "about $3.08 less left per backer at 5k and $880 more after the campaign"
+  },
+  "backers_to_fund_delivery_89_35pct": {
+   "value": 28875,
+   "unit": "backers",
+   "meaning": "Smallest campaign whose net pledges (after fees and 10 % marketing) pay every post-campaign one-time cost and every lid delivered, 35 % duty. Prices: a single $89 price",
+   "d3_value": 12625,
+   "d4_first_value": 19100,
+   "why_d3_to_d4_first": "less left per backer (higher landed cost) and more tooling to pay for",
+   "why_d4_first_to_final": "about $3.08 less left per backer at 5k and $880 more after the campaign"
+  },
+  "backers_to_repay_everything_89_25pct": {
+   "value": 19475,
+   "unit": "backers",
+   "meaning": "As backers_to_fund_delivery_89_25pct, also repaying the money spent before the campaign",
+   "d3_value": 11650,
+   "d4_first_value": 15350,
+   "why_d3_to_d4_first": "as above",
+   "why_d4_first_to_final": "as above"
+  },
+  "pledged_to_fund_delivery_89_25pct": {
+   "value": 1388400,
+   "unit": "USD",
+   "meaning": "Pledges (excl. shipping) at that campaign size, 25 % duty",
+   "d3_value": 852175,
+   "d4_first_value": 1096925,
+   "why_d3_to_d4_first": "as above",
+   "why_d4_first_to_final": "as above"
+  },
+  "backers_to_fund_delivery_99_25pct": {
+   "value": 9325,
+   "unit": "backers",
+   "meaning": "Smallest campaign whose net pledges (after fees and 10 % marketing) pay every post-campaign one-time cost and every lid delivered, 25 % duty. Prices: a single $99 price",
+   "d3_value": 7225,
+   "d4_first_value": 8400,
+   "why_d3_to_d4_first": "less left per backer (higher landed cost) and more tooling to pay for",
+   "why_d4_first_to_final": "about $3.08 less left per backer at 5k and $880 more after the campaign"
+  },
+  "backers_to_fund_delivery_99_35pct": {
+   "value": 12250,
+   "unit": "backers",
+   "meaning": "Smallest campaign whose net pledges (after fees and 10 % marketing) pay every post-campaign one-time cost and every lid delivered, 35 % duty. Prices: a single $99 price",
+   "d3_value": 8450,
+   "d4_first_value": 10025,
+   "why_d3_to_d4_first": "less left per backer (higher landed cost) and more tooling to pay for",
+   "why_d4_first_to_final": "about $3.08 less left per backer at 5k and $880 more after the campaign"
+  },
+  "backers_to_repay_everything_99_25pct": {
+   "value": 11225,
+   "unit": "backers",
+   "meaning": "As backers_to_fund_delivery_99_25pct, also repaying the money spent before the campaign",
+   "d3_value": 8475,
+   "d4_first_value": 9800,
+   "why_d3_to_d4_first": "as above",
+   "why_d4_first_to_final": "as above"
+  },
+  "pledged_to_fund_delivery_99_25pct": {
+   "value": 923175,
+   "unit": "USD",
+   "meaning": "Pledges (excl. shipping) at that campaign size, 25 % duty",
+   "d3_value": 715275,
+   "d4_first_value": 831600,
+   "why_d3_to_d4_first": "as above",
+   "why_d4_first_to_final": "as above"
+  },
+  "backers_to_fund_delivery_109_25pct": {
+   "value": 7175,
+   "unit": "backers",
+   "meaning": "Smallest campaign whose net pledges (after fees and 10 % marketing) pay every post-campaign one-time cost and every lid delivered, 25 % duty. Prices: a single $109 price",
+   "d3_value": null,
+   "d4_first_value": 6550,
+   "why_d3_to_d4_first": "new in D4",
+   "why_d4_first_to_final": "about $3.08 less left per backer at 5k and $880 more after the campaign"
+  },
+  "backers_to_fund_delivery_109_35pct": {
+   "value": 8425,
+   "unit": "backers",
+   "meaning": "Smallest campaign whose net pledges (after fees and 10 % marketing) pay every post-campaign one-time cost and every lid delivered, 35 % duty. Prices: a single $109 price",
+   "d3_value": null,
+   "d4_first_value": 7625,
+   "why_d3_to_d4_first": "new in D4",
+   "why_d4_first_to_final": "about $3.08 less left per backer at 5k and $880 more after the campaign"
+  },
+  "backers_to_repay_everything_109_25pct": {
+   "value": 8400,
+   "unit": "backers",
+   "meaning": "As backers_to_fund_delivery_109_25pct, also repaying the money spent before the campaign",
+   "d3_value": null,
+   "d4_first_value": 7700,
+   "why_d3_to_d4_first": "as above",
+   "why_d4_first_to_final": "as above"
+  },
+  "pledged_to_fund_delivery_109_25pct": {
+   "value": 782075.0,
+   "unit": "USD",
+   "meaning": "Pledges (excl. shipping) at that campaign size, 25 % duty",
+   "d3_value": null,
+   "d4_first_value": 713950.0,
+   "why_d3_to_d4_first": "as above",
+   "why_d4_first_to_final": "as above"
+  },
+  "backers_to_fund_delivery_lead_mix_25pct": {
+   "value": 15825,
+   "unit": "backers",
+   "meaning": "Smallest campaign whose net pledges (after fees and 10 % marketing) pay every post-campaign one-time cost and every lid delivered, 25 % duty. Prices: the lead's ladder (D8): about 300 at $79, the rest at $89; retail $99 later",
+   "d3_value": 9650,
+   "d4_first_value": 12500,
+   "why_d3_to_d4_first": "less left per backer (higher landed cost) and more tooling to pay for",
+   "why_d4_first_to_final": "about $3.08 less left per backer at 5k and $880 more after the campaign"
+  },
+  "backers_to_fund_delivery_lead_mix_35pct": {
+   "value": 29300,
+   "unit": "backers",
+   "meaning": "Smallest campaign whose net pledges (after fees and 10 % marketing) pay every post-campaign one-time cost and every lid delivered, 35 % duty. Prices: the lead's ladder (D8): about 300 at $79, the rest at $89; retail $99 later",
+   "d3_value": 12825,
+   "d4_first_value": 19375,
+   "why_d3_to_d4_first": "less left per backer (higher landed cost) and more tooling to pay for",
+   "why_d4_first_to_final": "about $3.08 less left per backer at 5k and $880 more after the campaign"
+  },
+  "backers_to_repay_everything_lead_mix_25pct": {
+   "value": 19675,
+   "unit": "backers",
+   "meaning": "As backers_to_fund_delivery_lead_mix_25pct, also repaying the money spent before the campaign",
+   "d3_value": 11800,
+   "d4_first_value": 15525,
+   "why_d3_to_d4_first": "as above",
+   "why_d4_first_to_final": "as above"
+  },
+  "pledged_to_fund_delivery_lead_mix_25pct": {
+   "value": 1405425,
+   "unit": "USD",
+   "meaning": "Pledges (excl. shipping) at that campaign size, 25 % duty",
+   "d3_value": 855850,
+   "d4_first_value": 1109500,
+   "why_d3_to_d4_first": "as above",
+   "why_d4_first_to_final": "as above"
+  },
+  "backers_to_fund_delivery_ladder_up_25pct": {
+   "value": 9400,
+   "unit": "backers",
+   "meaning": "Smallest campaign whose net pledges (after fees and 10 % marketing) pay every post-campaign one-time cost and every lid delivered, 25 % duty. Prices: the recommended ladder (+$10; not yet confirmed by the founder): about 300 at $89, the rest at $99; retail $109 later",
+   "d3_value": null,
+   "d4_first_value": 8475,
+   "why_d3_to_d4_first": "new in D4",
+   "why_d4_first_to_final": "about $3.08 less left per backer at 5k and $880 more after the campaign"
+  },
+  "backers_to_fund_delivery_ladder_up_35pct": {
+   "value": 12425,
+   "unit": "backers",
+   "meaning": "Smallest campaign whose net pledges (after fees and 10 % marketing) pay every post-campaign one-time cost and every lid delivered, 35 % duty. Prices: the recommended ladder (+$10; not yet confirmed by the founder): about 300 at $89, the rest at $99; retail $109 later",
+   "d3_value": null,
+   "d4_first_value": 10175,
+   "why_d3_to_d4_first": "new in D4",
+   "why_d4_first_to_final": "about $3.08 less left per backer at 5k and $880 more after the campaign"
+  },
+  "backers_to_repay_everything_ladder_up_25pct": {
+   "value": 11350,
+   "unit": "backers",
+   "meaning": "As backers_to_fund_delivery_ladder_up_25pct, also repaying the money spent before the campaign",
+   "d3_value": null,
+   "d4_first_value": 9875,
+   "why_d3_to_d4_first": "as above",
+   "why_d4_first_to_final": "as above"
+  },
+  "pledged_to_fund_delivery_ladder_up_25pct": {
+   "value": 927600,
+   "unit": "USD",
+   "meaning": "Pledges (excl. shipping) at that campaign size, 25 % duty",
+   "d3_value": null,
+   "d4_first_value": 836025.0,
+   "why_d3_to_d4_first": "as above",
+   "why_d4_first_to_final": "as above"
+  },
+  "cartridge_oem_1k": {
+   "value": 3.06,
+   "unit": "USD per cartridge",
+   "meaning": "Factory (OEM) price of one fitted cartridge at the 1k tier",
+   "d3_value": 2.83,
+   "d4_first_value": 2.95,
+   "why_d3_to_d4_first": "Ø138 field (about 9 % more media), cap with the r 76 nozzle lip, 12 ribs and flared mouth, rib-height gauge",
+   "why_d4_first_to_final": "three magnets instead of one (+$0.06) and an allowance for the 1.5 mm spring travel at the frame's ledge (+$0.05), with the OEM's mark-up"
+  },
+  "cartridge_oem_10k": {
+   "value": 2.17,
+   "unit": "USD per cartridge",
+   "meaning": "Factory (OEM) price of one fitted cartridge at the 10k tier",
+   "d3_value": 2.0,
+   "d4_first_value": 2.09,
+   "why_d3_to_d4_first": "as above",
+   "why_d4_first_to_final": "as above"
+  },
+  "cartridge_landed_1k": {
+   "value": 3.96,
+   "unit": "USD per cartridge",
+   "meaning": "One cartridge landed in the US at 25 %, 1k tier",
+   "d3_value": 3.67,
+   "d4_first_value": 3.82,
+   "why_d3_to_d4_first": "OEM price above",
+   "why_d4_first_to_final": "OEM price above"
+  },
+  "cartridge_landed_10k": {
+   "value": 2.84,
+   "unit": "USD per cartridge",
+   "meaning": "One cartridge landed in the US at 25 %, 10k tier",
+   "d3_value": 2.63,
+   "d4_first_value": 2.74,
+   "why_d3_to_d4_first": "OEM price above",
+   "why_d4_first_to_final": "OEM price above"
+  },
+  "cartridge_3pack_contribution_own_site_1k": {
+   "value": 3.04,
+   "unit": "USD per 3-pack",
+   "meaning": "What a $24.99 3-pack sold on the own site leaves at the 1k cartridge tier",
+   "d3_value": 3.9,
+   "d4_first_value": 3.45,
+   "why_d3_to_d4_first": "OEM price above",
+   "why_d4_first_to_final": "OEM price above"
+  },
+  "cartridge_3pack_contribution_own_site_10k": {
+   "value": 6.39,
+   "unit": "USD per 3-pack",
+   "meaning": "As above at the 10k tier",
+   "d3_value": 7.03,
+   "d4_first_value": 6.69,
+   "why_d3_to_d4_first": "OEM price above",
+   "why_d4_first_to_final": "OEM price above"
+  },
+  "cartridge_3pack_campaign_addon_1k": {
+   "value": 9.19,
+   "unit": "USD per 3-pack",
+   "meaning": "What a $24.99 3-pack added to a campaign pledge leaves, 1k tier",
+   "d3_value": 10.05,
+   "d4_first_value": 9.6,
+   "why_d3_to_d4_first": "OEM price above",
+   "why_d4_first_to_final": "OEM price above"
+  },
+  "cartridge_single_shipped_alone_1k": {
+   "value": -2.46,
+   "unit": "USD per cartridge",
+   "meaning": "What a $9.99 single shipped on its own leaves on the own site (a loss), 1k tier",
+   "d3_value": -2.17,
+   "d4_first_value": -2.32,
+   "why_d3_to_d4_first": "OEM price above",
+   "why_d4_first_to_final": "OEM price above"
+  },
+  "cartridge_retail_single": {
+   "value": 9.99,
+   "unit": "USD",
+   "meaning": "Cartridge retail price, single (lead D8); holds in D4",
+   "d3_value": 9.99,
+   "d4_first_value": 9.99,
+   "why_d3_to_d4_first": "unchanged",
+   "why_d4_first_to_final": "unchanged"
+  },
+  "cartridge_retail_3pack": {
+   "value": 24.99,
+   "unit": "USD",
+   "meaning": "Cartridge retail price, three-pack (lead D8); holds in D4",
+   "d3_value": 24.99,
+   "d4_first_value": 24.99,
+   "why_d3_to_d4_first": "unchanged",
+   "why_d4_first_to_final": "unchanged"
+  },
+  "cartridge_life_cooks": {
+   "value": 30,
+   "unit": "cooks",
+   "meaning": "Cartridge life, estimate (range 19 to 37), carried from the D3 loading model; test F3 decides (lead 12.5 item 9)",
+   "d3_value": 30,
+   "d4_first_value": 30,
+   "why_d3_to_d4_first": "unchanged (was marked pending the D4 model)",
+   "why_d4_first_to_final": "unchanged; no longer pending (lead 12.5 item 9)"
+  },
+  "price_floor_crowdfund_5k": {
+   "value": 109.23,
+   "unit": "USD",
+   "meaning": "Lowest pledge price that leaves $20 a backer, 5k, 25 %",
+   "d3_value": 100.3,
+   "d4_first_value": 105.35,
+   "why_d3_to_d4_first": "landed cost",
+   "why_d4_first_to_final": "delivered cost"
+  },
+  "price_floor_own_site_5k": {
+   "value": 126.32,
+   "unit": "USD",
+   "meaning": "Lowest own-site retail price for a 20 % margin (CAC $15), 5k, 25 %",
+   "d3_value": 116.72,
+   "d4_first_value": 122.16,
+   "why_d3_to_d4_first": "landed cost",
+   "why_d4_first_to_final": "landed cost and fulfilment"
+  },
+  "price_floor_amazon_5k": {
+   "value": 138.07,
+   "unit": "USD",
+   "meaning": "Lowest Amazon price for a 15 % margin, 5k, 25 %",
+   "d3_value": 124.75,
+   "d4_first_value": 132.48,
+   "why_d3_to_d4_first": "landed cost",
+   "why_d4_first_to_final": "landed cost and a fulfilment fee for 9 lb (+$0.80)"
+  },
+  "price_floor_crowdfund_10k": {
+   "value": 100.55,
+   "unit": "USD",
+   "meaning": "Lowest pledge price that leaves $20 a backer, 10k, 25 %",
+   "d3_value": 92.31,
+   "d4_first_value": 97.0,
+   "why_d3_to_d4_first": "landed cost",
+   "why_d4_first_to_final": "delivered cost"
+  },
+  "price_floor_own_site_10k": {
+   "value": 116.99,
+   "unit": "USD",
+   "meaning": "Lowest own-site retail price for a 20 % margin (CAC $15), 10k, 25 %",
+   "d3_value": 108.13,
+   "d4_first_value": 113.18,
+   "why_d3_to_d4_first": "landed cost",
+   "why_d4_first_to_final": "landed cost and fulfilment"
+  },
+  "price_floor_amazon_10k": {
+   "value": 124.8,
+   "unit": "USD",
+   "meaning": "Lowest Amazon price for a 15 % margin, 10k, 25 %",
+   "d3_value": 112.54,
+   "d4_first_value": 119.72,
+   "why_d3_to_d4_first": "landed cost",
+   "why_d4_first_to_final": "landed cost and a fulfilment fee for 9 lb (+$0.80)"
+  },
+  "price_floor_crowdfund_10k_after_cost_down": {
+   "value": 95.38,
+   "unit": "USD",
+   "meaning": "Lowest pledge price that leaves $20 a backer, 10k after cost down, 25 %",
+   "d3_value": 87.14,
+   "d4_first_value": 91.84,
+   "why_d3_to_d4_first": "landed cost",
+   "why_d4_first_to_final": "delivered cost"
+  },
+  "price_floor_own_site_10k_after_cost_down": {
+   "value": 111.43,
+   "unit": "USD",
+   "meaning": "Lowest own-site retail price for a 20 % margin (CAC $15), 10k after cost down, 25 %",
+   "d3_value": 102.58,
+   "d4_first_value": 107.62,
+   "why_d3_to_d4_first": "landed cost",
+   "why_d4_first_to_final": "landed cost and fulfilment"
+  },
+  "price_floor_amazon_10k_after_cost_down": {
+   "value": 116.89,
+   "unit": "USD",
+   "meaning": "Lowest Amazon price for a 15 % margin, 10k after cost down, 25 %",
+   "d3_value": 104.64,
+   "d4_first_value": 111.82,
+   "why_d3_to_d4_first": "landed cost",
+   "why_d4_first_to_final": "landed cost and a fulfilment fee for 9 lb (+$0.80)"
+  },
+  "lid_mass": {
+   "value": 1094.65,
+   "unit": "g",
+   "meaning": "Complete lid as costed: CAD V4 as installed (target 1,100 g, limit 1,120 g); about 1,100 to 1,108 g expected as built with the thicker gaskets and the trim detail (lead 12.6 item 9; est.)",
+   "d3_value": 1097.71,
+   "d4_first_value": 1079.27,
+   "why_d3_to_d4_first": "CAD V4: 5 mm trim band, heavier rim and lower drum, lighter cap band",
+   "why_d4_first_to_final": "CAD installed the fan board, plate, shield, flexes, thermostat, the wider ledge ring, the mesh band and the basket's hem, and corrected the basket to 71.1 g (mass_table.json at 18:02: 1,094.7 g; 1,087.3 g at 17:38)"
+  },
+  "box_mm": {
+   "value": "355 x 355 x 160",
+   "unit": "mm",
+   "meaning": "Retail and shipping box, outside",
+   "d3_value": "340 x 340 x 145",
+   "d4_first_value": "340 x 340 x 145",
+   "why_d3_to_d4_first": "unchanged",
+   "why_d4_first_to_final": "lead 12.4 item 16"
+  },
+  "packaging_line_1k": {
+   "value": 3.4,
+   "unit": "USD per lid",
+   "meaning": "Packaging line (box, pulp tray, collar, manual, USB-C cable) at 1k",
+   "d3_value": 3.0,
+   "d4_first_value": 3.0,
+   "why_d3_to_d4_first": "unchanged",
+   "why_d4_first_to_final": "12 % more board, a deeper tray, a collar for the head, a larger master-carton share"
+  },
+  "basket_line_1k": {
+   "value": 3.88,
+   "unit": "USD per basket",
+   "meaning": "Stepped basket (BOM line 6) at 1k, holes laser-cut after forming",
+   "d3_value": 2.35,
+   "d4_first_value": 3.88,
+   "why_d3_to_d4_first": "re-costed by process step; the 717-hole perforation is $1.20 before margin",
+   "why_d4_first_to_final": "unchanged (holes now cut from the food side inward: same route)"
+  },
+  "sleeve_line_1k": {
+   "value": 0.85,
+   "unit": "USD per sleeve",
+   "meaning": "Flame-trap sleeve (BOM line 7) at 1k",
+   "d3_value": 0.6,
+   "d4_first_value": 0.54,
+   "why_d3_to_d4_first": "a cone ring with tack welds",
+   "why_d4_first_to_final": "continuous seam welds on both edges, the lower one a solid band (lead 12.4 item 7)"
+  },
+  "pcba_line_1k": {
+   "value": 7.64,
+   "unit": "USD per lid",
+   "meaning": "Head board + fan board PCBA (BOM line 16) at 1k",
+   "d3_value": 6.65,
+   "d4_first_value": 7.58,
+   "why_d3_to_d4_first": "second board +$0.55, 125 C grades +$0.33, soft start and fold-back +$0.05",
+   "why_d4_first_to_final": "fan board bonded to the plate on a gap pad (+$0.06)"
+  },
+  "price_ladder_lead": {
+   "value": "$79 / $89 / $99",
+   "unit": "USD",
+   "meaning": "The lead's ladder (decision record D8): early bird (about 300) / launch / retail",
+   "d3_value": "$79 / $89 / $99",
+   "d4_first_value": "$79 / $89 / $99",
+   "why_d3_to_d4_first": "unchanged (decision)",
+   "why_d4_first_to_final": "unchanged (decision); shown beside the recommended ladder"
+  },
+  "price_ladder_recommended": {
+   "value": "$89 / $99 / $109",
+   "unit": "USD",
+   "meaning": "The recommended ladder (+$10, within the founder's allowance): early bird (about 300) / launch / retail; recommended, not yet confirmed by the founder (lead 12.3 item 14)",
+   "d3_value": null,
+   "d4_first_value": "$89 / $99 / $109",
+   "why_d3_to_d4_first": "new in D4",
+   "why_d4_first_to_final": "unchanged as a recommendation; the campaign it needs grew from 8,475 to the final value of backers_to_fund_delivery_ladder_up_25pct"
+  }
+ },
+ "cost_risks_and_levers": {
+  "meaning": "Each case changes one thing against the final baseline (ex-works at 5k; backers to fund delivery at 25 %); the integrated-driver motor is a lever, not adopted",
+  "baseline": {
+   "exworks_5k": 42.14,
+   "backers_89": 15600,
+   "backers_99": 9325,
+   "backers_recommended_ladder": 9400
+  },
+  "cases": {
+   "Cone perforation B2": {
+    "case": "Cone perforation B2: perforating die on the flat blank (+$8k tooling)",
+    "line_changes_1k_10k": {
+     "6": [
+      -1.37,
+      -1.25
+     ]
+    },
+    "extra_tooling": 8000.0,
+    "exworks_5k": 40.66,
+    "exworks_5k_change": -1.48,
+    "backers_89": 14275,
+    "backers_99": 9100,
+    "backers_recommended_ladder": 9175,
+    "d4_first_exworks_5k": 39.4
+   },
+   "Cone perforation B1": {
+    "case": "Cone perforation B1: flat-bed laser on the flat blank",
+    "line_changes_1k_10k": {
+     "6": [
+      -1.1,
+      -0.98
+     ]
+    },
+    "extra_tooling": 0.0,
+    "exworks_5k": 40.98,
+    "exworks_5k_change": -1.17,
+    "backers_89": 13775,
+    "backers_99": 8850,
+    "backers_recommended_ladder": 8925,
+    "d4_first_exworks_5k": 39.71
+   },
+   "Cone perforation C": {
+    "case": "Cone perforation C: cam-pierce die after forming (+$15k tooling)",
+    "line_changes_1k_10k": {
+     "6": [
+      -1.12,
+      -1.08
+     ]
+    },
+    "extra_tooling": 15000.0,
+    "exworks_5k": 40.88,
+    "exworks_5k_change": -1.26,
+    "backers_89": 15425,
+    "backers_99": 9500,
+    "backers_recommended_ladder": 9600,
+    "d4_first_exworks_5k": 39.62
+   },
+   "Cone perforation A, slow": {
+    "case": "Cone perforation A, slow: plain 5-axis head, 0.2 s a hole",
+    "line_changes_1k_10k": {
+     "6": [
+      1.25,
+      1.09
+     ]
+    },
+    "extra_tooling": 0.0,
+    "exworks_5k": 43.45,
+    "exworks_5k_change": 1.31,
+    "backers_89": 18300,
+    "backers_99": 9900,
+    "backers_recommended_ladder": 10000,
+    "d4_first_exworks_5k": 42.19
+   },
+   "125 C fan board, high": {
+    "case": "125 C fan board, high: a boost with a 125 C ambient rating instead of the TPS61022 (about +$0.70) and a -Q1 driver (about +$0.30)",
+    "line_changes_1k_10k": {
+     "16": [
+      1.0,
+      0.75
+     ]
+    },
+    "extra_tooling": 0.0,
+    "exworks_5k": 43.08,
+    "exworks_5k_change": 0.94,
+    "backers_89": 17375,
+    "backers_99": 9725,
+    "backers_recommended_ladder": 9800,
+    "d4_first_exworks_5k": 41.82
+   },
+   "Both high (slow laser and the 125 C high case)": {
+    "case": "Both high (slow laser and the 125 C high case)",
+    "line_changes_1k_10k": {
+     "6": [
+      1.25,
+      1.09
+     ],
+     "16": [
+      1.0,
+      0.75
+     ]
+    },
+    "extra_tooling": 0.0,
+    "exworks_5k": 44.39,
+    "exworks_5k_change": 2.24,
+    "backers_89": 20800,
+    "backers_99": 10500,
+    "backers_recommended_ladder": 10650,
+    "d4_first_exworks_5k": 43.12
+   },
+   "Light body colour": {
+    "case": "Light body colour: the seam spray and its masking fixtures come back (reconcile inputs A.3)",
+    "line_changes_1k_10k": {
+     "10": [
+      0.15,
+      0.1
+     ]
+    },
+    "extra_tooling": 500.0,
+    "exworks_5k": 42.27,
+    "exworks_5k_change": 0.13,
+    "backers_89": 15900,
+    "backers_99": 9400,
+    "backers_recommended_ladder": 9475,
+    "d4_first_exworks_5k": null
+   },
+   "Softer rib tips, if the glass-filled ribs mark the glass (lead 12.4 item 10)": {
+    "case": "Softer rib tips, if the glass-filled ribs mark the glass (lead 12.4 item 10)",
+    "line_changes_1k_10k": {
+     "8": [
+      0.08,
+      0.06
+     ]
+    },
+    "extra_tooling": 1500.0,
+    "exworks_5k": 42.22,
+    "exworks_5k_change": 0.08,
+    "backers_89": 15950,
+    "backers_99": 9425,
+    "backers_recommended_ladder": 9525,
+    "d4_first_exworks_5k": null
+   },
+   "Lever, not adopted": {
+    "case": "Lever, not adopted: motor with an integrated driver wound for the cell voltage (electronics.md B9): no boost, inductor and its capacitors (-$1.11 / -$0.90), no fan board, gap pad or their 125 C uplift (-$0.76 / -$0.52), no plate (-$0.28 / -$0.20), heavier loop conductors (+$0.05 / +$0.04); the driver moves into the motor at the same price; +$2k of motor NRE",
+    "line_changes_1k_10k": {
+     "16": [
+      -1.87,
+      -1.42
+     ],
+     "10": [
+      -0.28,
+      -0.2
+     ],
+     "17": [
+      0.05,
+      0.04
+     ]
+    },
+    "extra_tooling": 2000.0,
+    "exworks_5k": 40.17,
+    "exworks_5k_change": -1.98,
+    "backers_89": 13075,
+    "backers_99": 8675,
+    "backers_recommended_ladder": 8750,
+    "d4_first_exworks_5k": null
+   }
+  },
+  "campaign_levers": {
+   "Base: spec tooling, 25 % tariff, $12 shipping charged, 10 % marketing": {
+    "post_campaign_fixed": 168685,
+    "backers_89": 15600,
+    "backers_lead_ladder": 15825,
+    "backers_99": 9325,
+    "backers_recommended_ladder": 9400
+   },
+   "+ 30 % of backers add a cartridge 3-pack ($24.99)": {
+    "post_campaign_fixed": 168685,
+    "backers_89": 12425,
+    "backers_lead_ladder": 12625,
+    "backers_99": 8475,
+    "backers_recommended_ladder": 8550
+   },
+   "+ bridge tooling for the first run (about -$25k)": {
+    "post_campaign_fixed": 140855,
+    "backers_89": 13025,
+    "backers_lead_ladder": 13250,
+    "backers_99": 8300,
+    "backers_recommended_ladder": 8375
+   },
+   "+ non-provisional patent deferred (-$15k; a legal decision, not advice)": {
+    "post_campaign_fixed": 152185,
+    "backers_89": 14075,
+    "backers_lead_ladder": 14300,
+    "backers_99": 8725,
+    "backers_recommended_ladder": 8800
+   },
+   "Tariff 10 % (policy change) instead of 25 %": {
+    "post_campaign_fixed": 168685,
+    "backers_89": 9475,
+    "backers_lead_ladder": 9575,
+    "backers_99": 7200,
+    "backers_recommended_ladder": 7275
+   },
+   "All three cost levers together (add-on, bridge tooling, patent deferred)": {
+    "post_campaign_fixed": 124355,
+    "backers_89": 9500,
+    "backers_lead_ladder": 9600,
+    "backers_99": 6925,
+    "backers_recommended_ladder": 7000
+   },
+   "All three + 10 % tariff": {
+    "post_campaign_fixed": 124355,
+    "backers_89": 6850,
+    "backers_lead_ladder": 6925,
+    "backers_99": 5250,
+    "backers_recommended_ladder": 5325
+   },
+   "Stress: K12 Plan premium (+11 % ex-works)": {
+    "post_campaign_fixed": 168685,
+    "backers_89": 31000,
+    "backers_lead_ladder": 31450,
+    "backers_99": 12600,
+    "backers_recommended_ladder": 12775
+   },
+   "Stress: free shipping (no $12 charged)": {
+    "post_campaign_fixed": 168685,
+    "backers_89": null,
+    "backers_lead_ladder": null,
+    "backers_99": 21325,
+    "backers_recommended_ladder": 21650
+   },
+   "Stress: ad-driven campaign (27 % marketing)": {
+    "post_campaign_fixed": 168685,
+    "backers_89": null,
+    "backers_lead_ladder": null,
+    "backers_99": 86950,
+    "backers_recommended_ladder": 87900
+   },
+   "Stress: 35 % tariff": {
+    "post_campaign_fixed": 168685,
+    "backers_89": 28875,
+    "backers_lead_ladder": 29300,
+    "backers_99": 12250,
+    "backers_recommended_ladder": 12425
+   }
+  }
+ }
+}

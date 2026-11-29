@@ -1,0 +1,132 @@
+CHECKS  PanHalo P1: the lower-lid rows of checks.py, lower lid alone  2026-11-29 02:59
+check                                                                                                                 value unit   result  requirement
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+[0 sources]
+params agree with the lid numbers file and the architecture's check script                                              203 values ok      all agree
+[1 interference]
+M-D02:seat-ring / BP-17:rim-screws                                                                                  203.976 mm3    ok      allowed: the 12 M3 screws thread into the seat ring (tapped holes modelled at tap-drill size) [lid]
+M-H02:clamp-nut / BP-50(lid):lock-screw                                                                               6.638 mm3    ok      allowed: the lock screw threads into its lump (tapped hole modelled at tap-drill size) [lid]
+pairs over 0.02 mm3 (25 parts, 89 pairs with touching boxes tested, 66 s)                                                 0 pairs  ok      = 0
+[2 sweeps]
+step L5: glass dome lifts out of the seat ring (tube, top ring and hub off); worst common volume (at                  0.000 mm3    ok      = 0 (clear path)
+step L7: top ring lifts off the wall (screws out); worst common volume (at None mm)                                   0.000 mm3    ok      = 0 (clear path)
+step L8: hub lifts up out of the glass hole (nut and G2 off); worst common volume (at None mm)                        0.000 mm3    ok      = 0 (clear path)
+step L9: nut with G2 and G6 down off the hub (lock screw out; thread envelopes); worst common volume                  0.000 mm3    ok      = 0 (clear path)
+step L12: carbon plug with its wrap down out of the chimney; worst common volume (at None mm)                         0.000 mm3    ok      = 0 (clear path)
+step L14: frame with the pack and band down out of the cap's skirt (basket off); worst common volume                  0.000 mm3    ok      = 0 (clear path)
+step L16: basket pulled down off the cartridge (the cord S5, which the bead arcs squeeze 0.4 by desi                  0.000 mm3    ok      = 0 (clear path)
+step L17: cartridge: turn 20 deg to unlock, then down out of the nut (the full path with the lift is                  0.000 mm3    ok      = 0 (clear path)
+  control: the same move without the turn must collide (the bayonet holds)                                            4.563 mm3    ok      > 0
+step D6: drum (whole upper lid) off the hub: press 0.5, turn 30 deg back, lift                                            -        PENDING parts not modelled: M-FW01, M-T01
+step A2: fan group (hat with motor, cup, clamp ring and wheel, before the fan board is fitted at B4)                      -        PENDING parts not modelled: M-T02
+step C5b: head cap with its light arcs lifts off the board and the head base (4 screws out, USB cove                      -        PENDING parts not modelled: M-G02
+step C5: head board with the button cap lifts off the head base (cap off)                                                 -        PENDING parts not modelled: M-E01
+step C1: head shell off the neck collar                                                                                   -        PENDING parts not modelled: M-G01, M-T01
+step D5: lower drum off the drum top (columns unscrewed)                                                                  -        PENDING parts not modelled: M-FW01, M-T01
+sweep time                                                                                                          553.410 s      ok      info
+[3 tool access]
+BP-59:motor-screws: straight path for a 1.3 mm key                                                                        -        PENDING screws not modelled
+BP-17:rim-screws: straight path for a 2.0 mm key, from above, 40 mm                                                   0.000 mm3    ok      = 0
+BP-16:column-screws: straight path for a 2.0 mm key                                                                       -        PENDING screws not modelled
+BP-50(lid):lock-screw: straight path for a 1.5 mm key, from below, 40 mm                                              0.000 mm3    ok      = 0
+BP-16:fan-board-screws: straight path for a 2.0 mm key                                                                    -        PENDING screws not modelled
+BP-16:collar-screws: straight path for a 2.5 mm key                                                                       -        PENDING screws not modelled
+BP-59:cap-screws: straight path for a 1.3 mm key                                                                          -        PENDING screws not modelled
+BP-59:clamp-screws: straight path for a 1.3 mm key                                                                        -        PENDING screws not modelled
+BP-59:cup-screws: straight path for a 1.3 mm key                                                                          -        PENDING screws not modelled
+[4 clearances]
+M-H01 / M-D01: hub flange to the glass, normal to it: room for G1 (1.6 squeezed to 1.5 vertically; c                  1.385 mm     ok      >= 1.30
+BP-59:motor-screws / M-E02: motor-screw heads to the fan board (thermal pad 0.35 between boss and bo                      - mm     PENDING >= 0.10
+M-K01 / M-D01: basket to the glass                                                                                    7.480 mm     ok      >= 2.00
+M-E02 / M-G01: fan board's tallest parts to the head floor's foil [arch 3.5: 0.8 nominal, 0.25 worst                      - mm     PENDING >= 0.25
+M-E01 / BP-52:pack: head board underside (RT2, TH1 0.4 tall) to the Jauch pack at its listed 10.5 [a                      - mm     PENDING >= 0.30
+BP-52:pack / M-G01: Jauch pack to the head shell's ribs, stops and wall (class K pocket, 0.5 per sid                      - mm     PENDING >= 0.30
+BP-55:supply-wires / BP-52:pack-wires: supply wires and pack wires where both enter the head board's                      - mm     PENDING >= 0.20
+M-FW02 / M-FW01: wheel shroud lip to the bellmouth, true least distance [arch 3.4: 1.05 nominal, 0.0                      - mm     PENDING >= 0.50
+M-FW02 / M-T01: wheel back plate to the skin at r 40 [arch 3.4: 1.16 nominal; 0.5 feeler at assembly                      - mm     PENDING >= 0.50
+M-FW02 / M-T02: wheel back plate to the hat flange [arch 3.4: 1.40 nominal, 0.60 worst]                                   - mm     PENDING >= 0.60
+M-FW03 / M-F01: hub cup floor to the guard [arch 3.4: 3.60 nominal]                                                       - mm     PENDING >= 3.10
+M-D05 / M-D01: top ring to the glass, least distance [lid 4.1: 1.77 nominal, 0.61 at the tightest]                    2.049 mm     ok      >= 0.60
+M-D02 / M-D01: seat ring to the glass: S2 (1.55) under the edge, the wall 3.8 from the corner [lid 4                  1.550 mm     ok      >= 1.50
+S3 / M-D05: edge tube under the top ring: room so that the ring closes on metal [lid 4.1: 0.9]                        0.960 mm     ok      >= 0.50
+M-H02 / M-H01: nut to hub, pitch-diameter envelopes (flanks 0.12; spokes 1.0 under the sleeve end) [                  0.120 mm     ok      >= 0.10
+M-C02 / M-H02: nozzle ring to the nut's lip [lid 4.6]                                                                 9.703 mm     ok      >= 2.00
+M-C01 / M-F01: chimney top to the guard with 3.0 glass (1.25; 0.55 with 2.8 glass while turning) [li                      - mm     PENDING >= 0.50
+[5 process rules]
+M-D01 glass-dome: thinnest wall of profile 'glass' (at r,z (139.7, -65.43); 1 mm from corners not me                  3.000 mm     ok      >= 2.80 (GLASS)
+M-D02 seat-ring (CNC_AL): declared wall                                                                               1.200 mm     ok      >= 0.80
+M-D02 seat-ring (CNC_AL): declared hole                                                                               2.500 mm     ok      >= 1.00
+M-D02 seat-ring (CNC_AL): declared gap                                                                                5.300 mm     ok      >= 1.00
+M-D02 seat-ring: thinnest wall of profile 'seat ring M-D02' (at r,z (125.4, -71.0); 1 mm from corner                  1.200 mm     ok      >= 0.80 (CNC_AL)
+M-D02 seat-ring: size 329 x 329 x 11 in the CNC_AL envelope 950 x 560 x 120                                            fits        ok      fits
+M-D05 top-ring (CNC_AL): declared wall                                                                                2.000 mm     ok      >= 0.80
+M-D05 top-ring (CNC_AL): declared hole                                                                                3.400 mm     ok      >= 1.00
+M-D05 top-ring: thinnest wall of profile 'top ring M-D05' (at r,z (140.5, -61.32); 1 mm from corners                  2.000 mm     ok      >= 0.80 (CNC_AL)
+M-D05 top-ring: size 304 x 304 x 2 in the CNC_AL envelope 950 x 560 x 120                                              fits        ok      fits
+M-H01 hub (CNC_AL): declared wall                                                                                     0.880 mm     ok      >= 0.80
+M-H01 hub (CNC_AL): declared hole                                                                                     0.000 mm     ok      >= 0.00
+M-H01 hub: thinnest wall of profile 'hub well' (at r,z (36.6, -6.0); 1 mm from corners not measured)                  1.150 mm     ok      >= 0.80 (CNC_AL)
+M-H01 hub: thinnest wall of profile 'hub sleeve and flange' (at r,z (42.0, 0.5); 1 mm from corners n                  0.900 mm     ok      >= 0.80 (CNC_AL)
+M-H01 hub: size 110 x 108 x 11 in the CNC_AL envelope 950 x 560 x 120                                                  fits        ok      fits
+M-H02 clamp-nut (CNC_AL): declared wall                                                                               0.800 mm     ok      >= 0.80
+M-H02 clamp-nut (CNC_AL): declared hole                                                                               2.500 mm     ok      >= 1.00
+M-H02 clamp-nut: thinnest wall of profile 'clamp nut M-H02' (at r,z (60.78, -9.85); 1 mm from corner                  0.950 mm     ok      >= 0.80 (CNC_AL)
+M-H02 clamp-nut: thinnest wall of profile 'bayonet ring' (at r,z (37.4, -10.8); 1 mm from corners no                  1.900 mm     ok      >= 0.80 (CNC_AL)
+M-H02 clamp-nut: size 124 x 124 x 14 in the CNC_AL envelope 950 x 560 x 120                                            fits        ok      fits
+M-C01 cap (CNC_AL): declared wall                                                                                     0.800 mm     ok      >= 0.80
+M-C01 cap (CNC_AL): declared hole                                                                                     0.000 mm     ok      >= 0.00
+M-C01 cap: thinnest wall of profile 'cap with chimney M-C01' (at r,z (73.7, -21.4); 1 mm from corner                  0.800 mm     ok      >= 0.80 (CNC_AL)
+M-C01 cap: size 151 x 151 x 35 in the CNC_AL envelope 950 x 560 x 120                                                  fits        ok      fits
+M-C02 nozzle-ring (CNC_PLASTIC): declared wall                                                                        1.500 mm     ok      >= 1.50
+M-C02 nozzle-ring (CNC_PLASTIC): declared hole                                                                        0.000 mm     ok      >= 0.00
+M-C02 nozzle-ring: size 152 x 152 x 6 in the CNC_PLASTIC envelope 950 x 560 x 120                                      fits        ok      fits
+M-C04 filter-frame (CNC_AL): declared wall                                                                            0.800 mm     ok      >= 0.80
+M-C04 filter-frame (CNC_AL): declared web                                                                             2.000 mm     ok      >= 0.80
+M-C04 filter-frame (CNC_AL): declared gap                                                                             1.000 mm     ok      >= 1.00
+M-C04 filter-frame: thinnest wall of profile 'filter frame M-C04' (at r,z (70.0, -25.2); 1 mm from c                  0.800 mm     ok      >= 0.80 (CNC_AL)
+M-C04 filter-frame: size 146 x 146 x 11 in the CNC_AL envelope 950 x 560 x 120                                         fits        ok      fits
+M-K01 basket (CNC_AL): declared wall                                                                                  1.000 mm     ok      >= 0.80
+M-K01 basket (CNC_AL): declared web                                                                                   0.812 mm     ok      >= 0.80
+M-K01 basket (CNC_AL): declared hole                                                                                  1.500 mm     ok      >= 1.00
+M-K01 basket: thinnest wall of profile 'basket' (at r,z (72.19, -37.57); 1 mm from corners not measu                  0.999 mm     ok      >= 0.80 (CNC_AL)
+M-K01 basket: size 149 x 149 x 21 in the CNC_AL envelope 950 x 560 x 120                                               fits        ok      fits
+[6 flow areas]
+shadow gap: params (drum foot z 0.3 over the glass at r 61.5, normal) (definition 19.51 [lid 6]; V4                  19.507 cm2    ok      within 1 % of the definition
+under-deck channel r 42: params (definition 17.15 [arch 3.2; lid 6]; V4 17.15)                                       17.153 cm2    ok      within 1 % of the definition
+hub annulus: params = the hub CAD, with the windows' corner radius R1.5 a cutter leaves (audit G-18)                 12.894 cm2    ok      within 1 % of the definition
+air-wash nozzle: params (definition 9.13 [lid 6]; V4 9.25)                                                            9.128 cm2    ok      within 1 % of the definition
+seam entry: params (normal width 3.92) (definition 13.77 [arch 3.2]; V4 13.04)                                       13.772 cm2    ok      within 1 % of the definition
+seam exit: params (definition 15.16 [arch 3.2]; V4 14.36)                                                            15.159 cm2    ok      within 1 % of the definition
+carbon face: params (definition 33.65 [lid 6]; V4 34.21)                                                             33.651 cm2    ok      within 1 % of the definition
+cone open area: CAD (basket: removed volume / wall) (definition 12.89 [lid 4.8, 6]; V4 12.67)                        12.887 cm2    ok      within 1 % of the definition
+seam entry (the smallest clean-air section)                                                                          13.770 cm2    ok      >= 13.0 [arch 3.2]
+lower lid (its numbers file): shadow gap at the drum foot (z 0.30, no frit); V4 18.93, diff +3.0 %                   19.510 cm2    ok      info (lid 6)
+lower lid (its numbers file): inlet path under the drum skirt; V4 17.90, diff +3.2 %                                 18.470 cm2    ok      info (lid 6)
+lower lid (its numbers file): under-deck channel at r 42; V4 17.15, diff +0.0 %                                      17.150 cm2    ok      info (lid 6)
+lower lid (its numbers file): hub annulus net of 6 ribs; V4 13.17, diff -1.2 %                                       13.010 cm2    ok      info (lid 6)
+lower lid (its numbers file): slot inlet r 42, net of 3 spokes and lumps; V4 17.15, diff -1.8 %                      16.840 cm2    ok      info (lid 6)
+lower lid (its numbers file): slot at the posts r 58; V4 21.98, diff -0.0 %                                          21.980 cm2    ok      info (lid 6)
+lower lid (its numbers file): slot upstream of the lip r 74; V4 19.08, diff -0.0 %                                   19.080 cm2    ok      info (lid 6)
+lower lid (its numbers file): air-wash nozzle 2.0, net of 12 ribs 1.5 wide; V4 9.25, diff -1.3 %                      9.130 cm2    ok      info (lid 6)
+lower lid (its numbers file): basket cone: 116 slots 1.5 wide; V4 12.67, diff +1.7 %                                 12.890 cm2    ok      info (lid 6)
+lower lid (its numbers file): flame-trap mesh face; V4 25.98, diff +0.0 %                                            25.980 cm2    ok      info (lid 6)
+lower lid (its numbers file): dirty plenum over the dish; V4 30.01, diff -5.6 %                                      28.340 cm2    ok      info (lid 6)
+lower lid (its numbers file): dirty plenum over the flange r 50; V4 14.61, diff -0.0 %                               14.610 cm2    ok      info (lid 6)
+lower lid (its numbers file): clean plenum entry at the carbon rim (10 mm pack); V4 15.03, diff +0.0                 15.030 cm2    ok      info (lid 6)
+lower lid (its numbers file): clean plenum under the flared mouth; V4 15.52, diff +0.0 %                             15.520 cm2    ok      info (lid 6)
+lower lid (its numbers file): carbon face dia 66, less 3 magnet bosses; V4 34.21, diff -1.6 %                        33.650 cm2    ok      info (lid 6)
+[9 mass]
+M-D01 glass-dome: CAD 528.0 g against the definition's 528.0 g                                                       -0.000 %      ok      within 15 % [arch 8.2]
+M-D02 seat-ring: CAD 189.2 g against the definition's 158.4 g                                                        19.474 %      ok      explained: brief 10.14 item 4: the outer wall that closes the rim's band adds 30 g to the definition's seat ring (limit +40 g, lid_checks L7)
+M-D05 top-ring: CAD 62.3 g against the definition's 63.5 g                                                           -1.844 %      ok      within 15 % [arch 8.2]
+M-H01 hub: CAD 37.0 g against the definition's 36.1 g                                                                 2.451 %      ok      within 15 % [arch 8.2]
+M-H02 clamp-nut: CAD 46.9 g against the definition's 44.8 g                                                           4.577 %      ok      within 15 % [arch 8.2]
+M-C01 cap: CAD 76.4 g against the definition's 80.7 g                                                                -5.313 %      ok      within 15 % [arch 8.2]
+M-C02 nozzle-ring: CAD 8.7 g against the definition's 8.5 g                                                           2.322 %      ok      within 15 % [arch 8.2]
+M-C04 filter-frame: CAD 15.4 g against the definition's 16.4 g                                                       -5.908 %      ok      within 15 % [arch 8.2]
+M-K01 basket: CAD 66.5 g against the definition's 67.3 g                                                             -1.128 %      ok      within 15 % [arch 8.2]
+lower lid as modelled, 3.0 mm glass (RTV and sealant not drawn)                                                    1218.062 g      ok      info: definition 1,202 g; brief 10.8 load case 1.40 kg with 4.0 mm glass
+[run]
+time                                                                                                                772.737 s      ok      info
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+118 checks: 95 ok, 0 FAILED, 0 open (tracked), 23 pending (parts not modelled yet)

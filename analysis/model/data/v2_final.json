@@ -1,0 +1,339 @@
+{
+  "_meta": {
+    "title": "PanHalo V2 final configuration (lead decisions sections 8 and 9)",
+    "date": "2026-11-23",
+    "coordinates": "z = 0 at the glass top surface at the hole edge (r = 46 mm), z positive up; r from the lid axis. SI units (m, Pa, W, kg) unless a key says otherwise.",
+    "sources": "LD = docs/V2_lead_decisions.md (binding; section 9 of 23 Nov 08:10 overrides section 8 and both spec revisions where they differ: section 9.2 replaces the radial pleat cylinder by a flat mini-pleat disc in up-flow); SD = docs/V2_design_spec_draft.md (D1) dimension table section 3.2 row numbers and sections 2.3, 3.3, 5.1, 5.2, 6; D2 = docs/V2_design_spec.md Appendix B overrides (read only, used for the reconciliation). ASSUMED = not fixed by any document; chosen here and listed in README section V2.8.",
+    "flow_convention": "Q (L/s) = room air drawn into the lid, referred to 25 C / 50 % RH room air (the spec's convention, v2_spec_sizing.py). The exhaust mass flow is rho_room * Q + evaporated water. The older System class of panhalo_model.py instead counts the evaporated water inside Q; the two differ by 0.255 L/s at 0.3 g/s.",
+    "variants": "Top-level values = the baseline, LD 9.2 (flat mini-pleat cartridge, up-flow). 'variants.radial_8_3' = the superseded LD 8.3 radial pleat pack (the geometry of the spec revisions D1/D2, of the spec sizing scripts and of the final-geometry CFD); load with v2_final.load_v2(variant='radial_8_3')."
+  },
+  "ambient": {
+    "T_C": 25.0,
+    "p_Pa": 101325.0,
+    "RH": 0.5,
+    "T_makeup_C": null,
+    "_note": "T_makeup_C null = room air (electric / induction hob). Gas-hob estimate uses 45 C (SD 6.3, LOW confidence)."
+  },
+  "duty_Lps": {
+    "Low": 3.0,
+    "Medium": 4.0,
+    "High": 6.0,
+    "_source": "LD D5, section 3"
+  },
+  "pan": {
+    "T_floor_C": 230.0,
+    "evap_gps": 0.3,
+    "T_vapour_C": 100.0,
+    "T_gas_cap_C": 150.0,
+    "_source": "Design state of SD 6.1 / 6.3 (230 C empty pan, 0.3 g/s water). Vapour enters the gas at 100 C (ASSUMED, standard). T_gas_cap_C: upper bound on the gas temperature when the heat fit is extrapolated toward zero flow = fan-off dome gas over a 230 C pan in the older model (148 C, README section 12); scaled with the pan temperature rise for other pans. Acts only in the dry state below about 0.25 L/s; with 0.3 g/s of steam the gas stays below about 120 C at any flow."
+  },
+  "glass": {
+    "D_m": 0.28,
+    "t_m": 0.003,
+    "R_sphere_m": 0.172,
+    "r_hole_m": 0.046,
+    "_source": "LD 8.2 (280 mm, 3.0 mm, spherical R 172 on the top surface, 92 mm hole); edge at z = -65.8"
+  },
+  "rim_seats": {
+    "r_m": [
+      0.128,
+      0.139,
+      0.149,
+      0.158
+    ],
+    "label": [
+      "10 in",
+      "11 in",
+      "12 in",
+      "12.5 in"
+    ],
+    "z_plane_10in_m": -0.066,
+    "z_plane_m": [
+      -0.066,
+      -0.073,
+      -0.0734,
+      -0.0739
+    ],
+    "_source": "LD 8.4 seats; pan-rim planes from the tray underside (z -36) and the headroom per seat in docs/V2_design_spec.md D3 R20 [CAD v3]: 30.0 / 37.0 / 37.4 / 37.9 mm on the 10 / 11 / 12 / 12.5 in seats (the final CFD uses z -73.4 for the 12 in seat). Review fix: the builder had every plane at z -66"
+  },
+  "dome_volume": {
+    "V_ref_L": 5.0,
+    "pan_depth_m": [
+      0.045,
+      0.048,
+      0.052,
+      0.055
+    ],
+    "pan_floor_r_m": [
+      0.1,
+      0.11,
+      0.12,
+      0.128
+    ],
+    "_source": "V_ref = LD 8.7 ('about 5 litres'). Pan depths and floor radii for the volume check are ASSUMED typical skillets; rim planes per seat from rim_seats.z_plane_m (D3 R20, CAD v3)."
+  },
+  "makeup": {
+    "inlet_gap": {
+      "r_m": 0.0615,
+      "h_m": 0.0065,
+      "K": 0.5,
+      "_source": "SD row 16 (shadow gap at the puck foot, effective 6.5 mm, 25.1 cm2); LD 8.3 'unchanged'. K = 0.5 sharp entry (Idelchik)"
+    },
+    "deck_channel": {
+      "r_in_m": 0.042,
+      "r_out_m": 0.0615,
+      "h_m": 0.0058,
+      "_source": "SD row 17 (+3.7 to +9.5 = 5.8 mm; 15.3 cm2 at r 42). The spec script uses 6.5 mm (17.2 cm2): see reconciliation"
+    },
+    "annulus": {
+      "r_i_m": 0.0365,
+      "r_o_m": 0.042,
+      "L_m": 0.0107,
+      "ribs": 6,
+      "rib_t_m": 0.0012,
+      "K_entry": 0.5,
+      "_source": "SD row 22 (r 36.5-42, +3.7 to -7.0, 6 ribs 1.2 mm, 13.2 cm2 net); K_entry 0.5 = radiused entry turn (SD script)"
+    },
+    "slot": {
+      "profile": "geometric",
+      "r_in_m": 0.042,
+      "r_out_m": 0.074,
+      "roof": {
+        "sleeve_r_m": 0.04475,
+        "sleeve_z_m": -0.007,
+        "nut_r_m": 0.056,
+        "nut_z_m": -0.009,
+        "nut_lip_r_m": 0.0657
+      },
+      "floor": {
+        "r0_m": 0.042,
+        "z0_m": -0.0135,
+        "r1_m": 0.074,
+        "z1_m": -0.0175
+      },
+      "h_in_m": 0.0065,
+      "h_out_m": null,
+      "K_turn": 0.7,
+      "K_exit": 1.0,
+      "posts": 6,
+      "post_d_m": 0.003,
+      "r_posts_m": 0.058,
+      "K_posts": 0.3,
+      "_source": "LD 9.2: slot floor = cap cone from (r 42, z -13.5) to (r 74, z -17.5); exit gap 'about 4 mm' at r 74; posts land on the cap at r 58. Roof: hub sleeve end z -7.0 to r 44.75, clamp-nut underside straight to z -9.0 at r 56 and on to the nut lip at r 65.7, then the glass underside (R 172 outer, 3.0 mm) - the same roof as the final-geometry CFD (analysis/cfd README 14.1). The vertical gap gives 6.5 mm at r 42 and 3.7 mm at r 74 (the radial-flow area is 2 pi r x vertical gap). K_turn 0.7 under the R4 sleeve end, K_exit 1.0 (SD script)"
+    },
+    "check_skirt": {
+      "fitted": false,
+      "dp_open_Pa": 1.5,
+      "Q_full_open_Lps": 0.5,
+      "_source": "LD 9.2: removed from the baseline (optional experiment). When fitted: SD row 26 opening pressure about 1.5 Pa, ramped to zero below 0.5 L/s"
+    },
+    "calibration": {
+      "K_turn_sharp_cfd": 1.2,
+      "K_turn_cfd_low": 0.7,
+      "_source": "Factor C on the K-sum, computed in v2_final.makeup_calibration() from the reviewed CFD (analysis/cfd/results.json, T_Q3/T_Q5/T_Q7p5): same element rules applied to the CFD geometry with a sharp 90-degree turn (K 1.2, Idelchik) -> central C; with K 0.7 -> upper C; 1.0 -> lower. Replaces the spec's fixed x1.25"
+    }
+  },
+  "cfd_geometry_for_calibration": {
+    "r_basket_m": 0.045,
+    "r_hole_m": 0.052,
+    "L_ann_m": 0.01,
+    "slot_h_m": 0.004,
+    "r_flange_m": 0.064,
+    "_source": "analysis/cfd/phgeom.py DEFAULTS (older provisional geometry: annulus r 45-52, 10 mm long, 4 mm slot to r 64; total-pressure inlet at the annulus top, so no entry loss)"
+  },
+  "rim": {
+    "seep_Lps_at_10Pa": 0.1,
+    "seep_range_Lps_at_10Pa": [
+      0.05,
+      0.25
+    ],
+    "_source": "Stepped silicone seal (LD 8.4); laminar seepage 0.05-0.25 L/s (lead note 3f, quoted in SD 2.3) modelled as Q_rim = G * dp, 0.10 L/s at 10 Pa central. Sealed rim = 0"
+  },
+  "basket": {
+    "r_m": 0.074,
+    "band_z_m": [
+      -0.034,
+      -0.0225
+    ],
+    "open_frac": 0.4,
+    "hole_d_m": 0.003,
+    "sheet_t_m": 0.00035,
+    "K_turn": 0.0,
+    "_source": "LD 9.2: basket 148 mm, 0.35 mm stainless, perforated band z -22.5 to -34 at about 40 % open with the two-layer mesh sleeve, tray underside z -36. 3 mm holes (SD row 32). No separate turn loss here: the turn is in the down-gap / U-turn element"
+  },
+  "flame_trap": {
+    "r_m": 0.0733,
+    "layers": 2,
+    "mesh_per_inch": 40.0,
+    "wire_d_m": 0.00018,
+    "sleeve_t_m": 0.00072,
+    "_source": "SD row 33 / 5.2 (2 x 40-mesh 304, 0.18 mm wire) inside the 148 mm band (LD 9.2); r_m = mid-sleeve. sleeve_t_m = 2 layers x 2 wire diameters (plain weave), as in analysis/spec_v2/v3_spec_sizing.py (SD row 33 drew 0.6 mm). The sleeve sits in the down-gap, so the gap is taken clear of it (review fix)."
+  },
+  "cartridge": {
+    "type": "flat_minipleat",
+    "media": "MERV15_glass",
+    "t_media_m": 0.00055,
+    "tip_min_m": 0.0002,
+    "field_d_m": 0.132,
+    "frame_d_m": 0.14,
+    "pleat_depth_m": 0.01,
+    "pleat_pitch_m": 0.0025,
+    "usable_frac": 0.9,
+    "z_pack_top_m": -0.021,
+    "z_pack_bottom_m": -0.031,
+    "down_gap_m": 0.0036,
+    "K_into_gap": 1.0,
+    "K_turn_into_plenum": 1.2,
+    "plenum_h_m": 0.004,
+    "K_plenum": 0.5,
+    "clean_plenum_h_m": 0.0055,
+    "r_chimney_m": 0.0335,
+    "r_chimney_out_m": 0.035,
+    "t_cap_m": 0.001,
+    "K_clean": 1.0,
+    "distributed_friction": true,
+    "_review": "Review fixes (23 Nov): (1) down_gap_m (LD 9.2 '3.6 mm', basket wall to frame) is informational only: the flow area is computed from the radii, frame r 70 to basket wall inner face r 73.65 (3.65 mm) minus the flame-trap sleeve (0.72 mm) = 2.93 mm clear, 13.2 cm2; the builder used an annulus r 70.4-74.0 (16.3 cm2) that ignored the wall and the sleeve. (2) clean_plenum_h_m = honeycomb face z -15.5 to pack top z -21 = 5.5 mm at the chimney bore r 33.5 (SD row 29 chimney wall r 33.5-35.0); the builder used 6.5 mm at r 33, a height the honeycomb plug occupies. (3) distributed_friction adds laminar friction in the down-gap and both plenums (flow-weighted; about 1.5 Pa at Medium), as the slot already had. All three follow analysis/spec_v2/v3_spec_sizing.py (D3), which this model now reproduces.",
+    "_source": "LD 9.2:one flat round mini-pleat pack, straight parallel pleats, pleat field 132 mm in a 140 mm frame, depth 10 mm (z -21 to -31), pitch 2.5 mm, about 0.10 m2 of media (disc formula: 0.110 m2 gross, 0.099 m2 at 90 % usable for combs and potting, ASSUMED). Media F9/E10-low glass laminate 0.55 mm (SD 5.2). Up-flow: band -> 3.6 mm annular down-gap between basket wall and frame -> 90-degree turn into the dirty plenum (z -31 to -35, 4 mm) -> up through the media -> wedge-shaped clean plenum under the cone cap -> chimney (66 mm). Loss coefficients of the down-gap, U-turn, plenum and clean plenum are handbook estimates (Idelchik: merging flow into the gap K 1.0, sharp 90-degree turn K 1.2, plenum distribution K 0.5, converging radial flow + turn up into the chimney K 1.0 on the radial velocity at r 33 carrying the flow of the media outside r 33) - ASSUMED, no CFD of this cartridge exists; README V2.8 gives their band"
+  },
+  "honeycomb": {
+    "d_m": 0.066,
+    "L_m": 0.022,
+    "cpsi": 200.0,
+    "wall_m": 0.0003,
+    "fRe_coeff": 28.45,
+    "K_minor": 1.0,
+    "Sh": 3.5,
+    "D_25_m2s": 8e-06,
+    "bulk_density_gcm3": 0.35,
+    "_source": "SD row 29 / 5.2 (200 cpsi, 66 x 22 mm, 26 g at 0.35 g/cm3), unchanged by LD 8.3; dp = 28.45 mu L u / D_h^2 (square duct fRe 56.9) + K_minor q (SD script K 1.0; a developing-flow increment of up to +0.4 q is an uncertainty, README V2.8)"
+  },
+  "guard": {
+    "d_m": 0.074,
+    "open_frac": 0.63,
+    "hole_d_m": 0.004,
+    "t_m": 0.0005,
+    "_source": "SD row 13"
+  },
+  "eye": {
+    "d_m": 0.052,
+    "K": 0.15,
+    "_source": "SD row 12 (bellmouth throat r 26, R6 lip), K 0.15"
+  },
+  "reveal": {
+    "r_m": 0.0615,
+    "h_m": 0.005,
+    "strut_block": 0.1,
+    "K": 1.2,
+    "_source": "LD 4 / SD row 8 (5 mm, 360 deg, at the puck face r 61.5, 8 struts); collector + exit K 1.2 on the reveal velocity (SD 6.1)"
+  },
+  "heat_pickup": {
+    "cfd_cases": [
+      "T_Q3",
+      "T_Q5",
+      "T_Q7p5"
+    ],
+    "cfd_sealed_case": "T_Q5_gap0p25",
+    "cfd_baseline_5": "T_Q5",
+    "cfd_pan_cases": {
+      "180": "T_Q5_pan180",
+      "260": "T_Q5_pan260"
+    },
+    "cfd_results": "../cfd/results.json",
+    "cfd_final_results": "../cfd/final/final_results.json",
+    "cp_cfd_JkgK": 1010.0,
+    "use_sealed_factor_in_central": false,
+    "_source": "Reviewed CFD (analysis/cfd/results.md, energy balance closed < 0.1 %): heat into the air 178 / 248 / 318 W at 3 / 5 / 7.5 L/s, 230 C pan, 0.75 mm rim gap, older geometry. Fitted as P = a Q^b. Near-sealed rim case (0.25 mm) picks up 6.2 % more at 5 L/s: used as the upper edge of the exhaust-temperature band"
+  },
+  "gas_hob": {
+    "T_makeup_C": 45.0,
+    "heat_factor": 1.3,
+    "_source": "SD 6.3 assumption (LOW confidence)"
+  },
+  "electrical": {
+    "cell": "liion_18650_3000",
+    "usable_window": 0.8,
+    "eol_frac": 0.8,
+    "boost_eff_5V": 0.9,
+    "boost_eff_12V": 0.88,
+    "driver_eff": 0.9,
+    "electronics_W": 0.12,
+    "cook_min": 15.0,
+    "typical_cook": {
+      "Medium": 10.0,
+      "High": 2.0,
+      "Low": 5.0
+    },
+    "_source": "Task: one 3.0 Ah 18650, 80 % usable window; SD 6.4 / script: 5 V boost 90 %, electronics 0.12 W; driver 90 % (sine/FOC, ASSUMED) inside the custom fan's 24 % wire-to-air; 12 V boost for catalog blowers 88 % (model default); cook = 15 min of fan time (ASSUMED, stated); typical cook = SD 6.4 (10 min Medium + 2 min High + 5 min run-on at Low)"
+  },
+  "custom_fan": {
+    "id": "custom_bc80_v2",
+    "wire_to_air": 0.24,
+    "wire_to_air_range": [
+      0.18,
+      0.28
+    ],
+    "P_fixed_W": 0.1,
+    "medium_speed_cap_rpm": 4930.0,
+    "medium_setpoint_Lps": 3.65,
+    "setpoint_speed_cap_rpm": 4690.0,
+    "_source": "SD 5.1 / D2 5.1: K04 82 mm design target scaled to 80 mm; 24 % wire-to-air incl. driver (K04 range 18-28 %) + 0.10 W; maximum speed 7,400 rpm = D2 RFQ point 3. Speed caps and set-point from docs/V2_design_spec.md D3 (R1, R6, 5.3.4): Medium at 4.0 L/s capped at 4,930 rpm, the 3.65 L/s prototype set-point at 4,690 rpm (D2 had 5,150 rpm; review update)"
+  },
+  "fans_compare": [
+    "custom_bc80_v2",
+    "samesky_cbm7530bf_150",
+    "samesky_cbm7530bf_160",
+    "delta_bfb1012l",
+    "delta_bfb1012m",
+    "delta_bfb1012vh",
+    "delta_bfb0712hh",
+    "v1_blower"
+  ],
+  "v1": {
+    "hole_d_m": 0.006,
+    "filter_face_m2": 0.0057,
+    "pad_dense_Pa_s_m": 186.0,
+    "_source": "Task: 16 holes of about 4.5 cm2 total -> 6.0 mm each (4.52 cm2); 95 x 12.5 mm stack per reference/chat_summary_engineering.txt; 57 cm2 effective face = 80 % of the 95 mm disc (K04 3.2); dense-pad bound 186 Pa per m/s (K04 3.2, Davies); other V1 losses = panhalo_model.V1_ASSUMPTIONS"
+  },
+  "variants": {
+    "radial_8_3": {
+      "_note": "Superseded by LD 9.2. LD 8.3 radial pleat pack inside a 145 mm basket: the geometry of spec D1/D2, analysis/spec_v2 and the final-geometry CFD.",
+      "makeup": {
+        "slot": {
+          "profile": "linear",
+          "r_out_m": 0.072,
+          "h_in_m": 0.0065,
+          "h_out_m": 0.0045,
+          "r_posts_m": 0.062,
+          "_source": "LD 8.3 / task: 6.5 mm at r 42 tapering (linearly, ASSUMED) to 4.5 mm at the exit r 72; posts 'move out to suit': r 62 as in D2 App. B"
+        },
+        "check_skirt": {
+          "fitted": true
+        }
+      },
+      "basket": {
+        "r_m": 0.0725,
+        "band_z_m": [
+          -0.033,
+          -0.018
+        ],
+        "K_turn": 0.5,
+        "_source": "LD 8.3 (145 mm basket, band z -18 to -33, about 40 % open); turn K 0.5 (SD script)"
+      },
+      "flame_trap": {
+        "r_m": 0.0718
+      },
+      "cartridge": {
+        "type": "radial",
+        "od_m": 0.14,
+        "id_m": 0.062,
+        "H_m": 0.018,
+        "n_pleats": 77,
+        "usable_frac": 0.95,
+        "K_face": 0.3,
+        "core_d_m": 0.062,
+        "K_core": 0.6,
+        "_source": "LD 8.3 (OD 140 / ID 62, 18 mm, z -15.5 to -33.5, 77 pleats, about 0.108 m2 gross); 95 % usable (SD convention); core turn + diffuser K 0.6 on the core velocity (SD 6.1)"
+      }
+    }
+  }
+}

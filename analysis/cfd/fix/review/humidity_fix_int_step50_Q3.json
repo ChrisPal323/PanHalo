@@ -1,0 +1,82 @@
+{
+ "case": "fix_int_step50_Q3",
+ "s_dome_volume_mean": 2.0043720642684355,
+ "s_dome_dryair_mass_mean": 1.7875282887547197,
+ "dewpoint_of_volume_mean_C": 62.785269915582376,
+ "x_v_volume_mean": 0.22366004530719938,
+ "dewpoint_of_mass_mean_C (as reported)": 60.931739588601715,
+ "x_v_mass_mean": 0.20549596082840024,
+ "mean_of_local_dewpoints_volume_C": 53.51742782969784,
+ "dome_volume_L": 4.852848590456802,
+ "dome_volume_share_dewpoint_above_60_pct": 50.38133405267845,
+ "dome_volume_share_dewpoint_above_65_pct": 26.796868924489317,
+ "dome_volume_share_dewpoint_above_70_pct": 17.065853483854315,
+ "pan_volume_L": 2.9767819491669547,
+ "pan_share_of_dome_pct": 61.340919537873894,
+ "layers_over_the_food": {
+  "0-5 mm above the pan floor": {
+   "s_vol_mean": 7.672,
+   "T_mean_C": 161.6,
+   "dewpoint_C": 82.3,
+   "x_v": 0.514,
+   "RH_pct": 8.1,
+   "volume_L": 0.249
+  },
+  "5-10 mm above the pan floor": {
+   "s_vol_mean": 3.584,
+   "T_mean_C": 113.3,
+   "dewpoint_C": 71.9,
+   "x_v": 0.335,
+   "RH_pct": 21.2,
+   "volume_L": 0.26
+  },
+  "10-20 mm above the pan floor": {
+   "s_vol_mean": 2.709,
+   "T_mean_C": 104.3,
+   "dewpoint_C": 67.6,
+   "x_v": 0.277,
+   "RH_pct": 23.8,
+   "volume_L": 0.54
+  },
+  "20-33 mm above the pan floor": {
+   "s_vol_mean": 2.795,
+   "T_mean_C": 107.7,
+   "dewpoint_C": 68.1,
+   "x_v": 0.283,
+   "RH_pct": 21.6,
+   "volume_L": 0.773
+  },
+  "33-50 mm above the pan floor": {
+   "s_vol_mean": 2.035,
+   "T_mean_C": 94.6,
+   "dewpoint_C": 63.0,
+   "x_v": 0.226,
+   "RH_pct": 27.5,
+   "volume_L": 1.098
+  },
+  "50-200 mm above the pan floor": {
+   "s_vol_mean": 0.532,
+   "T_mean_C": 50.9,
+   "dewpoint_C": 42.0,
+   "x_v": 0.081,
+   "RH_pct": 63.5,
+   "volume_L": 1.933
+  }
+ },
+ "first_cell_over_floor_s": 11.558496322091315,
+ "first_cell_over_floor_dewpoint_C": 86.82621989405413,
+ "first_cell_over_floor_x_v": 0.6132428053352376,
+ "dome_local_dewpoint_max_C": 92.6895223739499,
+ "dome_x_v_max": 0.7664770706078735,
+ "vapour_density_deficit_at_dome_mean_pct": 8.452897775853927,
+ "equivalent_temperature_rise_of_that_deficit_K": 33.0506328449282,
+ "steam_volume_flow_at_100C_Ls": 0.5098751451674964,
+ "steam_molar_share_of_exhaust_pct": 11.956784474193192,
+ "dry_air_reduction_if_fan_holds_volume_pct": 11.956784474193183,
+ "dewpoint_volume_mean_with_steam_volume_C": 64.83504735371332,
+ "dewpoint_mass_mean_with_steam_volume_C": 62.992710156837575,
+ "flushing_for_dewpoint_60_Ls": 1.777509085960662,
+ "flushing_for_dewpoint_65_Ls": 1.304271047067271,
+ "Q_flush_volume_mean_Ls": 1.4967281042678835,
+ "Q_flush_mass_mean_Ls": 1.678295117829966
+}

@@ -1,0 +1,13 @@
+[["J1 CABLE to the head (pin 1 = VBAT_SW, right end)", 38.75, 37.5, 22.0, 55.5],
+ ["J8 ESC fall-back (bench): S / open / G", 13.5, 43.3, -7.0, 52.0],
+ ["U4 board temperature (LM75B)", 6.0, 35.5, -7.5, 47.0],
+ ["J2 spare blower (bench): +12 / G / T / P", 9.95, 31.0, -7.5, 42.0],
+ ["U6 motor driver (MCF8316A) and its buck L2", 26.5, 29.6, -7.5, 37.0],
+ ["J5 exhaust probe", 4.15, 27.75, -7.5, 25.0],
+ ["J3 fire thermostat (plug faces the notch)", 16.7, 21.6, -7.5, 9.0],
+ ["J7 MOTOR U V W (plug faces the notch)", 28.07, 21.6, 2.0, -6.0],
+ ["slot for the motor's three leads", 36.8, 19.5, 33.0, 4.0],
+ ["J4 Hall board (3V / G / O)", 42.9, 21.6, 41.0, 14.0],
+ ["U1 + L1: 12 V boost", 41.2, 29.1, 44.0, 30.0],
+ ["test pads 1, 2, 3, 4, 5, 7, 14", 35.0, 43.8, 38.0, 50.0],
+ ["wire notch (drum wires come up here)", 25.0, 4.0, 24.0, -2.5]]

@@ -1,0 +1,301 @@
+"""PanHalo P1 - puck: the drum top with the neck M-T01 (one MJF part) and what is fitted to it: the column nuts, the
+collar nuts, the four sponge pads on the pilasters.
+
+Source: architecture r2 3.2 (top skin, cap band, seam roof, column heads), 3.5 (neck, collar, pilasters, key, crush ribs).
+Brief 10.12 removes the service channel, the skin hole, the cable groove, the neck's cable hole and the exhaust-probe rails.
+Brief 10.14 item 3 and the audits (looks L-1, L-5, L-10; geometry G-2, G-3, G-13, G-26):
+  * the collar is a thin clean ring under the head (r 35.2, 1.2 thick, underside z 35.8, lower edge R0.5) that runs smoothly
+    into TWO LOBES, one at the front and one at the back, 5.2 deep (bottom z 31.8), which hold the four head-floor nuts. Nothing
+    is cut off by an edge and no pocket opens to the outside or downward.
+  * each nut slides in from INSIDE the neck's bore, along y, into a closed slot (z 33.0-35.7) and snaps past two bumps; the slot
+    mouths are inside the neck, hidden once the head is on. Walls round each nut: 1.3 roof, 1.2 floor, 1.27 or more outside.
+  * the two grip sides (+x and -x) have only the 1.2 ring: finger room under the head 8 mm high or more over 10 mm of depth.
+  * LOCK and its arrow are ENGRAVED 0.4, read from the cook's side (-y), letter tops towards the head; the arrow points clockwise.
+Reading P-2 (puck_drum): the column nut slot floor is z 18.8 (arch 19.2) so that the steel sleeve carries the clamp.
+"""
+import os
+import sys
+from math import atan2, cos, degrees, radians, sin, sqrt, tan  # noqa: F401
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import cadquery as cq  # noqa: E402
+from cadquery import Vector as V  # noqa: E402
+
+from fits import M3  # noqa: E402
+from lib import Part, Profile, box, compound, cut_all, cylinder, fuse_all, polar_xy, rot, sector  # noqa: E402
+from params import P, skin_under  # noqa: E402
+from puck_drum import NUT_SLOT_FLOOR, SLEEVE_Z, rim_box  # noqa: E402
+from puck_lib import nut_slot  # noqa: E402
+
+U = P["up14"]
+
+O, Z = V(0, 0, 0), V(0, 0, 1)
+K30 = tan(radians(P["seam_deg"]))
+RC = 57.5 ** 2 / (2 * P["crown"])
+
+
+SKIN_RELIEF = (26.2, 40.8, 25.56)   # [REVIEW R-3] r from, r to, flat underside z of the relief over the wheel
+
+
+def top_z(r):
+    """Top surface of the crowned skin (z 27.0 at the axis' extension, 26.5 at r 57.5) [arch 3.2; V4 crown]."""
+    return P["drum_top_z"] - r * r / (2 * RC)
+
+
+def top_profile(full_collar=False):
+    """The drum top's revolved section. full_collar: the collar drawn down to its underside on the grip sides (z 35.8), as the
+    part's real section there (checks' wall rule); the built part takes the lower 0.6 and the lobes from collar_solid()."""
+    R, Re = P["drum_r"], P["edge_R"]
+    zu = P["seam_face_z"][1]
+    zup = lambda r: zu - (R - r) * K30                       # noqa: E731  seam roof (passage surface)
+    rs = 57.5
+    czr = top_z(rs) - Re
+    x0 = rs + sqrt(Re * Re - (zu - czr) ** 2)
+    a0 = atan2(zu - czr, x0 - rs)
+    am = 0.5 * (a0 + radians(90))
+    rn, rb = P["neck"][0], P["neck"][1]
+    fr = U["foot_R"]                                                           # [audit G-26] R2 at the neck's foot (R5 in the definition): finger room
+    zf = top_z(rn + fr)
+    ro, zco, zct, (zc0, zc1) = P["collar"]
+    r_open = P["hat_skin_hole"][0] / 2
+    pr = Profile("drum top")
+    pr.pt(x0, zup(x0), U["seam_lip_R"])                                        # upper seam lip, R0.3 [audit L-10] (was a sharp edge)
+    a_t = a0 + 0.6 / Re                                                        # the R4 arc ends 0.6 above the lip; a chord (4 deg off its tangent) takes the round
+    pr.pt(rs + Re * cos(a_t), czr + Re * sin(a_t))
+    am = 0.5 * (a_t + radians(90))
+    pr.arc((rs + Re * cos(am), czr + Re * sin(am)), (rs, top_z(rs)))           # R4 top edge
+    pr.arc((45.0, top_z(45.0)), (rn + fr, zf))                                 # crown
+    a = radians(225.0)
+    pr.arc((rn + fr + fr * cos(a), zf + fr + fr * sin(a)), (rn, zf + fr))      # R2 fillet at the neck's foot
+    rc, z_col = U["collar_r"], zct - U["collar_t"] + (0.0 if full_collar else 0.6)   # the collar's lower 0.6 and its lobes are collar_solid() (one solid, one edge round)
+    pr.pt(rn, z_col)
+    pr.pt(rc, z_col)
+    pr.pt(rc, zct - 0.4)
+    pr.arc((rc - 0.4 + 0.4 * cos(radians(45)), zct - 0.4 + 0.4 * sin(radians(45))), (rc - 0.4, zct))   # R0.4 on the collar's top edge
+    pr.pt(rb, zct)                                                             # collar top z 37.0 to the bore
+    pr.pt(rb, P["hat_flange"][1][1])                                           # bore dia 52.0 down to z 27.0
+    pr.pt(r_open, P["hat_flange"][1][1])                                       # opening dia 52.4 for the hat flange
+    pr.pt(r_open, skin_under(r_open))
+    pr.arc((40.0, skin_under(40.0)), (P["cap_band"][0], skin_under(P["cap_band"][0])))   # skin underside 1.5 under the crown
+    pr.pt(P["cap_band"][0], zup(P["cap_band"][0]) + P["seam_lip_t"] / cos(radians(P["seam_deg"])))
+    rf = P["seam_floor_r"]
+    pr.pt(rf, zup(rf) + P["seam_lip_t"] / cos(radians(P["seam_deg"])))
+    pr.pt(rf, zup(rf))
+    return pr
+
+
+def build_top():
+    pr = top_profile()
+    body = pr.revolve()
+    adds, cuts = [], []
+    c = P["cols"]
+    hr, ht, hz0, hz1 = c["head"]
+    for ang in c["angles"]:                                                    # columns: dia 8 from the skin, head 8.4 x 8.65 z 17.0-22.7
+        x, y = polar_xy(c["r"], ang)
+        stub = cylinder(c["stub_d"] / 2, hz1 - 0.05, skin_under(c["r"] - 4.0) + 0.3, x, y)              # [audit G-13] top 0.3 into the skin all round
+        adds.append(stub.rotate(V(x, y, 0), V(x, y, 1), ang + 90.0))                                    # its seam line along the rim, not on the skin's slope
+        adds.append(rim_box(c["r"] - hr / 2, c["r"] + hr / 2, -ht / 2, ht / 2, hz0, hz1, ang))
+    # brief 10.14 item 3: two smooth lobes of the collar (front and back) hold the four head-floor nuts; no boss is cut off
+    xy, bd, bz0, af, depth, roof, hole = P["collar_nuts"]
+    collar = collar_solid()
+    # pilasters r 24.2-26.0, z 27.0-28.6, 16 deg long
+    angs, dl, (pr0, pr1), (pz0, pz1), _ = P["pilasters"]
+    for a in angs:
+        adds.append(sector(pr0, pr1 + 0.05, pz0, pz1, a, dl))
+    # key for the hat at 180 deg and three crush ribs in the opening (class R, 0.4 proud x 1.0)
+    kw, kp, ka = P["hat_key"]
+    r_open = P["hat_skin_hole"][0] / 2
+    adds.append(rim_box(r_open - kp, r_open + 0.05, -kw / 2, kw / 2, P["hat_flange"][1][0], P["hat_flange"][1][1], ka))
+    _, nrib, prd, rw = P["hat_skin_hole"]
+    for a in (0.0, 120.0, 240.0):
+        adds.append(rim_box(r_open - prd, r_open + 0.05, -rw / 2, rw / 2, max(skin_under(r_open) + 0.05, SKIN_RELIEF[2]), P["hat_flange"][1][1], a))   # [REVIEW R-3] ribs start at the relief
+    body = fuse_all(body, adds)
+    body = fuse_all(body, [collar])
+    for ang in c["angles"]:
+        x, y = polar_xy(c["r"], ang)
+        cuts.append(cylinder(c["hole_d"] / 2, c["split_z"] - 0.5, NUT_SLOT_FLOOR, x, y))
+        cuts.append(cylinder(c["screw_hole"][0] / 2, NUT_SLOT_FLOOR, c["screw_hole"][1], x, y))
+        nut_af = M3.nut_pocket_af("MJF")
+        slot = cq.Workplane("XY").workplane(offset=NUT_SLOT_FLOOR).polygon(6, nut_af / 0.8660254).extrude(2.7).val()
+        slot = slot.fuse(box(-nut_af / 2, nut_af / 2, 0.0, 6.0, NUT_SLOT_FLOOR, NUT_SLOT_FLOOR + 2.7))   # open along +t (counter-clockwise side)
+        slot = slot.rotate(O, Z, 90.0)                                       # local: hex across flats along t -> radial wall 1.3
+        cuts.append(box(-nut_af / 2, nut_af / 2, -3.3, 6.0, NUT_SLOT_FLOOR, NUT_SLOT_FLOOR + 2.7).translate(V(c["r"], 0, 0)).rotate(O, Z, ang))   # closed end 3.3 from the screw (nut 3.18 + 0.12): wall 1.03
+    naf, nz0, nz1, nbump = U["nut_slot"]
+    bumps = []
+    for x, y in xy:                                                            # collar nut slots, entered from the neck's bore along y, and dia 3.5 holes
+        cn, bm = nut_slot(x, y, -90.0 if y > 0 else 90.0, naf, nz0, nz1, 9.5, nbump)
+        cuts.append(cn)
+        bumps += bm
+        cuts.append(cylinder(hole / 2, nz1 - 0.2, P["collar"][2] + 1.0, x, y))  # through the 1.3 roof only: the slot's floor stays closed
+    # [REVIEW R-3] relief 0.30 deep in the skin's underside over the wheel's back plate (r 26.2 to 40.8, flat at z 25.56):
+    # the back plate to the skin was 1.16 nominal, 0.06 at the definition's worst stack (1.10); the founder's rule is
+    # 0.3 or more at the worst. With the relief: 1.46 nominal, 0.36 at the worst. Skin left 1.20 at r 40 (MJF wall >= 1.0).
+    cuts.append(cylinder(SKIN_RELIEF[1], SKIN_RELIEF[2] - 1.0, SKIN_RELIEF[2]).cut(cylinder(SKIN_RELIEF[0], SKIN_RELIEF[2] - 2.0, SKIN_RELIEF[2] + 1.0)))
+    body = cut_all(body, cuts)
+    wall = cylinder(P["neck"][0] + 20.0, nz0 - 1, nz1 + 1).cut(cylinder(P["neck"][1], nz0 - 2, nz1 + 2))
+    body = fuse_all(body, [bm.intersect(wall) for bm in bumps])                # snap bumps (only where they stand in nylon)
+    # LOCK and its arrow, engraved 0.45 with a 0.8 cutter, at 270 deg: read from the cook's side with the letter tops towards the head
+    lock = lock_cutter()
+    if lock is not None:
+        body = body.cut(lock)
+    return body, pr
+
+
+def collar_solid():
+    """The collar's underside as ONE solid: a thin ring (underside z 35.8, 1.2 under the collar top) on the grip sides (+x, -x)
+    that runs smoothly into TWO LOBES, front (-y) and back (+y), 5.2 deep (bottom z 31.8) over |x| <= 20.5, blended up to the ring
+    by |x| = 27.5 with an S of two equal tangent arcs; the same (x, z) outline runs along y, so both lobes are one cut. A short
+    sleeve on the neck's outer face belongs to it, so that the root round under the collar is an edge of this solid. Rounds made
+    here in one chain each: R0.5 along the whole lower outer edge (ring, blends, lobes), R1.0 at the root on the neck. The solid
+    reaches 0.15 into the profile's collar above (z 36.4, where its R0.5 has ended: no ledge)."""
+    rn = P["neck"][0]
+    zct = P["collar"][2]
+    rc, zu = U["collar_r"], zct - U["collar_t"]
+    zl, x1, x2, _ = U["lobe"]
+    e = U["lobe_edge_R"]
+    ztop = zu + 0.75                                                           # 0.15 into the profile's collar (from z 36.4), under its R0.4 top round (from 36.6)
+    r_in = rn - 0.8
+    ringl = Profile("collar block").pt(r_in, zl - 0.01).pt(rc, zl - 0.01).pt(rc, ztop).pt(r_in, ztop).revolve(start=7.0)   # seam off the body's
+    h, run = zu - zl, x2 - x1
+    R = (run * run + h * h) / (4.0 * h)                                        # two equal tangent arcs: from the ring's underside down to the lobe's
+    c1, c2 = (x2, zu - R), (x1, zl + R)                                        # arc centres (right side); the inflection is midway
+    m = (0.5 * (c1[0] + c2[0]), 0.5 * (c1[1] + c2[1]))
+
+    def on(c, p, t=0.5):                                                       # point on the arc about c between its ends p[0] and p[1] (by angle)
+        a0, a1 = atan2(p[0][1] - c[1], p[0][0] - c[0]), atan2(p[1][1] - c[1], p[1][0] - c[0])
+        am = a0 + t * (a1 - a0)
+        return (c[0] + R * cos(am), c[1] + R * sin(am))
+    P0, P1 = (x2, zu), (x1, zl)
+    X = 60.0
+    o = Profile("collar underside").pt(-X, ztop).pt(-X, zu).pt(-x2, zu)
+    o.arc((-on(c1, (P0, m))[0], on(c1, (P0, m))[1]), (-m[0], m[1]))
+    o.arc((-on(c2, (m, P1))[0], on(c2, (m, P1))[1]), (-x1, zl))
+    o.pt(x1, zl)
+    o.arc(on(c2, (P1, m)), m)
+    o.arc(on(c1, (m, P0)), P0)
+    o.pt(X, zu).pt(X, ztop)
+    prism = o.extrude(-X, X).rotate(O, V(1, 0, 0), 90.0)                       # the (x, z) outline, run along y
+    col = ringl.intersect(prism)
+    sleeve = Profile("neck sleeve").pt(r_in, zl - 1.5).pt(rn, zl - 1.5).pt(rn, ztop).pt(r_in, ztop).revolve(start=7.0)
+    col = col.fuse(sleeve).clean()
+    out = col
+    for rad, pick in ((U["lobe_edge_R"], lambda p, bb: bb.zmax < zu + 0.01 and abs(sqrt(p.x * p.x + p.y * p.y) - rc) < 0.02),
+                      (U["collar_root_R"], lambda p, bb: bb.zmax < zu + 0.01 and bb.zmin > zl - 0.02 and abs(sqrt(p.x * p.x + p.y * p.y) - rn) < 0.02)):
+        es = [ed for ed in out.Edges() if pick(ed.positionAt(0.5), ed.BoundingBox())]
+        try:
+            f = out.fillet(rad, es)
+            assert f.isValid() and len(f.Solids()) == 1 and abs(f.Volume() - out.Volume()) < 60.0   # a root round adds about 38 mm3
+            out = f
+        except Exception as ex:  # noqa
+            print("collar round R%.1f refused (%s, %d edges): left sharp" % (rad, type(ex).__name__, len(es)))
+    return out
+
+
+def crown_band(below, above=2.0):
+    """Solid between 'below' under the skin's top surface and 'above' over it (features that follow the crown)."""
+    return Profile("crown band").pt(30.0, top_z(30.0) - below).pt(58.0, top_z(58.0) - below).pt(58.0, top_z(58.0) + above).pt(30.0, top_z(30.0) + above).revolve()
+
+
+def _glyphs(W, H):
+    """Single-line capitals (the letter shapes of the cartridge cap's LOCK, lid_cartridge._glyphs; the K's arms here are one '<'
+    path whose joint lies inside the stem): paths in (u, v), u along the text, v up the letter."""
+    c = 0.28 * W
+    return {
+        "L": [([(0, H), (0, 0), (0.85 * W, 0)], False)],
+        "O": [([(c, 0), (W - c, 0), (W, c), (W, H - c), (W - c, H), (c, H), (0, H - c), (0, c)], True)],
+        "C": [([(W, H - c), (W - c, H), (c, H), (0, H - c), (0, c), (c, 0), (W - c, 0), (W, c)], False)],
+        "K": [([(0, 0), (0, H)], False), ([(W, H), (0.17, 0.45 * H), (W, 0)], False)],   # one '<' with its joint 0.17 inside the stem's centre line (no tangent caps)
+    }
+
+
+def lock_layout():
+    """LOCK and its arrow on the crown at 270 deg (the cook's side, -y). The cook reads it left to right (+x), letter tops towards
+    the head (the axis); the arrow lies under the word (nearer the cook) and points the way the drum turns to lock: clockwise
+    seen from above, to the cook's left. Returns the letter paths [(xy points, closed)], the arrow (shaft angles a_tail, a_tip),
+    the head outline, the radial band."""
+    L = U["lock"]
+    r_mid, deg, H, sw, W, gap = L["r"], L["deg"], L["h"], L["stroke"], L["w"], L["gap"]
+    G_ = _glyphs(W, H)
+    r_base = r_mid + H / 2.0                                                   # letter feet on the larger radius (towards the cook)
+    total = len(L["text"]) * W + (len(L["text"]) - 1) * (sw + gap)
+
+    def at(u, v):
+        return polar_xy(r_base - v, deg + degrees((u - total / 2.0) / r_mid))
+    paths = []
+    u0 = 0.0
+    for ch in L["text"]:
+        for line, closed in G_[ch]:
+            paths.append(([at(u0 + u, v) for u, v in line], closed))
+        u0 += W + sw + gap                                                     # stroke edges of neighbouring letters stand `gap` apart
+    ra = L["arrow_r"]
+    a_tail, a_tip = L["arrow_deg"]
+    hl, hw = L["head"]
+    a_hb = a_tip + degrees(hl / ra)                                            # the head's base line
+    head = [polar_xy(ra, a_tip + degrees(sw / 2 / ra)), polar_xy(ra + hw / 2, a_hb), polar_xy(ra - hw / 2, a_hb)]
+    return paths, (a_tail, a_hb - degrees(0.3 * hl / ra)), head, (r_mid - H / 2.0 - sw / 2, ra + hw / 2 + sw / 2)
+
+
+def lock_cutter():
+    """LOCK and the clockwise arrow as one engraving tool: strokes of an end mill of dia L['stroke'] (2D offset outlines, round
+    ends and joints: no slivers, every land between strokes >= the gap), L['depth'] deep under the crowned skin."""
+    try:
+        from lid_lib import stroke
+        from puck_lib import arc_slot as _arc
+        L = U["lock"]
+        sw = L["stroke"]
+        paths, (a0, a1), head, _ = lock_layout()
+        sol = [stroke(pts, sw, 20.0, 30.0, closed=closed) for pts, closed in paths]
+        a_mid, a_len = 0.5 * (a0 + a1), abs(a0 - a1)
+        sol.append(_arc(L["arrow_r"], sw, a_mid, radians(a_len) * L["arrow_r"] + sw, 20.0, 30.0))
+        sol.append(stroke(head, sw, 20.0, 30.0, filled=True))
+        tool = sol[0]
+        for t in sol[1:]:
+            tool = tool.fuse(t)
+        # Split every curved face of the tool at 90 degrees: a cutter end whose round cap crosses the global +x direction (the
+        # seam of a periodic surface) came back from a STEP round trip as an inverted face (the K's foot; the part read invalid).
+        from math import pi as _pi
+        from OCP.ShapeUpgrade import ShapeUpgrade_ShapeDivideAngle
+        _d = ShapeUpgrade_ShapeDivideAngle(_pi / 2, tool.intersect(crown_band(L["depth"])).wrapped)
+        _d.Perform()
+        return cq.Shape.cast(_d.Result())
+    except Exception as e:  # noqa
+        print("LOCK engraving not made:", e)
+        return None
+
+
+def build(Pp=None):
+    parts = []
+    top, pr = build_top()
+    parts.append(Part("M-T01", "drum-top", "Drum top with the neck: crowned skin 1.5 with the R4 edge, R5 at the neck's foot, cap band, seam roof, "
+                      "4 column heads with nut slots, neck dia 56 x 10, collar ring dia 70.4 x 1.2 with two smooth lobes (front and back) that hold the 4 "
+                      "head-floor nuts in closed slots entered from the neck's bore, 4 pilasters, key, 3 crush ribs, clean top skin with LOCK and a clockwise "
+                      "arrow engraved 0.45 (single-line letters, 0.8 strokes, 4.0 tall); 0.30 relief in the skin's underside over the wheel (r 26.2-40.8, flat z 25.56, skin 1.20 at r 40) [REVIEW R-3]",
+                      "puck", "MJF", "MJF PA12, black, matte", shape=top, density=P["rho"]["PA12"], profiles=[top_profile(full_collar=True)], asm_step="D5",
+                      asm_dir=(0, 0, -1), asm_with="drum-top", owner="puck", rules=dict(wall=1.2, hole=3.5),
+                      notes="Opening dia 52.4 with 3 crush ribs (class R) for the hat flange; key 3.0 in the hat's 3.8 notch; neck bore dia 52.0. Nut slot floor z 18.8 (P-2)."))
+    c = P["cols"]
+    nuts = []
+    for ang in c["angles"]:
+        x, y = polar_xy(c["r"], ang)
+        nuts.append(M3.nut_solid(x, y, SLEEVE_Z[1]).rotate(V(x, y, 0), V(x, y, 1), ang + 30.0))   # flats radial (1.3 walls)
+    parts.append(Part("BP-18", "column-nuts", "4 x M3 hex nuts in the column heads, seated on the sleeve tops (z 19.0-21.4)", "puck", "BOUGHT", "A2",
+                      shape=compound(nuts), fixed_mass=4 * 0.25, asm_step="D5", asm_with="drum-top", owner="puck", bought=True, qty=4))
+    xy, bd, bz0, af, depth, roof, hole = P["collar_nuts"]
+    naf, nz0, nz1, nbump = U["nut_slot"]
+    cn = [M3.nut_solid(x, y, nz1 - M3.nut[1] - P["contact_gap"]).rotate(V(x, y, 0), V(x, y, 1), 90.0) for x, y in xy]   # drawn up under the roof, flats along y
+    parts.append(Part("BP-18", "collar-nuts", "4 x M3 hex nuts in the collar lobes' slots (slid in from the neck's bore, under the 1.3 roof)", "puck", "BOUGHT", "A2",
+                      shape=compound(cn), fixed_mass=4 * 0.25, asm_step="C1", asm_with="drum-top", owner="puck", bought=True, qty=4))
+    angs, dl, (pr0, pr1), (pz0, pz1), sheet = P["pilasters"]
+    pads = [sector(pr0 + 0.2, pr1 - 0.2, pz1 + P["contact_gap"], P["fb"]["z"][0] - P["contact_gap"], a, dl - 2.0) for a in angs]
+    parts.append(Part("BP-42", "pilaster-pads", "4 pads of 3.2 silicone sponge on the pilasters, squeezed to 2.0 under the fan board's rim",
+                      "puck", "CUT", "closed-cell silicone sponge 3.2", shape=compound(pads), density=P["rho"]["SIL_SPONGE"], asm_step="B2",
+                      asm_with="drum-top", owner="puck", bought=True, qty=4))
+    return parts, {}
+
+
+if __name__ == "__main__":
+    ps, D = build()
+    for p in ps:
+        bb = p.shape.BoundingBox()
+        print("%-7s %-16s valid %s %6.2f g  r<=%.1f z %.2f..%.2f" % (p.pn, p.name, p.shape.isValid(), p.mass(), max(bb.xmax, bb.ymax), bb.zmin, bb.zmax))

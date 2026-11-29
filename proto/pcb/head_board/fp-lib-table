@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "panhalo_p1")(type "KiCad")(uri "${KIPRJMOD}/../lib/panhalo_p1.pretty")(options "")(descr "PanHalo P1 project footprints"))
+  (lib (name "e1r2")(type "KiCad")(uri "${KIPRJMOD}/lib/e1r2.pretty")(options "")(descr "M-E01 r2 project library"))
+)

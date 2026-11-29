@@ -1,0 +1,376 @@
+{
+  "about": "Asset manifest for page/panhalo_v2_design_review.html. Every file the page loads from assets/ is listed here with the source file it is converted from and the original that produced that source. build_assets.py reads this file, regenerates every asset, and writes the resolved versions into the 'resolved' block and into assets/asset_info.json (which the page reads to label each figure with its CAD version). Paths are relative to /home/user/panhalo.",
+  "cad_version": "v4",
+  "cad_version_order": [
+    "v4",
+    "v3"
+  ],
+  "how_to_switch_to_v4": "Done (page stage 2a, 23 Nov 2026): \"cad_version\" is \"v4\", so every CAD asset is built from CAD V4 final and the build stops with an error if a v4 file is missing. \"auto\" would take v4 where it exists and fall back to v3 file by file. Assets marked \"pin\" keep their pinned version on purpose (the failed-airflow cutaway stays on the geometry the CFD was run on). Rebuild with: python3 page/build_assets.py",
+  "image_defaults": {
+    "format": "webp",
+    "quality": 82,
+    "width": 1200
+  },
+  "assets": {
+    "assets/hero.webp": {
+      "kind": "image",
+      "cad": true,
+      "width": 1600,
+      "source": "cad/renders/{v}_hero.png",
+      "original": "cad/panhalo_{v}.py (model) -> cad/out_{v}/scenes/{v}_main.json (shot 'hero') -> cad/make_renders_{v}.py --shots hero",
+      "used_in": "section 2 hero with numbered callouts; 3D viewer still fallback",
+      "crop": [
+        0,
+        0.2,
+        1,
+        0.96
+      ],
+      "crop_note": "Fractions of the source (left, top, right, bottom), set for the CAD V4 final framing (page stage 2a, checked by eye): drops empty studio background only. Re-check when the source render changes. hero_callouts.json follows this crop (build_callouts maps the projected markers into it); hero_silicone uses the same crop so the two rim variants in section 12 match."
+    },
+    "assets/hero_silicone.webp": {
+      "kind": "image",
+      "cad": true,
+      "source": "cad/renders/{v}_hero_siliconerim.png",
+      "original": "cad/make_renders_{v}.py --shots hero_siliconerim (all-silicone rim variant)",
+      "used_in": "section 12, rim decision",
+      "crop": [
+        0,
+        0.2,
+        1,
+        0.96
+      ],
+      "crop_note": "Fractions of the source (left, top, right, bottom), set for the CAD V4 final framing (page stage 2a, checked by eye): drops empty studio background only. Re-check when the source render changes."
+    },
+    "assets/side.webp": {
+      "kind": "image",
+      "cad": true,
+      "source": "cad/renders/{v}_side.png",
+      "original": "cad/make_renders_{v}.py --shots side",
+      "used_in": "section 5, side view",
+      "crop": [
+        0.05,
+        0.17,
+        0.95,
+        0.92
+      ],
+      "crop_note": "Fractions of the source (left, top, right, bottom), set for the CAD V4 final framing (page stage 2a, checked by eye): drops empty studio background only. Re-check when the source render changes."
+    },
+    "assets/low.webp": {
+      "kind": "image",
+      "cad": true,
+      "source": "cad/renders/{v}_low.png",
+      "original": "cad/make_renders_{v}.py --shots low",
+      "used_in": "section 6, the lid seen from below",
+      "crop": [
+        0.05,
+        0.16,
+        0.95,
+        0.86
+      ],
+      "crop_note": "Fractions of the source (left, top, right, bottom), set for the CAD V4 final framing (page stage 2a, checked by eye): drops empty studio background only. Re-check when the source render changes."
+    },
+    "assets/top.webp": {
+      "kind": "image",
+      "cad": true,
+      "source": "cad/renders/{v}_top.png",
+      "original": "cad/make_renders_{v}.py --shots top",
+      "used_in": "section 8, light ring seen from above",
+      "crop_note": "No crop: the lid fills the frame."
+    },
+    "assets/clearance.webp": {
+      "kind": "image",
+      "cad": true,
+      "source": "cad/renders/{v}_clearance.png",
+      "original": "cad/make_renders_{v}.py --shots clearance (labels drawn by the render script from the CAD levels)",
+      "used_in": "section 5, food headroom",
+      "crop": [
+        0,
+        0.2,
+        1,
+        0.78
+      ],
+      "crop_note": "Fractions of the source (left, top, right, bottom), set for the CAD V4 final framing (page stage 2a, checked by eye): drops empty studio background only. Re-check when the source render changes."
+    },
+    "assets/pan_sizes.webp": {
+      "kind": "image",
+      "cad": true,
+      "source": "cad/renders/{v}_pan_sizes.png",
+      "original": "cad/make_renders_{v}.py --shots pan_sizes",
+      "used_in": "section 5, pan sizes",
+      "crop_note": "No crop: the V4 render fills its frame with the four pans (the stage-1 crop 0.315-0.75 was for the old framing and would cut the pans)."
+    },
+    "assets/exploded.webp": {
+      "kind": "image",
+      "cad": true,
+      "source": "cad/renders/{v}_exploded.png",
+      "original": "cad/make_renders_{v}.py --shots exploded",
+      "used_in": "section 6",
+      "crop": [
+        0.15,
+        0.1,
+        0.85,
+        0.89
+      ],
+      "crop_note": "Fractions of the source (left, top, right, bottom), set for the CAD V4 final framing (page stage 2a, checked by eye): drops empty studio background only. Re-check when the source render changes."
+    },
+    "assets/groups.webp": {
+      "kind": "image",
+      "cad": true,
+      "source": "cad/renders/{v}_groups.png",
+      "original": "cad/make_renders_{v}.py --shots groups",
+      "used_in": "section 6",
+      "crop": [
+        0,
+        0.22,
+        1,
+        0.86
+      ],
+      "crop_note": "Fractions of the source (left, top, right, bottom), set for the CAD V4 final framing (page stage 2a, checked by eye): drops empty studio background only. Re-check when the source render changes."
+    },
+    "assets/vs_v1.webp": {
+      "kind": "image",
+      "cad": true,
+      "source": "cad/renders/{v}_vs_v1.png",
+      "original": "cad/make_renders_{v}.py --shots vs_v1 (V1 meshes from cad/v1_stl)",
+      "used_in": "section 2, what changed from V1",
+      "crop": [
+        0,
+        0.18,
+        1,
+        0.82
+      ],
+      "crop_note": "Fractions of the source (left, top, right, bottom), set for the CAD V4 final framing (page stage 2a, checked by eye): drops empty studio background only. Re-check when the source render changes."
+    },
+    "assets/model.bin": {
+      "kind": "copy",
+      "cad": true,
+      "source": "cad/out_{v}/viewer/model.bin",
+      "original": "cad/panhalo_{v}.py -> cad/export_viewer_meshes.py (packed quantised meshes)",
+      "used_in": "section 4, 3D viewer"
+    },
+    "assets/model.json": {
+      "kind": "copy",
+      "cad": true,
+      "source": "cad/out_{v}/viewer/model.json",
+      "original": "cad/panhalo_{v}.py -> cad/export_viewer_meshes.py (part list, groups, explode vectors)",
+      "used_in": "section 4, 3D viewer"
+    },
+    "assets/viewer.js": {
+      "kind": "viewer_js",
+      "source": "cad/viewer.js",
+      "original": "cad/viewer.js, copied with two small patches (onReady callback; parts and redraw exposed for part highlighting). If a patch anchor is missing the file is copied unpatched and the page hides the highlight buttons.",
+      "used_in": "section 4, 3D viewer"
+    },
+    "assets/section_failed.json": {
+      "kind": "section",
+      "cad": true,
+      "pin": "v3",
+      "source": "cad/out_{v}/section_profiles.json",
+      "original": "cad/panhalo_v3.py (closed r,z half-section outlines per part). Pinned to v3: the failed-airflow CFD (analysis/cfd/final) was run on the section-8 basket, which v3 draws closest.",
+      "used_in": "section 3, cutaway for 'what the simulation caught'"
+    },
+    "assets/section_current.json": {
+      "kind": "section",
+      "cad": true,
+      "source": "cad/out_{v}/section_profiles.json",
+      "original": "cad/panhalo_{v}.py (closed r,z half-section outlines per part). With v3 the page draws the section-10 stepped basket on top from the decision record; with v4 it uses the CAD outlines as they are.",
+      "used_in": "section 3 (the fix), section 5 (side elevation with dimensions)"
+    },
+    "assets/streamlines_failed.json": {
+      "kind": "streamlines",
+      "source": "analysis/cfd/final/streamlines_medium.json",
+      "original": "analysis/cfd/finalpost.py on case analysis/cfd/cases/final_Q4 (steady axisymmetric RANS, Medium 4 L/s, 230 C pan)",
+      "used_in": "section 3, animated pathlines of the failed arrangement"
+    },
+    "assets/streamlines_fixed.json": {
+      "kind": "streamlines",
+      "optional": true,
+      "source": "analysis/cfd/fix/streamlines_medium.json",
+      "source_candidates": [
+        "analysis/cfd/fix/streamlines_medium.json"
+      ],
+      "original": "final: the coupled final CFD of the fixed geometry (analysis/cfd/fix/streamlines_medium.json, same format as the failed-geometry file). Until it exists: analysis/cfd/fix/interior_post.py on case analysis/cfd/fix/cases/fix_int_step50w (same format; no conversion needed).",
+      "used_in": "section 3, animated pathlines of the fix (as-built V4 section). Interim pathlines are labelled as such on the page.",
+      "interim_source": "analysis/cfd/fix/streamlines_fix_int_step50w.json",
+      "interim_note": "Interim: pathlines of the interior fix study for the chosen basket (case fix_int_step50w, Medium 4 L/s, 230 C pan, 25 C make-up air; the study models the dome interior from the hub annulus to the pleat pack, not the puck). build_assets.py switches to analysis/cfd/fix/streamlines_medium.json (coupled final run) by itself as soon as that file exists."
+    },
+    "assets/hero_callouts.json": {
+      "kind": "callouts",
+      "cad": true,
+      "source": "cad/out_{v}/scenes/{v}_main.json",
+      "source_geometry": "cad/out_{v}/section_profiles.json",
+      "original": "camera of the hero shot (make_renders_{v}.py) + part outlines; anchors are projected with the render script's own camera model",
+      "anchors": [
+        {
+          "n": 1,
+          "key": "button",
+          "part": "halo_on",
+          "r": "max",
+          "zfrac": 0.5,
+          "angle": 62
+        },
+        {
+          "n": 2,
+          "key": "battery",
+          "part": "head_shell",
+          "r": "max",
+          "zfrac": 0.5,
+          "angle": -38
+        },
+        {
+          "n": 3,
+          "key": "puck",
+          "part": "puck_deck",
+          "r": "max",
+          "zfrac": 0.5,
+          "angle": -40
+        },
+        {
+          "n": 4,
+          "key": "basket",
+          "part": "basket",
+          "r": "max",
+          "zfrac": 0.35,
+          "angle": 36
+        },
+        {
+          "n": 5,
+          "key": "glass",
+          "part": "glass",
+          "r": 112,
+          "zfrac": "surface",
+          "angle": -40
+        },
+        {
+          "n": 6,
+          "key": "rim",
+          "part": "rim",
+          "r": "max",
+          "zfrac": 0.6,
+          "angle": 34
+        }
+      ],
+      "used_in": "section 2, numbered markers on the hero image",
+      "anchor_note": "V4: the puck marker uses puck_deck (the drum, z 0.3-18.4); puck_shell is only the cap band above the seam. Checked by eye on the v4 hero render: each number sits on the part it names."
+    },
+    "assets/bom_prototype.json": {
+      "kind": "bom",
+      "source": "docs/bom_prototype.csv",
+      "original": "analysis/cost/cost_model.py (writes docs/bom_prototype.csv and docs/BOM_and_cost.md section 3). A supplier link is kept only if the URL also appears in a research/P0x or R0x report (web-confirmed).",
+      "used_in": "section 11, what to order"
+    },
+    "assets/asset_info.json": {
+      "kind": "info",
+      "source": "this manifest",
+      "original": "build_assets.py (record of what each asset resolved to)",
+      "used_in": "captions and version labels on the page"
+    }
+  },
+  "resolved": {
+    "built_at": "2026-11-23 19:17 UTC",
+    "cad_versions_in_use": [
+      "v3",
+      "v4"
+    ],
+    "pending": [],
+    "interim": [],
+    "assets": {
+      "assets/hero.webp": {
+        "version": "v4",
+        "source": "cad/renders/v4_hero.png",
+        "bytes": 23026
+      },
+      "assets/hero_silicone.webp": {
+        "version": "v4",
+        "source": "cad/renders/v4_hero_siliconerim.png",
+        "bytes": 15182
+      },
+      "assets/side.webp": {
+        "version": "v4",
+        "source": "cad/renders/v4_side.png",
+        "bytes": 14504
+      },
+      "assets/low.webp": {
+        "version": "v4",
+        "source": "cad/renders/v4_low.png",
+        "bytes": 22176
+      },
+      "assets/top.webp": {
+        "version": "v4",
+        "source": "cad/renders/v4_top.png",
+        "bytes": 29768
+      },
+      "assets/clearance.webp": {
+        "version": "v4",
+        "source": "cad/renders/v4_clearance.png",
+        "bytes": 16030
+      },
+      "assets/pan_sizes.webp": {
+        "version": "v4",
+        "source": "cad/renders/v4_pan_sizes.png",
+        "bytes": 23714
+      },
+      "assets/exploded.webp": {
+        "version": "v4",
+        "source": "cad/renders/v4_exploded.png",
+        "bytes": 36378
+      },
+      "assets/groups.webp": {
+        "version": "v4",
+        "source": "cad/renders/v4_groups.png",
+        "bytes": 20050
+      },
+      "assets/vs_v1.webp": {
+        "version": "v4",
+        "source": "cad/renders/v4_vs_v1.png",
+        "bytes": 11058
+      },
+      "assets/model.bin": {
+        "version": "v4",
+        "source": "cad/out_v4/viewer/model.bin",
+        "bytes": 2999404
+      },
+      "assets/model.json": {
+        "version": "v4",
+        "source": "cad/out_v4/viewer/model.json",
+        "bytes": 22567
+      },
+      "assets/viewer.js": {
+        "version": null,
+        "source": "cad/viewer.js",
+        "bytes": 17824
+      },
+      "assets/section_failed.json": {
+        "version": "v3",
+        "source": "cad/out_v3/section_profiles.json",
+        "bytes": 38555
+      },
+      "assets/section_current.json": {
+        "version": "v4",
+        "source": "cad/out_v4/section_profiles.json",
+        "bytes": 41566
+      },
+      "assets/streamlines_failed.json": {
+        "version": null,
+        "source": "analysis/cfd/final/streamlines_medium.json",
+        "bytes": 78610
+      },
+      "assets/streamlines_fixed.json": {
+        "version": null,
+        "source": "analysis/cfd/fix/streamlines_medium.json",
+        "bytes": 80500,
+        "status": "final"
+      },
+      "assets/bom_prototype.json": {
+        "version": null,
+        "source": "docs/bom_prototype.csv",
+        "bytes": 71375
+      },
+      "assets/hero_callouts.json": {
+        "version": "v4",
+        "source": "cad/out_v4/scenes/v4_main.json",
+        "bytes": 540
+      }
+    }
+  }
+}

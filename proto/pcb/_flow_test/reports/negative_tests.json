@@ -1,0 +1,153 @@
+[
+ {
+  "test": "ERC: pin left open",
+  "fault": "J1 pin A8 (SBU1) neither wired nor marked no-connect",
+  "expected": "pin_not_connected",
+  "reported": [
+   "pin_not_connected"
+  ],
+  "exit_code": 5,
+  "status": "PASS"
+ },
+ {
+  "test": "ERC: supply net with no source",
+  "fault": "VBUS has no PWR_FLAG (nothing marked as driving it)",
+  "expected": "power_pin_not_driven",
+  "reported": [
+   "power_pin_not_driven"
+  ],
+  "exit_code": 5,
+  "status": "PASS"
+ },
+ {
+  "test": "DRC: track below JLC minimum",
+  "fault": "one signal track set to 0.12 mm (rule 0.15 mm)",
+  "expected": "track_width",
+  "reported": [
+   "connection_width",
+   "track_width"
+  ],
+  "exit_code": 5,
+  "status": "PASS"
+ },
+ {
+  "test": "DRC: power track below its class minimum",
+  "fault": "one VBUS track set to 0.25 mm (Power class rule 0.3 mm; above the global 0.15 mm, so only the class rule can catch it)",
+  "expected": "track_width",
+  "reported": [
+   "track_width"
+  ],
+  "exit_code": 5,
+  "status": "PASS"
+ },
+ {
+  "test": "DRC: copper too close",
+  "fault": "a +3V3 via 0.5 mm from an LED_K track centre (gap about 0.1 mm)",
+  "expected": "clearance",
+  "reported": [
+   "clearance",
+   "hole_clearance"
+  ],
+  "exit_code": 5,
+  "status": "PASS"
+ },
+ {
+  "test": "DRC: connection left unrouted",
+  "fault": "the LED_A track removed",
+  "expected": "unconnected_items",
+  "reported": [
+   "unconnected_items"
+  ],
+  "exit_code": 5,
+  "status": "PASS"
+ },
+ {
+  "test": "DRC: copper too close to the board edge",
+  "fault": "a track 0.1 mm from the bottom edge (rule 0.3 mm)",
+  "expected": "copper_edge_clearance",
+  "reported": [
+   "copper_edge_clearance",
+   "track_dangling",
+   "track_width",
+   "unconnected_items"
+  ],
+  "exit_code": 5,
+  "status": "PASS"
+ },
+ {
+  "test": "DRC: via drill below JLC minimum",
+  "fault": "one via drill set to 0.2 mm (rule 0.3 mm)",
+  "expected": "drill_out_of_range",
+  "reported": [
+   "drill_out_of_range"
+  ],
+  "exit_code": 5,
+  "status": "PASS"
+ },
+ {
+  "test": "DRC: board differs from schematic",
+  "fault": "footprint R3 deleted from the board",
+  "expected": "parity:missing_footprint",
+  "reported": [
+   "parity:missing_footprint",
+   "track_dangling"
+  ],
+  "exit_code": 5,
+  "status": "PASS"
+ },
+ {
+  "test": "rules file broken: kicad-cli DRC alone vs the flow's guard",
+  "fault": "rules file broken AND a 0.25 mm VBUS track that only the Power-class rule catches",
+  "kicad_cli_reported": [],
+  "kicad_cli_exit": 0,
+  "kicad_cli_caught_it": false,
+  "guard": [
+   {
+    "check": "rules file parses",
+    "status": "FAIL",
+    "detail": "unbalanced S-expression: kicad-cli would ignore the whole file and say nothing"
+   }
+  ],
+  "status": "PASS",
+  "note": "kicad-cli 9.0.8 drops the custom rules without a message; jlc_fab.py runs rules_guard and a live rules canary so this cannot pass unseen"
+ },
+ {
+  "test": "rules file missing: kicad-cli DRC alone vs the flow's guard",
+  "fault": "rules file missing AND a 0.25 mm VBUS track that only the Power-class rule catches",
+  "kicad_cli_reported": [],
+  "kicad_cli_exit": 0,
+  "kicad_cli_caught_it": false,
+  "guard": [
+   {
+    "check": "rules file present",
+    "status": "FAIL",
+    "detail": "/home/user/panhalo/proto/pcb/_neg_work/flow_test.kicad_dru missing: kicad-cli would run DRC without the JLC rules and say nothing"
+   }
+  ],
+  "status": "PASS",
+  "note": "kicad-cli 9.0.8 drops the custom rules without a message; jlc_fab.py runs rules_guard and a live rules canary so this cannot pass unseen"
+ },
+ {
+  "test": "release script: R3 has no LCSC number",
+  "fault": "R3 has no LCSC number",
+  "expected": "every assembled part has an LCSC number",
+  "reported": [
+   "LCSC numbers the same in schematic and board",
+   "every assembled part has an LCSC number"
+  ],
+  "exit_code": 1,
+  "status": "PASS"
+ },
+ {
+  "test": "release script: R3 moved to the bottom side",
+  "fault": "R3 moved to the bottom side",
+  "expected": "all parts on one side",
+  "reported": [
+   "DRC (errors and warnings)",
+   "DRC: every connection routed",
+   "all parts on one side"
+  ],
+  "exit_code": 1,
+  "status": "PASS"
+ }
+]

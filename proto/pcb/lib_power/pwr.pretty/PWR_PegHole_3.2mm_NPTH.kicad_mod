@@ -1,0 +1,48 @@
+(footprint "PWR_PegHole_3.2mm_NPTH"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Plain 3.2 mm hole for a printed locating peg (PanHalo Hall board); no screw")
+	(property "Reference" "H**"
+		(at 0 -2.5 0)
+		(layer "F.Fab")
+		(uuid "98d62dde-1deb-59ab-a74e-df0d9dfc8175")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "peg"
+		(at 0 2.5 0)
+		(layer "F.Fab")
+		(uuid "ac40f421-9c5d-56f9-bbfa-313a42a4e02d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr exclude_from_pos_files exclude_from_bom)
+	(fp_circle
+		(center 0 0)
+		(end 1.85 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "e996fbb1-13a6-5cf3-b854-82faf953ce8b")
+	)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 3.2 3.2)
+		(drill 3.2)
+		(layers "*.Cu" "*.Mask")
+		(uuid "06d98606-d07f-5dbf-bac2-37faf807bc31")
+	)
+)

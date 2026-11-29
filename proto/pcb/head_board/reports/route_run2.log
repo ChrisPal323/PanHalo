@@ -1,0 +1,9 @@
+widened to 0.3: GND F.Cu (1.5013000000000005, -9.7487) w 0.225
+widened to 0.3: GND F.Cu (-1.2513000000000005, -9.668700000000001) w 0.180
+removed (inside same-net copper): GND F.Cu (-1.0668000000000006, -9.853200000000001) w 0.180
+widened to 0.3: GND F.Cu (-1.2513000000000005, -9.4987) w 0.225
+widened to 0.3: GND F.Cu (-12.75, -3.762500000000003) w 0.225
+widened to 0.3: GND F.Cu (-12.237499999999997, -3.25) w 0.225
+21 dangling unlocked tracks/vias removed after the fill
+unconnected after fill: 65
+exit 0

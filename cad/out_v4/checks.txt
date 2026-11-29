@@ -1,0 +1,298 @@
+CHECKS  (PanHalo V4)
+check                                                                                                           value unit          requirement
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+[glass]
+glass sphere R / edge z (top) / edge z (underside)                                               172 / -65.81 / -71.07 mm       ok   R 172, edge -66 (8.2)
+glass slope at the hole / at the edge                                                                     15.5 / 54.5 deg      ok   info
+hole / glass diameter ratio                                                                                      0.33          ok   <= 1/3
+[assembly]
+hub passes the 92 mm hole: max hub radius below the flange                                                      44.75 mm       ok   < 46.00 (hole r)
+radial clearance hole / sleeve                                                                                   1.25 mm       ok   1.25 (7.1)
+nut threads on from below: nut bore / hub OD below the glass                                            44.80 / 44.75 mm       ok   bore > hub OD, thread engagement 0.57 mm
+G1 / G2 thickness (nominal)                                                                                      1.20 mm       ok   1.2 (7.1)
+chimney OD / well bore                                                                                    70.0 / 70.4 mm       ok   70.0 / 70.4
+cartridge + basket withdraw: turn 20 deg, pull down 0.5..60 mm, worst common volume                              0.00 mm3      ok   = 0 (clear path)
+  control: pulling down WITHOUT the 20 deg turn (ears must catch)                                               10.14 mm3      ok   > 0 (bayonet holds)
+snap: cartridge pulled up out of the basket, worst common volume before the G5 bead passes the h                49.29 mm3      ok   > 0 (the hem stops the bead: soft snap)
+snap: same, once the bead is past the hem (lift 1.35 to 40)                                                      0.00 mm3      ok   = 0 (free)
+puck lifts off: turn 30 deg, lift 0.5..30 mm, worst common volume                                                0.00 mm3      ok   = 0
+  control: lifting WITHOUT the turn (hooks must catch the lugs)                                                147.75 mm3      ok   > 0 (bayonet holds)
+[flow]
+AREA inlet: shadow gap drum edge / glass at r 61.5 (5.2 mm vertical, 4.90 normal)                               18.93 cm2      ok   spec 19.0, diff -0.1 (-0 %)
+AREA inlet path under the drum skirt / over the hub flange (narrowest at r 61.0, 4.74 mm)                       17.90 cm2      ok   spec 17.0, diff +0.9 (+5 %)
+AREA under-deck channel at r 42 (6.5 mm)                                                                        17.15 cm2      ok   spec 17.0, diff +0.2 (+1 %)
+AREA hub annulus net of 6 ribs (r 36.5-42)                                                                      13.17 cm2      ok   spec 13.2, diff -0.0 (-0 %)
+AREA slot inlet r 42 (6.50 mm)                                                                                  17.15 cm2      ok   spec 17.2, diff -0.0 (-0 %)
+AREA slot at the posts r 58 (6.34 mm, net of 6 posts)                                                           21.98 cm2      ok   spec 19.1, diff +2.9 (+15 %)
+AREA slot upstream of the lip r 74 (4.10 mm)                                                                    19.08 cm2      ok   info
+AREA air-wash nozzle at the lip r 75.5 (2.00 mm, net of 12 ribs)                                                 9.25 cm2      ok   info
+AREA perforated step, open area (717 holes dia 1.50 on 2.00 pitch, 5 rows, 39 % of 32.6 cm2 cone                12.67 cm2      ok   info
+AREA flame-trap mesh face on the step (open mesh only, from 1.0 above the dish floor)                           25.98 cm2      ok   info
+AREA dirty plenum over the dish at the step foot r 41 (11.6 mm)                                                 30.01 cm2      ok   info
+AREA dirty plenum over the flange at the step top r 50 (4.6 mm, 2 pi r h; feeds the pack outside                14.61 cm2      ok   info
+AREA pleat media (field dia 138, pitch 2.5, depth 10)                                                         1082.27 cm2      ok   spec 1080.0, diff +2.3 (+0 %)
+AREA clean plenum entry at the honeycomb rim r 33 (7.25 mm, flared mouth)                                       15.03 cm2      ok   spec 15.0, diff +0.0 (+0 %)
+AREA clean plenum under the flared mouth, narrowest at r 37.9 (6.53 mm)                                         15.52 cm2      ok   spec 15.0, diff +0.5 (+3 %)
+AREA clean-plenum wedge, flow-weighted (narrowest at r 36.0, 6.95 mm)                                           21.59 cm2      ok   info
+AREA honeycomb face dia 66                                                                                      34.21 cm2      ok   spec 34.2, diff +0.0 (+0 %)
+AREA impeller eye net of the hub cup (dia 52 / 32)                                                              13.19 cm2      ok   spec 21.2, diff -8.0 (-38 %)
+AREA clean-air seam passage entry r 55.9 (3.72 mm normal)                                                       13.04 cm2      ok   info
+AREA clean-air seam NET of 4 struts (1.2 / 1.2 / 1.2 / 2.5 mm) at r 58.5, normal to the flow                    13.43 cm2      ok   spec 13.4, diff +0.0 (+0 %)
+AREA clean-air seam at the NTC bead r 56.6, net of the bead (dia 1.2)                                           13.20 cm2      ok   info
+AREA clean-air seam exit on the drum face r 61.5 (3.72 mm normal)                                               14.36 cm2      ok   info
+SEAM passage angle above horizontal                                                                             30.00 deg      ok   30 -3/+3 (CFD B)
+SEAM passage length along the flow (constant normal width 3.72 mm)                                               6.50 mm       ok   >= 6 (CFD B)
+SEAM net open area normal to the flow after the struts and the lip liners                                       13.43 cm2      ok   13.0-14.0 (CFD B)
+SEAM face opening z / height                                                                         18.4-23.0 / 4.55 mm       ok   4.0-4.8 (CFD B)
+SEAM lower lip: wall normal to the passage / outer edge radius / round or chamfer below the seam     1.5 / 0.0 / none mm       ok   1.5 / <= 0.2 / none (CFD B)
+SEAM struts: number / widths / recess from the face                                              4 / 1.2 1.2 1.2 2.5 / 2.0 - / mm / mm ok   few, thin, recessed; one hollow service strut (lead 12.6 item 7)
+make-up path rounds: hub step / turn into the annulus                                                     R3.0 / R3.0 mm       ok   >= 3 where the parts allow (CFD B)
+NARROWEST section on the fresh-air path: air-wash nozzle at the lip r 75.5 (2.00 mm, net of 12 r                 9.25 cm2      ok   info (4.33 m/s at 4 L/s)
+NARROWEST section on the fume path: perforated step, open area (717 holes dia 1.50 on 2.00 pitch                12.67 cm2      ok   info (3.16 m/s at 4 L/s)
+media face velocity at 4 L/s                                                                                     3.70 cm/s     ok   spec 4.4 at 0.118 m2
+slot heights inlet / posts / upstream of the lip / nozzle                                        6.50 / 6.34 / 4.10 / 2.00 mm       ok   6.5 / - / >= 4 / 2.0 (10.2)
+nozzle ribs: 12 x 1.0 mm, height at the lip (touch the glass)                                                    2.04 mm       ok   info
+nut lip meets the glass at r                                                                                    65.70 mm       ok   62 (D1)
+slot floor (cap cone) at r 42 / 58 / 74 / lip crest                                              -13.50 / -15.70 / -17.90 / -16.54 mm       ok   info
+no annular down-gap: frame outer / basket inner (closed at the bottom by the ledge)                     73.00 / 73.65 mm       ok   frame seals on the ledge
+perforations only on the step cone r 50-41 (drum, flange and dish solid)                                          717 holes    ok   info
+step cone: top r / bottom r (dish dia) / drop / slant / angle from horizontal                    50.0 / 41.0 (82) / 7.0 / 11.40 / 38 mm / deg ok   info (variant step50w)
+DRAIN lowest perforation edge above the dish floor (inner surface)                                               1.10 mm       ok   >= 1.0 (grease film)
+DRAIN highest perforation edge below the flange bend (along the cone)                                            1.06 mm       ok   >= 0.9
+DRAIN flange top falls outward r 50 -> 74 (underside z -36.0 -> -37.0), no lip at the step top                   1.00 mm       ok   1.0 for the inboard step (CFD fix b)
+step open area against the interior CFD model (cone 40 % open over its gross = 13.0 cm2)                        12.67 cm2      OPEN >= 13.0 (lead ruling 1); limited by the band between the drain and bend margins
+step perforation: rows / holes / web between holes / perforated band along the cone              5 / 717 / 0.50 / 8.75 - / - / mm / mm ok   R1.5 T2.0 staggered 60 deg
+step perforation pitch / hole actually used (fitted to the band)                                          2.00 / 1.50 mm       ok   nominal 2.0 / 1.5
+[headroom]
+10 in seat r 128: seat plane z / dish underside above it / flange underside above it (inner / ou -73.00 / 30.0 / 37.0-36.0 mm       ok   >= 30 / >= 37 (36 at the drained outer edge)
+10 in seat: glass underside above the seat plane at r 74.0 / r 100                                        59.2 / 43.5 mm       ok   info
+11 in seat r 139: seat plane z / dish underside above it / flange underside above it (inner / ou -73.00 / 30.0 / 37.0-36.0 mm       ok   >= 30 / >= 37 (36 at the drained outer edge)
+11 in seat: glass underside above the seat plane at r 74.0 / r 100                                        59.2 / 43.5 mm       ok   info
+12 in seat r 149: seat plane z / dish underside above it / flange underside above it (inner / ou -73.00 / 30.0 / 37.0-36.0 mm       ok   >= 30 / >= 37 (36 at the drained outer edge)
+12 in seat: glass underside above the seat plane at r 74.0 / r 100                                        59.2 / 43.5 mm       ok   info
+12.5 in seat r 158: seat plane z / dish underside above it / flange underside above it (inner /  -73.00 / 30.0 / 37.0-36.0 mm       ok   >= 30 / >= 37 (36 at the drained outer edge)
+12.5 in seat: glass underside above the seat plane at r 74.0 / r 100                                      59.2 / 43.5 mm       ok   info
+8.1 glass >= 38 mm above the seat plane between basket and r 100 (underside at r 100)                           43.50 mm       ok   >= 38
+one seat plane for all pans (10.2 item 1): spread of the four seat planes                                        0.00 mm       ok   0
+10 in pan: rim contact z at r 128 (pan placed by the rim underside)                                            -73.00 mm       ok   info
+11 in pan: rim contact z at r 139 (pan placed by the rim underside)                                            -73.00 mm       ok   info
+12 in pan: rim contact z at r 149 (pan placed by the rim underside)                                            -73.00 mm       ok   info
+12.5 in pan: rim contact z at r 158 (pan placed by the rim underside)                                          -73.00 mm       ok   info
+[heights]
+height above the glass at the hole (top of the head)                                                            60.00 mm       ok   about 60
+depth below the glass top at the hole (dish underside)                                                          43.00 mm       ok   43 (10.2)
+lowest cartridge point (comb ribs) above the flange top                                                          3.65 mm       ok   > 0
+puck drum z / neck / head underside / head top                                                   0.3-27.0 / 10.0 / 37.0 / 60.0 mm       ok   drum 0..27 (10.3)
+lid outside diameter                                                                                           332.00 mm       ok   about 330
+overall lid height (rim underside to head top)                                                                 135.31 mm       ok   info
+height above the pan-rim plane (all pans) / lid diameter                                                133.0 / 0.401 mm / -   ok   about 133 (10.2 item 1; the 0.38 rule of 8.5 is superseded)
+side bands above the glass: drum, neck, head                                                                        3 bands    ok   3 (10.3)
+clean-air seam z / angle / lower lip / cap band above it                                         18.4-23.0 / 30 deg / 1.5 / 4.0 mm       ok   30 deg -3/+3 (CFD B supersedes 10-20 of 10.3), lip 1.5, cap band 4
+vertical distance outlet seam bottom / inlet gap (drum bottom edge)                                             18.15 mm       ok   info (V3: 5.5 -> 73 percent re-ingested)
+cell pack to PCB insulation gap                                                                                  1.15 mm       ok   >= 1.0 (lead review)
+[head]
+finger clearance under the head (puck top to head underside) at r 25 / r 37                               10.1 / 10.2 mm       ok   >= 10 with the 8.5 trim (brief 12)
+radial undercut head / neck                                                                                     12.00 mm       ok   >= 12
+18650 pack (19.3 x 67) to the head outer surface, min wall                                                       1.76 mm       ok   >= 1.5
+bare 18650 (18.6 x 65.3) to the head outer surface, min wall                                                     2.15 mm       ok   >= 1.5
+side drawer: opening height available below the halo / pack diameter                                      17.4 / 19.3 mm       ok   info: side drawer does not fit -> service top cap
+pack lifts out through the shell opening once the top cap is off (pack corner r / opening r)            34.86 / 35.70 mm       ok   pack corner < opening
+pack passes between the split PCB halves (slot / pack dia)                                                21.6 / 19.3 mm       ok   slot > pack
+pack top to the button underside (button travel 0.3)                                                             0.40 mm       ok   >= 0.35
+pack to halo_on                                                                                                  0.55 mm       ok   >= 0.15
+pack to halo_off                                                                                                 0.55 mm       ok   >= 0.15
+pack to pcb                                                                                                      1.15 mm       ok   >= 0.15
+halo: 45 deg chamfer r 33.5-37.0, 3 segments, 4 deg gaps, 2 lit                                                                ok   r 33-37 (7.7)
+[fan]
+clearance impeller / puck_deck                                                                                   1.09 mm       ok   >= 1.0
+clearance puck_hooks / hub                                                                                       0.25 mm       ok   >= 0.2
+clearance puck_deck / hub                                                                                        4.50 mm       ok   >= 0.5
+clearance puck_deck / frit_hole                                                                                  4.76 mm       ok   >= 3.0
+clearance impeller / puck_shell                                                                                  0.30 mm       ok   >= 0.3
+clearance impeller / motor                                                                                       0.51 mm       ok   >= 0.3
+clearance impeller / felt_lower                                                                                  4.00 mm       ok   >= 0.5
+clearance impeller / felt_upper                                                                                  3.95 mm       ok   >= 0.5
+clearance impeller / guard                                                                                       3.80 mm       ok   >= 2.0
+clearance guard / cart_honeycomb                                                                                 1.25 mm       ok   >= 1.0
+clearance guard / cart_chimney                                                                                   1.25 mm       ok   >= 1.0
+wheel tip to strut circle                                                                                       17.50 mm       ok   >= 12 (0.15 D)
+[fan_board]
+plate dia 40 x 1.5 flush in the skin centre: z 25.50-27.00; skin top / underside at r 20: 26.94                                ok   C2 (lead 12.6 item 1)
+fan board r 1.5-16.5 + tongue to r 22.0 at 289 deg, z 27.20-28.00 on a 0.2 gap pad; parts top z                 31.00 mm       ok   <= 31.00 (brief)
+running gap plate underside / wheel back plate (r 6-20) and boss ring / back plate                        1.20 / 0.30 mm       ok   unchanged: >= 1.14 / 0.30
+clearance fanboard_parts / usb_c                                                                                 1.20 mm       ok   >= 1.20
+clearance fanboard / usb_c                                                                                       2.41 mm       ok   >= 1.00
+clearance fanboard_parts / neck                                                                                  7.50 mm       ok   >= 1.00
+clearance fanboard / neck                                                                                        1.41 mm       ok   >= 1.00
+clearance fanboard_parts / cell_pack                                                                             7.80 mm       ok   >= 1.00
+clearance fanboard_parts / neck_shield                                                                           6.83 mm       ok   >= 1.00
+clearance fanboard_parts / main_flex                                                                             0.90 mm       ok   >= 0.00
+clearance main_flex / cell_pack                                                                                  8.06 mm       ok   >= 1.00
+clearance main_flex / neck                                                                                       1.14 mm       ok   >= 0.50
+clearance main_flex / usb_c                                                                                     32.60 mm       ok   >= 1.00
+clearance main_flex / neck_shield                                                                                1.42 mm       ok   >= 0.10
+clearance main_flex / shield_film                                                                                0.50 mm       ok   >= 0.10
+clearance main_flex / head_shell                                                                                 2.66 mm       ok   >= 0.50
+clearance neck_shield / usb_c                                                                                    2.12 mm       ok   >= 1.00
+clearance shield_film / cell_pack                                                                                2.67 mm       ok   >= 1.00
+clearance shield_film / head_shell                                                                               2.23 mm       ok   >= 0.50
+clearance lowe_film / neck                                                                                       0.05 mm       ok   >= 0.00
+clearance motor_leads / impeller                                                                                 5.03 mm       ok   >= 1.00
+clearance hall / impeller                                                                                        1.89 mm       ok   >= 1.00
+clearance hall / guard                                                                                           1.58 mm       ok   >= 1.00
+clearance hall_tail / impeller                                                                                   1.34 mm       ok   >= 1.00
+clearance hall_tail / felt_lower                                                                                 0.23 mm       ok   >= 0.10
+clearance hall_tail / felt_upper                                                                                 0.46 mm       ok   >= 0.10
+clearance hall_tail / guard                                                                                      1.45 mm       ok   >= 1.00
+clearance hall_tail / neck                                                                                       1.07 mm       ok   >= 0.50
+clearance hall_tail / struts                                                                                     0.10 mm       ok   >= 0.05
+clearance magnets / guard                                                                                        1.25 mm       ok   >= 1.00
+clearance magnets / cart_honeycomb                                                                               0.75 mm       ok   >= 0.50
+clearance magnets / g3_seal                                                                                      1.24 mm       ok   >= 0.50
+clearance ntc_bead / struts                                                                                      4.22 mm       ok   >= 1.00
+clearance ntc_bead / felt_upper                                                                                  1.91 mm       ok   >= 1.00
+thermostat 20 x 7.3 x 3.8 on the plate (x -10.0..10.0, y 4.5..11.8, z 27.10-30.90); farthest cor                15.89 mm       ok   < 16.5 (board edge, cut-out inside the board) and top <= 31.0
+clearance tstat / neck_shield                                                                                    7.32 mm       ok   >= 1.00
+clearance tstat / shield_film                                                                                    5.18 mm       ok   >= 1.00
+clearance tstat / main_flex                                                                                     19.90 mm       ok   >= 1.00
+clearance tstat / neck                                                                                           8.03 mm       ok   >= 1.00
+clearance tstat / usb_c                                                                                          5.40 mm       ok   >= 1.00
+clearance tstat / motor_leads                                                                                    3.50 mm       ok   >= 1.00
+clearance tstat / fanboard                                                                                       0.30 mm       ok   >= 0.20
+clearance tstat / fanboard_parts                                                                                 0.30 mm       ok   >= 0.20
+clearance tstat / cell_pack                                                                                      8.47 mm       ok   >= 1.00
+clearance tstat / plate                                                                                          0.10 mm       ok   >= 0.05
+main flex conductor length (one S-fold, bend radius 1.5)                                                        29.91 mm       ok   about 30 (brief)
+Hall element (r 34.25, z 11.78) to the magnet top face (z 8.25) / to the magnet centre                    3.53 / 4.53 mm       ok   2-4 to the face (spec 7.3, lead 12.6 item 7)
+Hall pocket floor left above the gap over the guard                                                              0.45 mm       ok   info
+chimney wall left beside each magnet (inner / outer)                                                      0.25 / 0.25 mm       ok   info (thin: insert-mould)
+service strut 289 deg: thickness / slot (tangential x radial) / tail widths below and above the  2.5 / 2.0 x 0.4 / 1.8, 1.8 mm       ok   slot > tail; skin groove > tail
+service-strut slot side walls / skin left over the skin groove                                            0.25 / 1.00 mm       ok   info
+NTC bead centre (r, z) at 295 deg / roof face z / passage floor z                                (56.6, 19.44) / 20.04 / 15.62 mm       ok   in the seam roof (lead 12.6 item 8)
+basket hem: inner radius / G5 bead outer radius / radial interference when pulled apart          73.30 / 73.62 / 0.32 mm       ok   a few tenths (soft snap, lead 12.6 item 13)
+clearance basket (hem, notches) / cart_cap, assembled                                                            0.09 mm       ok   >= 0.05
+clearance basket (hem, notches) / cart_seal_g5, assembled                                                        0.03 mm       ok   >= 0.02
+clearance basket (hem, notches) / cart_frame, assembled                                                          0.05 mm       ok   >= 0.02
+G10 frame-to-ledge joint: land / gap (frame bottom z -31.00, ledge top z -31.05)                          2.00 / 0.05 mm       ok   >= 2.0 / < 0.5 (lead 12.4 item 11)
+nut posts to the cartridge cap (the 12 nozzle ribs are the only hard stop)                                       0.40 mm       ok   >= 0.39 (lead 12.4 item 10)
+open mesh lower edge above the dish floor (solid welded band below)                                              1.00 mm       ok   >= 1.0 (lead 12.4 item 7); lowest hole edge at 1.10
+[fan]
+blade wrap angle                                                                                                38.46 deg      ok   info
+no line of sight to the wheel for views from more than                                                          19.90 deg above horizontal ok   info (below that: matte black interior)
+[model]
+CAD volume vs Pappus (worst revolved part)                                                                       0.03 %        ok   < 0.5
+pleat pack: modelled area (centre line x mean height)                                                            0.11 m2       ok   info
+honeycomb cells modelled per face                                                                                 960          ok   info
+part-to-part interference (pairs with common volume > 0.02 mm3)                                                     0 pairs    ok   = 0
+[mass]
+MASS complete lid (3.0 mm glass): target 1,100 g                                                              1094.70 g        ok   <= 1120 hard limit (10.6)
+
+FLOW AREAS vs spec 3.3 (velocity at Normal 4 L/s, room-air basis)
+section                                                                          CAD cm2  spec cm2             diff      m/s
+inlet: shadow gap drum edge / glass at r 61.5 (5.2 mm vertical, 4.90 normal)       18.93      19.0      -0.1 (-0 %)     2.11
+inlet path under the drum skirt / over the hub flange (narrowest at r 61.0, 4.     17.90      17.0      +0.9 (+5 %)     2.24
+under-deck channel at r 42 (6.5 mm)                                                17.15      17.0      +0.2 (+1 %)     2.33
+hub annulus net of 6 ribs (r 36.5-42)                                              13.17      13.2      -0.0 (-0 %)     3.04
+slot inlet r 42 (6.50 mm)                                                          17.15      17.2      -0.0 (-0 %)     2.33
+slot at the posts r 58 (6.34 mm, net of 6 posts)                                   21.98      19.1     +2.9 (+15 %)     1.82
+slot upstream of the lip r 74 (4.10 mm)                                            19.08                                2.10
+air-wash nozzle at the lip r 75.5 (2.00 mm, net of 12 ribs)                         9.25                                4.33
+perforated step, open area (717 holes dia 1.50 on 2.00 pitch, 5 rows, 39 % of      12.67                                3.16
+flame-trap mesh face on the step (open mesh only, from 1.0 above the dish floo     25.98                                1.54
+dirty plenum over the dish at the step foot r 41 (11.6 mm)                         30.01                                1.33
+dirty plenum over the flange at the step top r 50 (4.6 mm, 2 pi r h; feeds the     14.61                                2.74
+pleat media (field dia 138, pitch 2.5, depth 10)                                 1082.27    1080.0      +2.3 (+0 %)     0.04
+clean plenum entry at the honeycomb rim r 33 (7.25 mm, flared mouth)               15.03      15.0      +0.0 (+0 %)     2.66
+clean plenum under the flared mouth, narrowest at r 37.9 (6.53 mm)                 15.52      15.0      +0.5 (+3 %)     2.58
+clean-plenum wedge, flow-weighted (narrowest at r 36.0, 6.95 mm)                   21.59                                1.85
+honeycomb face dia 66                                                              34.21      34.2      +0.0 (+0 %)     1.17
+impeller eye net of the hub cup (dia 52 / 32)                                      13.19      21.2     -8.0 (-38 %)     3.03
+clean-air seam passage entry r 55.9 (3.72 mm normal)                               13.04                                3.07
+clean-air seam NET of 4 struts (1.2 / 1.2 / 1.2 / 2.5 mm) at r 58.5, normal to     13.43      13.4      +0.0 (+0 %)     2.98
+clean-air seam at the NTC bead r 56.6, net of the bead (dia 1.2)                   13.20                                3.03
+clean-air seam exit on the drum face r 61.5 (3.72 mm normal)                       14.36                                2.79
+
+MASS TABLE
+part               group         vol cm3       rho    mass g  basis
+------------------------------------------------------------------------------
+glass              glass          214.90     2.500     537.2  volume
+frit_hole          glass            0.73     2.900       2.1  volume
+frit_edge          glass            1.03     2.900       3.0  volume
+------------------------------------------------------------------------------
+rim                rim             93.63     1.150     107.7  volume
+rim_trim           rim              1.46     7.900      11.6  volume
+------------------------------------------------------------------------------
+gasket_top         hub              3.91     1.150       4.5  volume
+hub                hub             18.50     1.650      30.5  volume
+gasket_bottom      hub              3.88     1.150       4.5  volume
+nut                hub             14.36     1.650      23.7  volume
+------------------------------------------------------------------------------
+mesh_sleeve        basket           1.54     2.700       4.2  volume
+mesh_band          basket           0.16     3.950       0.6  volume
+basket             basket           8.99     7.900      71.1  volume
+------------------------------------------------------------------------------
+cart_seal_g4       cartridge        0.03     1.150       0.0  volume
+magnets            cartridge        0.01     7.500       0.1  volume
+cart_chimney       cartridge        7.07     1.120       7.9  volume
+cart_honeycomb     cartridge       70.95     fixed      26.0  fixed
+cart_cap           cartridge       19.07     1.120      21.4  volume
+cart_seal_g5       cartridge        0.13     1.150       0.1  volume
+cart_potting       cartridge        3.40     1.150       3.9  volume
+cart_frame         cartridge        6.20     1.120       6.9  volume
+cart_pleats        cartridge       43.29     fixed      18.0  fixed
+------------------------------------------------------------------------------
+guard              puck             0.97     7.900       7.7  volume
+g3_seal            puck             1.63     1.150       1.9  volume
+puck_deck          puck            24.36     1.530      37.3  volume
+puck_hooks         puck             0.59     1.650       1.0  volume
+felt_lower         puck             4.77     0.180       0.9  volume
+impeller           puck            10.09     1.360      13.7  volume
+motor              puck             4.02     fixed      18.0  fixed
+plate              puck             1.88     2.700       5.1  volume
+gap_pad            puck             0.10     2.500       0.2  volume
+fanboard           puck             0.57     1.850       1.1  volume
+fanboard_parts     puck             1.81     fixed       1.1  fixed
+tstat              puck             0.56     fixed       1.0  fixed
+motor_leads        puck             0.01     fixed       0.0  fixed
+hall               puck             0.00     fixed       0.0  fixed
+hall_tail          puck             0.01     fixed       0.1  fixed
+ntc_bead           puck             0.00     fixed       0.0  fixed
+felt_upper         puck             8.12     0.180       1.5  volume
+reveal_liners      puck             0.38     1.400       0.5  volume
+struts             puck             0.05     1.450       0.1  volume
+puck_shell         puck            18.97     1.450      27.5  volume
+misc_not_modelled  puck             0.00     fixed       6.5  fixed (not modelled)
+------------------------------------------------------------------------------
+main_flex          head             0.07     fixed       0.3  fixed
+neck_shield        head             0.30     1.650       0.5  volume
+shield_film        head             0.08     fixed       0.1  fixed
+lowe_film          head             0.09     fixed       0.1  fixed
+neck               head             2.53     1.400       3.5  volume
+usb_c              head             0.10     fixed       1.0  fixed
+head_shell         head             8.47     1.400      11.9  volume
+pcb                head             2.12     fixed       9.0  fixed
+cell_pack          head            19.58     fixed      50.0  fixed
+halo_on            head             0.67     1.200       0.8  volume
+halo_off           head             0.34     1.200       0.4  volume
+halo_dividers      head             0.03     1.400       0.0  volume
+head_top           head             2.75     1.400       3.9  volume
+button             head             2.28     1.400       3.2  volume
+------------------------------------------------------------------------------
+pan                context        428.26     7.200    3083.4  volume
+pan_handle         context         45.57     7.200     328.1  volume
+food               context        860.02     1.050     903.0  volume
+------------------------------------------------------------------------------
+group                                  CAD g   spec 4.2 g   diff g
+Glass 3.0 mm + frit                    542.4        479.0    +63.4
+Rim (silicone + steel trim)            119.2         76.0    +43.2
+Hub + nut + gaskets (D1 incl. skirt)      63.2         55.0     +8.2
+Basket + sleeve                         75.9         70.0     +5.9
+Cartridge                               84.4         76.0     +8.4
+Puck                                   125.0        100.0    +25.0
+Knob / grip head                        84.6         88.0     -3.4
+dome assembly (glass, rim, hub, nut, gaskets) .........   724.8 g
+dishwasher load (dome + basket) ........................   800.7 g
+power puck that twists off (puck + head) ...............   209.6 g
+COMPLETE LID ...........................................  1094.7 g  (lead 10.6: target 1,100, hard limit 1,120)
+complete lid, all-silicone rim variant (no steel trim) .  1084.8 g
+context (pan + food) ...................................  4314.6 g

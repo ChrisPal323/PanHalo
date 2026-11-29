@@ -1,0 +1,737 @@
+{
+ "kicad_share": "/opt/kicad9-root/usr/share/kicad",
+ "symbols_indexed": 22583,
+ "footprints_indexed": 15418,
+ "roles": [
+  {
+   "role": "MCU module ESP32-C3-MINI-1 (and -1U)",
+   "symbols": [],
+   "footprints": [],
+   "note": "first choice in the brief; smaller than WROOM-02"
+  },
+  {
+   "role": "MCU module ESP32-C3-WROOM-02 (and -02U)",
+   "symbols": [
+    {
+     "symbol": "RF_Module:ESP32-C3-WROOM-02",
+     "default_footprint": "RF_Module:ESP32-C3-WROOM-02",
+     "footprint_exists": true,
+     "model": "model shipped"
+    },
+    {
+     "symbol": "RF_Module:ESP32-C3-WROOM-02U",
+     "default_footprint": "RF_Module:ESP32-C3-WROOM-02U",
+     "footprint_exists": true,
+     "model": "model shipped"
+    }
+   ],
+   "footprints": [
+    {
+     "footprint": "RF_Module:ESP32-C3-WROOM-02",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "RF_Module:ESP32-C3-WROOM-02U",
+     "model": "model shipped"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "role": "MCU chip ESP32-C3 (bare, for reference)",
+   "symbols": [
+    {
+     "symbol": "MCU_Espressif:ESP32-C3",
+     "default_footprint": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.7x3.7mm",
+     "footprint_exists": true,
+     "model": "model shipped"
+    }
+   ],
+   "footprints": [
+    {
+     "footprint": "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.7x3.7mm",
+     "model": "model shipped"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "role": "USB-C 16-pin receptacle",
+   "symbols": [
+    {
+     "symbol": "Connector:USB_C_Receptacle_USB2.0_16P",
+     "default_footprint": "",
+     "footprint_exists": false,
+     "model": ""
+    }
+   ],
+   "footprints": [
+    {
+     "footprint": "Connector_USB:USB_C_Receptacle_Amphenol_12401610E4-2A",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7010ASV",
+     "model": "model named but NOT shipped"
+    },
+    {
+     "footprint": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+     "model": "model named but NOT shipped"
+    },
+    {
+     "footprint": "Connector_USB:USB_C_Receptacle_JAE_DX07S016JA1R1500",
+     "model": "model named but NOT shipped"
+    },
+    {
+     "footprint": "Connector_USB:USB_C_Receptacle_Palconn_UTC16-G",
+     "model": "model named but NOT shipped"
+    },
+    {
+     "footprint": "Connector_USB:USB_C_Receptacle_XKB_U262-16XN-4BVC11",
+     "model": "model named but NOT shipped"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "role": "Single-cell charger, power path (BQ24075 family)",
+   "symbols": [
+    {
+     "symbol": "Battery_Management:BQ24072RGT",
+     "default_footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+     "footprint_exists": true,
+     "model": "model named but NOT shipped"
+    },
+    {
+     "symbol": "Battery_Management:BQ24073RGT",
+     "default_footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+     "footprint_exists": true,
+     "model": "model named but NOT shipped"
+    },
+    {
+     "symbol": "Battery_Management:BQ24074RGT",
+     "default_footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+     "footprint_exists": true,
+     "model": "model named but NOT shipped"
+    },
+    {
+     "symbol": "Battery_Management:BQ24075RGT",
+     "default_footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+     "footprint_exists": true,
+     "model": "model named but NOT shipped"
+    },
+    {
+     "symbol": "Battery_Management:BQ24079RGT",
+     "default_footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+     "footprint_exists": true,
+     "model": "model named but NOT shipped"
+    }
+   ],
+   "footprints": [
+    {
+     "footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+     "model": "model named but NOT shipped"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "role": "Single-cell charger, simple linear (TP4056, MCP73831)",
+   "symbols": [
+    {
+     "symbol": "Battery_Management:MCP73831-2-OT",
+     "default_footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "footprint_exists": true,
+     "model": "model shipped"
+    },
+    {
+     "symbol": "Battery_Management:TP4056-42-ESOP8",
+     "default_footprint": "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias",
+     "footprint_exists": true,
+     "model": "model named but NOT shipped"
+    }
+   ],
+   "footprints": [],
+   "note": ""
+  },
+  {
+   "role": "Cell protection IC (DW01A, BQ297xx)",
+   "symbols": [
+    {
+     "symbol": "Battery_Management:BQ297xy",
+     "default_footprint": "Package_SON:WSON-6_1.5x1.5mm_P0.5mm",
+     "footprint_exists": true,
+     "model": "model shipped"
+    },
+    {
+     "symbol": "Battery_Management:DW01A",
+     "default_footprint": "Package_TO_SOT_SMD:SOT-23-6",
+     "footprint_exists": true,
+     "model": "model shipped"
+    }
+   ],
+   "footprints": [],
+   "note": ""
+  },
+  {
+   "role": "Protection dual N-MOSFET (FS8205A, TSSOP-8)",
+   "symbols": [
+    {
+     "symbol": "Transistor_FET:Q_Dual_NMOS_S1G1D2S2G2D1",
+     "default_footprint": "",
+     "footprint_exists": false,
+     "model": ""
+    }
+   ],
+   "footprints": [
+    {
+     "footprint": "Package_SO:TSSOP-8_4.4x3mm_P0.65mm",
+     "model": "model shipped"
+    }
+   ],
+   "note": "generic dual-FET symbols do not have the FS8205A's common-drain pinout"
+  },
+  {
+   "role": "Protection single chip with FET (XB8089D)",
+   "symbols": [],
+   "footprints": [],
+   "note": ""
+  },
+  {
+   "role": "3.3 V buck-boost (TPS6300x, TPS6303x, TPS6306x)",
+   "symbols": [
+    {
+     "symbol": "Regulator_Switching:TPS63000",
+     "default_footprint": "Package_SON:Texas_DRC0010J_ThermalVias",
+     "footprint_exists": true,
+     "model": "model named but NOT shipped"
+    },
+    {
+     "symbol": "Regulator_Switching:TPS63001",
+     "default_footprint": "Package_SON:Texas_DRC0010J_ThermalVias",
+     "footprint_exists": true,
+     "model": "model named but NOT shipped"
+    },
+    {
+     "symbol": "Regulator_Switching:TPS63002",
+     "default_footprint": "Package_SON:Texas_DRC0010J_ThermalVias",
+     "footprint_exists": true,
+     "model": "model named but NOT shipped"
+    },
+    {
+     "symbol": "Regulator_Switching:TPS63030DSK",
+     "default_footprint": "Package_SON:WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm",
+     "footprint_exists": true,
+     "model": "model shipped"
+    },
+    {
+     "symbol": "Regulator_Switching:TPS63031DSK",
+     "default_footprint": "Package_SON:WSON-10-1EP_2.5x2.5mm_P0.5mm_EP1.2x2mm",
+     "footprint_exists": true,
+     "model": "model shipped"
+    },
+    {
+     "symbol": "Regulator_Switching:TPS63060",
+     "default_footprint": "Package_SON:Texas_S-PWSON-N10_ThermalVias",
+     "footprint_exists": true,
+     "model": "model named but NOT shipped"
+    },
+    {
+     "symbol": "Regulator_Switching:TPS63061",
+     "default_footprint": "Package_SON:Texas_S-PWSON-N10_ThermalVias",
+     "footprint_exists": true,
+     "model": "model named but NOT shipped"
+    }
+   ],
+   "footprints": [],
+   "note": ""
+  },
+  {
+   "role": "3.3 V buck-boost TPS63020 / TPS63802",
+   "symbols": [],
+   "footprints": [],
+   "note": ""
+  },
+  {
+   "role": "12 V boost, 1 A out (TPS61088 / TPS61089)",
+   "symbols": [
+    {
+     "symbol": "Regulator_Switching:TPS61089",
+     "default_footprint": "Package_DFN_QFN:Texas_VQFN-RNR0011A-11",
+     "footprint_exists": true,
+     "model": "model named but NOT shipped"
+    },
+    {
+     "symbol": "Regulator_Switching:TPS610891",
+     "default_footprint": "Package_DFN_QFN:Texas_VQFN-RNR0011A-11",
+     "footprint_exists": true,
+     "model": "model named but NOT shipped"
+    }
+   ],
+   "footprints": [],
+   "note": ""
+  },
+  {
+   "role": "5 V boost TPS61022 (V2 production part)",
+   "symbols": [
+    {
+     "symbol": "Converter_DCDC:TPS61022",
+     "default_footprint": "Package_DFN_QFN:Texas_RWU0007A_VQFN-7_2x2mm_P0.5mm",
+     "footprint_exists": true,
+     "model": "model named but NOT shipped"
+    }
+   ],
+   "footprints": [],
+   "note": ""
+  },
+  {
+   "role": "Small boost MT3608 (too weak for 12 V 1 A)",
+   "symbols": [
+    {
+     "symbol": "Regulator_Switching:MT3608",
+     "default_footprint": "Package_TO_SOT_SMD:SOT-23-6",
+     "footprint_exists": true,
+     "model": "model shipped"
+    }
+   ],
+   "footprints": [],
+   "note": ""
+  },
+  {
+   "role": "4-pin fan header (PWM + tach)",
+   "symbols": [
+    {
+     "symbol": "Motor:Fan_4pin",
+     "default_footprint": "",
+     "footprint_exists": false,
+     "model": ""
+    },
+    {
+     "symbol": "Motor:Fan_CPU_4pin",
+     "default_footprint": "",
+     "footprint_exists": false,
+     "model": ""
+    }
+   ],
+   "footprints": [
+    {
+     "footprint": "Connector:FanPinHeader_1x04_P2.54mm_Vertical",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Connector_Molex:Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical",
+     "model": "model shipped"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "role": "Pluggable screw terminal header, 5.08 mm (Phoenix MSTBA class)",
+   "symbols": [
+    {
+     "symbol": "Connector:Screw_Terminal_01x02",
+     "default_footprint": "",
+     "footprint_exists": false,
+     "model": ""
+    },
+    {
+     "symbol": "Connector_Generic:Conn_01x02",
+     "default_footprint": "",
+     "footprint_exists": false,
+     "model": ""
+    }
+   ],
+   "footprints": [
+    {
+     "footprint": "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_4-G-5,08_1x04_P5.08mm_Horizontal",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Connector_Phoenix_MSTB:PhoenixContact_MSTBVA_2,5_2-G-5,08_1x02_P5.08mm_Vertical",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Connector_Phoenix_MSTB:PhoenixContact_MSTBVA_2,5_4-G-5,08_1x04_P5.08mm_Vertical",
+     "model": "model shipped"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "role": "Pluggable screw terminal header, 3.81 mm (Phoenix MC 1,5 class)",
+   "symbols": [],
+   "footprints": [
+    {
+     "footprint": "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_2-G-3.81_1x02_P3.81mm_Vertical",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Connector_Phoenix_MC:PhoenixContact_MCV_1,5_4-G-3.81_1x04_P3.81mm_Vertical",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Connector_Phoenix_MC:PhoenixContact_MC_1,5_2-G-3.81_1x02_P3.81mm_Horizontal",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Connector_Phoenix_MC:PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",
+     "model": "model shipped"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "role": "JST PH (2.0 mm)",
+   "symbols": [],
+   "footprints": [
+    {
+     "footprint": "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Connector_JST:JST_PH_B2B-PH-SM4-TB_1x02-1MP_P2.00mm_Vertical",
+     "model": "model named but NOT shipped"
+    },
+    {
+     "footprint": "Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal",
+     "model": "model named but NOT shipped"
+    },
+    {
+     "footprint": "Connector_JST:JST_PH_S3B-PH-K_1x03_P2.00mm_Horizontal",
+     "model": "model shipped"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "role": "JST XH (2.5 mm): probes, board-to-board cable",
+   "symbols": [],
+   "footprints": [
+    {
+     "footprint": "Connector_JST:JST_XH_B10B-XH-A_1x10_P2.50mm_Vertical",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Connector_JST:JST_XH_S10B-XH-A_1x10_P2.50mm_Horizontal",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal",
+     "model": "model shipped"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "role": "Tactile switch",
+   "symbols": [
+    {
+     "symbol": "Switch:SW_Push",
+     "default_footprint": "",
+     "footprint_exists": false,
+     "model": ""
+    }
+   ],
+   "footprints": [
+    {
+     "footprint": "Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A",
+     "model": "model named but NOT shipped"
+    },
+    {
+     "footprint": "Button_Switch_SMD:SW_SPST_B3U-1000P",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Button_Switch_SMD:SW_SPST_EVQP0",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Button_Switch_SMD:SW_SPST_TL3342",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Button_Switch_THT:SW_PUSH_6mm",
+     "model": "model shipped"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "role": "Addressable LED (WS2812B, SK6812, 2020 sizes)",
+   "symbols": [
+    {
+     "symbol": "LED:SK6812",
+     "default_footprint": "LED_SMD:LED_SK6812_PLCC4_5.0x5.0mm_P3.2mm",
+     "footprint_exists": true,
+     "model": "model shipped"
+    },
+    {
+     "symbol": "LED:SK6812MINI",
+     "default_footprint": "LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm",
+     "footprint_exists": true,
+     "model": "model named but NOT shipped"
+    },
+    {
+     "symbol": "LED:WS2812B",
+     "default_footprint": "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm",
+     "footprint_exists": true,
+     "model": "model shipped"
+    },
+    {
+     "symbol": "LED:WS2812B-2020",
+     "default_footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+     "footprint_exists": true,
+     "model": "model named but NOT shipped"
+    }
+   ],
+   "footprints": [
+    {
+     "footprint": "LED_SMD:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm",
+     "model": "model named but NOT shipped"
+    },
+    {
+     "footprint": "LED_SMD:LED_SK6812_PLCC4_5.0x5.0mm_P3.2mm",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm",
+     "model": "model named but NOT shipped"
+    },
+    {
+     "footprint": "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm",
+     "model": "model shipped"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "role": "Plain LED, SMD (0603, 0805, side view)",
+   "symbols": [
+    {
+     "symbol": "Device:LED",
+     "default_footprint": "",
+     "footprint_exists": false,
+     "model": ""
+    }
+   ],
+   "footprints": [
+    {
+     "footprint": "LED_SMD:LED_0603_1608Metric",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "LED_SMD:LED_0805_2012Metric",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "LED_SMD:LED_Kingbright_APA1606_1.6x0.6mm_Horizontal",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "LED_SMD:LED_Kingbright_APFA3010_3x1.5mm_Horizontal",
+     "model": "model named but NOT shipped"
+    },
+    {
+     "footprint": "LED_SMD:LED_RGB_Everlight_EASV3015RGBA0_Horizontal",
+     "model": "model named but NOT shipped"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "role": "NTC thermistor (on-board) and NTC probe input",
+   "symbols": [
+    {
+     "symbol": "Device:Thermistor_NTC",
+     "default_footprint": "",
+     "footprint_exists": false,
+     "model": ""
+    }
+   ],
+   "footprints": [
+    {
+     "footprint": "Resistor_SMD:R_0603_1608Metric",
+     "model": "model shipped"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "role": "Reverse-polarity / load-switch P-MOSFET",
+   "symbols": [
+    {
+     "symbol": "Transistor_FET:AO3401A",
+     "default_footprint": "Package_TO_SOT_SMD:SOT-23",
+     "footprint_exists": true,
+     "model": "model shipped"
+    },
+    {
+     "symbol": "Transistor_FET:DMP3013SFV",
+     "default_footprint": "Package_SON:Diodes_PowerDI3333-8",
+     "footprint_exists": true,
+     "model": "model shipped"
+    },
+    {
+     "symbol": "Transistor_FET:DMP3099L",
+     "default_footprint": "Package_TO_SOT_SMD:SOT-23",
+     "footprint_exists": true,
+     "model": "model shipped"
+    }
+   ],
+   "footprints": [],
+   "note": ""
+  },
+  {
+   "role": "USB ESD protection",
+   "symbols": [
+    {
+     "symbol": "Power_Protection:USBLC6-2P6",
+     "default_footprint": "Package_TO_SOT_SMD:SOT-666",
+     "footprint_exists": true,
+     "model": "model shipped"
+    },
+    {
+     "symbol": "Power_Protection:USBLC6-2SC6",
+     "default_footprint": "Package_TO_SOT_SMD:SOT-23-6",
+     "footprint_exists": true,
+     "model": "model shipped"
+    }
+   ],
+   "footprints": [],
+   "note": ""
+  },
+  {
+   "role": "Hall switch (cartridge-presence fallback)",
+   "symbols": [
+    {
+     "symbol": "Sensor_Magnetic:AH1806-W",
+     "default_footprint": "Package_TO_SOT_SMD:SC-59",
+     "footprint_exists": true,
+     "model": "model shipped"
+    },
+    {
+     "symbol": "Sensor_Magnetic:DRV5033AJxDBZ",
+     "default_footprint": "Package_TO_SOT_SMD:SOT-23",
+     "footprint_exists": true,
+     "model": "model shipped"
+    }
+   ],
+   "footprints": [],
+   "note": ""
+  },
+  {
+   "role": "Reed switch input",
+   "symbols": [
+    {
+     "symbol": "Switch:SW_Reed",
+     "default_footprint": "",
+     "footprint_exists": false,
+     "model": ""
+    }
+   ],
+   "footprints": [],
+   "note": "the reed sensor is off-board; it lands in a screw terminal"
+  },
+  {
+   "role": "Power inductors for the boosts",
+   "symbols": [
+    {
+     "symbol": "Device:L",
+     "default_footprint": "",
+     "footprint_exists": false,
+     "model": ""
+    }
+   ],
+   "footprints": [
+    {
+     "footprint": "Inductor_SMD:L_Bourns_SRP6060FA",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Inductor_SMD:L_Wuerth_HCI-1050",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Inductor_SMD:L_Wuerth_HCI-7040",
+     "model": "model shipped"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "role": "Fuse, SMD",
+   "symbols": [
+    {
+     "symbol": "Device:Fuse",
+     "default_footprint": "",
+     "footprint_exists": false,
+     "model": ""
+    }
+   ],
+   "footprints": [
+    {
+     "footprint": "Fuse:Fuse_1206_3216Metric",
+     "model": "model shipped"
+    },
+    {
+     "footprint": "Fuse:Fuse_1812_4532Metric",
+     "model": "model named but NOT shipped"
+    }
+   ],
+   "note": ""
+  },
+  {
+   "role": "LDO 3.3 V (fallback, not over the whole cell range)",
+   "symbols": [
+    {
+     "symbol": "Regulator_Linear:AP2112K-3.3",
+     "default_footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "footprint_exists": true,
+     "model": "model shipped"
+    },
+    {
+     "symbol": "Regulator_Linear:ME6211C33M5",
+     "default_footprint": "Package_TO_SOT_SMD:SOT-23-5",
+     "footprint_exists": true,
+     "model": "model shipped"
+    },
+    {
+     "symbol": "Regulator_Linear:XC6206PxxxMR",
+     "default_footprint": "Package_TO_SOT_SMD:SOT-23-3",
+     "footprint_exists": true,
+     "model": "model shipped"
+    }
+   ],
+   "footprints": [],
+   "note": ""
+  }
+ ]
+}

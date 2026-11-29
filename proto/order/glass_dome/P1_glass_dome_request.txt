@@ -1,0 +1,45 @@
+Subject: Sample request: tempered glass lid, 281 mm, one 92 mm centre hole (5 pieces)
+
+Hello,
+
+We are developing a cookware lid and are building a small number of prototypes. Please quote 5 sample pieces of a tempered glass lid made to the attached drawing P1_M-D01 (PDF; the same section is also attached as a DXF file).
+
+1. Glass: clear soda-lime float glass, fully tempered after cutting, edging and drilling (GB 15763.2 or EN 12150-1). Thickness 3.0 mm or 3.2 mm preferred; 4.0 mm is accepted. Please tell us which thickness you propose. We cannot use 5 mm.
+
+2. Shape: round, domed, one spherical surface. The mould reference is the outer (convex) surface: a sphere of radius 172.0 mm. The drawing has a table of heights at nine radii. Standing on a flat plate, the lid is 68.0 mm +/-2.0 mm high from the plate to the top face at the upper edge of the hole, and the outer surface is 42.5 mm +/-2.0 mm above the plate at radius 100 mm.
+
+3. One centre hole. Its smallest diameter (at the inner, concave face) is 92.0 mm +0.5 / -0 mm: a 92.0 mm plug must pass. If you cannot hold this, please tell us what you can; we can accept up to 93.0 mm. Round within 0.5 mm, centred within 1.0 mm, ground, both edges chamfered or rounded 0.5 to 1.0 mm, no chip over 0.5 mm. We understand that the hole is cut in the flat glass before bending, so its wall is square to the glass: please confirm this, and tell us the hole diameter at the outer face. No knob hole, no vent hole, no other hole.
+
+4. Outer edge: ground before bending, C-edge (pencil edge) preferred; a flat edge with both corners chamfered or rounded 0.5 to 1.0 mm is accepted. Largest diameter of the finished edge 281.0 mm +/-1.0 mm. No stainless band and no silicone rim (we fit our own). Please send a sketch or photo of the edge section you will make.
+
+5. Flatness: laid on a flat plate, no gap over 0.5 mm under the edge. Please confirm in writing that you can hold this, or tell us what you can hold.
+
+6. Surface near the hole: no flat, kink or wave deeper than 0.3 mm on any 50 mm between radius 50 mm and radius 90 mm. Our seals sit there.
+
+7. Tests: fragmentation test with one count square placed next to the hole; thermal-shock test with a temperature difference of 180 degC or more (please name your method). Please state in writing the highest service temperature of the lid.
+
+8. No printing and no logo. Please number each sample (a sticker is enough; a small fired mark within 10 mm of the outer edge is also fine; please do not engrave).
+
+9. Quantity: 5 samples. For information, please also give unit prices for 100, 500 and 1,000 pieces.
+
+10. Please state: the sample price; any mould, set-up or sample fee, and whether it is credited against a later order; the sample lead time; express freight to [CITY, COUNTRY]; and the packing (each lid in its own carton, convex side up, nothing resting on the edge of the hole).
+
+Questions we need answered in writing:
+
+a. Can you temper a 92 mm centre hole in a 281 mm lid? If not, what is the largest centre hole you can temper in this lid?
+
+b. Do you form the lid against its outer (convex) surface or against its inner surface?
+
+c. If you make a new mould to our table, please confirm that its outer surface follows radius 172 mm. If you would rather use a mould you already have, please send us its section first: the heights of the outer surface at the radii of our table, the standing height and the diameter. We can use an existing mould only if every height is within 1.5 mm of our table and the slope of the glass at the hole (from horizontal) is within 0.5 degree of 15.8 degrees. We will check the section against our metal parts and confirm in writing before any samples are made. Please do not make samples from it before our written confirmation.
+
+d. Which tolerances do you hold on the largest diameter, the standing height, the position of the hole and the flatness on a plate?
+
+e. Which thickness tolerance do you hold? (We assume +/-0.2 mm.)
+
+f. Before shipping, please send us for each numbered sample: its largest diameter, the smallest diameter of the hole, the height on a plate to the upper edge of the hole, the thickness at the hole, and the flatness (the largest gap under the edge on a flat plate).
+
+Thank you for your time. We look forward to your quotation and are glad to answer any question.
+
+Kind regards,
+[YOUR NAME]
+[YOUR EMAIL AND PHONE]

@@ -1,0 +1,94 @@
+BOUGHT PARTS: dimensions used by the CAD (worst case modelled where a spread is given)
+
+BP-07 silicone sheet 2.0 (S1)
+    thickness                                    2.0                    tol +-0.3              datasheet class lid 7.4
+BP-08 silicone sheet 1.6 (S2, G1)
+    thickness                                    1.6                    tol +-0.28             datasheet (Motion) R9 4.1
+BP-45 silicone sheet 0.8 (G2, G6, G7, G8)
+    thickness                                    0.8                    tol +-0.18 McMaster; 0/+0.41 Zoro datasheet    R9 4.1
+BP-43 silicone tube 4 x 6 (S3)
+    OD / ID                                      6.0 / 4.0              tol -                  datasheet    lid 2.3
+BP-44 silicone tube 2 x 3 (S4, S7)
+    OD / ID                                      3.0 / 2.0              tol OD 3.0 +-0.15 (measure) UNCONFIRMED (no-name listing) R9 4.1
+BP-46 silicone cord 2.0 red (S5)
+    dia                                          2.0                    tol +-0.1              datasheet class lid 7.5
+BP-42 silicone sponge 2.4 / 3.2 / 4.0
+    sheets                                       fresh-air seal, pilaster pads, plugs tol -                  datasheet class arch 2.4
+BP-56 aerogel 1.0
+    disc                                         53 x 1.0               tol -                  datasheet class arch 2.4
+BP-30 thermal gap pad 0.5
+    squeezed                                     0.35                   tol 16-44 %            est.         arch 3.4 [FIT-07]
+BP-06 carbon honeycomb
+    plug                                         dia 66 x 19.5 (trimmed) tol dia +-0.5 (hole-saw kerf, est.) est.         lid 2.3, 10
+BP-05 pleat pack
+    pack                                         dia 138 x 10, 46 pleats at 3.0, media 0.45 tol -                  est.         lid 4.7; R5
+BP-28 40-mesh 304 cloth
+    two layers                                   about 1.0 thick in all (wire 0.25) tol -                  est.         lid 4.8
+screws
+    rim: top ring to the seat ring's bosses      M3 x 10.0 csk x 12     tol -                  standard     arch 2.5; lid 2.3
+    clamp nut lock (one fitted)                  M3 x 6.0 dog x 1       tol -                  standard     arch 2.5; lid 2.3
+    lower drum to drum top (columns)             M3 x 12.0 button x 4   tol -                  standard     arch 2.5; lid 2.3
+    fan board and hat to the drum top            M3 x 5.0 button x 3    tol -                  standard     arch 2.5; lid 2.3
+    head shell to the neck collar                M3 x 8.0 shcs x 4      tol -                  standard     arch 2.5; lid 2.3
+    top ring and head board to the posts         M2 x 8.0 csk x 4       tol -                  standard     arch 2.5; lid 2.3
+    motor to hat                                 M2 x 4.0 csk x 4       tol -                  standard     arch 2.5; lid 2.3
+    hub cup to the bell face                     M2 x 3.0 csk x 2       tol -                  standard     arch 2.5; lid 2.3
+    clamp ring and wheel to the hub cup          M2 x 4.0 csk x 3       tol -                  standard     arch 2.5; lid 2.3
+M2 shim washers DIN 988
+    motor screws                                 4.5 x 2.2 x 0.1 / 0.2 / 0.3 (est.) tol -                  standard size; OD est. brief 10.12 item 4
+BP-59 M2 countersunk hex socket
+    head                                         4.0 x 1.2              tol 3.8-4.0            UNCONFIRMED (sold to 'DIN 7991' which starts at M3) arch 2.4 [FIT-35]
+BP-50(lid) M3 x 6 dog point ISO 4028
+    dog                                          dia 1.75-2.0 x 1.5-1.75 tol -                  UNCONFIRMED listing lid 2.3
+BP-50 FlyFishRC Flash 2004 1800KV
+    bell OD                                      26.0                   tol up to 26.6 modelled datasheet (one figure) R6 4.1; R6 10 #1 (cup takes 26.6)
+    H mounting face to bell face                 13.5                   tol 12.8-13.8 absorbed UNCONFIRMED: measure (G1) R6 4.1; R6 5
+    shaft stub beyond the bell face              3.0                    tol up to 4.2 modelled UNCONFIRMED: measure (G1) R6 4.1; R6 10 #4
+    shaft stub dia                               1.5                    tol 1.48-1.50          datasheet    R6 4.1 T-mount
+    base screws                                  4 x M2 on dia 12.0     tol +-0.15             UNCONFIRMED: '12 x 12' read as a 12 mm circle R6 4.1
+    bell-face screws                             2 x M2 on 5.0          tol +-0.1              UNCONFIRMED: measure (G1) R6 4.1
+    leads                                        3 x 22 AWG, 150 mm, OD 1.4 (est.) tol -                  datasheet gauge/length; exit angle UNCONFIRMED R6 4.1; R6 10 #13
+    base dia / gap mounting face to bell edge    20.0 / 2.0             tol base <= bell OD; gap 1.5-3 est.: measure (G1 #12) R6 10 #12
+    mass with leads                              16.6                   tol -                  datasheet    R6 4.1
+BP-51 FlyFishRC Flash 1804 2450KV
+    bell OD                                      23.8                   tol up to 24.4 modelled datasheet (one figure) R6 4.2; R6 10 #1 (cup takes 26.6)
+    H mounting face to bell face                 13.5                   tol 12.8-13.8 absorbed UNCONFIRMED: measure (G1) R6 4.2; R6 5
+    shaft stub beyond the bell face              3.0                    tol up to 4.2 modelled UNCONFIRMED: measure (G1) R6 4.2; R6 10 #4
+    shaft stub dia                               1.5                    tol 1.48-1.50          datasheet    R6 4.2 T-mount
+    base screws                                  4 x M2 on dia 12.0     tol +-0.15             UNCONFIRMED: '12 x 12' read as a 12 mm circle R6 4.2
+    bell-face screws                             2 x M2 on 5.0          tol +-0.1              UNCONFIRMED: measure (G1) R6 4.2
+    leads                                        3 x 22 AWG, 150 mm, OD 1.4 (est.) tol -                  datasheet gauge/length; exit angle UNCONFIRMED R6 4.2; R6 10 #13
+    base dia / gap mounting face to bell edge    20.0 / 2.0             tol base <= bell OD; gap 1.5-3 est.: measure (G1 #12) R6 10 #12
+    mass with leads                              14.0                   tol -                  datasheet    R6 4.2
+BP-52 Jauch LP103450JH
+    L x W x T                                    54.0 x 34.5 x 10.5 (listed, about) tol -                  UNCONFIRMED: maker sheet to read; drawn at 10.5 R7 8.3
+    leads                                        2 bare wires 70 mm, gauge not seen tol into E1-J2; thinner than 24 AWG: strip 16, fold back double (brief 10.11 item 3) UNCONFIRMED  arch 2.4; brief 10.11
+WAGO 2060-45x/998-404 push-in terminal (E1-J2, E1-J3, E2-J1..J3)
+    height                                       4.5                    tol -                  datasheet    R8 T1, T2
+    2-pole footprint                             7.9 x 13.1             tol -                  datasheet    R8 T2
+    3-pole footprint                             11.9 x 13.1            tol -                  est. (2-pole + 4.0 pitch) R8 T1; arch 5.3 (11.9 x 13.1 zones)
+    wire 24-18 AWG, strip 7-9 mm, entry parallel to the board -                      tol -                  datasheet    R8 T1
+Molex PicoBlade 53261-xx71 side-entry header
+    body                                         (n-1) x 1.25 + 6.4 long, 4.2 deep, 3.4 high tol -                  KiCad library model R8 S4; arch 5.3
+Molex PicoBlade 51021 plug on a 15134 cable
+    plug                                         (n-1) x 1.25 + 3.75 wide, 3.6 high, 7.6 long tol -                  est. from the pitch archS plug_5p; arch 3.6
+    insertion depth into the header              3.2                    tol -                  UNCONFIRMED (Molex drawing) est.
+    28 AWG wire OD / smallest bend radius        0.8 / 2.0              tol -                  est.         arch 3.3
+JST S2B-PH-SM4-TB (E1-J1)
+    body incl. tabs                              7.9 x 7.6, 5.5 high    tol -                  datasheet (JLC Z-height) R8 B1
+JST PHR-2 plug on the USE pack
+    housing                                      5.9 x 4.5 x 6.0        tol -                  UNCONFIRMED (recalled) R7 3.1
+GCT USB4105-GF-A (E1-J4)
+    body                                         8.94 x 7.78, 3.31 above the board, stakes 0.95 tol -                  KiCad library model R8 U1
+TS-1187A-B-A-B (E1-SW1)
+    body                                         5.1 x 5.1 x 1.5        tol travel 0.15-0.25 UNCONFIRMED datasheet    R8 SW1; arch 3.6
+ESP32-C3-MINI-1-H4X (E1-U1)
+    body                                         13.2 x 16.6 x 2.4      tol -                  datasheet    arch 5.2
+Sunlord MWSA0603S-3R3MT (E2-L1)
+    body                                         7.0 x 6.6 x 3.0        tol -                  datasheet    arch 5.3
+Buzzer 5 x 5 x 2 class (E1-BZ1)
+    body                                         5 x 5 x 2              tol -                  UNCONFIRMED (part chosen at G4) arch 5.2
+BP-54 Molex 15134 PicoBlade cables
+    6-ct 100, 5-ct 100, 2-ct 100 / 50 / 300 mm, 28 AWG -                      tol -                  UNCONFIRMED part numbers and wire rating arch 2.4
+BP-55 22 AWG silicone wire
+    OD                                           1.7                    tol -                  est.         arch 3.5 note

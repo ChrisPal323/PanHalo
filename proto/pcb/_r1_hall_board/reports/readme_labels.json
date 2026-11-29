@@ -1,0 +1,7 @@
+[["Hall switch U1 (magnet below it)", 3.25, 6.0, 0.0, -5.0],
+ ["100 nF C1", 3.25, 3.9, 6.0, -6.5],
+ ["locating hole (printed peg)", 11.0, 6.0, 9.0, 15.5],
+ ["J1 to power board J4: pin 1 VCC (3.3 V)", 16.05, 4.0, 14.0, -3.5],
+ ["J1 pin 2 GND", 16.05, 6.0, 25.0, 3.0],
+ ["J1 pin 3 OUT (low = cartridge in)", 16.05, 8.0, 17.0, 16.5],
+ ["cable plugs in here (outer end, r 54)", 24.0, 6.0, 25.5, 9.0]]

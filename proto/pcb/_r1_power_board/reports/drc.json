@@ -1,0 +1,177 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-28T01:13:29+0000",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.8",
+    "schematic_parity": [],
+    "source": "power_board.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Via [/SDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.9,
+                        "y": 113.9
+                    },
+                    "uuid": "58e9060d-896c-400f-9537-ad49a7421056"
+                },
+                {
+                    "description": "Pad 1 [/CART] of TP9 on F.Cu",
+                    "pos": {
+                        "x": 101.7,
+                        "y": 113.6
+                    },
+                    "uuid": "2165b4ab-ef38-417d-a23d-f89bf6c2b4bc"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Clearance violation (rule 'JLC copper clearance' clearance 0.1270 mm; actual 0.1000 mm)",
+            "items": [
+                {
+                    "description": "Track [/SDA] on B.Cu, length 3.0000 mm",
+                    "pos": {
+                        "x": 101.9,
+                        "y": 116.9
+                    },
+                    "uuid": "8c54b256-17a0-4e25-96c3-127453fa561c"
+                },
+                {
+                    "description": "Via [/+3V3_SW] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 102.4,
+                        "y": 114.5973
+                    },
+                    "uuid": "ea07bbac-dbfc-48e4-a3ab-09d7fcdf2e6a"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Tracks crossing",
+            "items": [
+                {
+                    "description": "Track [/+3V3_SW] on B.Cu, length 1.4614 mm",
+                    "pos": {
+                        "x": 102.4,
+                        "y": 114.5973
+                    },
+                    "uuid": "4d3072a5-6dee-4b20-a382-98fdd8339f06"
+                },
+                {
+                    "description": "Track [/SDA] on B.Cu, length 3.0000 mm",
+                    "pos": {
+                        "x": 101.9,
+                        "y": 116.9
+                    },
+                    "uuid": "8c54b256-17a0-4e25-96c3-127453fa561c"
+                }
+            ],
+            "severity": "error",
+            "type": "tracks_crossing"
+        },
+        {
+            "description": "Items shorting two nets (nets /SDA and /CART)",
+            "items": [
+                {
+                    "description": "Via [/SDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.9,
+                        "y": 113.9
+                    },
+                    "uuid": "58e9060d-896c-400f-9537-ad49a7421056"
+                },
+                {
+                    "description": "Track [/CART] on F.Cu, length 3.7562 mm",
+                    "pos": {
+                        "x": 101.7,
+                        "y": 113.6
+                    },
+                    "uuid": "eda0297e-8dc5-4ced-8660-a42395f6a54a"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets /CART and /SDA)",
+            "items": [
+                {
+                    "description": "Pad 1 [/CART] of TP9 on F.Cu",
+                    "pos": {
+                        "x": 101.7,
+                        "y": 113.6
+                    },
+                    "uuid": "2165b4ab-ef38-417d-a23d-f89bf6c2b4bc"
+                },
+                {
+                    "description": "Via [/SDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.9,
+                        "y": 113.9
+                    },
+                    "uuid": "58e9060d-896c-400f-9537-ad49a7421056"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets /+3V3_SW and /SDA)",
+            "items": [
+                {
+                    "description": "Track [/+3V3_SW] on B.Cu, length 1.4614 mm",
+                    "pos": {
+                        "x": 102.4,
+                        "y": 114.5973
+                    },
+                    "uuid": "4d3072a5-6dee-4b20-a382-98fdd8339f06"
+                },
+                {
+                    "description": "Via [/SDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.9,
+                        "y": 113.9
+                    },
+                    "uuid": "58e9060d-896c-400f-9537-ad49a7421056"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Hole clearance violation (rule 'JLC hole to copper' clearance 0.2500 mm; actual 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [/CART] of TP9 on F.Cu",
+                    "pos": {
+                        "x": 101.7,
+                        "y": 113.6
+                    },
+                    "uuid": "2165b4ab-ef38-417d-a23d-f89bf6c2b4bc"
+                },
+                {
+                    "description": "Via [/SDA] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 101.9,
+                        "y": 113.9
+                    },
+                    "uuid": "58e9060d-896c-400f-9537-ad49a7421056"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        }
+    ]
+}

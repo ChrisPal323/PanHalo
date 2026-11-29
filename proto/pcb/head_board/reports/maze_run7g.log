@@ -1,0 +1,152 @@
+maze: +3V3: joined [R46.1, U4.21, C24.1] with 5.2 mm, 0 via(s), width 0.3
+maze: +3V3: joined [R46.1, U4.21, C23.1, C24.1] with 9.2 mm, 1 via(s), width 0.3; ripped up parts of ['SCL']
+maze: CHG_EN1: joined [U2.6] with 2.2 mm, 0 via(s), width 0.2; ripped up parts of ['ILIM_HI']
+maze: CHG_N: joined [U2.9] with 6.0 mm, 1 via(s), width 0.2; ripped up parts of ['BUZ_OSC', 'NTC_BOARD']
+maze: ILIM_HI: joined [U2.5, Q10.1] with 0.5 mm, 1 via(s), width 0.2
+maze: LED_A_L: joined [U4.11] with 48.7 mm, 2 via(s), width 0.2; ripped up parts of ['LED_A_R', 'USB_DP']
+maze: LED_A_R: NO PATH from [U4.10] (width 0.2)
+maze: LED_R_F: joined [U4.1] with 44.8 mm, 4 via(s), width 0.2; ripped up parts of ['LED_R_R', 'NTC_CELL', 'SCL']
+maze: LED_R_R: joined [U4.2] with 1.2 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: NTC_BOARD: joined [RT1.1] with 3.3 mm, 0 via(s), width 0.2
+maze: NTC_CELL: joined [RT2.1] with 4.9 mm, 0 via(s), width 0.2; ripped up parts of ['FAN_EN']
+maze: Q1_GATE: joined [C4.1, Q1.4] with 0.7 mm, 0 via(s), width 0.2
+maze: SCL: joined [TP11.1] with 5.6 mm, 1 via(s), width 0.2; ripped up parts of ['LED_R_F']; LOCKED
+maze: SCL: joined [U6.1] with 0.1 mm, 1 via(s), width 0.2; ripped up parts of ['+3V3']; LOCKED
+maze: SDA: joined [TP10.1] with 11.1 mm, 1 via(s), width 0.2; ripped up parts of ['+3V3_SW']
+maze: SDA: joined [U4.20] with 18.4 mm, 2 via(s), width 0.2
+maze: SDA: joined [U6.4] with 20.0 mm, 4 via(s), width 0.2; ripped up parts of ['BUZ_OSC', 'FG']
+maze: USB_DP: joined [U1.27] with 28.9 mm, 0 via(s), width 0.2
+maze: USB_GATE: joined [R11.1] with 2.4 mm, 2 via(s), width 0.2
+maze: VBAT: joined [C8.1, U2.3] with 0.4 mm, 0 via(s), width 0.3
+maze: VBAT: joined [C8.1, U2.2, U2.3] with 37.5 mm, 4 via(s), width 0.3; ripped up parts of ['BUZ_RC', 'TS_NTC', 'VBUS', 'VSYS']
+maze: VBAT: joined [TP3.1] with 11.2 mm, 0 via(s), width 0.3
+maze: VBAT: joined [C1.1] with 0.8 mm, 0 via(s), width 0.3
+maze: VBAT: joined [R3.1] with 2.4 mm, 2 via(s), width 0.3; ripped up parts of ['TS_NTC']
+maze: VBAT: joined [R5.1] with 0.6 mm, 0 via(s), width 0.3
+maze: VBAT: joined [R1.1] with 7.0 mm, 2 via(s), width 0.3
+maze: VBUS: joined [J4.A9, J4.B4] with 4.9 mm, 1 via(s), width 0.3
+maze: VSYS: joined [TP4.1] with 8.2 mm, 0 via(s), width 0.3
+maze: VSYS: joined [C7.1, U2.10, U2.11] with 6.6 mm, 3 via(s), width 0.3; ripped up parts of ['+3V3', 'ILIM_R']
+maze: BUZ_OSC: joined [Q9.1] with 9.6 mm, 0 via(s), width 0.2; LOCKED
+maze: BUZ_OSC: joined [U7.4] with 7.8 mm, 0 via(s), width 0.2; ripped up parts of ['VBAT']; LOCKED
+maze: LED_R_F: joined [U4.1] with 53.1 mm, 5 via(s), width 0.2; ripped up parts of ['LED_R_R', 'USB_DP']; LOCKED
+maze: FAN_EN: joined [TP9.1] with 0.2 mm, 1 via(s), width 0.2
+maze: +3V3: joined [R37.1, R27.1, R46.1, U4.21, C23.1, C24.1] with 2.6 mm, 0 via(s), width 0.3; LOCKED
+maze: +3V3: joined [R19.1, C27.1, U7.5, U5.5] with 2.4 mm, 0 via(s), width 0.3; LOCKED
+maze: +3V3_SW: joined [R43.1, TP7.1, Q7.1] with 2.2 mm, 0 via(s), width 0.2
+maze: FG: joined [TP13.1] with 18.6 mm, 1 via(s), width 0.2; ripped up parts of ['BOOT_N']
+maze: BUZ_RC: joined [U7.2] with 18.5 mm, 1 via(s), width 0.2
+maze: TS_NTC: NO PATH from [U2.1] (width 0.2)
+maze: ILIM_R: NO PATH from [U2.12] (width 0.2)
+maze: VBAT: joined [C8.1, U2.2, U2.3] with 11.2 mm, 1 via(s), width 0.3; ripped up parts of ['BUZ_EN']
+maze: LED_R_R: NO PATH from [U4.2] (width 0.2)
+maze: USB_DP: joined [U1.27] with 10.4 mm, 0 via(s), width 0.2; LOCKED
+maze: BOOT_N: joined [TP16.1] with 8.9 mm, 1 via(s), width 0.2
+maze: BUZ_EN: joined [R48.1] with 0.3 mm, 1 via(s), width 0.2
+maze: ILIM_R: NO PATH from [U2.12] (width 0.2)
+maze: LED_A_R: NO PATH from [U4.10] (width 0.2)
+maze: LED_R_R: joined [U4.2] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: TS_NTC: joined [U2.1] with 68.3 mm, 4 via(s), width 0.2; ripped up parts of ['+3V3', 'BUZ_EN', 'USB_DN', 'VBUS']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: +3V3: joined [R19.1, C27.1] with 4.1 mm, 0 via(s), width 0.3
+maze: BUZ_EN: joined [U4.14] with 20.7 mm, 2 via(s), width 0.2; ripped up parts of ['GND', 'USB_GATE', 'VBAT', 'VBUS']
+maze: BUZ_EN: joined [U7.1] with 0.1 mm, 1 via(s), width 0.2; ripped up parts of ['TS_NTC', 'VBUS']
+maze: USB_DN: joined [J4.A7, J4.B7, U5.1, U5.6] with 10.4 mm, 0 via(s), width 0.2; ripped up parts of ['TS_NTC']
+maze: VBUS: joined [D20.1, J4.A4, J4.A9, J4.B4, J4.B9] with 24.2 mm, 2 via(s), width 0.3; ripped up parts of ['CHG_CE']
+maze: VBUS: joined [R10.1] with 0.1 mm, 1 via(s), width 0.3
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: GND: joined [C10.2, J4.A1, J4.B12, J4.S1, J4.S1, J4.S1] with 2.3 mm, 0 via(s), width 0.2
+maze: GND: joined [C10.2, J4.A1, J4.B12, J4.S1, J4.S1, J4.S1, J4.S1, J4.S1, J4.S1] with 2.1 mm, 0 via(s), width 0.2
+maze: GND: joined [C10.2, D20.2, J4.A1, J4.B12, J4.S1, J4.S1, J4.S1, J4.S1, J4.S1, J4.S1] with 2.7 mm, 0 via(s), width 0.2
+maze: GND: joined [C10.2, R8.2, D20.2, J4.A1, J4.B12, J4.S1, J4.S1, J4.S1, J4.S1, J4.S1, J4.S1] with 4.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: GND: joined [R48.2, J3.2] with 0.0 mm, 0 via(s), width 0.2
+maze: USB_GATE: joined [R11.1] with 0.1 mm, 1 via(s), width 0.2
+maze: VBAT: joined [C8.1, U2.2, U2.3] with 2.5 mm, 1 via(s), width 0.3; ripped up parts of ['BUZ_EN']
+maze: TS_NTC: joined [U2.1] with 19.6 mm, 2 via(s), width 0.2; ripped up parts of ['BUZ_EN', 'USB_DN']
+maze: CHG_CE: joined [U2.4, R17.1] with 26.6 mm, 2 via(s), width 0.2; ripped up parts of ['USB_DN', 'VBUS']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: BUZ_EN: joined [R48.1] with 8.5 mm, 0 via(s), width 0.2
+maze: BUZ_EN: joined [U4.14] with 9.0 mm, 0 via(s), width 0.2; ripped up parts of ['VBAT']
+maze: USB_DN: joined [J4.A7, J4.B7, U5.1, U5.6] with 47.5 mm, 4 via(s), width 0.2; ripped up parts of ['CHG_CE', 'NTC_BOARD', 'SW3V3_DOWN']
+maze: VBUS: joined [D20.1, J4.A4, J4.A9, J4.B4, J4.B9] with 0.1 mm, 1 via(s), width 0.3
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: VBAT: joined [C8.1, U2.2, U2.3] with 0.1 mm, 1 via(s), width 0.3
+maze: CHG_CE: joined [U2.4, R17.1] with 21.8 mm, 0 via(s), width 0.2; ripped up parts of ['USB_DN']
+maze: NTC_BOARD: joined [R29.2, C17.1, U1.12] with 19.0 mm, 3 via(s), width 0.2; ripped up parts of ['BTN_IN', 'FAN_EN_MCU', 'USB_DN']
+maze: SW3V3_DOWN: joined [R37.2] with 4.8 mm, 0 via(s), width 0.2
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: USB_DN: NO PATH from [U1.26] (width 0.2)
+maze: BTN_IN: joined [R28.2] with 9.8 mm, 0 via(s), width 0.2
+maze: FAN_EN_MCU: joined [U1.16] with 2.6 mm, 0 via(s), width 0.2; ripped up parts of ['NTC_BOARD']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: NTC_BOARD: joined [R29.2, C17.1, U1.12] with 0.6 mm, 0 via(s), width 0.2
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: joined [U4.2] with 1.1 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_F']
+maze: LED_R_F: joined [U4.1] with 0.9 mm, 0 via(s), width 0.2; ripped up parts of ['LED_R_R']
+maze: LED_R_R: given up after 25 attempts
+after the grid router: nets still in pieces ['ILIM_R', 'LED_A_R', 'LED_R_R', 'USB_DN']; 112 dangling removed; unconnected 7
+exit 0

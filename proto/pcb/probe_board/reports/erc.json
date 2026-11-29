@@ -1,0 +1,19 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-28T17:15:34+0000",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/f5c6d513-8cde-42b5-907e-264dcb7f76f6",
+            "violations": []
+        }
+    ],
+    "source": "P1_M-E04_probe-board.kicad_sch"
+}

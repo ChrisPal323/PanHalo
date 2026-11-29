@@ -1,0 +1,79 @@
+PANHALO PROJECT — CONVERSATION SUMMARY
+Prepared November 22, 2026
+
+OVERVIEW AND FOUNDER GOAL
+The founder is a Yale mechanical engineering student who loves cooking and has experienced severe cooking smoke and lingering odors in apartments with inadequate ventilation. PanHalo is a proposed vented, smoke-capturing pan lid with a fan and staged filtration, intended to intercept cooking fumes at the source while allowing food to sear and helping reduce splatter. The founder prefers hardware entrepreneurship and wants to learn distribution, validate actual demand, and ultimately run a successful Kickstarter campaign. PanHalo is currently at an early engineering prototype stage; parts for V1 are on order. No validated performance, manufacturing cost, retail price, or launch date has been established.
+
+OTHER PROJECTS AND STRATEGY
+TrueSplit is a live receipt-splitting app with three free scans and a $1.99 unlimited unlock; a $100–$200 ad/funnel experiment was considered to learn distribution. Cirrus is a much more complex portable climate-control hardware concept. Founder increasingly favors PanHalo because of enthusiasm for hardware, easier demonstration, and a relatable cooking problem. A similar crowdfunding product reportedly raised approximately $250k without delivery; this is an unverified demand signal, not proof that PanHalo will sell or can be manufactured.
+
+THE 17-STEP KICKSTARTER FRAMEWORK FROM THE USER'S VIDEO TRANSCRIPT
+1. Product positioning using CBBE: salience; performance and imagery; judgments and feelings; resonance.
+2. Product imagery: renderings for prelaunch, plus studio, location, and action photos/videos; truthful prototype demonstration.
+3. Reservation funnel: email landing page -> $1 VIP reservation offer -> checkout -> thank-you page/community invitation.
+4. Email marketing: separate two-email welcome sequences for non-VIPs and VIPs, with focused calls to action.
+5. Prelaunch Meta ads: define Super Fan, test audience/creative combinations, optimize cost per VIP reservation.
+6. Kickstarter page: headline-led, GIF-rich, use winning prelaunch messaging.
+7. Campaign video: clear problem/solution demonstration; avoid excessive production cost.
+8. Rewards and pricing: discount stacking, no-brainer add-on deal, or value stacking; keep choices simple.
+9. Funding goal: distinguish required production funding from marketing-oriented funding; use realistic costs and demand projections.
+10. Launch date: transcript favors Tuesday morning, generally avoiding November/December, with seasonality considered.
+11. Launch-day funding: announcements 7 days and 1 day ahead, plus morning/evening launch emails.
+12. Live Meta ads: remarketing, VIP lookalikes, winning audiences, measured return on ad spend.
+13. PR/influencers: micro/nano creators, press kit, targeted outreach.
+14. Mid-campaign boost: cross-promotions, backer newsletters, platform discovery.
+15. Final push: three-days-left and two final-day emails, urgency-focused ads.
+16. Late pledges: continue preorders after the campaign, with less favorable terms than campaign backers.
+17. Pledge manager: addresses, variants, shipping/tax handling, add-ons.
+These are the video creator's recommended tactics, not guaranteed outcomes. Verify platform rules and commitments before implementation.
+
+CURRENT PRIORITY AND PROTOTYPE
+Priority is a functioning, credible V1 lid-mode prototype, not a finished manufacturable product. Core tests: visible smoke capture, cooking/sear quality, odor/particle reduction, splatter management, noise, safety, and cleaning. Earlier discussion proposed adjustable radial intake height tests around 8, 12, and 16 mm above pan rim and varying slot geometry, but these are hypotheses, not engineering-validated dimensions. The existing design already has a fully covered bottom and uses radial/perimeter suction. Airflow performance and pressure drop must be measured rather than assumed. Avoid claiming total smoke/odor elimination or safe exhaust without testing. Preserve adequate ventilation; filters do not necessarily remove combustion gases or carbon monoxide.
+
+PRODUCT DESIGN DISCUSSION
+Shared CAD screenshots showed a transparent glass/mesh-style lid with central black blower housing, radial vent slots, and offset handle. Matte black/graphite handle preferred. First design had a red accent ring; later gray-band iteration felt too tall and stacked. Suggested industrial design direction: compact central housing, minimal visible layers, subtle accent, transparent lid, understated branding. Founder proposed future alternate mode: rotating the mesh cover to uncover directional suction ports while lid and handle form a self-standing portable fume hood. Earlier also considered magnetic detachable handheld unit. Decision: V1 stays lid-only to prioritize functional validation; stand mode remains a potential later experiment, not abandoned permanently.
+
+FOOD AND DEMONSTRATION IDEAS
+Primary visible-smoke demos: steak in cast iron, bacon, smash burgers, sausage, pork chops, stir fry, fajitas. Odor-oriented examples: salmon/fish, shrimp/garlic, curries, fried foods. Film controlled, comparable before/after footage under the same cooking conditions; do not exaggerate effects or deliberately create hazardous smoke.
+
+LANDING PAGE STRUCTURE (CARRD)
+The founder has been building a Carrd landing page while waiting for parts. Proposed sections:
+- Hero: clear headline, strongest authentic smoke-capture demo when available, email CTA.
+- Meet PanHalo: short product introduction emphasizing smoke, splatter, lingering odors.
+- Problem: high-heat cooking fills small apartments with smoke and odors.
+- Solution: vented lid captures fumes at the pan and routes them through filtration.
+- How it works: intake, fan, filters, exhaust, illustrated diagram.
+- Before/after: controlled real footage without and with PanHalo.
+- Features: compact, apartment-friendly, cooking access, splatter management, only where validated.
+- Early access instead of speculative $39/$59/$79 pricing.
+- Founder story.
+- VIP $1 offer and post-checkout confirmation.
+- Final email CTA.
+Suggested headline: 'Cook indoors without filling your kitchen with smoke.'
+Suggested intro: 'A simple solution to one of the most frustrating parts of cooking indoors: smoke, splatter, and lingering kitchen odors.'
+
+FOUNDER STORY AND MOST RECENT EDIT
+Friendly founder story emphasizes being a Yale mechanical engineering student who loves cooking, having only a small window near the apartment stove, and discovering others face similar smoke/odor problems. Latest polished sentence:
+'I’m a mechanical engineering student at Yale who loves to cook. The problem was, my apartment only had a small window next to the stove, and every time I made steak, stir fry, or other high-heat foods, the smoke would quickly fill the apartment and leave lingering smells for days.'
+This is a draft and can be followed by why PanHalo was created and a warm thank-you.
+
+VIP FUNNEL AND COPY
+Desired flow: Carrd email signup -> VIP offer page -> $1 payment via Stripe Payment Link -> confirmation page. Proposed VIP headline: 'You’re In — Lock in Your Best Price at Launch.' Proposed CTA: 'Unlock VIP Access for $1.' Offer details (best price, priority access, bonus filter pack, deposit credit, refundability) were discussed as possibilities, not finalized promises. Do not advertise a guaranteed discount, refund, limited spots, or deposit credit until actual terms and mechanisms are defined and implementable. Stripe/Carrd setup and customer email matching still need implementation/testing. Because the product is unproven and pricing not finalized, consider keeping VIP checkout in draft mode until there is a truthful offer and basic proof of concept.
+
+TIMELINE DISCUSSED
+An illustrative 12–16-week path was discussed: weeks 1–3 proof of concept; weeks 2–4 positioning; weeks 4–7 visuals/landing page; weeks 6–10 demand testing; weeks 9–13 campaign development; weeks 12–16 prelaunch push. This is conditional on engineering performance, costs, safety, and fulfillment readiness, not a launch commitment.
+
+CURRENT STATUS / NEXT ACTIONS
+- V1 prototype parts are pending; build and test lid-only radial suction first.
+- Continue building the Carrd template, including a VIP upgrade screen and confirmation screen.
+- Decide exact, truthful $1 VIP terms and connect/test payment flow before accepting money.
+- Capture controlled before/after smoke demo, document actual performance and limitations.
+- Replace placeholder photos/GIFs with genuine prototype imagery.
+- After proof of concept, validate pricing/manufacturing feasibility, then run modest prelaunch acquisition experiments and progress through the 17-step framework.
+
+ATTACHED IMAGE FILES IN COMPANION ZIP
+1. screencapture-panhalo-carrd-co-2026-03-12-03_16_28.png — earlier landing-page screenshot.
+2. screencapture-carrd-co-dashboard-6558177329724137-build-2026-05-07-00_09_03.png — Carrd editor/website screenshot.
+3. 83452bae-8ae7-41b3-8a7b-55dd33f61db8.png — earlier CAD/design image.
+4. c5438897-09a3-49a9-94e9-644a1340b0d7.png — later CAD/design iteration.
+No other generated files were present in this conversation's working directory.

@@ -1,0 +1,9 @@
+widened to 0.127: /BUZ_OSC F.Cu (10.517800000000001, 20.3766) w 0.100
+removed (inside same-net copper): +3V3 F.Cu (-15.737499999999997, -2.75) w 0.225
+widened to 0.3: +3V3 In2.Cu (3.1000000000000014, -32.049899999999994) w 0.225
+widened to 0.3: +3V3 In2.Cu (3.1000000000000014, -32.28060000000001) w 0.225
+widened to 0.3: +3V3 B.Cu (-2.838799999999999, -23.510000000000005) w 0.225
+widened to 0.3: +3V3 B.Cu (-2.520400000000002, -23.191599999999994) w 0.225
+4 dangling unlocked tracks/vias removed after the fill
+unconnected after fill: 23
+exit 0 (attempt 1)

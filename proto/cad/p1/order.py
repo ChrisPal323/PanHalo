@@ -1,0 +1,297 @@
+"""PanHalo P1 - one order sheet per made part (order/<pn>_<name>.md) and the index order/README.md.
+
+    python3 order.py
+
+Each sheet: service, process, material, colour, finish, quantity with spares, the files to upload, the remarks text to
+paste, and what to look at on arrival BY EYE AND RULER ONLY (brief 10.12 item 5: no calipers, gauges, feelers or scales;
+a trial fit by hand is allowed). The quantities here are the ones on the drawings' title blocks.
+"""
+import os
+
+import revision
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "order")
+
+REMARK_AL = ("Anodise only (Type II), NO bead blasting. Please do not blast: thin walls and small threads. Colour: %s. "
+             "Coating 8 to 15 um. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at "
+             "tap-drill size in the STEP).")
+REMARK_MJF = ("MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard finish as printed (no polishing, no painting). "
+              "Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps.")
+REMARK_SHEET = "Laser cut to +-0.1, deburr all edges. Flat part, no countersinks, no bends%s. Material and thickness as listed."
+REMARK_SS = ("Stainless steel SUS304, no finish (as machined, clean, deburred; no plating, no blasting). Untoleranced sizes ISO "
+             "2768-m; length +-0.05 as drawn. Plain bore, no thread.")
+GATE_G3 = "Order only after a pan-lid factory has confirmed the dome's section in writing (brief 10.9); ask for the quote before."
+
+JLC3DP, CNC, SHEET, GLASS = "JLC3DP (3D printing)", "JLCCNC machining", "JLCCNC sheet metal", "pan-lid glass factory (quote request)"
+
+# pn, name, title, service, process, material, colour, finish, qty (with spares), files, remarks, arrival, gate
+PARTS = [
+    ("M-D01", "glass-dome", "Glass dome dia 281, 3.0 mm tempered, centre hole 92.0", GLASS, "factory mould, tempered", "soda-lime glass, tempered",
+     "clear", "edge ground, flat within 0.5", "per the quote request (samples first)", ["docs/P1_glass_dome_RFQ.md", "out/step/P1_M-D01_glass-dome_r2.step"],
+     "Use the quote request text in proto/docs/P1_glass_dome_RFQ.md as it stands (section confirmed in writing before samples).",
+     ["Look: no chips at the edge or at the hole; no scratches across the middle.", "Ruler: diameter 280 to 282 across the rim; hole about 92 across.",
+      "Try: the hub's sleeve goes through the hole by hand."], ""),
+    ("M-D02", "seat-ring", "Seat ring: web 1.2, gland wall and outer wall (one closed band dia 304), 12 pockets between them, 12 x M3 tapped through", CNC,
+     "CNC milling, two set-ups", "aluminium 6061-T651 plate 340 x 340 x 12",
+     "clear", "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-D02_seat-ring_r2.step", "drawings/P1_M-D02_seat-ring_r2.pdf"],
+     REMARK_AL % "clear" + " 12 x M3-6H tapped THRU: please mask or chase after anodising. Web 1.2 over dia 329: please confirm before machining. "
+     "Underside flat within 0.3 when pressed down (ISO 10579-NR). Two walls 1.2 thick x 8.48 high with 12 pockets 5.3 wide between them "
+     "(ends R2.65, cutter dia 5 or less): please confirm. The tops of both walls and of the 12 webs are ONE plane, 8.48 +-0.05 above the web. "
+     "Band outside dia 304.00 +-0.05: it must be flush with the top ring M-D05. The 12 breather slots 3.0 x 0.3 across the outer wall's top are "
+     "intended: please keep them (drawing issue B, 29 Nov 2026).",
+     ["Look: bright satin anodise, not grey-blasted; web not bent or dished. The band is closed all round on the outside: no posts, no openings, "
+      "only 12 small breather slots (3 mm wide) at its top edge. Root to the brim rounded, brim edge rounded.",
+      "Ruler: outside about 329 across; the band about 304 across and 8.5 high above the brim.",
+      "Try: an M3 x 10 countersunk screw from the kit runs into every one of the 12 holes by hand. Lay the top ring M-D05 on the band: it does not "
+      "rock, and a fingernail run across the joint at four places feels no step."], GATE_G3),
+    ("M-D05", "top-ring", "Rim top ring: bore dia 278.0, outside dia 304.00 flush with the seat ring's band, 12 countersinks", CNC, "CNC milling",
+     "aluminium 6061-T651 plate", "clear",
+     "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-D05_top-ring_r2.step", "drawings/P1_M-D05_top-ring_r2.pdf"],
+     REMARK_AL % "clear" + " Outside dia 304.00 +-0.05: it must be flush with the band of the seat ring M-D02; lower outer edge 0.3 x 45 "
+     "(drawing issue B, 29 Nov 2026).",
+     ["Look: flat, no blasting; 12 countersinks clean; a small even chamfer on the lower outer edge.", "Ruler: bore about 278, outside about 304.",
+      "Try: an M3 countersunk head sits about flush in a countersink (lay the ruler across: it rocks on the head only slightly or not at all). "
+      "On the seat ring M-D02 its outside is level with the band's all round (fingernail across the joint)."], GATE_G3),
+    ("M-H01", "hub", "Hub: flange with 3 lugs, sleeve with the M87.6 x 1.5 thread, 12 lock notches", CNC, "CNC turning and milling (thread milled)",
+     "aluminium 6061-T6 bar", "black", "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-H01_hub_r2.step", "drawings/P1_M-H01_hub_r2.pdf"],
+     REMARK_AL % "black" + " Custom thread M87.6 x 1.5 external 6g, pitch diameter reduced by 0.10 before anodising (see drawing); please confirm "
+     "you can thread-mill it. Fitted pair with M-H02: the nut must run on by hand over the full thread after anodising. The six windows between the "
+     "ribs have corner radius R1.5 as modelled (cutter dia 3 or less, 10.7 deep). The spring groove under the flange is turned from below with a "
+     "face-grooving tool (drawing issue B, 29 Nov 2026).",
+     ["Look: black anodise, thread clean and unbruised, 12 notches deburred, 3 lugs; six ribs between well and sleeve with rounded corners, no "
+      "crack where a rib meets the rounded mouth.", "Try: the nut M-H02 runs on by hand over the whole thread."], GATE_G3),
+    ("M-H02", "clamp-nut", "Clamp nut: M87.6 x 1.5 internal, 3 L-slots, 3 lumps M3, 6 posts", CNC, "CNC turning, milling from below, keyseat cutter",
+     "aluminium 6061-T6 bar", "black", "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-H02_clamp-nut_r2.step", "drawings/P1_M-H02_clamp-nut_r2.pdf"],
+     REMARK_AL % "black" + " Custom thread M87.6 x 1.5 internal 6H plus 0.10 (see drawing). The three L-slots are modelled as the cutters leave them: "
+     "entry legs with an R1.1 end mill from below, horizontal legs and the dip with a dia 6 x 1.6 keyseat cutter through the entry legs (cutter axis "
+     "on r 33.60; the passes are in the drawing's table; slot ends are the cutter's own R3): please confirm, and do not square the ends. "
+     "3 x M3-6H in the lumps from below, to the depth drawn (drawing issue B, 29 Nov 2026).",
+     ["Look: three L-slots open and deburred; six posts straight; three sight notches on the lip.",
+      "Try: runs onto the hub by hand; the M3 x 6 set screw runs into each lump by hand."], GATE_G3),
+    ("M-C01", "cap", "Cartridge cap with chimney, 3 ears, 3 plug stops, cord groove, 3 keys, engraved marks and LOCK", CNC,
+     "CNC turning and milling, four set-ups", "aluminium 6061-T6 bar dia 155 x 40 (or plate)", "black", "Type II anodise, NO bead blasting", 2,
+     ["out/step/P1_M-C01_cap_r2.step", "drawings/P1_M-C01_cap_r2.pdf"],
+     REMARK_AL % "black" + " Engraving (3 lines, LOCK, arrow): single passes of a dia 0.5 cutter, 0.3 deep, before anodising; the cutter paths "
+     "are in the STEP (drawing issue B, 29 Nov 2026).",
+     ["Look: three ears and three keys present; three engraved lines, and beside the line at 180 deg the word LOCK with an arrow, on the flat ring "
+      "outside where the nut's lip will be. Fill the lines, the word and the arrow with a white paint marker or nail varnish and wipe the face: "
+      "black on black they hardly show through the glass.", "Ruler: skirt about 146 across.",
+      "Try: the chimney slides into the hub's well; in the bare nut the ears drop into the detent and the three lines meet the nut's three notches."], GATE_G3),
+    ("M-C02", "nozzle-ring", "Nozzle ring 2.0 mm, acetal, 12 ribs", CNC, "CNC turning and milling (plastic)", "acetal copolymer POM-C",
+     "black (or natural)", "as machined", 2, ["out/step/P1_M-C02_nozzle-ring_r2.step", "drawings/P1_M-C02_nozzle-ring_r2.pdf"],
+     "Material POM-C (acetal copolymer). Rib height above the lip crest 2.00 +-0.05 on all 12 ribs: please include it in an inspection report if "
+     "you offer one. Thin section, intended: the lip's root is 1.13 mm thick (the nose tip thinner); the nose is the nozzle's exit edge: machine it as "
+     "drawn, do not thicken it, confirm you can hold it. Untoleranced sizes ISO 2768-m.",
+     ["Look: 12 ribs all the same, lip edge unbroken all round; read the inspection report's rib heights (2.00 +-0.05).",
+      "Try: it snaps over the cap's land and turns freely."], GATE_G3),
+    ("M-C04", "filter-frame", "Filter frame with two comb bars (40 slots 1.0 wide each)", CNC, "CNC turning and milling", "aluminium 6061-T6", "clear",
+     "Type II anodise, NO bead blasting", 4, ["out/step/P1_M-C04_filter-frame_r2.step", "drawings/P1_M-C04_filter-frame_r2.pdf"],
+     REMARK_AL % "clear" + " Comb slots 1.0 wide x 1.0 deep (dia 1.0 end mill). The bars pass under the wall's bottom face and are one piece "
+     "with it (drawing issue B, 29 Nov 2026).",
+     ["Look: two comb bars with 40 slots each, joined to the frame under its wall at both ends (push a bar with a finger: it does not move); "
+      "flange flat (lay it on the table: it does not rock).", "Try: slides into the cap's skirt by hand."], ""),
+    ("M-K01", "basket", "Basket: cone with 116 slots, bead arcs, key notches", CNC, "CNC turning, slots milled from above", "aluminium 6061-T6",
+     "clear", "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-K01_basket_r2.step", "drawings/P1_M-K01_basket_r2.pdf"], REMARK_AL % "clear",
+     ["Look: 116 slots all open and even; three bead arcs; three key notches.", "Ruler: about 149 across."], ""),
+    ("M-T02", "hat", "Hat: motor pocket, 3 posts M3 blind, lead slot (one file, published motor height)", CNC, "CNC turning and milling",
+     "aluminium 6061-T6 bar dia 55", "black", "Type II anodise, NO bead blasting; seat, post tops and threads masked", 2,
+     ["out/step/P1_M-T02_hat_r2.step", "drawings/P1_M-T02_hat_r2.pdf"],
+     REMARK_AL % "black" + " Mask before anodising: motor seat, post tops, all threads. 3 x M3-6H BLIND: tap drill 2.5 flat-bottomed 4.2 deep, full thread "
+     "3.7 deep; 0.9 of metal must stay under the hole (do not drill through the flange) (drawing issue B, 29 Nov 2026).",
+     ["Look: three posts with clean threads; motor seat bare (masked); lead slot open.", "Try: the motor sits in the pocket and the four M2 x 4 screws "
+      "draw it up; an M3 x 5 runs into each post by hand."], ""),
+    ("M-FW03", "hub-cup", "Hub cup: bore 1.50 H7, flange with 3 x M2 through", CNC, "CNC turning and milling", "aluminium 6061-T6 bar dia 40", "black",
+     "Type II anodise, NO bead blasting; bore and threads masked", 2, ["out/step/P1_M-FW03_hub-cup_r2.step", "drawings/P1_M-FW03_hub-cup_r2.pdf"],
+     REMARK_AL % "black" + " Black so that no bright metal shows through the exhaust seam (drawing issue B, 29 Nov 2026). The recess dia 9 x 0.3 in the "
+     "floor's top reaches the bore (no thin collar): the H7 length is the 0.9 of floor under it. Webs of 0.65 between the bore and the two dia 2.2 "
+     "holes are intended (motor maker's screw spacing 5.0 and shaft 1.5). Mask the dia 1.50 H7 bore and the M2 threads. M2 tapping is required: if JLCCNC does not offer M2, do not order this part and tell the lead (an M2 nut does not fit under the flange: its flat meets the cup wall at r 15.0) [REVIEW R-6].",
+     ["Look: bore clean and round; six vents open.", "Try: it slides onto the motor's shaft stub and sits flat on the bell face."], ""),
+    ("M-FW05", "clamp-ring", "Wheel clamp ring with 3 solid pins and 3 countersinks", CNC, "CNC milling", "aluminium 6061-T6 plate 2 mm or bar",
+     "black", "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-FW05_clamp-ring_r2.step", "drawings/P1_M-FW05_clamp-ring_r2.pdf"],
+     REMARK_AL % "black" + " Bore dia 28.4. The countersinks leave a 0.3 land to the outside edge: intended, please do not change (drawing issue B, 29 Nov 2026).",
+     ["Look: three pins under the ring, three countersinks on top; flat on the table.", "Try: the pins drop into the wheel's notches."], ""),
+    ("M-S01", "column-sleeve", "Column sleeve dia 5.0 x 9.0, bore 3.2", CNC, "CNC turning", "stainless steel SUS304 (A2)", "metal",
+     "none (as machined)", 6, ["out/step/P1_M-S01_column-sleeve_r2.step", "drawings/P1_M-S01_column-sleeve_r2.pdf"], REMARK_SS,
+     ["Look: ends square and free of burrs; six pieces the same.", "Ruler: about 9 long, about 5 across.",
+      "Try: an M3 screw passes through the bore; the sleeve drops into the lower drum's column hole."], ""),
+    ("M-S02", "floor-spacer", "Head-floor spacer dia 5.0 x 2.95, bore 3.2", CNC, "CNC turning", "stainless steel SUS304 (A2)", "metal",
+     "none (as machined)", 6, ["out/step/P1_M-S02_floor-spacer_r2.step", "drawings/P1_M-S02_floor-spacer_r2.pdf"], REMARK_SS,
+     ["Look: ends flat and free of burrs; six pieces the same.", "Ruler: about 3 long, about 5 across.",
+      "Try: it drops into a head-floor boss and sits just below the boss top (run a fingernail across: you feel the boss edge, not the spacer)."], ""),
+    ("M-FW01", "lower-drum", "Lower drum: skirt, deck, bellmouth, hooks, seat ribs, guard recess, 3 snap hooks, 4 column stubs", JLC3DP, "MJF", "PA12", "black",
+     "as printed", 2, ["out/step/P1_M-FW01_lower-drum_r2.step"], REMARK_MJF,
+     ["Look: three hooks with their teeth whole; six guard pips; three snap hooks for the inlet sleeve free of the deck (a gap you can see); four "
+      "column holes open; the lower seam lip rounded and unbroken all round.",
+      "Ruler: about 123 across.", "Try: the column sleeves M-S01 drop into the four holes."], ""),
+    ("M-F02", "inlet-sleeve", "Inlet sleeve (fresh-air seal carrier)", JLC3DP, "MJF", "PA12", "black", "as printed", 3,
+     ["out/step/P1_M-F02_inlet-sleeve_r2.step"], REMARK_MJF, ["Look: round, flange flat, no warp.", "Try: snaps under the drum's three snap hooks."], ""),
+    ("M-T01", "drum-top", "Drum top with the neck, a clean collar ring with two lobes holding 4 nuts in closed slots, column heads, pilasters; "
+     "engraved LOCK and arrow", JLC3DP, "MJF", "PA12", "black",
+     "as printed", 2, ["out/step/P1_M-T01_drum-top_r2.step"], REMARK_MJF + " The four collar nut slots are entered from inside the neck's bore and are "
+     "closed below and outside on purpose; LOCK and the arrow are engraved 0.45 deep with 0.8 strokes: please keep them.",
+     ["Look: top skin smooth and unbroken; LOCK and the arrow engraved, reading the right way from the side opposite the USB port; the collar a clean "
+      "ring with two smooth lobes and no hole, pocket or cut-off boss seen from outside or from below; four column nut slots open; three crush ribs "
+      "in the opening.",
+      "Try: an M3 nut slides into each column slot; from inside the neck's bore an M3 nut pushes into each of the four collar slots past a small "
+      "click (two bumps) and stays there when the part is turned over. If the paint marker is to hand, fill LOCK and the arrow and wipe the face."], ""),
+    ("M-FW02", "wheel", "Fan wheel: 11 backward-curved blades with shroud", JLC3DP, "MJF", "PA12", "black", "as printed (printed on its back plate)", 2,
+     ["out/step/P1_M-FW02_wheel_r2.step"], REMARK_MJF + " Print standing on its back plate. Thin blades 1.2: please do not remove or thicken.",
+     ["Look: 11 blades all whole; shroud lip round and unbroken; six notches in the hub ring.", "Ruler: about 80 across."], ""),
+    ("M-G01", "head-base", "Head base: floor with kidney slots, pocket ribs and stops for the pack, 4 posts with M2 nut slots, a low lip inside the cap's "
+     "skirt, the USB-C port's inner surround; its rounded foot is the only part of it seen", JLC3DP,
+     "MJF", "PA12", "black", "as printed", 2, ["out/step/P1_M-G01_head-base_r2.step"], REMARK_MJF,
+     ["Look: two kidney slots open; four posts with their nut slots; pocket ribs and end stops whole; the lip round the edge unbroken; the bottom "
+      "outer edge rounded.", "Try: the pack lies in the pocket without forcing; an M2 nut slides into each post slot and clicks past its bumps."], ""),
+    ("M-G02", "head-cap", "Head cap: the whole visible head (top with 18 light slits, side wall, rounded top edge, USB-C opening), 4 bosses on the "
+     "board, 3 pockets for the light arcs", JLC3DP, "MJF", "PA12", "black", "as printed", 2, ["out/step/P1_M-G02_head-cap_r2.step"],
+     REMARK_MJF + " The 18 slits are 1.2 wide through a 1.0 web: please keep them open (no powder left in them). The top face and the rounded edge are "
+     "the product's face: please orient the part so that they are not the down-skin, if you can.",
+     ["Look: all 18 slits open (hold it up to a window: light through every one); the top face even, no marks; the USB-C opening a clean rounded slot; "
+      "three pockets inside the top, each with a small corner key and three ribs.",
+      "Ruler: about 80 across.",
+      "Try: each light arc M-G06 presses into its pocket only one way round and stays when the cap is turned over; the cap goes over the base's lip "
+      "with an even shadow line all round."], ""),
+    ("M-G06", "light-arcs", "Light arcs (diffusers under the light slits), three identical arcs 3.5 wide x 0.85 thick", JLC3DP,
+     "SLA resin (or print at home in PETG, below)", "translucent resin, e.g. JLC3DP's clear or translucent photopolymer (as used before)",
+     "translucent / natural, NOT painted", "as printed; sand the top face lightly (P400) if it comes glossy", "6 (3 used, 3 spare)",
+     ["out/step/P1_M-G06_light-arcs_r2.step"],
+     "Quantity 6 of this one arc (3 per lid). Translucent resin, matte or lightly sanded top face. Thin part: 0.45 over each of the six LED windows, "
+     "0.85 elsewhere; please keep the windows and the cut corner. Support marks on the underside only (the face with the two feet).",
+     ["Look: six shallow windows and two small feet on the underside; one corner cut at 45 deg; the top face plain.",
+      "Try: it presses into a pocket of the cap only with the cut corner at the key, and holds there (turn the cap over: it stays)."], ""),
+    ("M-G07", "usb-cover", "USB-C cover: a soft plug for the port, flush with the head's side, with a strap and a toggle bar that keep it tethered "
+     "inside the head", JLC3DP, "FDM TPU 95A (or print at home, below)", "TPU 95A flexible filament", "black", "as printed", "3 (1 used, 2 spare)",
+     ["out/step/P1_M-G07_usb-cover_r2.step"],
+     "FDM TPU 95A, black. Print flat as the file lies: stopper, strap and bar all on the bed, the face that shows outward on top; no supports. "
+     "The strap is 0.45 thick ON PURPOSE (it lies under a USB-C plug in the opening): please print it as two or three layers, do not thicken it. "
+     "Stopper 1.95, toggle bar 1.2.",
+     ["Look: stopper, strap and bar in one piece; the small scallop at the stopper's lower edge.",
+      "Try: push the stopper into the head's USB-C opening with a thumb: it goes in flush and stays; a fingernail in the scallop pulls it out; it "
+      "hangs below the port on its strap, and a USB-C cable goes into the socket."], ""),
+    ("M-G03", "button-cap", "Button cap with 3 tabs", JLC3DP, "MJF", "PA12", "black", "as printed", 3, ["out/step/P1_M-G03_button-cap_r2.step"], REMARK_MJF,
+     ["Look: three tabs whole; flat.",
+      "Ruler [REVIEW R-8]: with the head assembled, lay the ruler's edge across the head cap's top over the button cap: the button cap must not lift "
+      "the ruler (it is meant to sit 0.2 under the head cap). If it does, scrape or sand the button cap's underside at its centre until the ruler lies flat. "
+      "This keeps the head under the 133.0 limit without calipers (a printed cap at +0.3 could otherwise reach 133.13)."], ""),
+    ("M-F01", "inlet-guard", "Inlet guard dia 73.3 x 0.5 with 511 holes dia 2.4", SHEET, "laser cut", "stainless 304, 0.5 mm", "metal", "deburred", 3,
+     ["drawings/P1_M-F01_inlet-guard_r2.dxf", "drawings/P1_M-F01_inlet-guard_r2.pdf"], REMARK_SHEET % "",
+     ["Look: every hole cut through, no slag; flat on the table.", "Ruler: about 73 across."], ""),
+    ("M-G05", "spreader-plate", "Spreader plate: a strip 34.8 wide of a dia 73.6 disc, 0.5 thick, with two end-stop notches", SHEET, "laser cut",
+     "aluminium 5052, 0.5 mm", "bright", "deburred", 2,
+     ["drawings/P1_M-G05_spreader-plate_r2.dxf", "drawings/P1_M-G05_spreader-plate_r2.pdf"], REMARK_SHEET % "",
+     ["Look: flat; three notches clean, corners rounded.", "Try: it drops between the head base's pocket ribs, the notches round the end stops."], ""),
+]
+HOME_PRINT = {   # brief 10.14 items 1 and 2: parts the founder may print on his own FDM printer (settings est.: a 0.4 nozzle printer)
+    "M-G06": ["File: `proto/cad/p1/out/step/P1_M-G06_light-arcs_r2.step` (one arc, lying on its top face: the feet point up). Print 3, plus spares.",
+              "Material: natural (uncoloured) PETG. Not PLA: the head reaches about 64 C under its rim [E-B7].",
+              "Orientation: as the file lies, the plain top face on the bed (a smooth face towards the slits). No supports (the feet and windows face up).",
+              "Settings (est.): layer 0.1 mm, first layer 0.15; 2 walls; 100 % infill, lines along the arc; nozzle 235-240 C, bed 80 C; slow (25 mm/s). "
+              "The windows are 0.4 deep: a 0.1 layer prints them.",
+              "Light (est.): natural PETG 0.85 thick scatters less than the resin: the slits glow a little brighter over each LED and dimmer between. "
+              "If the spots show, sand the top face with P400 or print a second set at 0.2 layers (more scattering).",
+              "Fit: it should press into the pocket by hand and stay when the cap is turned over; if it is loose, a dab of the same PETG (or nothing: "
+              "the board holds it from below once the cap is on, 0.1 under its feet). Do not glue."],
+    "M-G07": ["File: `proto/cad/p1/out/step/P1_M-G07_usb-cover_r2.step` (lying flat as it prints: the face that shows outward on top).",
+              "Material: TPU 95A (or 85A-95A), black. A direct-drive extruder is best; a Bowden printer prints 95A slowly.",
+              "Orientation: as the file lies: stopper, strap and bar all flat on the bed, the face that shows outward on top. No supports.",
+              "Settings (est.): layer 0.15 mm (the 0.45 strap is three layers); 3 walls; 100 % infill; nozzle 225-235 C, bed 50 C; 15-20 mm/s; "
+              "retraction off or 0.5 mm; cooling 50 %.",
+              "Fit: the stopper is drawn 0.1 larger a side than the opening so that it stays shut by its own grip. If it falls out, print it at 101 % "
+              "in the bed's two directions (x and y, not the height); if it will not go in, at 99 %.",
+              "Fitting: before the head cap goes on, hold the cap upside down, lay the toggle bar inside it against the wall under the USB-C opening "
+              "and lead the strap and stopper out through the opening; then put the cap on (assembly step 34). Push the stopper in last."],
+}
+
+TOOLS = [   # assembly aids of the lower lid (made, not bought; the brief puts no bought tools on the list)
+    ("M-X01", "disc-guide", "Filter-disc cutting guide dia 138", SHEET, "aluminium 5052, 1.5 mm", 1, "dxf"),
+    ("M-X03A", "template-A", "Template A (pan silicone S1)", SHEET, "aluminium 5052, 1.5 mm", 1, "dxf"),
+    ("M-X03B", "template-B", "Template B (seat gasket S2 and its shim ring)", SHEET, "aluminium 5052, 1.5 mm", 1, "dxf"),
+    ("M-X03C", "template-C", "Template C (hub gasket G1), a plain ring without pin holes", SHEET, "aluminium 5052, 1.5 mm", 1, "dxf"),
+    ("M-X03D", "template-D", "Template D (nut gasket G2)", SHEET, "aluminium 5052, 1.5 mm", 1, "dxf"),
+    ("M-X03E", "template-E", "Template E (mesh sleeve development)", SHEET, "aluminium 5052, 1.5 mm", 1, "dxf"),
+    ("M-X06a", "hub-spanner", "Hub spanner", SHEET, "stainless 304, 2.0 mm", 1, "dxf"),
+    ("M-X06b", "nut-key", "Nut key (one bend 50 deg)", SHEET, "stainless 304, 2.0 mm", 1, "dxf+step"),
+    ("M-X02a", "press-female", "Pleating press, female comb", JLC3DP, "PA12", 1, "step"),
+    ("M-X02b", "press-male", "Pleating press, male comb", JLC3DP, "PA12", 1, "step"),
+    ("M-X02c", "press-holding-comb", "Pleating press, holding comb", JLC3DP, "PA12", 1, "step"),
+    # M-X04a / M-X04b carbon coring jig: NOT ordered [REVIEW R-4; brief 10.13 item 2]: the first build's carbon plug is two
+    # 67 mm discs of a 10 mm carbon pad cut with scissors (no hole saw); the jig is only for the later honeycomb upgrade.
+]
+
+
+def _rev_text(pn, name):
+    r = revision.rev(pn, name)
+    k = "%s:%s" % (pn, name)
+    why = revision.R3_CHANGED.get(k) or revision.R3_NEW.get(k)
+    return ("**r3** (release of 29 Nov 2026: %s)" % why) if r == "r3" else "r2 (unchanged since release r2 of 28 Nov 2026: the same files)"
+
+
+def sheet(pn, name, title, service, process, material, colour, finish, qty, files, remarks, arrival, gate):
+    files = [revision.fix_names(f) for f in files]
+    L = ["# %s %s: order sheet" % (pn, name), "", title + ".", "",
+         "| | |", "|---|---|", "| Revision | %s |" % _rev_text(pn, name),
+         "| Service | %s |" % service, "| Process | %s |" % process, "| Material | %s |" % material, "| Colour | %s |" % colour,
+         "| Finish | %s |" % finish, "| Quantity | %s |" % (("%d (%s)" % (qty, "%d used, %d spare" % (4, qty - 4) if pn in ("M-S01", "M-S02") else
+                                                                        "1 used, %d spare" % (qty - 1) if pn != "M-C04" else "1 used, 3 spare"))
+                                                            if isinstance(qty, int) else qty),
+         "| Files to upload | %s |" % ", ".join("`proto/cad/p1/%s`" % f if not f.startswith("docs/") else "`proto/%s`" % f for f in files)]
+    if gate:
+        L.append("| Gate | %s |" % gate)
+    L += ["", "## Remarks to paste", "", "> " + remarks, "", "## On arrival (by eye and ruler only; trying parts together by hand is allowed)", ""]
+    L += ["- " + a for a in arrival]
+    if pn in HOME_PRINT:
+        L += ["", "## Or print it at home (FDM)", ""] + ["- " + revision.fix_names(a) for a in HOME_PRINT[pn]]
+    L += ["", "Source: drawing and STEP above; PART_LIST.md; brief 10.12 (simplified design); brief 10.14 (appearance)."]
+    return "\n".join(L) + "\n"
+
+
+def tool_fields(pn, name, title, service, material, qty, kind):
+    """The order-sheet fields of an assembly aid, in the order of a PARTS row."""
+    if service == SHEET:
+        files = ["drawings/P1_%s_%s_r2.dxf" % (pn, name), "drawings/P1_%s_%s_r2.pdf" % (pn, name)] + (["out/step/P1_%s_%s_r2.step" % (pn, name)] if "step" in kind else [])
+        rem = REMARK_SHEET % (", except M-X06b: one bend of 50 deg at the disc's edge, inside radius 2.0 (please bend it: the assembly needs no vice)" if pn == "M-X06b" else "")
+        proc, fin, col = "laser cut" + (", one bend" if pn == "M-X06b" else ""), "deburred", "metal"
+        arr = ["Look: edges deburred, flat%s." % ("" if pn in ("M-X01", "M-X03C") else ", holes cut through"),
+               "Ruler: the overall size matches the drawing's outline within about 1 mm."]
+    else:
+        files = ["out/step/P1_%s_%s_r2.step" % (pn, name)]
+        rem, proc, fin, col = REMARK_MJF, "MJF", "as printed", "black"
+        arr = ["Look: every tooth, ridge or pin whole; no warp along the long edges (lay it on the table)."]
+    return (pn, name, title + " (assembly aid)", service, proc, material, col, fin, qty, [revision.fix_names(f) for f in files], rem, arr, "")
+
+
+def tool_sheet(pn, name, title, service, material, qty, kind):
+    return sheet(*tool_fields(pn, name, title, service, material, qty, kind))
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    for f in os.listdir(OUT):
+        if f.endswith(".md"):
+            os.remove(os.path.join(OUT, f))
+    idx = ["# Order sheets: one per made part (release r3, 29 Nov 2026: simplified design of brief 10.12 with the appearance corrections of brief 10.14)", "",
+           "Rev r3 = the part changed or is new in release r3 (upload the _r3 files); r2 = unchanged since release r2 (its files keep _r2).", "",
+           "Each sheet gives the service, process, material, colour, finish, quantity with spares, the files to upload, the remarks to paste and",
+           "what to look at on arrival by eye and ruler only. Nothing is ordered until `python3 checks.py` ends with 0 FAILED.",
+           "Boards (head board M-E01, fan board M-E02) are ordered from JLCPCB with the files in `proto/pcb/` (the board job's order notes).", "",
+           "| Part | Name | Rev | Service | Qty | Sheet |", "|---|---|---|---|---|---|"]
+    n = {}
+    for row in PARTS:
+        fn = "%s_%s.md" % (row[0], row[1])
+        open(os.path.join(OUT, fn), "w").write(sheet(*row))
+        idx.append("| %s | %s | %s | %s | %s | `%s` |" % (row[0], row[1], revision.rev(row[0], row[1]), row[3], row[8], fn))
+        n[row[3]] = n.get(row[3], 0) + 1
+    for row in TOOLS:
+        fn = "%s_%s.md" % (row[0], row[1])
+        open(os.path.join(OUT, fn), "w").write(tool_sheet(*row))
+        idx.append("| %s | %s (assembly aid) | %s | %s | %d | `%s` |" % (row[0], row[1], revision.rev(row[0], row[1]), row[3], row[5], fn))
+        n[row[3]] = n.get(row[3], 0) + 1
+    idx += ["", "Made parts by service: " + "; ".join("%s %d" % (k, v) for k, v in n.items()) + "."]
+    open(os.path.join(OUT, "README.md"), "w").write("\n".join(idx) + "\n")
+    print("order sheets:", sum(n.values()), n)
+    return n
+
+
+if __name__ == "__main__":
+    main()

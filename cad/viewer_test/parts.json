@@ -1,0 +1,407 @@
+{
+ "parts": [
+  {
+   "name": "pan",
+   "stl": "out_v2/stl_viewer/pan.stl",
+   "material": "pan",
+   "group": "context",
+   "explode": [
+    0,
+    0,
+    -70
+   ],
+   "label": "Pan (context)"
+  },
+  {
+   "name": "pan_handle",
+   "stl": "out_v2/stl_viewer/pan_handle.stl",
+   "material": "pan",
+   "group": "context",
+   "explode": [
+    0,
+    0,
+    -70
+   ],
+   "label": "Pan handle (context)"
+  },
+  {
+   "name": "steak",
+   "stl": "out_v2/stl_viewer/steak.stl",
+   "material": "food",
+   "group": "context",
+   "explode": [
+    0,
+    0,
+    -70
+   ],
+   "label": "Steak (context)"
+  },
+  {
+   "name": "glass",
+   "stl": "out_v2/stl_viewer/glass.stl",
+   "material": "glass",
+   "group": "dome",
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "label": "Glass dome"
+  },
+  {
+   "name": "rim",
+   "stl": "out_v2/stl_viewer/rim.stl",
+   "material": "silicone_warm",
+   "group": "dome",
+   "explode": [
+    0,
+    0,
+    -30
+   ],
+   "label": "Silicone rim (slim, stepped)"
+  },
+  {
+   "name": "gasket_top",
+   "stl": "out_v2/stl_viewer/gasket_top.stl",
+   "material": "silicone",
+   "group": "dome",
+   "explode": [
+    0,
+    0,
+    10
+   ],
+   "label": "Top gasket"
+  },
+  {
+   "name": "collar",
+   "stl": "out_v2/stl_viewer/collar.stl",
+   "material": "graphite",
+   "group": "dome",
+   "explode": [
+    0,
+    0,
+    22
+   ],
+   "label": "Collar (flange + sleeve, 0.4 mm, black PVD)"
+  },
+  {
+   "name": "gasket_bottom",
+   "stl": "out_v2/stl_viewer/gasket_bottom.stl",
+   "material": "silicone",
+   "group": "dome",
+   "explode": [
+    0,
+    0,
+    -14
+   ],
+   "label": "Bottom gasket"
+  },
+  {
+   "name": "clamp_ring",
+   "stl": "out_v2/stl_viewer/clamp_ring.stl",
+   "material": "steel",
+   "group": "dome",
+   "explode": [
+    0,
+    0,
+    -26
+   ],
+   "label": "Clamp ring (0.5 mm)"
+  },
+  {
+   "name": "deflector",
+   "stl": "out_v2/stl_viewer/deflector.stl",
+   "material": "steel",
+   "group": "dome",
+   "explode": [
+    0,
+    0,
+    -40
+   ],
+   "label": "Deflector ring + posts (0.5 mm)"
+  },
+  {
+   "name": "basket",
+   "stl": "out_v2/stl_viewer/basket.stl",
+   "material": "steel",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    66
+   ],
+   "label": "Basket (perforated band, solid tray)"
+  },
+  {
+   "name": "mesh_sleeve",
+   "stl": "out_v2/stl_viewer/mesh_sleeve.stl",
+   "material": "steel_dark",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    112
+   ],
+   "label": "Mesh sleeve"
+  },
+  {
+   "name": "cart_pleats_carbon",
+   "stl": "out_v2/stl_viewer/cart_pleats_carbon.stl",
+   "material": "carbon",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    124
+   ],
+   "label": "Pleated media (carbon-loaded part)"
+  },
+  {
+   "name": "cart_pleats",
+   "stl": "out_v2/stl_viewer/cart_pleats.stl",
+   "material": "filter",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    124
+   ],
+   "label": "Pleated media"
+  },
+  {
+   "name": "cart_frame",
+   "stl": "out_v2/stl_viewer/cart_frame.stl",
+   "material": "graphite",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    160
+   ],
+   "label": "Cartridge frame (charcoal: reads as shadow through the intake gap)"
+  },
+  {
+   "name": "cart_gasket",
+   "stl": "out_v2/stl_viewer/cart_gasket.stl",
+   "material": "silicone",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    170
+   ],
+   "label": "Cartridge gasket"
+  },
+  {
+   "name": "cart_pull_tab",
+   "stl": "out_v2/stl_viewer/cart_pull_tab.stl",
+   "material": "silicone_grey",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    170
+   ],
+   "label": "Pull tab"
+  },
+  {
+   "name": "shell_lower",
+   "stl": "out_v2/stl_viewer/shell_lower.stl",
+   "material": "black",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    186
+   ],
+   "label": "Pebble, lower ring"
+  },
+  {
+   "name": "vent_lip_lower",
+   "stl": "out_v2/stl_viewer/vent_lip_lower.stl",
+   "material": "black",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    196
+   ],
+   "label": "Vent lip insert, lower (dark)"
+  },
+  {
+   "name": "fan_deck",
+   "stl": "out_v2/stl_viewer/fan_deck.stl",
+   "material": "graphite",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    206
+   ],
+   "label": "Fan deck (bellmouth, bayonet hooks)"
+  },
+  {
+   "name": "struts",
+   "stl": "out_v2/stl_viewer/struts.stl",
+   "material": "graphite",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    214
+   ],
+   "label": "Struts (recessed, bridge the exhaust slot)"
+  },
+  {
+   "name": "impeller",
+   "stl": "out_v2/stl_viewer/impeller.stl",
+   "material": "fan",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    232
+   ],
+   "label": "Impeller (backward-curved)"
+  },
+  {
+   "name": "motor",
+   "stl": "out_v2/stl_viewer/motor.stl",
+   "material": "copper",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    250
+   ],
+   "label": "Motor"
+  },
+  {
+   "name": "top_plate",
+   "stl": "out_v2/stl_viewer/top_plate.stl",
+   "material": "graphite",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    262
+   ],
+   "label": "Top plate"
+  },
+  {
+   "name": "vent_lip_upper",
+   "stl": "out_v2/stl_viewer/vent_lip_upper.stl",
+   "material": "black",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    284
+   ],
+   "label": "Vent lip insert, upper (dark)"
+  },
+  {
+   "name": "shell_cap",
+   "stl": "out_v2/stl_viewer/shell_cap.stl",
+   "material": "black",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    300
+   ],
+   "label": "Pebble, upper cap"
+  },
+  {
+   "name": "pcb",
+   "stl": "out_v2/stl_viewer/pcb.stl",
+   "material": "pcb",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    320.0
+   ],
+   "label": "PCB (round, charger, driver, LEDs)"
+  },
+  {
+   "name": "handle_housing",
+   "stl": "out_v2/stl_viewer/handle_housing.stl",
+   "material": "black",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    330.0
+   ],
+   "label": "Grip housing (head + neck)"
+  },
+  {
+   "name": "usb_c",
+   "stl": "out_v2/stl_viewer/usb_c.stl",
+   "material": "steel",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    305.0
+   ],
+   "label": "USB-C receptacle"
+  },
+  {
+   "name": "cell_18650",
+   "stl": "out_v2/stl_viewer/cell_18650.stl",
+   "material": "cell",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    360.0
+   ],
+   "label": "18650 Li-ion cell"
+  },
+  {
+   "name": "button",
+   "stl": "out_v2/stl_viewer/button.stl",
+   "material": "satin",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    392.0
+   ],
+   "label": "Push button (flush, top face)"
+  },
+  {
+   "name": "light_on",
+   "stl": "out_v2/stl_viewer/light_on.stl",
+   "material": "lightpipe",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    385.0
+   ],
+   "label": "Speed light ring (lit segments)"
+  },
+  {
+   "name": "light_off",
+   "stl": "out_v2/stl_viewer/light_off.stl",
+   "material": "white",
+   "group": "module",
+   "explode": [
+    0,
+    0,
+    385.0
+   ],
+   "label": "Speed light ring (unlit segment)"
+  }
+ ],
+ "translate": [
+  0.0,
+  0.0,
+  94.5661
+ ],
+ "notes": "PanHalo V2 (grip handle). CAD origin is the glass top at the hole edge; meshes are translated by 'translate' so that the pan floor is z = 0 as viewer.js expects.",
+ "explode_scale": 0.45
+}

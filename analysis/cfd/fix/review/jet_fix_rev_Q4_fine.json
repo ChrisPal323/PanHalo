@@ -1,0 +1,138 @@
+{
+ "case": "fix_rev_Q4_fine",
+ "laminar": false,
+ "nozzle_bulk_speed_ms": 4.243417730126372,
+ "Re_gap_U_h_over_nu": 510.3309585789089,
+ "Re_hydraulic_U_2h_over_nu": 1020.6619171578178,
+ "profiles_normal_to_glass": [
+  {
+   "r_mm": 73.0,
+   "u_max_ms": 4.359,
+   "y_umax_mm": 1.581,
+   "half_width_mm": 2.452,
+   "Re_jet_umax_yhalf": 642.6,
+   "nut_over_nu_max_in_jet": 4.32,
+   "nut_over_nu_at_umax": 0.69,
+   "s_at_umax": 0.0,
+   "T_at_umax_C": 36.7,
+   "s_at_2yhalf": 0.463
+  },
+  {
+   "r_mm": 75.5,
+   "u_max_ms": 5.461,
+   "y_umax_mm": 1.281,
+   "half_width_mm": 1.822,
+   "Re_jet_umax_yhalf": 598.1,
+   "nut_over_nu_max_in_jet": 4.43,
+   "nut_over_nu_at_umax": 1.22,
+   "s_at_umax": 0.0,
+   "T_at_umax_C": 36.6,
+   "s_at_2yhalf": 0.394
+  },
+  {
+   "r_mm": 77.0,
+   "u_max_ms": 5.4,
+   "y_umax_mm": 1.251,
+   "half_width_mm": 1.822,
+   "Re_jet_umax_yhalf": 591.4,
+   "nut_over_nu_max_in_jet": 3.7,
+   "nut_over_nu_at_umax": 1.57,
+   "s_at_umax": 0.0,
+   "T_at_umax_C": 36.6,
+   "s_at_2yhalf": 0.417
+  },
+  {
+   "r_mm": 80.0,
+   "u_max_ms": 5.287,
+   "y_umax_mm": 1.161,
+   "half_width_mm": 1.882,
+   "Re_jet_umax_yhalf": 598.2,
+   "nut_over_nu_max_in_jet": 2.87,
+   "nut_over_nu_at_umax": 1.62,
+   "s_at_umax": 0.0,
+   "T_at_umax_C": 36.6,
+   "s_at_2yhalf": 0.404
+  },
+  {
+   "r_mm": 85.0,
+   "u_max_ms": 5.062,
+   "y_umax_mm": 1.071,
+   "half_width_mm": 2.002,
+   "Re_jet_umax_yhalf": 608.6,
+   "nut_over_nu_max_in_jet": 6.11,
+   "nut_over_nu_at_umax": 1.15,
+   "s_at_umax": 0.002,
+   "T_at_umax_C": 36.8,
+   "s_at_2yhalf": 0.373
+  },
+  {
+   "r_mm": 90.0,
+   "u_max_ms": 4.611,
+   "y_umax_mm": 0.981,
+   "half_width_mm": 2.182,
+   "Re_jet_umax_yhalf": 601.5,
+   "nut_over_nu_max_in_jet": 9.51,
+   "nut_over_nu_at_umax": 1.01,
+   "s_at_umax": 0.0093,
+   "T_at_umax_C": 37.6,
+   "s_at_2yhalf": 0.354
+  },
+  {
+   "r_mm": 100.0,
+   "u_max_ms": 3.581,
+   "y_umax_mm": 0.861,
+   "half_width_mm": 3.023,
+   "Re_jet_umax_yhalf": 635.6,
+   "nut_over_nu_max_in_jet": 10.36,
+   "nut_over_nu_at_umax": 1.6,
+   "s_at_umax": 0.0387,
+   "T_at_umax_C": 40.8,
+   "s_at_2yhalf": 0.384
+  },
+  {
+   "r_mm": 110.0,
+   "u_max_ms": 3.294,
+   "y_umax_mm": 1.071,
+   "half_width_mm": 9.508,
+   "Re_jet_umax_yhalf": 1805.6,
+   "nut_over_nu_max_in_jet": 7.89,
+   "nut_over_nu_at_umax": 2.35,
+   "s_at_umax": 0.1123,
+   "T_at_umax_C": 44.1,
+   "s_at_2yhalf": 0.319
+  },
+  {
+   "r_mm": 115.0,
+   "u_max_ms": 3.042,
+   "y_umax_mm": 1.431,
+   "half_width_mm": 10.649,
+   "Re_jet_umax_yhalf": 1855.1,
+   "nut_over_nu_max_in_jet": 7.49,
+   "nut_over_nu_at_umax": 2.66,
+   "s_at_umax": 0.1477,
+   "T_at_umax_C": 45.3,
+   "s_at_2yhalf": 0.319
+  },
+  {
+   "r_mm": 118.0,
+   "u_max_ms": 2.818,
+   "y_umax_mm": 1.822,
+   "half_width_mm": 11.55,
+   "Re_jet_umax_yhalf": 1857.8,
+   "nut_over_nu_max_in_jet": 10.14,
+   "nut_over_nu_at_umax": 2.53,
+   "s_at_umax": 0.1618,
+   "T_at_umax_C": 45.9,
+   "s_at_2yhalf": 0.319
+  }
+ ],
+ "nozzle_nut_over_nu_max": 4.904259220581243,
+ "nozzle_nut_over_nu_mean": 1.5487080743860935,
+ "dome_nut_over_nu_volmean": 11.371342030412023,
+ "dome_nut_over_nu_max": 35.729191005329064,
+ "yplus_glass_mean_max": [
+  1.020672767781762,
+  2.136390415
+ ],
+ "yplus_cap_max": 2.892522348
+}

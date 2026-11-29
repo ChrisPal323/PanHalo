@@ -1,0 +1,345 @@
+
+==============================================================================
+1. Boost output voltage (TPS61088, FB divider)
+==============================================================================
+VREF 1.204 V [WEB]; R_top 200 k, R_bot 22 k (1 %)
+VOUT = VREF x (1 + Rt/Rb) = 12.149 V
+with VREF 1.186-1.222 V (+-1.5 %, est.) and 1 % resistors: 11.75 to 12.56 V (blower rated 10.8-13.2 V [R2])
+divider current 55 uA, 0.66 mW
+
+==============================================================================
+2. Currents: cell -> head -> cable -> power board -> boost (per fan setting)
+==============================================================================
+series resistance cell to boost input 108 mOhm (cell 35, head 35, cable 33, board 5)
+setting                 P_fan  cell V   I in  V board  (eta central 0.9)
+Low clean                 3.1    4.00   0.88     3.90
+Low clean                 3.1    3.70   0.96     3.60
+Low clean                 3.1    3.50   1.02     3.39
+Low clean                 3.1    3.30   1.08     3.18
+Low clean                 3.1    3.10   1.16     2.97
+Low filter due            4.4    4.00   1.27     3.86
+Low filter due            4.4    3.70   1.38     3.55
+Low filter due            4.4    3.50   1.46     3.34
+Low filter due            4.4    3.30   1.56     3.13
+Low filter due            4.4    3.10   1.67     2.92
+Medium clean              5.7    4.00   1.66     3.82
+Medium clean              5.7    3.70   1.81     3.50
+Medium clean              5.7    3.50   1.92     3.29
+Medium clean              5.7    3.30   2.06     3.08
+Medium clean              5.7    3.10   2.21     2.86
+Medium filter due         7.7    4.00   2.28     3.75
+Medium filter due         7.7    3.70   2.49     3.43
+Medium filter due         7.7    3.50   2.66     3.21
+Medium filter due         7.7    3.30   2.86     2.99
+Medium filter due         7.7    3.10   3.09     2.77
+High (8 W cap)            8.0    4.00   2.37     3.74
+High (8 W cap)            8.0    3.70   2.60     3.42
+High (8 W cap)            8.0    3.50   2.78     3.20
+High (8 W cap)            8.0    3.30   2.99     2.98
+High (8 W cap)            8.0    3.10   3.23     2.75
+Firmware limits [ARCH 5.10]: High only above 3.50 V, Low only below 3.30 V, stop 3.10 V (user) / 3.00 V.
+So the real worst case is High at 3.5 V and Medium filter-due at 3.3 V:
+  High at 3.5 V          eta central    : I = 2.78 A, V_board = 3.20 V
+  High at 3.5 V          eta pessimistic: I = 2.88 A, V_board = 3.19 V
+  Medium due at 3.3 V    eta central    : I = 2.86 A, V_board = 2.99 V
+  Medium due at 3.3 V    eta pessimistic: I = 2.97 A, V_board = 2.98 V
+  Low due at 3.1 V       eta central    : I = 1.67 A, V_board = 2.92 V
+  Low due at 3.1 V       eta pessimistic: I = 1.74 A, V_board = 2.91 V
+
+Fault case: firmware cap lost, the fan pulls the eFuse limit (max 0.838 A at 12.15 V = 10.2 W):
+  cell 4.2 V: I = 3.02 A, V_board = 3.87 V
+  cell 3.5 V: I = 3.78 A, V_board = 3.09 V
+  cell 3.1 V: I = 4.47 A, V_board = 2.62 V
+Worst input current used for copper and contacts: 4.47 A (the head's 5 A fuse is the backstop)
+
+==============================================================================
+3. Boost: duty, inductor ripple, peak current, current limit
+==============================================================================
+L 3.3 uH (-20 %), f_sw 500 kHz
+case                                   D   I_in  dI p-p   I_pk I_valley
+Low 3.1 W, Vin 3.6 V               0.742   0.99    2.02   2.00    -0.02
+Medium 5.7 W, Vin 3.4 V            0.757   1.93    1.95   2.90     0.95
+Medium due 7.7 W, Vin 2.95 V       0.789   3.00    1.76   3.88     2.12
+High 8 W, Vin 3.15 V               0.774   2.92    1.85   3.84     2.00
+High 8 W, Vin 2.9 V                0.792   3.17    1.74   4.04     2.30
+eFuse max 10.2 W, Vin 2.75 V       0.803   4.25    1.67   5.09     3.42
+
+R_ILIM 150 k: I_LIM (peak, forced PWM) = 1.19e6/R - 1.6 = 6.33 A typ, 5.03 A min, 7.43 A max  [WEB: E2E FAQ; offsets -1.3 / +1.1 A]
+normal worst peak (8 W, 2.9 V, L -20 %) 4.04 A < min limit 5.03 A : OK
+eFuse-max corner peak 5.09 A vs min limit 5.03 A: the boost may limit only in this double-fault corner (output then droops; no damage)
+inductor Isat 9.5 A > max limit 7.43 A : OK (margin 2.07 A)
+
+==============================================================================
+4. Output capacitor, right-half-plane zero, compensation (type II on COMP)
+==============================================================================
+C_out 40 uF nominal, about 18 uF effective at 12 V (est.)
+  Medium due 7.7 W, Vin 2.95 V   output ripple    56 mV p-p, cap ripple current 1.22 A rms
+  High 8 W, Vin 3.15 V           output ripple    57 mV p-p, cap ripple current 1.22 A rms
+  High 8 W, Vin 2.9 V            output ripple    58 mV p-p, cap ripple current 1.29 A rms
+crossover target 6 kHz; R_C = 2 pi Vout Rsense fc Cout / ((1-D) Vref Gea) = 11.8 k -> 10 k used
+  Vin 2.75 V, P  3.1 W: f_c   4.2 kHz, f_RHPZ   95.3 kHz, ratio 22.5
+  Vin 2.75 V, P  8.0 W: f_c   4.2 kHz, f_RHPZ   36.9 kHz, ratio  8.7
+  Vin 2.75 V, P 10.2 W: f_c   4.2 kHz, f_RHPZ   29.0 kHz, ratio  6.8
+  Vin 3.30 V, P  3.1 W: f_c   5.1 kHz, f_RHPZ  137.2 kHz, ratio 27.0
+  Vin 3.30 V, P  8.0 W: f_c   5.1 kHz, f_RHPZ   53.2 kHz, ratio 10.5
+  Vin 3.30 V, P 10.2 W: f_c   5.1 kHz, f_RHPZ   41.8 kHz, ratio  8.2
+  Vin 4.20 V, P  3.1 W: f_c   6.5 kHz, f_RHPZ  222.3 kHz, ratio 34.3
+  Vin 4.20 V, P  8.0 W: f_c   6.5 kHz, f_RHPZ   86.1 kHz, ratio 13.3
+  Vin 4.20 V, P 10.2 W: f_c   6.5 kHz, f_RHPZ   67.7 kHz, ratio 10.5
+load pole at 8 W 958 Hz; C_C = Ro Cout / (2 Rc) = 16.6 nF -> 22 nF used (zero at 723 Hz)
+C_P = 100 pF: high-frequency pole at 159 kHz
+If Rsense or Gea differ by 2x from the recalled values, f_c moves to 2.5-12 kHz; the RHPZ stays above
+about 34 kHz, so the phase margin stays above about 45 deg (est.).
+soft start: C_SS 22 nF, I_SS 5 uA [WEB] -> t_SS = C Vref / I = 5.3 ms
+inrush into C_out during soft start 41 mA (plus the fan ramp)
+
+==============================================================================
+5. eFuse TPS259621 on the 12 V fan line: current limit that holds the fan to the 8 W rule
+==============================================================================
+ILM data points [WEB]: 453 Ohm -> 2.01 A, 909 Ohm -> 1.01 A, 7.87 kOhm -> 0.13 A; fit I = 904.5/R + 0.005
+  R_ILM 1100 Ohm: I_LIM 0.827 A (+-10.4 %: 0.741-0.913 A) -> fan power at 12.15 V 9.0-11.1 W
+  R_ILM 1200 Ohm: I_LIM 0.759 A (+-10.4 %: 0.680-0.838 A) -> fan power at 12.15 V 8.3-10.2 W
+  R_ILM 1300 Ohm: I_LIM 0.701 A (+-10.4 %: 0.628-0.774 A) -> fan power at 12.15 V 7.6-9.4 W
+chosen 1.2 kOhm: lowest limit 8.26 W > 8.0 W cap (the firmware's cap never meets it); highest 10.2 W
+fast trip (short circuit) at about 1.5 x I_LIM = 1.14 A [WEB]
+normal loss at 8 W: I^2 R = 39 mW (89 mOhm [WEB LCSC])
+
+==============================================================================
+6. Boost losses into the plate (blower era, plate 80 / 95 / 110 C; revision C: see section 16)
+==============================================================================
+at High (8 W) with I_in 2.78 A: IC 0.35 W, inductor 0.17 W, eFuse 0.039 W, shunt 0.009 W, XH contacts 0.08 W, copper 0.039 W -> 0.69 W into the board/plate
+overall boost efficiency implied: 0.933 (0.87-0.92 used elsewhere)
+part                                                                       80     95    110  rating
+boost junction (25 K/W to plate, 18-35)                                    89    104    119  TPS61088-Q1 grade 1: TA 125, TJ 150 C [WEB]; commercial TJ 125
+inductor body (40 K/W, est.)                                               87    102    117  125 C incl. self-heating
+eFuse junction (45 K/W, est.)                                              82     97    112  TJ 125 C
+INA219, LM75, small parts (+5 K over plate from the board's heat, est.)     85    100    115  125 C
+Note: the plate reaches 110 C only in a fan-off soak or a hot wake, when the fan restarts at Low
+(boost loss about 0.14 W, junction about 110 + 4 = 114 C). At High the plate is cooled by
+the exhaust (63 C gas at High over a 230 C pan [ARCH 4.3]); 95 C is a pessimistic plate value then.
+
+==============================================================================
+7. Copper widths (IPC-2221 outer layer, 1 oz = 35 um)
+==============================================================================
+  VBAT_SW / GND input, design 4.5 A          10 K rise:  2.39 mm   20 K rise:  1.57 mm
+  VBAT_SW normal worst 3.3 A                 10 K rise:  1.56 mm   20 K rise:  1.02 mm
+  switch node peak 7.4 A (rms about 4 A)     10 K rise:  2.03 mm   20 K rise:  1.33 mm
+  12 V fan line 0.9 A                        10 K rise:  0.26 mm   20 K rise:  0.17 mm
+  signals                                    10 K rise:  0.00 mm   20 K rise:  0.00 mm
+Used: input VBAT_SW and GND as copper pours (top 6 mm wide or more, plus the bottom GND plane);
+12 V fan path 1.0 mm tracks; signals 0.2-0.25 mm.
+Vias: one 0.3 mm via (20 um plating) carries about 1 A (rec); input current 4.5 A -> 6 vias or more per layer change (pours on both layers, so few changes are needed).
+
+==============================================================================
+8. INA219 settings for the firmware (U3, address 0x40)
+==============================================================================
+shunt 20 mOhm 1 %; PGA /1 (+-40 mV -> 2.0 A full scale); BRNG 16 V
+Current_LSB 50 uA -> CAL = trunc(0.04096 / (Current_LSB x Rshunt)) = 40960 (0xA000); Power_LSB = 20 x Current_LSB = 1.0 mW
+at 8 W: shunt voltage 13.2 mV, current register 13169, power register 8000
+Bus voltage is read at IN- = +12V_FAN (after the thermostat): 0 V with FAN_EN high = thermostat open or eFuse off.
+
+==============================================================================
+9. Signal networks (revision C; the tach and FG path is in section 20)
+==============================================================================
+PWM (spare blower, bench): Q1 2N7002 open drain on the blower's PWM wire; gate 100 Ohm series, 100 k pull-down;
+  FAN_PWM high = blower PWM wire low = 0 % duty (inverted); the blower's own pull-up sets the high.
+PWM to the motor driver: FAN_PWM through 10 k to SPEED/WAKE, 100 k to GND (section 21).
+PWM to the ESC fall-back: FAN_PWM through 1 k to J8 pin 1 (section 21).
+CART: 1 k series from the Hall output to the cable; pull-up 100 k at the head [ARCH]; no capacitor and no clamp
+  on CART, because a shorted capacitor or clamp would read 'cartridge present' (unsafe failure).
+Hall supply: 100 Ohm 0603 in series: 0.50 mV drop at the Hall's 5 uA average (TMAG5231, est.);
+  a short in the Hall cable -> 33 mA, 0.11 W in a 0.1 W 0603 for as long as the fault lasts:
+  the resistor may open (safe: the tab is then unpowered and CART reads 'no cartridge'); +3V3_SW stays up.
+FAN_EN: 100 k pull-down here (and at the head) [ARCH]; it enables the boost, the eFuse and (through Q3) the
+  MCF8316A's bridge. The LM75 OS output is not used (its 80 C power-up limit would block the fan in a hot wake).
+
+==============================================================================
+10. Exhaust probe (divider at the head: 47 k to +3V3 [ARCH 5.6]), reference values
+==============================================================================
+    20 C: probe   125.35 k, NTC_EXH 2.400 V
+    25 C: probe   100.00 k, NTC_EXH 2.245 V
+    72 C: probe    16.46 k, NTC_EXH 0.856 V
+    85 C: probe    10.87 k, NTC_EXH 0.620 V
+   110 C: probe     5.29 k, NTC_EXH 0.334 V
+   120 C: probe     4.07 k, NTC_EXH 0.263 V
+   150 C: probe     2.00 k, NTC_EXH 0.134 V
+
+==============================================================================
+11. ADS1115 (U5, 0x49): the exhaust probe read on this board, ratiometric, against the local ground
+==============================================================================
+The fan's return current flows through the cable's two ground wires and lifts this board's ground above the
+head's. The probe's lower end is on this board's ground, its pull-up at the head: the head's ADC reads high.
+  return 1 A, offset   16 mV, exhaust  72 C: head reads   71.4 C (error  -0.6 K)
+  return 1 A, offset   16 mV, exhaust 150 C: head reads  144.9 C (error  -5.1 K)
+  return 2 A, offset   32 mV, exhaust  72 C: head reads   70.9 C (error  -1.1 K)
+  return 2 A, offset   32 mV, exhaust 150 C: head reads  140.5 C (error  -9.5 K)
+  return 3 A, offset   48 mV, exhaust  72 C: head reads   70.3 C (error  -1.7 K)
+  return 3 A, offset   48 mV, exhaust 150 C: head reads  136.4 C (error -13.6 K)
+On this board the ADS1115 measures AIN0 = NTC_EXH and AIN1 = +3V3_SW, both against its own ground.
++3V3_SW comes from the head's +3V3 through Q4 (about 1 mV drop at 5 mA) and its own cable wire (no ground-current
+error on a supply wire carrying 5 mA): so V(AIN1) = 3.3 - offset and V(AIN0) = (3.3 - offset) x Rp/(Rp + 47 k).
+  Rp = 47 k x V0 / (V1 - V0): the offset cancels exactly; the error is the 47 k tolerance (1 %, about 0.25 K at
+  150 C) and the probe's own +-1 %.
+Resolution, PGA +-4.096 V (LSB 125 uV) for AIN1 and for AIN0 above 1 V; PGA +-1.024 V (31 uV) below 1 V;
+PGA +-0.256 V (7.8 uV) below 0.25 V:
+    25 C: probe   100.00 k, AIN0 2.245 V,  32.04 mV/K, resolution    3.9 mK
+    72 C: probe    16.46 k, AIN0 0.856 V,  20.79 mV/K, resolution    1.5 mK
+   120 C: probe     4.07 k, AIN0 0.263 V,   6.10 mV/K, resolution    5.1 mK
+   150 C: probe     2.00 k, AIN0 0.134 V,   2.81 mV/K, resolution    2.8 mK
+   200 C: probe     0.74 k, AIN0 0.051 V,   0.88 mV/K, resolution    8.8 mK
+AIN2 = TSTAT_A (eFuse output) through 100 k / 22 k: 12.15 V -> 2.191 V; tells 'eFuse on, thermostat open' (TSTAT_A 12 V, +12V_FAN 0 V)
+  from 'eFuse off or tripped' (both 0 V). Load 0.1 mA. If +3V3_SW is off while TSTAT_A is up (it cannot be:
+  FAN_EN needs +3V3_SW), the pin's clamp would take 0.10 mA: harmless.
+AIN3 = VBAT_SW through 100 k / 100 k: 4.2 V -> 2.10 V. With the head's battery reading and the INA219's fan power,
+  the firmware sees the drop along head path + cable at a known current: a contact that loosens in the heat
+  shows as a rising resistance before it overheats (log it; warn above 1.5 x the first-run value).
+Input RC: 1 k + 100 nF on AIN0 (0.1 ms; the head's 100 nF is at the other end of the wire), 1 k + 10 nF on AIN1,
+  AIN2 and AIN3 (dividers already high-impedance; 10 nF holds the sampling charge).
+
+==============================================================================
+12. Hall board: field at the TMAG5231C1D from the chimney magnet (N42SH 3.18 x 1.59 mm)
+==============================================================================
+on axis, 4.3 mm above the magnet's face: 17.8 mT at 25 C; 15.8 mT at 120 C
+  laterally 0.5 mm off the axis: x 0.97 -> 15.3 mT at 120 C
+  laterally 1.0 mm off the axis: x 0.89 -> 14.1 mT at 120 C
+  laterally 1.5 mm off the axis: x 0.78 -> 12.3 mT at 120 C
+  0.3 mm further away (pocket, tab and part tolerances): 13.4 mT at 120 C
+  0.5 mm further away (pocket, tab and part tolerances): 12.1 mT at 120 C
+worst locked case (1.0 mm off, 0.5 mm further, 120 C): 11.0 mT
+TMAG5231C1D: B_OP 2.0 / 3.0 / 4.0 mT (min/typ/max at 25 C) [WEB]; hysteresis 0.8 mT typ [WEB] -> B_RP about
+  2.2 mT typ, 1.0 mT min (est., the B_RP table and the drift over temperature were not read: UNCONFIRMED)
+  margin locked: 11.0 / 4.0 = 2.8 x
+cartridge unlocked (turned 20 deg): magnet 11.5 mm away -> |Bz| 0.33 mT at 25 C; margin to B_RP min 3.0 x
+  (the B1D version, 1.9-3.8 mT, would leave only about 1.1 x here; C1D is chosen for the balance)
+Sampling 20 Hz [WEB]: the switch reacts within about 50 ms of the cartridge turning. Supply current about
+  1-2 uA average at 20 Hz (est.).
+
+==============================================================================
+13. Hot wake: the fan must start on a hot board to remove the heat
+==============================================================================
+board at 110 C, fan restarts at Low: boost loss about 0.14 W -> junction 113 C (TPS61088-Q1 TJ max 150 C [WEB grade 1]: margin 37 K; commercial TPS61088: +12 K)
+board at 120 C, fan restarts at Low: boost loss about 0.14 W -> junction 123 C (TPS61088-Q1 TJ max 150 C [WEB grade 1]: margin 27 K; commercial TPS61088: +2 K)
+eFuse at Low: 0.26 A x 0.089 Ohm x 0.26 A = 6 mW -> junction = board temperature (TJ 125 C spec):
+  the board itself must stay at or below 120 C; this is the design envelope (ruling: parts rated 125 C).
+
+==============================================================================
+14. Cable header J1 (JST XH, 12-way): contact heating
+==============================================================================
+  Medium due at 3.3 V: 2.97 A on two contacts -> 1.49 A each; 4 contacts x 10 mOhm (max, rec) -> 88 mW in the header
+  High at 3.5 V: 2.88 A on two contacts -> 1.44 A each; 4 contacts x 10 mOhm (max, rec) -> 83 mW in the header
+  XH rating 3 A per contact, -25 to +85 C including the rise [R2, rec]: 1.5 A per contact is half the rating,
+  but the board end sits at 80-110 C, above the 85 C rating: an open item for the lead (section 9 of DESIGN.md).
+
+==============================================================================
+15. MCF8316A and motor: currents and losses at the fan's operating points (estimates)
+==============================================================================
+Motor: KV 1490, Rm(line-line) 0.21 Ohm (est.), no-load loss 4.3 W at 14900 rpm scaled with speed^1.5 [R3 method]. Driver: one switch 47.5 mOhm at 25 C (+0.4 %/K), slew 125 V/us, PWM 40 kHz (est. settings).
+point                                 rpm shaft W I_ph rms  MCF W  P_in W I_bus A
+Induction Low clean                  4276    1.10     0.50   0.22    2.08    0.17
+Induction Medium clean               5092    1.96     0.67   0.30    3.29    0.27
+Induction Medium filter due          5866    3.51     0.95   0.44    5.35    0.44
+Induction High clean                 6720    4.71     1.09   0.53    6.99    0.58
+Gas 125 C Medium due (rough)         6974    5.02     1.12   0.54    7.41    0.61
+Gas 125 C High clean                 8147    7.05     1.31   0.69   10.13    0.83
+Gas 125 C High due (central)         9206    8.81     1.44   0.79   12.47    1.03
+At the 8 W cap (the firmware's measured cap; the eFuse's hardware limit is 8.4-10.3 W):
+  gas High, filter due, held at 8.0 W: 7813 rpm, shaft 5.39 W, phase current 1.09 A rms, MCF8316A loss 0.53 W, bus current 0.66 A
+  sensitivity: PWM 25 kHz, slew 125 V/us -> MCF8316A loss 0.48 W
+  sensitivity: PWM 40 kHz, slew 50 V/us -> MCF8316A loss 0.74 W
+  sensitivity: PWM 75 kHz, slew 125 V/us -> MCF8316A loss 0.65 W
+  sensitivity: PWM 75 kHz, slew 50 V/us -> MCF8316A loss 1.04 W
+Design value for the heat budget: 1.0 W in the MCF8316A at the 8 W cap (covers 75 kHz at 125 V/us).
+
+==============================================================================
+16. Temperatures at plate 80 / 110 / 125 C (gas case: lead's working figure 27 Nov)
+==============================================================================
+Thermal resistances to the plate (est.): MCF8316A 17.4 K/W (24 vias 8.6), TPS61088 35.3 K/W (8 vias 25.8), gap pad k 1.5 W/mK 0.4 mm
+part                                           loss W     80    110    125  limit  rating
+U6 MCF8316A junction                             1.00    100    130    145    150  TA -40..125 C, TJ -40..150 C [WEB]
+U1 TPS61088-Q1 junction                          0.35     95    125    140    150  grade 1: TA 125, TJ 150 C [WEB]
+L1 3.3 uH inductor (body)                        0.21     90    120    135    125  125 C incl. self-heating [WEB DigiKey]  OVER at 125
+U2 TPS259621 eFuse junction                      0.06     85    115    130    125  TJ -40..125 C recommended [WEB]  OVER at 125
+U3 INA219, U4 LM75B, U5 ADS1115 (mW)             0.00     83    113    128    125  TA 125 C (INA219, ADS1115 rec; LM75B [WEB])  OVER at 125
+Q1-Q5 2N7002 (uW-mW)                             0.00     83    113    128    150  TJ 150 C [rec]
+Ceramic capacitors X7R                           0.00     83    113    128    125  X7R: -55..125 C  OVER at 125
+Thick-film resistors, shunt                      0.00     83    113    128    155  -55..155 C [rec]
+J3/J7 DEGSON 15EDGRC-3.5 + plugs (PA66)          0.00     83    113    128    105  -40..105 C [WEB]  OVER at 125
+J1, J5 JST XH; J4 JST PH; J2/J8 pin headers      0.00     83    113    128     85  XH/PH -25..85 C incl. self-heating [R2, rec]; headers 105 C [rec]  OVER at 125
+Heat into the plate at the 8 W cap: about 1.71 W (MCF 1.0, boost IC 0.35, inductor 0.21, eFuse, shunt, contacts). The plate touches the board only on its islands (about 373 mm2 of gap pad); the mean rise across the pad is 1.2 K: the board follows the plate; the hot spots above matter.
+  gap pad k 1.5 W/mK: MCF8316A junction at a 125 C plate = 145 C at 1.0 W, 137 C at 0.53 W (40 kHz, 125 V/us)
+  gap pad k 3.0 W/mK: MCF8316A junction at a 125 C plate = 143 C at 1.0 W, 136 C at 0.53 W (40 kHz, 125 V/us)
+The board cannot run cooler than the plate it sits on: at 125 C the power ICs stay inside their 150 C junction
+ratings, while the small ICs, the X7R capacitors, the eFuse, the inductor and above all the connectors are at or
+above their ratings (rows marked OVER). DESIGN.md section 7 and the issues for the lead say what follows.
+
+==============================================================================
+17. Motor start-up and speed-up against the eFuse (8 W rule)
+==============================================================================
+Start (align / open loop) with a phase current limit of 2 A (est. setting): copper loss 0.63 W + driver 0.32 W + supply 0.1 W -> bus current 0.09 A: far below the eFuse's 0.69 A.
+Speed-up: rotor inertia J about 1.5e-05 kg m2 (est.). Extra power at the top of a linear ramp = J w alpha
+(it comes on top of the air's power at that speed, and the 8.4 W lowest eFuse limit leaves only 0.4 W over the cap):
+  0 -> 7813 rpm in  1.0 s ( 7813 rpm/s): +10.04 W at the end of the ramp
+  0 -> 7813 rpm in  2.0 s ( 3907 rpm/s): + 5.02 W at the end of the ramp
+  0 -> 7813 rpm in  5.0 s ( 1563 rpm/s): + 2.01 W at the end of the ramp
+  0 -> 7813 rpm in 10.0 s (  781 rpm/s): + 1.00 W at the end of the ramp
+  0 -> 7813 rpm in 20.0 s (  391 rpm/s): + 0.50 W at the end of the ramp
+So near the cap the speed-up must be slow: the firmware's measured cap (INA219, 1 Hz loop) includes the acceleration
+power, and the chip's closed-loop acceleration is set to 400 rpm/s or less (+0.5 W at 7,800 rpm). If the eFuse
+limits all the same, VM sags, the chip's speed loop saturates, the eFuse heats and retries (TPS259621): a slower
+start, no damage. The start itself (align, open loop) takes under 0.1 A from the 12 V rail.
+Kinetic energy at 7813 rpm: 5.0 J. A fast commanded slow-down would
+pump it back into VM: the chip's anti-voltage-surge (AVS) must stay on and deceleration must be slower than the
+wheel's own coast-down (it loses about 7 W to the air at the top speed). See DESIGN.md 3.13.
+
+==============================================================================
+18. MCF8316A supply capacitors (VM = +12V_FAN)
+==============================================================================
+  PWM 25 kHz: VM ripple about 1.14 V p-p with 13.5 uF effective (+ the boost side's capacitors behind about 0.25 Ohm, not counted)
+  PWM 40 kHz: VM ripple about 0.72 V p-p with 13.5 uF effective (+ the boost side's capacitors behind about 0.25 Ohm, not counted)
+  PWM 75 kHz: VM ripple about 0.38 V p-p with 13.5 uF effective (+ the boost side's capacitors behind about 0.25 Ohm, not counted)
+Capacitor ripple current about 0.60 A rms shared by three 1206 parts (each rated about 2 A rms, rec)
+Charge pump: 47 nF 50 V X7R between CPH and CPL (rated >= 2 x VM [WEB]); 1 uF 16 V X7R from CP to VM [WEB].
+AVDD and DVDD: 1 uF X7R each (16 V parts: about 0.85 uF left at 3.3 V, inside TI's 0.7-1.3 uF [WEB, MCF8316C note]).
+Buck: 22 uH (TI FAQ: 0-50 mA load; the datasheet says 22 uH for up to 20 mA [WEB]); the chip's own load only.
+  FB_BK capacitor: 2 x 10 uF 25 V X7R 1206 (about 17 uF at 3.3 V; TI pairs 22 uF with its buck [WEB]).
+
+==============================================================================
+19. Motor phase copper and the motor terminal
+==============================================================================
+  phase current at the 8 W cap (rms)                          1.09 A: 10 K rise outer 1 oz 0.34 mm
+  start-up limit (2 A peak -> 1.41 A rms)                     1.41 A: 10 K rise outer 1 oz 0.48 mm
+  chip's 8 A peak (short-circuit until its own protection acts)  8.00 A: 10 K rise outer 1 oz 5.29 mm
+Used: OUTA/B/C 1.0 mm on the top layer (plus a parallel 1.0 mm on the bottom where they run side by side).
+Motor terminal J7: DEGSON 15EDGRC-3.5-03P header + 15EDGK-3.5-03P plug, 8 A class (Phoenix MC 1,5 rating, rec),
+  wire 28-16 AWG (rec); the motor's leads are about 20 AWG (UNCONFIRMED, R3 4.4): fits.
+
+==============================================================================
+20. Speed pulse (FG) and the spare blower's tach on one wire (FAN_TACH)
+==============================================================================
+FAN_TACH: 10 k to +3V3_SW here; the blower's TACH_RAW: 10 k to +3V3_SW; Q2 (2N7002, gate on +3V3_SW) joins
+  them as a level shifter (drain TACH_RAW, source FAN_TACH). FG (open drain [WEB]) reaches FAN_TACH through 470 Ohm.
+  FG low, no blower: FAN_TACH = 3.3 x 470 / (470 + 5 k) = 0.28 V (ESP32 low below 0.83 V, rec): OK
+  FG sink current 0.60 mA (open-drain outputs sink several mA, rec)
+  Blower tach low (its open collector), FG released: Q2's body diode then channel pull FAN_TACH to about 0.1 V.
+  Nothing fitted / FG released: both lines high (3.3 V). No module ever holds the line low by being absent, which
+  is what revision B's inverting buffer did (absent blower -> buffer on -> FAN_TACH stuck low -> no FG).
+  12 V screwed onto TACH_RAW by mistake: Q2 off (VGS 0, VDS 8.7 V of 60 V); 0.87 mA back into
+  +3V3_SW through R11: the ESP32 pin and FG never see more than 3.3 V.
+  FG pull-up voltage limit 5.5 V [WEB]: 3.3 V used. Unpowered chip (VM 0 V): up to 0.32 mA into FG if it clamps to its own rail (harmless; the fan is off then).
+
+==============================================================================
+21. I2C to the MCF8316A through its own isolator; control pins
+==============================================================================
+Q4/Q5 2N7002: gates on AVDD (the chip's 3.3 V, present only while VM is up), sources on the chip side (4.7 k to AVDD),
+  drains on the cable-side bus (4.7 k to +3V3_SW at the head). VM off: VGS = 0, the bus never sees the unpowered chip.
+  Chip side low level when the head pulls low: about 0.1 V (head board calc 14 for the same circuit); AVDD load 1.4 mA (pull-ups) + 0.33 mA (nFAULT) + 0.33 mA (DRVOFF) = 2.1 mA
+SPEED/WAKE: FAN_PWM through 10 k, 100 k to GND: high = 3.3 x 100/110.5 = 2.99 V; an unpowered chip takes at most
+  0.26 mA (head board's advice: 10 k, not 0 Ohm).
+DRVOFF: 10 k to AVDD, Q3 (2N7002) to GND with its gate on FAN_EN (about 2.75 V high: head's 10 k against two 100 k):
+  Q3 on at VGS 2.75 V (threshold 1.0-2.5 V, rec) -> DRVOFF below 0.02 V even at 50 Ohm; FAN_EN low or Q3
+  open -> DRVOFF high -> all six FETs off (coast) [WEB]. BRAKE (active high [WEB]), DIR, EXT_WD, EXT_CLK: 10 k to GND.
+nFAULT: open drain [WEB], 10 k to AVDD, to test pad TP-MFLT only (no free cable pin); the ESP32 reads the same faults
+  from the chip's fault registers over I2C.
+ESC fall-back J8: FAN_PWM through 1 k to J8 pin 1 (servo pulse 1-2 ms at 50-400 Hz from the ESP32's LEDC);
+  pin 2 (the servo plug's red wire, the ESC's own 5 V output) is NOT connected; pin 3 GND. A plug pushed on
+  reversed puts only GND / signal on the wrong pins: no damage, no start.

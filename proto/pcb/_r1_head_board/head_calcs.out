@@ -1,0 +1,240 @@
+
+1. Charger BQ24075 set-points
+-----------------------------
+charge current set by ISET:            0.890 A   (R_ISET 1000 ohm), reached with ILIM_HI on
+charge current with ILIM_HI off (USB500 input limit, the default): about 0.41 A (0.475 A in minus about 0.06 A for the board)
+input limit, ILIM mode (EN2=1, EN1=0): 1.29 A   (R_ILIM 1200 ohm)
+input limit, default (EN2=0, EN1=1):   0.50 A class (USB500)  [DS-recalled truth table]
+safety timers: precharge 54 min, fast charge 9.1 h (R_TMR 68 k)
+  linear loss at VBUS 5.0 V, cell 3.0 V: 1.0 A -> 1.78 W, 0.5 A -> 0.83 W
+  linear loss at VBUS 5.0 V, cell 3.6 V: 1.0 A -> 1.25 W, 0.5 A -> 0.58 W
+  linear loss at VBUS 5.0 V, cell 4.0 V: 1.0 A -> 0.89 W, 0.5 A -> 0.41 W
+  linear loss at VBUS 5.25 V, cell 3.0 V: 1.0 A -> 2.00 W, 0.5 A -> 0.93 W
+  linear loss at VBUS 5.25 V, cell 3.6 V: 1.0 A -> 1.47 W, 0.5 A -> 0.68 W
+  linear loss at VBUS 5.25 V, cell 4.0 V: 1.0 A -> 1.11 W, 0.5 A -> 0.52 W
+TS window with a 10 k B3950 NTC: hot trip at R = 4000 ohm -> 47.2 C; cold trip at R = 28000 ohm -> 3.5 C
+   (for comparison, B 3380: 0.2 to 51.2 C)
+   (for comparison, B 3435: 0.5 to 50.8 C)
+   (for comparison, B 3950: 3.5 to 47.2 C)
+   (for comparison, B 4250: 4.9 to 45.5 C)
+TS at 25 C: 0.75 V
+
+2. Probe dividers (100K B3950) at the ESP32-C3 ADC
+--------------------------------------------------
+NTC_EXH, 47 k to +3V3 (exhaust)
+     19 C  R  131.27 k  V 2.430
+     25 C  R  100.00 k  V 2.245
+     45 C  R   43.48 k  V 1.586
+     50 C  R   35.88 k  V 1.429
+     72 C  R   16.46 k  V 0.856
+     85 C  R   10.87 k  V 0.620
+    110 C  R    5.29 k  V 0.334
+    120 C  R    4.07 k  V 0.263
+    150 C  R    2.00 k  V 0.134
+   divider current at most 70 uA (probe shorted); open probe reads 3.30 V
+NTC_CELL, 100 k to +3V3 (cell)
+      0 C  R  336.21 k  V 2.543  (above the ADC's calibrated range: reads as cold/open)
+      5 C  R  259.25 k  V 2.381
+     25 C  R  100.00 k  V 1.650
+     38 C  R   57.49 k  V 1.205
+     43 C  R   47.03 k  V 1.056
+     52 C  R   33.28 k  V 0.824
+     55 C  R   29.78 k  V 0.757
+     60 C  R   24.86 k  V 0.657
+   divider current at most 33 uA (probe shorted); open probe reads 3.30 V
+
+3. Ground offset in the exhaust reading while the fan runs (issue for the lead)
+-------------------------------------------------------------------------------
+   cell current 2.13 A -> cable GND drop 35.1 mV: a true 72 C reads   70.4 C
+   cell current 2.13 A -> cable GND drop 35.1 mV: a true 150 C reads  139.3 C
+   cell current 3.09 A -> cable GND drop 51.0 mV: a true 72 C reads   69.6 C
+   cell current 3.09 A -> cable GND drop 51.0 mV: a true 150 C reads  135.2 C
+
+4. Battery voltage divider (100 k / 100 k)
+------------------------------------------
+   cell 3.00 V -> ADC 1.500 V; divider current 15.0 uA
+   cell 3.30 V -> ADC 1.650 V; divider current 16.5 uA
+   cell 3.70 V -> ADC 1.850 V; divider current 18.5 uA
+   cell 4.20 V -> ADC 2.100 V; divider current 21.0 uA
+
+5. Series path, battery plug to cable pins 1-2 (High at the 8 W cap)
+--------------------------------------------------------------------
+   battery plug and header J1 (two contacts, est.)    6.0 mOhm ->    57 mW at 3.09 A
+   fuse F1, Littelfuse 0466005 (cold, est. 10-15)    12.0 mOhm ->   115 mW at 3.09 A
+   Q2 CSD17581Q3AT at Vgs 3.0-3.7 V (est.)            5.0 mOhm ->    48 mW at 3.09 A
+   Q1 CSD25402Q3A at Vgs -2.7 to -3.4 V (est. 9-13)  11.0 mOhm ->   105 mW at 3.09 A
+   copper incl. the ground return (section 6b)        6.0 mOhm ->    57 mW at 3.09 A
+   total 40.0 mOhm (architecture limit 35, target 22) -> 0.38 W at High, 0.18 W at Medium, 0.35 W at Medium with the filter due
+   cell and pack (35 mOhm): 0.33 W at High
+   voltage drop on the board path at High: 124 mV
+
+6. Copper width for the battery path (IPC-2221, outer layer, 1 oz)
+------------------------------------------------------------------
+   2.13 A: 0.85 mm for 10 K rise, 0.56 mm for 20 K
+   3.09 A: 1.42 mm for 10 K rise, 0.93 mm for 20 K
+   5.00 A: 2.77 mm for 10 K rise, 1.82 mm for 20 K
+   6.00 A: 3.56 mm for 10 K rise, 2.33 mm for 20 K
+   chosen (rev B, 4 layers): copper areas (pours) 2.4-4.7 mm wide for BAT_RAW_P, BAT_P, VBAT_SW and BAT_RAW_N; the return through the solid ground plane In1 and both outer ground pours
+
+6b. Copper resistance of the battery path as laid out (rev B; 1 oz outer 35 um, 0.5 oz inner 17.5 um)
+-----------------------------------------------------------------------------------------------------
+   BAT_RAW_P, J1 pin 1 to F1 (bottom, 2.6 x 12 mm)                                         2.27 mOhm
+   BAT_P, F1 to Q1's sources (bottom, 4 x 4 mm)                                            0.49 mOhm
+   VBAT_SW, Q1's drain to J2 pins 1-2 (bottom 4.7 mm and top 4.5 mm in parallel, 8 mm)     0.43 mOhm
+   BAT_RAW_N, J1 pin 2 to Q2's drain (top, 3.5 x 6 mm)                                     0.84 mOhm
+   GND return, J2 pins 3-4 to Q2 (In1 10 x 18 mm, outer pours in parallel, est.)           0.80 mOhm
+   Q2's four source vias (0.3 mm drill, 1.6 mm, 20 um plating)                             0.36 mOhm
+   total copper 5.2 mOhm (R_PATH uses 6)
+
+7. Q1 battery-rail switch: gate drive and soft start
+----------------------------------------------------
+   cell 3.0 V: final Vgs -2.73 V
+   cell 3.3 V: final Vgs -3.00 V
+   cell 3.7 V: final Vgs -3.36 V
+   cell 4.2 V: final Vgs -3.82 V
+   at 3.7 V: Miller current 0.23 mA -> VBAT_SW slew 4.8 V/ms, ramp 0.77 ms
+   inrush into 47 uF on the power board: 0.23 A
+   inrush into 100 uF on the power board: 0.48 A
+   inrush into 220 uF on the power board: 1.06 A
+   turn-off time constant 4.9 ms (the boost stops at the same moment, so Q1 carries no current while it turns off)
+   drive current while on: 34 uA; while off: 0
+
+8. +3V3_SW switch Q4 (AO3401A) soft start
+-----------------------------------------
+   final Vgs -3.00 V; slew 4.7 V/ms; inrush into 10 uF 47 mA
+
+9. FAN_EN net levels
+--------------------
+   MCU high: 3.24 V on the net (both 100 k pull-downs fitted); 3.27 V with the power board unplugged
+   MCU high against an interlock FET: 3.3 mA from the pin
+   MCU erased, in reset or download mode: pin high-impedance -> net 0 V (pull-downs)
+   Q_USB gate from VBUS (10 k / 22 k): 3.44 V at 5 V, 13.8 V with a 20 V fault (2N7002 is rated +-20 V)
+
+10. I2C rise time (4.7 k pull-ups)
+----------------------------------
+   head side (module, AW9523B, 2N7002 drains, traces): 159 ns (standard mode limit 1000 ns, fast mode 300 ns)
+   cable side (2N7002 sources, 150 mm cable, power-board chips): 319 ns (standard mode limit 1000 ns, fast mode 300 ns)
+
+11. Light ring (AW9523B constant-current LED mode)
+--------------------------------------------------
+   ISEL 1/1: full scale 37.00 mA, step 145 uA
+   ISEL 3/4: full scale 27.75 mA, step 108 uA
+   ISEL 1/2: full scale 18.50 mA, step 72 uA
+   ISEL 1/4: full scale 9.25 mA, step 36 uA
+   chosen: ISEL 1/2 (18.5 mA full scale): a white channel (4 LEDs in parallel) at 10 mA = DIM 138, 2.5 mA per LED; amber and red (one LED each) at 2.5 mA = DIM 35
+   white Vf 2.60 V at 2.5 mA: headroom left for the driver 0.62 V (33 ohm ballast)
+   white Vf 2.75 V at 2.5 mA: headroom left for the driver 0.47 V (33 ohm ballast)
+   white Vf 2.90 V at 2.5 mA: headroom left for the driver 0.32 V (33 ohm ballast)
+   white Vf 3.00 V at 2.5 mA: headroom left for the driver 0.22 V (33 ohm ballast)
+   amber/red Vf 1.90 V: headroom 1.23 V (68 ohm ballast)
+   amber/red Vf 2.00 V: headroom 1.13 V (68 ohm ballast)
+   amber/red Vf 2.10 V: headroom 1.03 V (68 ohm ballast)
+   worst power-up default (port driven low as a plain GPIO, about 25 ohm, no current control):
+     white channel, 4 LEDs: about 2 mA per LED, 9 mA into the port (LED ratings 20 mA or more)
+     amber or red LED: about 13 mA per LED, 13 mA into the port (LED ratings 20 mA or more)
+   all 18 LEDs at 2.5 mA: 45 mA, 148 mW from +3V3
+
+11b. Charger U2 heat and junction temperature while charging (fan off)
+----------------------------------------------------------------------
+   VBUS 5.0 V, cell 3.0 V, 0.89 A: 1.78 W -> junction 84 K above the head air (thermal regulation from about 125 C [DS-recalled])
+   VBUS 5.0 V, cell 3.6 V, 0.89 A: 1.25 W -> junction 59 K above the head air (thermal regulation from about 125 C [DS-recalled])
+   VBUS 5.0 V, cell 3.6 V, 0.41 A: 0.58 W -> junction 27 K above the head air (thermal regulation from about 125 C [DS-recalled])
+   VBUS 5.0 V, cell 4.0 V, 0.89 A: 0.89 W -> junction 42 K above the head air (thermal regulation from about 125 C [DS-recalled])
+
+11c. TPS63001 inductor and capacitors
+-------------------------------------
+   buck mode, VIN 4.9 V: ripple 0.33 A peak to peak
+   buck mode, VIN 4.2 V: ripple 0.21 A peak to peak
+   buck mode, VIN 3.7 V: ripple 0.11 A peak to peak
+   boost mode, VIN 3.0 V: ripple 0.08 A; inductor current at 0.45 A out 0.56 A + 0.04 A -> SWPA4030S2R2NT rated 2.95 A (listing): margin large
+   boost mode, VIN 2.8 V: ripple 0.13 A; inductor current at 0.45 A out 0.60 A + 0.06 A -> SWPA4030S2R2NT rated 2.95 A (listing): margin large
+   output: 2 x 22 uF 0805 X5R -> about 2 x 10 uF at 3.3 V after DC bias (est.), above the 15 uF class recommendation [DS-recalled]
+
+11d. USB input
+--------------
+   VBUS  4.00 V -> Q5 gate  2.75 V (2N7002: on above 2.5 V worst case, rated +-20 V)
+   VBUS  4.40 V -> Q5 gate  3.03 V (2N7002: on above 2.5 V worst case, rated +-20 V)
+   VBUS  5.00 V -> Q5 gate  3.44 V (2N7002: on above 2.5 V worst case, rated +-20 V)
+   VBUS  5.25 V -> Q5 gate  3.61 V (2N7002: on above 2.5 V worst case, rated +-20 V)
+   VBUS 20.00 V -> Q5 gate 13.75 V (2N7002: on above 2.5 V worst case, rated +-20 V)
+   SMAJ22A: stand-off 22 V, breakdown 24.4 V min, clamp 35.5 V at 11.3 A [DS-recalled class figures]; a 20 V fault does not reach it; the BQ24075 blocks above about 6.6 V and survives 28 V [DS-recalled]
+   JP1 fitted (bench): VBUS -> 10 k -> ground: 0.5 mA, 2.5 mW at 5 V
+
+12. 3.3 V rail TPS63001 load budget
+-----------------------------------
+   ESP32-C3 at 80 MHz, radio off (est.)                           25 mA
+   ESP32-C3 radio transmit peaks (if BLE used)                   350 mA
+   LED ring all on                                                45 mA
+   AW9523B                                                         1 mA
+   dividers and pull-ups                                           1 mA
+   +3V3_SW: Hall tab, INA219, LM75, tach and I2C pull-ups (est.)     10 mA
+   typical 82 mA, peak 432 mA; TPS63001 gives about 1 A in buck mode and about 0.8 A in boost mode from 2.4 V up [DS-recalled]: margin over 40 %
+
+13. Heat released in the head while the fan runs (adds to the cell's own)
+-------------------------------------------------------------------------
+   Medium               board path 0.18 W, cell and pack 0.16 W, electronics 0.11-0.18 W -> total 0.45-0.52 W
+   Medium, filter due   board path 0.35 W, cell and pack 0.30 W, electronics 0.11-0.18 W -> total 0.76-0.83 W
+   High at 8 W          board path 0.38 W, cell and pack 0.33 W, electronics 0.11-0.18 W -> total 0.83-0.90 W
+
+14. The power board's MCF8316A against the head board's FAN_PWM, FAN_TACH, FAN_EN and I2C
+-----------------------------------------------------------------------------------------
+   I2C addresses on the one bus (the isolator joins both halves whenever +3V3_SW is on):
+     0x58  AW9523B LED driver (head, controller side), AD0 = AD1 = GND
+     0x40  INA219 fan monitor (power board) [arch 5.6]
+     0x48  LM75B board temperature (power board) [arch 5.6]
+     0x49  ADS1115 exhaust ADC (power board rev B, ADDR to VDD)
+     0x01  MCF8316A fan driver (power board), default [DS-recalled, R3: 0x01, UNCONFIRMED]
+   clash: NONE  (0x01 lies in the I2C reserved block 0x00-0x07: a bus scanner may skip it; the ESP32-C3's I2C hardware addresses it normally [recalled])
+   cable side with the MCF8316A: about 110 pF, pull-up 4.7 k -> rise 438 ns (standard mode 1000 ns: OK; fast mode 300 ns: NO)
+   cable side with the MCF8316A: about 110 pF, pull-up 2.2 k -> rise 205 ns (standard mode 1000 ns: OK; fast mode 300 ns: OK)
+   -> the firmware runs the bus at 100 kHz (standard mode). 4.7 k stays: low-level margin through the 2N7002 isolator is better with less current (below)
+   2N7002 Vth 1.0 V: channel about   14 ohm -> controller-driven low on the cable side about 0.11 V (I2C VIL max 0.3 x 3.3 = 0.99 V)
+   2N7002 Vth 1.6 V: channel about   20 ohm -> controller-driven low on the cable side about 0.11 V (I2C VIL max 0.3 x 3.3 = 0.99 V)
+   2N7002 Vth 2.1 V: channel about   28 ohm -> controller-driven low on the cable side about 0.12 V (I2C VIL max 0.3 x 3.3 = 0.99 V)
+   2N7002 Vth 2.5 V: channel about   42 ohm -> controller-driven low on the cable side about 0.13 V (I2C VIL max 0.3 x 3.3 = 0.99 V)
+   FAN_PWM: GPIO21 push-pull 0 / 3.3 V through 470 ohm; MCF8316A SPEED as a PWM input: VIH about 1.5-2.2 V, PWM about 0.3-95 kHz [DS-recalled, UNCONFIRMED]; 25 kHz from LEDC is inside
+   GPIO21 idles HIGH while the boot ROM prints (and all the time with an erased chip): into an UNPOWERED MCF8316A the 470 ohm alone would allow up to 5.7 mA of injection; with 10 k on the power board 0.26 mA. FAN_EN is low then, so VM = 0 V and the motor cannot turn
+   FAN_TACH: FG (open drain) wired-OR with the blower's tach buffer, 10 k pull-up on the power board; head filter 1 k + 1 nF: rise tau 11 us, fall tau 1 us
+       4300 rpm: electrical    502 Hz -> FG (one pulse per electrical cycle, est.) half-period   997 us; the 5-tau rise uses   6 % of it; firmware's 100 us debounce OK
+      12000 rpm: electrical   1400 Hz -> FG (one pulse per electrical cycle, est.) half-period   357 us; the 5-tau rise uses  15 % of it; firmware's 100 us debounce OK
+      12850 rpm: electrical   1499 Hz -> FG (one pulse per electrical cycle, est.) half-period   334 us; the 5-tau rise uses  16 % of it; firmware's 100 us debounce OK
+   FAN_EN: unchanged. It enables Q1 here and the boost on the power board; the MCF8316A has VM only while it is high (all four hardware vetoes therefore stop Module W as they stop the blower)
+
+15. Gas case: inside of the grip head at up to 70 C (lead's working figure, 27 Nov)
+-----------------------------------------------------------------------------------
+   U1 ESP32-C3-WROOM-02-N4 module                                                75 C vs  85 C: margin   10 K  OK  [DS-recalled; the -H4 variant is rated 105 C, same pads]
+   U2 BQ24075 charger (no charging above 47 C; USB system current only)          77 C vs  85 C: margin    8 K  THIN  [DS-recalled]
+   U3 TPS63001 buck-boost                                                        73 C vs  85 C: margin   12 K  OK  [DS-recalled]
+   U4 AW9523B LED driver                                                         71 C vs  85 C: margin   14 K  OK  [DS-recalled]
+   U5 USBLC6-2SC6                                                                70 C vs 125 C: margin   55 K  OK  [DS-recalled]
+   Q1 CSD25402Q3A, Q2 CSD17581Q3A (junction 150 C)                               78 C vs 150 C: margin   72 K  OK  [DS-recalled; I^2 R at 3.1 A, 50 K/W on copper]
+   small MOSFETs AO3400A, AO3401A, 2N7002 (junction 150 C)                       71 C vs 150 C: margin   79 K  OK  [DS-recalled]
+   F1 Littelfuse 0466005 (with re-rating, below)                                 80 C vs 125 C: margin   45 K  OK  [DS-recalled]
+   LEDs KT-0603W, KT-0603R, Everlight 19-217                                     71 C vs  85 C: margin   14 K  OK  [recalled]
+   X5R capacitors (CL10A105, CL21A106, CL21A226)                                 70 C vs  85 C: margin   15 K  OK  [recalled; X7R parts 125 C]
+   0603 thick-film resistors (full power to 70 C)                                70 C vs 155 C: margin   85 K  OK  [recalled]
+   L1 Sunlord SWPA4030S2R2NT                                                     72 C vs 125 C: margin   53 K  OK  [recalled]
+   TH1 NTC 0603 (Fenghua CMFA)                                                   70 C vs 125 C: margin   55 K  OK  [listing seen 27 Nov]
+   J1 Kangnex 3.81 mm pluggable terminal                                         80 C vs 105 C: margin   25 K  OK  [recalled]
+   J2, J3 JST XH (rating includes the contacts' own rise)                        78 C vs  85 C: margin    7 K  THIN  [JST recalled; 1.55 A per contact]
+   J4 HRO TYPE-C-31-M-12 (no current while hot: fan blocked with USB in)         70 C vs  85 C: margin   15 K  OK  [recalled]
+   SW1-SW3 XKB TS-1187A tactile switches                                         70 C vs  70 C: margin    0 K  THIN  [UNCONFIRMED: -20..70 or -25..85 C class; read it]
+   F1 5 A at 70 C: re-rated 4.5 A; continuous at 75 % of that 3.38 A
+   Module W Medium, induction (3.3 W at the wire, R3)      : 1.03 A from a 3.3 V cell; F1 OK ( 31 % of 3.38 A); XH contacts 0.52 A each -> about 71 C (OK); board path 0.04 W
+   8 W cap (Module B High, or Module W High)               : 2.81 A from a 3.3 V cell; F1 OK ( 83 % of 3.38 A); XH contacts 1.40 A each -> about 77 C (OK); board path 0.31 W
+   gas High, clean filter, 10.2 W at the wire (R3)         : 3.58 A from a 3.3 V cell; F1 OVER (106 % of 3.38 A); XH contacts 1.79 A each -> about 81 C (OK); board path 0.51 W
+   gas High, filter due, 13.7 W at the wire (R3)           : 4.80 A from a 3.3 V cell; F1 OVER (142 % of 3.38 A); XH contacts 2.40 A each -> about 89 C (OVER 85 C); board path 0.92 W
+
+16. Cell probe and charger TS when the head is warm (USB plugged in after a gas cook)
+-------------------------------------------------------------------------------------
+    25 C: TH1 10.00 k -> TS 0.750 V: charge allowed   | NTC_CELL 1.650 V (in the ADC range): firmware charge (5-43 C)
+    40 C: TH1  5.30 k -> TS 0.398 V: charge allowed   | NTC_CELL 1.143 V (in the ADC range): firmware charge (5-43 C)
+    43 C: TH1  4.70 k -> TS 0.353 V: charge allowed   | NTC_CELL 1.056 V (in the ADC range): firmware charge (5-43 C)
+    47 C: TH1  4.02 k -> TS 0.302 V: charge allowed   | NTC_CELL 0.947 V (in the ADC range): firmware CE held high: waiting to charge
+    50 C: TH1  3.59 k -> TS 0.269 V: SUSPENDED (hot)  | NTC_CELL 0.871 V (in the ADC range): firmware CE held high: waiting to charge
+    60 C: TH1  2.49 k -> TS 0.186 V: SUSPENDED (hot)  | NTC_CELL 0.657 V (in the ADC range): firmware CE held high: waiting to charge
+    70 C: TH1  1.76 k -> TS 0.132 V: SUSPENDED (hot)  | NTC_CELL 0.494 V (in the ADC range): firmware CE held high: waiting to charge
+    80 C: TH1  1.27 k -> TS 0.095 V: SUSPENDED (hot)  | NTC_CELL 0.372 V (in the ADC range): firmware CE held high: waiting to charge
+   resolution of NTC_CELL at 70 C: 14.1 mV/K (ADC step about 0.6 mV): fine
+   probe shorted: 0 V (fault); probe open: 3.3 V (fault); a hot cell (0.3-0.7 V) is told apart from both
+   both checks block charging while warm: the charger itself above 47 C on TH1 (no firmware needed), the firmware above 43 C on the cell probe; charging starts by itself when both have cooled

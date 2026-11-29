@@ -1,0 +1,386 @@
+{
+ "file": "/home/user/panhalo/proto/pcb/hall_board/hall_board.kicad_pcb",
+ "copper_layers": 2,
+ "thickness_mm": 0.8,
+ "aux_origin_mm": [
+  100.0,
+  112.0
+ ],
+ "outline_mm": {
+  "left": 100.0,
+  "top": 100.0,
+  "right": 124.0,
+  "bottom": 112.0,
+  "width": 24.0,
+  "height": 12.0
+ },
+ "footprints": [
+  {
+   "ref": "U1",
+   "value": "TMAG5231C1DQDMRR",
+   "fpid": "lib_power:PWR_TMAG5231_X2SON-4",
+   "side": "Top",
+   "page_xy_mm": [
+    103.25,
+    106.0
+   ],
+   "xy_mm": [
+    3.25,
+    6.0
+   ],
+   "rot_deg": 180.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "U1",
+    "Value": "TMAG5231C1DQDMRR",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C5220594",
+    "MPN": "TMAG5231C1DQDMRR",
+    "Manufacturer": "Texas Instruments",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (seen in a web search 2026-11-27; check jlcpcb.com/parts before ordering)",
+    "Temp_Rating": "-40..125 C [WEB]; 0.4 mm tall X2SON (INTERFACES B4: 0.6 mm or less over r < 39.5)",
+    "Second_Choice": "TMAG5231B1DQDMRR (1.9-3.8 mT, same pins) [rec]; DRV5033 SOT-23 does not fit (1.1 mm)"
+   },
+   "models": [
+    {
+     "file": "${KIPRJMOD}/../lib_power/3d/PWR_X2SON4_envelope.step",
+     "resolved": "/home/user/panhalo/proto/pcb/lib_power/3d/PWR_X2SON4_envelope.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "smd"
+    },
+    {
+     "number": "1",
+     "net": "GND",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "unconnected-(U1-NC-Pad2)",
+     "attr": "smd"
+    },
+    {
+     "number": "3",
+     "net": "/HALL_OUT",
+     "attr": "smd"
+    },
+    {
+     "number": "4",
+     "net": "/HALL_VCC",
+     "attr": "smd"
+    },
+    {
+     "number": "5",
+     "net": "unconnected-(U1-EP-Pad5)",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    3.25,
+    6.0
+   ]
+  },
+  {
+   "ref": "H1",
+   "value": "peg",
+   "fpid": "lib_power:PWR_PegHole_3.2mm_NPTH",
+   "side": "Top",
+   "page_xy_mm": [
+    111.0,
+    106.0
+   ],
+   "xy_mm": [
+    11.0,
+    6.0
+   ],
+   "rot_deg": 0.0,
+   "smd": false,
+   "tht": false,
+   "exclude_pos": true,
+   "exclude_bom": true,
+   "dnp": false,
+   "fields": {
+    "Reference": "H1",
+    "Value": "peg",
+    "Datasheet": "",
+    "Description": ""
+   },
+   "models": [],
+   "pads": [
+    {
+     "number": "",
+     "net": "",
+     "attr": "npth"
+    }
+   ],
+   "pad_center_xy_mm": [
+    11.0,
+    6.0
+   ]
+  },
+  {
+   "ref": "J1",
+   "value": "S3B-PH-SM4-TB (to power board J4)",
+   "fpid": "lib_power:PWR_JST_PH_S3B-PH-SM4-TB_withHousing",
+   "side": "Top",
+   "page_xy_mm": [
+    118.9,
+    106.0
+   ],
+   "xy_mm": [
+    18.9,
+    6.0
+   ],
+   "rot_deg": 90.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "J1",
+    "Value": "S3B-PH-SM4-TB (to power board J4)",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C157929",
+    "MPN": "S3B-PH-SM4-TB(LF)(SN)",
+    "Manufacturer": "JST",
+    "JLC_Tier": "extended",
+    "LCSC_Status": "unverified (recalled, LOW confidence: search the MPN on jlcpcb.com/parts and correct this field)",
+    "Temp_Rating": "-25..85 C incl. self-heating [rec]: EXCEEDED in the drum on gas (DESIGN.md 5)"
+   },
+   "models": [
+    {
+     "file": "${KIPRJMOD}/../lib_power/3d/PWR_PH-SM4-3P_withHousing_envelope.step",
+     "resolved": "/home/user/panhalo/proto/pcb/lib_power/3d/PWR_PH-SM4-3P_withHousing_envelope.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "/HALL_VCC",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "GND",
+     "attr": "smd"
+    },
+    {
+     "number": "3",
+     "net": "/HALL_OUT",
+     "attr": "smd"
+    },
+    {
+     "number": "MP",
+     "net": "",
+     "attr": "smd"
+    },
+    {
+     "number": "MP",
+     "net": "",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    18.9,
+    6.0
+   ]
+  },
+  {
+   "ref": "C1",
+   "value": "100nF",
+   "fpid": "Capacitor_SMD:C_0402_1005Metric",
+   "side": "Top",
+   "page_xy_mm": [
+    103.25,
+    108.1
+   ],
+   "xy_mm": [
+    3.25,
+    3.9
+   ],
+   "rot_deg": 0.0,
+   "smd": true,
+   "tht": false,
+   "exclude_pos": false,
+   "exclude_bom": false,
+   "dnp": false,
+   "fields": {
+    "Reference": "C1",
+    "Value": "100nF",
+    "Datasheet": "",
+    "Description": "",
+    "LCSC": "C1525",
+    "MPN": "CL05B104KO5NNNC",
+    "Manufacturer": "Samsung Electro-Mechanics",
+    "JLC_Tier": "basic",
+    "LCSC_Status": "unverified (recalled; check jlcpcb.com/parts before ordering)",
+    "Temp_Rating": "-55..125 C (X7R); 0.5 mm tall"
+   },
+   "models": [
+    {
+     "file": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+     "resolved": "/usr/share/kicad/3dmodels/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+     "exists": true,
+     "show": true
+    }
+   ],
+   "pads": [
+    {
+     "number": "1",
+     "net": "/HALL_VCC",
+     "attr": "smd"
+    },
+    {
+     "number": "2",
+     "net": "GND",
+     "attr": "smd"
+    }
+   ],
+   "pad_center_xy_mm": [
+    3.25,
+    3.9
+   ]
+  }
+ ],
+ "holes": [
+  {
+   "ref": "H1",
+   "pad": "",
+   "plated": false,
+   "drill_mm": [
+    3.2,
+    3.2
+   ],
+   "at_mm": [
+    11.0,
+    6.0
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    21.0,
+    6.0
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    4.4,
+    5.225
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    6.5,
+    6.0
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    18.9,
+    6.0
+   ]
+  },
+  {
+   "ref": "via",
+   "pad": "",
+   "plated": true,
+   "drill_mm": [
+    0.3,
+    0.3
+   ],
+   "at_mm": [
+    4.63,
+    3.9
+   ]
+  }
+ ],
+ "track_widths_mm": [
+  0.3
+ ],
+ "vias": [
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "GND"
+  },
+  {
+   "drill_mm": 0.3,
+   "diameter_mm": 0.6,
+   "net": "GND"
+  }
+ ],
+ "stackup_source": "KiCad default (no stack-up in the board file)",
+ "stackup": [],
+ "dielectric_mm": 0.71,
+ "zones": [
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "filled": true
+  },
+  {
+   "net": "GND",
+   "layer": "B.Cu",
+   "filled": true
+  }
+ ]
+}

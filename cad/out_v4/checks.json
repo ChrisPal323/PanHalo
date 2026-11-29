@@ -1,0 +1,1758 @@
+{
+ "model": "PanHalo V4",
+ "checks": [
+  {
+   "cat": "glass",
+   "name": "glass sphere R / edge z (top) / edge z (underside)",
+   "value": "172 / -65.81 / -71.07",
+   "unit": "mm",
+   "requirement": "R 172, edge -66 (8.2)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "glass",
+   "name": "glass slope at the hole / at the edge",
+   "value": "15.5 / 54.5",
+   "unit": "deg",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "glass",
+   "name": "hole / glass diameter ratio",
+   "value": 0.32857142857142857,
+   "unit": "",
+   "requirement": "<= 1/3",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "assembly",
+   "name": "hub passes the 92 mm hole: max hub radius below the flange",
+   "value": 44.75,
+   "unit": "mm",
+   "requirement": "< 46.00 (hole r)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "assembly",
+   "name": "radial clearance hole / sleeve",
+   "value": 1.25,
+   "unit": "mm",
+   "requirement": "1.25 (7.1)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "assembly",
+   "name": "nut threads on from below: nut bore / hub OD below the glass",
+   "value": "44.80 / 44.75",
+   "unit": "mm",
+   "requirement": "bore > hub OD, thread engagement 0.57 mm",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "assembly",
+   "name": "G1 / G2 thickness (nominal)",
+   "value": 1.2,
+   "unit": "mm",
+   "requirement": "1.2 (7.1)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "assembly",
+   "name": "chimney OD / well bore",
+   "value": "70.0 / 70.4",
+   "unit": "mm",
+   "requirement": "70.0 / 70.4",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "assembly",
+   "name": "cartridge + basket withdraw: turn 20 deg, pull down 0.5..60 mm, worst common volume",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "assembly",
+   "name": "  control: pulling down WITHOUT the 20 deg turn (ears must catch)",
+   "value": 10.140223327746977,
+   "unit": "mm3",
+   "requirement": "> 0 (bayonet holds)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "assembly",
+   "name": "snap: cartridge pulled up out of the basket, worst common volume before the G5 bead passes the hem (lift < 1.35)",
+   "value": 49.29467041086917,
+   "unit": "mm3",
+   "requirement": "> 0 (the hem stops the bead: soft snap)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "assembly",
+   "name": "snap: same, once the bead is past the hem (lift 1.35 to 40)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (free)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "assembly",
+   "name": "puck lifts off: turn 30 deg, lift 0.5..30 mm, worst common volume",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "assembly",
+   "name": "  control: lifting WITHOUT the turn (hooks must catch the lugs)",
+   "value": 147.75302948914506,
+   "unit": "mm3",
+   "requirement": "> 0 (bayonet holds)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA inlet: shadow gap drum edge / glass at r 61.5 (5.2 mm vertical, 4.90 normal)",
+   "value": 18.929437426783924,
+   "unit": "cm2",
+   "requirement": "spec 19.0, diff -0.1 (-0 %)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA inlet path under the drum skirt / over the hub flange (narrowest at r 61.0, 4.74 mm)",
+   "value": 17.89569342481287,
+   "unit": "cm2",
+   "requirement": "spec 17.0, diff +0.9 (+5 %)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA under-deck channel at r 42 (6.5 mm)",
+   "value": 17.15309588860027,
+   "unit": "cm2",
+   "requirement": "spec 17.0, diff +0.2 (+1 %)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA hub annulus net of 6 ribs (r 36.5-42)",
+   "value": 13.167826281873934,
+   "unit": "cm2",
+   "requirement": "spec 13.2, diff -0.0 (-0 %)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA slot inlet r 42 (6.50 mm)",
+   "value": 17.153095888600273,
+   "unit": "cm2",
+   "requirement": "spec 17.2, diff -0.0 (-0 %)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA slot at the posts r 58 (6.34 mm, net of 6 posts)",
+   "value": 21.97872566701928,
+   "unit": "cm2",
+   "requirement": "spec 19.1, diff +2.9 (+15 %)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA slot upstream of the lip r 74 (4.10 mm)",
+   "value": 19.07601394029022,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA air-wash nozzle at the lip r 75.5 (2.00 mm, net of 12 ribs)",
+   "value": 9.247609813841175,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA perforated step, open area (717 holes dia 1.50 on 2.00 pitch, 5 rows, 39 % of 32.6 cm2 cone gross)",
+   "value": 12.670435871009333,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA flame-trap mesh face on the step (open mesh only, from 1.0 above the dish floor)",
+   "value": 25.979768885843995,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA dirty plenum over the dish at the step foot r 41 (11.6 mm)",
+   "value": 30.011634619743287,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA dirty plenum over the flange at the step top r 50 (4.6 mm, 2 pi r h; feeds the pack outside r 50)",
+   "value": 14.608405839192535,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA pleat media (field dia 138, pitch 2.5, depth 10)",
+   "value": 1082.2735996419303,
+   "unit": "cm2",
+   "requirement": "spec 1080.0, diff +2.3 (+0 %)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA clean plenum entry at the honeycomb rim r 33 (7.25 mm, flared mouth)",
+   "value": 15.032520847427161,
+   "unit": "cm2",
+   "requirement": "spec 15.0, diff +0.0 (+0 %)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA clean plenum under the flared mouth, narrowest at r 37.9 (6.53 mm)",
+   "value": 15.519593577737574,
+   "unit": "cm2",
+   "requirement": "spec 15.0, diff +0.5 (+3 %)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA clean-plenum wedge, flow-weighted (narrowest at r 36.0, 6.95 mm)",
+   "value": 21.58713072418652,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA honeycomb face dia 66",
+   "value": 34.21194399759285,
+   "unit": "cm2",
+   "requirement": "spec 34.2, diff +0.0 (+0 %)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA impeller eye net of the hub cup (dia 52 / 32)",
+   "value": 13.194689145077131,
+   "unit": "cm2",
+   "requirement": "spec 21.2, diff -8.0 (-38 %)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA clean-air seam passage entry r 55.9 (3.72 mm normal)",
+   "value": 13.042068100745855,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA clean-air seam NET of 4 struts (1.2 / 1.2 / 1.2 / 2.5 mm) at r 58.5, normal to the flow",
+   "value": 13.429374535434867,
+   "unit": "cm2",
+   "requirement": "spec 13.4, diff +0.0 (+0 %)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA clean-air seam at the NTC bead r 56.6, net of the bead (dia 1.2)",
+   "value": 13.198076364815025,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "AREA clean-air seam exit on the drum face r 61.5 (3.72 mm normal)",
+   "value": 14.35631265788205,
+   "unit": "cm2",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "SEAM passage angle above horizontal",
+   "value": 30.0,
+   "unit": "deg",
+   "requirement": "30 -3/+3 (CFD B)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "SEAM passage length along the flow (constant normal width 3.72 mm)",
+   "value": 6.500964031075188,
+   "unit": "mm",
+   "requirement": ">= 6 (CFD B)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "SEAM net open area normal to the flow after the struts and the lip liners",
+   "value": 13.429374535434867,
+   "unit": "cm2",
+   "requirement": "13.0-14.0 (CFD B)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "SEAM face opening z / height",
+   "value": "18.4-23.0 / 4.55",
+   "unit": "mm",
+   "requirement": "4.0-4.8 (CFD B)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "SEAM lower lip: wall normal to the passage / outer edge radius / round or chamfer below the seam",
+   "value": "1.5 / 0.0 / none",
+   "unit": "mm",
+   "requirement": "1.5 / <= 0.2 / none (CFD B)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "SEAM struts: number / widths / recess from the face",
+   "value": "4 / 1.2 1.2 1.2 2.5 / 2.0",
+   "unit": "- / mm / mm",
+   "requirement": "few, thin, recessed; one hollow service strut (lead 12.6 item 7)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "make-up path rounds: hub step / turn into the annulus",
+   "value": "R3.0 / R3.0",
+   "unit": "mm",
+   "requirement": ">= 3 where the parts allow (CFD B)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "NARROWEST section on the fresh-air path: air-wash nozzle at the lip r 75.5 (2.00 mm, net of 12 ribs)",
+   "value": 9.247609813841175,
+   "unit": "cm2",
+   "requirement": "info (4.33 m/s at 4 L/s)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "NARROWEST section on the fume path: perforated step, open area (717 holes dia 1.50 on 2.00 pitch, 5 rows, 39 % of 32.6 cm2 cone gross)",
+   "value": 12.670435871009333,
+   "unit": "cm2",
+   "requirement": "info (3.16 m/s at 4 L/s)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "media face velocity at 4 L/s",
+   "value": 3.6959231023683827,
+   "unit": "cm/s",
+   "requirement": "spec 4.4 at 0.118 m2",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "slot heights inlet / posts / upstream of the lip / nozzle",
+   "value": "6.50 / 6.34 / 4.10 / 2.00",
+   "unit": "mm",
+   "requirement": "6.5 / - / >= 4 / 2.0 (10.2)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "nozzle ribs: 12 x 1.0 mm, height at the lip (touch the glass)",
+   "value": 2.0403899954073044,
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "nut lip meets the glass at r",
+   "value": 65.69999999999945,
+   "unit": "mm",
+   "requirement": "62 (D1)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "slot floor (cap cone) at r 42 / 58 / 74 / lip crest",
+   "value": "-13.50 / -15.70 / -17.90 / -16.54",
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "no annular down-gap: frame outer / basket inner (closed at the bottom by the ledge)",
+   "value": "73.00 / 73.65",
+   "unit": "mm",
+   "requirement": "frame seals on the ledge",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "perforations only on the step cone r 50-41 (drum, flange and dish solid)",
+   "value": 717,
+   "unit": "holes",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "step cone: top r / bottom r (dish dia) / drop / slant / angle from horizontal",
+   "value": "50.0 / 41.0 (82) / 7.0 / 11.40 / 38",
+   "unit": "mm / deg",
+   "requirement": "info (variant step50w)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "DRAIN lowest perforation edge above the dish floor (inner surface)",
+   "value": 1.0996552309472563,
+   "unit": "mm",
+   "requirement": ">= 1.0 (grease film)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "DRAIN highest perforation edge below the flange bend (along the cone)",
+   "value": 1.062320636155194,
+   "unit": "mm",
+   "requirement": ">= 0.9",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "DRAIN flange top falls outward r 50 -> 74 (underside z -36.0 -> -37.0), no lip at the step top",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": "1.0 for the inboard step (CFD fix b)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "step open area against the interior CFD model (cone 40 % open over its gross = 13.0 cm2)",
+   "value": 12.670435871009333,
+   "unit": "cm2",
+   "requirement": ">= 13.0 (lead ruling 1); limited by the band between the drain and bend margins",
+   "ok": false,
+   "tracked": true
+  },
+  {
+   "cat": "flow",
+   "name": "step perforation: rows / holes / web between holes / perforated band along the cone",
+   "value": "5 / 717 / 0.50 / 8.75",
+   "unit": "- / - / mm / mm",
+   "requirement": "R1.5 T2.0 staggered 60 deg",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "flow",
+   "name": "step perforation pitch / hole actually used (fitted to the band)",
+   "value": "2.00 / 1.50",
+   "unit": "mm",
+   "requirement": "nominal 2.0 / 1.5",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "headroom",
+   "name": "10 in seat r 128: seat plane z / dish underside above it / flange underside above it (inner / outer edge)",
+   "value": "-73.00 / 30.0 / 37.0-36.0",
+   "unit": "mm",
+   "requirement": ">= 30 / >= 37 (36 at the drained outer edge)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "headroom",
+   "name": "10 in seat: glass underside above the seat plane at r 74.0 / r 100",
+   "value": "59.2 / 43.5",
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "headroom",
+   "name": "11 in seat r 139: seat plane z / dish underside above it / flange underside above it (inner / outer edge)",
+   "value": "-73.00 / 30.0 / 37.0-36.0",
+   "unit": "mm",
+   "requirement": ">= 30 / >= 37 (36 at the drained outer edge)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "headroom",
+   "name": "11 in seat: glass underside above the seat plane at r 74.0 / r 100",
+   "value": "59.2 / 43.5",
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "headroom",
+   "name": "12 in seat r 149: seat plane z / dish underside above it / flange underside above it (inner / outer edge)",
+   "value": "-73.00 / 30.0 / 37.0-36.0",
+   "unit": "mm",
+   "requirement": ">= 30 / >= 37 (36 at the drained outer edge)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "headroom",
+   "name": "12 in seat: glass underside above the seat plane at r 74.0 / r 100",
+   "value": "59.2 / 43.5",
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "headroom",
+   "name": "12.5 in seat r 158: seat plane z / dish underside above it / flange underside above it (inner / outer edge)",
+   "value": "-73.00 / 30.0 / 37.0-36.0",
+   "unit": "mm",
+   "requirement": ">= 30 / >= 37 (36 at the drained outer edge)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "headroom",
+   "name": "12.5 in seat: glass underside above the seat plane at r 74.0 / r 100",
+   "value": "59.2 / 43.5",
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "headroom",
+   "name": "8.1 glass >= 38 mm above the seat plane between basket and r 100 (underside at r 100)",
+   "value": 43.50403320115092,
+   "unit": "mm",
+   "requirement": ">= 38",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "headroom",
+   "name": "one seat plane for all pans (10.2 item 1): spread of the four seat planes",
+   "value": 0.0,
+   "unit": "mm",
+   "requirement": "0",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "headroom",
+   "name": "10 in pan: rim contact z at r 128 (pan placed by the rim underside)",
+   "value": -73.0,
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "headroom",
+   "name": "11 in pan: rim contact z at r 139 (pan placed by the rim underside)",
+   "value": -73.0,
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "headroom",
+   "name": "12 in pan: rim contact z at r 149 (pan placed by the rim underside)",
+   "value": -73.0,
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "headroom",
+   "name": "12.5 in pan: rim contact z at r 158 (pan placed by the rim underside)",
+   "value": -73.0,
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "heights",
+   "name": "height above the glass at the hole (top of the head)",
+   "value": 60.0000001,
+   "unit": "mm",
+   "requirement": "about 60",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "heights",
+   "name": "depth below the glass top at the hole (dish underside)",
+   "value": 43.0,
+   "unit": "mm",
+   "requirement": "43 (10.2)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "heights",
+   "name": "lowest cartridge point (comb ribs) above the flange top",
+   "value": 3.6499999999999986,
+   "unit": "mm",
+   "requirement": "> 0",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "heights",
+   "name": "puck drum z / neck / head underside / head top",
+   "value": "0.3-27.0 / 10.0 / 37.0 / 60.0",
+   "unit": "mm",
+   "requirement": "drum 0..27 (10.3)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "heights",
+   "name": "lid outside diameter",
+   "value": 332.0,
+   "unit": "mm",
+   "requirement": "about 330",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "heights",
+   "name": "overall lid height (rim underside to head top)",
+   "value": 135.3142136623731,
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "heights",
+   "name": "height above the pan-rim plane (all pans) / lid diameter",
+   "value": "133.0 / 0.401",
+   "unit": "mm / -",
+   "requirement": "about 133 (10.2 item 1; the 0.38 rule of 8.5 is superseded)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "heights",
+   "name": "side bands above the glass: drum, neck, head",
+   "value": 3,
+   "unit": "bands",
+   "requirement": "3 (10.3)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "heights",
+   "name": "clean-air seam z / angle / lower lip / cap band above it",
+   "value": "18.4-23.0 / 30 deg / 1.5 / 4.0",
+   "unit": "mm",
+   "requirement": "30 deg -3/+3 (CFD B supersedes 10-20 of 10.3), lip 1.5, cap band 4",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "heights",
+   "name": "vertical distance outlet seam bottom / inlet gap (drum bottom edge)",
+   "value": 18.15,
+   "unit": "mm",
+   "requirement": "info (V3: 5.5 -> 73 percent re-ingested)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "heights",
+   "name": "cell pack to PCB insulation gap",
+   "value": 1.1500000000000004,
+   "unit": "mm",
+   "requirement": ">= 1.0 (lead review)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "head",
+   "name": "finger clearance under the head (puck top to head underside) at r 25 / r 37",
+   "value": "10.1 / 10.2",
+   "unit": "mm",
+   "requirement": ">= 10 with the 8.5 trim (brief 12)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "head",
+   "name": "radial undercut head / neck",
+   "value": 12.0,
+   "unit": "mm",
+   "requirement": ">= 12",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "head",
+   "name": "18650 pack (19.3 x 67) to the head outer surface, min wall",
+   "value": 1.7577164466275363,
+   "unit": "mm",
+   "requirement": ">= 1.5",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "head",
+   "name": "bare 18650 (18.6 x 65.3) to the head outer surface, min wall",
+   "value": 2.1499999999999915,
+   "unit": "mm",
+   "requirement": ">= 1.5",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "head",
+   "name": "side drawer: opening height available below the halo / pack diameter",
+   "value": "17.4 / 19.3",
+   "unit": "mm",
+   "requirement": "info: side drawer does not fit -> service top cap",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "head",
+   "name": "pack lifts out through the shell opening once the top cap is off (pack corner r / opening r)",
+   "value": "34.86 / 35.70",
+   "unit": "mm",
+   "requirement": "pack corner < opening",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "head",
+   "name": "pack passes between the split PCB halves (slot / pack dia)",
+   "value": "21.6 / 19.3",
+   "unit": "mm",
+   "requirement": "slot > pack",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "head",
+   "name": "pack top to the button underside (button travel 0.3)",
+   "value": 0.4000000000000039,
+   "unit": "mm",
+   "requirement": ">= 0.35",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "head",
+   "name": "pack to halo_on",
+   "value": 0.5464481436770801,
+   "unit": "mm",
+   "requirement": ">= 0.15",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "head",
+   "name": "pack to halo_off",
+   "value": 0.5464481436770813,
+   "unit": "mm",
+   "requirement": ">= 0.15",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "head",
+   "name": "pack to pcb",
+   "value": 1.1500000000000004,
+   "unit": "mm",
+   "requirement": ">= 0.15",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "head",
+   "name": "halo: 45 deg chamfer r 33.5-37.0, 3 segments, 4 deg gaps, 2 lit",
+   "value": "",
+   "unit": "",
+   "requirement": "r 33-37 (7.7)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan",
+   "name": "clearance impeller / puck_deck",
+   "value": 1.0931116292502703,
+   "unit": "mm",
+   "requirement": ">= 1.0",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan",
+   "name": "clearance puck_hooks / hub",
+   "value": 0.25,
+   "unit": "mm",
+   "requirement": ">= 0.2",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan",
+   "name": "clearance puck_deck / hub",
+   "value": 4.499999999999983,
+   "unit": "mm",
+   "requirement": ">= 0.5",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan",
+   "name": "clearance puck_deck / frit_hole",
+   "value": 4.757840610214255,
+   "unit": "mm",
+   "requirement": ">= 3.0",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan",
+   "name": "clearance impeller / puck_shell",
+   "value": 0.3000000000000007,
+   "unit": "mm",
+   "requirement": ">= 0.3",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan",
+   "name": "clearance impeller / motor",
+   "value": 0.5100000000000016,
+   "unit": "mm",
+   "requirement": ">= 0.3",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan",
+   "name": "clearance impeller / felt_lower",
+   "value": 4.0,
+   "unit": "mm",
+   "requirement": ">= 0.5",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan",
+   "name": "clearance impeller / felt_upper",
+   "value": 3.949999999999585,
+   "unit": "mm",
+   "requirement": ">= 0.5",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan",
+   "name": "clearance impeller / guard",
+   "value": 3.8000000000000007,
+   "unit": "mm",
+   "requirement": ">= 2.0",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan",
+   "name": "clearance guard / cart_honeycomb",
+   "value": 1.25,
+   "unit": "mm",
+   "requirement": ">= 1.0",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan",
+   "name": "clearance guard / cart_chimney",
+   "value": 1.25,
+   "unit": "mm",
+   "requirement": ">= 1.0",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan",
+   "name": "wheel tip to strut circle",
+   "value": 17.5,
+   "unit": "mm",
+   "requirement": ">= 12 (0.15 D)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "plate dia 40 x 1.5 flush in the skin centre: z 25.50-27.00; skin top / underside at r 20: 26.94 / 25.44",
+   "value": "",
+   "unit": "",
+   "requirement": "C2 (lead 12.6 item 1)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "fan board r 1.5-16.5 + tongue to r 22.0 at 289 deg, z 27.20-28.00 on a 0.2 gap pad; parts top z",
+   "value": 31.0,
+   "unit": "mm",
+   "requirement": "<= 31.00 (brief)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "running gap plate underside / wheel back plate (r 6-20) and boss ring / back plate",
+   "value": "1.20 / 0.30",
+   "unit": "mm",
+   "requirement": "unchanged: >= 1.14 / 0.30",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance fanboard_parts / usb_c",
+   "value": 1.1999999999999993,
+   "unit": "mm",
+   "requirement": ">= 1.20",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance fanboard / usb_c",
+   "value": 2.406788223892112,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance fanboard_parts / neck",
+   "value": 7.499999998533343,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance fanboard / neck",
+   "value": 1.4092779656254781,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance fanboard_parts / cell_pack",
+   "value": 7.799999999999995,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance fanboard_parts / neck_shield",
+   "value": 6.83026353810744,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance fanboard_parts / main_flex",
+   "value": 0.9000000000000004,
+   "unit": "mm",
+   "requirement": ">= 0.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance main_flex / cell_pack",
+   "value": 8.056022376450304,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance main_flex / neck",
+   "value": 1.1367748574901924,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance main_flex / usb_c",
+   "value": 32.6,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance main_flex / neck_shield",
+   "value": 1.4171910821462381,
+   "unit": "mm",
+   "requirement": ">= 0.10",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance main_flex / shield_film",
+   "value": 0.5,
+   "unit": "mm",
+   "requirement": ">= 0.10",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance main_flex / head_shell",
+   "value": 2.6611735368288216,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance neck_shield / usb_c",
+   "value": 2.120344179746342,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance shield_film / cell_pack",
+   "value": 2.67,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance shield_film / head_shell",
+   "value": 2.226971037081536,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance lowe_film / neck",
+   "value": 0.05000000000000071,
+   "unit": "mm",
+   "requirement": ">= 0.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance motor_leads / impeller",
+   "value": 5.028011535388518,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance hall / impeller",
+   "value": 1.8894025245803596,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance hall / guard",
+   "value": 1.5799999999999983,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance hall_tail / impeller",
+   "value": 1.3413789754144216,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance hall_tail / felt_lower",
+   "value": 0.23000000000000043,
+   "unit": "mm",
+   "requirement": ">= 0.10",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance hall_tail / felt_upper",
+   "value": 0.4598518261384744,
+   "unit": "mm",
+   "requirement": ">= 0.10",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance hall_tail / guard",
+   "value": 1.4499999999999993,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance hall_tail / neck",
+   "value": 1.0700896861756721,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance hall_tail / struts",
+   "value": 0.09999999999999869,
+   "unit": "mm",
+   "requirement": ">= 0.05",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance magnets / guard",
+   "value": 1.25,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance magnets / cart_honeycomb",
+   "value": 0.7499999999999933,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance magnets / g3_seal",
+   "value": 1.2356144883876854,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance ntc_bead / struts",
+   "value": 4.220654052671296,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance ntc_bead / felt_upper",
+   "value": 1.9103427465078766,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "thermostat 20 x 7.3 x 3.8 on the plate (x -10.0..10.0, y 4.5..11.8, z 27.10-30.90); farthest corner r",
+   "value": 15.890248582070704,
+   "unit": "mm",
+   "requirement": "< 16.5 (board edge, cut-out inside the board) and top <= 31.0",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance tstat / neck_shield",
+   "value": 7.322222561907373,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance tstat / shield_film",
+   "value": 5.179999999999996,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance tstat / main_flex",
+   "value": 19.9,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance tstat / neck",
+   "value": 8.032614959211754,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance tstat / usb_c",
+   "value": 5.399999999999999,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance tstat / motor_leads",
+   "value": 3.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance tstat / fanboard",
+   "value": 0.2999999999999998,
+   "unit": "mm",
+   "requirement": ">= 0.20",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance tstat / fanboard_parts",
+   "value": 0.2999999999999998,
+   "unit": "mm",
+   "requirement": ">= 0.20",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance tstat / cell_pack",
+   "value": 8.467739925277654,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance tstat / plate",
+   "value": 0.10000000000000142,
+   "unit": "mm",
+   "requirement": ">= 0.05",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "main flex conductor length (one S-fold, bend radius 1.5)",
+   "value": 29.914777960769367,
+   "unit": "mm",
+   "requirement": "about 30 (brief)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "Hall element (r 34.25, z 11.78) to the magnet top face (z 8.25) / to the magnet centre",
+   "value": "3.53 / 4.53",
+   "unit": "mm",
+   "requirement": "2-4 to the face (spec 7.3, lead 12.6 item 7)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "Hall pocket floor left above the gap over the guard",
+   "value": 0.4499999999999993,
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "chimney wall left beside each magnet (inner / outer)",
+   "value": "0.25 / 0.25",
+   "unit": "mm",
+   "requirement": "info (thin: insert-mould)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "service strut 289 deg: thickness / slot (tangential x radial) / tail widths below and above the cavity",
+   "value": "2.5 / 2.0 x 0.4 / 1.8, 1.8",
+   "unit": "mm",
+   "requirement": "slot > tail; skin groove > tail",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "service-strut slot side walls / skin left over the skin groove",
+   "value": "0.25 / 1.00",
+   "unit": "mm",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "NTC bead centre (r, z) at 295 deg / roof face z / passage floor z",
+   "value": "(56.6, 19.44) / 20.04 / 15.62",
+   "unit": "mm",
+   "requirement": "in the seam roof (lead 12.6 item 8)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "basket hem: inner radius / G5 bead outer radius / radial interference when pulled apart",
+   "value": "73.30 / 73.62 / 0.32",
+   "unit": "mm",
+   "requirement": "a few tenths (soft snap, lead 12.6 item 13)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance basket (hem, notches) / cart_cap, assembled",
+   "value": 0.09000000000000233,
+   "unit": "mm",
+   "requirement": ">= 0.05",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance basket (hem, notches) / cart_seal_g5, assembled",
+   "value": 0.029999999999992713,
+   "unit": "mm",
+   "requirement": ">= 0.02",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "clearance basket (hem, notches) / cart_frame, assembled",
+   "value": 0.05000000000000071,
+   "unit": "mm",
+   "requirement": ">= 0.02",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "G10 frame-to-ledge joint: land / gap (frame bottom z -31.00, ledge top z -31.05)",
+   "value": "2.00 / 0.05",
+   "unit": "mm",
+   "requirement": ">= 2.0 / < 0.5 (lead 12.4 item 11)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "nut posts to the cartridge cap (the 12 nozzle ribs are the only hard stop)",
+   "value": 0.3962715359381201,
+   "unit": "mm",
+   "requirement": ">= 0.39 (lead 12.4 item 10)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan_board",
+   "name": "open mesh lower edge above the dish floor (solid welded band below)",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 1.0 (lead 12.4 item 7); lowest hole edge at 1.10",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan",
+   "name": "blade wrap angle",
+   "value": 38.455205235952285,
+   "unit": "deg",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "fan",
+   "name": "no line of sight to the wheel for views from more than",
+   "value": 19.9,
+   "unit": "deg above horizontal",
+   "requirement": "info (below that: matte black interior)",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "model",
+   "name": "CAD volume vs Pappus (worst revolved part)",
+   "value": 0.02570196641195787,
+   "unit": "%",
+   "requirement": "< 0.5",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "model",
+   "name": "pleat pack: modelled area (centre line x mean height)",
+   "value": 0.10822735996419304,
+   "unit": "m2",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "model",
+   "name": "honeycomb cells modelled per face",
+   "value": 960,
+   "unit": "",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "model",
+   "name": "part-to-part interference (pairs with common volume > 0.02 mm3)",
+   "value": 0,
+   "unit": "pairs",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false
+  },
+  {
+   "cat": "mass",
+   "name": "MASS complete lid (3.0 mm glass): target 1,100 g",
+   "value": 1094.7,
+   "unit": "g",
+   "requirement": "<= 1120 hard limit (10.6)",
+   "ok": true
+  }
+ ],
+ "flow_areas": [
+  {
+   "section": "inlet: shadow gap drum edge / glass at r 61.5 (5.2 mm vertical, 4.90 normal)",
+   "area_cm2": 18.93,
+   "spec_cm2": 19.0,
+   "diff": "-0.1 (-0 %)",
+   "v_normal": 2.11,
+   "note": "10.3: about 5 mm, about 19 cm2"
+  },
+  {
+   "section": "inlet path under the drum skirt / over the hub flange (narrowest at r 61.0, 4.74 mm)",
+   "area_cm2": 17.9,
+   "spec_cm2": 17.0,
+   "diff": "+0.9 (+5 %)",
+   "v_normal": 2.24,
+   "note": "10.3: >= 17 all the way to the hub annulus"
+  },
+  {
+   "section": "under-deck channel at r 42 (6.5 mm)",
+   "area_cm2": 17.15,
+   "spec_cm2": 17.0,
+   "diff": "+0.2 (+1 %)",
+   "v_normal": 2.33,
+   "note": "10.3: >= 17 (D1 15.3)"
+  },
+  {
+   "section": "hub annulus net of 6 ribs (r 36.5-42)",
+   "area_cm2": 13.17,
+   "spec_cm2": 13.2,
+   "diff": "-0.0 (-0 %)",
+   "v_normal": 3.04,
+   "note": "hub unchanged (10.3 rule applies up to the annulus)"
+  },
+  {
+   "section": "slot inlet r 42 (6.50 mm)",
+   "area_cm2": 17.15,
+   "spec_cm2": 17.2,
+   "diff": "-0.0 (-0 %)",
+   "v_normal": 2.33,
+   "note": ""
+  },
+  {
+   "section": "slot at the posts r 58 (6.34 mm, net of 6 posts)",
+   "area_cm2": 21.98,
+   "spec_cm2": 19.1,
+   "diff": "+2.9 (+15 %)",
+   "v_normal": 1.82,
+   "note": ""
+  },
+  {
+   "section": "slot upstream of the lip r 74 (4.10 mm)",
+   "area_cm2": 19.08,
+   "spec_cm2": null,
+   "diff": "",
+   "v_normal": 2.1,
+   "note": "10.2 item 4: >= 4 mm"
+  },
+  {
+   "section": "air-wash nozzle at the lip r 75.5 (2.00 mm, net of 12 ribs)",
+   "area_cm2": 9.25,
+   "spec_cm2": null,
+   "diff": "",
+   "v_normal": 4.33,
+   "note": "10.2 item 4: 2.0 mm gap, jet about 4 m/s"
+  },
+  {
+   "section": "perforated step, open area (717 holes dia 1.50 on 2.00 pitch, 5 rows, 39 % of 32.6 cm2 cone gross)",
+   "area_cm2": 12.67,
+   "spec_cm2": null,
+   "diff": "",
+   "v_normal": 3.16,
+   "note": "10.2 item 2: about 31 cm2 gross"
+  },
+  {
+   "section": "flame-trap mesh face on the step (open mesh only, from 1.0 above the dish floor)",
+   "area_cm2": 25.98,
+   "spec_cm2": null,
+   "diff": "",
+   "v_normal": 1.54,
+   "note": ""
+  },
+  {
+   "section": "dirty plenum over the dish at the step foot r 41 (11.6 mm)",
+   "area_cm2": 30.01,
+   "spec_cm2": null,
+   "diff": "",
+   "v_normal": 1.33,
+   "note": "10.2 item 3: 11 mm over the dish"
+  },
+  {
+   "section": "dirty plenum over the flange at the step top r 50 (4.6 mm, 2 pi r h; feeds the pack outside r 50)",
+   "area_cm2": 14.61,
+   "spec_cm2": null,
+   "diff": "",
+   "v_normal": 2.74,
+   "note": "10.2 item 3: 4 mm; not in the narrowest list"
+  },
+  {
+   "section": "pleat media (field dia 138, pitch 2.5, depth 10)",
+   "area_cm2": 1082.27,
+   "spec_cm2": 1080.0,
+   "diff": "+2.3 (+0 %)",
+   "v_normal": 0.04,
+   "note": "10.2 item 3: about 0.108 m2"
+  },
+  {
+   "section": "clean plenum entry at the honeycomb rim r 33 (7.25 mm, flared mouth)",
+   "area_cm2": 15.03,
+   "spec_cm2": 15.0,
+   "diff": "+0.0 (+0 %)",
+   "v_normal": 2.66,
+   "note": "10.2 item 5: >= 15"
+  },
+  {
+   "section": "clean plenum under the flared mouth, narrowest at r 37.9 (6.53 mm)",
+   "area_cm2": 15.52,
+   "spec_cm2": 15.0,
+   "diff": "+0.5 (+3 %)",
+   "v_normal": 2.58,
+   "note": "10.2 item 5: >= 15"
+  },
+  {
+   "section": "clean-plenum wedge, flow-weighted (narrowest at r 36.0, 6.95 mm)",
+   "area_cm2": 21.59,
+   "spec_cm2": null,
+   "diff": "",
+   "v_normal": 1.85,
+   "note": "area / share of the media flow collected outside r"
+  },
+  {
+   "section": "honeycomb face dia 66",
+   "area_cm2": 34.21,
+   "spec_cm2": 34.2,
+   "diff": "+0.0 (+0 %)",
+   "v_normal": 1.17,
+   "note": ""
+  },
+  {
+   "section": "impeller eye net of the hub cup (dia 52 / 32)",
+   "area_cm2": 13.19,
+   "spec_cm2": 21.2,
+   "diff": "-8.0 (-38 %)",
+   "v_normal": 3.03,
+   "note": "spec value is the gross eye"
+  },
+  {
+   "section": "clean-air seam passage entry r 55.9 (3.72 mm normal)",
+   "area_cm2": 13.04,
+   "spec_cm2": null,
+   "diff": "",
+   "v_normal": 3.07,
+   "note": ""
+  },
+  {
+   "section": "clean-air seam NET of 4 struts (1.2 / 1.2 / 1.2 / 2.5 mm) at r 58.5, normal to the flow",
+   "area_cm2": 13.43,
+   "spec_cm2": 13.4,
+   "diff": "+0.0 (+0 %)",
+   "v_normal": 2.98,
+   "note": "CFD B: 13.0-14.0 (jet 3.44 m/s through 13.4)"
+  },
+  {
+   "section": "clean-air seam at the NTC bead r 56.6, net of the bead (dia 1.2)",
+   "area_cm2": 13.2,
+   "spec_cm2": null,
+   "diff": "",
+   "v_normal": 3.03,
+   "note": ""
+  },
+  {
+   "section": "clean-air seam exit on the drum face r 61.5 (3.72 mm normal)",
+   "area_cm2": 14.36,
+   "spec_cm2": null,
+   "diff": "",
+   "v_normal": 2.79,
+   "note": ""
+  }
+ ],
+ "narrowest": {
+  "fresh": {
+   "area_cm2": 9.25,
+   "section": "air-wash nozzle at the lip r 75.5 (2.00 mm, net of 12 ribs)"
+  },
+  "fume": {
+   "area_cm2": 12.67,
+   "section": "perforated step, open area (717 holes dia 1.50 on 2.00 pitch, 5 rows, 39 % of 32.6 cm2 cone gross)"
+  }
+ }
+}

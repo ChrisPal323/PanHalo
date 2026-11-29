@@ -1,0 +1,42 @@
+UNCONFIRMED facts the CAD uses (the worst case is modelled)
+- BP-44 silicone tube 2 x 3 (S4, S7): OD / ID = 3.0 / 2.0 (OD 3.0 +-0.15 (measure); UNCONFIRMED (no-name listing)) [R9 4.1]
+- BP-30 thermal gap pad 0.5: squeezed = 0.35 (16-44 %; est.) [arch 3.4 [FIT-07]]
+- BP-06 carbon honeycomb: plug = dia 66 x 19.5 (trimmed) (dia +-0.5 (hole-saw kerf, est.); est.) [lid 2.3, 10]
+- BP-05 pleat pack: pack = dia 138 x 10, 46 pleats at 3.0, media 0.45 (-; est.) [lid 4.7; R5]
+- BP-28 40-mesh 304 cloth: two layers = about 1.0 thick in all (wire 0.25) (-; est.) [lid 4.8]
+- BP-59 M2 countersunk hex socket: head = 4.0 x 1.2 (3.8-4.0; UNCONFIRMED (sold to 'DIN 7991' which starts at M3)) [arch 2.4 [FIT-35]]
+- BP-50(lid) M3 x 6 dog point ISO 4028: dog = dia 1.75-2.0 x 1.5-1.75 (-; UNCONFIRMED listing) [lid 2.3]
+- BP-50 FlyFishRC Flash 2004 1800KV: H mounting face to bell face = 13.5 (12.8-13.8 absorbed; UNCONFIRMED: measure (G1)) [R6 4.1; R6 5]
+- BP-50 FlyFishRC Flash 2004 1800KV: shaft stub beyond the bell face = 3.0 (up to 4.2 modelled; UNCONFIRMED: measure (G1)) [R6 4.1; R6 10 #4]
+- BP-50 FlyFishRC Flash 2004 1800KV: base screws = 4 x M2 on dia 12.0 (+-0.15; UNCONFIRMED: '12 x 12' read as a 12 mm circle) [R6 4.1]
+- BP-50 FlyFishRC Flash 2004 1800KV: bell-face screws = 2 x M2 on 5.0 (+-0.1; UNCONFIRMED: measure (G1)) [R6 4.1]
+- BP-50 FlyFishRC Flash 2004 1800KV: base dia / gap mounting face to bell edge = 20.0 / 2.0 (base <= bell OD; gap 1.5-3; est.: measure (G1 #12)) [R6 10 #12]
+- BP-51 FlyFishRC Flash 1804 2450KV: H mounting face to bell face = 13.5 (12.8-13.8 absorbed; UNCONFIRMED: measure (G1)) [R6 4.2; R6 5]
+- BP-51 FlyFishRC Flash 1804 2450KV: shaft stub beyond the bell face = 3.0 (up to 4.2 modelled; UNCONFIRMED: measure (G1)) [R6 4.2; R6 10 #4]
+- BP-51 FlyFishRC Flash 1804 2450KV: base screws = 4 x M2 on dia 12.0 (+-0.15; UNCONFIRMED: '12 x 12' read as a 12 mm circle) [R6 4.2]
+- BP-51 FlyFishRC Flash 1804 2450KV: bell-face screws = 2 x M2 on 5.0 (+-0.1; UNCONFIRMED: measure (G1)) [R6 4.2]
+- BP-51 FlyFishRC Flash 1804 2450KV: base dia / gap mounting face to bell edge = 20.0 / 2.0 (base <= bell OD; gap 1.5-3; est.: measure (G1 #12)) [R6 10 #12]
+- BP-52 Jauch LP103450JH: L x W x T = 54.0 x 34.5 x 10.5 (listed, about) (-; UNCONFIRMED: maker sheet to read; drawn at 10.5) [R7 8.3]
+- BP-52 Jauch LP103450JH: leads = 2 bare wires 70 mm, gauge not seen (into E1-J2; thinner than 24 AWG: strip 16, fold back double (brief 10.11 item 3); UNCONFIRMED) [arch 2.4; brief 10.11]
+- WAGO 2060-45x/998-404 push-in terminal (E1-J2, E1-J3, E2-J1..J3): 3-pole footprint = 11.9 x 13.1 (-; est. (2-pole + 4.0 pitch)) [R8 T1; arch 5.3 (11.9 x 13.1 zones)]
+- Molex PicoBlade 51021 plug on a 15134 cable: plug = (n-1) x 1.25 + 3.75 wide, 3.6 high, 7.6 long (-; est. from the pitch) [archS plug_5p; arch 3.6]
+- Molex PicoBlade 51021 plug on a 15134 cable: insertion depth into the header = 3.2 (-; UNCONFIRMED (Molex drawing)) [est.]
+- Molex PicoBlade 51021 plug on a 15134 cable: 28 AWG wire OD / smallest bend radius = 0.8 / 2.0 (-; est.) [arch 3.3]
+- JST PHR-2 plug on the USE pack: housing = 5.9 x 4.5 x 6.0 (-; UNCONFIRMED (recalled)) [R7 3.1]
+- Buzzer 5 x 5 x 2 class (E1-BZ1): body = 5 x 5 x 2 (-; UNCONFIRMED (part chosen at G4)) [arch 5.2]
+- BP-54 Molex 15134 PicoBlade cables: 6-ct 100, 5-ct 100, 2-ct 100 / 50 / 300 mm, 28 AWG = - (-; UNCONFIRMED part numbers and wire rating) [arch 2.4]
+- BP-55 22 AWG silicone wire: OD = 1.7 (-; est.) [arch 3.5 note]
+- S7 hub-spring-ring: BP-44 2 x 3 tube: no-name listing, hardness and tolerance UNCONFIRMED (measure OD 3.0 +-0.15)
+- BP-50(lid) lock-screw: BP-50(lid) dog length 1.5-1.75 and dia 1.75-2.0 from a listing not opened: measure the dog (longer than 1.2)
+- BP-06 carbon-plug: BP-06 pad thickness 'about 10 mm' (two discs make 19 to 21 when stacked, est.; the plug stops and the cord hold it)
+- BP-05 pleat-pack: BP-05 media thickness 0.45 and its stiffness for 3.0 mm pleats (R5; est.)
+- M-T02 hat: motor bolt circle 12.0 and its angle
+- M-T02 hat: lead exit at 0 deg
+- M-T02 hat: motor H 13.5
+- BP-50 motor: motor height 13.5 as published; shim washers trim a shorter motor
+- M-FW03 hub-cup: bell-face screw spacing 5.0
+- M-FW03 hub-cup: bell face raised centre (recess dia 9 x 0.3)
+- M-FW03 hub-cup: shaft stub dia 1.50
+- BP-54 head-cable: ready-made cable pin order (brief 10.11 item 5: meter check before use)
+- BP-52 pack-wires: pack wire gauge (brief 10.11 item 3)
+- BP-52 pack-wires: lead exit position on the pack end (est.)

@@ -1,0 +1,371 @@
+[
+ {
+  "pn": "M-FW01",
+  "name": "lower-drum",
+  "material": "MJF PA12, black, matte as printed",
+  "process": "MJF",
+  "group": "puck",
+  "bought": false,
+  "file": "M-FW01__lower-drum.brep"
+ },
+ {
+  "pn": "M-F01",
+  "name": "inlet-guard",
+  "material": "304 stainless 0.5, laser cut, deburred",
+  "process": "SHEET",
+  "group": "puck",
+  "bought": false,
+  "file": "M-F01__inlet-guard.brep"
+ },
+ {
+  "pn": "M-F02",
+  "name": "inlet-sleeve",
+  "material": "MJF PA12, black",
+  "process": "MJF",
+  "group": "puck",
+  "bought": false,
+  "file": "M-F02__inlet-sleeve.brep"
+ },
+ {
+  "pn": "BP-42",
+  "name": "seal-ring",
+  "material": "closed-cell silicone sponge (2.4 / 3.2 / 4.0 chosen at D1)",
+  "process": "CUT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-42__seal-ring.brep"
+ },
+ {
+  "pn": "BP-57",
+  "name": "guard-ring",
+  "material": "solid silicone 0.5",
+  "process": "CUT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-57__guard-ring.brep"
+ },
+ {
+  "pn": "M-S01",
+  "name": "column-sleeve",
+  "material": "stainless steel SUS304, no finish (as machined, deburred)",
+  "process": "CNC_STEEL",
+  "group": "puck",
+  "bought": false,
+  "file": "M-S01__column-sleeve.brep"
+ },
+ {
+  "pn": "BP-16",
+  "name": "column-screws",
+  "material": "A2 stainless",
+  "process": "BOUGHT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-16__column-screws.brep"
+ },
+ {
+  "pn": "M-T01",
+  "name": "drum-top",
+  "material": "MJF PA12, black, matte",
+  "process": "MJF",
+  "group": "puck",
+  "bought": false,
+  "file": "M-T01__drum-top.brep"
+ },
+ {
+  "pn": "BP-18",
+  "name": "column-nuts",
+  "material": "A2",
+  "process": "BOUGHT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-18__column-nuts.brep"
+ },
+ {
+  "pn": "BP-18",
+  "name": "collar-nuts",
+  "material": "A2",
+  "process": "BOUGHT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-18__collar-nuts.brep"
+ },
+ {
+  "pn": "BP-42",
+  "name": "pilaster-pads",
+  "material": "closed-cell silicone sponge 3.2",
+  "process": "CUT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-42__pilaster-pads.brep"
+ },
+ {
+  "pn": "M-T02",
+  "name": "hat",
+  "material": "aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting; seat, post tops and threads masked",
+  "process": "CNC_AL",
+  "group": "puck",
+  "bought": false,
+  "file": "M-T02__hat.brep"
+ },
+ {
+  "pn": "BP-50",
+  "name": "motor",
+  "material": "bought",
+  "process": "BOUGHT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-50__motor.brep"
+ },
+ {
+  "pn": "BP-50",
+  "name": "motor-leads",
+  "material": "bought",
+  "process": "BOUGHT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-50__motor-leads.brep"
+ },
+ {
+  "pn": "BP-59",
+  "name": "motor-screws",
+  "material": "A2",
+  "process": "BOUGHT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-59__motor-screws.brep"
+ },
+ {
+  "pn": "M-FW03",
+  "name": "hub-cup",
+  "material": "aluminium 6061-T6, clear anodise Type II 8-15 um, NO bead blasting; bore and threads masked",
+  "process": "CNC_AL",
+  "group": "puck",
+  "bought": false,
+  "file": "M-FW03__hub-cup.brep"
+ },
+ {
+  "pn": "BP-59",
+  "name": "cup-screws",
+  "material": "A2",
+  "process": "BOUGHT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-59__cup-screws.brep"
+ },
+ {
+  "pn": "M-FW05",
+  "name": "clamp-ring",
+  "material": "aluminium 6061-T6, clear anodise Type II 8-15 um, NO bead blasting",
+  "process": "CNC_AL",
+  "group": "puck",
+  "bought": false,
+  "file": "M-FW05__clamp-ring.brep"
+ },
+ {
+  "pn": "BP-59",
+  "name": "clamp-screws",
+  "material": "A2",
+  "process": "BOUGHT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-59__clamp-screws.brep"
+ },
+ {
+  "pn": "M-FW02",
+  "name": "wheel",
+  "material": "MJF PA12, black; printed standing on its back plate; two pieces",
+  "process": "MJF",
+  "group": "puck",
+  "bought": false,
+  "file": "M-FW02__wheel.brep"
+ },
+ {
+  "pn": "BP-16",
+  "name": "fan-board-screws",
+  "material": "A2",
+  "process": "BOUGHT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-16__fan-board-screws.brep"
+ },
+ {
+  "pn": "BP-30",
+  "name": "thermal-pad",
+  "material": "gap pad 0.5, 3 W/mK class, 150 C",
+  "process": "CUT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-30__thermal-pad.brep"
+ },
+ {
+  "pn": "M-G01",
+  "name": "head-shell",
+  "material": "MJF PA12, black, matte",
+  "process": "MJF",
+  "group": "puck",
+  "bought": false,
+  "file": "M-G01__head-shell.brep"
+ },
+ {
+  "pn": "M-G02",
+  "name": "top-ring",
+  "material": "clear polycarbonate, bead-blasted all faces (frosted); not acrylic; no alcohol",
+  "process": "CNC_PLASTIC",
+  "group": "puck",
+  "bought": false,
+  "file": "M-G02__top-ring.brep"
+ },
+ {
+  "pn": "M-G03",
+  "name": "button-cap",
+  "material": "MJF PA12, black, matte",
+  "process": "MJF",
+  "group": "puck",
+  "bought": false,
+  "file": "M-G03__button-cap.brep"
+ },
+ {
+  "pn": "M-G05",
+  "name": "spreader-plate",
+  "material": "5052 aluminium 0.5, laser cut, deburred, edges broken, bright; polyimide tape on top",
+  "process": "SHEET",
+  "group": "puck",
+  "bought": false,
+  "file": "M-G05__spreader-plate.brep"
+ },
+ {
+  "pn": "BP-56",
+  "name": "aerogel-disc",
+  "material": "aerogel sheet 1.0",
+  "process": "CUT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-56__aerogel-disc.brep"
+ },
+ {
+  "pn": "BP-57",
+  "name": "head-silicone-ring",
+  "material": "solid silicone 0.5",
+  "process": "CUT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-57__head-silicone-ring.brep"
+ },
+ {
+  "pn": "BP-52",
+  "name": "pack",
+  "material": "bought",
+  "process": "BOUGHT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-52__pack.brep"
+ },
+ {
+  "pn": "M-S02",
+  "name": "floor-spacer",
+  "material": "stainless steel SUS304, no finish (as machined, deburred)",
+  "process": "CNC_STEEL",
+  "group": "puck",
+  "bought": false,
+  "file": "M-S02__floor-spacer.brep"
+ },
+ {
+  "pn": "BP-57",
+  "name": "floor-washers",
+  "material": "silicone",
+  "process": "CUT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-57__floor-washers.brep"
+ },
+ {
+  "pn": "BP-16",
+  "name": "collar-screws",
+  "material": "A2",
+  "process": "BOUGHT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-16__collar-screws.brep"
+ },
+ {
+  "pn": "BP-59",
+  "name": "top-ring-screws",
+  "material": "A2",
+  "process": "BOUGHT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-59__top-ring-screws.brep"
+ },
+ {
+  "pn": "BP-59",
+  "name": "post-nuts",
+  "material": "A2",
+  "process": "BOUGHT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-59__post-nuts.brep"
+ },
+ {
+  "pn": "BP-54",
+  "name": "head-cable",
+  "material": "Molex 15134 class, 28 AWG",
+  "process": "BOUGHT",
+  "group": "board",
+  "bought": true,
+  "file": "BP-54__head-cable.brep"
+ },
+ {
+  "pn": "BP-55",
+  "name": "supply-wires",
+  "material": "22 AWG silicone wire",
+  "process": "BOUGHT",
+  "group": "board",
+  "bought": true,
+  "file": "BP-55__supply-wires.brep"
+ },
+ {
+  "pn": "BP-52",
+  "name": "pack-wires",
+  "material": "pack wires",
+  "process": "BOUGHT",
+  "group": "puck",
+  "bought": true,
+  "file": "BP-52__pack-wires.brep"
+ },
+ {
+  "pn": "BP-55",
+  "name": "J3-wire-link",
+  "material": "22 AWG silicone wire",
+  "process": "BOUGHT",
+  "group": "board",
+  "bought": true,
+  "file": "BP-55__J3-wire-link.brep"
+ },
+ {
+  "pn": "M-E02",
+  "name": "fan-board",
+  "material": "FR-4 TG170 1.0, 4 layers, ENIG",
+  "process": "PCB",
+  "group": "board",
+  "bought": false,
+  "file": "M-E02__fan-board.brep"
+ },
+ {
+  "pn": "BP-54",
+  "name": "fan-board-plugs",
+  "material": "Molex 51021 housings on 28 AWG",
+  "process": "BOUGHT",
+  "group": "board",
+  "bought": true,
+  "file": "BP-54__fan-board-plugs.brep"
+ },
+ {
+  "pn": "M-E01",
+  "name": "head-board",
+  "material": "FR-4 TG155 1.0, 4 layers, ENIG, black mask",
+  "process": "PCB",
+  "group": "board",
+  "bought": false,
+  "file": "M-E01__head-board.brep"
+ }
+]

@@ -1,0 +1,203 @@
+{
+  "_meta": {
+    "name": "PanHalo V2 provisional architecture ('coaxial air-wash puck')",
+    "units": "SI (m, kg, s, W, Pa, K) unless the key suffix says otherwise (_C = deg C, _Lps = L/s)",
+    "status": "PROVISIONAL - every number here is a parameter; change it here or pass overrides to load_params()"
+  },
+  "ambient": {
+    "T_C": 25.0,
+    "p_Pa": 101325.0,
+    "RH": 0.5,
+    "T_makeup_C": null
+  },
+  "modes_Lps": {
+    "low": 3.0,
+    "normal": 5.0,
+    "boost": 7.5
+  },
+  "pan": {
+    "r_floor_m": 0.12,
+    "r_rim_m": 0.14,
+    "height_m": 0.05,
+    "T_floor_C": 230.0,
+    "T_wall_C": 180.0,
+    "emissivity": 0.8,
+    "food_cover_frac": 0.0,
+    "T_food_C": 100.0,
+    "food_emissivity": 0.95,
+    "h_enhance": 1.0,
+    "evap_gps": 0.3,
+    "T_vapour_C": 100.0,
+    "cooldown_tau_s": 1200.0
+  },
+  "dome": {
+    "rise_m": 0.065,
+    "r_hole_m": 0.052,
+    "r_flat_m": 0.066,
+    "profile_exp": 2.0,
+    "glass_t_m": 0.004,
+    "glass_k_WmK": 1.0,
+    "glass_emissivity": 0.9,
+    "h_ext_Wm2K": 12.0,
+    "h_in_natural_Wm2K": 6.0,
+    "h_in_airwash_Wm2K": 12.0,
+    "h_in_airwash_ref_Lps": 4.0,
+    "airwash_film_effectiveness": 0.5
+  },
+  "basket": {
+    "r_outer_m": 0.045,
+    "r_inner_m": 0.044,
+    "drop_m": 0.05,
+    "emissivity": 0.3,
+    "band_height_m": 0.015,
+    "band_open_frac": 0.4,
+    "band_hole_d_m": 0.003,
+    "band_sheet_t_m": 0.0006,
+    "K_turn_inside": 1.0,
+    "cart_gap_m": 0.016,
+    "r_cart_face_m": 0.042,
+    "hA_gas_WK": 0.35
+  },
+  "airwash": {
+    "enabled": true,
+    "entry_gap_h_m": 0.006,
+    "entry_r_m": 0.058,
+    "K_entry": 0.5,
+    "K_turn_in": 1.0,
+    "annulus_len_m": 0.014,
+    "K_turn_out": 1.0,
+    "slot_h_m": 0.004,
+    "r_flange_m": 0.064,
+    "flange_t_m": 0.001,
+    "K_exit": 1.0
+  },
+  "rim_leak": {
+    "gap_h_m": 0.00075,
+    "circumference_m": 0.88,
+    "Cd": 0.61,
+    "model": "orifice",
+    "land_m": 0.004,
+    "K_slot_minor": 1.5
+  },
+  "scheme": "T",
+  "scheme_R": {
+    "rim_area_m2": 0.0016,
+    "Cd": 0.61
+  },
+  "mesh_pad": {
+    "n_layers": 3,
+    "wire_d_m": 0.00025,
+    "mesh_per_inch": 20.0,
+    "face_area_m2": null,
+    "K_per_layer_override": null,
+    "oil_density_kgm3": 900.0
+  },
+  "cartridge": {
+    "type": "disc",
+    "diameter_m": 0.092,
+    "frame_margin_m": 0.003,
+    "pleat_depth_m": 0.02,
+    "pleat_pitch_m": 0.003,
+    "usable_frac": 0.9,
+    "tip_width_m": 0.0002,
+    "cyl_od_m": 0.088,
+    "cyl_height_m": 0.04,
+    "media": "E11_glass",
+    "loading_gm2": 0.0,
+    "loading_double_gm2": 10.0,
+    "loading_exponent": 1.0
+  },
+  "carbon": {
+    "mode": "combi",
+    "combi_areal_mass_kgm2": 0.2,
+    "combi_bulk_density_kgm3": 420.0,
+    "combi_granule_d_m": 0.0004,
+    "combi_void": 0.45,
+    "combi_dp_ref_Pa": 8.0,
+    "combi_scrim_t_m": 0.00015,
+    "combi_bypass_frac": 0.1,
+    "bed_granule_d_m": 0.002,
+    "bed_void": 0.4,
+    "bed_sphericity": 0.75,
+    "bed_depth_m": 0.01,
+    "bed_face_area_m2": null,
+    "bed_bulk_density_kgm3": 480.0,
+    "bed_bypass_frac": 0.0,
+    "D_ab_25C_m2s": 8e-06
+  },
+  "fan_inlet": {
+    "eye_d_m": 0.05,
+    "plenum_gap_m": 0.01,
+    "K_eye": 0.5,
+    "K_curtain": 1.0
+  },
+  "exhaust": {
+    "slot_h_m": 0.005,
+    "slot_r_m": 0.054,
+    "open_frac": 0.85,
+    "K_slot": 1.5,
+    "grille_open_frac": null
+  },
+  "fan": {
+    "id": "auto",
+    "P_fixed_W": 0.15,
+    "install_noise_dB": 0.0
+  },
+  "electronics": {
+    "standby_W": 0.15,
+    "boost_eff": 0.88
+  },
+  "battery": {
+    "id": "liion_18650_3000",
+    "usable_frac": 0.85,
+    "eol_frac": 0.8,
+    "session_min": 12.0
+  },
+  "module_thermal": {
+    "C_lower_JK": 120.0,
+    "C_upper_JK": 250.0,
+    "G_lower_upper_WK": 0.08,
+    "hA_upper_gas_on_WK": 0.3,
+    "hA_upper_gas_off_WK": 0.09,
+    "hA_upper_amb_WK": 0.35,
+    "G_upper_batt_WK": 0.15,
+    "G_batt_amb_WK": 0.05,
+    "heat_electronics_W": 0.6,
+    "heat_batt_W": 0.08,
+    "T_batt_limit_discharge_C": 60.0,
+    "T_batt_limit_charge_C": 45.0,
+    "C_batt_JK": 45.0
+  },
+  "cooking": {
+    "pm_fine_emission_mg_min": 10.0,
+    "coarse_grease_mg_min": 10.0,
+    "voc_mg_min": 6.0,
+    "session_min": 12.0,
+    "phi_conv_open_W": 250.0,
+    "phi_conv_gas_W": 1500.0,
+    "carbon_capacity_frac": 0.1
+  },
+  "_notes": {
+    "pan.emissivity": "0.80 matches the CFD case (eps_pan). Seasoned cast iron / carbon steel / dark non-stick 0.8-0.95; bright stainless 0.2-0.4.",
+    "dome.airwash_film_effectiveness": "PLACEHOLDER (0.5): area-mean cooling effectiveness of the air-wash wall jet on the glass. Calibrate against the CFD glass temperature.",
+    "dome.h_in_airwash_Wm2K": "PLACEHOLDER (12 W/m2K at 4 L/s air-wash, scaled with sqrt(flow)): laminar/transitional wall-jet estimate. Calibrate against CFD.",
+    "airwash.K_turn_out": "PLACEHOLDER (1.0, range 0.6-1.4): 90-degree turn on the deflector flange referenced to the slot-inlet velocity at r_hole. Calibrate against CFD dome under-pressure.",
+    "airwash.entry_*": "PLACEHOLDER geometry of the gap between the upper housing and the glass (not yet in CAD). The CFD case has no entry gap: use preset 'cfd_like'.",
+    "rim_leak.model": "'orifice' (Cd*A, default per brief) or 'slot' (laminar Poiseuille land + minor losses; matches the CFD geometry lift=0.75 mm, land=4 mm).",
+    "mesh_pad": "PLACEHOLDER mesh (20 mesh x 0.25 mm wire, 3 layers) - replace with the selected grease mesh.",
+    "cartridge.loading_double_gm2": "PLACEHOLDER (10 g/m2; plausible range 3-30): areal grease/smoke mass at which media dP doubles. Needs a loading test.",
+    "carbon.combi_*": "PLACEHOLDER combi-media properties (TODO R06): 200 g/m2 carbon, 0.4 mm granules, +8 Pa at 5.3 cm/s, 10 % bypass.",
+    "fan_inlet": "PLACEHOLDER geometry (50 mm eye, 10 mm plenum gap) - depends on the selected blower.",
+    "module_thermal": "PLACEHOLDER lumped capacities/conductances (pre-CAD estimates). Update from CAD masses and contact areas.",
+    "cooking.pm_fine_emission_mg_min": "Design number from research/K03 table 2.9 (10 mg/min fine smoke nominal, 100 mg/min worst case; confidence LOW-MED).",
+    "cooking.voc_mg_min": "research/K03 table 2.9: 6 mg/min adsorbable organic vapour nominal (50 mg/min worst case; LOW confidence).",
+    "cooking.carbon_capacity_frac": "PLACEHOLDER (0.10 g/g): working capacity of activated carbon for cooking VOC at high humidity; 0.05-0.25 plausible.",
+    "cooking.phi_conv_open_W": "research/K03: equivalent convective plume power of the open 28 cm pan, 250 W electric/induction (400 W worst), 1.0-2.4 kW on gas.",
+    "ambient.T_makeup_C": "null = room air. On a gas hob the make-up air is drawn from the burner plume (research/K03: 60-125 C, LOW confidence) - use preset 'gas_hob'.",
+    "fan.id": "'auto' = pick with select_fan(): quietest candidate that reaches the normal mode, else the one with the highest flow at rated speed.",
+    "basket.r_inner_m": "Geometry record only (wall thickness 1 mm); the model uses r_outer for the band approach area.",
+    "basket.cart_gap_m": "Geometry record only: height of the cartridge inlet face above the tray (the CFD outlet). Not used by the 1-D model.",
+    "battery.eol_frac": "Capacity fraction of an aged cell; evaluate_mode() reports the end-of-life runtime with it.",
+    "cooking.coarse_grease_mg_min": "research/K03 table 2.9: coarse grease aerosol (1-20 um) reaching the intake, 10 mg/min nominal, 100 mg/min worst case (LOW confidence). Used for the grease load on the mesh per cook."
+  }
+}

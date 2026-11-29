@@ -1,0 +1,808 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-24T02:53:42+0000",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.8",
+    "schematic_parity": [],
+    "source": "power_board.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone 'GND_top' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 121.931712,
+                        "y": 112.0
+                    },
+                    "uuid": "af66c1c8-4e0f-447b-b741-3369db7ed9f4"
+                },
+                {
+                    "description": "Zone 'GND_top' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 121.931712,
+                        "y": 112.0
+                    },
+                    "uuid": "af66c1c8-4e0f-447b-b741-3369db7ed9f4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zone 'GND_top' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 121.931712,
+                        "y": 112.0
+                    },
+                    "uuid": "af66c1c8-4e0f-447b-b741-3369db7ed9f4"
+                },
+                {
+                    "description": "Zone 'GND_top' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 121.931712,
+                        "y": 112.0
+                    },
+                    "uuid": "af66c1c8-4e0f-447b-b741-3369db7ed9f4"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Track [GND] on F.Cu, length 1.6008 mm",
+                    "pos": {
+                        "x": 108.9625,
+                        "y": 81.725
+                    },
+                    "uuid": "b94cf3b7-f827-4c1b-8a10-cfb0c1f88535"
+                },
+                {
+                    "description": "Pad 2 [/+12V_FAN] of U3 on F.Cu",
+                    "pos": {
+                        "x": 108.9625,
+                        "y": 81.075
+                    },
+                    "uuid": "b54b25a2-e4a1-4584-944b-05578d179f88"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Front solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 102.1,
+                        "y": 100.975
+                    },
+                    "uuid": "2339b13b-2ec2-4f84-8221-978e8bada2bc"
+                },
+                {
+                    "description": "PTH pad 3 [/TACH_RAW] of J2",
+                    "pos": {
+                        "x": 101.75,
+                        "y": 103.0
+                    },
+                    "uuid": "1a167366-9f75-49ec-9301-de27097dcef1"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Rear solder mask aperture bridges items with different nets",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 102.1,
+                        "y": 100.975
+                    },
+                    "uuid": "2339b13b-2ec2-4f84-8221-978e8bada2bc"
+                },
+                {
+                    "description": "PTH pad 3 [/TACH_RAW] of J2",
+                    "pos": {
+                        "x": 101.75,
+                        "y": 103.0
+                    },
+                    "uuid": "1a167366-9f75-49ec-9301-de27097dcef1"
+                }
+            ],
+            "severity": "error",
+            "type": "solder_mask_bridge"
+        },
+        {
+            "description": "Thermal relief connection to zone incomplete (layer B.Cu; zone min spoke count 2; actual 1)",
+            "items": [
+                {
+                    "description": "Zone 'GND_bottom' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 121.931712,
+                        "y": 112.0
+                    },
+                    "uuid": "6d24af1a-6477-4d06-b9c0-38b50a88841f"
+                },
+                {
+                    "description": "PTH pad 2 [GND] of J5",
+                    "pos": {
+                        "x": 101.25,
+                        "y": 79.76
+                    },
+                    "uuid": "89925e83-69eb-4b72-960f-bd6983e6b817"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.1500 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Track [/+12V_FAN] on F.Cu, length 0.2557 mm",
+                    "pos": {
+                        "x": 109.9,
+                        "y": 81.075
+                    },
+                    "uuid": "14dca81e-bd14-43d4-9ea0-fdd28d6b7a21"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.1500 mm; actual 0.1000 mm)",
+            "items": [
+                {
+                    "description": "Track [/+12V_FAN] on F.Cu, length 0.1222 mm",
+                    "pos": {
+                        "x": 110.1881,
+                        "y": 82.1545
+                    },
+                    "uuid": "2b94a163-e2ed-413b-8f8d-7a2dca089c6d"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.1500 mm; actual 0.1000 mm)",
+            "items": [
+                {
+                    "description": "Track [/+12V_FAN] on F.Cu, length 0.2828 mm",
+                    "pos": {
+                        "x": 110.1881,
+                        "y": 81.8717
+                    },
+                    "uuid": "3981482a-2e89-466e-8313-90bc521672b6"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Track width (board setup constraints min width 0.1500 mm; actual 0.1200 mm)",
+            "items": [
+                {
+                    "description": "Track [/+12V_FAN] on F.Cu, length 0.2855 mm",
+                    "pos": {
+                        "x": 109.9,
+                        "y": 81.3307
+                    },
+                    "uuid": "cb59b0cd-9708-4eaa-a2ee-3da950c521df"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "Clearance violation (rule 'JLC copper clearance' clearance 0.1500 mm; actual 0.0250 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 95.725,
+                        "y": 92.85
+                    },
+                    "uuid": "257b50b4-33a2-447b-9695-f97038d80de0"
+                },
+                {
+                    "description": "Track [/BOOST_VCC] on F.Cu, length 0.8000 mm",
+                    "pos": {
+                        "x": 95.25,
+                        "y": 92.05
+                    },
+                    "uuid": "2ad8e7d5-913c-474e-9b52-5f06e86151d5"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'JLC copper clearance' clearance 0.1500 mm; actual 0.1481 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] of C6 on F.Cu",
+                    "pos": {
+                        "x": 96.075,
+                        "y": 91.45
+                    },
+                    "uuid": "084ea75d-bfd8-4b39-aec1-14938713cd3a"
+                },
+                {
+                    "description": "Via [/BOOST_VCC] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 95.225,
+                        "y": 91.949999
+                    },
+                    "uuid": "c56866fe-fb89-47f9-b142-67e50a4cef1f"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'JLC copper clearance' clearance 0.1500 mm; actual 0.1250 mm)",
+            "items": [
+                {
+                    "description": "Track [/+12V_BOOST] on F.Cu, length 0.9500 mm",
+                    "pos": {
+                        "x": 97.65,
+                        "y": 95.25
+                    },
+                    "uuid": "612103c3-9c7b-4bbe-b9cc-ca6d6319332c"
+                },
+                {
+                    "description": "Pad 21 [GND] of U1 on F.Cu",
+                    "pos": {
+                        "x": 96.0,
+                        "y": 95.0
+                    },
+                    "uuid": "f29a8155-f95d-4d2f-8011-c8997988a73f"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'JLC copper clearance' clearance 0.1500 mm; actual 0.1282 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 3 [/TACH_RAW] of J2",
+                    "pos": {
+                        "x": 101.75,
+                        "y": 103.0
+                    },
+                    "uuid": "1a167366-9f75-49ec-9301-de27097dcef1"
+                },
+                {
+                    "description": "Track [GND] on F.Cu, length 1.2500 mm",
+                    "pos": {
+                        "x": 102.1,
+                        "y": 99.725
+                    },
+                    "uuid": "22d274b7-3c67-4cb5-a703-94ec6bbf6491"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Items shorting two nets (nets /+12V_FAN and GND)",
+            "items": [
+                {
+                    "description": "Pad 2 [/+12V_FAN] of U3 on F.Cu",
+                    "pos": {
+                        "x": 108.9625,
+                        "y": 81.075
+                    },
+                    "uuid": "b54b25a2-e4a1-4584-944b-05578d179f88"
+                },
+                {
+                    "description": "Track [GND] on F.Cu, length 1.6008 mm",
+                    "pos": {
+                        "x": 108.9625,
+                        "y": 81.725
+                    },
+                    "uuid": "b94cf3b7-f827-4c1b-8a10-cfb0c1f88535"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Items shorting two nets (nets /TACH_RAW and GND)",
+            "items": [
+                {
+                    "description": "PTH pad 3 [/TACH_RAW] of J2",
+                    "pos": {
+                        "x": 101.75,
+                        "y": 103.0
+                    },
+                    "uuid": "1a167366-9f75-49ec-9301-de27097dcef1"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 102.1,
+                        "y": 100.975
+                    },
+                    "uuid": "2339b13b-2ec2-4f84-8221-978e8bada2bc"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Clearance violation (rule 'JLC copper clearance' clearance 0.1500 mm; actual 0.0550 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [/BOOST_VCC] of U1 on F.Cu",
+                    "pos": {
+                        "x": 95.25,
+                        "y": 92.85
+                    },
+                    "uuid": "2206d8ac-207a-44b0-b3a8-44ce3b0602e2"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 95.725,
+                        "y": 92.85
+                    },
+                    "uuid": "257b50b4-33a2-447b-9695-f97038d80de0"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'JLC copper clearance' clearance 0.1500 mm; actual 0.0400 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 94.3,
+                        "y": 80.52
+                    },
+                    "uuid": "5a79a156-e845-454b-98f4-3f8c82a9c103"
+                },
+                {
+                    "description": "Pad 1 [/FAN_EN] of R1 on F.Cu",
+                    "pos": {
+                        "x": 94.3,
+                        "y": 79.91
+                    },
+                    "uuid": "d10ca3a0-720f-4444-a694-8e20a3fd87ea"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'JLC hole to copper' clearance 0.2500 mm; actual 0.1900 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [/FAN_EN] of R1 on F.Cu",
+                    "pos": {
+                        "x": 94.3,
+                        "y": 79.91
+                    },
+                    "uuid": "d10ca3a0-720f-4444-a694-8e20a3fd87ea"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 94.3,
+                        "y": 80.52
+                    },
+                    "uuid": "5a79a156-e845-454b-98f4-3f8c82a9c103"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'JLC hole to copper' clearance 0.2500 mm; actual 0.1282 mm)",
+            "items": [
+                {
+                    "description": "PTH pad 3 [/TACH_RAW] of J2",
+                    "pos": {
+                        "x": 101.75,
+                        "y": 103.0
+                    },
+                    "uuid": "1a167366-9f75-49ec-9301-de27097dcef1"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 102.1,
+                        "y": 100.975
+                    },
+                    "uuid": "2339b13b-2ec2-4f84-8221-978e8bada2bc"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (rule 'JLC hole to copper' clearance 0.2500 mm; actual 0.2050 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [/BOOST_VCC] of U1 on F.Cu",
+                    "pos": {
+                        "x": 95.25,
+                        "y": 92.85
+                    },
+                    "uuid": "2206d8ac-207a-44b0-b3a8-44ce3b0602e2"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 95.725,
+                        "y": 92.85
+                    },
+                    "uuid": "257b50b4-33a2-447b-9695-f97038d80de0"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1500 mm; actual 0.1234 mm) (F.Cu)",
+            "items": [
+                {
+                    "description": "Track [/+12V_FAN] on F.Cu, length 0.7630 mm",
+                    "pos": {
+                        "x": 108.9625,
+                        "y": 81.075
+                    },
+                    "uuid": "c4d0967d-205e-408d-80fd-f1449ba8c8fe"
+                },
+                {
+                    "description": "Track [/+12V_FAN] on F.Cu, length 0.2855 mm",
+                    "pos": {
+                        "x": 109.9,
+                        "y": 81.3307
+                    },
+                    "uuid": "cb59b0cd-9708-4eaa-a2ee-3da950c521df"
+                }
+            ],
+            "severity": "error",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1500 mm; actual 0.1200 mm) (F.Cu)",
+            "items": [
+                {
+                    "description": "Track [/+12V_FAN] on F.Cu, length 0.2529 mm",
+                    "pos": {
+                        "x": 110.1019,
+                        "y": 81.5326
+                    },
+                    "uuid": "4c9a1a7f-6b35-45ae-b638-66e0fe2cd3f2"
+                },
+                {
+                    "description": "Track [/+12V_FAN] on F.Cu, length 0.2557 mm",
+                    "pos": {
+                        "x": 109.9,
+                        "y": 81.075
+                    },
+                    "uuid": "14dca81e-bd14-43d4-9ea0-fdd28d6b7a21"
+                }
+            ],
+            "severity": "error",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1500 mm; actual 0.1000 mm) (F.Cu)",
+            "items": [
+                {
+                    "description": "Track [/+12V_FAN] on F.Cu, length 0.2529 mm",
+                    "pos": {
+                        "x": 110.1019,
+                        "y": 81.5326
+                    },
+                    "uuid": "4c9a1a7f-6b35-45ae-b638-66e0fe2cd3f2"
+                },
+                {
+                    "description": "Track [/+12V_FAN] on F.Cu, length 0.1219 mm",
+                    "pos": {
+                        "x": 110.1019,
+                        "y": 81.7855
+                    },
+                    "uuid": "4c9fb399-49c9-40d5-8896-4fbd237b6187"
+                }
+            ],
+            "severity": "error",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1500 mm; actual 0.1000 mm) (F.Cu)",
+            "items": [
+                {
+                    "description": "Track [/+12V_FAN] on F.Cu, length 0.2801 mm",
+                    "pos": {
+                        "x": 110.1017,
+                        "y": 82.2409
+                    },
+                    "uuid": "e6d04fa3-5bad-4211-96a4-9b546f17efd0"
+                },
+                {
+                    "description": "Track [/+12V_FAN] on F.Cu, length 0.2828 mm",
+                    "pos": {
+                        "x": 110.1881,
+                        "y": 81.8717
+                    },
+                    "uuid": "3981482a-2e89-466e-8313-90bc521672b6"
+                }
+            ],
+            "severity": "error",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1500 mm; actual 0.1048 mm) (F.Cu)",
+            "items": [
+                {
+                    "description": "Zone 'GND_top' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 121.931712,
+                        "y": 112.0
+                    },
+                    "uuid": "af66c1c8-4e0f-447b-b741-3369db7ed9f4"
+                }
+            ],
+            "severity": "error",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1500 mm; actual 0.1048 mm) (F.Cu)",
+            "items": [
+                {
+                    "description": "Zone 'GND_top' [GND] on F.Cu, priority 0",
+                    "pos": {
+                        "x": 121.931712,
+                        "y": 112.0
+                    },
+                    "uuid": "af66c1c8-4e0f-447b-b741-3369db7ed9f4"
+                }
+            ],
+            "severity": "error",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1500 mm; actual 0.1048 mm) (B.Cu)",
+            "items": [
+                {
+                    "description": "Zone 'GND_bottom' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 121.931712,
+                        "y": 112.0
+                    },
+                    "uuid": "6d24af1a-6477-4d06-b9c0-38b50a88841f"
+                }
+            ],
+            "severity": "error",
+            "type": "connection_width"
+        },
+        {
+            "description": "Copper connection too narrow (board setup constraints minimum connection width 0.1500 mm; actual 0.1048 mm) (B.Cu)",
+            "items": [
+                {
+                    "description": "Zone 'GND_bottom' [GND] on B.Cu, priority 0",
+                    "pos": {
+                        "x": 121.931712,
+                        "y": 112.0
+                    },
+                    "uuid": "6d24af1a-6477-4d06-b9c0-38b50a88841f"
+                }
+            ],
+            "severity": "error",
+            "type": "connection_width"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/+3V3_SW] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 81.8717,
+                        "y": 108.6842
+                    },
+                    "uuid": "57eed153-8c85-4297-addc-1c5257723e2e"
+                }
+            ],
+            "severity": "error",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/+3V3_SW] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 118.3117,
+                        "y": 105.2508
+                    },
+                    "uuid": "bc6e7940-d7b9-40a5-8ff7-a7cbff7a84bf"
+                }
+            ],
+            "severity": "error",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/BOOST_VCC] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 95.225,
+                        "y": 91.949999
+                    },
+                    "uuid": "c56866fe-fb89-47f9-b142-67e50a4cef1f"
+                }
+            ],
+            "severity": "error",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/EFUSE_FLT] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 108.7178,
+                        "y": 93.2822
+                    },
+                    "uuid": "673b8b91-c392-4817-b13a-7d390922d3f6"
+                }
+            ],
+            "severity": "error",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/EFUSE_ILM] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 117.0819,
+                        "y": 94.7348
+                    },
+                    "uuid": "44c708e9-af06-4a0e-9cd6-4f4b3b871185"
+                }
+            ],
+            "severity": "error",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Items not allowed (keepout area)",
+            "items": [
+                {
+                    "description": "NPTH pad of H1",
+                    "pos": {
+                        "x": 79.0,
+                        "y": 96.0
+                    },
+                    "uuid": "ca494358-5a2d-40f5-9233-bf47b1eee0f0"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Items not allowed (keepout area)",
+            "items": [
+                {
+                    "description": "NPTH pad of H2",
+                    "pos": {
+                        "x": 121.0,
+                        "y": 96.0
+                    },
+                    "uuid": "df293ea6-a497-4726-b520-d7f84cc73ed7"
+                }
+            ],
+            "severity": "error",
+            "type": "items_not_allowed"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'PanHalo P1 power board M-E02 rev A 2026-11-24' on B.Silkscreen",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 80.5
+                    },
+                    "uuid": "d883dde5-6f3e-497f-8efd-a5850f88380d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'J2 BLOWER: 1 +12V  2 GND  3 TACH  4 PWM' on B.Silkscreen",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 103.0
+                    },
+                    "uuid": "a991061a-5117-47c4-8dcc-c78f9d96dbf2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'J3 TSTAT (KSD9700)  J4 HALL: 1 3V3 2 GND 3 OUT' on B.Silkscreen",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 105.2
+                    },
+                    "uuid": "24449fb2-e6c5-42bb-8c4c-49b9640fc40b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "PCB text 'J5 EXH PROBE  J6 MODULE W I2C  JP1 RIG ONLY' on B.Silkscreen",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 107.4
+                    },
+                    "uuid": "ba7a2e5a-9586-47e6-ab8a-d2ae122d8fbb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Arc on Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "2fcbfbd7-5480-4d47-9437-c0e3764f1c4b"
+                },
+                {
+                    "description": "PCB text 'PanHalo P1 power board M-E02 rev A 2026-11-24' on B.Silkscreen",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 80.5
+                    },
+                    "uuid": "d883dde5-6f3e-497f-8efd-a5850f88380d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        }
+    ]
+}

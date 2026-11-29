@@ -1,0 +1,319 @@
+{
+ "scale": 0.001,
+ "samples": 48,
+ "resolution": [
+  1000,
+  750
+ ],
+ "view_transform": "Standard",
+ "look": "None",
+ "exposure": 0.0,
+ "bevel_mm": 0.25,
+ "threads": 3,
+ "scene_offset_mm": [
+  0,
+  0,
+  98.56611633800924
+ ],
+ "parts": [
+  {
+   "name": "pan",
+   "stl": "out_v2/stl_section/pan.stl",
+   "material": "pan_iron",
+   "cut_face": true
+  },
+  {
+   "name": "pan_handle",
+   "stl": "out_v2/stl_section/pan_handle.stl",
+   "material": "pan_iron",
+   "cut_face": true
+  },
+  {
+   "name": "steak",
+   "stl": "out_v2/stl_section/steak.stl",
+   "material": "food",
+   "cut_face": true
+  },
+  {
+   "name": "glass",
+   "stl": "out_v2/stl_section/glass.stl",
+   "material": "glass_cut",
+   "cut_face": true
+  },
+  {
+   "name": "rim",
+   "stl": "out_v2/stl_section/rim.stl",
+   "material": "silicone_warm",
+   "cut_face": true
+  },
+  {
+   "name": "gasket_top",
+   "stl": "out_v2/stl_section/gasket_top.stl",
+   "material": "silicone_dark",
+   "cut_face": true
+  },
+  {
+   "name": "collar",
+   "stl": "out_v2/stl_section/collar.stl",
+   "material": "steel_black_pvd",
+   "cut_face": true
+  },
+  {
+   "name": "gasket_bottom",
+   "stl": "out_v2/stl_section/gasket_bottom.stl",
+   "material": "silicone_dark",
+   "cut_face": true
+  },
+  {
+   "name": "clamp_ring",
+   "stl": "out_v2/stl_section/clamp_ring.stl",
+   "material": "steel_brushed",
+   "cut_face": true
+  },
+  {
+   "name": "deflector",
+   "stl": "out_v2/stl_section/deflector.stl",
+   "material": "steel_brushed",
+   "cut_face": true
+  },
+  {
+   "name": "basket",
+   "stl": "out_v2/stl_section/basket.stl",
+   "material": "steel_brushed",
+   "cut_face": true
+  },
+  {
+   "name": "mesh_sleeve",
+   "stl": "out_v2/stl_section/mesh_sleeve.stl",
+   "material": "steel_mesh",
+   "cut_face": true
+  },
+  {
+   "name": "cart_pleats_carbon",
+   "stl": "out_v2/stl_section/cart_pleats_carbon.stl",
+   "material": "carbon",
+   "cut_face": true
+  },
+  {
+   "name": "cart_pleats",
+   "stl": "out_v2/stl_section/cart_pleats.stl",
+   "material": "filter_white",
+   "cut_face": true
+  },
+  {
+   "name": "cart_frame",
+   "stl": "out_v2/stl_section/cart_frame.stl",
+   "material": "graphite",
+   "cut_face": true
+  },
+  {
+   "name": "cart_gasket",
+   "stl": "out_v2/stl_section/cart_gasket.stl",
+   "material": "silicone_dark",
+   "cut_face": true
+  },
+  {
+   "name": "cart_pull_tab",
+   "stl": "out_v2/stl_section/cart_pull_tab.stl",
+   "material": "accent",
+   "cut_face": true
+  },
+  {
+   "name": "shell_lower",
+   "stl": "out_v2/stl_section/shell_lower.stl",
+   "material": "shell_graphite",
+   "cut_face": true
+  },
+  {
+   "name": "vent_lip_lower",
+   "stl": "out_v2/stl_section/vent_lip_lower.stl",
+   "material": "interior_dark",
+   "cut_face": true
+  },
+  {
+   "name": "fan_deck",
+   "stl": "out_v2/stl_section/fan_deck.stl",
+   "material": "graphite",
+   "cut_face": true
+  },
+  {
+   "name": "struts",
+   "stl": "out_v2/stl_section/struts.stl",
+   "material": "graphite",
+   "cut_face": true
+  },
+  {
+   "name": "impeller",
+   "stl": "out_v2/stl_section/impeller.stl",
+   "material": "fan_grey",
+   "cut_face": true
+  },
+  {
+   "name": "motor",
+   "stl": "out_v2/stl_section/motor.stl",
+   "material": "copper",
+   "cut_face": true
+  },
+  {
+   "name": "top_plate",
+   "stl": "out_v2/stl_section/top_plate.stl",
+   "material": "graphite",
+   "cut_face": true
+  },
+  {
+   "name": "vent_lip_upper",
+   "stl": "out_v2/stl_section/vent_lip_upper.stl",
+   "material": "interior_dark",
+   "cut_face": true
+  },
+  {
+   "name": "shell_cap",
+   "stl": "out_v2/stl_section/shell_cap.stl",
+   "material": "shell_graphite",
+   "cut_face": true
+  },
+  {
+   "name": "pcb",
+   "stl": "out_v2/stl_section/pcb.stl",
+   "material": "pcb",
+   "cut_face": true
+  },
+  {
+   "name": "handle_housing",
+   "stl": "out_v2/stl_section/handle_housing.stl",
+   "material": "shell_graphite",
+   "cut_face": true
+  },
+  {
+   "name": "usb_c",
+   "stl": "out_v2/stl_section/usb_c.stl",
+   "material": "steel",
+   "cut_face": true
+  },
+  {
+   "name": "cell_18650",
+   "stl": "out_v2/stl_section/cell_18650.stl",
+   "material": "cell",
+   "cut_face": true
+  },
+  {
+   "name": "button",
+   "stl": "out_v2/stl_section/button.stl",
+   "material": "satin_graphite",
+   "cut_face": true
+  },
+  {
+   "name": "light_on",
+   "stl": "out_v2/stl_section/light_on.stl",
+   "material": "light_warm",
+   "cut_face": true
+  },
+  {
+   "name": "light_off",
+   "stl": "out_v2/stl_section/light_off.stl",
+   "material": "light_off",
+   "cut_face": true
+  }
+ ],
+ "studio": {
+  "lights": [
+   {
+    "name": "top",
+    "loc": [
+     0.1,
+     0.2,
+     1.9
+    ],
+    "target": [
+     0,
+     0,
+     0.05
+    ],
+    "size": [
+     3.0,
+     2.6
+    ],
+    "strength": 2.6,
+    "feather": 0.5
+   },
+   {
+    "name": "key",
+    "loc": [
+     1.1,
+     -1.35,
+     1.1
+    ],
+    "target": [
+     0,
+     0,
+     0.1
+    ],
+    "size": [
+     2.0,
+     1.6
+    ],
+    "strength": 5.5,
+    "feather": 0.5
+   },
+   {
+    "name": "front",
+    "loc": [
+     -0.25,
+     -1.7,
+     0.38
+    ],
+    "target": [
+     0,
+     0,
+     0.1
+    ],
+    "size": [
+     2.4,
+     1.2
+    ],
+    "strength": 3.5,
+    "feather": 0.5
+   },
+   {
+    "name": "rim",
+    "loc": [
+     -1.35,
+     1.45,
+     0.8
+    ],
+    "target": [
+     0,
+     0,
+     0.08
+    ],
+    "size": [
+     1.0,
+     2.0
+    ],
+    "strength": 5.0,
+    "feather": 0.45
+   }
+  ]
+ },
+ "shots": [
+  {
+   "name": "section",
+   "out": "/home/user/panhalo/cad/renders/v2b_section_grip.png",
+   "lens": 110,
+   "target": [
+    0.0,
+    0.0,
+    0.08456611633800924
+   ],
+   "orbit": {
+    "az": 0,
+    "el": 8,
+    "dist": 1.3
+   },
+   "rig_az": 0,
+   "hide": [
+    "pan_handle"
+   ]
+  }
+ ]
+}

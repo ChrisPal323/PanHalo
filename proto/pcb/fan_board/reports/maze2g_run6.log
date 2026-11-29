@@ -1,0 +1,14 @@
+maze: DRV_SCL: joined [U1.31] with 57.2 mm, 5 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_AVDD', 'SPEED']
+maze: HALL: NO PATH from [R15.1] (width 0.15)
+maze: SDA: NO PATH from [U4.6] (width 0.15)
+maze: +3V3_SW: joined [TP7.1, J5.1, C25.1, J4.1, U6.1, U6.8, R30.1, R11.1, C31.1, R27.1] with 5.0 mm, 0 via(s), width 0.15
+maze: +3V3_SW: joined [TP7.1, J5.1, C25.1, R20.1, J4.1, U6.1, U6.8, R30.1, R11.1, C31.1, R27.1] with 11.4 mm, 0 via(s), width 0.15
+maze: DRV_AVDD: joined [R16.1, TP8.1] with 9.0 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW']
+maze: DRV_AVDD: joined [C24.1, U1.27] with 4.4 mm, 0 via(s), width 0.15
+maze: SPEED: joined [R18.1] with 4.7 mm, 0 via(s), width 0.15
+maze: +3V3_SW: joined [R20.1] with 0.6 mm, 1 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SPEED: joined [R18.1] with 2.8 mm, 0 via(s), width 0.15
+maze: SPEED: joined [R18.1] with 2.8 mm, 0 via(s), width 0.15
+cleanup: removed 28 dangling track or via piece(s)
+maze2: nets still in pieces ['HALL', 'SDA']; 2 dangling removed; mask strips 113; unconnected after fill: 11
+DONE

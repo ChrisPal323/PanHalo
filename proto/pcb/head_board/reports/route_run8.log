@@ -1,0 +1,9 @@
+removed (inside same-net copper): /VBAT F.Cu (8.5379, 25.2254) w 0.250
+widened to 0.3: /VBAT F.Cu (7.808100000000003, 25.2254) w 0.250
+widened to 0.127: /LED_W_F In2.Cu (-4.915700000000001, -29.072199999999995) w 0.100
+widened to 0.127: /LED_W_F In2.Cu (-4.915700000000001, -28.834199999999996) w 0.100
+widened to 0.3: +3V3 In2.Cu (4.711100000000002, 28.2386) w 0.225
+widened to 0.3: +3V3 In2.Cu (4.403500000000001, 27.931) w 0.225
+0 dangling unlocked tracks/vias removed after the fill
+unconnected after fill: 18
+exit 0 (attempt 1)

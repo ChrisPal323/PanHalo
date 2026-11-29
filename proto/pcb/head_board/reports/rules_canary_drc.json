@@ -1,0 +1,209 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-28T18:04:09+0000",
+    "included_severities": [
+        "error"
+    ],
+    "kicad_version": "9.0.8",
+    "schematic_parity": [],
+    "source": "P1_M-E01_head-board.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Track width (board setup constraints min width 0.3000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [/VBAT] on F.Cu, length 26.3750 mm",
+                    "pos": {
+                        "x": 67.0,
+                        "y": 40.224999
+                    },
+                    "uuid": "1c40516c-9e30-4d9d-8946-fb194543873f"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "The footprint library 'e1r2' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_M-E01_head-board/lib/e1r2.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 39.5,
+                        "y": 23.85
+                    },
+                    "uuid": "29bee668-8cb2-4703-8051-9c3afb207151"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'e1r2' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_M-E01_head-board/lib/e1r2.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint H2",
+                    "pos": {
+                        "x": 25.3,
+                        "y": 25.3
+                    },
+                    "uuid": "43e87baf-02cc-43af-893f-30b82484eb51"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'e1r2' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_M-E01_head-board/lib/e1r2.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 60.0,
+                        "y": 24.5
+                    },
+                    "uuid": "69d7ea6c-26d6-4c06-83ca-f9bf6c598184"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'e1r2' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_M-E01_head-board/lib/e1r2.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint H1",
+                    "pos": {
+                        "x": 74.7,
+                        "y": 25.3
+                    },
+                    "uuid": "b1c4fdbd-55b6-43a0-bc7f-6566c8af40ab"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'e1r2' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_M-E01_head-board/lib/e1r2.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint H4",
+                    "pos": {
+                        "x": 74.7,
+                        "y": 74.7
+                    },
+                    "uuid": "bbe4ac2b-082c-478d-8504-a2226219eea9"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'e1r2' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_M-E01_head-board/lib/e1r2.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint H3",
+                    "pos": {
+                        "x": 25.3,
+                        "y": 74.7
+                    },
+                    "uuid": "bc2313bd-3118-4634-a66c-7bd8c4f1147c"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'e1r2' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_M-E01_head-board/lib/e1r2.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 37.35,
+                        "y": 23.85
+                    },
+                    "uuid": "26b06677-79cd-4a26-82bc-e4755723fb2b"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'e1r2' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_M-E01_head-board/lib/e1r2.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint U1",
+                    "pos": {
+                        "x": 47.4,
+                        "y": 78.5
+                    },
+                    "uuid": "90152841-f52a-410e-b3e7-4353a2b4fdb0"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'e1r2' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_M-E01_head-board/lib/e1r2.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint J5",
+                    "pos": {
+                        "x": 59.19,
+                        "y": 78.3
+                    },
+                    "uuid": "97ffb404-0656-41d1-977b-b734eac51797"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'e1r2' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_M-E01_head-board/lib/e1r2.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint BZ1",
+                    "pos": {
+                        "x": 32.7,
+                        "y": 75.25
+                    },
+                    "uuid": "b02f48f6-5636-4d4c-ab68-a9e707d13945"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'e1r2' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_M-E01_head-board/lib/e1r2.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 65.69,
+                        "y": 75.35
+                    },
+                    "uuid": "b4c24a50-2900-4750-a006-60440e804496"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'e1r2' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_M-E01_head-board/lib/e1r2.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 62.65,
+                        "y": 23.85
+                    },
+                    "uuid": "f70744a8-9f8a-4a8e-8295-9f234e19351e"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+{
+  "_meta": {
+    "status": "REPRESENTATIVE VALUES - TODO(R06): replace with supplier datasheet numbers from research/R06_particulate_filters.md when it exists.",
+    "reference_condition": "flat-sheet media test at 5.3 cm/s face velocity (EN 1822-3 / ISO 29463-3 / TSI 8130 at 32 L/min over 100 cm2), 20-25 C air",
+    "how_generated": "Mechanical (glass / uncharged) grades use one transparent assumption: quality factor QF = -ln(1 - eta_mpps) / dP_ref = 0.026 1/Pa, typical of glass-microfibre media. eta_mpps for EN 1822 classes is the class minimum; for MERV classes it is an assumed MPPS value (the ASHRAE 52.2 class limits are for 0.3-1 um, not MPPS).",
+    "v_ref_mps": 0.053,
+    "T_ref_C": 23.0,
+    "efficiency_velocity_exponent": 0.35
+  },
+  "media": {
+    "MERV13_glass": {"label": "MERV 13 (~F7) mechanical", "dp_ref_Pa": 20.0, "eta_mpps": 0.40, "thickness_m": 0.00035, "electret": false, "T_max_C": 120, "status": "REPRESENTATIVE-TODO"},
+    "MERV14_glass": {"label": "MERV 14 (~F8) mechanical", "dp_ref_Pa": 31.0, "eta_mpps": 0.55, "thickness_m": 0.00035, "electret": false, "T_max_C": 120, "status": "REPRESENTATIVE-TODO"},
+    "MERV15_glass": {"label": "MERV 15 (~F9) mechanical", "dp_ref_Pa": 46.0, "eta_mpps": 0.70, "thickness_m": 0.00038, "electret": false, "T_max_C": 120, "status": "REPRESENTATIVE-TODO"},
+    "E10_glass":    {"label": "E10 (>=85 % MPPS) glass",  "dp_ref_Pa": 73.0, "eta_mpps": 0.85, "thickness_m": 0.00040, "electret": false, "T_max_C": 120, "status": "REPRESENTATIVE-TODO"},
+    "E11_glass":    {"label": "E11 (>=95 % MPPS) glass",  "dp_ref_Pa": 115.0, "eta_mpps": 0.95, "thickness_m": 0.00040, "electret": false, "T_max_C": 120, "status": "REPRESENTATIVE-TODO"},
+    "E12_glass":    {"label": "E12 (>=99.5 % MPPS) glass", "dp_ref_Pa": 204.0, "eta_mpps": 0.995, "thickness_m": 0.00042, "electret": false, "T_max_C": 120, "status": "REPRESENTATIVE-TODO"},
+    "H13_glass":    {"label": "H13 (>=99.95 % MPPS) glass", "dp_ref_Pa": 292.0, "eta_mpps": 0.9995, "thickness_m": 0.00045, "electret": false, "T_max_C": 120, "status": "REPRESENTATIVE-TODO"},
+    "E11_electret_PP": {"label": "E11 electret PP melt-blown (initial)", "dp_ref_Pa": 35.0, "eta_mpps": 0.95, "eta_mpps_discharged": 0.45, "thickness_m": 0.00055, "electret": true, "T_max_C": 70, "status": "REPRESENTATIVE-TODO",
+                        "note": "Electret charge is masked by oily aerosol (cf. NIOSH N vs R/P series): efficiency falls toward the mechanical value as cooking grease loads the media. PP softens above ~70-80 C."},
+    "H13_electret_PP": {"label": "H13 electret PP/PET composite (initial)", "dp_ref_Pa": 55.0, "eta_mpps": 0.9995, "eta_mpps_discharged": 0.63, "thickness_m": 0.00060, "electret": true, "T_max_C": 70, "status": "REPRESENTATIVE-TODO",
+                        "note": "Consumer air-purifier 'true HEPA' class. Same oil-aerosol caveat as above."},
+    "E11_ePTFE":    {"label": "E11 ePTFE membrane on PET scrim", "dp_ref_Pa": 60.0, "eta_mpps": 0.95, "thickness_m": 0.00030, "electret": false, "T_max_C": 120, "status": "REPRESENTATIVE-TODO",
+                        "note": "Mechanical efficiency (does not rely on charge) but surface-loading: dP rises quickly with liquid oil; needs an effective grease pre-separator."}
+  }
+}

@@ -1,0 +1,207 @@
+R6 flat motor: search log (28 November 2026). One entry per web search: query, what the result text said.
+Budget: 30 searches.
+
+S1 [extended] "BETAFPV 2004 brushless motor 1.5mm shaft T-mount specifications dimensions mounting holes magnet"
+ - betafpv.com/products/2004-brushless-motors; getfpv.com (2004 3000KV 4pcs); wrekd.com; fpv24.com; phaserfpv.com; addictiverc; hobbydrone.cz; multirotorguide.com; balticdrones.eu; amazon.de B08GXL1V5Y (2004 1700KV, 1 pc)
+ - 1.5 mm plain shaft, 3.8 mm shaft length; props locked by M2 screws (no nut). One listing: "5mm t-mount" for props (single source).
+ - Base: 12 mm hole spacing, M2 screws.
+ - Dimensions 24.6 x 24.6 x 17.2 mm. Leads 100 mm, 24 AWG.
+ - Mass 16.4 to 16.6 g (sellers differ).
+ - KV 3000 (4S) and 1700 (6S).
+ - Magnet grade: not in any result.
+
+S2 [extended] "T-Motor F2004 motor specifications 1.5mm shaft magnet idle current dimensions 24.3 17.25"
+ - wrekd.com (F2004 1700Kv, 3000Kv "1.5mm Shaft"); racedayquads.com; fpv24.com; progressiverc.com; addictiverc; yycdrones.ca; rotorriot.com; store.wirescomputing.com
+ - Dimensions: most listings 24.3 dia x 17.25 mm (fpv24 "O 24.3 x 17.25 mm"); one retailer said about 20 mm x 4 mm stator (conflict, ignored).
+ - Shaft: nearly every listing body text gives "3 mm" shaft; 1.5 mm appears in titles; one listing ties it to the prop mount: "T-mount with 1.5-mm screw holes" (summary wording). => shaft is probably 3 mm in the bearings with a 1.5 mm stub, or listing confusion: UNCONFIRMED.
+ - 12N14P.
+ - Idle current: 1700KV 0.38 A (at 10 V), 3000KV 0.88 A; WREKD shows 21.2 A (peak current mislabelled).
+ - 1700KV: 6S, 503 W max (60 s), Rm 221 mOhm. 3000KV: 4-5S, 460 W max, Rm 90 mOhm, about 16.4 g without cables.
+ - Magnets: not stated.
+
+S3 [extended] "EMAX ECO II 2004 motor N52SH magnet specifications mounting hole 12x12 M2 shaft weight idle current"
+ - bhphotovideo.com (ECO220042400, ECO220043000); readymaderc.com (2400, 2000, 1600 KV pages); pyrodrone.com (1600KV); hobbydrone.cz (3000/2400/2000); rcdrone.top (series page)
+ - Sellers: "upgraded N52SH curved arc magnets"; 12 x 12 mm mounting pattern.
+ - Prop shaft 1.5 mm; bearing shaft 3 mm. Kit screws listed: M2 x 6, M2 x 7.5, M2 x 8.5.
+ - Length 19.2 mm, diameter 24.7 mm. 16.4 g without silicone wire (2400, 3000 KV); 16.6 g (2000 KV).
+ - Idle current at 10 V: 3000KV 1.1 A, 2400KV 0.9 A, 2000KV 0.7 A (one retailer).
+ - 2400KV: 4-6S, 25 A peak (6S), 630 W max (6S). KV range 1600 / 2000 / 2400 / 3000.
+ - Some listings say NSK bearings. Internal resistance: one aggregator, inconsistent (not used).
+
+S4 [extended] "emaxmodel ECO II 2004 1600KV internal resistance configuration 12N14P lead wire AWG length drawing"
+ - unmannedtechshop.co.uk (ECO II 2004 all KV); hobbydrone.cz (1600/3000/2000/2400); uavmarketplace.in; racedayquadsus.shop (2000KV)
+ - 1600KV: 12N14P, length 19.2 mm, dia 24.7 mm, lead 24 AWG 120 mm, 16.6 g without silicone wire, internal resistance 200 mOhm, idle current 0.5 A at 10 V, 4-6S, 4-5 in props, M2 12 x 12 mm mounting holes.
+ - Other retailers also give 120 mm 24 AWG silicone wire for the 2004 line.
+ - No EMAX drawing found in the results (emaxmodel.com page for the 2004 not in results).
+
+S5 [extended] "BrotherHobby Avenger 2004 motor specs magnet N52H mounting hole shaft 1.5mm dimensions idle current resistance"
+ - getfpv.com (Avenger SE 2004 1700kv; Avenger LR 2004 1650KV CW); phaserfpv.com.au; aeroexpo.online; team-legit.com; brotherhobbystore.com (LR 2004 CW, SE 2004 CW); brushlessmotorsparade.com
+ - SE and LR: N52H arc magnets, 0.15 mm Nippon steel laminations, 12N14P, M2 12 x 12 mm, 24 AWG.
+ - SE 2004: 1700 / 1950 / 2100 / 3150 KV, 4-6S, 15 g with short wire. Shaft SUS420 (one listing).
+ - LR 2004 (CW): 1650 KV, 2-6S, 16.8 g, body dia 24.6 mm, body length 15.9 mm.
+ - Shaft: M5 / 5.000 mm / titanium on listings; no 1.5 mm version found. Bearings 8 x 3 x 4 mm (NMB or NSK, listings differ).
+ - No idle current or resistance.
+
+S6 [extended] "T-mount propeller 3-hole pattern M2 screw hole spacing diameter 1.5mm shaft motor bell"
+ - getfpv.com (HQProp T2X2X3); rotorama.com/t-motory; oscarliang.com/propellers; amazon.com B0F79PXYFY (2.2 in T-mount props); mepsking.shop; soarskyrc.com
+ - Oscar Liang (summary): small motors (1103 to 2004) commonly have a 1.5 mm shaft and a two-bolt T-mount: two M2 screws on 5 mm spacing.
+ - Another source: 110X class, 9 x 9 mm base pattern; T-mount holes 2 mm, spaced 5 mm apart; 1.5 mm unthreaded shaft.
+ - rotorama: 3-bolt pattern dia 6.6 mm with M1.4 is the tinywhoop (08xx/11xx) pattern, given as a bolt-circle diameter.
+ - HQProp T-mount props: hole layout "1.9/1.5/1.9 mm" (two 1.9 mm screw holes either side of a 1.5 mm centre hole). A 2.2 in prop: hub 9.2 mm dia, 4 mm thick, "2/1.5/2".
+
+S7 [extended] "iFlight XING2 2005 motor 1.5mm shaft T-mount specifications magnet dimensions mounting 12x12"
+ - shop.iflight.com/xing-2005-4-6s-fpv-motor-unibell-pro1381; getfpv.com (XING 2005 1900/2550 KV); aliexpress.com 1005009218204635; shop.iflight.com/xing2-1806-fpv-motor-1-5mm-shaft-pro1466; getfpv.com (XING2 1806 1.5 mm shaft); racedayquads, pyrodrone, progressiverc (XING2 1404); rcdrone.top
+ - XING 2005 (iFlight's own listing): base 12 x 12, dia 2 mm holes; shaft 1.5 mm titanium outer over 3 mm inner, protruding length 4 mm; N52H curved magnets; 12N14P; NSK 8 x 3 x 4 bearings; overall dimension dia 26.8 x 19 mm; 21 g with wire. Stator 20 x 5 mm (getfpv). 2550 KV (4S), 1900 KV (6S).
+ - (There is no "XING2 2005" in the results; the 2005 is the first-generation XING.)
+ - XING2 1806 (1.5 mm shaft): 12 x 12 bottom pattern, 6 x 6 top pattern; stator 18 x 6 mm; 1600 / 2500 KV.
+ - XING2 1404: 9 x 9, dia 2 mm.
+
+S8 [extended] "F2004" T-Motor drawing shaft extension mounting pattern 12*12 M2 bell holes lead wire 24AWG ...
+ - getfpv.com (T-Motor F2004 1700/3000); fpv24.com (two colours); racedayquads.com; lacameraembarquee.fr; droneauthority.co.uk; addictiverc; progressiverc; yycdrones.ca
+ - Weight (excl. cable) 16.4 g. Lead 24 AWG 130 mm.
+ - Shaft: most retailers "3 mm"; lacameraembarquee.fr "shaft of 1.5 mm of diameter"; RDQ sells a "1.5mm shaft" version. Prop mount: T-mount, "1.5-mm screw holes" (summary).
+ - Mounting holes 12 x 12 mm (single retailer in this result).
+ - Body dia 24.3 x 17.25 mm; stator 20 x 4 mm. 3000KV rated 4-5S.
+ - No T-Motor drawing in results.
+
+S9 [extended] FPV motor "N52SH" magnets 1.5mm shaft 1404 OR 1504 OR 1505 OR 1604 OR 1804 OR 2004 OR 2104
+ - getfpv.com (Foxeer Datura 1404); drone-fpv-racer.com (Flash 1404 4500KV); rcdrone.top (4 inch motors); unmannedtechshop.co.uk (FlyFishRC Flash 1804); anyuno.com (Flash 1404, Flash 1804); flyfish-rc.com (Flash 1404 4500KV)
+ - FlyFishRC Flash 1404 4500KV: NMB bearings, "N52SH heat resistant magnets", shaft 1.5 mm, 9N12P (one listing misspells "N52HS").
+ - FlyFishRC Flash 1804, 2450 KV and 3500 KV: NMB bearings, "N52SH heat resistant magnets"; shaft not in results.
+ - No N52SH result for 1504 / 1505 / 1604 / 2004 / 2104 in this search. Foxeer Datura 1404: N52H, 1.5 mm shaft.
+
+S10 [extended] "FlyFishRC Flash 1804 2450KV motor specifications dimensions weight mounting pattern shaft idle current internal resistance"
+ - flyfishrc.com/en/product/Flash-1804-2450KV-3500KV-Freestyle-Motor (maker); wrekd.com; racedayquads.com; myfpvstore.com; drone-fpv-racer.com; yycdrones.ca; techrolk.com; brushlessmotorsparade.com; rcdrone.top
+ - Size 16.5 x 23.8 mm (most listings; read as length 16.5, dia 23.8); about 14 g with short wire. Wire 22 AWG 150 mm.
+ - Mounting pattern 12 x 12 mm; 12N14P. 2450 KV = 6S, 3500 KV = 4S (maker family page: 4S/6S).
+ - Shaft: one listing titanium alloy shaft + 7075 bell, another steel shaft; brushlessmotorsparade: shaft dia 1.500 mm, body length 13.5 mm.
+ - Retailer (not maker): max 23.9 V, 15.5 A, 369 W.
+ - No idle current, no internal resistance found.
+
+S11 [standard] "brushlessmotorsparade EMAX ECO II 2004 body length shaft length body diameter mounting"
+ - bhphotovideo.com (ECO II 2004 3000Kv); racedayquads.com (2000/2400/3000); pyrodrone.com (2400, 1600); readymaderc.com (3000, 2000, 1600, 2400)
+ - B&H: 24.7 x 19.2 mm (diameter x length); 1.5 mm prop adapter shaft, 3 mm bearing shaft; 12 x 12 mm; 16.4 g bare.
+ - RDQ: 24.7*19.2 mm, 1.5 mm shaft, 12*12 mm, 18 g with wires; stator 20*4 mm.
+ - Pyrodrone (2400KV): "1.5mm T-mount shaft", 12 x 12 mm.
+ - No shaft protrusion length; no statement whether 19.2 includes the shaft.
+
+S12 [extended] 2004 motor "1.5mm" shaft "T-mount" "excluding shaft" OR "including shaft" ... height
+ - wrekd.com (F2004 3000/1700); racedayquads.com (F2004 1700); getfpv.com (BETAFPV 2004 1pc); fpvua.com (T-Motor F2004 1750KV); rotorriot.com; phaserfpv.com; multirotorguide.com; keymousehubpro.com; finzfpv.com (VCI Spark 2004 3000KV)
+ - BETAFPV 2004: 24.6 x 24.6 x 17.2 mm; 12 mm hole distance, M2; shaft length 3.8 mm, dia 1.5 mm; "1.5mm prop shaft with 5mm t-mount".
+ - T-Motor F2004: dia 24.3 x 17.25 mm; one source: shaft length 3.5 mm.
+ - No listing says whether the 17.2 / 17.25 includes the shaft (the summary's own reading that it does not is not from a source).
+
+S13 [standard] brushlessmotorsparade 2004 "Body length" "Shaft" ... (wasted: nothing new)
+ - bhphotovideo, betafpv.com (2004 product page, several collection URLs), racedayquads, progressiverc, pyrodrone, readymaderc, getfpv
+ - Repeats: EMAX 24.7 x 19.2 (dia x length), 1.5 mm prop shaft, 3 mm bearing shaft; T-Motor F2004 stator 20 x 4, "3 mm shaft"; BETAFPV 24.6 x 24.6 x 17.2, shaft length 3.8.
+
+S14 [standard, domains emaxmodel.com / emax-usa.com] "emaxmodel.com motor-detail eco-ii-2004 specifications"
+ - shop.emax-usa.com/products/eco-ii-2004-brushless-motor-choose-kv (EMAX USA, the maker's US shop); shop.emaxmodel.com/products/emax-eco-ii-series-2004-1600kv-2000kv-2400kv-3000kv-brushless-motor-for-rc-drone-fpv-racing; emaxmodel.com/product-guide.html
+ - Maker's directory: ECO II 2004, KV 1600 / 2000 / 2400 / 3000; for compact FPV and light freestyle.
+ - EMAX USA shop: 12 x 12 mm mount, NSK bearing, "N52SH arc magnets"; for 5 in racing/freestyle and 3-4 in cinewhoops.
+ - No dimension drawing text; a 9N12P / 31.2 mm / 18.8 mm / 13.7 g block on a collection page belongs to another motor (not used).
+
+S15 [extended] FlyFishRC Flash 1804 motor 1.5mm shaft prop mount M2 holes bell top pattern 6x6 OR "T-mount" amazon
+ - racedayquads.com (both KV); myfpvstore.com; drone-fpv-racer.com; banggood.com p-1993176; flyfish-rc.com (Atlas 4 bundle with HQ T4x2x3 props); druav.com; yycdrones.ca; rcdrone.top; fruugo.us
+ - Shaft type "T-Mount", shaft size 1.5 mm; "mounting axis dia 12 mm"; mounting pattern 12 x 12 mm (M2).
+ - Dia x Len "16.5 x 23.8 MM" (sic; read as dia 23.8, length 16.5); 14 g with short wire. 2450 KV (6S), 3500 KV (4S).
+ - Unibell, 7075 aluminium bell, titanium shaft. Bundled with HQ T4x2x3 (T-mount) props by the maker.
+ - No Amazon listing in the results.
+
+S16 [standard] amazon.com EMAX ECO II 2004 brushless motor 2000KV OR 2400KV OR 1600KV
+ - readymaderc.com (2400, 2000, 1600); racedayquads.com (2400, 2000); newbeedrone.com (2000, 2400, 1600); pyrodrone.com (2400, 2000, 1600; collections 20xx/emax); kiwiquads.co.nz; rcdrone.top; bhphotovideo.com
+ - No Amazon.com listing in the results.
+ - Prices: Pyrodrone 2000KV and 1600KV $13.40 each; NewBeeDrone 1600KV $12.99 (sold out at the time of the snippet); RDQ 2400KV $16.49.
+ - Sellers: "equipped with N52SH arc magnets, replacing the N48 magnets of the previous model"; NSK bearing (Pyrodrone 1600KV). Stator 20 x 4. 4-6S.
+
+S17 [standard, domain amazon.com] "EMAX ECO II 2004 motor"
+ - amazon.com/dp/B0DQBZ5PN4 ("Emax ECO II 2004 2000KV 3000KV 3-6S ... 1.5mm Shaft", 1PC 2004 2000KV option)
+ - amazon.com/dp/B0DNWBPDBW and B0DNWC4M5V (seller brand "CUIPPWRJ", Emax ECO II 2004, 1/2/4 pcs; 3000KV and 1600KV options): a reseller, genuineness not known
+ - amazon.com/dp/B0H4PW9J5P (4pcs EMAX ECO II 2004, 1600KV option)
+ - Also on Amazon: GEPRC GR2004 SpeedX 1750/2550KV (amazon.com/clp/B0BDTRP712).
+ - Listing text: 12N14P, stator 20 x 4, 1.5 mm prop shaft and 3.0 mm motor shaft, 16.5-16.6 g without wires, 12 x 12 M2, about 120 mm of 24 AWG silicone wire, 7075 base, NSK bearings, steel shaft (marketing copy).
+
+S18 [extended] Diatone Mamba Toka 2004 motor magnet grade; Axisflying 2004 motor; Flywoo NIN 2004 motor N52SH
+ - mantisfpv.com.au (Axisflying C204 2004); newbeedrone.com (AxisFlying AF204 2004 3710KV); pyrodrone.com (Axisflying C204 2910KV); uavmarketplace.in; fpvstorerc.com; axisflying.com (C145 1404.5); blog.uavmodel.com
+ - Axisflying C204 2004 (2650 / 2910 / 3500 KV): 12N14P, N52H arc magnets. AF204 3710KV: N52H, 15.4 g.
+ - No result for Diatone Mamba Toka 2004 or Flywoo 2004 magnets.
+
+S19 [standard] "F2004" T-Motor "magnet" N52H OR N52SH OR "arc magnet" cinewhoop motor 1700KV 3000KV unibell
+ - shop.tmotor.com/products/cinewhoops-drones-fpv-brushless-motor-f2004 (maker shop); store.tmotor.com/goods.php?id=1120; getfpv.com; progressiverc.com; unmannedtechshop.co.uk; racedayquads.com; lumenier.com; rotorriot.com; ligpower.com; pyrodrone.com
+ - No magnet grade stated for the T-Motor F2004 in any result.
+ - Uses: 1700KV for 4-5 in 6S ultralight; 3000KV for 3 in cinewhoop, 4S. Dia 24.3 x 17.25, 12N14P, "shaft diameter 3 mm" (bearing shaft) and 1.5 mm T-mount prop shaft; 16.4 g excl. cable.
+ - Other: NewBeeDrone FLOW 2004 T-Mount 2000KV lists N52H magnets (racedayquads.com).
+
+S20 [standard] FlyFishRC "Flash 1804" "N52SH" heat resistant magnets NMB bearings
+ - racedayquads.com (3500KV, 2450KV); rotorama.com (both); pyrodrone.com (3500KV in stock collection, 2450KV); rotorvillage.ca (2450KV); unmannedtechshop.co.uk
+ - Listings: NMB bearings; magnets "N52SH" on one reseller, "N52HS heat resistant magnets" on another (same thing, misspelt).
+ - Wire: "220 deg high temperature resistant copper wire".
+ - 2450 KV for 6S, 3500 KV for 4S; 7075 bell; for 3-4 in props.
+ - No magnet temperature rating, no teardown.
+
+S21 [extended] small brushless outrunner motor "UH" OR "N48UH" OR "N45UH" OR "180 C" magnets 20mm 22mm stator ...
+ - scorpionsystem.com/info/brushless_outrunner_motors/; blog.uavmodel.com; ligpower.com; yuhangmotor.com; uniqualis.com; researchgate figure; wikipedia Outrunner
+ - No 20-22 mm FPV motor with a UH grade found.
+ - Vendor blog (uavmodel): SH rated to 150 C, UH to 180 C; cheap motors N48 or unrated, degrade above about 80 C.
+ - Scorpion: winding wire enamel "rated to 250+ degrees C" (Scorpion info page; R3 had 180 C).
+
+S22 [standard] EMAX ECO II 2004 motor 3D model STEP OR grabcad OR "dimension drawing" bell height base
+ - rotorama.com/assets/docs/8d174e681997ba83d9a4f01c556df0d1/46711-1/emax-eco-ii-2004-3000kv-manual-en.pdf (EMAX user manual, 3000KV): has a "dimensions and mounting holes" drawing in mm: top view with FOUR M2 propeller holes, side view, bottom view with the 12 x 12 mm pattern; base Al 7075. The values are in an image (not readable from the search text).
+ - bhphotovideo: 1 x 0.8 in / 24.7 x 19.2 mm (diameter x length).
+ - Other shops: racedayquads, readymaderc, pyrodrone, rotorama.com/product/emax-eco-ii-2004-3000kv, tanotis.com, newbeedrone, kiwiquads.co.nz, rcdrone.top, myfpvstore.
+ - No STEP / GrabCAD model found.
+
+S23 [extended] EMAX ECO II 2004 user manual dimensions "4-M2" ... prop holes spacing bell "12x12" side view 19.2 shaft
+ - bhphotovideo.com (ECO220042000, ECO220043000); rotorama.com ECO II 2807 manual (other motor); readymaderc; hobbydrone.cz; theengineerstore.in; uavmarketplace.in
+ - B&H: bolt pattern 0.5 x 0.5 in / 12 x 12 mm. Resellers: M2 (12 x 12). One Indian seller says 16 x 16 (outlier).
+ - Length 19.2, dia 24.7 (3000KV). Prop adapter shaft 1.5 mm, bearing shaft 3 mm.
+ - Kit: M2 screws 6, 7.5 and 8.5 mm long, "plus a shaft screw and washer" (the shaft is retained by a screw at its end: a rotating head on the base side, to be cleared).
+ - EMAX 2807 manual (other motor) shows how EMAX gives patterns: 4 x M3 on a 19 mm bolt circle.
+
+S24 [standard, domain brushlessmotorsparade.com] 2004 motor body length shaft diameter 1.5 Emax Eco II 2004 OR BetaFPV 2004 OR T-Motor F2004
+ - brushlessmotorsparade.com/brushless-motor/t-motor-f2004-3000kv and .../t-motor-f2004-1700kv
+ - T-Motor F2004: body dia 24.3 mm, BODY LENGTH 13.8 mm, shaft dia 1.500 mm, 16.4 g.
+   => with S12's shaft length 3.5 mm: 13.8 + 3.5 = 17.3, matching the listed 17.25: the listed height INCLUDES the shaft stub.
+ - Same site, EMAX ECO II 2306: body length 18.6 mm (5 mm shaft); ECO II 2207: body length 20.2 mm (5 mm shaft). No EMAX 2004 or BETAFPV 2004 entry in the results.
+
+S25 [standard] FlyFishRC Flash 1804 2450KV price in stock prop screws M2 T-mount holes
+ - racedayquads.com/products/flyfishrc-flash-1804-2450kv-micro-motor; pyrodrone.com/products/flyfishrc-flash-1804-brushless-fpv-freestyle-motor-2450kv (many collection URLs)
+ - Price and stock (28 Nov 2026 snippets): RDQ 2450KV $15.89 "In Stock" (another RDQ page $19.49, in stock); Pyrodrone $20.99, in stock on most pages, "Out of stock" on one.
+ - 12 x 12 mm; Dia x Len "16.5 x 23.8 MM" (RDQ). RDQ says 4S input for the 2450KV; Pyrodrone says 6S (maker family page 4S/6S: 2450 KV = 6S).
+ - No prop-screw size or bell hole pattern in results.
+
+S26 [extended] "N52SH" 2004 OR 1804 OR 2104 motor cinewhoop 1.5mm shaft HGLRC OR GEPRC OR RCinPower OR SpeedyBee OR Happymodel OR Lumenier OR Flywoo
+ - flyfish-rc.com/products/flash-2004-1800kv-2900kv-fpv-motor (MAKER page): FlyFishRC Flash 2004, 1800KV / 2900KV, N52SH magnets, steel shaft; shaft dia not in the snippet.
+ - rcdrone.top/products/vci-spark-2004-brushless-motor: VCI SPARK 2004 3000KV, N52SH arc magnets, 1.5 mm shaft, 16.5 g with wires.
+ - unmannedtechshop.co.uk: EMAX ECO II 2004: N52SH, 3 mm bearing shaft, 1.5 mm T-style prop mount.
+ - druav.com / rcdrone.top: RCinPower GTS V2 1202.5 (N52SH, 1.5 mm press-fit outer shaft; far too small).
+ - getfpv / pyrodrone: Hypershot 1507.5 (N52H, 2 mm / M5 shaft). mepsking: MEPS SZ1404 (1.5 mm shaft, magnets not stated).
+
+S27 [extended] FlyFishRC Flash 2004 1800KV motor specifications dimensions weight mounting pattern shaft 1.5mm T-mount wire idle current
+ - flyfish-rc.com/products/flash-2004-1800kv-2900kv-fpv-motor and flyfishrc.com/en/product/motor/Flash-Series1/Flash-2004-1800KV-2900KV-FPV-Motor (maker); wrekd.com; racedayquads.com/products/flyfishrc-flash-2004-1800kv-micro-motor; yycdrones.ca; primemarinepart.com; flycamdrones.com; fpvfanatics.co.za; amazon.co.uk/dp/B0FVF9LS6C (reseller brand "ZYJOZMD", 1PC 2004 1800KV)
+ - Flash 2004: 1800 KV (6S) / 2900 KV (4S); 4S/6S; 12N14P.
+ - "Motor dimensions (Dia x Len): 16.5*26MM" -- same maker format as the 1804's "16.5 x 23.8": read as LENGTH 16.5 overall, DIAMETER 26.0 (the bell of a 20 mm stator cannot be 16.5 across).
+ - 16 g (one listing) or 16.6 g (others), including 150 mm wires. Wire 22 AWG 150 mm. Mounting pattern 12 x 12 mm.
+ - Shaft: titanium alloy (one listing) or steel (another); 7075 bell. Shaft diameter, T-mount and idle current NOT in results.
+
+S28 [extended] "Flash 2004" FlyFishRC "1.5mm" shaft "N52SH" "T-mount" OR "Unibell" price
+ - drone-fpv-racer.com (Flash 2004 1800KV EUR 17.90; 2900KV EUR 14.92): both list shaft type "T-Mount", size 1.5 mm.
+ - pyrodrone.com/products/flyfishrc-flash-2004-brushless-fpv-drone-motor-2900kv: $21.99, "Uni-Bell structure".
+ - wrekd.com/products/flyfishrc-flash-2004-1800kv-motor: $20.49, in stock.
+ - banggood.com p-1993177 (US / NZ / SEA): title "Flash 2004 1800KV 6S / 2900KV 4S Brushless Motor 1.5mm Shaft"; about US$14.24 to 15.49 (price history unreliable).
+ - yourfpv.co.uk: GBP 15.10 to 15.50. flyglidegear.com: stale promo price (ignored).
+
+S29 [standard, domain amazon.com] "FlyFishRC Flash 2004 1800KV motor"
+ - No Amazon.com listing for the Flash 2004.
+ - amazon.com/dp/B0DR8PRZ44: "4 LR Deadcat Frame with Flash 1804 Brushless Motor and T4x2x3 Bundle (1PC 1804 2450 Motor)": a variation that sells the Flash 1804 2450KV alone (reseller listing).
+ - Other FlyFishRC Flash motors on Amazon (2207, 2506, 1404 4500KV: "NMB bearings, N52HS magnets").
+ - Generic "2004 Plus" / LANNRC 2004 1800KV (2.5 mm shaft, clone; not considered).
+
+S30 [extended] HQProp T4X2X3 T-mount propeller 1.5mm shaft hub hole spacing M2 screws mounting pattern mm
+ - hqprop.com/hq-durable-prop-t4x2x3-grey-2cw2ccw-poly-carbonate-p0243.html (maker): hub dia 9.8 mm, hub thickness 5 mm, shaft "2/1.5/2" mm (two 2 mm screw holes either side of the 1.5 mm centre bore); retailer: "1.9/1.5/1.9".
+ - getfpv / kiwiquads / quadcopters.co.uk: T-mount, M2 screws, 1.5 mm bore.
+ - flyfish-rc.com Atlas 4 bundle: FlyFishRC ships the Flash 1804 with HQ T4x2x3 (so the 1804's bell takes that T-mount pattern).
+ - A vendor blog (uavmodel) says T-mount M2 holes "spaced at 8-9 mm": conflicts with S6 (5 mm) and cannot fit two M2 heads inside a 9.8 mm hub; not used.
+ => T-mount read as 2 x M2 on 5.0 mm centres across the 1.5 mm shaft: [web] S1 + S6 + S30 geometry; MEASURE.
+
+Total: 30 searches.

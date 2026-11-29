@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1515" height="588" viewBox="0 0 1515 588" font-family="Helvetica,Arial,sans-serif" font-size="11">
+<rect width="100%" height="100%" fill="white"/>
+<text x="10" y="18" font-size="14" font-weight="bold">P1 r2: the four boards, faces and zones (to scale, mm). +y is the back of the lid (USB-C).</text>
+<circle cx="217.0" cy="247.0" r="171.6" fill="#e6f2ea" stroke="#111" stroke-width="0.8"/>
+<text x="51.4" y="58.4" font-size="10" text-anchor="start" fill="#111" font-weight="bold">M-E01 head board, TOP face (parts 1.5 at most)</text>
+<circle cx="329.7" cy="134.3" r="7.4" fill="white" stroke="#111" stroke-width="0.8"/>
+<circle cx="329.7" cy="134.3" r="16.1" fill="none" stroke="#111" stroke-width="0.5" stroke-dasharray="2,2"/>
+<circle cx="104.3" cy="134.3" r="7.4" fill="white" stroke="#111" stroke-width="0.8"/>
+<circle cx="104.3" cy="134.3" r="16.1" fill="none" stroke="#111" stroke-width="0.5" stroke-dasharray="2,2"/>
+<circle cx="104.3" cy="359.7" r="7.4" fill="white" stroke="#111" stroke-width="0.8"/>
+<circle cx="104.3" cy="359.7" r="16.1" fill="none" stroke="#111" stroke-width="0.5" stroke-dasharray="2,2"/>
+<circle cx="329.7" cy="359.7" r="7.4" fill="white" stroke="#111" stroke-width="0.8"/>
+<circle cx="329.7" cy="359.7" r="16.1" fill="none" stroke="#111" stroke-width="0.5" stroke-dasharray="2,2"/>
+<circle cx="594.2" cy="247.0" r="171.6" fill="#e6f2ea" stroke="#111" stroke-width="0.8"/>
+<text x="428.6" y="58.4" font-size="10" text-anchor="start" fill="#111" font-weight="bold">M-E01, UNDERSIDE seen through the board (tall parts only in the two D-zones)</text>
+<circle cx="706.9" cy="134.3" r="7.4" fill="white" stroke="#111" stroke-width="0.8"/>
+<circle cx="706.9" cy="134.3" r="16.1" fill="none" stroke="#111" stroke-width="0.5" stroke-dasharray="2,2"/>
+<circle cx="481.5" cy="134.3" r="7.4" fill="white" stroke="#111" stroke-width="0.8"/>
+<circle cx="481.5" cy="134.3" r="16.1" fill="none" stroke="#111" stroke-width="0.5" stroke-dasharray="2,2"/>
+<circle cx="481.5" cy="359.7" r="7.4" fill="white" stroke="#111" stroke-width="0.8"/>
+<circle cx="481.5" cy="359.7" r="16.1" fill="none" stroke="#111" stroke-width="0.5" stroke-dasharray="2,2"/>
+<circle cx="706.9" cy="359.7" r="7.4" fill="white" stroke="#111" stroke-width="0.8"/>
+<circle cx="706.9" cy="359.7" r="16.1" fill="none" stroke="#111" stroke-width="0.5" stroke-dasharray="2,2"/>
+<polygon points="205.3,258.7 228.7,258.7 228.7,235.3 205.3,235.3" fill="#222" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="235.4" y="251.6" font-size="9" text-anchor="start" fill="#111">user button (centre)</text>
+<polygon points="161.8,260.8 184.8,260.8 184.8,237.8 161.8,237.8" fill="#222" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<polygon points="251.5,288.4 274.5,288.4 274.5,265.4 251.5,265.4" fill="#222" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="106.6" y="283.8" font-size="9" text-anchor="start" fill="#111">BOOT, RESET (under the cap)</text>
+<circle cx="217.0" cy="247.0" r="110.4" fill="none" stroke="#1565c0" stroke-width="0.8" stroke-dasharray="5,3"/>
+<text x="171.0" y="155.0" font-size="9" text-anchor="start" fill="#1565c0">button cap dia 48</text>
+<polygon points="69.5,166.3 76.9,166.3 76.9,161.7 69.5,161.7" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="55.4,198.0 62.7,198.0 62.7,193.4 55.4,193.4" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="48.2,231.9 55.5,231.9 55.5,227.3 48.2,227.3" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="48.2,266.7 55.5,266.7 55.5,262.1 48.2,262.1" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="55.4,300.6 62.7,300.6 62.7,296.0 55.4,296.0" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="69.5,332.3 76.9,332.3 76.9,327.7 69.5,327.7" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="130.3,393.1 137.6,393.1 137.6,388.5 130.3,388.5" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="162.0,407.2 169.4,407.2 169.4,402.6 162.0,402.6" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="196.0,414.5 203.3,414.5 203.3,409.9 196.0,409.9" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="230.7,414.5 238.0,414.5 238.0,409.9 230.7,409.9" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="264.6,407.2 272.0,407.2 272.0,402.6 264.6,402.6" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="296.3,393.1 303.7,393.1 303.7,388.5 296.3,388.5" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="357.1,332.3 364.5,332.3 364.5,327.7 357.1,327.7" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="371.3,300.6 378.6,300.6 378.6,296.0 371.3,296.0" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="378.5,266.7 385.8,266.7 385.8,262.1 378.5,262.1" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="378.5,231.9 385.8,231.9 385.8,227.3 378.5,227.3" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="371.3,198.0 378.6,198.0 378.6,193.4 371.3,193.4" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<polygon points="357.1,166.3 364.5,166.3 364.5,161.7 357.1,161.7" fill="#ffd54f" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<text x="46.8" y="449.4" font-size="9" text-anchor="start" fill="#111">18 LEDs at r 36.1 in three groups: left, front, right; chips on top between r 25 and r 33</text>
+<polygon points="336.6,274.6 359.6,274.6 359.6,251.6 336.6,251.6" fill="#90a4ae" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="309.0" y="293.0" font-size="8" text-anchor="start" fill="#111">charger</text>
+<polygon points="74.4,219.4 92.8,219.4 92.8,201.0 74.4,201.0" fill="#90a4ae" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="56.0" y="189.5" font-size="8" text-anchor="start" fill="#111">accel.</text>
+<polygon points="449.3,347.0 739.1,347.0 739.1,146.9 449.3,146.9" fill="#fff3c4" stroke="#111" stroke-width="0.8" fill-opacity="1.0" stroke-dasharray="4,2"/>
+<text x="460.8" y="247.0" font-size="9" text-anchor="start" fill="#111">over the pack: no parts (one NTC, flat)</text>
+<polygon points="573.5,108.1 614.9,108.1 614.9,72.2 573.5,72.2" fill="#9e9e9e" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="534.4" y="79.1" font-size="8" text-anchor="start" fill="#111">USB-C</text>
+<polygon points="508.6,144.9 568.9,144.9 568.9,108.5 508.6,108.5" fill="#d9d9d9" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="424.0" y="95.2" font-size="8" text-anchor="start" fill="#111">WAGO 2-pole: pack wires (Jauch)</text>
+<polygon points="619.5,144.9 679.8,144.9 679.8,108.5 619.5,108.5" fill="#d9d9d9" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="686.2" y="109.0" font-size="8" text-anchor="start" fill="#111">WAGO 2-pole: supply to the fan board</text>
+<polygon points="566.6,408.5 643.0,408.5 643.0,347.7 566.6,347.7" fill="#607d8b" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="424.0" y="428.7" font-size="8" text-anchor="start" fill="#111">ESP32-C3-MINI-1 (antenna end -x)</text>
+<polygon points="645.3,384.1 681.6,384.1 681.6,349.1 645.3,349.1" fill="#bdbdbd" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="688.5" y="380.4" font-size="8" text-anchor="start" fill="#111">PH socket: pack plug</text>
+<polygon points="534.4,405.2 553.7,405.2 553.7,347.7 534.4,347.7" fill="#bdbdbd" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="405.6" y="371.2" font-size="8" text-anchor="start" fill="#111">6-pin socket: cable to the fan board</text>
+<polygon points="624.1,104.4 647.6,104.4 647.6,92.9 624.1,92.9" fill="#ef9a9a" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="651.7" y="90.6" font-size="8" text-anchor="start" fill="#111">JP1</text>
+<text x="424.0" y="449.4" font-size="9" text-anchor="start" fill="#111">D-zones: parts to 9 mm; converter, fuse and switches in the gaps; kidney slots in the floor under y 21.75 to 26</text>
+<circle cx="1026.6" cy="210.2" r="119.6" fill="none" stroke="#888" stroke-width="0.8" stroke-dasharray="6,3"/>
+<circle cx="1026.6" cy="210.2" r="115.0" fill="#e6f2ea" stroke="#111" stroke-width="0.8"/>
+<text x="907.0" y="49.2" font-size="10" text-anchor="start" fill="#111" font-weight="bold">M-E02 fan board, TOP (4.5 at most)</text>
+<polygon points="939.9,150.3 928.6,144.1 918.6,162.2 929.9,168.4" fill="white" stroke="#111" stroke-width="0.5" fill-opacity="1.0"/>
+<polygon points="951.4,289.5 945.9,297.4 972.2,315.9 977.8,308.0" fill="white" stroke="#111" stroke-width="0.5" fill-opacity="1.0"/>
+<circle cx="1119.9" cy="185.2" r="7.4" fill="white" stroke="#111" stroke-width="0.8"/>
+<circle cx="1119.9" cy="185.2" r="16.1" fill="none" stroke="#111" stroke-width="0.5" stroke-dasharray="2,2"/>
+<circle cx="958.3" cy="141.9" r="7.4" fill="white" stroke="#111" stroke-width="0.8"/>
+<circle cx="958.3" cy="141.9" r="16.1" fill="none" stroke="#111" stroke-width="0.5" stroke-dasharray="2,2"/>
+<circle cx="1001.6" cy="303.5" r="7.4" fill="white" stroke="#111" stroke-width="0.8"/>
+<circle cx="1001.6" cy="303.5" r="16.1" fill="none" stroke="#111" stroke-width="0.5" stroke-dasharray="2,2"/>
+<circle cx="1321.0" cy="210.2" r="119.6" fill="none" stroke="#888" stroke-width="0.8" stroke-dasharray="6,3"/>
+<circle cx="1321.0" cy="210.2" r="115.0" fill="#e6f2ea" stroke="#111" stroke-width="0.8"/>
+<text x="1201.4" y="49.2" font-size="10" text-anchor="start" fill="#111" font-weight="bold">M-E02, UNDERSIDE seen through the board</text>
+<polygon points="1234.3,150.3 1223.0,144.1 1213.0,162.2 1224.3,168.4" fill="white" stroke="#111" stroke-width="0.5" fill-opacity="1.0"/>
+<polygon points="1245.8,289.5 1240.3,297.4 1266.6,315.9 1272.2,308.0" fill="white" stroke="#111" stroke-width="0.5" fill-opacity="1.0"/>
+<circle cx="1414.3" cy="185.2" r="7.4" fill="white" stroke="#111" stroke-width="0.8"/>
+<circle cx="1414.3" cy="185.2" r="16.1" fill="none" stroke="#111" stroke-width="0.5" stroke-dasharray="2,2"/>
+<circle cx="1252.7" cy="141.9" r="7.4" fill="white" stroke="#111" stroke-width="0.8"/>
+<circle cx="1252.7" cy="141.9" r="16.1" fill="none" stroke="#111" stroke-width="0.5" stroke-dasharray="2,2"/>
+<circle cx="1296.0" cy="303.5" r="7.4" fill="white" stroke="#111" stroke-width="0.8"/>
+<circle cx="1296.0" cy="303.5" r="16.1" fill="none" stroke="#111" stroke-width="0.5" stroke-dasharray="2,2"/>
+<polygon points="916.2,225.8 1137.0,225.8 1137.0,193.6 916.2,193.6" fill="#fdecea" stroke="#111" stroke-width="0.4" fill-opacity="1.0" stroke-dasharray="3,2"/>
+<polygon points="1015.1,193.6 1038.1,193.6 1038.1,109.0 1015.1,109.0" fill="#fdecea" stroke="#111" stroke-width="0.4" fill-opacity="1.0" stroke-dasharray="3,2"/>
+<polygon points="944.5,286.1 999.2,286.1 999.2,225.8 944.5,225.8" fill="#d9d9d9" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="947.2" y="259.6" font-size="8" text-anchor="start" fill="#111">J3 tstat</text>
+<polygon points="999.2,286.1 1054.0,286.1 1054.0,225.8 999.2,225.8" fill="#d9d9d9" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="1002.0" y="259.6" font-size="8" text-anchor="start" fill="#111">J2 supply</text>
+<polygon points="1054.0,286.1 1108.7,286.1 1108.7,225.8 1054.0,225.8" fill="#d9d9d9" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="1056.7" y="259.6" font-size="8" text-anchor="start" fill="#111">J1 motor</text>
+<polygon points="1063.4,221.2 1097.9,221.2 1097.9,197.3 1063.4,197.3" fill="white" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<polygon points="973.7,189.0 1012.8,189.0 1012.8,155.0 973.7,155.0" fill="#455a64" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="976.5" y="175.7" font-size="8" text-anchor="start" fill="white">Z1</text>
+<polygon points="1040.4,189.0 1072.6,189.0 1072.6,156.8 1040.4,156.8" fill="#795548" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="1043.2" y="176.6" font-size="8" text-anchor="start" fill="white">L</text>
+<polygon points="1040.4,152.2 1086.4,152.2 1086.4,132.0 1040.4,132.0" fill="#607d8b" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="1043.2" y="145.8" font-size="8" text-anchor="start" fill="white">Z2</text>
+<polygon points="978.3,150.4 1012.8,150.4 1012.8,120.5 978.3,120.5" fill="#78909c" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="981.1" y="139.1" font-size="8" text-anchor="start" fill="white">Z3</text>
+<polygon points="1088.7,166.5 1111.7,166.5 1111.7,141.2 1088.7,141.2" fill="#ffe082" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="1091.5" y="157.5" font-size="8" text-anchor="start" fill="#111">Z4</text>
+<text x="920.8" y="214.8" font-size="8" text-anchor="start" fill="#111">wiring lane</text>
+<text x="1102.5" y="214.8" font-size="8" text-anchor="start" fill="#111">lead slot</text>
+<text x="907.0" y="348.2" font-size="9" text-anchor="start" fill="#111">Z1 motor driver; L and Z2 step-up to 9.0 V; Z3 fuse chip, monitor,</text>
+<text x="907.0" y="364.3" font-size="9" text-anchor="start" fill="#111">sensor converters, bus isolator; Z4 pads. Dashed strip: supply wires.</text>
+<text x="907.0" y="380.4" font-size="9" text-anchor="start" fill="#111">Screws with washers at 15, 135, 255 deg. Notches N1 (151 deg), N2 (235 deg).</text>
+<circle cx="1321.0" cy="210.2" r="71.3" fill="#fbe9e7" stroke="#111" stroke-width="0.5" stroke-dasharray="3,2"/>
+<text x="1279.6" y="214.8" font-size="8" text-anchor="start" fill="#111">on the boss:</text>
+<text x="1279.6" y="230.9" font-size="8" text-anchor="start" fill="#111">thermal pad</text>
+<polygon points="1383.9,153.2 1392.7,120.4 1303.8,96.5 1295.0,129.4" fill="#ffcc80" stroke="#111" stroke-width="0.8" fill-opacity="1.0" stroke-dasharray="3,2"/>
+<text x="1338.3" y="76.9" font-size="8" text-anchor="start" fill="#111">thermostat</text>
+<polygon points="1243.9,168.3 1225.4,162.6 1215.1,196.3 1233.6,202.0" fill="#bdbdbd" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="1147.6" y="170.0" font-size="8" text-anchor="start" fill="#111">J7 spare probe</text>
+<polygon points="1231.8,227.1 1215.0,236.6 1243.5,287.2 1260.3,277.7" fill="#bdbdbd" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="1159.4" y="277.9" font-size="8" text-anchor="start" fill="#111">J4 head cable</text>
+<polygon points="1344.8,296.9 1355.1,313.2 1399.4,285.2 1389.1,268.9" fill="#bdbdbd" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="1385.5" y="326.8" font-size="8" text-anchor="start" fill="#111">J5 drum cable</text>
+<polygon points="1401.8,244.7 1420.7,248.6 1427.7,214.0 1408.8,210.2" fill="#bdbdbd" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="1447.0" y="237.8" font-size="8" text-anchor="start" fill="#111">J6 exhaust probe</text>
+<polygon points="1332.4,331.3 1334.9,340.1 1377.4,328.1 1374.9,319.2" fill="#c0392b" stroke="#111" stroke-width="0.4" fill-opacity="1.0"/>
+<text x="1357.8" y="362.0" font-size="8" text-anchor="start" fill="#c0392b">cable hole in the neck foot</text>
+<text x="1201.4" y="380.4" font-size="9" text-anchor="start" fill="#111">Sockets: plug enters along the rim. Sectors between the posts: A, B, C.</text>
+<polygon points="217.0,578.2 336.6,578.2 336.6,523.0 217.0,523.0" fill="#e6f2ea" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="217.0" y="495.4" font-size="10" text-anchor="start" fill="#111" font-weight="bold">M-E03 Hall board, 26 x 12, parts on top</text>
+<text x="217.0" y="511.5" font-size="9" text-anchor="start" fill="#111">left end at r 30.5, right end at r 56.5; the swirl runs upward</text>
+<polygon points="224.1,553.1 230.6,553.1 230.6,548.1 224.1,548.1" fill="#222" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="218.4" y="571.3" font-size="8" text-anchor="start" fill="#111">Hall r 32.75</text>
+<polygon points="240.0,552.9 244.6,552.9 244.6,550.6 240.0,550.6" fill="#222" stroke="#111" stroke-width="0.3" fill-opacity="1.0"/>
+<circle cx="260.7" cy="550.6" r="2.8" fill="#ef6c00" stroke="#111" stroke-width="0.8"/>
+<text x="223.9" y="538.6" font-size="8" text-anchor="start" fill="#111">deck sensor</text>
+<polygon points="274.5,542.3 326.9,542.3 326.9,523.0 274.5,523.0" fill="#bdbdbd" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<polygon points="274.5,578.2 309.7,578.2 309.7,558.9 274.5,558.9" fill="#bdbdbd" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="276.8" y="535.9" font-size="8" text-anchor="start" fill="#111">J1, 5 circuits</text>
+<text x="276.8" y="571.8" font-size="8" text-anchor="start" fill="#111">J2 intake</text>
+<line x1="260.7" y1="585.1" x2="260.7" y2="516.1" stroke="#6f7fa8" stroke-width="0.8" stroke-dasharray="4,2"/>
+<text x="217.0" y="594.3" font-size="8" text-anchor="start" fill="#6f7fa8">wheel tip r 40</text>
+<polygon points="539.0,569.0 594.2,569.0 594.2,555.2 640.2,555.2 640.2,546.0 594.2,546.0 594.2,532.2 539.0,532.2" fill="#e6f2ea" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="539.0" y="495.4" font-size="10" text-anchor="start" fill="#111" font-weight="bold">M-E04 probe board, 22 x 8</text>
+<text x="539.0" y="511.5" font-size="9" text-anchor="start" fill="#111">socket, and the sensor at the end of a 2 x 10 neck</text>
+<circle cx="634.7" cy="550.6" r="2.8" fill="#ef6c00" stroke="#111" stroke-width="0.8"/>
+<polygon points="540.4,568.2 559.7,568.2 559.7,533.0 540.4,533.0" fill="#bdbdbd" stroke="#111" stroke-width="0.8" fill-opacity="1.0"/>
+<text x="562.9" y="567.2" font-size="8" text-anchor="start" fill="#111">J1, 2 circuits</text>
+</svg>

@@ -1,0 +1,510 @@
+maze: +3V3_SW: joined [R23.1, R24.1] with 27.7 mm, 3 via(s), width 0.15
+maze: +3V3_SW: joined [R20.1] with 7.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SDA']
+maze: +3V3_SW: joined [R14.1] with 5.3 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED', 'FG_NFAULT']
+maze: +3V3_SW: joined [R10.1] with 5.4 mm, 2 via(s), width 0.15
+maze: +9V: joined [TP2.1] with 41.1 mm, 4 via(s), width 0.3; ripped up parts of ['T_INTAKE', 'T_TEST']
+maze: +9V: joined [R8.1] with 29.7 mm, 2 via(s), width 0.3; ripped up parts of ['EFUSE_ILM', 'VM']
+maze: +9V: joined [R3.1] with 9.5 mm, 0 via(s), width 0.3; ripped up parts of ['STEPUP_COMP_RC']
+maze: 9V_FUSED: joined [C13.1] with 3.1 mm, 0 via(s), width 0.3; ripped up parts of ['EFUSE_ILM']
+maze: DRV_AVDD: joined [R16.1, TP8.1] with 3.5 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW']
+maze: DRV_AVDD: NO PATH from [C24.1, U1.27] (width 0.15)
+maze: DRV_SCL: NO PATH from [U1.31] (width 0.15)
+maze: DRV_SDA: joined [U1.30] with 2.2 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW']
+maze: DRV_SPEED: joined [R18.2, R19.1, U1.28] with 1.7 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW']
+maze: EFUSE_EN: joined [U3.3] with 25.8 mm, 3 via(s), width 0.15; ripped up parts of ['9V_FUSED', 'SHUNT_N']
+maze: EFUSE_EN: joined [Q3.3] with 39.9 mm, 2 via(s), width 0.15
+maze: EFUSE_ILM: joined [R7.1] with 0.2 mm, 1 via(s), width 0.15
+maze: FG_NFAULT: joined [R20.2, U1.29] with 1.7 mm, 0 via(s), width 0.15
+maze: FG_NFAULT: joined [U1.40] with 46.2 mm, 2 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_BRAKE', 'DRV_SOX']
+maze: SCL: joined [U4.5] with 1.1 mm, 0 via(s), width 0.15; ripped up parts of ['SDA']
+maze: SDA: joined [U5.9] with 1.0 mm, 0 via(s), width 0.15; ripped up parts of ['SCL']
+maze: SHUNT_N: joined [U4.2] with 3.9 mm, 0 via(s), width 0.15
+maze: SPEED: joined [J4.5] with 11.0 mm, 2 via(s), width 0.15; ripped up parts of ['FG_NFAULT', 'SDA', 'VM']
+maze: SPEED: joined [R18.1] with 17.5 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'DRV_SDA', 'FG_NFAULT']
+maze: STEPUP_BOOT: joined [U2.8] with 16.8 mm, 0 via(s), width 0.15; ripped up parts of ['VBAT_SW']
+maze: STEPUP_COMP: joined [C8.1] with 44.5 mm, 4 via(s), width 0.15; ripped up parts of ['+9V', 'DRV_SDA', 'EFUSE_EN', 'STEPUP_BOOT', 'T_BOARD', 'T_INTAKE']
+maze: STEPUP_COMP_RC: NO PATH from [R5.2] (width 0.15)
+maze: STEPUP_EN: NO PATH from [U2.2] (width 0.15)
+maze: STEPUP_FB: joined [R3.2] with 0.6 mm, 0 via(s), width 0.15
+maze: STEPUP_FB: joined [R4.1] with 1.5 mm, 2 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_AVDD', 'EFUSE_EN', 'SDA', 'STEPUP_COMP', 'T_TEST']
+maze: STEPUP_FSW: NO PATH from [U2.3] (width 0.15)
+maze: STEPUP_ILIM: joined [U2.19] with 16.4 mm, 3 via(s), width 0.15; ripped up parts of ['+3V3_SW', '+9V', 'T_INTAKE', 'T_TEST']
+maze: SW_STEPUP: joined [C5.2, R1.2] with 0.8 mm, 0 via(s), width 0.3
+maze: T_BOARD: joined [RT1.1] with 43.1 mm, 2 via(s), width 0.15
+maze: T_DECK: joined [C29.1] with 2.7 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW']
+maze: T_DECK: joined [C29.1, R25.2] with 4.8 mm, 0 via(s), width 0.15
+maze: T_EXH: joined [J6.1] with 22.5 mm, 1 via(s), width 0.15; ripped up parts of ['STEPUP_BOOT', 'STEPUP_COMP']
+maze: T_INTAKE: joined [R24.2, C28.1] with 0.4 mm, 1 via(s), width 0.15; ripped up parts of ['+9V']
+maze: T_INTAKE: joined [R24.2, U5.5, C28.1] with 8.4 mm, 0 via(s), width 0.15; ripped up parts of ['T_DECK']
+maze: T_TEST: joined [U5.7] with 22.5 mm, 2 via(s), width 0.15; ripped up parts of ['SCL', 'STEPUP_COMP_RC', 'T_INTAKE']
+maze: T_TEST: joined [R26.2] with 1.2 mm, 0 via(s), width 0.15
+maze: VBAT_SW: joined [R6.1] with 4.4 mm, 0 via(s), width 0.3; ripped up parts of ['STEPUP_COMP', 'T_EXH']
+maze: VM: joined [C17.1] with 1.5 mm, 1 via(s), width 0.3; ripped up parts of ['+9V']
+maze: +3V3_SW: joined [R10.1] with 4.3 mm, 0 via(s), width 0.15
+maze: +3V3_SW: joined [R14.1] with 2.4 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_SPEED', 'FG_NFAULT']
+maze: +3V3_SW: joined [R20.1, R14.1] with 11.5 mm, 1 via(s), width 0.15; ripped up parts of ['EFUSE_EN']
+maze: +3V3_SW: joined [R25.1] with 2.8 mm, 0 via(s), width 0.15; ripped up parts of ['T_DECK']
+maze: +3V3_SW: joined [R26.1] with 1.0 mm, 1 via(s), width 0.15; ripped up parts of ['T_TEST']
+maze: 9V_FUSED: joined [TP3.1] with 1.5 mm, 0 via(s), width 0.3
+maze: DRV_BRAKE: joined [U1.35] with 5.8 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SOX: joined [U1.38] with 2.2 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: SCL: joined [Q2.3] with 49.8 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'SDA', 'T_TEST']
+maze: SCL: joined [U4.5] with 1.0 mm, 0 via(s), width 0.15; ripped up parts of ['SDA']
+maze: FG_NFAULT: joined [R20.2, U1.29] with 1.6 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW']
+maze: FG_NFAULT: joined [U1.40] with 22.5 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_BRAKE', 'DRV_SOX', 'SPEED']
+maze: SDA: joined [U4.6] with 5.4 mm, 0 via(s), width 0.15
+maze: SDA: joined [J4.3] with 4.9 mm, 2 via(s), width 0.15; ripped up parts of ['SPEED']
+maze: SDA: joined [U5.9] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['SCL', 'STEPUP_FB']
+maze: DRV_AVDD: joined [R16.1, TP8.1] with 35.6 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRV_SDA', 'EFUSE_EN', 'SPEED', 'STEPUP_ILIM', 'VM']
+maze: DRV_AVDD: NO PATH from [C24.1, U1.27] (width 0.15)
+maze: DRV_SDA: NO PATH from [U1.30] (width 0.15)
+maze: +9V: joined [TP2.1] with 5.0 mm, 1 via(s), width 0.3
+maze: +9V: joined [R8.1] with 2.2 mm, 0 via(s), width 0.3
+maze: +9V: joined [R3.1] with 21.5 mm, 3 via(s), width 0.3; ripped up parts of ['EFUSE_EN', 'SDA', 'STEPUP_COMP', 'STEPUP_FB', 'STEPUP_ILIM']
+maze: EFUSE_EN: joined [Q3.3] with 2.8 mm, 0 via(s), width 0.15
+maze: EFUSE_EN: joined [TP15.1] with 84.0 mm, 3 via(s), width 0.15; ripped up parts of ['T_TEST']
+maze: EFUSE_EN: joined [R8.2, R9.1] with 5.1 mm, 1 via(s), width 0.15; ripped up parts of ['9V_FUSED']
+maze: STEPUP_BOOT: joined [U2.8] with 11.2 mm, 1 via(s), width 0.15; ripped up parts of ['SDA', 'STEPUP_COMP_RC']
+maze: STEPUP_COMP: joined [C8.1] with 24.3 mm, 2 via(s), width 0.15; ripped up parts of ['SCL', 'T_EXH', 'VBAT_SW']
+maze: STEPUP_COMP: NO PATH from [U2.18] (width 0.15)
+maze: T_DECK: joined [U5.6] with 1.7 mm, 0 via(s), width 0.15
+maze: T_DECK: joined [C29.1, U5.6] with 4.6 mm, 1 via(s), width 0.15; ripped up parts of ['T_TEST']
+maze: T_DECK: joined [R25.2] with 1.3 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW']
+maze: STEPUP_COMP_RC: NO PATH from [R5.2] (width 0.15)
+maze: T_INTAKE: joined [R24.2, U5.5, C28.1] with 4.2 mm, 0 via(s), width 0.15; ripped up parts of ['STEPUP_BOOT', 'T_DECK', 'T_TEST']
+maze: T_EXH: joined [J6.1] with 10.7 mm, 0 via(s), width 0.15; ripped up parts of ['STEPUP_COMP']
+maze: DRV_SPEED: joined [R18.2, R19.1, U1.28] with 1.7 mm, 0 via(s), width 0.15
+maze: T_TEST: joined [U5.7] with 22.8 mm, 2 via(s), width 0.15; ripped up parts of ['SCL', 'SDA', 'STEPUP_BOOT', 'STEPUP_COMP', 'T_DECK', 'T_INTAKE']
+maze: T_TEST: joined [R26.2] with 0.9 mm, 0 via(s), width 0.15; ripped up parts of ['+3V3_SW']
+maze: T_TEST: joined [R26.2, C30.1] with 26.6 mm, 2 via(s), width 0.15; ripped up parts of ['SDA']
+maze: +3V3_SW: joined [J5.1] with 1.1 mm, 0 via(s), width 0.15
+maze: DRV_BRAKE: joined [U1.35] with 5.8 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SOX: joined [U1.38] with 2.1 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: SPEED: joined [J4.5] with 4.1 mm, 0 via(s), width 0.15
+maze: SPEED: joined [R18.1] with 20.9 mm, 4 via(s), width 0.15; ripped up parts of ['+3V3_SW', '+9V', 'FG_NFAULT', 'HALL']
+maze: SCL: joined [Q2.3] with 17.3 mm, 0 via(s), width 0.15
+maze: SCL: joined [U4.5] with 1.1 mm, 0 via(s), width 0.15; ripped up parts of ['SDA']
+maze: STEPUP_FB: joined [R4.1] with 14.4 mm, 2 via(s), width 0.15; ripped up parts of ['+9V', 'DRV_AVDD', 'SCL', 'SDA', 'T_INTAKE']
+maze: STEPUP_ILIM: joined [U2.19] with 5.0 mm, 1 via(s), width 0.15; ripped up parts of ['+9V', 'STEPUP_FB']
+maze: VM: joined [TP4.1, J3.2, C17.1, R28.1, P4.1] with 3.6 mm, 0 via(s), width 0.3; ripped up parts of ['SPEED']
+maze: SDA: joined [Q1.3] with 7.4 mm, 0 via(s), width 0.15
+maze: SDA: joined [U5.9] with 1.0 mm, 0 via(s), width 0.15; ripped up parts of ['SCL']
+maze: SDA: joined [U4.6, U5.9] with 40.5 mm, 2 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRVOFF', 'FG_NFAULT', 'SCL']
+maze: 9V_FUSED: joined [TP3.1] with 4.0 mm, 0 via(s), width 0.3
+maze: VBAT_SW: joined [R6.1] with 3.8 mm, 0 via(s), width 0.3; ripped up parts of ['T_EXH']
+maze: STEPUP_BOOT: joined [U2.8] with 6.6 mm, 1 via(s), width 0.15
+maze: T_DECK: joined [C29.1, R25.2, U5.6] with 4.0 mm, 0 via(s), width 0.15; ripped up parts of ['T_TEST']
+maze: STEPUP_COMP: joined [C8.1] with 22.2 mm, 2 via(s), width 0.15; ripped up parts of ['VBAT_SW']
+maze: STEPUP_COMP: NO PATH from [U2.18] (width 0.15)
+maze: T_INTAKE: joined [R24.2, U5.5, C28.1] with 10.8 mm, 0 via(s), width 0.15; ripped up parts of ['STEPUP_COMP']
+maze: FG_NFAULT: joined [J4.6] with 0.3 mm, 1 via(s), width 0.15
+maze: FG_NFAULT: joined [U1.40] with 28.4 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_BRAKE', 'DRV_SOX']
+maze: +9V: joined [R3.1] with 3.0 mm, 1 via(s), width 0.3; ripped up parts of ['STEPUP_FB', 'STEPUP_ILIM', 'T_INTAKE']
+maze: HALL: joined [R15.1] with 0.2 mm, 1 via(s), width 0.15
+maze: DRV_AVDD: joined [Q2.1, R21.1, Q1.1, R22.1] with 16.2 mm, 0 via(s), width 0.15; ripped up parts of ['+9V', 'T_INTAKE']
+maze: DRV_AVDD: NO PATH from [C24.1, U1.27] (width 0.15)
+maze: SCL: joined [J4.4] with 2.0 mm, 0 via(s), width 0.15
+maze: SCL: joined [U4.5] with 1.1 mm, 0 via(s), width 0.15; ripped up parts of ['SDA']
+maze: SCL: joined [U4.5, U5.10] with 20.0 mm, 1 via(s), width 0.15; ripped up parts of ['+3V3_SW', 'DRVOFF', 'SDA', 'T_DECK', 'T_INTAKE']
+maze: STEPUP_FB: joined [U2.17, R3.2] with 4.6 mm, 1 via(s), width 0.15; ripped up parts of ['+9V', 'DRV_AVDD', 'T_DECK']
+maze: SPEED: joined [R18.1] with 4.9 mm, 0 via(s), width 0.15; ripped up parts of ['VM']
+maze: DRVOFF: joined [R14.2, U1.21, R15.2] with 10.2 mm, 1 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'EFUSE_EN', 'HALL', 'SCL']
+maze: T_EXH: joined [J6.1] with 11.6 mm, 2 via(s), width 0.15; ripped up parts of ['SCL']
+maze: T_TEST: joined [U5.7] with 6.2 mm, 1 via(s), width 0.15; ripped up parts of ['T_EXH', 'T_INTAKE']
+maze: VBAT_SW: joined [R6.1] with 2.8 mm, 0 via(s), width 0.3; ripped up parts of ['STEPUP_COMP']
+maze: STEPUP_COMP: joined [C8.1] with 41.9 mm, 3 via(s), width 0.15; ripped up parts of ['VBAT_SW']
+maze: STEPUP_COMP: NO PATH from [U2.18] (width 0.15)
+maze: DRV_BRAKE: joined [U1.35] with 5.8 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SOX: joined [U1.38] with 2.1 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: STEPUP_ILIM: joined [U2.19] with 7.3 mm, 2 via(s), width 0.15; ripped up parts of ['SCL', 'STEPUP_FB', 'T_EXH', 'T_INTAKE']
+maze: T_INTAKE: joined [R24.2, U5.5, C28.1] with 15.1 mm, 0 via(s), width 0.15; ripped up parts of ['STEPUP_COMP']
+maze: +9V: joined [R3.1] with 1.5 mm, 1 via(s), width 0.3; ripped up parts of ['STEPUP_FB', 'STEPUP_ILIM']
+maze: SDA: joined [U4.6] with 16.1 mm, 1 via(s), width 0.15; ripped up parts of ['SCL', 'STEPUP_ILIM']
+maze: SDA: joined [U5.9] with 0.8 mm, 0 via(s), width 0.15; ripped up parts of ['SCL']
+maze: T_DECK: joined [U5.6] with 1.2 mm, 0 via(s), width 0.15
+maze: T_DECK: joined [C29.1, R25.2] with 1.8 mm, 0 via(s), width 0.15
+maze: DRV_AVDD: joined [R16.1, TP8.1] with 26.4 mm, 0 via(s), width 0.15; ripped up parts of ['+9V', 'DRVOFF', 'SDA', 'STEPUP_FB', 'STEPUP_ILIM', 'T_INTAKE']
+maze: DRV_AVDD: NO PATH from [C24.1, U1.27] (width 0.15)
+maze: VM: joined [TP4.1, J3.2, C17.1, R28.1, P4.1] with 4.1 mm, 0 via(s), width 0.3; ripped up parts of ['SPEED']
+maze: EFUSE_EN: joined [U3.3, R8.2, R9.1] with 3.4 mm, 0 via(s), width 0.15
+maze: HALL: joined [R15.1] with 1.2 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF', 'FG_NFAULT']
+maze: SCL: joined [U4.5] with 1.0 mm, 0 via(s), width 0.15; ripped up parts of ['SDA']
+maze: SCL: joined [U4.5, U5.10] with 20.6 mm, 1 via(s), width 0.15; ripped up parts of ['SDA']
+maze: T_EXH: joined [J6.1] with 3.0 mm, 0 via(s), width 0.15; ripped up parts of ['STEPUP_COMP']
+maze: VBAT_SW: joined [R6.1] with 2.9 mm, 0 via(s), width 0.3; ripped up parts of ['T_EXH']
+maze: FG_NFAULT: joined [R20.2, U1.29] with 8.6 mm, 0 via(s), width 0.15
+maze: FG_NFAULT: joined [U1.40] with 6.8 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_BRAKE', 'DRV_SOX']
+maze: STEPUP_FB: joined [U2.17, R3.2] with 5.2 mm, 2 via(s), width 0.15; ripped up parts of ['+9V', 'DRV_AVDD', 'STEPUP_COMP', 'T_DECK', 'T_INTAKE']
+maze: STEPUP_COMP: joined [R5.1] with 50.1 mm, 4 via(s), width 0.15; ripped up parts of ['VBAT_SW']
+maze: STEPUP_COMP: NO PATH from [U2.18] (width 0.15)
+maze: STEPUP_ILIM: joined [U2.19] with 3.4 mm, 1 via(s), width 0.15
+maze: +9V: joined [R3.1] with 11.4 mm, 4 via(s), width 0.3; ripped up parts of ['+3V3_SW', 'STEPUP_FB', 'STEPUP_ILIM']
+maze: DRVOFF: joined [R14.2, U1.21, R15.2] with 8.1 mm, 1 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'EFUSE_EN', 'HALL', 'SCL']
+maze: SDA: joined [U4.6] with 1.1 mm, 0 via(s), width 0.15; ripped up parts of ['SCL']
+maze: T_INTAKE: joined [R24.2, U5.5, C28.1] with 11.1 mm, 0 via(s), width 0.15; ripped up parts of ['STEPUP_COMP']
+maze: SPEED: joined [R18.1] with 4.5 mm, 0 via(s), width 0.15; ripped up parts of ['VM']
+maze: T_EXH: joined [J6.1] with 3.3 mm, 0 via(s), width 0.15; ripped up parts of ['STEPUP_COMP']
+maze: DRV_BRAKE: joined [U1.35] with 5.8 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SOX: joined [U1.38] with 2.1 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_AVDD: joined [R16.1, TP8.1] with 91.8 mm, 5 via(s), width 0.15; ripped up parts of ['EFUSE_EN', 'SPEED']
+maze: DRV_AVDD: NO PATH from [C24.1, U1.27] (width 0.15)
+maze: T_DECK: joined [C29.1, R25.2] with 1.8 mm, 0 via(s), width 0.15
+maze: VBAT_SW: joined [R6.1] with 2.8 mm, 0 via(s), width 0.3; ripped up parts of ['T_EXH']
+maze: STEPUP_FB: joined [U2.17, R3.2] with 4.8 mm, 1 via(s), width 0.15; ripped up parts of ['+9V']
+maze: STEPUP_ILIM: joined [U2.19] with 0.1 mm, 1 via(s), width 0.15; ripped up parts of ['+9V', 'T_INTAKE']
+maze: EFUSE_EN: joined [U3.3, R8.2, R9.1] with 9.1 mm, 0 via(s), width 0.15
+maze: HALL: joined [R15.1] with 1.1 mm, 0 via(s), width 0.15; ripped up parts of ['DRVOFF', 'FG_NFAULT']
+maze: STEPUP_COMP: joined [C8.1] with 27.5 mm, 3 via(s), width 0.15; ripped up parts of ['+9V', 'T_INTAKE', 'VBAT_SW']
+maze: VM: joined [TP4.1, J3.2, C17.1, R28.1, P4.1] with 6.6 mm, 0 via(s), width 0.3
+maze: FG_NFAULT: joined [R20.2, U1.29] with 9.0 mm, 1 via(s), width 0.15; ripped up parts of ['DRV_AVDD', 'HALL', 'SPEED', 'TSTAT_OUT', 'VM']
+maze: FG_NFAULT: joined [U1.40] with 6.8 mm, 0 via(s), width 0.15; ripped up parts of ['DRV_BRAKE', 'DRV_SOX']
+maze: SPEED: joined [TP12.1] with 1.6 mm, 1 via(s), width 0.15; ripped up parts of ['VM']
+maze: SPEED: joined [R18.1, TP12.1] with 5.6 mm, 0 via(s), width 0.15
+maze: T_EXH: joined [J6.1] with 2.6 mm, 0 via(s), width 0.15; ripped up parts of ['STEPUP_COMP']
+maze: +9V: joined [R3.1] with 4.0 mm, 1 via(s), width 0.3; ripped up parts of ['STEPUP_FB']
+maze: T_INTAKE: joined [R24.2, U5.5, C28.1] with 6.0 mm, 0 via(s), width 0.15; ripped up parts of ['STEPUP_COMP']
+maze: DRVOFF: joined [R14.2, U1.21, R15.2] with 3.3 mm, 1 via(s), width 0.15; ripped up parts of ['FG_NFAULT', 'SCL']
+maze: VBAT_SW: joined [R6.1] with 4.2 mm, 0 via(s), width 0.3; ripped up parts of ['T_EXH']
+maze: HALL: joined [R15.1] with 1.7 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: TSTAT_OUT: joined [J3.1] with 3.1 mm, 0 via(s), width 0.3
+maze: VM: joined [TP4.1, J3.2, C17.1, R28.1, P4.1] with 2.4 mm, 0 via(s), width 0.3; ripped up parts of ['SPEED']
+maze: DRV_BRAKE: joined [U1.35] with 5.8 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: DRV_SOX: joined [U1.38] with 2.1 mm, 0 via(s), width 0.15; ripped up parts of ['FG_NFAULT']
+maze: STEPUP_FB: joined [U2.17, R3.2] with 1.1 mm, 0 via(s), width 0.15; ripped up parts of ['+9V']
+maze: T_EXH: joined [J6.1] with 2.5 mm, 0 via(s), width 0.15; ripped up parts of ['VBAT_SW']
+maze: SPEED: joined [R18.1] with 4.5 mm, 0 via(s), width 0.15; ripped up parts of ['VM']
+maze: VBAT_SW: joined [R6.1] with 2.8 mm, 0 via(s), width 0.3; ripped up parts of ['T_EXH']
+maze: VM: joined [TP4.1, J3.2, C17.1, R28.1, P4.1] with 2.4 mm, 0 via(s), width 0.3; ripped up parts of ['SPEED']
+maze: T_EXH: joined [J6.1] with 2.4 mm, 0 via(s), width 0.15; ripped up parts of ['VBAT_SW']
+maze: SPEED: joined [R18.1] with 3.7 mm, 0 via(s), width 0.15; ripped up parts of ['VM']
+maze: VBAT_SW: joined [R6.1] with 2.8 mm, 0 via(s), width 0.3; ripped up parts of ['T_EXH']
+maze: VM: joined [TP4.1, J3.2, C17.1, R28.1, P4.1] with 2.4 mm, 0 via(s), width 0.3; ripped up parts of ['SPEED']
+maze: T_EXH: joined [J6.1] with 2.4 mm, 0 via(s), width 0.15; ripped up parts of ['VBAT_SW']
+maze: VBAT_SW: joined [R6.1] with 2.8 mm, 0 via(s), width 0.3; ripped up parts of ['T_EXH']
+maze: T_EXH: joined [J6.1] with 2.4 mm, 0 via(s), width 0.15; ripped up parts of ['VBAT_SW']
+maze: VBAT_SW: joined [R6.1] with 2.8 mm, 0 via(s), width 0.3; ripped up parts of ['T_EXH']
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+./pcbnew/pcb_track.cpp(381): assert ""false"" failed in GetWidth(): Warning: PCB_VIA::GetWidth called without a layer argument
+maze: T_EXH: joined [J6.1] with 2.4 mm, 0 via(s), width 0.15; ripped up parts of ['VBAT_SW']
+maze: VBAT_SW: joined [R6.1] with 2.8 mm, 0 via(s), width 0.3; ripped up parts of ['T_EXH']
+maze: T_EXH: given up after 10 attempts
+cleanup: removed 228 dangling track or via piece(s)
+grid router: nets still in pieces ['+3V3_SW', '+9V', 'DRV_AVDD', 'DRV_SCL', 'DRV_SDA', 'FG_NFAULT', 'SCL', 'SDA', 'SPEED', 'STEPUP_COMP', 'STEPUP_COMP_RC', 'STEPUP_EN', 'STEPUP_FSW', 'T_EXH']; 25 dangling removed
+29 stitching vias; bare pad area 588 mm2 in 99 mask strips; unconnected after fill: 30

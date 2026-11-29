@@ -1,0 +1,909 @@
+
+==============================================================================================================
+A. THE DOME (Part 1a)
+==============================================================================================================
+  dome.zc                                                           -165.735 mm     sphere centre; DOC -165.735
+  dome.edge_slope_deg                                                 54.772 deg    DOC 54.8
+  dome.outer_corner_r                                                140.500 mm     DOC 140.50
+  dome.outer_corner_z                                                -66.519 mm     DOC -66.52
+  dome.inner_corner_r                                                138.049 mm     DOC 138.05
+  dome.inner_corner_z                                                -68.250 mm     DOC -68.25 (the lowest point)
+  dome.H_edge_plane_to_hole_top                                       68.250 mm     drawing C says 68.3; its own table says 68.2
+  dome.slope_at_hole_deg                                              15.512 deg    DOC 15.5
+  dome.sagitta_outer_surface_over_outer_corners                       72.784 mm     DOC calls this 'full cap height' 72.8
+  dome.height_on_a_table_to_the_virtual_apex                          74.515 mm     what a lid maker calls the height of the lid (3.0 mm)
+  dome.apex_above_hole_plane                                           6.265 mm     
+  dome.square_edge_at_dia280_inner_corner_z                          -67.558 mm     DOC -67.56
+  heights above the edge plane (drawing table), outer / inner (3.0 mm):
+    r  46.00   outer  68.250 (drawing  68.2)   inner  65.134 (drawing 65.1)
+    r  60.00   outer  63.710 (drawing  63.7)   inner  60.505 (drawing 60.5)
+    r  70.00   outer  59.626 (drawing  59.6)   inner  56.336 (drawing 56.3)
+    r  80.00   outer  54.778 (drawing  54.8)   inner  51.381 (drawing 51.4)
+    r 100.00   outer  42.458 (drawing  42.5)   inner  38.754 (drawing 38.8)
+    r 120.00   outer  25.738 (drawing  25.7)   inner  21.515 (drawing 21.5)
+    r 130.00   outer  15.138 (drawing  15.1)   inner  10.501 (drawing 10.5)
+    r 138.05   outer   5.113 (drawing   5.1)   inner   0.000 (drawing 0.0)
+    r 140.50   outer   1.731 (drawing   1.7)   inner    -    (drawing None)
+  [holds] drawing table equals the sphere within its 0.1 rounding []
+  note: C = 68.250; the table prints 68.2 (rounded down), the dimension says 68.3: the same number must appear in both
+  mass (density 2.50 g/cm3):
+  dome.mass_t3.0                                                     528.911 g      hole wall parallel to the axis; 529.8 g with the hole wall square to the glass
+  dome.mass_t3.2                                                     563.447 g      hole wall parallel to the axis; 564.5 g with the hole wall square to the glass
+  dome.mass_t4.0                                                     700.695 g      hole wall parallel to the axis; 702.3 g with the hole wall square to the glass
+  dome.mass_t4.2                                                     734.783 g      hole wall parallel to the axis; 736.5 g with the hole wall square to the glass
+  dome.hole_ratio_nominal                                              0.327        rule: 1/3 or less
+  dome.hole_ratio_worst                                                0.330        largest hole in the smallest dome
+  [holds] hole / diameter <= 1/3 in the worst case 
+  the hole wall of a pressed lid is square to the glass (the hole is cut in the flat blank, then the blank is bent):
+  dome.hole_radius_difference_top_to_bottom_t3.0                       0.802 mm     if dia 92.0 is taken at the TOP face, the smallest diameter is 90.40; collar of the nut is dia 90.0
+  dome.hole_radius_difference_top_to_bottom_t3.2                       0.856 mm     if dia 92.0 is taken at the TOP face, the smallest diameter is 90.29; collar of the nut is dia 90.0
+  dome.hole_radius_difference_top_to_bottom_t4.0                       1.070 mm     if dia 92.0 is taken at the TOP face, the smallest diameter is 89.86; collar of the nut is dia 90.0
+  dome.hole_radius_difference_top_to_bottom_t4.2                       1.123 mm     if dia 92.0 is taken at the TOP face, the smallest diameter is 89.75; collar of the nut is dia 90.0
+  >>> [BLOCKER] glass drawing, hole B: the drawing shows a hole wall parallel to the axis and does not say at which face dia 92.0 is measured. A real hole wall is tilted 15.5 deg: its diameter differs by 1.60 mm (3.0) to 2.25 mm (4.2) between the faces. Measured at the top face, the smallest diameter is 89.86 (4.0 mm) / 89.75 (4.2 mm): the nut's dia 90.0 collar touches or does not pass
+  dome.sphere_radius_for_height_+2                                   169.160 mm     edge slope 56.16 deg, slope at the hole 15.78 deg
+  dome.sphere_radius_for_height_-2                                   175.089 mm     edge slope 53.36 deg, slope at the hole 15.23 deg
+  dome.profile_deviation_of_a_+2_dome_edge_datum                       2.000 mm     largest, hole to r 120, both domes standing on the edge plane
+  dome.profile_deviation_of_a_+2_dome_best_fit                         0.523 mm     after sliding the template along the axis
+  dome.profile_deviation_of_a_-2_dome_edge_datum                       2.000 mm     largest, hole to r 120, both domes standing on the edge plane
+  dome.profile_deviation_of_a_-2_dome_best_fit                         0.536 mm     after sliding the template along the axis
+
+==============================================================================================================
+B. STACKS: seat plane, lid height, food room, thread, clearances (Part 1b)
+==============================================================================================================
+  rim.stack_seat_plane_to_glass                                        4.750 mm     S1 2.0 + land 1.2 + S2 1.55
+  [holds] design glass sits on S2 where the stack says (-68.25) glass -68.250, stack -68.250
+  rim.z_roof                                                         -61.320 mm     underside of the top ring; DOC -61.32
+  rim.roof_above_outer_corner                                          5.199 mm     3.0 mm nominal glass
+  rim.wall_to_glass_outer_corner                                       2.600 mm     DOC table 2.1 says 3.0; 4.1 geometry gives this
+  rim.top_ring_overlap_on_glass_corner                                 0.900 mm     radial; what keeps the dome in the rim if the tube is not there
+  rim.height_seat_plane_to_top_of_ring                                13.680 mm     
+  rim.M3x10_length_below_the_top_ring                                  8.000 mm     countersunk screws are measured overall, head included
+  rim.full_thread_depth_in_boss                                        8.000 mm     DOC 4.1; drill 9.0 deep, 0.7 of web left
+  >>> [MAJOR] rim screws: an M3 x 10 countersunk screw reaches 8.0 mm below the 2.0 ring, the full thread is 8.0 deep (blind): no margin. Screw length tolerance +-0.29 (js15), countersink depth +-0.1 to 0.2: about half the screws bottom on the thread run-out before the ring sits on the wall
+  rim.boss_drill_floor                                                 0.680 mm     metal left under a 9.0 deep drill (flat-bottomed); a 118 deg point of dia 2.5 is 0.75 long
+  rim.screw_head_full_size_stands_proud                                0.160 mm     in the dia 6.4 countersink (R9 has the same 0.16): the screw then reaches 7.84 mm below the ring
+  rim.screw_head_low_size_sits_under_flush                             0.140 mm     EST: the screw then reaches 8.14 mm
+  rim.screw_reach_least                                                7.550 mm     full head, short screw (length 10 -0.29)
+  rim.screw_reach_most                                                 8.430 mm     low head, long screw: the full thread is 8.0 deep and blind
+  rim.countersink_dia_for_a_flush_full_head                            6.720 mm     cone 1.86 deep in the 2.0 mm ring: 0.14 of plain hole left; dia 6.9 as R9 proposes leaves the head 0.09 under flush
+  glass                            seat z   height    food   nut dn   thread   collar    spoke     ring    guard
+  design: 3.0, dia 281.0, C nominal   -73.00   128.00   30.00     0.00     6.40     2.10     0.50     0.50     1.25
+  3.2 mm                           -73.11   128.11   29.90     0.21     6.19     2.31     0.71     0.71     1.46
+  4.0 mm                           -73.58   128.58   29.52     1.06     5.36     3.14     1.54     1.54     2.31
+  4.2 mm                           -73.69   128.69   29.42     1.27     5.15     3.35     1.75     1.75     2.52
+  C +2 mm                          -75.00   129.98   31.95     0.05     6.42     2.08     0.48     0.48     1.28
+  C -2 mm                          -71.00   126.02   28.05    -0.05     6.38     2.12     0.52     0.52     1.22
+  dia +1                           -73.70   128.70   30.70     0.00     6.40     2.10     0.50     0.50     1.25
+  dia -1                           -72.31   127.31   29.31     0.00     6.40     2.10     0.50     0.50     1.25
+  tallest: 4.2, C +2, dia +1       -76.39   131.37   32.07     1.32     5.17     3.33     1.73     1.73     2.55
+  lowest: 3.0, C -2, dia -1        -70.31   125.33   27.36    -0.05     6.38     2.12     0.52     0.52     1.22
+  4.0, C -2, dia -1                -70.89   125.91   26.89     1.00     5.34     3.16     1.56     1.56     2.27
+  4.2, C -2, dia -1                -71.00   126.03   26.80     1.21     5.14     3.36     1.76     1.76     2.48
+  (seat z and height in the glass's own frame; height = head top at z 55.0 above the seat plane; 'thread' = collar top above the sleeve end;
+   collar = collar top to the hub flange; spoke = spoke top to the sleeve end; ring = bayonet ring to the well's end; guard = chimney top to the guard at z 9.5)
+  [holds] design case: seat -73.00, height 128.0, food room 30.0 
+  height.tallest_glass                                               131.365 mm     DOC 131.4
+  height.tallest_glass_and_our_tolerances                            132.115 mm     DOC 132.1 (it leaves the RTV film and the land out: +0.70; with them +0.75)
+  height.head_top_z_that_stays_under_133_with_any_glass               55.885 mm     DOC 55.9
+  food.lowest_glass                                                   27.361 mm     DOC 27.3
+  food.lowest_glass_thick                                             26.795 mm     a low AND thick dome: not in the document's table
+  nut.spoke_to_sleeve_end_nominal_3.0                                  0.500 mm     DOC 0.5
+  nut.spoke_to_sleeve_end_thin_glass_thin_sheets                       0.212 mm     glass 2.8, G1 1.45 and G2 0.72 hardly squeezed (hand-tight)
+  nut.the_same_less_general_tolerances                                -0.188 mm     the spoke top and the sleeve end are untoleranced: ISO 2768-m gives +-0.2 on each
+  nut.spoke_to_sleeve_end_thin_glass_thin_gaskets                     -0.138 mm     glass 2.8, G1 1.45 squeezed to 1.20, G2 0.72 squeezed to 0.62 (nut pulled hard)
+  nut.ring_to_well_end_thin_glass_thin_gaskets                        -0.138 mm     
+  >>> [MAJOR] nut spokes and bayonet ring under the hub: 0.5 mm of axial room at 3.0 mm glass is all there is for the glass's own thickness tolerance (3.0 +-0.2) and the gaskets' tolerance and squeeze: worst case -0.14 mm: the nut lands on the hub before it clamps the glass
+  nut.collar_to_flange_worst                                           1.462 mm     never closes
+  thread.engaged_3.0                                                   6.400 mm     = 4.27 turns; DOC 6.4 mm, 4.3 turns
+  thread.engaged_4.2                                                   5.153 mm     = 3.44 turns; DOC 5.15 mm, 3.4 turns
+  thread.engaged_worst                                                 4.715 mm     glass 4.4, thick G1 and G2; less 1 pitch of chamfers: 3.21 mm = 2.1 full turns
+  guard.chimney_top_to_guard_3.0                                       1.250 mm     DOC 1.25
+  guard.chimney_top_to_guard_4.2                                       2.517 mm     DOC 2.6
+  guard.chimney_top_to_guard_thin_glass                                0.609 mm     glass 2.8 with thin gaskets
+  hole_off_centre.hub_tilt_deg                                         0.333 deg    DOC 0.33
+  hole_off_centre.head_top_sideways                                    0.283 mm     head top at z 55 against the rim's axis (the hub itself is 1.0 off); DOC 0.7 lean
+  hole_off_centre.dish_edge_up_down                                    0.238 mm     at the dish edge r 41: +- this; DOC -0.2 on one side
+  hole_off_centre.at_r74                                               0.430 mm     DOC +-0.4
+  edge not flat +-0.5: the dome stands on its lowest points; elsewhere there is up to 1.0 mm between the corner and S2 (S2 cannot fill it: see C and Q4)
+
+==============================================================================================================
+C. THE EDGE TUBE IN ITS GLAND (Part 1c)
+==============================================================================================================
+  tube.rubber_area                                                    15.708 mm2    6 x 4 tube: what must find room
+  tube.envelope_area                                                  28.274 mm2    the round tube with its bore
+  tube.flat_thickness                                                  2.000 mm     two walls: a gap wider than this lets the flattened tube through
+  glass                                              slope incircle 'squeeze'  gap up gap low  area up area low  overlap
+  nominal                                            54.77     4.28    28.7 %    2.26    2.60     21.3      7.4     0.90
+  dia +1                                             55.06     3.93    34.4 %    1.84    2.10     19.3      6.5     1.40
+  dia -1                                             54.48     4.62    22.9 %    2.69    3.10     23.1      8.3     0.40
+  3.2 mm                                             54.77     4.22    29.6 %    2.20    2.60     20.6      8.0     0.90
+  4.0 mm                                             54.77     4.00    33.3 %    1.93    2.60     18.2     10.5     0.90
+  4.2 mm                                             54.77     3.95    34.2 %    1.86    2.60     17.7     11.2     0.90
+  edge +0.5                                          54.77     4.04    32.7 %    1.98    2.60     18.6      7.6     0.90
+  edge -0.5                                          54.77     4.52    24.6 %    2.55    2.60     24.0      7.1     0.90
+  tightest: dia +1, 4.2, edge +0.5                   55.06     3.37    43.9 %    1.16    2.10     13.6     10.2     1.40
+  loosest: dia -1, 3.0, edge -0.5                    54.48     4.87    18.9 %    2.98    3.10     26.0      8.1     0.40
+  thin 2.8: dia -1, edge -0.5                        54.48     4.92    18.0 %    3.05    3.10     26.7      7.4     0.40
+  C +2 (rounder)                                     56.16     4.26    29.0 %    2.18    2.60     21.4      7.2     0.90
+  C -2 (flatter)                                     53.36     4.30    28.4 %    2.34    2.60     21.1      7.6     0.90
+  S2 3.2 on the lowest dome                          53.07     3.83    36.2 %    1.80    3.10     14.4      9.3     0.40
+  S2 3.2, nominal dome                               54.77     3.51    41.5 %    1.34    2.60     13.3      8.2     0.90
+  hot, gas medium: ring 200 C, glass 150 C           54.77     4.58    23.7 %    2.62    3.03     22.9      9.1     0.47
+  hot upper bound, loosest glass: ring 245, glass 150   54.48     5.26    12.3 %    3.45    3.68     28.2      9.9    -0.18
+  bore 278.0: nominal                                54.77     4.28    28.7 %    1.77    2.60     22.0      7.4     1.50
+  bore 278.0: tightest                               55.06     3.37    43.9 %    0.67    2.10     14.0     10.2     2.00
+  bore 278.0: loosest                                54.48     4.87    18.9 %    2.49    3.10     27.0      8.1     1.00
+  incircle: the circle that fits between wall, top ring and glass if the top ring reached the glass (it does not);
+  gap up: between the top ring's inner lower edge and the glass, square to the glass; gap low: between the glass's outer corner and the wall;
+  area up: gland above the outer corner; area low: the cavity below it down to the seat gasket and the land; overlap: glass corner under the top ring, radial
+  gland.incircle_nominal                                               4.280 mm     DOC 4.28 ('29 % squeeze')
+  gland.squeeze_min                                                   18.895 %      DOC 19
+  gland.squeeze_max                                                   43.901 %      DOC 44
+  gland.gap_up_nominal                                                 2.264 mm     DOC 'top ring to glass 2.3'; wider than the flat tube (2.0)
+  gland.gap_low_nominal                                                2.600 mm     wider than the flat tube (2.0)
+  [DOES NOT HOLD] the gland is closed against a flattened 6 x 4 tube (both gaps under 2.0 mm) at nominal up 2.26, low 2.60
+  >>> [MAJOR] rim gland: the gland is not a closed triangle: the top ring ends 2.26 mm (square to the glass) short of the glass and the glass's corner is 2.60 mm from the wall. Both gaps are wider than the flattened tube (2.0 mm), so a percentage of the diameter does not describe it; see the computed sections
+
+  Silicone: shear modulus by hardness (Gent's relation; EST +-15 %): {'50 Shore A': 0.82, '60 Shore A': 1.2, '70 Shore A': 1.84} MPa.  The document specifies 60 to 70 Shore A.
+  Computed cross-sections (forces per mm of circumference at mu = 1 MPa; multiply by the shear modulus):
+  glass                                            frict ring up gl.norm   gl.in gl.down    wall  gasket on glass at    bulge    low edge? t min
+  nominal                                            0.0   0.207   0.328   0.320   0.116   0.320   0.091   0.8..2.7    -0.03  -0.00 yes    0.91
+  nominal                                            0.1   0.302   0.503   0.416   0.283   0.210   0.000   0.9..5.2     1.02   1.37 no     0.91
+  nominal                                            0.2   0.243   0.387   0.313   0.227   0.090   0.000   1.6..5.5     1.44   1.94 no     0.89
+  nominal                                            0.3   0.213   0.338   0.265   0.210   0.015   0.000   2.1..5.8     1.67   2.24 no     0.88
+  nominal                                            0.6   0.200   0.325   0.254   0.204  -0.000   0.000   2.4..5.9     1.82   2.33 no     0.88
+  nominal                                            1.0   0.399   0.215   0.145   0.167   0.316   0.000   4.7..6.1     2.12   3.48 no     0.92  (forces out of balance by 22 %: not used)
+  dia +1                                             0.0   0.381   0.716   0.607   0.381   0.299   0.000   0.7..5.0     0.59   0.48 yes    0.87
+  dia +1                                             0.6   0.192   0.340   0.275   0.200  -0.000   0.000   2.7..6.7     2.35   2.72 no     0.87
+  dia -1                                             0.0   0.171   0.299   0.246   0.171   0.206   0.000   0.8..2.7     0.03   0.24 yes    0.92
+  dia -1                                             0.6   0.197   0.292   0.217   0.198  -0.000   0.000   2.1..5.1     1.32   2.04 no     0.89
+  3.2 mm                                             0.0   0.224   0.329   0.324   0.112   0.324   0.112   0.8..2.7    -0.05  -0.00 yes    0.91
+  3.2 mm                                             0.6   0.200   0.328   0.258   0.203  -0.000   0.000   2.1..5.8     1.90   2.39 no     0.87
+  4.0 mm                                             0.0   0.275   0.319   0.331   0.083   0.331   0.191   0.8..2.3    -0.10  -0.00 yes    0.91
+  4.0 mm                                             0.6   0.199   0.341   0.273   0.205  -0.000   0.000   1.9..5.9     2.22   2.62 no     0.85
+  4.2 mm                                             0.0   0.293   0.327   0.331   0.098   0.331   0.195   0.8..2.2    -0.17  -0.00 yes    0.91
+  4.2 mm                                             0.6   0.199   0.343   0.274   0.206  -0.000   0.000   1.7..5.9     2.29   2.68 no     0.85
+  edge +0.5                                          0.0   0.496   0.507   0.474   0.208   0.436   0.287   0.8..3.4     0.10  -0.00 yes    0.93
+  edge +0.5                                          0.6   0.199   0.339   0.271   0.204  -0.000   0.000   1.9..5.9     2.17   2.08 no     0.86
+  edge -0.5                                          0.0   0.240   0.416   0.340   0.240   0.280   0.000   0.7..4.1     0.10   0.84 no     0.94
+  edge -0.5                                          0.6   0.203   0.310   0.234   0.205  -0.000   0.000   2.8..6.1     1.47   2.61 no     0.90
+  tightest: dia +1, 4.2, edge +0.5                   0.0   0.136   0.436   0.437   0.136   0.267   0.000   0.9..5.3     1.73   1.20 yes    0.27  NIPPED: not valid
+  tightest: dia +1, 4.2, edge +0.5                   0.6   0.197   0.357   0.296   0.200  -0.000   0.000   1.8..6.2     3.09   2.87 no     0.38  NIPPED: not valid
+  loosest: dia -1, 3.0, edge -0.5                    0.0   0.163   0.281   0.229   0.163   0.204   0.000   0.8..3.1     0.06   0.99 no     0.96
+  loosest: dia -1, 3.0, edge -0.5                    0.6   0.192   0.261   0.182   0.193  -0.000   0.000   2.6..5.2     0.95   2.35 no     0.92
+  thin 2.8: dia -1, edge -0.5                        0.0   0.159   0.273   0.222   0.159   0.204   0.000   0.7..3.2     0.06   1.02 no     0.97
+  thin 2.8: dia -1, edge -0.5                        0.6   0.192   0.249   0.172   0.188   0.001   0.000   2.9..5.0     0.87   2.33 no     0.93
+  C +2 (rounder)                                     0.0   0.222   0.341   0.330   0.120   0.330   0.101   0.8..3.0    -0.04  -0.00 yes    0.92
+  C +2 (rounder)                                     0.6   0.196   0.332   0.266   0.200  -0.000   0.000   2.3..6.0     1.94   2.36 no     0.87
+  C -2 (flatter)                                     0.0   0.293   0.513   0.421   0.293   0.235   0.000   0.8..4.6     0.60   0.84 yes    0.91
+  C -2 (flatter)                                     0.6   0.202   0.318   0.242   0.207  -0.000   0.000   2.4..5.9     1.72   2.34 no     0.89
+  S2 3.2 on the lowest dome                          0.0   0.259   0.482   0.429   0.232   0.128   0.027   0.9..4.1     1.46  -0.00 yes    0.86
+  S2 3.2 on the lowest dome                          0.6   0.200   0.337   0.266   0.208  -0.000   0.000   0.8..4.8     2.35   1.22 no     0.87
+  S2 3.2, nominal dome                               0.0   0.160   0.331   0.315   0.127   0.179   0.033   0.8..4.5     1.49  -0.00 yes    0.28  NIPPED: not valid
+  S2 3.2, nominal dome                               0.6   0.190   0.350   0.288   0.198  -0.000   0.000   1.2..5.4     2.88   1.59 no     0.55  NIPPED: not valid
+  hot, gas medium: ring 200 C, glass 150 C           0.0   0.176   0.309   0.254   0.176   0.212   0.000   0.8..2.7     0.03   0.20 yes    0.92
+  hot, gas medium: ring 200 C, glass 150 C           0.6   0.202   0.304   0.228   0.204  -0.000   0.000   2.1..5.4     1.39   2.07 no     0.90
+  hot upper bound, loosest glass: ring 245, glass 150   0.0   0.100   0.173   0.141   0.100   0.133   0.000   0.9..2.3     0.04   1.13 no     0.98
+  hot upper bound, loosest glass: ring 245, glass 150   0.6   0.172   0.188   0.123   0.151   0.029   0.000   2.3..3.7     0.43   2.06 no     0.93
+  bore 278.0: nominal                                0.0   0.207   0.328   0.320   0.115   0.320   0.091   0.8..2.7    -0.40  -0.00 yes    0.91
+  bore 278.0: nominal                                0.1   0.222   0.358   0.302   0.193   0.278   0.001   0.8..2.9    -0.30  -0.00 yes    0.90
+  bore 278.0: nominal                                0.2   0.550   0.755   0.581   0.485   0.313   0.000   0.9..5.3     0.55   1.19 yes    0.88
+  bore 278.0: nominal                                0.3   0.349   0.533   0.431   0.315   0.137   0.000   1.6..6.0     1.27   1.92 no     0.84
+  bore 278.0: nominal                                0.6   0.251   0.418   0.331   0.256  -0.000   0.000   2.3..6.2     1.69   2.34 no     0.85
+  bore 278.0: tightest                               0.0   0.833   0.521   0.595   0.058   0.595   0.776   2.1..3.2    -0.45  -0.01 yes    0.93
+  bore 278.0: tightest                               0.2   0.158   0.350   0.313   0.162   0.163   0.000   1.2..6.2     2.41   2.60 no     0.00  NIPPED: not valid
+  bore 278.0: tightest                               0.6   0.212   0.429   0.367   0.224  -0.000   0.000   2.0..6.4     2.96   2.97 no     0.00  NIPPED: not valid
+  bore 278.0: loosest                                0.0   0.135   0.258   0.220   0.135   0.220   0.000   0.9..2.6    -0.12   0.80 yes    0.95
+  bore 278.0: loosest                                0.2   0.295   0.352   0.252   0.253   0.214   0.000   0.7..3.9     0.05   1.36 no     0.97
+  bore 278.0: loosest                                0.6   0.279   0.352   0.245   0.262   0.019   0.000   2.9..5.5     0.81   2.40 no     0.88
+  on glass at: where the tube bears on the glass's outer face, mm up from the sharp outer corner (the arris takes the first 0.7);
+  bulge: how far the tube stands above the top ring's underside inside its inner edge (+ = it has come up through the gap);
+  low: lowest point of the tube above the seat gasket (0 = lying on it); edge?: the tube touches the ground edge face or the arris;
+  t min: the thinnest place of the tube's 1.0 mm wall.  Under 0.8 the tube is NIPPED between the ring's inner edge and the glass: the model
+         has no contact of the bore with itself and its elements collapse there, so the forces of that line are too low and are not used.
+  The same gland with a 6 x 3 tube (wall 1.5; two walls = 3.0 mm, wider than both gaps):
+  nominal                                            0.0   0.598   1.121   1.110   0.371   1.110   0.227   0.8..2.7    -0.10  -0.00 yes    1.26
+  nominal                                            0.6   0.705   1.083   0.840   0.687   0.034   0.000   2.3..6.0     1.90   2.47 no     1.08  NIPPED: not valid
+  tightest: dia +1, 4.2, edge +0.5                   0.0   1.366   1.062   1.031   0.379   0.995   0.987   0.7..3.1     0.09  -0.01 yes    0.55  NIPPED: not valid
+  tightest: dia +1, 4.2, edge +0.5                   0.6   0.703   0.929   0.717   0.595   0.212   0.000   1.7..6.1     2.98   2.95 no     0.00  NIPPED: not valid
+  loosest: dia -1, 3.0, edge -0.5                    0.0   0.570   1.002   0.824   0.570   0.746   0.000   0.8..3.3     0.11   1.07 yes    1.41
+  loosest: dia -1, 3.0, edge -0.5                    0.6   0.737   0.940   0.664   0.688   0.071   0.000   2.5..5.4     1.03   2.46 no     1.23
+  50 Shore A, nominal glass: top ring 0.17 to 0.16 N/mm = 150 to 145 N in all (33 to 31 N per screw with the lever of 2.6, section I); glass held down with 83 to 147 N, pushed inward 0.21 to 0.26 N/mm
+  60 Shore A, nominal glass: top ring 0.25 to 0.24 N/mm = 220 to 213 N in all (48 to 46 N per screw with the lever of 2.6, section I); glass held down with 122 to 215 N, pushed inward 0.30 to 0.38 N/mm
+  70 Shore A, nominal glass: top ring 0.38 to 0.37 N/mm = 337 to 326 N in all (73 to 71 N per screw with the lever of 2.6, section I); glass held down with 186 to 329 N, pushed inward 0.47 to 0.59 N/mm
+  NIPPED (no valid force; the ring's inner edge pinches the tube against the glass): tightest: dia +1, 4.2, edge +0.5 at friction 0.0; tightest: dia +1, 4.2, edge +0.5 at friction 0.6; S2 3.2, nominal dome at friction 0.0; S2 3.2, nominal dome at friction 0.6; bore 278.0: tightest at friction 0.2; bore 278.0: tightest at friction 0.6
+  over every glass tolerance and friction 0 to 0.6, valid lines only (6 x 4 tube, bore as drawn): ring lifted with 0.100 to 0.496, glass pushed down with 0.083 to 0.381 N/mm per MPa
+    = at 60 Shore A: ring 0.12 to 0.59 N/mm (107 to 527 N in all), glass held down with 88 to 401 N; at 70 Shore A: ring 0.18 to 0.91 N/mm, glass 134 to 615 N
+  closing curve, no friction (lift of the ring above its seat, force up on the ring at mu = 1): 3.4: 0.010, 3.0: 0.039, 2.5: 0.068, 2.1: 0.097, 1.6: 0.131, 1.2: 0.175, 0.7: 0.226, 0.3: 0.221; peak 0.230
+  closing curve, friction 0.6: 3.4: 0.010, 3.0: 0.089, 2.5: 0.137, 2.1: 0.171, 1.6: 0.187, 1.2: 0.193, 0.7: 0.202, 0.3: 0.203; peak 0.203
+
+  C2. WHY A FLAT TOP RING CANNOT GIVE THE TUBE ONE PLACE
+  glass                                       moved*   crown z   ring comes   tube touches of the tube's
+                                                               down into it the glass at r 6 mm, covered
+  loosest: dia -1, 3.0, edge -0.5              -0.69    -58.98         2.34         137.66           58 %
+  thin 2.8: dia -1, edge -0.5                  -0.76    -59.10         2.22         137.66           58 %
+  nominal                                      +0.00    -57.75         3.57         137.65           58 %
+  tightest: dia +1, 4.2, edge +0.5             +1.09    -55.82         5.50         137.64           58 %
+  * how far the glass's outer surface stands out from its nominal place, square to the glass (+ = towards the ring)
+  gland.glass_tolerance_square_to_the_glass                            1.843 mm     +1.09 / -0.76: diameter +-1, thickness 2.8 to 4.2 (it stands on its inner corner), edge +-0.5
+  gland.same_tolerance_as_height_of_the_tube_crown                     3.281 mm     the V between the wall and the glass multiplies it by 1 / cos(slope) = 1.73; a 6 x 4 tube has about 3.0 mm of squeeze before its bore is shut
+  The ring's inner edge (r 139.6) lands on the crown: the tube's contact on the glass (r 137.65) and its inner third are NOT under the ring.
+  The V's push-back on a squeezed tube points along its bisector, 17.6 deg from the vertical towards the opening between ring and glass.
+  To cover the whole tube the bore would have to be r 137.6 or less, where the tightest glass already is at r 138.19 at the ring's height.
+  Friction decides where the tube of the FLAT ring ends (nominal glass; bulge above the ring's underside, ring load per MPa):
+    bore 279.2 as drawn      0.0: down on the gasket, -0.03, 0.207; 0.1: up through the gap, +1.02, 0.302; 0.2: up through the gap, +1.44, 0.243; 0.3: up through the gap, +1.67, 0.213; 0.6: up through the gap, +1.82, 0.200
+    bore 278.0 (brief 10.9)  0.0: down on the gasket, -0.40, 0.207; 0.1: down on the gasket, -0.30, 0.222; 0.2: caught under the ring, +0.55, 0.550; 0.3: up through the gap, +1.27, 0.349; 0.6: up through the gap, +1.69, 0.251
+    bore 278.0, tightest glass: slippery = jammed between the ring and the seat gasket, ring load 0.833 per MPa = 1.53 N/mm, 1358 N in all at 70 Shore A (glass held down with only 93 N); any friction = NIPPED under the ring's inner edge
+  mesh check, nominal, friction 0.0: ring load 0.207 with 3 x 72 elements, 0.208 with 4 x 96 (+0.9 %); glass down 0.116 / 0.116
+  mesh check, nominal, friction 0.6: ring load 0.200 with 3 x 72 elements, 0.195 with 4 x 96 (-2.5 %); glass down 0.204 / 0.205
+  mesh check, bore 278.0, tightest, slippery: ring load 0.833 with 3 x 72 elements, 0.824 with 4 x 96 (-1.1 %)
+
+  A TOP RING THAT GIVES THE TUBE ONE PLACE: underside a cone 52.5 deg from the horizontal, 4.2 mm from the glass as it sits (proposal)
+  seat.glass_lower_with_inner_arris_0.50                               0.288 mm     = 0.17 further from the top ring, square to the glass
+  seat.glass_lower_with_inner_arris_0.75                               0.433 mm     = 0.25 further from the top ring, square to the glass
+  seat.glass_lower_with_inner_arris_1.00                               0.577 mm     = 0.33 further from the top ring, square to the glass
+  seat.glass_lower_with_pencil_edge_t3.0                               0.591 mm     fully rounded edge of radius t / 2: = 0.34 further from the ring, square to the glass
+  seat.glass_lower_with_pencil_edge_t4.0                               0.787 mm     fully rounded edge of radius t / 2: = 0.45 further from the ring, square to the glass
+  collar.face_to_theoretical_glass_on_the_drawing                      3.900 mm     = 4.2 to the glass as it sits, less 0.30 (EST) for the arrised edge and the give of the gasket; to be fixed from the factory's edge sketch
+  section of the collar ring for the drawing, (r, z) in the lid frame: (151.00, -61.32); (143.00, -61.32); (143.00, -62.57); (142.60, -62.57); (138.71, -57.50); (137.73, -57.87); (137.31, -57.32); (138.10, -55.21); (138.46, -55.21); (141.62, -59.32); (151.00, -59.32)
+  the same from the part's own datums, (r, height above the flange's underside): (151.00, +0.00); (143.00, +0.00); (143.00, -1.25); (142.60, -1.25); (138.71, +3.82); (137.73, +3.45); (137.31, +4.00); (138.10, +6.11); (138.46, +6.11); (141.62, +2.00); (151.00, +2.00)
+  collar.nose_depth                                                    1.255 mm     the pilot nose below the flange's underside, in the wall's bore (dia 286.0 in dia 286.2)
+  collar.face_at_the_bore_edge_z                                     -56.710 mm     r 138.1
+  collar.lip_tip_r                                                   137.307 mm     smallest radius of the ring: dia 274.6 (glass 280.0 to 282.0)
+  collar.top_z                                                       -55.210 mm     6.1 above the wall's top; the flat ring's top was at -59.32; overall height of the part 7.4
+  collar.face_length                                                   6.392 mm     between the nose and the lip; the squeezed tube is 7.0 to 7.9 mm wide: its lower end lies in the V between wall and glass, below the nose
+  glass                                              slope   face to    lip to     taper
+                                                               glass     glass       deg
+  nominal                                            54.77      4.20      2.98      2.27
+  tightest: dia +1, 4.2, edge +0.5                   55.06      3.10      1.85      2.56
+  loosest: dia -1, 3.0, edge -0.5                    54.48      4.91      3.72      1.98
+  thin 2.8: dia -1, edge -0.5                        54.48      4.98      3.79      1.98
+  C +2 (rounder)                                     56.16      4.13      2.78      3.66
+  C -2 (flatter)                                     53.36      4.27      3.19      0.86
+  tightest on the flattest dome (C -2)               53.65      3.13      2.02      1.15
+  thin 2.8 loosest on the roundest dome (C +2)       55.88      4.90      3.58      3.38
+  hot, gas medium: ring 200 C, glass 150 C           54.77      4.55      3.34      2.27
+  hot upper bound, loosest glass: ring 245, glass 150   54.48      5.39      4.20      1.98
+  (gaps as the glass really sits: the drawing's 3.9 plus 0.30; with the edge as sharp as the theory, every gap is 0.30 smaller; with a full pencil edge about 0.15 larger)
+  collar.lip_to_glass_least                                            1.851 mm     no metal near the glass (1.55 if the edge were sharp); the flat ring with bore 278.0 has 0.67
+  collar.squeeze_of_the_tube_least                                     0.615 mm     hot upper bound, loosest glass (0.46 with a full pencil edge)
+  collar.squeeze_of_the_tube_most                                      2.905 mm     tightest glass (3.20 if the edge were sharp); the tube's bore is 4.0: it is never shut
+  Computed sections with the collar ring (per mm at mu = 1 MPa):
+  glass                                            frict ring up ring out gl.norm gl.down    wall under lip  > corner t min
+  nominal                                            0.0   0.094   0.122   0.163   0.094   0.011      2.72      0.80  0.98
+  nominal                                            0.2   0.095   0.129   0.161   0.095  -0.000      2.45      1.03  0.98
+  nominal                                            0.6   0.096   0.133   0.164   0.096  -0.000      2.49      0.99  0.98
+  tightest: dia +1, 4.2, edge +0.5                   0.0   0.197   0.257   0.344   0.197   0.025      1.66      0.37  0.97
+  tightest: dia +1, 4.2, edge +0.5                   0.2   0.204   0.274   0.341   0.203  -0.000      1.37      0.60  0.97
+  tightest: dia +1, 4.2, edge +0.5                   0.6   0.211   0.280   0.351   0.211  -0.000      1.34      0.60  0.97
+  loosest: dia -1, 3.0, edge -0.5                    0.0   0.058   0.076   0.100   0.058   0.006      3.38      0.84  0.98
+  loosest: dia -1, 3.0, edge -0.5                    0.6   0.058   0.082   0.100   0.058  -0.000      3.21      0.98  0.98
+  thin 2.8: dia -1, edge -0.5                        0.0   0.054   0.071   0.094   0.055   0.006      3.44      0.91  0.98
+  thin 2.8: dia -1, edge -0.5                        0.6   0.054   0.077   0.094   0.055  -0.000      3.27      1.05  0.98
+  C +2 (rounder)                                     0.0   0.095   0.124   0.171   0.095   0.018      2.77      0.83  0.99
+  C +2 (rounder)                                     0.6   0.099   0.139   0.170   0.098  -0.000      2.45      1.10  0.98
+  C -2 (flatter)                                     0.0   0.093   0.121   0.155   0.093   0.004      2.68      0.77  0.98
+  C -2 (flatter)                                     0.6   0.094   0.127   0.158   0.094  -0.000      2.48      0.92  0.98
+  tightest on the flattest dome (C -2)               0.0   0.193   0.252   0.326   0.193   0.011      1.61      0.34  0.97
+  tightest on the flattest dome (C -2)               0.6   0.206   0.267   0.337   0.205  -0.000      1.36      0.50  0.97
+  thin 2.8 loosest on the roundest dome (C +2)       0.0   0.056   0.073   0.100   0.056   0.010      3.48      0.95  0.98
+  thin 2.8 loosest on the roundest dome (C +2)       0.6   0.056   0.081   0.099   0.057  -0.000      3.26      1.15  0.98
+  hot, gas medium: ring 200 C, glass 150 C           0.0   0.075   0.098   0.130   0.075   0.009      3.06      0.57  0.98
+  hot, gas medium: ring 200 C, glass 150 C           0.6   0.076   0.106   0.131   0.077  -0.000      2.80      0.78  0.98
+  hot upper bound, loosest glass: ring 245, glass 150   0.0   0.033   0.043   0.057   0.033   0.003      3.81      0.56  0.99
+  hot upper bound, loosest glass: ring 245, glass 150   0.6   0.033   0.047   0.057   0.033  -0.000      3.66      0.68  0.99
+  under lip: how far the tube's upper end stays below the ring's inner edge, along the glass (+ = inside);  > corner: its lowest point above the glass's outer corner
+  [holds] collar ring: in every computed case the tube stays between the wall and the lip, is not nipped, and holds the glass 22 of 22 cases
+  over every case: ring lifted with 0.033 to 0.211, glass pushed square to itself with 0.057 to 0.351, down with 0.033 to 0.211 N/mm per MPa
+    50 Shore A: ring 0.03 to 0.17 N/mm = 24 to 153 N in all (5 to 33 N per screw with the lever of 2.6); glass held down with 23 to 152 N
+    60 Shore A: ring 0.04 to 0.25 N/mm = 35 to 224 N in all (8 to 49 N per screw with the lever of 2.6); glass held down with 34 to 222 N
+    70 Shore A: ring 0.06 to 0.39 N/mm = 53 to 344 N in all (12 to 75 N per screw with the lever of 2.6); glass held down with 53 to 340 N
+    nominal: the ring load is 0.094 to 0.096 whatever the friction (flat ring, bore 278.0: 0.207 to 0.550)
+    tightest: dia +1, 4.2, edge +0.5: the ring load is 0.197 to 0.211 whatever the friction (flat ring, bore 278.0: 0.833 slippery, nipped with friction)
+
+==============================================================================================================
+D. THE NOZZLE RING (Part 1d)
+==============================================================================================================
+  nozzle.crest_below_glass_vertical                                    2.003 mm     DOC crest z -16.54 = 2.00 below the 3.0 mm glass
+  nozzle.gap_square_to_the_glass                                       1.792 mm     the jet's real throat (CAD V4 uses the vertical 2.00 too: like for like)
+  nozzle.gap_on_3.0 mm                                                 2.000 mm     inner radius 169.0
+  nozzle.gap_on_4.0 mm                                                 2.000 mm     inner radius 168.0
+  nozzle.gap_on_4.2 mm                                                 2.000 mm     inner radius 167.8
+  nozzle.gap_on_C +2                                                   1.999 mm     inner radius 166.2
+  nozzle.gap_on_C -2                                                   2.032 mm     inner radius 172.1
+  nozzle.gap_on_4.2 and C -2                                           2.020 mm     inner radius 170.9
+  nozzle.gap_on_4.2 and C +2                                           1.999 mm     inner radius 164.9
+  DOC: 2.000 / 2.000 / 2.000 / 1.999 / 2.031; total 2.00 +0.08 / -0.05
+  ring.pad_space_nominal                                               2.000 mm     ring bottom -19.2 to pocket floor -21.2: squeeze 1.00 of the 3.0 tube; DOC 1.0
+  ring.up_travel_before_the_snap_bead_meets_the_land                   0.400 mm     bead top -18.70, end of the relief -18.30; DOC says 1.1
+  ring.land_length_above_the_relief                                    1.115 mm     this is the 1.1 in the document: it is the land's length, not the travel
+  ring.detent_drop                                                     0.300 mm     locked, the pins sit in the dip: the cap is this much LOWER than the position all nozzle numbers are given for
+  ring.pad_squeeze_locked                                              0.700 mm     not 1.0
+  ring.up_travel_left_when_locked                                      0.100 mm     before the bead stops the ring short of the glass
+  ring.down_travel_to_solid_pads                                       1.300 mm     locked; the ring would meet the cap's flange after 1.50
+  float.lever_of_three_supports_worst                                  2.415 x      a +-d error on each of three supports at r 35.9 shows as this times d at r 74
+  float.lever_of_three_supports_rss                                    1.779 x      
+  float.form_C_plus_minus_2                                            0.172 mm     ribs at r 74 against the nut's seat at r 54; DOC 0.167
+  float.thickness_4.2                                                  0.069 mm     DOC 0.069
+  float.sideways_play_seen_at_the_pads                                 0.180 mm     cap 0.375 off the hub's axis: the ring must tilt 0.141 deg to stay on the sphere
+  float.need_worst_document_terms                                      0.791 mm     DOC 0.79
+  float.need_rss_document_terms                                        0.295 mm     DOC 0.29
+    G2 sheet and squeeze                                       worst 0.100   in the root-sum-square 0.100
+    G2 uneven by 0.03 round the nut (x 74 / 54)                worst 0.041   in the root-sum-square 0.041
+    nut: three slot floors +-0.05, three-point lever           worst 0.121   in the root-sum-square 0.089
+    three pin heights +-0.05, three-point lever                worst 0.121   in the root-sum-square 0.089
+    cap: pocket floor                                          worst 0.050   in the root-sum-square 0.050
+    ring: bottom and bead to rib tips                          worst 0.050   in the root-sum-square 0.050
+    dome form                                                  worst 0.172   in the root-sum-square 0.172
+    thickness 4.2                                              worst 0.069   in the root-sum-square 0.069
+    waviness of the glass                                      worst 0.150   in the root-sum-square 0.150
+    sideways play of the cartridge and the ring                worst 0.180   in the root-sum-square 0.090
+  float.need_worst_mine                                                1.054 mm     position of the ring against the cap (pad diameter not counted: it changes the force, not the position)
+  float.need_rss_mine                                                  0.312 mm     
+  float.need_worst_with_G2_McMaster 0.8 +-0.18                         1.154 mm     root-sum-square 0.36; R9's sheet tolerance in place of the document's +-0.08 (measure the sheet: then it is a known offset)
+  float.need_worst_with_G2_Zoro 0.8 +0.41 / 0                          1.364 mm     root-sum-square 0.51; R9's sheet tolerance in place of the document's +-0.08 (measure the sheet: then it is a known offset)
+  >>> [BLOCKER] nozzle ring on the cap (M-C01, M-C02): locked in the detent the cap hangs 0.3 lower, so the ring already stands 0.3 above its nominal place; the snap bead meets the end of the relief after 0.4 mm (the document says 1.1). That leaves 0.1 mm, against 0.31 mm needed statistically and 1.05 worst. In most builds the ring hangs on its bead and the ribs do not reach the glass: the nozzle is then wider than 2.0 by up to 1.0 mm
+  pad (tube 3 x 2) squeezed between flat faces: force per mm of tube at mu = 1 MPa, no friction / friction 0.6 / in the 3.6 x 0.8 pocket:
+    squeeze 0.2 mm: 0.0202 / 0.0203 / 0.0202 N/mm; width 3.15 mm; bore still 1.81 mm high
+    squeeze 0.4 mm: 0.0384 / 0.0388 / 0.0384 N/mm; width 3.29 mm; bore still 1.62 mm high
+    squeeze 0.7 mm: 0.0632 / 0.0644 / 0.0632 N/mm; width 3.48 mm; bore still 1.32 mm high
+    squeeze 1.0 mm: 0.0906 / 0.0932 / 0.0906 N/mm; width 3.65 mm; bore still 1.01 mm high
+    squeeze 1.3 mm: 0.1333 / 0.1378 / 0.2291 N/mm; width 3.82 mm; bore still 0.72 mm high
+    squeeze 1.6 mm: 0.2061 / 0.2168 / 0.5028 N/mm; width 4.00 mm; bore still 0.43 mm high
+    squeeze 1.8 mm: 0.2878 / 0.3041 / 0.7124 N/mm; width 4.12 mm; bore still 0.24 mm high
+  six pads of 8 mm (48 mm of tube), end effects ignored (EST: the free ends make it 5 to 10 % softer):
+    document's nominal 1.0           squeeze 1.00: 3.6 / 5.2 / 8.0 N at 50 / 60 / 70 Shore A (document's formula with E 4.5: 10.1 N)
+    locked in the detent 0.7         squeeze 0.70: 2.5 / 3.6 / 5.6 N at 50 / 60 / 70 Shore A (document's formula with E 4.5: 7.0 N)
+    locked, low by the rss stack     squeeze 0.37: 1.4 / 2.1 / 3.2 N at 50 / 60 / 70 Shore A (document's formula with E 4.5: 3.7 N)
+    locked, high by the rss stack    squeeze 1.03: 4.1 / 6.0 / 9.1 N at 50 / 60 / 70 Shore A (document's formula with E 4.5: 10.3 N)
+  pad.force_nominal_1.0_60A                                            5.220 N      DOC 10 N (+-50 %)
+  pad.force_locked_60A                                                 3.642 N      ring weighs 0.07 N
+  leak.pressure_across_the_nozzle_medium                              16.394 Pa     EST: 3.9 L/s through 9.13 cm2, discharge coefficient 0.8 (the simulations have the whole dome at -23.8 Pa)
+  leak.PEEK or POM cold, as drawn (0.10 per side)                      0.026 L/s    gap 0.10 mm per side: 0.7 % of the fresh air goes under the ring instead of through the nozzle
+  leak.PEEK at 100 C (induction)                                       0.231 L/s    gap 0.23 mm per side: 5.9 % of the fresh air goes under the ring instead of through the nozzle
+  leak.PEEK at 138 C (gas)                                             0.368 L/s    gap 0.29 mm per side: 9.4 % of the fresh air goes under the ring instead of through the nozzle
+  leak.POM at 100 C                                                    0.995 L/s    gap 0.58 mm per side: 25.5 % of the fresh air goes under the ring instead of through the nozzle
+  leak.POM at 61 C (the gas study's induction value), as drawn         0.490 L/s    gap 0.34 mm per side: 12.6 % of the fresh air goes under the ring instead of through the nozzle
+  leak.POM at 61 C with the proposed 0.30 clearance                    0.602 L/s    gap 0.39 mm per side: 15.4 % of the fresh air goes under the ring instead of through the nozzle
+  leak.PEEK at 160 C (the gas study's medium flame)                    0.448 L/s    gap 0.33 mm per side: 11.5 % of the fresh air goes under the ring instead of through the nozzle
+  cock.as drawn_diametral_clearance                                    0.200 mm     a ring of length 1.1 on dia 137.7 can only bind if the clearance is under L^2 / 2D = 0.0045 mm: it cannot jam by tilting
+  cock.smallest (bore and land +-0.03)_diametral_clearance             0.140 mm     a ring of length 1.1 on dia 137.7 can only bind if the clearance is under L^2 / 2D = 0.0045 mm: it cannot jam by tilting
+  cock.length_to_diameter                                              0.008        a washer on a spigot, not a piston
+  heat: diametral clearance of the ring on the land (assembled at 20 C with 0.20), and of the snap bead (0.20 interference at 20 C):
+    PEEK  -20 C: +0.07 / bead -0.33;  0 C: +0.14 / bead -0.26;  20 C: +0.20 / bead -0.20;  60 C: +0.33 / bead -0.07;  100 C: +0.46 / bead +0.06;  138 C: +0.58 / bead +0.18
+    POM   -20 C: -0.28 / bead -0.68;  0 C: -0.04 / bead -0.44;  20 C: +0.20 / bead -0.20;  60 C: +0.68 / bead +0.28;  100 C: +1.15 / bead +0.75;  138 C: +1.60 / bead +1.20
+    (negative clearance = the ring grips the land; positive bead value = the bead no longer holds the ring on the cap)
+  an acetal ring grows off the land by 0.0119 mm of diameter per kelvin (POM-C 110e-6 per K: from memory, UNCONFIRMED; aluminium 23.6e-6):
+    bore clearance 0.20 and bead interference 0.20 on the diameter at 20 C (as drawn): free on the land down to +3 C; clearance 0.69 at 61 C (the gas study's induction value for the ring), 1.15 at 100 C; the bead still overlaps by -0.29 at 61 C, -0.51 at 80 C, lets go at 37 C; strain to snap it on 0.15 %
+    bore clearance 0.30 and bead interference 0.90 on the diameter at 20 C (PROPOSED for acetal): free on the land down to -5 C; clearance 0.79 at 61 C (the gas study's induction value for the ring), 1.25 at 100 C; the bead still overlaps by 0.41 at 61 C, 0.19 at 80 C, lets go at 96 C; strain to snap it on 0.65 %
+  >>> [minor] acetal nozzle ring: at 0 C an acetal ring has 0.04 mm of interference on the aluminium land (it grips; free again above about 3 C); give the acetal ring 0.2 per side
+  thin places (JLCCNC: metal 0.8 or more, plastic 1.5 or more [R1]):
+    cap: land wall at the relief (r 68.0 to 68.8 less 0.25)                                 0.55 mm  <-- under 0.8
+    cap: shelf between the land and the skirt (z -21.0 to -20.4, r 68.8 to 71.0)            0.60 mm  <-- under 0.8
+    cap: pad pocket's inner end to the skirt bore (r 71.2 against 71.0, over z -21.2 to -21.0)  0.20 mm  <-- under 0.8
+    cap: under the pad pocket in the flange                                                 0.80 mm  
+    cap: pad pocket's outer end to the flange edge                                          0.70 mm  <-- under 0.8
+    cap: skirt under the cord groove                                                        0.85 mm  
+    cap: magnet boss wall inside the pocket (pocket dia 3.25 at r 32.75, boss to r 31.0)    0.12 mm  <-- under 0.8
+    cap: floor under the magnet pocket                                                      0.30 mm  <-- under 0.8
+    cap: chimney wall left outside the magnet pocket                                        0.88 mm  
+    nozzle ring: thinnest section, at r 74 (cone -17.9, bottom -19.2)                       1.30 mm  <-- under 1.5
+    nozzle ring: at the bore                                                                2.00 mm  
+    hub: sleeve wall under the thread root                                                  0.88 mm  
+    nut: collar wall outside the thread                                                     1.05 mm  
+    nut: wall behind the L-slots                                                            0.80 mm  
+    nut: ring above the L-slot roof (if the slot is made 2.3 high for a dia 2 pin)          0.30 mm  <-- under 0.8
+    seat ring: floor under the 9.0 deep tapped hole                                         0.68 mm  <-- under 0.8
+  >>> [MAJOR] thin walls: 9 places are under JLCCNC's stated minimum (list above); the worst: magnet boss wall 0.125 mm, pocket-to-bore sliver 0.2 mm, magnet floor 0.3 mm, land wall 0.55 mm, shelf 0.6 mm, nozzle ring 1.3 mm
+
+==============================================================================================================
+E. THE BAYONET (Part 1e)
+==============================================================================================================
+  bayonet.pin_underside_z                                            -10.600 mm     DOC: = slot floor -10.6
+  bayonet.pin_top_z                                                   -8.600 mm     
+  bayonet.slot_height                                                  1.600 mm     horizontal leg z -10.6 to -9.0 (CAD V4's 1.6 mm slot, made for a 1.0 mm ear)
+  bayonet.pin_diameter_minus_slot_height                               0.400 mm     positive = the pin is taller than the slot
+  bayonet.entry_leg_top_minus_pin_top_when_on_the_floor               -0.400 mm     negative = the pin cannot rise to the floor's level in the entry leg
+  >>> [BLOCKER] nut M-H02 L-slots against the dia 2 ear pins: the horizontal legs are 1.6 high (z -10.6 to -9.0) and the entry legs end at z -9.0, but the ear is a dia 2.0 pin whose top is at z -8.6 when it stands on the floor: the pin is 0.4 mm too tall. The cartridge cannot be turned into its lock. A 2.3 high slot leaves 0.3 mm of ring above it
+  bayonet.pin_tip_r                                                   36.350 mm     chimney r 35.25 + 1.1 proud
+  bayonet.radial_engagement                                            0.850 mm     pin over the slot floor; DOC 0.85
+  bayonet.tip_to_slot_bottom                                           0.250 mm     DOC 0.25
+  bayonet.ring_bore_to_chimney                                         0.250 mm     per side; DOC 0.25, 'does not guide'
+  bayonet.chimney_play_in_the_well_worst                               0.275 mm     per side: bore dia 70.9 H9 (+0.074) on dia 70.5 f8 (-0.076)
+  bayonet.nut_sideways_play_on_the_thread_loose                        0.302 mm     per side before tightening, largest 6g/6H with the two 0.10 allowances; taken up when the nut is tight
+  bayonet.cartridge_off_centre_in_the_ring_worst                       0.325 mm     well play + 0.05 concentricity of the ring to the thread
+  bayonet.least_engagement_of_a_pin                                    0.525 mm     
+  bayonet.tip_to_slot_bottom_worst                                    -0.075 mm     negative = the pin's tip rubs the slot's bottom on one side
+  bayonet.entry_leg_width                                              6.196 mm     10 deg at r 35.5, for a dia 2.0 pin
+  bayonet.turn_arc_at_the_pins                                        12.531 mm     20 deg
+    pads 5 N (60 A, locked)    friction 0.15: 5.9 N on the pins; torque to climb out of the detent 0.17 N m; torque the detent resists by itself 0.08 N m
+    pads 5 N (60 A, locked)    friction 0.50: 5.9 N on the pins; torque to climb out of the detent 0.32 N m; torque the detent resists by itself 0.01 N m
+    pads gone                  friction 0.15: 2.3 N on the pins; torque to climb out of the detent 0.06 N m; torque the detent resists by itself 0.03 N m
+    pads gone                  friction 0.50: 2.3 N on the pins; torque to climb out of the detent 0.12 N m; torque the detent resists by itself 0.00 N m
+  bayonet.cartridge_weight                                             2.266 N      
+    pads at their highest (18 N) + weight       6.8 N per pin: pin shear   2.2 MPa, pin bending   5.8 MPa, edge pressure in the 1.5 mm wall  15.1 MPa, spoke root  10.6 to  21.2 MPa
+    set down hard: 50 g mean on 0.23 kg        38.2 N per pin: pin shear  12.2 MPa, pin bending  32.8 MPa, edge pressure in the 1.5 mm wall  85.3 MPa, spoke root  60.1 to 120.1 MPa
+    set down hard: 100 g peak                  76.4 N per pin: pin shear  24.3 MPa, pin bending  65.7 MPa, edge pressure in the 1.5 mm wall 170.6 MPa, spoke root 120.1 to 240.2 MPa
+  bayonet.set_down_deceleration_mean                                  50.573 g      EST: 20 mm fall stopped in 0.4 mm
+  pins dia 2 m6 (+0.002 / +0.008) in holes dia 2 H7 (0 / +0.010): from 0.008 mm of clearance to 0.008 mm of interference (a transition fit)
+    hole anodised 5 micrometres (grows inward by half of it): fit from +0.003 to -0.013 mm (negative = interference)
+    hole anodised 10 micrometres (grows inward by half of it): fit from -0.002 to -0.018 mm (negative = interference)
+    hole anodised 15 micrometres (grows inward by half of it): fit from -0.007 to -0.023 mm (negative = interference)
+    interference 0.003 mm: pressure 65 MPa, push-out force 92 N (friction 0.15) in a 1.5 mm wall
+    interference 0.008 mm: pressure 174 MPa, push-out force 247 N (friction 0.15) in a 1.5 mm wall
+  bayonet.pin_fit_lost_hot                                             0.002 mm     aluminium hole grows more than a stainless pin over 150 K
+  keyseat cutter dia 6 x 1.6 in the dia 71 bore: 1.1 deep cut -> neck dia 3.4 or less; reach from the ring's lower face 3.0 mm, from the collar top 10.0 mm
+
+==============================================================================================================
+F. FLOW AREAS against CAD V4 (Part 1f); cm2, 3.0 mm glass, cartridge at the document's nominal height
+==============================================================================================================
+  flow.shadow_gap_normal_distance                                      5.059 mm     bare glass; CAD V4 4.90 with its frit and contact gaps (0.16)
+  [holds] CAD V4's 18.93 is reproduced with a 0.16 frit 18.93
+  flow.shadow_gap_with_foot_at_0.14                                   18.968 cm2    DOC: 'foot at z 0.14 gives V4's 18.93'
+  [holds] CAD V4's 17.90 is reproduced with the frit 17.86 (gap 4.73)
+  flow.cone_slots_own_count                                           13.029 cm2    116 slots 1.5 wide, 7.81 long with round ends: [DN] 12.89
+  section                                        CAD V4      DOC     MINE    vs V4   vs DOC
+  shadow gap at the drum foot (outer corner)      18.93    19.51    19.55    +3.3%    +0.2%
+  inlet path under the skirt (inner corner)       17.90    17.90    18.47    +3.2%    +3.2%
+  under-deck channel r 42                         17.15    17.15    17.15    +0.0%    +0.0%
+  hub annulus net of 6 ribs                       13.17    13.01    13.01    -1.2%    +0.0%
+  slot inlet r 42 net of 3 spokes                 17.15    17.00    17.00    -0.9%    +0.0%
+  slot at the posts r 58                          21.98    21.98    21.98    -0.0%    -0.0%
+  slot upstream of the lip r 74                   19.08    19.08    19.08    -0.0%    -0.0%
+  air-wash nozzle net of 12 ribs                   9.25     9.13     9.13    -1.3%    -0.0%
+  basket cone, open                               12.67    12.89    12.89    +1.7%    +0.0%
+  mesh face                                       25.98    25.98    25.98    +0.0%    +0.0%
+  dirty plenum over the dish                      30.01    28.34    28.34    -5.6%    -0.0%
+  dirty plenum over the flange                    14.61    14.61    14.61    -0.0%    -0.0%
+  clean plenum entry at the carbon rim            15.03    15.03    15.03    +0.0%    +0.0%
+  clean plenum under the flared mouth             15.52    15.52    15.41    -0.7%    -0.7%
+  carbon face                                     34.21    33.91    33.91    -0.9%    +0.0%
+  >>> [minor] section 6, row 'inlet path under the drum skirt': the document keeps 17.90 (difference 0), but that section is narrowest between the drum foot's inner corner and the glass and loses the same 0.16 mm frit as the shadow gap: 18.47 cm2 (+3.2 %)
+  flow.turn_between_ring_corner_and_sleeve_end_3.0 mm glass           11.460 cm2    4.71 mm wide; annulus above it 13.01
+  flow.turn_between_ring_corner_and_sleeve_end_3.0 mm, locked in the detent      11.460 cm2    4.71 mm wide; annulus above it 13.01
+  flow.turn_between_ring_corner_and_sleeve_end_4.2 mm glass           12.463 cm2    5.12 mm wide; annulus above it 13.01
+  >>> [minor] fresh-air path under the hub: the bayonet ring (r 37.4, top z -8.0) stands 0.8 mm into the annulus's outlet, 1.0 mm below the sleeve's end: a section of 11.5 cm2 (annulus 13.01, CAD V4 13.17) that section 6 does not list
+  flow.slot_inlet_t3.2                                                17.552 cm2    DOC 17.55
+  flow.slot_inlet_t4.0                                                19.746 cm2    DOC 19.75
+  flow.slot_inlet_t4.2                                                20.295 cm2    DOC 20.30
+  flow.media_my_count                                                963.945 cm2    46 pleats, same simple count as the document (964); ruled
+  flow.slot_height_outside_the_nut_lip_r62                             7.732 mm     DOC 7.7
+  flow.roof_step_at_the_nut_lip                                        1.150 mm     DOC 1.15
+  nut.thickness_at_r62_before_the_chamfer                              0.798 mm     
+  nut.post_tip_clear_of_the_cap                                        0.704 mm     DOC 0.7; 1.0 when locked in the detent
+
+==============================================================================================================
+G. MAGNETS AT THE HALL ELEMENT (Part 1g)
+==============================================================================================================
+  [holds] loop sum equals the closed form on the axis 20.572 mT against 20.572 mT
+  hall.gap_as_drawn                                                    4.050 mm     element z 12.2, magnet face z 8.15; DOC 4.05
+  hall.3.0 mm, cold, on the floor (the document's case)               20.031 mT     gap 4.05, 0.5 off axis, 20 C: 5.0 x the 4.0 mT operate point (4.9 x with the weakest N42SH)
+  hall.3.0 mm, cold, LOCKED in the detent (0.3 lower)                 16.983 mT     gap 4.35, 0.5 off axis, 20 C: 4.2 x the 4.0 mT operate point (4.2 x with the weakest N42SH)
+  hall.3.0 mm worst: 0.5 further, 1.2 off, 125 C, locked              10.405 mT     gap 4.85, 1.2 off axis, 125 C: 2.6 x the 4.0 mT operate point (2.6 x with the weakest N42SH)
+  hall.4.0 mm worst                                                    6.570 mT     gap 5.91, 1.2 off axis, 125 C: 1.6 x the 4.0 mT operate point (1.6 x with the weakest N42SH)
+  hall.4.2 mm worst                                                    6.035 mT     gap 6.12, 1.2 off axis, 125 C: 1.5 x the 4.0 mT operate point (1.5 x with the weakest N42SH)
+  hall.4.2 mm worst, document's way (no detent)                        6.813 mT     gap 5.82, 1.2 off axis, 125 C: 1.7 x the 4.0 mT operate point (1.7 x with the weakest N42SH)
+  hall.asked position r 32.75, z 11.7: 3.0 mm worst                   14.504 mT     gap 4.35, 0.7 off axis, 125 C: 3.6 x the 4.0 mT operate point (3.6 x with the weakest N42SH)
+  hall.asked position: 4.2 mm worst                                    7.879 mT     gap 5.62, 0.7 off axis, 125 C: 2.0 x the 4.0 mT operate point (1.9 x with the weakest N42SH)
+  hall.captive pocket from below, roof 0.8 (face z 7.45, r 32.1), Hall LEFT at r 33.25, z 12.2: 4.2 worst       4.210 mT     gap 6.82, 1.9 off axis, 125 C: 1.1 x the 4.0 mT operate point (1.0 x with the weakest N42SH)
+  hall.the same with the Hall element MOVED to r 32.1, z 11.5: 4.2 worst       6.372 mT     gap 6.12, 0.7 off axis, 125 C: 1.6 x the 4.0 mT operate point (1.6 x with the weakest N42SH)
+  hall.the same, Hall moved, 3.0 mm cold nominal (locked)             17.398 mT     gap 4.35, 0.0 off axis, 20 C: 4.3 x the 4.0 mT operate point (4.3 x with the weakest N42SH)
+  hall.pocket from below at r 32.75 with a 0.3 roof (face z 7.95), Hall left: 4.2 worst       5.580 mT     gap 6.32, 1.2 off axis, 125 C: 1.4 x the 4.0 mT operate point (1.4 x with the weakest N42SH)
+  DOC: 20.1 / 12.4 / 7.5 / 6.9 mT (5.0 / 3.1 / 1.9 / 1.7 x), computed with an approximate off-axis factor
+  hall.unlocked_3.0 mm                                                -0.371 mT     magnet turned 20 deg away (11.37 mm sideways): must be inside +-1.2 mT (release, UNCONFIRMED)
+  hall.unlocked_thin glass, 0.6 closer                                -0.462 mT     magnet turned 20 deg away (11.37 mm sideways): must be inside +-1.2 mT (release, UNCONFIRMED)
+    3.0 mm, locked   field falls under the 4.0 mT operate maximum at 7.2 deg of turn and under 1.2 mT at 9.8 deg (lock = 20 deg)
+    4.2 mm, locked   field falls under the 4.0 mT operate maximum at 6.5 deg of turn and under 1.2 mT at 10.5 deg (lock = 20 deg)
+    125 C: field falls reversibly to 87 %; working point 385 kA/m against a knee near 605 kA/m: no lasting loss
+    150 C: field falls reversibly to 84 %; working point 372 kA/m against a knee near 408 kA/m: no lasting loss
+    172 C: field falls reversibly to 82 %; working point 360 kA/m against a knee near 235 kA/m: LASTING LOSS (the magnet is partly demagnetised)
+  magnet.weight                                                        0.929 mN     0.095 g
+  magnet.pull_motor's steel bell, 20 mm from the magnet                0.040 mN     = 0.04 x its weight (EST, order of magnitude)
+  magnet.pull_steel face 5 mm away (a knife, a pan)                   10.240 mN     = 11.02 x its weight (EST, order of magnitude)
+  magnet.pull_steel face 2 mm away                                   400.001 mN     = 430.52 x its weight (EST, order of magnitude)
+  magnet.pull_stainless 304 guard 2.2 mm above (weakly magnetic, thin, perforated: factor 0.002 to 0.03)       8.196 mN     = 8.82 x its weight (EST, order of magnitude)
+  magnet.pull_on_contact_with_steel                                    2.200 N      EST from makers' pull tables for a 1/8 x 1/16 in N42 disc (about 0.5 lb): 2368 x its weight
+  magnet.room_to_rise_3.0                                              1.350 mm     pocket 1.7 deep: a loose magnet stays in it (magnet 1.59 thick)
+  magnet.room_to_rise_4.2                                              2.617 mm     more than the pocket's 1.7 depth: a loose magnet can leave the pocket under the guard
+  magnet.guard_hole_against_magnet                                     0.820 mm     the guard's dia 4 holes pass a dia 3.18 magnet
+
+==============================================================================================================
+H. MASSES (Part 1h)
+==============================================================================================================
+  collar.mass                                                         67.790 g      the proposed collar ring (section C2) against 54.7 g for the flat ring: +13.1 g; cut from plate 8 mm thick
+  collar.section_area                                                 28.164 mm2    flat ring 22.8
+  hub.flange_top_at_r54                                                0.269 mm     DOC 0.27
+  hub.flange_underside_at_r54                                         -0.931 mm     DOC -0.93
+  nut.top_face_at_r46                                                 -3.866 mm     DOC -3.87
+  nut.top_face_at_r62                                                 -9.268 mm     DOC -9.27
+  part                                                MINE g     DOC g
+  M-D02 seat ring                                      148.0       147 
+  M-D05 top ring                                        54.7        56 
+  S1 pan silicone 2.0                                   84.8        85 
+  S2 seat gasket 1.6                                    16.0        16 
+  S3 edge tube 6 x 4, 880 mm                            16.6        17 
+  12 screws M3 x 10 and RTV film                         8.3         9 
+  M-H01 hub                                             35.6        37 
+  M-H02 clamp nut with bayonet ring                     46.8        44 
+  G1 hub gasket                                          4.7         - 
+  G2 nut gasket and centring band                        6.2         - 
+  M-C01 cap with chimney                                77.9        78 
+  M-C02 nozzle ring, PEEK                                7.2         7 
+  M-C04 filter frame                                    18.2        18 
+  M-K01 basket                                          65.9        68 
+  mesh sleeve and retainer (DN: 4.3 + 3.0)               7.3         7 
+  carbon plug (document's estimate)                     25.0        25 
+  pleat pack and sealant (document's estimate)          21.0        21 
+  pads, cord, bands, pins, magnets                       8.6         6 <-- differs by +43 %
+  mass.lower_lid_without_glass                                       652.595 g      DOC 651
+  mass.lower_lid_t3.0                                               1181.505 g      DOC 1180
+  mass.lower_lid_t3.2                                               1216.042 g      DOC 1214
+  mass.lower_lid_t4.0                                               1353.290 g      DOC 1352
+  mass.rim                                                           328.282 g      DOC 328
+  mass.web_1.2_everywhere_adds                                        14.614 g      DOC says +25 g; the land is 1.2 already
+  mass.brim_1.5_outside_the_wall_only_adds                            26.455 g      inner web and land unchanged: no change of the stack
+  mass.web_1.5_everywhere_adds                                        44.976 g      and lifts the glass 0.3
+  mass.stock_plate_340x340x12                                       3745.440 g      the seat ring is 4.0 % of it
+  mass.stock_bar_155x40_for_the_cap                                 2037.873 g      the cap is 3.8 % of it
+
+==============================================================================================================
+I. STRENGTH AND STIFFNESS (Part 1i)
+==============================================================================================================
+    brim 1.0 mm: document's case (2 x weight at the edge over 60 mm) 57 MPa, 0.23 mm; lid held level by one side (moment 2.1 N m over 120 mm of brim) 106 MPa, 213 MPa with the factor 2
+    brim 1.2 mm: document's case (2 x weight at the edge over 60 mm) 40 MPa, 0.13 mm; lid held level by one side (moment 2.1 N m over 120 mm of brim) 74 MPa, 148 MPa with the factor 2
+    brim 1.5 mm: document's case (2 x weight at the edge over 60 mm) 25 MPa, 0.07 mm; lid held level by one side (moment 2.1 N m over 120 mm of brim) 47 MPa, 95 MPa with the factor 2
+    (limit used by the document: 184 MPa = two thirds of the yield of 6061-T6; DOC 57 MPa and 0.23 mm for 1.0 mm)
+  >>> [minor] brim, one-hand lift: the document checks only a vertical pull of twice the weight at the edge (57 MPa). If the lid is held level by one side, the hand also puts 2.1 N m into the 1.0 mm brim: 106 MPa static, 213 MPa with the same factor 2 (limit 184)
+  topring.span_between_screws                                         76.969 mm     DOC 77
+    top ring, nominal                            60 A: roof load 0.25 N/mm, sag between screws 0.043 mm, stress 16 MPa, screw pull 50 N (lever factor 2.6 about the boss's outer edge)
+    top ring, nominal                            70 A: roof load 0.38 N/mm, sag between screws 0.066 mm, stress 25 MPa, screw pull 76 N (lever factor 2.6 about the boss's outer edge)
+    top ring, tightest: dia +1, 4.2, edge +0.5   60 A: roof load 0.24 N/mm, sag between screws 0.041 mm, stress 15 MPa, screw pull 47 N (lever factor 2.6 about the boss's outer edge)
+    top ring, tightest: dia +1, 4.2, edge +0.5   70 A: roof load 0.36 N/mm, sag between screws 0.063 mm, stress 24 MPa, screw pull 72 N (lever factor 2.6 about the boss's outer edge)
+    top ring, S2 3.2, nominal dome               60 A: roof load 0.23 N/mm, sag between screws 0.040 mm, stress 15 MPa, screw pull 46 N (lever factor 2.6 about the boss's outer edge)
+    top ring, S2 3.2, nominal dome               70 A: roof load 0.35 N/mm, sag between screws 0.061 mm, stress 23 MPa, screw pull 70 N (lever factor 2.6 about the boss's outer edge)
+    DOC: sag 0.11 mm and 41 MPa with its 0.64 N/mm; screw 30 to 47 N
+  collar.section_Ix                                                   62.107 mm4    bending between the screws; the flat ring has 7.6
+    collar ring, highest load 60 A: lifted with 0.25 N/mm: sag between screws 0.0054 mm, screw pull 51 N (lever 2.6); pushed outward with 0.34 N/mm: hoop stress 1.7 MPa
+    collar ring, highest load 70 A: lifted with 0.39 N/mm: sag between screws 0.0083 mm, screw pull 78 N (lever 2.6); pushed outward with 0.52 N/mm: hoop stress 2.6 MPa
+  ring.section_Ix_seat_ring                                          264.229 mm4    bending out of the ring's plane; DOC 248; a flat 1.0 strip 3.5
+  ring.section_torsion_J_seat_ring                                    18.865 mm4    open thin section: very soft in twist
+  ring.section_Ix_with_top_ring                                     1638.746 mm4    if the 12 screws make them act as one (upper bound)
+  ring.roll_edge_10 in_pan                                             0.004 mm     all round (axisymmetric) rolling under the lid's weight; DOC 0.004 / 0.009
+  ring.roll_edge_12.5 in_pan                                           0.008 mm     all round (axisymmetric) rolling under the lid's weight; DOC 0.004 / 0.009
+  ring.weight_as_a_line_load                                           0.016 N/mm   the whole lid, 14.2 N, spread round the seat
+    seat ring alone                      waviness with 2 waves: 24.8 mm per N/mm of load amplitude; a 0.5 mm wave is flattened by 0.0202 N/mm = 1.3 x the lid's weight
+    seat ring alone                      waviness with 3 waves: 1.7 mm per N/mm of load amplitude; a 0.5 mm wave is flattened by 0.2876 N/mm = 17.9 x the lid's weight
+    seat ring + top ring acting as one   waviness with 2 waves: 7.3 mm per N/mm of load amplitude; a 0.5 mm wave is flattened by 0.0685 N/mm = 4.3 x the lid's weight
+    seat ring + top ring acting as one   waviness with 3 waves: 0.5 mm per N/mm of load amplitude; a 0.5 mm wave is flattened by 1.0276 N/mm = 64.0 x the lid's weight
+    (out-of-plane bending and twist of a ring, w0 = p0 R^4 / (n^2-1)^2 x (1/EI + 1/(n^2 GJ)); EST: the bosses and the glass are left out)
+  glass.edge_wave_compliance_hemisphere                                0.063 mm/N   EST upper bound; the 55 deg cap about 0.013 to 0.032 mm/N
+  glass.sag_of_the_edge_under_the_lid_on_two_high_points               0.112 mm     EST: 14 N cannot flatten an edge that is 0.5 to 1.0 out of flat
+  m3.strip_load_6mm_in_6061                                         6145.426 N      EST: 6 mm engaged, 70 % thread, shear 207 MPa; an A2-70 M3 screw breaks at about 3521 N
+  thread.pitch_diameter                                               86.626 mm     M87.6 x 1.5 basic
+  thread.minor_diameter_nut                                           85.976 mm     DOC 85.976
+  thread.root_diameter_hub                                            85.760 mm     DOC 85.76
+    thread, 4.90 mm of full engagement: shear area 419 mm2 (loosest fit), strips at about 87 kN; the clamp load is under 1 kN
+    thread, 3.21 mm of full engagement: shear area 275 mm2 (loosest fit), strips at about 57 kN; the clamp load is under 1 kN
+  thread.radial_overlap_loosest                                        0.510 mm     of 0.81 basic
+    anodising on a 60 degree thread: the pitch diameter changes by 4 x the growth per face; growth = half the coating (EST 40 to 50 %):
+      coating  5 micrometres: each part 0.010 mm, both together 0.020 mm; least clearance of 6g/6H (0.032) becomes +0.012 mm bare-cut, +0.212 mm with the two 0.10 allowances
+      coating 10 micrometres: each part 0.020 mm, both together 0.040 mm; least clearance of 6g/6H (0.032) becomes -0.008 mm bare-cut, +0.192 mm with the two 0.10 allowances
+      coating 25 micrometres: each part 0.050 mm, both together 0.100 mm; least clearance of 6g/6H (0.032) becomes -0.068 mm bare-cut, +0.132 mm with the two 0.10 allowances
+  thread.largest_clearance_with_allowances                             0.604 mm     on the pitch diameter, before anodising; 0.564 after 10 micrometres
+  hub.rib_stress_sideways push on the cartridge, 50 N                  2.717 MPa    carried by two of the six ribs (9.2 x 1.0 each)
+  hub.rib_stress_drum pressed down on the well's rim, 100 N            5.435 MPa    carried by two of the six ribs (9.2 x 1.0 each)
+  cap.cone_wall_pads at 18 N                                           0.039 mm     edge deflection; stress at the inner edge 7 MPa (flat-plate estimate: the 8 deg cone is stiffer)
+  cap.cone_wall_set down hard, 0.17 kg outboard at 50 g                0.183 mm     edge deflection; stress at the inner edge 35 MPa (flat-plate estimate: the 8 deg cone is stiffer)
+  cap.cone_wall_the same at 100 g                                      0.366 mm     edge deflection; stress at the inner edge 70 MPa (flat-plate estimate: the 8 deg cone is stiffer)
+
+==============================================================================================================
+J. HEAT GROWTH, hot and cold (Part 1j)
+==============================================================================================================
+    induction                                  ring  110 C, glass edge   95 C: gland opens +0.20 mm; glass corner under the top ring 0.70 mm (0.10 with the smallest glass and the ring at +0.1)
+    gas, medium flame                          ring  200 C, glass edge  150 C: gland opens +0.43 mm; glass corner under the top ring 0.47 mm (-0.13 with the smallest glass and the ring at +0.1)
+    gas, medium, upper bound                   ring  245 C, glass edge  150 C: gland opens +0.58 mm; glass corner under the top ring 0.32 mm (-0.28 with the smallest glass and the ring at +0.1)
+    gas, high flame (not allowed)              ring  300 C, glass edge  210 C: gland opens +0.69 mm; glass corner under the top ring 0.22 mm (-0.38 with the smallest glass and the ring at +0.1)
+    heating up fast: ring ahead of the glass   ring  150 C, glass edge   60 C: gland opens +0.38 mm; glass corner under the top ring 0.52 mm (-0.08 with the smallest glass and the ring at +0.1)
+    cooling: glass still hot                   ring   60 C, glass edge  140 C: gland opens -0.02 mm; glass corner under the top ring 0.92 mm (0.32 with the smallest glass and the ring at +0.1)
+    cold store                                 ring  -20 C, glass edge  -20 C: gland opens -0.08 mm; glass corner under the top ring 0.98 mm (0.38 with the smallest glass and the ring at +0.1)
+    DOC: gland opens 0.20 / 0.43 / 0.58 / 0.69 mm
+    hub and nut in the hole, gas, fresh-air side 135 C, glass at the hole 115 C radial clearance 1.00 -> 0.92 mm (0.8 band: 0.09 free)
+    hub and nut in the hole, fan off over a flame: hub 250, glass 150         radial clearance 1.00 -> 0.81 mm (0.8 band: -0.04 free)
+    hub and nut in the hole, cold store -20                                   radial clearance 1.00 -> 1.03 mm (0.8 band: 0.23 free)
+  heat.gaskets_grow_into_the_clamp_dT80                                0.043 mm     silicone 280e-6/K against the aluminium span of 5.25 mm; the clamp's own elastic squeeze is far smaller (Q6)
+  heat.gaskets_grow_into_the_clamp_dT115                               0.061 mm     silicone 280e-6/K against the aluminium span of 5.25 mm; the clamp's own elastic squeeze is far smaller (Q6)
+  heat.cord_grows_dT100                                                0.056 mm     on the basket cord's diameter: squeeze 0.20 -> 0.26
+  heat.S1_strain_against_the_ring_at_200C                              4.615 %      the bonded pan silicone wants to be this much longer than the aluminium: shear in the RTV film, harmless
+  heat.tube_rubber_grows_at_150C                                      10.920 %      by volume: 1.7 mm2 more rubber in the gland section
+
+==============================================================================================================
+Q3. THE SEAT ON A PAN: what 14 N can and cannot flatten
+==============================================================================================================
+  pan.S1_stiffness_under_a_3_mm_rim                                   11.250 N/mm2  per mm of rim and per mm of squeeze (60 A sheet between the pan and the ring)
+  pan.S1_squeeze_under_the_whole_lid_3_mm_rim                          0.001 mm     12 in pan, perfectly flat seat: the silicone sheet does not conform
+  pan.S1_stiffness_under_a_6_mm_rim                                   46.800 N/mm2  per mm of rim and per mm of squeeze (60 A sheet between the pan and the ring)
+  pan.S1_squeeze_under_the_whole_lid_6_mm_rim                          0.000 mm     12 in pan, perfectly flat seat: the silicone sheet does not conform
+  pan.rim_leak_at_mean_gap_0.028                                       0.101 L/s    EST: of the fan's 4.0 L/s; the nozzle then gets 3.90 L/s (simulations: 0.10 L/s seated; 1.5 L/s is their failing 'leaky seat')
+  pan.rim_leak_at_mean_gap_0.100                                       0.339 L/s    EST: of the fan's 4.0 L/s; the nozzle then gets 3.66 L/s (simulations: 0.10 L/s seated; 1.5 L/s is their failing 'leaky seat')
+  pan.rim_leak_at_mean_gap_0.250                                       0.752 L/s    EST: of the fan's 4.0 L/s; the nozzle then gets 3.25 L/s (simulations: 0.10 L/s seated; 1.5 L/s is their failing 'leaky seat')
+  pan.rim_leak_at_mean_gap_0.500                                       1.266 L/s    EST: of the fan's 4.0 L/s; the nozzle then gets 2.73 L/s (simulations: 0.10 L/s seated; 1.5 L/s is their failing 'leaky seat')
+  pan.rim_leak_at_mean_gap_0.750                                       1.640 L/s    EST: of the fan's 4.0 L/s; the nozzle then gets 2.36 L/s (simulations: 0.10 L/s seated; 1.5 L/s is their failing 'leaky seat')
+
+==============================================================================================================
+Q4. THE GLASS ON ITS INNER CORNER
+==============================================================================================================
+  corner.line_load_from_the_weight                                     0.013 N/mm   glass, hub, cartridge, drum and head on the seat gasket, all round
+  corner.line_load_from_the_tube_low                                   0.047 N/mm   50 A, the least of the computed sections
+  corner.line_load_from_the_tube_high                                  0.892 N/mm   70 A, the most
+    static, low    0.06 N/mm on an arris of radius 0.30: contact 0.14 mm wide, peak pressure 0.55 MPa
+    static, low    0.06 N/mm on an arris of radius 0.75: contact 0.22 mm wide, peak pressure 0.35 MPa
+    static, high   0.90 N/mm on an arris of radius 0.30: contact 0.54 mm wide, peak pressure 2.15 MPa
+    static, high   0.90 N/mm on an arris of radius 0.75: contact 0.85 mm wide, peak pressure 1.36 MPa
+  corner.bending_stress_in_the_edge_static                             2.082 MPa    tube force on the outer face about 3.5 mm from the reaction: negligible
+    set-down, contact all round                                          stiffness 4160 N/mm, stop in 0.37 mm, peak force 1538 N = 108 g
+        through the seat gasket: 1.4 N/mm; arris radius 0.75: contact 1.04 mm wide, peak pressure 1.7 MPa
+    set-down, contact on three places of 40 mm (a seat that is not flat) stiffness 565 N/mm, stop in 1.00 mm, peak force 567 N = 40 g
+        through the seat gasket: 3.6 N/mm; arris radius 0.75: contact 1.70 mm wide, peak pressure 2.7 MPa (wider than the 1.6 mm sheet is thick: the sheet bottoms, pressure higher)
+  corner.one_hand_level_hold_edge_moment                              21.337 N mm/mm 2.1 N m carried into the glass edge over about 100 mm
+  corner.one_hand_level_hold_glass_bending_t3.0                       14.225 MPa    EST; tempered edge: design value about 50 MPa, breaks above about 120
+  corner.one_hand_level_hold_glass_bending_t4.0                        8.001 MPa    EST; tempered edge: design value about 50 MPa, breaks above about 120
+  land.cone_instead_of_flat_height_change_per_mm_of_diameter           1.061 mm     a land cut to the edge face's 35 deg; the flat land: 0.71
+
+==============================================================================================================
+Q5. CAN THE DOME LEAVE THE RIM?
+==============================================================================================================
+  captive.nominal, cold                                                1.800 mm     glass diameter minus the top ring's bore: a round disc cannot pass a smaller round hole: captive by metal
+  captive.smallest glass, ring +0.2, cold                              0.600 mm     glass diameter minus the top ring's bore: a round disc cannot pass a smaller round hole: captive by metal
+  captive.smallest glass, induction                                    0.196 mm     glass diameter minus the top ring's bore: a round disc cannot pass a smaller round hole: captive by metal
+  captive.smallest glass, gas medium                                  -0.259 mm     glass diameter minus the top ring's bore: NOT captive by metal: only the tube holds the rim on the glass
+  captive.smallest glass, gas upper bound                             -0.556 mm     glass diameter minus the top ring's bore: NOT captive by metal: only the tube holds the rim on the glass
+  captive.nominal glass, gas upper bound                               0.646 mm     glass diameter minus the top ring's bore: a round disc cannot pass a smaller round hole: captive by metal
+  captive.rise_before_glass_meets_the_ring_edge                        3.925 mm     tube missing: the glass lifts this far, then bears on the ring's inner edge (metal on glass)
+  captive.sideways_room_without_the_tube                               2.600 mm     glass corner to the wall (metal)
+  captive.top_ring_span_with_one_screw_out                           153.938 mm     sag there grows 16-fold: about 0.7 mm with the 60 A nominal load
+
+==============================================================================================================
+Q6. THE CLAMP NUT: which way the bayonets turn it, what holds it, what a hand can do
+==============================================================================================================
+  Right-hand thread, nut screwed on from below: it tightens when turned clockwise SEEN FROM BELOW = counter-clockwise seen from above = + in the document's angles.
+  Cartridge (acts on the nut): lock = +20 deg (entry at 25, locked at 45; 'clockwise seen from below')  -> a lock turn pushed against its stop TIGHTENS the nut;
+                               unlock = -20 deg -> an unlock turn against a sticking bayonet or against the entry stop LOOSENS the nut.
+  Drum (acts on the hub, CAD V4 hooks: lock = -30 deg, the hook's leg stops on the lug; unlock = +30 deg):
+                               hub turned - against the nut = nut turned + against the hub -> a lock turn against its stop TIGHTENS;
+                               hub turned + -> an unlock turn against a sticking bayonet LOOSENS.  So with a right-hand thread both unlock turns loosen.
+    G1 (1.6 mm, r 46.3 to 54)    shape factor 2.6: stiffness 7764 N/mm if the rubber can slide on its faces, 58912 N/mm if it cannot
+    G2 (0.8 mm, r 46.3 to 62)    shape factor 10.5: stiffness 34187 N/mm if the rubber can slide on its faces, 2136673 N/mm if it cannot
+  clamp.stiffness_low                                               6327.156 N/mm   both gaskets in series, sliding faces
+  clamp.stiffness_high                                             57331.573 N/mm   faces that cannot slide
+  clamp.force_for_a_true_quarter_turn                               2372.683 N      0.375 mm of squeeze on flat, even gaskets: not reachable by hand (document: 'a further quarter turn')
+  torque = clamp force x (thread arm + friction radius under the nut).  The nut turns on G2 (silicone): that friction dominates.
+    thread greased 0.15, G2 dry on the nut 0.8   4 N m gives   78 N of clamp (0.032 MPa on G1, elastic squeeze 0.001 to 0.012 mm); loosening torque while fresh 4.0 N m
+    thread 0.15, nut face 0.5                    4 N m gives  115 N of clamp (0.047 MPa on G1, elastic squeeze 0.002 to 0.018 mm); loosening torque while fresh 3.9 N m
+    thread dry anodised 0.3, nut face 0.5        4 N m gives   95 N of clamp (0.039 MPa on G1, elastic squeeze 0.002 to 0.015 mm); loosening torque while fresh 4.0 N m
+    everything greasy 0.12 / 0.2                 4 N m gives  234 N of clamp (0.097 MPa on G1, elastic squeeze 0.004 to 0.037 mm); loosening torque while fresh 3.9 N m
+    the document's 'nut factor 0.2'              4 N m gives  228 N of clamp (0.094 MPa on G1, elastic squeeze 0.004 to 0.036 mm); loosening torque while fresh 3.2 N m
+  clamp.thermal_mismatch_against_elastic_squeeze                       3.376 x      hot, the gaskets grow 0.061 mm into a joint whose whole elastic squeeze is 0.018 mm or less: they creep, and cold again the preload is gone
+    fresh, 115 N                                                       friction 0.6: nut loosens at 4.57 N m (through the cartridge), hub unscrews at 4.30 N m (through the drum), hub and nut spin together in the hole at 7.20 N m
+    fresh, 115 N                                                       friction 0.2: nut loosens at 2.08 N m (through the cartridge), hub unscrews at 1.99 N m (through the drum), hub and nut spin together in the hole at 2.40 N m
+    relaxed to a third                                                 friction 0.6: nut loosens at 1.51 N m (through the cartridge), hub unscrews at 1.42 N m (through the drum), hub and nut spin together in the hole at 2.38 N m
+    relaxed to a third                                                 friction 0.2: nut loosens at 0.69 N m (through the cartridge), hub unscrews at 0.66 N m (through the drum), hub and nut spin together in the hole at 0.79 N m
+    preload gone, weight of hub, cartridge, drum and head only (5.4 N) friction 0.6: nut loosens at 0.21 N m (through the cartridge), hub unscrews at 0.20 N m (through the drum), hub and nut spin together in the hole at 0.34 N m
+    preload gone, weight of hub, cartridge, drum and head only (5.4 N) friction 0.2: nut loosens at 0.10 N m (through the cartridge), hub unscrews at 0.09 N m (through the drum), hub and nut spin together in the hole at 0.11 N m
+  hand.torque_drum dia 123, dry hand                                   6.919 N m    EST: grip force 250 N x friction 0.45 x radius
+  hand.torque_drum dia 123, strong grip                               12.300 N m    EST: grip force 400 N x friction 0.50 x radius
+  hand.torque_grip head dia 80                                         6.000 N m    EST: grip force 300 N x friction 0.50 x radius
+  hand.torque_basket dia 147 from below, greasy                        2.756 N m    EST: grip force 150 N x friction 0.25 x radius
+  hand.torque_basket dia 147, dry or gloved                            9.188 N m    EST: grip force 250 N x friction 0.50 x radius
+  -> a hand reaches 3 to 12 N m; the fresh joint resists 1.6 to 4 N m and the relaxed joint almost nothing: the nut needs a positive lock.
+  lock.force_on_one_dog_point_at_12_N_m                              279.720 N      M3 dog point dia 2.0 at r 42.9 in a notch of the sleeve's end
+  lock.bearing_on_the_notch_wall                                     139.860 MPa    dog 1.0 mm deep in the notch; 6061-T6 bearing yield about 380
+  lock.screw_bending                                                 247.327 MPa    M3 core dia 2.4, load 1.2 mm above the lump; A2-70 yield 450
+  lock.sleeve_end_wall                                                 1.800 mm     r 42.0 to 43.8: wide enough for a dia 2.0 dog at r 42.9 (0.9 of it is thread: stop the thread 1.5 short)
+  lock.vernier_step                                                    4.000 deg    30 notches at 12 deg, three screws 4 deg out of step: 0.017 mm of nut travel per step
+  lock.gap_lump_to_sleeve_end_3.0                                      0.500 mm     and 1.75 at 4.2 mm glass: M3 x 6 dog-point reaches both
+  lock.slot_inlet_lost_to_three_lumps                                  0.300 cm2    of 17.0 if the lumps sit on the spokes
+  spring.tube_ring_under_the_hub_flange_squeeze_1.3                   48.258 N      3 x 2 tube, 60 A, one turn at r 48 (r 49.8 on the corrected drawing, see below) beside a narrowed G1; travel left about 0.6 mm
+  spring.tube_ring_under_the_hub_flange_squeeze_1.5                   65.821 N      3 x 2 tube, 60 A, one turn at r 48 (r 49.8 on the corrected drawing, see below) beside a narrowed G1; travel left about 0.4 mm
+  flange_land.3.0 mm, hole 92.0, arris 0.5                             6.683 mm     hole at the top face dia 93.63; flat glass from r 47.32 to the flange's edge r 54.0
+  flange_land.3.2 mm, hole 92.25, arris 0.75                           6.254 mm     hole at the top face dia 93.99; flat glass from r 47.75 to the flange's edge r 54.0
+  flange_land.4.2 mm, hole 92.5, arris 1.0                             5.607 mm     hole at the top face dia 94.79; flat glass from r 48.39 to the flange's edge r 54.0
+  flange_land.spring_ring_centre_r                                    49.693 mm     so that the tube's 2 mm wide footprint starts 0.3 outside the worst arris; squeezed it is 3.8 to 4.0 wide (r 47.7 to 51.7)
+  flange_land.G1_width_left                                            2.107 mm     G1 as the hard stop outside the tube, to r 54.0; bearing 0.33 MPa at 230 N
+
+==============================================================================================================
+Q7. COMPRESSION SET: what is left after 100 hours hot
+==============================================================================================================
+  Typical compression set of general-purpose silicone rubber (ASTM D395 B, 25 % squeeze), from makers' data sheets as remembered (UNCONFIRMED for the bought tube and cord):
+    22 h at 175 C: 10 to 30 % (post-cured grades), 40 to 60 % (cheap or not post-cured tubing);  70 h at 150 C: 15 to 35 %;  22 h at 100 C: 5 to 10 %.
+    100 h at about 96 C (induction rim)         set  5 to 15 % of the squeeze; force left about 70 to 90 %
+    100 h at 131 to 138 C (gas, fresh-air side) set 12 to 35 % of the squeeze; force left about 50 to 83 %
+    100 h at 137 C (gas, edge tube)             set 12 to 35 % of the squeeze; force left about 50 to 83 %
+    100 h at 172 C (gas, exhaust side)          set 25 to 60 % of the squeeze; force left about 25 to 70 %
+    edge tube, nominal, tube down     glass held down with  122 N new (60 A); after 100 h on gas  61 to 101 N; the rim weighs 3.2 N
+    edge tube, nominal, tube up       glass held down with  215 N new (60 A); after 100 h on gas 107 to 178 N; the rim weighs 3.2 N
+    edge tube, loosest, tube down     glass held down with  172 N new (60 A); after 100 h on gas  86 to 142 N; the rim weighs 3.2 N
+    edge tube, loosest and hottest    glass held down with  106 N new (60 A); after 100 h on gas  53 to  88 N; the rim weighs 3.2 N
+    nozzle pads, locked (0.7 squeeze): 3.6 N new; after 100 h on gas 1.8 to 3.0 N; the ring weighs 0.07 N.  Their free height falls by 0.08 to 0.24 mm: that much less reach upward
+    basket cord: squeezed 0.20 mm on the plain wall; a set of 35 % leaves 0.13 mm; over the bead 0.53 instead of 0.60 mm: it still clicks
+    G1 and G2: flat gaskets have no travel to lose (elastic squeeze 0.002 to 0.04 mm): any set, and the heat growth of 0.04 to 0.06 mm, takes the whole preload (Q6)
+
+==============================================================================================================
+Q8. ANODISED ALUMINIUM ON ANODISED ALUMINIUM
+==============================================================================================================
+  growth per face = about half the coating: 5 um coating -> 2.5 um; 10 -> 5; 25 (hard) -> 12.5.  On a diameter: twice that; on a 60 deg thread's pitch diameter: four times.
+    thread M87.6 x 1.5, hub in nut (both anodised)               clearance on diameter +0.232 to +0.604; least after anodising  5 um: +0.212; 10 um: +0.192; 25 um: +0.132   (slides when assembled, then clamped)
+    chimney dia 70.5 f8 in well dia 70.9 H9 (both)               clearance on diameter +0.430 to +0.550; least after anodising  5 um: +0.420; 10 um: +0.410; 25 um: +0.380   (slides 20 mm in and turns 20 deg, light load)
+    chimney in the nut's bayonet ring, dia 70.5 in 71.0 (both)   clearance on diameter +0.500 to +0.576; least after anodising  5 um: +0.490; 10 um: +0.480; 25 um: +0.450   (may touch on one side, light)
+    basket bore dia 147.3 on cap skirt dia 146.4 (both)          clearance on diameter +0.900 to +1.000; least after anodising  5 um: +0.890; 10 um: +0.880; 25 um: +0.850   (never meant to touch)
+    basket bead dia 146.5 over cap skirt dia 146.4 (both)        clearance on diameter +0.000 to +0.400; least after anodising  5 um: -0.010; 10 um: -0.020; 25 um: -0.050   (passes at every fitting of the basket)
+    frame dia 140.6 in skirt bore dia 142.0 (both)               clearance on diameter +1.400 to +1.500; least after anodising  5 um: +1.390; 10 um: +1.380; 25 um: +1.350   (silicone band between)
+    plastic nozzle ring bore 137.8 on land dia 137.6 (land only) clearance on diameter +0.200 to +0.260; least after anodising  5 um: +0.195; 10 um: +0.190; 25 um: +0.175   (floats)
+    M3 6H tapped holes with bought 6g screws (hole only)         clearance on diameter +0.020 to +0.150; least after anodising  5 um: +0.010; 10 um: +0.000; 25 um: -0.030   (seat ring bosses)
+    dia 2 H7 holes with m6 pins (hole only)                      clearance on diameter -0.008 to +0.008; least after anodising  5 um: -0.013; 10 um: -0.018; 25 um: -0.033   (ear pins)
+  heat: both parts aluminium, so a fit only changes if the two parts differ in temperature:
+    chimney (exhaust side, 172 C) in the hub's well (fresh air, 131 C), gas        inner part grows +0.068 mm more on the diameter
+    the same on induction: chimney 100 C, well 40 C                                inner part grows +0.100 mm more on the diameter
+    cap skirt (130 C) inside the basket (200 C): the basket is outside, it loosens inner part grows -0.242 mm more on the diameter
+
+==============================================================================================================
+Q1 / Q2. EARS AND MAGNETS
+==============================================================================================================
+  ear as machined on the chimney (2.0 wide, 1.3 high, 1.1 proud) under the set-down load of 76 N: shear 29 MPa, bending 95 MPa (6061-T6 yield 276)
+  ear under the pads and the weight (7 N on three ears, 2.4 N each on about 2 x 0.85 mm): 1.4 MPa of contact pressure: far below what cracks an anodised film
+  ears.slot_stack_with_1.3_ears                                        3.500 mm     floor web 0.9 + slot 1.6 + roof web 1.0 = ring z -12.0 to -8.5: 1.0 mm under the well instead of 0.5
+  magnet.largest_radius_for_a_pocket_milled_from_below                32.125 mm     the cutter must pass up the dia 67.5 bore: pocket tangent to the bore wall
+  magnet.tool_reach_from_below                                        21.700 mm     dia 3 end mill, 7.2 x its diameter
+  magnet.roof_left_over_a_pocket_from_below                            0.300 mm     boss 2.0 high, pocket 1.7: the magnet face is then at z 7.95
+
+==============================================================================================================
+K. BASKET CORD, FRAME BAND, CARBON WRAP
+==============================================================================================================
+  basket.cord_squeeze_on_the_wall                                      0.200 mm     DOC 0.20 (0.07 to 0.33)
+  basket.cord_squeeze_over_the_bead                                    0.600 mm     DOC 0.60 (0.42 to 0.78)
+  basket.cord_length                                                 457.730 mm     DOC 458
+  check of Lindley's formula against the section model (cord dia 2.0, mu = 1 MPa so E = 3 MPa, plane strain):
+    squeeze 0.1 mm: model 0.122 N/mm, Lindley 0.084 N/mm
+    squeeze 0.2 mm: model 0.301 N/mm, Lindley 0.237 N/mm
+    squeeze 0.3 mm: model 0.535 N/mm, Lindley 0.439 N/mm
+    squeeze 0.4 mm: model 0.838 N/mm, Lindley 0.690 N/mm
+    squeeze 0.5 mm: model 1.227 N/mm, Lindley 1.011 N/mm
+    squeeze 0.6 mm: model 1.727 N/mm, Lindley 1.451 N/mm
+    squeeze 0.7 mm: model 2.369 N/mm, Lindley 2.104 N/mm
+    squeeze 0.8 mm: model 3.149 N/mm, Lindley 3.126 N/mm
+    cord 60 A: 0.28 N/mm on the plain wall (130 N all round), 0.83 N/mm half-way up the bead's flank, 1.74 N/mm on its crest (797 N all round)
+             to slide the basket on the plain wall: 26 to 78 N (friction 0.2 to 0.6); to pass the bead: 569 to 1516 N.  DOC: 'light drag', pull-off 35 N, 'a pull of 2 to 5 kg'
+             with the bead on three arcs of 10 mm only and no squeeze on the plain wall: 37 to 99 N
+    cord 70 A: 0.44 N/mm on the plain wall (199 N all round), 1.27 N/mm half-way up the bead's flank, 2.66 N/mm on its crest (1218 N all round)
+             to slide the basket on the plain wall: 40 to 120 N (friction 0.2 to 0.6); to pass the bead: 869 to 2316 N.  DOC: 'light drag', pull-off 35 N, 'a pull of 2 to 5 kg'
+             with the bead on three arcs of 10 mm only and no squeeze on the plain wall: 57 to 152 N
+  >>> [MAJOR] basket on the cord (M-K01, M-C01, S5): a solid 2 mm cord squeezed all round is far stiffer than the document's 0.9 N/mm per mm: 130 N of radial force on the plain wall and 569 N or more to push the bead past it (document: 35 N). The basket cannot be put on or pulled off by hand
+  basket.bead_to_skirt_radial_clearance                                0.050 mm     aluminium bead over the aluminium skirt at every fitting; skirt dia 146.4 has no tolerance in 4.5
+  basket.key_to_bore_clearance                                         0.100 mm     the keys (to r 73.55) do not reach the basket's wall: they engage only the bead
+  basket.key_engagement_radial                                         0.300 mm     x 0.8 mm axial (bead z -24.2..-23.2 against key z -24.0..-22.0)
+  basket.key_bearing_at_0.5_N_m                                        9.461 MPa    three keys; 6061-T6 bearing yield about 380
+  basket.key_bearing_at_5.0_N_m                                       94.611 MPa    three keys; 6061-T6 bearing yield about 380
+  frame.gap_to_the_skirt_bore                                          0.700 mm     band 0.8 (+-0.08)
+  frame.band_squeeze_in_its_0.2_groove                                -0.100 mm     negative = loose: the groove of 4.7 takes the squeeze away (the document's script leaves the groove out: +0.10)
+  frame.band_pressure_at_0.1_squeeze                                   6.459 MPa    a 5 x 0.8 band squeezed 0.1 between two walls (shape factor 3.1): 14243 N all round, 4273 N to push the frame in (friction 0.3)
+  carbon.wrap_fit                                                      0.050 mm     radial interference of the dia 66 plug with its 0.8 wrap in the dia 67.5 bore; a hand-cored plug is +-0.5: fit by trimming
+  >>> [minor] frame band G7 and carbon wrap G8: a flat silicone band squeezed between two rigid walls is not a spring: 0.1 mm of squeeze needs 14243 N all round; with the 0.2 groove the band is loose by 0.1. Design both as slip fits and hold the frame and the plug by something else (the basket's ledge holds the frame already)
+
+==============================================================================================================
+M. MANUFACTURE NUMBERS (Part 2)
+==============================================================================================================
+  hub.neck_wall_at_the_thread_relief_groove                            0.591 mm     groove dia 85.4 at z 1.5 against the R3 mouth of the annulus (centre r 45.0, z 0.7): under 0.8
+  hub.neck_wall_at_the_groove_bottom                                   0.700 mm     at z 0.5
+  hub.annulus_slot_depth_over_width                                    2.074        5.4 wide, 11.2 deep: an easy milling ratio
+  hub.rib_height_over_thickness                                        9.200        ribs held at both ends
+  hub.space_under_the_lugs                                             2.731 mm     at r 54: an undercut seen from above; turned as a groove from outside before the lugs are milled
+  seat.wall_height_over_thickness                                      7.233        1.2 x 8.7 wall, dia 288
+  seat.web_width_over_thickness                                       41.500        41.5 wide, 1.0 thick, dia 329
+  frame.comb_bar_length                                              124.718 mm     1.4 x 2.0 bars across the opening: slender
+  nut.lip_edge                                                         0.400 mm     at dia 124: under the 0.8 minimum
+  ring.rib_height                                                      3.716 mm     PEEK ribs 1.5 wide on a section 1.3 thick
+  cap.chimney_height_over_wall                                        14.667        1.5 wall, 22 tall, dia 70.5
+  spanner.dome_inner_radius_at_the_posts                              65.633 mm     at z -10 (posts span z -9.4 to -14.8 at r 58)
+  spanner.plate_half_diagonal                                         98.995 mm     plate 140 x 140; its handle reaches r 200
+  >>> [MAJOR] spanner M-X06 on the nut: a flat plate 140 x 140 with a radial 130 mm handle cannot lie on the nut's posts: at their height the glass is at r 66. The nut cannot be tightened with the tool as drawn
+  spanner.post_bending_at_10_N_m                                      32.522 MPa    six dia 3 posts, load 3 mm from the root
+  tube.joint_plug_extra_force                                         97.180 N      a 20 mm plug of 4 mm cord makes the tube solid there: local load on the top ring (EST)
+  tube.joint_plug_ring_lift                                            0.441 mm     if the joint lies between two screws
+
+==============================================================================================================
+P3. WHICH MACHINED DIMENSIONS FOLLOW THE SPHERE (Part 3)
+==============================================================================================================
+  if a factory offers its own mould (another radius, same dia 281 and 3.0 mm), these dimensions of our parts change:
+  outer R            C      edge   hub flange     nut face rib sphere slot at 74 roof above
+              (height)     slope         cone         cone     radius (cap as is)     corner
+  160            78.13    61.42°       18.22°       20.15°      157.0       3.35       5.20
+  165            73.52    58.38°       17.65°       19.50°      162.0       3.68       5.20
+  172            68.25    54.77°       16.90°       18.66°      169.0       4.10       5.20
+  180            63.38    51.31°       16.13°       17.78°      177.0       4.53       5.20
+  190            58.46    47.69°       15.26°       16.80°      187.0       5.01       5.20
+  (hub flange underside 16.9 deg and nut top face 18.6 deg are cut for R 172; the nozzle ring's rib tops lie on R 169; the seat ring's wall height 8.48 and the
+   top ring's bore 279.2 follow the edge's slope and C; the cap's cone sets the slot height 4.10 at r 74 only on R 169)
+
+==============================================================================================================
+Z. MY NUMBERS AGAINST THE AUTHOR'S, as checked: file of 28 November 04:25 (differences over 1 % or 0.05 mm are marked)
+==============================================================================================================
+  quantity                                                           MINE       AUTHOR difference
+  dome.zc                                                        -165.735     -165.735    +0.000 mm (-0.0 %) 
+  dome.edge_slope_deg                                              54.772       54.772    -0.000 deg (-0.0 %) 
+  dome.outer_corner_z                                             -66.519      -66.519    -0.000 mm (+0.0 %) 
+  dome.inner_corner_r                                             138.049      138.049    +0.000 mm (+0.0 %) 
+  dome.inner_corner_z                                             -68.250      -68.250    +0.000 mm (-0.0 %) 
+  dome.sagitta_outer_surface_over_outer_corners                    72.784       72.784    +0.000 mm (+0.0 %) 
+  dome.slope_at_hole_deg                                           15.512       15.512    +0.000 deg (+0.0 %) 
+  dome.square_edge_at_dia280_inner_corner_z                       -67.558      -67.558    +0.000 mm (-0.0 %) 
+  dome.mass_t3.0                                                  528.911      528.909    +0.002 g (+0.0 %) 
+  dome.mass_t3.2                                                  563.447      563.446    +0.001 g (+0.0 %) 
+  dome.mass_t4.0                                                  700.695      700.692    +0.003 g (+0.0 %) 
+  dome.mass_t4.2                                                  734.783      734.780    +0.003 g (+0.0 %) 
+  rim.z_roof                                                      -61.320      -61.319    -0.001 mm (+0.0 %) 
+  gland.incircle_nominal                                            4.280        4.281    -0.001 mm (-0.0 %) 
+  gland.squeeze_min                                                18.895       18.887    +0.008 % (+0.0 %) 
+  gland.squeeze_max                                                43.901       43.894    +0.007 % (+0.0 %) 
+  gland.gap_up_nominal                                              2.264        2.265    -0.001 mm (-0.0 %) 
+  thread.minor_diameter_nut                                        85.976       85.976    +0.000 mm (+0.0 %) 
+  thread.root_diameter_hub                                         85.760       85.760    -0.000 mm (-0.0 %) 
+  hub.flange_top_at_r54                                             0.269        0.269    -0.000 mm (-0.1 %) 
+  float.need_worst_document_terms                                   0.791        0.786    +0.005 mm (+0.6 %) 
+  float.need_rss_document_terms                                     0.295        0.292    +0.003 mm (+0.9 %) 
+  hall.gap_as_drawn                                                 4.050        4.050    -0.000 mm (-0.0 %) 
+  hall.3.0 mm, cold, on the floor (the document's case)            20.031       20.101    -0.070 mT (-0.3 %) 
+  flow.shadow                                                      19.548       19.510    +0.038 cm2 (+0.2 %) 
+  flow.underdeck                                                   17.153       17.150    +0.003 cm2 (+0.0 %) 
+  flow.annulus                                                     13.010       13.010    +0.000 cm2 (+0.0 %) 
+  flow.slot_in                                                     17.003       17.000    +0.003 cm2 (+0.0 %) 
+  flow.posts                                                       21.979       21.980    -0.001 cm2 (-0.0 %) 
+  flow.up_lip                                                      19.076       19.080    -0.004 cm2 (-0.0 %) 
+  flow.nozzle                                                       9.128        9.130    -0.002 cm2 (-0.0 %) 
+  flow.dish                                                        28.337       28.340    -0.003 cm2 (-0.0 %) 
+  flow.flange                                                      14.608       14.610    -0.002 cm2 (-0.0 %) 
+  flow.entry                                                       15.033       15.030    +0.003 cm2 (+0.0 %) 
+  flow.mouth                                                       15.414       15.520    -0.106 cm2 (-0.7 %) 
+  flow.honey                                                       33.912       33.910    +0.002 cm2 (+0.0 %) 
+  height.tallest_glass_and_our_tolerances                         132.115      132.086    +0.029 mm (+0.0 %) 
+  food.lowest_glass                                                27.361       27.308    +0.053 mm (+0.2 %) <-- DIFFERENT
+  thread.engaged_3.0                                                6.400        6.400    +0.000 mm (+0.0 %) 
+  ring.section_Ix_seat_ring                                       264.229      248.120   +16.109 mm4 (+6.5 %) <-- DIFFERENT
+  brim.sigma_doc_case_t1.0                                         57.086       57.086    +0.000 MPa (+0.0 %) 
+  topring.span_between_screws                                      76.969       76.969    +0.000 mm (+0.0 %) 
+  mass.rim                                                        328.282      328.973    -0.691 g (-0.2 %) 
+  mass.lower_lid_t3.0                                            1181.505     1180.757    +0.748 g (+0.1 %) 
+  mass.lower_lid_t4.0                                            1353.290     1352.540    +0.750 g (+0.1 %) 
+  tube: force that closes the top ring (60 to 70 A)            220..326          365.6   N  <-- DIFFERENT (author: 'about 370 N in all', a thin-ring formula x 1.5 with E 4.5 MPa)
+  pads: preload at 1.0 mm squeeze (60 A)                              5.2         10.1   N  <-- DIFFERENT (author: thin-ring formula x 1.3 with E 4.5 MPa)
+  nut: clamp force at 4 N m                                         114.9        228.3   N  <-- DIFFERENT (see Q6: the nut turns on silicone, not on a greased washer)
+  basket: pull-off force                                       see report         37.1   N  <-- DIFFERENT (O-ring load by Lindley's formula: hundreds of N to pass the bead all round; see the report)
+  seat plane / height / food room, case by case (MINE | AUTHOR):
+    design: 3.0, dia 281.0, C nominal  -73.00  128.00  30.00 |  -73.00  128.00  30.00   largest difference 0.00 
+    3.2 mm                          -73.11  128.11  29.90 |  -73.11  128.11  29.90   largest difference 0.00 
+    4.0 mm                          -73.58  128.58  29.52 |  -73.58  128.58  29.52   largest difference 0.00 
+    4.2 mm                          -73.69  128.69  29.42 |  -73.69  128.69  29.42   largest difference 0.00 
+    C +2 mm                         -75.00  129.98  31.95 |  -75.00  130.00  32.00   largest difference 0.05 <-- over 0.05
+    C -2 mm                         -71.00  126.02  28.05 |  -71.00  126.00  28.00   largest difference 0.05 <-- over 0.05
+    dia +1                          -73.70  128.70  30.70 |  -73.70  128.70  30.70   largest difference 0.00 
+    dia -1                          -72.31  127.31  29.31 |  -72.31  127.31  29.31   largest difference 0.00 
+    tallest: 4.2, C +2, dia +1      -76.39  131.37  32.07 |  -76.39  131.39  32.12   largest difference 0.05 
+    lowest: 3.0, C -2, dia -1       -70.31  125.33  27.36 |  -70.31  125.31  27.31   largest difference 0.05 <-- over 0.05
+    4.0, C -2, dia -1               -70.89  125.91  26.89 |  -70.89  125.89  26.83   largest difference 0.06 <-- over 0.05
+  8 differences over the threshold (1 % or 0.05 mm).
+
+==============================================================================================================
+LIST OF WHAT DOES NOT HOLD (from this script; the report adds the findings that need no arithmetic)
+==============================================================================================================
+  [BLOCKER] glass drawing, hole B: the drawing shows a hole wall parallel to the axis and does not say at which face dia 92.0 is measured. A real hole wall is tilted 15.5 deg: its diameter differs by 1.60 mm (3.0) to 2.25 mm (4.2) between the faces. Measured at the top face, the smallest diameter is 89.86 (4.0 mm) / 89.75 (4.2 mm): the nut's dia 90.0 collar touches or does not pass
+  [BLOCKER] nozzle ring on the cap (M-C01, M-C02): locked in the detent the cap hangs 0.3 lower, so the ring already stands 0.3 above its nominal place; the snap bead meets the end of the relief after 0.4 mm (the document says 1.1). That leaves 0.1 mm, against 0.31 mm needed statistically and 1.05 worst. In most builds the ring hangs on its bead and the ribs do not reach the glass: the nozzle is then wider than 2.0 by up to 1.0 mm
+  [BLOCKER] nut M-H02 L-slots against the dia 2 ear pins: the horizontal legs are 1.6 high (z -10.6 to -9.0) and the entry legs end at z -9.0, but the ear is a dia 2.0 pin whose top is at z -8.6 when it stands on the floor: the pin is 0.4 mm too tall. The cartridge cannot be turned into its lock. A 2.3 high slot leaves 0.3 mm of ring above it
+  [MAJOR] rim screws: an M3 x 10 countersunk screw reaches 8.0 mm below the 2.0 ring, the full thread is 8.0 deep (blind): no margin. Screw length tolerance +-0.29 (js15), countersink depth +-0.1 to 0.2: about half the screws bottom on the thread run-out before the ring sits on the wall
+  [MAJOR] nut spokes and bayonet ring under the hub: 0.5 mm of axial room at 3.0 mm glass is all there is for the glass's own thickness tolerance (3.0 +-0.2) and the gaskets' tolerance and squeeze: worst case -0.14 mm: the nut lands on the hub before it clamps the glass
+  [MAJOR] rim gland: the gland is not a closed triangle: the top ring ends 2.26 mm (square to the glass) short of the glass and the glass's corner is 2.60 mm from the wall. Both gaps are wider than the flattened tube (2.0 mm), so a percentage of the diameter does not describe it; see the computed sections
+  [MAJOR] thin walls: 9 places are under JLCCNC's stated minimum (list above); the worst: magnet boss wall 0.125 mm, pocket-to-bore sliver 0.2 mm, magnet floor 0.3 mm, land wall 0.55 mm, shelf 0.6 mm, nozzle ring 1.3 mm
+  [MAJOR] basket on the cord (M-K01, M-C01, S5): a solid 2 mm cord squeezed all round is far stiffer than the document's 0.9 N/mm per mm: 130 N of radial force on the plain wall and 569 N or more to push the bead past it (document: 35 N). The basket cannot be put on or pulled off by hand
+  [MAJOR] spanner M-X06 on the nut: a flat plate 140 x 140 with a radial 130 mm handle cannot lie on the nut's posts: at their height the glass is at r 66. The nut cannot be tightened with the tool as drawn
+  [minor] acetal nozzle ring: at 0 C an acetal ring has 0.04 mm of interference on the aluminium land (it grips; free again above about 3 C); give the acetal ring 0.2 per side
+  [minor] section 6, row 'inlet path under the drum skirt': the document keeps 17.90 (difference 0), but that section is narrowest between the drum foot's inner corner and the glass and loses the same 0.16 mm frit as the shadow gap: 18.47 cm2 (+3.2 %)
+  [minor] fresh-air path under the hub: the bayonet ring (r 37.4, top z -8.0) stands 0.8 mm into the annulus's outlet, 1.0 mm below the sleeve's end: a section of 11.5 cm2 (annulus 13.01, CAD V4 13.17) that section 6 does not list
+  [minor] brim, one-hand lift: the document checks only a vertical pull of twice the weight at the edge (57 MPa). If the lid is held level by one side, the hand also puts 2.1 N m into the 1.0 mm brim: 106 MPa static, 213 MPa with the same factor 2 (limit 184)
+  [minor] frame band G7 and carbon wrap G8: a flat silicone band squeezed between two rigid walls is not a spring: 0.1 mm of squeeze needs 14243 N all round; with the 0.2 groove the band is loose by 0.1. Design both as slip fits and hold the frame and the plug by something else (the basket's ledge holds the frame already)

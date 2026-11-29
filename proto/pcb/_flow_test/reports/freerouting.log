@@ -1,0 +1,33 @@
+/usr/bin/java -Djava.awt.headless=true -jar /opt/freerouting/freerouting-executable.jar --gui.enabled=false --api_server.enabled=false --mcp_server.enabled=false --profile.allow_telemetry=false --usage_and_diagnostic_data.disable_analytics=true -de /home/user/panhalo/proto/pcb/_flow_test/route/board.dsn -do /home/user/panhalo/proto/pcb/_flow_test/route/board.ses -mp 40 -mt 1
+
+2026-11-24 01:00:38.178 INFO   Freerouting v2.5.0 (build-date: 2026-10-05)
+2026-11-24 01:00:38.493 INFO   Hardware: 4 CPU cores, 373 CPU score, 4022 MB RAM
+2026-11-24 01:00:38.494 WARN   Deprecated settings path '-mp / --router.max_passes'; use '--router.autorouter.max_passes' instead. The old path will be removed in a future release.
+2026-11-24 01:00:38.495 WARN   GUI is disabled and you don't have a console available, so the only feedback from Freerouting is in the log.
+2026-11-24 01:00:39.635 WARN   Deprecated settings path 'router.max_passes'; use 'router.autorouter.max_passes' instead. The old path will be removed in a future release.
+2026-11-24 01:00:39.903 INFO   [94B449\37CCB4] Loading board file 'board.dsn'...
+2026-11-24 01:00:40.003 INFO   [94B449\37CCB4] Job '94B449\37CCB4' started at 2026-11-24T01:00:40.002775805Z.
+2026-11-24 01:00:40.085 INFO   [94B449\37CCB4] Pipeline thread limits: autorouter pass is single-threaded, optimizer.max_threads=3.
+2026-11-24 01:00:40.119 INFO   [94B449\37CCB4] Fanout stage started on board 'ee71346968bd188004351f6963138b82' with 36 of 40 SMD pins needing fanout (2 already connected, 2 netless).
+2026-11-24 01:00:40.683 INFO   [94B449\37CCB4] Fanout pass #1 on board '025ea116d52321efbb7487ecce55b9c3' completed in 0.55 seconds with 31 SMD pins fanouted, 0 not routed, 0 insert errors, +10 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-11-24 01:00:40.733 INFO   [94B449\37CCB4] Fanout pass #2 on board '1cd99b8b36e0e619efee587da8978e9d' completed in 0.04 seconds with 2 SMD pins fanouted, 0 not routed, 0 insert errors, +1 extra via (0 SMD pins still to check in pass, ripup costs=200).
+2026-11-24 01:00:40.769 INFO   [94B449\37CCB4] Fanout pass #3 on board '1cd99b8b36e0e619efee587da8978e9d' completed in 0.03 seconds with 0 SMD pins fanouted, 0 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-11-24 01:00:40.772 INFO   [94B449\37CCB4] Fanout stage completed: started with 38 total SMD pins, completed in 0.65 seconds, escaped pins: 36/38 (94.7%), using 0.62 total CPU seconds, 0.16 GB total allocated, and 118.4 MB peak heap usage.
+2026-11-24 01:00:40.792 INFO   [94B449\37CCB4] Auto-routing stage started on board '1cd99b8b36e0e619efee587da8978e9d' with baseline score 580.95 for 11 unrouted items.
+2026-11-24 01:00:41.040 INFO   [94B449\37CCB4] Auto-routing pass #1 on board '1cd99b8b36e0e619efee587da8978e9d' was completed in 0.22 seconds with score 1000.00 (0 unrouted and 0 violations), using 0.92 CPU seconds and the job allocated 0.27 GB of memory so far.
+2026-11-24 01:00:41.059 INFO   [94B449\37CCB4] Auto-routing pass #2 on board '8555a7f0437ba00a8fb169587d2577a8' was completed in 0.01 seconds with score 1000.00 (0 unrouted and 0 violations), using 0.92 CPU seconds and the job allocated 0.27 GB of memory so far.
+2026-11-24 01:00:41.087 INFO   [94B449\37CCB4] Auto-routing stage completed: started with 31 unrouted nets, completed in 0.99 seconds, final score: 1000.00 (0 unrouted and 0 violations), using 0.92 total CPU seconds, 0.27 GB total allocated, and 51.2 MB peak heap usage.
+2026-11-24 01:00:41.123 INFO   [94B449\37CCB4] Optimization stage started on board '45e6f4515828d4e2c8f65e1229f5de84'. Baseline router score: 1000.00, optimizer score: 699.14, incomplete connections: 0, clearance violations: 0.
+2026-11-24 01:00:42.327 INFO   [94B449\37CCB4] Optimizer pass #1 on board '612113e2ee35c9c4c8f1ee7e432382ef' was completed in 1.17 seconds with the score of 741.25 (0 unrouted and 0 violations).
+2026-11-24 01:00:42.336 INFO   [94B449\37CCB4] Optimizer pass #1: optimizer score 699.14 -> 741.25 (IMPROVED, 6.0225%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-11-24 01:00:43.268 INFO   [94B449\37CCB4] Optimizer pass #2 on board '84214519a7966f4390414311b69f91bc' was completed in 0.91 seconds with the score of 709.51 (0 unrouted and 0 violations).
+2026-11-24 01:00:43.272 INFO   [94B449\37CCB4] Optimizer pass #2 candidate rejected: OPTIMIZER_SCORE_NOT_IMPROVED. Restoring incumbent (optimizer score 741.25, incomplete connections: 0, clearance violations: 0).
+2026-11-24 01:00:43.290 INFO   [94B449\37CCB4] Optimizer pass #2: optimizer score 741.25 -> 709.51 (REGRESSED, -4.2816%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-11-24 01:00:43.987 INFO   [94B449\37CCB4] Optimizer pass #3 on board '66253761eb12c06125cab192d220c58d' was completed in 0.67 seconds with the score of 706.83 (0 unrouted and 0 violations).
+2026-11-24 01:00:43.992 INFO   [94B449\37CCB4] Optimizer pass #3 candidate rejected: OPTIMIZER_SCORE_NOT_IMPROVED. Restoring incumbent (optimizer score 741.25, incomplete connections: 0, clearance violations: 0).
+2026-11-24 01:00:44.004 INFO   [94B449\37CCB4] Optimizer pass #3: optimizer score 741.25 -> 706.83 (REGRESSED, -4.6435%), router score: 1000.00, incomplete connections: 0, clearance violations: 0.
+2026-11-24 01:00:44.004 INFO   [94B449\37CCB4] Stopping optimizer because the improvement in this pass (-4.6435%) is below the threshold (2.50%).
+2026-11-24 01:00:44.013 INFO   [94B449\37CCB4] Optimization stage completed:. Baseline router score: 1000.00, baseline optimizer score: 699.14, final router score: 1000.00, final optimizer score: 741.25, completed in 2.89 seconds, using 4.88 total CPU seconds, 2.89 GB total allocated, and 103.2 MB peak heap usage.
+2026-11-24 01:00:44.018 INFO   [94B449\37CCB4] Job '94B449\37CCB4' finished with state: COMPLETED (elapsed: 4.01 seconds, finished at UTC: 2026-11-24T01:00:44.017359953Z).
+2026-11-24 01:00:44.020 INFO   Saving output file '/home/user/panhalo/proto/pcb/_flow_test/route/board.ses' (SES)...
+2026-11-24 01:00:44.024 INFO   Successfully saved output file '/home/user/panhalo/proto/pcb/_flow_test/route/board.ses' (10627 bytes).

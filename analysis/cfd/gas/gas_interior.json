@@ -1,0 +1,847 @@
+{
+ "title": "PanHalo V2 on a gas hob: interior (inside the dome) and the founder's question",
+ "date": "2026-11-28",
+ "status": "INTERIM: 10 of 69 planned jobs finished at 06:58 UTC; numbers will change",
+ "note": "Every number is a model estimate (axisymmetric steady RANS, 1-D model, short calculations), not a measurement.",
+ "units": {
+  "temperatures": "C",
+  "heat": "W",
+  "heat_flux": "W/m2 (kW/m2 where named)",
+  "flow": "L/s of 25 C room air",
+  "pressure": "Pa",
+  "humidity": "% RH; dew point C"
+ },
+ "operating_points": {
+  "M_Q4": {
+   "case": "gas_iM_Q4_c2",
+   "label": "Gas, medium flame 1.8 kW, Medium 4 L/s, V2 exterior (coupling pass 2)",
+   "Q_Ls": 4.000000000767927,
+   "T_air_in_C": 132.731,
+   "T_seat_in_C": 236.99,
+   "T_floor_C": 230.0,
+   "T_wall_C": 230.0,
+   "heat_W": {
+    "pan_puts_in": 117.22490621238248,
+    "glass_brings_in": -22.79777305839489,
+    "rim_brings_in": -12.232296631957372,
+    "air_picks_up_inside": 78.58457876264052,
+    "exhaust_above_room": 606.2683083794873
+   },
+   "dome": {
+    "T_C": 162.21461086709917,
+    "T_massavg_C": 160.99749149147993,
+    "dew_point_C": 60.118186131780874,
+    "RH_pct": 3.1633760210177693,
+    "dew_point_reviewed_C": 60.118186131780874
+   },
+   "over_food_0_20mm": {
+    "T_C": 177.26368801001342,
+    "dew_point_C": 71.72790325286167,
+    "RH_pct": 3.5711281631480656,
+    "wet_bulb_C": 74.83035945000265
+   },
+   "tall_food_40_70mm": {
+    "T_C": 146.1601180564736,
+    "dew_point_C": 45.833497589797105,
+    "RH_pct": 2.333652341708121
+   },
+   "glass": {
+    "inner_mean_C": 143.69203115321366,
+    "inner_max_C": 162.993243,
+    "inner_edge_max_C": 162.993243,
+    "outer_mean_C": 142.130125404017,
+    "outer_max_C": 160.57304389898266,
+    "outer_edge_max_C": 160.57304389898266,
+    "condensation_margin_K": 99.40587342240161,
+    "fume_at_glass": 0.022776504234247614,
+    "jet_to_r_mm": 118.89451045002089
+   },
+   "cartridge_in_C": {
+    "mean": 151.23407748245245,
+    "max": 156.71140820000005
+   },
+   "exhaust_C": 151.77619590724595,
+   "dome_suction_Pa": {
+    "mean": 32.1660897810548,
+    "least": 16.803613373704138
+   },
+   "capture_pct": 100.00040946805153,
+   "flushing_Ls": 1.8457396598144984,
+   "dish_max_C": 169.78995690000005,
+   "rim_silicone_max_C": 234.05796000000004,
+   "food_top_radiant_C": 185.33547194003194
+  },
+  "Mv_Q4": {
+   "case": "gas_iMv_Q4",
+   "label": "Gas, medium flame 1.8 kW, Medium 4 L/s, visor intake d2b",
+   "Q_Ls": 4.000000000636019,
+   "T_air_in_C": 90.048,
+   "T_seat_in_C": 235.25,
+   "T_floor_C": 230.0,
+   "T_wall_C": 230.0,
+   "heat_W": {
+    "pan_puts_in": 154.33575452212403,
+    "glass_brings_in": -9.070439527118662,
+    "rim_brings_in": -17.931760676361407,
+    "air_picks_up_inside": 124.03924866436799,
+    "exhaust_above_room": 452.5009799610276
+   },
+   "dome": {
+    "T_C": 134.2864408790553,
+    "T_massavg_C": 131.77426899330646,
+    "dew_point_C": 59.37918851162078,
+    "RH_pct": 6.801958968652773,
+    "dew_point_reviewed_C": 59.37918851162078
+   },
+   "over_food_0_20mm": {
+    "T_C": 154.63741475261645,
+    "dew_point_C": 71.36392106643439,
+    "RH_pct": 6.14672222622074,
+    "wet_bulb_C": 73.91841249929385
+   },
+   "tall_food_40_70mm": {
+    "T_C": 111.51733720770795,
+    "dew_point_C": 44.19351797044442,
+    "RH_pct": 6.101593617597375
+   },
+   "glass": {
+    "inner_mean_C": 115.23289573292578,
+    "inner_max_C": 139.22992070000004,
+    "inner_edge_max_C": 139.22992070000004,
+    "outer_mean_C": 114.6114678588585,
+    "outer_max_C": 136.91507621930288,
+    "outer_edge_max_C": 136.91507621930288,
+    "condensation_margin_K": 62.512719819825975,
+    "fume_at_glass": 0.02191660613565708,
+    "jet_to_r_mm": 118.7723645500209
+   },
+   "cartridge_in_C": {
+    "mean": 118.91506579924953,
+    "max": 126.7383666
+   },
+   "exhaust_C": 119.62205444811724,
+   "dome_suction_Pa": {
+    "mean": 28.483774106590765,
+    "least": 14.957113373704487
+   },
+   "capture_pct": 100.00204443187009,
+   "flushing_Ls": 1.8037009348123878,
+   "dish_max_C": 144.93473800000004,
+   "rim_silicone_max_C": 231.72303110000001,
+   "food_top_radiant_C": 171.95733258605236
+  },
+  "H_Q4": {
+   "case": "gas_iH_Q4_c2",
+   "label": "Gas, high flame 3.5 kW, Medium 4 L/s, V2 exterior (coupling pass 2)",
+   "Q_Ls": 4.000000000597724,
+   "T_air_in_C": 221.887,
+   "T_seat_in_C": 293.1,
+   "T_floor_C": 250.0,
+   "T_wall_C": 250.0,
+   "heat_W": {
+    "pan_puts_in": 53.402353744102086,
+    "glass_brings_in": -41.17874343133361,
+    "rim_brings_in": -14.529102108736504,
+    "air_picks_up_inside": -6.022068851624444,
+    "exhaust_above_room": 944.087840140305
+   },
+   "dome": {
+    "T_C": 226.1548915707349,
+    "T_massavg_C": 226.03054446399022,
+    "dew_point_C": 61.08134611662592,
+    "RH_pct": 0.8066863399596447,
+    "dew_point_reviewed_C": 61.08134611662592
+   },
+   "over_food_0_20mm": {
+    "T_C": 231.53193577039667,
+    "dew_point_C": 72.2556241996474,
+    "RH_pct": 1.195091033572927,
+    "wet_bulb_C": 76.56864755737683
+   },
+   "tall_food_40_70mm": {
+    "T_C": 220.97728497970274,
+    "dew_point_C": 47.771720075095004,
+    "RH_pct": 0.46757619663064703
+   },
+   "glass": {
+    "inner_mean_C": 211.57263068148114,
+    "inner_max_C": 217.21553010000002,
+    "inner_edge_max_C": 217.21553010000002,
+    "outer_mean_C": 208.75142020862708,
+    "outer_max_C": 215.1212955348977,
+    "outer_edge_max_C": 215.1212955348977,
+    "condensation_margin_K": 168.24653339190684,
+    "fume_at_glass": 0.024027646091372007,
+    "jet_to_r_mm": 119.01665635001724
+   },
+   "cartridge_in_C": {
+    "mean": 222.2022716914027,
+    "max": 223.95867730000003
+   },
+   "exhaust_C": 222.41732055941725,
+   "dome_suction_Pa": {
+    "mean": 39.920017594019484,
+    "least": 20.711013373700553
+   },
+   "capture_pct": 100.00046278909826,
+   "flushing_Ls": 1.8995199606083852,
+   "dish_max_C": 228.8223102,
+   "rim_silicone_max_C": 288.2081194,
+   "food_top_radiant_C": 229.11881018740485
+  },
+  "Hv_Q4": {
+   "case": "gas_iHv_Q4",
+   "label": "Gas, high flame 3.5 kW, Medium 4 L/s, visor intake d2b",
+   "Q_Ls": 4.000000000857284,
+   "T_air_in_C": 179.152,
+   "T_seat_in_C": 293.24,
+   "T_floor_C": 250.0,
+   "T_wall_C": 250.0,
+   "heat_W": {
+    "pan_puts_in": 102.03021632553049,
+    "glass_brings_in": -31.01968360834245,
+    "rim_brings_in": -25.288435413489186,
+    "air_picks_up_inside": 42.88287556511638,
+    "exhaust_above_room": 793.7472284419729
+   },
+   "dome": {
+    "T_C": 198.81479346962675,
+    "T_massavg_C": 198.19642522735,
+    "dew_point_C": 60.3883982406698,
+    "RH_pct": 1.3566309400332397,
+    "dew_point_reviewed_C": 60.3883982406698
+   },
+   "over_food_0_20mm": {
+    "T_C": 210.34777041317437,
+    "dew_point_C": 71.91633819336812,
+    "RH_pct": 1.7638963776662266,
+    "wet_bulb_C": 75.81034518689798
+   },
+   "tall_food_40_70mm": {
+    "T_C": 187.14419126416965,
+    "dew_point_C": 46.315618854217405,
+    "RH_pct": 0.8709250946977755
+   },
+   "glass": {
+    "inner_mean_C": 182.443088035907,
+    "inner_max_C": 187.35878150000002,
+    "inner_edge_max_C": 187.35878150000002,
+    "outer_mean_C": 180.31788826126103,
+    "outer_max_C": 184.127898889882,
+    "outer_edge_max_C": 183.99414247978672,
+    "condensation_margin_K": 128.50673592189202,
+    "fume_at_glass": 0.02343064408484274,
+    "jet_to_r_mm": 119.01665635001724
+   },
+   "cartridge_in_C": {
+    "mean": 190.5170202249447,
+    "max": 194.56690280000004
+   },
+   "exhaust_C": 190.9797365963551,
+   "dome_suction_Pa": {
+    "mean": 36.2350759710905,
+    "least": 18.82731337370933
+   },
+   "capture_pct": 100.00159675053935,
+   "flushing_Ls": 1.8672269160218453,
+   "dish_max_C": 205.11159980000002,
+   "rim_silicone_max_C": 287.3587196,
+   "food_top_radiant_C": 212.62325338772695
+  }
+ },
+ "induction": {
+  "Q3": {
+   "case": "fix_cpl_Q3",
+   "label": "Induction (fix study, coupled), Low 3 L/s",
+   "Q_Ls": 3.000000000483549,
+   "T_air_in_C": 41.02,
+   "T_seat_in_C": 25.0,
+   "T_floor_C": 230.0,
+   "T_wall_C": 180.0,
+   "heat_W": {
+    "pan_puts_in": 189.23258833613028,
+    "glass_brings_in": -20.27781989690778,
+    "rim_brings_in": -31.559515466293494,
+    "air_picks_up_inside": 129.35522137270672,
+    "exhaust_above_room": 184.8999698326299
+   },
+   "dome": {
+    "T_C": 94.70832403972548,
+    "T_massavg_C": 90.72720229054067,
+    "dew_point_C": 62.13432120786081,
+    "RH_pct": 30.496096193871008,
+    "dew_point_reviewed_C": 62.13432120786081
+   },
+   "over_food_0_20mm": {
+    "T_C": 118.44299126329014,
+    "dew_point_C": 71.15811814452417,
+    "RH_pct": 17.346919896711626,
+    "wet_bulb_C": 72.68512723478396
+   },
+   "tall_food_40_70mm": {
+    "T_C": 66.42088277254078,
+    "dew_point_C": 46.03528449217538,
+    "RH_pct": 37.92533852272349
+   },
+   "glass": {
+    "inner_mean_C": 64.97982726855938,
+    "inner_max_C": 91.6228883,
+    "inner_edge_max_C": 91.6228883,
+    "outer_mean_C": 63.59056686154379,
+    "outer_max_C": 89.30780723938224,
+    "outer_edge_max_C": 89.30780723938224,
+    "condensation_margin_K": 22.240871526986837,
+    "fume_at_glass": 0.018387729302863788,
+    "jet_to_r_mm": 118.7723645500209
+   },
+   "cartridge_in_C": {
+    "mean": 75.58751977951567,
+    "max": 88.05399640000002
+   },
+   "exhaust_C": 76.55234511514817,
+   "dome_suction_Pa": {
+    "mean": 13.94426447938475,
+    "least": 7.245113373704953
+   },
+   "capture_pct": 100.00923939452258,
+   "flushing_Ls": 1.3907606587597356,
+   "dish_max_C": 110.3819067,
+   "rim_silicone_max_C": 153.80251950000002,
+   "food_top_radiant_C": 132.23923621191489
+  },
+  "Q4": {
+   "case": "fix_cpl_Q4",
+   "label": "Induction (fix study, coupled), Medium 4 L/s",
+   "Q_Ls": 4.000000000696805,
+   "T_air_in_C": 36.67,
+   "T_seat_in_C": 25.0,
+   "T_floor_C": 230.0,
+   "T_wall_C": 180.0,
+   "heat_W": {
+    "pan_puts_in": 208.9551694667935,
+    "glass_brings_in": -17.50729008726583,
+    "rim_brings_in": -30.557623721785603,
+    "air_picks_up_inside": 152.875546445015,
+    "exhaust_above_room": 207.30230487046538
+   },
+   "dome": {
+    "T_C": 87.06604573641903,
+    "T_massavg_C": 83.00642644683131,
+    "dew_point_C": 57.86015489715044,
+    "RH_pct": 33.74819090652614,
+    "dew_point_reviewed_C": 57.86015489715044
+   },
+   "over_food_0_20mm": {
+    "T_C": 113.52015033733039,
+    "dew_point_C": 70.05598481050265,
+    "RH_pct": 19.405375358897714,
+    "wet_bulb_C": 71.54627279840088
+   },
+   "tall_food_40_70mm": {
+    "T_C": 59.3129977401494,
+    "dew_point_C": 41.783121008143894,
+    "RH_pct": 42.007578491322214
+   },
+   "glass": {
+    "inner_mean_C": 59.51744009898152,
+    "inner_max_C": 86.5671853,
+    "inner_edge_max_C": 86.5671853,
+    "outer_mean_C": 58.317992373534274,
+    "outer_max_C": 84.42778503861004,
+    "outer_edge_max_C": 84.42778503861004,
+    "condensation_margin_K": 19.530573126986837,
+    "fume_at_glass": 0.0213295069697032,
+    "jet_to_r_mm": 117.9173434999646
+   },
+   "cartridge_in_C": {
+    "mean": 67.61454087891076,
+    "max": 77.16058890000005
+   },
+   "exhaust_C": 68.3487900513822,
+   "dome_suction_Pa": {
+    "mean": 23.796406226872165,
+    "least": 12.658168176349136
+   },
+   "capture_pct": 99.99978961519372,
+   "flushing_Ls": 1.8022660730290352,
+   "dish_max_C": 99.67240570000001,
+   "rim_silicone_max_C": 153.77726380000001,
+   "food_top_radiant_C": 129.77551194895278
+  },
+  "Q6": {
+   "case": "fix_cpl_Q6",
+   "label": "Induction (fix study, coupled), High 6 L/s",
+   "Q_Ls": 6.000000001212678,
+   "T_air_in_C": 32.456,
+   "T_seat_in_C": 25.0,
+   "T_floor_C": 230.0,
+   "T_wall_C": 180.0,
+   "heat_W": {
+    "pan_puts_in": 249.06792938102808,
+    "glass_brings_in": -14.129554023193275,
+    "rim_brings_in": -29.283409197191048,
+    "air_picks_up_inside": 197.66531807935485,
+    "exhaust_above_room": 250.30720951203804
+   },
+   "dome": {
+    "T_C": 77.05921664447112,
+    "T_massavg_C": 73.46078748144356,
+    "dew_point_C": 50.33889787952353,
+    "RH_pct": 34.720178390596054,
+    "dew_point_reviewed_C": 50.33889787952353
+   },
+   "over_food_0_20mm": {
+    "T_C": 99.81412348086837,
+    "dew_point_C": 62.25457090958389,
+    "RH_pct": 21.95774789261774,
+    "wet_bulb_C": 64.12912958416935
+   },
+   "tall_food_40_70mm": {
+    "T_C": 52.02611349338741,
+    "dew_point_C": 36.35515744280474,
+    "RH_pct": 44.43474042387241
+   },
+   "glass": {
+    "inner_mean_C": 52.85788275568954,
+    "inner_max_C": 78.7926885,
+    "inner_edge_max_C": 78.7926885,
+    "outer_mean_C": 51.88984821977754,
+    "outer_max_C": 76.9234444980695,
+    "outer_edge_max_C": 76.9234444980695,
+    "condensation_margin_K": 16.78957782698683,
+    "fume_at_glass": 0.02292721284338465,
+    "jet_to_r_mm": 117.79519769997455
+   },
+   "cartridge_in_C": {
+    "mean": 59.39830439937862,
+    "max": 66.91152830000004
+   },
+   "exhaust_C": 59.8943368155405,
+   "dome_suction_Pa": {
+    "mean": 50.950193836178286,
+    "least": 27.964568176335888
+   },
+   "capture_pct": 99.99866852183328,
+   "flushing_Ls": 2.905596154176363,
+   "dish_max_C": 85.84432600000002,
+   "rim_silicone_max_C": 153.7449014,
+   "food_top_radiant_C": 126.91054722153552
+  }
+ },
+ "founder_table": [
+  {
+   "situation": "Plain glass lid, induction",
+   "food_T": 148.3917428340825,
+   "tall_T": 148.3917428340825,
+   "dew": 91.16224289590207,
+   "dew_range": [
+    85.50856168247599,
+    96.81592410932817
+   ],
+   "RH": 16.08532801960441,
+   "wet_bulb": 91.59006632593221,
+   "glass": "steam condenses on it and drips back",
+   "q_dry": 1543.9722124095947,
+   "q_rad": 836.8382697369346,
+   "q_conv": 707.1339426726599,
+   "q_cond": 27615.542674132448,
+   "T_rad": 138.50416901343357,
+   "heat_removed": "none by air (only through the glass)",
+   "source": "1-D model (fan off), V2_design_spec.md 6.3 dew point 86-97 C"
+  },
+  {
+   "situation": "Plain glass lid, gas medium flame",
+   "food_T": 169.78973201316074,
+   "tall_T": 169.78973201316074,
+   "dew": 91.16224289590207,
+   "dew_range": [
+    85.50856168247599,
+    96.81592410932817
+   ],
+   "RH": 9.306404121815696,
+   "wet_bulb": 91.74008093586355,
+   "glass": "steam condenses on it and drips back",
+   "q_dry": 2231.8990638234936,
+   "q_rad": 1353.5812077182077,
+   "q_conv": 878.317856105286,
+   "q_cond": 27615.542674132448,
+   "T_rad": 170.79112703008877,
+   "heat_removed": "none by air (only through the glass)",
+   "source": "1-D model (fan off) with the gas pan and glass-outside condition"
+  },
+  {
+   "situation": "Plain glass lid, gas high flame",
+   "food_T": 191.8974319341005,
+   "tall_T": 191.8974319341005,
+   "dew": 91.16224289590207,
+   "dew_range": [
+    85.50856168247599,
+    96.81592410932817
+   ],
+   "RH": 5.606571740013067,
+   "wet_bulb": 91.88957296674484,
+   "glass": "steam condenses on it and drips back",
+   "q_dry": 3189.7635603519057,
+   "q_rad": 2134.5841048791017,
+   "q_conv": 1055.179455472804,
+   "q_cond": 27615.542674132448,
+   "T_rad": 209.23202913562523,
+   "heat_removed": "none by air (only through the glass)",
+   "source": "1-D model (fan off) with the gas pan and glass-outside condition"
+  },
+  {
+   "situation": "PanHalo, induction, Medium",
+   "case": "fix_cpl_Q4",
+   "food_T": 113.52015033733039,
+   "tall_T": 59.3129977401494,
+   "dew": 70.05598481050265,
+   "dew_dome": 57.86015489715044,
+   "RH": 19.405375358897714,
+   "wet_bulb": 71.54627279840088,
+   "glass": "clear (20 K above the dew point)",
+   "washed": true,
+   "q_dry": 1032.795698000867,
+   "q_rad": 716.4394405307784,
+   "q_conv": 316.3562574700886,
+   "q_cond": 677.468797447948,
+   "T_rad": 129.77551194895278,
+   "T_dome": 87.06604573641903,
+   "dew_food_top": 63.662644831045554,
+   "T_air_in": 36.67,
+   "T_exh": 68.3487900513822,
+   "heat_removed": "153 W picked up inside",
+   "pickup_W": 152.875546445015,
+   "pan_W": 208.9551694667935,
+   "glass_in_W": -17.50729008726583,
+   "source": "fix study coupled CFD `fix_cpl_Q4`"
+  },
+  {
+   "situation": "PanHalo, gas medium flame, Medium, V2",
+   "case": "gas_iM_Q4_c2",
+   "food_T": 177.26368801001342,
+   "tall_T": 146.1601180564736,
+   "dew": 71.72790325286167,
+   "dew_dome": 60.118186131780874,
+   "RH": 3.5711281631480656,
+   "wet_bulb": 74.83035945000265,
+   "glass": "clear (99 K above the dew point)",
+   "washed": true,
+   "q_dry": 2503.4977207468664,
+   "q_rad": 1626.395346383223,
+   "q_conv": 877.1023743636433,
+   "q_cond": 1118.2561735781526,
+   "T_rad": 185.33547194003194,
+   "T_dome": 162.21461086709917,
+   "dew_food_top": 65.64975921544891,
+   "T_air_in": 132.731,
+   "T_exh": 151.77619590724595,
+   "heat_removed": "79 W picked up inside",
+   "pickup_W": 78.58457876264052,
+   "pan_W": 117.22490621238248,
+   "glass_in_W": -22.79777305839489,
+   "source": "this study, coupled CFD"
+  },
+  {
+   "situation": "PanHalo, gas medium flame, Medium, visor",
+   "case": "gas_iMv_Q4",
+   "food_T": 154.63741475261645,
+   "tall_T": 111.51733720770795,
+   "dew": 71.36392106643439,
+   "dew_dome": 59.37918851162078,
+   "RH": 6.14672222622074,
+   "wet_bulb": 73.91841249929385,
+   "glass": "clear (63 K above the dew point)",
+   "washed": true,
+   "q_dry": 2048.851582579438,
+   "q_rad": 1374.4922849146487,
+   "q_conv": 674.3592976647892,
+   "q_cond": 998.4017079533961,
+   "T_rad": 171.95733258605236,
+   "T_dome": 134.2864408790553,
+   "dew_food_top": 65.13513345456374,
+   "T_air_in": 90.048,
+   "T_exh": 119.62205444811724,
+   "heat_removed": "124 W picked up inside",
+   "pickup_W": 124.03924866436799,
+   "pan_W": 154.33575452212403,
+   "glass_in_W": -9.070439527118662,
+   "source": "this study, coupled CFD"
+  },
+  {
+   "situation": "PanHalo, gas high flame, Medium, V2",
+   "case": "gas_iH_Q4_c2",
+   "food_T": 231.53193577039667,
+   "tall_T": 220.97728497970274,
+   "dew": 72.2556241996474,
+   "dew_dome": 61.08134611662592,
+   "RH": 1.195091033572927,
+   "wet_bulb": 76.56864755737683,
+   "glass": "clear (168 K above the dew point)",
+   "washed": true,
+   "q_dry": 3968.2354281055104,
+   "q_rad": 2619.2167063516126,
+   "q_conv": 1349.0187217538978,
+   "q_cond": 1293.447450321101,
+   "T_rad": 229.11881018740485,
+   "T_dome": 226.1548915707349,
+   "dew_food_top": 66.37088624836218,
+   "T_air_in": 221.887,
+   "T_exh": 222.41732055941725,
+   "heat_removed": "-6 W picked up inside",
+   "pickup_W": -6.022068851624444,
+   "pan_W": 53.402353744102086,
+   "glass_in_W": -41.17874343133361,
+   "source": "this study, coupled CFD"
+  }
+ ],
+ "plain_lid": {
+  "induction": {
+   "T_gas_C": 148.3917428340825,
+   "T_glass_in_C": 121.88266815751543,
+   "T_glass_out_C": 117.44529404343075,
+   "T_module_C": 155.12566986935173,
+   "pan_heat_W": 86.29542385014602,
+   "dew_point_C_by_exchange_Lps": {
+    "0.05": 96.81592410932817,
+    "0.1": 94.04250477046595,
+    "0.19": 89.78341619824963,
+    "0.3": 85.50856168247599
+   },
+   "dew_point_range_C": [
+    85.50856168247599,
+    96.81592410932817
+   ],
+   "note": "glass outside: 25 C room, h 12 W/m2K",
+   "method": "1-D model, panhalo_model.fan_off_state and v2_final.plain_lid_moisture (estimate)"
+  },
+  "gas_medium": {
+   "T_gas_C": 169.78973201316074,
+   "T_glass_in_C": 162.20504938592066,
+   "T_glass_out_C": 158.47717191901384,
+   "T_module_C": 179.37720467425692,
+   "pan_heat_W": 72.49749879630335,
+   "dew_point_C_by_exchange_Lps": {
+    "0.05": 96.81592410932817,
+    "0.1": 94.04250477046595,
+    "0.19": 89.78341619824963,
+    "0.3": 85.50856168247599
+   },
+   "dew_point_range_C": [
+    85.50856168247599,
+    96.81592410932817
+   ],
+   "note": "glass outside: flame-gas layer h_c 13.9 W/m2K, T_ref 187 C, radiation h_r 10 W/m2K to 25 C: T_eff 119 C",
+   "method": "1-D model, panhalo_model.fan_off_state and v2_final.plain_lid_moisture (estimate)"
+  },
+  "gas_high": {
+   "T_gas_C": 191.8974319341005,
+   "T_glass_in_C": 211.85016560443984,
+   "T_glass_out_C": 209.93904134149912,
+   "T_module_C": 206.6138926668106,
+   "pan_heat_W": 37.16635926740396,
+   "dew_point_C_by_exchange_Lps": {
+    "0.05": 96.81592410932817,
+    "0.1": 94.04250477046595,
+    "0.19": 89.78341619824963,
+    "0.3": 85.50856168247599
+   },
+   "dew_point_range_C": [
+    85.50856168247599,
+    96.81592410932817
+   ],
+   "note": "glass outside: flame-gas layer h_c 15.8 W/m2K, T_ref 297 C, radiation h_r 10 W/m2K to 25 C: T_eff 191 C",
+   "method": "1-D model, panhalo_model.fan_off_state and v2_final.plain_lid_moisture (estimate)"
+  }
+ },
+ "fan_1d": {
+  "M_Q4": {
+   "T_in_C": 132.731,
+   "T_exh_C": 151.77619590724595,
+   "Q_nominal_Lps": 4.000000000767927,
+   "Q_at_induction_rpm_Lps": {
+    "Q3": 2.105571091308819,
+    "Q4": 2.7964512788499065,
+    "Q6": 4.220300443213992
+   },
+   "hold": {
+    "rpm": 6031.63899805304,
+    "P_W": 4.527947886335937,
+    "noise_dBA": 52.11114133690149,
+    "reached": true,
+    "within_8W": true
+   },
+   "max_flow_Lps": 5.1725537034893385,
+   "max_flow_limit": "8 W power limit"
+  },
+  "Mv_Q4": {
+   "T_in_C": 90.048,
+   "T_exh_C": 119.62205444811724,
+   "Q_nominal_Lps": 4.000000000636019,
+   "Q_at_induction_rpm_Lps": {
+    "Q3": 2.464620252987969,
+    "Q4": 3.2269784939986557,
+    "Q6": 4.779139175954765
+   },
+   "hold": {
+    "rpm": 5503.827123164282,
+    "P_W": 3.7496213438529287,
+    "noise_dBA": 50.122613517419126,
+    "reached": true,
+    "within_8W": true
+   },
+   "max_flow_Lps": 5.61190872848251,
+   "max_flow_limit": "8 W power limit"
+  },
+  "H_Q4": {
+   "T_in_C": 221.887,
+   "T_exh_C": 222.41732055941725,
+   "Q_nominal_Lps": 4.000000000597724,
+   "Q_at_induction_rpm_Lps": {
+    "Q3": 1.490879182542126,
+    "Q4": 2.062698800629762,
+    "Q6": 3.245139952513395
+   },
+   "hold": {
+    "rpm": 7211.755379345506,
+    "P_W": 6.53835755427987,
+    "noise_dBA": 55.99142366908827,
+    "reached": true,
+    "within_8W": true
+   },
+   "max_flow_Lps": 4.151924831577002,
+   "max_flow_limit": "fan speed limit 7400 rpm"
+  },
+  "Hv_Q4": {
+   "T_in_C": 179.152,
+   "T_exh_C": 190.9797365963551,
+   "Q_nominal_Lps": 4.000000000857284,
+   "Q_at_induction_rpm_Lps": {
+    "Q3": 1.7431729896793116,
+    "Q4": 2.3604869797454353,
+    "Q6": 3.6450740566553494
+   },
+   "hold": {
+    "rpm": 6679.3506263819145,
+    "P_W": 5.584582348752128,
+    "noise_dBA": 54.32608640890459,
+    "reached": true,
+    "within_8W": true
+   },
+   "max_flow_Lps": 4.618493414703461,
+   "max_flow_limit": "fan speed limit 7400 rpm"
+  },
+  "ind_Q3": {
+   "T_in_C": 41.02,
+   "T_exh_C": 76.55234511514817,
+   "Q_nominal_Lps": 3.000000000483549,
+   "Q_at_induction_rpm_Lps": {
+    "Q3": 3.0520148575084485,
+    "Q4": 3.9172495056573635,
+    "Q6": 5.681212269558333
+   },
+   "hold": {
+    "rpm": 3935.95546305981,
+    "P_W": 1.5673982453289,
+    "noise_dBA": 42.84188308963504,
+    "reached": true,
+    "within_8W": true
+   },
+   "max_flow_Lps": 6.273355389488126,
+   "max_flow_limit": "8 W power limit"
+  },
+  "ind_Q4": {
+   "T_in_C": 36.67,
+   "T_exh_C": 68.3487900513822,
+   "Q_nominal_Lps": 4.000000000696805,
+   "Q_at_induction_rpm_Lps": {
+    "Q3": 3.1769486096880892,
+    "Q4": 4.062252719511831,
+    "Q6": 5.87077718981154
+   },
+   "hold": {
+    "rpm": 4688.248164239077,
+    "P_W": 2.704385490292417,
+    "noise_dBA": 46.63990392320114,
+    "reached": true,
+    "within_8W": true
+   },
+   "max_flow_Lps": 6.4108642334809005,
+   "max_flow_limit": "8 W power limit"
+  },
+  "ind_Q6": {
+   "T_in_C": 32.456,
+   "T_exh_C": 59.8943368155405,
+   "Q_nominal_Lps": 6.000000001212678,
+   "Q_at_induction_rpm_Lps": {
+    "Q3": 3.3090100807207508,
+    "Q4": 4.218323830806106,
+    "Q6": 6.050289999420116
+   },
+   "hold": {
+    "rpm": 6225.859693833789,
+    "P_W": 6.4736906756846695,
+    "noise_dBA": 52.79934077037932,
+    "reached": true,
+    "within_8W": true
+   },
+   "max_flow_Lps": 6.55752097849051,
+   "max_flow_limit": "8 W power limit"
+  }
+ },
+ "induction_rpm": {
+  "Q3": 3981.5265869294803,
+  "Q4": 4741.333108565639,
+  "Q6": 6267.098988733682
+ },
+ "coupling_checks": {
+  "M_Q4": {
+   "d_makeup_K": 0.2242920285535206,
+   "d_exhaust_K": -0.00019590724593854247,
+   "d_Tref_K": null,
+   "agree": true,
+   "last_interior": "gas_iM_Q4_c2",
+   "last_exterior": "gas_cx_M_Q4_c2"
+  },
+  "H_Q4": {
+   "d_makeup_K": 0.2983468053353704,
+   "d_exhaust_K": -0.00032055941724706827,
+   "d_Tref_K": null,
+   "agree": true,
+   "last_interior": "gas_iH_Q4_c2",
+   "last_exterior": "gas_cx_H_Q4_c2"
+  }
+ },
+ "speed_rule": {
+  "n": 1.1154722011877012,
+  "max_rel_err": 0.0069327771610826075,
+  "points": [
+   "M_Q4",
+   "Mv_Q4",
+   "H_Q4",
+   "Hv_Q4"
+  ]
+ },
+ "issues_for_lead": [
+  "The founder's \"remove the heat\" is not met on gas in the modelled worst case: with the V2 exterior the dome air is 162 C on a medium flame and 226 C on a high flame (87 C on induction, about 170 / 192 C under a plain lid); on a high flame the air leaves the dome as hot as it came in. The visor intake (d2b) lowers the medium-flame dome to 134 C. Nothing inside the lid can take away heat that arrives as hot air; only an intake that breathes cooler air, or a range hood, can.",
+  "\"Not steam the meat\" is met on gas while the fan runs: dome dew point 60 / 61 C (medium / high flame), relative humidity over the food a few per cent, the glass 99 K or more above its dew point. It is lost as soon as the fan stops: every protection rule that stops the fan on gas (P1: exhaust about 100 to 125 C, hat 105 to 115 C, intake 120 C; V2: plate thermostat 150 C) turns the lid into a plain lid that traps steam. The steady exhaust on a medium flame (152 C, V2; 120 C, visor) is above all of these. The gas rules should step up and warn, and stop only for what the fan cannot fix.",
+  "The air entering the cartridge on gas is 151 C (V2) and 119 C (visor) on a medium flame, 222 / 191 C on a high flame, against the 120 C continuous rating of the cartridge cap and potting (spec 9.4). A gas-capable cartridge needs a hot-side rating of about 160 C (medium flame, V2) to 230 C (high flame); glass-fibre media with silicone potting (research R5) is the route.",
+  "The fan holds a speed, not a flow: on gas the Medium speed moves about 2.8 L/s (medium flame) and 2.1 L/s (high flame) instead of 4 (1-D model). Every number of this report holds the flow; that needs a firmware rule rpm = rpm_set x (T_exhaust / T_set)^1.12 (T in kelvin), about 6032 rpm, 4.5 W and 52 dBA at Medium on a medium flame. 6 L/s cannot be held on gas within 8 W; P1's 2 A battery limit gives less again.",
+  "The exhaust on gas is lower than the exterior study estimated (152 instead of 172 C on a medium flame, 222 instead of 263 C on a high flame), because hot incoming air picks up less heat in the dome. With the real exhaust the coupled exterior runs put the air round the grip head at 119 C (medium) and 194 C (high) instead of 130 / 218 C (adiabatic head, no radiation). proto/docs/P1_gas_thermal.md took an interim version of this study; its parts table should be re-read against the final gas_interior.json.",
+  "Hot surfaces on gas: inner glass 144 C mean (163 C hottest) on a medium flame and 212 C (217 C) on a high flame; the outside of the glass is within a few kelvin of it. The silicone rim inside reaches 234 / 288 C where it meets the pan and the hot seepage: on a high flame that is above the 230 C rating (250 C intermittent). The drip dish 170 / 229 C.",
+  "On gas the top of the food is cooked from above: hot dry air (177 C over the food on a medium flame) and hot glass give a food top at 60 C about +2.5 kW/m2 of dry heat, against ? in an open pan. It does not steam it, but it bakes it; the founder and the guide should say so (good for thick pieces and drying the surface; thin or delicate food overcooks on top).",
+  "The visor intake helps everything inside (medium flame, Medium: dome 134 instead of 162 C, cartridge 119 instead of 151 C) but costs about 80 to 100 g on a lid that is at about 1,100 g against a 1,120 g limit, covers the glass and must stand 135 to 240 C. A decision for the lead and the founder; for P1 it is the clip-on test part of brief 10.6.",
+  "All of this is the model's worst case (axisymmetric, still air, a closed ring of flame gas). The founder's thermometer test (brief 10.5 item 11; model about 129 C above the knob on a medium flame) and the P1 gas test with the extra logging of section 4.7 decide how much of it applies to a real kitchen."
+ ],
+ "limits": [
+  "Axisymmetric, steady, still air. Outside, the flue gas rises as a closed ring and lies on the dome all round; a real hob (pan handle, other burners, a cook, draughts, a flickering, leaning plume) breaks the ring for some of the time, so the air the lid breathes is probably cooler than here most of the time and hotter when the plume leans onto the lid. The exterior study's draught case (0.3 m/s up) changed nothing; a sideways draught cannot be modelled. Inside, no start-up transient.",
+  "Coupled at the fresh-air inlet and the glass only. The interior takes the exterior's mean make-up temperature and water, the gas reference temperature and heat-transfer coefficient of the flame-gas layer on the outer glass (h_c from one pair of runs per flame, used for both exteriors and every fan speed), the outer lip temperature and the gas at the seat; the exterior takes the interior's exhaust, outer glass and rim. The outer glass radiates to a 25 C room in both models, also under the visor disc (which in reality it would see at 130 to 240 C): the glass under the visor is a little cooler here than it would be.",
+  "The burner is a box with a fixed output (exterior study): edge temperature, flow and composition rest on an assumed efficiency and air ratio; the pan floor and wall temperatures are fixed estimates (230 / 250 C). A thin steel pan would run its upper wall at a different temperature.",
+  "One gas, air properties everywhere (cp 1010 J/kgK, as all earlier runs); no gas radiation (the CO2 and water in the dome are dilute; the 3 % CO2 and 8 % water of the flue gas outside would add some radiation onto the glass).",
+  "Water is passive: no condensation, latent heat or steam buoyancy (on gas the dome is 80 to 160 K above its dew point, so nothing condenses inside the lid; the plain lid rows, which do condense, are the 1-D model). The food's water enters evenly over the floor, so the humidity of the lowest layer is a model artefact in its detail.",
+  "The food is not modelled. \"Over the food\" is the air where food would be; the heat into the top of a food is a separate estimate (h 8 W/m2K, emissivity 0.9, a food top at 60 C).",
+  "Mass flows are held at 3 / 4 / 6 L/s (room-air equivalent). The fan cannot hold them on gas at its induction speeds; section 3 gives the 1-D model's estimate of what it really delivers and two CFD cases at those lower flows.",
+  "Mesh: the fix study's interior mesh (its finer-mesh check moved flushing by about 5 % on the same pattern). A finer mesh was not re-run for gas.",
+  "Parts are adiabatic where the fix study made them so (hub, nut, cap, drum, cartridge walls): they sit at the temperature of the air washing them. The fan and its motor, the fan board, the head and the battery are not in the interior model.",
+  "Nothing is measured. The Rev A / P1 gas test (spec A10) is the real check; section 4 lists what it must log."
+ ]
+}

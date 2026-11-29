@@ -1,0 +1,6 @@
+"Value","Reference","Footprint","LCSC","Qty","MPN","Manufacturer","JLC_Tier","LCSC_Status","JLC_Assemble","JLC_Rotation"
+"100nF","C1","Capacitor_SMD:C_0402_1005Metric","C1525","1","CL05B104KO5NNNC","Samsung Electro-Mechanics","basic","unverified (recalled; check jlcpcb.com/parts before ordering)","","0"
+"DRUM CABLE (to fan board E2-J5)","J1","sensor:PicoBlade_53261-0571_EdgeMouth","C392176","1","53261-0571","Molex","extended","unverified (seen in a web search by the fan-board job 2026-11-28; check jlcpcb.com/parts before ordering)","","0"
+"INTAKE PROBE (M-E04)","J2","sensor:PicoBlade_53261-0271_EdgeMouth","C177225","1","53261-0271","Molex","extended","unverified (seen in a web search by the fan-board job 2026-11-28; check jlcpcb.com/parts before ordering)","","0"
+"10k B3380 NTC","RT1","sensor:NTC_0402_NCU15","C333993","1","NCU15XH103F6SRC","Murata","extended","unverified (seen in a web search 2026-11-28; check jlcpcb.com/parts before ordering)","","0"
+"TMAG5231C1DQDMRR","U1","sensor:TMAG5231_X2SON-4_DMR0004A","C5220594","1","TMAG5231C1DQDMRR","Texas Instruments","extended","unverified (seen in a web search 2026-11-28; check jlcpcb.com/parts before ordering)","","0"

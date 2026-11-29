@@ -1,0 +1,68 @@
+jlc_fab: /home/user/panhalo/proto/pcb/probe_board/P1_M-E04_probe-board.kicad_pro
+  PASS  [rules] rules file parses: 11 rules
+  PASS  [rules] rules file matches tools/jlc/jlcpcb_2layer.kicad_dru: missing: none; changed: none; project-only rules: none
+  PASS  [rules] board-setup minimums not looser than jlc_rules.json: all at or above
+  PASS  [schematic] ERC (errors and warnings): 0 findings
+  PASS  [board] DRC (errors and warnings): 0 findings
+  PASS  [board] DRC: every connection routed: 0 unconnected
+  PASS  [board] DRC: board matches schematic: 0 differences
+  PASS  [rules] rules canary: DRC applies the custom JLC rules: seeded fault (free 0.25 mm GND track added (GND net created in the copy: the board has none)) was caught
+  PASS  [board] copper layers: 2 in the board, 2 expected
+  PASS  [board] drill/place origin at the outline's bottom-left corner: origin (100.0, 104.0); outline left 100.0, bottom 104.0; board 22.0 x 8.0 mm
+  PASS  [board] copper pours filled: 0 pours, 0 unfilled
+  PASS  [gerbers] gerber files present: missing: none; unexpected: none
+  PASS  [gerbers] outline size and origin: Gerber outline 22.000 x 8.000 mm from (0.000, 0.000); board file 22.000 x 8.000 mm from (0, 0)
+  PASS  [gerbers] top copper: copper to board edge: closest copper 0.350 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)
+  PASS  [gerbers] top copper: thinnest drawn line: line widths used: [0.15] mm (rule min 0.15 mm)
+  PASS  [gerbers] bottom copper: copper to board edge: closest copper 2.100 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)
+  PASS  [gerbers] bottom copper: thinnest drawn line: line widths used: [0.15] mm (rule min 0.15 mm)
+  PASS  [gerbers] top paste layer matches SMD parts: 6 paste openings; 2 SMD parts on top
+  PASS  [gerbers] drill files present: P1_M-E04_probe-board-NPTH.drl, P1_M-E04_probe-board-PTH.drl
+  PASS  [gerbers] hole count equals the board's: 2 holes in the drill files, 2 in the board file (2 plated, 0 plain)
+  PASS  [gerbers] every board hole is in the drill files at the same place, size and plating: unmatched: none
+  PASS  [gerbers] drill sizes within the rules: sizes [0.3] mm; smallest plated 0.3, smallest plain None; rules: plated >= 0.3, plain >= 0.5, all <= 6.3
+  PASS  [gerbers] every hole inside the outline: 0 outside
+  PASS  [gerbers] zip for upload: P1_M-E04_probe-board_gerbers.zip: P1_M-E04_probe-board-B_Cu.gbl, P1_M-E04_probe-board-B_Mask.gbs, P1_M-E04_probe-board-B_Paste.gbp, P1_M-E04_probe-board-B_Silkscreen.gbo, P1_M-E04_probe-board-Edge_Cuts.gm1, P1_M-E04_probe-board-F_Cu.gtl, P1_M-E04_probe-board-F_Mask.gts, P1_M-E04_probe-board-F_Paste.gtp, P1_M-E04_probe-board-F_Silkscreen.gto, P1_M-E04_probe-board-NPTH.drl, P1_M-E04_probe-board-PTH.drl
+  PASS  [bom] every assembled part has an LCSC number: 2 parts in 2 lines; missing or malformed: none
+  WARN  [bom] LCSC numbers checked against jlcpcb.com/parts: 2 not marked verified: J1, RT1 (stock, price and the part behind each number must be confirmed on the website)
+  INFO  [bom] basic vs extended parts: 0 basic lines, 2 extended or unmarked (JLC charges a set-up fee per extended part type; recalled, about USD 3 each)
+  PASS  [bom] BOM and board hold the same parts: only in BOM: none; only on board: none
+  PASS  [bom] LCSC numbers the same in schematic and board: all equal (update the board from the schematic if not)
+  PASS  [cpl] placement file and JLC BOM hold the same parts: 2 placed; only in BOM: none; only placed: none
+  PASS  [cpl] every placement inside the board outline: outside: none (origin at the bottom-left corner, mm, Y up)
+  PASS  [cpl] all parts on one side: bottom-side parts: none (JLC's economic assembly places one side; recalled)
+  PASS  [cpl] through-hole parts in the JLC order: none: JLC fits these only on its standard assembly service, at extra cost per joint (recalled); otherwise mark JLC_Assemble = no and solder by hand
+  WARN  [cpl] parts whose footprint origin is not the pad centre: J1: origin (19.40, 4.00), pad centre (18.80, 4.00), used origin. Check each in JLC's placement preview; correct with JLC_Offset
+  WARN  [cpl] orientation to confirm in JLC's placement preview: 2 parts with a polarity or pin 1: J1 90, RT1 0. JLC's own footprints often differ from KiCad's by 90 or 180 degrees; fix with the JLC_Rotation field, never by hand in the CSV
+  PASS  [step] every assembled part has a 3D model file: missing: none
+  PASS  [step] STEP export without missing-model messages: 0.24 MB
+  PASS  [step] STEP imports into CadQuery: 3 solids, CadQuery 2.8.0
+  PASS  [step] one solid or more per part model, plus the board: 3 solids for 2 part models + 1 board
+  PASS  [step] box covers the board outline: STEP box 22.00 x 8.00 x 4.20 mm (x 0.00..22.00, y -0.00..8.00, z 0.00..4.20); board 22.00 x 8.00 mm
+  PASS  [step] board body size and thickness: largest solid 22.00 x 8.00 x 0.710 mm, z 0.000..0.710; expected the dielectric, 0.710 mm (KiCad default (no stack-up in the board file)). KiCad's STEP body leaves out copper and mask: the real board is 0.8 mm nominal, so CAD fits must use the full thickness and its tolerance
+  PASS  [step] board corner at the origin (same frame as the placement file): board body from (0.00, -0.00); expected (0, 0): exported with --drill-origin
+  PASS  [step] every part's model sits at its placement position: parts with no model solid over their position: none
+  INFO  [step] tallest part above the board top: 3.49 mm above the top face; 0.00 mm below the bottom face (leads, pegs)
+jlc_fab: PASS with items for a person to check ({'PASS': 39, 'WARN': 3, 'FAIL': 0, 'INFO': 2}) -> /home/user/panhalo/proto/pcb/probe_board/reports/fab_report.md
+  PASS  [rules] panel rule file equals tools/jlc/jlcpcb_2layer.kicad_dru: identical
+  PASS  [panel] DRC with the JLC rules (errors and warnings): 0 findings
+  PASS  [panel] DRC: every connection routed: 0 unconnected
+  PASS  [panel] drill/place origin at the panel's bottom-left corner: panel 35.9997 x 51.9996 mm
+  PASS  [gerbers] gerber files present: missing: none; unexpected: none
+  PASS  [gerbers] outline size and origin: Gerber outline 36.000 x 52.000 mm from (0.000, 0.000); board file 36.000 x 52.000 mm from (0, 0)
+  PASS  [gerbers] top copper: copper to board edge: closest copper 2.000 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)
+  PASS  [gerbers] top copper: thinnest drawn line: line widths used: [0.15] mm (rule min 0.15 mm)
+  PASS  [gerbers] bottom copper: copper to board edge: closest copper 2.000 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)
+  PASS  [gerbers] bottom copper: thinnest drawn line: line widths used: [0.15] mm (rule min 0.15 mm)
+  PASS  [gerbers] top paste layer matches SMD parts: 24 paste openings; 11 SMD parts on top
+  PASS  [gerbers] drill files present: P1_M-E04_probe-board_panel-NPTH.drl, P1_M-E04_probe-board_panel-PTH.drl
+  PASS  [gerbers] hole count equals the board's: 60 holes in the drill files, 60 in the board file (8 plated, 52 plain)
+  PASS  [gerbers] every board hole is in the drill files at the same place, size and plating: unmatched: none
+  PASS  [gerbers] drill sizes within the rules: sizes [0.3, 0.5, 1.152] mm; smallest plated 0.3, smallest plain 0.5; rules: plated >= 0.3, plain >= 0.5, all <= 6.3
+  PASS  [gerbers] every hole inside the outline: 0 outside
+  PASS  [gerbers] zip for upload: P1_M-E04_probe-board_panel_gerbers.zip: 11 files
+  PASS  [panel] mouse-bite holes 0.5 mm, centred 0.25 mm inside a board's edge: 48 holes; wrong: none
+  PASS  [cpl] panel placement = the single board's, 4 times, shifted by each board's place: 8 placements, 4 boards, rotations equal
+  PASS  [bom] panel BOM: the single board's part numbers: 2 lines, 8 parts: C333993 x4; C177225 x4
+  WARN  [bom] LCSC numbers checked against jlcpcb.com/parts: none verified yet (as the single board's)
+panel_fab: {'PASS': 20, 'WARN': 1, 'FAIL': 0} -> /home/user/panhalo/proto/pcb/probe_board/panel/reports/panel_report.md

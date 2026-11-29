@@ -1,0 +1,4629 @@
+{
+ "checks": [
+  {
+   "cat": "0 sources",
+   "name": "params agree with the lid numbers file and the architecture's check script",
+   "value": 203,
+   "unit": "values",
+   "requirement": "all agree",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "0 sources",
+   "name": "modules pending (not written yet)",
+   "value": "none",
+   "unit": "",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-D02:seat-ring / BP-17:rim-screws",
+   "value": 203.97575701595048,
+   "unit": "mm3",
+   "requirement": "allowed: the 12 M3 screws thread into the seat ring (tapped holes modelled at tap-drill size) [lid]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-H02:clamp-nut / BP-50(lid):lock-screw",
+   "value": 6.6381305429572794,
+   "unit": "mm3",
+   "requirement": "allowed: the lock screw threads into its lump (tapped hole modelled at tap-drill size) [lid]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-T01:drum-top / M-T02:hat",
+   "value": 0.4250498044863579,
+   "unit": "mm3",
+   "requirement": "allowed: three crush ribs 0.4 proud in the skin opening grip the hat flange (class R, 0.1 squeeze) [arch 3.4]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-T02:hat / BP-16:fan-board-screws",
+   "value": 22.289599877219565,
+   "unit": "mm3",
+   "requirement": "allowed: the fan-board screws thread into the hat posts (tapped holes modelled at tap-drill size)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "BP-50:motor / BP-59:motor-screws",
+   "value": 25.76105975943631,
+   "unit": "mm3",
+   "requirement": "allowed: the M2 screws thread into the motor's base (engagement)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "BP-50:motor / BP-59:cup-screws",
+   "value": 8.897972928681826,
+   "unit": "mm3",
+   "requirement": "allowed: the bell-face screws thread into the motor's bell (engagement)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-FW03:hub-cup / BP-59:clamp-screws",
+   "value": 5.089380098815463,
+   "unit": "mm3",
+   "requirement": "allowed: the clamp screws thread into the cup flange (tapped holes modelled at tap-drill size)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-FW03:hub-cup / M-FW02:wheel",
+   "value": 0.2395835411499343,
+   "unit": "mm3",
+   "requirement": "allowed: three crush ribs of the wheel's bore on the cup's spigot (class R) [FIT-16]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-FW05:clamp-ring / M-FW02:wheel",
+   "value": 19.293661053789645,
+   "unit": "mm3",
+   "requirement": "allowed: the clamp ring squeezes the nylon hub ring 0.05 by design; its pins bear on the cup flange [FIT-26; P-7]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "BP-54:head-cable / M-E01:head-board",
+   "value": 1.8735666666667172,
+   "unit": "mm3",
+   "requirement": "allowed: the cable's J5 plug mated in the head board's vertical socket (its contacts enter the socket) [harness]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "BP-55:supply-wires / M-E01:head-board",
+   "value": 0.544133165061893,
+   "unit": "mm3",
+   "requirement": "allowed: the stripped wire ends pushed into the push-in terminal J3 (by design) [harness]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "pairs over 0.02 mm3 (66 parts, 269 pairs with touching boxes tested, 89 s)",
+   "value": 0,
+   "unit": "pairs",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "step L5: glass dome lifts out of the seat ring (tube, top ring and hub off); worst common volume (at None mm)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "step L7: top ring lifts off the wall (screws out); worst common volume (at None mm)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "step L8: hub lifts up out of the glass hole (nut and G2 off); worst common volume (at None mm)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "step L9: nut with G2 and G6 down off the hub (lock screw out; thread envelopes); worst common volume (at None mm)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "step L12: carbon plug with its wrap down out of the chimney; worst common volume (at None mm)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "step L14: frame with the pack and band down out of the cap's skirt (basket off); worst common volume (at None mm)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "step L16: basket pulled down off the cartridge (the cord S5, which the bead arcs squeeze 0.4 by design, is left out); worst common volume (at None mm)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "step L17: cartridge: turn 20 deg to unlock, then down out of the nut (the full path with the lift is in L4); worst common volume (at None mm)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "  control: the same move without the turn must collide (the bayonet holds)",
+   "value": 4.541393287366647,
+   "unit": "mm3",
+   "requirement": "> 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "step D6: drum (whole upper lid) off the hub: press 0.5, turn 30 deg back, lift; worst common volume (at None mm)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "  control: the same move without the turn must collide (the bayonet holds)",
+   "value": 197.00403931885967,
+   "unit": "mm3",
+   "requirement": "> 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "step A2: fan group (hat with motor, cup, clamp ring and wheel, before the fan board is fitted at B4) down out of the drum top, once past its 1.5 press fit; worst common volume (at None mm)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "step C5: head board with the top ring lifts off the head; worst common volume (at None mm)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "step C1: head shell off the neck collar; worst common volume (at None mm)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "step D5: lower drum off the drum top (columns unscrewed); worst common volume (at None mm)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "sweep time",
+   "value": 677.2176010608673,
+   "unit": "s",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "3 tool access",
+   "name": "BP-59:motor-screws: straight path for a 1.3 mm key, from above, 25 mm",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "3 tool access",
+   "name": "BP-17:rim-screws: straight path for a 2.0 mm key, from above, 40 mm",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "3 tool access",
+   "name": "BP-16:column-screws: straight path for a 2.0 mm key, from below, 40 mm",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "3 tool access",
+   "name": "BP-50(lid):lock-screw: straight path for a 1.5 mm key, from below, 40 mm",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "3 tool access",
+   "name": "BP-16:fan-board-screws: straight path for a 2.0 mm key, from above, 40 mm",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "3 tool access",
+   "name": "BP-16:collar-screws: straight path for a 2.5 mm key, from above, 40 mm",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "3 tool access",
+   "name": "BP-59:top-ring-screws: straight path for a 1.3 mm key, from above, 40 mm",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "3 tool access",
+   "name": "BP-59:clamp-screws: straight path for a 1.3 mm key, from above, 25 mm",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "3 tool access",
+   "name": "BP-59:cup-screws: straight path for a 1.3 mm key, from below, 30 mm",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "M-H01 / M-D01: hub flange to the glass, normal to it: room for G1 (1.6 squeezed to 1.5 vertically; cone on sphere 1.38-1.43 normal) [lid 4.3]",
+   "value": 1.3850683404920046,
+   "unit": "mm",
+   "requirement": ">= 1.30",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "BP-59:motor-screws / M-E02: motor-screw heads to the fan board (thermal pad 0.35 between boss and board) [arch 3.4]",
+   "value": 0.3500000000000014,
+   "unit": "mm",
+   "requirement": ">= 0.10",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "M-K01 / M-D01: basket to the glass",
+   "value": 7.479692456780774,
+   "unit": "mm",
+   "requirement": ">= 2.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "M-E02 / M-G01: fan board's tallest parts to the head floor's foil [arch 3.5: 0.8 nominal, 0.25 worst]",
+   "value": 0.9050000000000011,
+   "unit": "mm",
+   "requirement": ">= 0.25",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "M-E01 / BP-52:pack: head board underside (RT2, TH1 0.4 tall) to the Jauch pack at its listed 10.5 [arch 5.2: 0.55 with the 10.0 USE pack]",
+   "value": 0.40499999999999403,
+   "unit": "mm",
+   "requirement": ">= 0.30",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "BP-52:pack / M-G01: Jauch pack to the head shell's ribs, stops and wall (class K pocket, 0.5 per side; 0.25 at the end stops) [brief 10.12]",
+   "value": 0.49999999999999645,
+   "unit": "mm",
+   "requirement": ">= 0.30",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "BP-55:supply-wires / BP-52:pack-wires: supply wires and pack wires where both enter the head board's terminals J3 and J2 (they do not cross)",
+   "value": 5.272697556848688,
+   "unit": "mm",
+   "requirement": ">= 0.20",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "M-FW02 / M-FW01: wheel shroud lip to the bellmouth, true least distance [arch 3.4: 1.05 nominal, 0.05 worst]",
+   "value": 1.2999999999999972,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "M-FW02 / M-T01: wheel back plate to the skin at r 40 [arch 3.4: 1.16 nominal; 0.5 feeler at assembly]",
+   "value": 1.3999999999999986,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "M-FW02 / M-T02: wheel back plate to the hat flange [arch 3.4: 1.40 nominal, 0.60 worst]",
+   "value": 1.3999999999999986,
+   "unit": "mm",
+   "requirement": ">= 0.60",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "M-FW03 / M-F01: hub cup floor to the guard [arch 3.4: 3.60 nominal]",
+   "value": 3.5999999999999996,
+   "unit": "mm",
+   "requirement": ">= 3.10",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "M-D05 / M-D01: top ring to the glass, least distance [lid 4.1: 1.77 nominal, 0.61 at the tightest]",
+   "value": 2.0489905729020244,
+   "unit": "mm",
+   "requirement": ">= 0.60",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "M-D02 / M-D01: seat ring to the glass: S2 (1.55) under the edge, the wall 3.8 from the corner [lid 4.1]",
+   "value": 1.550440416987513,
+   "unit": "mm",
+   "requirement": ">= 1.50",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "S3 / M-D05: edge tube under the top ring: room so that the ring closes on metal [lid 4.1: 0.9]",
+   "value": 0.9600000000000009,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "M-H02 / M-H01: nut to hub, pitch-diameter envelopes (flanks 0.12; spokes 1.0 under the sleeve end) [lid 4.4]",
+   "value": 0.11999999999999572,
+   "unit": "mm",
+   "requirement": ">= 0.10",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "M-C02 / M-H02: nozzle ring to the nut's lip [lid 4.6]",
+   "value": 9.703356648603608,
+   "unit": "mm",
+   "requirement": ">= 2.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "M-C01 / M-F01: chimney top to the guard with 3.0 glass (1.25; 0.55 with 2.8 glass while turning) [lid 10]",
+   "value": 1.25,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "motor bell (worst OD 26.6) to the hat pocket wall r 13.8, radial [arch 3.4: 0.8 nominal, 0.6 worst]",
+   "value": 0.5,
+   "unit": "mm",
+   "requirement": ">= 0.40",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "4 clearances",
+   "name": "motor shaft tip with the longest stub (4.2) above the guard top z 10.0 [arch 3.4: 10.6]",
+   "value": 0.6000000000000014,
+   "unit": "mm",
+   "requirement": ">= 0.5",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-D01 glass-dome: thinnest wall of profile 'glass' (at r,z (139.7, -65.43); 1 mm from corners not measured)",
+   "value": 2.9995661538821667,
+   "unit": "mm",
+   "requirement": ">= 2.80 (GLASS)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-D02 seat-ring (CNC_AL): declared wall",
+   "value": 1.1999999999999886,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-D02 seat-ring (CNC_AL): declared hole",
+   "value": 2.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-D02 seat-ring: thinnest wall of profile 'seat ring M-D02' (at r,z (145.5, -68.3); 1 mm from corners not measured)",
+   "value": 1.1999999999999886,
+   "unit": "mm",
+   "requirement": ">= 0.80 (CNC_AL)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-D02 seat-ring: size 329 x 329 x 11 in the CNC_AL envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-D05 top-ring (CNC_AL): declared wall",
+   "value": 2.0,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-D05 top-ring (CNC_AL): declared hole",
+   "value": 3.4,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-D05 top-ring: thinnest wall of profile 'top ring M-D05' (at r,z (140.5, -61.32); 1 mm from corners not measured)",
+   "value": 2.0,
+   "unit": "mm",
+   "requirement": ">= 0.80 (CNC_AL)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-D05 top-ring: size 304 x 304 x 2 in the CNC_AL envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-H01 hub (CNC_AL): declared wall",
+   "value": 0.88,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-H01 hub (CNC_AL): declared hole",
+   "value": 0.0,
+   "unit": "mm",
+   "requirement": ">= 0.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-H01 hub: thinnest wall of profile 'hub well' (at r,z (36.6, -6.0); 1 mm from corners not measured)",
+   "value": 1.1499999999999986,
+   "unit": "mm",
+   "requirement": ">= 0.80 (CNC_AL)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-H01 hub: thinnest wall of profile 'hub sleeve and flange' (at r,z (42.0, 0.5); 1 mm from corners not measured)",
+   "value": 0.8999999999999986,
+   "unit": "mm",
+   "requirement": ">= 0.80 (CNC_AL)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-H01 hub: size 110 x 108 x 11 in the CNC_AL envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-H02 clamp-nut (CNC_AL): declared wall",
+   "value": 0.8,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-H02 clamp-nut (CNC_AL): declared hole",
+   "value": 2.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-H02 clamp-nut: thinnest wall of profile 'clamp nut M-H02' (at r,z (60.78, -9.85); 1 mm from corners not measured)",
+   "value": 0.9500043310758197,
+   "unit": "mm",
+   "requirement": ">= 0.80 (CNC_AL)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-H02 clamp-nut: thinnest wall of profile 'bayonet ring' (at r,z (37.4, -10.8); 1 mm from corners not measured)",
+   "value": 1.8999999999999986,
+   "unit": "mm",
+   "requirement": ">= 0.80 (CNC_AL)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-H02 clamp-nut: size 124 x 124 x 14 in the CNC_AL envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-C01 cap (CNC_AL): declared wall",
+   "value": 0.8,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-C01 cap (CNC_AL): declared hole",
+   "value": 0.0,
+   "unit": "mm",
+   "requirement": ">= 0.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-C01 cap: thinnest wall of profile 'cap with chimney M-C01' (at r,z (73.7, -21.4); 1 mm from corners not measured)",
+   "value": 0.8000000000000007,
+   "unit": "mm",
+   "requirement": ">= 0.80 (CNC_AL)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-C01 cap: size 151 x 151 x 35 in the CNC_AL envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-C02 nozzle-ring (CNC_PLASTIC): declared wall",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.50",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-C02 nozzle-ring (CNC_PLASTIC): declared hole",
+   "value": 0.0,
+   "unit": "mm",
+   "requirement": ">= 0.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-C02 nozzle-ring: size 152 x 152 x 6 in the CNC_PLASTIC envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-C04 filter-frame (CNC_AL): declared wall",
+   "value": 0.8,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-C04 filter-frame (CNC_AL): declared web",
+   "value": 2.0,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-C04 filter-frame: thinnest wall of profile 'filter frame M-C04' (at r,z (70.0, -25.2); 1 mm from corners not measured)",
+   "value": 0.7999999999999972,
+   "unit": "mm",
+   "requirement": ">= 0.80 (CNC_AL)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-C04 filter-frame: size 146 x 146 x 11 in the CNC_AL envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-K01 basket (CNC_AL): declared wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-K01 basket (CNC_AL): declared web",
+   "value": 0.8124617078405976,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-K01 basket (CNC_AL): declared hole",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-K01 basket: thinnest wall of profile 'basket' (at r,z (72.19, -37.57); 1 mm from corners not measured)",
+   "value": 0.999133073092347,
+   "unit": "mm",
+   "requirement": ">= 0.80 (CNC_AL)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-K01 basket: size 149 x 149 x 21 in the CNC_AL envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-FW01 lower-drum (MJF): declared wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-FW01 lower-drum (MJF): declared hole",
+   "value": 5.3,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-FW01 lower-drum: thinnest wall of profile 'lower drum' (at r,z (32.0, 11.0); 1 mm from corners not measured)",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 1.00 (MJF)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-FW01 lower-drum: size 123 x 123 x 18 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-F01 inlet-guard (SHEET): declared hole",
+   "value": 2.4,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-F01 inlet-guard (SHEET): declared wall",
+   "value": 0.5,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-F01 inlet-guard: size 73 x 73 x 0 in the SHEET envelope 800 x 800 x 6",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-F02 inlet-sleeve (MJF): declared wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-F02 inlet-sleeve: thinnest wall of profile 'inlet sleeve' (at r,z (37.0, 6.9); 1 mm from corners not measured)",
+   "value": 1.2000000000000028,
+   "unit": "mm",
+   "requirement": ">= 1.00 (MJF)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-F02 inlet-sleeve: size 77 x 77 x 4 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-S01 column-sleeve (CNC_STEEL): declared wall",
+   "value": 0.9,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-S01 column-sleeve (CNC_STEEL): declared hole",
+   "value": 3.2,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-S01 column-sleeve: size 86 x 80 x 9 in the CNC_STEEL envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-T01 drum-top (MJF): declared wall",
+   "value": 1.2,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-T01 drum-top (MJF): declared hole",
+   "value": 3.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-T01 drum-top: thinnest wall of profile 'drum top' (at r,z (57.85, 24.99); 1 mm from corners not measured)",
+   "value": 1.4912145086761308,
+   "unit": "mm",
+   "requirement": ">= 1.00 (MJF)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-T01 drum-top: size 123 x 123 x 20 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-T02 hat (CNC_AL): declared wall",
+   "value": 1.1999999999999993,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-T02 hat (CNC_AL): declared hole",
+   "value": 2.2,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-T02 hat: size 52 x 52 x 5 in the CNC_AL envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-FW03 hub-cup (CNC_AL): declared wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-FW03 hub-cup (CNC_AL): declared hole",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-FW03 hub-cup: thinnest wall of profile 'hub cup' (at r,z (15.0, 15.4); 1 mm from corners not measured)",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 0.80 (CNC_AL)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-FW03 hub-cup: size 38 x 38 x 10 in the CNC_AL envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-FW05 clamp-ring (CNC_AL): declared wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-FW05 clamp-ring (CNC_AL): declared hole",
+   "value": 2.2,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-FW05 clamp-ring: size 39 x 39 x 2 in the CNC_AL envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-FW02 wheel (MJF): declared wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-FW02 wheel: thinnest wall of profile 'wheel hub and back plate' (at r,z (16.3, 22.3); 1 mm from corners not measured)",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 1.00 (MJF)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-FW02 wheel: thinnest wall of profile 'shroud' (at r,z (38.85, 13.58); 1 mm from corners not measured)",
+   "value": 1.0021733194237816,
+   "unit": "mm",
+   "requirement": ">= 1.00 (MJF)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-FW02 wheel: size 80 x 80 x 11 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G01 head-shell (MJF): declared wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G01 head-shell (MJF): declared hole",
+   "value": 2.4,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G01 head-shell: thinnest wall of profile 'head shell' (at r,z (1.0, 37.0); 1 mm from corners not measured)",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.00 (MJF)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G01 head-shell: size 80 x 80 x 16 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G02 top-ring (CNC_PLASTIC): declared wall",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.50",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G02 top-ring (CNC_PLASTIC): declared hole",
+   "value": 2.2,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G02 top-ring: thinnest wall of profile 'top ring' (at r,z (25.3, 53.1); 1 mm from corners not measured)",
+   "value": 1.4999999999999998,
+   "unit": "mm",
+   "requirement": ">= 1.50 (CNC_PLASTIC)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G02 top-ring: size 80 x 80 x 3 in the CNC_PLASTIC envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G03 button-cap (MJF): declared wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G03 button-cap: size 50 x 47 x 3 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G05 spreader-plate (SHEET): declared wall",
+   "value": 0.5,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G05 spreader-plate (SHEET): declared hole",
+   "value": 2.2,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G05 spreader-plate: size 75 x 74 x 0 in the SHEET envelope 800 x 800 x 6",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-S02 floor-spacer (CNC_STEEL): declared wall",
+   "value": 0.9,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-S02 floor-spacer (CNC_STEEL): declared hole",
+   "value": 3.2,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-S02 floor-spacer: size 58 x 37 x 3 in the CNC_STEEL envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "shadow gap: params (drum foot z 0.3 over the glass at r 61.5, normal) (definition 19.51 [lid 6]; V4 18.93)",
+   "value": 19.506829877593095,
+   "unit": "cm2",
+   "requirement": "within 1 % of the definition",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "under-deck channel r 42: params (definition 17.15 [arch 3.2; lid 6]; V4 17.15)",
+   "value": 17.15309588860027,
+   "unit": "cm2",
+   "requirement": "within 1 % of the definition",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "hub annulus: params = the hub CAD (definition 13.01 [lid 6]; V4 13.17)",
+   "value": 13.010175858896512,
+   "unit": "cm2",
+   "requirement": "within 1 % of the definition",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "air-wash nozzle: params (definition 9.13 [lid 6]; V4 9.25)",
+   "value": 9.127609813841175,
+   "unit": "cm2",
+   "requirement": "within 1 % of the definition",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "seam entry: params (normal width 3.92) (definition 13.77 [arch 3.2]; V4 13.04)",
+   "value": 13.77169428820017,
+   "unit": "cm2",
+   "requirement": "within 1 % of the definition",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "seam exit: params (definition 15.16 [arch 3.2]; V4 14.36)",
+   "value": 15.159463016364962,
+   "unit": "cm2",
+   "requirement": "within 1 % of the definition",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "carbon face: params (definition 33.65 [lid 6]; V4 34.21)",
+   "value": 33.65094399759285,
+   "unit": "cm2",
+   "requirement": "within 1 % of the definition",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "cone open area: CAD (basket: removed volume / wall) (definition 12.89 [lid 4.8, 6]; V4 12.67)",
+   "value": 12.88729869455059,
+   "unit": "cm2",
+   "requirement": "within 1 % of the definition",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "seam entry (the smallest clean-air section)",
+   "value": 13.77,
+   "unit": "cm2",
+   "requirement": ">= 13.0 [arch 3.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "lower lid (its numbers file): shadow gap at the drum foot (z 0.30, no frit); V4 18.93, diff +3.0 %",
+   "value": 19.51,
+   "unit": "cm2",
+   "requirement": "info (lid 6)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "lower lid (its numbers file): inlet path under the drum skirt; V4 17.90, diff +3.2 %",
+   "value": 18.47,
+   "unit": "cm2",
+   "requirement": "info (lid 6)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "lower lid (its numbers file): under-deck channel at r 42; V4 17.15, diff +0.0 %",
+   "value": 17.15,
+   "unit": "cm2",
+   "requirement": "info (lid 6)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "lower lid (its numbers file): hub annulus net of 6 ribs; V4 13.17, diff -1.2 %",
+   "value": 13.01,
+   "unit": "cm2",
+   "requirement": "info (lid 6)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "lower lid (its numbers file): slot inlet r 42, net of 3 spokes and lumps; V4 17.15, diff -1.8 %",
+   "value": 16.84,
+   "unit": "cm2",
+   "requirement": "info (lid 6)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "lower lid (its numbers file): slot at the posts r 58; V4 21.98, diff -0.0 %",
+   "value": 21.98,
+   "unit": "cm2",
+   "requirement": "info (lid 6)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "lower lid (its numbers file): slot upstream of the lip r 74; V4 19.08, diff -0.0 %",
+   "value": 19.08,
+   "unit": "cm2",
+   "requirement": "info (lid 6)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "lower lid (its numbers file): air-wash nozzle 2.0, net of 12 ribs 1.5 wide; V4 9.25, diff -1.3 %",
+   "value": 9.13,
+   "unit": "cm2",
+   "requirement": "info (lid 6)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "lower lid (its numbers file): basket cone: 116 slots 1.5 wide; V4 12.67, diff +1.7 %",
+   "value": 12.89,
+   "unit": "cm2",
+   "requirement": "info (lid 6)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "lower lid (its numbers file): flame-trap mesh face; V4 25.98, diff +0.0 %",
+   "value": 25.98,
+   "unit": "cm2",
+   "requirement": "info (lid 6)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "lower lid (its numbers file): dirty plenum over the dish; V4 30.01, diff -5.6 %",
+   "value": 28.34,
+   "unit": "cm2",
+   "requirement": "info (lid 6)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "lower lid (its numbers file): dirty plenum over the flange r 50; V4 14.61, diff -0.0 %",
+   "value": 14.61,
+   "unit": "cm2",
+   "requirement": "info (lid 6)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "lower lid (its numbers file): clean plenum entry at the carbon rim (10 mm pack); V4 15.03, diff +0.0 %",
+   "value": 15.03,
+   "unit": "cm2",
+   "requirement": "info (lid 6)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "lower lid (its numbers file): clean plenum under the flared mouth; V4 15.52, diff +0.0 %",
+   "value": 15.52,
+   "unit": "cm2",
+   "requirement": "info (lid 6)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "6 flow areas",
+   "name": "lower lid (its numbers file): carbon face dia 66, less 3 magnet bosses; V4 34.21, diff -1.6 %",
+   "value": 33.65,
+   "unit": "cm2",
+   "requirement": "info (lid 6)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "7 heights",
+   "name": "HEAD TOP above the seat plane, nominal, from the model (M-G02 top)",
+   "value": 127.6,
+   "unit": "mm",
+   "requirement": "<= 133.0 limit [brief 10.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "7 heights",
+   "name": "the same against the target",
+   "value": 127.6,
+   "unit": "mm",
+   "requirement": "<= 128 target [brief 10.1]; 127.6 held [brief 10.9]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "7 heights",
+   "name": "worst case: every tolerance that adds height at its limit (lower lid +4.226 from its numbers file)",
+   "value": 132.976,
+   "unit": "mm",
+   "requirement": "<= 133.0 [arch 3.1: 132.98]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "7 heights",
+   "name": "worst case with the design glass 3.0-3.2 (lower lid +3.5)",
+   "value": 132.25,
+   "unit": "mm",
+   "requirement": "<= 133.0 [arch 3.1: 132.25]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "7 heights",
+   "name": "button cap top, nominal (0.2 under the ring)",
+   "value": 127.4,
+   "unit": "mm",
+   "requirement": "<= ring top",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "7 heights",
+   "name": "hat post tops (fan board underside) from the model",
+   "value": 30.6,
+   "unit": "mm",
+   "requirement": "= 30.60 [arch 3.4]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "7 heights",
+   "name": "the one hat file (seat for the published motor height 13.5): ceiling",
+   "value": 1.9499999999999993,
+   "unit": "mm",
+   "requirement": ">= 1.5 [arch 3.4]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "8 joint (brief 10.8 item 2) and boards",
+   "name": "hub top z from the hub model (probe at r 45)",
+   "value": 3.7,
+   "unit": "mm",
+   "requirement": "3.70 [brief 10.8]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "8 joint (brief 10.8 item 2) and boards",
+   "name": "drum lug present at 90 deg, r 51, z 3.6 (lugs 3.0-4.2, r 47.5-55.5)",
+   "value": "yes",
+   "unit": "",
+   "requirement": "yes",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "8 joint (brief 10.8 item 2) and boards",
+   "name": "guard holes over r 29-35",
+   "value": 2.4,
+   "unit": "mm",
+   "requirement": "<= 2.5 [brief 10.8]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "8 joint (brief 10.8 item 2) and boards",
+   "name": "fresh-air seal: sponge r 35.5-37.0 covers the well rim r 35.45-36.6 (overlap)",
+   "value": 1.1000000000000014,
+   "unit": "mm",
+   "requirement": ">= 1.0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "8 joint (brief 10.8 item 2) and boards",
+   "name": "chimney top z / guard underside z with 3.0 mm glass (brief 10.8: 8.25 / 9.5 or higher)",
+   "value": "8.25 / 9.50",
+   "unit": "mm",
+   "requirement": "8.25 / >= 9.5",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "8 joint (brief 10.8 item 2) and boards",
+   "name": "drum lugs z / drum foot z (brief 10.8)",
+   "value": "3.0-4.2 / 0.30",
+   "unit": "mm",
+   "requirement": "3.0-4.2 / 0.30",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "8 joint (brief 10.8 item 2) and boards",
+   "name": "magnets and Hall element: removed by brief 10.12 (the cartridge shows 'locked' by its three sight marks; L-3 ring of pockets gone)",
+   "value": "removed",
+   "unit": "",
+   "requirement": "no magnet, pocket or sensor seat in the model",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "8 joint (brief 10.8 item 2) and boards",
+   "name": "fan board: J4 carries the six-wire head cable, J5 the link plug (loop down through notch N3), J3 the 30 mm wire link; J6 empty [brief 10.13 item 1; REVIEW R-1]; plugs, loop and link modelled",
+   "value": "J4 + J5 + J3 link",
+   "unit": "",
+   "requirement": "interference clean (section 1)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "8 joint (brief 10.8 item 2) and boards",
+   "name": "PicoBlade plug and its 28 AWG bend in front of the J4 mouth (est. plug 7.6 inserted 3.2, R 2.0), checked against every part in section 1",
+   "value": 6.8,
+   "unit": "mm",
+   "requirement": "info (UNCONFIRMED: Molex drawing)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "8 joint (brief 10.8 item 2) and boards",
+   "name": "head board: the unused PH socket J1 (5.5 deep, y -29.75 to -22.15) lies outside the Jauch pack's footprint (y -17.25 to 17.25)",
+   "value": 4.899999999999995,
+   "unit": "mm",
+   "requirement": ">= 0.5 (it does not reach over the pack)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "design 3.0 / 281.0: seat plane z -73.00, height 127.60 above it (lid 5: -)",
+   "value": 127.59955958301248,
+   "unit": "mm",
+   "requirement": "<= 133.0 with the puck's +1.15 [brief 10.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "design 3.0 / 281.0: edge tube squeezed by the glass (free circle to glass, solids) (lid script 1.61)",
+   "value": 1.613267427294474,
+   "unit": "mm",
+   "requirement": "0.4 to 3.0 (its bore is 4.0)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "design 3.0 / 281.0: top ring to the glass, least distance (lid script 1.77)",
+   "value": 2.049255291077503,
+   "unit": "mm",
+   "requirement": ">= 0.40 [lid 4.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "design 3.0 / 281.0: gland wall (r 144.3) to the glass's corner, least distance",
+   "value": 3.8000000000000114,
+   "unit": "mm",
+   "requirement": ">= 1.5 [lid script; 3.8 nominal]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "design 3.0 / 281.0: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the tube closes",
+   "value": 1.55,
+   "unit": "mm",
+   "requirement": "info (waviness +-0.5 is taken by S2 and the tube)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "design 3.0 / 281.0: nut (pitch-diameter envelope) to hub, least distance (nut 0.00 lower)",
+   "value": 0.11999999999999572,
+   "unit": "mm",
+   "requirement": ">= 0.10 (thread flanks); spokes 1.0 / 0.79 at 2.8 [lid 7.3]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "design 3.0 / 281.0: centring band G6 to the glass hole (dia 92.0, smallest)",
+   "value": 0.22999999999998977,
+   "unit": "mm",
+   "requirement": ">= 0.15",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "design 3.0 / 281.0: thread engaged, collar top to the sleeve's end",
+   "value": 4.266666666666667,
+   "unit": "turns",
+   "requirement": ">= 3.0 [lid script]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L2 lower lid: lock screw",
+   "name": "3.0 glass: lock screw against the nut outside its tapped hole (solids)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L2 lower lid: lock screw",
+   "name": "3.0 glass: thread engaged in the lump (screw fixed by the notch roof, nut 0.00 lower)",
+   "value": 3.0,
+   "unit": "mm",
+   "requirement": ">= 2.5 [lid 4.4: 2.7 to 3.0]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L2 lower lid: lock screw",
+   "name": "3.0 glass: dog in the notch (tip 0.125 under its roof)",
+   "value": 1.0750000000000002,
+   "unit": "mm",
+   "requirement": ">= 1.0 and the dog (1.5-1.75) longer than the notch (1.2)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L2 lower lid: lock screw",
+   "name": "3.0 glass: screw's lower end to the cap pushed up to the slot roof (+0.6)",
+   "value": 0.6824303678006647,
+   "unit": "mm",
+   "requirement": ">= 0.4 [lid 4.4: 0.53 at 2.8]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "design 3.0 / 281.0: ring moved -0.003 from its locked place on the cap (ribs on the glass, bisection on solids)",
+   "value": -0.003449707031249999,
+   "unit": "mm",
+   "requirement": "-1.0 to +1.2 [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "design 3.0 / 281.0: nozzle gap at the crest r 75.5 (ring floated)",
+   "value": 2.0064401405848074,
+   "unit": "mm",
+   "requirement": "2.00 +0.08 / -0.05 [lid 7.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "design 3.0 / 281.0: pad squeeze (free 3.0)",
+   "value": 1.0034497070312511,
+   "unit": "mm",
+   "requirement": "0.3 to 1.8 (flat at 1.8) [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "2.8 mm: seat plane z -72.88, height 127.48 above it (lid 5: -72.88 / 127.48)",
+   "value": 127.48419252003,
+   "unit": "mm",
+   "requirement": "<= 133.0 with the puck's +1.15 [brief 10.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "2.8 mm: edge tube squeezed by the glass (free circle to glass, solids) (lid script 1.55)",
+   "value": 1.5463817060599958,
+   "unit": "mm",
+   "requirement": "0.4 to 3.0 (its bore is 4.0)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "2.8 mm: top ring to the glass, least distance (lid script 1.84)",
+   "value": 2.118622551744747,
+   "unit": "mm",
+   "requirement": ">= 0.40 [lid 4.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "2.8 mm: gland wall (r 144.3) to the glass's corner, least distance",
+   "value": 3.8000000000000114,
+   "unit": "mm",
+   "requirement": ">= 1.5 [lid script; 3.8 nominal]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "2.8 mm: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the tube closes",
+   "value": 1.55,
+   "unit": "mm",
+   "requirement": "info (waviness +-0.5 is taken by S2 and the tube)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "2.8 mm: nut (pitch-diameter envelope) to hub, least distance (nut -0.21 lower)",
+   "value": 0.11999999999999388,
+   "unit": "mm",
+   "requirement": ">= 0.10 (thread flanks); spokes 1.0 / 0.79 at 2.8 [lid 7.3]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "2.8 mm: centring band G6 to the glass hole (dia 92.0, smallest)",
+   "value": 0.23000000000000398,
+   "unit": "mm",
+   "requirement": ">= 0.15",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "2.8 mm: thread engaged, collar top to the sleeve's end",
+   "value": 4.405225149427467,
+   "unit": "turns",
+   "requirement": ">= 3.0 [lid script]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L2 lower lid: lock screw",
+   "name": "2.8 glass: lock screw against the nut outside its tapped hole (solids)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L2 lower lid: lock screw",
+   "name": "2.8 glass: thread engaged in the lump (screw fixed by the notch roof, nut -0.21 lower)",
+   "value": 3.0,
+   "unit": "mm",
+   "requirement": ">= 2.5 [lid 4.4: 2.7 to 3.0]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L2 lower lid: lock screw",
+   "name": "2.8 glass: dog in the notch (tip 0.125 under its roof)",
+   "value": 1.0750000000000002,
+   "unit": "mm",
+   "requirement": ">= 1.0 and the dog (1.5-1.75) longer than the notch (1.2)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L2 lower lid: lock screw",
+   "name": "2.8 glass: screw's lower end to the cap pushed up to the slot roof (+0.6)",
+   "value": 0.4894578854489194,
+   "unit": "mm",
+   "requirement": ">= 0.4 [lid 4.4: 0.53 at 2.8]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "2.8 mm: ring moved +0.010 from its locked place on the cap (ribs on the glass, bisection on solids)",
+   "value": 0.009978027343750001,
+   "unit": "mm",
+   "requirement": "-1.0 to +1.2 [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "2.8 mm: nozzle gap at the crest r 75.5 (ring floated)",
+   "value": 2.008690095027198,
+   "unit": "mm",
+   "requirement": "2.00 +0.08 / -0.05 [lid 7.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "2.8 mm: pad squeeze (free 3.0)",
+   "value": 0.9900219726562511,
+   "unit": "mm",
+   "requirement": "0.3 to 1.8 (flat at 1.8) [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "3.2 mm: seat plane z -73.11, height 127.71 above it (lid 5: -73.11 / 127.71)",
+   "value": 127.71492664599494,
+   "unit": "mm",
+   "requirement": "<= 133.0 with the puck's +1.15 [brief 10.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "3.2 mm: edge tube squeezed by the glass (free circle to glass, solids) (lid script 1.68)",
+   "value": 1.6801021684573088,
+   "unit": "mm",
+   "requirement": "0.4 to 3.0 (its bore is 4.0)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "3.2 mm: top ring to the glass, least distance (lid script 1.71)",
+   "value": 1.9799367336807085,
+   "unit": "mm",
+   "requirement": ">= 0.40 [lid 4.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "3.2 mm: gland wall (r 144.3) to the glass's corner, least distance",
+   "value": 3.8000000000000114,
+   "unit": "mm",
+   "requirement": ">= 1.5 [lid script; 3.8 nominal]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "3.2 mm: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the tube closes",
+   "value": 1.55,
+   "unit": "mm",
+   "requirement": "info (waviness +-0.5 is taken by S2 and the tube)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "3.2 mm: ring moved -0.019 from its locked place on the cap (ribs on the glass, bisection on solids)",
+   "value": -0.01931884765625,
+   "unit": "mm",
+   "requirement": "-1.0 to +1.2 [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "3.2 mm: nozzle gap at the crest r 75.5 (ring floated)",
+   "value": 2.006585308167935,
+   "unit": "mm",
+   "requirement": "2.00 +0.08 / -0.05 [lid 7.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "3.2 mm: pad squeeze (free 3.0)",
+   "value": 1.0193188476562511,
+   "unit": "mm",
+   "requirement": "0.3 to 1.8 (flat at 1.8) [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "4.0 mm: seat plane z -73.58, height 128.18 above it (lid 5: -73.58 / 128.18)",
+   "value": 128.1763948979248,
+   "unit": "mm",
+   "requirement": "<= 133.0 with the puck's +1.15 [brief 10.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "4.0 mm: edge tube squeezed by the glass (free circle to glass, solids) (lid script 1.95)",
+   "value": 1.9469301517282458,
+   "unit": "mm",
+   "requirement": "0.4 to 3.0 (its bore is 4.0)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "4.0 mm: top ring to the glass, least distance (lid script 1.44)",
+   "value": 1.7031506989799754,
+   "unit": "mm",
+   "requirement": ">= 0.40 [lid 4.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "4.0 mm: gland wall (r 144.3) to the glass's corner, least distance",
+   "value": 3.8000000000000114,
+   "unit": "mm",
+   "requirement": ">= 1.5 [lid script; 3.8 nominal]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "4.0 mm: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the tube closes",
+   "value": 1.55,
+   "unit": "mm",
+   "requirement": "info (waviness +-0.5 is taken by S2 and the tube)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "4.0 mm: ring moved -0.082 from its locked place on the cap (ribs on the glass, bisection on solids)",
+   "value": -0.08218505859375,
+   "unit": "mm",
+   "requirement": "-1.0 to +1.2 [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "4.0 mm: nozzle gap at the crest r 75.5 (ring floated)",
+   "value": 2.0060884062287485,
+   "unit": "mm",
+   "requirement": "2.00 +0.08 / -0.05 [lid 7.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "4.0 mm: pad squeeze (free 3.0)",
+   "value": 1.0821850585937511,
+   "unit": "mm",
+   "requirement": "0.3 to 1.8 (flat at 1.8) [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "4.2 mm: seat plane z -73.69, height 128.29 above it (lid 5: -73.69 / 128.29)",
+   "value": 128.29176196090725,
+   "unit": "mm",
+   "requirement": "<= 133.0 with the puck's +1.15 [brief 10.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "4.2 mm: edge tube squeezed by the glass (free circle to glass, solids) (lid script 2.01)",
+   "value": 2.013509106634225,
+   "unit": "mm",
+   "requirement": "0.4 to 3.0 (its bore is 4.0)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "4.2 mm: top ring to the glass, least distance (lid script 1.38)",
+   "value": 1.6340765300209774,
+   "unit": "mm",
+   "requirement": ">= 0.40 [lid 4.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "4.2 mm: gland wall (r 144.3) to the glass's corner, least distance",
+   "value": 3.8000000000000114,
+   "unit": "mm",
+   "requirement": ">= 1.5 [lid script; 3.8 nominal]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "4.2 mm: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the tube closes",
+   "value": 1.55,
+   "unit": "mm",
+   "requirement": "info (waviness +-0.5 is taken by S2 and the tube)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "4.2 mm: nut (pitch-diameter envelope) to hub, least distance (nut 1.25 lower)",
+   "value": 0.119999999999994,
+   "unit": "mm",
+   "requirement": ">= 0.10 (thread flanks); spokes 1.0 / 0.79 at 2.8 [lid 7.3]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "4.2 mm: centring band G6 to the glass hole (dia 92.0, smallest)",
+   "value": 0.23000000000000398,
+   "unit": "mm",
+   "requirement": ">= 0.15",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "4.2 mm: thread engaged, collar top to the sleeve's end",
+   "value": 3.43503845255486,
+   "unit": "turns",
+   "requirement": ">= 3.0 [lid script]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L2 lower lid: lock screw",
+   "name": "4.2 glass: lock screw against the nut outside its tapped hole (solids)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L2 lower lid: lock screw",
+   "name": "4.2 glass: thread engaged in the lump (screw fixed by the notch roof, nut 1.25 lower)",
+   "value": 2.67755767883229,
+   "unit": "mm",
+   "requirement": ">= 2.5 [lid 4.4: 2.7 to 3.0]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L2 lower lid: lock screw",
+   "name": "4.2 glass: dog in the notch (tip 0.125 under its roof)",
+   "value": 1.0750000000000002,
+   "unit": "mm",
+   "requirement": ">= 1.0 and the dog (1.5-1.75) longer than the notch (1.2)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L2 lower lid: lock screw",
+   "name": "4.2 glass: screw's lower end to the cap pushed up to the slot roof (+0.6)",
+   "value": 1.8406514862286885,
+   "unit": "mm",
+   "requirement": ">= 0.4 [lid 4.4: 0.53 at 2.8]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L2 lower lid: lock screw",
+   "name": "control, 3.0 glass: with the lump tapped only through itself (the definition), the dog and screw cut the nut's own thread",
+   "value": 1.7057575134368281,
+   "unit": "mm3",
+   "requirement": "> 0 (why correction L-2 is needed)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L2 lower lid: lock screw",
+   "name": "control, 4.2 glass: with the lump tapped only through itself (the definition), the dog and screw cut the nut's own thread",
+   "value": 4.9800641734700095,
+   "unit": "mm3",
+   "requirement": "> 0 (why correction L-2 is needed)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "4.2 mm: ring moved -0.098 from its locked place on the cap (ribs on the glass, bisection on solids)",
+   "value": -0.09805419921875,
+   "unit": "mm",
+   "requirement": "-1.0 to +1.2 [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "4.2 mm: nozzle gap at the crest r 75.5 (ring floated)",
+   "value": 2.0059988561466255,
+   "unit": "mm",
+   "requirement": "2.00 +0.08 / -0.05 [lid 7.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "4.2 mm: pad squeeze (free 3.0)",
+   "value": 1.0980541992187511,
+   "unit": "mm",
+   "requirement": "0.3 to 1.8 (flat at 1.8) [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "dia 282: seat plane z -73.70, height 128.30 above it (lid 5: -)",
+   "value": 128.2990104277225,
+   "unit": "mm",
+   "requirement": "<= 133.0 with the puck's +1.15 [brief 10.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "dia 282: edge tube squeezed by the glass (free circle to glass, solids) (lid script 2.02)",
+   "value": 2.0176905225907307,
+   "unit": "mm",
+   "requirement": "0.4 to 3.0 (its bore is 4.0)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "dia 282: top ring to the glass, least distance (lid script 1.35)",
+   "value": 1.629738264562103,
+   "unit": "mm",
+   "requirement": ">= 0.40 [lid 4.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "dia 282: gland wall (r 144.3) to the glass's corner, least distance",
+   "value": 3.3000000000000114,
+   "unit": "mm",
+   "requirement": ">= 1.5 [lid script; 3.8 nominal]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "dia 282: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the tube closes",
+   "value": 1.55,
+   "unit": "mm",
+   "requirement": "info (waviness +-0.5 is taken by S2 and the tube)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "dia 282: ring moved -0.003 from its locked place on the cap (ribs on the glass, bisection on solids)",
+   "value": -0.003449707031249999,
+   "unit": "mm",
+   "requirement": "-1.0 to +1.2 [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "dia 282: nozzle gap at the crest r 75.5 (ring floated)",
+   "value": 2.0064401405848074,
+   "unit": "mm",
+   "requirement": "2.00 +0.08 / -0.05 [lid 7.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "dia 282: pad squeeze (free 3.0)",
+   "value": 1.0034497070312511,
+   "unit": "mm",
+   "requirement": "0.3 to 1.8 (flat at 1.8) [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "dia 280: seat plane z -72.31, height 126.91 above it (lid 5: -)",
+   "value": 126.90754996791117,
+   "unit": "mm",
+   "requirement": "<= 133.0 with the puck's +1.15 [brief 10.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "dia 280: edge tube squeezed by the glass (free circle to glass, solids) (lid script 1.21)",
+   "value": 1.2113026842275552,
+   "unit": "mm",
+   "requirement": "0.4 to 3.0 (its bore is 4.0)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "dia 280: top ring to the glass, least distance (lid script 2.20)",
+   "value": 2.4660710261672625,
+   "unit": "mm",
+   "requirement": ">= 0.40 [lid 4.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "dia 280: gland wall (r 144.3) to the glass's corner, least distance",
+   "value": 4.300000000000011,
+   "unit": "mm",
+   "requirement": ">= 1.5 [lid script; 3.8 nominal]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "dia 280: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the tube closes",
+   "value": 1.55,
+   "unit": "mm",
+   "requirement": "info (waviness +-0.5 is taken by S2 and the tube)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "dia 280: ring moved -0.003 from its locked place on the cap (ribs on the glass, bisection on solids)",
+   "value": -0.003449707031249999,
+   "unit": "mm",
+   "requirement": "-1.0 to +1.2 [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "dia 280: nozzle gap at the crest r 75.5 (ring floated)",
+   "value": 2.0064401405848074,
+   "unit": "mm",
+   "requirement": "2.00 +0.08 / -0.05 [lid 7.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "dia 280: pad squeeze (free 3.0)",
+   "value": 1.0034497070312511,
+   "unit": "mm",
+   "requirement": "0.3 to 1.8 (flat at 1.8) [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "tightest: 282, 4.2, edge +0.5: seat plane z -74.39, height 128.99 above it (lid 5: -)",
+   "value": 128.98624629074362,
+   "unit": "mm",
+   "requirement": "<= 133.0 with the puck's +1.15 [brief 10.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "tightest: 282, 4.2, edge +0.5: edge tube squeezed by the glass (free circle to glass, solids) (lid script 2.69)",
+   "value": 2.6854157393406255,
+   "unit": "mm",
+   "requirement": "0.4 to 3.0 (its bore is 4.0)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "tightest: 282, 4.2, edge +0.5: top ring to the glass, least distance (lid script 0.67)",
+   "value": 0.9217921795357005,
+   "unit": "mm",
+   "requirement": ">= 0.40 [lid 4.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "tightest: 282, 4.2, edge +0.5: gland wall (r 144.3) to the glass's corner, least distance",
+   "value": 3.3000000000000114,
+   "unit": "mm",
+   "requirement": ">= 1.5 [lid script; 3.8 nominal]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "tightest: 282, 4.2, edge +0.5: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the tube closes",
+   "value": 1.05,
+   "unit": "mm",
+   "requirement": "info (waviness +-0.5 is taken by S2 and the tube)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "tightest: 282, 4.2, edge +0.5: nut (pitch-diameter envelope) to hub, least distance (nut 1.25 lower)",
+   "value": 0.119999999999994,
+   "unit": "mm",
+   "requirement": ">= 0.10 (thread flanks); spokes 1.0 / 0.79 at 2.8 [lid 7.3]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "tightest: 282, 4.2, edge +0.5: centring band G6 to the glass hole (dia 92.0, smallest)",
+   "value": 0.22999999999998977,
+   "unit": "mm",
+   "requirement": ">= 0.15",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "tightest: 282, 4.2, edge +0.5: thread engaged, collar top to the sleeve's end",
+   "value": 3.43503845255486,
+   "unit": "turns",
+   "requirement": ">= 3.0 [lid script]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "tightest: 282, 4.2, edge +0.5: ring moved -0.098 from its locked place on the cap (ribs on the glass, bisection on solids)",
+   "value": -0.09805419921875,
+   "unit": "mm",
+   "requirement": "-1.0 to +1.2 [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "tightest: 282, 4.2, edge +0.5: nozzle gap at the crest r 75.5 (ring floated)",
+   "value": 2.0059988561466255,
+   "unit": "mm",
+   "requirement": "2.00 +0.08 / -0.05 [lid 7.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "tightest: 282, 4.2, edge +0.5: pad squeeze (free 3.0)",
+   "value": 1.0980541992187511,
+   "unit": "mm",
+   "requirement": "0.3 to 1.8 (flat at 1.8) [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "loosest: 280, 2.8, edge -0.5: seat plane z -72.19, height 126.79 above it (lid 5: -)",
+   "value": 126.79136395863864,
+   "unit": "mm",
+   "requirement": "<= 133.0 with the puck's +1.15 [brief 10.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "loosest: 280, 2.8, edge -0.5: edge tube squeezed by the glass (free circle to glass, solids) (lid script 0.85)",
+   "value": 0.8518477766968315,
+   "unit": "mm",
+   "requirement": "0.4 to 3.0 (its bore is 4.0)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "loosest: 280, 2.8, edge -0.5: top ring to the glass, least distance (lid script 2.56)",
+   "value": 2.838680919110287,
+   "unit": "mm",
+   "requirement": ">= 0.40 [lid 4.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "loosest: 280, 2.8, edge -0.5: gland wall (r 144.3) to the glass's corner, least distance",
+   "value": 4.300000000000011,
+   "unit": "mm",
+   "requirement": ">= 1.5 [lid script; 3.8 nominal]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "loosest: 280, 2.8, edge -0.5: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the tube closes",
+   "value": 2.05,
+   "unit": "mm",
+   "requirement": "info (waviness +-0.5 is taken by S2 and the tube)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "loosest: 280, 2.8, edge -0.5: ring moved +0.010 from its locked place on the cap (ribs on the glass, bisection on solids)",
+   "value": 0.009978027343750001,
+   "unit": "mm",
+   "requirement": "-1.0 to +1.2 [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "loosest: 280, 2.8, edge -0.5: nozzle gap at the crest r 75.5 (ring floated)",
+   "value": 2.008690095027198,
+   "unit": "mm",
+   "requirement": "2.00 +0.08 / -0.05 [lid 7.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "loosest: 280, 2.8, edge -0.5: pad squeeze (free 3.0)",
+   "value": 0.9900219726562511,
+   "unit": "mm",
+   "requirement": "0.3 to 1.8 (flat at 1.8) [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "tall mould (C +2), 4.2, dia 282, edge +0.5: seat plane z -76.31, height 130.91 above it (lid 5: -)",
+   "value": 130.90528335931822,
+   "unit": "mm",
+   "requirement": "<= 133.0 with the puck's +1.15 [brief 10.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "tall mould (C +2), 4.2, dia 282, edge +0.5: edge tube squeezed by the glass (free circle to glass, solids) (lid script 2.65)",
+   "value": 2.652367291397101,
+   "unit": "mm",
+   "requirement": "0.4 to 3.0 (its bore is 4.0)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "tall mould (C +2), 4.2, dia 282, edge +0.5: top ring to the glass, least distance (lid script 0.61)",
+   "value": 0.863303009106419,
+   "unit": "mm",
+   "requirement": ">= 0.40 [lid 4.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "tall mould (C +2), 4.2, dia 282, edge +0.5: gland wall (r 144.3) to the glass's corner, least distance",
+   "value": 3.3000000000000114,
+   "unit": "mm",
+   "requirement": ">= 1.5 [lid script; 3.8 nominal]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "tall mould (C +2), 4.2, dia 282, edge +0.5: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the tube closes",
+   "value": 1.05,
+   "unit": "mm",
+   "requirement": "info (waviness +-0.5 is taken by S2 and the tube)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "tall mould (C +2), 4.2, dia 282, edge +0.5: ring moved -0.319 from its locked place on the cap (ribs on the glass, bisection on solids)",
+   "value": -0.31900146484375,
+   "unit": "mm",
+   "requirement": "-1.0 to +1.2 [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "tall mould (C +2), 4.2, dia 282, edge +0.5: nozzle gap at the crest r 75.5 (ring floated)",
+   "value": 2.0057097089729226,
+   "unit": "mm",
+   "requirement": "2.00 +0.08 / -0.05 [lid 7.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "tall mould (C +2), 4.2, dia 282, edge +0.5: pad squeeze (free 3.0)",
+   "value": 1.3190014648437511,
+   "unit": "mm",
+   "requirement": "0.3 to 1.8 (flat at 1.8) [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "low mould (C -2), 2.8, dia 280, edge -0.5: seat plane z -70.25, height 124.85 above it (lid 5: -)",
+   "value": 124.84560807252564,
+   "unit": "mm",
+   "requirement": "<= 133.0 with the puck's +1.15 [brief 10.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "low mould (C -2), 2.8, dia 280, edge -0.5: edge tube squeezed by the glass (free circle to glass, solids) (lid script 0.87)",
+   "value": 0.8669694290909953,
+   "unit": "mm",
+   "requirement": "0.4 to 3.0 (its bore is 4.0)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "low mould (C -2), 2.8, dia 280, edge -0.5: top ring to the glass, least distance (lid script 2.65)",
+   "value": 2.9301496958386357,
+   "unit": "mm",
+   "requirement": ">= 0.40 [lid 4.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "low mould (C -2), 2.8, dia 280, edge -0.5: gland wall (r 144.3) to the glass's corner, least distance",
+   "value": 4.300000000000011,
+   "unit": "mm",
+   "requirement": ">= 1.5 [lid script; 3.8 nominal]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "low mould (C -2), 2.8, dia 280, edge -0.5: room under the glass's edge for S2 (1.6 sheet, 1.55 nominal), locally; over 1.6 = a gap the tube closes",
+   "value": 2.05,
+   "unit": "mm",
+   "requirement": "info (waviness +-0.5 is taken by S2 and the tube)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "low mould (C -2), 2.8, dia 280, edge -0.5: nut (pitch-diameter envelope) to hub, least distance (nut -0.21 lower)",
+   "value": 0.11999999999999572,
+   "unit": "mm",
+   "requirement": ">= 0.10 (thread flanks); spokes 1.0 / 0.79 at 2.8 [lid 7.3]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "low mould (C -2), 2.8, dia 280, edge -0.5: centring band G6 to the glass hole (dia 92.0, smallest)",
+   "value": 0.22999999999998977,
+   "unit": "mm",
+   "requirement": ">= 0.15",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L1 lower lid: glass tolerances (real solids)",
+   "name": "low mould (C -2), 2.8, dia 280, edge -0.5: thread engaged, collar top to the sleeve's end",
+   "value": 4.407865940772123,
+   "unit": "turns",
+   "requirement": ">= 3.0 [lid script]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "low mould (C -2), 2.8, dia 280, edge -0.5: ring moved +0.212 from its locked place on the cap (ribs on the glass, bisection on solids)",
+   "value": 0.21200439453125,
+   "unit": "mm",
+   "requirement": "-1.0 to +1.2 [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "low mould (C -2), 2.8, dia 280, edge -0.5: nozzle gap at the crest r 75.5 (ring floated)",
+   "value": 2.0401444580021817,
+   "unit": "mm",
+   "requirement": "2.00 +0.08 / -0.05 [lid 7.1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "low mould (C -2), 2.8, dia 280, edge -0.5: pad squeeze (free 3.0)",
+   "value": 0.7879956054687511,
+   "unit": "mm",
+   "requirement": "0.3 to 1.8 (flat at 1.8) [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L3 lower lid: floating nozzle ring",
+   "name": "ring float over the cases: -0.319 to 0.212; the definition's stack +-1.10 worst, +-0.32 statistical",
+   "value": 0.31900146484375,
+   "unit": "mm",
+   "requirement": "inside the travel 1.0 down / 1.2 up",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L4 lower lid: bayonet path",
+   "name": "nut posts' tips to the cap, locked (the 12 nozzle ribs are the only stop of a pushed cartridge)",
+   "value": 0.7244339016368722,
+   "unit": "mm",
+   "requirement": ">= 0.69 [lid 4.4: 0.7]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L4 lower lid: bayonet path",
+   "name": "cap with its ears: up the entry legs (turned -20), up 0.45, turned 20 deg in 1 deg steps, down into the detent: worst common volume with nut, hub, glass, rim",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L4 lower lid: bayonet path",
+   "name": "the whole cartridge with the basket at five points of that path",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L4 lower lid: bayonet path",
+   "name": "control: locked cartridge pulled down 1.0 without turning (the bayonet holds)",
+   "value": 4.541393287366647,
+   "unit": "mm3",
+   "requirement": "> 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L4 lower lid: bayonet path",
+   "name": "control: locked cartridge turned back 3 deg without lifting (the detent holds)",
+   "value": 1.0254905058545694,
+   "unit": "mm3",
+   "requirement": "> 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L4 lower lid: bayonet path",
+   "name": "control: lifted 0.65 the ears meet the slot roof (0.3 of play on the floor + 0.3 dip, lid 4.5)",
+   "value": 0.2564086183912059,
+   "unit": "mm3",
+   "requirement": "> 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L4 lower lid: bayonet path",
+   "name": "ring's travel used while turning (cap lifted 0.45; the glass holds the ring)",
+   "value": 0.45,
+   "unit": "mm",
+   "requirement": "<= 1.0 down [lid 4.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L4 lower lid: bayonet path",
+   "name": "lock screw to the cap while turning (lifted 0.45)",
+   "value": 0.8217018714334537,
+   "unit": "mm",
+   "requirement": ">= 0.4",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L4 lower lid: bayonet path",
+   "name": "chimney top to the guard floor z 9.5, 2.8 glass, locked [brief 10.10 item 10]",
+   "value": 1.0421622758588,
+   "unit": "mm",
+   "requirement": ">= 0.55 (accepted)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L4 lower lid: bayonet path",
+   "name": "chimney top to the guard floor z 9.5, 2.8 glass, while turning (lifted 0.45) [brief 10.10 item 10]",
+   "value": 0.5921622758588008,
+   "unit": "mm",
+   "requirement": ">= 0.55 (accepted)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L4 lower lid: bayonet path",
+   "name": "chimney top to the guard floor z 9.5, 3.0 glass, locked [brief 10.10 item 10]",
+   "value": 1.25,
+   "unit": "mm",
+   "requirement": ">= 0.55 (accepted)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L4 lower lid: bayonet path",
+   "name": "chimney top to the guard floor z 9.5, 3.0 glass, while turning (lifted 0.45) [brief 10.10 item 10]",
+   "value": 0.8000000000000007,
+   "unit": "mm",
+   "requirement": ">= 0.55 (accepted)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L5 lower lid: tools at their fasteners",
+   "name": "nut key M-X06b on the six posts (top face z -12.29): common volume with the nut",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L5 lower lid: tools at their fasteners",
+   "name": "nut key to the nut (posts in the dia 3.6 holes; lumps, spokes, ring above)",
+   "value": 0.29999999999997073,
+   "unit": "mm",
+   "requirement": ">= 0.25",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L5 lower lid: tools at their fasteners",
+   "name": "nut key to the glass (disc edge r 64 and the bent tongue)",
+   "value": 2.129839148816231,
+   "unit": "mm",
+   "requirement": ">= 2.0 [lid 4.9: 3.0]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L5 lower lid: tools at their fasteners",
+   "name": "posts through the key: tips below its underside",
+   "value": 0.5,
+   "unit": "mm",
+   "requirement": "> 0 (the full 2.0 engaged)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L5 lower lid: tools at their fasteners",
+   "name": "nut key slid fully up the posts (1.29 until it meets the nut): still clear of the glass",
+   "value": 0.9459257710942981,
+   "unit": "mm",
+   "requirement": ">= 0.5",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L5 lower lid: tools at their fasteners",
+   "name": "nut key to the glass with 4.2 mm glass (nut 1.25 lower)",
+   "value": 2.0733732767906297,
+   "unit": "mm",
+   "requirement": ">= 2.0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L5 lower lid: tools at their fasteners",
+   "name": "nut key to the glass with 2.8 mm glass (nut -0.21 lower)",
+   "value": 2.1391691543909763,
+   "unit": "mm",
+   "requirement": ">= 2.0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L5 lower lid: tools at their fasteners",
+   "name": "hub spanner M-X06a resting on the hub (underside z 3.08): height over which it bears on the lugs' flanks",
+   "value": 1.1181823730468752,
+   "unit": "mm",
+   "requirement": ">= 1.0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L5 lower lid: tools at their fasteners",
+   "name": "hub spanner: notches to the lugs (0.5 deg a side, r 56.5 over 55.5)",
+   "value": 0.4188737039219209,
+   "unit": "mm",
+   "requirement": ">= 0.3",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L5 lower lid: tools at their fasteners",
+   "name": "hub spanner to the glass",
+   "value": 3.5079086849652645,
+   "unit": "mm",
+   "requirement": ">= 2.0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L5 lower lid: tools at their fasteners",
+   "name": "control: the spanner turned 3 deg on the hub bears on the lugs",
+   "value": 56.80984303664123,
+   "unit": "mm3",
+   "requirement": "> 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L6 lower lid: flow areas on the model",
+   "name": "hub annulus: slab at z -2 between well and sleeve, net of the hub's ribs (definition 13.01; V4 13.17, -1.3 %)",
+   "value": 13.005348495680444,
+   "unit": "cm2",
+   "requirement": "within 3 % of the definition",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L6 lower lid: flow areas on the model",
+   "name": "slot inlet r 42: shell r 42 from the cap's floor to the sleeve's end, net of spokes and lumps (definition 16.84; V4 17.15, -2.1 %)",
+   "value": 16.793848661902217,
+   "unit": "cm2",
+   "requirement": "within 3 % of the definition",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L6 lower lid: flow areas on the model",
+   "name": "slot at the posts r 58: shell r 58 from the cap's floor to the nut's roof, net of the posts (definition 21.98; V4 21.98, +0.7 %)",
+   "value": 22.142123904975094,
+   "unit": "cm2",
+   "requirement": "within 3 % of the definition",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L6 lower lid: flow areas on the model",
+   "name": "slot upstream of the lip r 74: shell r 74 from the ring's top to the glass (definition 19.08; V4 19.08, -3.1 %)",
+   "value": 18.47965057859317,
+   "unit": "cm2",
+   "requirement": "within 5 % of the definition",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L6 lower lid: flow areas on the model",
+   "name": "air-wash nozzle: shell at the crest r 75.5 (the ribs end at 75.45; the definition subtracts them: conservative) (definition 9.13; V4 9.25, +3.0 %)",
+   "value": 9.526778493174472,
+   "unit": "cm2",
+   "requirement": "within 6 % of the definition",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L6 lower lid: flow areas on the model",
+   "name": "carbon face: slab through the three plug stops over the plug (r 33) (definition 33.65; V4 34.21, -1.6 %)",
+   "value": 33.65725266193221,
+   "unit": "cm2",
+   "requirement": "within 3 % of the definition",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L6 lower lid: flow areas on the model",
+   "name": "clean plenum entry: shell r 33 from the pack's top to the plug's bottom (definition 15.03; V4 15.03, +0.1 %)",
+   "value": 15.046186775465685,
+   "unit": "cm2",
+   "requirement": "within 3 % of the definition",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L6 lower lid: flow areas on the model",
+   "name": "the nozzle is the narrowest section of the fresh-air path (model)",
+   "value": 9.526778493174472,
+   "unit": "cm2",
+   "requirement": "< 13.01",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L6 lower lid: flow areas on the model",
+   "name": "nozzle ring: the lip's root measured square to its upper slope (the definition's lip, 4.6; the ring is 1.5 at r 74 and the ribs 1.5 wide)",
+   "value": 1.13,
+   "unit": "mm",
+   "requirement": "KEPT as intended (job step 1): 1.5 needs the undercut under the nose (r 75.5-76.0) filled, which changes the nozzle's exit edge [lid 4.6]; 1.5 is JLCCNC's starting point, not a rule [R9 1]; in remark P and on the drawing, to be confirmed in the quote",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L5 lower lid: tools at their fasteners",
+   "name": "lower-lid checks time",
+   "value": 555.3963935375214,
+   "unit": "s",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "wheel (shroud lip and blade edges) to the bellmouth, true least distance (P-8 trims): nominal (definition 1.05)",
+   "value": 1.2999999999999972,
+   "unit": "mm",
+   "requirement": ">= 1.30 nominal",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "  the same at the worst stack (-1.00)",
+   "value": 0.29999999999999716,
+   "unit": "mm",
+   "requirement": ">= 0.30 [brief 10.10 item 8]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "  the same on the likely spread (-0.52)",
+   "value": 0.7799999999999971,
+   "unit": "mm",
+   "requirement": ">= 0.50 [FIT-05]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "wheel back plate to the hat flange: nominal (definition 1.40)",
+   "value": 1.3999999999999986,
+   "unit": "mm",
+   "requirement": ">= 1.10 nominal",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "  the same at the worst stack (-0.80)",
+   "value": 0.5999999999999985,
+   "unit": "mm",
+   "requirement": ">= 0.30 [REVIEW: 0.3 all round at the worst]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "  the same on the likely spread (-0.41)",
+   "value": 0.9899999999999987,
+   "unit": "mm",
+   "requirement": ">= 0.50 [FIT-05]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "wheel back plate to the skin (crown, with the 0.30 relief of REVIEW R-3) at r 40: nominal (definition 1.16)",
+   "value": 1.3999999999999986,
+   "unit": "mm",
+   "requirement": ">= 1.40 nominal",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "  the same at the worst stack (-1.10)",
+   "value": 0.2999999999999985,
+   "unit": "mm",
+   "requirement": ">= 0.30 [REVIEW: 0.3 all round at the worst]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "  the same on the likely spread (-0.51)",
+   "value": 0.8899999999999986,
+   "unit": "mm",
+   "requirement": ">= 0.50 [FIT-05]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "clamp ring to the hat flange (aluminium on aluminium): nominal (definition 1.20)",
+   "value": 1.25,
+   "unit": "mm",
+   "requirement": ">= 0.30 nominal",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "  the same at the worst stack (-0.30)",
+   "value": 0.95,
+   "unit": "mm",
+   "requirement": ">= 0 (no contact)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "  the same on the likely spread (-0.14)",
+   "value": 1.1099999999999999,
+   "unit": "mm",
+   "requirement": ">= 0.50 [FIT-05]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "hub cup floor to the guard: nominal (definition 3.60)",
+   "value": 3.5999999999999996,
+   "unit": "mm",
+   "requirement": ">= 0.50 nominal",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "  the same at the worst stack (-0.50)",
+   "value": 3.0999999999999996,
+   "unit": "mm",
+   "requirement": ">= 0 (no contact)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "  the same on the likely spread (-0.50)",
+   "value": 3.0999999999999996,
+   "unit": "mm",
+   "requirement": ">= 0.50 [FIT-05]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "bell-face screw heads (a 4.0 head stands 0.4 under the nose in the dia 3.6 countersink) to the guard",
+   "value": 3.1999999999999993,
+   "unit": "mm",
+   "requirement": ">= 3.10 [arch 3.4]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "  the same at the worst stack (-0.50)",
+   "value": 2.6999999999999993,
+   "unit": "mm",
+   "requirement": ">= 2.0 (V4 rule)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "shroud underside to the deck top (r > 31.5)",
+   "value": 1.4188278254214097,
+   "unit": "mm",
+   "requirement": ">= 0.50 + 0.50 stack",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "wheel tip to the column heads (radial)",
+   "value": 7.0,
+   "unit": "mm",
+   "requirement": ">= 6.4 at the worst (arch 3.4: 7.0 nominal)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "motor bell (worst dia 26.6) to the cup wall dia 28.0, radial",
+   "value": 0.6999999999999993,
+   "unit": "mm",
+   "requirement": ">= 0.6 (0.8 nominal - 0.2 stack) [arch 3.4]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "motor shaft tip (longest stub 4.2) above the guard top",
+   "value": 0.6000000000000014,
+   "unit": "mm",
+   "requirement": ">= 0.5 [arch 3.4: 0.6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "hat (one file, motor H 13.5 as published): seat z 28.30, ceiling 1.95, flange underside z 25.50, back plate to flange 1.40; valid True",
+   "value": 0.5999999999999985,
+   "unit": "mm",
+   "requirement": ">= 0 at the worst; ceiling >= 1.5",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "shim room: M2 shim washers dia 4.5 (est.) on the motor screws at r 6.0 sit between the centre relief r 3.5 and the pocket wall r 13.8",
+   "value": 0.25,
+   "unit": "mm",
+   "requirement": ">= 0 (washer clear of the relief)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "shim room: M2 x 4 motor screws keep 1.55 mm in the motor base with the most shims (0.5) under a 1.95 ceiling",
+   "value": 1.5500000000000007,
+   "unit": "mm",
+   "requirement": ">= 1.5 (about 4 threads); with 0.3 or more of shims M2 x 5 may be used if the base's holes are deep enough",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)",
+   "name": "shim room: a motor up to 0.5 shorter than published, shimmed back, puts the wheel at its nominal place (lip 1.30, back plate 1.40)",
+   "value": 0.5,
+   "unit": "mm",
+   "requirement": "info: shims only ever restore the nominal height (never lower the wheel past it)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P2 puck: clamps and threads",
+   "name": "column clamp [brief 10.10 item 7]: sleeve 9.0 against the printed span head-to-nut 8.60 (+0.3 print = 8.90)",
+   "value": 0.09999999999999787,
+   "unit": "mm",
+   "requirement": "> 0: the screw clamps steel only",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P2 puck: clamps and threads",
+   "name": "  printed joint faces at z 17.0: play while the lid hangs from its head (sleeve - printed span, -0.3 / nominal / +0.3 print)",
+   "value": "0.70 / 0.40 / 0.10",
+   "unit": "mm",
+   "requirement": "info: the seam is gauged sitting (6.2)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P2 puck: clamps and threads",
+   "name": "column screws M3 x 12: tip z 22.00 past the nut's top z 21.40 (full nut 2.4)",
+   "value": 0.6000000000000014,
+   "unit": "mm",
+   "requirement": ">= 0.3; <= 2.5 to the blind end z 24.5",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P2 puck: clamps and threads",
+   "name": "collar screws M3 x 8: engaged length in the collar nut (nut z 32.85-35.25)",
+   "value": 1.8900000000000006,
+   "unit": "mm",
+   "requirement": ">= 1.5 (3 threads); tip inside the pocket",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P2 puck: clamps and threads",
+   "name": "fan-board screws M3 x 5: engaged in the hat posts (tapped 4.5 blind)",
+   "value": 3.4399999999999977,
+   "unit": "mm",
+   "requirement": ">= 2.5 and >= 0.5 short of the blind end",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P2 puck: clamps and threads",
+   "name": "clamp screws M2 x 4: through the cup flange (tapped through 1.5); tip below its underside",
+   "value": 0.5500000000000007,
+   "unit": "mm",
+   "requirement": ">= 0 (full flange engaged; M2 is a JLCCNC quote question)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P2 puck: clamps and threads",
+   "name": "top-ring screws M2 x 8: tip below the post nut's underside (full nut)",
+   "value": 0.5499999999999972,
+   "unit": "mm",
+   "requirement": ">= 0.3; hole 9 deep to z 41.9",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "head cable 6-ct (E2-J4 to E1-J5) + lift slack: path 81 mm (est.) against 100 bought",
+   "value": 18.956403375434064,
+   "unit": "mm",
+   "requirement": ">= 20 spare [arch 8.2]; explained: the path now counts both plug bodies (2.5 + 3.5, est.) as the ready-made cable's length is measured over its plugs; with the head board lifted 60 mm instead of 62 for service the 20 mm rule is met",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "supply wire + (E1-J3 to E2-J2) + lift slack: path 100 mm (est.) against 140 bought",
+   "value": 40.01744215292288,
+   "unit": "mm",
+   "requirement": ">= 20 spare [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "supply wire - (E1-J3 to E2-J2) + lift slack: path 95 mm (est.) against 140 bought",
+   "value": 44.67218731138706,
+   "unit": "mm",
+   "requirement": ">= 20 spare [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "Jauch pack wire + (pack to E1-J2) + strip 7: path 53 mm (est.) against 70 on the pack",
+   "value": 17.460058017730134,
+   "unit": "mm",
+   "requirement": ">= 3 spare",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "Jauch pack wire - (pack to E1-J2) + strip 7: path 59 mm (est.) against 70 on the pack",
+   "value": 11.007563435650823,
+   "unit": "mm",
+   "requirement": ">= 3 spare",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "Jauch pack wire + (pack to E1-J2) + folded strip 16: path 62 mm (est.) against 70 on the pack",
+   "value": 8.460058017730134,
+   "unit": "mm",
+   "requirement": ">= 0 spare; REVIEW R-2: no room to lift the head board on these wires; see the assembly order (wires into J2 with the board held upside down behind the head)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "Jauch pack wire - (pack to E1-J2) + folded strip 16: path 68 mm (est.) against 70 on the pack",
+   "value": 2.007563435650823,
+   "unit": "mm",
+   "requirement": ">= 0 spare; REVIEW R-2: no room to lift the head board on these wires; see the assembly order (wires into J2 with the board held upside down behind the head)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "J3 wire link (22 AWG, 30 mm) + 2 x strip 8 [REVIEW R-1]: path 28 mm (est.) against 30 cut",
+   "value": 2.0858912019762705,
+   "unit": "mm",
+   "requirement": ">= 0 spare",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "the J4 plug on the fan board's top face: plug top z 35.20 to the head floor's foil z 36.90",
+   "value": 1.6999999999999957,
+   "unit": "mm",
+   "requirement": ">= 0.25 [arch 3.5]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P4 puck: wheel on and off, flow areas",
+   "name": "the wheel clamped on its cup comes off the motor's bell downward and goes on the same way (bell-face screws out): worst common volume (at None mm)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P4 puck: wheel on and off, flow areas",
+   "name": "wheel eye net of the hub cup (r 26.0 / 15.0) (definition 14.17; V4 13.19)",
+   "value": 14.168582867689969,
+   "unit": "cm2",
+   "requirement": "within 2 % of 14.17",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P4 puck: wheel on and off, flow areas",
+   "name": "inlet leakage gap lip/bellmouth: least distance 1.05 -> 1.30 (P-8); its area at r 30: 1.98 -> 2.45 cm2 (est. leak grows about a quarter)",
+   "value": 0.23809523809523814,
+   "unit": "",
+   "requirement": "info (brief 10.10 item 8: report)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P4 puck: wheel on and off, flow areas",
+   "name": "inlet guard open area (one hole size 2.4 / 2.9, P-6); definition's mix 23.64 ideal; V4 63 %% field 24.25",
+   "value": 23.11709538217591,
+   "unit": "cm2",
+   "requirement": ">= 1.5 x the eye (14.17)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P4 puck: wheel on and off, flow areas",
+   "name": "puck checks time",
+   "value": 87.3653085231781,
+   "unit": "s",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-D01 glass-dome: CAD 528.0 g against the definition's 528.0 g",
+   "value": -2.220446049250313e-14,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-D02 seat-ring: CAD 159.2 g against the definition's 158.4 g",
+   "value": 0.48242583983337806,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-D05 top-ring: CAD 62.4 g against the definition's 63.5 g",
+   "value": -1.6959253594686863,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-H01 hub: CAD 36.7 g against the definition's 36.1 g",
+   "value": 1.7072713540094764,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-H02 clamp-nut: CAD 46.8 g against the definition's 44.8 g",
+   "value": 4.558102505950146,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-C01 cap: CAD 76.4 g against the definition's 80.7 g",
+   "value": -5.330446014267299,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-C02 nozzle-ring: CAD 8.7 g against the definition's 8.5 g",
+   "value": 2.258837098969879,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-C04 filter-frame: CAD 15.4 g against the definition's 16.4 g",
+   "value": -5.912241046142041,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-K01 basket: CAD 66.5 g against the definition's 67.3 g",
+   "value": -1.1283999036824977,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-FW01 lower-drum: CAD 26.5 g against the definition's 27.3 g",
+   "value": -3.053653345471996,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-F01 inlet-guard: CAD 7.6 g against the definition's 7.7 g",
+   "value": -1.7427479782008537,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-F02 inlet-sleeve (with BP-42:seal-ring): CAD 1.6 g against the definition's 1.6 g",
+   "value": -1.867754218638018,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-T01 drum-top: CAD 27.3 g against the definition's 27.8 g",
+   "value": -1.9686346921795606,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-T02 hat: CAD 10.5 g against the definition's 11.1 g",
+   "value": -5.82379872350709,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-FW03 hub-cup: CAD 5.8 g against the definition's 5.0 g",
+   "value": 16.65627042527962,
+   "unit": "%",
+   "requirement": "explained: the definition's estimate from sizes; the CAD adds the spigot of P-7 (0.8 g); the whole-lid row governs [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-FW05 clamp-ring: CAD 1.3 g against the definition's 1.3 g",
+   "value": 1.8225146017994964,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-FW02 wheel: CAD 9.4 g against the definition's 9.6 g",
+   "value": -1.6441315112487254,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-G01 head-shell: CAD 13.7 g against the definition's 15.2 g",
+   "value": -9.831766947778908,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-G02 top-ring: CAD 5.8 g against the definition's 5.9 g",
+   "value": -2.3784906652826843,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-G03 button-cap: CAD 1.8 g against the definition's 2.1 g",
+   "value": -14.0199511245245,
+   "unit": "%",
+   "requirement": "within 15 % [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "M-G05 spreader-plate (with BP-56, BP-57:head-silicone-ring): CAD 5.9 g against the definition's 7.6 g",
+   "value": -22.915049690358437,
+   "unit": "%",
+   "requirement": "explained: the definition's row is an estimate from sizes; the CAD plate has its kidney windows and slots cut out (1.7 g); the whole-lid row governs",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "whole lid, 3.0 mm glass (66 rows from the model, 2 estimates for what is not drawn)",
+   "value": 1411.89,
+   "unit": "g",
+   "requirement": "about 1.42 kg accepted for P1 [brief 10.8 D-13]: within 5 %",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "9 mass",
+   "name": "whole lid with 4.0 mm glass (the glass's extra mass from the lid numbers file)",
+   "value": 1582.904526068001,
+   "unit": "g",
+   "requirement": "info (D-13: P1's mass is accepted)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "run",
+   "name": "time",
+   "value": 1685.1477286815643,
+   "unit": "s",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  }
+ ],
+ "flow_areas": [
+  {
+   "section": "shadow gap",
+   "p1": 19.51,
+   "definition": 19.51,
+   "v4": 18.93,
+   "how": "params (drum foot z 0.3 over the glass at r 61.5, normal)"
+  },
+  {
+   "section": "under-deck channel r 42",
+   "p1": 17.15,
+   "definition": 17.15,
+   "v4": 17.15,
+   "how": "params"
+  },
+  {
+   "section": "hub annulus",
+   "p1": 13.01,
+   "definition": 13.01,
+   "v4": 13.17,
+   "how": "params = the hub CAD"
+  },
+  {
+   "section": "air-wash nozzle",
+   "p1": 9.13,
+   "definition": 9.13,
+   "v4": 9.25,
+   "how": "params"
+  },
+  {
+   "section": "seam entry",
+   "p1": 13.77,
+   "definition": 13.77,
+   "v4": 13.04,
+   "how": "params (normal width 3.92)"
+  },
+  {
+   "section": "seam exit",
+   "p1": 15.16,
+   "definition": 15.16,
+   "v4": 14.36,
+   "how": "params"
+  },
+  {
+   "section": "carbon face",
+   "p1": 33.65,
+   "definition": 33.65,
+   "v4": 34.21,
+   "how": "params"
+  },
+  {
+   "section": "cone open area",
+   "p1": 12.89,
+   "definition": 12.89,
+   "v4": 12.67,
+   "how": "CAD (basket: removed volume / wall)"
+  }
+ ],
+ "mass_rows": [
+  [
+   "lower lid",
+   "M-D01",
+   "glass-dome",
+   527.99,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "M-D02",
+   "seat-ring",
+   159.16,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "M-D05",
+   "top-ring",
+   62.42,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "BP-17",
+   "rim-screws",
+   7.79,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "S1",
+   "pan-silicone",
+   78.78,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "S2",
+   "seat-gasket",
+   16.56,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "S3",
+   "edge-tube",
+   16.08,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "M-H01",
+   "hub",
+   36.72,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "M-H02",
+   "clamp-nut",
+   46.84,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "G1",
+   "hub-gasket",
+   2.11,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "S7",
+   "hub-spring-ring",
+   1.36,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "G2",
+   "nut-gasket",
+   5.18,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "G6",
+   "centring-band",
+   0.97,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "BP-50(lid)",
+   "lock-screw",
+   0.3,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "M-C01",
+   "cap",
+   76.4,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "M-C02",
+   "nozzle-ring",
+   8.69,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "S4",
+   "ring-pads",
+   0.22,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "BP-06",
+   "carbon-plug",
+   24.5,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "G8",
+   "carbon-wrap",
+   3.15,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "M-C04",
+   "filter-frame",
+   15.43,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "BP-05",
+   "pleat-pack",
+   21.0,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "G7",
+   "frame-band",
+   1.69,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "S5",
+   "basket-cord",
+   1.55,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "M-K01",
+   "basket",
+   66.54,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "BP-28",
+   "mesh-sleeve",
+   6.33,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-FW01",
+   "lower-drum",
+   26.47,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-F01",
+   "inlet-guard",
+   7.57,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-F02",
+   "inlet-sleeve",
+   1.2,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-42",
+   "seal-ring",
+   0.37,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-57",
+   "guard-ring",
+   0.09,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-S01",
+   "column-sleeve",
+   3.31,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-16",
+   "column-screws",
+   2.85,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-T01",
+   "drum-top",
+   27.25,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-18",
+   "column-nuts",
+   1.0,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-18",
+   "collar-nuts",
+   1.0,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-42",
+   "pilaster-pads",
+   0.03,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-T02",
+   "hat",
+   10.45,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-50",
+   "motor",
+   16.6,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-50",
+   "motor-leads",
+   0.0,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-59",
+   "motor-screws",
+   0.56,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-FW03",
+   "hub-cup",
+   5.83,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-59",
+   "cup-screws",
+   0.24,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-FW05",
+   "clamp-ring",
+   1.32,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-59",
+   "clamp-screws",
+   0.42,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-FW02",
+   "wheel",
+   9.44,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-16",
+   "fan-board-screws",
+   1.48,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-30",
+   "thermal-pad",
+   0.49,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-G01",
+   "head-shell",
+   13.71,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-G02",
+   "top-ring",
+   5.76,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-G03",
+   "button-cap",
+   1.81,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-G05",
+   "spreader-plate",
+   4.73,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-56",
+   "aerogel-disc",
+   0.35,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-57",
+   "head-silicone-ring",
+   0.78,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-52",
+   "pack",
+   35.0,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-S02",
+   "floor-spacer",
+   1.08,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-57",
+   "floor-washers",
+   0.15,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-16",
+   "collar-screws",
+   3.66,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-59",
+   "top-ring-screws",
+   0.88,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-59",
+   "post-nuts",
+   0.4,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-54",
+   "head-cable",
+   1.2,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-55",
+   "supply-wires",
+   1.4,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-52",
+   "pack-wires",
+   0.0,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-55",
+   "J3-wire-link",
+   0.15,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-E02",
+   "fan-board",
+   11.1,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-54",
+   "fan-board-plugs",
+   0.0,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-E01",
+   "head-board",
+   14.0,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "consumables",
+   "sealant beads, foil tape under the head floor, polyimide tape, thread grease (est.)",
+   4.0,
+   4.0,
+   "estimate (not drawn)"
+  ],
+  [
+   "lower lid",
+   "consumables",
+   "RTV108 beads, DOWSIL 748 in the frame, PTFE grease, paint marks (est.)",
+   6.0,
+   6.0,
+   "estimate (not drawn)"
+  ]
+ ],
+ "mass_total_g": 1411.89
+}

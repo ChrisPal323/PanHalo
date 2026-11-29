@@ -1,0 +1,401 @@
+{
+ "fix_cpl_ext_Q4": {
+  "e": {
+   "rev_deg": 30.0,
+   "box": {
+    "r0": 36.0,
+    "r1": 150.0,
+    "z0": -14.0,
+    "z1": 80.0,
+    "h": 1.2,
+    "th": 40.0
+   },
+   "Q_out": 4.0,
+   "Q_makeup": 3.9,
+   "T_exh": 68.3487900513822,
+   "glass": "int:fix_cpl_Q4",
+   "T_rim": 110.79710388198885,
+   "init_from": "fix_base10"
+  },
+  "p_over": {},
+  "src_interior": "fix_cpl_Q4",
+  "label": "Coupled exterior, Medium: fed by fix_cpl_Q4",
+  "inputs_from_interior": {
+   "T_exhaust_massavg_C": 68.3487900513822,
+   "T_rim_seal_areaavg_C": 110.79710388198885,
+   "Q_out_Ls": 4.000000000696805,
+   "Q_makeup_Ls": 3.899999995583351,
+   "Q_seep_Ls": 0.10000000002375721,
+   "T_makeup_used_C": 36.67
+  },
+  "note": null
+ },
+ "fix_cpl_ext_10in": {
+  "e": {
+   "rev_deg": 30.0,
+   "box": {
+    "r0": 36.0,
+    "r1": 150.0,
+    "z0": -14.0,
+    "z1": 80.0,
+    "h": 1.2,
+    "th": 40.0
+   },
+   "Q_out": 4.0,
+   "Q_makeup": 3.9,
+   "T_exh": 68.3487900513822,
+   "glass": "int:fix_cpl_Q4",
+   "T_rim": 110.79710388198885,
+   "init_from": "fix_base10"
+  },
+  "p_over": {
+   "pan_rim_r": 128.0,
+   "R_floor": 104.0
+  },
+  "src_interior": "fix_cpl_Q4",
+  "label": "Coupled exterior, 10 in pan, first pass: glass, rim and exhaust of the 12 in Medium case",
+  "inputs_from_interior": {
+   "T_exhaust_massavg_C": 68.3487900513822,
+   "T_rim_seal_areaavg_C": 110.79710388198885,
+   "Q_out_Ls": 4.000000000696805,
+   "Q_makeup_Ls": 3.899999995583351,
+   "Q_seep_Ls": 0.10000000002375721,
+   "T_makeup_used_C": 36.67
+  },
+  "note": null
+ },
+ "fix_cpl_ext_pan260": {
+  "e": {
+   "rev_deg": 30.0,
+   "box": {
+    "r0": 36.0,
+    "r1": 150.0,
+    "z0": -14.0,
+    "z1": 80.0,
+    "h": 1.2,
+    "th": 40.0
+   },
+   "Q_out": 4.0,
+   "Q_makeup": 3.9,
+   "T_exh": 68.3487900513822,
+   "glass": "int:fix_cpl_Q4",
+   "T_rim": 110.79710388198885,
+   "init_from": "fix_base10"
+  },
+  "p_over": {
+   "T_wall": 210.0
+  },
+  "src_interior": "fix_cpl_Q4",
+  "label": "Coupled exterior, 260 C pan (wall 210 C), first pass: glass, rim and exhaust of the 230 C Medium case",
+  "inputs_from_interior": {
+   "T_exhaust_massavg_C": 68.3487900513822,
+   "T_rim_seal_areaavg_C": 110.79710388198885,
+   "Q_out_Ls": 4.000000000696805,
+   "Q_makeup_Ls": 3.899999995583351,
+   "Q_seep_Ls": 0.10000000002375721,
+   "T_makeup_used_C": 36.67
+  },
+  "note": null
+ },
+ "fix_cpl_ext_leaky": {
+  "e": {
+   "rev_deg": 30.0,
+   "box": {
+    "r0": 36.0,
+    "r1": 150.0,
+    "z0": -14.0,
+    "z1": 80.0,
+    "h": 1.2,
+    "th": 40.0
+   },
+   "Q_out": 4.0,
+   "Q_makeup": 2.5,
+   "T_exh": 68.3487900513822,
+   "glass": "int:fix_cpl_Q4",
+   "T_rim": 110.79710388198885,
+   "init_from": "fix_base10"
+  },
+  "p_over": {},
+  "src_interior": "fix_cpl_Q4",
+  "label": "Coupled exterior, leaky seat, first pass: flows estimated (seat 1.5, hub 2.5 L/s), glass and exhaust of the Medium case",
+  "inputs_from_interior": {
+   "T_exhaust_massavg_C": 68.3487900513822,
+   "T_rim_seal_areaavg_C": 110.79710388198885,
+   "Q_out_Ls": 4.000000000696805,
+   "Q_makeup_Ls": 3.899999995583351,
+   "Q_seep_Ls": 0.10000000002375721,
+   "T_makeup_used_C": 36.67
+  },
+  "note": null,
+  "seat": {
+   "Q_Ls": 1.5,
+   "mdot_kgs": 0.001775566917698851
+  }
+ },
+ "fix_cpl_ext_Q6": {
+  "e": {
+   "rev_deg": 30.0,
+   "box": {
+    "r0": 36.0,
+    "r1": 150.0,
+    "z0": -14.0,
+    "z1": 80.0,
+    "h": 1.2,
+    "th": 40.0
+   },
+   "Q_out": 6.0,
+   "Q_makeup": 5.9,
+   "T_exh": 59.8943368155405,
+   "glass": "int:fix_cpl_Q6",
+   "T_rim": 107.21947242314485,
+   "init_from": "fix_base10"
+  },
+  "p_over": {},
+  "src_interior": "fix_cpl_Q6",
+  "label": "Coupled exterior, High: fed by fix_cpl_Q6",
+  "inputs_from_interior": {
+   "T_exhaust_massavg_C": 59.8943368155405,
+   "T_rim_seal_areaavg_C": 107.21947242314485,
+   "Q_out_Ls": 6.000000001212678,
+   "Q_makeup_Ls": 5.89999999903706,
+   "Q_seep_Ls": 0.1000000000115998,
+   "T_makeup_used_C": 32.456
+  },
+  "note": null
+ },
+ "fix_cpl_ext_10in_v": {
+  "e": {
+   "rev_deg": 30.0,
+   "box": {
+    "r0": 36.0,
+    "r1": 150.0,
+    "z0": -14.0,
+    "z1": 80.0,
+    "h": 1.2,
+    "th": 40.0
+   },
+   "Q_out": 4.0,
+   "Q_makeup": 3.9,
+   "T_exh": 67.29975997297845,
+   "glass": "int:fix_cpl_Q4_10in",
+   "T_rim": 80.80540227835212,
+   "init_from": "fix_base10"
+  },
+  "p_over": {
+   "pan_rim_r": 128.0,
+   "R_floor": 104.0
+  },
+  "src_interior": "fix_cpl_Q4_10in",
+  "label": "Coupled exterior, 10 in pan, check pass: fed by fix_cpl_Q4_10in",
+  "inputs_from_interior": {
+   "T_exhaust_massavg_C": 67.29975997297845,
+   "T_rim_seal_areaavg_C": 80.80540227835212,
+   "Q_out_Ls": 4.000000000569762,
+   "Q_makeup_Ls": 3.8999999936989527,
+   "Q_seep_Ls": 0.1000000000237572,
+   "T_makeup_used_C": 35.7368
+  },
+  "note": null
+ },
+ "fix_cpl_ext_leaky_v": {
+  "e": {
+   "rev_deg": 30.0,
+   "box": {
+    "r0": 36.0,
+    "r1": 150.0,
+    "z0": -14.0,
+    "z1": 80.0,
+    "h": 1.2,
+    "th": 40.0
+   },
+   "Q_out": 4.0,
+   "Q_makeup": 2.4807,
+   "T_exh": 83.85199910578672,
+   "glass": "int:fix_cpl_Q4_leaky",
+   "T_rim": 102.25081376283572,
+   "init_from": "fix_base10"
+  },
+  "p_over": {},
+  "src_interior": "fix_cpl_Q4_leaky",
+  "label": "Coupled exterior, leaky seat, check pass: fed by fix_cpl_Q4_leaky (flows, glass, exhaust, rim)",
+  "inputs_from_interior": {
+   "T_exhaust_massavg_C": 83.85199910578672,
+   "T_rim_seal_areaavg_C": 102.25081376283572,
+   "Q_out_Ls": 4.00000000060441,
+   "Q_makeup_Ls": 2.480672941808634,
+   "Q_seep_Ls": 1.5193270593179369,
+   "T_makeup_used_C": 31.6547
+  },
+  "note": null,
+  "seat": {
+   "Q_Ls": 1.5193270593179369,
+   "mdot_kgs": 0.0017984445757930725
+  }
+ },
+ "fix_cpl_ext_pan260_v": {
+  "e": {
+   "rev_deg": 30.0,
+   "box": {
+    "r0": 36.0,
+    "r1": 150.0,
+    "z0": -14.0,
+    "z1": 80.0,
+    "h": 1.2,
+    "th": 40.0
+   },
+   "Q_out": 4.0,
+   "Q_makeup": 3.9,
+   "T_exh": 76.6261273885695,
+   "glass": "int:fix_cpl_Q4_pan260",
+   "T_rim": 131.14082347714378,
+   "init_from": "fix_base10"
+  },
+  "p_over": {
+   "T_wall": 210.0
+  },
+  "src_interior": "fix_cpl_Q4_pan260",
+  "label": "Coupled exterior, 260 C pan, check pass: fed by fix_cpl_Q4_pan260",
+  "inputs_from_interior": {
+   "T_exhaust_massavg_C": 76.6261273885695,
+   "T_rim_seal_areaavg_C": 131.14082347714378,
+   "Q_out_Ls": 4.000000000584351,
+   "Q_makeup_Ls": 3.899999991206684,
+   "Q_seep_Ls": 0.1000000000115998,
+   "T_makeup_used_C": 38.0454
+  },
+  "note": null
+ },
+ "fix_cpl_ext_Q3": {
+  "e": {
+   "rev_deg": 30.0,
+   "box": {
+    "r0": 36.0,
+    "r1": 150.0,
+    "z0": -14.0,
+    "z1": 80.0,
+    "h": 1.2,
+    "th": 40.0
+   },
+   "Q_out": 3.0,
+   "Q_makeup": 2.9,
+   "T_exh": 76.55234511514817,
+   "glass": "int:fix_cpl_Q3",
+   "T_rim": 113.6101305382719,
+   "init_from": "fix_base10"
+  },
+  "p_over": {},
+  "src_interior": "fix_cpl_Q3",
+  "label": "Coupled exterior, Low: fed by fix_cpl_Q3",
+  "inputs_from_interior": {
+   "T_exhaust_massavg_C": 76.55234511514817,
+   "T_rim_seal_areaavg_C": 113.6101305382719,
+   "Q_out_Ls": 3.000000000483549,
+   "Q_makeup_Ls": 2.8999999374765184,
+   "Q_seep_Ls": 0.10000000002375721,
+   "T_makeup_used_C": 41.02
+  },
+  "note": null
+ },
+ "fix_cpl_ext_leaky_v2": {
+  "e": {
+   "rev_deg": 30.0,
+   "box": {
+    "r0": 36.0,
+    "r1": 150.0,
+    "z0": -14.0,
+    "z1": 80.0,
+    "h": 1.2,
+    "th": 40.0
+   },
+   "Q_out": 4.0,
+   "Q_makeup": 2.4772,
+   "T_exh": 83.7269242322356,
+   "glass": "int:fix_cpl_Q4_leaky_i2",
+   "T_rim": 101.54815772137215,
+   "init_from": "fix_base10"
+  },
+  "p_over": {},
+  "src_interior": "fix_cpl_Q4_leaky_i2",
+  "label": "Coupled exterior, leaky seat, second check pass: fed by fix_cpl_Q4_leaky_i2",
+  "inputs_from_interior": {
+   "T_exhaust_massavg_C": 83.7269242322356,
+   "T_rim_seal_areaavg_C": 101.54815772137215,
+   "Q_out_Ls": 4.000000000754555,
+   "Q_makeup_Ls": 2.4772333198761647,
+   "Q_seep_Ls": 1.5227666792930632,
+   "T_makeup_used_C": 32.0685
+  },
+  "note": null,
+  "seat": {
+   "Q_Ls": 1.5227666792930632,
+   "mdot_kgs": 0.0018025160927512662
+  }
+ },
+ "fix_cpl_ext_pan260_v2": {
+  "e": {
+   "rev_deg": 30.0,
+   "box": {
+    "r0": 36.0,
+    "r1": 150.0,
+    "z0": -14.0,
+    "z1": 80.0,
+    "h": 1.2,
+    "th": 40.0
+   },
+   "Q_out": 4.0,
+   "Q_makeup": 3.9,
+   "T_exh": 77.92689922517042,
+   "glass": "int:fix_cpl_Q4_pan260_i2",
+   "T_rim": 131.3693172788719,
+   "init_from": "fix_base10"
+  },
+  "p_over": {
+   "T_wall": 210.0
+  },
+  "src_interior": "fix_cpl_Q4_pan260_i2",
+  "label": "Coupled exterior, 260 C pan, second check pass: fed by fix_cpl_Q4_pan260_i2",
+  "inputs_from_interior": {
+   "T_exhaust_massavg_C": 77.92689922517042,
+   "T_rim_seal_areaavg_C": 131.3693172788719,
+   "Q_out_Ls": 4.000000000789811,
+   "Q_makeup_Ls": 3.9000000025738593,
+   "Q_seep_Ls": 0.1000000000115998,
+   "T_makeup_used_C": 39.7337
+  },
+  "note": null
+ },
+ "fix_cpl_ext_10in_v2": {
+  "e": {
+   "rev_deg": 30.0,
+   "box": {
+    "r0": 36.0,
+    "r1": 150.0,
+    "z0": -14.0,
+    "z1": 80.0,
+    "h": 1.2,
+    "th": 40.0
+   },
+   "Q_out": 4.0,
+   "Q_makeup": 3.9,
+   "T_exh": 65.93014650640401,
+   "glass": "int:fix_cpl_Q4_10in_i2",
+   "T_rim": 80.04472710767948,
+   "init_from": "fix_base10"
+  },
+  "p_over": {
+   "pan_rim_r": 128.0,
+   "R_floor": 104.0
+  },
+  "src_interior": "fix_cpl_Q4_10in_i2",
+  "label": "Coupled exterior, 10 in pan, second check pass: fed by fix_cpl_Q4_10in_i2",
+  "inputs_from_interior": {
+   "T_exhaust_massavg_C": 65.93014650640401,
+   "T_rim_seal_areaavg_C": 80.04472710767948,
+   "Q_out_Ls": 4.000000000735711,
+   "Q_makeup_Ls": 3.9000000035464524,
+   "Q_seep_Ls": 0.1000000000237572,
+   "T_makeup_used_C": 33.943
+  },
+  "note": null
+ }
+}

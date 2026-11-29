@@ -1,0 +1,7 @@
+HEIGHT CHECK, M-E03 (board frame: x from the inner end, y across; top face)
+  U1   x   1.60 y   0.00  model 0.40  part 0.40 (0.4 max [TI DMR0004A])  limit 0.5 (nothing over 0.5 inboard of x 9.5 [DEF 5.4]): ok
+  C1   x   1.60 y  -2.05  model 0.50  part 0.55 (0.5 +-0.05 (0402))  limit 0.5 (nothing over 0.5 inboard of x 9.5 [DEF 5.4]): ok (0.5 nominal; 0.55 at the top of its tolerance: z 11.35)
+  RT1  x   9.50 y   0.00  model 0.55  part 0.55 (0.5 +-0.05 [Murata NCU15])  limit 0.5 (nothing over 0.5 inboard of x 9.5 [DEF 5.4]): ok (0.5 nominal; 0.55 at the top of its tolerance: z 11.35)
+  J2   x  16.32 y  -3.40  model 3.40  part 3.40 (3.4)  limit 3.4 (sockets 3.4 [DEF 3.3]): ok
+  J1   x  18.20 y   3.40  model 3.40  part 3.40 (3.4 [KiCad model; R8])  limit 3.4 (sockets 3.4 [DEF 3.3]): ok
+  underside: no parts, no pins (all SMD on top)

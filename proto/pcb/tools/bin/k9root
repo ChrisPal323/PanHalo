@@ -1,0 +1,53 @@
+#!/bin/bash
+# k9root: run a command inside the Ubuntu 26.04 chroot that holds KiCad 9.
+#
+#   k9root <command> [args...]        e.g.  k9root kicad-cli version
+#
+# The chroot lives in $KICAD_ROOT (default /opt/kicad9-root). /home/user, /tmp,
+# /proc, /sys and /dev are bind-mounted into it, so a path means the same thing
+# inside and outside. The current directory is kept when it exists inside.
+#
+# To remove the chroot safely, run "k9root --umount" first and check that
+# "grep kicad9-root /proc/mounts" prints nothing: otherwise "rm -rf" on the
+# chroot would also delete /home/user and /tmp through the bind mounts.
+set -e
+R="${KICAD_ROOT:-/opt/kicad9-root}"
+if [ ! -x "$R/usr/bin/kicad-cli" ] && [ "${K9ROOT_ALLOW_EMPTY:-0}" != 1 ]; then
+  echo "k9root: no KiCad chroot at $R (run proto/pcb/tools/install_toolchain.sh)" >&2
+  exit 2
+fi
+if [ "$1" = "--umount" ]; then
+  for m in tmp home/user dev/pts dev sys proc; do
+    if mountpoint -q "$R/$m"; then umount "$R/$m"; fi
+  done
+  if grep -q " $R/" /proc/mounts; then echo "k9root: mounts still active under $R" >&2; exit 1; fi
+  echo "k9root: nothing mounted under $R"
+  exit 0
+fi
+for m in proc sys dev dev/pts home/user tmp; do
+  mkdir -p "$R/$m"
+  if ! mountpoint -q "$R/$m"; then
+    case $m in
+      proc) mount -t proc proc "$R/proc" ;;
+      *)    mount --bind "/$m" "$R/$m" ;;
+    esac
+  fi
+done
+cp -f /etc/resolv.conf "$R/etc/resolv.conf" 2>/dev/null || true
+WD="${PWD:-/}"
+# pass through the project's own variables (FLOW_*, PANHALO_*); everything else is cleared
+PASS=()
+while IFS='=' read -r k _; do
+  case $k in FLOW_*|PANHALO_*) PASS+=("$k=${!k}") ;; esac
+done < <(env)
+[ -d "$R$WD" ] || WD=/
+exec chroot "$R" /usr/bin/env -i HOME=/root \
+  PATH=/opt/kicad-venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+  LANG=C.UTF-8 LC_ALL=C.UTF-8 \
+  KICAD9_SYMBOL_DIR=/usr/share/kicad/symbols \
+  KICAD9_FOOTPRINT_DIR=/usr/share/kicad/footprints \
+  KICAD9_3DMODEL_DIR=/usr/share/kicad/3dmodels \
+  KICAD9_TEMPLATE_DIR=/usr/share/kicad/template \
+  ${HTTPS_PROXY:+HTTPS_PROXY=$HTTPS_PROXY https_proxy=$HTTPS_PROXY} \
+  "${PASS[@]}" \
+  /bin/bash -c 'cd "$0" && exec "$@"' "$WD" "$@"

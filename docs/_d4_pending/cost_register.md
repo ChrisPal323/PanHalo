@@ -1,0 +1,1 @@
+No pending markers remain in the cost agent's files (BOM_and_cost.md, bom_prototype.csv, cost_model.py, cost_model.json, cost_canonical.json): every `[pending D4 model]` value was resolved in the final D4 reconcile of 23 November 2026 from analysis/model/results/v2_fix.md and lead 12.4 and 12.5 item 9.

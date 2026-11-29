@@ -1,0 +1,377 @@
+{
+ "head: shell wall r_out at z 52.5": {
+  "n": 180,
+  "missing": 9,
+  "min": 39.999999999999375,
+  "max": 40.000000000000625,
+  "spread": 1.2505552149377763e-12,
+  "note": "r 40 expected",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "head: top ring r_out at z 53.5": {
+  "n": 180,
+  "missing": 0,
+  "min": 39.999999999999375,
+  "max": 40.000000000000625,
+  "spread": 1.2505552149377763e-12,
+  "note": "r 40 expected (flush with the shell)",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "head: shadow line (ring underside - shell top) at r 39.7": {
+  "n": 180,
+  "missing": 0,
+  "min": 0.30000000000000426,
+  "max": 7.899999999999999,
+  "spread": 7.599999999999994,
+  "note": "0.3 expected; a missing value is the USB notch",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "head: button cap to ring bore, radial gap at z 54.2": {
+  "n": 180,
+  "missing": 0,
+  "min": 0.5999999999999979,
+  "max": 0.6000000000000014,
+  "spread": 3.552713678800501e-15,
+  "note": "0.6 expected all round",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "head: cap top z (r 20)": {
+  "n": 180,
+  "missing": 0,
+  "min": 54.400000000000006,
+  "max": 54.400000000000006,
+  "spread": 0.0,
+  "note": "54.4",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "head: ring top z (r 32)": {
+  "n": 180,
+  "missing": 0,
+  "min": 54.599999999999994,
+  "max": 54.599999999999994,
+  "spread": 0.0,
+  "note": "54.6",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "head: shell underside z at r 38": {
+  "n": 180,
+  "missing": 0,
+  "min": 37.0,
+  "max": 37.0,
+  "spread": 0.0,
+  "note": "37.0",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "neck: collar r_out at z 36.0": {
+  "n": 180,
+  "missing": 0,
+  "min": 34.99999999999926,
+  "max": 35.00000000000074,
+  "spread": 1.4779288903810084e-12,
+  "note": "35.0",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "neck: collar underside z at r 34.0": {
+  "n": 180,
+  "missing": 0,
+  "min": 32.5,
+  "max": 34.71428571428571,
+  "spread": 2.214285714285708,
+  "note": "cone, about 34.7; bosses lower",
+  "worst_at": [
+   54.0,
+   56.0,
+   58.0,
+   60.0,
+   62.0
+  ]
+ },
+ "neck: neck r_out at z 30.0": {
+  "n": 180,
+  "missing": 0,
+  "min": 28.349018362139194,
+  "max": 28.349018362139212,
+  "spread": 1.7763568394002505e-14,
+  "note": "28.0",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "neck: head underside to collar top at r 34 (gap)": {
+  "n": 180,
+  "missing": 0,
+  "min": 0.0,
+  "max": 0.0,
+  "spread": 0.0,
+  "note": "the head floor sits on the collar (0 expected) or a shadow line",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "finger room: height at r 29 (obstruction above - skin)": {
+  "n": 180,
+  "missing": 0,
+  "min": 3.275311909262758,
+  "max": 3.275311909262765,
+  "spread": 7.105427357601002e-15,
+  "note": "10.14 item 3: >= 8 high on the grip sides",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "finger room: height at r 31 (obstruction above - skin)": {
+  "n": 180,
+  "missing": 16,
+  "min": 5.247263785693079,
+  "max": 8.147263785693092,
+  "spread": 2.900000000000013,
+  "note": "10.14 item 3: >= 8 high on the grip sides",
+  "worst_at": [
+   52.0,
+   66.0,
+   114.0,
+   128.0,
+   232.0
+  ]
+ },
+ "finger room: height at r 33 (obstruction above - skin)": {
+  "n": 180,
+  "missing": 0,
+  "min": 5.664688090736945,
+  "max": 8.564688090736958,
+  "spread": 2.900000000000013,
+  "note": "10.14 item 3: >= 8 high on the grip sides",
+  "worst_at": [
+   52.0,
+   54.0,
+   64.0,
+   66.0,
+   114.0
+  ]
+ },
+ "finger room: height at r 36 (obstruction above - skin)": {
+  "n": 180,
+  "missing": 0,
+  "min": 10.195992782811413,
+  "max": 10.195992782812127,
+  "spread": 7.140954494389007e-13,
+  "note": "10.14 item 3: >= 8 high on the grip sides",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "finger room: height at r 39 (obstruction above - skin)": {
+  "n": 180,
+  "missing": 0,
+  "min": 10.230019305456217,
+  "max": 10.230019305457226,
+  "spread": 1.0089706847793423e-12,
+  "note": "10.14 item 3: >= 8 high on the grip sides",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "drum: top r_out at z 24.0": {
+  "n": 180,
+  "missing": 0,
+  "min": 61.20695561419063,
+  "max": 61.20695561419075,
+  "spread": 1.1368683772161603e-13,
+  "note": "61.5",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "drum: lower drum r_out at z 15.0": {
+  "n": 180,
+  "missing": 0,
+  "min": 61.4999999999996,
+  "max": 61.5000000000004,
+  "spread": 7.958078640513122e-13,
+  "note": "61.5 (flush with the top)",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "drum: seam opening at r 61.3 (top underside - lower drum top)": {
+  "n": 180,
+  "missing": 0,
+  "min": 4.530000000000001,
+  "max": 4.530000000000008,
+  "spread": 7.105427357601002e-15,
+  "note": "the exhaust seam: even all round except at the four columns",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "drum: lower drum bottom z at r 59": {
+  "n": 180,
+  "missing": 0,
+  "min": 10.2,
+  "max": 10.2,
+  "spread": 0.0,
+  "note": "0.3 (skirt foot)",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "rim: top ring r_out at its mid height": {
+  "n": 180,
+  "missing": 0,
+  "min": 151.9999999999999,
+  "max": 152.00000000000014,
+  "spread": 2.5579538487363607e-13,
+  "note": "152.0",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "rim: top ring top z at r 150": {
+  "n": 180,
+  "missing": 0,
+  "min": -59.31999999999999,
+  "max": -59.31999999999999,
+  "spread": 0.0,
+  "note": "",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "rim: gap under the top ring at r 151 (ring underside - seat ring top)": {
+  "n": 180,
+  "missing": 0,
+  "min": 8.479999999999997,
+  "max": 8.479999999999997,
+  "spread": 0.0,
+  "note": "the visible slot between the plate and the seat ring (posts at 30 deg)",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "rim: seat ring r_out at z -70.5": {
+  "n": 180,
+  "missing": 0,
+  "min": 164.49999999999991,
+  "max": 164.50000000000014,
+  "spread": 2.2737367544323206e-13,
+  "note": "",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ },
+ "rim: glass to top ring bore gap (z top ring underside + 0.3)": {
+  "n": 180,
+  "missing": 0,
+  "min": 3.578524084281554,
+  "max": 3.5785240842819803,
+  "spread": 4.263256414560601e-13,
+  "note": "bore 278.0 vs the glass edge",
+  "worst_at": [
+   0.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0
+  ]
+ }
+}

@@ -1,0 +1,203 @@
+CHECKS  PanHalo P1 (revision 2 design)  2026-11-29 04:12
+check                                                                                                                 value unit   result  requirement
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+[0 sources]
+params agree with the lid numbers file and the architecture's check script                                              203 values ok      all agree
+[1 interference]
+M-T01:drum-top / M-T02:hat                                                                                            0.425 mm3    ok      allowed: three crush ribs 0.4 proud in the skin opening grip the hat flange (class R, 0.1 squeeze) [arch 3.4]
+M-T02:hat / BP-16:fan-board-screws                                                                                   22.290 mm3    ok      allowed: the fan-board screws thread into the hat posts (tapped holes modelled at tap-drill size)
+BP-50:motor / BP-59:motor-screws                                                                                     25.761 mm3    ok      allowed: the M2 screws thread into the motor's base (engagement)
+BP-50:motor / BP-59:cup-screws                                                                                        8.898 mm3    ok      allowed: the bell-face screws thread into the motor's bell (engagement)
+M-FW03:hub-cup / BP-59:clamp-screws                                                                                   5.089 mm3    ok      allowed: the clamp screws thread into the cup flange (tapped holes modelled at tap-drill size)
+M-FW03:hub-cup / M-FW02:wheel                                                                                         0.210 mm3    ok      allowed: three crush ribs of the wheel's bore on the cup's spigot (class R) [FIT-16]
+M-FW05:clamp-ring / M-FW02:wheel                                                                                     19.234 mm3    ok      allowed: the clamp ring squeezes the nylon hub ring 0.05 by design; its pins bear on the cup flange [FIT-26; P-7]
+M-G02:head-cap / M-G06:light-arcs                                                                                     0.111 mm3    ok      allowed: three crush ribs in each pocket of the cap hold its light arc (class R, 0.15 squeeze; the arc is drawn in the pocket's middle) [brief 10.14]
+BP-54:head-cable / M-E01:head-board                                                                                   1.874 mm3    ok      allowed: the cable's J5 plug mated in the head board's vertical socket (its contacts enter the socket) [harness]
+BP-55:supply-wires / M-E01:head-board                                                                                 0.544 mm3    ok      allowed: the stripped wire ends pushed into the push-in terminal J3 (by design) [harness]
+pairs over 0.02 mm3 (43 parts, 180 pairs with touching boxes tested, 62 s)                                                0 pairs  ok      = 0
+[2 sweeps]
+step L7: top ring lifts off the wall (screws out)                                                                         -        PENDING needs the lower lid's parts: python3 checks.py
+step L8: hub lifts up out of the glass hole (nut and G2 off)                                                              -        PENDING needs the lower lid's parts: python3 checks.py
+step L9: nut with G2 and G6 down off the hub (lock screw out; thread envelopes)                                           -        PENDING needs the lower lid's parts: python3 checks.py
+step L14: frame with the pack and band down out of the cap's skirt (basket off)                                           -        PENDING needs the lower lid's parts: python3 checks.py
+step L16: basket pulled down off the cartridge (the cord S5, which the bead arcs squeeze 0.4 by desi                      -        PENDING needs the lower lid's parts: python3 checks.py
+step L17: cartridge: turn 20 deg to unlock, then down out of the nut (the full path with the lift is                      -        PENDING needs the lower lid's parts: python3 checks.py
+step D6: drum (whole upper lid) off the hub: press 0.5, turn 30 deg back, lift                                            -        PENDING needs the lower lid's parts: python3 checks.py
+step L5: glass dome lifts out of the seat ring (tube, top ring and hub off)                                               -        PENDING parts not modelled: M-D01, M-D02
+step L12: carbon plug with its wrap down out of the chimney                                                               -        PENDING parts not modelled: BP-06, M-C01
+step A2: fan group (hat with motor, cup, clamp ring and wheel, before the fan board is fitted at B4)                  0.000 mm3    ok      = 0 (clear path)
+step C5b: head cap with its light arcs lifts off the board and the head base (4 screws out, USB cove                  0.000 mm3    ok      = 0 (clear path)
+step C5: head board with the button cap lifts off the head base (cap off); worst common volume (at N                  0.000 mm3    ok      = 0 (clear path)
+step C1: head shell off the neck collar; worst common volume (at None mm)                                             0.000 mm3    ok      = 0 (clear path)
+step D5: lower drum off the drum top (columns unscrewed); worst common volume (at None mm)                            0.000 mm3    ok      = 0 (clear path)
+sweep time                                                                                                          422.104 s      ok      info
+[4 clearances]
+M-H01 / M-D01: hub flange to the glass, normal to it: room for G1 (1.6 squeezed to 1.5 vertically; c                      - mm     PENDING >= 1.30
+BP-59:motor-screws / M-E02: motor-screw heads to the fan board (thermal pad 0.35 between boss and bo                  0.350 mm     ok      >= 0.10
+M-K01 / M-D01: basket to the glass                                                                                        - mm     PENDING >= 2.00
+M-E02 / M-G01: fan board's tallest parts to the head floor's foil [arch 3.5: 0.8 nominal, 0.25 worst                  0.905 mm     ok      >= 0.25
+M-E01 / BP-52:pack: head board underside (RT2, TH1 0.4 tall) to the Jauch pack at its listed 10.5 [a                  0.405 mm     ok      >= 0.30
+BP-52:pack / M-G01: Jauch pack to the head base's ribs, stops and lip (class K pocket, 0.5 per side;                  0.360 mm     ok      >= 0.30
+BP-52:pack / M-G02: Jauch pack to the head cap's wall and bosses (the head's side is the cap since b                  0.820 mm     ok      >= 0.50
+M-G06 / M-E01: light arcs (diffusers) to the head board and its LEDs: the feet stand 0.1 over the bo                  0.105 mm     ok      >= 0.05
+BP-55:supply-wires / BP-52:pack-wires: supply wires and pack wires where both enter the head board's                  5.273 mm     ok      >= 0.20
+M-FW02 / M-FW01: wheel shroud lip to the bellmouth, true least distance [arch 3.4: 1.05 nominal, 0.0                  1.300 mm     ok      >= 0.50
+M-FW02 / M-T01: wheel back plate to the skin at r 40 [arch 3.4: 1.16 nominal; 0.5 feeler at assembly                  1.400 mm     ok      >= 0.50
+M-FW02 / M-T02: wheel back plate to the hat flange [arch 3.4: 1.40 nominal, 0.60 worst]                               1.400 mm     ok      >= 0.60
+M-FW03 / M-F01: hub cup floor to the guard [arch 3.4: 3.60 nominal]                                                   3.600 mm     ok      >= 3.10
+M-D05 / M-D01: top ring to the glass, least distance [lid 4.1: 1.77 nominal, 0.61 at the tightest]                        - mm     PENDING >= 0.60
+M-D02 / M-D01: seat ring to the glass: S2 (1.55) under the edge, the wall 3.8 from the corner [lid 4                      - mm     PENDING >= 1.50
+S3 / M-D05: edge tube under the top ring: room so that the ring closes on metal [lid 4.1: 0.9]                            - mm     PENDING >= 0.50
+M-H02 / M-H01: nut to hub, pitch-diameter envelopes (flanks 0.12; spokes 1.0 under the sleeve end) [                      - mm     PENDING >= 0.10
+M-C02 / M-H02: nozzle ring to the nut's lip [lid 4.6]                                                                     - mm     PENDING >= 2.00
+M-C01 / M-F01: chimney top to the guard with 3.0 glass (1.25; 0.55 with 2.8 glass while turning) [li                      - mm     PENDING >= 0.50
+motor bell (worst OD 26.6) to the hat pocket wall r 13.8, radial [arch 3.4: 0.8 nominal, 0.6 worst]                   0.500 mm     ok      >= 0.40
+motor shaft tip with the longest stub (4.2) above the guard top z 10.0 [arch 3.4: 10.6]                               0.600 mm     ok      >= 0.5
+[5 process rules]
+M-FW01 lower-drum (MJF): declared wall                                                                                1.000 mm     ok      >= 1.00
+M-FW01 lower-drum (MJF): declared hole                                                                                5.300 mm     ok      >= 1.00
+M-FW01 lower-drum: thinnest wall of profile 'lower drum' (at r,z (32.0, 11.0); 1 mm from corners not                  1.000 mm     ok      >= 1.00 (MJF)
+M-FW01 lower-drum: size 123 x 123 x 18 in the MJF envelope 370 x 360 x 276                                             fits        ok      fits
+M-F01 inlet-guard (SHEET): declared hole                                                                              2.400 mm     ok      >= 1.00
+M-F01 inlet-guard (SHEET): declared wall                                                                              0.500 mm     ok      >= 0.50
+M-F01 inlet-guard: size 73 x 73 x 0 in the SHEET envelope 800 x 800 x 6                                                fits        ok      fits
+M-F02 inlet-sleeve (MJF): declared wall                                                                               1.000 mm     ok      >= 1.00
+M-F02 inlet-sleeve: thinnest wall of profile 'inlet sleeve' (at r,z (37.0, 6.9); 1 mm from corners n                  1.200 mm     ok      >= 1.00 (MJF)
+M-F02 inlet-sleeve: size 77 x 77 x 4 in the MJF envelope 370 x 360 x 276                                               fits        ok      fits
+M-S01 column-sleeve (CNC_STEEL): declared wall                                                                        0.900 mm     ok      >= 0.80
+M-S01 column-sleeve (CNC_STEEL): declared hole                                                                        3.200 mm     ok      >= 1.00
+M-S01 column-sleeve: size 86 x 80 x 9 in the CNC_STEEL envelope 950 x 560 x 120                                        fits        ok      fits
+M-T01 drum-top (MJF): declared wall                                                                                   1.200 mm     ok      >= 1.00
+M-T01 drum-top (MJF): declared hole                                                                                   3.500 mm     ok      >= 1.00
+M-T01 drum-top: thinnest wall of profile 'drum top' (at r,z (29.0, 35.8); 1 mm from corners not meas                  1.200 mm     ok      >= 1.00 (MJF)
+M-T01 drum-top: size 123 x 123 x 20 in the MJF envelope 370 x 360 x 276                                                fits        ok      fits
+M-T02 hat (CNC_AL): declared wall                                                                                     1.200 mm     ok      >= 0.80
+M-T02 hat (CNC_AL): declared hole                                                                                     2.200 mm     ok      >= 1.00
+M-T02 hat: size 52 x 52 x 5 in the CNC_AL envelope 950 x 560 x 120                                                     fits        ok      fits
+M-FW03 hub-cup (CNC_AL): declared wall                                                                                1.000 mm     ok      >= 0.80
+M-FW03 hub-cup (CNC_AL): declared hole                                                                                1.500 mm     ok      >= 1.00
+M-FW03 hub-cup: thinnest wall of profile 'hub cup' (at r,z (15.0, 15.4); 1 mm from corners not measu                  1.000 mm     ok      >= 0.80 (CNC_AL)
+M-FW03 hub-cup: size 38 x 38 x 10 in the CNC_AL envelope 950 x 560 x 120                                               fits        ok      fits
+M-FW05 clamp-ring (CNC_AL): declared wall                                                                             1.000 mm     ok      >= 0.80
+M-FW05 clamp-ring (CNC_AL): declared hole                                                                             2.200 mm     ok      >= 1.00
+M-FW05 clamp-ring: size 39 x 39 x 2 in the CNC_AL envelope 950 x 560 x 120                                             fits        ok      fits
+M-FW02 wheel (MJF): declared wall                                                                                     1.000 mm     ok      >= 1.00
+M-FW02 wheel: thinnest wall of profile 'wheel hub and back plate' (at r,z (16.3, 22.3); 1 mm from co                  1.000 mm     ok      >= 1.00 (MJF)
+M-FW02 wheel: thinnest wall of profile 'shroud' (at r,z (39.0, 14.58); 1 mm from corners not measure                  1.002 mm     ok      >= 1.00 (MJF)
+M-FW02 wheel: size 80 x 80 x 11 in the MJF envelope 370 x 360 x 276                                                    fits        ok      fits
+M-G01 head-base (MJF): declared wall                                                                                  1.000 mm     ok      >= 1.00
+M-G01 head-base (MJF): declared hole                                                                                  2.400 mm     ok      >= 1.00
+M-G01 head-base: thinnest wall of profile 'head base' (at r,z (1.0, 37.0); 1 mm from corners not mea                  1.500 mm     ok      >= 1.00 (MJF)
+M-G01 head-base: size 80 x 80 x 14 in the MJF envelope 370 x 360 x 276                                                 fits        ok      fits
+M-G02 head-cap (MJF): declared wall                                                                                   1.000 mm     ok      >= 1.00
+M-G02 head-cap (MJF): declared hole                                                                                   2.400 mm     ok      >= 1.00
+M-G02 head-cap (MJF): declared gap                                                                                    1.200 mm     ok      >= 0.50
+M-G02 head-cap: thinnest wall of profile 'head cap' (at r,z (25.2, 53.1); 1 mm from corners not meas                  1.500 mm     ok      >= 1.00 (MJF)
+M-G02 head-cap: size 80 x 80 x 16 in the MJF envelope 370 x 360 x 276                                                  fits        ok      fits
+M-G03 button-cap (MJF): declared wall                                                                                 1.000 mm     ok      >= 1.00
+M-G03 button-cap: size 50 x 47 x 3 in the MJF envelope 370 x 360 x 276                                                 fits        ok      fits
+M-G05 spreader-plate (SHEET): declared wall                                                                           0.500 mm     ok      >= 0.50
+M-G05 spreader-plate (SHEET): declared hole                                                                           2.200 mm     ok      >= 1.00
+M-G05 spreader-plate: size 72 x 35 x 0 in the SHEET envelope 800 x 800 x 6                                             fits        ok      fits
+M-S02 floor-spacer (CNC_STEEL): declared wall                                                                         0.900 mm     ok      >= 0.80
+M-S02 floor-spacer (CNC_STEEL): declared hole                                                                         3.200 mm     ok      >= 1.00
+M-S02 floor-spacer: size 58 x 37 x 3 in the CNC_STEEL envelope 950 x 560 x 120                                         fits        ok      fits
+[7 heights]
+HEAD TOP above the seat plane, nominal, from the model (M-G02 head cap top)                                         127.600 mm     ok      <= 133.0 limit [brief 10.1]
+the same against the target                                                                                         127.600 mm     ok      <= 128 target [brief 10.1]; 127.6 held [brief 10.9]
+worst case: every tolerance that adds height at its limit (lower lid +4.226 from its numbers file)                  133.226 mm     OPEN    <= 133.0 [arch 3.1: 132.98]; OPEN for the lead: the head cap is now printed (brief 10.14 item 1, MJF +-0.3) where the definition's ring was machined (+0.05): +0.25 on the worst stack, nominal unchanged; see INTERFACES P-14
+worst case against the model of 28 Nov before brief 10.14 (132.976)                                                   0.250 mm     OPEN    <= 0 (no higher than before); OPEN: printed cap, see above
+worst case with the design glass 3.0-3.2 (lower lid +3.5)                                                           132.500 mm     ok      <= 133.0 [arch 3.1: 132.25]
+button cap top, nominal (0.2 under the head cap's top)                                                              127.400 mm     ok      <= head top
+hat post tops (fan board underside) from the model                                                                   30.600 mm     ok      = 30.60 [arch 3.4]
+the one hat file (seat for the published motor height 13.5): ceiling                                                  1.950 mm     ok      >= 1.5 [arch 3.4]
+[P1 puck: wheel, motor and hat (tolerance stacks of arch 3.4)]
+wheel (shroud lip and blade edges) to the bellmouth, true least distance (P-8 trims): nominal (defin                  1.300 mm     ok      >= 1.30 nominal
+  the same at the worst stack (-1.00)                                                                                 0.300 mm     ok      >= 0.30 [brief 10.10 item 8]
+  the same on the likely spread (-0.52)                                                                               0.780 mm     ok      >= 0.50 [FIT-05]
+wheel back plate to the hat flange: nominal (definition 1.40)                                                         1.400 mm     ok      >= 1.10 nominal
+  the same at the worst stack (-0.80)                                                                                 0.600 mm     ok      >= 0.30 [REVIEW: 0.3 all round at the worst]
+  the same on the likely spread (-0.41)                                                                               0.990 mm     ok      >= 0.50 [FIT-05]
+wheel back plate to the skin (crown, with the 0.30 relief of REVIEW R-3) at r 40: nominal (definitio                  1.400 mm     ok      >= 1.40 nominal
+  the same at the worst stack (-1.10)                                                                                 0.300 mm     ok      >= 0.30 [REVIEW: 0.3 all round at the worst]
+  the same on the likely spread (-0.51)                                                                               0.890 mm     ok      >= 0.50 [FIT-05]
+clamp ring to the hat flange (aluminium on aluminium): nominal (definition 1.20)                                      1.250 mm     ok      >= 0.30 nominal
+  the same at the worst stack (-0.30)                                                                                 0.950 mm     ok      >= 0 (no contact)
+  the same on the likely spread (-0.14)                                                                               1.110 mm     ok      >= 0.50 [FIT-05]
+hub cup floor to the guard: nominal (definition 3.60)                                                                 3.600 mm     ok      >= 0.50 nominal
+  the same at the worst stack (-0.50)                                                                                 3.100 mm     ok      >= 0 (no contact)
+  the same on the likely spread (-0.50)                                                                               3.100 mm     ok      >= 0.50 [FIT-05]
+bell-face screw heads (a 4.0 head stands 0.4 under the nose in the dia 3.6 countersink) to the guard                  3.200 mm     ok      >= 3.10 [arch 3.4]
+  the same at the worst stack (-0.50)                                                                                 2.700 mm     ok      >= 2.0 (V4 rule)
+shroud underside to the deck top (r > 31.5)                                                                           1.419 mm     ok      >= 0.50 + 0.50 stack
+wheel tip to the column heads (radial)                                                                                7.000 mm     ok      >= 6.4 at the worst (arch 3.4: 7.0 nominal)
+motor bell (worst dia 26.6) to the cup wall dia 28.0, radial                                                          0.700 mm     ok      >= 0.6 (0.8 nominal - 0.2 stack) [arch 3.4]
+motor shaft tip (longest stub 4.2) above the guard top                                                                0.600 mm     ok      >= 0.5 [arch 3.4: 0.6]
+hat (one file, motor H 13.5 as published): seat z 28.30, ceiling 1.95, flange underside z 25.50, bac                  0.600 mm     ok      >= 0 at the worst; ceiling >= 1.5
+shim room: M2 shim washers dia 4.5 (est.) on the motor screws at r 6.0 sit between the centre relief                  0.250 mm     ok      >= 0 (washer clear of the relief)
+shim room: M2 x 4 motor screws keep 1.55 mm in the motor base with the most shims (0.5) under a 1.95                  1.550 mm     ok      >= 1.5 (about 4 threads); with 0.3 or more of shims M2 x 5 may be used if the base's holes are deep enough
+shim room: a motor up to 0.5 shorter than published, shimmed back, puts the wheel at its nominal pla                  0.500 mm     ok      info: shims only ever restore the nominal height (never lower the wheel past it)
+[P2 puck: clamps and threads]
+column clamp [brief 10.10 item 7]: sleeve 9.0 against the printed span head-to-nut 8.60 (+0.3 print                   0.100 mm     ok      > 0: the screw clamps steel only
+  printed joint faces at z 17.0: play while the lid hangs from its head (sleeve - printed span, -0.3     0.70 / 0.40 / 0.10 mm     ok      info: the seam is gauged sitting (6.2)
+column screws M3 x 12: tip z 22.00 past the nut's top z 21.40 (full nut 2.4)                                          0.600 mm     ok      >= 0.3; <= 2.5 to the blind end z 24.5
+collar screws M3 x 8: engaged length in the collar nut (nut z 33.27-35.67)                                            2.310 mm     ok      >= 1.5 (3 threads); tip inside the pocket
+fan-board screws M3 x 5: engaged in the hat posts (full thread 3.7 in a flat-bottomed hole 4.2, audi                  3.440 mm     ok      >= 2.5 and >= 0.2 short of the thread's end
+clamp screws M2 x 4: through the cup flange (tapped through 1.5); tip below its underside                             0.550 mm     ok      >= 0 (full flange engaged; M2 is a JLCCNC quote question)
+cap screws M2 x 8 (black): tip below the post nut's underside (full nut)                                              0.600 mm     ok      >= 0.3; hole 9 deep to z 41.9
+[P3 puck: boards, plugs and cables]
+head cable 6-ct (E2-J4 to E1-J5) + lift slack: path 81 mm (est.) against 100 bought                                  18.956 mm     ok      >= 20 spare [arch 8.2]; explained: the path now counts both plug bodies (2.5 + 3.5, est.) as the ready-made cable's length is measured over its plugs; with the head board lifted 60 mm instead of 62 for service the 20 mm rule is met
+supply wire + (E1-J3 to E2-J2) + lift slack: path 100 mm (est.) against 140 bought                                   40.017 mm     ok      >= 20 spare [arch 8.2]
+supply wire - (E1-J3 to E2-J2) + lift slack: path 95 mm (est.) against 140 bought                                    44.672 mm     ok      >= 20 spare [arch 8.2]
+Jauch pack wire + (pack to E1-J2) + strip 7: path 53 mm (est.) against 70 on the pack                                17.460 mm     ok      >= 3 spare
+Jauch pack wire - (pack to E1-J2) + strip 7: path 59 mm (est.) against 70 on the pack                                11.008 mm     ok      >= 3 spare
+Jauch pack wire + (pack to E1-J2) + folded strip 16: path 62 mm (est.) against 70 on the pack                         8.460 mm     ok      >= 0 spare; REVIEW R-2: no room to lift the head board on these wires; see the assembly order (wires into J2 with the board held upside down behind the head)
+Jauch pack wire - (pack to E1-J2) + folded strip 16: path 68 mm (est.) against 70 on the pack                         2.008 mm     ok      >= 0 spare; REVIEW R-2: no room to lift the head board on these wires; see the assembly order (wires into J2 with the board held upside down behind the head)
+J3 wire link (22 AWG, 30 mm) + 2 x strip 8 [REVIEW R-1]: path 28 mm (est.) against 30 cut                             2.086 mm     ok      >= 0 spare
+the J4 plug on the fan board's top face: plug top z 35.20 to the head floor's foil z 36.90                            1.700 mm     ok      >= 0.25 [arch 3.5]
+[P4 puck: wheel on and off, flow areas]
+the wheel clamped on its cup comes off the motor's bell downward and goes on the same way (bell-face                  0.000 mm3    ok      = 0 (clear path)
+wheel eye net of the hub cup (r 26.0 / 15.0) (definition 14.17; V4 13.19)                                            14.169 cm2    ok      within 2 % of 14.17
+inlet leakage gap lip/bellmouth: least distance 1.05 -> 1.30 (P-8); its area at r 30: 1.98 -> 2.45 c                  0.238        ok      info (brief 10.10 item 8: report)
+inlet guard open area (one hole size 2.4 / 2.9, P-6); definition's mix 23.64 ideal; V4 63 %% field 2                 23.117 cm2    ok      >= 1.5 x the eye (14.17)
+[P5 head (brief 10.14 items 1-2): light slits, diffuser, shadow lines, USB-C port and cover]
+LED D4 at 6.0 deg r 36.10: slit at 6 deg, along the slit -0.00, across -0.23; slit open above it, 0.            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D5 at 18.0 deg r 36.10: slit at 18 deg, along the slit 0.00, across -0.23; slit open above it, 0            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D6 at 30.0 deg r 36.10: slit at 30 deg, along the slit -0.00, across -0.23; slit open above it,             open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D7 at 150.0 deg r 36.10: slit at 150 deg, along the slit 0.00, across -0.23; slit open above it,            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D8 at 162.0 deg r 36.10: slit at 162 deg, along the slit -0.00, across -0.23; slit open above it            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D9 at 174.0 deg r 36.10: slit at 174 deg, along the slit 0.00, across -0.23; slit open above it,            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D10 at 186.0 deg r 36.10: slit at 186 deg, along the slit -0.00, across -0.23; slit open above i            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D11 at 198.0 deg r 36.10: slit at 198 deg, along the slit 0.00, across -0.23; slit open above it            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D12 at 210.0 deg r 36.10: slit at 210 deg, along the slit -0.00, across -0.23; slit open above i            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D13 at 240.0 deg r 36.10: slit at 240 deg, along the slit 0.00, across -0.23; slit open above it            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D14 at 249.0 deg r 36.10: slit at 252 deg, along the slit -1.89, across -0.23; slit open above i            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D15 at 264.0 deg r 36.10: slit at 264 deg, along the slit 0.00, across -0.23; slit open above it            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D16 at 276.0 deg r 36.10: slit at 276 deg, along the slit -0.00, across -0.23; slit open above i            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D17 at 288.0 deg r 36.10: slit at 288 deg, along the slit 0.00, across -0.23; slit open above it            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D18 at 300.0 deg r 36.10: slit at 300 deg, along the slit -0.00, across -0.23; slit open above i            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D1 at 330.0 deg r 36.10: slit at 330 deg, along the slit 0.00, across -0.23; slit open above it,            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D2 at 342.0 deg r 36.10: slit at 342 deg, along the slit -0.00, across -0.23; slit open above it            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+LED D3 at 354.0 deg r 36.10: slit at 354 deg, along the slit 0.00, across -0.23; slit open above it,            open/window        ok      |along| <= 1.90 (straight part), |across| <= 0.60
+slits: 18, 1.2 wide x 5.0 long on r 36.33, 12 deg pitch in three groups of six (0, 180, 270 deg), 4                   1.890 mm     ok      worst LED offset along its slit (info)
+shadow line cap skirt / head base at r 39.3, 7 angles: least / most                                           0.500 / 0.500 mm     ok      0.3-0.5, even [brief 10.14]
+shadow line cap bore / button cap at z 54.0, 6 angles: least / most                                           0.500 / 0.500 mm     ok      the same width as the skirt's line
+head top (cap) z / button cap top z                                                                           54.60 / 54.40 mm     ok      54.60 / 0.2 under [brief 10.14 item 6]
+USB-C opening in the cap (stadium) measured in the wall behind its R0.5 edge round: width x height,            13.40 x 7.50 mm     ok      >= plug overmould 12.35 x 6.50 + 0.5 a side (USB Type-C cable spec reference overmould, recalled: UNCONFIRMED)
+  the same at MJF's -0.3 a side: clearance to the plug overmould a side (width, height)                          0.23, 0.20 mm     ok      >= 0.2
+opening centre against the socket J4 (board dump x 0.00; outline note z 47.6-50.9, centre 49.25): of            0.00 / 0.00 mm     ok      <= 0.1
+a plug of the largest overmould (12.35 x 6.5 x 25, face 0.5 off the socket) in the socket with the c                  0.000 mm3    ok      = 0 (it goes in)
+cover closed: volume outside the head's cylinder r 40.0 / volume within 0.2 under it (its face follo           0.000 / 8.14 mm3    ok      0 / > 0 (flush, never proud)
+[P6 drum top (brief 10.14 item 3): finger room, collar nuts, LOCK]
+finger room under the head on the grip side at 0 deg: depth from the head's edge (r 40) over which i                 11.500 mm     ok      >= 11.5 (12 to the neck's face; the last 0.4 are its R2 foot and R1 root rounds) [brief 10.14 item 3]
+finger room under the head on the grip side at 180 deg: depth from the head's edge (r 40) over which                 11.500 mm     ok      >= 11.5 (12 to the neck's face; the last 0.4 are its R2 foot and R1 root rounds) [brief 10.14 item 3]
+collar nut slots (4): least nylon between a slot and the air outside the collar (below and round; ab                  1.200 mm     ok      >= 1.2 [brief 10.14 item 3]
+collar nut slots: closed floor under each nut (least)                                                                 1.200 mm     ok      >= 1.2 (no pocket open downward)
+collar nut slots: entry from the neck's bore only (hidden by the head floor above and the hat below                 4 slots        ok      the nut cannot fall out before its screw is in
+LOCK at 270 deg r 46: letters run +x for the cook at -y (centres x -7.0 < -2.1 < 2.1 < 6.2), tops to                  reads        ok      the right way round [brief 10.14 item 3; audit L-5, G-3]
+[P4 puck: wheel on and off, flow areas]
+puck checks time                                                                                                    129.791 s      ok      info
+[run]
+time                                                                                                                687.471 s      ok      info
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+184 checks: 165 ok, 0 FAILED, 2 open (tracked), 17 pending (parts not modelled yet)

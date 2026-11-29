@@ -1,0 +1,21 @@
+{
+  "parts": [
+    {"stl": "/home/user/panhalo/cad/out/pan.stl", "material": "pan_iron"},
+    {"stl": "/home/user/panhalo/cad/out/steak.stl", "material": "food"},
+    {"stl": "/home/user/panhalo/cad/out/glass.stl", "material": "glass"},
+    {"stl": "/home/user/panhalo/cad/out/rim.stl", "material": "silicone_black"},
+    {"stl": "/home/user/panhalo/cad/out/collar.stl", "material": "steel_brushed"},
+    {"stl": "/home/user/panhalo/cad/out/basket.stl", "material": "steel_brushed"},
+    {"stl": "/home/user/panhalo/cad/out/core.stl", "material": "steel_dark"},
+    {"stl": "/home/user/panhalo/cad/out/body_lower.stl", "material": "matte_black"},
+    {"stl": "/home/user/panhalo/cad/out/body_upper.stl", "material": "matte_black"},
+    {"stl": "/home/user/panhalo/cad/out/halo.stl", "material": "halo"},
+    {"stl": "/home/user/panhalo/cad/out/neck.stl", "material": "matte_black"},
+    {"stl": "/home/user/panhalo/cad/out/knob.stl", "material": "matte_black"}
+  ],
+  "shots": [
+    {"name": "hero", "cam": [0.50, -0.62, 0.40], "target": [0.03, 0, 0.075], "lens": 62, "out": "/home/user/panhalo/cad/renders/sil_hero.png"},
+    {"name": "side", "cam": [0.0, -1.05, 0.10], "target": [0.04, 0, 0.08], "lens": 85, "out": "/home/user/panhalo/cad/renders/sil_side.png"}
+  ],
+  "resolution": [1400, 1000], "samples": 64, "world_strength": 0.35, "lights_scale": 0.5, "floor_color": [0.80, 0.80, 0.79]
+}

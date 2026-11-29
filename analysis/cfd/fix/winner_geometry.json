@@ -1,0 +1,409 @@
+{
+ "frame": "r, z in mm; z = 0 at the glass top surface at the hole edge (r 46), z up; axisymmetric",
+ "seat_plane_z": -73.0,
+ "slot": {
+  "inlet_floor_z_inside_r42": -13.5,
+  "cone_from": [
+   42.0,
+   -13.5
+  ],
+  "cone_slope": -0.125,
+  "cone_to": [
+   68.0,
+   -16.75
+  ],
+  "constant_gap_mm": null,
+  "taper_r0": 68.0,
+  "taper_r1": 73.5,
+  "gap_at_taper_start_normal_mm": 5.230500035590012,
+  "land_r": [
+   73.5,
+   76.0
+  ],
+  "exit_gap_normal_mm": 2.0,
+  "lip_tip_r": 76.0,
+  "lip_tip_top_z": -17.03032302647287,
+  "lip_tip_bottom": [
+   75.31736526946108,
+   -18.365991332850626
+  ],
+  "lip_thickness_normal_mm": 1.5,
+  "glass_underside_at_lip_z": -14.787717233262839,
+  "exit_area_cm2": 9.55044166691297,
+  "cap_top_profile": [
+   [
+    42.0,
+    -13.5,
+    11.078
+   ],
+   [
+    43.0,
+    -13.625,
+    10.929
+   ],
+   [
+    44.0,
+    -13.75,
+    10.774
+   ],
+   [
+    45.0,
+    -13.875,
+    10.613
+   ],
+   [
+    46.0,
+    -14.0,
+    10.446
+   ],
+   [
+    47.0,
+    -14.125,
+    10.272
+   ],
+   [
+    48.0,
+    -14.25,
+    10.092
+   ],
+   [
+    49.0,
+    -14.375,
+    9.906
+   ],
+   [
+    50.0,
+    -14.5,
+    9.714
+   ],
+   [
+    51.0,
+    -14.625,
+    9.516
+   ],
+   [
+    52.0,
+    -14.75,
+    9.312
+   ],
+   [
+    53.0,
+    -14.875,
+    9.101
+   ],
+   [
+    54.0,
+    -15.0,
+    8.885
+   ],
+   [
+    55.0,
+    -15.125,
+    8.662
+   ],
+   [
+    56.0,
+    -15.25,
+    8.433
+   ],
+   [
+    57.0,
+    -15.375,
+    8.199
+   ],
+   [
+    58.0,
+    -15.5,
+    7.958
+   ],
+   [
+    59.0,
+    -15.625,
+    7.712
+   ],
+   [
+    60.0,
+    -15.75,
+    7.459
+   ],
+   [
+    61.0,
+    -15.875,
+    7.201
+   ],
+   [
+    62.0,
+    -16.0,
+    6.937
+   ],
+   [
+    63.0,
+    -16.125,
+    6.667
+   ],
+   [
+    64.0,
+    -16.25,
+    6.391
+   ],
+   [
+    65.0,
+    -16.375,
+    6.109
+   ],
+   [
+    66.0,
+    -16.5,
+    5.822
+   ],
+   [
+    67.0,
+    -16.625,
+    5.529
+   ],
+   [
+    68.0,
+    -16.75,
+    5.231
+   ],
+   [
+    69.0,
+    -16.678,
+    4.747
+   ],
+   [
+    70.0,
+    -16.336,
+    4.015
+   ],
+   [
+    71.0,
+    -15.916,
+    3.209
+   ],
+   [
+    72.0,
+    -15.607,
+    2.5
+   ],
+   [
+    73.0,
+    -15.605,
+    2.063
+   ],
+   [
+    74.0,
+    -16.025,
+    2.0
+   ],
+   [
+    75.0,
+    -16.523,
+    2.0
+   ],
+   [
+    76.0,
+    -17.03,
+    2.0
+   ]
+  ]
+ },
+ "basket": {
+  "drum_outer_r": 74.0,
+  "drum_top_z": -17.700103474968245,
+  "drum_solid_to_z": -36.0,
+  "flange": {
+   "r": [
+    50.0,
+    74.0
+   ],
+   "z": [
+    -36.0,
+    -35.0
+   ]
+  },
+  "perforated_cone": {
+   "top": [
+    50.0,
+    -36.0
+   ],
+   "bottom": [
+    41.0,
+    -43.0
+   ],
+   "slant_mm": 11.40175425099138,
+   "gross_area_cm2": 32.59589732758515,
+   "open_fraction": 0.4,
+   "sleeve": "2 x 40-mesh"
+  },
+  "dish": {
+   "r_max": 41.0,
+   "top_z": -42.0,
+   "underside_z": -43.0
+  },
+  "headroom_under_dish_mm": 30.0,
+  "headroom_under_flange_mm": 37.0
+ },
+ "cartridge": {
+  "pleat_field_r": 69.0,
+  "pack_z": [
+   -31.0,
+   -21.0
+  ],
+  "frame_ring_r": [
+   69.0,
+   73.5
+  ],
+  "dirty_plenum_over_flange_mm": 4.0,
+  "dirty_plenum_over_dish_mm": 11.0,
+  "cap_thickness_mm": 1.0,
+  "clean_plenum_height_at_r": [
+   [
+    35,
+    6.5
+   ],
+   [
+    42,
+    6.5
+   ],
+   [
+    50,
+    5.5
+   ],
+   [
+    60,
+    4.25
+   ],
+   [
+    69,
+    3.32
+   ]
+  ],
+  "chimney_r": [
+   33.0,
+   35.0
+  ],
+  "honeycomb_z": [
+   -14.5,
+   6.5
+  ],
+  "chimney_entry_area_cm2": 13.477432483900214
+ },
+ "case": "fix_int_step50w",
+ "variant": "step_at_r_50,_wide_cone",
+ "status": "CFD result of the interior fix study (axisymmetric RANS); estimates until measured on the Rev A smoke test",
+ "porous_models": {
+  "pleat_pack": {
+   "darcy_axial_1_per_m2": 711040473.4403399,
+   "transverse_to_axial": 100.0,
+   "basis": "F9/E10-low glass 46 Pa at 5.3 cm/s, 23 C, 0.108 m2 net media, pleat-channel factor 1.082"
+  },
+  "honeycomb": {
+   "darcy_axial_1_per_m2": 19192751.442308273,
+   "forchheimer_axial_1_per_m": 98.91672408147953,
+   "basis": "200 cpsi, wall 0.30 mm, 66 x 22 mm, fRe 28.45, K 1.0"
+  },
+  "perforated_cone": {
+   "darcy_1_per_m2": 54202992.39721158,
+   "forchheimer_1_per_m": 9874.651988715914,
+   "layer_thickness_mm": 1.1577165854852787,
+   "K_inertial_on_gross_area": 11.432048383231606,
+   "basis": "40 % open, 0.35 mm sheet, 3 mm holes + 2 x 40-mesh (wire 0.18 mm)"
+  },
+  "makeup_entry": {
+   "K_on_annulus_velocity": 0.94,
+   "basis": "shadow gap K0.5 on 19.3 cm2 + under-deck friction + turn into the annulus K0.5 + slot posts K0.3"
+  }
+ },
+ "performance_medium": {
+  "u_slot_exit_bulk_ms": 4.08,
+  "p_dome_volavg_Pa": -22.8,
+  "dp_band_Pa": 13.03,
+  "dp_pack_Pa": 43.79,
+  "dp_honeycomb_Pa": 12.87,
+  "dp_room_to_core_Pa": 85.07,
+  "dp_room_to_outlet_static_Pa": 97.94,
+  "Q_effective_dome_Ls": 1.79,
+  "short_circuit_pct": 0.5,
+  "makeup_frac_r120_or_below_dish_pct": 99.5
+ },
+ "summary_for_cad": {
+  "step_r": 50.0,
+  "step_dr": 9.0,
+  "step_dz": 7.0,
+  "perforated_cone_top": [
+   50.0,
+   -36.0
+  ],
+  "perforated_cone_bottom": [
+   41.0,
+   -43.0
+  ],
+  "cone_gross_area_cm2": 32.6,
+  "cone_open_area_modelled_cm2": 13.04,
+  "perforation_modelled": "uniform porous layer over the whole cone, 40 % open plate (K 8.37) + 2 x 40-mesh sleeve; no discrete hole rows",
+  "perforation_cad": "R1.5 T2.0 (51 % open), holes in the middle 5 mm of the 7 mm drop, 0.35 mm sheet: about 13 cm2 open on the wide cone (lead update 3), the same open area as modelled (0.40 x gross); the mesh sleeve then sees a higher local approach velocity (band loss estimated up to about 20 % higher)",
+  "dish_r_max": 41.0,
+  "dish_top_z": -42.0,
+  "dish_underside_z": -43.0,
+  "flange_r": [
+   50.0,
+   74.0
+  ],
+  "flange_underside_z": -36.0,
+  "flange_top_z": -35.0,
+  "drum_outer_r": 74.0,
+  "drum_solid_from_lip_to_z": -36.0,
+  "nozzle_exit_gap_normal_mm": 2.0,
+  "lip_r": 76.0,
+  "lip_thickness_mm": 1.5,
+  "land_r": [
+   73.5,
+   76.0
+  ],
+  "taper_start_r": 68.0,
+  "cap_cone_from": [
+   42.0,
+   -13.5
+  ],
+  "cap_cone_slope": -0.125,
+  "pleat_field_r": 69.0,
+  "pack_z": [
+   -31.0,
+   -21.0
+  ],
+  "seat_plane_z": -73.0,
+  "food_headroom_under_dish_mm": 30.0,
+  "food_headroom_under_flange_mm": 37.0,
+  "glass_hole_ring_used": false
+ },
+ "as_modelled": {
+  "flange_underside_z": "-36.0 flat from r 50 to r 74 (1.0 mm plate)",
+  "perforated_cone": "(50, -36) to (41, -43), 32.6 cm2 gross, uniform porous layer 40 % open = 13.04 cm2 open, plus 2 x 40-mesh over the whole cone",
+  "dish": "r < 41, underside z -43, 1.0 mm plate",
+  "dirty_plenum": "4.0 mm over the flange, 11.0 mm over the dish",
+  "nozzle": "2.0 mm normal to the glass, continuous land r 73.5-76 (no ribs), exit area 2 pi 76 x 2.0 = 9.55 cm2, contraction from 5.2 mm at r 68",
+  "cap_cone": "(42, -13.5), slope -0.125 to r 68, cubic contraction of the normal gap to r 73.5",
+  "clean_plenum_entry_cm2": 13.48,
+  "hub_annulus_cm2": "13.56 (ribs omitted)"
+ },
+ "as_built": {
+  "source": "cad/out_v4/checks.txt and cad/PARAMS_v4.md (CAD V4, lead decisions 12.2)",
+  "flange_underside_z": "-36.0 at r 50 falling 1.0 mm to -37.0 at r 74 (drain slope, no lip at the cone top)",
+  "perforated_cone": "(50, -36) to (41, -43), 38 deg from horizontal, 11.40 mm slant, 32.6 cm2 gross; R1.5 T2.0, 5 rows, 717 holes in an 8.75 mm band, 0.35 mm sheet: 12.67 cm2 open (39 % of the cone); 2 x 40-mesh sleeve inside, mesh face 28.68 cm2",
+  "dish": "r < 41 (dia 82), underside z -43",
+  "dirty_plenum": "4.65 mm at r 50 rising to 5.65 mm at r 74; 11.6 mm over the dish",
+  "nozzle": "2.00 mm at the lip crest r 75.5, 12 ribs 1.0 mm wide touching the glass: 9.25 cm2 net (about 4.3 m/s at Medium against 4.1 m/s modelled)",
+  "cap_cone": "straight (42, -13.5) to (74, -17.9), slot 4.10 mm at r 74, lip crest z -16.54",
+  "clean_plenum_entry_cm2": 15.03,
+  "hub_annulus_cm2": "13.17 net of 6 ribs"
+ },
+ "as_built_vs_model": [
+  "flange underside slopes 1 mm outward as built (flat in the model): dirty plenum 4.65-5.65 mm instead of 4.0 mm, a little less pack-feed loss; the dome side changes by 1 mm at the drum, not expected to move the jet",
+  "cone open area 12.67 cm2 as built against 13.0 cm2 modelled (-2.5 %): about 0.7 Pa more by area ratio (estimate); the real holes sit in the middle 8.75 mm of the 11.4 mm slant, the model spreads them over the whole cone",
+  "nozzle 9.25 cm2 net of 12 ribs as built against 9.55 cm2 continuous in the model: jet about 3 % faster on average, with 12 narrow wakes behind the ribs that an axisymmetric model cannot show",
+  "cap cone and contraction differ in detail (model: contraction from r 68; CAD: straight cone to r 74, then the lip crest at r 75.5); exit gap 2.0 mm in both",
+  "clean-plenum entry 15.0 cm2 as built against 13.5 cm2 modelled: core loss about 1 Pa lower as built (estimate); no effect on the dome"
+ ],
+ "units": "mm, cm2, m/s, Pa, L/s, %"
+}

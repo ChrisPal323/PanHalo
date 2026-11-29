@@ -1,0 +1,128 @@
+R8 low-profile board parts: search log (28 November 2026). One entry per web search: query, what the result text said.
+Budget: 30 searches. Pages cannot be opened; only search-result text is read.
+
+S1 [extended] "WAGO 2060-452/998-404 SMD terminal block push-button height strip length conductor fine-stranded"
+ - wago.com/us (2060-452_998-404 product page), WAGO data sheet copies (octopart, farnell 2646176, wago.priintcloud version 09.10.2025), rapidonline 21-4287, cutter.com.au, elpro.org, bi-de.cn
+ - Dimensions 7.9 x 4.5 x 13.1 mm (width x height x depth), 2 poles, pin spacing 4 mm (WAGO data sheet per summary).
+ - Strip length 7 to 9 mm (0.28-0.35 in).
+ - Fine-stranded without ferrule 0.2-0.75 mm2 (24-18 AWG); with insulated ferrule 0.25-0.34 mm2.
+ - Push-in CAGE CLAMP, operated by push-button; SMD.
+ - Rated 160 V, 9 A (WAGO page); a reseller title says 320 V (conflict; use WAGO).
+S2 [extended] "WAGO 2059 SMD terminal block 3 mm height conductor range AWG 28-20 fine-stranded tinned push-button 2059-302/998-403"
+ - farnell 2452831, rapidonline 21-5993, wago.com (2059-302_998-403), octopart, digikey 15790758, buerklin 09H3031, galco, elpro, WAGO India SMD catalogue PDF
+ - 2059: height 2.7 mm; pitch 3 mm; PUSH WIRE (push-in for SOLID conductors; elpro "single-stranded"); 26-22 AWG, 0.14-0.34 mm2; 3 A; strip length 4 to 5.5 mm; voltage 160 V (Farnell, Octopart) / 250 V (DigiKey) / 320 V (Rapid) - conflict.
+ - No fine-stranded rating found for the 2059 in any listing. Reel of 1,750.
+S3 [standard] LCSC "2060-453/998-404" OR "2060-452/998-404" WAGO SMD terminal stock
+ - lcsc.com datasheet lcsc_datasheet_2106061734_WAGO-2060-452-998-404_C2765055.pdf; jlcpcb.com/partdetail/Wago-2060_452_998404/C2765055; lcsc.com product pages C2765055 and C2765056
+ - 2060-452/998-404 = LCSC C2765055 (2-pole, 4 mm SMD): "In Stock: 150", minimum order 5 (cached; date not shown).
+ - 2060-453/998-404 = LCSC C2765056 (3-pole): "In-Stock: 6957", minimum 1 (cached).
+ - DigiKey CN 208,122 (2-pole, DigiKey 15540283); Future Electronics 39,000 (3-pole); element14 2499130; Buerklin 09H3132 (3-pole).
+S4 [extended] "Phoenix Contact PTSM 0,5 SMD push-in terminal block height 2.5 mm pitch stranded wire AWG 26-20 LCSC"
+ - phoenixcontact.com pages: PTSM 0,5/5-2,5-H SMD WH R44 1814663; PTSM 0,5/5-2,5-V SMD R44 1771127; PTSM 0,5/2-2,5-V SMD R44 1771091; PTSM 0,5/3-2,5-V SMD WH R44 1814715; PTSM 0,5/2-2,5-V SMD WH R44 1814702; samples 1701084, 1701077
+ - 2.5 mm pitch, push-in spring, SMD; 6 A, 160 V, 0.5 mm2 nominal. H = wire entry parallel to board (0 deg), V = 90 deg.
+ - No height, no AWG range, no LCSC listing in the result text.
+S5 [standard] lcsc.com SMD spring terminal block push-in 2P 3P low profile ... Chinese brand
+ - LCSC datasheets: DORABO DB2062-4.0-2P-WT C7435485, DB2062-4.0-3P-WT C7435486 ("4mm White SMD, P=4mm Spring Clamp System Terminal Block"; distributor text "18~24 [AWG] 4mm 1x2P 9A -60C~+105C 2P Surface Mount 320V White"; 3P entry matching) = a WAGO 2060-class clone.
+ - WECO 830-A-111-SMD/02 MAG C2974878 (SMD, P=3.5 mm spring clamp, 2P); JILN JL212R-SMT-50003BP1 C5118806 (SMD, 5 mm, 3P); JILN JL212R-35002B01 C2962950 (through-hole); Kefa KF141/KF207/KF239 (through-hole); jlcpcb.com partdetail WAGO-26013102 C20252913 (WAGO 2601 at JLC).
+ - No height in the result text for any of them.
+S6 [standard] "DORABO DB2062-4.0-2P-WT datasheet height dimensions strip length push button"
+ - lcsc.com: DB2062-4.0-2P-WT C7435485 (datasheet link only), DB2062-4.0-1P-WT C7435484, DB2062B-4.0-3P-WT C52748411 ("SMD, P=4mm")
+ - No height, strip length or button details in the result text. (Other results unrelated.)
+S7 [standard] "JST S2B-PH-SM4-TB(LF)(SN) LCSC height mm side entry SMD 2A 85C"
+ - jlcpcb.com/partdetail/JST-S2B_PH_SM4_TB_LF_SN/C295747; lcsc.com product-image C295747; flux.ai; futureelectronics; rs-online 6881353; datasheets.com; digikey; buerklin (S4B-PH-SM4-TB 71F5390)
+ - S2B-PH-SM4-TB(LF)(SN) = LCSC C295747. JLCPCB listing "Z-Height ... 5.5mm". Side entry (Future: "Surface Mount Side Entry Shrouded Header"; JLC: "SMD, P=2mm, Surface Mount, Right Angle").
+ - 2 A (AC/DC), -25 to +85 C (datasheets.com, flux.ai).
+ - LCSC stock 47,915, from $0.1075 (snapshot).
+S8 [standard] "JST SH SM02B-SRSS-TB SM03B-SRSS-TB SM04B-SRSS-TB SM06B-SRSS-TB LCSC height 2.95 mm side entry 1A"
+ - lcsc.com C160402 (SM02B-SRSS-TB(LF)(SN)), C160403 (SM03B), C160404 (SM04B), C160405 (SM06B); jlcpcb.com partdetail C160402, C160404, C160405; flux.ai; futureelectronics
+ - All: 1.0 mm pitch, side entry, shrouded, SMD right angle; -25 to +85 C.
+ - Stock (snapshots): C160402 about 625; C160404 about 44,000 in one capture, 2,345 in another; C160403 out of stock; C160405 "Extended" at JLCPCB, MSL 1, 50 V.
+ - No height and no current rating in the result text.
+S9 [standard] "JST GH SM02B-GHS-TB SM03B-GHS-TB SM04B-GHS-TB SM06B-GHS-TB LCSC side entry 1.25mm height current rating"
+ - JST GH data sheet copies (mouser eGH-3476810, arrow egh.pdf, farnell 5438), rs-online 7521790 (2P), 7521800 / 1667368 (6P), futureelectronics 8939761, eeworld
+ - GH: 1.0 A AC/DC with AWG #26, 50 V AC/DC; side-entry SM02B-GHS-TB to SM07B-GHS-TB; -25 to +85 C (Future, SM03B-GHS-TB).
+ - No LCSC listing and no legible height in the result text.
+S10 [standard] "ready-made JST SH 1.0mm cable 2 pin 3 pin 4 pin 6 pin double-ended pre-crimped 100mm 150mm Adafruit STEMMA QT Qwiic length"
+ - rs-online 3116653 (JST female SH to female SH pre-crimped lead, 150 mm, 0.08 mm2, double-ended), 3116647 (single-ended, red), 1667292, 1667293 (double-ended, white), 3116675 (300 mm), 0372100 (SSHL); farnell 4788970
+ - JST's own pre-crimped SH wires: 150 mm and 300 mm, single- or double-ended; 28 AWG (0.08 mm2) UL1571; tin-plated contacts; 1 A. One double-ended example "SH3-SH3-28150".
+ - Housings in 2, 3, 4, 8, 10 ways were mentioned; 6 way not mentioned. No Adafruit / SparkFun result returned.
+S11 [standard] "JST GH 1.25mm cable pre-made 4 pin 6 pin 2 pin 3 pin both ends 150mm Holybro Pixhawk GH cable set buy"
+ - sparkfun.com 17239 (GHR-04V to GHR-06V, 150 mm, $2.95), 17854 (same, 100 mm); originhobbies.com (GH 4-pin to GH 4-pin, 150 mm, $1.99); thepihut / core-electronics ADA5754 / littlebird (Adafruit "JST GH 1.25mm pitch 6 pin cable, 100 mm", about $1.91); unmannedtechshop.co.uk (GH pre-crimped silicone master kit 2-10 pin, sold out); probots.co.in (GH assorted kit, 150 mm pre-crimped, out of stock); solarbotics (GH 3-pin wired header with plug); gnss.store; newegg; carrefour (Elechawk GH to Dupont kit)
+ - No ready-made 2-pin or 3-pin GH-to-GH 150 mm cable found.
+S12 [standard] "Molex PicoBlade 53261 right angle SMT header operating temperature -40 +105 height 15134 cable assembly double ended LCSC"
+ - Molex data sheet 987651-3691 (dev3.molex.com, content.molex.com); rs-online 1707114, 5427090 (2P), 5427107 (3P), 5427113 (4P), 5427135 / 1671960 (6P); farnell 2632884, 2697766, 2697767, 1862905, 1901094; Waldom 0532610271 (zoro)
+ - Molex data sheet: 53261 SMT right-angle header -40 to +105 C; 53261-xx71, 2 to 15 and 17 circuits, tin; housing PA46, contacts phosphor bronze.
+ - Some distributor records say -40 to +85 C (conflict: check the exact part's sheet).
+ - No height, no cable-assembly (15134) and no LCSC result in the text.
+S13 [standard] "JST S2B-XH-SM4-TB side entry SMD header height LCSC C-number XH 2.5mm 3A"
+ - lcsc.com C161861 = S4B-XH-SM4-TB(LF)(SN) (4P XH, 2.5 mm, right angle SMD, tin, -25 to +85 C, 250 V, 3 A; limited stock; no height); arrow, futureelectronics 7340813, digikey.cn 1651064 (16-week factory lead time)
+ - No listing for S2B-XH-SM4-TB (2-pole) and no height in the text.
+S14 [standard] JLCPCB basic part USB Type-C 16 pin receptacle SMD "TYPE-C 16PIN 2MD(073)" C2765186 height
+ - jlcpcb.com partdetail C2765186 (ShouHan TYPE-C 16PIN 2MD(073)); lcsc.com C2765186; flux.ai; other JLC pages: C393939 (TYPE-C16PIN), C5156603 (ShouHan TYPE-C 16PQT073), C5379909 (TYPE-C 16PIN L8.35), C3151748 (TYPE-C 16PLT-H6.5), C2906290 (TYPE-C 16P CB1.6 073, a sunk/mid-mount type by its name), C47118011, C709357
+ - C2765186: JLCPCB labels it EXTENDED (not basic); SMD, right angle; 3 A at 5 V; LCSC "Center Height" field blank. No height, no drawing values in the text.
+S15 [standard] "HRO TYPE-C-31-M-12 C165948 height 3.16 dimensions 16 pin USB-C receptacle datasheet operating temperature"
+ - lcsc.com C165948 (Korean Hroparts Elec TYPE-C-31-M-12); jlcpcb.com partdetail C165948; datasheet.lcsc.com 2108131730 ... C165948.pdf; octopart; flux.ai; hqonline; qeda library yaml; xonelec (TYPE-C-31-M-12A)
+ - JLCPCB description: "-30 C ~ +80 C", 16P, 20 V 5 A, 7.35 mm, female, SMD right angle.
+ - flux.ai: 8.94 x 7.3 mm. No height in any result.
+ - => HRO TYPE-C-31-M-12 is rated only to +80 C: below the brief's 85 C floor.
+S16 [standard] "GCT USB4105-GF-A USB-C 16 pin receptacle height operating temperature 85 LCSC C-number"
+ - lcsc.com C3020560 (USB4105-GF-A, "USB Type C Receptacle for USB 2.0, SMT Type, PCB Top Mount"; one snippet: $0.548, ZERO units in stock); jlcpcb.com partdetail C3020560; digikey 11198441; farnell drawing 3277313 / 3307614 (PCN 20210607b); heilind ("0.95 mm shell stake length", right angle top mount); element14 3588199; mouser 640-USB4105-GF-A; flux.ai (gct.co/files/specs/usb4105-spec.pdf); jlcpcb C5438410 (GCT USB4135-GF-A)
+ - One DigiKey listing: "24 (16+8 dummy) position".
+ - No height and no temperature range in the result text.
+S17 [standard] "XKB TS-1187A-B-A-B tactile switch datasheet 5.1x5.1x1.5 operating force 160gf travel life cycles operating temperature"
+ - jlcpcb.com partdetail C318884 (several URLs); lcsc.com C318884; octopart; flux.ai; digikey forum "Alternative for TS-1187A-B-A-B"; siblings: lcsc C528026 (TS-1187A-B-B-B), jlcpcb C480267 (TS-1187A-C-A-B), C528025 (TS-1187A-C-HB), lcsc C400337 (TS-1187E-B-A-B)
+ - TS-1187A-B-A-B = C318884: SPST, 160 gf (about 1.57 N), height 1.5 mm, 5.1 x 5.1 mm, SMD-4P; life 100,000 cycles; operating temperature -30 to +85 C (JLCPCB attribute table); 50 mA, 12 V.
+ - Travel not stated (an unlabelled "0.15 +/- 0.05" in an Octopart text).
+S18 [standard] "Alps SKQG series tactile switch 5.2x5.2 height 1.5mm operating force 2.55N SKQGAKE010 SKQGABE010 operating temperature LCSC"
+ - datasheets.com / ibselectronics (SKQGAKE010: 5.2 x 5.2 mm, 1.5 mm stem, 3.43 N); futureelectronics 7067533 / 2140414 (SKQGADE010: "SPST 0.05A 12VDC 5.2x5.2x1.5mm 260gf"); jameco 2345359 (SKQGADE010 low-profile 5.2 mm square SMD 260 gf); rs-online 7582067, 7582054, 7582060; jlcpcb.com partdetail ALPSALPINE-SKQGAFE010 C202424 (operating temperature -40 to +90 C, force 1 N, height 1.5 mm); mouser SKHM data sheet
+ - RS: SKQGAEE010 discontinued by the maker.
+ - No LCSC listing for SKQGADE010 or SKQGABE010 in the text.
+S19 [standard] "0603 LED white KT-0603W C2290 height 0.8mm LCSC basic amber 0603 LED operating temperature luminous intensity"
+ - jlcpcb.com partdetail C2290 (KT-0603W), C2286 (KT-0603R), C2287 (KT-0603Y), C2288 (KT-0603B), C2289 (KT-0603YG), C24477 (KT-0603RYG), C12624 (green); lcsc.com C2290, C2287, C2288; datasheet.lcsc.com 2305091500 KT-0603W C2290.pdf; rcscomponents KT-0603-W.pdf
+ - KT-0603W: -40 to +85 C; 100 mW; 120 deg; 2.6-3.1 V; 360 mcd at 5 mA test current; white, yellow (phosphor) lens; "1.6 mm x 0.8 mm" (footprint, not height).
+ - KT-0603Y (C2287): yellow 584-594 nm, 2.4 V, -40 to +85 C. No "amber" KENTO 0603 in the results.
+ - No package height in the text.
+S20 [standard] "ESP32-C3-MINI-1-H4 ESP32-C3-MINI-1-N4 ESP32-C3-MINI-1-H4X LCSC C-number stock 105 C 13.2 x 16.6 x 2.4 mm"
+ - lcsc.com C41349510 (ESP32-C3-MINI-1-H4X; SMD 16.6 x 13.2 mm; stock 1,619 on one page, 1,061 on another); jlcpcb.com partdetail C41349510
+ - lcsc.com C2934569 (ESP32-C3-MINI-1-H4; 16.6 x 13.2 mm; stock 606 / 1,320; reel 650; -40 to +105 C); also lcsc product-image C2935306 labelled ESP32-C3-MINI-1-H4; jlcpcb C2934569
+ - jlcpcb.com/jp C3013922 = ESP32-C3-MINI-1U-H4 (u.FL)
+ - Future Electronics H4X global stock 0; Mouser 356-ESP32-C3-MINI1H4 (H4X 3 units).
+ - No N4 listing; no 2.4 mm height in the text.
+S21 [standard] "LIS2DH12TR LCSC C110926 output data rate 5.376 kHz 1.344 kHz LGA-12 2x2x1 mm; KX132-1211 LCSC 105 C accelerometer ODR 25600 Hz"
+ - st.com LIS2DH12 product page and data sheet (sparkfun copy); ST application note DM00365457; lcsc.com C110926 (LIS2DH12TR, LGA-12 (2x2)); digikey 4899838 (title "0.5Hz ~ 672Hz" bandwidth); ST community threads (5376 Hz nominal maximum ODR, sample units vary); farnell 2532376 (IIS2DHTR)
+ - LIS2DH12: ODR 1 Hz to 5.3 kHz (data sheet); package LGA 12L 2.0 x 2.0 x 1 mm (ST). 1.344 kHz figure not confirmed in the text.
+ - KX132-1211 (Kionix/ROHM): ODR 0.781 Hz to 25,600 Hz; up to +105 C; LGA-12 2 x 2 x 0.9 mm; announced END OF LIFE (last-time buy). No LCSC listing found.
+S22 [standard] "ADS1115IDGSR LCSC C37593 ADS1015IDGSR LCSC C-number MSOP-10 -40 125 I2C ADC stock"
+ - jlcpcb.com partdetail C37593 (TexasInstruments ADS1115IDGSR: -40 to +125 C, EXTENDED); lcsc.com C37593 (VSSOP-10); ti.com part details (VSSOP DGS 10); digikey 2231567; flux.ai (LCSC $0.9371, 39K stock, snapshot); lceda (MSOP10); flux.ai ADS1115QDGSRQ1
+ - No ADS1015IDGSR result.
+S23 [standard] "Sunlord MWSA0603S-2R2MT 2.2uH saturation current 7.0x6.6x3.0 LCSC; MWSA0604S-2R2MT height 4.0mm Isat"
+ - Sunlord MWSA-S series sheet copies (e2e.ti.com file, elecfans 9034378 / 6797499, chipdip DOC012821173); ichome; digikey MWSA0603S-2R2MT 14121804 ("FIXED IND 2.2UH 9.5A 15MOHM SMD"), MWSA0603S-220MT 14119939 (22 uH 2.5 A 170 mOhm), MWSA0402S-2R2MT 14120157 (2.2 uH 4.5 A 58 mOhm); lcsc MWSA1004S-101MT C6807733 sheet
+ - MWSA0603S-2R2MT: 2.2 uH +/-20 %, DCR 15 mOhm, Isat 10.00 A, heat-rating current 9.50 A (series table copy).
+ - No body size, no LCSC number for the 2R2, nothing legible for MWSA0604S.
+S24 [standard] "2.2uH power inductor 2520 1.2mm height saturation current 3A LCSC TFM252012ALMA2R2 OR DFE252012F-2R2M OR WPN252012H2R2MT"
+ - digikey 7795251 / 7795257 (TDK TFM252012ALMA2R2MTAA: 2.2 uH, 2.6 A, 84 mOhm max, 1008/2520, seated height max 1.20 mm; Isat 2.8 A in another listing; about 35,000 stock; 12-week lead time on one listing)
+ - farnell 2871456 (Murata DFE252012F-2R2M#P2: 2.2 uH, Isat 3.3 A, DC rating 2.3 A, 2.5 x 2.0 x 1.2 mm, 0.082 Ohm); rs-online 2307901 / 2307902 (unavailable at RS); futureelectronics 2106006 / 4201884; rs-online 1058574 (Toko DFE252012P 2.2 uH 3.4 A Idc)
+ - No result for Sunlord WPN252012H2R2MT and no LCSC listing.
+S25 [standard] "22uF 25V X7R 1206 capacitor LCSC thickness 1.6mm CL31B226KAHNNNE OR GRM31CR71E226KE15L; 10uF 25V X7R 0805 CL21B106KAYQNNE LCSC"
+ - lcsc.com C12891 = Samsung CL31A226KAHNNNE (25 V, 22 uF, X5R, +/-10 %, 1206); digikey 3888705 / 3891133 (same part: thickness max 0.071 in = 1.80 mm); futureelectronics 7046944 = CL31X226KAHN3NE (22 uF 25 V 1206, X6S); digikey 22313020 (CL31A226KAHNNWE)
+ - Nothing on CL31B226KAHNNNE, GRM31CR71E226KE15L or CL21B106KAYQNNE.
+S26 [standard] "KSD9700 150C normally closed thermostat plastic body leads wire gauge length 20AWG OR 22AWG dimensions 150 degree"
+ - lowes.com Unique Bargains KSD9700 listings (140 C NC metal, 10 A, wire length 70 mm / 2.76 in; 95 C NO; 70 C NO); newegg (160 C NC; 45 C and 85 C versions with 7 cm leads); walmart; chipdip DOC009634768 = Shenzhen Rui Chi KSD9700 data sheet; scribd (Sensata); ebay
+ - Rui Chi sheet: body metal 20 x 7.4 x 3.6 mm, plastic 20 x 8.0 x 4.2 mm; "high-temperature lead wire", leads customisable.
+ - Lead length 70 mm typical in listings. No wire gauge (AWG) in any result. No 150 C listing with gauge.
+S27 [standard] "JST SH SM04B-SRSS-TB dimensions height 2.95 mm depth 4.25; JST GH SM04B-GHS-TB dimensions height 4.25 mm side entry drawing"
+ - futureelectronics 1593540 (SM04B-GHS-TB(LF)(SN)); datasheets.com SM04B-SRSS-TB; jlcpcb.com partdetail C189895 (returned for the GH query; part name not shown in the text); rs-online 1755704 / 7521797 / 1725005 (GH 4P right-angle SMD shrouded); farnell 1830839 (SM04B-SRSS-TB); jlcpcb C160404; findchips SM04B-SRSS-G-TB
+ - GH 4P: "mating pin length 2.4 mm" (one distributor). No body height or depth for either series in the text.
+S28 [standard] "Adafruit STEMMA QT Qwiic JST SH 4-pin cable 50mm 100mm 200mm 300mm 500mm product number SparkFun Qwiic cable PRT-14427"
+ - adafruit.com 4399 (STEMMA QT / Qwiic JST SH 4-pin cable, 50 mm, female SH 4-pin both ends; also product/4912), 5384 (300 mm; data wire interleaved with ground and power), 4424 (4-pin JST PH to JST SH, 200 mm); learn.adafruit.com/products/4401 (length not shown); shop.pimoroni.com "JST-SH cable Qwiic/STEMMA QT compatible" (50, 200, 500 mm; newer 500 mm cables use other colours); littlebirdelectronics (200 mm); core-electronics ADA4399
+ - Colours: black GND, red V+ (3.3 V Qwiic), blue SDA, yellow SCL.
+ - No 100 mm listing returned; SparkFun PRT-14427 not in the results.
+S29 [standard] "TPS63802DLAR LCSC C-number VSON-HR 10 2x3 mm height; AW9523BTQR LCSC C148077 TQFN-24 4x4 0.75mm"
+ - lcsc.com C2845237 = TI TPS63802DLAR (VSON-10 (2x3); one page 8,700 in stock); ti.com part details (VSON-HR (DLA) 10); digikey 10715525 ("2A 10-PowerVFDFN"); octopart; flux.ai
+ - lcsc.com C148077 = AWINIC AW9523BTQR (TQFN-24-EP (4x4); one page 19,715 in stock)
+ - No package heights in the text.
+S30 [standard] "S2B-XH-SM4-TB(LF)(SN)" JST
+ - element14 2399335 (S4B-XH-SM4-TB); pcb.mit.edu copies of JST's XH data sheet (eXH.pdf); lcsc C161861 (S4B-XH-SM4-TB); futureelectronics 7340813; arrow; rs-online 1755423 / 1755251 (XH 4P right-angle SMD); farnell 2399338 (S6B-XH-SM4-TB)
+ - The XH data sheet copy lists the SM4-TB side-entry SMD models S3B, S4B and S6B; no S2B-XH-SM4-TB entry seen. S4B-XH-SM4-TB: 3 A, 250 V.
+ - => No 2-pole JST XH side-entry SMD header found (KiCad 9 library likewise has only S3B/S4B/S6B-XH-SM4-TB footprints).
+Budget used: 30 of 30.

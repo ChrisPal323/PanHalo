@@ -1,0 +1,78 @@
+maze: +3V3: joined [D6.2, D3.2, D5.2, D2.2, D1.2, D4.2] with 12.1 mm, 1 via(s), width 0.3
+maze: +3V3: joined [R32.1, R31.1, R27.1, C14.1, R37.1, Q4.2, R40.1, U1.3] with 0.4 mm, 0 via(s), width 0.3
+maze: +3V3: joined [R32.1, R31.1, R27.1, C14.1, R37.1, Q4.2, C13.1, R40.1, U1.3] with 4.7 mm, 0 via(s), width 0.3
+maze: +3V3: joined [D6.2, D3.2, D5.2, R20.1, D2.2, R21.1, D1.2, R19.1, D4.2] with 7.4 mm, 1 via(s), width 0.3
+maze: +3V3: joined [R32.1, R31.1, R27.1, C14.1, R37.1, R26.1, R29.1, Q4.2, C13.1, R40.1, R25.1, R30.1, U1.3] with 7.9 mm, 0 via(s), width 0.3
+maze: +3V3: joined [R32.1, R31.1, R27.1, C14.1, C25.1, R37.1, R26.1, R29.1, Q4.2, C13.1, R40.1, R25.1, R30.1, U1.3] with 0.9 mm, 0 via(s), width 0.3
+maze: +3V3: joined [D6.2, D3.2, D5.2, R20.1, D2.2, C27.1, R21.1, D1.2, R19.1, D4.2, U7.5, U5.5] with 15.6 mm, 2 via(s), width 0.3
+maze: +3V3: joined [R32.1, Q9.2, R31.1, R27.1, C14.1, C25.1, U6.2, U6.9, U6.10, R37.1, R50.1, R26.1, R29.1, Q4.2, C13.1, R40.1, R25.1, R30.1, C26.1, U1.3] with 10.1 mm, 0 via(s), width 0.3
+maze: +3V3: joined [C11.1, D6.2, U3.1, D3.2, D5.2, R20.1, D2.2, C27.1, R23.2, R21.1, D1.2, R19.1, D4.2, U7.5, U5.5] with 2.5 mm, 0 via(s), width 0.3
+maze: +3V3: joined [C11.1, D6.2, U3.1, D3.2, D5.2, R20.1, D2.2, C27.1, C12.1, R23.2, R21.1, D1.2, R19.1, D4.2, U7.5, U5.5] with 12.2 mm, 0 via(s), width 0.3
+maze: +3V3: joined [C24.1, R32.1, Q9.2, R31.1, R27.1, C14.1, C25.1, U6.2, U6.9, U6.10, U4.21, R46.1, R37.1, R50.1, R26.1, R29.1, Q4.2, C13.1, R40.1, R25.1, R30.1, C26.1, U1.3] with 10.6 mm, 0 via(s), width 0.3
+maze: +3V3: joined [C11.1, D6.2, U3.1, D3.2, D5.2, R20.1, D2.2, C27.1, C12.1, R23.2, R21.1, D1.2, R19.1, D7.2, D4.2, TP5.1, U7.5, U5.5] with 7.0 mm, 0 via(s), width 0.3
+maze: +3V3: joined [D17.2, D18.2] with 9.4 mm, 1 via(s), width 0.3
+maze: +3V3: joined [D15.2, D17.2, D18.2, D16.2] with 18.8 mm, 0 via(s), width 0.3
+maze: +3V3: joined [D14.2, D13.2] with 9.5 mm, 1 via(s), width 0.3
+maze: +3V3: joined [C23.1] with 19.7 mm, 2 via(s), width 0.3; ripped up parts of ['CHG_N', 'LED_W_L', 'LED_W_R', 'NTC_CELL', 'SCL']
+maze: CHG_EN1: joined [U2.6] with 2.0 mm, 0 via(s), width 0.2; ripped up parts of ['ILIM_HI']
+maze: CHG_N: joined [U4.12] with 6.0 mm, 0 via(s), width 0.2
+maze: CHG_N: joined [U2.9] with 6.5 mm, 1 via(s), width 0.2; ripped up parts of ['VSYS']
+maze: ILIM_HI: joined [U2.5, Q10.1] with 3.8 mm, 2 via(s), width 0.2; ripped up parts of ['+3V3', 'CHG_EN1']
+maze: LED_W_L: joined [U4.7] with 8.2 mm, 1 via(s), width 0.2; ripped up parts of ['+3V3', 'LED_W_F']
+maze: LED_W_R: joined [U4.6] with 1.8 mm, 0 via(s), width 0.2
+maze: NTC_CELL: joined [RT2.1] with 8.1 mm, 1 via(s), width 0.2
+maze: Q1_GATE: joined [C4.1, Q1.4] with 0.7 mm, 0 via(s), width 0.2
+maze: SCL: joined [U6.1] with 15.7 mm, 1 via(s), width 0.2; ripped up parts of ['LED_A_L', 'SDA']
+maze: SDA: joined [U6.4] with 5.9 mm, 0 via(s), width 0.2
+maze: USB_GATE: joined [R10.2] with 2.4 mm, 2 via(s), width 0.2
+maze: VBAT: joined [C8.1, U2.3] with 0.4 mm, 0 via(s), width 0.3
+maze: VBAT: joined [C8.1, U2.2, U2.3] with 18.5 mm, 4 via(s), width 0.3; ripped up parts of ['+3V3', 'BUZ_EN', 'TS_NTC', 'USB_DP']
+maze: VBAT: joined [TP3.1] with 11.2 mm, 0 via(s), width 0.3
+maze: VBAT: joined [C1.1] with 0.8 mm, 0 via(s), width 0.3
+maze: VBAT: joined [R3.1] with 3.3 mm, 2 via(s), width 0.3; ripped up parts of ['SW3V3_DOWN']
+maze: VBAT: joined [R5.1] with 0.6 mm, 0 via(s), width 0.3
+maze: VBAT: joined [R1.1] with 9.1 mm, 0 via(s), width 0.3
+maze: VSYS: joined [U2.10, U2.11] with 0.9 mm, 0 via(s), width 0.3
+maze: VSYS: joined [C7.1, U2.10, U2.11] with 1.6 mm, 1 via(s), width 0.3; ripped up parts of ['CHG_N']
+maze: +3V3: joined [D15.2, D6.2, D3.2, D5.2, R20.1, D2.2, R21.1, D17.2, D18.2, D1.2, D16.2, D4.2] with 9.1 mm, 0 via(s), width 0.3; LOCKED
+maze: +3V3: joined [C27.1, U7.5, U5.5] with 9.1 mm, 0 via(s), width 0.3; LOCKED
+maze: +3V3: joined [C23.1] with 4.2 mm, 0 via(s), width 0.3; LOCKED
+maze: CHG_EN1: joined [U2.6] with 1.1 mm, 0 via(s), width 0.2
+maze: LED_W_F: joined [U4.5] with 6.8 mm, 0 via(s), width 0.2
+maze: LED_A_L: joined [U4.11] with 17.8 mm, 0 via(s), width 0.2
+maze: BUZ_EN: joined [U7.1] with 2.7 mm, 0 via(s), width 0.2
+maze: TS_NTC: joined [U2.1] with 0.8 mm, 1 via(s), width 0.2
+maze: USB_DP: joined [J4.A6, J4.B6, U5.3, U5.4] with 20.7 mm, 2 via(s), width 0.2; ripped up parts of ['USB_DN']
+maze: SW3V3_DOWN: joined [R37.2] with 7.8 mm, 0 via(s), width 0.2
+maze: CHG_N: joined [U2.9] with 0.1 mm, 1 via(s), width 0.2; LOCKED
+maze: USB_DN: joined [J4.A7, J4.B7, U5.1, U5.6] with 55.5 mm, 5 via(s), width 0.2; ripped up parts of ['+3V3', 'BUZ_OSC', 'CHG_CE', 'SCL', 'SDA']
+maze: +3V3: joined [C23.1, C24.1, R27.1, U4.21, R46.1, R37.1] with 6.2 mm, 1 via(s), width 0.3; ripped up parts of ['USB_DN']; LOCKED
+maze: BUZ_OSC: joined [Q9.1] with 27.8 mm, 0 via(s), width 0.2
+maze: CHG_CE: joined [U1.20] with 47.7 mm, 4 via(s), width 0.2; ripped up parts of ['BTN_IN', 'BTN_SW', 'USB_DN']
+maze: SCL: joined [U4.19, Q13.3] with 2.7 mm, 0 via(s), width 0.2; LOCKED
+maze: SCL: joined [TP11.1, U1.5] with 0.1 mm, 1 via(s), width 0.2; LOCKED
+maze: SCL: joined [U6.1] with 15.9 mm, 1 via(s), width 0.2; ripped up parts of ['CHG_CE']; LOCKED
+maze: SDA: joined [R31.2, U6.4] with 28.8 mm, 3 via(s), width 0.2; ripped up parts of ['ACC_INT', 'LED_A_R', 'LED_R_L']; LOCKED
+maze: USB_DN: joined [U1.26] with 24.2 mm, 4 via(s), width 0.2; ripped up parts of ['LED_W_L', 'SCL']; LOCKED
+maze: BTN_IN: joined [U1.18] with 13.9 mm, 3 via(s), width 0.2; ripped up parts of ['LED_A_F', 'SDA', 'SPEED', 'USB_DP']
+maze: BTN_SW: joined [R28.1] with 2.5 mm, 0 via(s), width 0.2
+maze: CHG_CE: joined [U1.20] with 2.7 mm, 2 via(s), width 0.2; ripped up parts of ['+3V3_SW']; LOCKED
+maze: ACC_INT: joined [U6.12] with 6.2 mm, 0 via(s), width 0.2
+maze: LED_A_R: joined [U4.13] with 7.2 mm, 0 via(s), width 0.2
+maze: LED_R_L: joined [U4.3] with 15.5 mm, 2 via(s), width 0.2
+maze: LED_W_L: joined [U4.7] with 9.9 mm, 0 via(s), width 0.2; LOCKED
+maze: SCL: joined [TP11.1, U1.5] with 3.0 mm, 0 via(s), width 0.2; LOCKED
+maze: LED_A_F: joined [R114.2] with 24.2 mm, 0 via(s), width 0.2
+maze: SDA: joined [R31.2] with 3.7 mm, 0 via(s), width 0.2; LOCKED
+maze: SPEED: joined [TP12.1] with 14.5 mm, 2 via(s), width 0.2; ripped up parts of ['FG']
+maze: USB_DP: joined [U1.27] with 34.7 mm, 2 via(s), width 0.2; ripped up parts of ['SCL']; LOCKED
+maze: +3V3_SW: joined [C21.2, Q4.3] with 8.7 mm, 0 via(s), width 0.2
+maze: FG: joined [TP13.1] with 15.9 mm, 0 via(s), width 0.2; ripped up parts of ['SPEED']
+maze: SCL: joined [U6.1] with 10.0 mm, 0 via(s), width 0.2; LOCKED
+maze: SPEED: joined [TP12.1] with 14.5 mm, 2 via(s), width 0.2; ripped up parts of ['FG']
+maze: USB_DP: joined [U1.27] with 34.7 mm, 2 via(s), width 0.2; ripped up parts of ['SCL']; LOCKED
+maze: +3V3_SW: joined [C21.2, Q4.3] with 8.7 mm, 0 via(s), width 0.2
+maze: FG: joined [TP13.1] with 15.9 mm, 0 via(s), width 0.2; ripped up parts of ['SPEED']
+maze: SCL: joined [U6.1] with 10.0 mm, 0 via(s), width 0.2; LOCKED
+after the grid router: nets still in pieces []; 68 dangling removed; unconnected 2
+exit 0

@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>viewer test</title>
+<style>
+body{margin:0;background:#f3f2ef;font:14px system-ui}
+.pv{position:relative;width:900px;height:600px;margin:20px auto;background:linear-gradient(#fbfbfa,#e9e8e4);border-radius:14px;overflow:hidden}
+.pv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.pv-ui{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap}
+.pv-ui button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid #bbb;background:#fff}
+.pv-ui button[aria-pressed="true"]{background:#222;color:#fff}
+.pv-status{position:absolute;top:10px;left:12px;color:#666}
+</style></head><body>
+<div class="pv" id="pv"><canvas></canvas><div class="pv-status"></div>
+<div class="pv-ui"><button data-pv="explode" aria-pressed="false">Explode</button><button data-pv="section" aria-pressed="false">Section</button><button data-pv="dome" aria-pressed="false">Hide dome</button><button data-pv="context" aria-pressed="false">Hide pan</button><button data-pv="view-hero">Hero</button><button data-pv="view-side">Side</button><button data-pv="view-top">Top</button><button data-pv="zin">+</button><button data-pv="zout">-</button></div></div>
+<script src="three.min.js"></script><script src="viewer.js"></script>
+<script>window.__v = PanHaloViewer.mount(document.getElementById('pv'), {manifestUrl:'model.json', binUrl:'model.bin'});</script>
+</body></html>

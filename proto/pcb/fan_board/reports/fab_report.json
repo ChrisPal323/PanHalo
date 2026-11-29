@@ -1,0 +1,470 @@
+{
+ "project": "/home/user/panhalo/proto/pcb/fan_board/P1_M-E02_fan-board.kicad_pro",
+ "date": "2026-11-28T18:04:17+00:00",
+ "kicad": "9.0.8",
+ "verdict": "PASS with items for a person to check",
+ "counts": {
+  "PASS": 43,
+  "WARN": 4,
+  "FAIL": 0,
+  "INFO": 2
+ },
+ "checks": [
+  {
+   "group": "rules",
+   "check": "rules file parses",
+   "status": "PASS",
+   "detail": "11 rules"
+  },
+  {
+   "group": "rules",
+   "check": "rules file matches tools/jlc/jlcpcb_4layer.kicad_dru",
+   "status": "PASS",
+   "detail": "missing: none; changed: none; project-only rules: none"
+  },
+  {
+   "group": "rules",
+   "check": "board-setup minimums not looser than jlc_rules.json",
+   "status": "PASS",
+   "detail": "all at or above"
+  },
+  {
+   "group": "schematic",
+   "check": "ERC (errors and warnings)",
+   "status": "PASS",
+   "detail": "0 findings"
+  },
+  {
+   "group": "board",
+   "check": "DRC (errors and warnings)",
+   "status": "PASS",
+   "detail": "0 findings"
+  },
+  {
+   "group": "board",
+   "check": "DRC: every connection routed",
+   "status": "PASS",
+   "detail": "0 unconnected"
+  },
+  {
+   "group": "board",
+   "check": "DRC: board matches schematic",
+   "status": "PASS",
+   "detail": "0 differences"
+  },
+  {
+   "group": "rules",
+   "check": "rules canary: DRC applies the custom JLC rules",
+   "status": "PASS",
+   "detail": "seeded fault (track on /VM narrowed to 0.25 mm) was caught"
+  },
+  {
+   "group": "board",
+   "check": "copper layers",
+   "status": "PASS",
+   "detail": "4 in the board, 4 expected"
+  },
+  {
+   "group": "board",
+   "check": "drill/place origin at the outline's bottom-left corner",
+   "status": "PASS",
+   "detail": "origin (25.1573, 75.0); outline left 25.1573, bottom 75.0; board 49.8427 x 50.0 mm"
+  },
+  {
+   "group": "board",
+   "check": "copper pours filled",
+   "status": "PASS",
+   "detail": "6 pours, 0 unfilled"
+  },
+  {
+   "group": "gerbers",
+   "check": "gerber files present",
+   "status": "PASS",
+   "detail": "missing: none; unexpected: none"
+  },
+  {
+   "group": "gerbers",
+   "check": "outline size and origin",
+   "status": "PASS",
+   "detail": "Gerber outline 49.843 x 50.000 mm from (0.000, 0.000); board file 49.843 x 50.000 mm from (0, 0)"
+  },
+  {
+   "group": "gerbers",
+   "check": "top copper: copper to board edge",
+   "status": "PASS",
+   "detail": "closest copper 0.301 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+  },
+  {
+   "group": "gerbers",
+   "check": "top copper: thinnest drawn line",
+   "status": "PASS",
+   "detail": "line widths used: [0.127, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0, 1.6, 2.0] mm (rule min 0.127 mm)"
+  },
+  {
+   "group": "gerbers",
+   "check": "bottom copper: copper to board edge",
+   "status": "PASS",
+   "detail": "closest copper 0.301 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+  },
+  {
+   "group": "gerbers",
+   "check": "bottom copper: thinnest drawn line",
+   "status": "PASS",
+   "detail": "line widths used: [0.127, 0.15, 0.2, 0.3, 0.4, 0.6] mm (rule min 0.127 mm)"
+  },
+  {
+   "group": "gerbers",
+   "check": "inner copper 1 (In1.Cu): copper to board edge",
+   "status": "PASS",
+   "detail": "closest copper 0.301 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+  },
+  {
+   "group": "gerbers",
+   "check": "inner copper 1 (In1.Cu): thinnest drawn line",
+   "status": "PASS",
+   "detail": "line widths used: [0.15] mm (rule min 0.127 mm)"
+  },
+  {
+   "group": "gerbers",
+   "check": "inner copper 2 (In2.Cu): copper to board edge",
+   "status": "PASS",
+   "detail": "closest copper 0.301 mm from the edge (rule 0.3 mm; note: a box test, exact for rectangular boards)"
+  },
+  {
+   "group": "gerbers",
+   "check": "inner copper 2 (In2.Cu): thinnest drawn line",
+   "status": "PASS",
+   "detail": "line widths used: [0.127, 0.15, 0.25, 0.3, 0.8, 1.0] mm (rule min 0.127 mm)"
+  },
+  {
+   "group": "gerbers",
+   "check": "top paste layer matches SMD parts",
+   "status": "PASS",
+   "detail": "217 paste openings; 49 SMD parts on top"
+  },
+  {
+   "group": "gerbers",
+   "check": "drill files present",
+   "status": "PASS",
+   "detail": "P1_M-E02_fan-board-NPTH.drl, P1_M-E02_fan-board-PTH.drl"
+  },
+  {
+   "group": "gerbers",
+   "check": "hole count equals the board's",
+   "status": "PASS",
+   "detail": "215 holes in the drill files, 215 in the board file (215 plated, 0 plain)"
+  },
+  {
+   "group": "gerbers",
+   "check": "every board hole is in the drill files at the same place, size and plating",
+   "status": "PASS",
+   "detail": "unmatched: none"
+  },
+  {
+   "group": "gerbers",
+   "check": "drill sizes within the rules",
+   "status": "PASS",
+   "detail": "sizes [0.3, 3.4] mm; smallest plated 0.3, smallest plain None; rules: plated >= 0.3, plain >= 0.5, all <= 6.3"
+  },
+  {
+   "group": "gerbers",
+   "check": "every hole inside the outline",
+   "status": "PASS",
+   "detail": "0 outside"
+  },
+  {
+   "group": "gerbers",
+   "check": "zip for upload",
+   "status": "PASS",
+   "detail": "P1_M-E02_fan-board_gerbers.zip: P1_M-E02_fan-board-B_Cu.gbl, P1_M-E02_fan-board-B_Mask.gbs, P1_M-E02_fan-board-B_Paste.gbp, P1_M-E02_fan-board-B_Silkscreen.gbo, P1_M-E02_fan-board-Edge_Cuts.gm1, P1_M-E02_fan-board-F_Cu.gtl, P1_M-E02_fan-board-F_Mask.gts, P1_M-E02_fan-board-F_Paste.gtp, P1_M-E02_fan-board-F_Silkscreen.gto, P1_M-E02_fan-board-In1_Cu.g1, P1_M-E02_fan-board-In2_Cu.g2, P1_M-E02_fan-board-NPTH.drl, P1_M-E02_fan-board-PTH.drl"
+  },
+  {
+   "group": "bom",
+   "check": "every assembled part has an LCSC number",
+   "status": "PASS",
+   "detail": "59 parts in 33 lines; missing or malformed: none"
+  },
+  {
+   "group": "bom",
+   "check": "LCSC numbers checked against jlcpcb.com/parts",
+   "status": "WARN",
+   "detail": "59 not marked verified: C1, C10, C11, C12, C13, C14, C15, C16, C17, C19, C2, C20, C21, C22, C23, C24, C25, C3, C4, C5, C6, C7, C8, C9, J1, J2, J3, J4, J5, L1, Q1, Q2, Q3, R1, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R2, R20, R21, R22, R3, R4, R5, R6, R7, R8, R9, U1, U2, U3, U4 (stock, price and the part behind each number must be confirmed on the website)"
+  },
+  {
+   "group": "bom",
+   "check": "parts left out of JLC assembly",
+   "status": "WARN",
+   "detail": "C26, C27, C28, C29, C30, C31, C32, C33, C34, J6, R23, R24, R25, R26, R27, R28, R29, R30, R31, RT1, U5, U6 (JLC_Assemble = no)"
+  },
+  {
+   "group": "bom",
+   "check": "basic vs extended parts",
+   "status": "INFO",
+   "detail": "16 basic lines, 17 extended or unmarked (JLC charges a set-up fee per extended part type; recalled, about USD 3 each)"
+  },
+  {
+   "group": "bom",
+   "check": "BOM and board hold the same parts",
+   "status": "PASS",
+   "detail": "only in BOM: none; only on board: none"
+  },
+  {
+   "group": "bom",
+   "check": "LCSC numbers the same in schematic and board",
+   "status": "PASS",
+   "detail": "all equal (update the board from the schematic if not)"
+  },
+  {
+   "group": "cpl",
+   "check": "placement file and JLC BOM hold the same parts",
+   "status": "PASS",
+   "detail": "59 placed; only in BOM: none; only placed: none"
+  },
+  {
+   "group": "cpl",
+   "check": "every placement inside the board outline",
+   "status": "PASS",
+   "detail": "outside: none (origin at the bottom-left corner, mm, Y up)"
+  },
+  {
+   "group": "cpl",
+   "check": "all parts on one side",
+   "status": "PASS",
+   "detail": "bottom-side parts: ['C7', 'C8', 'C13', 'C14', 'C17', 'C21', 'Q1', 'Q2', 'Q3', 'R2', 'R3', 'R4', 'R5', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R21', 'R22', 'U4'] (JLC's economic assembly places one side; recalled)"
+  },
+  {
+   "group": "cpl",
+   "check": "through-hole parts in the JLC order",
+   "status": "PASS",
+   "detail": "none: JLC fits these only on its standard assembly service, at extra cost per joint (recalled); otherwise mark JLC_Assemble = no and solder by hand"
+  },
+  {
+   "group": "cpl",
+   "check": "parts whose footprint origin is not the pad centre",
+   "status": "WARN",
+   "detail": "J4: origin (28.64, 11.40), pad centre (28.64, 12.00), used origin; J5: origin (40.14, 17.90), pad centre (40.14, 18.50), used origin. Check each in JLC's placement preview; correct with JLC_Offset"
+  },
+  {
+   "group": "cpl",
+   "check": "orientation to confirm in JLC's placement preview",
+   "status": "WARN",
+   "detail": "12 parts with a polarity or pin 1: Q1 270, Q2 180, Q3 180, U4 0, J1 270, J2 90, J3 90, J4 0, J5 0, U1 180, U2 180, U3 90. JLC's own footprints often differ from KiCad's by 90 or 180 degrees; fix with the JLC_Rotation field, never by hand in the CSV"
+  },
+  {
+   "group": "step",
+   "check": "every assembled part has a 3D model file",
+   "status": "PASS",
+   "detail": "missing: none"
+  },
+  {
+   "group": "step",
+   "check": "STEP export without missing-model messages",
+   "status": "PASS",
+   "detail": "2.31 MB"
+  },
+  {
+   "group": "step",
+   "check": "STEP imports into CadQuery",
+   "status": "PASS",
+   "detail": "84 solids, CadQuery 2.8.0"
+  },
+  {
+   "group": "step",
+   "check": "one solid or more per part model, plus the board",
+   "status": "PASS",
+   "detail": "84 solids for 81 part models + 1 board"
+  },
+  {
+   "group": "step",
+   "check": "box covers the board outline",
+   "status": "PASS",
+   "detail": "STEP box 49.84 x 50.00 x 7.18 mm (x -0.00..49.84, y 0.00..50.00, z -1.69..5.50); board 49.84 x 50.00 mm"
+  },
+  {
+   "group": "step",
+   "check": "board body size and thickness",
+   "status": "PASS",
+   "detail": "largest solid 49.84 x 50.00 x 0.910 mm, z 0.000..0.910; expected the dielectric, 0.910 mm (KiCad default (no stack-up in the board file)). KiCad's STEP body leaves out copper and mask: the real board is 1.0 mm nominal, so CAD fits must use the full thickness and its tolerance"
+  },
+  {
+   "group": "step",
+   "check": "board corner at the origin (same frame as the placement file)",
+   "status": "PASS",
+   "detail": "board body from (-0.00, 0.00); expected (0, 0): exported with --drill-origin"
+  },
+  {
+   "group": "step",
+   "check": "every part's model sits at its placement position",
+   "status": "PASS",
+   "detail": "parts with no model solid over their position: none"
+  },
+  {
+   "group": "step",
+   "check": "tallest part above the board top",
+   "status": "INFO",
+   "detail": "4.58 mm above the top face; 1.69 mm below the bottom face (leads, pegs)"
+  }
+ ],
+ "files": [
+  {
+   "file": "fab/P1_M-E02_fan-board.step",
+   "bytes": 2312852,
+   "sha256": "c9a3a80f1020d28ad8cb4b1a27c1faed4e9788575db6d1f535c167768c05307f"
+  },
+  {
+   "file": "fab/P1_M-E02_fan-board_bom_full.csv",
+   "bytes": 9002,
+   "sha256": "266f6d6d2b2f55dca23faf3f7bbdf7b2324e5262a0101523cbb295f878ad83ce"
+  },
+  {
+   "file": "fab/P1_M-E02_fan-board_bom_jlc.csv",
+   "bytes": 1418,
+   "sha256": "228df437126832809098fad3100a66ffc2f9218ebcbbc274c6104fc490176a31"
+  },
+  {
+   "file": "fab/P1_M-E02_fan-board_cpl_jlc.csv",
+   "bytes": 1705,
+   "sha256": "9793ef36b2a924c7f3a31c90f18d346d0e2735be41497662c11d0e6c82830745"
+  },
+  {
+   "file": "fab/P1_M-E02_fan-board_gerbers.zip",
+   "bytes": 283288,
+   "sha256": "969425a0e869033d9c80f75524c794fad0b8dd273c2e96156ccc2ea2dcffa140"
+  },
+  {
+   "file": "fab/plots/P1_M-E02_fan-board_board_fab.pdf",
+   "bytes": 108980,
+   "sha256": "dbb64b8aa4633d84cf696e4289cc596b17b3f2af80ccf9e86cebe4ccc968cff6"
+  },
+  {
+   "file": "fab/plots/P1_M-E02_fan-board_bottom.svg",
+   "bytes": 375334,
+   "sha256": "a0dde54bce0a207658158af07eb6ac842bba394dffc18897092fd5ef3d0043f7"
+  },
+  {
+   "file": "fab/plots/P1_M-E02_fan-board_gerber_bottom_seen_from_top.png",
+   "bytes": 36013,
+   "sha256": "e306ddc9d5c01bd4ae6c0629d6f51b63745b554c064c2c1712ca4a95e3ac72f7"
+  },
+  {
+   "file": "fab/plots/P1_M-E02_fan-board_gerber_top.png",
+   "bytes": 41225,
+   "sha256": "402f9377b94d03d7ae278cf5640b5a41edc270f9c9cee4ac8f6ae35e23f07f8d"
+  },
+  {
+   "file": "fab/plots/P1_M-E02_fan-board_schematic.pdf",
+   "bytes": 725052,
+   "sha256": "5bdbc22fe26ace742ddfe452d296629d4a6826e9019915e875e41b6a3ec6df5c"
+  },
+  {
+   "file": "fab/plots/P1_M-E02_fan-board_top.svg",
+   "bytes": 460632,
+   "sha256": "4c64aba5362100f2bde40838b08e22e711ae664e4ceb7b92767d60ea760559df"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board-B_Cu.gbl",
+   "bytes": 169220,
+   "sha256": "43f089ce03163f8dc4c7908cd06c750e98784e940037437afd9b309ee7c8b6e3"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board-B_Mask.gbs",
+   "bytes": 137908,
+   "sha256": "59115dd3214664ebf7b986739439fa9fe18c18106b17f370d5c3f307756d4eb7"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board-B_Paste.gbp",
+   "bytes": 4594,
+   "sha256": "ca1e726b39024f52e1e8ebea5329dedd92dc3ac8bf6624876039ef212ab38001"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board-B_Silkscreen.gbo",
+   "bytes": 165037,
+   "sha256": "64759a7fc17312f90ea7bf01ec9801cd7a4d4bdf9ebec6ae29e953c5bc645bea"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board-Edge_Cuts.gm1",
+   "bytes": 1472,
+   "sha256": "6caf3422c19ba2a7475e840ebff5aed249a3c4a76730de72000cac7c6c926ccd"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board-F_Cu.gtl",
+   "bytes": 186611,
+   "sha256": "59c87ee34b4861ac5e733cf96ade2deb2ac4e3e43dd73e0dcd3e6f58705085bc"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board-F_Mask.gts",
+   "bytes": 10908,
+   "sha256": "4358a893be713849c77756938c3d7d9bd61f98cfcfaced240f8fa0960d8e3ea0"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board-F_Paste.gtp",
+   "bytes": 9308,
+   "sha256": "52d6a95530f043c8978bb792ad6f28e865046654fe15b457a43b4ff8aae093fd"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board-F_Silkscreen.gto",
+   "bytes": 41991,
+   "sha256": "db061a38472bf43f2a11f46b2327e89862d84ef78ec680e77bf9de5418ea6451"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board-In1_Cu.g1",
+   "bytes": 127251,
+   "sha256": "993861c54d9bf41f78487928b98f05d94f78ed5858e89d9908045034646d542b"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board-In2_Cu.g2",
+   "bytes": 110309,
+   "sha256": "92b5cc02b2ea65ec25037b63b2a84f43c1a3807fba645dbcecf862199cae267a"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board-NPTH-drl_map.gbr",
+   "bytes": 4211,
+   "sha256": "34c245ce0dc848cf96575af6692f8d33d7a72f6a34b11a23e4a53d9bdb9ddce0"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board-NPTH.drl",
+   "bytes": 283,
+   "sha256": "8b716b04b379f4a45078212c06dd9d8299972cddc2fb4267466f0ab2ec387b4c"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board-PTH-drl_map.gbr",
+   "bytes": 59620,
+   "sha256": "9531cc13b5172572d47e66d6b6262d14fd1164b0f84a2c86d95dd315928c0cfc"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board-PTH.drl",
+   "bytes": 3452,
+   "sha256": "0747bd4c59167120b01ae789b8d85920528b7ed9f1bb426e713a2ed6b27bbd5a"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board-job.gbrjob",
+   "bytes": 3806,
+   "sha256": "86beb58c5750e53bc3fad8e81f64ce37a8fff2ca11ce2a39c51ddce908819520"
+  },
+  {
+   "file": "fab/gerbers/P1_M-E02_fan-board_pos_kicad.csv",
+   "bytes": 5647,
+   "sha256": "910cdf03a57005d367f5652ddf2b3d8e1dbe055fb71ffc6e59e78369b6e4b5b5"
+  }
+ ],
+ "commands": [
+  "kicad-cli sch erc --format json --severity-all --exit-code-violations -o reports/erc.json P1_M-E02_fan-board.kicad_sch",
+  "kicad-cli pcb drc --format json --severity-all --schematic-parity --exit-code-violations -o reports/drc.json P1_M-E02_fan-board.kicad_pcb",
+  "kpython /home/user/panhalo/proto/pcb/tools/jlc/seed_fault.py /home/user/panhalo/proto/pcb/_canary_P1_M-E02_fan-board/P1_M-E02_fan-board.kicad_pcb power_track_0p25",
+  "kicad-cli pcb drc --format json --severity-error -o /home/user/panhalo/proto/pcb/fan_board/reports/rules_canary_drc.json /home/user/panhalo/proto/pcb/_canary_P1_M-E02_fan-board/P1_M-E02_fan-board.kicad_pcb",
+  "kpython /home/user/panhalo/proto/pcb/tools/jlc/board_info.py P1_M-E02_fan-board.kicad_pcb /home/user/panhalo/proto/pcb/fan_board/reports/board_info.json",
+  "kicad-cli pcb export gerbers -o fab/gerbers/ --layers F.Cu,B.Cu,In1.Cu,In2.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts --subtract-soldermask --no-x2 --no-netlist --use-drill-file-origin --precision 6 P1_M-E02_fan-board.kicad_pcb",
+  "kicad-cli pcb export drill -o fab/gerbers/ --format excellon --drill-origin plot --excellon-units mm --excellon-zeros-format decimal --excellon-oval-format alternate --excellon-separate-th --generate-map --map-format gerberx2 P1_M-E02_fan-board.kicad_pcb",
+  "kpython -I -W ignore /home/user/panhalo/proto/pcb/tools/jlc/check_gerbers.py fab/gerbers reports/board_info.json /home/user/panhalo/proto/pcb/tools/jlc/jlc_rules.json 4 reports/gerber_check.json",
+  "kicad-cli sch export bom -o fab/P1_M-E02_fan-board_bom_full.csv --fields Value,Reference,Footprint,LCSC,${QUANTITY},MPN,Manufacturer,JLC_Tier,LCSC_Status,JLC_Assemble,JLC_Rotation --labels Value,Reference,Footprint,LCSC,Qty,MPN,Manufacturer,JLC_Tier,LCSC_Status,JLC_Assemble,JLC_Rotation --group-by Value,Footprint,LCSC,JLC_Assemble --ref-range-delimiter  --exclude-dnp P1_M-E02_fan-board.kicad_sch",
+  "kicad-cli pcb export pos -o fab/gerbers/P1_M-E02_fan-board_pos_kicad.csv --format csv --units mm --side both --use-drill-file-origin --exclude-dnp P1_M-E02_fan-board.kicad_pcb",
+  "kicad-cli pcb export step --force --subst-models --no-dnp --drill-origin -o /home/user/panhalo/proto/pcb/fan_board/fab/P1_M-E02_fan-board.step P1_M-E02_fan-board.kicad_pcb",
+  "python3 /home/user/panhalo/proto/pcb/tools/jlc/check_step.py /home/user/panhalo/proto/pcb/fan_board/fab/P1_M-E02_fan-board.step reports/board_info.json reports/step_check.json",
+  "kicad-cli pcb export svg -o fab/plots/P1_M-E02_fan-board_top.svg --layers F.Cu,F.Paste,F.Silkscreen,F.Mask,Edge.Cuts --mode-single --page-size-mode 2 --exclude-drawing-sheet P1_M-E02_fan-board.kicad_pcb",
+  "kicad-cli pcb export svg -o fab/plots/P1_M-E02_fan-board_bottom.svg --layers B.Cu,B.Silkscreen,B.Mask,Edge.Cuts --mode-single --page-size-mode 2 --mirror --exclude-drawing-sheet P1_M-E02_fan-board.kicad_pcb",
+  "kicad-cli pcb export pdf -o fab/plots/P1_M-E02_fan-board_board_fab.pdf --layers F.Fab,F.Silkscreen,Edge.Cuts P1_M-E02_fan-board.kicad_pcb",
+  "kicad-cli sch export pdf -o fab/plots/P1_M-E02_fan-board_schematic.pdf P1_M-E02_fan-board.kicad_sch",
+  "k9root gerbv --export=png --dpi=400 --border=2 --background=#202020 --output=fab/plots/P1_M-E02_fan-board_gerber_top.png --foreground=#c0c0c0 fab/gerbers/P1_M-E02_fan-board-Edge_Cuts.gm1 --foreground=#ffffff fab/gerbers/P1_M-E02_fan-board-F_Silkscreen.gto --foreground=#d4a017 fab/gerbers/P1_M-E02_fan-board-F_Cu.gtl --foreground=#000000 fab/gerbers/P1_M-E02_fan-board-PTH.drl fab/gerbers/P1_M-E02_fan-board-NPTH.drl",
+  "k9root gerbv --export=png --dpi=400 --border=2 --background=#202020 --output=fab/plots/P1_M-E02_fan-board_gerber_bottom_seen_from_top.png --foreground=#c0c0c0 fab/gerbers/P1_M-E02_fan-board-Edge_Cuts.gm1 --foreground=#ffffff fab/gerbers/P1_M-E02_fan-board-B_Silkscreen.gbo --foreground=#d4a017 fab/gerbers/P1_M-E02_fan-board-B_Cu.gbl --foreground=#000000 fab/gerbers/P1_M-E02_fan-board-PTH.drl fab/gerbers/P1_M-E02_fan-board-NPTH.drl"
+ ]
+}

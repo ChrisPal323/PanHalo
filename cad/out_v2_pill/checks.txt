@@ -1,0 +1,128 @@
+SANITY CHECKS  (handle = pill)
+check                                                                   value unit       requirement
+------------------------------------------------------------------------------------------------------------------------
+glass sphere radius (outer)                                            216.00 mm    ok   info (V2b: edge r 135, 40 mm drop)
+glass slope at hole edge                                                15.03 deg   ok   info (0 would be a flat seat)
+glass slope at glass edge                                               38.68 deg   ok   info
+NOMINAL clamp stack vs glass (negative = intersects glass)              -0.27 mm    ok   >= 0 for the provisional numbers to fit
+seat auto-fit: under-glass stack lowered by                              0.30 mm    ok   info (0 = provisional z values used)
+top gasket thickness inner / outer                                1.30 / 2.00 mm    ok   >= 0.8
+bottom gasket thickness inner / outer                             2.52 / 1.22 mm    ok   >= 0.8
+glass hole to sleeve radial clearance                                    2.30 mm    ok   >= 1.0
+cartridge radial clearance in basket                                     0.80 mm    ok   >= 0.7
+mesh sleeve radial clearance in basket                                   0.30 mm    ok   >= 0.1
+cartridge seat gap above mesh-sleeve hem                                 0.00 mm    ok   = 0 (cartridge stands on the hem)
+cartridge gasket to fan deck gap                                         0.00 mm    ok   = 0 (sealed)
+hanger tab seat: tab underside - rest lug top                            0.00 mm    ok   = 0
+annulus area collar sleeve / basket (gross)                             22.77 cm2   ok   info
+annulus net of tabs + lugs/hooks                                        17.00 cm2   ok   >= air-wash slot throat
+intake shadow gap height                                                 6.40 mm    ok   info
+intake gap area at puck edge (r = 61)                                   24.53 cm2   ok   >= 20
+collar flange inside the puck footprint (flange r / puck r)       60.0 / 61.0 mm    ok   flange r <= 60 and < puck r
+top gasket hidden under the flange lip (gasket r_out / lip inner r)    59.0 / 59.6 mm    ok   gasket inside the lip
+intake throat at collar bore (r = 53.3)                                 21.43 cm2   ok   info
+air-wash slot area at exit (r = 64)                                     16.33 cm2   ok   info
+air-wash slot net at post circle                                        14.58 cm2   ok   info
+air-wash slot throat at sleeve OD                                       13.70 cm2   ok   info (smallest section of the make-up path)
+leak gap deflector ID / basket                                           2.92 cm2   ok   < 25 % of slot throat (short-circuit to band)
+glass underside above slot roof at exit                                  0.73 mm    ok   > 0 (jet meets the descending glass)
+perforated band open area (240 holes d 2.5)                             11.78 cm2   ok   info
+perforated band open fraction                                           29.11 %     ok   info
+pleated media area                                                     793.03 cm2   ok   info
+cartridge face area (r <= 41.5)                                         54.11 cm2   ok   info
+bellmouth throat area                                                   16.62 cm2   ok   info
+impeller eye throat (hub nose to shroud lip)                             7.97 cm2   ok   info (smallest section of the fume path)
+impeller blade inlet area                                               20.42 cm2   ok   info
+exhaust slot height (vertical / normal to the 14 deg jet)          5.0 / 4.85 mm    ok   about 5
+exhaust slot area at the vent-lip inner edge (r = 55.5)                 16.92 cm2   ok   within 10 % of V2 (17.3)
+exhaust area at the strut circle, same slot height, minus struts          15.43 cm2   ok   info (the diffuser is taller there)
+jet angle above horizontal (both lips sloped)                           14.00 deg   ok   10-15
+strut recess behind the puck surface                                     6.00 mm    ok   >= 6
+exhaust slot within impeller outlet height                     17.5..22.5 in 12.0..26.0 mm    ok   slot inside blade span
+impeller tip to strut circle clearance                                  12.00 mm    ok   >= 8 (vaneless diffuser)
+shroud / inlet-lip running clearance                                     0.60 mm    ok   >= 0.5
+back-plate / top-plate running clearance                                 0.80 mm    ok   >= 0.6
+velocity at 5.0 L/s through perforated band                              4.24 m/s   ok   info
+velocity at 5.0 L/s through impeller eye                                 6.27 m/s   ok   info
+velocity at 5.0 L/s through exhaust slot                                 2.96 m/s   ok   info
+velocity at 5.0 L/s through annulus (net)                                2.94 m/s   ok   info
+velocity at 5.0 L/s through air-wash slot throat                         3.65 m/s   ok   info
+media face velocity at 5.0 L/s                                           6.30 cm/s  ok   info
+cell to handle outer surface (min wall)                                  3.00 mm    ok   >= 1.5
+PCB under the cell inside the grip (cavity 26.0 wide, 1.5 spare height)             no       ok   info: PCB is modelled in the cap cavity under the neck
+PCB top to cap inner skin (at PCB corner)                                1.91 mm    ok   >= 0.8
+finger height under the pill grip (crown to grip underside)              9.00 mm    ok   info (>= 9 asked)
+radial undercut grip / neck (each side)                                  5.00 mm    ok   info
+top plate edge to the pebble's inner skin (10 mm top fillet)             0.96 mm    ok   >= 0.5
+overall height above glass (z = 0 at hole edge)                         69.20 mm    ok   info
+puck height above glass (cap top)                                       36.20 mm    ok   info
+depth below glass top (basket tray underside)                           38.00 mm    ok   info
+depth below glass underside at hole                                     34.68 mm    ok   info
+overall lid height (rim underside to handle top)                       116.17 mm    ok   info
+puck: base / slot / top (z)                                    8.0 / 17.5-22.5 / 36.2 mm    ok   info
+handle head underside / top (z)                                   45.2 / 69.2 mm    ok   info
+overall lid diameter                                                   322.00 mm    ok   info
+glass diameter                                                         270.00 mm    ok   info
+rim rib r = 144: tip z, land starts at r                       -46.32 / 145.8 mm    ok   info
+rim rib r = 133: tip z, land starts at r                       -46.83 / 134.3 mm    ok   info
+rim rib r = 121: tip z, land starts at r                       -37.81 / 122.4 mm    ok   info
+silicone rim mass                                                      110.59 g     ok   <= 120
+pan rim contact height (z of pan rim top)                              -44.57 mm    ok   info
+basket bottom above pan floor (50 mm deep pan)                          56.57 mm    ok   >= 40
+basket bottom above steak top                                           30.57 mm    ok   >= 15
+basket bottom above floor of a 50 deep 10 in pan (rim r = 125)          50.17 mm    ok   >= 40
+basket bottom above floor of a 50 deep 11 in / 28 cm pan (rim r = 139)          55.03 mm    ok   >= 40
+basket bottom above floor of a 50 deep 12 in / 30 cm pan (rim r = 149)          56.61 mm    ok   >= 40
+CAD volume vs Pappus (worst revolved part)                               0.12 %     ok   < 0.2
+part-to-part interference (pairs with common volume)                        0 pairs ok   = 0
+MASS dome assembly incl. glass                                         604.60 g     ok   <= 620
+MASS complete lid                                                      943.40 g     ok   <= 950
+
+MASS TABLE  (handle = pill)
+part                 subassy   volume cm3  rho g/cm3    mass g  basis
+--------------------------------------------------------------------------
+glass                dome          174.15      2.500     435.4  volume
+rim                  dome           96.17      1.150     110.6  volume
+gasket_top           dome            1.50      1.150       1.7  volume
+collar               dome            2.52      7.900      19.9  volume
+gasket_bottom        dome            3.11      1.150       3.6  volume
+clamp_ring           dome            1.52      7.900      12.0  volume
+deflector            dome            2.72      7.900      21.5  volume
+--------------------------------------------------------------------------
+basket               filter          6.90      7.900      54.5  volume
+mesh_sleeve          filter          7.34      2.765      20.3  volume
+cart_pleats_carbon   filter         11.37      0.727       8.3  envelope
+cart_pleats          filter         24.32      0.727      17.7  envelope
+cart_frame           filter         25.03      0.727      18.2  envelope
+cart_gasket          filter          3.50      1.150       4.0  volume
+cart_pull_tab        filter          0.11      1.150       0.1  volume
+--------------------------------------------------------------------------
+shell_lower          puck            7.03      1.150       8.1  volume
+vent_lip_lower       puck            1.48      1.150       1.7  volume
+fan_deck             puck           21.82      1.360      29.7  volume
+struts               puck            0.94      1.360       1.3  volume
+impeller             puck           16.76      1.360      22.8  volume
+motor                puck            7.47      fixed      30.0  fixed
+top_plate            puck           20.34      1.360      27.7  volume
+vent_lip_upper       puck            1.47      1.150       1.7  volume
+shell_cap            puck           20.13      1.150      23.1  volume
+pcb                  puck            2.15      1.900       4.1  volume
+handle_housing       puck           15.32      1.150      17.6  volume
+usb_c                puck            0.10      fixed       0.6  fixed
+cell_18650           puck           17.22      fixed      47.0  fixed
+button               puck            0.23      1.150       0.3  volume
+light_on             puck            0.04      1.200       0.1  volume
+light_off            puck            0.02      1.200       0.0  volume
+--------------------------------------------------------------------------
+pan                  context       380.10      7.200    2736.7  volume
+pan_handle           context        46.91      7.200     337.8  volume
+steak                context       300.88      1.050     315.9  volume
+--------------------------------------------------------------------------
+(a) module that twists off (puck + handle) ............   215.7 g
+    basket + mesh sleeve + cartridge (lift out) .......   123.1 g
+    (a) incl. basket and cartridge ....................   338.8 g
+(b) dome assembly (glass, rim, collar stack) ..........   604.6 g
+    (b) incl. basket + mesh sleeve (dishwasher load) ..   679.4 g
+(c) whole lid .........................................   943.4 g
+    context: pan + steak ..............................  3390.4 g
+note: cartridge frame + media = 0.25 g/cm3 x 176.5 cm3 envelope = 44.1 g, split pro rata
