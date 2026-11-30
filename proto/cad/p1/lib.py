@@ -45,6 +45,8 @@ class Part:
     notes: str = ""
     unconfirmed: list = field(default_factory=list)
     rules: dict = field(default_factory=dict)      # declared feature sizes for the process-rule check: {"wall": 1.5, "hole": 3.5, ...}
+    subs: list = field(default_factory=list)       # r4 (boards): named, coloured sub-shapes, each dict(name, shape, colour, pieces=[(solid, rgba)]);
+                                                   # when given, shape is their compound and the STEP / pictures show each in its own colours
 
     def mass(self):
         if self.fixed_mass is not None:

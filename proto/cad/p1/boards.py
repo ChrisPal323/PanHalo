@@ -91,13 +91,45 @@ def fan_board_envelope():
 
 
 def fan_board():
-    stp = load_step("P1_M-E02_fan-board", T_E02)
+    stp = os.path.exists(os.path.join(FOR_CAD, "P1_M-E02_fan-board.step")) or None
     env = fan_board_envelope()
+    if stp is not None:                       # r4 (brief 10.20): every placed part drawn in its true colours (board_models.py)
+        subs = board_subs("E2", P["fb"]["z"][0], fan_board_gold())
+        shape = compound([s["shape"] for s in subs])
+    else:
+        subs, shape = [], env
     return Part("M-E02", "fan-board", "Fan board dia 50 x 1.0 at z 30.6-31.6 (layout 'B-0 resolved', not laid out again): slot, notches N2-N4, 3 holes; "
-                "WAGO J1-J3 and PicoBlade J4-J6 as released (J5, J6 and the thermostat's parts serve removed functions: left unplaced or "
-                "linked at assembly, brief 10.12); small parts 1.75 under the ring (%s)" % ("released STEP" if stp is not None else "ENVELOPE until pcb/for_cad/ holds its STEP"),
-                "board", "PCB", "FR-4 TG170 1.0, 4 layers, ENIG", shape=stp if stp is not None else env, fixed_mass=11.1, asm_step="B4", asm_dir=(0, 0, -1),
-                asm_with="fan", level="real" if stp is not None else "envelope", owner="board")
+                "the 59 placed parts of the simplified build (pcb/SIMPLIFIED_BUILD.md) each drawn in true colours (green mask, ENIG ring underneath; "
+                "J6 and the converters' parts are not placed and not shown, brief 10.12 / 10.20) (%s)" % ("r4 part models" if stp is not None else "ENVELOPE until pcb/for_cad/ holds its STEP"),
+                "board", "PCB", "FR-4 TG170 1.0, 4 layers, ENIG, green mask", shape=shape, fixed_mass=11.1, asm_step="B4", asm_dir=(0, 0, -1),
+                asm_with="fan", level="real" if stp is not None else "envelope", owner="board", subs=subs)
+
+
+def fan_board_gold():
+    """Visible ENIG copper of the fan board (CAD frame): the bare ring underneath (r 4.0 to 14.5, on the hat's thermal pad) and the
+    plated holes' pads (dia 6.2, both faces) [outline note M-E02]. Drawn 0.035 deep into the board, so the outside does not change."""
+    f = P["fb"]
+    z0, z1 = f["z"]
+    r0, r1 = f["pad_r"]
+    d = 0.035
+    pads = [cut_all(cylinder(r1, z0 - 0.01, z0 + d), [cylinder(r0, z0 - 1, z0 + 1)])]
+    hd, hr, ha = f["holes"]
+    for a in ha:
+        x, y = polar_xy(hr, a)
+        for za, zb in ((z0 - 0.01, z0 + d), (z1 - d, z1 + 0.01)):
+            pads.append(cut_all(cylinder(3.1, za, zb, x, y), [cylinder(hd / 2, za - 1, zb + 1, x, y)]))
+    return pads
+
+
+def board_subs(board, z0, gold=()):
+    """Part.subs of one board: one entry per placed part (board_models.build_board), name 'E1-U1 ESP32-C3-MINI-1-H4X'."""
+    import board_models as BM
+    entries, _ = BM.build_board(board, z0, 1.0, gold)
+    out = []
+    for e in entries:
+        pieces = [(sol, c) for p, c in e["pieces"] for sol in (p.Solids() or [p])]     # every piece one solid (sub-shape colours)
+        out.append(dict(name=e["name"], shape=cq.Compound.makeCompound([p for p, _ in pieces]), colour=e["colour"], pieces=pieces, info=e))
+    return out
 
 
 def T_E02(s):
@@ -151,11 +183,18 @@ def head_board():
     top += [rot(box(r_led - 0.4, r_led + 0.4, -0.8, 0.8, z1, z1 + h_led), a) for a in angs]
     top.append(box(17.6 - 3.0, 17.6 + 3.0, -5.0, 5.0, z0 - 0.8, z0))            # RT2 and TH1 with their 6 x 6 pads (0.8 under)
     env = fuse_all(plate, under + top)
-    stp = load_step("P1_M-E01_head-board", T_E01)
-    return Part("M-E01", "head-board", "Head board dia 74.6 x 1.0 at z 50.9-51.9 with its fixed parts (module, sockets, terminals, USB-C, "
-                "switch, 18 LEDs, the battery thermistor; the buzzer and other parts of removed functions are left unplaced, brief 10.12) (ENVELOPE until pcb/for_cad/ holds its STEP)", "board", "PCB", "FR-4 TG155 1.0, 4 layers, ENIG, black mask",
-                shape=stp if stp is not None else env, fixed_mass=14.0, asm_step="C5", asm_dir=(0, 0, -1), asm_with="head-board",
-                level="real" if stp is not None else "envelope", owner="board")
+    stp = os.path.exists(os.path.join(FOR_CAD, "P1_M-E01_head-board.step"))
+    if stp:                                   # r4 (brief 10.20): every placed part drawn in its true colours (board_models.py)
+        subs = board_subs("E1", z0)
+        shape = compound([s["shape"] for s in subs])
+    else:
+        subs, shape = [], env
+    return Part("M-E01", "head-board", "Head board dia 74.6 x 1.0 at z 50.9-51.9: the 121 placed parts of the simplified build (module, terminals, "
+                "USB-C, socket, switch, 18 LEDs, the two thermistors; the buzzer, accelerometer, PH socket and other parts of removed functions are "
+                "not placed and not shown, brief 10.12 / 10.20), each drawn in true colours on black mask with ENIG pads (%s)" % ("r4 part models" if stp else "ENVELOPE until pcb/for_cad/ holds its STEP"),
+                "board", "PCB", "FR-4 TG155 1.0, 4 layers, ENIG, black mask",
+                shape=shape, fixed_mass=14.0, asm_step="C5", asm_dir=(0, 0, -1), asm_with="head-board",
+                level="real" if stp else "envelope", owner="board", subs=subs)
 
 
 def build(Pp=None):

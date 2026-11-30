@@ -127,7 +127,7 @@ def esp32_c3_mini():
 def usb4105():
     """GCT USB4105-GF-A top-mount USB-C receptacle: shell 8.94 wide, 3.31 high, 7.35 deep, mouth at local -y [GCT drawing;
     outline note]. Shell is an open stadium tube (0.2 wall) for the front 6.3, closed behind; black tongue in the mouth."""
-    w, h, dep, t = 8.94, 3.20, 7.35, 0.2
+    w, h, dep, t = 8.94, 3.31, 7.35, 0.2
     r = h / 2
 
     def stadium(ww, hh, y0, y1):
@@ -337,7 +337,7 @@ def build_board(board, z0, t=1.0, gold_pads=()):
     stp, _ = step_parts(board)
     z_top, z_bot = z0 + t, z0
     entries, rows = [], []
-    body, golds = board_body(board, z0, t, gold_pads)
+    body, golds = board_body(board, z0, t, [g.translate(V(cx, cy, 0)) for g in gold_pads])
     body = body.translate(V(-cx, -cy, 0))
     golds = [g.translate(V(-cx, -cy, 0)) for g in golds]
     mask = B["mask"]
@@ -423,7 +423,55 @@ def assembly_node(name, entries):
     return node
 
 
-if __name__ == "__main__":
+def write_r4_steps(verbose=True):
+    """Write proto/pcb/for_cad/P1_M-E01_head-board_r4.step and P1_M-E02_fan-board_r4.step (each board in the CAD frame of the
+    lid, as placed in the assembly), read each back with the XCAF reader and assert: every solid valid, every placed part
+    there by name, each part's colour and volume as written, every colour of the pieces present in the file."""
+    import re
+    import boards
+    import export
+    import step_readback
+    rows = []
+    for p in (boards.head_board(), boards.fan_board()):
+        board = "E1" if p.pn == "M-E01" else "E2"
+        path = os.path.join(FOR_CAD, BOARDS[board]["name"] + "_r4.step")
+        export.write_assembly_step(export.part_node(p, BOARDS[board]["name"] + " r4"), path)
+        back = cq.importers.importStep(path).val()
+        sols = back.Solids()
+        n_valid = sum(1 for x in sols if x.isValid())
+        res = step_readback.read(path)
+        got = {r["product"]: r for r in res["parts"]}
+        bad = []
+        for sub in p.subs:
+            r = got.get(sub["name"])
+            if r is None:
+                bad.append("missing " + sub["name"])
+                continue
+            c = r["colour"]
+            if c is None or max(abs(a - b) for a, b in zip(c[:3], sub["colour"][:3])) > 0.005:
+                bad.append("%s colour %s != %s" % (sub["name"], c, sub["colour"][:3]))
+            v = sub["shape"].Volume()
+            if abs(r["volume"] - v) > 1e-3 * v + 1e-4:
+                bad.append("%s volume %.4f != %.4f" % (sub["name"], r["volume"], v))
+        txt = open(path, errors="replace").read()
+        cols = {tuple(round(float(v), 2) for v in m) for m in re.findall(r"COLOUR_RGB\(\s*'[^']*'\s*,\s*([0-9.E+-]+)\s*,\s*([0-9.E+-]+)\s*,\s*([0-9.E+-]+)", txt)}
+        want = {tuple(round(c, 2) for c in col[:3]) for sub in p.subs for _, col in sub["pieces"]}
+        # OCCT writes sRGB values; compare loosely (0.02)
+        miss = [w for w in want if not any(max(abs(a - b) for a, b in zip(w, c)) <= 0.02 for c in cols)]
+        if miss:
+            bad.append("colours not in the file: %s" % miss)
+        row = dict(board=board, file=os.path.relpath(path, PCB), size_mb=round(os.path.getsize(path) / 1e6, 2), solids=len(sols), valid=n_valid,
+                   parts=len(res["parts"]), subs=len(p.subs), colours_in_file=len(cols), colours_used=len(want), problems=bad)
+        rows.append(row)
+        if verbose:
+            print("%s: %s, %.2f MB, %d solids (%d valid), %d named parts read (%d in the model), %d colours in the file (%d used), problems %d %s" % (
+                board, row["file"], row["size_mb"], row["solids"], row["valid"], row["parts"], row["subs"], row["colours_in_file"], row["colours_used"], len(bad), bad[:3]))
+    return rows
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["step"]:
+    sys.exit(0 if all(not r["problems"] and r["valid"] == r["solids"] for r in write_r4_steps()) else 1)
+if __name__ == "__main__" and not sys.argv[1:]:
     import time
     for b, z0 in (("E1", 50.9), ("E2", 30.6)):
         t0 = time.time()

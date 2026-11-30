@@ -43,6 +43,24 @@ def colour(p):
     return c
 
 
+def _shade(c):
+    if max(c[:3]) < 0.22:                     # black parts: drawn a little lighter so that their edges and shapes show
+        return (c[0] + 0.10, c[1] + 0.10, c[2] + 0.11, c[3] if len(c) > 3 else 1.0)
+    return c
+
+
+def part_items(p):
+    """(shape, rgba) items of one part: its coloured pieces when it carries sub-shapes (r4 boards, lib.Part.subs), else
+    the part in its one colour."""
+    if getattr(p, "subs", None):
+        return [(s, _shade(c)) for sub in p.subs for s, c in sub["pieces"]]
+    return [(p.shape, colour(p))]
+
+
+def parts_items(parts):
+    return [it for p in parts if p.shape is not None for it in part_items(p)]
+
+
 def tris(shape, tol=0.08, ang=0.12):
     vs, ts = shape.tessellate(tol, ang)
     if not ts:
@@ -194,7 +212,7 @@ def main(which):
     parts = [p for p in parts if not p.pn.startswith("KO-")]
     out = []
     if "lid" in which:
-        out.append(draw([(p.shape, colour(p)) for p in parts], os.path.join(OUT, "P1_lid.png"), 28, -62,
+        out.append(draw(parts_items(parts), os.path.join(OUT, "P1_lid.png"), 28, -62,
                         "PanHalo P1, release r3 (29 Nov 2026): the whole lid, 3.0 mm glass, dia 329 x 127.6 mm, true colours"))
         print("  lid %.0f s" % (time.time() - t0))
     if "section" in which:
@@ -245,7 +263,7 @@ def closeups(parts, derived, only=()):
     jobs = []
 
     def it(ps, tol=0.02):
-        return [(p.shape, colour(p)) for p in ps]
+        return parts_items(ps)
 
     xl, yl = frame(38, -90, (0, 0, 46.0), 50)
     jobs.append(("close_1_head_from_above", lambda xl=xl, yl=yl: draw(it(outside), os.path.join(OUT, "P1_close_1_head_from_above.png"), 38, -90,

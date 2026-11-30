@@ -64,9 +64,25 @@ def build_assembly(parts, groups=("lid", "puck", "board")):
             continue
         sub = cq.Assembly(name=part_style.GROUPS[half])
         for p in mine:
-            sub.add(p.shape, name=part_style.label_of(p), color=cq.Color(*part_style.colour_of(p)))
+            if getattr(p, "subs", None):          # r4: a part with coloured sub-shapes (the boards) becomes a small sub-assembly
+                sub.add(part_node(p), name=part_style.label_of(p))
+            else:
+                sub.add(p.shape, name=part_style.label_of(p), color=cq.Color(*part_style.colour_of(p)))
         assy.add(sub, name=part_style.GROUPS[half])
     return assy, shown
+
+
+def part_node(p, name=None):
+    """A part with Part.subs as an assembly: one child per sub-shape (its name, its main colour); pieces of another colour are
+    coloured sub-shapes of that child (r4, brief 10.20: the boards with every placed part in its true colours)."""
+    node = cq.Assembly(name=name or part_style.label_of(p))
+    for s in p.subs:
+        child = cq.Assembly(s["shape"], name=s["name"], color=cq.Color(*s["colour"]))
+        for piece, c in s.get("pieces", []):
+            if tuple(c) != tuple(s["colour"]):
+                child.addSubshape(piece, color=cq.Color(*c))
+        node.add(child, name=s["name"])
+    return node
 
 
 def write_assembly_step(assy, path):
@@ -154,13 +170,23 @@ def readback_assembly_step(path, shown):
     <file>_readback.txt and .json next to the file. Returns the list of rows."""
     import step_readback
     res = step_readback.read(path)
-    want = {part_style.label_of(p): p for p in shown}
+    want = {part_style.label_of(p): p for p in shown if not getattr(p, "subs", None)}
+    want_sub = {s["name"]: (p, s) for p in shown if getattr(p, "subs", None) for s in p.subs}     # r4: sub-shapes of a part (boards)
     rows, bad = [], []
     for r in res["parts"]:
         p = want.get(r["product"])
         col = r["colour"]
         row = dict(group=r["path"][-1] if r["path"] else "", name=r["product"], instance=r["instance"], colour=col, solids=r["solids"], volume=r["volume"])
-        if p is None:
+        if p is None and r["product"] in want_sub:
+            p, s = want_sub[r["product"]]
+            c, v = s["colour"], s["shape"].Volume()
+            ok_c = col is not None and max(abs(a - b) for a, b in zip(col[:3], c[:3])) < 0.005
+            ok_v = abs(r["volume"] - v) <= 1e-3 * max(v, 1e-6) + 1e-4
+            ok_g = row["group"] == part_style.label_of(p)
+            row.update(pn=p.pn, material=p.material, ok=ok_c and ok_v and ok_g and r["instance"] == r["product"])
+            if not row["ok"]:
+                bad.append("%s: colour %s (model %s) volume %.3f (model %.3f) group '%s'" % (r["product"], col, c, r["volume"], v, row["group"]))
+        elif p is None:
             bad.append("not in the model: %s" % r["product"])
         else:
             c = part_style.colour_of(p)
@@ -173,7 +199,7 @@ def readback_assembly_step(path, shown):
             if not row["ok"]:
                 bad.append("%s: colour %s (model %s) volume %.2f (model %.2f) instance '%s' group '%s'" % (r["product"], col, c, r["volume"], v, r["instance"], row["group"]))
         rows.append(row)
-    missing = sorted(set(want) - {r["product"] for r in res["parts"]})
+    missing = sorted((set(want) | set(want_sub)) - {r["product"] for r in res["parts"]})
     bad += ["missing in the file: %s" % m for m in missing]
     see = [r["name"] for r in rows if r["colour"] and r["colour"][3] < 1.0]
     if see != [part_style.label_of(p) for p in shown if p.pn == "M-D01"]:

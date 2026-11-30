@@ -19,3 +19,4 @@
 - 17:45 R11 link check: finished; R11_link_check.md written, PURCHASE_LIST.md and csv corrected (prices 3/11/13/31, line 28 in threes, new alternates 16 and 23); shop pages not reachable, checked by identifier search
 - 17:46 D-lid definition: rim concept drafted in R4_rim.md (screws from below into 12 bosses of the top ring, pads and stop webs in the seat ring); next: geometry check script, then the full rim text
 - 17:47 M-boards model: started; STEP audit done (head: U1 ESP32 and U3 bodies misplaced at origin, LEDs 1.1 generic; fan: L1 at origin; unplaced parts present), drawing all placed parts in board_models.py next
+- 17:51 M-boards model: board_models.py (180 placed parts drawn, true colours), boards.py uses it, Part.subs in lib/export/renders_simple, r4 board STEPs written and read back (all solids valid); checks and pictures next
