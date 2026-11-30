@@ -1,0 +1,8 @@
+M-C10 deflection 0.03: rays 16165, min 0.954, under 0.995: 368
+   r 69.0 z -24.5: 151 rays, min 0.954, angles 2..359
+   r 33.0 z -7.5: 90 rays, min 0.987, angles 3..357
+   r 33.0 z 4.0: 6 rays, min 0.987, angles 54..306
+   r 33.0 z -1.5: 94 rays, min 0.988, angles 2..358
+   r 33.0 z -8.0: 12 rays, min 0.990, angles 55..305
+   r 33.0 z -2.0: 15 rays, min 0.990, angles 53..307
+M-C11 deflection 0.03: rays 1304, min 1.188, under 0.995: 0

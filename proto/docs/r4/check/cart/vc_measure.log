@@ -1,0 +1,134 @@
+build 204 s
+
+== 1. validity (lid placement), shells per solid (a closed cavity shows as a 2nd shell), volume, mass
+  M-D01   glass-dome             solids  1 valid True  max shells 1  vol  211194.34 mm3  mass  527.99 g  GLASS    asm_with glass    step L5
+  M-H01   hub                    solids  1 valid True  max shells 1  vol   13519.10 mm3  mass   36.50 g  CNC_AL   asm_with hub      step L8
+  M-H02   clamp-nut              solids  1 valid True  max shells 1  vol   17352.10 mm3  mass   46.85 g  CNC_AL   asm_with nut      step L9
+  G1      hub-gasket             solids  1 valid True  max shells 1  vol    1691.39 mm3  mass    1.95 g  CUT      asm_with hub      step L8
+  S7      hub-spring-ring        solids  1 valid True  max shells 1  vol    1622.76 mm3  mass    1.36 g  CUT      asm_with hub      step L8
+  G2      nut-gasket             solids  1 valid True  max shells 1  vol    4507.74 mm3  mass    5.18 g  CUT      asm_with nut      step L9
+  G6      centring-band          solids  1 valid True  max shells 1  vol     844.36 mm3  mass    0.97 g  CUT      asm_with nut      step L9
+  BP-50(lid) lock-screw             solids  1 valid True  max shells 1  vol      35.54 mm3  mass    0.30 g  BOUGHT   asm_with nut      step L11
+  M-C01   cap                    solids  1 valid True  max shells 1  vol   28239.20 mm3  mass   76.25 g  CNC_AL   asm_with cartridge step L17
+  M-C02   nozzle-ring            solids  1 valid True  max shells 1  vol    6168.38 mm3  mass    8.70 g  CNC_PLASTIC asm_with ring     step L13
+  S4      ring-pads              solids  6 valid True  max shells 1  vol     275.04 mm3  mass    0.22 g  CUT      asm_with cartridge step L12
+  M-C10   cartridge-frame        solids  1 valid True  max shells 1  vol   15058.79 mm3  mass   15.21 g  MJF      asm_with frame    step L14
+  M-C11   cartridge-top-grid     solids  1 valid True  max shells 1  vol     732.63 mm3  mass    0.74 g  MJF      asm_with frame    step L14
+  G11     cartridge-lip          solids  1 valid True  max shells 1  vol    1247.14 mm3  mass    1.43 g  CUT      asm_with frame    step L14
+  BP-05   pleat-pack             solids  1 valid True  max shells 1  vol   48413.46 mm3  mass   19.00 g  BOUGHT   asm_with frame    step L14
+  BP-06   carbon-honeycomb       solids  1 valid True  max shells 1  vol   49670.34 mm3  mass   14.00 g  BOUGHT   asm_with frame    step L14
+  BP-06   carbon-cloth-discs     solids  2 valid True  max shells 1  vol    3023.97 mm3  mass    7.19 g  CUT      asm_with frame    step L14
+  S5      basket-cord            solids  1 valid True  max shells 1  vol    1349.30 mm3  mass    1.55 g  CUT      asm_with cartridge step L16
+  M-K01   basket                 solids  1 valid True  max shells 1  vol   25251.99 mm3  mass   68.18 g  CNC_AL   asm_with basket   step L16
+  BP-28   mesh-sleeve            solids  1 valid True  max shells 1  vol    2660.50 mm3  mass    6.33 g  CUT      asm_with basket   step L15
+  tool M-X03A  template-A             solids 1 valid True shells [1] vol 52136.1  process SHEET
+  tool M-X03B  template-B             solids 1 valid True shells [1] vol 14470.3  process SHEET
+  tool M-X03C  template-C             solids 1 valid True shells [1] vol 1960.4  process SHEET
+  tool M-X03D  template-D             solids 1 valid True shells [1] vol 7988.4  process SHEET
+  tool M-X03E  template-E             solids 1 valid True shells [1] vol 4063.9  process SHEET
+  tool M-X06a  hub-spanner            solids 1 valid True shells [1] vol 14044.2  process SHEET
+  tool M-X06b  nut-key                solids 1 valid True shells [1] vol 18471.6  process SHEET
+  tool M-X02a  press-female           solids 1 valid True shells [1] vol 264937.7  process MJF
+  tool M-X02b  press-male             solids 1 valid True shells [1] vol 262475.7  process MJF
+  tool M-X02c  press-holding-comb     solids 1 valid True shells [1] vol 8885.6  process MJF
+  tool M-X01   disc-guide             solids 1 valid True shells [1] vol 41974.3  process FDM
+  tool M-X08   lip-template           solids 1 valid True shells [1] vol 4204.0  process FDM
+  tool M-X09   potting-stand          solids 1 valid True shells [1] vol 73950.6  process FDM
+  round trip tool M-X03A template-A: solids 1 valid True vol 52136.13 -> 52136.13 ok True
+  round trip tool M-X03B template-B: solids 1 valid True vol 14470.29 -> 14470.29 ok True
+  round trip tool M-X03C template-C: solids 1 valid True vol 1960.35 -> 1960.35 ok True
+  round trip tool M-X03D template-D: solids 1 valid True vol 7988.39 -> 7988.39 ok True
+  round trip tool M-X03E template-E: solids 1 valid True vol 4063.86 -> 4063.86 ok True
+  round trip tool M-X06a hub-spanner: solids 1 valid True vol 14044.25 -> 14044.25 ok True
+  round trip tool M-X06b nut-key: solids 1 valid True vol 18471.61 -> 18471.61 ok True
+  round trip tool M-X02a press-female: solids 1 valid True vol 264937.65 -> 264937.65 ok True
+  round trip tool M-X02b press-male: solids 1 valid True vol 262475.74 -> 262475.74 ok True
+  round trip tool M-X02c press-holding-comb: solids 1 valid True vol 8885.61 -> 8885.61 ok True
+  round trip tool M-X01 disc-guide: solids 1 valid True vol 41974.27 -> 41974.27 ok True
+  round trip tool M-X08 lip-template: solids 1 valid True vol 4204.04 -> 4204.04 ok True
+  round trip tool M-X09 potting-stand: solids 1 valid True vol 73950.58 -> 73950.58 ok True
+
+== 2. M-C10 profile read from planar sections through the axis (cap frame; vertices r, z)
+  45 deg (ring, cup, between spokes): 9 faces, 38 vertices
+   (4.00,-13.75) (4.00,-12.75) (10.00,-13.75) (10.00,-12.75) (11.20,-13.75) (11.20,-12.75) (21.00,-13.75) (21.00,-12.75) (22.20,-13.75) (22.20,-12.75) (32.25,-13.75) (32.25,4.95) (32.65,4.95) (33.25,-13.75) (33.25,4.35) (66.60,-29.00) (66.60,-23.60) (67.20,-31.00) (67.20,-29.55) (67.20,-28.45) (67.20,-24.15) (67.20,-23.05) (67.20,-21.40) (68.40,-29.00) (68.40,-24.70) (68.40,-23.70) (68.40,-22.80) (68.40,-21.80) (68.40,-21.40) (68.60,-23.70) (68.90,-29.50) (69.00,-24.70) (69.00,-24.10) (69.00,-22.80) (69.00,-21.80) (72.20,-29.50) (72.50,-31.00) (72.50,-29.80)
+  0 deg (spoke): 2 faces, 37 vertices
+   (29.50,-13.75) (32.25,-12.75) (32.25,4.95) (32.65,4.95) (33.25,-20.25) (33.25,-18.75) (33.25,-14.25) (33.25,4.35) (33.75,-14.75) (35.25,-14.75) (38.00,-15.50) (42.00,-15.70) (44.50,-20.25) (45.00,-20.75) (45.25,-21.00) (64.00,-21.00) (64.50,-31.00) (64.50,-22.00) (64.50,-21.50) (66.60,-21.40) (66.60,-21.00) (66.60,-19.08) (68.40,-29.00) (68.40,-24.70) (68.40,-23.70) (68.40,-22.80) (68.40,-21.80) (68.40,-21.40) (68.60,-23.70) (68.90,-29.50) (69.00,-24.70) (69.00,-24.10) (69.00,-22.80) (69.00,-21.80) (72.20,-29.50) (72.50,-31.00) (72.50,-29.80)
+  90 deg (tab): 9 faces, 46 vertices
+   (4.00,-13.75) (4.00,-12.75) (10.00,-13.75) (10.00,-12.75) (11.20,-13.75) (11.20,-12.75) (21.00,-13.75) (21.00,-12.75) (22.20,-13.75) (22.20,-12.75) (32.25,-13.75) (32.25,4.95) (32.65,4.95) (33.25,-13.75) (33.25,4.35) (65.50,-35.30) (65.50,-33.30) (66.50,-33.30) (66.60,-29.00) (66.60,-23.60) (67.00,-32.80) (67.00,-31.00) (67.20,-31.00) (67.20,-30.00) (67.20,-29.55) (67.20,-28.45) (67.20,-24.15) (67.20,-23.05) (67.20,-21.40) (68.40,-29.00) (68.40,-24.70) (68.40,-23.70) (68.40,-22.80) (68.40,-21.80) (68.40,-21.40) (68.60,-23.70) (68.90,-29.50) (69.00,-24.70) (69.00,-24.10) (69.00,-22.80) (69.00,-21.80) (69.50,-35.30) (69.50,-31.00) (72.20,-29.50) (72.50,-31.00) (72.50,-29.80)
+
+== 3. smallest wall by ray casting (exit face roughly opposite: walls, not corners)
+  M-C10                                  rays 10316  min 0.870  below 1.0: 392
+     t 0.870 at r 68.71, 354.8 deg, z -23.83
+     t 0.870 at r 68.71, 350.9 deg, z -23.83
+     t 0.870 at r 68.71, 347.0 deg, z -23.83
+     t 0.870 at r 68.72, 339.2 deg, z -23.83
+     t 0.870 at r 68.72, 335.3 deg, z -23.83
+     t 0.871 at r 68.72, 331.4 deg, z -23.83
+     t 0.871 at r 68.72, 323.6 deg, z -23.83
+     t 0.871 at r 68.72, 319.7 deg, z -23.83
+     t 0.871 at r 68.72, 315.8 deg, z -23.83
+     t 0.871 at r 68.72, 311.9 deg, z -23.83
+     t 0.871 at r 68.72, 304.1 deg, z -23.83
+     t 0.871 at r 68.72, 300.2 deg, z -23.83
+  M-C11                                  rays  1034  min 1.184  below 1.0: 0
+     t 1.184 at r 16.18, 244.5 deg, z 4.58
+     t 1.184 at r 16.18, 115.5 deg, z 4.18
+     t 1.184 at r 16.18, 113.7 deg, z 4.58
+     t 1.184 at r 16.18, 246.3 deg, z 4.18
+     t 1.184 at r 16.18, 162.7 deg, z 4.18
+     t 1.184 at r 16.18, 151.8 deg, z 4.58
+     t 1.184 at r 16.18, 153.6 deg, z 4.18
+     t 1.184 at r 16.18, 140.9 deg, z 4.58
+     t 1.184 at r 16.18, 164.5 deg, z 4.58
+     t 1.184 at r 16.18, 251.8 deg, z 4.18
+     t 1.184 at r 16.18, 180.9 deg, z 4.18
+     t 1.184 at r 16.18, 137.2 deg, z 4.18
+  M-K01 band region r73-76 z-28..-24     rays  5379  min 0.965  below 0.8: 0
+     t 0.965 at r 74.61, 241.2 deg, z -28.07
+     t 0.965 at r 74.61, 207.5 deg, z -27.63
+     t 0.965 at r 74.61, 246.3 deg, z -28.07
+     t 0.965 at r 74.61, 260.0 deg, z -27.63
+     t 0.965 at r 74.61, 336.3 deg, z -28.07
+     t 0.965 at r 74.61, 100.0 deg, z -27.63
+     t 0.965 at r 74.61, 23.7 deg, z -27.63
+     t 0.965 at r 74.61, 155.0 deg, z -27.63
+     t 0.965 at r 74.61, 306.3 deg, z -27.63
+     t 0.965 at r 74.61, 47.5 deg, z -27.63
+     t 0.965 at r 74.61, 186.3 deg, z -28.07
+     t 0.965 at r 74.61, 28.8 deg, z -28.07
+  M-C01 chimney top r32-36 z5..8.3       rays   782  min 1.247  below 0.8: 0
+     t 1.247 at r 34.83, 172.7 deg, z 7.92
+     t 1.247 at r 34.83, 90.9 deg, z 7.92
+     t 1.247 at r 34.83, 85.5 deg, z 7.92
+     t 1.247 at r 34.83, 167.3 deg, z 7.92
+     t 1.247 at r 34.83, 94.5 deg, z 7.92
+     t 1.247 at r 34.83, 320.0 deg, z 7.92
+     t 1.247 at r 34.83, 52.7 deg, z 7.92
+     t 1.247 at r 34.83, 74.6 deg, z 7.92
+     t 1.247 at r 34.83, 325.5 deg, z 7.92
+     t 1.247 at r 34.83, 225.4 deg, z 7.92
+     t 1.247 at r 34.83, 260.0 deg, z 7.92
+     t 1.247 at r 34.83, 9.1 deg, z 7.92
+
+== 4. installed: overlap volume and smallest distance of every cartridge part to every lower-lid part
+  M-C10 cartridge-frame      / M-H01 hub                      overlap    0.0000 mm3  distance 2.200
+  M-C10 cartridge-frame      / M-H02 clamp-nut                overlap    0.0000 mm3  distance 2.250
+  M-C10 cartridge-frame      / M-C01 cap                      overlap    0.0000 mm3  distance 0.400
+  M-C10 cartridge-frame      / M-C02 nozzle-ring              overlap    0.0000 mm3  distance 2.010
+  M-C10 cartridge-frame      / S4 ring-pads                   overlap    0.0000 mm3  distance 2.833
+  M-C10 cartridge-frame      / M-C11 cartridge-top-grid       overlap    0.0000 mm3  distance 0.030
+  M-C10 cartridge-frame      / G11 cartridge-lip              overlap    0.0000 mm3  distance 0.000
+  M-C10 cartridge-frame      / BP-05 pleat-pack               overlap    0.0000 mm3  distance 0.000
+  M-C10 cartridge-frame      / BP-06 carbon-honeycomb         overlap    0.0000 mm3  distance 0.250
+  M-C10 cartridge-frame      / BP-06 carbon-cloth-discs       overlap    0.0000 mm3  distance 0.030
+  M-C10 cartridge-frame      / S5 basket-cord                 overlap    0.0000 mm3  distance 2.714
+  M-C10 cartridge-frame      / M-K01 basket                   overlap    0.0000 mm3  distance 0.050
+  M-C11 cartridge-top-grid   / M-H01 hub                      overlap    0.0000 mm3  distance 2.357
+  M-C11 cartridge-top-grid   / M-C01 cap                      overlap    0.0000 mm3  distance 0.655
+  M-C11 cartridge-top-grid   / BP-06 carbon-honeycomb         overlap    0.0000 mm3  distance 0.560
+  M-C11 cartridge-top-grid   / BP-06 carbon-cloth-discs       overlap    0.0000 mm3  distance 0.060
+  G11 cartridge-lip          / M-C01 cap                      overlap    0.0000 mm3  distance 0.030
+  G11 cartridge-lip          / S4 ring-pads                   overlap    0.0000 mm3  distance 2.877
+  G11 cartridge-lip          / BP-05 pleat-pack               overlap    0.0000 mm3  distance 1.230
+  G11 cartridge-lip          / S5 basket-cord                 overlap    0.0000 mm3  distance 0.933
+  G11 cartridge-lip          / M-K01 basket                   overlap    0.0000 mm3  distance 2.830
