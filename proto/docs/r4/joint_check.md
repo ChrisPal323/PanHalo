@@ -34,11 +34,11 @@ above (+y is the back). z = 0 is the glass's outer surface at r 46. "Locked" = t
 | "Tabs from the lower lid are absolutely gonna break; super rigid" (10.17.1: engaged sections 3.0 or more, roots R1.0 or more) | **Met** for the sections and the lift/side loads; **partly** for the stop (finding F3) | Lug 3.000, foot 3.000, post 2.40, thick wall 2.50 at all three blocks (`vj_measure.txt`); stresses section 3 |
 | Rigid, no play when locked (10.17.2, 10.28.1, 10.33: 0.10 mm at the head's top up to 13 N, 0.17 at 20 N, 0.20 at 50 N) | **Not met** | Pilot fit 0.050 all round (as designed), but drum top free to slide 0.15 mm on the lower drum and to turn 0.17 deg (`vj_halves.txt`; F1) |
 | "Twist fit that is not too hard to twist apart" (10.17.3, 10.28.1: 1.0 N m at 20 C, 1.3 dry at 100 C) | **Partly / UNCONFIRMED** | Geometry that sets the torque checked on the solids (ball pushed in 0.59 on the flank, 0.71 on the track, stop play 0.0875); the torque itself rests on the plunger's UNCONFIRMED data and estimated friction |
-| Detent, hard stop, one position only (10.17.3) | **Met** (geometry) | Package rows J7/J8 re-run; drum set down at wrong angles stays high (section 3.6); stop faces meet at locked (least distance 0.000) |
-| "Make this gap that lets air in more intentional" (10.17.4) | See pictures, section 3.8 | `png/vj_inlet_*` |
+| Detent, hard stop, one position only (10.17.3) | **Met** (geometry) | Package rows J7/J8 re-run; set down at a wrong angle the upper lid stands 2.64 to 3.09 mm high (section 3, Movement); stop faces meet at locked (least distance 0.000) |
+| "Make this gap that lets air in more intentional" (10.17.4) | **Met** in the pictures, once G1 is coloured black at integration (F11) | One even black band under the drum's edge at a block, a closed arc, the key block and an opening, eye 0, 8, 20 deg; no lug, foot, screw or pale edge (`png/vj_inlet_*`; section 3, Looks) |
 | Fresh-air areas kept (10.15, 10.17.4) | **Met** | Smallest cylinder section between r 42 and 60 on the solids: 17.40 cm2 at r 43 (named 17.15 at r 42); skirt edge z 0.300 all round; sleeve outer r 37.0 (annulus entry 12.41) (`vj_flow.txt`) |
 | "Heated inserts instead of trapped nuts at the exhaust lip; the exact one in the BOM" (10.18.3, 10.23.1) | **Met** in the model | 4 + 4 inserts titled McMaster-Carr 94459A130 (BP-70); holes 4.0 x 5.0; nylon round each 2.20 (columns) and 2.25 (collar); 1.20 under the collar holes; no nut, no slot (`vj_measure.txt`) |
-| No visible fasteners (10.18.1) | See section 3.8; **not met** for the plugs if they fall out (F4) | `png/vj_seam_*`, `png/vj_*below*`, `png/vj_collar_*` |
+| No visible fasteners (10.18.1) | **Met** in every outside view I made; **at risk** from the loose plugs (F4) | No magenta (screws, inserts, plungers, sleeves) in any inlet, seam, under-head or from-below view (`png/vj_seam_*`, `png/vj_inlet_*`, `png/vj_collar_*`) |
 | Exact fasteners in the STEP (10.18.4) | **Met**, except the plunger (UNCONFIRMED data, not in `bought/fasteners.py`, as the hand-over says) | Titles and materials of BP-16, BP-70, BP-72 |
 | Structurally sound, no wall under the process minimum (10.15) | **Not met** at five places (F5, F6) | Ray-cast wall map (`vj_measure.txt`, section "wall thickness") |
 | Height 127.60 nominal, 133.0 at most with the design glass (10.15) | **Met** | `python3 params.py`: nominal 127.60, 132.50 with 3.0-3.2 glass; the joint keeps the r3 chain (seat on the lug undersides, printed drum faces) |
@@ -68,13 +68,13 @@ Classes: BLOCKER = does not work, breaks, or breaks a ruling; MAJOR = must be fi
   row on the solids (barrel to hole: 0 clearance, ribs 0.05 into the barrel).
 
 **F2 BLOCKER (already raised by the modeller as J25a; confirmed). Fan wheel to the drum top: 0.904 mm nominal.**
-- Evidence: least distance M-FW02 to M-T01 0.904 on my build (`vj_measure.txt`); the skin is z 25.05 to 26.85 (1.80)
+- Evidence: least distance M-FW02 to M-T01 0.904 on my build (`vj_measure.txt`; the thin gap under the skin is seen in `png/vj_sec_neck.png`); the skin is z 25.05 to 26.85 (1.80)
   from r 31.5 to 35.9 and z 25.56 (relief) beyond r 37. With the r3 note's worst stack of 1.10 the wheel rubs (-0.20).
-- The lead must rule. Of the modeller's three choices I recommend (c) skin 1.8 only from r 28 to 31.5 (under the neck's
-  R3.5 round, where the stress is) and the r3 relief beyond, if the skin's stress is re-checked: my own estimate (strip
-  model, `vj_measure.txt`) puts the skin's root stress at 6.5 to 12.0 MPa under 50 N at the head's top depending on where
-  the skin is effectively held (r 43 to r 61), so the margin is thin either way (limit 12). (a) relieving the wheel's back
-  plate 0.6 is the cleaner fix if the wheel's owner can take it.
+- The lead must rule. Of the modeller's three choices, (c) (skin 1.8 only from r 28 to 31.5) leaves about 0.98 there by
+  the modeller's own figure (not re-measured here), still under the 1.40 needed: it does not cure the rub on its own, and
+  my estimate of the skin's root stress (strip model, `vj_measure.txt`: 6.5 to 12.0 MPa under 50 N at the head's top,
+  depending on where the skin is effectively held, r 43 to r 61) leaves no room to thin it. I recommend (a): relieve the
+  wheel's back plate 0.6 from r 28 to 36 (the fan's owner), or (b) the motor shim if the hub cup allows it.
 
 **F3 MAJOR. The stop blocks bear on the lugs over 3.0 to 3.6 mm2, a third of the definition's 10.5 mm2.**
 - Evidence (`vj_stop.txt`): stop block to lug flank at locked 0.000; turned 0.01 / 0.05 / 0.10 / 0.40 deg further: 3.0 /
@@ -105,7 +105,7 @@ on every changed part (`vj_measure.txt`, section "wall thickness").**
 | M-FW01 | the three catches for the pilot sleeve (r 38.3-39.3, z 7.85-8.45; seen as a thin tab under the flange in `png/vj_sec_pilot.png`) | **0.60** | MJF 1.0 | no | catch z 7.45 to 8.45 (1.0 thick); nothing else moves |
 | M-F02 | the rim r 38.7-39.1 round the land | **0.40**; knife edges **0.013 to 0.15** where the three flats cut the rim (at about 11 deg from each flat's centre) | CNC 0.8 | no | rim r 38.7-39.5 (0.8) with the catch legs moved out to r 39.8-40.9, or delete the rim and let the RTV bed and the land fit centre the sleeve; end the flats in R1.0 so no knife edge is left |
 | M-F02 | pilot skirt | 0.70 | CNC 0.8 | yes | definition's fall-back U7, or ask JLCCNC in the quote |
-| M-S01 | flange | 0.60 | CNC steel 0.8 | yes | flange 0.8 thick (sleeve 3.90, pocket floor z 14.5) or ask JLCCNC |
+| M-S01 | flange | 0.60 | CNC steel 0.8 | yes | flange 0.8 thick with the same overall 3.70 (barrel 2.90) and the pocket floor raised to z 14.50 (nylon over it 2.50; head position unchanged), or ask JLCCNC |
 | M-H01 | flange over the spring groove at each ramp's run-out (+14 deg of each block, r 46.7, z 2.2) | **0.73** (0.80 measured upright) | CNC 0.8; definition 2.1: "1.2 or more over the spring groove" | no | clip each ramp at the relieved flange surface (never below the line (44.9, 3.00)-(51.0, 1.23)); the balls pass 0.31 to 0.69 over that surface on the free turn, so nothing changes in use |
 | M-H01 | flange over the spring groove between the blocks, r 45 to 51 | 1.04 | definition 2.1: 1.2 or more | no | state the true figure (the r3 flange had 1.05 at r 51); or lower the spring groove's top 0.2 if 1.2 is needed |
 | M-FW01 | bellmouth wall r 26.9, z 15.8 (kept from r3) | 0.95 | MJF 1.0 | no | pre-existing; 1.0 at the next change |

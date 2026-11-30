@@ -83,8 +83,8 @@ shot("11_section_cup", sec(glassless, a=cf - 45.0), 0, -90, "section at 45 deg: 
      centre=(28, 0, -4), half_w=14, aspect=1.0, tol=0.01, ang=0.05)
 shot("12_section_spoke_foot", sec(glassless, a=cf), 0, -90, "close-up section at the spoke: foot under the cup, chimney mouth",
      centre=(33, 0, -16), half_w=6, aspect=0.8, tol=0.005, ang=0.03)
-shot("13_section_leadin", sec(glassless, a=cf - 15.0), 0, -90, "close-up section: the chimney's top outer edge (lead-in)",
-     centre=(34.5, 0, 7.4), half_w=2.2, aspect=0.8, tol=0.003, ang=0.02)
+shot("13_section_leadin", sec([p for p in parts if p.pn == "M-C01"], a=cf - 15.0), 0, -90, "close-up section: the chimney's top outer edge (lead-in)",
+     centre=(34.5, 0, 7.4), half_w=2.2, aspect=0.8, tol=0.005, ang=0.03)
 # the cartridge alone
 cart = [p for p in parts if p.pn in ("M-C10", "M-C11", "G11", "BP-05", "BP-06")]
 shot("14_cartridge_dirty", its(cart, a=cf), -35, -60, "replacement cartridge, dirty side", below=True)
