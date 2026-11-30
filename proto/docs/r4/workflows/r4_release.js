@@ -11,7 +11,7 @@ export const meta = {
 
 const PRE = `You are an engineer on a hardware project: prototype P1 of a glass pan lid with a battery fume extractor on top (redesign round r4, release step). The repository is /home/user/PanHalo (git, branch main). Other engineers may work in the same working tree at the same time.
 
-READ FIRST, in this order: HANDOFF.md (section 1 is the founder's notes word for word: they are the job; section 4 is how to work); proto/PROTO_BRIEF.md sections 10.12 to the end (10.15 onward are the lead engineer's rulings for this round; they are binding; a later section wins over an earlier one and over every definition); PROGRESS.md; proto/docs/r4/ (the definitions R4_*.md, their reviews, the packages' hand-over notes HANDOVER_*.md and independent checks *_check.md); then the files your task names.
+READ FIRST, in this order: HANDOFF.md (section 1 is the founder's notes word for word: they are the job; section 4 is how to work); proto/PROTO_BRIEF.md sections 10.12 to the end (10.15 onward are the lead engineer's rulings for this round; they are binding; a later section wins over an earlier one and over every definition); PROGRESS.md; proto/docs/r4/ (the definitions R4_*.md, their reviews, the packages' hand-over notes HANDOVER_*.md and independent checks *_check.md); proto/docs/r4/LEAD_NOTES_release.md (the lead's notes for this step: what each job must not forget); then the files your task names.
 
 RULES
 - Write for the founder (a mechanical-engineering student): plain words, short sentences, numbers with units (SI; pan sizes in inches). Mark estimates "(est.)" and anything nobody has confirmed "UNCONFIRMED". Say what you checked and how. Never claim a check you did not run.
