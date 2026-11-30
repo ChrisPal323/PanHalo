@@ -135,7 +135,9 @@ def guide_and_tongue():
     g = fuse_all(g, [sec(r0, r1, z0 - 0.3, z1, a1 - 3.0, a1),                       # root block at the guide's ccw end
                      sec(rt0, rt1, zt0, zt0 + th, a_free, a_root)])                 # tongue (1.2 x 8.0 x 20)
     if a_root > a1:
-        g = g.fuse(sec(r0, rt1 + 0.41, z0 - 0.3, zt0 + th, a_root - 3.0, a_root))      # its root post on the floor
+        g = g.fuse(sec(r0, R["base_rim_r_pad"] - 0.2, zt0, zt0 + th, a_root - 3.0, a_root))   # its root: an arm into the rim wall, above the spreader plate (a post on the floor hit it)
+    nx, ny = R["spreader_notch"]
+    g = g.cut(box(-nx, 0.0, -20.0, 20.0, z0 - 1.0, Z_PLATE[1] + 0.1))                  # nothing of the guide inside x -30.5 at the plate's level
     xin = -(r1 + 0.2)
     cuts = [box(xin, -(r0 - 0.5), -hw, hw, R["bolt"][4] - 0.1, z1 + 0.5).cut(sec(36.6, 38.0, 50.0, z1 + 1, 170, 190)),   # pocket; front roof r 36.6-37.4 z 50.0-50.4 stays
             box(-(37.75), -34.2, -hw, hw, Z_FLOOR_TOP, R["bolt"][4] - 0.05)]       # floor slot for the release tab (bolt out and in)
@@ -159,6 +161,8 @@ def shroud():
     shelf = box(-cx - ct, cx + ct, cy0, y0 + 0.01, zch - 1.0, zch)
     web = box(-cx, cx, wy0, wy1, zb, cz1)
     band = box(-hw, hw, 30.0, 40.0, 50.9 - 0.01, L["shroud_z"][1]).intersect(ring(L["band_r_in"], rf, 50.0, 54.0))
+    fr0, fz0, fr1, fz1 = L["corner_fillet"]
+    band = band.intersect(rev([(30.0, 40.0), (fr1 + fz1 - 0.3 * 2 ** 0.5 - 40.0, 40.0), (30.0, fr1 + fz1 - 0.3 * 2 ** 0.5 - 30.0)], 60.0, 120.0))   # 0.3 under the cap's 45 deg corner fillet (it ran into it)
     s = fuse_all(block, cheeks + [shelf, web, band])
     zbr = L["brow_z0"]
     li = L["brow_leadin"]
@@ -228,8 +232,8 @@ def build_bolt(pushed=0.0):
     w, h, ri, rt, z0 = R["bolt"]
     zt = z0 + h
     body = box(-rt - 0.5, -ri, -w / 2, w / 2, z0, zt).intersect(cylinder(rt, z0 - 1, zt + 1))
-    step = box(-R["bolt_shoulder_r"], -ri, -w / 2, w / 2, zt - 0.01, zt + 0.4)
-    tab = cq.Workplane("XZ").polyline([(-36.0, 40.45), (-36.0, 38.9), (-37.0, 38.9), (-37.55, 39.45), (-37.55, 40.45)]).close().extrude(w / 2, both=True).val()
+    step = box(-R["bolt_shoulder_r"] - 0.5, -ri, -w / 2, w / 2, zt - 0.01, zt + 0.4).intersect(cylinder(R["bolt_shoulder_r"], zt - 1, zt + 1))
+    tab = cq.Workplane("XZ").polyline([(-36.0, 40.45), (-36.0, 38.9), (-37.0, 38.9), (-37.45, 39.35), (-37.45, 40.45)]).close().extrude(w / 2, both=True).val()
     b = fuse_all(body, [step, tab])
     c = R["bolt_chamfer"]
     ch = cq.Workplane("XZ").polyline([(-rt - 0.5, zt - c - 0.5), (-rt + c + 0.5, zt + 0.5), (-rt - 0.5, zt + 0.5)]).close().extrude(w, both=True).val()
@@ -512,7 +516,9 @@ def build(Pp=None):
     z_s = Z_FLOOR_TOP - R["recess"][1] + G
     pr_ = P["pocket_ribs"]
     X0 = pr_["x0"]
-    rib_cuts = [box(X0 - pr_["stop_x"] - pr_["t"] - 0.5, X0 - pr_["stop_x"] + 0.5, -pr_["stop_y"][1] - 0.5, pr_["stop_y"][1] + 0.5, 37.0, 40.0)]
+    rib_cuts = [box(min(X0 + sx * (pr_["x"][0] - 0.5), X0 + sx * (pr_["x"][1] + 0.5)), max(X0 + sx * (pr_["x"][0] - 0.5), X0 + sx * (pr_["x"][1] + 0.5)),
+                    sy * 18.25 - 1.0, sy * 18.25 + 1.0, 37.0, 40.0) for sx in (1, -1) for sy in (1, -1)]
+    rib_cuts += [box(X0 - pr_["stop_x"] - pr_["t"] - 0.5, X0 - pr_["stop_x"] + 0.5, -pr_["stop_y"][1] - 0.5, pr_["stop_y"][1] + 0.5, 37.0, 40.0)]
     sponge = cut_all(cylinder(sd / 2, z_s, z_s + st), kidney(0.5, 37.0, 40.0) + rib_cuts)
     parts.append(Part("BP-56", "sponge-disc", "Closed-cell silicone sponge disc dia 53 x 0.8 in the floor's recess (replaces the aerogel disc, brief 10.16 item 1), "
                       "cut open over the kidney slots", "puck", "CUT", "closed-cell silicone sponge 0.8 (purchase line 24)", shape=sponge, density=0.3,
@@ -556,7 +562,7 @@ def build(Pp=None):
                       "FDM_TPU", "TPU 95A flexible filament, black", shape=cover_parts("open"), density=1.2, owner="puck", variant="open", order=0)
     one_spacer = cylinder(2.5, 0.0, SPACER_H).cut(cylinder(1.6, -1.0, SPACER_H + 1.0))
     return parts, dict(part_frame={"M-S02:floor-spacer": one_spacer, "M-G07:usb-cover": cover_parts("print"), "M-G08:window-segments": segs[0]},
-                       show={"usb-cover-open": cover_open}, variants={"usb-cover-open": cover_open}, bolt_in=build_bolt(-R["bolt_travel"]))
+                       show={"usb-cover-open": cover_open}, variants={"usb-cover-open": cover_open}, bolt_in=build_bolt(R["bolt_travel"]))
 
 
 if __name__ == "__main__":
