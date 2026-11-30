@@ -144,3 +144,4 @@
 - 20:47 M-joint model: r4_checks_joint.py written (quick rows 56, 0 FAILED after probe fixes); full run with the 1 deg sweep and keying running; next: hub spanner, collar inserts, round trip, pictures
 - 20:48 M-joint model: hub spanner M-X06a stepped notches (lid_tools.spanner only); collar: 4 x BP-70 inserts in holes 4.0 x 5.0, lobes to z 30.8, nut slots deleted (R4_head rev B closed 7); next: round trip, full check results, pictures, hand-over
 - 20:52 M-joint model: STEP round trip 19 parts 0 FAILED; before pictures made and viewed; hand-over draft; J24 spanner rows added; full check run and after pictures running
+- 20:53 closing revision head: FINISHED. R4_head.md and R4_head_light_port.md revision B closed; R4_head_closing.md (35 review findings + B1-B9 decided; 6 questions for the lead); scripts re-run (mech_calc, mech_sweep + quick, mech_sketch, light_mc_closing, light_mc_tune)
