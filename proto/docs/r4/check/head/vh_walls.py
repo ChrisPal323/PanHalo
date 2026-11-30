@@ -2,10 +2,12 @@
 inward normal to the opposite face). Reports the smallest values with where they are (r, angle, z)."""
 import time
 
+import os  # noqa: E402
+from vh_common import OUT  # noqa: E402
 from vh_common import load, log, rza, wall_thickness
 
 FN = "vh_walls.txt"
-open(FN, "w").close()
+open(os.path.join(OUT, FN), "w").close()
 LIM = {"M-G02:head-cap": 1.0, "M-G01:head-base": 1.0, "M-G09:latch-bolt": 1.0, "M-G03:button": 0.45, "M-G06:light-tray": 0.4,
        "M-G08:window-segments": 0.45, "M-G07:usb-cover": 0.45, "M-G05:spreader-plate": 0.5}
 for k, lim in LIM.items():

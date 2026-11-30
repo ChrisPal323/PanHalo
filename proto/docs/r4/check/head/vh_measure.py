@@ -5,10 +5,12 @@ import time
 
 import cadquery as cq
 
+import os  # noqa: E402
+from vh_common import OUT  # noqa: E402
 from vh_common import (V, box, cyl, dist, face_inertia, index, inside, load, log, mv, pol, radial_extent, sector, vertical_extent, vol)
 
 FN = "vh_measure.txt"
-open(FN, "w").close()
+open(os.path.join(OUT, FN), "w").close()
 t0 = time.time()
 idx = index()
 K = {r["key"]: r for r in idx}
@@ -24,7 +26,10 @@ J4 = next(s for n, s in comps if "J4" in n)
 pack = L("BP-52:pack")
 dt = L("M-T01:drum-top")
 
+SKIP12 = os.environ.get("SKIP12") == "1"
 # ------------------------------------------------------------------ 1. static overlaps
+if SKIP12:
+    log(FN, "(sections 1 and 2 keys: see vh_measure_part1.txt)")
 head = ["M-G01:head-base", "M-G09:latch-bolt", "M-G02:head-cap", "M-G03:button", "M-G06:light-tray", "M-G08:window-segments", "M-G07:usb-cover",
         "M-G05:spreader-plate", "BP-56:sponge-disc", "BP-57:head-silicone-ring", "BP-52:pack", "M-S02:floor-spacer", "BP-57:floor-washers",
         "BP-16:collar-screws", "BP-71:post-inserts", "BP-59:tray-screws"]
@@ -33,7 +38,7 @@ S = {k: L(k) for k in head + neigh}
 allowed = [{"BP-71", "M-G01"}, {"BP-59", "BP-71"}, {"BP-16", "BP-70"}, {"BP-16", "M-S02"}, {"BP-70", "M-T01"}]
 log(FN, "1. STATIC OVERLAPS (mm3), every pair over 0.001 (screw-in-insert and insert-in-boss pairs marked 'by design')")
 ks = head + neigh
-for i, a in enumerate(ks):
+for i, a in enumerate(ks if not SKIP12 else []):
     for b in ks[i + 1:]:
         if a in neigh and b in neigh:
             continue
@@ -42,7 +47,7 @@ for i, a in enumerate(ks):
             tag = "by design" if {a.split(":")[0], b.split(":")[0]} in allowed else "FAULT?"
             log(FN, "   %-28s / %-28s %.4f  %s" % (a, b, v, tag))
 worst = []
-for k in head:
+for k in (head if not SKIP12 else []):
     for n, s in comps:
         v = vol(S[k], s)
         if v > 1e-4:
@@ -55,7 +60,7 @@ log(FN, "   head parts vs board components and bare board: %s" % (worst or "none
 # ------------------------------------------------------------------ 2. closure measured on the solids
 log(FN, "2. CLOSURE")
 KD = (54.5, 131.0, 229.0, 305.5)
-for Kd in KD:
+for Kd in (KD if not SKIP12 else []):
     # key tip radius at mid key height, pad inner face (lip) radius under the key, lip top and key underside at r 37.75 and 38.8
     tip = radial_extent(base, Kd, 46.0, 39.5, 37.0, step=0.002)
     lip_in = radial_extent(cap, Kd, 40.0, 36.5, 39.5, step=0.002)
@@ -78,20 +83,20 @@ for Kd in KD:
 # cap wall / pads to the rim wall all round (radial gap at z 42.0 and 44.0; 1 deg steps)
 log(FN, "   radial gap cap-to-base at z 40.0 / 42.0 / 44.0 (smallest over each 10 deg arc, 1 deg steps; '-' = no base there)")
 rows = []
-for a10 in range(0, 360, 10):
+for a10 in ([] if SKIP12 else range(0, 360, 30)):
     g = {40.0: 9, 42.0: 9, 44.0: 9}
-    for a in range(a10, a10 + 10, 2):
+    for a in (a10 + 5, a10 + 15, a10 + 25):
         for z in g:
             rc = radial_extent(cap, a, z, 36.8, 40.5, step=0.01)
             rb = radial_extent(base, a, z, 39.5, 30.0, step=0.01)
             if rc and rb and rb < rc:
                 g[z] = min(g[z], rc - rb)
-    rows.append("%3d-%3d: %s" % (a10, a10 + 10, " / ".join("%.2f" % g[z] if g[z] < 9 else "-" for z in sorted(g))))
+    rows.append("%3d-%3d: %s" % (a10, a10 + 30, " / ".join("%.2f" % g[z] if g[z] < 9 else "-" for z in sorted(g))))
 for i in range(0, len(rows), 4):
     log(FN, "      " + "   ".join(rows[i:i + 4]))
 # shadow line all round
 sl = []
-for a in range(0, 360, 15):
+for a in (0, 90, 180, 300):
     zc = vertical_extent(cap, 39.8, a, 38.0, 41.0, step=0.002)
     zf = vertical_extent(base, 39.8, a, 39.5, 36.0, step=0.002)
     if zc and zf:

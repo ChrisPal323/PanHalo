@@ -6,10 +6,12 @@ from collections import Counter
 from OCP.IntCurvesFace import IntCurvesFace_ShapeIntersector
 from OCP.gp import gp_Dir, gp_Lin, gp_Pnt
 
+import os  # noqa: E402
+from vh_common import OUT  # noqa: E402
 from vh_common import index, load, log
 
 FN = "vh_rays_board.txt"
-open(FN, "w").close()
+open(os.path.join(OUT, FN), "w").close()
 idx = index()
 K = {r["key"]: r for r in idx}
 hb = K["M-E01:head-board"]

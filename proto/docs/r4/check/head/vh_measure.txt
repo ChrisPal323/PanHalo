@@ -1,26 +1,59 @@
+(sections 1 and 2 keys: see vh_measure_part1.txt)
 1. STATIC OVERLAPS (mm3), every pair over 0.001 (screw-in-insert and insert-in-boss pairs marked 'by design')
-   M-G01:head-base              / BP-71:post-inserts           26.3894  by design
-   M-G01:head-base              / BP-55:supply-wires           0.2892  FAULT?
-   M-G02:head-cap               / M-G07:usb-cover              0.0377  FAULT?
-   BP-16:collar-screws          / BP-70:collar-inserts         32.6738  by design
-   BP-71:post-inserts           / BP-59:tray-screws            17.5353  by design
    head parts vs board components and bare board: none
 2. CLOSURE
-   key  54.5: tip r 38.848, lip inner r 37.702 -> hooked overlap 1.146; key underside z 41.584 (r 37.75) / 41.202 (r 38.80) drop 0.382 = 20.0 deg; lip top 41.560 / 41.178; gap 0.024 / 0.024; pocket floor r 39.202 -> skin 0.798
-1. STATIC OVERLAPS (mm3), every pair over 0.001 (screw-in-insert and insert-in-boss pairs marked 'by design')
-   M-G01:head-base              / BP-71:post-inserts           26.3894  by design
-   M-G01:head-base              / BP-55:supply-wires           0.2892  FAULT?
-   M-G02:head-cap               / M-G07:usb-cover              0.0377  FAULT?
-   BP-16:collar-screws          / BP-70:collar-inserts         32.6738  by design
-   BP-71:post-inserts           / BP-59:tray-screws            17.5353  by design
-   head parts vs board components and bare board: none
-2. CLOSURE
-   key  54.5: tip r 38.848, lip inner r 37.702 -> hooked overlap 1.147; key underside z 41.583 (r 37.75) / 41.202 (r 38.80) drop 0.381 = 20.0 deg; lip top 41.561 / 41.178; gap 0.022 / 0.023; pocket floor r 39.202 -> skin 0.798
-      key-to-lip gap across the key (deg from centre: mm) -5.5:0.025 -3.0:0.025 +0.0:0.025 +3.0:0.025 +5.5:0.025
-   key 131.0: tip r 38.848, lip inner r 37.702 -> hooked overlap 1.147; key underside z 41.583 (r 37.75) / 41.202 (r 38.80) drop 0.381 = 20.0 deg; lip top 41.561 / 41.178; gap 0.022 / 0.023; pocket floor r 39.202 -> skin 0.798
-      key-to-lip gap across the key (deg from centre: mm) -5.5:0.025 -3.0:0.025 +0.0:0.025 +3.0:0.025 +5.5:0.025
-   key 229.0: tip r 38.848, lip inner r 37.702 -> hooked overlap 1.147; key underside z 41.583 (r 37.75) / 41.202 (r 38.80) drop 0.381 = 20.0 deg; lip top 41.561 / 41.178; gap 0.022 / 0.023; pocket floor r 39.202 -> skin 0.798
-      key-to-lip gap across the key (deg from centre: mm) -5.5:0.025 -3.0:0.025 +0.0:0.025 +3.0:0.025 +5.5:0.025
-   key 305.5: tip r 38.848, lip inner r 37.702 -> hooked overlap 1.147; key underside z 41.583 (r 37.75) / 41.202 (r 38.80) drop 0.381 = 20.0 deg; lip top 41.561 / 41.178; gap 0.022 / 0.023; pocket floor r 39.202 -> skin 0.798
-      key-to-lip gap across the key (deg from centre: mm) -5.5:0.025 -3.0:0.025 +0.0:0.025 +3.0:0.025 +5.5:0.025
    radial gap cap-to-base at z 40.0 / 42.0 / 44.0 (smallest over each 10 deg arc, 1 deg steps; '-' = no base there)
+   shadow line cap bottom to foot top at r 39.8, every 15 deg: min 0.519 max 0.519
+   foot thickness at 0 deg: r 36.0: 2.00, r 37.0: 2.00, r 38.0: 2.00, r 38.5: 2.00, r 39.0: 1.50, r 39.5: 1.36, r 39.8: 1.60
+3. BOLT
+   bolt bbox x -39.000..-33.000 y -2.500..2.500 z 38.900..50.300, volume 298.9 mm3
+   cap slot at r 38.5 z 45: y -2.650..2.650 (width 5.300); bolt width 5.000 -> flank gaps 0.150 / 0.150
+   slot floor r 39.202; bolt tip r 39.000 -> 0.202; skin outside the slot 0.798
+   slot z 39.000..52.000; bolt z 38.900..50.300
+   engaged flank area (bolt face inside r 37.70..39.20, z of the slot): 11.95 mm2
+   guide pocket at r 35.0 z 45: y -2.650..2.650 -> flank gaps 0.150 / 0.150
+   bolt to cap 0.150, bolt to base 0.000, bolt pushed in to cap 0.324
+   bolt pushed in 1.6: tip r 37.400; latch pad inner face r 37.702
+   guide block outer face r at 170 / 190 deg, z 45: 37.398 / 37.398
+   release rod dia 1.3 at r 37.00 pushed up: stops at z 38.92 on the bolt
+   release rod dia 1.3 at r 37.35 pushed up: stops at z 38.92 on the bolt
+   release rod dia 1.5 at r 37.00 pushed up: stops at z 38.92 on the bolt
+   release rod dia 1.5 at r 37.25 pushed up: stops at z 38.92 on the bolt
+   10.38 pinhole: rod dia 1.5 at z 44.60 with its tip at r 37.40, cap turned 0 to -12 deg: worst overlap with the base 0.0000 mm3 at None deg; smallest distance 0.000
+   10.38 pinhole: rod dia 1.5 at z 44.60 with its tip at r 37.55, cap turned 0 to -12 deg: worst overlap with the base 0.0000 mm3 at None deg; smallest distance 0.150
+4. SECTIONS (real solids)
+   cap lifted 0.020 past the lip-on-key position: overlap with the keys 0.384 mm3 -> contact plan area about 19.2 mm2 (4 keys)
+   cap lifted 0.040 past the lip-on-key position: overlap with the keys 1.095 mm3 -> contact plan area about 27.4 mm2 (4 keys)
+   cap turned 0.60 deg past home: overlap with the base (keys) 4.2823 mm3
+   cap turned 0.75 deg past home: overlap with the base (keys) 7.9220 mm3
+   base section (16.0, 0, 40) n (1, 0, 0): area 21.8 mm2, centroid z 38.93, I 92.7 mm4, fibres +5.57 / -2.43 mm -> W 16.6 / 38.2 mm3
+   base section (20.0, 0, 40) n (1, 0, 0): area 187.3 mm2, centroid z 40.72, I 2451.7 mm4, fibres +8.28 / -4.22 mm -> W 296.2 / 580.5 mm3
+   base section (25.0, 0, 40) n (1, 0, 0): area 10.8 mm2, centroid z 45.32, I 48.6 mm4, fibres +5.58 / -8.82 mm -> W 8.7 / 5.5 mm3
+   base section (30.0, 0, 40) n (1, 0, 0): area 117.2 mm2, centroid z 38.73, I 465.0 mm4, fibres +5.77 / -2.23 mm -> W 80.6 / 208.4 mm3
+   base section (-20.0, 0, 40) n (-1, 0, 0): area 119.7 mm2, centroid z 38.69, I 565.4 mm4, fibres +7.41 / -2.19 mm -> W 76.3 / 258.7 mm3
+   base section (0, 20.0, 40) n (0, 1, 0): area 103.7 mm2, centroid z 38.13, I 247.8 mm4, fibres +6.37 / -1.63 mm -> W 38.9 / 152.2 mm3
+   base section (0, -20.0, 40) n (0, -1, 0): area 102.0 mm2, centroid z 38.07, I 223.3 mm4, fibres +6.43 / -1.57 mm -> W 34.7 / 142.0 mm3
+   bolt guide block at z 45 (160-200 deg): area 50.5 mm2
+   bolt guide block section at z 38.6: 56.2 mm2
+   bolt guide block section at z 39.7: 56.3 mm2
+   bolt guide block section at z 40.5: 51.9 mm2
+   cap section at z 39.5: 389.9 mm2
+   cap section at z 40.5: 378.7 mm2
+   cap section at z 42.0: 330.4 mm2
+   cap section at z 45.0: 322.2 mm2
+   cap section at z 50.0: 412.2 mm2
+   cap section at z 52.0: 308.5 mm2
+5. OTHER FITS
+   button to cap: overlap 0.0005 mm3, distance 0.000
+   window segment 0 to cap: overlap 0.0000, distance 0.021; to tray 0.300
+   window segment 1 to cap: overlap 0.0000, distance 0.021; to tray 0.300
+   window segment 2 to cap: overlap 0.0000, distance 0.021; to tray 0.300
+   cover to cap: overlap 0.0377, distance 0.000
+   base to J4 shell 0.050; base to pcb 0.000; cap to pcb 0.447; cap to J4 2.000
+   spreader plate to base 0.000 (overlap 0.0000); silicone ring to base 0.000
+   pack to base 0.470; pack to cap 0.820; pack to bolt pushed in 10.900
+   base to the board's underside parts, 5 nearest: E1-J4 USB4105-GF-A 0.050, E1-J3 WAGO 2060-452 0.298, E1-J2 WAGO 2060-452 0.480, E1-U5 USBLC6-2SC6 0.480, E1-D20 SMAJ22A 0.750
+   cap to the board's top parts, 5 nearest: E1-L1 2.2uH 0.500, E1-D1 WHITE 0.600, E1-D10 WHITE 0.600, E1-D11 WHITE 0.600, E1-D12 WHITE 0.600
+   tray to the board's top parts, 3 nearest: E1-R117 33 0.390, E1-R115 33 0.391, E1-D6 WHITE 0.391
+   button to the board's top parts, 3 nearest: E1-SW1 USER BUTTON 0.150, E1-Q4 DMG1013UW-7 0.700, E1-Q5 2N7002W 0.700
+   cap to tray (static) 0.200; cap lowered 0.2: overlap with tray 0.0000

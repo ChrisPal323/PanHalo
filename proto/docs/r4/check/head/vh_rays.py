@@ -11,10 +11,12 @@ from collections import Counter
 from OCP.IntCurvesFace import IntCurvesFace_ShapeIntersector
 from OCP.gp import gp_Dir, gp_Lin, gp_Pnt
 
+import os  # noqa: E402
+from vh_common import OUT  # noqa: E402
 from vh_common import index, load, log, triangles
 
 FN = "vh_rays.txt"
-open(FN, "w").close()
+open(os.path.join(OUT, FN), "w").close()
 t0 = time.time()
 idx = index()
 K = {r["key"]: r for r in idx}

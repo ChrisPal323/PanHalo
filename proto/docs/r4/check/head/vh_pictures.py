@@ -17,7 +17,12 @@ print("built in %.0f s" % (time.time() - t0), flush=True)
 ONLY = set(sys.argv[1:])
 
 
-def its(ps, rot=0.0, cut=None, swap_cover=False):
+FALSE = {"M-G02": (0.30, 0.30, 0.34, 1), "M-G01": (0.35, 0.50, 0.75, 1), "M-G09": (0.95, 0.55, 0.15, 1), "M-G03": (0.25, 0.65, 0.35, 1),
+         "M-G06": (0.95, 0.95, 0.92, 1), "M-G08": (0.85, 0.85, 0.60, 1), "M-G07": (0.60, 0.35, 0.70, 1), "BP-52": (0.90, 0.80, 0.30, 1),
+         "M-G05": (0.75, 0.75, 0.78, 1), "M-T01": (0.20, 0.20, 0.22, 1)}
+
+
+def its(ps, rot=0.0, cut=None, swap_cover=False, false=False):
     out = []
     for p in ps:
         s = p.shape
@@ -32,7 +37,7 @@ def its(ps, rot=0.0, cut=None, swap_cover=False):
                     continue
             except Exception:  # noqa
                 continue
-        out.append((s, RS.colour(p)))
+        out.append((s, FALSE.get(p.pn, RS.colour(p)) if false else RS.colour(p)))
     return out
 
 
@@ -61,7 +66,7 @@ for nm, el, az in (("08_usb_open_straight", 0, 90), ("09_usb_open_below30", -30,
     pic(nm, its(head, swap_cover=True), elev=el, azim=az, title="V-head: USB cover out, elev %d azim %d" % (el, az), centre=(0, 39, 48), half_w=9,
         below=el < 0)
 # sections
-sec = lambda rot: its(near, rot=rot, cut=back)  # noqa: E731
+sec = lambda rot: its(near, rot=rot, cut=back, false=True)  # noqa: E731
 pic("13_sec_bolt", sec(0.0), elev=0, azim=-90, title="V-head: section y = 0 through the bolt (cook's left)", centre=(-36, 0, 45), half_w=8)
 pic("14_sec_key54", sec(-54.5), elev=0, azim=-90, title="V-head: section through the key at 54.5 deg", centre=(37, 0, 45), half_w=7)
 pic("15_sec_port", sec(-90.0), elev=0, azim=-90, title="V-head: section x = 0 through the USB port", centre=(37, 0, 48), half_w=8)
@@ -70,7 +75,7 @@ pic("17_sec_button_edge", sec(-100.0), elev=0, azim=-90, title="V-head: button e
 pic("18_sec_foot_edge", sec(0.0), elev=0, azim=-90, title="V-head: foot's outer edge, capillary groove, shadow line (0 deg)", centre=(38.8, 0, 39), half_w=2.5)
 # the brow's back edge (sliver found by the wall test): section by the plane x = 2.12 (parts turned -90 deg: plane y = -2.12)
 cutx = box(-200, 200, -2.12, 200, -50, 150)
-pic("19_sec_brow_x2", its(near, rot=-90.0, cut=cutx), elev=0, azim=-90, title="V-head: shroud brow, section x = 2.12", centre=(37.6, 0, 51.0), half_w=1.2)
+pic("19_sec_brow_x2", its(near, rot=-90.0, cut=cutx, false=True), elev=0, azim=-90, title="V-head: shroud brow, section x = 2.12", centre=(37.6, 0, 51.0), half_w=1.2)
 pic("20_sec_led_left", sec(-174.0), elev=0, azim=-90, title="V-head: section through an LED of the left group (174 deg)", centre=(37, 0, 52.6), half_w=4)
 # grip close-up and the shadow line from a low angle
 pic("21_grip_close", its(head), elev=0, azim=-60, title="V-head: grip grooves and the shadow line", centre=(20, -34, 45), half_w=12)

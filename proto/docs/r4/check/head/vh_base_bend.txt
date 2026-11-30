@@ -1,0 +1,6 @@
+x 18.0: area 135.5 mm2, centroid z 39.32, I 1015 mm4, fibres z 36.40..49.15  M 481 N mm -> stress top 4.7 / bottom 1.4 MPa
+x 22.0: area 323.7 mm2, centroid z 42.49, I 5575 mm4, fibres z 36.40..50.90  M 391 N mm -> stress top 0.6 / bottom 0.4 MPa
+x 26.0: area 228.9 mm2, centroid z 41.50, I 3812 mm4, fibres z 36.40..50.90  M 301 N mm -> stress top 0.7 / bottom 0.4 MPa
+x 30.0: area 117.2 mm2, centroid z 38.73, I 467 mm4, fibres z 36.40..44.65  M 211 N mm -> stress top 2.7 / bottom 1.1 MPa
+x 34.0: area 143.0 mm2, centroid z 39.56, I 781 mm4, fibres z 36.40..44.65  M 121 N mm -> stress top 0.8 / bottom 0.5 MPa
+x -22.0: area 383.9 mm2, centroid z 42.17, I 5743 mm4, fibres z 36.40..50.90

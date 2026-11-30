@@ -3,10 +3,12 @@ base (posts, keys, rim wall, guide, shroud), the bolt, the pack, the wires; and 
 (what happens if the founder forgets the slide)."""
 import cadquery as cq
 
+import os  # noqa: E402
+from vh_common import OUT  # noqa: E402
 from vh_common import V, dist, index, load, log, vol
 
 FN = "vh_slide.txt"
-open(FN, "w").close()
+open(os.path.join(OUT, FN), "w").close()
 idx = index()
 K = {r["key"]: r for r in idx}
 hb = K["M-E01:head-board"]

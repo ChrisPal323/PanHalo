@@ -8,10 +8,12 @@
 import math
 import time
 
+import os  # noqa: E402
+from vh_common import OUT  # noqa: E402
 from vh_common import V, dist, index, load, log, mv, vol
 
 FN = "vh_sweep.txt"
-open(FN, "w").write("(steps dz 17 to 0.75 at -12 deg: vh_sweep_part1.txt, all 0.000)\n")
+open(os.path.join(OUT, FN), "w").write("(steps dz 17 to 0.75 at -12 deg: vh_sweep_part1.txt, all 0.000)\n")
 t0 = time.time()
 idx = index()
 L = lambda k: load(k)  # noqa: E731

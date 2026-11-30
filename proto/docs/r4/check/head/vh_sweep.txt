@@ -11,3 +11,25 @@ step dz  0.75 ang -12.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000
 loaded in 0 s; 329 components near the path
 step dz  0.50 ang -12.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
 step dz  0.25 ang -12.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang -12.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang -11.50  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang -11.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang -10.50  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang -10.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -9.50  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -9.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -8.50  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -8.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -7.50  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -7.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -6.50  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -6.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -5.50  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -5.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -4.50  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -4.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -3.50  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -3.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -2.50  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -2.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -1.50  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000

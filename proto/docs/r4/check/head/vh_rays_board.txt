@@ -1,0 +1,17 @@
+lines meeting the bare board: {'E1-U1 ESP32-C3-MINI-1-H4X, OUTSIDE the marker strip': 4, 'underside, inside the marker strip': 92, 'edge, OUTSIDE the marker strip': 14, 'edge, inside the marker strip': 8}
+  el +0 az +0 at x -4.60 y -21.90 z 50.70 (E1-U1 ESP32-C3-MINI-1-H4X, marker: False)
+  el +0 az +0 at x -3.40 y 37.14 z 50.90 (underside, marker: True)
+  el +0 az +0 at x 3.80 y 37.11 z 50.90 (underside, marker: True)
+  el +0 az +30 at x -3.59 y 37.13 z 50.90 (underside, marker: True)
+  el +0 az +30 at x 4.03 y 37.08 z 50.90 (underside, marker: True)
+  el +0 az -30 at x -3.39 y 37.15 z 50.90 (underside, marker: True)
+  el +0 az -30 at x 3.78 y 37.11 z 50.90 (underside, marker: True)
+  el -30 az +0 at x -4.60 y 33.33 z 50.90 (underside, marker: True)
+  el -30 az +0 at x -4.60 y 36.10 z 50.90 (underside, marker: True)
+  el -30 az +0 at x -4.20 y 36.79 z 50.90 (underside, marker: True)
+  el -30 az +0 at x 4.40 y 36.79 z 50.90 (underside, marker: True)
+  el -30 az +0 at x 4.60 y 34.02 z 50.90 (underside, marker: True)
+  el -30 az +0 at x 4.60 y 36.79 z 50.90 (underside, marker: True)
+  el -30 az +30 at x -3.59 y 37.13 z 51.02 (edge, marker: True)
+  el -60 az +0 at x -4.60 y 36.90 z 50.90 (underside, marker: True)
+  x range of the hits -4.61 .. 4.61; z range 50.70 .. 51.43
