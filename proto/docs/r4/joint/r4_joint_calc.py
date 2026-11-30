@@ -53,6 +53,7 @@ INP = dict(
 
 
 # ============================================================================================ geometry from the parameter block
+WL = min(R4["lug_w_deg"])                                           # the narrow lugs carry the same load as the key lug: sized on them
 pl = R4["plunger"]
 K_PL = (pl["f_comp"] - pl["f_ext"]) / pl["travel"]                # N/mm per plunger
 ZTR = P["hub_top_z"]
@@ -209,7 +210,7 @@ def sec_tilt(Fs):
             dd, nm, degrees(tilt), tilt * (54.6 - R4["lug_z"][0])))
     f_stop = (M - worst[4]) * 1000.0 / worst[6]
     out("  at 50 N the down stop then carries %.0f N (nylon on the lug top, %.0f mm2: %.1f MPa) and each of the two feet up to %.0f N" % (
-        f_stop, 1.2 * 20.0, f_stop / 24.0, (f_stop + 3 * fp + Fs) / 2))
+        f_stop, 1.3 * radians(WL) * 57.25, f_stop / (1.3 * radians(WL) * 57.25), (f_stop + 3 * fp + Fs) / 2))
     out("  with the 'rigid' setting the play is 0.10 mm on the steel plunger bodies: %.2f deg, %.2f mm at the head's top" % (degrees(0.10 / (worst[3] + R4["track_r"])), 0.10 / (worst[3] + R4["track_r"]) * (54.6 - R4["lug_z"][0])))
     # what the lid on a pan can pass on
     Wlid = (1.194 + 0.218) * 9.81
@@ -282,21 +283,21 @@ def sec_strength(Fs):
     row("column sleeve in its hole", "side 50 N", "bearing of 50 N / 4 on dia 5.0 x %.1f" % t_roof, INP["F_side"] / 4 / (5.0 * t_roof), INP["s_shock"])
     # 6 lower drum: ring beam, thick wall, foot
     F1 = W / 3
-    wl = radians(20.0) * 0.5 * (R4["wall_r"] + 61.5)          # 20 deg of wall at its mid radius
+    wl = radians(WL) * 0.5 * (R4["wall_r"] + 61.5)            # the lug's width of wall at its mid radius
     t_w = 61.5 - R4["wall_r"]
-    row("skirt wall above a foot (%.1f thick)" % t_w, "lift", "tension, 20 deg of wall", F1 / (wl * t_w), INP["s_shock"])
+    row("skirt wall above a foot (%.1f thick)" % t_w, "lift", "tension, %.0f deg of wall" % WL, F1 / (wl * t_w), INP["s_shock"])
     e = 0.5 * (R4["wall_r"] + 61.5) - R_F * 1000
     L_w = R4["beam"][1] - R4["foot_z"][1]
-    row("skirt wall above a foot", "lift", "bending by the foot's moment %.0f N x %.2f mm (no help from the stop web counted)" % (F1, e), 6 * F1 * e / (wl * t_w ** 2), INP["s_shock"])
+    row("skirt wall above a foot", "lift", "bending by the foot's moment %.0f N x %.2f mm (%.0f deg of wall; shelf, beam not counted)" % (F1, e, WL), 6 * F1 * e / (wl * t_w ** 2), INP["s_shock"])
     th = F1 * e * L_w / (INP["E_hot"] * wl * t_w ** 3 / 12)
-    out("    stiffness: the 2.5 wall between foot and ring beam (%.1f long) turns %.4f rad under %.0f N per foot at 130 C: the foot's inner end drops %.3f mm (est., web not counted)" % (
+    out("    stiffness: the 2.5 wall between foot and ring beam (%.1f long) turns %.4f rad under %.0f N per foot at 130 C: the foot's inner end drops %.3f mm (est.; shelf and neighbouring wall not counted)" % (
         L_w, th, F1, th * (R4["wall_r"] - R4["foot_r"][0])))
     arm_f = R4["wall_r"] - R_F * 1000
-    bf = radians(20.0) * R4["wall_r"]
+    bf = radians(WL + R4["foot_margin"]) * R4["wall_r"]
     row("foot at its root (3.0 x %.1f)" % bf, "lift", "bending, load %.2f mm from the wall" % arm_f, 6 * F1 * arm_f / (bf * 3.0 ** 2), INP["s_shock"])
     row("foot at its root", "lift, R1.0 root, Kt 1.5 (est.)", "peak", 1.5 * 6 * F1 * arm_f / (bf * 3.0 ** 2), INP["s_shock"])
     row("foot", "lift", "shear (1.5 F / A)", 1.5 * F1 / (bf * 3.0), INP["s_shock"] * 0.58)
-    a_band = (band[1] - band[0]) * radians(20.0) * R_F * 1000
+    a_band = (band[1] - band[0]) * radians(WL) * R_F * 1000
     row("seat face foot / lug (%.1f mm2 each)" % a_band, "lift", "bearing", F1 / a_band, INP["s_shock"])
     row("seat face foot / lug", "static weight %.1f N" % INP["W_static"], "bearing, long term", INP["W_static"] / 3 / a_band, INP["s_long"])
     n_pre = 3 * f_plunger(C_POCKET) + Fs - INP["W_upper"]
@@ -308,32 +309,32 @@ def sec_strength(Fs):
     dfoot = (n_pre / 3) * arm_f ** 3 / (3 * INP["E_creep"] * bf * 27.0 / 12)
     dcr = thc * (R4["wall_r"] - R_F * 1000) + dfoot
     out("    creep under the preload (%.1f N per foot, creep modulus %.0f MPa, est.): wall turns %.4f rad, foot bends %.4f mm: the seat band sinks %.3f mm; "
-        "three plungers lose %.1f N of %.1f N (%.0f %%). Stop web not counted: the real figure is smaller." % (
+        "three plungers lose %.1f N of %.1f N (%.0f %%). The neighbouring wall and the shelf are not counted: the real figure is smaller." % (
             n_pre / 3, INP["E_creep"], thc, dfoot, dcr, 3 * dcr * K_PL, 3 * f_plunger(C_POCKET), 100 * 3 * dcr * K_PL / (3 * f_plunger(C_POCKET))))
     RES["creep_mm"] = dcr
     # boss under the plunger: the plunger pushes up into the blind hole
     a_boss = pi * (R4["boss_hole"][0] / 2) ** 2
     row("plunger boss, blind end", "plunger fully compressed %.1f N" % pl["f_comp"], "bearing of the body's end (permanent)", pl["f_comp"] / a_boss, INP["s_long"])
     # 7 hub: lug, post
-    bl = radians(20.0) * R4["lug_r"][0]
+    bl = radians(WL) * R4["lug_r"][0]
     arm_l = R_F * 1000 - R4["lug_r"][0]
     row("hub lug at its root (3.0 x %.1f, 6061)" % bl, "lift", "bending, load %.2f mm from the root" % arm_l, 6 * F1 * arm_l / (bl * 9.0), INP["s_al"])
     row("hub lug", "lift", "shear", 1.5 * F1 / (bl * 3.0), INP["s_al"] * 0.58)
     tp = R4["stem_r"][1] - R4["stem_r"][0]
-    bp = radians(20.0) * 0.5 * sum(R4["stem_r"])
+    bp = radians(WL) * 0.5 * sum(R4["stem_r"])
     arm_p = R_F * 1000 - 0.5 * sum(R4["stem_r"])
     row("hub post (%.1f x %.1f, 6061)" % (tp, bp), "lift", "tension + bending, load %.2f mm from its mid plane" % arm_p, F1 / (tp * bp) + 6 * F1 * arm_p / (bp * tp ** 2), INP["s_al"])
     # 8 stop: abuse torque
     Ft = INP["T_abuse"] / R_F
     a_stop = 3.0 * (R4["lug_r"][1] - R4["foot_r"][0])
-    row("stop web on the lug's flank (%.1f mm2)" % a_stop, "5 N m on ONE web", "bearing", Ft / a_stop, INP["s_shock"])
-    row("stop web on the lug's flank", "5 N m on three webs", "bearing", Ft / 3 / a_stop, INP["s_shock"])
-    h_web = P["deck_z0_outer"] - R4["foot_z"][0]
+    row("stop block on the lug's flank (%.1f mm2)" % a_stop, "5 N m on ONE block", "bearing", Ft / a_stop, INP["s_shock"])
+    row("stop block on the lug's flank", "5 N m on three blocks", "bearing", Ft / 3 / a_stop, INP["s_shock"])
+    h_web = P["deck_z0_outer"] - R4["foot_z"][1]
     t_web = radians(R4["web_w_deg"]) * R_F * 1000
-    row("stop web as a rib from the wall (%.1f x %.1f)" % (t_web, h_web), "5 N m on ONE web", "bending (deck and foot not counted)", 6 * Ft * arm_f / (h_web * t_web ** 2), INP["s_shock"])
-    row("stop web as a rib from the wall", "0.8 N m twist, one web", "bending", 6 * (0.8 / R_F) * arm_f / (h_web * t_web ** 2), INP["s_shock"])
+    row("stop block as a rib from the wall (%.1f x %.1f)" % (t_web, h_web), "5 N m on ONE block", "bending (deck and ring beam not counted)", 6 * Ft * arm_f / (h_web * t_web ** 2), INP["s_shock"])
+    row("stop block as a rib from the wall", "0.8 N m twist, one block", "bending", 6 * (0.8 / R_F) * arm_f / (h_web * t_web ** 2), INP["s_shock"])
     # 9 sideways: shear at the joint
-    row("lug end on the thick wall", "side 50 N on one lug", "bearing (3.0 x 10 mm projected)", INP["F_side"] / 30.0, INP["s_shock"])
+    row("lug end on the thick wall", "side 50 N on one lug", "bearing (3.0 x 8 mm projected)", INP["F_side"] / 24.0, INP["s_shock"])
     # 10 glass
     Mg = INP["F_side"] * (INP["z_push"] + 1.5)
     row("glass round the hole (3.0 mm, tempered)", "side 50 N", "plate bending, beta 2.5 M / (a t2), a 140.5 (est.; the dome is stiffer)", 2.5 * Mg / (140.5 * 9.0), 40.0, "40 MPa = design value for tempered soda-lime (est.)")

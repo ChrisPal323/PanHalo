@@ -135,20 +135,24 @@ def section():
 
 def developed():
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(14, 9.2), dpi=130, gridspec_kw=dict(height_ratios=[1.25, 1.0]))
-    T, h, sl, ww = R4["turn"], 10.0, R4["open_slack"], R4["web_w_deg"]
+    T, sl, ww, fm = R4["turn"], R4["open_slack"], R4["web_w_deg"], R4["foot_margin"]
+    h = min(R4["lug_w_deg"]) / 2.0
     fz0, fz1 = R4["foot_z"]
     z0, z1 = R4["lug_z"]
     (b0, b1), bzu = R4["beam"]
     dk = P["deck_z0_outer"]
-    # ---- upper panel: at r 57 (drum features fixed; the lug moves to the right = the drum turns clockwise seen from above)
+    SH = "#5a5b60"
+    # ---- upper panel: at r 58 (drum features fixed; the lug moves to the right = the drum turns clockwise seen from above)
     ax = a1
     ax.add_patch(Rectangle((-62, bzu), 100, dk - bzu, fc=NY, ec="k", lw=0.6))                                 # ring beam
     ax.add_patch(Rectangle((-62, dk), 100, 1.3, fc=NY, ec="k", lw=0.6))                                       # deck
     ax.add_patch(Rectangle((-62, R4["rail_z"]), 62 - T - h - sl, bzu - R4["rail_z"], fc=NY, ec="k", lw=0.6))   # rail before the opening
-    ax.add_patch(Rectangle((h + ww, R4["rail_z"]), 38 - h - ww, bzu - R4["rail_z"], fc=NY, ec="k", lw=0.6))    # rail after the web
+    ax.add_patch(Rectangle((h + ww, R4["rail_z"]), 38 - h - ww, bzu - R4["rail_z"], fc=NY, ec="k", lw=0.6))    # rail after the stop block
     ld, la = R4["foot_lead"]
-    ax.add_patch(Polygon([(-T + h + sl, fz0), (h, fz0), (h, fz1), (-T + h + sl + la, fz1), (-T + h + sl, fz1 - ld)], closed=True, fc=NY, ec="k", lw=0.6))   # foot
-    ax.add_patch(Rectangle((h, fz0), ww, dk - fz0, fc=NY, ec="k", lw=0.6))                                    # stop web
+    s0, s1 = -T + h + sl, -h - fm
+    ax.add_patch(Polygon([(s0, fz0), (s1, fz0), (s1, fz1), (s0 + la, fz1), (s0, fz1 - ld)], closed=True, fc=SH, ec="k", lw=0.6))   # lead shelf
+    ax.add_patch(Rectangle((s1, fz0), h + fm + h, fz1 - fz0, fc=NY, ec="k", lw=0.6))                          # foot under the lug
+    ax.add_patch(Rectangle((h, fz1), ww, dk - fz1, fc=NY, ec="k", lw=0.6))                                    # stop block
     ax.axhline(P["drum_z0"], color="k", lw=0.8, ls=":")
     ax.text(36.5, P["drum_z0"] + 0.15, "skirt edge z 0.3", fontsize=7.5, ha="right")
     for c, ls, lab in ((-T, "--", "1  lug at entry"), (0.0, "-", "3  lug locked")):
@@ -156,21 +160,24 @@ def developed():
         ax.text(c, 0.5 * (z0 + z1), lab, fontsize=8, ha="center", va="center", zorder=6)
     ax.add_patch(Rectangle((-T - h, -1.6), 2 * h, 3.0, fc=AL, ec="k", lw=0.7, ls=":", alpha=0.35))
     ax.annotate("", xy=(-T, z0 - 0.15), xytext=(-T, 1.5), arrowprops=dict(arrowstyle="->", color="#b00020", lw=1.4))
-    ax.text(-T + 0.8, 3.3, "lower the drum:\nthe lug comes up\nthrough the opening", fontsize=7.5, color="#b00020")
+    ax.text(-T - 0.8, 3.4, "lower the drum:\nthe lug comes up\nthrough the opening", fontsize=7.5, color="#b00020", ha="right")
     ax.annotate("", xy=(0.0, 12.2), xytext=(-T, 12.2), arrowprops=dict(arrowstyle="->", color="#b00020", lw=1.4))
-    ax.text(-T / 2, 12.35, "2  turn the drum 30 deg clockwise (seen from above): the lug slides over the foot to the stop web", fontsize=8, color="#b00020", ha="center", va="bottom", zorder=12)
-    ax.text(h + ww / 2, 6.5, "stop\nweb", fontsize=7.5, color="white", ha="center", va="center")
-    ax.text(-4.0, 3.6, "foot (3.0 thick)", fontsize=8, color="white", ha="center", va="center")
+    ax.text(-T / 2, 12.35, "2  turn the drum 30 deg clockwise (seen from above): the lug slides over the shelf and the foot to the stop block", fontsize=8, color="#b00020", ha="center", va="bottom", zorder=12)
+    ax.text(h + ww / 2, 7.6, "stop\nblock", fontsize=7.5, color="white", ha="center", va="center")
+    ax.text(0.0, 3.8, "foot (3.0 thick,\nr 54.6 to the wall)", fontsize=7.5, color="white", ha="center", va="center")
+    ax.text(0.5 * (s0 + s1) + 1.0, 3.6, "lead shelf\n(r %.1f to the wall)" % R4["shelf_r"], fontsize=7.5, color="white", ha="center", va="center")
     ax.text(-52.0, 7.2, "rail: closed arc,\nno lug can enter", fontsize=7.5, color="white", ha="center", va="center")
-    ax.text(27.0, 7.2, "rail", fontsize=7.5, color="white", ha="center", va="center")
+    ax.text(28.0, 7.2, "rail", fontsize=7.5, color="white", ha="center", va="center")
     ax.text(-25.0, 9.45, "ring beam: underside z 8.7 = landing face and down stop (0.4 over the lug)", fontsize=7.5, color="white", ha="center", va="center")
-    dim(ax, (-T - h - sl, 1.0), (-T + h + sl, 1.0), "opening 24 deg (lug 20 deg + 2 + 2); 30 deg for the 26 deg key lug", off=(0, -0.55))
-    dim(ax, (-T + h + sl, 1.9), (h, 1.9), "foot 28 deg", off=(8.0, 0))
-    dim(ax, (-T + h + sl, fz1 + 0.05), (-T + h + sl + la, fz1 + 0.05), "lead-in 0.5 x 6 deg", off=(0, 0.45), fs=7)
+    dim(ax, (-T - h - sl, 1.0), (-T + h + sl, 1.0), "opening %.0f deg (lug %.0f deg + 2 + 2); %.0f deg for the %.0f deg key lug" % (2 * h + 2 * sl, 2 * h, max(R4["lug_w_deg"]) + 2 * sl, max(R4["lug_w_deg"])), off=(0, -0.55))
+    dim(ax, (s0, 1.9), (s1, 1.9), "shelf %.0f deg" % (s1 - s0), off=(0, -0.45))
+    dim(ax, (s1, 1.9), (h, 1.9), "foot %.0f deg" % (h - s1), off=(0, -0.45))
+    dim(ax, (s0, fz1 + 0.05), (s0 + la, fz1 + 0.05), "lead-in %.1f x %.0f deg" % (ld, la), off=(0, 0.45), fs=7)
+    ax.text(26.0, 3.6, "nothing here below z 5.3:\nthe air passes", fontsize=7.5, color="#0277bd", ha="center", va="center")
     ax.set_xlim(-62, 38)
     ax.set_ylim(-1.8, 13.3)
     ax.set_ylabel("z (mm)")
-    ax.set_title("Unrolled at r 57: the drum's claw (dark) seen from the axis; the hub's lug (grey) moves to the right when the drum is turned clockwise seen from above. "
+    ax.set_title("Unrolled at r 58: the drum's claw (dark) seen from the axis; the hub's lug (grey) moves to the right when the drum is turned clockwise seen from above. "
                  "1 deg = 1.0 mm", fontsize=9)
     ax.grid(True, lw=0.3, alpha=0.5)
     # ---- lower panel: at the ball track r 47.8 (hub fixed; the ball moves to the left = towards smaller angles)

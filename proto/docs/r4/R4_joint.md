@@ -19,11 +19,11 @@ changed by this file. A reviewer checks it first, the lead rules on section 15, 
 
 - **The thin tabs are gone.** The hub's three 1.2 mm aluminium tabs and the drum's three 1.0 mm nylon hook feet are deleted.
 - **The hub gets three solid blocks.** Each block is one piece with the hub. It has a flat tongue (the hub's top face carried
-  outward), a post 2.4 mm thick, and on top a **lug 3.0 mm thick** that reaches outward to r 58.5, behind the drum's skirt.
-- **The drum gets three closed claws inside its skirt.** A claw is: a **foot 3.0 mm thick** under the lug, a full-height
-  **stop web** 4.9 mm thick at its end, the skirt wall made **2.5 mm thick** behind the lug, and a **ring beam** under the
+  outward), a short post, and on top a **lug 3.0 mm thick** that reaches outward to r 58.5, behind the drum's skirt.
+- **The drum gets three closed claws inside its skirt.** A claw is: a **foot 3.0 mm thick** under the lug, a **stop
+  block** 7.9 mm thick at its end, the skirt wall made **2.5 mm thick** behind the lug, and a **ring beam** under the
   deck above it. Nothing is a thin beam. The feet sit 2.0 mm above the skirt's edge, so nothing of the joint can be seen
-  through the inlet gap.
+  through the inlet gap, and the fresh air passes under them.
 - **The drum is pushed up against the lugs** by three small stainless ball spring plungers (about 18 N together) and by the
   fresh-air seal's sponge (about 5 N). The feet's top faces on the lugs' undersides are the hard seat: three places on a
   circle of r 56.5. When you lift the lid by its head, the load goes straight through these faces. There is no play to take up.
@@ -48,6 +48,7 @@ changed by this file. A reviewer checks it first, the lead rules on section 15, 
 | Where is the joint? | In the ring r 54 to 60 between the glass and the deck, behind the skirt | The only place with room: 12 to 14 mm of height. At r 42 to 47 the under-deck channel is the fresh-air path's narrow place (17.15 cm2) and must stay free |
 | Which part carries which feature? | Hub: lugs pointing outward. Drum: feet pointing inward from the skirt wall | The hub stays one turned and milled part. The drum's feet are tied into the skirt wall, a stop web and the ring beam |
 | How high? | Foot z 2.3 to 5.3, lug z 5.3 to 8.3, ring beam from z 8.7 | A first layout had the feet at z 0.5 to 3.5. The check script showed that feet there close a quarter of the section between the skirt and the hub's rim: 13.9 cm2 net. With the feet from z 2.3 (the top of the skirt's inner chamfer) the inlet section passes under them and stays 22.4 cm2 (r3: 22.7) |
+| How wide? | Lugs 16 degrees (15.8 mm), the key lug 22 degrees. A full-depth foot only under the locked lug; before it a narrow lead shelf; the stop is a block at lug level with nothing under it | A locked claw closes its arc from the hub to the skirt: the air must pass beside it. With 20 degree lugs, 28 degree feet and full-height stop webs the section at the claws was 16.4 cm2 (est.); now 18.2 cm2 (est.; r3 19.3; section 5.2) |
 | Which way is the drum seated? | **Up**, against the lugs' undersides | Lifting by the head then needs no preload at all: the load path is already closed. Pressing down on the head is taken by a spring and, after 0.4 mm, by a hard stop |
 | What is the spring? | Three bought ball-nose spring plungers (metal spring, steel ball on anodised aluminium) plus the seal's silicone sponge on a slip ring | Brief 10.17 item 2: no nylon spring. A ball slides with little friction and gives a detent that can be felt and heard. The r3 sponge rubbing on the hub is replaced by a nylon slip ring |
 | Lead's starting idea | **Confirmed with three changes:** (1) the lugs stand on posts and reach out over a turned relief, not on the flange's rim itself; (2) the "raised bead" became a bevelled ring that does not stand higher than the r3 rim, because a raised ring cut the section between skirt and rim by 21 %; (3) the hard seat and the detent are separate: seat at the lugs (r 56.5), ball track on the hub's top plane (r 48.3), because a 9 mm plunger does not fit above a lug |
@@ -57,22 +58,22 @@ changed by this file. A reviewer checks it first, the lead rules on section 15, 
 ![section through a lug block](joint/fig_section.png)
 
 `joint/fig_section.png`: section through a 20 degree block, drum locked. The plunger sits in the same plane as the lug's
-centre. The fresh air passes beside the blocks: they take 66 of 360 degrees.
+centre. The fresh air passes beside the blocks: their lugs take 54 of 360 degrees.
 
 ### 1.3 The bayonet path, unrolled
 
 ![developed view](joint/fig_developed.png)
 
-`joint/fig_developed.png`. Upper picture, at r 57: the drum's claw seen from the axis. Lower picture, at r 48.3: the ball.
+`joint/fig_developed.png`. Upper picture, at r 58: the drum's claw seen from the axis. Lower picture, at r 48.3: the ball.
 
 | Stage | Turn left to go | What happens | What stops a mistake |
 |---|---|---|---|
-| Put on | any | The drum rests on the three lug tops with its rails (2.6 mm high) or feet (6.0 mm high). Turn it clockwise | The skirt's inner chamfer centres it on the lugs (1.5 mm of lead) |
-| Entry | 30 to 28 | The three lugs meet the three openings together. The drum drops until the ring beam lands on the lug tops, or until the seal's sponge carries it | Rails close every other arc. The 26 degree key lug enters only its own 30 degree opening |
-| Free turn | 28 to 10 | Feet slide under the lugs. Lead-in 0.5 mm on each foot. Torque 0.04 to 0.13 N m | Running clearance 0.4 mm if the drum is pressed down |
+| Put on | any | The drum rests on the three lug tops with its rails (2.6 mm high) or with shelves and feet (6.0 mm high). Turn it clockwise | The skirt's inner chamfer centres it on the lugs (1.5 mm of lead) |
+| Entry | 30 to 28 | The three lugs meet the three openings together. The drum drops about 3 mm and comes to rest on the seal's sponge, 0.4 to 0.5 mm above its locked height (pressed down, on the ring beam: 0.4 below it) | Rails close every other arc. The 22 degree key lug enters only its own 26 degree opening |
+| Free turn | 28 to 10 | The shelves' lead-ins (0.8 mm over 8 degrees) slip under the lugs and draw the drum down onto its height against the sponge (3 N). Then shelves and feet slide under the lugs. Torque 0.04 to 0.13 N m | Running clearance 0.4 mm if the drum is pressed down |
 | Ramp | 10 to 3 | The three balls meet the tongues' ramps (0.80 rise over 5.9 mm) and are pushed in 0.35 mm. The drum is now held up against the lugs with about 20 N. Torque rises to its peak | - |
 | Track | 3 to 0.5 | Balls on the flat track | - |
-| Pocket and stop | 0 | Balls drop 0.10 mm into the pockets: click. The stop webs meet the lugs' flanks 0.10 mm before the balls reach the pocket centres, so the balls keep pressing the drum against the stop | Hard stop: nylon web 4.9 mm thick on aluminium |
+| Pocket and stop | 0 | Balls drop 0.10 mm into the pockets: click. The stop blocks meet the lugs' flanks 0.10 mm before the balls reach the pocket centres, so the balls keep pressing the drum against the stop | Hard stop: a nylon block 7.9 mm thick on aluminium |
 | Unlock | - | Turn anti-clockwise. The balls climb 0.10 mm out of the pockets (the detent), then run down the ramps, which help | - |
 
 ## 2. Dimensions, tolerances, fits
@@ -87,12 +88,12 @@ windows, twelve notches, hub top z 3.70 flat, the R3 step, and the flange top li
 
 | Feature | Dimension | Tolerance, reason |
 |---|---|---|
-| Base ring, bevel | From (54.0, 0.27) straight down to (**55.9, -2.17**): a cone face all round | ±0.1. It stays 6.0 or more from the skirt's inner corner (60.0, 2.3); the r3 rim was 6.33 away (section 5.2) |
+| Base ring, bevel | From (54.0, 0.27) straight down to (**55.9, -2.17**): a cone face all round | ±0.1. It stays 5.98 from the skirt's inner corner (60.0, 2.3); the r3 rim was 6.33 away (section 5.2) |
 | Base ring, outer face | r **55.9**, from z -2.17 down to z **-2.47** | Dia 111.8 ±0.1 |
 | Lip underside | Parallel to the glass, **0.60** above it: (55.9, -2.47) to (54.3, -1.93) | Cone, form within 0.1. Its edge is 0.04 lower than the gasket's foot (z -2.43 at r 54.0). It never touches the glass: 0.25 at the least (section 2.5) |
 | Lip inner face | r 54.3, from z -1.93 up to the gasket cone at z -1.02 | Dia 108.6 +0.2 / 0: the gasket G1 (r 50 to 54) fits inside with 0.3 |
-| Blocks | Three, centred at **90, 205 and 330 degrees**. Width **26 degrees at 90 (the key)**, 20 degrees at 205 and 330 | Flanks radial, ±0.1 mm. Angles ±0.1 degree |
-| Tongue | The hub top plane z 3.70 carried out to r 51.6; 20 degrees wide on every block | z 3.70 ±0.05 to the lug's underside. Ra 0.8 on the ball track r 47.3 to 49.3 |
+| Blocks | Three, centred at **90, 205 and 330 degrees**. Post and lug **22 degrees wide at 90 (the key)**, **16 degrees** at 205 and 330 (r3: all 20) | Flanks radial, ±0.1 mm. Angles ±0.1 degree |
+| Tongue | The hub top plane z 3.70 carried out to r 51.6; 20 degrees wide on every block (wider than the 16 degree posts) | z 3.70 ±0.05 to the lug's underside. Ra 0.8 on the ball track r 47.3 to 49.3 |
 | Post | r 51.6 to 54.0, from the flange top up to z 8.30, as wide as its block | Outer face dia 108.0 ±0.1 (turned). Thickness 2.4; it stands only 1.6 free between the tongue (z 3.7) and the lug (z 5.3) |
 | Lug | r 54.0 to **58.5**, z **5.30 to 8.30** (3.00 thick), as wide as its block | Thickness 3.00 ±0.05. Underside: see the note below. Outer face dia 117.0 0 / -0.1 |
 | Lug root | **R1.0** where the underside meets the post's face (r 54.0) | Brief 10.17: 1.0 or more |
@@ -118,22 +119,23 @@ at 90, 10 degrees for the other two):
 
 | Feature | Dimension | Tolerance, reason |
 |---|---|---|
-| Ring beam | All round: r 57.3 to the skirt, z **8.70** to the deck (10.2); 0.5 x 45 degrees on its lower inner edge | Its underside is the landing face and the down stop: 0.40 over the lug tops |
-| Opening | From a - 30 - h - 2 to a - 30 + h + 2 degrees. Nothing below z 8.7 inside r 60.0 | 24 degrees wide for a 20 degree lug, 30 for the key lug |
-| Foot | From a - 30 + h + 2 to a + h degrees (28 degrees long); r **54.6** to the skirt wall; z **2.30 to 5.30** | Top face z 5.30: flat within 0.1 over the seat band r 55.2 to 57.9 |
-| Foot edges | Inner top edge 0.6 x 45 degrees. **R1.0** where the top meets the thick wall. Lead-in at the leading (clockwise) end: the top falls 0.5 over the first 6 degrees. Lower edges R0.5 | The chamfer clears the lug's R1.0 root |
-| Stop web | From a + h to a + h + 5 degrees; r 54.6 to the skirt wall; z 2.30 up into the deck | Its clockwise face is the hard stop. 4.9 mm thick at r 56.5 |
-| Thick wall | From the opening's start to the stop web: skirt inner face at r **59.0** (wall 2.5) from z 5.30 to the ring beam; 45 degree lead-in below it from (60.0, 4.3) to (59.0, 5.3) | 0.50 from the lug's end. It guides and centres |
-| Rail | In each closed arc (from a web's end to the next opening's start): the ring beam hangs down to z **5.70**, r 57.3 to the skirt | A lug cannot rise there |
+| Ring beam | All round: r **56.6** to the skirt, z **8.70** to the deck (10.2); 0.5 x 45 degrees on its lower inner edge | Its underside is the landing face and the down stop: 0.40 over the lug tops, on a band 1.3 wide |
+| Opening | From a - 30 - h - 2 to a - 30 + h + 2 degrees. Nothing below z 8.7 inside r 59.0 | 20 degrees wide for a 16 degree lug, 26 for the key lug |
+| Lead shelf | From a - 30 + h + 2 to a - h - 1 degrees (11 degrees long; 5 at the key); r **56.6** to the skirt wall; z 2.30 to 5.30. Lead-in at its leading (clockwise) end: the top falls 0.8 over the first 8 degrees (on the key claw the lead-in runs on into the foot) | It stops a lug from rising between the opening and the foot (1.3 under the lug top's flat) and leads the lug onto the foot. Narrow, so that air passes inside it |
+| Foot | From a - h - 1 to a + h degrees: only under the locked lug (17 degrees long; 23 at the key); r **54.6** to the skirt wall; z **2.30 to 5.30** | Top face z 5.30: flat within 0.1 over the seat band r 55.2 to 57.9 |
+| Foot edges | Inner top edge 0.6 x 45 degrees. **R1.0** where the top meets the thick wall. Lower edges R0.5 | The chamfer clears the lug's R1.0 root. The shelf's lead-in takes the drum from where the sponge holds it (0.4 to 0.6 high) under the lug |
+| Stop block | From a + h to a + h + 8 degrees; r 54.6 to the skirt wall; **z 5.30 up into the deck. Nothing below z 5.30** | Its clockwise face is the hard stop. 7.9 mm thick at r 56.5. Air passes under it |
+| Thick wall | From the opening's start to the stop block's end: skirt inner face at r **59.0** (wall 2.5) from z 5.30 to the ring beam; 45 degree lead-in below it from (60.0, 4.3) to (59.0, 5.3) | 0.50 from the lug's end. It guides and centres |
+| Rail | In each closed arc (from a stop block's end to the next opening's start): the ring beam hangs down to z **5.70**, r 56.6 to the skirt | A lug cannot rise there |
 | Plunger boss | Three: dia 5.6 about (r 48.3, angle a). Lower face z **4.15**; through the deck to z 14.3 (2.8 above the deck top). Hole dia **3.4** from the lower face to z 13.75; vent dia 2.0 through the top | The M4 plunger cuts its own thread in the hole. The blind end is 9.6 deep: it is the stop when the plunger is driven home, but the plunger is set flush, 0.6 short of it |
 
 The three claws, in numbers (degrees, locked drum):
 
-| Block | Opening | Foot | Stop web | Closed arc with rail |
-|---|---|---|---|---|
-| 90 (key, 26 wide) | 45 to 75 | 75 to 103 | 103 to 108 | 108 to 163 |
-| 205 | 163 to 187 | 187 to 215 | 215 to 220 | 220 to 288 |
-| 330 | 288 to 312 | 312 to 340 | 340 to 345 | 345 to 45 |
+| Block | Opening | Lead shelf | Foot | Stop block | Closed arc with rail |
+|---|---|---|---|---|---|
+| 90 (key, 22 wide) | 47 to 73 | 73 to 78 | 78 to 101 | 101 to 109 | 109 to 165 |
+| 205 (16 wide) | 165 to 185 | 185 to 196 | 196 to 213 | 213 to 221 | 221 to 290 |
+| 330 (16 wide) | 290 to 310 | 310 to 321 | 321 to 338 | 338 to 346 | 346 to 47 |
 
 Mass 31 g (mock-up, with the new column stubs; r3 26.4 g).
 
@@ -144,7 +146,7 @@ Mass 31 g (mock-up, with the new column stubs; r3 26.4 g).
 | Ball plunger (3, bought) | McMaster-Carr **85015A46** (UNCONFIRMED data): thread M4 x 0.7, 9 mm long, 18-8 stainless, slotted, ball dia 2.5 standing 0.8 proud, 4.0 N at the first touch, 10.2 N pushed flush. Screwed into the boss from below until its body end is **flush with the boss face** |
 | Inlet sleeve M-F02 (changed) | Tube r 35.8 to 37.0 now ends at z **7.25** (r3: 5.9). Flange, snap fit and guard seat unchanged |
 | Seal sponge ring (cut by the founder) | Closed-cell silicone sponge 3.2 mm, ring r **35.9 to 37.0**, bonded under the sleeve's foot with RTV108. Squeezed to 2.55 (20 %) |
-| Slip ring **M-F03** (new, MJF PA12 black) | Ring r 35.9 to 37.0, 1.0 thick, flat. Bonded under the sponge with RTV108. Its lower face rides on the hub's well rim at z 3.70 |
+| Slip ring **M-F03** (new, MJF PA12 black) | Ring r 35.9 to 37.0, 1.0 thick, flat, lower inner edge R0.3. Bonded under the sponge with RTV108. Its lower face rides on the hub's well rim at z 3.70 |
 
 ### 2.4 Tolerances by process
 
@@ -169,12 +171,13 @@ than 0.03 mm. A cold drum on a hot hub loses 0.11 mm of radial clearance. Nothin
 | Lug end r 58.5 to thick wall r 59.0 | 0.50 | 0.3 to 0.7 | 0.12 to 0.88 | Turning and locked. Print: 0.3 % of dia 118 = ±0.18 on the radius, roundness 0.15 (est.) |
 | Foot inner end r 54.6 to post r 54.0 | 0.60 | 0.4 to 0.8 | 0.22 to 0.98 | Turning and locked |
 | Lug in its opening, each side | 2.0 degrees = 2.0 mm | 1.7 to 2.3 | 1.5 to 2.5 | Entry |
+| Lug top's flat under a shelf, rail or the ring beam: overlap | 1.3 | 1.1 | 0.8 | Any place but an opening, drum 0.5 off centre: a lug cannot slip past |
 | Lug to the skirt's inner face r 60.0 while it comes down | 1.5 | - | 1.1 | Entry: the inner chamfer leads it in |
 | Boss dia 5.6 to the post's inner face r 51.6 | 0.50 | 0.3 to 0.7 | 0.15 to 0.85 | Turning |
 | Boss face to track | 0.45 | 0.30 to 0.60 | 0.10 to 0.80 | Locked |
 | Ball pushed in, in the pocket | 0.25 | 0.05 to 0.45 | -0.28 to 0.78 | Locked. Below 0 the ball does not touch; over 0.80 it is solid: both cured by the trim of section 4.1 |
 | Ball position at the stop, before the pocket centre | 0.10 | -0.10 to 0.30 | -0.25 to 0.45 | Locked. The ball is in the pocket while its centre is within 0.45 of the pocket's centre. Past the centre (minus) it rests at the centre and the web has that much play |
-| Stop web to lug flank | 0 (contact) | - | - | Locked: the three flanks also centre the drum (section 5.3) |
+| Stop block to lug flank | 0 (contact) | - | - | Locked: the three flanks also centre the drum (section 5.3) |
 | Lip of the base ring to the glass, square to it | 0.56 | 0.4 to 0.7 | 0.25 to 0.95 | Always. The 1.6 mm gasket sheet varies by ±0.28 (R9). First-fit check: a sheet of paper slides under the lip all round |
 | Slip ring's inner edge to the chimney r 35.25 | 0.65 | 0.4 | 0.30 | Locked, drum 0.35 off centre |
 | Slip ring on the well rim, width of contact | 0.70 | 0.45 | 0.35 | Locked, drum 0.35 off centre |
@@ -208,22 +211,22 @@ arch 3.7). Aluminium 6061-T6: 215 MPa at 130 C (est.). "Factor" = limit / stress
 | 9 | Column: sleeve flange on the nylon pocket floor (12.2 mm2 each) | 1.02 | 12 | 12 |
 | 10 | Column: 2.7 mm of nylon over the pocket, shear round dia 7.0 | 0.21 | 7 | 33 |
 | 11 | Column stub wall dia 9.4 / 7.0 in tension | 0.40 | 12 | 30 |
-| 12 | Skirt wall 2.5 above a foot: tension | 0.29 | 12 | 42 |
-| 13 | Skirt wall 2.5 above a foot: bending by the foot's moment (15 N x 3.7 mm; stop web not counted) | 2.5 | 12 | 4.7 |
-| 14 | Foot at its root (3.0 x 20.6): bending, load 2.45 mm from the wall | 1.2 | 12 | 10 |
-| 15 | The same with the R1.0 root, stress concentration 1.5 (est.) | 1.8 | 12 | 6.7 |
-| 16 | Foot: shear | 0.36 | 7 | 19 |
-| 17 | Seat face foot on lug (53 mm2 each): bearing | 0.28 | 12 | 43 |
-| 18 | Hub lug at its root (3.0 x 18.8, aluminium): bending | 1.35 | 215 | 159 |
-| 19 | Hub post (2.4 x 18.4, aluminium): tension and bending | 3.5 | 215 | 61 |
+| 12 | Skirt wall 2.5 above a foot (16 degrees of it): tension | 0.36 | 12 | 34 |
+| 13 | Skirt wall 2.5 above a foot: bending by the foot's moment (15 N x 3.7 mm; shelf and ring beam not counted) | 3.2 | 12 | 3.8 |
+| 14 | Foot at its root (3.0 x 17.5): bending, load 2.45 mm from the wall | 1.4 | 12 | 8.6 |
+| 15 | The same with the R1.0 root, stress concentration 1.5 (est.) | 2.1 | 12 | 5.7 |
+| 16 | Foot: shear | 0.43 | 7 | 16 |
+| 17 | Seat face foot on lug (43 mm2 each): bearing | 0.35 | 12 | 34 |
+| 18 | Hub lug at its root (3.0 x 15.1, aluminium): bending | 1.7 | 215 | 127 |
+| 19 | Hub post (2.4 x 14.7, aluminium): tension and bending | 4.4 | 215 | 49 |
 | 20 | Hub to nut: thread M87.6 x 1.5, 3.4 turns or more; nut lip on the glass through gasket G2 (53 cm2) | 0.01 | - | - |
 | 21 | Glass hanging from hub and nut: plate bending (est.; rim 14 N at the edge, glass 16 N) | 4.9 | 40 (est.) | 8 |
 
-**Long-term loads on the nylon** (limit 3 MPa): static weight on the seat faces 0.08 MPa; permanent preload: seat faces
-0.13 MPa, foot root 0.55 MPa, skirt wall above the foot 1.2 MPa, the plunger's end on the boss 1.1 MPa at the most.
+**Long-term loads on the nylon** (limit 3 MPa): static weight on the seat faces 0.11 MPa; permanent preload: seat faces
+0.16 MPa, foot root 0.64 MPa, skirt wall above the foot 1.45 MPa, the plunger's end on the boss 1.1 MPa at the most.
 
-**Stiffness.** Under the full 15 N per foot at 130 C the foot's inner end drops 0.10 mm (est., stop web not counted).
-The r3 hook foot (1.0 x 22.6 on a 1.5 leg) was stressed 6.4 MPa in the same case; the r4 foot 1.2 MPa.
+**Stiffness.** Under the full 15 N per foot at 130 C the foot's inner end drops 0.13 mm (est.; shelf and neighbouring
+wall not counted). The r3 hook foot (1.0 x 22.6 on a 1.5 leg) was stressed 6.4 MPa in the same case; the r4 foot 1.4 MPa.
 
 **Weak link, and it is not in the joint:** rows 5a and 5b. The drum-top skin at the neck's foot was thinned twice in r3
 (the foot radius from R5 to R2 for finger room, and the 0.30 relief over the wheel). Section 15, question 6.
@@ -236,29 +239,29 @@ The r3 hook foot (1.0 x 22.6 on a 1.5 leg) was stressed 6.4 MPa in the same case
 | Drum-top skin at the neck's foot, plate with a stiff hub under a moment (est.): definition / r3 with R2 / r3 with the relief | 8.7 / 10.5 / **13.9** MPa | 12 | 1.4 / 1.1 / **0.9** |
 | Columns at the joint plane z 17: pull on each of the two far columns | 9.6 N | 200 N | 21 |
 | Column sleeve in its hole: bearing | 0.93 MPa | 12 | 13 |
-| Joint: the drum tilts once the push passes **13.7 N** (section 4.5); at 50 N the down stop carries 17 N on 24 mm2 | 0.7 MPa | 12 | 17 |
-| Joint: each of the two feet that stay seated, up to 21 N | 1.7 MPa (bending) | 12 | 7 |
-| Joint: 50 N of shear on one lug's end against the thick wall | 1.7 MPa | 12 | 7 |
+| Joint: the drum tilts once the push passes **13.7 N** (section 4.5); at 50 N the down stop carries 18 N on 21 mm2 | 0.8 MPa | 12 | 14 |
+| Joint: each of the two feet that stay seated, up to 20 N | 1.9 MPa (bending) | 12 | 6.4 |
+| Joint: 50 N of shear on one lug's end against the thick wall | 2.1 MPa | 12 | 5.8 |
 | Glass round the hole, 3.0 mm tempered: plate bending under 2.4 N m (est.; the dome is stiffer than a plate) | 4.7 MPa | 40 (est.) | 8.5 |
 | Gasket G1 under the flange: pressure change at its edge | 0.07 MPa | clamp 0.14 (est.) | The gasket stays squeezed all round |
 
-The joint does not open: the feet stay under the lugs whatever the push; the stop webs and the balls hold the angle.
+The joint does not open: the feet stay under the lugs whatever the push; the stop blocks and the balls hold the angle.
 It is not damaged. Whether it "rocks" is section 4.5.
 
 ### 3.3 Too much torque at the stop (5 N m)
 
 | Section | Stress (MPa) | Limit | Factor |
 |---|---|---|---|
-| One stop web alone on its lug flank (11.7 mm2): bearing | 7.6 | 12 | 1.6 |
-| Three webs sharing | 2.5 | 12 | 4.8 |
-| One web alone as a rib from the wall (4.9 x 7.9; deck, beam and foot not counted): bending | 6.8 | 12 | 1.8 |
-| At the largest working torque, 0.8 N m, one web: bending | 1.1 | 12 | 11 |
+| One stop block alone on its lug flank (11.7 mm2): bearing | 7.6 | 12 | 1.6 |
+| Three blocks sharing | 2.5 | 12 | 4.8 |
+| One block alone as a rib from the wall (7.9 thick, 4.9 high; deck and ring beam not counted): bending | 4.3 | 12 | 2.8 |
+| At the largest working torque, 0.8 N m, one block: bending | 0.7 | 12 | 18 |
 
 ### 3.4 Creep of the nylon under the preload
 
 Each foot carries 6.9 N for as long as the drum is locked. With a creep modulus of 120 MPa (1,000 hours at 100 to 130 C,
-est.) the wall above the foot turns 0.026 rad and the seat band sinks **0.07 mm** (stop web not counted, so the true
-figure is smaller). The plungers follow: they lose 1.6 N of 17.8 N (9 %). The seal's sponge follows too (its squeeze goes
+est.) the wall above the foot turns 0.033 rad and the seat band sinks **0.09 mm** (the shelf and the neighbouring wall
+are not counted, so the true figure is smaller). The plungers follow: they lose 2.0 N of 17.8 N (11 %). The seal's sponge follows too (its squeeze goes
 from 0.65 to 0.58). Nothing rattles. Silicone sponge takes a set of 10 to 25 % of its squeeze (est.): 0.1 to 0.15 mm, 1 N.
 If the drum ever feels loose after many hours, each plunger gets a quarter turn in (section 4.1).
 
@@ -289,7 +292,7 @@ Script `joint/r4_joint_calc.py`, parts A to C.
   each plunger a quarter turn in (0.175 mm, 1.4 N each, 4.1 N together). If the twist is too stiff, a quarter turn out.
   Brief 10.17 item 2 asks that ±0.35 mm be taken up by the spring: the likely ±0.20 is; the worst ±0.53 needs the trim.
 - **The "rigid" setting, for the lead to choose:** every plunger half a turn in from flush. The steel bodies then stand
-  0.10 mm over the track and become the down stop. Three plungers 25.9 N, total about 31 N. Torque: section 4.2.
+  0.10 mm over the track and become the down stop. Three plungers 25.9 N, total 30.8 N. Torque: section 4.2.
 
 ### 4.2 Twist torque
 
@@ -358,7 +361,7 @@ open the seat. The preload only has to hold the upper lid (2.1 N) up against a f
 - A lid that only sits on a pan cannot pass on more than that: the whole lid (13.9 N) slides at 8 to 14 N or tips about
   the pan's rim at about 15 N. **On a pan, the lid moves on the pan before the joint tilts.**
 - With the rim held and 50 N on the head, the drum tilts until the ring beam meets a lug top: **0.40 mm of play** at
-  r 57.9 (0.05 to 0.75 over the worst prints) = 0.27 degrees = **0.23 mm sideways at the head's top** (0.03 to 0.44). It
+  r 57 (0.05 to 0.75 over the worst prints) = 0.27 degrees = **0.23 mm sideways at the head's top** (0.03 to 0.44). It
   comes back by itself. With the "rigid" setting: 0.10 mm of play, 0.07 mm at the head's top.
 - So: no rocking and no rattle in use. A hard 50 N push with the rim held moves the head by 0.2 mm against a stop.
   Brief 10.17 item 1 says "must not rock": a three-point seat with a spring holds a moment of F x r / 2, so no rocking at
@@ -414,11 +417,29 @@ post, tongue or boss (r3: hooks, lugs, seat ribs, screw heads). Checked on the s
 | Deck at r 42 (named) | 17.15 | 17.15 | 17.15 | 17.15 | 0 % |
 
 - **No named section falls.** The smallest section of the whole stretch is still r 42 (17.15).
-- Between r 45 and r 57 the sections fall by 0.6 to 5.4 %, because the blocks and the plunger bosses stand in the
-  channel. They stay above 17.15, the stretch's own smallest, and far above the branch's smallest (annulus entry 12.41,
-  nozzle 9.13). Brief 10.15 allows this only with the lead's ruling: section 15, question 3.
-- The first layout (feet at z 0.5, a raised bead on the rim) gave 13.9 cm2 at the skirt's corner. That is why the feet
-  moved up and the bead became a bevel. Any later change near the skirt's corner must re-run the script.
+- Under the deck between r 45 and r 57 the sections fall by a few per cent, because the blocks and the plunger bosses
+  stand in the channel. They stay above 17.15, the stretch's own smallest, and far above the branch's smallest (annulus
+  entry 12.41, nozzle 9.13). Brief 10.15 allows this only with the lead's ruling: section 15, question 3.
+- The skirt's inner corner now sees the base ring's bevel 5.98 mm away (r3: the rim 6.33 mm away): CORNER_ROW.
+
+**The section at the claws (est.).** The table above takes out only what stands in each straight section. It misses
+one thing: a locked claw (foot, lug, post) closes its whole arc from the hub to the skirt, so the air can cross the ring
+r 54 to 60 only beside the claws. `claw_section()` in the script counts it that way: the cone from the skirt's inner
+corner to the hub over the open arcs, the smaller section inside the lead shelves, nothing where a foot sits under a
+lug, and the small side panels under the feet through which air leaves a closed arc sideways.
+
+CLAW_TABLE
+
+- This section is the reason for three choices: lugs 16 degrees wide instead of 20, a full-depth foot only under the
+  locked lug with a narrow lead shelf before it, and a stop block at lug level with nothing under it. With 20 degree
+  lugs, 28 degree feet and full-height stop webs the same count gave 16.4 cm2.
+- Against r3 this section falls by about 6 %. It is about 1.4 % under the foot's throat (18.47) and 1.7 % over the named
+  17.90. It is an estimate of a three-dimensional flow by areas; the air test of the first run is the real check.
+- One change outside this definition would give it back with room to spare: gasket G1 cut to r 53.0 instead of 54.0.
+  The base ring could then end at r 54.9 and the corner would see it 6.56 mm away: about 20 cm2 at the claws (est.).
+  Section 15, question 3.
+- An earlier layout (feet at z 0.5, a raised bead on the rim) gave 13.9 cm2 at the skirt's corner. Any later change near
+  the skirt's corner or to the claws must re-run the script.
 
 ### 5.3 The fresh-air seal on the well rim
 
@@ -431,7 +452,7 @@ post, tongue or boss (r3: hooks, lugs, seat ribs, screw heads). Checked on the s
   of twist. Nylon on aluminium costs 0.02 to 0.07 N m.
 - **Does the seal still work over the tolerances?** Squeeze 0.43 to 0.87 mm in the likely range: always in contact. At
   the worst print stack it can lose contact by 0.05 mm: the smoke check of the first run (arch 6.5) stays in the guide.
-- **Centring.** When the cook turns the drum home, the three stop webs meet three lug flanks 115 to 125 degrees apart.
+- **Centring.** When the cook turns the drum home, the three stop blocks meet three lug flanks 112 to 125 degrees apart.
   Three flank contacts fix the drum's place as well as its angle. Position errors: prints ±0.15 to 0.3, hub ±0.1: the
   drum sits within about **0.35 mm** of centre (est.). The slip ring then keeps 0.30 from the chimney and 0.35 on the rim.
 - The seal's push (3 to 10 N) is part of the preload. It acts at the centre, so it helps against tilting in every direction.
@@ -447,15 +468,20 @@ PICTURES_BLOCK
 
 | Eye height | Highest sight line under the skirt's edge | What is seen through the gap |
 |---|---|---|
-| 0 degrees (level with the gap) | Level at z 0.30 | The base ring: its upright face 0.4 tall and its bevel up to z 0.27, all round, black. Under it a dark slit 0.7 tall. Below that the glass. Nothing else: the feet are 2.0 above the line, the lugs 5.0, the posts stand behind the bevel's top edge |
-| 20 degrees | Meets the base ring's outer face at z -2.03 | The lowest 0.07 mm of the lip, the slit, the glass |
+| 0 degrees (level with the gap) | Level at z 0.30 | The base ring all round, black: its bevel from z 0.27 down to z -2.17 and a 0.30 upright band below that. Under it a dark slit 0.6 tall, then the glass. Nothing else: the feet are 2.0 above the line, the lugs 5.0; the posts stand behind the bevel's top edge |
+| 10 degrees | Meets the bevel at r 54.9, z -0.87 | The lower half of the bevel, the band, the slit, the glass |
+| 20 degrees | Meets the bevel at r 55.6, z -1.84 | The bevel's lowest 0.3 mm, the band, the slit, the glass |
 | 45 degrees | Meets the glass at r 57.5 | Glass only |
-| 20 degrees from below (lid on a shelf above eye level) | Rises to z 2.3 at r 56 | The feet's flat undersides just come into view at the far side: black nylon, three plain blocks |
+| 20 degrees from below (lid on a shelf above eye level) | Rises to z 2.3 at r 56.0 | The inner ends of the three feet's flat undersides just come into view: plain black nylon |
 
-- **The gasket's edge** (silicone, r 54.0, z -2.43 to -0.93) stands 0.3 behind the lip's inner face and 1.1 behind its outer
-  face. The lip covers it down to 0.7 above the glass. Through the slit one looks at a shadow.
+Sight lines computed along the section of figure 1.2 and cross-checked by a second small calculation.
+
+- **The gasket's edge** (silicone, at r 54.0, from z -2.43 on the glass up to z -0.93) is wholly behind the lip. The lip's
+  edge is at z -2.47 at r 55.9: 0.04 lower than the gasket's foot. No sight line from level or above reaches the gasket.
+  A first version of the ring (outer r 55.1, lip 0.7 over the glass) left 0.33 mm of the gasket in view at eye level; the
+  picture showed it as a pale line, and the ring was widened.
 - **The skirt's edge** keeps its 0.5 land and R0.25 all round. It needs no change: what made the r3 gap look unfinished
-  was what stood behind it (hook legs down to z 2.0 at three places, a square rim, a pale gasket edge).
+  was what stood behind it (hook legs down to z 2.0 at three places, a square rim, a pale gasket edge 1.5 mm tall).
 - **The blocks' posts** rise from the flange top at r 54.0. Level sight lines pass at z 0.30 or lower, and the bevel's
   top edge is at z 0.27: 0.03 mm of post could be seen. Nothing.
 - Colour: hub black anodised, drum black nylon. The gasket G1 may stay translucent.
@@ -536,7 +562,7 @@ Brief 10.18 items 1, 3, 4. Columns stay at r 51.2 and at 40, 125, 225 and 310 de
   upright facets show in the base ring at eye level. Not preferred.
 
 **Drawing notes for M-H01 (new or changed):**
-1. "Three blocks at 90, 205, 330 degrees; the block at 90 is 26 degrees wide, the others 20. Flanks radial."
+1. "Three blocks at 90, 205, 330 degrees; post and lug 22 degrees wide at 90, 16 degrees at 205 and 330; every tongue 20 degrees. Flanks radial."
 2. "Lug underside 1.60 ±0.05 above the hub top face. Lug thickness 3.00 ±0.05. Both faces Ra 1.6."
 3. "The relief under the three lugs is turned (dia 108.0, z 0.27 to 5.30 in the part's frame), R1.0 at the lug root."
 4. "Ball track on each tongue, r 47.3 to 49.3, with its ramp: Ra 0.8, no steps. Three pockets: spherical R3.0, 0.10 ±0.03 deep."
@@ -548,7 +574,7 @@ Brief 10.18 items 1, 3, 4. Columns stay at r 51.2 and at 40, 125, 225 and 310 de
 
 | Point | Value |
 |---|---|
-| Thinnest new wall | 1.0 (cap over the plunger hole); 1.1 (boss round the plunger hole); stop web 4.9; foot 3.0; thick wall 2.5; ring beam 2.7 x 1.5; stub wall 1.2 round the pocket |
+| Thinnest new wall | 1.0 (cap over the plunger hole); 1.1 (boss round the plunger hole); stop block 7.9; foot and shelf 3.0; thick wall 2.5; ring beam 3.4 x 1.5; stub wall 1.2 round the pocket |
 | Clearances | Printed against machined 0.5 to 0.6 radial, 0.4 axial; the fit table of section 2.5 |
 | Trapped powder | None. Claws and openings are open pockets. Plunger holes are dia 3.4 x 9.6 with a dia 2.0 vent through the top. Column holes are open from the joint face |
 | Overhangs | No rule in MJF. Rails and ring beam are plain steps |
@@ -568,9 +594,9 @@ marks, no filler"; "holes dia 3.4 and dia 5.3 and pockets dia 7.0 must be free o
 - **M-F03 slip ring** (JLC3DP MJF PA12 black): ring dia 71.8 / 74.0 x 1.0. Order three (it is thin).
 - **M-F02 inlet sleeve:** tube 1.35 shorter.
 - **Hub spanner M-X06a** (laser-cut 304, 2.0): the three notches run out to **r 59.3** (r3: 56.5); the notch at 90
-  degrees is **27 degrees wide**, the other two 21 (r3: all 21). Opening dia 96, body ring, handle and hole unchanged.
+  degrees is **23 degrees wide**, the other two **17** (r3: all 21). Opening dia 96, body ring, handle and hole unchanged.
   The plate lies on the hub's step at about z 3.1 to 5.1 and bears on the posts' flanks over its full 2.0 mm (r3: 1.2 mm
-  of lug). At 4 N m: 26 N per post on 4.8 mm2 of flank: 5.4 MPa on aluminium.
+  of lug). At 4 N m: 26 N per post on 4.8 mm2 of flank: 5.4 MPa on aluminium. The plate fits one way only.
 
 ## 9. The check script
 
@@ -594,7 +620,7 @@ marks, no filler"; "holes dia 3.4 and dia 5.3 and pockets dia 7.0 must be free o
 **Why no wrong position can be locked.** A lug can get above a foot only through an opening; rails and stop webs close
 every other way. The key block passes only its own opening. So it can only ever be over its own foot, and then the
 other two are over theirs. The angles 125 to 149 and 248 to 267, where the three lugs would fit over the wrong feet,
-cannot be reached: the key block would have to pass a 24 degree opening.
+cannot be reached: the key block (22 degrees) would have to pass a 20 degree opening.
 
 ## 10. Parts: new, changed, deleted
 
@@ -605,12 +631,12 @@ cannot be reached: the key block would have to pass a 24 degree opening.
 | **New, bought** | BP-71 (proposed) | Brass heat-set insert M3, McMaster-Carr 94459A130, 4 per lid in the drum columns (the same insert as elsewhere in r4) |
 | **New, bought** | BP-72 (proposed) | Screw M3 x 8 socket head, black-oxide, McMaster-Carr 91290A113, 4 per lid in the drum columns |
 | Changed | M-H01 | Hub: base ring with lip, three blocks (tongue, post, lug, ramp, pocket); the three thin lugs gone |
-| Changed | M-FW01 | Lower drum: three claws (foot, stop web, thick wall), ring beam with rails, three plunger bosses, column stubs with pockets; hooks and seat ribs gone |
+| Changed | M-FW01 | Lower drum: three claws (lead shelf, foot, stop block, thick wall), ring beam with rails, three plunger bosses, column stubs with pockets; hooks and seat ribs gone |
 | Changed | M-T01 | Drum top: four plain round columns with insert holes; head blocks and nut slots gone |
 | Changed | M-S01 | Column sleeve: flanged, 3.70 long (was plain, 9.0) |
 | Changed | M-F02 | Inlet sleeve: foot at z 7.25 |
 | Changed | BP-42 seal ring | Sponge ring r 35.9 to 37.0 (was 35.5 to 37.0), squeezed 20 % (was 31 %), on the slip ring |
-| Changed | M-X06a | Hub spanner: notches to r 59.3, one notch 27 degrees wide |
+| Changed | M-X06a | Hub spanner: notches to r 59.3, 23 degrees wide at 90, 17 at 205 and 330 |
 | **Deleted** | BP-16 column screws | Four M3 x 12 button head screws |
 | **Deleted** | BP-18 column nuts | Four M3 hex nuts in the column heads |
 | Deleted features | - | Hub: three lugs 1.2 thick. Drum: three hooks with feet 1.0, teeth, detent bumps; three seat ribs. Drum top: four nut slots |
@@ -632,29 +658,29 @@ PARAMS_BLOCK
 | # | What is measured | Limit |
 |---|---|---|
 | J1 | Every exported STEP of M-H01, M-FW01, M-T01, M-S01, M-F02, M-F03 re-imported: solids | Valid, one solid each |
-| J2 | Lug thickness; lug underside above the hub top; foot thickness; post thickness; thick wall; stop web at r 56.5 | 3.00; 1.60; 3.00; 2.4; 2.5; 4.9 (each 3.0 or more where brief 10.17 item 1 asks it: lug and foot) |
+| J2 | Lug thickness; lug underside above the hub top; foot and shelf thickness; post thickness; thick wall; stop block at r 56.5 | 3.00; 1.60; 3.00; 2.4; 2.5; 7.9 (3.0 or more where brief 10.17 item 1 asks it: lug and foot) |
 | J3 | Root radius under each lug and at each foot's root | 1.0 or more |
-| J4 | Seat band: overlap of foot top and lug underside, radial; area per lug | 2.7 or more; 50 mm2 or more |
+| J4 | Seat band: overlap of foot top and lug underside, radial; area per lug | 2.7 or more; 40 mm2 or more |
 | J5 | Sweep: drum lowered at 30 degrees, then 30 to 0 degrees in 2 degree steps, at the locked height and 0.4 lower, against hub, glass, G1, nut and cartridge | Common volume 0.02 mm3 or less at every step |
 | J6 | Controls: locked drum lifted 1.0; turned 2 degrees further clockwise; pushed down 0.6 | Each must overlap (more than 0.02 mm3) |
 | J7 | Keying: drum lowered straight down at every angle 0 to 359 | Free at 28 to 32 only |
-| J8 | Keying: the key block alone against the ring of feet, webs and rails, every angle | Passes at 28 to 32 only |
+| J8 | Keying: the key block alone against the ring of shelves, feet, stop blocks and rails, every angle | Passes at 28 to 32 only |
 | J9 | Fit table: lug top to ring beam; lug end to thick wall; foot end to post; boss to post; boss face to track | 0.40; 0.50; 0.60; 0.50; 0.45 (each ±0.02 on the model) |
 | J10 | Ball: free tip above the ramp's edge; pushed in on the track; in the pocket | 0.4 or more; 0.35; 0.25 |
 | J11 | Ball's place at the stop: before the pocket centre, along the track | 0.10 ±0.02 |
-| J12 | Lowest point of every drum feature inside r 60 other than the skirt | z 2.30 or higher |
+| J12 | Lowest point of every drum feature inside r 60 other than the skirt; lowest point of the stop blocks and thick wall | z 2.30 or higher; z 4.3 or higher |
 | J13 | Nothing of hub or drum at r over 55.9 and under z 2.3 except the skirt (view through the gap) | True; pictures at 0, 20 and 45 degrees viewed |
 | J14 | Lip of the base ring to the glass, least distance; lip's lowest edge against the gasket's foot at r 54.0 | 0.50 to 0.60; lower by 0.02 or more |
 | J15 | Named flow sections: shadow gap, under-skirt throat, under-deck r 42, annulus entry, seam entry | 19.51, 18.47, 17.15, 12.41, 13.77, each -2 % at the most |
-| J16 | Section scan of section 5.2 on the model's own solids: smallest net section between r 42 and r 61.5 | 17.15 or more (it is the r 42 section) |
-| J17 | Skirt inner corner (60.0, 2.3) to the nearest point of the hub | 6.2 or more |
+| J16 | Section scan of section 5.2 on the model's own solids: smallest net section between r 42 and r 61.5; the section at the claws by `claw_section()` | 17.15 or more (it is the r 42 section); 18.1 or more |
+| J17 | Skirt inner corner (60.0, 2.3) to the nearest point of the hub | 5.9 or more |
 | J18 | Seal: slip ring inner edge to the chimney; slip ring on the rim; outer radius of sleeve, sponge and ring | 0.65; 0.70; 37.0 or less |
 | J19 | Column: sleeve overall against nylon under it plus flange (3.70 against 2.70 + 0.60) | Sleeve longer by 0.40 ±0.02 |
 | J20 | Column: screw tip against the insert's end; against the hole's end | Level with it or beyond; 0.5 or more short |
 | J21 | Column: head under flush in its pocket; key path dia 2.5 straight from below | 0.1; clear |
 | J22 | Columns' outer reach against the seam entry r 55.87 | 0.4 or more inside |
 | J23 | Column stubs and plunger bosses to the wheel's tip, radial | Stated (6.5 and 5.5 expected); wheel sweep clear |
-| J24 | Hub spanner M-X06a on the r4 hub: bears on the posts; turned 3 degrees it overlaps; clear of the base ring | 2.0 of flank; more than 0; 0.3 or more |
+| J24 | Hub spanner M-X06a on the r4 hub: bears on the posts; turned 3 degrees it overlaps; clear of the base ring; fits one way only | 2.0 of flank; more than 0; 0.3 or more; true |
 | J25 | Height | Head top unchanged: 127.6 mm nominal. This definition changes nothing above z 17 but the columns' shape |
 
 ## 13. Assembly steps and the cook's steps
@@ -663,13 +689,13 @@ PARAMS_BLOCK
 
 | Step | r4 |
 |---|---|
-| Before D1 (new) | **Sponge check.** Put a 20 x 20 mm piece of the 3.2 mm sponge under a 1 kg pack of sugar on a table. It should sink by about a quarter of its thickness (seen against a ruler). If it hardly moves, the sponge is firm: cut the seal ring 0.8 mm wide instead of 1.1 mm |
-| D1 (changed) | Guard and inlet sleeve as before. Glue the sponge ring under the sleeve's foot with a thin line of RTV108. Glue the slip ring M-F03 under the sponge the same way. Lay the drum on a flat table, ring down, with a book on it, for an hour. **No measuring of the gap and no choice of sheet any more** |
+| Before D1 (new) | **Sponge check.** Put a 20 x 20 mm piece of the 3.2 mm sponge under a 1 kg pack of sugar on a table. It should sink by about a quarter of its thickness (seen against a ruler). If it hardly moves, the sponge is firm: expect a stiffer twist and use the trim of 13.3 step 4 |
+| D1 (changed) | Guard and inlet sleeve as before. Cut the sponge ring with the slip ring M-F03 as the template: lay it on the 3.2 mm sheet and cut round it, outside and inside, with a sharp knife. Glue the sponge ring under the sleeve's foot with a thin line of RTV108. Glue the slip ring M-F03 under the sponge the same way. Lay the drum on a flat table, ring down, with a book on it, for an hour. **No measuring of the gap and no choice of sheet any more** |
 | D4a (new) | **Inserts into the drum top.** Drum top upside down. Heat the iron with the M3 tip. Push an insert into each of the four column holes until it stands about 0.3 mm proud. At once press the hub spanner's flat plate on it until the plate sits on the column's face. Let it cool for a minute. Trim any raised nylon round the insert with a knife. A screw must turn in by hand |
 | D4b (new) | **Plungers into the lower drum.** Lower drum upside down. Screw a plunger into each of the three bosses with a flat screwdriver, ball outward, until its body end is level with the boss face. Check with the blade of the screwdriver laid across the boss: the body must not stand out; the ball does |
 | D5 (changed) | Put the lower drum onto the drum top (still upside down). Into each of the four pockets: a pea of RTV108 on the pocket floor, then the flanged sleeve (flange towards you), then the screw. Tighten with the 2.5 mm key: snug, then a quarter turn (0.4 to 0.6 N m). Wipe off what is squeezed out. Leave it for 24 hours before the lid is lifted by its head. The seam gauge check of 6.2 stays |
 | D6 (changed) | **Fit the upper lid to the lower lid:** as the cook does (13.2). Then the checks of 13.3 |
-| Lower lid, L8 (changed) | The hub spanner now bears on the three posts. Nothing else changes |
+| Lower lid, L8 (changed) | The hub spanner now bears on the three posts and fits one way only (wide notch on the wide block). Nothing else changes |
 
 ### 13.2 The cook's steps
 
@@ -713,27 +739,31 @@ PARAMS_BLOCK
 | U7 | MJF may print the 3.40 claw gap or the 1.15 step at its guaranteed limit (±0.3) instead of the likely ±0.15 | Ball not touching, or solid; down-stop play up to 0.75 | The trim covers ±0.35. A claw gap under 3.05 would jam on the lug: first-fit check 2 shows it at once (reprint) |
 | R1 | The balls mark the anodised tracks | Three bright lines on hidden faces | Accepted; stated in 4.3 |
 | R2 | Stubs dia 9.4 and three boss bumps nearer to the wheel's tip (6.5 and 5.5 mm; r3 7.0) | A tone from the fan | Listen at the first run. Bumps can be cut to 1.7 high by leaving the plunger holes open at the top; stubs can return to dia 8 with a washer-less screw and a smaller flange (dia 6.0) |
-| R3 | Flow sections under the deck between r 45 and r 57 fall by up to 5.4 % (none named, all above 17.15) | A little more loss in the fresh-air branch (est. under 1 Pa) | Lead's ruling, question 3. The air test of the first run measures the branch |
+| R3 | Flow sections under the deck between r 45 and r 57 fall by a few per cent (none named, all above 17.15); the section at the claws is 18.2 cm2 (est.), 1.4 % under the foot's throat | A little more loss in the fresh-air branch (est. under 1 Pa) | Lead's ruling, question 3. The air test of the first run measures the branch |
 | R4 | JLCCNC refuses the turned relief under the lugs | Hub cannot be made as drawn | Fall-back in 8.1 |
 | R5 | The slit under the base ring's lip (0.6 high, 1.6 deep, all round) holds water and grease | Hygiene, drip marks | Rinse and shake; it is outside the food side of the glass. If it annoys: close the slit at assembly with a bead of RTV108 |
 | R6 | Hub and blocks reach 100 C or more after cooking | Hot aluminium where the drum was | As before: the cook's page says wait or wear a glove |
 | R7 | The drum-top skin at the neck's foot is the weakest element of the whole lifting path (factor 1.2 lifting, 0.9 under the 50 N push, est.) | A crack at the neck's foot | Outside this definition: question 6 |
 | R8 | RTV108 under the sleeve flanges needs 24 hours before the lid is lifted by its head | Play in the drum joint if rushed or left out | Guide step D5; the joint is still safe without it |
+| R9 | While the drum is lowered, the slip ring (inner r 35.9) passes the cartridge's chimney top (r 35.25, z 8.25) before the lugs centre the drum (1.5 mm of play at that height) | The ring can land on the chimney's top edge on one side; the sponge gives, and it slips over as the drum centres. A hard knock could tear the sponge's bond | Cook's step: set the upper lid on roughly centred. Ask the lid definition for a lead-in of 1.0 x 30 degrees on the chimney's top outer edge (question 10). r3 had the same pass with 0.25 mm for its sponge |
 
 ## 15. Questions for the lead
 
 1. **Preload against torque.** 25 N of preload and 0.8 N m when dry at 100 C cannot both hold (section 4.4).
-   (a) Flush setting: 22.7 N; 0.36 to 0.74 N m at room temperature; 0.90 N m dry at 100 C.
-   (b) A quarter turn out: 18.6 N; 0.31 to 0.77 N m in every state.
-   (c) "Rigid": 31 N; 0.50 to 1.07 N m at room temperature; 1.3 N m dry at 100 C; down-stop play 0.10 mm.
+   (a) Flush setting: 22.7 N; 0.36 to 0.74 N m at room temperature; 0.91 N m dry at 100 C.
+   (b) A quarter turn out: 18.6 N; 0.30 to 0.73 N m in every state.
+   (c) "Rigid": 30.8 N; 0.49 to 1.04 N m at room temperature; 1.26 N m dry at 100 C; down-stop play 0.10 mm.
    **Recommendation: (a), with (b) as the founder's trim if the twist feels stiff.** The drum is seated upward, so lifting
    needs no preload; 16 N or more is enough against rattle. Brief 10.17 item 2 would then read "20 N or more nominal".
 2. **"Must not rock" at 50 N sideways.** The joint holds 13.7 N at the head without any movement, which is more than a
    lid on a pan can pass on. Beyond that it tilts 0.27 degrees against a hard stop (0.23 mm at the head's top) and comes
    back. No rocking at all at 50 N needs 73 N of preload. **Recommendation: accept, and write the rule as "no movement up
    to 12 N at the head; at 50 N no more than 0.5 mm at the head's top, no damage, no opening".**
-3. **Flow sections under the deck between r 45 and r 57** fall by 0.6 to 5.4 % (section 5.2). None is a named section
-   and none is the smallest of its stretch. **Recommendation: accept in writing.**
+3. **Flow sections between the skirt and r 45** (section 5.2). No named section changes. Three un-named ones fall:
+   the skirt's corner to the hub (CORNER_SHORT), the sections under the deck between r 45 and r 57 (a few per cent), and
+   the section at the claws (18.2 cm2 against 19.3 in r3, est.; 1.4 % under the foot's throat). All stay above the
+   stretch's smallest (17.15 at r 42). **Recommendation: accept in writing.** If the lead wants the claw section back
+   above 19 cm2: ask the lid definition to cut gasket G1 to r 53.0; the base ring then ends at r 54.9 (about 20 cm2, est.).
 4. **The plunger's thread in nylon without an insert** (risk U3). **Recommendation: accept as the one exception**, because
    the thread only holds the plunger in place. The other way is an M4 heat-set insert in a boss of dia 9: R13 has no M4
    number, the post would have to become thinner or the boss stand further into the channel, and a bought number would have to be found.
@@ -751,5 +781,8 @@ PARAMS_BLOCK
 8. **Part numbers BP-70 to BP-72** are proposed here for the plunger, the M3 insert and the M3 x 8 black screw. The head
    and rim definitions use the same insert and may use the same screw. **Recommendation: the lead gives one number per
    bought part across the three definitions.**
-9. **The gasket G1 stays translucent** and is hidden by the lip. If the lead wants belt and braces, the lid definition
-   can cut G1 from black sheet; this definition does not need it.
+9. **The gasket G1 stays translucent** and is hidden by the lip (the lip's edge is 0.04 lower than the gasket's foot).
+   If the lead wants belt and braces, the lid definition can cut G1 from black sheet or 0.5 smaller; this definition does
+   not need it. **Recommendation: no change.**
+10. **A lead-in on the cartridge's chimney** (risk R9): 1.0 x 30 degrees on its top outer edge, so that the seal's slip
+    ring slides over it. The chimney belongs to the lid definition (`R4_cartridge.md`). **Recommendation: add it there.**

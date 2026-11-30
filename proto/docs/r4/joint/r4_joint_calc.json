@@ -240,7 +240,7 @@
   "lever": 83.95677610803074,
   "M50": 2.035
  },
- "creep_mm": 0.07041036137655708,
+ "creep_mm": 0.08756814121664293,
  "strength": [
   [
    "collar, 4 x M3 insert (R4_head)",
@@ -407,91 +407,91 @@
   [
    "skirt wall above a foot (2.5 thick)",
    "lift",
-   "tension, 20 deg of wall",
-   0.285,
+   "tension, 16 deg of wall",
+   0.357,
    12.0,
-   42.06,
+   33.65,
    ""
   ],
   [
    "skirt wall above a foot",
    "lift",
-   "bending by the foot's moment 15 N x 3.70 mm (no help from the stop web counted)",
-   2.533,
+   "bending by the foot's moment 15 N x 3.70 mm (16 deg of wall; shelf, beam not counted)",
+   3.167,
    12.0,
-   4.74,
+   3.79,
    ""
   ],
   [
-   "foot at its root (3.0 x 20.6)",
+   "foot at its root (3.0 x 17.5)",
    "lift",
    "bending, load 2.45 mm from the wall",
-   1.19,
+   1.4,
    12.0,
-   10.09,
+   8.57,
    ""
   ],
   [
    "foot at its root",
    "lift, R1.0 root, Kt 1.5 (est.)",
    "peak",
-   1.784,
+   2.099,
    12.0,
-   6.72,
+   5.72,
    ""
   ],
   [
    "foot",
    "lift",
    "shear (1.5 F / A)",
-   0.364,
+   0.428,
    6.959999999999999,
-   19.11,
+   16.25,
    ""
   ],
   [
-   "seat face foot / lug (53.3 mm2 each)",
+   "seat face foot / lug (42.6 mm2 each)",
    "lift",
    "bearing",
-   0.281,
+   0.352,
    12.0,
-   42.64,
+   34.11,
    ""
   ],
   [
    "seat face foot / lug",
    "static weight 13.5 N",
    "bearing, long term",
-   0.084,
+   0.105,
    3.0,
-   35.59,
+   28.47,
    ""
   ],
   [
    "seat face foot / lug",
    "preload 20.6 N",
    "bearing, permanent",
-   0.129,
+   0.161,
    3.0,
-   23.3,
+   18.64,
    ""
   ],
   [
    "foot at its root",
    "preload 20.6 N",
    "bending, permanent",
-   0.544,
+   0.64,
    3.0,
-   5.51,
+   4.69,
    ""
   ],
   [
    "skirt wall above a foot",
    "preload 20.6 N",
    "bending, permanent",
-   1.159,
+   1.449,
    3.0,
-   2.59,
+   2.07,
    ""
   ],
   [
@@ -504,35 +504,35 @@
    ""
   ],
   [
-   "hub lug at its root (3.0 x 18.8, 6061)",
+   "hub lug at its root (3.0 x 15.1, 6061)",
    "lift",
    "bending, load 2.55 mm from the root",
-   1.353,
+   1.691,
    215.0,
-   158.93,
+   127.14,
    ""
   ],
   [
    "hub lug",
    "lift",
    "shear",
-   0.398,
+   0.497,
    124.69999999999999,
-   313.41,
+   250.72,
    ""
   ],
   [
-   "hub post (2.4 x 18.4, 6061)",
+   "hub post (2.4 x 14.7, 6061)",
    "lift",
    "tension + bending, load 3.75 mm from its mid plane",
-   3.518,
+   4.398,
    215.0,
-   61.11,
+   48.89,
    ""
   ],
   [
-   "stop web on the lug's flank (11.7 mm2)",
-   "5 N m on ONE web",
+   "stop block on the lug's flank (11.7 mm2)",
+   "5 N m on ONE block",
    "bearing",
    7.557,
    12.0,
@@ -540,8 +540,8 @@
    ""
   ],
   [
-   "stop web on the lug's flank",
-   "5 N m on three webs",
+   "stop block on the lug's flank",
+   "5 N m on three blocks",
    "bearing",
    2.519,
    12.0,
@@ -549,30 +549,30 @@
    ""
   ],
   [
-   "stop web as a rib from the wall (4.9 x 7.9)",
-   "5 N m on ONE web",
-   "bending (deck and foot not counted)",
-   6.756,
+   "stop block as a rib from the wall (7.9 x 4.9)",
+   "5 N m on ONE block",
+   "bending (deck and ring beam not counted)",
+   4.255,
    12.0,
-   1.78,
+   2.82,
    ""
   ],
   [
-   "stop web as a rib from the wall",
-   "0.8 N m twist, one web",
+   "stop block as a rib from the wall",
+   "0.8 N m twist, one block",
    "bending",
-   1.081,
+   0.681,
    12.0,
-   11.1,
+   17.63,
    ""
   ],
   [
    "lug end on the thick wall",
    "side 50 N on one lug",
-   "bearing (3.0 x 10 mm projected)",
-   1.667,
+   "bearing (3.0 x 8 mm projected)",
+   2.083,
    12.0,
-   7.2,
+   5.76,
    ""
   ],
   [

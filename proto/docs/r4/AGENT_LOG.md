@@ -70,3 +70,4 @@
 - 19:13 lens review joint (founder's eye, user's hands): mock-up pictures (jh_*.png) and hand numbers (jh_numbers.out) done and viewed; writing R4_joint_review_hands.md next (unfinished)
 - 19:13 D-head light and port: shroud reshaped after the first ray-cast (block to the floor, clear of D20/U5, web moved for the slide); sketches drawn; final ray-cast running, then B3 and the last commit
 - 19:14 closing revision rim: script rev B written (stadium boss 4.8 x 7.0, root R0.5, bay break 0.5, tolerances, fasteners.py screw, strength rows); next the definition text and the closing file (unfinished)
+- 19:15 D-joint definition: claw revised after a section check at the claws (16 deg lugs, lead shelf, stop block at lug level: 18.2 cm2 est. against 16.4); text updated; final check run in progress; next: insert pictures and final numbers, last read, finish

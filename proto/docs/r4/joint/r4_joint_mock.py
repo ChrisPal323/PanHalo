@@ -203,30 +203,31 @@ def drum_profile_r4():
 
 
 def zones():
-    """Angles (drum locked) of every joint feature, per lug: opening, foot, web, travel zone, and the closed arcs between."""
+    """Angles (drum locked) of every joint feature, per lug: opening, lead shelf, foot, stop block, travel zone, closed arc."""
     A, W = R4["lug_angles"], R4["lug_w_deg"]
-    T, sl, ww = R4["turn"], R4["open_slack"], R4["web_w_deg"]
+    T, sl, ww, fm = R4["turn"], R4["open_slack"], R4["web_w_deg"], R4["foot_margin"]
     zs = []
     for i, a in enumerate(A):
         h = W[i] / 2.0
         j = (i + 1) % len(A)
         nxt_open0 = a + ((A[j] - a) % 360.0) - T - W[j] / 2.0 - sl                    # where the next lug's opening starts
-        zs.append(dict(a=a, w=W[i], opening=(a - T - h - sl, a - T + h + sl), foot=(a - T + h + sl, a + h), web=(a + h, a + h + ww),
-                       zone=(a - T - h - sl, a + h), closed=(a + h + ww, nxt_open0)))
+        zs.append(dict(a=a, w=W[i], opening=(a - T - h - sl, a - T + h + sl), shelf=(a - T + h + sl, a - h - fm), foot=(a - h - fm, a + h),
+                       web=(a + h, a + h + ww), zone=(a - T - h - sl, a + h + ww), closed=(a + h + ww, nxt_open0)))
     return zs
 
 
 def drum_features():
     """The joint features of the lower drum as plain sectors (r0, r1, z0, z1, a0, a1, name): used for the solids AND for the
-    flow sections. Chamfers and fillets are added on the solids only."""
+    flow sections. Chamfers, fillets and the lead-in are added on the solids only."""
     f = []
     dk = P["deck_z0_outer"]
     f0, f1 = R4["foot_r"]
     fz0, fz1 = R4["foot_z"]
     (b0, b1), bzu = R4["beam"]
     for zn in zones():
+        f.append((R4["shelf_r"], f1 + 1.0, fz0, fz1, zn["shelf"][0], zn["shelf"][1], "shelf"))
         f.append((f0, f1 + 1.0, fz0, fz1, zn["foot"][0], zn["foot"][1], "foot"))
-        f.append((f0, f1 + 1.0, fz0, dk + 0.05, zn["web"][0], zn["web"][1], "web"))
+        f.append((f0, f1 + 1.0, fz1, dk + 0.05, zn["web"][0], zn["web"][1], "web"))
         f.append((R4["wall_r"], f1 + 0.05, fz1, bzu + 0.05, zn["zone"][0], zn["web"][0], "thick wall"))
         f.append((b0, b1 + 0.05, R4["rail_z"], bzu + 0.05, zn["closed"][0], zn["closed"][1], "rail"))
     return f
@@ -242,22 +243,27 @@ def build_drum_r4(with_cols=True):
     rr = R4["foot_root_R"]
     wr = R4["wall_r"]
     joint = []
+    zs = zones()
     for (r0, r1, z0, z1, a0, a1, name) in drum_features():
         if name == "foot":
-            # foot with the inner top chamfer, the R1 root at the thick wall and the lead-in at its leading (clockwise) end
+            # foot with the inner top chamfer and the R1 root at the thick wall
             k = rr * (1 - cos(radians(45)))
             fp = Profile("foot").pt(r0, z0).pt(r1, z0).pt(r1, z1 + rr).pt(wr, z1 + rr).arc((wr - k, z1 + k), (wr - rr, z1)).pt(r0 + fc, z1).pt(r0, z1 - fc)
             s = fp.revolve(a1 - a0, a0)
-            ld, la = R4["foot_lead"]
-            ym = 0.5 * (r0 + wr)
-            lead = cq.Solid.extrudeLinear(cq.Wire.makePolygon([V(r0 - 1, 0, z1 - ld), V(r0 - 1, radians(la) * ym, z1), V(r0 - 1, radians(la) * ym, z1 + 2), V(r0 - 1, -1.0, z1 + 2),
-                                                                V(r0 - 1, -1.0, z1 - ld)], close=True), [], V(r1 - r0 + 2, 0, 0)).rotate(O, Z, a0)
-            s = s.cut(lead)
         elif name == "thick wall":
             wp = Profile("thick wall").pt(r0, z0).pt(r1, z0 - R4["wall_lead"]).pt(r1, z1).pt(r0, z1)
             s = wp.revolve(a1 - a0, a0)
         else:
             s = sec(r0, r1, z0, z1, a0, a1)
+        if name in ("foot", "shelf"):
+            # lead-in: the top falls foot_lead[0] over foot_lead[1] degrees from the shelf's leading (clockwise) end
+            ld, la = R4["foot_lead"]
+            lead0 = [zn["shelf"][0] for zn in zs if zn["shelf"][0] - 1e-6 <= a0 <= zn["foot"][1]][0]
+            ym = 58.0
+            rl0 = R4["foot_r"][0]
+            lead = cq.Solid.extrudeLinear(cq.Wire.makePolygon([V(rl0 - 1, 0, z1 - ld), V(rl0 - 1, radians(la) * ym, z1), V(rl0 - 1, radians(la) * ym, z1 + 2), V(rl0 - 1, -1.0, z1 + 2),
+                                                                V(rl0 - 1, -1.0, z1 - ld)], close=True), [], V(r1 - rl0 + 2, 0, 0)).rotate(O, Z, lead0)
+            s = s.cut(lead)
         adds.append(s)
         joint.append(s)
     rb, db, zb0, zb1 = R4["boss"]
@@ -406,11 +412,10 @@ def clearance_table(hub, blk, drum, joint, bosses, glass, res):
     l0, l1 = R4["lug_r"]
     z0, z1 = R4["lug_z"]
     lug = sec(l0, l1, z0, z1, A0 - w / 2, A0 + w / 2)
-    foot = sec(f0, f1, fz0, fz1, zs[0]["foot"][0], zs[0]["foot"][1])
-    web = sec(f0, f1, fz0, P["deck_z0_outer"], zs[0]["web"][0], zs[0]["web"][1])
     add("foot top to lug underside, locked (the seat: contact)", z0 - fz1, "0 (contact)")
     add("  the same while riding 0.4 low (turning with the drum pressed down)", z0 - fz1 + 0.4, ">= 0.05 worst")
     add("lug top to the ring beam's underside (down stop)", R4["beam"][1] - z1, "0.40 nominal")
+    add("shelf and rail inner radius under the lug top's flat (r %.1f less the 0.6 chamfer): overlap" % l1, l1 - R4["lug_edge_chamfer"] - R4["shelf_r"], ">= 1.2 (0.8 with the drum 0.5 off centre)")
     add("lug outer end to the thick wall (radial)", R4["wall_r"] - l1, "0.50 nominal")
     add("foot inner end to the post face (radial)", f0 - R4["stem_r"][1], "0.60 nominal")
     d = min_distance(joint, blk)
@@ -567,6 +572,61 @@ def section_scan(rev, ds=0.02):
     return rows
 
 
+def _poly_area(pts):
+    s = 0.0
+    for i in range(len(pts)):
+        x0, y0 = pts[i]
+        x1, y1 = pts[(i + 1) % len(pts)]
+        s += x0 * y1 - x1 * y0
+    return abs(s) / 2.0
+
+
+def claw_section(rev):
+    """The section at the claws, with the fact that a locked claw closes its arc from the hub to the skirt (est.).
+    Open arcs: the cone from the skirt's inner corner (60.0, 2.3) to the nearest point of the hub. Arcs where a drum feature at
+    foot level reaches inward: the section from that feature's inner lower corner to the nearest point of the hub, if smaller.
+    Arcs where a lug (r4: with its post) stands behind the foot: closed. Plus the side panels under the feet through which
+    air leaves a closed arc sideways. r3: hook arcs pass air under the hook foot (foot z 2.0 over the flange)."""
+    up, low = walls(rev)
+    C = (P["skirt_r_in"], P["skirt_chamfer"][1])
+    g0, Q0 = _nearest(C, low)
+    per_deg = lambda p, q, g: g * 0.5 * (p[0] + q[0]) * pi / 180.0          # noqa: E731  mm2 per degree of arc
+    a0 = per_deg(C, Q0, g0)
+    rows, total = [], 0.0
+    if rev == "r4":
+        fz0 = R4["foot_z"][0]
+        K = (R4["shelf_r"], fz0)
+        gk, Qk = _nearest(K, low)
+        ak = min(a0, per_deg(K, Qk, gk))
+        post = (R4["stem_r"][1], fz0)
+        rim = (R4["base_ring_bevel"][0][0], R4["base_ring_bevel"][0][1])
+        deg_lug = deg_shelf = 0.0
+        panels = 0.0
+        for zn in zones():
+            deg_lug += zn["foot"][1] - zn["foot"][0]
+            deg_shelf += zn["shelf"][1] - zn["shelf"][0]
+            panels += _poly_area([C, Q0, Qk, K])                              # open arc -> shelf
+            panels += _poly_area([K, Qk, rim, post])                          # shelf -> closed (foot with lug and post)
+            panels += _poly_area([C, Q0, rim, post])                          # closed -> open (the stop block is above the foot's top)
+        deg_open = 360.0 - deg_lug - deg_shelf
+        total = deg_open * a0 + deg_shelf * ak + panels
+        rows = [("open arcs", deg_open, g0, deg_open * a0 / 100), ("lead shelves (corner r %.1f)" % K[0], deg_shelf, gk, deg_shelf * ak / 100),
+                ("feet under the lugs (closed by lug and post)", deg_lug, 0.0, 0.0), ("side panels under the feet, %d" % (3 * 3), 0.0, 0.0, panels / 100)]
+    else:
+        h = P["hooks"]
+        K = (h["foot_r"][0], h["foot_z"][0])
+        gk, Qk = _nearest(K, low)
+        ak = min(a0, per_deg(K, Qk, gk))
+        deg_hook = len(h["angles"]) * h["deg"]
+        leg_in = (h["leg_r"][0], h["foot_z"][0])
+        panels = 2 * len(h["angles"]) * _poly_area([C, Q0, Qk, K])
+        deg_open = 360.0 - deg_hook
+        total = deg_open * a0 + deg_hook * ak + panels
+        rows = [("open arcs", deg_open, g0, deg_open * a0 / 100), ("hook arcs (air passes under the hook foot, corner r %.1f)" % K[0], deg_hook, gk, deg_hook * ak / 100),
+                ("side panels, %d" % (2 * len(h["angles"])), 0.0, 0.0, panels / 100)]
+    return total / 100.0, rows, (g0, Q0)
+
+
 def occ_section(p, q, solids):
     """The same section cut on the solids: a 0.02 thick cone shell between p and q, minus the solids; open area in cm2."""
     t = 0.02
@@ -636,6 +696,14 @@ def flow_checks(hub4, drum4, res):
         d, q = _nearest(p, low)
         out("      under-skirt section at the foot's inner edge by the V4 formula, frit %.2f: %.2f cm2 (gap %.2f at r %.1f)" % (frit, 2 * pi * 0.5 * (p[0] + q[0]) * d / 100, d, p[0]))
         res["under_skirt_frit_%.2f" % frit] = 2 * pi * 0.5 * (p[0] + q[0]) * d / 100
+    out("  5b2. the section at the claws, counting that a locked claw closes its arc (est.; see claw_section()):")
+    res["claw_section"] = {}
+    for rev in ("r3", "r4"):
+        tot, rows, (g0, Q0) = claw_section(rev)
+        out("      %s: %.2f cm2   (skirt corner to the hub: %.2f mm, to (%.2f, %.2f))" % (rev, tot, g0, Q0[0], Q0[1]))
+        for nm, deg, gap, a in rows:
+            out("          %-62s %6.1f deg  gap %5.2f  %6.2f cm2" % (nm, deg, gap, a))
+        res["claw_section"][rev] = dict(total=round(tot, 3), rows=[(n, round(d, 2), round(g, 3), round(a, 3)) for n, d, g, a in rows])
     # 5c the same on the solids at three r4 sections (cone shells cut by the mock-up)
     out("  5c. the same sections cut on the r4 solids (0.02 mm cone shells minus hub and drum):")
     both = compound([hub4, drum4])

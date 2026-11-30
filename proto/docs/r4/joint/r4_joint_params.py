@@ -9,7 +9,7 @@ The model engineer copies R4 into proto/cad/p1/params_r4_joint.py (R4 = ...), no
 R4 = dict(
     # ---------------------------------------------------------------- hub M-H01 (machined 6061-T6, black anodise Type II)
     lug_angles=(90.0, 205.0, 330.0),   # kept from r3 (brief 10.8): three lug blocks, spans 115 / 125 / 120 deg
-    lug_w_deg=(26.0, 20.0, 20.0),      # block widths: the block at 90 deg is the KEY, 26 deg wide; the other two stay 20 deg (r3)
+    lug_w_deg=(22.0, 16.0, 16.0),      # post and lug widths: the block at 90 deg is the KEY, 22 deg wide; the other two 16 deg (15.8 mm at r 56.5)
     lug_r=(54.0, 58.5),                # the lug proper: it overhangs the block's post (face r 54.0) by 4.5; a turned relief under it
     lug_z=(5.3, 8.3),                  # lug 3.0 thick; underside z 5.3 = the hard seat of the drum's feet (+-0.05 to the hub top)
     lug_root_R=1.0,                    # fillet under the lug at r 54.0 (the turning tool's corner radius) [brief 10.17: >= 1.0]
@@ -25,19 +25,21 @@ R4 = dict(
     base_ring_bevel=((54.0, 0.27), (55.9, -2.17)),   # the flange top stays as r3 to (54.0, 0.27); from there a bevel falls to the ring's outer face
     lip_gap=0.60,                      # lip underside parallel to the glass, this far above it; its edge (z -2.47) is lower than the gasket's foot (z -2.43)
     # ---------------------------------------------------------------- lower drum M-FW01 (MJF PA12)
-    beam=((57.3, 60.0), 8.7),          # ring beam under the deck, all round: r, underside z (0.4 over the lug tops = the down stop)
+    beam=((56.6, 60.0), 8.7),          # ring beam under the deck, all round: r, underside z (0.4 over the lug tops = the down stop)
     beam_chamfer=0.5,                  # 45 deg on the beam's lower inner edge
     wall_r=59.0,                       # skirt inner face in the three travel zones, z 5.3 to 8.7 (wall 2.5 thick; 0.5 from the lug ends)
     wall_lead=1.0,                     # 45 deg lead-in at the thick wall's lower edge: (60.0, 4.3) to (59.0, 5.3)
-    foot_r=(54.6, 60.0),               # foot: inward ledge tied into the skirt wall; inner end 0.6 from the post
+    foot_r=(54.6, 60.0),               # foot: inward ledge tied into the skirt wall; inner end 0.6 from the post. Only under the locked lug
+    foot_margin=1.0,                   # the foot starts this many degrees before the locked lug's clockwise flank
+    shelf_r=56.6,                      # lead shelf between the opening and the foot: same z as the foot, but only from this radius to the wall
     foot_z=(2.3, 5.3),                 # 3.0 thick; underside at the top of the skirt's inner chamfer: the inlet section passes under it
-    open_slack=2.0,                    # an opening is the lug's width + 2 x this (deg): 24 deg for the 20 deg lugs, 30 deg for the key lug
-    # per lug of half width h (deg), from the block's centre, drum locked: opening -30-h-2 .. -30+h+2; foot -30+h+2 .. +h (stop face);
-    # stop web +h .. +h+5; closed arc (rail) from the web's end to the next opening
+    open_slack=2.0,                    # an opening is the lug's width + 2 x this (deg): 20 deg for the 16 deg lugs, 26 deg for the key lug
+    # per lug of half width h (deg), from the block's centre, drum locked: opening -30-h-2 .. -30+h+2; lead shelf -30+h+2 .. -h-1;
+    # foot -h-1 .. +h (stop face); stop block +h .. +h+8 (from the foot's top level up); closed arc (rail) from the block's end to the next opening
     foot_chamfer=0.6,                  # 0.6 x 45 deg on the foot's inner top edge (clears the lug's R1 root)
-    foot_lead=(0.5, 6.0),              # lead-in on the foot's top at its leading end: 0.5 down over 6 deg
+    foot_lead=(0.8, 8.0),              # lead-in on the shelf's top at its leading end: 0.8 down over 8 deg (the sponge can hold the drum 0.4 to 0.6 high at entry)
     foot_root_R=1.0,                   # fillet where the foot's top meets the thick wall [brief 10.17]
-    web_w_deg=5.0,                     # stop web: full height (foot underside to the deck), 5 deg = 4.9 mm thick at r 56.5
+    web_w_deg=8.0,                     # stop block: from the foot's top level (z 5.3) up into the deck, 8 deg = 7.9 mm thick at r 56.5; nothing below z 5.3
     rail_z=5.7,                        # in the three closed arcs the ring beam hangs down to this z: a lug cannot enter there
     turn=30.0,                         # degrees, clockwise seen from above to lock [brief 10.8, 10.17]
     boss=(48.3, 5.6, 4.15, 14.3),      # plunger boss: axis radius, diameter, lower face z (0.45 over the track), top z (bump on the deck)
@@ -67,7 +69,7 @@ R4 = dict(
 R3_CHANGED = dict(
     lug_r="(47.5, 55.5) -> R4['lug_r'] (54.0, 58.5), on a post and tongue",
     lug_z="(3.0, 4.2) -> R4['lug_z'] (5.3, 8.3)",
-    lug_w_deg="20.0 -> (26.0, 20.0, 20.0): the block at 90 deg is the key",
+    lug_w_deg="20.0 -> (22.0, 16.0, 16.0): the block at 90 deg is the key",
     hub_flange_r="54.0 -> 55.9 (base ring); the flange top line to (54.0, 0.27) is kept",
     hub_rim_t="1.2 -> replaced by the bevelled base ring and its lip",
     hooks="deleted (feet, webs, ring beam instead)",
@@ -76,5 +78,5 @@ R3_CHANGED = dict(
     seal_r="(35.5, 37.0) -> (35.9, 37.0)",
     sleeve_tube="foot z 5.9 -> 6.9",
     cols="head block and nut slot deleted; sleeve 5 x 9 -> flanged 5 x 3.70; screw M3 x 12 button -> M3 x 8 socket head; nut -> insert",
-    spanner="notch_r (48.0, 56.5) -> (48.0, 59.3); opening dia 96 and notch width 21 deg kept",
+    spanner="notch_r (48.0, 56.5) -> (48.0, 59.3); notch widths 21 deg -> 23 deg at 90, 17 deg at 205 and 330; opening dia 96 kept",
 )

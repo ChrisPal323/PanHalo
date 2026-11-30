@@ -58,15 +58,15 @@ R4 JOINT CALCULATIONS
   beyond that the drum tilts until the ring beam meets the lug top: play 0.40 mm (nominal) = 0.27 deg = 0.23 mm sideways at the head's top (z 54.6)
   beyond that the drum tilts until the ring beam meets the lug top: play 0.05 mm (least, worst print) = 0.03 deg = 0.03 mm sideways at the head's top (z 54.6)
   beyond that the drum tilts until the ring beam meets the lug top: play 0.75 mm (most, worst print) = 0.51 deg = 0.44 mm sideways at the head's top (z 54.6)
-  at 50 N the down stop then carries 18 N (nylon on the lug top, 24 mm2: 0.7 MPa) and each of the two feet up to 20 N
+  at 50 N the down stop then carries 18 N (nylon on the lug top, 21 mm2: 0.8 MPa) and each of the two feet up to 20 N
   with the 'rigid' setting the play is 0.10 mm on the steel plunger bodies: 0.08 deg, 0.07 mm at the head's top
   on a pan the whole lid (13.9 N) slides at mu x W = 8.3 N (mu 0.6) to 13.9 N (mu 1.0), or tips about the rim at about 14.9 N (10 in pan, r 128, push at 119 mm above the seat):
   so a lid that only sits on a pan cannot pass more than about 15 N sideways to the joint; the 50 N case needs the rim to be held.
 
 == D. STRENGTH, SECTION BY SECTION ==
   lifting case: 45 N on the feet, 49.4 N above them (shock factor 3 in the load); nylon limit 12 MPa in a shock [brief 10.15], yield 10 MPa at 130 C (est.)
-    stiffness: the 2.5 wall between foot and ring beam (3.4 long) turns 0.0230 rad under 15 N per foot at 130 C: the foot's inner end drops 0.101 mm (est., web not counted)
-    creep under the preload (6.9 N per foot, creep modulus 120 MPa, est.): wall turns 0.0263 rad, foot bends 0.0060 mm: the seat band sinks 0.070 mm; three plungers lose 1.6 N of 17.8 N (9 %). Stop web not counted: the real figure is smaller.
+    stiffness: the 2.5 wall between foot and ring beam (3.4 long) turns 0.0287 rad under 15 N per foot at 130 C: the foot's inner end drops 0.126 mm (est.; shelf and neighbouring wall not counted)
+    creep under the preload (6.9 N per foot, creep modulus 120 MPa, est.): wall turns 0.0328 rad, foot bends 0.0071 mm: the seat band sinks 0.088 mm; three plungers lose 2.0 N of 17.8 N (11 %). The neighbouring wall and the shelf are not counted: the real figure is smaller.
   element                                      case                           what                                                                           value   limit  factor
   collar, 4 x M3 insert (R4_head)              lift                           pull-out per insert (N against 200 N hot, est.)                                12.35   200.0    16.2  the head definition owns the collar
   neck wall dia 56 / 52                        lift                           tension                                                                         0.15    12.0    82.4  
@@ -86,25 +86,25 @@ R4 JOINT CALCULATIONS
   column screw M3 (stress area 5.03 mm2)       lift                           tension added to the clamp load (against 12.9 proof 970 MPa)                    2.46   970.0   395.0  
   columns, joint plane z 17                    side 50 N                      pull per column on the far side (N against 200 N), lever 75 mm                  9.60   200.0    20.8  
   column sleeve in its hole                    side 50 N                      bearing of 50 N / 4 on dia 5.0 x 2.7                                            0.93    12.0    13.0  
-  skirt wall above a foot (2.5 thick)          lift                           tension, 20 deg of wall                                                         0.29    12.0    42.1  
-  skirt wall above a foot                      lift                           bending by the foot's moment 15 N x 3.70 mm (no help from the stop web cou      2.53    12.0     4.7  
-  foot at its root (3.0 x 20.6)                lift                           bending, load 2.45 mm from the wall                                             1.19    12.0    10.1  
-  foot at its root                             lift, R1.0 root, Kt 1.5 (est.) peak                                                                            1.78    12.0     6.7  
-  foot                                         lift                           shear (1.5 F / A)                                                               0.36     7.0    19.1  
-  seat face foot / lug (53.3 mm2 each)         lift                           bearing                                                                         0.28    12.0    42.6  
-  seat face foot / lug                         static weight 13.5 N           bearing, long term                                                              0.08     3.0    35.6  
-  seat face foot / lug                         preload 20.6 N                 bearing, permanent                                                              0.13     3.0    23.3  
-  foot at its root                             preload 20.6 N                 bending, permanent                                                              0.54     3.0     5.5  
-  skirt wall above a foot                      preload 20.6 N                 bending, permanent                                                              1.16     3.0     2.6  
+  skirt wall above a foot (2.5 thick)          lift                           tension, 16 deg of wall                                                         0.36    12.0    33.6  
+  skirt wall above a foot                      lift                           bending by the foot's moment 15 N x 3.70 mm (16 deg of wall; shelf, beam n      3.17    12.0     3.8  
+  foot at its root (3.0 x 17.5)                lift                           bending, load 2.45 mm from the wall                                             1.40    12.0     8.6  
+  foot at its root                             lift, R1.0 root, Kt 1.5 (est.) peak                                                                            2.10    12.0     5.7  
+  foot                                         lift                           shear (1.5 F / A)                                                               0.43     7.0    16.2  
+  seat face foot / lug (42.6 mm2 each)         lift                           bearing                                                                         0.35    12.0    34.1  
+  seat face foot / lug                         static weight 13.5 N           bearing, long term                                                              0.11     3.0    28.5  
+  seat face foot / lug                         preload 20.6 N                 bearing, permanent                                                              0.16     3.0    18.6  
+  foot at its root                             preload 20.6 N                 bending, permanent                                                              0.64     3.0     4.7  
+  skirt wall above a foot                      preload 20.6 N                 bending, permanent                                                              1.45     3.0     2.1  
   plunger boss, blind end                      plunger fully compressed 10.2  bearing of the body's end (permanent)                                           1.12     3.0     2.7  
-  hub lug at its root (3.0 x 18.8, 6061)       lift                           bending, load 2.55 mm from the root                                             1.35   215.0   158.9  
-  hub lug                                      lift                           shear                                                                           0.40   124.7   313.4  
-  hub post (2.4 x 18.4, 6061)                  lift                           tension + bending, load 3.75 mm from its mid plane                              3.52   215.0    61.1  
-  stop web on the lug's flank (11.7 mm2)       5 N m on ONE web               bearing                                                                         7.56    12.0     1.6  
-  stop web on the lug's flank                  5 N m on three webs            bearing                                                                         2.52    12.0     4.8  
-  stop web as a rib from the wall (4.9 x 7.9)  5 N m on ONE web               bending (deck and foot not counted)                                             6.76    12.0     1.8  
-  stop web as a rib from the wall              0.8 N m twist, one web         bending                                                                         1.08    12.0    11.1  
-  lug end on the thick wall                    side 50 N on one lug           bearing (3.0 x 10 mm projected)                                                 1.67    12.0     7.2  
+  hub lug at its root (3.0 x 15.1, 6061)       lift                           bending, load 2.55 mm from the root                                             1.69   215.0   127.1  
+  hub lug                                      lift                           shear                                                                           0.50   124.7   250.7  
+  hub post (2.4 x 14.7, 6061)                  lift                           tension + bending, load 3.75 mm from its mid plane                              4.40   215.0    48.9  
+  stop block on the lug's flank (11.7 mm2)     5 N m on ONE block             bearing                                                                         7.56    12.0     1.6  
+  stop block on the lug's flank                5 N m on three blocks          bearing                                                                         2.52    12.0     4.8  
+  stop block as a rib from the wall (7.9 x 4.9 5 N m on ONE block             bending (deck and ring beam not counted)                                        4.25    12.0     2.8  
+  stop block as a rib from the wall            0.8 N m twist, one block       bending                                                                         0.68    12.0    17.6  
+  lug end on the thick wall                    side 50 N on one lug           bearing (3.0 x 8 mm projected)                                                  2.08    12.0     5.8  
   glass round the hole (3.0 mm, tempered)      side 50 N                      plate bending, beta 2.5 M / (a t2), a 140.5 (est.; the dome is stiffer)         4.70    40.0     8.5  40 MPa = design value for tempered soda-lime (est.)
   gasket G1 under the flange (r 50 to 54)      side 50 N                      pressure change at the edge (MPa against the clamp's 0.14, est.)                0.07     0.1     1.9  the gasket stays squeezed all round
   glass hanging from the hub and nut           lift                           plate bending, 1.5 W / t2 (est.; rim 14 N at the edge, glass 16 N)              4.90    40.0     8.2  
