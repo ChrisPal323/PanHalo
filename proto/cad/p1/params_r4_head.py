@@ -191,6 +191,38 @@ R4 = dict(
         hex_key=1.3,                       # 10.35 item 4
         bolt_part="M-G09",                 # 10.35 item 6
     ),
+    # =============================================== corrections after the independent check (head_check.md F1..F15) and the
+    # geometry audit (head_geometry_audit.md HG-1..HG-15), brief 10.38 and 10.40 (F-head corrections). These win over the
+    # copies above where they name the same thing.
+    fix=dict(
+        # ---- 1. bolt and its release (10.38 item 1, 10.40 item 1 = HG-1, F1, F2, HG-6, HG-12)
+        pinhole=(180.0, 45.15, 2.0),       # 10.38 item 1: dia 2.0 through the cap's side wall at the bolt slot's centre (cap frame, locked): angle, z (bolt's mid height), dia. Replaces release_hole (deleted with the bolt's tab and ramp)
+        rod=(1.5, 37.40),                  # release check: rod dia (1.3 hex key across corners 1.5), its tip radius with the bolt released (bolt tip 0.30 inside the latch pad's face r 37.70)
+        bolt_lug=(34.0, 38.6),             # HG-1: the bolt's outward stop is a lug under its inner end (r 33.0 to 34.0, full 5.0 width, down to z 38.6, 0.1 over the floor): its outer face meets the guide's back face r 34.0, a wall 3.4 thick (r 34.0 to 37.4). No roof, no 0.4 ledge
+        guide_r_in=34.0,                   # guide block r 34.0 to 37.4 (was 31.0 / 33.4): its back face is the lug's stop; 0.6 slit to the free tongue (HG-6)
+        guide_cutback=(36.9, 165.0, 181.0, 43.0, 46.5),   # F2: guide's outer face cut back to r 36.9 over the rod's path while the cap turns open (rod tip r 37.4 sweeps 180 -> 168 deg): r, from deg, to deg, z from, z to
+        rim_notch=(36.3, 163.0, 168.0, 43.0, 44.6),       # F2: the stepped rim wall (r 36.4-37.4) in the rod's path clockwise of the guide is notched to r 36.3 (else it would be 0.5 thin)
+        tongue=(32.2, 33.4, 41.5, 49.5, 20.0),            # F2: spring tongue as PRINTED (free): r from, r to (0.4 beyond the bolt's inner end r 33.0 = the preload: 0.3 N with the bolt out, est.), z from, z to, free length (mm, along r 32.8); rooted by an arm into the rim wall; the r3 root block that shortened it to 7.7 mm is deleted
+        # ---- 2. open USB port (10.40 item 2 and 6; F3, HG-2, HG-3 = F4)
+        window_stadium=True,               # F3: the shroud's window follows the shell's stadium (8.94 x 3.31, R 1.655) 0.15 off all round from y 36.85 to the face (was a rectangle: open corners)
+        port_wall_top=50.85,               # F3: cheeks, back web and fins up to z 50.85 (0.05 under the board's underside 50.90): no level line passes over them
+        back_fins=(4.40, 28.0, 29.3),      # F3: fins inside the channel at |x| 4.40 to 4.62, y 28.0 to 29.3 (behind the slid-forward socket's rear y 29.4)
+        block_solid_to_web=True,           # HG-2: the port block is solid back to the web (no sealed hollow)
+        brow_leadin_revolved=True,         # HG-3 / F4: the brow's 0.3 x 45 lead-in is a revolved cut (no fin)
+        marker_strip=(10.0, 10.0),         # F3 (b): the strips blackened by hand: board underside 10 mm wide over the socket, board edge 10 mm (x -5 to 5)
+        # ---- 3. the plate's support (10.38 item 2, F10)
+        sheet=(0.4, 13.0, 34.45, 0.4),     # tray floor sheet: thickness (on the board's top face), open inside this r (under the button), out to the inner wall, window clearance round every top-face part
+        pad=(2.0, 53.40, 10.0, (14.0, 30.0)),   # pads on the sheet: dia, top z (0.2 under the plate's underside 53.6), largest spacing, r range
+        # ---- 4. button (10.40 item 2 = HG-4, HG-7, F5, F6)
+        btn_section=((0, 53.55), (1.5, 53.55), (1.5, 53.60), (4.5, 53.60), (4.5, 53.65), (6.0, 53.65), (6.0, 53.80), (11.0, 53.80), (11.0, 52.80), (11.6, 52.80), (12.0, 53.20), (11.6, 53.60), (12.4, 54.6), (11.85, 54.6), (11.5, 54.25), (6.0, 54.25), (6.0, 54.1), (0, 54.1)),   # stiff centre r 0-4.5 (0.5); flexing ring 0.45 from r 4.5 to 11.0 (HG-7: was 0.30 from 4.5 to 6.0); skirt r 11.0-11.6 down to z 52.8 with a retaining bead 0.4 proud (r 12.0), 45 deg flanks, that snaps under the plate hole's lower edge (r 11.6, z 53.6)
+        btn_pull_est=(3.0, 8.0),           # est. pull to take the button out (N): bead 0.4 on r 11.8, TPU 95A, 45 deg flank
+        # ---- 5. thin places (10.40 items 3 and 4)
+        moat=(38.5, 39.0, 0.5),            # HG-5 / F7: capillary groove r 38.5 to 39.0, 0.5 deep: the lip outside it 1.0 wide (was 38.7-39.6: 0.40)
+        key_root_r=33.5,                   # HG-9: key block runs in to r 33.5 (was 34.0), so no 0.15 slit is left beside the floor screw's clearance
+        cover_flange=(8.4, 42.85, 46.0, 0.45),   # F8: anchor flange as an arc r 38.52 to 38.97 (0.45 constant), width, z from, z to (overlaps the stopper's round: no hairline)
+        cover_strap_t=0.6,                 # HG-8: strap 0.6 thick, bent to the cap's radius (r 38.52 to 39.12, only inside the notch)
+        skirt_0deg=(37.2, 38.2, 39.3, -33.0, 33.0),   # F13: black skirt on the base where the rim wall is open over the pack's end: r from, r to, z to, from deg, to deg (0.26 under the pack's lowest corner)
+    ),
 )
 
 OVERRIDE = dict(

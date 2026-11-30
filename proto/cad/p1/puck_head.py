@@ -121,26 +121,28 @@ def key_solid(K):
 
 
 def guide_and_tongue():
-    """Bolt guide (r 31.0-37.4, 168-192 deg) with its radial pocket and front roof; the spring tongue printed with it."""
-    r0, r1, a0, a1, z0, z1 = R["guide"]
+    """Bolt guide (r 34.0-37.4, 168-192 deg) with its radial pocket, open at the top and at the back; the spring tongue
+    printed with it (as printed: free, 0.4 into the bolt's place = its preload) and rooted 20 mm away in the rim wall.
+    F-head (10.38 item 1, 10.40 item 1): no roof; the bolt's lug stops on the guide's back face (3.4 thick); the outer face
+    is cut back where the release rod's tip passes when the cap is turned open (F2)."""
+    _, r1, a0, a1, z0, z1 = R["guide"]
+    X = R["fix"]
+    rg = X["guide_r_in"]
     la = R["latch_deg"]
     hw = R["guide_pocket_w"] / 2.0
-    tt, th, tl = R["spring_tongue"]
-    rt1 = R["bolt"][2]                                  # the tongue's outer face meets the bolt's inner end (r 33.0)
-    rt0 = rt1 - tt
-    zt0 = 41.5
+    rt0, rt1, zt0, zt1, tl = X["tongue"]
     a_free = la - degrees(hw / rt1)                     # free end just past the bolt's clockwise flank
-    a_root = a_free + degrees(tl / (rt0 + tt / 2))
-    g = sec(rt1 + 0.4, r1, z0 - 0.3, z1, a0, a1)        # guide body outside the tongue (0.4 behind it: room to bend)
-    g = fuse_all(g, [sec(r0, r1, z0 - 0.3, z1, a1 - 3.0, a1),                       # root block at the guide's ccw end
-                     sec(rt0, rt1, zt0, zt0 + th, a_free, a_root)])                 # tongue (1.2 x 8.0 x 20)
-    if a_root > a1:
-        g = g.fuse(sec(r0, R["base_rim_r_pad"] - 0.2, zt0, zt0 + th, a_root - 3.0, a_root))   # its root: an arm into the rim wall, above the spreader plate (a post on the floor hit it)
+    a_root = a_free + degrees(tl / (0.5 * (rt0 + rt1)))
+    g = sec(rg, r1, z0 - 0.3, z1, a0, a1)               # guide body: 0.6 behind the free tongue (HG-6)
+    g = fuse_all(g, [sec(rt0, rt1, zt0, zt1, a_free, a_root),                        # tongue 1.2 x 8.0, 20 free
+                     sec(rt0, R["base_rim_r_pad"] - 0.2, zt0, zt1, a_root - 3.0, a_root)])   # its root: an arm into the rim wall, above the spreader plate
     nx, ny = R["spreader_notch"]
     g = g.cut(box(-nx, 0.0, -20.0, 20.0, z0 - 1.0, Z_PLATE[1] + 0.1))                  # nothing of the guide inside x -30.5 at the plate's level
-    xin = -(r1 + 0.2)
-    cuts = [box(xin, -(r0 - 0.5), -hw, hw, R["bolt"][4] - 0.1, z1 + 0.5).cut(sec(36.6, 38.0, 50.0, z1 + 1, 170, 190)),   # pocket; front roof r 36.6-37.4 z 50.0-50.4 stays
-            box(-(37.75), -34.2, -hw, hw, Z_FLOOR_TOP, R["bolt"][4] - 0.05)]       # floor slot for the release tab (bolt out and in)
+    cr, ca0, ca1, cz0, cz1 = X["guide_cutback"]
+    nr, na0, na1, nz0, nz1 = X["rim_notch"]
+    cuts = [box(-(r1 + 0.2), -(rg - 0.5), -hw, hw, R["bolt"][4] - 0.1, z1 + 0.5),     # pocket 5.3 wide, open at the top and at the back
+            sec(cr, 39.0, cz0, cz1, ca0, ca1),                                         # F2: the rod's path while the cap turns open
+            sec(nr, 39.0, nz0, nz1, na0, na1)]
     return g, cuts
 
 
@@ -220,21 +222,20 @@ def build_base():
         cuts.append(cylinder(4.0, zu + bh, 50.0, x, y))                                 # room for the washer and the screw head (the key at 54.5 etc. stands beside it)
     for x, y in POSTS:
         cuts.append(F.insert_hole_cutter(M2_INSERT, x, y, z_open=R["post_top_z"] + 0.01, up=False, extra_depth=0.01))
-    rr, ra, rd = R["release_hole"]
-    cuts.append(cylinder(rd / 2, fz0 - 0.5, Z_FLOOR_TOP + 0.1, rr * cos(radians(ra)), rr * sin(radians(ra))))
-    cuts += gcuts
+    cuts += gcuts                                                                       # (the r4 rev B release hole in the foot is deleted: 10.38 item 1)
     body = cut_all(body, cuts)
     return body, pr
 
 
 # ============================================================================================ M-G09 latch bolt
 def build_bolt(pushed=0.0):
+    """M-G09: a plain block with a chamfered tip (10.38 item 1) and a lug under its inner end, the outward stop (HG-1)."""
     w, h, ri, rt, z0 = R["bolt"]
     zt = z0 + h
+    lr, lz = R["fix"]["bolt_lug"]
     body = box(-rt - 0.5, -ri, -w / 2, w / 2, z0, zt).intersect(cylinder(rt, z0 - 1, zt + 1))
-    step = box(-R["bolt_shoulder_r"] - 0.5, -ri, -w / 2, w / 2, zt - 0.01, zt + 0.4).intersect(cylinder(R["bolt_shoulder_r"], zt - 1, zt + 1))
-    tab = cq.Workplane("XZ").polyline([(-36.0, 40.45), (-36.0, 38.9), (-37.0, 38.9), (-37.45, 39.35), (-37.45, 40.45)]).close().extrude(w / 2, both=True).val()
-    b = fuse_all(body, [step, tab])
+    lug = box(-lr - 0.5, -ri, -w / 2, w / 2, lz, z0 + 0.01).intersect(cylinder(lr, lz - 1, z0 + 1))
+    b = body.fuse(lug)
     c = R["bolt_chamfer"]
     ch = cq.Workplane("XZ").polyline([(-rt - 0.5, zt - c - 0.5), (-rt + c + 0.5, zt + 0.5), (-rt - 0.5, zt + 0.5)]).close().extrude(w, both=True).val()
     b = b.cut(ch)
@@ -286,6 +287,22 @@ def grip_grooves():
     return out
 
 
+def pinhole(d=None, r0=38.9, r1=40.6):
+    """Release hole through the cap's side wall at the bolt slot's centre (cap frame, locked), radial (10.38 item 1)."""
+    a, z, dd = R["fix"]["pinhole"]
+    s = cq.Solid.makeCylinder((d or dd) / 2, r1 - r0, V(r0, 0, z), V(1, 0, 0))
+    return s.rotate(O, Z, a)
+
+
+def release_rod(tip_r=None, d=None):
+    """The 1.3 mm hex key (dia 1.5 over its corners) pushed in through the pinhole until its tip is at tip_r (check rows)."""
+    a, z, _ = R["fix"]["pinhole"]
+    dd, tr = R["fix"]["rod"]
+    tr = tip_r or tr
+    s = cq.Solid.makeCylinder((d or dd) / 2, 46.0 - tr, V(tr, 0, z), V(1, 0, 0))
+    return s.rotate(O, Z, a)
+
+
 def window_slot(gdeg, grow=0.0):
     """Slot through the chamfer in a lit arc: the band between two 45 deg lines square to the chamfer (light-port A2.3)."""
     lo, hi = 13.18 - grow, 16.0 + grow                  # z - r of the lower and the upper lip
@@ -327,7 +344,7 @@ def build_cap():
     cuts += [window_slot(g) for g in GROUPS]
     cuts += grip_grooves()
     body = cut_all(body, cuts)
-    for c in usb_cuts():                                                                 # overlapping tools: one at a time
+    for c in usb_cuts() + [pinhole()]:                                                   # overlapping tools: one at a time (the pinhole of 10.38 item 1 overlaps the bolt's slot)
         body = body.cut(c)
     return body, pr
 
