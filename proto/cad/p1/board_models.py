@@ -208,7 +208,7 @@ PKG = {
     "LED_0603_1608Metric": (lambda v: led0603(v), "1.6 x 0.8 x 1.1", "0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1)"),
     "SOT-323_SC-70": (lambda v: gull(2.0, 1.25, 1.0, [-0.65, 0.65], 0.65, 2.1, pins_b=[0.0], lw=0.3), "2.0 x 1.25 x 1.0, leads to 2.1", "JEDEC SC-70 (SOT-323), max height 1.1"),
     "SOT-23": (lambda v: gull(2.9, 1.3, 1.1, [-0.95, 0.95], 0.95, 2.4, pins_b=[0.0]), "2.9 x 1.3 x 1.1, leads to 2.4", "JEDEC TO-236 (SOT-23)"),
-    "SOT-23-6": (lambda v: gull(2.9, 1.6, 1.15, 3, 0.95, 2.8), "2.9 x 1.6 x 1.15, leads to 2.8", "JEDEC SOT-23-6 (USBLC6-2SC6 data sheet)"),
+    "SOT-23-6": (lambda v: gull(2.9, 1.6, 1.45, 3, 0.95, 2.8), "2.9 x 1.6 x 1.45, leads to 2.8", "SOT23-6L, USBLC6-2SC6 data sheet (A max 1.45)"),
     "SOT-23-8": (lambda v: gull(2.9, 1.6, 1.15, 4, 0.65, 2.8, lw=0.3), "2.9 x 1.6 x 1.15, leads to 2.8", "TI DCN (SOT-23-8) package drawing (INA219)"),
     "VSON-8_3.3x3.3mm_P0.65mm_NexFET": (lambda v: nolead(3.3, 3.3, 1.0, pads_y=4, pitch=0.65, pw=0.3), "3.3 x 3.3 x 1.0", "TI DQG/DNH SON 3.3 x 3.3 (CSD25402Q3A, CSD17581Q3A)"),
     "VQFN-16_3x3_BQ24075_Vias": (lambda v: nolead(3.0, 3.0, 0.8, 4, 4), "3.0 x 3.0 x 0.8", "TI RGT VQFN-16 (BQ24075)"),

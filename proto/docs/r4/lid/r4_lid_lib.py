@@ -69,9 +69,10 @@ def cyl_section_polys(shape, r, a0, a1, z0, z1):
         return []
     out = []
     for f in cut.Faces():
-        c = f.Center()
-        rc = (c.x ** 2 + c.y ** 2) ** 0.5
-        if abs(rc - (r + 0.01)) > 2e-3:                          # the outer cylindrical faces only
+        vr = [(v.X ** 2 + v.Y ** 2) ** 0.5 for v in f.Vertices()]
+        if f.geomType() != "CYLINDER" or not vr or sum(vr) / len(vr) < r + 0.005:    # the shell's outer cylindrical faces only
+            continue
+        if sum(1 for x in vr if abs(x - (r + 0.01)) < 2e-3) < 0.7 * len(vr):       # (a hole whose axis lies on the circle adds a corner or two off it)
             continue
         for w, hole in [(f.outerWire(), False)] + [(iw, True) for iw in f.innerWires()]:
             pts = []

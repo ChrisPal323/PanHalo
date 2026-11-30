@@ -1,0 +1,1618 @@
+[
+ {
+  "id": "BRD-01-E1",
+  "what": "E1 placed parts drawn (one named sub-shape each) = parts in the placement file",
+  "value": 121,
+  "limit": "121 (SIMPLIFIED_BUILD 2a)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-02-E1",
+  "what": "E1 parts NOT placed in the simplified build shown (released STEP has 18 of them)",
+  "value": 0,
+  "limit": "0",
+  "ok": true,
+  "note": "not shown: BZ1 C17 C25 C26 C27 C28 D21 F1 J1 Q9 R29 R47 R48 R49 R50 RT1 U6 U7"
+ },
+ {
+  "id": "BRD-03-E1",
+  "what": "E1 placed parts without a body",
+  "value": 0,
+  "limit": "0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-10-E1",
+  "what": "E1 board body: z range (underside, top)",
+  "value": "50.900..51.900",
+  "limit": "50.9..51.9 +-0.01",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-11-E1",
+  "what": "E1 board body: outline box x and y (outline note dia 74.6)",
+  "value": "74.60 x 74.60",
+  "limit": "<= 74.62, >= 74.20",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-12-E1",
+  "what": "E1 board body: holes, slots and notches kept (faces of the released outline)",
+  "value": 109,
+  "limit": "> 3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C1",
+  "what": "E1 C1 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C3",
+  "what": "E1 C3 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C4",
+  "what": "E1 C4 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C6",
+  "what": "E1 C6 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C7",
+  "what": "E1 C7 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C8",
+  "what": "E1 C8 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C9",
+  "what": "E1 C9 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C10",
+  "what": "E1 C10 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C11",
+  "what": "E1 C11 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C12",
+  "what": "E1 C12 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C13",
+  "what": "E1 C13 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C14",
+  "what": "E1 C14 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C15",
+  "what": "E1 C15 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C16",
+  "what": "E1 C16 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C18",
+  "what": "E1 C18 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C20",
+  "what": "E1 C20 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C21",
+  "what": "E1 C21 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C22",
+  "what": "E1 C22 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C23",
+  "what": "E1 C23 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-C24",
+  "what": "E1 C24 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D1",
+  "what": "E1 D1 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D2",
+  "what": "E1 D2 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D3",
+  "what": "E1 D3 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D4",
+  "what": "E1 D4 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D5",
+  "what": "E1 D5 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D6",
+  "what": "E1 D6 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D7",
+  "what": "E1 D7 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D8",
+  "what": "E1 D8 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D9",
+  "what": "E1 D9 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D10",
+  "what": "E1 D10 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D11",
+  "what": "E1 D11 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D12",
+  "what": "E1 D12 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D13",
+  "what": "E1 D13 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D14",
+  "what": "E1 D14 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D15",
+  "what": "E1 D15 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D16",
+  "what": "E1 D16 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D17",
+  "what": "E1 D17 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-D18",
+  "what": "E1 D18 LED_0603_1608Metric (top face) height above its face",
+  "value": 1.1,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-F2",
+  "what": "E1 F2 Fuse_1206_3216Metric (top face) height above its face",
+  "value": 0.55,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-L1",
+  "what": "E1 L1 L_1008_2520Metric (top face) height above its face",
+  "value": 1.2,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-Q1",
+  "what": "E1 Q1 VSON-8_3.3x3.3mm_P0.65mm_Nex (top face) height above its face",
+  "value": 1.0,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-Q2",
+  "what": "E1 Q2 VSON-8_3.3x3.3mm_P0.65mm_Nex (top face) height above its face",
+  "value": 1.0,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-Q4",
+  "what": "E1 Q4 SOT-323_SC-70 (top face) height above its face",
+  "value": 1.0,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-Q5",
+  "what": "E1 Q5 SOT-323_SC-70 (top face) height above its face",
+  "value": 1.0,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-Q6",
+  "what": "E1 Q6 SOT-323_SC-70 (top face) height above its face",
+  "value": 1.0,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-Q7",
+  "what": "E1 Q7 SOT-323_SC-70 (top face) height above its face",
+  "value": 1.0,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-Q8",
+  "what": "E1 Q8 SOT-323_SC-70 (top face) height above its face",
+  "value": 1.0,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-Q10",
+  "what": "E1 Q10 SOT-323_SC-70 (top face) height above its face",
+  "value": 1.0,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-Q12",
+  "what": "E1 Q12 SOT-323_SC-70 (top face) height above its face",
+  "value": 1.0,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-Q13",
+  "what": "E1 Q13 SOT-323_SC-70 (top face) height above its face",
+  "value": 1.0,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R1",
+  "what": "E1 R1 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R2",
+  "what": "E1 R2 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R3",
+  "what": "E1 R3 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R4",
+  "what": "E1 R4 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R5",
+  "what": "E1 R5 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R6",
+  "what": "E1 R6 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R7",
+  "what": "E1 R7 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R8",
+  "what": "E1 R8 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R9",
+  "what": "E1 R9 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R10",
+  "what": "E1 R10 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R11",
+  "what": "E1 R11 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R12",
+  "what": "E1 R12 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R15",
+  "what": "E1 R15 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R16",
+  "what": "E1 R16 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R17",
+  "what": "E1 R17 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R18",
+  "what": "E1 R18 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R19",
+  "what": "E1 R19 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R20",
+  "what": "E1 R20 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R21",
+  "what": "E1 R21 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R22",
+  "what": "E1 R22 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R23",
+  "what": "E1 R23 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R25",
+  "what": "E1 R25 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R26",
+  "what": "E1 R26 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R27",
+  "what": "E1 R27 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R28",
+  "what": "E1 R28 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R30",
+  "what": "E1 R30 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R31",
+  "what": "E1 R31 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R32",
+  "what": "E1 R32 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R33",
+  "what": "E1 R33 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R34",
+  "what": "E1 R34 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R35",
+  "what": "E1 R35 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R37",
+  "what": "E1 R37 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R38",
+  "what": "E1 R38 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R39",
+  "what": "E1 R39 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R40",
+  "what": "E1 R40 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R41",
+  "what": "E1 R41 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R43",
+  "what": "E1 R43 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R44",
+  "what": "E1 R44 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R45",
+  "what": "E1 R45 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R46",
+  "what": "E1 R46 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R101",
+  "what": "E1 R101 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R102",
+  "what": "E1 R102 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R103",
+  "what": "E1 R103 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R104",
+  "what": "E1 R104 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R105",
+  "what": "E1 R105 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R106",
+  "what": "E1 R106 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R107",
+  "what": "E1 R107 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R108",
+  "what": "E1 R108 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R109",
+  "what": "E1 R109 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R110",
+  "what": "E1 R110 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R111",
+  "what": "E1 R111 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R112",
+  "what": "E1 R112 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R113",
+  "what": "E1 R113 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R114",
+  "what": "E1 R114 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R115",
+  "what": "E1 R115 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R116",
+  "what": "E1 R116 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R117",
+  "what": "E1 R117 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-R118",
+  "what": "E1 R118 R_0603_1608Metric (top face) height above its face",
+  "value": 0.45,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-SW1",
+  "what": "E1 SW1 SW_Push_1P1T_XKB_TS-1187A (top face) height above its face",
+  "value": 1.5,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-U2",
+  "what": "E1 U2 VQFN-16_3x3_BQ24075_Vias (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-U3",
+  "what": "E1 U3 Texas_DRC0010J_NoVias (top face) height above its face",
+  "value": 1.0,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-U4",
+  "what": "E1 U4 QFN-24-1EP_4x4mm_P0.5mm_EP2. (top face) height above its face",
+  "value": 0.75,
+  "limit": "<= 2.70",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E1-pack",
+  "what": "E1 underside parts over the pack (|y| < 21.9): tallest",
+  "value": 0.35,
+  "limit": "<= 0.45 (outline note: RT2, TH1 0.4)",
+  "ok": true,
+  "note": "RT2 0.35 TH1 0.35"
+ },
+ {
+  "id": "BRD-20-E1",
+  "what": "E1 drawn bodies vs released STEP bodies: largest centre offset in plan",
+  "value": 0.22,
+  "limit": "<= 0.5",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-21-E1",
+  "what": "E1 drawn bodies vs released STEP bodies: largest height difference (drawn - STEP)",
+  "value": 0.235,
+  "limit": "within +-0.35",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-30-E1",
+  "what": "E1 solder mask colour (brief 10.20: head black, fan green)",
+  "value": "0.07 0.07 0.08",
+  "limit": "0.07 0.07 0.08",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-31-E1",
+  "what": "E1 gold (ENIG) pads drawn where visible (fan: bare ring + 6 hole pads; head: none visible)",
+  "value": 0,
+  "limit": "0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-32-E1",
+  "what": "E1 LED lens colours follow the parts list (12 white, 3 amber, 3 red)",
+  "value": 0,
+  "limit": "0 wrong",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-33-E1",
+  "what": "E1 parts left in a default grey",
+  "value": 0,
+  "limit": "0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-40-E1",
+  "what": "E1 every solid valid (456 solids)",
+  "value": 0,
+  "limit": "0 invalid",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-41-E1",
+  "what": "E1 mass kept (fixed, board with parts)",
+  "value": 14.0,
+  "limit": "14.0 g",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-42-E1",
+  "what": "E1 whole board z range (r3: head 45.31..53.40 with the unplaced J1; fan 29.00..36.10)",
+  "value": "46.20..53.40",
+  "limit": "inside r3 +-0.1",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-01-E2",
+  "what": "E2 placed parts drawn (one named sub-shape each) = parts in the placement file",
+  "value": 59,
+  "limit": "59 (SIMPLIFIED_BUILD 2a)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-02-E2",
+  "what": "E2 parts NOT placed in the simplified build shown (released STEP has 22 of them)",
+  "value": 0,
+  "limit": "0",
+  "ok": true,
+  "note": "not shown: C26 C27 C28 C29 C30 C31 C32 C33 C34 J6 R23 R24 R25 R26 R27 R28 R29 R30 R31 RT1 U5 U6"
+ },
+ {
+  "id": "BRD-03-E2",
+  "what": "E2 placed parts without a body",
+  "value": 0,
+  "limit": "0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-10-E2",
+  "what": "E2 board body: z range (underside, top)",
+  "value": "30.600..31.600",
+  "limit": "30.6..31.6 +-0.01",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-11-E2",
+  "what": "E2 board body: outline box x and y (outline note dia 50.0)",
+  "value": "49.84 x 50.00",
+  "limit": "<= 50.02, >= 49.60",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-12-E2",
+  "what": "E2 board body: holes, slots and notches kept (faces of the released outline)",
+  "value": 74,
+  "limit": "> 3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C1",
+  "what": "E2 C1 C_1206_3216Metric (top face) height above its face",
+  "value": 1.6,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C2",
+  "what": "E2 C2 C_1206_3216Metric (top face) height above its face",
+  "value": 1.6,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C3",
+  "what": "E2 C3 C_0402_1005Metric (top face) height above its face",
+  "value": 0.5,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C4",
+  "what": "E2 C4 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C5",
+  "what": "E2 C5 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C6",
+  "what": "E2 C6 C_0402_1005Metric (top face) height above its face",
+  "value": 0.5,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C7",
+  "what": "E2 C7 C_0402_1005Metric (bottom face) height above its face",
+  "value": 0.5,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C8",
+  "what": "E2 C8 C_0402_1005Metric (bottom face) height above its face",
+  "value": 0.5,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C9",
+  "what": "E2 C9 C_1206_3216Metric (top face) height above its face",
+  "value": 1.6,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C10",
+  "what": "E2 C10 C_1206_3216Metric (top face) height above its face",
+  "value": 1.6,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C11",
+  "what": "E2 C11 C_1206_3216Metric (top face) height above its face",
+  "value": 1.6,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C12",
+  "what": "E2 C12 C_0603_1608Metric (top face) height above its face",
+  "value": 0.8,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C13",
+  "what": "E2 C13 C_0603_1608Metric (bottom face) height above its face",
+  "value": 0.8,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C14",
+  "what": "E2 C14 C_0402_1005Metric (bottom face) height above its face",
+  "value": 0.5,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C15",
+  "what": "E2 C15 C_0402_1005Metric (top face) height above its face",
+  "value": 0.5,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C16",
+  "what": "E2 C16 C_1206_3216Metric (top face) height above its face",
+  "value": 1.6,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C17",
+  "what": "E2 C17 C_1206_3216Metric (bottom face) height above its face",
+  "value": 1.6,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C19",
+  "what": "E2 C19 C_0402_1005Metric (top face) height above its face",
+  "value": 0.5,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C20",
+  "what": "E2 C20 C_1206_3216Metric (top face) height above its face",
+  "value": 1.6,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C21",
+  "what": "E2 C21 C_1206_3216Metric (bottom face) height above its face",
+  "value": 1.6,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C22",
+  "what": "E2 C22 C_0402_1005Metric (top face) height above its face",
+  "value": 0.5,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C23",
+  "what": "E2 C23 C_0805_2012Metric (top face) height above its face",
+  "value": 1.25,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C24",
+  "what": "E2 C24 C_0402_1005Metric (top face) height above its face",
+  "value": 0.5,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-C25",
+  "what": "E2 C25 C_0805_2012Metric (top face) height above its face",
+  "value": 1.25,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-J1",
+  "what": "E2 J1 WAGO_2060-453_998-404 (top face) height above its face",
+  "value": 4.5,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-J2",
+  "what": "E2 J2 WAGO_2060-452_998-404 (top face) height above its face",
+  "value": 4.5,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-J3",
+  "what": "E2 J3 WAGO_2060-452_998-404 (top face) height above its face",
+  "value": 4.5,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-J4",
+  "what": "E2 J4 Molex_PicoBlade_53261-0671_T (top face) height above its face",
+  "value": 3.4,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-J5",
+  "what": "E2 J5 Molex_PicoBlade_53261-0571_T (top face) height above its face",
+  "value": 3.4,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-L1",
+  "what": "E2 L1 L_Sunlord_MWSA0603S (top face) height above its face",
+  "value": 2.8,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-Q1",
+  "what": "E2 Q1 SOT-23 (bottom face) height above its face",
+  "value": 1.1,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-Q2",
+  "what": "E2 Q2 SOT-23 (bottom face) height above its face",
+  "value": 1.1,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-Q3",
+  "what": "E2 Q3 SOT-23 (bottom face) height above its face",
+  "value": 1.1,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R1",
+  "what": "E2 R1 R_0402_1005Metric (top face) height above its face",
+  "value": 0.35,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R2",
+  "what": "E2 R2 R_0402_1005Metric (bottom face) height above its face",
+  "value": 0.35,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R3",
+  "what": "E2 R3 R_0402_1005Metric (bottom face) height above its face",
+  "value": 0.35,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R4",
+  "what": "E2 R4 R_0402_1005Metric (bottom face) height above its face",
+  "value": 0.35,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R5",
+  "what": "E2 R5 R_0402_1005Metric (bottom face) height above its face",
+  "value": 0.35,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R6",
+  "what": "E2 R6 R_0402_1005Metric (top face) height above its face",
+  "value": 0.35,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R7",
+  "what": "E2 R7 R_0603_1608Metric (bottom face) height above its face",
+  "value": 0.45,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R8",
+  "what": "E2 R8 R_0402_1005Metric (bottom face) height above its face",
+  "value": 0.35,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R9",
+  "what": "E2 R9 R_0402_1005Metric (bottom face) height above its face",
+  "value": 0.35,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R10",
+  "what": "E2 R10 R_0402_1005Metric (bottom face) height above its face",
+  "value": 0.35,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R11",
+  "what": "E2 R11 R_0402_1005Metric (bottom face) height above its face",
+  "value": 0.35,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R12",
+  "what": "E2 R12 R_1206_3216Metric (bottom face) height above its face",
+  "value": 0.55,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R13",
+  "what": "E2 R13 R_1206_3216Metric (top face) height above its face",
+  "value": 0.55,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R14",
+  "what": "E2 R14 R_0402_1005Metric (top face) height above its face",
+  "value": 0.35,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R15",
+  "what": "E2 R15 R_0402_1005Metric (top face) height above its face",
+  "value": 0.35,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R16",
+  "what": "E2 R16 R_0402_1005Metric (top face) height above its face",
+  "value": 0.35,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R17",
+  "what": "E2 R17 R_0402_1005Metric (top face) height above its face",
+  "value": 0.35,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R18",
+  "what": "E2 R18 R_0402_1005Metric (top face) height above its face",
+  "value": 0.35,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R19",
+  "what": "E2 R19 R_0402_1005Metric (top face) height above its face",
+  "value": 0.35,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R20",
+  "what": "E2 R20 R_0402_1005Metric (top face) height above its face",
+  "value": 0.35,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R21",
+  "what": "E2 R21 R_0402_1005Metric (bottom face) height above its face",
+  "value": 0.35,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-R22",
+  "what": "E2 R22 R_0402_1005Metric (bottom face) height above its face",
+  "value": 0.35,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-U1",
+  "what": "E2 U1 TI_RGF0040E_MCF8316A (top face) height above its face",
+  "value": 0.9,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-U2",
+  "what": "E2 U2 TPS61088_RHL-20 (top face) height above its face",
+  "value": 0.9,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-U3",
+  "what": "E2 U3 TPS2596_DDA-8 (top face) height above its face",
+  "value": 1.6,
+  "limit": "<= 4.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-U4",
+  "what": "E2 U4 SOT-23-8 (bottom face) height above its face",
+  "value": 1.15,
+  "limit": "<= 3.40",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-H-E2-ring",
+  "what": "E2 underside parts lie on the ring r 15.5 to 24.3 (outline note; corner radii of each body box)",
+  "value": 0,
+  "limit": "0 outside (+-0.3)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-20-E2",
+  "what": "E2 drawn bodies vs released STEP bodies: largest centre offset in plan",
+  "value": 0.0,
+  "limit": "<= 0.5",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-21-E2",
+  "what": "E2 drawn bodies vs released STEP bodies: largest height difference (drawn - STEP)",
+  "value": -0.095,
+  "limit": "within +-0.35",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-30-E2",
+  "what": "E2 solder mask colour (brief 10.20: head black, fan green)",
+  "value": "0.09 0.40 0.19",
+  "limit": "0.09 0.40 0.19",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-31-E2",
+  "what": "E2 gold (ENIG) pads drawn where visible (fan: bare ring + 6 hole pads; head: none visible)",
+  "value": 7,
+  "limit": "7",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-33-E2",
+  "what": "E2 parts left in a default grey",
+  "value": 0,
+  "limit": "0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-40-E2",
+  "what": "E2 every solid valid (257 solids)",
+  "value": 0,
+  "limit": "0 invalid",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-41-E2",
+  "what": "E2 mass kept (fixed, board with parts)",
+  "value": 11.1,
+  "limit": "11.1 g",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "BRD-42-E2",
+  "what": "E2 whole board z range (r3: head 45.31..53.40 with the unplaced J1; fan 29.00..36.10)",
+  "value": "29.00..36.10",
+  "limit": "inside r3 +-0.1",
+  "ok": true,
+  "note": ""
+ }
+]
