@@ -92,3 +92,4 @@
 - 19:31 closing revision rim: FINISHED. R4_rim.md is revision B, closed; script re-run 66 rows 54 ok 0 failed; sketches looked at; R4_rim_closing.md has every finding's decision and 7 points for the lead (purchase line 12 opaque x 2, tolerances in the quote, fasteners.csk_seat)
 - 19:32 M-rim model: started; reading definition rev B, closing note, brief 10.30, model files
 - 19:35 lens review cart (strength, physics, tolerances): own scripts cp_calc.py (pressure, lip, thermal, strength, hold, life, temps) and cp_geom.py (r3 cap and basket probed) written; next the review text (unfinished)
+- 19:38 lens review cart (founder's eye, user's hands): review text written (17 findings, 6 MAJOR: one-tab pull wedges the cup, spokes under a thumb, basket pull greasy, tell-tale notch, two cartridges in two files, no picture of the cartridge); notch pictures still rendering (unfinished)
