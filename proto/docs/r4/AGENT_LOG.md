@@ -14,3 +14,4 @@
 - 17:39 R11 purchase links: evidence for all lines done; next rewrite PURCHASE_LIST.md and csv
 - 17:41 R12 food-safe filter: sections 1-6 written, products csv (33 lines); committing
 - 17:41 R12 food-safe filter: finished and pushed (5b46cfa); lead to rule on media, 20 h life, honeycomb carbon, product frame
+- 17:41 R11 purchase links: finished. PURCHASE_LIST.md and purchase_list.csv rewritten (exact links, search-result confirmation only; fasteners 5-8, filter 18-19, ring 30 left to r4 design)
