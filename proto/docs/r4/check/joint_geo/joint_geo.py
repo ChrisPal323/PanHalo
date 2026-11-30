@@ -217,7 +217,7 @@ def run_holes():
             occ = []
             bb = core.BoundingBox()
             for q in rows:
-                if q is r:
+                if q is r or q["module"] in ("lid_tools", "lid_cartridge"):     # tools are not placed in the assembly
                     continue
                 qb = q["shape"].BoundingBox()
                 if qb.xmin > bb.xmax or qb.xmax < bb.xmin or qb.ymin > bb.ymax or qb.ymax < bb.ymin or qb.zmin > bb.zmax or qb.zmax < bb.zmin:
@@ -290,7 +290,7 @@ def run_fasteners():
     def common(s, skip):
         c = {}
         for q in others:
-            if key(q) in skip:
+            if key(q) in skip or q["module"] == "lid_tools":          # tools are not placed in the assembly
                 continue
             try:
                 v = s.intersect(q["shape"]).Volume()
@@ -496,6 +496,73 @@ def run_text():
     out["solids"], out["shells"] = len(T01.Solids()), [len(s.Shells()) for s in T01.Solids()]
     print(json.dumps(out, indent=1, default=float))
     save("text.json", out)
+
+
+# --------------------------------------------------------------------------------------------------------------- pictures
+GREY, DARK, BLUE, ORANGE, GREEN = (0.72, 0.72, 0.74, 1), (0.35, 0.35, 0.38, 1), (0.45, 0.6, 0.85, 1), (0.95, 0.6, 0.25, 1), (0.5, 0.8, 0.5, 1)
+
+
+def clip(shape, at, half):
+    """The shape inside a box of +-half (mm) round at = (r, deg, z)."""
+    from lib import box
+    r, a, z = at
+    x, y = r * math.cos(math.radians(a)), r * math.sin(math.radians(a))
+    return shape.intersect(box(x - half, x + half, y - half, y + half, z - half, z + half))
+
+
+PICS = [
+    # name, parts (key, colour), centre (r, deg, z), clip half, elev, azim offset from the radial view, half_w, title
+    ("jg_01_hub_lug_flake", [("M-H01:hub", GREY)], (54.7, 100.8, 5.3), 5.0, 25, 0, 4.0, "M-H01 hub, key block at 90 deg, lug's counter-clockwise end (r 54.7, 101 deg, z 5.35), seen from outside"),
+    ("jg_02_hub_lug_flake_below", [("M-H01:hub", GREY)], (54.7, 100.8, 5.3), 5.0, -35, 0, 4.0, "M-H01 hub, the same place from outside below (lug underside z 5.3)"),
+    ("jg_03_hub_tongue_crack", [("M-H01:hub", GREY)], (51.65, 216.0, 1.1), 4.0, 40, 0, 3.0, "M-H01 hub, block at 205 deg: tongue end against the post foot (r 51.65, 216 deg, z 1.0)"),
+    ("jg_04_hub_crack_320", [("M-H01:hub", GREY)], (51.63, 320.0, 1.2), 4.0, 40, 0, 3.0, "M-H01 hub, block at 330 deg: clockwise post flank foot (r 51.6, 320 deg, z 1.1)"),
+    ("jg_05_pilot_rim_knife", [("M-F02:pilot-sleeve", GREY)], (38.6, 8.0, 9.8), 3.0, 75, 0, 2.5, "M-F02 pilot sleeve from above: the flat at 0 deg (left) runs out on the rim r 38.7-39.1 (0.4 wall) in a 10.9 deg knife edge at 11 deg"),
+    ("jg_06_drum_catch", [("M-FW01:lower-drum", GREY), ("M-F02:pilot-sleeve", BLUE)], (38.8, 60.0, 8.2), 4.0, -30, 0, 3.5, "M-FW01 catch at 60 deg (grey, 0.60 thick, z 7.85-8.45) under the pilot sleeve's flange (blue), from inside below"),
+    ("jg_07_drum_crack_78", [("M-FW01:lower-drum", GREY)], (59.2, 78.2, 5.0), 4.0, 20, 180, 3.0, "M-FW01 key opening at 78 deg: 0.05 crack at the thick wall's lead-in (r 59.2, z 5.0), from inside"),
+    ("jg_08_drum_stub_cone", [("M-FW01:lower-drum", GREY)], (55.8, 124.6, 13.7), 4.0, 10, 180, 3.0, "M-FW01 column stub at 125 deg: 0.07 crack between the stub's cone and the wall (r 55.8, z 13.7), from inside"),
+    ("jg_09_lock_from_cook", [("M-T01:drum-top", GREY)], (48.0, 270.0, 26.5), 9.0, 60, 0, 9.0, "M-T01 engraved LOCK and arrow, seen by the cook from the -y side"),
+    ("jg_10_index_mark", [("M-T01:drum-top", GREY)], (55.5, 60.0, 26.5), 5.0, 60, 0, 4.0, "M-T01 index triangle at 60 deg (r 57.0 tip), from outside above"),
+    ("jg_11_neck_r28_edge", [("M-T01:drum-top", GREY)], (28.0, 218.5, 30.3), 4.0, 0, 180, 3.0, "M-T01 at r 28, 218 deg, z 30.35: small edge 0.004 under the neck foot, from the axis side"),
+]
+
+
+def run_pictures():
+    import renders_simple as R
+    from review.r4_tools import picture
+    want = [x for x in os.environ.get("JG_ONLY", "").split(",") if x]
+    by = {key(r): r for r in load("r4")}
+    pd = os.path.join(HERE, "png")
+    os.makedirs(pd, exist_ok=True)
+    for name, ks, (r, a, z), half, elev, daz, hw, title in PICS:
+        if want and name not in want:
+            continue
+        its = []
+        for k, col in ks:
+            s = clip(by[k]["shape"], (r, a, z), half)
+            if s.Volume() > 1e-6:
+                its.append((s, col))
+        x, y = r * math.cos(math.radians(a)), r * math.sin(math.radians(a))
+        az = (a + daz) % 360.0                      # renders_simple azim: the view from that side
+        picture(its, os.path.join(pd, name + ".png"), elev=elev, azim=az, title=title, centre=(x, y, z), half_w=hw, tol=0.005, ang=0.05)
+        print("  %s" % name, flush=True)
+
+
+def run_sections():
+    import geom_tools as G
+    by = {key(r): r for r in load("r4")}
+    pd = os.path.join(HERE, "png")
+    S = [("jg_s1_hub_101deg", [("M-H01:hub", DARK), ("M-FW01:lower-drum", ORANGE)], 100.85, (50.0, 61.0, 0.0, 9.5), "Section at 100.85 deg: hub (dark) lug end and drum (orange), locked"),
+         ("jg_s2_hub_216deg", [("M-H01:hub", DARK)], 215.65, (46.0, 56.0, -1.0, 6.0), "Section of the hub at 215.65 deg: tongue end, post foot, R3.0 round"),
+         ("jg_s3_pilot_60deg", [("M-F02:pilot-sleeve", BLUE), ("M-FW01:lower-drum", ORANGE), ("M-H01:hub", DARK)], 60.0, (33.0, 42.0, 0.0, 11.0), "Section at 60 deg (a catch): pilot sleeve (blue), drum (orange), hub (dark)"),
+         ("jg_s4_pilot_0deg", [("M-F02:pilot-sleeve", BLUE), ("M-FW01:lower-drum", ORANGE), ("M-H01:hub", DARK)], 0.0, (33.0, 42.0, 0.0, 11.0), "Section at 0 deg (a flat): pilot sleeve (blue), drum (orange), hub (dark)"),
+         ("jg_s5_column_40deg", [("M-T01:drum-top", GREY), ("M-FW01:lower-drum", ORANGE), ("M-S01:column-sleeve", BLUE), ("BP-16:column-screws", DARK), ("BP-70:column-inserts", GREEN)], 40.0, (44.0, 60.0, 9.0, 25.0), "Section at 40 deg through a column: drum top (grey), drum (orange), sleeve (blue), screw (dark), insert (green)"),
+         ("jg_s6_collar_insert", [("M-T01:drum-top", GREY), ("BP-70:collar-inserts", GREEN)], 58.88, (24.0, 38.0, 28.0, 39.0), "Section at 58.9 deg through a collar insert: drum top (grey), insert (green)")]
+    want = [x for x in os.environ.get("JG_ONLY", "").split(",") if x]
+    for name, ks, deg, win, title in S:
+        if want and name not in want:
+            continue
+        G.section_png([(by[k]["shape"], col, k) for k, col in ks], deg, win, os.path.join(pd, name + ".png"), title)
+        print("  %s" % name, flush=True)
 
 
 # --------------------------------------------------------------------------------------------------------------- roundtrip

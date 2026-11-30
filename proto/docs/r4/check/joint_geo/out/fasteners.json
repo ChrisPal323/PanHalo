@@ -40,9 +40,7 @@
     "engaged_in_insert": 4.3,
     "tip_past_insert": 0.0,
     "common": {
-     "BP-70:column-inserts": 9.7,
-     "M-X02a:press-female": 25.096,
-     "M-X02b:press-male": 66.629
+     "BP-70:column-inserts": 9.7
     }
    },
    {
@@ -81,9 +79,7 @@
     "engaged_in_insert": 4.3,
     "tip_past_insert": 0.0,
     "common": {
-     "BP-70:column-inserts": 9.7,
-     "M-X02a:press-female": 28.726,
-     "M-X02b:press-male": 65.855
+     "BP-70:column-inserts": 9.7
     }
    },
    {
@@ -122,9 +118,7 @@
     "engaged_in_insert": 4.3,
     "tip_past_insert": 0.0,
     "common": {
-     "BP-70:column-inserts": 9.7,
-     "M-X02a:press-female": 25.013,
-     "M-X02b:press-male": 66.654
+     "BP-70:column-inserts": 9.7
     }
    },
    {
@@ -163,9 +157,7 @@
     "engaged_in_insert": 4.3,
     "tip_past_insert": 0.0,
     "common": {
-     "BP-70:column-inserts": 9.7,
-     "M-X02a:press-female": 24.67,
-     "M-X02b:press-male": 66.771
+     "BP-70:column-inserts": 9.7
     }
    }
   ]
@@ -195,8 +187,7 @@
     "spare_depth": 0.7,
     "melt_in_mm3": 17.072,
     "common": {
-     "BP-16:column-screws": 9.7,
-     "M-X02b:press-male": 50.691
+     "BP-16:column-screws": 9.7
     }
    },
    {
@@ -219,8 +210,7 @@
     "spare_depth": 0.7,
     "melt_in_mm3": 17.072,
     "common": {
-     "BP-16:column-screws": 9.7,
-     "M-X02b:press-male": 50.691
+     "BP-16:column-screws": 9.7
     }
    },
    {
@@ -243,8 +233,7 @@
     "spare_depth": 0.7,
     "melt_in_mm3": 17.072,
     "common": {
-     "BP-16:column-screws": 9.7,
-     "M-X02b:press-male": 50.691
+     "BP-16:column-screws": 9.7
     }
    },
    {
@@ -267,8 +256,7 @@
     "spare_depth": 0.7,
     "melt_in_mm3": 17.072,
     "common": {
-     "BP-16:column-screws": 9.7,
-     "M-X02b:press-male": 50.691
+     "BP-16:column-screws": 9.7
     }
    }
   ]
@@ -486,9 +474,7 @@
     ],
     "body_off_centre": 8.294278451722187e-17,
     "common": {
-     "M-FW01:lower-drum": 24.168,
-     "M-X02a:press-female": 55.639,
-     "M-X02b:press-male": 31.265
+     "M-FW01:lower-drum": 24.168
     }
    },
    {
@@ -508,9 +494,7 @@
     ],
     "body_off_centre": 0.0,
     "common": {
-     "M-FW01:lower-drum": 24.168,
-     "M-X02a:press-female": 59.816,
-     "M-X02b:press-male": 24.769
+     "M-FW01:lower-drum": 24.168
     }
    },
    {
@@ -530,9 +514,7 @@
     ],
     "body_off_centre": 0.0,
     "common": {
-     "M-FW01:lower-drum": 24.168,
-     "M-X02a:press-female": 56.028,
-     "M-X02b:press-male": 25.712
+     "M-FW01:lower-drum": 24.168
     }
    }
   ]

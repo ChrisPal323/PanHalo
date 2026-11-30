@@ -1,0 +1,59 @@
+== roundtrip
+  M-H01      hub                solids 1/1 valid True vol 13519.100 -> 13519.100 (0.00000 %) faces 340 -> 340 bbox 0.00000
+  M-H02      clamp-nut          solids 1/1 valid True vol 17352.102 -> 17352.100 (-0.00001 %) faces 156 -> 156 bbox 0.00000
+  G1         hub-gasket         solids 1/1 valid True vol 1691.387 -> 1691.387 (0.00000 %) faces 4 -> 4 bbox 0.00000
+  S7         hub-spring-ring    solids 1/1 valid True vol 1622.764 -> 1622.764 (0.00000 %) faces 9 -> 9 bbox 0.00000
+  G2         nut-gasket         solids 1/1 valid True vol 4507.739 -> 4507.739 (0.00000 %) faces 4 -> 4 bbox 0.00000
+  G6         centring-band      solids 1/1 valid True vol 844.360 -> 844.360 (0.00000 %) faces 4 -> 4 bbox 0.00000
+  BP-50(lid) lock-screw         solids 1/1 valid True vol 35.539 -> 35.539 (0.00000 %) faces 5 -> 5 bbox 0.00000
+  M-FW01     lower-drum         solids 1/1 valid True vol 31611.205 -> 31611.211 (0.00002 %) faces 202 -> 202 bbox 0.00000
+  M-F01      inlet-guard        solids 1/1 valid True vol 954.074 -> 954.074 (0.00000 %) faces 514 -> 514 bbox 0.00000
+  M-F02      pilot-sleeve       solids 1/1 valid True vol 2154.154 -> 2154.154 (0.00000 %) faces 22 -> 22 bbox 0.00000
+  BP-57      guard-ring         solids 1/1 valid True vol 75.111 -> 75.111 (0.00000 %) faces 4 -> 4 bbox 0.00000
+  BP-72      ball-plungers      solids 3/3 valid True vol 334.044 -> 334.044 (0.00000 %) faces 24 -> 24 bbox 0.00000
+  M-F04      plunger-plugs      solids 3/3 valid True vol 91.919 -> 91.919 (0.00000 %) faces 15 -> 15 bbox 0.00000
+  M-S01      column-sleeve      solids 4/4 valid True vol 206.553 -> 206.553 (0.00000 %) faces 28 -> 28 bbox 0.00000
+  BP-16      column-screws      solids 4/4 valid True vol 480.031 -> 480.031 (0.00000 %) faces 60 -> 60 bbox 0.00000
+  M-T01      drum-top           solids 1/1 valid True vol 29009.920 -> 28994.635 (-0.05269 %) faces 241 -> 241 bbox 0.00000
+  BP-70      column-inserts     solids 4/4 valid True vol 202.763 -> 202.763 (0.00000 %) faces 48 -> 48 bbox 0.00000
+  BP-70      collar-inserts     solids 4/4 valid True vol 202.763 -> 202.763 (0.00000 %) faces 48 -> 48 bbox 0.00000
+  BP-42      pilaster-pads      solids 4/4 valid True vol 66.630 -> 66.630 (0.00000 %) faces 24 -> 24 bbox 0.00000
+  M-X03A     template-A         solids 1/1 valid True vol 52136.128 -> 52136.128 (0.00000 %) faces 6 -> 6 bbox 0.00000
+  M-X03B     template-B         solids 1/1 valid True vol 14470.286 -> 14470.286 (0.00000 %) faces 6 -> 6 bbox 0.00000
+  M-X03C     template-C         solids 1/1 valid True vol 1960.354 -> 1960.354 (0.00000 %) faces 4 -> 4 bbox 0.00000
+  M-X03D     template-D         solids 1/1 valid True vol 7988.395 -> 7988.395 (0.00000 %) faces 6 -> 6 bbox 0.00000
+  M-X03E     template-E         solids 1/1 valid True vol 4063.863 -> 4063.863 (0.00000 %) faces 150 -> 150 bbox 0.00000
+  M-X06a     hub-spanner        solids 1/1 valid True vol 14044.250 -> 14044.250 (0.00000 %) faces 82 -> 82 bbox 0.00000
+  M-X06b     nut-key            solids 1/1 valid True vol 18471.609 -> 18471.609 (0.00000 %) faces 46 -> 46 bbox 0.00000
+  M-X02a     press-female       solids 1/1 valid True vol 264937.655 -> 264937.655 (0.00000 %) faces 214 -> 214 bbox 0.00000
+  M-X02b     press-male         solids 1/1 valid True vol 262475.736 -> 262475.736 (0.00000 %) faces 208 -> 208 bbox 0.00000
+  M-X02c     press-holding-comb solids 1/1 valid True vol 8885.611 -> 8885.611 (0.00000 %) faces 635 -> 635 bbox 0.00000
+  M-X01      disc-guide         solids 1/1 valid True vol 41974.265 -> 41974.265 (0.00000 %) faces 22 -> 22 bbox 0.00000
+  M-X08      lip-template       solids 1/1 valid True vol 4204.040 -> 4204.040 (0.00000 %) faces 4 -> 4 bbox 0.00000
+  M-X09      potting-stand      solids 1/1 valid True vol 73950.578 -> 73950.578 (0.00000 %) faces 7 -> 7 bbox 0.00000
+== roundtrip done in 82 s
+== access
+  M-H01:hub: 31 face points no cutter reaches
+      {'loc': {'r': 42.9, 'ang': 96.0, 'z': np.float64(0.767)}, 'n': [-0.105, 0.995, 0.0], 'type': 'cylinder'}
+      {'loc': {'r': 42.9, 'ang': 96.0, 'z': np.float64(1.0)}, 'n': [-0.105, 0.995, 0.0], 'type': 'cylinder'}
+      {'loc': {'r': 42.9, 'ang': 96.0, 'z': np.float64(1.233)}, 'n': [-0.105, 0.995, 0.0], 'type': 'cylinder'}
+      {'loc': {'r': 42.9, 'ang': 180.0, 'z': np.float64(0.767)}, 'n': [-1.0, -0.0, 0.0], 'type': 'cylinder'}
+      {'loc': {'r': 42.9, 'ang': 180.0, 'z': np.float64(1.0)}, 'n': [-1.0, -0.0, 0.0], 'type': 'cylinder'}
+      {'loc': {'r': 42.9, 'ang': 180.0, 'z': np.float64(1.233)}, 'n': [-1.0, -0.0, 0.0], 'type': 'cylinder'}
+      {'loc': {'r': 42.9, 'ang': 264.0, 'z': np.float64(0.767)}, 'n': [-0.105, -0.995, 0.0], 'type': 'cylinder'}
+      {'loc': {'r': 42.9, 'ang': 264.0, 'z': np.float64(1.0)}, 'n': [-0.105, -0.995, 0.0], 'type': 'cylinder'}
+      {'loc': {'r': 42.9, 'ang': 264.0, 'z': np.float64(1.233)}, 'n': [-0.105, -0.995, 0.0], 'type': 'cylinder'}
+      {'loc': {'r': 51.7, 'ang': 334.22, 'z': np.float64(3.591)}, 'n': [-0.9, 0.435, -0.0], 'type': 'cylinder'}
+      {'loc': {'r': 51.7, 'ang': 335.5, 'z': np.float64(3.591)}, 'n': [-0.91, 0.415, -0.0], 'type': 'cylinder'}
+      {'loc': {'r': 51.7, 'ang': 336.78, 'z': np.float64(3.26)}, 'n': [-0.919, 0.394, -0.0], 'type': 'cylinder'}
+      {'loc': {'r': 51.7, 'ang': 336.78, 'z': np.float64(3.591)}, 'n': [-0.919, 0.394, -0.0], 'type': 'cylinder'}
+      {'loc': {'r': 51.7, 'ang': 97.14, 'z': np.float64(3.349)}, 'n': [0.124, -0.992, -0.0], 'type': 'cylinder'}
+      {'loc': {'r': 51.7, 'ang': 99.18, 'z': np.float64(2.905)}, 'n': [0.16, -0.987, -0.0], 'type': 'cylinder'}
+      {'loc': {'r': 51.7, 'ang': 99.18, 'z': np.float64(3.349)}, 'n': [0.16, -0.987, -0.0], 'type': 'cylinder'}
+      {'loc': {'r': 51.7, 'ang': 209.22, 'z': np.float64(3.591)}, 'n': [0.873, 0.488, -0.0], 'type': 'cylinder'}
+      {'loc': {'r': 51.7, 'ang': 210.5, 'z': np.float64(3.591)}, 'n': [0.862, 0.508, -0.0], 'type': 'cylinder'}
+      {'loc': {'r': 51.7, 'ang': 211.78, 'z': np.float64(3.26)}, 'n': [0.85, 0.527, -0.0], 'type': 'cylinder'}
+      {'loc': {'r': 51.7, 'ang': 211.78, 'z': np.float64(3.591)}, 'n': [0.85, 0.527, -0.0], 'type': 'cylinder'}
+  M-F02:pilot-sleeve: 0 face points no cutter reaches
+  M-S01:column-sleeve: 0 face points no cutter reaches
+== access done in 9 s

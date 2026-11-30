@@ -1,0 +1,21 @@
+== sections
+  jg_s1_hub_101deg
+  jg_s2_hub_216deg
+  jg_s3_pilot_60deg
+  jg_s4_pilot_0deg
+  jg_s5_column_40deg
+  jg_s6_collar_insert
+== sections done in 8 s
+== pictures
+  jg_01_hub_lug_flake
+  jg_02_hub_lug_flake_below
+  jg_03_hub_tongue_crack
+  jg_04_hub_crack_320
+  jg_05_pilot_rim_knife
+  jg_06_drum_catch
+  jg_07_drum_crack_78
+  jg_08_drum_stub_cone
+  jg_09_lock_from_cook
+  jg_10_index_mark
+  jg_11_neck_r28_edge
+== pictures done in 14 s

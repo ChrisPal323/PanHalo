@@ -1,0 +1,14 @@
+== holes
+M-H01:hub: 24 holes
+   dia 3.000 at r 38.1 z -2.5, length 6.70, span 87 deg: 12 x at [26.99, 33.01, 86.99, 93.01, 146.99, 153.01]; occupied False []
+   dia 3.000 at r 40.5 z -2.5, length 6.70, span 93 deg: 12 x at [27.17, 32.83, 87.17, 92.83, 147.17, 152.83]; occupied False []
+M-FW01:lower-drum: 18 holes
+   dia 2.000 at r 58.1 z 7.7, length 1.91, span 90 deg: 3 x at [100.01, 337.01, 212.01]; occupied True ['M-H01:hub 1.34']
+   dia 3.500 at r 47.6 z 9.4, length 9.80, span 360 deg: 3 x at [330.0, 205.0, 90.0]; occupied True ['BP-72:ball-plungers 37.91', 'M-F04:plunger-plugs 4.71']
+   dia 5.300 at r 51.2 z 15.5, length 2.40, span 360 deg: 4 x at [310.0, 225.0, 40.0, 125.0]; occupied True ['M-S01:column-sleeve 6.64', 'BP-16:column-screws 16.96']
+   dia 5.900 at r 51.2 z 16.9, length 0.30, span 360 deg: 4 x at [310.0, 225.0, 40.0, 125.0]; occupied True ['M-S01:column-sleeve 1.61', 'BP-16:column-screws 2.12']
+   dia 7.000 at r 51.2 z 12.4, length 3.80, span 360 deg: 4 x at [310.0, 225.0, 40.0, 125.0]; occupied True ['M-S01:column-sleeve 10.81', 'BP-16:column-screws 53.75']
+M-F02:pilot-sleeve: 0 holes
+M-F04:plunger-plugs: 0 holes
+M-S01:column-sleeve: 4 holes
+   dia 3.200 at r 51.2 z 15.2, length 3.70, span 360 deg: 4 x at [40.0, 125.0, 225.0, 310.0]; occupied True ['BP-16:column-screws 14.58']
