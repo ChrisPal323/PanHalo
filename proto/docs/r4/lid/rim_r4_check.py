@@ -549,23 +549,23 @@ def main():
         L4.finish(fig, ax, (134.0, 167.0, -74.0, -58.0), ttl, out_png)
     ax = axs[0]
     L4.note(ax, (RS, Z_TOP), "top face: no holes", (150.5, -58.6))
-    L4.note(ax, (RS + 1.9, Z_BOSS + 3.0), "boss 4.8 across x 7.0 high\nM3-6H blind, root R0.5", (154.5, -62.5))
-    L4.note(ax, (RS + 1.2, Z_PAD + 0.11), "0.23 air", (154.5, -64.2))
-    L4.note(ax, (RS + 2.4, Z_PAD - 0.5), "pad: 2.45 of metal", (154.5, -65.2))
-    L4.note(ax, (RS + 1.0, z_h + 0.3), "M3 x 8 flat head 92125A128,\n0.2 under flush", (155.0, -66.9))
-    L4.note(ax, (144.9, Z_ROOF), "hard stop z -61.32\n(both walls)", (135.2, -58.9))
+    L4.note(ax, (RS + 1.9, Z_BOSS + 3.0), "boss 4.8 across x 7.0 high\nM3-6H blind, root R0.5", (154.5, -60.9))
+    L4.note(ax, (RS + 1.2, Z_PAD + 0.11), "0.23 air", (154.5, -62.6))
+    L4.note(ax, (RS + 2.4, Z_PAD - 0.5), "pad: 2.45 of metal", (154.5, -63.9))
+    L4.note(ax, (RS + 1.0, z_h + 0.3), "M3 x 8 flat head 92125A128,\n0.2 under flush", (154.5, -66.6))
+    L4.note(ax, (144.9, Z_ROOF), "hard stop z -61.32\n(both walls)", (134.3, -60.2))
     L4.note(ax, (141.0, -63.3), "tube S3", (136.2, -61.6))
-    L4.note(ax, (140.0, -72.0), "S1 (opaque) bonded over the heads", (134.3, -73.75), colour="#ffffff")
+    L4.note(ax, (140.0, -72.0), "S1 (opaque) bonded over the heads", (134.5, -73.9))
     ax = axs[2]
     a0, a1 = ANG[0] - 6.0, ANG[0] + 6.0
     s0 = radians(6.0) * RS
     for shp, c, zo in ((seat4, col["seat"], 3), (top4, col["top"], 3), (screws[0], col["screw"], 4), (by3["S1"].shape, col["s1"], 2)):
         polys = [([(s - s0, z) for s, z in loop], hole) for loop, hole in L4.cyl_section_polys(shp, RS, a0, a1, -75.0, -57.0)]
         L4.draw(ax, polys, c, zorder=zo)
-    L4.note(ax, (-BC - RE - 1.2, -64.0), "stop web 2.5\n(full height)", (-14.5, -59.0))
-    L4.note(ax, (-11.0, Z_WEB_TOP + 0.05), "pocket floor z -69.8", (-15.2, -73.6), colour="#ffffff")
-    L4.note(ax, (3.6, Z_PAD), "pad top z -68.55", (6.0, -73.6), colour="#ffffff")
-    L4.note(ax, (BL / 2, -65.0), "boss 7.0 along the channel;\nturn the ring this way\n(clockwise) to the stop  <--", (5.0, -59.6))
+    L4.note(ax, (-BC - RE - 1.2, -64.0), "stop web 2.5\n(full height)", (-15.0, -64.6))
+    L4.note(ax, (-11.0, Z_WEB_TOP + 0.05), "pocket floor z -69.8", (-15.2, -73.9))
+    L4.note(ax, (3.6, Z_PAD), "pad top z -68.55", (6.0, -73.9))
+    L4.note(ax, (BL / 2, -65.0), "boss 7.0 along the channel;\nturn the ring this way\n(clockwise) to the stop  <--", (5.6, -66.0))
     L4.finish(fig, ax, (-15.5, 15.5, -74.0, -58.0), "Developed section along the screw circle r 148.15 (seen from outside)", out_png,
               xlabel="along the channel from the screw axis (mm); + = counter-clockwise seen from above")
     ax = axs[3]

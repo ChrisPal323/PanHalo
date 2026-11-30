@@ -96,7 +96,7 @@ Along the channel at a screw (mm along the circle r 148.15, measured from the sc
 | -3.50 | +3.50 | **The boss in the bay**: round ends R2.40 centred at -1.10 and +1.10, the thread at 0. 0.25 to the stop web, 0.25 to each wall |
 | +4.00 | +71.32 | **Lightening pocket**, floor z -69.8, round ends R2.65 (centres at +6.65 after one screw and 8.90 before the next: 2.572 deg and 3.442 deg). Length between end centres 62.02 mm. The breather slot is at its middle. Top edges broken 0.2, as r3 |
 
-The picture `lid/rim_r4_sections.png` shows five cuts through the solids: (1) through a screw: the boss hangs between the two walls, the screw comes up through pad and web, S1 lies under the head; (2) through a pocket: the r3 section, unchanged; (3) developed along the screw circle, seen from outside: stop web on the left of the boss, the boss 7.0 long with the screw in its middle, pad under it, pocket floors left and right; (4) a plan cut at z -65: the stadium boss in the bay, 0.25 from both walls and from the stop web; (5) the boss root enlarged: R0.5 at the root, the two broken wall edges, and the lands that are left (0.55 and 0.41 mm).
+The picture `lid/rim_r4_sections.png` shows five cuts through the solids: (1) through a screw: the boss hangs between the two walls, the screw comes up through pad and web, S1 lies under the head; (2) through a pocket: the r3 section, unchanged; (3) developed along the screw circle, seen from outside: stop web on the left of the boss, the boss 7.0 long with the screw in its middle, pad under it, pocket floors left and right; (4) a plan cut at z -65: the stadium boss in the bay, 0.25 from both walls and from the stop web; (5) the boss root enlarged: R0.5 at the root, the two broken wall edges, and the flat lands that are left (0.5 and 0.4 mm).
 
 ---
 
@@ -122,7 +122,7 @@ Section through the band, unchanged from r3 (corner points r, z in order): (123.
 | Thread | **None** | The seat ring has no tapped hole any more |
 | Flatness | Underside flat within 0.3 **restrained**: pressed on a flat plate by 12 loads of 10 N on the stop webs (ISO 10579-NR); free state not specified | As r3, with "webs" for "bosses" |
 
-- **Hard-stop land beside each boss (script section C):** 0.55 mm on the gland wall and 0.41 mm on the outer wall (elsewhere 0.8 and 0.7), plus the stop web's top. Bearing there at the largest screw tension: 47 MPa (est.).
+- **Hard-stop land beside each boss (script section C):** 0.5 mm flat on the gland wall and 0.4 mm on the outer wall (elsewhere 0.8 and 0.7), plus the stop web's top. (The script measures 0.55 and 0.41: it counts the rounded corner of the gland wall's top.) Bearing there at the largest screw tension: 47 MPa (est.).
 - **Walls round the new features (script section E):** countersink (at dia 6.9) to the nearest pocket 1.44 mm; to the gland's floor corner under S2 and the tube 1.13 mm; to the brim's top outside the band 2.68 mm; rule 0.8 [R1 6.3]. No wall under 0.8.
 - **Machine access:** set-up 1 from above (web top, both walls, bays with pads and their 0.5 edge break, pockets, the 12 dia 3.4 holes, breather slots, contours); set-up 2 from below (the 1.0 deep recess between the lips and the 12 countersinks, picked up on the holes). No undercut. Cutter in the channel: dia 5 or smaller, 8.48 deep. Stock 340 x 340 x 12, as r3.
 - **Material, finish:** 6061-T651 plate, clear anodise Type II, NO bead blasting. Rack marks in the recess only.
@@ -490,7 +490,7 @@ Rows 23 to 36 are new in revision B: one for every accepted review finding, so t
 | 24 | Root radius on all 48 root edges of the 12 bosses | R0.5 on every one |
 | 25 | Worst case on the solids: root R0.6, all bosses 0.15 out of place radially (both ways): common volume with the seat ring; root to the broken edge | 0.02 mm3 or less; more than 0 |
 | 26 | At the stop (0.02 before contact): the top ring's root radius against the stop web's edge: common volume | 0.02 mm3 or less |
-| 27 | Hard-stop land left on the wall tops beside a boss: gland wall / outer wall | 0.35 or more each (0.55 / 0.41) |
+| 27 | Hard-stop land left on the wall tops beside a boss: gland wall / outer wall | 0.35 or more each (0.55 / 0.41 measured; 0.5 / 0.4 flat) |
 | 28 | Boss to wall per side with the drawing's tolerances (calculation, section 5) | 0.10 or more |
 | 29 | The model's `tol` values are the ones on the two drawings (circle +-0.05, place dia 0.05, countersink on hole 0.05, channel faces +-0.05, boss width 0 / -0.05, root R +0.1 / 0, bay break +0.1 / 0) | read on the drawings: every one present |
 | 30 | The rim screws are `fasteners.solid("92125A128")`; the countersink is the number 6.8, not `csk_seat()` | true |

@@ -87,3 +87,6 @@
 - 19:27 review of R4_joint: started; reading handoff, brief 10.12-10.29, R4_joint.md and its scripts
 - 19:28 lens review cart (founder's eye, user's hands): mock-up pictures and hand numbers (review/cart_hands/ch_*) in progress; review text next (unfinished)
 - 19:30 D-head mechanics: R4_head.md complete first draft (sections 1 to 10), scripts mech_measure_r3 / mech_params / mech_sweep (0 overlap; 0.40 board, 0.29 USB socket, 0.28 base, 0.30 tray) / mech_calc / mech_sketch; key results: closure redrawn (base keys in wall pockets, overlap 1.15, 12 deg counter-clockwise), 100 tray pads, TPU button insert; ten questions for the lead in 10.8; finished
+- 19:30 lens review head (founder's eye, user's hands): started; reading HANDOFF, brief 10.12+, LEAD_NOTES B, R4_head*.md
+- 19:30 lens review head (strength, physics, tolerances): started; reading HANDOFF, brief 10.12+, LEAD_NOTES B, R4_head.md, R4_head_light_port.md and head/ scripts; next own recomputation scripts
+- 19:31 closing revision rim: FINISHED. R4_rim.md is revision B, closed; script re-run 66 rows 54 ok 0 failed; sketches looked at; R4_rim_closing.md has every finding's decision and 7 points for the lead (purchase line 12 opaque x 2, tolerances in the quote, fasteners.csk_seat)
