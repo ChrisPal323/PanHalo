@@ -3,6 +3,10 @@
 Reviewed: `R4_head.md` (mechanics) and `R4_head_light_port.md` (light and USB port), both from `R4_head_baseline.md`.
 I did not write them. Only what a person sees and does is reviewed here; strength and optics numbers are the other
 reviews' work. Brief rulings used: 10.15, 10.19, 10.26, 10.28. Lead's notes: `LEAD_NOTES.md` section B.
+**Brief 10.31 (the lead's rulings on both definitions) was published while I wrote.** Where it changes what a person
+sees or does, the finding says so: the base's full-diameter foot with a 0.5 mm shadow line (10.31.1: findings 3, 8 and
+"good" 1), the white solder mask (10.31.7: finding 1, section 5), the 45 min auto-off (10.31.4: drawer walk-through).
+None of my findings is closed by it.
 
 **How I checked.** (1) Mock-up solids of the head built only from the definitions' numbers (cap with the 2.2 chamfer,
 the three window segments, the TPU button's exact section, the USB opening with strap notch, the cover, the shroud with
@@ -41,7 +45,8 @@ a real part. "(est.)" = estimate; "UNCONFIRMED" = nobody has checked it.
 
 ## 3. Findings
 
-**1. MAJOR: the lit band is a thin stripe, not the V2 halo; the founder has not been told.**
+**1. MAJOR: the lit band is a thin stripe, not the V2 halo; the founder has not been told.** (The white solder mask
+of 10.31.7 helps the evenness, not the width.)
 Seen: `hh_01_r4_cook_30deg.png` and `hh_02_r4_top.png`. From the cook's place the front arc is a fine white line on the
 edge of a large black top; from above three thin arcs and a black back of 110 degrees; from the back (`hh_04`) two
 short white ends. V2 (`cad/PARAMS_v4.md`: halo_w 3.5, halo_gap 0.6, segment gaps 4 degrees) showed a bold ring.
@@ -75,7 +80,8 @@ The r3 base had a lip r 37.1 to 38.2 up to z 39.2; it is deleted so the pads can
 cable 62 mm, supply wires 44 mm, the pack's own leads to J2) lies between the floor (z 38.5) and the board (z 50.9)
 with no wall outside it. Walked through H4 to H6: I press the board onto its posts and the folds bulge outward; a
 loop past r 37.7 is caught by a pad's lower edge (0.3 to the floor's rim) when the cap drops, or dragged when it turns
-12 degrees. I cannot see it happen (the cap hides it). If the cap drops but will not turn, I might force it.
+12 degrees. With the foot of brief 10.31.1 it is worse: a loop lying on the foot is closed into the 0.5 mm shadow
+line under the cap's edge, and a 1.2 to 1.6 mm wire does not fit in 0.5. I cannot see it happen (the cap hides it). If the cap drops but will not turn, I might force it.
 Proposed: a printed **fence on the base**, 0.8 thick at r 36.3 to 37.1 (0.6 inside the pads' path), z 38.5 to 44.5
 (under z 45, so the board's 1.2 mm slide stays free, request M-4), on every arc where no key, post, latch bar or shroud
 stands (about 240 to 298, 325 to 35, 62 to 76, 104 to 120 and 142 to 176 degrees; the mechanics engineer sets the ends). Cost 0, invisible. Guide line before H6: "run a finger round the
@@ -121,11 +127,14 @@ foot, 0.1 under flush), the strap behind the tongue; (b) the founder prints a 1.
 stadium and tries his own cables before the cap is ordered; the guide says "plug body up to 13 x 7 mm".
 
 **8. MINOR: wiping water can be drawn into the head at its bottom edge.**
-The cap's bore (r 38.5) and the base's floor rim (r 38.2) leave a 0.3 mm ring gap, 1.5 tall, open downward. Capillary
-rise in 0.3 mm is 8 to 17 mm for contact angles of 70 to 80 degrees (est.): a drop hanging on the bottom edge after
-wiping is drawn in and lands on the floor, whose wire slots lead to the neck. Proposed: a capillary break in the cap's
-bottom face, a groove 0.5 wide x 0.5 deep at r 39.0 to 39.5 (hidden, cost 0), and a wipe test with coloured water on
-the first print. The button's cone seal (0.1 interference against 0.16 mm print steps on the cone, est.) gets the same
+As defined, the cap's bore (r 38.5) and the base's floor rim (r 38.2) leave a 0.3 mm ring gap, 1.5 tall, open
+downward; with brief 10.31.1 it becomes a 0.5 mm shadow line on the side, between the cap's edge and the base's foot,
+open to the wet cloth. Capillary rise is 8 to 17 mm in 0.3 mm and 5 to 10 mm in 0.5 mm for contact angles of 70 to
+80 degrees (est.): water wiped into the line is drawn in and reaches the floor, whose wire slots lead to the neck.
+A wider gap does not stop it (1.0 mm still draws 2.5 to 5 mm, `hh_numbers.out` 5). Proposed: a capillary break:
+1.0 mm in from the outside the line opens into a groove 1.5 wide with sharp edges (the water front stops at the edge),
+and the foot's top face slopes 5 degrees outward so the water runs back out (hidden, cost 0); a wipe test with
+coloured water on the first print. The button's cone seal (0.1 interference against 0.16 mm print steps on the cone, est.) gets the same
 test: fill the dish, wait 10 min, look at a tissue under the plate. UNCONFIRMED both.
 
 **9. MINOR: the foil tape under the head's floor may show as a silver ring from below.**
@@ -149,7 +158,7 @@ of `R4_head.md` 10.1 should be a table with numbers (lead's note B7).
 
 **Drawer.** The lid lies on its rim, head up, utensils on top. A spatula or a handle rests on the rim of the 23.7 mm
 dish and cannot reach the face. The back of a ladle (R 30) dips 2.4 mm and presses it; the fan runs 0.6 to 2.0 s and
-stops, then the button is ignored until free (firmware 10.5). The cap cannot open: the latch needs a nail pushed up
+stops, then the button is ignored until free (firmware 10.5; brief 10.31.4 adds an auto-off after 45 min). The cap cannot open: the latch needs a nail pushed up
 from under the rim plus a clockwise turn. The USB cover can be levered out by a fork tine in its top scallop: it hangs
 on its strap, no harm.
 
@@ -184,6 +193,7 @@ floor with foil (finding 9). Unlit stripes: white PETG with a textured bed face 
 | H4 board, tray, screws | Board not slid (finding 4); screws over-tightened in PETG lugs | Slide: brow cracks, not undone. Screws: seen, reprint tray in 10 min |
 | C4 segments, foil, cover | Foil strip over the window's inside; segment in upside down | Foil: seen only lit, re-stick. Segment: keyed by shape, cannot fit wrong |
 | H5 button insert | Pushed in crooked, one lip not clicked | Seen (not flush); pushed out from below, undone |
+| Port strip (10.31.7) | White underside strip beside the socket not blackened with the marker | Seen only from below, as two white hairlines; undone with the board out. Put the step in H3, before the board goes in |
 | H6 cap | Wire loop caught (finding 3); forcing a cap that will not turn | Not seen; finger check before, sanding remedies of 10.4 after |
 
 ## 6. Cost and part count
@@ -197,7 +207,7 @@ and the groove of finding 8 add no part.
 
 ## 7. Good: keep through the corrections
 
-1. The cap as one cup down to z 37.0: the side is one smooth surface, the r3 shadow line is gone.
+1. The cap as one cup over the whole side: no screw, no step; one even shadow line at the foot (brief 10.31.1), not two.
 2. The inside-out closure: keys hidden in pockets, one position only, unlocking the drum pushes the cap onto its stop,
    no screw anywhere on the outside.
 3. The sealed TPU button: no gap, cannot fall out or rattle, half r3's visible size, home-printable for trials.

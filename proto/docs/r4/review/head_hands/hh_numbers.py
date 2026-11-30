@@ -37,10 +37,11 @@ for fac in (1.0, 2.0):
 print("4. LATCH: nail groove 8 wide x 1.3 deep x 1.5 high; tab travel 2.1 mm")
 print("   the nail must reach 1.5 mm up and push 2.1 mm in: a nail free edge of about 1 to 2 mm (est.) gives %.1f to %.1f mm of push before the fingertip meets the cap's 1.0 skin" % (1.0 + 1.3 - 0.0, 2.0 + 1.3))
 
-print("5. WATER: capillary rise in the 0.3 mm ring gap between the cap's bore and the base's floor rim (1.5 mm tall)")
-for th in (70, 80, 90):
-    h = 2 * 0.072 * cos(radians(th)) / (1000 * 9.81 * 0.0003) * 1000
-    print("   contact angle %d deg: rise %.1f mm %s" % (th, h, "(gap is 1.5 tall: water passes)" if h > 1.5 else ""))
+print("5. WATER: capillary rise in the 0.3 mm ring gap (as defined) and in the 0.5 mm shadow line of brief 10.31.1")
+for w in (0.3, 0.5, 1.0):
+    for th in (70, 80, 90):
+        h = 2 * 0.072 * cos(radians(th)) / (1000 * 9.81 * w / 1000) * 1000
+        print("   gap %.1f mm, contact angle %d deg: rise %.1f mm" % (w, th, h))
 
 print("6. USB PLUG: plug face must reach y 38.5 (bore); opening 13.2 x 7.3 starts at y 40.0")
 print("   a plug whose overmould is larger than the opening stops 1.5 mm short of seated (est. contact is lost beyond about 1 mm)")

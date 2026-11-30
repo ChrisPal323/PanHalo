@@ -100,3 +100,4 @@
 - 19:44 lens review cart (strength, physics, tolerances): FINISHED R4_cart_review_physics.md (1 BLOCKER pad-stack resistance 47-417 Pa at Medium; 5 MAJOR: pad edge gap, lip hot growth runs off the bore end, lip force 2-47 N and trim remedy backwards, notch bypass 5 % as flange stands off ledge, gas not treated; 6 MINOR); scripts in review/cart_physics
 - 19:45 review of R4_cart: started; reading HANDOFF, brief 10.12+, R4_cartridge*.md and cart_ scripts
 - 19:45 lens review head (strength, physics, tolerances): scripts hp_geom.py, hp_calc.py, hp_light_mc.py run (first results: latch bar pulls its tooth out, one hard stop carries, lift-play chain +-0.45, button force 2-10 N, light 3.5 to 1); review text next (unfinished)
+- 19:45 lens review head (founder's eye, user's hands): review updated for brief 10.31 (foot and 0.5 shadow line: findings 3 and 8; white mask; 45 min auto-off); finished
