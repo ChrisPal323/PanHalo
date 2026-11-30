@@ -26,3 +26,5 @@
 - 17:59 V-boards independent check: started; building boards and neighbours, round trip, own measurements next
 - 18:05 D-lid definition: R4_rim.md complete in first full text (six closing sections, parameter block for params_r4_rim.py); picture being re-made; next: cartridge (R12 is in)
 - 18:09 V-boards independent check: measurements, pin/turn check, mated-pair check and pictures done (unfinished: report boards_check.md next)
+- 18:10 lens review rim (hands): started; reading HANDOFF, brief 10.12+, R4_rim.md, LEAD_NOTES C1-C2
+- 18:10 lens review rim (strength, physics, tolerances): started; reading R4_rim.md, its scripts, r3 lid group 4.1/4.2/9

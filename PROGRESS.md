@@ -7,23 +7,26 @@ then `git log --oneline -30`, and carries on from "Next step" below. It does not
 
 ## Next step (always kept exact)
 
-**State at 17:45 UTC, 30 Nov (session 1).** Research is finished and ruled; three design definitions and the board-model job are running.
+**State at 18:12 UTC, 30 Nov (session 1).** Research is finished and ruled. The rim definition is written and is being closed; the cartridge, joint and head definitions are being written; the board models are modelled and under check.
 
 | Job | Output | State |
 |---|---|---|
-| R11 purchase links | `proto/research/R11_purchase_links.md`; `proto/order/PURCHASE_LIST.md` + `purchase_list.csv` rewritten with exact links | **done**; an independent link check is running (`proto/research/R11_link_check.md`) |
+| R11 purchase links + independent link check | `proto/research/R11_purchase_links.md`, `R11_link_check.md`; `proto/order/PURCHASE_LIST.md` + `purchase_list.csv` rewritten with exact links | **done** (search-result confirmation only: this machine cannot open shop pages) |
 | R12 food-safe filter | `proto/research/R12_food_safe_filter.md`, `R12_products.csv` | **done**, ruled in brief 10.24 |
 | R13 fasteners and inserts | `proto/research/R13_fasteners_inserts.md`, `R13_fasteners.csv` | **done**, ruled in brief 10.23; exact parts in `proto/cad/p1/bought/fasteners.py` |
-| D-lid definition | `proto/docs/r4/R4_rim.md` first, then `R4_cartridge.md`; then its review `R4_lid_review.md` | running (started 17:32) |
-| D-joint definition | `proto/docs/r4/R4_joint.md`; then `R4_joint_review.md` | running (started 17:32) |
-| D-head definition | `proto/docs/r4/R4_head.md`; then `R4_head_review.md` | running (started 17:32) |
-| Boards package (item h): model, check, corrections | `proto/cad/p1/boards.py`, `board_models.py`, `proto/docs/r4/HANDOVER_boards.md`, `R4_board_models.md` | running (started 17:44) |
+| D-lid definition, part 1: rim | `proto/docs/r4/R4_rim.md` (41 kB, six closing sections, parameter block, check script 45 rows ok) | **written**; closing flow running since 18:11: three reviews (`R4_rim_review.md`, `R4_rim_review_physics.md`, `R4_rim_review_hands.md`), then the closing revision (`R4_rim_closing.md`, revision B of the definition) |
+| D-lid definition, part 2: cartridge | `proto/docs/r4/R4_cartridge.md`; then the general review `R4_lid_review.md` | being written (same engineer, started 18:05) |
+| D-joint definition | `proto/docs/r4/R4_joint.md` (concept: lugs on blocks beyond the flange's edge, closed nylon claws, three ball plungers, base ring over the gasket); then `R4_joint_review.md` | being written (started 17:32) |
+| D-head definition | `proto/docs/r4/R4_head.md`; then `R4_head_review.md` | being written (started 17:32) |
+| Boards package (item h) | `proto/cad/p1/boards.py`, `board_models.py` (180 placed parts in true colours), `r4_checks_boards.py` (204 rows ok), `proto/pcb/for_cad/*_r4.step`, `proto/docs/r4/HANDOVER_boards.md`, `R4_board_models.md` | **modelled**; independent check running (`proto/docs/r4/boards_check.md`), then corrections |
 
 The jobs log their progress in `proto/docs/r4/AGENT_LOG.md` (newest line last). Their full task texts are in
-`proto/docs/r4/workflows/` (see its README).
+`proto/docs/r4/workflows/` (see its README). The lead's notes for the reviewers and closers: `proto/docs/r4/LEAD_NOTES.md`.
 
 **What comes next, in this order:**
-1. When a definition and its review are both in: the lead reads them, rules on their questions (brief 10.26 onward), and
+1. When a definition is written: its closing flow (`proto/docs/r4/workflows/r4_close.js`, `args: {flow: "rim" | "cart" | "joint" | "head"}`:
+   two or three independent reviews, then the closing revision that resolves every finding in the definition itself).
+   When `R4_<package>_closing.md` is in: the lead rules on its "For the lead" points (brief 10.26 onward) and
    starts that package's model job: `proto/docs/r4/workflows/r4_model.js` with `args: {flow: "cart" | "rim" | "joint" | "head"}`
    (each runs: model, independent check on the exported files, corrections and documents). `cart` and `rim` both follow
    the lid definition's two files; `joint` also takes the collar inserts from the head definition.
