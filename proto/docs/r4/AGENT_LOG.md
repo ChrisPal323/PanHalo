@@ -59,3 +59,4 @@
 - 18:55 closing revision rim: started, reading definition, reviews and rulings
 - 18:55 D-cart making and use: section 6 cleaning table (15 rows), routines and findings F-1 to F-4 written; next section 7 product, closing sections
 - 18:58 D-cart making and use: section 7 product cartridge (PBT frame, silicone potting, honeycomb, cost 1.1-1.9 USD at 10k, running cost) and measured clean-face potting limit; next closing sections
+- 18:58 D-head light and port: model measured (light_measure), Monte Carlo script and first results (plain chamber 15:1; baffles + graded window about 2.8:1, unfinished); next: port ray-cast, then the text
