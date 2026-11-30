@@ -1,0 +1,320 @@
+{
+ "hub_mass_g": [
+  36.98,
+  42.78
+ ],
+ "drum_mass_g": [
+  26.45,
+  31.21
+ ],
+ "sweep_positions": 44,
+ "sweep_worst_mm3": 0.0,
+ "control_lift": 211.58811820293369,
+ "control_turn": 67.15105385578072,
+ "control_down": 11.46537378046905,
+ "down_angles": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  125,
+  126,
+  127,
+  128,
+  129,
+  130,
+  131,
+  132,
+  133,
+  134,
+  135,
+  136,
+  137,
+  138,
+  139,
+  140,
+  141,
+  142,
+  143,
+  144,
+  145,
+  146,
+  147,
+  245,
+  246,
+  247,
+  248,
+  249,
+  250,
+  251,
+  252,
+  253,
+  254,
+  255,
+  256,
+  257,
+  258,
+  259,
+  260,
+  261,
+  262,
+  263,
+  264,
+  265,
+  266,
+  267
+ ],
+ "drop_angles": [
+  28,
+  29,
+  30,
+  31,
+  32
+ ],
+ "clearances": [
+  [
+   "foot top to lug underside, locked (the seat: contact)",
+   0.0,
+   "0 (contact)"
+  ],
+  [
+   "  the same while riding 0.4 low (turning with the drum pressed down)",
+   0.4,
+   ">= 0.05 worst"
+  ],
+  [
+   "lug top to the ring beam's underside (down stop)",
+   0.4,
+   "0.40 nominal"
+  ],
+  [
+   "lug outer end to the thick wall (radial)",
+   0.5,
+   "0.50 nominal"
+  ],
+  [
+   "foot inner end to the post face (radial)",
+   0.6,
+   "0.60 nominal"
+  ],
+  [
+   "least distance drum joint features to hub blocks, locked (0 = the seat faces and stops touch)",
+   0.0,
+   "0 by design"
+  ],
+  [
+   "  the same 2 deg before the stop and 0.2 low",
+   0.0,
+   "> 0"
+  ],
+  [
+   "boss face to the track (hub top plane)",
+   0.45,
+   "0.45 nominal"
+  ],
+  [
+   "boss outer edge to the stem's inner face (radial)",
+   0.5,
+   "0.50 nominal"
+  ],
+  [
+   "foot underside above the skirt's edge (hidden from eye level and from 20 deg below)",
+   2.0,
+   ">= 0.2"
+  ],
+  [
+   "foot underside to the glass at the foot's inner end (vertical)",
+   4.931,
+   "> 3"
+  ],
+  [
+   "lip of the base ring to the glass (square to the glass)",
+   0.6631,
+   "0.65 nominal"
+  ],
+  [
+   "  the same measured on the solids (hub to glass)",
+   0.6631,
+   "about 0.66"
+  ],
+  [
+   "opening for a lug: width minus lug width (deg)",
+   4.0,
+   "4.0 deg = 4.0 mm at r 57"
+  ],
+  [
+   "slip ring inner edge to the chimney (r 35.25)",
+   0.65,
+   "0.65 nominal"
+  ],
+  [
+   "slip ring on the well rim r 35.45-36.6: width of the contact band",
+   0.7,
+   "0.70 nominal"
+  ]
+ ],
+ "ball_compression": [
+  0.35,
+  0.25
+ ],
+ "flow_named": {
+  "shadow gap": 19.51,
+  "under-deck channel r 42": 17.15,
+  "hub annulus": 12.89,
+  "air-wash nozzle": 9.13,
+  "seam entry": 13.77,
+  "seam exit": 15.16,
+  "carbon face": 33.65,
+  "annulus entry beside the sleeve": 12.409
+ },
+ "scan": {
+  "r3": {
+   "min_gross": 17.15309588860027,
+   "min_net": 17.099500565890096
+  },
+  "r4": {
+   "min_gross": 17.15309588860027,
+   "min_net": 17.15309588860027
+  }
+ },
+ "stations": [
+  [
+   "foot outer edge r 61.5 (the shadow gap)",
+   19.269,
+   19.269,
+   19.269,
+   19.269,
+   0.0
+  ],
+  [
+   "foot inner edge r 61.0 (under-skirt throat)",
+   18.467,
+   18.467,
+   18.467,
+   18.467,
+   0.0
+  ],
+  [
+   "skirt inner face, z 2.3",
+   22.685,
+   22.685,
+   22.416,
+   22.416,
+   -1.19
+  ],
+  [
+   "deck underside r 57",
+   36.116,
+   32.346,
+   36.199,
+   30.861,
+   -4.59
+  ],
+  [
+   "deck underside r 54",
+   29.844,
+   28.801,
+   29.93,
+   27.428,
+   -4.77
+  ],
+  [
+   "deck underside r 51",
+   23.498,
+   23.03,
+   23.555,
+   22.566,
+   -2.02
+  ],
+  [
+   "deck underside r 49",
+   20.511,
+   20.306,
+   20.536,
+   19.418,
+   -4.37
+  ],
+  [
+   "deck underside r 47",
+   19.195,
+   19.195,
+   19.199,
+   18.155,
+   -5.42
+  ],
+  [
+   "deck underside r 45",
+   18.378,
+   18.105,
+   18.382,
+   17.994,
+   -0.62
+  ],
+  [
+   "deck underside r 42 (named 17.15)",
+   17.153,
+   17.153,
+   17.153,
+   17.153,
+   0.0
+  ]
+ ],
+ "under_skirt_frit_0.16": 17.90676578526733,
+ "under_skirt_frit_0.00": 18.46667788725374,
+ "occ_sections": [
+  [
+   42.0,
+   10.2,
+   17.153,
+   17.048
+  ],
+  [
+   61.0,
+   0.3,
+   18.467,
+   18.316
+  ],
+  [
+   54.03934426229508,
+   10.2,
+   27.428,
+   27.375
+  ],
+  [
+   49.02295081967213,
+   10.2,
+   19.418,
+   19.902
+  ]
+ ],
+ "seconds": 152.2
+}

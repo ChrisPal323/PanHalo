@@ -36,3 +36,6 @@
 - 18:27 lens review rim (strength, physics, tolerances): scripts rim_geom_audit.py and rim_calc_audit.py run (outputs saved); writing R4_rim_review_physics.md next
 - 18:28 F-boards corrections and documents: findings 1 (gold pads from the gerbers; print not drawn, size), 3 (turn by KiCad pads), 4 (USB stakes), 5 (PicoBlade cavity), 6/7 (check rows, max heights) in the model and checks (quick 209 rows 0 failed); next full checks, round trip, STEPs, pictures
 - 18:29 lens review rim (strength, physics, tolerances): finished R4_rim_review_physics.md (30 rows; 3 MAJOR: circles not tied (head wedge bends bosses), boss root R0.2 vs 10.15 -> stadium boss R0.5, channel faces untoleranced; 7 MINOR incl. S1 line 12 qty 2); lead to rule
+- 18:31 D-head mechanics: started, reading handoff and rulings; next: skeleton of R4_head.md
+- 18:31 D-head light and port: started, reading handoff, rulings, baseline; next: skeleton of R4_head_light_port.md
+- 18:32 D-joint definition: mock-up script runs (sweep clean, flow sections unchanged at the named stations); feet and lugs moved up to z 2.3-8.3 so the inlet section passes under them; next: wide key lug, pictures, strength and torque numbers, then the text
