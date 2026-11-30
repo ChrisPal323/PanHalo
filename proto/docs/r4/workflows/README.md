@@ -7,6 +7,7 @@ Each script holds the full task text of every job (the short form is in `PROGRES
 |---|---|---|
 | `r4_wave1_links.js` | flow `links`: purchase links R11, then an independent link check (its other flows are superseded by the next script) | `args: {flow: "links"}` |
 | `r4_wave1_research_and_definitions.js` | flows `filter` (R12) and `hw` (R13): research; flows `lid`, `joint`, `head`: one design definition each, followed by its first-round review | one workflow per flow (`args: {flow: "..."}`), all at the same time; this machine allows two agents at a time inside one workflow |
+| `r4_close.js` | per definition: two more independent reviews (strength, physics and tolerances; the founder's eye and the user's hands), then the closing revision that resolves every finding of all three reviews in the definition itself | `args: {flow: "lid" \| "joint" \| "head"}`, started when the definition is written |
 | `r4_model.js` | one work package per run: model to the definition, independent check on the exported files, corrections and documents | `args: {flow: "cart" \| "rim" \| "joint" \| "head" \| "boards"}`; packages with separate files run at the same time |
 | `r4_release.js` | flow `integrate`: assembly, full checks, STEP export with read-back, renders; flow `documents`: order package and guides; flow `final`: the final independent check and its corrections | one after the other |
 
