@@ -1,0 +1,86 @@
+r3 parts built: ['BP-05', 'BP-06', 'BP-28', 'BP-50(lid)', 'G1', 'G2', 'G6', 'G7', 'G8', 'M-C01', 'M-C02', 'M-C04', 'M-D01', 'M-H01', 'M-H02', 'M-K01', 'S4', 'S5', 'S7']
+nut_rot (angle of the cap's own frame in the lid): 5.0
+
+== A. The r3 cap M-C01, probed on the model (cap's own angles + nut_rot)
+  cap at r 66.0, ang   0.0: solid z intervals [(-18.003, -16.797)]
+  cap at r 67.0, ang   0.0: solid z intervals [(-18.14, -16.935)]
+  cap at r 67.4, ang   0.0: solid z intervals [(-18.273, -16.99)]
+  cap at r 68.0, ang   0.0: solid z intervals [(-21.0, -17.072)]
+  cap at r 68.6, ang   0.0: solid z intervals [(-21.0, -20.4), (-17.9, -17.155)]
+  cap at r 69.0, ang   0.0: solid z intervals [(-21.001, -20.4)]
+  cap at r 69.6, ang   0.0: solid z intervals [(-21.4, -20.4)]
+  cap at r 70.5, ang   0.0: solid z intervals [(-21.4, -20.4)]
+  cap at r 66.0, ang  60.0: solid z intervals [(-18.004, -17.096)]
+  cap at r 67.0, ang  60.0: solid z intervals [(-18.141, -17.234)]
+  cap at r 67.4, ang  60.0: solid z intervals [(-18.277, -17.289)]
+  cap at r 68.0, ang  60.0: solid z intervals [(-21.0, -17.075)]
+  cap at r 68.6, ang  60.0: solid z intervals [(-21.0, -20.4), (-17.9, -17.154)]
+  cap at r 69.0, ang  60.0: solid z intervals [(-21.002, -20.4)]
+  cap at r 69.6, ang  60.0: solid z intervals [(-21.4, -20.4)]
+  cap at r 70.5, ang  60.0: solid z intervals [(-21.4, -20.4)]
+  cap at r 66.0, ang  90.0: solid z intervals [(-18.003, -16.797)]
+  cap at r 67.0, ang  90.0: solid z intervals [(-18.14, -16.935)]
+  cap at r 67.4, ang  90.0: solid z intervals [(-18.273, -16.99)]
+  cap at r 68.0, ang  90.0: solid z intervals [(-21.0, -17.072)]
+  cap at r 68.6, ang  90.0: solid z intervals [(-21.0, -20.4), (-17.9, -17.155)]
+  cap at r 69.0, ang  90.0: solid z intervals [(-21.001, -20.4)]
+  cap at r 69.6, ang  90.0: solid z intervals [(-21.4, -20.4)]
+  cap at r 70.5, ang  90.0: solid z intervals [(-21.4, -20.4)]
+  skirt at z -24.0, ang   0.0: solid r [(70.847, 73.003)]
+  skirt at z -26.9, ang   0.0: solid r [(70.863, 72.943)]
+  chimney at z 0.0, ang   0.0: solid r [(33.747, 35.253)]
+  skirt at z -24.0, ang  30.0: solid r [(70.831, 74.219)]
+  skirt at z -26.9, ang  30.0: solid r [(70.848, 72.959)]
+  chimney at z 0.0, ang  30.0: solid r [(33.731, 35.269)]
+  skirt at z -24.0, ang  90.0: solid r [(70.867, 72.984)]
+  skirt at z -26.9, ang  90.0: solid r [(70.883, 72.925)]
+  chimney at z 0.0, ang  90.0: solid r [(33.762, 35.239)]
+  chimney stops, vertical line r 31.0, ang  30.0: z [(5.75, 8.25)]
+  chimney stops, vertical line r 31.0, ang 150.0: z [(5.75, 8.25)]
+  chimney stops, vertical line r 31.0, ang 270.0: z [(5.75, 8.25)]
+  chimney stops, vertical line r 31.0, ang  60.0: z []
+  cap underside vs the definition's line (z_model - z_def), lowest 5 of 192 probes: [(-0.007, 36.0, 30, -13.962), (-0.007, 36.0, 45, -13.962), (-0.007, 36.0, 60, -13.962), (-0.007, 36.0, 120, -13.962), (-0.007, 36.0, 135, -13.962)]
+  highest 3: [(-0.001, 40.0, 315, -14.601), (-0.001, 40.0, 330, -14.601), (-0.001, 40.0, 345, -14.601)]
+
+== B. The r3 basket M-K01, probed
+  basket at z -26.0, ang  0.0: solid r [(73.647, 74.653)]
+  basket at r 67.5, ang  0.0: z [(-37.38, -36.378)]
+  basket at r 68.5, ang  0.0: z [(-37.422, -36.42)]
+  basket at r 69.5, ang  0.0: z [(-37.463, -36.462)]
+  basket at r 70.5, ang  0.0: z [(-37.505, -36.503)]
+  basket at r 71.5, ang  0.0: z [(-37.547, -36.545), (-32.05, -31.05)]
+  basket at r 72.5, ang  0.0: z [(-37.588, -36.587), (-32.05, -31.05)]
+  basket at z -26.0, ang 45.0: solid r [(73.63, 74.67)]
+  basket at r 67.5, ang 45.0: z [(-37.38, -36.378)]
+  basket at r 68.5, ang 45.0: z [(-37.422, -36.42)]
+  basket at r 69.5, ang 45.0: z [(-37.464, -36.461)]
+  basket at r 70.5, ang 45.0: z [(-37.505, -36.503)]
+  basket at r 71.5, ang 45.0: z [(-37.547, -36.545), (-32.05, -31.05)]
+  basket at r 72.5, ang 45.0: z [(-37.589, -36.586), (-32.05, -31.05)]
+  basket bead / key region r 73.4, ang  90.0: z [(-32.0, -31.041), (-24.153, -23.647)]
+  basket bead / key region r 73.4, ang  30.0: z [(-32.0, -31.04)]
+
+== C. The frame (definition 10.2, coded here) against the r3 parts at 12 angles (no key: all must clear)
+  frame valid True, solids 2, volume 18.09 cm3
+  turned   0 deg: M-C01 0.400, M-K01 0.050, S5 1.335, M-H02 2.250, M-H01 2.200, M-C02 2.003, BP-28 14.148
+  turned  10 deg: M-C01 0.400, M-K01 0.050, S5 1.335, M-H02 2.250, M-H01 2.200, M-C02 2.003, BP-28 14.148
+  turned  20 deg: M-C01 0.400, M-K01 0.050, S5 1.335, M-H02 2.250, M-H01 2.200, M-C02 2.003, BP-28 14.148
+  turned  30 deg: M-C01 0.400, M-K01 0.050, S5 1.335, M-H02 2.250, M-H01 2.200, M-C02 2.003, BP-28 14.148
+  turned  40 deg: M-C01 0.400, M-K01 0.050, S5 1.335, M-H02 2.250, M-H01 2.200, M-C02 2.003, BP-28 14.148
+  turned  50 deg: M-C01 0.400, M-K01 0.050, S5 1.335, M-H02 2.250, M-H01 2.200, M-C02 2.003, BP-28 14.148
+  turned  60 deg: M-C01 0.400, M-K01 0.050, S5 1.335, M-H02 2.250, M-H01 2.200, M-C02 2.003, BP-28 14.148
+  turned  70 deg: M-C01 0.400, M-K01 0.050, S5 1.335, M-H02 2.250, M-H01 2.200, M-C02 2.003, BP-28 14.148
+  turned  80 deg: M-C01 0.400, M-K01 0.050, S5 1.335, M-H02 2.250, M-H01 2.200, M-C02 2.003, BP-28 14.148
+  turned  90 deg: M-C01 0.400, M-K01 0.050, S5 1.335, M-H02 2.250, M-H01 2.200, M-C02 2.003, BP-28 14.148
+  turned 100 deg: M-C01 0.400, M-K01 0.050, S5 1.335, M-H02 2.250, M-H01 2.200, M-C02 2.003, BP-28 14.148
+  turned 110 deg: M-C01 0.400, M-K01 0.050, S5 1.335, M-H02 2.250, M-H01 2.200, M-C02 2.003, BP-28 14.148
+  M-C01  smallest 0.400, largest 0.400 over the 12 angles
+  M-K01  smallest 0.050, largest 0.050 over the 12 angles
+  S5     smallest 1.335, largest 1.335 over the 12 angles
+  M-H02  smallest 2.250, largest 2.250 over the 12 angles
+  M-H01  smallest 2.200, largest 2.200 over the 12 angles
+  M-C02  smallest 2.003, largest 2.003 over the 12 angles
+  BP-28  smallest 14.148, largest 14.148 over the 12 angles
+
+== D. The lip G11 as cut (flat ring r 68.4 to 71.8, z -24.0 to -23.2) against the cap
+  lip/cap overlap 340.6 mm3; a full ring r 70.85 to 71.8 x 0.8 would be 340.6 mm3 (so the overlap is the bore only: True)
