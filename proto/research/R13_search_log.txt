@@ -1,0 +1,23 @@
+R13 fasteners and inserts: search log (30 Nov 2026)
+Method: web search only. Page fetch from this machine: www.mcmaster.com, medesignlab.me.wisc.edu and zoro.com do NOT resolve (network policy), so no McMaster page was opened. Every value below is from search-result text (McMaster catalog snippets indexed by the search engine, reseller listings, copies of drawings).
+
+01 fetch https://www.mcmaster.com/94180A331/ -> blocked (host not allowed)
+02 search "94180A331" heat-set insert M3 -> McMaster table snippet: M3x0.5, 3.8 mm length, drill No. 8 (Ga.), hole 0.199 in max, 8 deg taper, ASTM B16, pack 100. Univ. Wisconsin drawing "M3 Inserts Drawing" names 94180A331 (min. material thickness 4.57 mm). Zoro lists 94180A333 = M3 x 0.5, 6.4 mm installed length, 100 pk.
+03 search McMaster "94180A" M2 M2.5 M3 -> 94180A323 = M2.5, 5.6 mm, drill 9/64 in, hole 0.141 in max, 8 deg. Second snippet gives 94180A331 as 5.56 mm (conflict with 02: see note in R13 md). M2 row: hole 0.109 in, 8 deg (part number not in snippet).
+04 fetch Wisconsin drawing PDF -> blocked; fetch zoro 94180A333 -> blocked
+05 search 94180A331/333/321/307 -> 94180A331 M3 3.8 mm (IBS Electronics reseller); 94180A333 M3 6.4 mm
+06 search 94180A M2 -> 94180A307 M2 2.9 mm (cols 3 mm / 3 mm, 8 deg, B16, 100); 94180A312 M2 4.8 mm (2.7 / 2.7); Zoro 39.19 and 36.35 per 100
+07 search 97171A -> only 97171A310 found: M3 flanged, 5.7 mm installed, 6H. 94459A769 "Standard, Brass, M3, 3.4 mm" (one snippet); 94459A140 M3 5.7 mm (another)
+08 search Wisconsin drawing -> 94180A331: min material thickness 4.57 mm, max hole 0.199 in, drill No. 8; numbers 5.56, 3.80, 5.16 unlabelled
+09 search 94180A321/323/325 -> 94180A321 M2.5 3.4 mm, "24 Ga."; 94180A323 M2.5 5.6 mm, 9/64 in, 0.141 in; 94180A325 not found. Tips 92160A225 (M2.5), 92160A315 (4-40/M2.5/M3 plug). Kit 94454A200.
+10 search tips -> 92160A227 M3 1/4 in shank; 92160A341 0-80/M2 plug; 92160A311 2-56/M2 plug. Third-party: 1/4 in shank tips fit Weller SP40NKUS, not WES51; Hakko 900M adapter McMaster 8915N111.
+11 search 94459A -> 94459A130 = Standard brass M3 4.3 mm, USD 10.91 per 50 (McMaster snippet); reseller: 4 mm hole
+12 search 94459A140/769/120/110 -> 94459A110 M2 2.5 mm / 3.3 mm hole (garbled); 94459A120 M2 4.0 mm, 3.3 mm hole (order summary on Scribd + Above Board Electronics); 94459A140 M3 5.7 mm, 4.0 hole (snippet + GitHub issue); 94459A769 unclear
+13 search ruthex -> RX-M3x5.7 100 pcs, Amazon ASIN B08BCRZZS3 (specpicks); no OD/hole in results; RX-M2x3 not found
+14 search 91292A M3 SHCS -> 91292A110 M3x5 (IBS), 91292A111 M3x6 (IBS), 91292A112 M3x8 (Carnegie PDF, USD 5.92/100), 91292A113 M3x10 (OneMonroe, Serendipity), 91292A114 M3x12 (eBay, least certain), 91292A029 M3x18
+15 search 92125A M3 flat -> 92125A130 M3x10 (reseller), 92125A138 M3x25, 92125A141 M3x35; 6, 8, 12 mm not found
+16 search 92095A M3 button -> 92095A179 M3x6 (IBS/SKDIN: 2 mm hex, head 5.7), 92095A181 M3x8 (IBS), 92095A183 M3x12 (cross-ref), 92095A184 M3x16, 92095A471 M3x4; 5 and 10 mm not found
+17 search 91294A -> 91294A130 M3x10 black-oxide flat head, 2 mm hex, class 10.9 (SKDIN cross-ref); 91294A128 M3x8 (SKDIN)
+18 search M2 flat head McMaster -> no 92125A/91294A M2 numbers found
+19 search M2 SHCS 91292A -> only 91292A013 M2x20 (Zoro BSC Preferred); 4-8 mm not found
+20 search 91290A M3 black SHCS -> 91290A113 M3x8 (McMaster title + Zoro 100PK), 91290A115 M3x10 (McMaster: class 12.9, 2.5 mm drive, DIN 912/ISO 4762)
