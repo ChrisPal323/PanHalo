@@ -1,0 +1,844 @@
+{
+ "BP-16:collar-screws": {
+  "title": "4 x M3 x 8 socket head cap screw, 18-8 stainless steel (McMaster-Carr 91292A112) with 4 x washer 3.2 x 7 x 0.5, 18-8 stainless steel (McMaster-Carr 93475A210), from inside the head into the collar's M3 inserts (puck_top BP-70)",
+  "material": "18-8 stainless steel",
+  "each": [
+   {
+    "kind": "washer",
+    "pn": "93475A210",
+    "at": {
+     "r": 30.956,
+     "ang": 58.88,
+     "z": 40.83
+    },
+    "catalogue_diff_mm3": 0.0,
+    "z": [
+     40.83,
+     41.33
+    ],
+    "common": {}
+   },
+   {
+    "kind": "screw",
+    "pn": "91292A112",
+    "at": {
+     "r": 30.956,
+     "ang": 58.88,
+     "z": 41.36
+    },
+    "tilt_deg": 0.0,
+    "catalogue_diff_mm3": 0.0,
+    "head_top": 44.36,
+    "bearing_face": 41.36,
+    "tip": 33.36,
+    "coaxial": [
+     {
+      "part": "M-G01:head-base",
+      "kind": "cyl",
+      "d": 5.2,
+      "off": 0.0,
+      "z": [
+       37.0,
+       40.0
+      ]
+     },
+     {
+      "part": "M-G01:head-base",
+      "kind": "cyl",
+      "d": 8.0,
+      "off": 0.0,
+      "z": [
+       38.0,
+       40.0
+      ]
+     },
+     {
+      "part": "M-S02:floor-spacer",
+      "kind": "cyl",
+      "d": 3.2,
+      "off": 0.0,
+      "z": [
+       37.03,
+       39.98
+      ]
+     },
+     {
+      "part": "M-S02:floor-spacer",
+      "kind": "cyl",
+      "d": 5.0,
+      "off": 0.0,
+      "z": [
+       37.03,
+       39.98
+      ]
+     },
+     {
+      "part": "M-T01:drum-top",
+      "kind": "cyl",
+      "d": 4.0,
+      "off": 0.0,
+      "z": [
+       32.0,
+       37.0
+      ]
+     }
+    ],
+    "common": {
+     "BP-70:collar-inserts": 8.1684
+    },
+    "insert_z": [
+     32.7,
+     37.0
+    ],
+    "insert_off": 0.0,
+    "engaged": 3.64,
+    "tip_past_insert_end": -0.66
+   },
+   {
+    "kind": "washer",
+    "pn": "93475A210",
+    "at": {
+     "r": 30.956,
+     "ang": 121.12,
+     "z": 40.83
+    },
+    "catalogue_diff_mm3": 0.0,
+    "z": [
+     40.83,
+     41.33
+    ],
+    "common": {}
+   },
+   {
+    "kind": "screw",
+    "pn": "91292A112",
+    "at": {
+     "r": 30.956,
+     "ang": 121.12,
+     "z": 41.36
+    },
+    "tilt_deg": 0.0,
+    "catalogue_diff_mm3": 0.0,
+    "head_top": 44.36,
+    "bearing_face": 41.36,
+    "tip": 33.36,
+    "coaxial": [
+     {
+      "part": "M-G01:head-base",
+      "kind": "cyl",
+      "d": 5.2,
+      "off": 0.0,
+      "z": [
+       37.0,
+       40.0
+      ]
+     },
+     {
+      "part": "M-G01:head-base",
+      "kind": "cyl",
+      "d": 8.0,
+      "off": 0.0,
+      "z": [
+       38.0,
+       40.0
+      ]
+     },
+     {
+      "part": "M-S02:floor-spacer",
+      "kind": "cyl",
+      "d": 3.2,
+      "off": 0.0,
+      "z": [
+       37.03,
+       39.98
+      ]
+     },
+     {
+      "part": "M-S02:floor-spacer",
+      "kind": "cyl",
+      "d": 5.0,
+      "off": 0.0,
+      "z": [
+       37.03,
+       39.98
+      ]
+     },
+     {
+      "part": "M-T01:drum-top",
+      "kind": "cyl",
+      "d": 4.0,
+      "off": 0.0,
+      "z": [
+       32.0,
+       37.0
+      ]
+     }
+    ],
+    "common": {
+     "BP-70:collar-inserts": 8.1684
+    },
+    "insert_z": [
+     32.7,
+     37.0
+    ],
+    "insert_off": 0.0,
+    "engaged": 3.64,
+    "tip_past_insert_end": -0.66
+   },
+   {
+    "kind": "washer",
+    "pn": "93475A210",
+    "at": {
+     "r": 30.956,
+     "ang": 238.88,
+     "z": 40.83
+    },
+    "catalogue_diff_mm3": 0.0,
+    "z": [
+     40.83,
+     41.33
+    ],
+    "common": {}
+   },
+   {
+    "kind": "screw",
+    "pn": "91292A112",
+    "at": {
+     "r": 30.956,
+     "ang": 238.88,
+     "z": 41.36
+    },
+    "tilt_deg": 0.0,
+    "catalogue_diff_mm3": 0.0,
+    "head_top": 44.36,
+    "bearing_face": 41.36,
+    "tip": 33.36,
+    "coaxial": [
+     {
+      "part": "M-G01:head-base",
+      "kind": "cyl",
+      "d": 5.2,
+      "off": 0.0,
+      "z": [
+       37.0,
+       40.0
+      ]
+     },
+     {
+      "part": "M-G01:head-base",
+      "kind": "cyl",
+      "d": 8.0,
+      "off": 0.0,
+      "z": [
+       38.0,
+       40.0
+      ]
+     },
+     {
+      "part": "M-S02:floor-spacer",
+      "kind": "cyl",
+      "d": 3.2,
+      "off": 0.0,
+      "z": [
+       37.03,
+       39.98
+      ]
+     },
+     {
+      "part": "M-S02:floor-spacer",
+      "kind": "cyl",
+      "d": 5.0,
+      "off": 0.0,
+      "z": [
+       37.03,
+       39.98
+      ]
+     },
+     {
+      "part": "M-T01:drum-top",
+      "kind": "cyl",
+      "d": 4.0,
+      "off": 0.0,
+      "z": [
+       32.0,
+       37.0
+      ]
+     }
+    ],
+    "common": {
+     "BP-70:collar-inserts": 8.1684
+    },
+    "insert_z": [
+     32.7,
+     37.0
+    ],
+    "insert_off": 0.0,
+    "engaged": 3.64,
+    "tip_past_insert_end": -0.66
+   },
+   {
+    "kind": "washer",
+    "pn": "93475A210",
+    "at": {
+     "r": 30.956,
+     "ang": 301.12,
+     "z": 40.83
+    },
+    "catalogue_diff_mm3": 0.0,
+    "z": [
+     40.83,
+     41.33
+    ],
+    "common": {}
+   },
+   {
+    "kind": "screw",
+    "pn": "91292A112",
+    "at": {
+     "r": 30.956,
+     "ang": 301.12,
+     "z": 41.36
+    },
+    "tilt_deg": 0.0,
+    "catalogue_diff_mm3": 0.0,
+    "head_top": 44.36,
+    "bearing_face": 41.36,
+    "tip": 33.36,
+    "coaxial": [
+     {
+      "part": "M-G01:head-base",
+      "kind": "cyl",
+      "d": 5.2,
+      "off": 0.0,
+      "z": [
+       37.0,
+       40.0
+      ]
+     },
+     {
+      "part": "M-G01:head-base",
+      "kind": "cyl",
+      "d": 8.0,
+      "off": 0.0,
+      "z": [
+       38.5,
+       40.0
+      ]
+     },
+     {
+      "part": "M-S02:floor-spacer",
+      "kind": "cyl",
+      "d": 3.2,
+      "off": 0.0,
+      "z": [
+       37.03,
+       39.98
+      ]
+     },
+     {
+      "part": "M-S02:floor-spacer",
+      "kind": "cyl",
+      "d": 5.0,
+      "off": 0.0,
+      "z": [
+       37.03,
+       39.98
+      ]
+     },
+     {
+      "part": "M-T01:drum-top",
+      "kind": "cyl",
+      "d": 4.0,
+      "off": 0.0,
+      "z": [
+       32.0,
+       37.0
+      ]
+     }
+    ],
+    "common": {
+     "BP-70:collar-inserts": 8.1684
+    },
+    "insert_z": [
+     32.7,
+     37.0
+    ],
+    "insert_off": 0.0,
+    "engaged": 3.64,
+    "tip_past_insert_end": -0.66
+   }
+  ]
+ },
+ "BP-71:post-inserts": {
+  "title": "4 x M2 x 4 heat-set insert for plastic, brass (McMaster-Carr 94459A120) in the base's posts, flush with the post tops (z 50.9)",
+  "material": "brass (McMaster-Carr 94459A120)",
+  "each": [
+   {
+    "kind": "insert",
+    "pn": "94459A120",
+    "at": {
+     "r": 34.931,
+     "ang": 45.0,
+     "z": 50.9
+    },
+    "catalogue_diff_mm3": 0.0,
+    "z": [
+     46.9,
+     50.9
+    ],
+    "hole": {
+     "part": "M-G01:head-base",
+     "kind": "cyl",
+     "d": 3.3,
+     "off": 0.0,
+     "z": [
+      46.2,
+      50.9
+     ]
+    },
+    "spare_depth": 0.7,
+    "melt_in_mm3": 6.5973,
+    "common": {
+     "BP-59:tray-screws": 4.3838
+    }
+   },
+   {
+    "kind": "insert",
+    "pn": "94459A120",
+    "at": {
+     "r": 34.931,
+     "ang": 135.0,
+     "z": 50.9
+    },
+    "catalogue_diff_mm3": 0.0,
+    "z": [
+     46.9,
+     50.9
+    ],
+    "hole": {
+     "part": "M-G01:head-base",
+     "kind": "cyl",
+     "d": 3.3,
+     "off": 0.0,
+     "z": [
+      46.2,
+      50.9
+     ]
+    },
+    "spare_depth": 0.7,
+    "melt_in_mm3": 6.5973,
+    "common": {
+     "BP-59:tray-screws": 4.3838
+    }
+   },
+   {
+    "kind": "insert",
+    "pn": "94459A120",
+    "at": {
+     "r": 34.931,
+     "ang": 225.0,
+     "z": 50.9
+    },
+    "catalogue_diff_mm3": 0.0,
+    "z": [
+     46.9,
+     50.9
+    ],
+    "hole": {
+     "part": "M-G01:head-base",
+     "kind": "cyl",
+     "d": 3.3,
+     "off": 0.0,
+     "z": [
+      46.2,
+      50.9
+     ]
+    },
+    "spare_depth": 0.7,
+    "melt_in_mm3": 6.5973,
+    "common": {
+     "BP-59:tray-screws": 4.3838
+    }
+   },
+   {
+    "kind": "insert",
+    "pn": "94459A120",
+    "at": {
+     "r": 34.931,
+     "ang": 315.0,
+     "z": 50.9
+    },
+    "catalogue_diff_mm3": 0.0,
+    "z": [
+     46.9,
+     50.9
+    ],
+    "hole": {
+     "part": "M-G01:head-base",
+     "kind": "cyl",
+     "d": 3.3,
+     "off": 0.0,
+     "z": [
+      46.2,
+      50.9
+     ]
+    },
+    "spare_depth": 0.7,
+    "melt_in_mm3": 6.5973,
+    "common": {
+     "BP-59:tray-screws": 4.3838
+    }
+   }
+  ]
+ },
+ "BP-59:tray-screws": {
+  "title": "4 x M2 x 6 flat head screw, 18-8 stainless steel (McMaster-Carr 92125A052) through the tray's lugs and the board into the post inserts; heads 0.05 under the lug tops (hidden under the cap)",
+  "material": "18-8 stainless steel",
+  "each": [
+   {
+    "kind": "screw",
+    "pn": "92125A052",
+    "at": {
+     "r": 34.931,
+     "ang": 45.0,
+     "z": 53.15
+    },
+    "tilt_deg": 0.0,
+    "catalogue_diff_mm3": 0.0,
+    "head_top": 53.15,
+    "bearing_face": 53.15,
+    "tip": 47.15,
+    "coaxial": [
+     {
+      "part": "M-G01:head-base",
+      "kind": "cyl",
+      "d": 3.3,
+      "off": 0.0,
+      "z": [
+       46.2,
+       50.9
+      ]
+     },
+     {
+      "part": "M-G01:head-base",
+      "kind": "cyl",
+      "d": 8.0,
+      "off": 0.0,
+      "z": [
+       38.5,
+       50.9
+      ]
+     },
+     {
+      "part": "M-G06:light-tray",
+      "kind": "cone",
+      "d": 5.1,
+      "off": 0.0,
+      "z": [
+       52.1,
+       53.2
+      ]
+     },
+     {
+      "part": "M-G06:light-tray",
+      "kind": "cyl",
+      "d": 2.3,
+      "off": 0.0,
+      "z": [
+       51.93,
+       52.1
+      ]
+     },
+     {
+      "part": "M-G06:light-tray",
+      "kind": "cyl",
+      "d": 6.5,
+      "off": 0.0,
+      "z": [
+       51.93,
+       53.2
+      ]
+     },
+     {
+      "part": "M-E01:head-board",
+      "kind": "cyl",
+      "d": 2.4,
+      "off": 0.0,
+      "z": [
+       50.9,
+       51.9
+      ]
+     }
+    ],
+    "common": {
+     "BP-71:post-inserts": 4.3838
+    },
+    "insert_z": [
+     46.9,
+     50.9
+    ],
+    "insert_off": 0.0,
+    "engaged": 3.75,
+    "tip_past_insert_end": -0.25
+   },
+   {
+    "kind": "screw",
+    "pn": "92125A052",
+    "at": {
+     "r": 34.931,
+     "ang": 135.0,
+     "z": 53.15
+    },
+    "tilt_deg": 0.0,
+    "catalogue_diff_mm3": 0.0,
+    "head_top": 53.15,
+    "bearing_face": 53.15,
+    "tip": 47.15,
+    "coaxial": [
+     {
+      "part": "M-G01:head-base",
+      "kind": "cyl",
+      "d": 3.3,
+      "off": 0.0,
+      "z": [
+       46.2,
+       50.9
+      ]
+     },
+     {
+      "part": "M-G01:head-base",
+      "kind": "cyl",
+      "d": 8.0,
+      "off": 0.0,
+      "z": [
+       38.5,
+       50.9
+      ]
+     },
+     {
+      "part": "M-G06:light-tray",
+      "kind": "cone",
+      "d": 5.1,
+      "off": 0.0,
+      "z": [
+       52.1,
+       53.2
+      ]
+     },
+     {
+      "part": "M-G06:light-tray",
+      "kind": "cyl",
+      "d": 2.3,
+      "off": 0.0,
+      "z": [
+       51.93,
+       52.1
+      ]
+     },
+     {
+      "part": "M-G06:light-tray",
+      "kind": "cyl",
+      "d": 6.5,
+      "off": 0.0,
+      "z": [
+       51.93,
+       53.2
+      ]
+     },
+     {
+      "part": "M-E01:head-board",
+      "kind": "cyl",
+      "d": 2.4,
+      "off": 0.0,
+      "z": [
+       50.9,
+       51.9
+      ]
+     }
+    ],
+    "common": {
+     "BP-71:post-inserts": 4.3838
+    },
+    "insert_z": [
+     46.9,
+     50.9
+    ],
+    "insert_off": 0.0,
+    "engaged": 3.75,
+    "tip_past_insert_end": -0.25
+   },
+   {
+    "kind": "screw",
+    "pn": "92125A052",
+    "at": {
+     "r": 34.931,
+     "ang": 225.0,
+     "z": 53.15
+    },
+    "tilt_deg": 0.0,
+    "catalogue_diff_mm3": 0.0,
+    "head_top": 53.15,
+    "bearing_face": 53.15,
+    "tip": 47.15,
+    "coaxial": [
+     {
+      "part": "M-G01:head-base",
+      "kind": "cyl",
+      "d": 3.3,
+      "off": 0.0,
+      "z": [
+       46.2,
+       50.9
+      ]
+     },
+     {
+      "part": "M-G01:head-base",
+      "kind": "cyl",
+      "d": 8.0,
+      "off": 0.0,
+      "z": [
+       38.5,
+       50.9
+      ]
+     },
+     {
+      "part": "M-G06:light-tray",
+      "kind": "cone",
+      "d": 5.1,
+      "off": 0.0,
+      "z": [
+       52.1,
+       53.2
+      ]
+     },
+     {
+      "part": "M-G06:light-tray",
+      "kind": "cyl",
+      "d": 2.3,
+      "off": 0.0,
+      "z": [
+       51.93,
+       52.1
+      ]
+     },
+     {
+      "part": "M-G06:light-tray",
+      "kind": "cyl",
+      "d": 6.5,
+      "off": 0.0,
+      "z": [
+       51.93,
+       53.2
+      ]
+     },
+     {
+      "part": "M-E01:head-board",
+      "kind": "cyl",
+      "d": 2.4,
+      "off": 0.0,
+      "z": [
+       50.9,
+       51.9
+      ]
+     }
+    ],
+    "common": {
+     "BP-71:post-inserts": 4.3838
+    },
+    "insert_z": [
+     46.9,
+     50.9
+    ],
+    "insert_off": 0.0,
+    "engaged": 3.75,
+    "tip_past_insert_end": -0.25
+   },
+   {
+    "kind": "screw",
+    "pn": "92125A052",
+    "at": {
+     "r": 34.931,
+     "ang": 315.0,
+     "z": 53.15
+    },
+    "tilt_deg": 0.0,
+    "catalogue_diff_mm3": 0.0,
+    "head_top": 53.15,
+    "bearing_face": 53.15,
+    "tip": 47.15,
+    "coaxial": [
+     {
+      "part": "M-G01:head-base",
+      "kind": "cyl",
+      "d": 3.3,
+      "off": 0.0,
+      "z": [
+       46.2,
+       50.9
+      ]
+     },
+     {
+      "part": "M-G01:head-base",
+      "kind": "cyl",
+      "d": 8.0,
+      "off": 0.0,
+      "z": [
+       38.5,
+       50.9
+      ]
+     },
+     {
+      "part": "M-G06:light-tray",
+      "kind": "cone",
+      "d": 5.1,
+      "off": 0.0,
+      "z": [
+       52.1,
+       53.2
+      ]
+     },
+     {
+      "part": "M-G06:light-tray",
+      "kind": "cyl",
+      "d": 2.3,
+      "off": 0.0,
+      "z": [
+       51.93,
+       52.1
+      ]
+     },
+     {
+      "part": "M-G06:light-tray",
+      "kind": "cyl",
+      "d": 6.5,
+      "off": 0.0,
+      "z": [
+       51.93,
+       53.2
+      ]
+     },
+     {
+      "part": "M-E01:head-board",
+      "kind": "cyl",
+      "d": 2.4,
+      "off": 0.0,
+      "z": [
+       50.9,
+       51.9
+      ]
+     }
+    ],
+    "common": {
+     "BP-71:post-inserts": 4.3838
+    },
+    "insert_z": [
+     46.9,
+     50.9
+    ],
+    "insert_off": 0.0,
+    "engaged": 3.75,
+    "tip_past_insert_end": -0.25
+   }
+  ]
+ }
+}
