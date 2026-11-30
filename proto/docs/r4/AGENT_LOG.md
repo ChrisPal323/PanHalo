@@ -54,3 +54,4 @@
 - 18:50 D-joint definition: key lug (26 deg) added, strength and torque script and the two sketches done; mock-up run with pictures in progress; next: write the full text
 - 18:52 D-cart making and use: section 5 firmware rule written (weighted Medium-hours, 360000 units, reset with USB plugged, never slows the fan); next section 4 (measuring the r3 lid for the grip), 6 cleaning
 - 18:53 D-head mechanics: measured the board and r3 head (mech_measure_r3.py); finding: baseline lugs (r 36.0) cannot pass the board (r 37.3); closure redrawn as base keys in wall pockets; next: calc script, sweep, sections 2-5
+- 18:54 D-cart making and use: section 4 written (spokes are behind the pack: measured; grip request; cook's steps; life 20 h reasoning, pad carbon about 3 h); next section 6 cleaning

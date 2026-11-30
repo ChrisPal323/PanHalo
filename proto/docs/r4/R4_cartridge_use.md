@@ -230,7 +230,91 @@ piece. Stretch each slightly into its groove; a dot of DOWSIL 748 under each joi
 
 ## 4. Changing the cartridge (the cook)
 
-Life: 20 h of fan running (brief 10.24 item 5; est., range 10 to 40 h). (to follow)
+### 4.1 What the cook can reach: measured on the r3 model
+
+`cart_use/measure_r3_lid_fast.py` (output `measure_r3_lid_fast.txt`, picture `r3_lid_section_cartridge.png`) cuts
+the r3 lower lid along vertical lines at 17 radii. What it shows for the cook's hands:
+
+- **The spokes cannot be the handle.** They run in the clean plenum, between the pack's top (z -21.06) and the cap's
+  underside (z -14.6 at r 40, -17.1 at r 68): on the far side of the pack. In the upturned lid with the basket off,
+  the cook sees only the pack's dirty face (a full disc dia 138), the ring and the flange. To reach a spoke the cook
+  would have to push a finger through the pack. **The baseline's "lift it by two spokes" does not work; a grip on
+  the dirty side is needed** (request 8.5 item 2).
+- **What is there today:** a slot **3.0 mm high** between the end of the cap's skirt (z -27.0) and the top of the
+  flange (z -30.0), **2.6 mm deep** (r 70.4 to 73.0), open all round when the basket is off. A fingernail goes in and
+  levers the flange out. It works (est.), but not well with greasy fingers.
+- **Room for a grip under the pack:** from the pack's dirty face (z -31.0) to the basket's inner face: **4.6 to 5.5
+  mm** from r 50 to r 73 (basket z -35.65 to -36.5), **11 mm** inside r 41 (dish floor z -42.0). So a tab at the wall
+  can stand at most about 3.5 mm proud (1.0 clear of the basket); a knob in the middle could stand about 8 mm.
+
+**The grip the making-and-use side asks the design for (recommendation, the design decides):** two **pinch tabs** on
+the ring's dirty-side edge at 90 and 270 degrees, each about 12 mm wide, 2.0 mm thick (10.15: no load-carrying nylon
+under 2.0), standing 3.5 mm proud of the flange face, lying over the potted band (r 66 to 69: that band carries no
+air anyway, so the tabs block nothing). A thumb and a middle finger reach both (138 mm apart; an adult hand spans about
+180 mm). The fingernail slot stays as the second way. Option B, a knob in the middle (8 mm) on a post through the
+pack, punctures the media and needs a separate part: not recommended.
+
+### 4.2 The cook's steps (bare hands, about 1 minute)
+
+1. **Fan off, lid cool**: wait 10 to 15 minutes after cooking (the cap and basket run at 72 to 104 C, est.).
+2. Lift the lid by the head; set it **upside down in the bowl with a towel** (the stand of the guide), on the counter
+   beside the sink.
+3. **Basket off:** both hands on the basket's rim, pull it straight up out of the upturned lid. It takes a firm pull,
+   **36 to 74 N** (like 4 to 7.5 kg; baseline), about like pulling a tight lid off a plastic food tub. Put it in the
+   sink to wash (section 6).
+4. **Cartridge out:** thumb and middle finger on the two pinch tabs (or a fingernail in the slot under the cap's
+   skirt at two opposite places), lift it straight up. It comes out pack first, cup last; keep it level so that
+   nothing drops into the lid. Grease is on the pack's face you see: do not touch it.
+5. **Old cartridge straight into a plastic bag, into household waste.** Do not wash it, do not blow it out, do not
+   reuse the pack: oil does not wash out of the media, a wet pack does not dry inside, and washing removes nothing from
+   the carbon. (The frame of the first build is printed nylon soaked with grease: it is not reused either; section 7.)
+6. Wipe the cap's underside and the chimney's mouth with a paper towel (section 6, row "cap's inside").
+7. **New cartridge in:** take it out of its bag, cup first into the chimney, **the key at its mark** (from the design;
+   it goes in one way only). Push it down with flat fingers on the flange until the flange lies flat all round.
+8. **Basket on:** notches over the keys, push until it clicks.
+9. **Reset the counter** (section 5): plug in the charger and hold the button 5 s; the light sweeps once.
+
+**How the cook knows it is seated:** the flange lies flat and level, the same height all round, its key in the
+notch; pressing on the flange moves nothing; the basket goes on fully and clicks. **If the basket does not go fully on,
+the cartridge is not home or is turned wrong: take it out and try again; never force the basket.** (That the basket
+cannot be pushed home without a cartridge, or shows it plainly, is the design's job: baseline "cannot be left out
+unnoticed".)
+
+**Nothing falls onto the lid (lead's note C4):** the pack is potted at its edge, the carbon is closed by wire cloth on
+both faces and the cup's grid ring, and the cartridge leaves pack face up. The first-build pad discs can drop a
+grain or two from their cut edges when new; that is why each disc is shaken off in 3.7 and the cartridge is shaken in
+3.9 before it is used.
+
+### 4.3 How often: 20 hours of fan running at Medium (brief 10.24 item 5)
+
+The counter says when (section 5). The reasoning, in numbers (`cart_use_calc.py` item 5; every input est.):
+
+| What wears out | How it was estimated | At 20 h | What sets the life |
+|---|---|---|---|
+| **Carbon** (smell) | R12 3.1: carbon holds 2 to 4 % of its mass of cooking smells (aldehydes) when hot; frying gives off about 0.2 to 1 mg/min of them, nearly all caught by a sealed lid | Honeycomb 15 to 25 g: **5 to 80 h, central 15 to 25 h**. Pad stack (first build, about 2 to 3 g): **1 to 10 h, central 3 h** | **The carbon sets the life.** 20 h fits the honeycomb. Cross-check (R12): a hood's several-hundred-gram carbon lasts 120 to 150 h; an air-fryer pad of a few grams about 13 h |
+| **Pleat pack** (grease) | Fine smoke reaching the pack 1 to 5 mg/min of frying (est.); the discharged media catches 30 to 60 % of its mass | **4 to 40 g per m2** of media at 20 h (0.4 to 3.6 g on the 0.09 m2 pack); 8 to 80 g/m2 at 40 h | Below the 63 g/m2 dust-holding figure of the product media (Fibertex, for test dust) at 20 h; oil is a liquid that films the fibres, so the pressure may rise faster than with dust (UNCONFIRMED: P1 measures it) |
+
+**What shortens it:** frying, searing and stir-frying at high heat; bacon, fish, curry and spices (strong smells);
+smoking oil; a basket mesh that was not washed (more grease reaches the pack); a gas hob (hotter fumes: carbon holds
+less). **What lengthens it:** boiling, steaming, simmering (mostly water vapour, which passes and is not caught).
+Steam does not load the pack (est.: at 87 to 104 C the air stays above its dew point at the filter).
+
+**First-build cartridges (pad carbon): expect the smell to come through after about 3 hours of frying** (calc,
+range 1 to 10 h), long before the counter's 20 h. The particle pack is still good then. For the founder's tests this
+is fine: the smell test (R12 6.5 item 4: after 10, 20 and 30 h; for pad carbon after 2, 5 and 10 h) and the weight
+gain (3.9) set the real number. The honeycomb upgrade is what makes 20 h true (question 8.6 item 2).
+
+### 4.4 Signs before the counter says so
+
+1. **Smell at the exhaust seam** while cooking (hold your nose 20 cm from the seam on the side): the carbon is used up.
+   The clearest sign, and the first one to come.
+2. **Less air:** the air coming out of the seam feels weaker on the back of the hand, and steam or smoke starts to
+   escape at the rim or puffs out of the fresh-air gap. The pack is loaded with grease.
+3. **The fan sounds different:** the fan keeps its speed (the driver holds it), so it does not "labour"; with a
+   blocked pack the rush of air gets quieter and a higher whine stands out (est.).
+4. **The pack looks brown and glossy all over** when the basket is off (spots are normal; a glossy face is oil).
+5. Founder only: **the cartridge weighs more** than its mass written on the flange (3.9). The weight gain at the change
+   is the number that sets the life for later cartridges.
 
 ## 5. The firmware rule
 
