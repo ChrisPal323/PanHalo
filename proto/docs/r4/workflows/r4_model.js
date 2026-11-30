@@ -118,14 +118,26 @@ Do
 Write proto/docs/r4/${p.key}_check.md: (1) a table "founder's note / ruling -> met, not met, partly -> evidence (picture, number)"; (2) findings numbered, each with class BLOCKER (does not work, breaks, or breaks a ruling) / MAJOR (must be fixed before ordering) / MINOR, the evidence and the fix you propose with numbers; (3) what you verified as correct, with the numbers; (4) your verdict: done / done after the listed corrections / not acceptable because ... . Keep it under 400 lines. Aim for about 30 minutes.`
 }
 
+function geoPrompt(p) {
+  return `YOUR JOB (name: G-${p.key} geometry audit): audit the geometry of every part that the work package "${p.name}" changed or added in round r4, with the measuring tools the r3 audits used, so that the faults the founder saw in earlier revisions (cut-off features, loose bodies, slivers, knife edges, stray holes, text the wrong way round) cannot come back. Another engineer checks the design itself at the same time; you look at the solids only.
+
+Yours: proto/docs/r4/${p.key}_geometry_audit.md and your scripts, numbers and pictures under proto/docs/r4/check/${p.key}_geo/. You may NOT edit any model file.
+
+Tools: proto/cad/p1/review/geom_tools.py (analyse_solid: bodies, smallest wall and gap by rays, knife edges, sliver edges and faces, sharp inside corners; holes; section_png), review/lid_selfcheck.py and review/puck_selfcheck.py (how the r3 audits called them per part and the limits per process), review/audit_geometry.py and review/AUDIT_geometry.md (what the r3 audit found: the classes of fault to look for), review/r4_tools.py (STEP round trip, pictures). The package's modules: ${p.modules}. Which parts changed: proto/docs/r4/HANDOVER_${p.key}.md lists them (test that list against "git diff" of the modules: a part that changed without being listed is a finding).
+
+Do, for every changed or new made part: valid, one body (or the stated number of loose pieces), the smallest wall and the smallest gap against the process rule (fits.PROCESS), knife edges, sliver faces and edges under 0.05 mm, sharp inside corners a cutter cannot make on machined parts, features that end in mid-air or are cut off by a neighbouring feature, holes that go nowhere, engraved or raised text (readable, the right way round from where it is read, stroke and depth within the process rule), and the STEP round trip (the solid as read back from its STEP file: valid, the same volume, the same number of faces within reason). For bought parts drawn in the package (fasteners, inserts): the solid is the catalogue's (proto/cad/p1/bought/fasteners.py) and sits where its hole is (axis and depth agree within 0.05 mm; a screw's thread reaches into its insert or tapped hole by the stated engagement and does not run out of its far end into another part). Make a close-up picture of every fault you report and look at it.
+
+Write proto/docs/r4/${p.key}_geometry_audit.md: one table row per part (valid, bodies, smallest wall, smallest gap, knife edges, slivers, sharp corners, round trip) and the findings numbered with class BLOCKER (invalid solid, loose body, a wall under the process minimum on a loaded feature) / MAJOR / MINOR, each with the measured number, the place (r, angle, z) and the picture. Under 250 lines. Aim for about 25 minutes.`
+}
+
 function fixPrompt(p) {
-  return `YOUR JOB (name: F-${p.key} corrections and documents): correct the r4 model of the work package "${p.name}" for every BLOCKER and MAJOR finding of the independent check proto/docs/r4/${p.key}_check.md, and for the MINOR ones that take minutes; verify again; then bring the documents of the package's parts up to date. Where you think a finding is wrong, do not ignore it: show the measurement that proves it and say so in the hand-over note.
+  return `YOUR JOB (name: F-${p.key} corrections and documents): correct the r4 model of the work package "${p.name}" for every BLOCKER and MAJOR finding of the independent check proto/docs/r4/${p.key}_check.md and of the geometry audit proto/docs/r4/${p.key}_geometry_audit.md, and for the MINOR ones that take minutes; verify again; then bring the documents of the package's parts up to date. Where you think a finding is wrong, do not ignore it: show the measurement that proves it and say so in the hand-over note.
 
 Yours (you may edit only these): ${p.mine}; and in this last step also: the rows and specs of your package's parts in proto/cad/p1/order.py, lid_drawings.py or puck_drawings.py (small edits right after re-reading the file), the section of your parts in proto/cad/p1/PARTS_LID.md or PARTS_PUCK.md, and a new section "Round r4: ${p.name}" at the top of the revision sections of proto/cad/p1/INTERFACES.md.
 Modules of this package: ${p.modules}. The design: ${p.defs}; the modeller's note: proto/docs/r4/HANDOVER_${p.key}.md.
 
 Steps
-1. Read the check's findings and the hand-over note. Correct the model finding by finding; after each: module builds, one valid solid, commit.
+1. Read both reports' findings and the hand-over note. Correct the model finding by finding; after each: module builds, one valid solid, commit.
 2. Re-run the package's r4_checks module (add a row for every finding you corrected, so that it cannot come back), the STEP round trip (0 FAILED) and the pictures of every view the check criticised; look at them.
 3. Update proto/docs/r4/HANDOVER_${p.key}.md: a table "finding -> what was done -> evidence", and the final numbers (masses, clearances, flow areas, height).
 4. Documents: the parts notes (what each part is, process, material, finish, critical sizes, how it is held, what was checked), the INTERFACES section (every interface to a neighbouring package with its numbers), the order-sheet rows (process, material, finish, the remarks the supplier needs, quantity) and the drawing specs of changed machined or sheet parts; run the drawing script for those parts only and look at one page of each.
@@ -139,8 +151,11 @@ const p = { key: flow, ...PKG[flow] }
 const OPUS = { model: 'opus', effort: 'xhigh' }
 
 const model = await agent(PRE + modelPrompt(p), { label: 'M-' + flow + ' model', phase: 'Model', ...OPUS })
-const check = await agent(PRE + checkPrompt(p), flow === 'boards'
-  ? { label: 'V-' + flow + ' check', phase: 'Check', ...OPUS }
-  : { label: 'V-' + flow + ' independent check', phase: 'Check' })
+const [check, geo] = await parallel([
+  () => agent(PRE + checkPrompt(p), flow === 'boards'
+    ? { label: 'V-' + flow + ' check', phase: 'Check', ...OPUS }
+    : { label: 'V-' + flow + ' independent check', phase: 'Check' }),
+  () => agent(PRE + geoPrompt(p), { label: 'G-' + flow + ' geometry audit', phase: 'Check', ...OPUS }),
+])
 const fix = await agent(PRE + fixPrompt(p), { label: 'F-' + flow + ' corrections and documents', phase: 'Correct', ...OPUS })
-return { package: flow, model, check, fix }
+return { package: flow, model, check, geo, fix }
