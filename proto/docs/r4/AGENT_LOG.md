@@ -80,3 +80,4 @@
 - 19:19 lens review cart (founder's eye, user's hands): started; reading HANDOFF, brief 10.12+, LEAD_NOTES C, R4_cartridge*.md and cart_ scripts
 - 19:20 lens review joint (strength, physics, tolerances): scripts jp_calc.py and jp_geom.py run (outputs saved); findings: drum not located sideways (0.3-0.5 mm free, slips at 6-18 N), down-stop setting cannot be reached or kept, boss-post fit closes hot; writing R4_joint_review_physics.md next
 - 19:23 closing revision rim: R4_rim.md rewritten as revision B (closed); script 66 rows 0 failed; next R4_rim_closing.md and a final consistency pass
+- 19:24 lens review joint (strength, physics, tolerances): finished R4_joint_review_physics.md (39 rows; 1 BLOCKER drum not located sideways -> 45 deg cone seat; 4 MAJOR: down-stop access and deck creep, boss-post hot jam + thin boss, detent vs stop, rigid-setting torque; 5 MINOR); lead to rule on findings 1 and 5

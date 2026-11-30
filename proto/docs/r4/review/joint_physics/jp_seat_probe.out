@@ -1,0 +1,29 @@
+  hub block 0 lug underside face z 5.30 area 62.86 mm2, angles 79.0..101.0, r 55.00..57.90
+  hub block 1 lug underside face z 5.30 area 45.72 mm2, angles 197.0..213.0, r 55.00..57.90
+  hub block 2 lug underside face z 5.30 area 45.72 mm2, angles 322.0..338.0, r 55.00..57.90
+  drum foot top face z 5.30 area 54.69 mm2, angles 81.0..101.0, r 55.20..58.00
+  drum foot top face z 5.30 area 51.65 mm2, angles 101.0..109.0, r 54.60..61.00
+  drum foot top face z 5.30 area 13.92 mm2, angles 192.6..196.0, r 56.60..61.00
+  drum foot top face z 5.30 area 47.02 mm2, angles 196.0..213.0, r 55.20..58.00
+  drum foot top face z 5.30 area 51.65 mm2, angles 213.0..221.0, r 54.60..61.00
+  drum foot top face z 5.30 area 13.92 mm2, angles 317.6..321.0, r 56.60..61.00
+  drum foot top face z 5.30 area 47.02 mm2, angles 321.0..338.0, r 55.20..58.00
+  drum foot top face z 5.30 area 51.65 mm2, angles 338.0..346.0, r 54.60..61.00
+angular extent of each hub block (vertices of a slice r 55.5-57.5) and of each drum web:
+  z 5.32-5.60 block 0: 79.00 .. 101.00 deg
+  z 5.32-5.60 block 1: 197.00 .. 213.00 deg
+  z 5.32-5.60 block 2: 322.00 .. 338.00 deg
+  z 6.50-7.00 block 0: 79.00 .. 101.00 deg
+  z 6.50-7.00 block 1: 197.00 .. 213.00 deg
+  z 6.50-7.00 block 2: 322.00 .. 338.00 deg
+  z 7.90-8.20 block 0: 79.00 .. 101.00 deg
+  z 7.90-8.20 block 1: 197.00 .. 213.00 deg
+  z 7.90-8.20 block 2: 322.00 .. 338.00 deg
+  z 5.4-5.6 drum piece 101.00 .. 109.00 deg
+  z 5.4-5.6 drum piece 213.00 .. 221.00 deg
+  z 5.4-5.6 drum piece 338.00 .. 346.00 deg
+  z 7.0-7.5 drum piece 101.00 .. 109.00 deg
+  z 7.0-7.5 drum piece 213.00 .. 221.00 deg
+  z 7.0-7.5 drum piece 338.00 .. 346.00 deg
+stop contact by a 1.0 deg overlap: volumes [11.18, 11.18, 11.18] -> areas [11.3, 11.3, 11.3] mm2 (arc at r 56.5)
+seat contact by a 0.2 mm overlap: areas [0.0, 0.0, 0.0] mm2

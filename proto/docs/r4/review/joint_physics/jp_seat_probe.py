@@ -33,3 +33,15 @@ for z0, z1 in ((5.4, 5.6), (7.0, 7.5)):
         angs = sorted(degrees(atan2(v.toTuple()[1], v.toTuple()[0])) % 360 for v in s.Vertices())
         if angs[-1] - angs[0] < 20:
             print("  z %.1f-%.1f drum piece %.2f .. %.2f deg" % (z0, z1, angs[0], angs[-1]))
+# contact areas by a finite overlap (OCC booleans on exactly touching faces return 0 or partial volumes; see jp_geom.out 1-2)
+from lib import compound, common_volume
+from cadquery import Vector as V
+from math import radians
+feat = compound([joint, bosses])
+for dphi in (1.0,):
+    vols = [common_volume(feat.rotate(V(0, 0, 0), V(0, 0, 1), -dphi), b) for b in blk.Solids()]
+    print("stop contact by a %.1f deg overlap: volumes %s -> areas %s mm2 (arc at r 56.5)" % (
+        dphi, [round(v, 2) for v in vols], [round(v / (radians(dphi) * 56.5), 1) for v in vols]))
+for dz in (0.2,):
+    vols = [common_volume(feat.translate(V(0, 0, dz)), b) for b in blk.Solids()]
+    print("seat contact by a %.1f mm overlap: areas %s mm2" % (dz, [round(v / dz, 1) for v in vols]))
