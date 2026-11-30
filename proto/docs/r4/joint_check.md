@@ -21,6 +21,8 @@ above (+y is the back). z = 0 is the glass's outer surface at r 46. "Locked" = t
      about 25 MPa in the nylon (limit 12). Fix: sharper edges on the stop faces.
   3. **The fan wheel's back plate is 0.90 mm from the thicker drum-top skin** (the modeller found it; I confirm it): it
      can rub at the worst tolerances. The lead must rule.
+- **A column screw head can be seen from below through the glass** (bright stainless, in a narrow band of views along the
+  lid's edge, 10 to 30 deg below the glass): finding F12.
 - Smaller faults: the three plunger plugs are not held (they can fall into the fan), and five thin walls break the
   process rules (catches 0.6, sleeve rim 0.4, hub 0.73 over the spring groove at the ramp ends, plus the two the modeller
   listed), and six aluminium slivers 0.1 mm thick sit at the lug flanks.
@@ -38,7 +40,7 @@ above (+y is the back). z = 0 is the glass's outer surface at r 46. "Locked" = t
 | "Make this gap that lets air in more intentional" (10.17.4) | **Met** in the pictures, once G1 is coloured black at integration (F11) | One even black band under the drum's edge at a block, a closed arc, the key block and an opening, eye 0, 8, 20 deg; no lug, foot, screw or pale edge (`png/vj_inlet_*`; section 3, Looks) |
 | Fresh-air areas kept (10.15, 10.17.4) | **Met** | Smallest cylinder section between r 42 and 60 on the solids: 17.40 cm2 at r 43 (named 17.15 at r 42); skirt edge z 0.300 all round; sleeve outer r 37.0 (annulus entry 12.41) (`vj_flow.txt`) |
 | "Heated inserts instead of trapped nuts at the exhaust lip; the exact one in the BOM" (10.18.3, 10.23.1) | **Met** in the model | 4 + 4 inserts titled McMaster-Carr 94459A130 (BP-70); holes 4.0 x 5.0; nylon round each 2.20 (columns) and 2.25 (collar); 1.20 under the collar holes; no nut, no slot (`vj_measure.txt`) |
-| No visible fasteners (10.18.1) | **Met** in every outside view I made; **at risk** from the loose plugs (F4) | No magenta (screws, inserts, plungers, sleeves) in any inlet, seam, under-head or from-below view (`png/vj_seam_*`, `png/vj_inlet_*`, `png/vj_collar_*`) |
+| No visible fasteners (10.18.1) | **Not met** from below (F12); met from above, the side, the seam and under the head; at risk from the loose plugs (F4) | A column screw head shows through the glass and the inlet gap (`png/vj_colscrew_-20_-60.png`; 750 of 31,104 rays from the four heads escape, `vj_visible.txt`); no magenta in the inlet, seam and under-head views (`png/vj_seam_*`, `png/vj_inlet_*`, `png/vj_collar_*`) |
 | Exact fasteners in the STEP (10.18.4) | **Met**, except the plunger (UNCONFIRMED data, not in `bought/fasteners.py`, as the hand-over says) | Titles and materials of BP-16, BP-70, BP-72 |
 | Structurally sound, no wall under the process minimum (10.15) | **Not met** at five places (F5, F6) | Ray-cast wall map (`vj_measure.txt`, section "wall thickness") |
 | Height 127.60 nominal, 133.0 at most with the design glass (10.15) | **Met** | `python3 params.py`: nominal 127.60, 132.50 with 3.0-3.2 glass; the joint keeps the r3 chain (seat on the lug undersides, printed drum faces) |
@@ -152,6 +154,21 @@ location into the aluminium (the pilot) only.
 the founder's STEP will show a pale band in the inlet until integration changes it (hand-over section 5 asks for it).
 The inserts have no brass colour yet.
 
+**F12 MAJOR. A column screw head (18-8 stainless, bright) can be seen from below through the glass, with the upper lid on.**
+- Evidence: `png/vj_colscrew_-20_-60.png` (only the column screws magenta): from 20 deg below, the head of the screw at
+  40 deg shows in its pocket through the glass and the inlet gap, between the hub's edge and the drum's skirt. Ray cast
+  from each head's lower face (`vj_visible.txt`; glass see-through; hub, drum, nut, gaskets, cartridge, basket, fan, rim
+  and pan silicone opaque): 750 of 31,104 rays escape (2.4 %), all of them 10 to 30 deg below horizontal and heading 55
+  to 120 deg from the screw's own radial direction, i.e. along the lid's edge. All four screws: 139 to 243 rays each.
+- Why it matters: brief 10.18 item 1 allows screws on the deck's underside because that face is "only seen after the
+  upper lid has been twisted off"; through the clear dome it is also seen with the upper lid on. Ruling 10.28 item 4 made
+  these screws stainless (bright), so they would catch the eye. The founder turns the STEP and looks from below.
+- Fix (proposed, either): (a) a black cap over each head: pocket 1.0 deeper (head z 11.3-14.3, flange 14.3-14.9, pocket
+  floor z 15.3, nylon over it 1.7: 0.35 MPa in shear under the lift, est.) and a printed black cap dia 7.0 x 1.0 pressed in
+  flush (crush ribs), taken out with a knife tip for service; or (b) close the line of sight: the rays pass under the
+  drum's deck between r 54 and 56.6 in the closed arcs; a black skirt-side baffle is not possible without touching the
+  inlet's area, so (a) is preferred. Re-run `vj_visible.py`: 0 rays.
+
 ## 3. What I verified as correct (with the numbers)
 
 **Build and STEP.** All parts of `lid_hub_nut`, `puck_drum`, `puck_top` built from the committed files (unchanged since
@@ -217,7 +234,11 @@ magenta in the `_diag` and inlet/seam/collar views so that any one that shows ca
 - Inlet at a block (330), a closed arc (125), the key block (90) and an opening (60), eye 0, 8 and 20 deg: one even
   black band under the drum's edge, the glass below; no magenta, nothing pale, no lug or foot. At 90 and 125 the posts'
   R3.0 rounds show as two soft curves in the band at eye level (`vj_inlet_key90_00.png`): they read as part of the base.
-- From 10 and 25 deg below through the glass (`vj_inlet_below_*`): the block's post rising from the base ring; no magenta.
+- From 10 and 25 deg below through the glass, looking straight in (`vj_inlet_below_*`): the block's post rising from the
+  base ring; no magenta. Looking along the lid's edge from below, a column screw does show (F12).
+- Whole lid from the side, 20, 60 and 90 deg below and 60 deg above (`vj_whole_*`): nothing of this package shows in
+  magenta except F12's narrow view. The twelve magenta dots on the rim in the views from below are the rim's screws, drawn
+  without the pan silicone S1 that covers them (I left S1 out of those pictures; the rim is checked in `rim_check.md`).
 - Exhaust seam at each of the four columns, from 25 and 40 deg above (`vj_seam_col*`): a plain round black column with its
   fine V line and the stub's cone; no metal, no slot, no nut.
 - Under the head (`vj_collar_under_head_10.png`, `_-5.png`): the collar ring and its lobes, no insert or screw shows.
@@ -234,7 +255,7 @@ But the package is not ready to order:
 1. **F1 (BLOCKER):** locate the drum top on the lower drum (crush ribs round the four sleeve barrels), or the rigidity
    ruling 10.33 cannot be met whatever the plungers and the pilot do.
 2. **F2 (BLOCKER, the lead to rule):** the wheel's back plate 0.90 from the 1.8 skin.
-3. **F3, F4, F5 (MAJOR):** stop faces to about 8 mm2 each; a plug that grips; the five thin walls (catches 1.0, sleeve rim
+3. **F3, F4, F5, F12 (MAJOR):** hide the column screws from below (F12); stop faces to about 8 mm2 each; a plug that grips; the five thin walls (catches 1.0, sleeve rim
    0.8 or deleted with no knife edges, ramps clipped at the flange surface, and the lead's ruling on the sleeve skirt and the
    M-S01 flange that the hand-over already raised).
 4. F6 to F11 (MINOR) at the same pass: the slivers at the lug flanks, the stop block's wall round, the weak check rows
@@ -242,7 +263,8 @@ But the package is not ready to order:
 
 After the corrections, re-run: the round trip, the package rows plus new rows for F1 (sideways and twist play of the drum
 top on the lower drum: 0.00), F3 (stop contact area 7.5 mm2 or more per block), F4 (plug interference), F5 (ray-cast wall
-map: nothing under the process minimum), and the scripts here (`check/joint/vj_*.py`).
+map: nothing under the process minimum), F12 (`vj_visible.py`: 0 rays escape from the column screws), and the scripts here
+(`check/joint/vj_*.py`).
 
 **For the lead to rule:** F2 (which of the three fixes); F5's two CNC walls already listed by the modeller (pilot skirt
 0.70, M-S01 flange 0.60); whether the definition's "1.2 over the spring groove" stands (the model and r3 have 1.04).
