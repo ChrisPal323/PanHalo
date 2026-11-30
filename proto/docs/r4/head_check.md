@@ -26,9 +26,9 @@ results in the `.txt` file of the same name; `vh_measure_part1.txt` holds the ov
 | Button cannot be pressed in a drawer (founder) | **partly** | 0.5 dish: a flat object bridges it; a 10 mm ball reaches the face. The 0.6 s hold, stuck-button rule and 45 min auto-off are firmware rules (not checkable here) |
 | Button cannot fall out (10.19 item 2) | **not met** | The cap's three snap lips lie wholly outside the button (F6, `vh_17_sec_button_edge.png`); only a 0.1 press on a cone that opens upward holds it |
 | Lit 45 degree chamfer like the V2 review (founder, 10.19 item 3, 10.35) | **met in geometry**, evenness est. | Three white segments on the chamfer, slot 2.0 wide, +-35 deg at 0, 180, 270 deg; back dark (`vh_01`, `vh_02`, `vh_03`). Segment to slot 0.021, to tray 0.300. Evenness 1.9 to 1 (sides) and 2.9 to 1 (front) are the modeller's Monte Carlo estimates (not re-run here); front accepted in 10.38 item 3 |
-| No visible bolt heads, no fastener seen from any side (founder, 10.18 item 1) | **met** as far as checked | No screw, insert or nut in any outside view (`vh_01` to `vh_05`, `vh_21`); the open-port ray test met no fastener (0 of 53 300 lines). The general ray test from every fastener's surface (HEAD-M23) was started but not finished (machine load); not proven by rays |
+| No visible bolt heads, no fastener seen from any side (founder, 10.18 item 1) | **met** as far as checked | No screw, insert or nut in any outside view (`vh_01` to `vh_05`, `vh_21`); the open-port ray test met no fastener (0 of 89 700 lines). The general ray test from every fastener's surface (HEAD-M23) was started but not finished (machine load); not proven by rays |
 | Exact bolts in the STEP (founder, 10.18 item 4) | **met** | Collar: 4 x 91292A112 + 93475A210 into 94459A130 (puck_top); posts: 4 x 94459A120; tray: 4 x 92125A052; all solids from `bought/fasteners.py`, part numbers in the titles |
-| USB port shows nothing of the board when the plug is out (founder, 10.19 item 4, LP-16) | **not met** (small) | Ray test, 25 directions, 0.2 mm grid: of the lines that enter the opening, 4 reach the **ESP32 module U1, 60 mm deep inside the head, looking straight in**, 14 reach the board's edge outside the 8 mm marker strip, 96 reach the white board inside the marker strips (0.22 % of the lines; LP-16 asks 0.1 % and only the two slits) (F3) |
+| USB port shows nothing of the board when the plug is out (founder, 10.19 item 4, LP-16) | **not met** (small) | Ray test, 25 directions, 0.2 mm grid (89 700 lines, 72 795 of them reach the opening): 4 reach the **ESP32 module U1, 60 mm deep inside the head, looking straight in**, 108 reach the white board (0.15 %); of these 14 meet the board's edge outside the 8 mm marker strip (LP-16 asks 0.1 % and only the two slits) (F3) |
 | Head reads as one solid black unit (10.14, 10.19 item 1) | **partly** | Yes from above and the sides; the grip grooves sit in five separate patches (F12); light-grey glimpses in the shadow line at 0 and 180 deg in `vh_02`, `vh_03` (F13) |
 | Height 127.6 nominal, worst <= 133.0 with the design glass (10.15) | **met** by the definition's stack; model's own calculator stale | Cap top z 54.60 = 127.60. `python3 params.py`: 127.60 nominal, 133.226 worst (r3 stack), 132.50 with 3.0 to 3.2 glass; the r4 head stack (select-fit tray +0.3) gives 132.80 (R4_head 2): params.py does not compute it (F15) |
 | Structure: walls at the process minimum, no thin load-carrying nylon (10.15) | **not met** in places | Walls under MJF's 1.0: brow flake 0.05 (F4), foot's outer land 0.40 (F7), snap lips 0.48, cover flange 0.23 (TPU) (section 3 of this report and F8) |
@@ -65,12 +65,12 @@ has no push: draw the free tongue at r 33.40 (or the bolt's inner end at r 32.60
 tongue's force with the guide's friction 0.3 (est.).
 
 **F3 MAJOR (founder's USB note). Lines through the open port reach the ESP32 module and the bare board edge.** Ray
-test on the solids (`vh_rays.txt`, `vh_rays_board.txt`): 53 300 lines that enter the opening from 25 directions.
-First thing met: cap 37 507, base (shroud) 22 621, socket J4 9 639, the board 118, **U1 (ESP32-C3 module) 4**. The 4 U1
+test on the solids (`vh_rays.txt`, `vh_rays_board.txt`): 89 700 lines from 25 directions over the opening; first thing
+met: cap 37 507, base (shroud) 22 621, socket J4 9 639, the bare board 108, **U1 (ESP32-C3 module) 4**, drum top 28. The 4 U1
 lines are level and straight on, at x -4.60, z 50.70: they enter the 0.15 mm slit beside the socket's shell, pass over
 the shroud's cheeks and back web (their tops z 50.50, the board's underside z 50.90) and run 60 mm under the board to
 U1 (hit at y -21.9). 14 lines meet the board's edge at x 4.0 to 4.61, outside the 8 mm strip the founder blackens.
-96 lines meet the board's underside within 4.6 mm of the socket, at y 33.3 to 37.15 (inside the marker strip; part
+About 90 lines meet the board's underside within 4.6 mm of the socket, at y 33.3 to 37.15 (inside the marker strip; part
 of them in the 0.1 mm wedge over the shell's rounded top corners that a marker cannot reach). Fix: (a) cheeks, shelf
 and back web up to **z 50.80** (0.10 under the board, which sits on the posts), and two back fins x +-4.40 to +-4.62,
 y 28.0 to 29.3, z 47.44 to 50.80 (behind the slid-forward socket's rear at y 29.4), so a line in a side slit ends on
@@ -110,8 +110,9 @@ foot under the groove 1.5 as before.
 ends (x +-4.06) it is 0.23 thick (wall test), too thin for a 0.4 mm nozzle; the 0.36 at x +-2.5 is the strap's
 corner. Fix: make the flange an arc, r 38.52 to 38.97 (0.45 constant).
 
-**F9 MAJOR (lead to rule). The locked cap shifts about 0.3 mm sideways under a light push.** The cap's wall is 0.30
-from the rim wall and the pads 0.30 from the rim wall's cut-backs (R4_head 3.7: "a push larger than the preload's
+**F9 MAJOR (lead to rule). The locked cap shifts about 0.3 mm sideways under a light push.** By construction the
+cap's bore (r 38.5) is 0.30 from the rim wall (r 38.2) and the pads (r 37.7) 0.30 from the cut-backs (r 37.4) (not
+measured all round: row HEAD-M09 is missing and my all-round probe was stopped for time) (R4_head 3.7: "a push larger than the preload's
 grip moves the cap up to 0.3 mm"); the preload is 0 to 10 N (select fit), friction 0.2 to 0.36, so 0 to 3.6 N moves
 it. 10.33 limits the head's top to 0.10 mm up to 13 N (written for the joint, but measured at the head's top).
 Fix proposed: four crush ribs on the rim wall at 45, 135, 225, 315 deg (1.0 wide, z 39.5 to 44.0, 0.40 proud: 0.10
@@ -165,11 +166,13 @@ walls, the snap lips, the brow lead-in or the open-port rays. Every finding abov
 - **Sweep** (`vh_sweep_part1.txt`, `vh_sweep.txt`): the turning set (cap, button, three segments, cover) lowered from
   17 mm to 0 at -12 deg (12 steps) and turned home in 0.5 deg steps: overlap **0.000 mm3 at every step** run, against
   the base with the bolt pushed in, the bare board, the 329 board bodies near the path, the pack, the tray, the four
-  wire sets, the drum top and the screws. The machine was shared by many jobs: at the time of writing the turn had
-  reached -1.5 deg; the last steps, the bolt-as-cam table, the free sideways play and the one-way test append to
-  `vh_sweep.txt` when the run ends.
-- **Board slide** (`vh_slide.txt`): the board lowered from 6 mm to its seat 1.2 mm toward the cook: 0 overlap with
-  base, bolt, pack and inserts at every step; slid back in 0.1 mm steps (results in the file).
+  wire sets, the drum top and the screws, down to and including the locked position (worst of the whole sweep: 0.0000
+  for every neighbour). Not finished (machine shared by many jobs; stopped): the smallest distances along the sweep,
+  the bolt-as-cam table, the measured sideways play and the one-way test at every angle (the code is in `vh_sweep.py`).
+- **Board slide** (`vh_slide.txt`, LP-15): the board lowered from 6 mm to its seat 1.2 mm toward the cook and slid
+  back in 0.1 mm steps: **0 overlap** with base, bolt, pack and inserts at every step; seated it rests on the posts
+  (0.000), 0.600 from the bolt, 0.490 from the pack. Lowered straight down without the slide, the socket strikes the
+  brow (0.57 to 1.04 mm3): the guide's slide step is essential, as the definition says.
 - **Fits** (`vh_measure.txt` 5): button touching the cone (0.000, 0.0005 mm3: the defined press); button 0.150 to SW1,
   0.700 to every other part; segments 0.021 to their slots, 0.300 to the tray; tray 0.390 to the nearest top-face part
   (R117); cap 0.500 to L1, 0.600 to the LEDs, 0.447 to the bare board; base 0.050 to J4's shell, 0.298 to J3, 0.480 to

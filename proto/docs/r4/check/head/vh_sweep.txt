@@ -33,3 +33,8 @@ step dz  0.00 ang  -3.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000
 step dz  0.00 ang  -2.50  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
 step dz  0.00 ang  -2.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
 step dz  0.00 ang  -1.50  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -1.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang  -0.50  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.00 ang   0.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+WORST overlap over the sweep (mm3): base_boltin 0.0000, pcb 0.0000, parts 0.0000, pack 0.0000, tray 0.0000, wires 0.0000, drumtop 0.0000, screws 0.0000
+SMALLEST distance, last 1 mm and the turn: base_boltin 0.020 at (0.0, 0.0), pcb 0.447 at (0.0, -6.0), parts 0.150 at (0.0, -12.0), pack 0.820 at (0.0, -1.0), tray 0.200 at (0.0, 0.0), wires 2.177 at (0.0, -12.0), drumtop 9000000000.000 at None, screws 0.450 at (0.0, -12.0)

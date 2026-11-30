@@ -57,3 +57,40 @@
    tray to the board's top parts, 3 nearest: E1-R117 33 0.390, E1-R115 33 0.391, E1-D6 WHITE 0.391
    button to the board's top parts, 3 nearest: E1-SW1 USER BUTTON 0.150, E1-Q4 DMG1013UW-7 0.700, E1-Q5 2N7002W 0.700
    cap to tray (static) 0.200; cap lowered 0.2: overlap with tray 0.0000
+   finger room: foot underside 36.5 - drum top max z under r 36-40 (four directions) 26.80 = 9.70
+6. TOOL ACCESS
+   M3 insert at (16.0, 26.5): iron path above the bare drum top: overlap with drum top 0.0000 mm3
+   M3 insert at (-16.0, 26.5): iron path above the bare drum top: overlap with drum top 0.0000 mm3
+   M3 insert at (-16.0, -26.5): iron path above the bare drum top: overlap with drum top 0.0000 mm3
+   M3 insert at (16.0, -26.5): iron path above the bare drum top: overlap with drum top 0.0000 mm3
+   M3 screw at (16.0, 26.5) z top 44.36: 2.5 key straight down, base only: overlap with base 0.0000, with bolt 0.0000
+   M3 screw at (-16.0, 26.5) z top 44.36: 2.5 key straight down, base only: overlap with base 0.0000, with bolt 0.0000
+   M3 screw at (-16.0, -26.5) z top 44.36: 2.5 key straight down, base only: overlap with base 0.0000, with bolt 0.0000
+   M3 screw at (16.0, -26.5) z top 44.36: 2.5 key straight down, base only: overlap with base 0.0000, with bolt 0.0000
+   M2 insert at (24.7, 24.7): iron path above the bare base: overlap with base 0.0000
+   M2 insert at (-24.7, 24.7): iron path above the bare base: overlap with base 0.0000
+   M2 insert at (-24.7, -24.7): iron path above the bare base: overlap with base 0.0000
+   M2 insert at (24.7, -24.7): iron path above the bare base: overlap with base 0.0000
+   M2 tray screw at (24.7, 24.7): 1.3 key straight down (cap off): overlap with tray 0.0000, board parts 0.0000
+   M2 tray screw at (-24.7, 24.7): 1.3 key straight down (cap off): overlap with tray 0.0000, board parts 0.0000
+   M2 tray screw at (-24.7, -24.7): 1.3 key straight down (cap off): overlap with tray 0.0000, board parts 0.0000
+   M2 tray screw at (24.7, -24.7): 1.3 key straight down (cap off): overlap with tray 0.0000, board parts 0.0000
+7. MASSES (g, model)
+   M-G01:head-base                12.29
+   M-G09:latch-bolt                0.30
+   M-G02:head-cap                  8.97
+   M-G03:button                    0.26
+   M-G06:light-tray                0.53
+   M-G08:window-segments           0.37
+   M-G07:usb-cover                 0.15
+   M-G05:spreader-plate            3.03
+   BP-56:sponge-disc               0.45
+   BP-57:head-silicone-ring        0.27
+   BP-52:pack                     35.00
+   M-S02:floor-spacer              1.08
+   BP-57:floor-washers             0.15
+   BP-16:collar-screws             4.29
+   BP-71:post-inserts              1.11
+   BP-59:tray-screws               0.75
+   head parts total 69.0 g
+done in 398 s
