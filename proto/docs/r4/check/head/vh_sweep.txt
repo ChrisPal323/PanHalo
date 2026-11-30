@@ -1,0 +1,11 @@
+loaded in 0 s; 329 components near the path
+step dz 17.00 ang -12.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz 12.00 ang -12.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  8.00 ang -12.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  5.00 ang -12.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  3.00 ang -12.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  2.00 ang -12.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  1.50 ang -12.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  1.00 ang -12.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+step dz  0.75 ang -12.00  overlap mm3: base_boltin 0.000, pcb 0.000, parts 0.000, pack 0.000, tray 0.000, wires 0.000, drumtop 0.000, screws 0.000
+loaded in 0 s; 329 components near the path

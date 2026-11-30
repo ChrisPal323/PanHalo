@@ -1,0 +1,30 @@
+loaded 143 shapes in 1 s
+A. OPEN USB PORT (cover out): first solid met, by direction
+  el  +0 az  +0: {'M-G01:head-base': 1627, 'M-G02:head-cap': 1236, 'E1-J4 USB4105-GF-A': 703, 'BOARD E1 board white mask ENIG': 18, 'BOARD PART E1-U1 ESP32-C3-MINI-1-H4X': 4}   <-- {'BOARD PART E1-U1 ESP32-C3-MINI-1-H4X': 4, 'BOARD E1 board white mask ENIG': 18}
+  el  +0 az +30: {'M-G02:head-cap': 1424, 'M-G01:head-base': 1423, 'E1-J4 USB4105-GF-A': 728, 'BOARD E1 board white mask ENIG': 13}   <-- {'BOARD E1 board white mask ENIG': 13}
+  el  +0 az -30: {'M-G01:head-base': 1453, 'M-G02:head-cap': 1394, 'E1-J4 USB4105-GF-A': 726, 'BOARD E1 board white mask ENIG': 15}   <-- {'BOARD E1 board white mask ENIG': 15}
+  el  +0 az +60: {'M-G02:head-cap': 1960, 'M-G01:head-base': 1083, 'E1-J4 USB4105-GF-A': 544, 'BOARD E1 board white mask ENIG': 1}   <-- {'BOARD E1 board white mask ENIG': 1}
+  el  +0 az -60: {'M-G02:head-cap': 1864, 'M-G01:head-base': 1179, 'E1-J4 USB4105-GF-A': 544, 'BOARD E1 board white mask ENIG': 1}   <-- {'BOARD E1 board white mask ENIG': 1}
+  el +30 az  +0: {'M-G01:head-base': 1471, 'M-G02:head-cap': 1421, 'E1-J4 USB4105-GF-A': 696} 
+  el +30 az +30: {'M-G02:head-cap': 1583, 'M-G01:head-base': 1322, 'E1-J4 USB4105-GF-A': 683} 
+  el +30 az -30: {'M-G02:head-cap': 1543, 'M-G01:head-base': 1362, 'E1-J4 USB4105-GF-A': 683} 
+  el +30 az +60: {'M-G02:head-cap': 2239, 'M-G01:head-base': 926, 'E1-J4 USB4105-GF-A': 423} 
+  el +30 az -60: {'M-G02:head-cap': 2126, 'M-G01:head-base': 1039, 'E1-J4 USB4105-GF-A': 423} 
+  el -30 az  +0: {'M-G02:head-cap': 1461, 'M-G01:head-base': 1231, 'E1-J4 USB4105-GF-A': 731, 'nothing': 119, 'BOARD E1 board white mask ENIG': 46}   <-- {'BOARD E1 board white mask ENIG': 46}
+  el -30 az +30: {'M-G02:head-cap': 1521, 'M-G01:head-base': 1114, 'E1-J4 USB4105-GF-A': 720, 'nothing': 226, 'BOARD E1 board white mask ENIG': 7}   <-- {'BOARD E1 board white mask ENIG': 7}
+  el -30 az -30: {'M-G02:head-cap': 1501, 'M-G01:head-base': 1134, 'E1-J4 USB4105-GF-A': 720, 'nothing': 226, 'BOARD E1 board white mask ENIG': 7}   <-- {'BOARD E1 board white mask ENIG': 7}
+  el -30 az +60: {'M-G02:head-cap': 1793, 'M-G01:head-base': 661, 'nothing': 641, 'E1-J4 USB4105-GF-A': 493} 
+  el -30 az -60: {'M-G02:head-cap': 1733, 'M-G01:head-base': 721, 'nothing': 641, 'E1-J4 USB4105-GF-A': 493} 
+  el +60 az  +0: {'M-G02:head-cap': 2096, 'M-G01:head-base': 1295, 'E1-J4 USB4105-GF-A': 197} 
+  el +60 az +30: {'M-G02:head-cap': 2309, 'M-G01:head-base': 1213, 'E1-J4 USB4105-GF-A': 66} 
+  el +60 az -30: {'M-G02:head-cap': 2264, 'M-G01:head-base': 1258, 'E1-J4 USB4105-GF-A': 66} 
+  el +60 az +60: {'M-G02:head-cap': 3032, 'M-G01:head-base': 542, 'M-T01:drum-top': 14} 
+  el +60 az -60: {'M-G02:head-cap': 3007, 'M-G01:head-base': 567, 'M-T01:drum-top': 14} 
+  el -60 az  +0: {'outside (before the opening)': 3381, 'nothing': 207} 
+  el -60 az +30: {'outside (before the opening)': 3381, 'nothing': 207} 
+  el -60 az -30: {'outside (before the opening)': 3381, 'nothing': 207} 
+  el -60 az +60: {'outside (before the opening)': 3381, 'nothing': 207} 
+  el -60 az -60: {'outside (before the opening)': 3381, 'nothing': 207} 
+  ALL: {'M-G02:head-cap': 37507, 'M-G01:head-base': 22621, 'outside (before the opening)': 16905, 'E1-J4 USB4105-GF-A': 9639, 'nothing': 2888, 'BOARD E1 board white mask ENIG': 108, 'M-T01:drum-top': 28, 'BOARD PART E1-U1 ESP32-C3-MINI-1-H4X': 4}
+  (192 s)
+B. FASTENERS AND BOLT SEEN FROM OUTSIDE (points on each part's surface; 200 directions; escape = visible)

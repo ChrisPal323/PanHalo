@@ -1,0 +1,26 @@
+1. STATIC OVERLAPS (mm3), every pair over 0.001 (screw-in-insert and insert-in-boss pairs marked 'by design')
+   M-G01:head-base              / BP-71:post-inserts           26.3894  by design
+   M-G01:head-base              / BP-55:supply-wires           0.2892  FAULT?
+   M-G02:head-cap               / M-G07:usb-cover              0.0377  FAULT?
+   BP-16:collar-screws          / BP-70:collar-inserts         32.6738  by design
+   BP-71:post-inserts           / BP-59:tray-screws            17.5353  by design
+   head parts vs board components and bare board: none
+2. CLOSURE
+   key  54.5: tip r 38.848, lip inner r 37.702 -> hooked overlap 1.146; key underside z 41.584 (r 37.75) / 41.202 (r 38.80) drop 0.382 = 20.0 deg; lip top 41.560 / 41.178; gap 0.024 / 0.024; pocket floor r 39.202 -> skin 0.798
+1. STATIC OVERLAPS (mm3), every pair over 0.001 (screw-in-insert and insert-in-boss pairs marked 'by design')
+   M-G01:head-base              / BP-71:post-inserts           26.3894  by design
+   M-G01:head-base              / BP-55:supply-wires           0.2892  FAULT?
+   M-G02:head-cap               / M-G07:usb-cover              0.0377  FAULT?
+   BP-16:collar-screws          / BP-70:collar-inserts         32.6738  by design
+   BP-71:post-inserts           / BP-59:tray-screws            17.5353  by design
+   head parts vs board components and bare board: none
+2. CLOSURE
+   key  54.5: tip r 38.848, lip inner r 37.702 -> hooked overlap 1.147; key underside z 41.583 (r 37.75) / 41.202 (r 38.80) drop 0.381 = 20.0 deg; lip top 41.561 / 41.178; gap 0.022 / 0.023; pocket floor r 39.202 -> skin 0.798
+      key-to-lip gap across the key (deg from centre: mm) -5.5:0.025 -3.0:0.025 +0.0:0.025 +3.0:0.025 +5.5:0.025
+   key 131.0: tip r 38.848, lip inner r 37.702 -> hooked overlap 1.147; key underside z 41.583 (r 37.75) / 41.202 (r 38.80) drop 0.381 = 20.0 deg; lip top 41.561 / 41.178; gap 0.022 / 0.023; pocket floor r 39.202 -> skin 0.798
+      key-to-lip gap across the key (deg from centre: mm) -5.5:0.025 -3.0:0.025 +0.0:0.025 +3.0:0.025 +5.5:0.025
+   key 229.0: tip r 38.848, lip inner r 37.702 -> hooked overlap 1.147; key underside z 41.583 (r 37.75) / 41.202 (r 38.80) drop 0.381 = 20.0 deg; lip top 41.561 / 41.178; gap 0.022 / 0.023; pocket floor r 39.202 -> skin 0.798
+      key-to-lip gap across the key (deg from centre: mm) -5.5:0.025 -3.0:0.025 +0.0:0.025 +3.0:0.025 +5.5:0.025
+   key 305.5: tip r 38.848, lip inner r 37.702 -> hooked overlap 1.147; key underside z 41.583 (r 37.75) / 41.202 (r 38.80) drop 0.381 = 20.0 deg; lip top 41.561 / 41.178; gap 0.022 / 0.023; pocket floor r 39.202 -> skin 0.798
+      key-to-lip gap across the key (deg from centre: mm) -5.5:0.025 -3.0:0.025 +0.0:0.025 +3.0:0.025 +5.5:0.025
+   radial gap cap-to-base at z 40.0 / 42.0 / 44.0 (smallest over each 10 deg arc, 1 deg steps; '-' = no base there)
