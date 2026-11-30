@@ -349,10 +349,10 @@ def run(quick=False):
     s = _sym(seat4.intersect(pan), seat3.intersect(pan))
     R.add("RIM-K3", "seat ring's underside and both lips (the pan band r 123 to 164.5, less the 12 countersink mouths): r4 against r3", s, "<= 0.05 mm3",
           s <= 0.05)
-    outer = rect_profile(M.R_OW_IN + R4["bay_break"] + 0.05, P["ring_r"][1] + 1.0, Zwt - 2.0, Zt + 1.0).revolve()
+    outer = rect_profile(M.R_OW_IN + R4["bay_break"] + 0.05, P["ring_r"][1] + 1.0, Zwt - 2.0, Zt + 1.0).revolve().cut(zone)   # less the countersink mouths (to r 151.55)
     vent_free = outer
     s = _sym(seat4.intersect(vent_free), seat3.intersect(vent_free))
-    R.add("RIM-K4", "seat ring's outer wall, root, joint V, brim and breather slots (r > 151.35, outside the bays' 0.5 edge): r4 against r3", s,
+    R.add("RIM-K4", "seat ring's outer wall, root, joint V, brim and breather slots (r > 151.35, outside the bays' 0.5 edge; countersink mouths excepted): r4 against r3", s,
           "<= 0.05 mm3", s <= 0.05)
     r_in = M.R3["boss_r"] - M.R3["top_csk_d"] / 2 - 0.1                 # 144.65: inside r3's countersinks and r4's root radii
     inner_top = rect_profile(130.0, r_in, Zr - 1.0, Zt + 1.0).revolve()
