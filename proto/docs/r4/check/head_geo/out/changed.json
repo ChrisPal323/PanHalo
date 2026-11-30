@@ -1,0 +1,549 @@
+[
+ {
+  "part": "BP-16:collar-screws",
+  "module": "puck_head",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 572.178,
+  "vol_r4": 540.915,
+  "faces_r3": 36,
+  "faces_r4": 76,
+  "solids_r3": 8,
+  "solids_r4": 8,
+  "symdiff_mm3": 31.2635,
+  "title_changed": true,
+  "material_changed": true,
+  "where": {
+   "lost": {
+    "mm3": 31.263,
+    "z": [
+     33.36,
+     44.36
+    ],
+    "r": [
+     29.51,
+     32.46
+    ]
+   }
+  },
+  "changed": true
+ },
+ {
+  "part": "BP-52:pack",
+  "module": "puck_head",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 19561.5,
+  "vol_r4": 19561.5,
+  "faces_r3": 6,
+  "faces_r4": 6,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 0.0,
+  "title_changed": true,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "BP-52:pack-wires",
+  "module": "harness",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 110.307,
+  "vol_r4": 110.307,
+  "faces_r3": 33,
+  "faces_r4": 33,
+  "solids_r3": 11,
+  "solids_r4": 11,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "BP-54:fan-board-plugs",
+  "module": "boards",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 333.548,
+  "vol_r4": 333.548,
+  "faces_r3": 38,
+  "faces_r4": 38,
+  "solids_r3": 6,
+  "solids_r4": 6,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "BP-54:head-cable",
+  "module": "harness",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 204.529,
+  "vol_r4": 204.529,
+  "faces_r3": 18,
+  "faces_r4": 18,
+  "solids_r3": 5,
+  "solids_r4": 5,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "BP-55:J3-wire-link",
+  "module": "harness",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 27.043,
+  "vol_r4": 27.043,
+  "faces_r3": 15,
+  "faces_r4": 15,
+  "solids_r3": 5,
+  "solids_r4": 5,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "BP-55:supply-wires",
+  "module": "harness",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 89.227,
+  "vol_r4": 89.227,
+  "faces_r3": 24,
+  "faces_r4": 24,
+  "solids_r3": 8,
+  "solids_r4": 8,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "BP-56:aerogel-disc",
+  "module": "puck_head",
+  "in_r3": true,
+  "in_r4": false,
+  "changed": true
+ },
+ {
+  "part": "BP-56:sponge-disc",
+  "module": "puck_head",
+  "in_r3": false,
+  "in_r4": true,
+  "changed": true
+ },
+ {
+  "part": "BP-57:floor-washers",
+  "module": "puck_head",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 130.047,
+  "vol_r4": 130.047,
+  "faces_r3": 16,
+  "faces_r4": 16,
+  "solids_r3": 4,
+  "solids_r4": 4,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "BP-57:head-silicone-ring",
+  "module": "puck_head",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 290.855,
+  "vol_r4": 234.671,
+  "faces_r3": 25,
+  "faces_r4": 29,
+  "solids_r3": 2,
+  "solids_r4": 2,
+  "symdiff_mm3": 56.1834,
+  "title_changed": true,
+  "material_changed": false,
+  "where": {
+   "lost": {
+    "mm3": 56.183,
+    "z": [
+     38.53,
+     38.97
+    ],
+    "r": [
+     31.8,
+     36.8
+    ]
+   }
+  },
+  "changed": true
+ },
+ {
+  "part": "BP-59:cap-screws",
+  "module": "puck_head",
+  "in_r3": true,
+  "in_r4": false,
+  "changed": true
+ },
+ {
+  "part": "BP-59:post-nuts",
+  "module": "puck_head",
+  "in_r3": true,
+  "in_r4": false,
+  "changed": true
+ },
+ {
+  "part": "BP-59:tray-screws",
+  "module": "puck_head",
+  "in_r3": false,
+  "in_r4": true,
+  "changed": true
+ },
+ {
+  "part": "BP-71:post-inserts",
+  "module": "puck_head",
+  "in_r3": false,
+  "in_r4": true,
+  "changed": true
+ },
+ {
+  "part": "M-E01:head-board",
+  "module": "boards",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 5821.693,
+  "vol_r4": 6031.687,
+  "faces_r3": 9072,
+  "faces_r4": 4248,
+  "solids_r3": 538,
+  "solids_r4": 530,
+  "symdiff_mm3": 914.629,
+  "title_changed": true,
+  "material_changed": true,
+  "where": {
+   "lost": {
+    "mm3": 550.089,
+    "z": [
+     45.31,
+     53.09
+    ],
+    "r": [
+     2.96,
+     38.21
+    ]
+   },
+   "gained": {
+    "mm3": 364.54,
+    "z": [
+     46.2,
+     53.4
+    ],
+    "r": [
+     1.2,
+     38.21
+    ]
+   }
+  },
+  "changed": true
+ },
+ {
+  "part": "M-E02:fan-board",
+  "module": "boards",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 3814.111,
+  "vol_r4": 4068.831,
+  "faces_r3": 3255,
+  "faces_r4": 3083,
+  "solids_r3": 84,
+  "solids_r4": 344,
+  "symdiff_mm3": 816.8636,
+  "title_changed": true,
+  "material_changed": true,
+  "where": {
+   "lost": {
+    "mm3": 394.185,
+    "z": [
+     28.91,
+     36.09
+    ],
+    "r": [
+     0.28,
+     25.16
+    ]
+   },
+   "gained": {
+    "mm3": 422.678,
+    "z": [
+     29.0,
+     36.1
+    ],
+    "r": [
+     0.28,
+     24.42
+    ]
+   }
+  },
+  "changed": true
+ },
+ {
+  "part": "M-G01:head-base",
+  "module": "puck_head",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 9103.216,
+  "vol_r4": 12170.929,
+  "faces_r3": 190,
+  "faces_r4": 328,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 4212.8503,
+  "title_changed": true,
+  "material_changed": false,
+  "where": {
+   "lost": {
+    "mm3": 572.568,
+    "z": [
+     37.0,
+     50.9
+    ],
+    "r": [
+     29.37,
+     39.6
+    ]
+   },
+   "gained": {
+    "mm3": 3640.282,
+    "z": [
+     36.5,
+     53.12
+    ],
+    "r": [
+     28.56,
+     40.0
+    ]
+   }
+  },
+  "changed": true
+ },
+ {
+  "part": "M-G02:head-cap",
+  "module": "puck_head",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 9434.814,
+  "vol_r4": 8885.187,
+  "faces_r3": 181,
+  "faces_r4": 485,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 4628.5459,
+  "title_changed": true,
+  "material_changed": false,
+  "where": {
+   "lost": {
+    "mm3": 2589.201,
+    "z": [
+     39.0,
+     54.6
+    ],
+    "r": [
+     24.2,
+     40.0
+    ]
+   },
+   "gained": {
+    "mm3": 2039.344,
+    "z": [
+     39.0,
+     54.6
+    ],
+    "r": [
+     11.6,
+     40.0
+    ]
+   }
+  },
+  "changed": true
+ },
+ {
+  "part": "M-G03:button",
+  "module": "puck_head",
+  "in_r3": false,
+  "in_r4": true,
+  "changed": true
+ },
+ {
+  "part": "M-G03:button-cap",
+  "module": "puck_head",
+  "in_r3": true,
+  "in_r4": false,
+  "changed": true
+ },
+ {
+  "part": "M-G05:spreader-plate",
+  "module": "puck_head",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 1185.644,
+  "vol_r4": 1121.799,
+  "faces_r3": 24,
+  "faces_r4": 28,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 63.8448,
+  "title_changed": true,
+  "material_changed": true,
+  "where": {
+   "lost": {
+    "mm3": 63.845,
+    "z": [
+     39.0,
+     39.5
+    ],
+    "r": [
+     31.8,
+     36.8
+    ]
+   }
+  },
+  "changed": true
+ },
+ {
+  "part": "M-G06:light-arcs",
+  "module": "puck_head",
+  "in_r3": true,
+  "in_r4": false,
+  "changed": true
+ },
+ {
+  "part": "M-G06:light-tray",
+  "module": "puck_head",
+  "in_r3": false,
+  "in_r4": true,
+  "changed": true
+ },
+ {
+  "part": "M-G07:usb-cover",
+  "module": "puck_head",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 206.882,
+  "vol_r4": 128.19,
+  "faces_r3": 24,
+  "faces_r4": 31,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 121.501,
+  "title_changed": true,
+  "material_changed": true,
+  "where": {
+   "lost": {
+    "mm3": 100.097,
+    "z": [
+     42.12,
+     52.97
+    ],
+    "r": [
+     33.11,
+     39.9
+    ]
+   },
+   "gained": {
+    "mm3": 21.404,
+    "z": [
+     42.85,
+     50.02
+    ],
+    "r": [
+     38.53,
+     39.9
+    ]
+   }
+  },
+  "changed": true
+ },
+ {
+  "part": "M-G07:usb-cover-open",
+  "module": "puck_head",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 205.61,
+  "vol_r4": 147.283,
+  "faces_r3": 24,
+  "faces_r4": 30,
+  "solids_r3": 1,
+  "solids_r4": 2,
+  "symdiff_mm3": 333.2154,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {
+   "lost": {
+    "mm3": 195.772,
+    "z": [
+     36.16,
+     45.97
+    ],
+    "r": [
+     36.36,
+     42.12
+    ]
+   },
+   "gained": {
+    "mm3": 137.444,
+    "z": [
+     33.13,
+     45.85
+    ],
+    "r": [
+     36.03,
+     40.25
+    ]
+   }
+  },
+  "changed": true
+ },
+ {
+  "part": "M-G08:window-segments",
+  "module": "puck_head",
+  "in_r3": false,
+  "in_r4": true,
+  "changed": true
+ },
+ {
+  "part": "M-G09:latch-bolt",
+  "module": "puck_head",
+  "in_r3": false,
+  "in_r4": true,
+  "changed": true
+ },
+ {
+  "part": "M-S02:floor-spacer",
+  "module": "puck_head",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 136.791,
+  "vol_r4": 136.791,
+  "faces_r3": 16,
+  "faces_r4": 16,
+  "solids_r3": 4,
+  "solids_r4": 4,
+  "symdiff_mm3": 0.0,
+  "title_changed": true,
+  "material_changed": true,
+  "where": {},
+  "changed": false
+ }
+]

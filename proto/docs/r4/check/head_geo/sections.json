@@ -237,43 +237,6 @@
   "Section at 94 deg: USB cover (orange) in the cap's opening; strap 0.34 thick at r 38.6-39.0"
  ],
  [
-  "hg_s9_tray_led_6deg",
-  [
-   [
-    "M-G06:light-tray",
-    "CREAM"
-   ],
-   [
-    "M-G08:window-segments",
-    "ORANGE"
-   ],
-   [
-    "M-G02:head-cap",
-    "DARK"
-   ],
-   [
-    "M-E01:head-board",
-    "GREEN"
-   ],
-   [
-    "BP-59:tray-screws",
-    "BLUE"
-   ],
-   [
-    "M-G01:head-base",
-    "GREY"
-   ]
-  ],
-  3.0,
-  [
-   30.0,
-   41.0,
-   49.5,
-   55.0
-  ],
-  "Section at 3 deg: tray floor strip 0.40 (z 51.93-52.33), baffle, window segment (orange), cap (dark)"
- ],
- [
   "hg_s10_post_45deg",
   [
    [
@@ -346,5 +309,55 @@
    46.0
   ],
   "Section at 58.9 deg: M3 x 8 91292A112 + washer (blue), spacer (orange), silicone washer (cream), collar insert 94459A130 in the drum top (dark): 3.64 engaged, tip 0.66 inside the insert"
+ ],
+ [
+  "hg_s7b_bolt_roof_180deg",
+  [
+   [
+    "M-G01:head-base",
+    "GREY"
+   ],
+   [
+    "M-G09:latch-bolt",
+    "ORANGE"
+   ],
+   [
+    "M-G02:head-cap",
+    "DARK"
+   ],
+   [
+    "M-E01:head-board",
+    "GREEN"
+   ]
+  ],
+  180.0,
+  [
+   31.0,
+   40.5,
+   39.0,
+   52.5
+  ],
+  "Section at 180 deg (bolt's centre): guide roof over the bolt, 0.40 thick (z 50.0-50.4) at r 36.6-37.35; the bolt's 0.4 step (orange) bears on its inner edge"
+ ],
+ [
+  "hg_s7c_tongue_187deg",
+  [
+   [
+    "M-G01:head-base",
+    "GREY"
+   ],
+   [
+    "M-G09:latch-bolt",
+    "ORANGE"
+   ]
+  ],
+  187.5,
+  [
+   29.0,
+   40.5,
+   38.0,
+   52.0
+  ],
+  "Section at 187.5 deg: spring tongue (r 32-33) and guide; 0.40 gap at r 33.0, z 42.8-46.8"
  ]
 ]

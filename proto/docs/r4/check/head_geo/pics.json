@@ -1,62 +1,5 @@
 [
  [
-  "hg_01_brow_feather",
-  [
-   [
-    "M-G01:head-base",
-    "GREY"
-   ]
-  ],
-  [
-   37.55,
-   90.0,
-   51.1
-  ],
-  2.2,
-  35,
-  0,
-  1.6,
-  "M-G01 brow over the USB port from outside above: feather edge 0.02 x 0.3 wide at r 37.45-37.65, 84-96 deg, z 51.05-51.2"
- ],
- [
-  "hg_02_void_cut_open",
-  [
-   [
-    "M-G01:head-base",
-    "GREY"
-   ]
-  ],
-  [
-   31.75,
-   90.0,
-   42.5
-  ],
-  0,
-  30,
-  60,
-  9.0,
-  "M-G01 port block cut open? (whole base from the side): see section hg_s1"
- ],
- [
-  "hg_03_key_slit",
-  [
-   [
-    "M-G01:head-base",
-    "GREY"
-   ]
-  ],
-  [
-   33.9,
-   306.0,
-   39.3
-  ],
-  3.0,
-  55,
-  160,
-  2.6,
-  "M-G01 at the key 305.5 deg, from inside above: 0.15 slit between the key root and the screw clearance (r 33.9, z 38.7-39.8)"
- ],
- [
   "hg_04_cap_snap_lips",
   [
    [
@@ -74,25 +17,6 @@
   200,
   2.4,
   "M-G02 from below: snap lip at 90-110 deg (r 11.6-12.1) under the plate, 0.18 slit above it"
- ],
- [
-  "hg_05_cap_pocket_sliver",
-  [
-   [
-    "M-G02:head-cap",
-    "GREY"
-   ]
-  ],
-  [
-   38.45,
-   60.1,
-   49.5
-  ],
-  2.0,
-  -20,
-  190,
-  1.6,
-  "M-G02 inside, pocket end at 60.1 deg z 49.5: sliver face 0.007 wide"
  ],
  [
   "hg_06_base_cheek_sliver",
@@ -114,25 +38,6 @@
   "M-G01 rim wall step to r 36.4 at 29.2 deg: cylinder face 0.034 wide z 38.5-44.5"
  ],
  [
-  "hg_07_cover_strap",
-  [
-   [
-    "M-G07:usb-cover",
-    "ORANGE"
-   ]
-  ],
-  [
-   38.8,
-   90.0,
-   45.0
-  ],
-  5.0,
-  15,
-  30,
-  4.0,
-  "M-G07 cover: strap 0.34 at 86-94 deg; 0.002 slit at r 38.8, 84 / 96 deg, z 45.85"
- ],
- [
   "hg_08_cover_open_bodies",
   [
    [
@@ -150,47 +55,5 @@
   30,
   9.0,
   "M-G07 usb-cover-open (picture variant): two separate bodies"
- ],
- [
-  "hg_09_button_top",
-  [
-   [
-    "M-G03:button",
-    "ORANGE"
-   ]
-  ],
-  [
-   0.0,
-   0.0,
-   54.0
-  ],
-  0,
-  55,
-  30,
-  7.5,
-  "M-G03 button from above: 0.30 walls at r 4.5-5.7"
- ],
- [
-  "hg_10_bolt_guide",
-  [
-   [
-    "M-G01:head-base",
-    "GREY"
-   ],
-   [
-    "M-G09:latch-bolt",
-    "ORANGE"
-   ]
-  ],
-  [
-   35.0,
-   180.0,
-   46.0
-  ],
-  7.0,
-  40,
-  200,
-  6.0,
-  "M-G01 bolt guide with the bolt, from inside above"
  ]
 ]

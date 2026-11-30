@@ -1,0 +1,533 @@
+{
+ "M-G01:head-base": [
+  {
+   "d": 5.2,
+   "length": 3.0,
+   "at": {
+    "r": 30.956,
+    "ang": 301.12,
+    "z": 38.5
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": [
+    "M-S02:floor-spacer 6.97",
+    "BP-16:collar-screws 21.21"
+   ]
+  },
+  {
+   "d": 5.2,
+   "length": 3.0,
+   "at": {
+    "r": 30.956,
+    "ang": 238.88,
+    "z": 38.5
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": [
+    "M-S02:floor-spacer 6.97",
+    "BP-16:collar-screws 21.21"
+   ]
+  },
+  {
+   "d": 5.2,
+   "length": 3.0,
+   "at": {
+    "r": 30.956,
+    "ang": 58.88,
+    "z": 38.5
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": [
+    "M-S02:floor-spacer 6.97",
+    "BP-16:collar-screws 21.21"
+   ]
+  },
+  {
+   "d": 5.2,
+   "length": 3.0,
+   "at": {
+    "r": 30.956,
+    "ang": 121.12,
+    "z": 38.5
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": [
+    "M-S02:floor-spacer 6.97",
+    "BP-16:collar-screws 21.21"
+   ]
+  },
+  {
+   "d": 2.0,
+   "length": 2.0,
+   "at": {
+    "r": 37.0,
+    "ang": 180.0,
+    "z": 37.5
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": []
+  },
+  {
+   "d": 8.0,
+   "length": 6.1,
+   "at": {
+    "r": 30.956,
+    "ang": 301.12,
+    "z": 43.05
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 56.9,
+   "occupants": [
+    "BP-57:floor-washers 12.77",
+    "BP-16:collar-screws 81.64"
+   ]
+  },
+  {
+   "d": 8.0,
+   "length": 6.1,
+   "at": {
+    "r": 30.956,
+    "ang": 238.88,
+    "z": 43.05
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 7.2,
+   "occupants": [
+    "BP-57:floor-washers 12.77",
+    "BP-16:collar-screws 81.64"
+   ]
+  },
+  {
+   "d": 8.0,
+   "length": 6.1,
+   "at": {
+    "r": 30.956,
+    "ang": 58.88,
+    "z": 43.05
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 56.9,
+   "occupants": [
+    "BP-57:floor-washers 12.77",
+    "BP-16:collar-screws 81.64"
+   ]
+  },
+  {
+   "d": 8.0,
+   "length": 6.1,
+   "at": {
+    "r": 30.956,
+    "ang": 121.12,
+    "z": 43.05
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 7.2,
+   "occupants": [
+    "BP-57:floor-washers 12.77",
+    "BP-16:collar-screws 81.64"
+   ]
+  },
+  {
+   "d": 3.3,
+   "length": 4.7,
+   "at": {
+    "r": 34.931,
+    "ang": 315.0,
+    "z": 48.55
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": [
+    "BP-71:post-inserts 9.05",
+    "BP-59:tray-screws 11.61"
+   ]
+  },
+  {
+   "d": 3.3,
+   "length": 4.7,
+   "at": {
+    "r": 34.931,
+    "ang": 45.0,
+    "z": 48.55
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": [
+    "BP-71:post-inserts 9.05",
+    "BP-59:tray-screws 11.61"
+   ]
+  },
+  {
+   "d": 3.3,
+   "length": 4.7,
+   "at": {
+    "r": 34.931,
+    "ang": 135.0,
+    "z": 48.55
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": [
+    "BP-71:post-inserts 9.05",
+    "BP-59:tray-screws 11.61"
+   ]
+  },
+  {
+   "d": 3.3,
+   "length": 4.7,
+   "at": {
+    "r": 34.931,
+    "ang": 225.0,
+    "z": 48.55
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": [
+    "BP-71:post-inserts 9.05",
+    "BP-59:tray-screws 11.61"
+   ]
+  }
+ ],
+ "M-G09:latch-bolt": [],
+ "M-G02:head-cap": [
+  {
+   "d": 7.3,
+   "length": 1.961,
+   "at": {
+    "r": 39.022,
+    "ang": 85.66,
+    "z": 49.25
+   },
+   "dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "span": 180.0,
+   "occupants": [
+    "M-G01:head-base 0.60",
+    "M-G07:usb-cover 28.19",
+    "M-E01:head-board 0.03"
+   ]
+  },
+  {
+   "d": 7.3,
+   "length": 1.929,
+   "at": {
+    "r": 39.038,
+    "ang": 94.33,
+    "z": 49.25
+   },
+   "dir": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "span": 180.0,
+   "occupants": [
+    "M-G01:head-base 0.48",
+    "M-G07:usb-cover 28.19"
+   ]
+  }
+ ],
+ "M-G03:button": [
+  {
+   "d": 12.0,
+   "length": 0.15,
+   "at": {
+    "r": 0.0,
+    "ang": 0.0,
+    "z": 54.175
+   },
+   "dir": [
+    -0.0,
+    -0.0,
+    -1.0
+   ],
+   "span": 360.0,
+   "occupants": []
+  }
+ ],
+ "M-G06:light-tray": [
+  {
+   "d": 2.3,
+   "length": 0.17,
+   "at": {
+    "r": 34.931,
+    "ang": 315.0,
+    "z": 52.015
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": [
+    "BP-59:tray-screws 0.41"
+   ]
+  },
+  {
+   "d": 2.3,
+   "length": 0.17,
+   "at": {
+    "r": 34.931,
+    "ang": 225.0,
+    "z": 52.015
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": [
+    "BP-59:tray-screws 0.41"
+   ]
+  },
+  {
+   "d": 2.3,
+   "length": 0.17,
+   "at": {
+    "r": 34.931,
+    "ang": 45.0,
+    "z": 52.015
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": [
+    "BP-59:tray-screws 0.41"
+   ]
+  },
+  {
+   "d": 2.3,
+   "length": 0.17,
+   "at": {
+    "r": 34.931,
+    "ang": 135.0,
+    "z": 52.015
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": [
+    "BP-59:tray-screws 0.41"
+   ]
+  }
+ ],
+ "M-G08:window-segments": [],
+ "M-G07:usb-cover": [],
+ "M-G05:spreader-plate": [
+  {
+   "d": 2.2,
+   "length": 0.5,
+   "at": {
+    "r": 23.927,
+    "ang": 206.03,
+    "z": 39.25
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 180.0,
+   "occupants": [
+    "M-G01:head-base 0.61"
+   ]
+  },
+  {
+   "d": 2.2,
+   "length": 0.5,
+   "at": {
+    "r": 23.927,
+    "ang": 153.97,
+    "z": 39.25
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 180.0,
+   "occupants": [
+    "M-G01:head-base 0.61"
+   ]
+  },
+  {
+   "d": 2.2,
+   "length": 0.5,
+   "at": {
+    "r": 35.532,
+    "ang": 13.84,
+    "z": 39.25
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 90.0,
+   "occupants": [
+    "M-G01:head-base 0.61"
+   ]
+  },
+  {
+   "d": 2.2,
+   "length": 0.5,
+   "at": {
+    "r": 35.532,
+    "ang": 346.16,
+    "z": 39.25
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 90.0,
+   "occupants": [
+    "M-G01:head-base 0.61"
+   ]
+  }
+ ],
+ "M-S02:floor-spacer": [
+  {
+   "d": 3.2,
+   "length": 2.95,
+   "at": {
+    "r": 30.956,
+    "ang": 58.88,
+    "z": 38.505
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": [
+    "BP-16:collar-screws 11.63"
+   ]
+  },
+  {
+   "d": 3.2,
+   "length": 2.95,
+   "at": {
+    "r": 30.956,
+    "ang": 121.12,
+    "z": 38.505
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": [
+    "BP-16:collar-screws 11.63"
+   ]
+  },
+  {
+   "d": 3.2,
+   "length": 2.95,
+   "at": {
+    "r": 30.956,
+    "ang": 238.88,
+    "z": 38.505
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": [
+    "BP-16:collar-screws 11.63"
+   ]
+  },
+  {
+   "d": 3.2,
+   "length": 2.95,
+   "at": {
+    "r": 30.956,
+    "ang": 301.12,
+    "z": 38.505
+   },
+   "dir": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "span": 360.0,
+   "occupants": [
+    "BP-16:collar-screws 11.63"
+   ]
+  }
+ ],
+ "M-G07:usb-cover-open": []
+}
