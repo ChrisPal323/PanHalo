@@ -1,0 +1,490 @@
+[
+ {
+  "id": "K1-M-C10",
+  "what": "M-C10 is one valid solid",
+  "value": "1 solid(s), valid True",
+  "limit": "1, valid",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K1-M-C11",
+  "what": "M-C11 is one valid solid",
+  "value": "1 solid(s), valid True",
+  "limit": "1, valid",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K1-rt-M-C10",
+  "what": "M-C10 STEP round trip: valid solids after read-back, volume change %",
+  "value": 0.0001,
+  "limit": "valid, <= 0.2 %",
+  "ok": true,
+  "note": "1 solid(s) read back"
+ },
+ {
+  "id": "K1-rt-M-C11",
+  "what": "M-C11 STEP round trip: valid solids after read-back, volume change %",
+  "value": 0.0,
+  "limit": "valid, <= 0.2 %",
+  "ok": true,
+  "note": "1 solid(s) read back"
+ },
+ {
+  "id": "K2",
+  "what": "largest overlap of the six cartridge parts with each other and with every lower-lid part (14 neighbours)",
+  "value": 0.0,
+  "limit": "0 mm3 (<= 0.001)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K3",
+  "what": "ring top to the cap's inner roof (the up stop)",
+  "value": 0.4,
+  "limit": "0.40 +-0.02",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K4",
+  "what": "cup top to the plug stops (vertical)",
+  "value": 0.8,
+  "limit": "0.80 +-0.02, > K3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K5",
+  "what": "spokes to the cap's underside outside the chimney: smallest vertical gap (11 radii)",
+  "value": 0.999,
+  "limit": ">= 1.0 (probe 0.004 wide: +-0.002)",
+  "ok": true,
+  "note": "at r 35.6; smallest normal distance 0.965 (the underside slopes up to 15 deg at the chimney's flare)"
+ },
+ {
+  "id": "K6",
+  "what": "cup to the chimney bore (radial)",
+  "value": 0.5,
+  "limit": "0.50 +-0.02",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K7",
+  "what": "lip ribs to the skirt bore (radial)",
+  "value": 1.85,
+  "limit": "1.85 +-0.02",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K8a",
+  "what": "flange to the basket's bore (radial)",
+  "value": 1.15,
+  "limit": "1.15 +-0.02",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K8b",
+  "what": "flange overlap on the basket's ledge (radial)",
+  "value": 1.5,
+  "limit": "1.50 +-0.02",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K8c",
+  "what": "flange underside above the ledge's top",
+  "value": 0.04,
+  "limit": "0.05 +-0.02 (lies on it)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K9",
+  "what": "flange top to the skirt's bottom face (the fingernail slot)",
+  "value": 2.5,
+  "limit": "2.50 +-0.02",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K10a",
+  "what": "finger tabs to the basket ledge's inner edge (smallest distance)",
+  "value": 1.148,
+  "limit": ">= 1.1",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K10b",
+  "what": "finger tabs to the basket (smallest distance)",
+  "value": 1.057,
+  "limit": ">= 0.95 (mock-up 1.06)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K10c",
+  "what": "hook lips to the basket (smallest distance)",
+  "value": 0.995,
+  "limit": ">= 0.95 (mock-up 0.99)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K11",
+  "what": "G11 as fitted, flat: overlap with the skirt bore in radius (its squeeze; the model draws it folded)",
+  "value": 0.75,
+  "limit": "0.75 +-0.02",
+  "ok": true,
+  "note": "modelled folded 65.1 deg, tip at z -26.06 (calc cold nominal 64.5 deg, -26.06)"
+ },
+ {
+  "id": "K12a",
+  "what": "clean plenum entry outside the cup (r 33.31), net of the spokes (cm2)",
+  "value": 14.83,
+  "limit": ">= 14.73",
+  "ok": true,
+  "note": "r3 15.03; the clean-face pitch beads block another 0.084 cm2 there (net 14.74)"
+ },
+ {
+  "id": "K12b",
+  "what": "clean plenum entry inside the cup wall (r 32.19), net of the spokes (cm2)",
+  "value": 14.45,
+  "limit": ">= 14.43",
+  "ok": true,
+  "note": "r3 15.03; the clean-face pitch beads block another 0.085 cm2 there (net 14.36)"
+ },
+ {
+  "id": "K13a",
+  "what": "carbon face (the cup's bore, cm2)",
+  "value": 32.67,
+  "limit": ">= 32.6",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K13b",
+  "what": "floor grid open (cm2)",
+  "value": 27.26,
+  "limit": ">= 25",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K13c",
+  "what": "top grid open (cm2)",
+  "value": 26.69,
+  "limit": ">= 25",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K14",
+  "what": "pack open face inside the potting (cm2)",
+  "value": 130.7,
+  "limit": ">= 130",
+  "ok": true,
+  "note": "potting from r 64.50"
+ },
+ {
+  "id": "K15",
+  "what": "smallest wall of M-C10 and M-C11 (measured at 45 deg / the 0 deg spoke)",
+  "value": 1.0,
+  "limit": ">= 1.0 (fits MJF)",
+  "ok": true,
+  "note": "cup wall 1.00, floor grid 1.00, upper rib 1.00, lower rib 1.00, ring wall 1.20, spoke (r 40) 2.00, tab 2.50, top grid 1.20"
+ },
+ {
+  "id": "PR-1",
+  "what": "smallest static gap of the frame to the cap (the up stop is a designed stop)",
+  "value": 0.4,
+  "limit": ">= 0.3 (fits MJF static)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K16",
+  "what": "R0.5 roots present (probe 0.12 into each corner)",
+  "value": "6 of 6",
+  "limit": "all",
+  "ok": true,
+  "note": "spoke step at r 45 (0 deg spoke) R; spoke root on the web's inner face (r 64.5) R; spoke foot at the cup (r 33.25, z -14.75) R; hook lip root under the tab (90 deg) R; flange root on the ring's outside R; web flank at the ring's bore (plan) R; tab outer root under the flange left sharp on purpose (R0.5 there leaves 0.6 to the basket's ledge lip, against K10's 1.1)"
+ },
+ {
+  "id": "K17",
+  "what": "basket M-K01 = r3 basket + the hook band only (boolean differences)",
+  "value": "lost 0.0000 mm3, gained 607.3 mm3",
+  "limit": "lost 0; gained only inside the band",
+  "ok": true,
+  "note": "gained z -27.20..-25.20, r <= 75.30; no notch (brief 10.34 item 5 a)"
+ },
+ {
+  "id": "K18",
+  "what": "frame M-C10 mass (g, PA12 1.01)",
+  "value": 15.21,
+  "limit": "13 to 18",
+  "ok": true,
+  "note": "M-C11 0.74 g; G11 1.43 g; pack 19 g (est.); honeycomb 14 g (est.); cloth discs 7.2 g"
+ },
+ {
+  "id": "K19",
+  "what": "basket slots (the branch's smallest section, cm2): unchanged",
+  "value": 12.89,
+  "limit": "12.89 +-0.02",
+  "ok": true,
+  "note": "the cap changes only at the chimney's top outer edge (outside the air path: metal removed); the basket only outside its rim"
+ },
+ {
+  "id": "K20",
+  "what": "cartridge (frame, grid, lip, pack, carbon) turned 0 to 110 deg in 10 deg steps: largest overlap with cap and basket",
+  "value": 0.0,
+  "limit": "0 mm3 (<= 0.001)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "SW-1",
+  "what": "cartridge lifted straight out by 1 to 22 mm (cup leaves the chimney at 18.7): overlap with the cap",
+  "value": 0.0,
+  "limit": "0 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K21",
+  "what": "lip tip above the bore's straight end z -26.80 (calc A): hot nominal; hot RSS tip z",
+  "value": "0.44; -26.96",
+  "limit": ">= 0.3; >= -27.00",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K22",
+  "what": "lip contact, cold, worst narrow side (calc A): interference",
+  "value": 0.064,
+  "limit": ">= 0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K23",
+  "what": "upper rib's top below the ring's top",
+  "value": 0.4,
+  "limit": "0.40 +-0.02",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K24",
+  "what": "G11 cut dia 134.0 / 140.5; stretch on the groove bottom (model's inner radius)",
+  "value": 2.09,
+  "limit": "2.0 to 2.2 %; cut (134.0, 140.5)",
+  "ok": true,
+  "note": "lip inner r 68.40"
+ },
+ {
+  "id": "K25",
+  "what": "spoke sections at r 33.3 and r 64.0 (w x d, solid); stress for 10 N on the cup (calc E)",
+  "value": "2.00 x 5.78; 7.95 x 2.21; 6.8 MPa",
+  "limit": ">= 2.0 x 5.5; >= 8.0 x 2.2; <= 8 MPa",
+  "ok": true,
+  "note": "section at r 64.5 (the web's inner face), above the web's top (z > -21.0)"
+ },
+ {
+  "id": "K26",
+  "what": "tab thickness; hook lip thickness and reach; fingernail room over the hook (to the potted pack)",
+  "value": "2.50; 2.00, 1.50; 2.08",
+  "limit": "2.5; 2.0, 1.5; >= 2.0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K27",
+  "what": "cup's outer top chamfer (45 deg): radial depth at the top, from the radius 0.3 under the top",
+  "value": 0.59,
+  "limit": "0.6 +-0.02",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K28",
+  "what": "clean-face pitch beads (x = +-13, top z -20.0) to the frame (spokes, feet, cup, floor)",
+  "value": 1.751,
+  "limit": ">= 1.0",
+  "ok": true,
+  "note": "calc G: 5.95 at x 13, -0.25 at x 15"
+ },
+ {
+  "id": "K29",
+  "what": "pack edge notches 9 x 3 against the 8.0 webs: smallest media-to-web distance",
+  "value": 0.5,
+  "limit": "0.5 (+-0.05)",
+  "ok": true,
+  "note": "webs inside r 66.5; at the pack's outer corner the web's R0.5 root on the bore comes to 0.2 of the notch's edge (soft media)"
+ },
+ {
+  "id": "K30",
+  "what": "potting beads on the ring's bore: height",
+  "value": 0.6,
+  "limit": "0.6 +-0.02, 45 deg flanks (profile)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K31",
+  "what": "pressure (calc D): P1 honeycomb / product at Low, Medium, High (Pa)",
+  "value": "43/39; 59/54; 93/85",
+  "limit": "< r3 clean 60 / 76 / 109",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K32",
+  "what": "pack: folds on the dirty face (model) and strip length",
+  "value": "45; 920 mm",
+  "limit": "45; 920",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "K33",
+  "what": "parameter block: no c10_rim_*, no bk_tell_notch",
+  "value": "none",
+  "limit": "absent",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "LI-1",
+  "what": "chimney top outer edge lead-in: radial depth at the top / axial length (angle to the axis)",
+  "value": "0.572 / 1.0 (29.8 deg)",
+  "limit": "1.0 x 30 deg: 0.577 / 1.0",
+  "ok": true,
+  "note": "top land r 33.75 to 34.68"
+ },
+ {
+  "id": "LI-2",
+  "what": "cap M-C01 = r3 cap less the lead-in only (boolean differences)",
+  "value": "removed 61.69 mm3, added 0.0000 mm3",
+  "limit": "added 0; removed only at the chimney's top outer edge",
+  "ok": true,
+  "note": "removed z 7.25..8.25, r <= 35.25"
+ },
+ {
+  "id": "HB-1",
+  "what": "hook band: outer radius, width (axial), its top under the cap's shoulder z -22.2",
+  "value": "75.30, 2.00, 3.00",
+  "limit": "75.30, 2.0, 3.0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HB-2",
+  "what": "hook band to the cap's shoulder (flange underside z -22.2, r 74 to 75.5)",
+  "value": 3.0,
+  "limit": ">= 2.9",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HB-2",
+  "what": "hook band to M-C01 cap (smallest distance)",
+  "value": 1.123,
+  "limit": ">= 1.0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HB-2",
+  "what": "hook band to M-H02 clamp-nut (smallest distance)",
+  "value": 18.426,
+  "limit": ">= 1.0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HB-2",
+  "what": "hook band to M-D01 glass-dome (smallest distance)",
+  "value": 9.599,
+  "limit": ">= 1.0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HB-2",
+  "what": "hook band to M-C02 nozzle-ring (smallest distance)",
+  "value": 5.72,
+  "limit": ">= 1.0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HB-2",
+  "what": "hook band to M-H01 hub (smallest distance)",
+  "value": 31.796,
+  "limit": ">= 1.0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "H-1",
+  "what": "head height (python3 params.py): the cartridge is inside the lower lid, in no stack",
+  "value": "height: nominal 127.60, worst 133.226 (limit 133.0, margin -0.226), with 3.0-3.2 glass 132.50; button cap 127.40",
+  "limit": "nominal 127.60 or lower",
+  "ok": true,
+  "note": "worst case is the head package's (brief 10.15, 10.31 item 6)"
+ },
+ {
+  "id": "T-M-X01",
+  "what": "M-X01 disc-guide: one valid solid",
+  "value": "1, True",
+  "limit": "1, valid",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "T-M-X08",
+  "what": "M-X08 lip-template: one valid solid",
+  "value": "1, True",
+  "limit": "1, valid",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "T-M-X09",
+  "what": "M-X09 potting-stand: one valid solid",
+  "value": "1, True",
+  "limit": "1, valid",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "T-M-X02c",
+  "what": "M-X02c press-holding-comb: one valid solid",
+  "value": "1, True",
+  "limit": "1, valid",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "T-2",
+  "what": "holding comb M-X02c on the frame (in the frame's place): overlap with M-C10; distance to the tabs",
+  "value": "0.0000 mm3; 1.00",
+  "limit": "0; >= 0.9",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "T-9",
+  "what": "frame upside down on the potting stand: overlap; cup and spokes free of the stand",
+  "value": "0.0000 mm3; 0.40",
+  "limit": "0; > 0",
+  "ok": true,
+  "note": "carried only by the ring's top face"
+ }
+]

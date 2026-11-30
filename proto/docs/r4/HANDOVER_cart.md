@@ -58,14 +58,14 @@ Lower lid change: cap -0.2, basket +1.7, cartridge parts 65.8 -> 57.6 g (-8.2). 
 
 61 rows (K1 to K33 of the definition's list, overlaps against every lower-lid part, the 12-angle sweep, the lift-out sweep,
 the two rulings' rows LI and HB, the height, the tools). Result of the last run: see the line at the end of
-`out/r4_checks_cart.txt` (FINAL_LINE). Key numbers, all measured on the solids:
+`out/r4_checks_cart.txt`: **61 rows, 0 FAILED** (run of 30 Nov, after the corrections below). Key numbers, all measured on the solids:
 
 | Row | What | Value | Limit |
 |---|---|---|---|
 | K1 | M-C10, M-C11 one valid solid; STEP round trip | valid; volume change 0.0001 % | valid, 0.2 % |
 | K2 | overlap of the six cartridge parts with each other and with every lower-lid part (cap, ring, pads, cord, basket, mesh, nut, hub, gaskets, glass, screw) | 0.000 mm3 | 0 |
 | K3 / K4 | up stop (ring top to the cap's roof) / cup top to the plug stops | 0.40 / 0.80 | 0.40 / 0.80 |
-| K5 | spokes to the cap's underside, vertical (11 radii) | 1.00 (probe resolution 0.002); normal distance 0.965 at the chimney's flare (r 35.6, 15 deg slope) | 1.0 |
+| K5 | spokes to the cap's underside, vertical (11 radii) | 0.999 (probe 0.004 wide, resolution 0.002); normal distance 0.965 at the chimney's flare (r 35.6, 15 deg slope) | 1.0 |
 | K6 / K7 | cup to chimney bore / ribs to skirt bore | 0.50 / 1.85 | as defined |
 | K8 / K9 | flange to basket bore 1.15, on the ledge 1.50 overlap, 0.04 above it; fingernail slot 2.50 | as listed | as defined |
 | K10 | tabs to the ledge's edge 1.148, to the basket 1.057; hooks to the basket 0.995 | | 1.1; 0.95; 0.95 |
@@ -117,7 +117,14 @@ inside can be wiped), `cart_after_note_basket_hook_band.png` (the basket alone, 
 the replacement cartridge alone for the guide: `cart_after_cartridge_dirty_side.png`, `cart_after_cartridge_clean_side.png`,
 `cart_after_cartridge_exploded.png` (top grid, cloth, honeycomb, cloth, frame, lip, potted pack).
 
-PICTURE_REMARKS
+What the pictures show (looked at, each): the frame grey, the pack cream with its potting band, the three web notches
+and the four pitch beads; the lip folded on the bore like a wiper; the flange on the basket's ledge with the 2.5 slot over it;
+the cup 0.5 inside the chimney with its chamfer, cloth, honeycomb, cloth and top grid under the plug stops; the tab with its
+hook and 2.08 of fingernail room; the crisp 1.0 x 30 deg lead-in on the chimney; the hook band as a thin turned line on the
+basket's rim, 3.0 under the cap's shoulder. No stray edges, slivers or loose bodies. An earlier run showed the pack's folds
+1.5 mm proud of the dirty face (a mitre of the offset outline): fixed in the model (media clipped at its faces), pictures
+re-made. The hook band is small at whole-lid scale (`cart_after_basket_rim_side.png`); the close-up `cart_after_basket_rim_close.png`
+and the section `cart_after_section_lip_band.png` show it.
 
 ## 7. Exact changes needed in shared files (for the integration engineer)
 

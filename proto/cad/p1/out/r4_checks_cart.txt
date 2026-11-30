@@ -1,0 +1,62 @@
+K1-M-C10  ok     M-C10 is one valid solid                                               1 solid(s), valid True limit 1, valid
+K1-M-C11  ok     M-C11 is one valid solid                                               1 solid(s), valid True limit 1, valid
+K1-rt-M-C10 ok     M-C10 STEP round trip: valid solids after read-back, volume change %   0.0001             limit valid, <= 0.2 %  [1 solid(s) read back]
+K1-rt-M-C11 ok     M-C11 STEP round trip: valid solids after read-back, volume change %   0.0                limit valid, <= 0.2 %  [1 solid(s) read back]
+K2        ok     largest overlap of the six cartridge parts with each other and with ev 0.0                limit 0 mm3 (<= 0.001)
+K3        ok     ring top to the cap's inner roof (the up stop)                         0.4                limit 0.40 +-0.02
+K4        ok     cup top to the plug stops (vertical)                                   0.8                limit 0.80 +-0.02, > K3
+K5        ok     spokes to the cap's underside outside the chimney: smallest vertical g 0.999              limit >= 1.0 (probe 0.004 wide: +-0.002)  [at r 35.6; smallest normal distance 0.965 (the underside slopes up to 15 deg at the chimney's flare)]
+K6        ok     cup to the chimney bore (radial)                                       0.5                limit 0.50 +-0.02
+K7        ok     lip ribs to the skirt bore (radial)                                    1.85               limit 1.85 +-0.02
+K8a       ok     flange to the basket's bore (radial)                                   1.15               limit 1.15 +-0.02
+K8b       ok     flange overlap on the basket's ledge (radial)                          1.5                limit 1.50 +-0.02
+K8c       ok     flange underside above the ledge's top                                 0.04               limit 0.05 +-0.02 (lies on it)
+K9        ok     flange top to the skirt's bottom face (the fingernail slot)            2.5                limit 2.50 +-0.02
+K10a      ok     finger tabs to the basket ledge's inner edge (smallest distance)       1.148              limit >= 1.1
+K10b      ok     finger tabs to the basket (smallest distance)                          1.057              limit >= 0.95 (mock-up 1.06)
+K10c      ok     hook lips to the basket (smallest distance)                            0.995              limit >= 0.95 (mock-up 0.99)
+K11       ok     G11 as fitted, flat: overlap with the skirt bore in radius (its squeez 0.75               limit 0.75 +-0.02  [modelled folded 65.1 deg, tip at z -26.06 (calc cold nominal 64.5 deg, -26.06)]
+K12a      ok     clean plenum entry outside the cup (r 33.31), net of the spokes (cm2)  14.83              limit >= 14.73  [r3 15.03; the clean-face pitch beads block another 0.084 cm2 there (net 14.74)]
+K12b      ok     clean plenum entry inside the cup wall (r 32.19), net of the spokes (c 14.45              limit >= 14.43  [r3 15.03; the clean-face pitch beads block another 0.085 cm2 there (net 14.36)]
+K13a      ok     carbon face (the cup's bore, cm2)                                      32.67              limit >= 32.6
+K13b      ok     floor grid open (cm2)                                                  27.26              limit >= 25
+K13c      ok     top grid open (cm2)                                                    26.69              limit >= 25
+K14       ok     pack open face inside the potting (cm2)                                130.7              limit >= 130  [potting from r 64.50]
+K15       ok     smallest wall of M-C10 and M-C11 (measured at 45 deg / the 0 deg spoke 1.0                limit >= 1.0 (fits MJF)  [cup wall 1.00, floor grid 1.00, upper rib 1.00, lower rib 1.00, ring wall 1.20, spoke (r 40) 2.00, tab 2.50, top grid 1.20]
+PR-1      ok     smallest static gap of the frame to the cap (the up stop is a designed 0.4                limit >= 0.3 (fits MJF static)
+K16       ok     R0.5 roots present (probe 0.12 into each corner)                       6 of 6             limit all  [spoke step at r 45 (0 deg spoke) R; spoke root on the web's inner face (r 64.5) R; spoke foot at the cup (r 33.25, z -14.75) R; hook lip root under the tab (90 deg) R; flange root on the ring's outside R; web flank at the ring's bore (plan) R; tab outer root under the flange left sharp on purpose (R0.5 there leaves 0.6 to the basket's ledge lip, against K10's 1.1)]
+K17       ok     basket M-K01 = r3 basket + the hook band only (boolean differences)    lost 0.0000 mm3, gained 607.3 mm3 limit lost 0; gained only inside the band  [gained z -27.20..-25.20, r <= 75.30; no notch (brief 10.34 item 5 a)]
+K18       ok     frame M-C10 mass (g, PA12 1.01)                                        15.21              limit 13 to 18  [M-C11 0.74 g; G11 1.43 g; pack 19 g (est.); honeycomb 14 g (est.); cloth discs 7.2 g]
+K19       ok     basket slots (the branch's smallest section, cm2): unchanged           12.89              limit 12.89 +-0.02  [the cap changes only at the chimney's top outer edge (outside the air path: metal removed); the basket only outside its rim]
+K20       ok     cartridge (frame, grid, lip, pack, carbon) turned 0 to 110 deg in 10 d 0.0                limit 0 mm3 (<= 0.001)
+SW-1      ok     cartridge lifted straight out by 1 to 22 mm (cup leaves the chimney at 0.0                limit 0 mm3
+K21       ok     lip tip above the bore's straight end z -26.80 (calc A): hot nominal;  0.44; -26.96       limit >= 0.3; >= -27.00
+K22       ok     lip contact, cold, worst narrow side (calc A): interference            0.064              limit >= 0
+K23       ok     upper rib's top below the ring's top                                   0.4                limit 0.40 +-0.02
+K24       ok     G11 cut dia 134.0 / 140.5; stretch on the groove bottom (model's inner 2.09               limit 2.0 to 2.2 %; cut (134.0, 140.5)  [lip inner r 68.40]
+K25       ok     spoke sections at r 33.3 and r 64.0 (w x d, solid); stress for 10 N on 2.00 x 5.78; 7.95 x 2.21; 6.8 MPa limit >= 2.0 x 5.5; >= 8.0 x 2.2; <= 8 MPa  [section at r 64.5 (the web's inner face), above the web's top (z > -21.0)]
+K26       ok     tab thickness; hook lip thickness and reach; fingernail room over the  2.50; 2.00, 1.50; 2.08 limit 2.5; 2.0, 1.5; >= 2.0
+K27       ok     cup's outer top chamfer (45 deg): radial depth at the top, from the ra 0.59               limit 0.6 +-0.02
+K28       ok     clean-face pitch beads (x = +-13, top z -20.0) to the frame (spokes, f 1.751              limit >= 1.0  [calc G: 5.95 at x 13, -0.25 at x 15]
+K29       ok     pack edge notches 9 x 3 against the 8.0 webs: smallest media-to-web di 0.5                limit 0.5 (+-0.05)  [webs inside r 66.5; at the pack's outer corner the web's R0.5 root on the bore comes to 0.2 of the notch's edge (soft media)]
+K30       ok     potting beads on the ring's bore: height                               0.6                limit 0.6 +-0.02, 45 deg flanks (profile)
+K31       ok     pressure (calc D): P1 honeycomb / product at Low, Medium, High (Pa)    43/39; 59/54; 93/85 limit < r3 clean 60 / 76 / 109
+K32       ok     pack: folds on the dirty face (model) and strip length                 45; 920 mm         limit 45; 920
+K33       ok     parameter block: no c10_rim_*, no bk_tell_notch                        none               limit absent
+LI-1      ok     chimney top outer edge lead-in: radial depth at the top / axial length 0.572 / 1.0 (29.8 deg) limit 1.0 x 30 deg: 0.577 / 1.0  [top land r 33.75 to 34.68]
+LI-2      ok     cap M-C01 = r3 cap less the lead-in only (boolean differences)         removed 61.69 mm3, added 0.0000 mm3 limit added 0; removed only at the chimney's top outer edge  [removed z 7.25..8.25, r <= 35.25]
+HB-1      ok     hook band: outer radius, width (axial), its top under the cap's should 75.30, 2.00, 3.00  limit 75.30, 2.0, 3.0
+HB-2      ok     hook band to the cap's shoulder (flange underside z -22.2, r 74 to 75. 3.0                limit >= 2.9
+HB-2      ok     hook band to M-C01 cap (smallest distance)                             1.123              limit >= 1.0
+HB-2      ok     hook band to M-H02 clamp-nut (smallest distance)                       18.426             limit >= 1.0
+HB-2      ok     hook band to M-D01 glass-dome (smallest distance)                      9.599              limit >= 1.0
+HB-2      ok     hook band to M-C02 nozzle-ring (smallest distance)                     5.72               limit >= 1.0
+HB-2      ok     hook band to M-H01 hub (smallest distance)                             31.796             limit >= 1.0
+H-1       ok     head height (python3 params.py): the cartridge is inside the lower lid height: nominal 127.60, worst 133.226 (limit 133.0, margin -0.226), with 3.0-3.2 glass 132.50; button cap 127.40 limit nominal 127.60 or lower  [worst case is the head package's (brief 10.15, 10.31 item 6)]
+T-M-X01   ok     M-X01 disc-guide: one valid solid                                      1, True            limit 1, valid
+T-M-X08   ok     M-X08 lip-template: one valid solid                                    1, True            limit 1, valid
+T-M-X09   ok     M-X09 potting-stand: one valid solid                                   1, True            limit 1, valid
+T-M-X02c  ok     M-X02c press-holding-comb: one valid solid                             1, True            limit 1, valid
+T-2       ok     holding comb M-X02c on the frame (in the frame's place): overlap with  0.0000 mm3; 1.00   limit 0; >= 0.9
+T-9       ok     frame upside down on the potting stand: overlap; cup and spokes free o 0.0000 mm3; 0.40   limit 0; > 0  [carried only by the ring's top face]
+r4 checks cart: 61 rows, 0 FAILED

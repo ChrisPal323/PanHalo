@@ -168,3 +168,4 @@
 - 21:29 M-head model: hand-over draft HANDOVER_head.md (deviations: band under fillet, tongue root arm, bolt release fails as defined, pads not drawn), section pictures; next: full check results with sweep, after views, STATUS
 - 21:32 V-joint independent check: round trip re-run (19 parts, 0 FAILED; M-T01 read back 15.3 mm3 smaller: being traced); own scripts check/joint/vj_*.py running (walls, fits, flow, strength, sweep, pictures); next: results, report
 - 21:35 G-joint geometry audit: report joint_geometry_audit.md drafted (1 blocker JP-1 pilot rim 0.40, 5 major, 5 minor), pictures viewed, round trip 0 FAILED; next: M-T01 holes row, final commit
+- 21:35 M-cart model: FINISHED. r4_checks_cart 61 rows 0 FAILED; STEP round trip 16 parts 0 FAILED; 20 pictures cart_before/after looked at; HANDOVER_cart.md (shared-file changes, 2 points for the lead: tab outer root sharp, lead-in reading); order.py/lid_drawings rows not edited
