@@ -19,44 +19,6 @@
   "M-C01 engraved LOCK and arrow (188-212 deg in the lid), seen from above on the near side, as through the glass"
  ],
  [
-  "cg_04_frame_web_ledge",
-  [
-   [
-    "M-C10:cartridge-frame",
-    "ORANGE"
-   ]
-  ],
-  [
-   66.0,
-   7.0,
-   -21.3
-  ],
-  3.0,
-  40,
-  180,
-  2.2,
-  "M-C10 web at 5 deg seen from the axis side: spoke (top) 0.04 narrower than the web, a 0.04 ledge on the web's top along each spoke flank (r 64.5-66.6, z -21.0)"
- ],
- [
-  "cg_05_pack_web_notch",
-  [
-   [
-    "BP-05:pleat-pack",
-    "CREAM"
-   ]
-  ],
-  [
-   64.6,
-   5.0,
-   -26.0
-  ],
-  6.0,
-  25,
-  180,
-  5.0,
-  "BP-05 at the web notch (5 deg), from the axis side: potting face r 64.5, media cut ends, notch 9 x 3"
- ],
- [
   "cg_06_pack_fold_tips",
   [
    [
@@ -80,26 +42,60 @@
   "BP-05 dirty face at r 67, 87 deg, from outside below: fold tips 0.26 below the potting, knife edges where they meet the r 67 cut"
  ],
  [
-  "cg_07_tab_outer_root",
+  "cg_04_frame_crescent_top",
   [
    [
     "M-C10:cartridge-frame",
     "ORANGE"
-   ],
-   [
-    "M-K01:basket",
-    "GREY"
    ]
   ],
   [
-   69.6,
-   95.0,
-   -31.5
+   66.62,
+   7.6,
+   -21.0
   ],
-  4.0,
-  -10,
-  30,
-  3.0,
-  "M-C10 finger tab at 95 deg: outer root under the flange (r 69.5, z -31.0) left sharp, beside the basket ledge (grey)"
+  2.5,
+  75,
+  180,
+  2.0,
+  "M-C10, top of the web at 5 deg (r 66.6, 7.6 deg, z -21.0), from above: the thin crescent between the spoke's round end (r 66.6) and the web's straight step"
+ ],
+ [
+  "cg_05_frame_crescent_under",
+  [
+   [
+    "M-C10:cartridge-frame",
+    "ORANGE"
+   ]
+  ],
+  [
+   64.5,
+   7.66,
+   -22.0
+  ],
+  2.5,
+  -40,
+  180,
+  2.0,
+  "M-C10 spoke foot on the web's inner face (r 64.5, 7.7 deg, z -22.0), from below on the axis side: thin crescent face 0 to 0.12 wide"
+ ],
+ [
+  "cg_08_comb_slot_end_crack",
+  [
+   [
+    "M-X02c:press-holding-comb",
+    "BLUE"
+   ]
+  ],
+  [
+   64.45,
+   240.5,
+   -31.6
+  ],
+  2.5,
+  55,
+  180,
+  2.0,
+  "M-X02c holding comb (tool, MJF), bar at x -30: where the fold notches meet the stencil slot's end at r 64.5 (240.5 deg, z -31.9): cracks 0.018 to 0.12"
  ]
 ]

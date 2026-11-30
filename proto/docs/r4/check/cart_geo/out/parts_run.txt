@@ -6,3 +6,9 @@
   BP-05   pleat-pack       valid True solids 1 shells [1] faces 859  wall 0.006 (rule 0.00)  gap 0.003  knife 13  slivers e1/f6  sharp-in 1985 (vert 966)  70 s
   BP-06   carbon-honeycomb valid True solids 1 shells [1] faces 3  wall 15.440 (rule 0.00)  gap -  knife 0  slivers e0/f0  sharp-in 0 (vert 0)  0 s
   BP-06   carbon-cloth-discs valid True solids 2 shells [1] faces 6  wall 0.470 (rule 0.00)  gap 15.500  knife 0  slivers e0/f0  sharp-in 0 (vert 0)  0 s
+  M-K01   basket           valid True solids 1 shells [1] faces 512  wall 0.855 (rule 0.80)  gap 1.300  knife 0  slivers e0/f0  sharp-in 24 (vert 6)  196 s
+  M-X02c  press-holding-comb valid True solids 1 shells [1] faces 635  wall 1.800 (rule 1.00)  gap 0.018  knife 0  slivers e0/f0  sharp-in 338 (vert 20)  62 s
+  M-X01   disc-guide       valid True solids 1 shells [1] faces 22  wall 2.400 (rule 0.80)  gap 0.600  knife 0  slivers e0/f0  sharp-in 10 (vert 6)  1 s
+  M-X08   lip-template     valid True solids 1 shells [1] faces 4  wall 3.250 (rule 0.80)  gap -  knife 0  slivers e0/f0  sharp-in 0 (vert 0)  0 s
+  M-X09   potting-stand    valid True solids 1 shells [1] faces 7  wall 1.000 (rule 0.80)  gap -  knife 0  slivers e0/f0  sharp-in 2 (vert 0)  0 s
+== parts done in 368 s

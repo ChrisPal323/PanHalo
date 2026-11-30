@@ -369,6 +369,48 @@ def run_text():
     save("text.json", out)
 
 
+def run_engrave():
+    """M-C01: the engraving measured at mid-depth only. The ray method of analyse_solid starts rays 8 % of a face's height from
+    its edges; on a vertical engraving wall that meets a SLOPED floor (7.8 deg cone) a ray from near the top edge leaves through the
+    slope (a false 'wall' of 0.2) and one from near the bottom edge grazes the groove's floor (a false 'gap' of 0.04). Here every
+    vertical wall face in the text band and the three lock lines is sampled on a 7 x 7 grid, and only points between 0.10 and 0.20
+    under the slot floor (depth 0.30) are kept: groove width (gap across the air) and land (metal to the next groove)."""
+    import numpy as np
+    import geom_tools as G
+    cap = [r for r in load("r4") if key(r) == "M-C01:cap"][0]["shape"]
+    ray = G.Rays(cap)
+
+    def top(x, y):
+        r, a = math.hypot(x, y), math.atan2(y, x)
+        zs = []
+        for da in (1.0, 1.6, 2.2, -1.0, -1.6):
+            h = ray.first((r * math.cos(a + da), r * math.sin(a + da), 40.0), (0, 0, -1.0), 200.0, 1e-4)
+            if h is not None:
+                zs.append(40.0 - h)
+        return float(np.median(zs))
+    gaps, lands = [], []
+    for f in G.faces_of(cap):
+        for P, N, uv in G.face_samples(f, 7, 0.02):
+            r = math.hypot(P[0], P[1])
+            if not (62.8 < r < 67.6) or abs(N[2]) > 0.05:
+                continue
+            d = top(P[0], P[1]) - P[2]
+            if not (0.10 <= d <= 0.20):
+                continue
+            g = ray.first(tuple(P), tuple(N), 5.0)
+            if g is not None:
+                gaps.append(dict(g=round(g, 4), loc=rza(P)))
+            Q = tuple(np.array(P) - 0.002 * np.array(N))
+            w = ray.first(Q, tuple(-np.array(N)), 5.0)
+            if w is not None:
+                lands.append(dict(t=round(w + 0.002, 4), loc=rza(P)))
+    gaps.sort(key=lambda x: x["g"])
+    lands.sort(key=lambda x: x["t"])
+    out = dict(n_gap_rays=len(gaps), n_land_rays=len(lands), groove_min=gaps[:8], land_min=lands[:12])
+    print(json.dumps(out, indent=0))
+    save("engrave.json", out)
+
+
 # --------------------------------------------------------------------------------------------------------------- pictures
 GREY, DARK, BLUE, ORANGE, GREEN, CREAM = (0.72, 0.72, 0.74, 1), (0.35, 0.35, 0.38, 1), (0.45, 0.6, 0.85, 1), (0.95, 0.6, 0.25, 1), (0.5, 0.8, 0.5, 1), (0.93, 0.90, 0.80, 1)
 
