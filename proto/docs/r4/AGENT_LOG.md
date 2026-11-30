@@ -86,3 +86,4 @@
 - 19:26 D-joint definition: finished. R4_joint.md complete (15 sections, six closing sections), scripts and pictures in proto/docs/r4/joint/; lead to rule on its section 15 (preload against torque, 50 N rock rule, un-named flow sections, plunger thread, plunger data UNCONFIRMED)
 - 19:27 review of R4_joint: started; reading handoff, brief 10.12-10.29, R4_joint.md and its scripts
 - 19:28 lens review cart (founder's eye, user's hands): mock-up pictures and hand numbers (review/cart_hands/ch_*) in progress; review text next (unfinished)
+- 19:30 D-head mechanics: R4_head.md complete first draft (sections 1 to 10), scripts mech_measure_r3 / mech_params / mech_sweep (0 overlap; 0.40 board, 0.29 USB socket, 0.28 base, 0.30 tray) / mech_calc / mech_sketch; key results: closure redrawn (base keys in wall pockets, overlap 1.15, 12 deg counter-clockwise), 100 tray pads, TPU button insert; ten questions for the lead in 10.8; finished

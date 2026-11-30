@@ -11,3 +11,31 @@ components tested one by one: 56 of 122 (the rest lie inside r 36.0 and below z 
   3.0  -12.0 | d 0.400 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.279 ov 0.00 | d 0.400 ov 0.00
   2.0  -12.0 | d 0.400 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.279 ov 0.00 | d 0.400 ov 0.00
   1.5  -12.0 | d 0.400 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.279 ov 0.00 | d 0.400 ov 0.00
+  1.0  -12.0 | d 0.400 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.279 ov 0.00 | d 0.566 ov 0.00
+  0.6  -12.0 | d 0.400 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.279 ov 0.00 | d 0.894 ov 0.00
+  0.3  -12.0 | d 0.412 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.279 ov 0.00 | d 0.600 ov 0.00
+  0.0  -12.0 | d 0.566 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.279 ov 0.00 | d 0.300 ov 0.00
+  0.0  -11.0 | d 0.566 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.300 ov 0.00 | d 0.300 ov 0.00
+  0.0  -10.0 | d 0.566 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.300 ov 0.00 | d 0.300 ov 0.00
+  0.0   -9.0 | d 0.566 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.300 ov 0.00 | d 0.300 ov 0.00
+  0.0   -8.0 | d 0.566 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.300 ov 0.00 | d 0.300 ov 0.00
+  0.0   -7.0 | d 0.566 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.300 ov 0.00 | d 0.300 ov 0.00
+  0.0   -6.0 | d 0.566 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.300 ov 0.00 | d 0.300 ov 0.00
+  0.0   -5.0 | d 0.566 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.300 ov 0.00 | d 0.300 ov 0.00
+  0.0   -4.0 | d 0.566 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.300 ov 0.00 | d 0.300 ov 0.00
+  0.0   -3.0 | d 0.566 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.300 ov 0.00 | d 0.300 ov 0.00
+  0.0   -2.0 | d 0.566 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.300 ov 0.00 | d 0.300 ov 0.00
+  0.0   -1.0 | d 0.566 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.300 ov 0.00 | d 0.300 ov 0.00
+  0.0    0.0 | d 0.566 ov 0.00 | d 0.288 ov 0.00 | d 0.820 ov 0.00 | d 0.279 ov 0.00 | d 0.300 ov 0.00
+
+smallest distance of the rigid cap over the whole movement (0 overlap everywhere if every d > 0):
+  board_disc     0.400 mm at (dz, turn) = (13, -12.0), nearest: board
+  components     0.288 mm at (dz, turn) = (11, -12.0), nearest: E1-J4 USB4105-GF-A
+  pack           0.820 mm at (dz, turn) = (11, -12.0), nearest: pack
+  base           0.279 mm at (dz, turn) = (7, -12.0), nearest: base
+  tray_envelope  0.300 mm at (dz, turn) = (7, -12.0), nearest: tray
+TPU button to switch SW1       smallest distance 0.150 mm (cap down, during the turn)
+TPU button to board_and_parts  smallest distance 0.150 mm (cap down, during the turn)
+TPU button to every other top-face part: smallest distance 0.700 mm
+cap plate (r 12 to 33) to the nearest top-face part: 0.500 mm (E1-L1 2.2uH)
+BASELINE lug (r 36.0 to 38.5, 14 long) passing the board's level: overlap 17.3 mm3 (radial 37.3 - 36.0 = 1.3 mm)

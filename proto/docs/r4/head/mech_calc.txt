@@ -1,0 +1,45 @@
+== material: PA12 E 1700 MPa at 23 C, 1000 at 60-70 C (est.), yield 30 at 60-70 C (est.)
+
+== 1. height: nominal 127.60; upper-lid tolerances that add height 1.70 (r3: 1.40)
+   worst case, design glass (+3.5): 132.800 (limit 133.0, margin 0.200)
+   worst case, most unfavourable glass (+4.226): 133.526 (over the limit by 0.526; r3 was 133.226)
+
+== 2. closure: radial overlap 1.15 mm at r 38.28; 5 N m = 131 N at the keys, 0.8 N m = 21 N
+   hard stop (4 key flanks 1.15 x 5.0 = 5.75 mm2 each): 5.7 MPa if all four share, 11.4 MPa if two do; at 0.8 N m 0.9 MPa
+   latch tooth: bearing (1.5 - 0.2 edge) x 10 = 13.0 mm2 -> 10.0 MPa at 5 N m, 1.6 MPa at 0.8 N m; shear area 40 mm2 -> 3.3 MPa; beam in tension 16 mm2 -> 8.2 MPa
+   latch beam: free length 24.5 mm, k 1.19 N/mm at 23 C; preload at rest (0.4 mm) 0.5 N; riding on the pad (1.9 mm) 2.3 N; release with the nail (2.1 mm) 2.5 N; strain at release 0.84 %
+   lift 45 N (shock included): lip faces 1.15 x 7.76 = 8.9 mm2 each: bearing 1.26 MPa (4 share), 2.52 MPa (2 share)
+   lip, 4 keys share: 11.2 N per key; lip root bending 1.5 MPa; skin 0.8: bending if alone 18.0 MPa, with the stop wall's help (torsion of the lip, decay length 9.0 mm) mean 3.5, peak 5.1 MPa; key root bending 0.4 MPa
+   lip, 2 keys share: 22.5 N per key; lip root bending 3.0 MPa; skin 0.8: bending if alone 36.0 MPa, with the stop wall's help (torsion of the lip, decay length 9.0 mm) mean 6.9, peak 10.3 MPa; key root bending 0.7 MPa
+   pinch 30 N on the cup alone, E 1700: bottom edge moves in 6.6 mm each side (a bare ring of the same wall: 32 mm)
+   pinch 30 N on the cup alone, E 1000: bottom edge moves in 11.3 mm each side (a bare ring of the same wall: 55 mm)
+   with the base inside: the wall touches the base's rim after 0.3 mm (0.6 at the worst tolerance); the bulge 90 deg away is about the same
+   overlap left on a key that sits on the bulge: nominal 1.15 - 0.3 = 0.85; worst 1.15 - 0.3 (tolerance) - 0.6 = 0.25 mm (still engaged); the keys 90 deg away gain overlap
+
+== 4. top plate 1.0 on 88 tray pads + 12 seat pads round the button (pads dia 2.0, 0.6 clear of every part)
+   30 N over E1-L1 2.2uH            (top z 53.10): nearest pads 7.2 mm apart, sag 0.18 mm at 60-70 C, clearance left 0.32 mm
+   30 N over E1-U3 TPS63001DRCR     (top z 52.90): nearest pads 9.5 mm apart, sag 0.31 mm at 60-70 C, clearance left 0.39 mm
+   30 N over E1-C6 1uF              (top z 52.70): nearest pads 12.1 mm apart, sag 0.51 mm at 60-70 C, clearance left 0.39 mm
+   30 N over E1-U2 BQ24075RGTR      (top z 52.70): nearest pads 12.0 mm apart, sag 0.51 mm at 60-70 C, clearance left 0.39 mm
+   unpressed clearances: L1 0.50, 1.0-tall parts 0.70 (0.60 at their largest height), LEDs (light zone) 0.60
+   for comparison, the baseline's 4 pads (spans of about 31 mm): sag 1.4 mm at 60-70 C: the plate would land on the parts
+
+== 5. button (travel to the click: pre-travel 0.15 + switch travel 0.2 to 0.25 = up to 0.40 mm; switch 1.6 or 2.5 N)
+   A. baseline nylon diaphragm (0.5 thick, r 7.8 to 12): k 214 N/mm -> 75 N at 0.35 mm; with 0.4 to 0.65 thick: 109 to 469 N/mm; stress at the click about 70 MPa (0.235 P / t^2)
+      even a plain 0.5 nylon membrane of dia 24 with no boss: 7.4 N/mm -> 2.6 N at 0.35 mm
+   B. separate nylon button on a 3-arm printed flexure (arms 18 x 2.5 x 1.0): k 0.55 to 2.19 N/mm -> 0.2 to 0.8 N added; total 1.8 to 2.4 N (1.6 N switch); arm stress 5.5 MPa
+   C. TPU 95A diaphragm insert (ring r 6.0 to 11.5, 0.6 thick, E 45 MPa est.): k 4.2 N/mm -> 1.5 N at 0.35 mm, 1.7 N at 0.40;
+      spread (E 26 to 70 MPa, ring 0.5 to 0.7 thick): k 1.4 to 10.5 N/mm -> finger force 2.0 to 5.8 N with the 1.6 N switch, 2.9 to 6.7 N with the 2.5 N switch
+      ring strain at 0.4 mm about 2.4 % (TPU 95A: several hundred % at break): no fatigue limit in reach; a 30 N poke lands the boss on the switch
+      preload if the pad stood 0.2 into the switch (worst stack): 0.8 N nominal (2.1 at the stiffest): below the 1.6 N switch force only for the nominal ring
+      drawer bodies: flat plate bridges the dia 23 dish: cannot reach (recess 0.35 to 0.55). Ball dia 10 and rod dia 3 are smaller than the dish: they reach the button like a finger
+
+== 6. board 1.0 FR-4 on its four posts, 10 N at the centre: 0.14 to 0.24 mm (simply supported square to point supports; architecture 3.6: 0.23 to 0.39 at 10 N); room over the 10.5 mm pack 0.84
+== 6. board 1.0 FR-4 on its four posts, 30 N at the centre: 0.42 to 0.72 mm (simply supported square to point supports; architecture 3.6: 0.23 to 0.39 at 10 N); room over the 10.5 mm pack 0.84
+
+== 7. collar: lift 49 N with shock on 4 M3 inserts = 12.2 N each; pull-out of an M3 heat-set insert in PA12 about 300 N or more at 23 C (est., UNCONFIRMED), about a third at 130 C: factor about 8
+   insert at r 30.96: nylon to the collar's edge (r 35.2) 2.24 mm, to the neck bore (r 26.0) 2.96 mm; floor under the 5.0 hole 1.2 mm (lobe bottom z 30.8)
+   screw M3 x 8: under the head: washer 0.5 + silicone 0.77 + spacer 2.95 + 0.14 = 4.36; thread in the insert 3.64 of 4.3; tip at z 33.36, hole bottom z 32.0
+
+== 8. sponge 0.8 (k 0.06 W/m K) + 0.2 air instead of 1.0 aerogel (k 0.021) over the bore: layer 22.4 -> 9.6 K/W; neck-to-pocket path 13.9 -> 16.9 mW/K (if in series: upper bound); pocket + 0.4 K at Medium
+== 8. sponge 0.8 (k 0.08 W/m K) + 0.2 air instead of 1.0 aerogel (k 0.021) over the bore: layer 22.4 -> 8.1 K/W; neck-to-pocket path 13.9 -> 17.4 mW/K (if in series: upper bound); pocket + 0.5 K at Medium

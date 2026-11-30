@@ -27,8 +27,9 @@ R4_HEAD = dict(
     key_foot_r=37.4,             # below key_z[0] the block stays inside this radius (the cap's lip passes outside)
     pad_r_in=37.7,               # pad = wall thickened inward to this radius
     pocket_r=39.2,               # pocket floor radius: 0.8 of skin left to the outside (r 40.0)
-    lip_z=(37.0, 39.3),          # the pad's solid bottom band under the pocket (2.3 high): it hooks under the key
-    lift_play=0.6,               # key underside 39.9 - lip top 39.3: the cap can lift this far (tolerances: 0.3 to 0.9, est.)
+    lip_z=(37.0, 39.3),          # the pad's solid bottom band under the pocket: it hooks under the key; top at z 39.3 at the entry
+    lift_ramp=(0.05, 0.6),       # lip top and key underside follow one helix: 0.05 mm per degree, 0.6 over the turn: lip top z 39.9 at the stop wall, 39.3 at the entry; key underside z 39.9 at its stop-side edge
+    lift_play=0.0,               # play left when locked, nominal (print scatter: -0.3 = pressed onto the tray pads, to +0.3, est.)
     pocket_z=(39.3, 45.6),       # pocket: lip top to roof (0.7 above the key's top)
     pad_top_z=47.1,              # pad's top (1.5 of roof over the pocket), with a 45 deg lead-out above it
     entry_w=8.6,                 # entry channel width along the circle (key 8.0 + 0.3 per side)
@@ -46,16 +47,17 @@ R4_HEAD = dict(
     latch_pad_deg=(173.0, 196.0),# latch pad on the cap (locked), z 37.0 to 50.5
     latch_pad_top_z=50.5,
     nail_groove=(8.0, 39.0, 38.5),   # groove in the latch pad's inner bottom edge: width, out to r, up to z (the nail goes in here)
-    holddown=(2, 12.0, 3.0, 1.0, 1.0),   # hold-down fingers on the base: count, length, width, thickness, deflection when locked
     # ---- top plate support (pads are part of the light tray M-G06, stationary)
     tray_pad_d=2.0, tray_pad_top_z=53.6,   # round pads on the tray, their tops carry the cap's plate
     lug_xy=24.7, lug_d=6.5, lug_t=1.3,   # tray's four countersunk screw lugs at (+-24.7, +-24.7), on the board
     # ---- button M-G03 (TPU 95A black, pressed into the cap from above)
     btn_hole_r=(11.6, 12.4),     # conical hole in the plate: radius at z 53.6, at z 54.6
     btn_boss_r=6.0,              # the button: dia 12
-    btn_face_z=54.05,            # its face: 0.55 under the head's top
+    btn_face_z=54.1,             # its face: 0.5 under the head's top
     btn_pad=(2.0, 53.55),        # centre pad radius, bottom z (0.15 above the switch's top 53.4)
-    btn_ring=(6.0, 11.5, 0.6, 53.65),   # flexing ring: r from, r to, thickness, underside z
+    btn_ring=(6.0, 11.5, 0.6, 53.65),   # flexing ring: r from, r to, thickness, underside z (its top z 54.25 = 0.35 under the head's top)
+    btn_section=((0, 53.55), (2.0, 53.55), (2.0, 53.65), (11.5, 53.65), (11.5, 53.6), (11.6, 53.6), (12.4, 54.6), (11.85, 54.6), (11.5, 54.25), (6.0, 54.25), (6.0, 54.1), (0, 54.1)),   # the insert's section (r, z), revolved; printed 0.1 large on the cone
+    btn_lip_deg=(100.0, 220.0, 340.0),   # the three snap lips (cap frame, locked): r 11.6 to 12.1, z 53.2 to 53.6, 4 long
     btn_lips=(3, 0.5, 0.4),      # snap lips under the plate: count, reach beyond the hole, thickness
     switch_top_z=53.4,           # SW1 (1.5 tall)
     # ---- board and tray fixing
