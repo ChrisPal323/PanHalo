@@ -1,0 +1,38 @@
+P1 PASS: Format: same header, 4 fields on every line, Windows line ends throughout
+    header ['Comment', 'Designator', 'Footprint', 'LCSC Part #']; released 41 lines, r4 38 lines (without header); CRLF only
+P2 PASS: No reference appears twice
+    released 121 references, duplicates none; r4 121, duplicates none
+P3 PASS: Every released reference is in the r4 list exactly once (or declared dropped in the change note)
+    missing none; new none; declared dropped none (note drops nothing)
+P4 PASS: r4 references = placement-file references (121)
+    placement file 121 rows, r4 121; differences none
+P5 PASS: Quantities: the JLC lists carry no quantity column (JLC counts the references); full list Qty = references on every line; r4 counts
+    full list lines with Qty != count: none; r4: C2290 x 18, C23140 x 18, total 121
+P6 PASS: Only the six LEDs and their six ballasts moved (SW1 unchanged)
+    moved: D2 AMBER/C72038 -> WHITE/C2290, D5 RED/C2286 -> WHITE/C2290, D8 AMBER/C72038 -> WHITE/C2290, D11 RED/C2286 -> WHITE/C2290, D14 AMBER/C72038 -> WHITE/C2290, D17 RED/C2286 -> WHITE/C2290, R102 68/C27592 -> 33/C23140, R105 68/C27592 -> 33/C23140, R108 68/C27592 -> 33/C23140, R111 68/C27592 -> 33/C23140, R114 68/C27592 -> 33/C23140, R117 68/C27592 -> 33/C23140; SW1 USER BUTTON C318884
+P7 PASS: Every line without a moved reference is byte for byte the released line, same order
+    36 untouched lines equal; touched r4 lines: 2 (WHITE and 33 ohm); released lines removed: ['C2286', 'C27592', 'C72038']
+P8 PASS: No new part number: every r4 line's (comment, footprint, LCSC) is a released line's
+    new combinations: none; C2290 = [('WHITE', 'KT-0603W', 'Hubei KENTO Elec', 'basic', '')]; C23140 = [('33', '0603WAF330JT5E', 'UNI-ROYAL', 'basic', '')]
+P9 PASS: Footprint of each moved reference (board file, full list, released line) = footprint of its r4 line (the placement file has no footprint column)
+    D2: board LED_SMD:LED_0603_1608Metric, full list LED_SMD:LED_0603_1608Metric, released line LED_0603_1608Metric, r4 line LED_0603_1608Metric; R102: board Resistor_SMD:R_0603_1608Metric, full list Resistor_SMD:R_0603_1608Metric, released line R_0603_1608Metric, r4 line R_0603_1608Metric; the same for all 12
+P10 PASS: Pads of the 12 moved parts identical to D1's (LED) and R101's (resistor): number, shape, place, size
+    D1 pads [('1', 'smd', 'roundrect', -0.7875, 0.0, 0.875, 0.95), ('2', 'smd', 'roundrect', 0.7875, 0.0, 0.875, 0.95)]; R101 pads [('1', 'smd', 'roundrect', -0.825, 0.0, 0.8, 0.95), ('2', 'smd', 'roundrect', 0.825, 0.0, 0.8, 0.95)]; differing: none
+P11 PASS: Wiring in the board file: every LED's pad 2 on +3V3, pad 1 only to its own ballast, ballast to a U4 port
+    D2: anode +3V3, cathode /LEDK_R2 -> R102 -> /LED_A_R (U4 pin 13); D5: anode +3V3, cathode /LEDK_R5 -> R105 -> /LED_R_R (U4 pin 16); D8: anode +3V3, cathode /LEDK_L2 -> R108 -> /LED_A_L (U4 pin 11); D11: anode +3V3, cathode /LEDK_L5 -> R111 -> /LED_R_L (U4 pin 3); D14: anode +3V3, cathode /LEDK_F2 -> R114 -> /LED_A_F (U4 pin 8); D17: anode +3V3, cathode /LEDK_F5 -> R117 -> /LED_R_F (U4 pin 1)
+P12 PASS: Placement-file rows of the moved parts = their positions and turns in the board file (top side)
+    e.g. D2 (71.6330, 26.1440, 72 deg), D14 (24.3630, 3.5980, 159 deg), R114 (18.6790, 9.6930, 326 deg)
+P13 PASS: No JLC rotation correction on any LED or ballast line: the six new white positions follow the same rule as the twelve old ones
+    JLC_Rotation by LCSC: {'C2290': '', 'C72038': '', 'C2286': '', 'C23140': '', 'C27592': ''}
+P14 PASS: The six LEDs are the amber and red positions of reports/led_table.csv (and of the released list); their ballasts are the 68 ohm line
+    led_table A/R: ['D2', 'D5', 'D8', 'D11', 'D14', 'D17']; ballasts ['R102', 'R105', 'R108', 'R111', 'R114', 'R117']; board values {'D11': 'RED', 'D14': 'AMBER', 'D17': 'RED', 'D2': 'AMBER', 'D5': 'RED', 'D8': 'AMBER', 'R102': '68', 'R105': '68', 'R108': '68', 'R111': '68', 'R114': '68', 'R117': '68'}
+P15 PASS: Parts not placed (full list JLC_Assemble = no) are in neither the r4 list nor the placement file, and equal SIMPLIFIED_BUILD.md 2b
+    18 not placed: BZ1, C17, C25, C26, C27, C28, D21, F1, J1, Q9, R29, R47, R48, R49, R50, RT1, U6, U7; SIMPLIFIED_BUILD 2b head: same set = True
+P16 PASS: Counts as claimed: lines 41 -> 38, part numbers 40 -> 37, extended 16 -> 16, the three removed numbers basic (as recorded)
+    lines 41 -> 38; distinct LCSC 40 -> 37 (C2765055 is on two lines, J2 and J3); extended 16 -> 16; removed tiers {'C72038': 'basic', 'C2286': 'basic', 'C27592': 'basic'}
+P17 PASS: Released files unchanged: no commit since the release touches them, nothing uncommitted, gerber archive SHA-256 as recorded
+    commits since 15ff3c4 on 14 released paths: none; uncommitted: none; gerber zip sha256 1d2fc4404a447e41... (fab) = 1d2fc4404a447e41... (order) = recorded 1d2fc4404a447e41...
+P18 PASS: Files in order/JLCPCB/head_board/ are byte-identical to fab/ (r4 list included)
+    {'P1_M-E01_head-board_bom_full.csv': True, 'P1_M-E01_head-board_bom_jlc.csv': True, 'P1_M-E01_head-board_bom_jlc_r4.csv': True, 'P1_M-E01_head-board_cpl_jlc.csv': True, 'P1_M-E01_head-board_gerbers.zip': True}
+
+18 rows, 0 FAILED
