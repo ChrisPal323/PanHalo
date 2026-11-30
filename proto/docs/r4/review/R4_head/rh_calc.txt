@@ -1,0 +1,84 @@
+== A. height (R4_head 2)
+  worst case, design glass: 127.6 + 5.20 = 132.80 mm (limit 133.0, margin 0.20)
+  with the most unfavourable glass (+4.226 instead of +3.5): 133.53 mm
+  note: the TPU button rim is printed 0.1 large on a cone of 0.8 radial per 1.0 height: it sits up to 0.125 proud unless the lips pull it down
+
+== B. hooked overlap key over lip (R4_head 3.2; brief 10.31 item 1 asks 0.8 or more with both prints at their worst)
+  nominal 1.15 mm
+  MJF +-0.3 on a diameter (+-0.15 on each radius): both prints worst 0.85 mm
+      + cap pushed 0.3 to the left by the latch (keys at 54.5/305.5 deg): 0.68 mm
+      + cap shifted 0.3 straight away from one key: 0.55 mm
+      + pinch with the worst fit (definition 3.8): 0.25 mm
+  MJF +-0.3 on the radius itself: both prints worst 0.55 mm
+      + cap pushed 0.3 to the left by the latch (keys at 54.5/305.5 deg): 0.38 mm
+      + cap shifted 0.3 straight away from one key: 0.25 mm
+      + pinch with the worst fit (definition 3.8): -0.05 mm
+
+== C. latch (R4_head 3.5): curved spring bar r 35.7-37.3 from 218.4 to 180 deg, tooth in the cap's slot at 180 deg
+  contact point (x, y) = (-38.45, -2.00); root of the bar at (-28.60, -22.67): the cap's push (+y) passes 9.8 mm outboard of the root
+  E 1700 MPa: to move the tooth with the slot the flank must push (Fx -125.4, Fy 329.4) N per mm: outward share Fx/Fy 0.381
+     a flank tilted back by alpha with friction angle phi holds only if alpha + phi >= 20.8 deg
+       mu 0.10 (phi 5.7 deg): with the drawn 5 deg rake alpha + phi = 10.7 deg -> SLIPS: the tooth is pulled out of the slot
+       mu 0.20 (phi 11.3 deg): with the drawn 5 deg rake alpha + phi = 16.3 deg -> SLIPS: the tooth is pulled out of the slot
+       mu 0.30 (phi 16.7 deg): with the drawn 5 deg rake alpha + phi = 21.7 deg -> holds
+  E 1000 MPa: to move the tooth with the slot the flank must push (Fx -73.8, Fy 193.8) N per mm: outward share Fx/Fy 0.381
+     a flank tilted back by alpha with friction angle phi holds only if alpha + phi >= 20.8 deg
+       mu 0.10 (phi 5.7 deg): with the drawn 5 deg rake alpha + phi = 10.7 deg -> SLIPS: the tooth is pulled out of the slot
+       mu 0.20 (phi 11.3 deg): with the drawn 5 deg rake alpha + phi = 16.3 deg -> SLIPS: the tooth is pulled out of the slot
+       mu 0.30 (phi 16.7 deg): with the drawn 5 deg rake alpha + phi = 21.7 deg -> holds
+  E 1700, mu 0.10: tooth leaves the slot at flank force 13.0 N = 0.50 N m on the cap (cap turned 0.59 mm)
+  E 1700, mu 0.30: tooth cannot be pulled out by the twist (self-locking)
+  E 1000, mu 0.10: tooth leaves the slot at flank force 7.7 N = 0.29 N m on the cap (cap turned 0.59 mm)
+  E 1000, mu 0.30: tooth cannot be pulled out by the twist (self-locking)
+  rake 20 deg: holds with no friction at all: False (needs 20.8)
+  rake 25 deg: holds with no friction at all: True (needs 20.8)
+  rake 30 deg: holds with no friction at all: True (needs 20.8)
+  requirement: 5 N m without damage either way (10.19 item 1); the drum is locked with up to 1.0 N m (1.3 hot) by a hand on the cap (10.28)
+
+== D. stop faces and tooth at 5 N m
+  5 N m at r 38.3 = 130.5 N; stop faces 4 x 1.15 x 5.0: 5.7 MPa (four), 11.4 MPa (two)
+  tooth bearing 1.3 x 10: 10.0 MPa; bar section 16 mm2 at the root, with the 9.8 mm offset of the push: bending 301 MPa (not tension only)
+
+== E. TPU button insert: stiffness of the section as drawn (R4_head 5) against the definition's rigid-centre model
+  E 26 MPa: rigid centre r 6 (definition's model) k 2.44 N/mm | section as drawn, point load k 0.17 | finger over r 5 k 0.25 N/mm
+  E 45 MPa: rigid centre r 6 (definition's model) k 4.22 N/mm | section as drawn, point load k 0.30 | finger over r 5 k 0.43 N/mm
+  E 70 MPa: rigid centre r 6 (definition's model) k 6.57 N/mm | section as drawn, point load k 0.46 | finger over r 5 k 0.66 N/mm
+  ring 0.5 thick, E 26, switch 1.6 N: membrane k 0.14 N/mm, force at the click (0.40 travel) 1.65 N
+  ring 0.6 thick, E 45, switch 1.6 N: membrane k 0.43 N/mm, force at the click (0.40 travel) 1.77 N
+  ring 0.7 thick, E 70, switch 1.6 N: membrane k 1.09 N/mm, force at the click (0.40 travel) 2.04 N
+  ring 0.5 thick, E 26, switch 2.5 N: membrane k 0.14 N/mm, force at the click (0.40 travel) 2.55 N
+  ring 0.7 thick, E 70, switch 2.5 N: membrane k 1.09 N/mm, force at the click (0.40 travel) 2.94 N
+  requirement 2 to 4 N (10.19 item 2)
+
+== F. the base's foot carries the lift (10.31 item 1): 1.5 thick, overhang from the collar's edge r 35.2 to r 40.0
+  45 N (1.4 kg x shock 3, as the brief's lift case), two hands, load at r 38.5 over 15 mm each side: 13.2 MPa at the collar's edge
+  45 N (1.4 kg x shock 3, as the brief's lift case), two hands, load at r 38.5 over 25 mm each side: 7.9 MPa at the collar's edge
+  1.4 kg static, two hands, load at r 38.5 over 15 mm each side: 4.0 MPa at the collar's edge
+  1.4 kg static, two hands, load at r 38.5 over 25 mm each side: 2.4 MPa at the collar's edge
+  10.15: no nylon cantilever under 2.0 mm that carries a service load; 12 MPa in a shock; 3 MPa for long
+  foot 2.0 thick, 45 N over 15 mm a side: 7.4 MPa
+  foot 2.5 thick, 45 N over 15 mm a side: 4.8 MPa
+
+== G. four white LEDs in parallel on one AW9523B port (10 mA), each with 33 ohm, anodes on +3.3 V (board DESIGN H)
+  2.5 mA mean, Vf spread 0.05 V: dynamic r 46 ohm, current 2.18 to 2.82 mA: brightest/darkest LED 1.29 to 1 (est.)
+  2.5 mA mean, Vf spread 0.10 V: dynamic r 46 ohm, current 1.87 to 3.13 mA: brightest/darkest LED 1.68 to 1 (est.)
+  2.5 mA mean, Vf spread 0.15 V: dynamic r 46 ohm, current 1.55 to 3.45 mA: brightest/darkest LED 2.22 to 1 (est.)
+  5.0 mA mean, Vf spread 0.05 V: dynamic r 28 ohm, current 4.59 to 5.41 mA: brightest/darkest LED 1.18 to 1 (est.)
+  5.0 mA mean, Vf spread 0.10 V: dynamic r 28 ohm, current 4.18 to 5.82 mA: brightest/darkest LED 1.39 to 1 (est.)
+  5.0 mA mean, Vf spread 0.15 V: dynamic r 28 ohm, current 3.77 to 6.23 mA: brightest/darkest LED 1.65 to 1 (est.)
+  plus the LEDs' own intensity spread within one bin (often 1.3 to 1.6 to 1, est.)
+
+== H. brightness at 2.5 mA (light-port A4)
+  4 x 0.565 lm x 2.6 % = 0.0588 lm over 94 mm2: 199 cd/m2 (Lambertian)
+
+== I. M2 x 6 flat head 92125A052 in a 1.3 mm PETG lug (light-port A6; R13: 0.15 to 0.2 N m into a brass insert)
+  0.05 N m: preload 125 N on the countersink (projected 8.0 mm2): 16 MPa in PETG (yield about 50 at 23 C, est. 20 to 30 at 65 C)
+  0.10 N m: preload 250 N on the countersink (projected 8.0 mm2): 31 MPa in PETG (yield about 50 at 23 C, est. 20 to 30 at 65 C)
+  0.15 N m: preload 375 N on the countersink (projected 8.0 mm2): 47 MPa in PETG (yield about 50 at 23 C, est. 20 to 30 at 65 C)
+
+== J. top plate in the lit arcs: the window slot cuts the plate from the wall over 3 x 70 = 210 deg
+  plate joined to the wall over 150 deg of 360 (two bridges of 20, the back 110)
+  30 N at the plate's edge, segment NOT carrying it: cantilever 6.3 mm from the outermost pad ring (r 31.3), width 10: 3.0 mm (E 1000)
+  30 N mid-way, plate resting on the segment at r 37.6: 0.19 mm (clearance to baffles and the tray wall 0.3)
+  30 N at the plate's edge, segment NOT carrying it: cantilever 6.3 mm from the outermost pad ring (r 31.3), width 15: 2.0 mm (E 1000)
+  30 N mid-way, plate resting on the segment at r 37.6: 0.13 mm (clearance to baffles and the tray wall 0.3)

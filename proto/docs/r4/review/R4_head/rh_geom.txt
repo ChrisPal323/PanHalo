@@ -1,0 +1,68 @@
+parts built: ['J3-wire-link', 'aerogel-disc', 'button-cap', 'cap-screws', 'collar-nuts', 'collar-screws', 'column-nuts', 'drum-top', 'fan-board', 'fan-board-plugs', 'floor-spacer', 'floor-washers', 'head-base', 'head-board', 'head-cable', 'head-cap', 'head-silicone-ring', 'light-arcs', 'pack', 'pack-wires', 'pilaster-pads', 'post-nuts', 'spreader-plate', 'supply-wires', 'usb-cover']
+
+== 1. cap pads (R4_head 3.2) against the port shroud (R4_head_light_port B2), locked and while lowering
+  pad of key 54.5, locked: spans 42.13..75.89 deg; distance to the shroud 0.192 mm; overlap 0.000 mm3
+  pad of key 54.5, lowering (12 deg clockwise of home): spans 30.13..63.89 deg; distance to the shroud 7.620 mm; overlap 0.000 mm3
+  pad of key 131.0, locked: spans 118.63..152.39 deg; distance to the shroud 9.174 mm; overlap 0.000 mm3
+  pad of key 131.0, lowering (12 deg clockwise of home): spans 106.63..140.39 deg; distance to the shroud 1.791 mm; overlap 0.000 mm3
+  analytic: pad's inner corner r 37.7 at 75.89 deg is at x 9.192: 0.192 mm from the shroud's side face x 9.0
+  the pad's corner is level with the shroud block (pad z 37.0 to 47.1, block z 38.5 to 50.9)
+
+== 2. button insert M-G03 against the parts beside the switch
+  E1-C16 100nF               nearest r 4.25, top z 52.70: under the face/boss (r<6)
+  E1-C21 47nF                nearest r 12.30, top z 52.70: under the flexing ring (r 6 to 11.5)
+  E1-C23 1uF                 nearest r 9.37, top z 52.70: under the flexing ring (r 6 to 11.5)
+  E1-C24 100nF               nearest r 7.14, top z 52.70: under the flexing ring (r 6 to 11.5)
+  E1-Q2 CSD17581Q3AT         nearest r 5.21, top z 52.90: under the face/boss (r<6)
+  E1-Q4 DMG1013UW-7          nearest r 9.41, top z 52.90: under the flexing ring (r 6 to 11.5)
+  E1-Q5 2N7002W              nearest r 9.43, top z 52.90: under the flexing ring (r 6 to 11.5)
+  E1-Q6 2N7002W              nearest r 5.92, top z 52.90: under the face/boss (r<6)
+  E1-Q7 2N7002W              nearest r 10.98, top z 52.90: under the flexing ring (r 6 to 11.5)
+  E1-R1 10k                  nearest r 9.22, top z 52.35: under the flexing ring (r 6 to 11.5)
+  E1-R2 1M                   nearest r 7.53, top z 52.35: under the flexing ring (r 6 to 11.5)
+  E1-R10 10k                 nearest r 11.67, top z 52.35: under the flexing ring (r 6 to 11.5)
+  E1-R11 22k                 nearest r 11.56, top z 52.35: under the flexing ring (r 6 to 11.5)
+  E1-R27 10k                 nearest r 3.63, top z 52.35: under the face/boss (r<6)
+  E1-R28 1k                  nearest r 4.96, top z 52.35: under the face/boss (r<6)
+  E1-R34 100k                nearest r 12.36, top z 52.35: under the flexing ring (r 6 to 11.5)
+  E1-R37 100k                nearest r 10.79, top z 52.35: under the flexing ring (r 6 to 11.5)
+  E1-R40 100k                nearest r 7.81, top z 52.35: under the flexing ring (r 6 to 11.5)
+  E1-R41 10k                 nearest r 11.01, top z 52.35: under the flexing ring (r 6 to 11.5)
+  E1-R46 10k                 nearest r 5.73, top z 52.35: under the face/boss (r<6)
+  E1-U4 AW9523BTQR           nearest r 7.07, top z 52.65: under the flexing ring (r 6 to 11.5)
+  insert section (definition 5): r 0-2 z 53.55-54.10 (0.55 thick); r 2-6 z 53.65-54.10 (0.45 thick); r 6-11.5 z 53.65-54.25 (0.60 thick)
+  so the 'boss' r 2 to 6 is THINNER than the 'ring': it is not a rigid centre
+  underside r 2-6 at z 53.65 reaches a part 1.00 tall (top z 52.90) after 0.75 mm of travel there
+  underside r 2-6 at z 53.65 reaches a part 1.10 tall (top z 53.00) after 0.65 mm of travel there
+  stack scatter -0.30: pad-to-switch gap -0.15, travel to the click (switch 0.25) 0.10 mm
+  stack scatter -0.10: pad-to-switch gap 0.05, travel to the click (switch 0.25) 0.30 mm
+  stack scatter +0.00: pad-to-switch gap 0.15, travel to the click (switch 0.25) 0.40 mm
+  stack scatter +0.25: pad-to-switch gap 0.40, travel to the click (switch 0.25) 0.65 mm
+  stack scatter +0.40: pad-to-switch gap 0.55, travel to the click (switch 0.25) 0.80 mm
+  stack scatter +0.60: pad-to-switch gap 0.75, travel to the click (switch 0.25) 1.00 mm
+
+== 3. drum top under the head (grip sides 0 and 180 deg; lobes 90 and 270)
+  angle   0.0: drum-top top z  r28.5:37.00  r30.0:37.00  r31.5:37.00  r33.0:37.00  r35.0:26.81  r37.0:26.79  r39.0:26.77
+  angle 180.0: drum-top top z  r28.5:37.00  r30.0:37.00  r31.5:37.00  r33.0:37.00  r35.0:36.95  r37.0:26.79  r39.0:26.77
+  angle  90.0: drum-top top z  r28.5:37.00  r30.0:37.00  r31.5:37.00  r33.0:37.00  r35.0:36.95  r37.0:26.79  r39.0:26.77
+  angle 270.0: drum-top top z  r28.5:37.00  r30.0:37.00  r31.5:37.00  r33.0:37.00  r35.0:36.95  r37.0:26.79  r39.0:26.77
+  r3 head base at   0.0 deg: r35.0:z 37.00-38.50  r37.0:z 37.00-39.20  r38.0:z 37.00-39.18  r39.0:z 37.04-38.50  r39.5:z 37.28-38.50
+  r3 head base at 180.0 deg: r35.0:z 37.00-38.50  r37.0:z 37.00-39.20  r38.0:z 37.00-39.18  r39.0:z 37.04-38.50  r39.5:z 37.28-38.50
+
+== 4. latch zone: anything of the pack, wires or board underside where the bar moves in 2.1 mm
+  pack         distance to the zone 6.51 mm
+  pack-wires   distance to the zone 8.72 mm
+  part spreader-plate       0.00 mm from the zone
+  part head-silicone-ring   0.23 mm from the zone
+  part cap-screws           0.83 mm from the zone
+  part post-nuts            0.00 mm from the zone
+
+== 5. collar inserts / keys
+  collar insert at (16.0, 26.5): r 30.96, angle 58.9 deg
+  collar insert at (-16.0, 26.5): r 30.96, angle 121.1 deg
+  collar insert at (-16.0, -26.5): r 30.96, angle 238.9 deg
+  collar insert at (16.0, -26.5): r 30.96, angle 301.1 deg
+  collar-screws  z 33.36..44.36
+  floor-spacer   z 37.03..39.98
+  collar-nuts    z 33.27..35.67
+  pack box x -20.50..33.50 y -17.25..17.25 z 39.56..50.06; corner r 37.68 at 27.2 deg
