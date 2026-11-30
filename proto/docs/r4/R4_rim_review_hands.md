@@ -3,19 +3,14 @@
 Independent review, 30 November 2026. Reviewed: `proto/docs/r4/R4_rim.md` as committed in 9da79c8, its script
 `lid/rim_r4_check.py` and `lid/r4_lid_lib.py`. I did not write the definition. I look only at what a person sees and does.
 
-**How I checked.**
-- I built the r4 seat ring, top ring and twelve screws with the definition's own builders (imported, not changed), with the r3
-  glass, S1, S2 and tube from the model modules.
-- I rendered six close-ups with `review/r4_tools.picture` and looked at each one.
-- I re-computed the hand numbers with my own script: straight edges over a head, rings per sheet, screw reach in a bare boss,
-  thread strip, torque and lever.
-- Script: `proto/docs/r4/review/rim_hands/rim_hands_mockup.py`. Run it from `proto/cad/p1`; it takes about 2 minutes.
-- Pictures are in the same folder (`rh_*.png`).
-- I read the purchase list (line 12), `part_style.py` (the colour of S1), `bought/fasteners.py` and the r3 assembly steps
-  [lid 11.2].
+**How I checked.** I built the r4 seat ring, top ring and twelve screws with the definition's own builders (imported, not
+changed) and the r3 glass, S1, S2 and tube from the model modules; rendered six close-ups with `review/r4_tools.picture` and
+looked at each; re-computed the hand numbers (straight edges over a head, rings per sheet, screw reach in a bare boss, thread
+strip, torque and lever) with `proto/docs/r4/review/rim_hands/rim_hands_mockup.py` (run from `proto/cad/p1`, about 2 min;
+pictures `rh_*.png` beside it). I read purchase line 12, `part_style.py`, `bought/fasteners.py` and [lid 11.2].
 
-Classes: **BLOCKER** means the founder's complaint is not answered, or a person cannot do the step. **MAJOR** and **MINOR** as usual.
-(est.) means an estimate. UNCONFIRMED means nobody has checked it.
+Classes: **BLOCKER** = the founder's complaint is not answered, or a person cannot do the step; **MAJOR**, **MINOR**.
+(est.) = estimate; UNCONFIRMED = nobody has checked it.
 
 ---
 
@@ -28,18 +23,14 @@ Classes: **BLOCKER** means the founder's complaint is not answered, or a person 
 | "parts structurally sound and actually required" | Yes, with one correction to the margin (section 4, C1). No new part number. The pads, stop webs and bosses each do a job. Nothing exists only to hide or to hold something. |
 | "This may require some redesign!" / cost | The redesign stays inside the hidden channel. It adds cost, but no extra part (section 5). |
 
-**What the founder sees, view by view (mock-up pictures, looked at):**
-- **From above:** one unbroken anodised face from the bore to the outside. No hole, no mark, no witness over the blind holes
-  (0.95 mm of solid metal over each drill point).
-- **From the side and from a low angle:** one band 12.7 mm tall, with one even V-line 2 mm below its top.
-  - The twelve breather slots (3.0 x 0.3 mm, at 0 + 30k deg) show as faint dashes inside the V-line. They were there in r3 and
-    read as part of the line.
-  - The top ring and the band are centred on each other by the twelve screws (pattern +-0.1). A step of up to about 0.15 mm on
-    one side stays inside the 0.6 mm V (est.).
+**What the founder sees (mock-up pictures, looked at):**
+- **From above:** one unbroken anodised face. No hole, no mark, no witness over the blind holes (0.95 mm of metal over each drill point).
+- **From the side and from a low angle:** one band 12.7 mm tall with one even V-line 2 mm below its top. The twelve breather
+  slots (3.0 x 0.3 mm) show as faint dashes inside the V, as in r3. A step of up to about 0.15 mm between ring and band (the
+  screws' pattern +-0.1) stays inside the 0.6 mm V (est.).
 - **From below:** two thin metal lips with a red ring between them, as in r3.
-- **Seams, gaps, thin parts, things that look like a fix:** none on the outside.
-  - Inside, a section through a boss shows 0.9 mm of wall round the M3 thread. It is enough (section 4). It will look slim to
-    an eye that cuts the STEP open.
+- **Seams, gaps, thin parts, fixes:** none outside. A section through a boss shows 0.9 mm of wall round the thread: enough
+  (section 4), but it looks slim to an eye that cuts the STEP open.
 
 ---
 
@@ -157,18 +148,15 @@ The guide can then teach one rule for both cases: "the ring on top, clockwise as
 
 ### 8. MINOR: never put a socket-head M3 x 8 in the top ring's bosses
 
-- 91290A113 and 91292A112 are in the order for other parts.
-- Their tip reaches 8.0 mm deep. That is past the drill's full diameter (7.3 max) and onto the 0.95 mm roof under the seen face.
-- A firm turn there can push a bump into the unbroken top face. The punch-through area is about 7.5 mm², which gives way at
-  about 1.2 kN (est.). The bump cannot be undone.
-- Guide note: "Only the flat-head rim screws go into the top ring."
+- 91290A113 and 91292A112 are in the order for other parts. Their tip reaches 8.0 mm deep: past the drill's full diameter
+  (7.3 max), onto the 0.95 mm roof under the seen face.
+- A firm turn can push a bump into the unbroken top face (punch-through area about 7.5 mm², gives way at about 1.2 kN, est.).
+  It cannot be undone. Guide note: "Only the flat-head rim screws go into the top ring."
 
 ### 9. MINOR: "re-tap" is not a home step
 
-- The founder has no tap (brief 10.12 item 5).
-- At home: run the rim screw in and out twice with grease BP-51. If it still binds, the part goes back to the shop: drawing note 5
-  makes the threads the shop's job.
-- Do not chase a thread with a hardened screw (finding 8).
+- The founder has no tap (brief 10.12 item 5). At home: run the rim screw in and out twice with grease BP-51. If it still binds,
+  the part goes back to the shop (drawing note 5 makes the threads the shop's job). No hardened screw as a chaser (finding 8).
 - The order guide puts the twelve thread checks into the shop's complaint window.
 
 ### 10. MINOR: opening the rim (6.3) assumes a whole dome in the bowl
@@ -184,12 +172,10 @@ The guide can then teach one rule for both cases: "the ring on top, clockwise as
 
 ### 11. MINOR: the band can no longer be opened for cleaning; say how it drains
 
-- r3's rim note says the vented pockets are cleaned by taking the top ring off. In r4 that means peeling S1.
-- The channel is now a closed cell that can only drain, through the twelve slots in the joint line. Upside down, those slots
-  are at its lowest point.
+- r3's rim note cleans the vented pockets by taking the top ring off; in r4 that means peeling S1. The channel is now a closed
+  cell that drains only through the twelve slots in the joint line, which are its lowest point when the lid is upside down.
 - Cook's page: "After washing, hold the lid upside down for five seconds: water runs out of the twelve small vents in the joint
-  line."
-- The cell is outside the food zone, so this is not a food-safety issue.
+  line." The cell is outside the food zone: not a food-safety issue.
 
 ### 12. MINOR: bonding pressure and the board
 
@@ -203,18 +189,15 @@ The guide can then teach one rule for both cases: "the ring on top, clockwise as
 
 ### 13. MINOR: the 30 mm test offcut "on scrap aluminium" does not test the real surface
 
-- A drinks can is lacquered. Bare scrap is not anodised.
-- Ask JLCCNC for one anodised offcut coupon from the same batch with the order (est. cost nil to small), and bond the test
-  offcut to it.
-- This is UNCONFIRMED 4 of the definition, made testable.
+- A drinks can is lacquered; bare scrap is not anodised. Ask JLCCNC for one anodised coupon from the same batch with the order
+  (est. cost nil to small) and bond the test offcut to it. This makes the definition's UNCONFIRMED 4 testable.
 
 ### 14. MINOR: turning the wrong way also ends at a stop
 
 - Counter-clockwise, the ring runs up to 27 deg and stops against the back of the next web, 7.6 mm before a screw axis. It
-  feels exactly like the right stop.
-- Nothing is damaged: after the turn-over no screw starts, and you turn the lid back over. That costs about 5 minutes.
+  feels exactly like the right stop. Nothing is damaged: after the turn-over no screw starts; turn back (about 5 minutes).
 - The guide says "clockwise, like closing a jar, as you look down on it". The 7a torch look through one hole ("the thread is
-  in the middle") then confirms it before any screw goes in.
+  in the middle") confirms it before any screw goes in.
 
 ---
 
@@ -251,38 +234,28 @@ The guide can then teach one rule for both cases: "the ring on top, clockwise as
 
 **Opening after a broken glass:** finding 10. Then one new ring from the second sheet (finding 2), 72 h again.
 
-**Student assembly with home tools (2.0 key, knife, card, torch, bowl, towel, board, weight).**
-- Every step can be done.
-- Mistakes that can be seen and undone:
-  - wrong turning direction (finding 14);
-  - a forgotten paper square (pick the sealant out of the socket with a pin);
-  - sealant on a lip (wipe it off).
-- Mistakes that cannot be undone, and so need a sentence in the guide:
-  - a screw broken by over-torque (finding 5);
-  - a socket-head screw in a bare boss (finding 8);
-  - a pinched tube found only after S1 (finding 4).
+**Student assembly with home tools (2.0 key, knife, card, torch, bowl, towel, board, weight).** Every step can be done.
+- Seen and undone: wrong turning direction (finding 14); a forgotten paper square (pick the sealant out with a pin); sealant
+  on a lip (wipe it off).
+- Not undoable, so each needs a sentence in the guide: a screw broken by over-torque (finding 5); a socket-head screw in a
+  bare boss (finding 8); a pinched tube found only after S1 (finding 4).
 
 ---
 
 ## 4. LEAD_NOTES section C, points 1 and 2
 
 **C1: the bosses.**
-- Strip load of the boss thread, at the least engagement of 4.02 mm: about **4.6 kN**.
-  - Method: standard internal-thread shear area, 22.3 mm², times 207 MPa, for M3-6H with a 6g screw.
-  - The definition's 6.9 kN is optimistic. At 4.62 mm of engagement it is 5.3 kN.
+- Strip load of the boss thread at the least engagement (4.02 mm): about **4.6 kN** (standard internal-thread shear area
+  22.3 mm² for M3-6H with a 6g screw, times 207 MPa). The definition's 6.9 kN is optimistic; at 4.62 mm it is 5.3 kN.
 - The screw breaks at 2.4 kN (18-8 at 70 ksi, UNCONFIRMED) to 3.5 kN (A2-70). **The screw still fails first, by 1.3 to 1.9
   times, not 1.9 to 2.**
-- At the screw's break load of 2.4 kN:
-  - shear round the boss's root in the 2.0 mm plate: 80 MPa (area 30 mm²), against about 160 MPa shear yield;
-  - hoop stress in the boss wall: 35 MPa at 1 kN (the definition's figure).
-- In a drop the boss is not a free cantilever. After 0.25 mm it bears on a wall along its whole 7 mm length. In-plane shock goes
-  into the band.
-- A larger round boss does not fit (channel 5.3 mm, boss 4.8 mm, 0.25 mm each side), and the numbers do not need one.
-- **Keep dia 4.8.**
-- **Tapping:**
-  - The runout of 0.8 mm (7.3 - 6.5) is 1.6 pitches. It needs a bottoming tap (1 to 2 pitch chamfer) or a thread mill.
-  - That is ordinary work for a CNC shop at 2.2 times the diameter deep, but it is not their default plug tap.
-  - Keep note 4 ("confirm in the quote") and add the minimum drill depth (finding 7).
+- At 2.4 kN: shear round the boss's root in the 2.0 mm plate 80 MPa (area 30 mm²), against about 160 MPa shear yield. Hoop
+  stress in the boss wall: 35 MPa at 1 kN (the definition's figure).
+- In a drop the boss is not a free cantilever: after 0.25 mm it bears on a wall along its whole 7 mm length.
+- A larger round boss does not fit (channel 5.3, boss 4.8, 0.25 each side), and the numbers do not need one. **Keep dia 4.8.**
+- **Tapping:** the runout of 0.8 mm (7.3 - 6.5) is 1.6 pitches: a bottoming tap (1 to 2 pitch chamfer) or a thread mill.
+  Ordinary work for a CNC shop at 2.2 diameters deep, but not their default plug tap. Keep note 4 ("confirm in the quote") and
+  add the minimum drill depth (finding 7).
 
 **C2: opening the rim later.** Findings 2 and 10: two sheets on line 12, and the guide says the second one is the spare ring.
 
@@ -322,10 +295,6 @@ The guide can then teach one rule for both cases: "the ring on top, clockwise as
 
 ## 7. Files
 
-| File | What |
-|---|---|
-| `proto/docs/r4/R4_rim_review_hands.md` | This review |
-| `proto/docs/r4/review/rim_hands/rim_hands_mockup.py` | Mock-up solids, pictures and the numbers above |
-| `proto/docs/r4/review/rim_hands/rh_side_low.png`, `rh_above.png` | Band from the side (8 deg) and from 35 deg above |
-| `proto/docs/r4/review/rim_hands/rh_below_red.png`, `rh_below_clear.png`, `rh_below_bare.png` | From below: S1 red as modelled, S1 transparent as bought, S1 off |
-| `proto/docs/r4/review/rim_hands/rh_top_ring_under.png` | Top ring upside down: bosses |
+In `proto/docs/r4/review/rim_hands/`: `rim_hands_mockup.py` (mock-up solids, pictures, numbers); `rh_side_low.png` and
+`rh_above.png` (band from 8 and 35 deg); `rh_below_red.png`, `rh_below_clear.png`, `rh_below_bare.png` (from below: S1 red as
+modelled, transparent as bought, off); `rh_top_ring_under.png` (top ring upside down, bosses).

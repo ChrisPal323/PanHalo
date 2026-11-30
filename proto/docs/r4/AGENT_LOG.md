@@ -31,3 +31,4 @@
 - 18:13 V-boards independent check: finished; boards_check.md written (verdict: done after corrections; 1 blocker by ruling (print, exposed pads), 2 major (height rows/L1 touches cap; coloured single-part STEPs at integration), turn errors on 12 parts)
 - 18:14 F-boards corrections and documents: started; reading boards_check.md findings 1-9, model next
 - 18:25 lens review rim (hands): finished R4_rim_review_hands.md (1 BLOCKER: line 12 sheet is transparent; 4 MAJOR: one ring per 500 mm sheet, buy 2; ruler check bridges the lips, use a card; tube check impossible upside down; long-arm torque breaks screws) and mock-up pictures; lead to rule
+- 18:26 lens review rim (hands): trimmed review under 300 lines; finished
