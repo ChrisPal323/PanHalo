@@ -1,0 +1,264 @@
+{
+ "pn": "92125A128",
+ "catalogue": {
+  "d": 3.0,
+  "length": 8.0,
+  "head_d": 6.0,
+  "head_h": 1.7,
+  "key": 2.0,
+  "socket_depth": 1.1
+ },
+ "z": {
+  "s1": -73.0,
+  "web_bot": -71.0,
+  "web_top": -69.8,
+  "s2_top": -68.25,
+  "roof": -61.32,
+  "top": -59.32,
+  "pad": -68.55,
+  "boss_end": -68.32,
+  "head_top": -70.8
+ },
+ "screws": [
+  {
+   "ang": 15.0,
+   "r": 148.15,
+   "tilt_deg": 0.0,
+   "catalogue_diff_mm3": 0.0,
+   "head_top_z": -70.82,
+   "tip_z": -62.82,
+   "hole_off": 0.0,
+   "csk_off": 0.0,
+   "drill_off": 0.0,
+   "drill_z": [
+    -67.92,
+    -61.02
+   ],
+   "common": {
+    "M-D05": 11.015
+   },
+   "seat_ring_distance": 0.01414,
+   "engaged_len_by_volume": 5.1
+  },
+  {
+   "ang": 45.0,
+   "r": 148.15,
+   "tilt_deg": 0.0,
+   "catalogue_diff_mm3": 0.0,
+   "head_top_z": -70.82,
+   "tip_z": -62.82,
+   "hole_off": 0.0,
+   "csk_off": 0.0,
+   "drill_off": 0.0,
+   "drill_z": [
+    -67.92,
+    -61.02
+   ],
+   "common": {
+    "M-D05": 11.015
+   },
+   "seat_ring_distance": 0.01414,
+   "engaged_len_by_volume": 5.1
+  },
+  {
+   "ang": 75.0,
+   "r": 148.15,
+   "tilt_deg": 0.0,
+   "catalogue_diff_mm3": 0.0,
+   "head_top_z": -70.82,
+   "tip_z": -62.82,
+   "hole_off": 0.0,
+   "csk_off": 0.0,
+   "drill_off": 0.0,
+   "drill_z": [
+    -67.92,
+    -61.02
+   ],
+   "common": {
+    "M-D05": 11.015
+   },
+   "seat_ring_distance": 0.01414,
+   "engaged_len_by_volume": 5.1
+  },
+  {
+   "ang": 105.0,
+   "r": 148.15,
+   "tilt_deg": 0.0,
+   "catalogue_diff_mm3": 0.0,
+   "head_top_z": -70.82,
+   "tip_z": -62.82,
+   "hole_off": 0.0,
+   "csk_off": 0.0,
+   "drill_off": 0.0,
+   "drill_z": [
+    -67.92,
+    -61.02
+   ],
+   "common": {
+    "M-D05": 11.015
+   },
+   "seat_ring_distance": 0.01414,
+   "engaged_len_by_volume": 5.1
+  },
+  {
+   "ang": 135.0,
+   "r": 148.15,
+   "tilt_deg": 0.0,
+   "catalogue_diff_mm3": 0.0,
+   "head_top_z": -70.82,
+   "tip_z": -62.82,
+   "hole_off": 0.0,
+   "csk_off": 0.0,
+   "drill_off": 0.0,
+   "drill_z": [
+    -67.92,
+    -61.02
+   ],
+   "common": {
+    "M-D05": 11.015
+   },
+   "seat_ring_distance": 0.01414,
+   "engaged_len_by_volume": 5.1
+  },
+  {
+   "ang": 165.0,
+   "r": 148.15,
+   "tilt_deg": 0.0,
+   "catalogue_diff_mm3": 0.0,
+   "head_top_z": -70.82,
+   "tip_z": -62.82,
+   "hole_off": 0.0,
+   "csk_off": 0.0,
+   "drill_off": 0.0,
+   "drill_z": [
+    -67.92,
+    -61.02
+   ],
+   "common": {
+    "M-D05": 11.015
+   },
+   "seat_ring_distance": 0.01414,
+   "engaged_len_by_volume": 5.1
+  },
+  {
+   "ang": 195.0,
+   "r": 148.15,
+   "tilt_deg": 0.0,
+   "catalogue_diff_mm3": 0.0,
+   "head_top_z": -70.82,
+   "tip_z": -62.82,
+   "hole_off": 0.0,
+   "csk_off": 0.0,
+   "drill_off": 0.0,
+   "drill_z": [
+    -67.92,
+    -61.02
+   ],
+   "common": {
+    "M-D05": 11.015
+   },
+   "seat_ring_distance": 0.01414,
+   "engaged_len_by_volume": 5.1
+  },
+  {
+   "ang": 225.0,
+   "r": 148.15,
+   "tilt_deg": 0.0,
+   "catalogue_diff_mm3": 0.0,
+   "head_top_z": -70.82,
+   "tip_z": -62.82,
+   "hole_off": 0.0,
+   "csk_off": 0.0,
+   "drill_off": 0.0,
+   "drill_z": [
+    -67.92,
+    -61.02
+   ],
+   "common": {
+    "M-D05": 11.015
+   },
+   "seat_ring_distance": 0.01414,
+   "engaged_len_by_volume": 5.1
+  },
+  {
+   "ang": 255.0,
+   "r": 148.15,
+   "tilt_deg": 0.0,
+   "catalogue_diff_mm3": 0.0,
+   "head_top_z": -70.82,
+   "tip_z": -62.82,
+   "hole_off": 0.0,
+   "csk_off": 0.0,
+   "drill_off": 0.0,
+   "drill_z": [
+    -67.92,
+    -61.02
+   ],
+   "common": {
+    "M-D05": 11.015
+   },
+   "seat_ring_distance": 0.01414,
+   "engaged_len_by_volume": 5.1
+  },
+  {
+   "ang": 285.0,
+   "r": 148.15,
+   "tilt_deg": 0.0,
+   "catalogue_diff_mm3": 0.0,
+   "head_top_z": -70.82,
+   "tip_z": -62.82,
+   "hole_off": 0.0,
+   "csk_off": 0.0,
+   "drill_off": 0.0,
+   "drill_z": [
+    -67.92,
+    -61.02
+   ],
+   "common": {
+    "M-D05": 11.015
+   },
+   "seat_ring_distance": 0.01414,
+   "engaged_len_by_volume": 5.1
+  },
+  {
+   "ang": 315.0,
+   "r": 148.15,
+   "tilt_deg": 0.0,
+   "catalogue_diff_mm3": 0.0,
+   "head_top_z": -70.82,
+   "tip_z": -62.82,
+   "hole_off": 0.0,
+   "csk_off": 0.0,
+   "drill_off": 0.0,
+   "drill_z": [
+    -67.92,
+    -61.02
+   ],
+   "common": {
+    "M-D05": 11.015
+   },
+   "seat_ring_distance": 0.01414,
+   "engaged_len_by_volume": 5.1
+  },
+  {
+   "ang": 345.0,
+   "r": 148.15,
+   "tilt_deg": 0.0,
+   "catalogue_diff_mm3": 0.0,
+   "head_top_z": -70.82,
+   "tip_z": -62.82,
+   "hole_off": 0.0,
+   "csk_off": 0.0,
+   "drill_off": 0.0,
+   "drill_z": [
+    -67.92,
+    -61.02
+   ],
+   "common": {
+    "M-D05": 11.015
+   },
+   "seat_ring_distance": 0.01414,
+   "engaged_len_by_volume": 5.1
+  }
+ ]
+}

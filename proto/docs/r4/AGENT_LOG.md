@@ -120,3 +120,4 @@
 - 20:08 closing revision head: started; reading definitions, scripts, three reviews, brief 10.15-10.31, LEAD_NOTES B
 - 20:11 closing revision joint: scripts on revision B (params, mock, calc, figs); calc and sketches re-run; mock-up check running; next: definition text rev B and closing file (unfinished)
 - 20:14 closing revision joint: R4_joint_closing.md written (every finding decided; 7 points for the lead); definition text rev B drafted, waits for the final mock-up numbers (unfinished)
+- 20:18 G-rim geometry audit: measurements done (parts, fine rays, holes, screws, access, faces, STEP round trip 7 parts 0 failed) and 7 close-up pictures looked at; nothing under the process rules so far; report next

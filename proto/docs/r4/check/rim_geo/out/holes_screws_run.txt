@@ -1,0 +1,24 @@
+== holes
+M-D02: 48 holes
+   r 1.700 at r 148.15, length 0.75, +0.00 deg from the screw, dir (0.0, 0.0, 1.0): 12 x, occupied True (['BP-17 3.34 mm3'])
+   r 2.650 at r 148.15, length 1.25, +2.57 deg from the screw, dir (0.0, 0.0, 1.0): 12 x, occupied False ([])
+   r 2.650 at r 148.15, length 6.23, -0.42 deg from the screw, dir (0.0, 0.0, 1.0): 12 x, occupied True (['M-D05 42.67 mm3', 'BP-17 26.59 mm3'])
+   r 2.650 at r 148.15, length 7.78, -3.44 deg from the screw, dir (0.0, 0.0, 1.0): 12 x, occupied False ([])
+M-D05: 12 holes
+   r 1.250 at r 148.15, length 6.90, +0.00 deg from the screw, dir (0.0, 0.0, 1.0): 12 x, occupied True (['BP-17 12.27 mm3'])
+== holes done in 55 s
+== screws
+BP-17: 12 solids; catalogue 92125A128, 12 x M3 x 8 flat head screw, 18-8 stainless steel (McMaster-Carr 92125A128)
+    15.00 deg r 148.150 tilt 0.0000  cat diff 0.0000 mm3  head z -70.820 tip z -62.820  off hole/csk/drill 0.0000/0.0/0.0  drill z [-67.92, -61.02]  common {'M-D05': 11.015}  seat dist 0.0141  engaged(vol) 5.10
+    45.00 deg r 148.150 tilt 0.0000  cat diff 0.0000 mm3  head z -70.820 tip z -62.820  off hole/csk/drill 0.0000/0.0/0.0  drill z [-67.92, -61.02]  common {'M-D05': 11.015}  seat dist 0.0141  engaged(vol) 5.10
+    75.00 deg r 148.150 tilt 0.0000  cat diff 0.0000 mm3  head z -70.820 tip z -62.820  off hole/csk/drill 0.0000/0.0/0.0  drill z [-67.92, -61.02]  common {'M-D05': 11.015}  seat dist 0.0141  engaged(vol) 5.10
+   105.00 deg r 148.150 tilt 0.0000  cat diff 0.0000 mm3  head z -70.820 tip z -62.820  off hole/csk/drill 0.0000/0.0/0.0  drill z [-67.92, -61.02]  common {'M-D05': 11.015}  seat dist 0.0141  engaged(vol) 5.10
+   135.00 deg r 148.150 tilt 0.0000  cat diff 0.0000 mm3  head z -70.820 tip z -62.820  off hole/csk/drill 0.0000/0.0/0.0  drill z [-67.92, -61.02]  common {'M-D05': 11.015}  seat dist 0.0141  engaged(vol) 5.10
+   165.00 deg r 148.150 tilt 0.0000  cat diff 0.0000 mm3  head z -70.820 tip z -62.820  off hole/csk/drill 0.0000/0.0/0.0  drill z [-67.92, -61.02]  common {'M-D05': 11.015}  seat dist 0.0141  engaged(vol) 5.10
+   195.00 deg r 148.150 tilt 0.0000  cat diff 0.0000 mm3  head z -70.820 tip z -62.820  off hole/csk/drill 0.0000/0.0/0.0  drill z [-67.92, -61.02]  common {'M-D05': 11.015}  seat dist 0.0141  engaged(vol) 5.10
+   225.00 deg r 148.150 tilt 0.0000  cat diff 0.0000 mm3  head z -70.820 tip z -62.820  off hole/csk/drill 0.0000/0.0/0.0  drill z [-67.92, -61.02]  common {'M-D05': 11.015}  seat dist 0.0141  engaged(vol) 5.10
+   255.00 deg r 148.150 tilt 0.0000  cat diff 0.0000 mm3  head z -70.820 tip z -62.820  off hole/csk/drill 0.0000/0.0/0.0  drill z [-67.92, -61.02]  common {'M-D05': 11.015}  seat dist 0.0141  engaged(vol) 5.10
+   285.00 deg r 148.150 tilt 0.0000  cat diff 0.0000 mm3  head z -70.820 tip z -62.820  off hole/csk/drill 0.0000/0.0/0.0  drill z [-67.92, -61.02]  common {'M-D05': 11.015}  seat dist 0.0141  engaged(vol) 5.10
+   315.00 deg r 148.150 tilt 0.0000  cat diff 0.0000 mm3  head z -70.820 tip z -62.820  off hole/csk/drill 0.0000/0.0/0.0  drill z [-67.92, -61.02]  common {'M-D05': 11.015}  seat dist 0.0141  engaged(vol) 5.10
+   345.00 deg r 148.150 tilt 0.0000  cat diff 0.0000 mm3  head z -70.820 tip z -62.820  off hole/csk/drill 0.0000/0.0/0.0  drill z [-67.92, -61.02]  common {'M-D05': 11.015}  seat dist 0.0141  engaged(vol) 5.10
+== screws done in 8 s

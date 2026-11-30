@@ -1,0 +1,20 @@
+== faces
+  M-D01  glass-dome     shells per solid [1]  face types {'sphere': 2, 'cone': 2}
+  M-D02  seat-ring      shells per solid [1]  face types {'plane': 66, 'torus': 95, 'cylinder': 102, 'cone': 132}
+  M-D05  top-ring       shells per solid [1]  face types {'plane': 14, 'torus': 50, 'cone': 74, 'cylinder': 62}
+  BP-17  rim-screws     shells per solid [1]  face types {'cone': 24, 'cylinder': 24, 'plane': 108}
+  S1     pan-silicone   shells per solid [1]  face types {'cylinder': 2, 'plane': 2}
+  S2     seat-gasket    shells per solid [1]  face types {'cylinder': 2, 'plane': 2}
+  S3     edge-tube      shells per solid [1]  face types {'torus': 4, 'sphere': 1, 'cone': 1}
+  M-D05 seen face: 34560 rays from above between r 139.8 and 151.55, every 0.5 deg: first hit z {-59.32: 34560}
+  M-D05 along each screw axis upward, faces crossed at z: [-59.32] (all 12 equal: False)
+== faces done in 18 s
+== roundtrip
+  M-D01  glass-dome     solids 1/1 valid True vol 211194.335 -> 211194.335 (0.00000 %) faces 4 -> 4 bbox 0.00000 11.4 kB
+  M-D02  seat-ring      solids 1/1 valid True vol 68579.480 -> 68579.203 (-0.00040 %) faces 395 -> 395 bbox 0.00000 1559.7 kB
+  M-D05  top-ring       solids 1/1 valid True vol 25460.363 -> 25460.363 (-0.00000 %) faces 200 -> 200 bbox 0.00000 622.6 kB
+  BP-17  rim-screws     solids 12/12 valid True vol 850.891 -> 850.891 (0.00000 %) faces 156 -> 156 bbox 0.00000 439.1 kB
+  S1     pan-silicone   solids 1/1 valid True vol 68503.802 -> 68503.802 (0.00000 %) faces 4 -> 4 bbox 0.00000 9.2 kB
+  S2     seat-gasket    solids 1/1 valid True vol 14397.784 -> 14397.784 (0.00000 %) faces 4 -> 4 bbox 0.00000 9.2 kB
+  S3     edge-tube      solids 1/1 valid True vol 10917.723 -> 10917.721 (-0.00002 %) faces 6 -> 6 bbox 0.00000 41.4 kB
+== roundtrip done in 13 s

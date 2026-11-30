@@ -1,0 +1,117 @@
+{
+ "M-D01": {
+  "shells_per_solid": [
+   1
+  ],
+  "face_types": {
+   "sphere": 2,
+   "cone": 2
+  }
+ },
+ "M-D02": {
+  "shells_per_solid": [
+   1
+  ],
+  "face_types": {
+   "plane": 66,
+   "torus": 95,
+   "cylinder": 102,
+   "cone": 132
+  }
+ },
+ "M-D05": {
+  "shells_per_solid": [
+   1
+  ],
+  "face_types": {
+   "plane": 14,
+   "torus": 50,
+   "cone": 74,
+   "cylinder": 62
+  }
+ },
+ "BP-17": {
+  "shells_per_solid": [
+   1
+  ],
+  "face_types": {
+   "cone": 24,
+   "cylinder": 24,
+   "plane": 108
+  }
+ },
+ "S1": {
+  "shells_per_solid": [
+   1
+  ],
+  "face_types": {
+   "cylinder": 2,
+   "plane": 2
+  }
+ },
+ "S2": {
+  "shells_per_solid": [
+   1
+  ],
+  "face_types": {
+   "cylinder": 2,
+   "plane": 2
+  }
+ },
+ "S3": {
+  "shells_per_solid": [
+   1
+  ],
+  "face_types": {
+   "torus": 4,
+   "sphere": 1,
+   "cone": 1
+  }
+ },
+ "top_face_rays": {
+  "n": 34560,
+  "z_hit": {
+   "-59.32": 34560
+  }
+ },
+ "axis_hits_top_ring": [
+  [
+   -59.32
+  ],
+  [
+   -59.32
+  ],
+  [
+   -59.32
+  ],
+  [
+   -60.2689,
+   -59.32
+  ],
+  [
+   -59.32
+  ],
+  [
+   -59.32
+  ],
+  [
+   -59.32
+  ],
+  [
+   -59.32
+  ],
+  [
+   -59.32
+  ],
+  [
+   -59.32
+  ],
+  [
+   -60.2689,
+   -59.32
+  ],
+  [
+   -59.32
+  ]
+ ]
+}

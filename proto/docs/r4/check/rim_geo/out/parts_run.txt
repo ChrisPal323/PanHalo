@@ -1,0 +1,6 @@
+== parts
+  r4 M-D02  seat-ring      valid True solids 1 faces 395  wall 1.124  gap 3.000  knife 0  slivers e0/f0  sharp-in 24 (vert 0)  9 s
+  r4 M-D05  top-ring       valid True solids 1 faces 200  wall 1.150  gap 2.500  knife 0  slivers e0/f0  sharp-in 12 (vert 0)  2 s
+  r3 M-D02  seat-ring      valid True solids 1 faces 251  wall 1.124  gap 2.500  knife 0  slivers e0/f0  sharp-in 24 (vert 0)  4 s
+  r3 M-D05  top-ring       valid True solids 1 faces 32  wall 1.815  gap 3.400  knife 0  slivers e0/f0  sharp-in 0 (vert 0)  0 s
+== parts done in 15 s

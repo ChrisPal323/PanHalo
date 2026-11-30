@@ -1,0 +1,32 @@
+== fine
+  M-D02: wall 1.1105 at {'r': 163.3, 'ang': 318.6, 'z': np.float64(-71.642), 'd_screw': 3.6}; gap 2.9999999999999853 at {'r': 151.022, 'ang': 120.569, 'z': np.float64(-61.586), 'd_screw': -14.431}; 75076 samples; knife 0 slivers 0/0  72 s
+     wall {'t': 1.1105, 'loc': {'r': 163.3, 'ang': 318.6, 'z': np.float64(-71.642), 'd_screw': 3.6}, 'type': 'cylinder', 'n': 3}
+     wall {'t': 1.1105, 'loc': {'r': 163.3, 'ang': 167.4, 'z': np.float64(-71.642), 'd_screw': 2.4}, 'type': 'cylinder', 'n': 3}
+     wall {'t': 1.1105, 'loc': {'r': 163.3, 'ang': 66.6, 'z': np.float64(-71.642), 'd_screw': -8.4}, 'type': 'cylinder', 'n': 3}
+     wall {'t': 1.1105, 'loc': {'r': 163.3, 'ang': 217.8, 'z': np.float64(-71.642), 'd_screw': -7.2}, 'type': 'cylinder', 'n': 3}
+     wall {'t': 1.1105, 'loc': {'r': 163.3, 'ang': 192.6, 'z': np.float64(-71.642), 'd_screw': -2.4}, 'type': 'cylinder', 'n': 3}
+     wall {'t': 1.1105, 'loc': {'r': 163.3, 'ang': 243.0, 'z': np.float64(-71.642), 'd_screw': -12.0}, 'type': 'cylinder', 'n': 3}
+     wall {'t': 1.1105, 'loc': {'r': 163.3, 'ang': 142.2, 'z': np.float64(-71.642), 'd_screw': 7.2}, 'type': 'cylinder', 'n': 3}
+     wall {'t': 1.1105, 'loc': {'r': 163.3, 'ang': 117.0, 'z': np.float64(-71.642), 'd_screw': 12.0}, 'type': 'cylinder', 'n': 3}
+     wall {'t': 1.1105, 'loc': {'r': 163.3, 'ang': 293.4, 'z': np.float64(-71.642), 'd_screw': 8.4}, 'type': 'cylinder', 'n': 3}
+     wall {'t': 1.1105, 'loc': {'r': 163.3, 'ang': 268.2, 'z': np.float64(-71.642), 'd_screw': 13.2}, 'type': 'cylinder', 'n': 3}
+     wall {'t': 1.1105, 'loc': {'r': 163.3, 'ang': 91.8, 'z': np.float64(-71.642), 'd_screw': -13.2}, 'type': 'cylinder', 'n': 3}
+     wall {'t': 1.1105, 'loc': {'r': 163.3, 'ang': 41.4, 'z': np.float64(-71.642), 'd_screw': -3.6}, 'type': 'cylinder', 'n': 3}
+  M-D05: wall 1.1521 at {'r': 149.399, 'ang': 194.98, 'z': np.float64(-67.126), 'd_screw': -0.02}; gap 2.499999999997068 at {'r': 146.998, 'ang': 14.811, 'z': np.float64(-67.126), 'd_screw': -0.189}; 31120 samples; knife 0 slivers 0/0  15 s
+     wall {'t': 1.1521, 'loc': {'r': 149.399, 'ang': 194.98, 'z': np.float64(-67.126), 'd_screw': -0.02}, 'type': 'cylinder', 'n': 4}
+     wall {'t': 1.1521, 'loc': {'r': 149.399, 'ang': 194.98, 'z': np.float64(-66.643), 'd_screw': -0.02}, 'type': 'cylinder', 'n': 4}
+     wall {'t': 1.1521, 'loc': {'r': 149.399, 'ang': 194.98, 'z': np.float64(-66.16), 'd_screw': -0.02}, 'type': 'cylinder', 'n': 4}
+     wall {'t': 1.1521, 'loc': {'r': 149.399, 'ang': 194.98, 'z': np.float64(-65.678), 'd_screw': -0.02}, 'type': 'cylinder', 'n': 4}
+     wall {'t': 1.1521, 'loc': {'r': 149.399, 'ang': 194.98, 'z': np.float64(-65.194), 'd_screw': -0.02}, 'type': 'cylinder', 'n': 4}
+     wall {'t': 1.1521, 'loc': {'r': 149.399, 'ang': 194.98, 'z': np.float64(-64.711), 'd_screw': -0.02}, 'type': 'cylinder', 'n': 4}
+     wall {'t': 1.1521, 'loc': {'r': 149.399, 'ang': 194.98, 'z': np.float64(-64.228), 'd_screw': -0.02}, 'type': 'cylinder', 'n': 4}
+     wall {'t': 1.1521, 'loc': {'r': 149.399, 'ang': 194.98, 'z': np.float64(-63.745), 'd_screw': -0.02}, 'type': 'cylinder', 'n': 4}
+     wall {'t': 1.1521, 'loc': {'r': 149.399, 'ang': 194.98, 'z': np.float64(-63.262), 'd_screw': -0.02}, 'type': 'cylinder', 'n': 4}
+     wall {'t': 1.1521, 'loc': {'r': 149.399, 'ang': 194.98, 'z': np.float64(-62.779), 'd_screw': -0.02}, 'type': 'cylinder', 'n': 4}
+     wall {'t': 1.1521, 'loc': {'r': 149.399, 'ang': 194.98, 'z': np.float64(-62.296), 'd_screw': -0.02}, 'type': 'cylinder', 'n': 4}
+     wall {'t': 1.1521, 'loc': {'r': 149.399, 'ang': 165.02, 'z': np.float64(-61.814), 'd_screw': 0.02}, 'type': 'cylinder', 'n': 4}
+== fine done in 86 s
+== access
+  M-D02 seat-ring: 0 face points no cutter reaches
+  M-D05 top-ring: 0 face points no cutter reaches
+== access done in 3 s
