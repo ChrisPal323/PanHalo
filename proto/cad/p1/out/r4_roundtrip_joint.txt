@@ -18,6 +18,13 @@
   BP-70      collar-inserts         solids   4  valid True   volume     202.76 ->     202.76 mm3  ok
   BP-42      pilaster-pads          solids   4  valid True   volume      66.63 ->      66.63 mm3  ok
 STEP round trip: 19 parts, 0 FAILED
-  M-X10      practice-block         solids   1  valid True   volume    2689.14 ->    2689.14 mm3  ok
-  M-X06a     hub-spanner            solids   1  valid True   volume   13995.25 ->   13995.25 mm3  ok
-STEP round trip: 2 parts, 0 FAILED
+--- re-run puck_drum after the R0.4 under the beam:
+  M-FW01     lower-drum             solids   1  valid True   volume   31670.97 ->   31670.96 mm3  ok
+  M-F01      inlet-guard            solids   1  valid True   volume     954.07 ->     954.07 mm3  ok
+  M-F02      pilot-sleeve           solids   1  valid True   volume    2481.29 ->    2481.29 mm3  ok
+  BP-57      guard-ring             solids   1  valid True   volume      75.11 ->      75.11 mm3  ok
+  BP-72      ball-plungers          solids   3  valid True   volume     334.04 ->     334.04 mm3  ok
+  M-F04      plunger-plugs          solids   3  valid True   volume      99.84 ->      99.84 mm3  ok
+  M-S01      column-sleeve          solids   4  valid True   volume     218.22 ->     218.22 mm3  ok
+  BP-16      column-screws          solids   4  valid True   volume     480.03 ->     480.03 mm3  ok
+STEP round trip: 8 parts, 0 FAILED

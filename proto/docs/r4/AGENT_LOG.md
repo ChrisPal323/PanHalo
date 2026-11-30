@@ -216,3 +216,5 @@
 - 23:41 F-cart corrections and documents: first full run 78 rows 9 FAILED (K2 OCC overlap artefact, LI-2/FX-1e/FX-3 rows wrong, slivers 0.011 beside the spoke root, comb wedges 0.14, K12b/c for the lead): model and rows corrected; second run, round trip and pictures running; hand-over table written
 - 23:49 F-joint corrections and documents: round trip 19 + 2 parts 0 FAILED; pictures joint_fix_* (19, looked at); documents: PARTS_LID/PARTS_PUCK sections, INTERFACES section, order rows, drawings M-H01, M-F02 (new), M-S01, M-X06a; next: full check numbers into the hand-over, STATUS
 - 23:55 F-head corrections and documents: check rows rewritten (row per finding), button relieved over Q4/Q5/Q7, 107 pads, skirt split; full check run (sweep, 0.2 ray grid) running; next: commit, hand-over, drawing M-G05, STATUS
+- 23:56 I-guides founder's guides: started; reading HANDOFF, brief 10.12+, definitions, hand-over notes; next: ASSEMBLY.md text
+- 23:56 I-model integration: started; reading HANDOFF, brief 10.12+, PROGRESS, r4 docs, LEAD_NOTES_release; waiting for F-joint, F-cart, F-head to finish before builds/exports

@@ -5,19 +5,21 @@ revision B, closed; brief 10.31 and 10.35; parameters P["r4_head"] = params_r4_h
                        inside the cap, four keys, the bolt's guide with its spring tongue, four posts with M2 inserts, the
                        pack pocket's ribs and stops, the USB-C port's closed shroud (block, channel, band and brow)
   M-G09 latch bolt     (new) slides radially in the guide; its square flanks are the cap's hard stop both ways; released by
-                       a 1.3 mm hex key pushed up through a hole in the foot
+                       a 1.3 mm hex key pushed in through a dia 2.0 pinhole in the cap's side wall (brief 10.38 item 1)
   M-G02 head cap       ONE black cup: plate with the conical button hole, the 45 deg chamfer with three window slots, the
                        wall down to z 39.0 (0.5 shadow line over the foot), four pads with coned helical pockets, the latch
                        pad with the bolt's slot, the USB opening with strap notch and anchor recess, fine vertical grip grooves
   M-G03 button         sealed black TPU insert pressed into the cap's cone (face dia 12, 0.5 under the top)
-  M-G06 light tray     white PETG on the board: hoop, inner walls, end walls, a baffle before every LED (brief 10.35), lugs
+  M-G06 light tray     white PETG on the board: hoop, inner walls, end walls, a baffle before every LED (brief 10.35), lugs, the
+                       perforated floor sheet with the pads that stop the cap's plate (brief 10.38 item 2)
   M-G08 window seg.    (new) three identical white PETG bars in the cap's slots: the lit chamfer
   M-G07 USB cover      black TPU stopper with the notch-filling tongue, strap and anchor flange
   M-G05 spreader plate (cut back at the bolt's guide), BP-56 sponge disc (replaces the aerogel), BP-57 silicone, the pack,
   M-S02 spacers, the M3 screws 91292A112 with washers 93475A210 into the collar's inserts (puck_top), the M2 inserts
   94459A120 (BP-71) in the posts and the M2 flat heads 92125A052 through the tray's lugs and the board.
 Frame: lid frame (r from the axis, z up, angles counter-clockwise from +x seen from above; +y = USB side, -y = cook).
-The cap is modelled LOCKED. Deviations from the definitions are listed in proto/docs/r4/HANDOVER_head.md.
+The cap is modelled LOCKED. Deviations from the definitions are listed in proto/docs/r4/HANDOVER_head.md; the corrections after the
+independent check and the geometry audit (brief 10.38, 10.40) are R4["fix"] in params_r4_head.py and section 9 of the hand-over.
 """
 import os
 import sys
@@ -598,40 +600,41 @@ def build(Pp=None):
     parts = []
     PA = P["rho"]["PA12"]
     base, bpr = build_base()
-    parts.append(Part("M-G01", "head-base", "Head base (hidden but for its foot): floor on the collar, foot dia 80 x 2.0 (z 36.5-38.5) with capillary groove and "
-                      "release hole, rim wall 1.0 (z to 44.5, open at -33..+33 deg), four keys 8.0 wide to r 38.85 with 20 deg coned helical undersides, the bolt's "
-                      "guide with its spring tongue, four posts dia 8 with M2 insert holes 3.3 x 4.7, pack ribs and stops, the USB shroud (block, channel, "
-                      "band 0.75 with brow at z 50.95)", "puck", "MJF", "MJF PA12, black, matte", shape=base, density=PA, profiles=[bpr], asm_step="C1",
+    parts.append(Part("M-G01", "head-base", "Head base (hidden but for its foot): floor on the collar, foot dia 80 x 2.0 (z 36.5-38.5) with a 0.5 capillary groove "
+                      "(r 38.5-39.0, lip 1.0), rim wall 1.0 (z to 44.5, open at -33..+33 deg with a black skirt), four keys 8.0 wide to r 38.85 with 20 deg coned "
+                      "helical undersides and R0.5 roots, the bolt's guide (r 34.0-37.4, its back face the bolt's stop) with its 20 mm spring tongue, four posts "
+                      "dia 8 with M2 insert holes 3.3 x 4.7, pack ribs and stops, the USB shroud (solid block, window round the shell, cheeks, web and fins to "
+                      "z 50.85, band 0.75 with brow at z 50.95)", "puck", "MJF", "MJF PA12, black, matte", shape=base, density=PA, profiles=[bpr], asm_step="C1",
                       asm_dir=(0, 0, -1), asm_with="head", owner="puck", qty=2, rules=dict(wall=0.75, hole=2.0),
                       notes="Order 2 (brief 10.35 item 7: the M2 inserts sit beside 0.82 of nylon; the second is the spare). Band 0.75 under the 1.0 MJF wall: ruled 10.31 item 9."))
-    parts.append(Part("M-G09", "latch-bolt", "Latch bolt 5.0 x 9.5 (z 40.4-49.9), r 33.0 to its tip r 39.0 (out), 0.4 step on its top inside r 36.6 (the outward stop), "
-                      "1.0 x 45 top outer chamfer, release tab with a 45 deg face for the 1.3 mm hex key", "puck", "MJF", "MJF PA12, black, matte", shape=build_bolt(),
+    parts.append(Part("M-G09", "latch-bolt", "Latch bolt 5.0 x 9.5 (z 40.4-49.9), r 33.0 to its tip r 39.0 (out), a lug under its inner end (r 33.0-34.0, to z 38.6) "
+                      "that stops on the guide's back face, 1.0 x 45 top outer chamfer; released by the 1.3 mm hex key through the cap's pinhole", "puck", "MJF", "MJF PA12, black, matte", shape=build_bolt(),
                       density=PA, asm_step="C1", asm_dir=(0, 0, -1), asm_with="head", owner="puck", qty=2, rules=dict(wall=1.0),
-                      notes="New (R4_head 3.3; brief 10.35 item 6). Order 2 with the base. Put in from above before the board; the board keeps it in."))
+                      notes="New (R4_head 3.3; brief 10.35 item 6, 10.38 item 1, 10.40 item 1). Order 2 with the base. Put in from above before the board; the board keeps it in."))
     cap, cpr = build_cap()
     parts.append(Part("M-G02", "head-cap", "Head cap: one black cup, plate 1.0 (z 53.6-54.6) with the conical button hole, 45 deg x 2.2 chamfer with three window "
                       "slots (+-35 deg at 0, 180, 270), wall r 38.5-40.0 from z 39.0, four pads with coned helical pockets (0.8 skin), latch pad with the bolt's "
-                      "slot, USB opening 13.2 x 7.3 with strap notch and anchor recess, bore relief r 38.9 at 94-110 deg, fine vertical grip grooves", "puck", "MJF",
+                      "slot and the dia 2.0 release pinhole, USB opening 13.2 x 7.3 with strap notch and anchor recess, bore relief r 38.9 at 94-110 deg, fine vertical grip grooves", "puck", "MJF",
                       "MJF PA12, black, matte", shape=cap, density=PA, profiles=[cpr], asm_step="C6", asm_dir=(0, 0, -1), asm_with="head-board", owner="puck",
                       rules=dict(wall=0.55, hole=2.0, gap=0.5),
                       notes="Turns 12 deg counter-clockwise to lock. Skin 0.8 outside the pockets and the lips 0.55 at the slot: ruled / on the JLC3DP question list."))
-    parts.append(Part("M-G03", "button", "Button: sealed black TPU 95A insert, face dia 12 at z 54.1 (0.5 under the top), stiff centre r 4.5, ring 0.45, cone seat "
-                      "in the plate's hole, centre pad bottom z 53.55 (middle of three select-fit lengths)", "puck", "FDM_TPU", "TPU 95A flexible filament, black (home FDM)",
+    parts.append(Part("M-G03", "button", "Button: sealed black TPU 95A insert, face dia 12 at z 54.1 (0.5 under the top), stiff centre r 4.5, ring 0.45 to r 11.0, cone seat "
+                      "in the plate's hole, skirt with a retaining bead 0.4 proud under the hole, centre pad bottom z 53.55 (middle of three select-fit lengths)", "puck", "FDM_TPU", "TPU 95A flexible filament, black (home FDM)",
                       shape=build_button(), density=1.2, asm_step="C5", asm_dir=(0, 0, -1), asm_with="head-cap", owner="puck", rules=dict(wall=0.45),
                       notes="Print 3 pad lengths (53.40 / 53.55 / 53.70) and the dia 14 face variant (R4_head 5)."))
     parts.append(Part("M-G06", "light-tray", "Light tray: white PETG on the board, hoop r 34.5-35.3, inner walls and end walls to z 53.4, a baffle 5.0 x 0.6 before "
-                      "each of the 18 white LEDs (brief 10.35), floor strips, four countersunk lugs", "puck", "FDM_PETG", "PETG filament, white, opaque (home FDM)",
+                      "each of the 18 white LEDs (brief 10.35), floor strips, four countersunk lugs, a perforated floor sheet 0.4 with pads dia 2.0 0.2 under the plate", "puck", "FDM_PETG", "PETG filament, white, opaque (home FDM)",
                       shape=build_tray(), density=1.27, asm_step="C4", asm_dir=(0, 0, -1), asm_with="head-board", owner="puck", rules=dict(wall=0.4),
-                      notes="The 20 + 12 pads that carry the cap's plate (mech_tray_pads.json) are NOT drawn yet: their spokes between the board's parts are not routed (hand-over)."))
+                      notes="Floor sheet and pads: brief 10.38 item 2; its part windows are read from the board model (R4['fix']['sheet_windows'], row LP-21)."))
     segs = [build_segment(g) for g in GROUPS]
     parts.append(Part("M-G08", "window-segments", "3 window segments (identical, symmetric): white PETG bars in the chamfer's slots, outer face 0.1 under the chamfer, "
-                      "inner face r 37.8 from z 51.9 to 53.5 (0.68 to 1.81 thick square to the chamfer), +-35 deg", "puck", "FDM_PETG", "PETG filament, white, opaque (home FDM)",
+                      "inner face r 37.8 from z 51.9 to 53.5 (0.68 to 1.81 thick square to the chamfer), +-35 deg, two crush ribs 0.1 on each end", "puck", "FDM_PETG", "PETG filament, white, opaque (home FDM)",
                       shape=compound(segs), density=1.27, asm_step="C5", asm_dir=(0, 0, -1), asm_with="head-cap", owner="puck", qty=3, rules=dict(wall=0.6)))
     parts.append(Part("M-G07", "usb-cover", "USB-C cover: black TPU stopper 13.2 x 7.3 x 1.5 in the opening, 0.1 under flush, nail scallop in its top edge, tongue 4.0 x 2.3 "
-                      "that fills the strap notch, strap 4.0 x 0.5 and anchor flange 8.4 x 3.0 x 0.45 in the wall's recess (tethered)", "puck", "FDM_TPU",
+                      "that fills the strap notch, strap 4.0 x 0.6 and anchor flange 8.4 x 0.45 (arcs bent to the cap's radius) in the wall's recess (tethered)", "puck", "FDM_TPU",
                       "TPU 95A flexible filament, black (home FDM)", shape=cover_parts("closed"), density=1.2, asm_step="C5", asm_dir=(0, -1, 0), asm_with="head-cap",
                       owner="puck", rules=dict(wall=0.45), notes="Nothing of it inside r 38.5 (LP-12). Fitted into the cap on the bench and stays there."))
-    parts.append(Part("M-G05", "spreader-plate", "Spreader plate 0.5 (z 39.0-39.5): a strip of a dia 73.6 disc, 34.8 wide, cut back to x -30.5 for |y| < 9.0 at the bolt's guide",
+    parts.append(Part("M-G05", "spreader-plate", "Spreader plate 0.5 (z 39.0-39.5): a strip of a dia 72.4 disc, 34.8 wide, cut back to x -30.5 for |y| < 9.0 at the bolt's guide",
                       "puck", "SHEET", "5052 aluminium 0.5, laser cut, deburred; polyimide tape on top", shape=build_plate(), density=P["rho"]["AL"], asm_step="C2",
                       asm_dir=(0, 0, -1), asm_with="head", owner="puck", rules=dict(wall=0.5, hole=2.2)))
     sd, st = R["sponge"]

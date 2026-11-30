@@ -144,9 +144,10 @@ def main(only=None):
     for pn, notes in (("M-F01", ["Inlet guard: 304 stainless 0.5. 511 holes dia 2.4 on a 2.9 hexagonal pitch, none with its edge outside r 35.5, none within 0.5 of the six "
                                  "pip positions (r 35.5 at 0 + 60k deg). Every hole dia 2.4 +-0.1 (rule: 2.5 or smaller over r 29-35, brief 10.8). OD dia 73.3 +-0.1. "
                                  "Deburr both faces; flat within 0.2."]),
-                      ("M-G05", ["Spreader plate: 5052 aluminium 0.5, bright. A strip of a dia 73.6 disc, 34.8 wide (|y| <= 17.4), corners R1.0. Two notches 2.2 "
-                                 "wide from the long edges at x -21.5 (to |y| 9.4, round bottoms) and one open notch 2.2 wide at x +34.5 to the round end. No web "
-                                 "under 0.5. Deburr, break edges; flat within 0.3. Drawing issue B (29 Nov 2026)."])):
+                      ("M-G05", ["Spreader plate: 5052 aluminium 0.5, bright. A strip of a dia 72.4 disc, 34.8 wide (|y| <= 17.4), corners R1.0. Two notches 2.2 "
+                                 "wide from the long edges at x -21.5 (to |y| 9.4, round bottoms) and one open notch 2.2 wide at x +34.5 to the round end. Cut "
+                                 "straight across at x -30.5 for |y| < 9.0 (the latch bolt's guide stands there). No web under 0.5. Deburr, break edges; flat "
+                                 "within 0.3. Drawing issue C (round r4, 30 Nov 2026: dia 72.4, was 73.6; the cut at the guide)."])):
         if not want(pn):
             continue
         prt = by[pn]

@@ -31,6 +31,24 @@ BP-70 inserts brass, M-F02 `pilot-sleeve` black aluminium, M-F04 black PA12, BP-
 hole's threaded top; `revision.py` r4: M-X10 new (practice block, order 2); `order.py` / drawings: rows of this package updated by
 F-joint (see HANDOVER_joint.md 9.5).
 
+## Round r4: head (30 November 2026; brief 10.19, 10.31, 10.35, 10.38, 10.40; package "head": `puck_head.py`, `harness.py`, `params_r4_head.py` P["r4_head"])
+
+Definitions `proto/docs/r4/R4_head.md` and `R4_head_light_port.md` rev B; checks `r4_checks_head.py` (`out/r4_checks_head.txt`); hand-over
+`proto/docs/r4/HANDOVER_head.md` (section 9: the corrections after the independent check `head_check.md` and the geometry audit
+`head_geometry_audit.md`). Parts: M-G01 base (order 2), M-G09 latch bolt (new), M-G02 cap, M-G03 TPU button, M-G06 light tray with floor sheet
+and pads, M-G08 window segments (new), M-G07 USB cover, M-G05 spreader plate (issue C), M-S02, BP-56 sponge disc, BP-57, BP-16, BP-71, BP-59.
+Deleted: the r3 light arcs, cap screws, post nuts, button cap, aerogel disc, the rev B release hole in the foot and the cap's snap lips.
+
+| Interface | With | Numbers (measured on the solids unless "calc" or "est.") |
+|---|---|---|
+| Base on the drum top's collar | package "joint" (`puck_top.py` M-T01, BP-70 inserts 94459A130) | four BP-16 = McMaster 91292A112 M3 x 8 socket heads with 93475A210 washers at (+-16.0, +-26.5) through M-S02 spacers (2.95) into the collar's inserts: 3.64 of thread, tip 1.36 over the hole's floor z 32.00 (HEAD-M22); base underside z 37.0 inside r 35.6, foot underside z 36.5 outside (0.4 clear of the collar's edge r 35.2); no overlap with M-T01 (HEAD-OV1); finger room under the foot 9.40 at r 36 (the drum top's skin is 0.3 higher there, brief 10.36: HEAD-M24 limit 9.2). Built against the collar as committed: no mismatch found |
+| Head board M-E01 on the posts | package "boards" (`boards.py`, `board_models.py`; white mask, 18 white LEDs) | board underside z 50.90 on four posts (+-24.7, +-24.7) with BP-71 = 94459A120 M2 inserts; BP-59 = 92125A052 M2 x 6 flat heads through the tray's lugs and the board: 3.75 of thread, heads 0.05 under the lug tops (HEAD-M19); cap 0.50 to L1, 0.5 to the LEDs (HEAD-M13); tray 0.39 to the nearest part (LP-01); button 0.15 to SW1 (HEAD-M16) and 0.30 to Q4/Q5/Q7 at their 1.1 largest height (HEAD-M17); base 0.30 to J3; heights of brief 10.26 item 3 used. **The floor sheet's 85 part windows are read from the board model** (`puck_head.sheet_windows_from_board`; row LP-21 fails if the board changes: then `python3 puck_head.py --sheet-windows`) |
+| USB-C socket J4 in the shroud | package "boards" | window follows the shell's stadium 0.15 off at the sides and below, brow 0.05 over the shell (LP-13); the board lowered 1.2 toward the cook and slid back: 0 overlap at every step; open port ray test: 0 lines to U1 or any part, 0.02 to 0.03 % of the lines to the bare board through the sliding gaps, all at abs(x) 3.6 or less (LP-16, HEAD-F3); marker strip on the board's edge and underside 10 mm wide (x -5 to 5) |
+| Wires | `harness.py` (this package) | supply wire "+" 0.104 from the shroud's cheek (the +x cheek starts at y 29.1, behind the wire's entry into J3 at (6.1, 28.15, 48.65): HEAD-F11b); pack wires rest on the base (0 gap, no overlap); head cable 0.82 from the base. `harness.py` is unchanged |
+| Cap's lock | this package | four keys 54.5 / 131 / 229 / 305.5 deg, hooked overlap 1.15 (HEAD-M06), cone 20.0 deg (HEAD-M33), lip on key 0.012 (HEAD-M07), bearing 0.75 x 8 = 6.0 mm2 a key (R0.5 key root, lip relieved); bolt flanks 0.15, bolt first by 0.3 deg (HEAD-M34); released through the dia 2.0 pinhole at 180 deg, z 45.15 (HEAD-M12c, d); one way only (HEAD-M10); sideways play 0.30 (HEAD-M09, F9: lead) |
+| Height | the whole lid (brief 10.15) | cap top z 54.60 = 127.60 above the seat plane (HEAD-M01); `python3 params.py`: nominal 127.60; its worst case 133.226 is still the r3 stack (the r4 head stack of R4_head 2 gives 132.80 with the design glass: integration, F15) |
+| Shared files (integration) | `part_style.py`, `revision.py`, `puck_checks.py`, `fits.PROCESS`, `params.py`, `export.py` | exact changes: `HANDOVER_head.md` section 5 and section 9.4 (names and colours of M-G09, M-G03 button, M-G06 light-tray, M-G08, BP-71, BP-59 tray-screws, BP-56 sponge; revision entries incl. M-G05 issue C; the BP-59 / BP-71 rows of `puck_checks.py`; FDM_PETG / FDM_TPU in `fits.PROCESS` (HG-13); one BP number per bought screw (HG-15); the r4 head stack in `params.py` (F15)) |
+
 ## Round r4: cartridge (30 November 2026; brief 10.16, 10.29, 10.32 item 7, 10.34, 10.39; package "cart": `lid_cartridge.py`, `lid_basket.py`, `lid_tools.py`)
 
 Definition `proto/docs/r4/R4_cartridge.md` and `R4_cartridge_use.md` rev B; checks `r4_checks_cart.py` (`out/r4_checks_cart.txt`);

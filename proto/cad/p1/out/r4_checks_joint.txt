@@ -17,7 +17,7 @@ J2d       ok     lead shelf thickness at r 58.0                                 
 J2e       ok     post thickness (r 51.6 to 54.0) at z 4.5                               2.4                limit 2.40 +-0.02
 J2f       ok     thick wall at z 6.8 beside the key lug (r 59.0 to 61.5)                2.5                limit 2.50 +-0.02
 J2g       ok     stop block thickness along the circle at r 56.5, z 7.0                 7.8889             limit 7.9 (8 deg)
-J4a       ok     seat: foot top under the lug undersides, total area (lugs moved 0.05 d 138.6567           limit 3 x 40 = 120 mm2 or more
+J4a       ok     seat: foot top under the lug undersides, total area (lugs moved 0.05 d 138.6566           limit 3 x 40 = 120 mm2 or more
 J4b       ok     seat band: radial overlap of the foot's flat top and the lug's flat un 2.74               limit 2.7 or more  [foot chamfer 0.6 inside, lug chamfer 0.6 outside]
 J9a       ok     lug top to ring beam (key block, r 57.5)                               0.4                limit 0.40 +-0.02
 J9b       ok     lug end r 58.5 to thick wall r 59.0 (z 6.8)                            0.5                limit 0.50 +-0.02
@@ -55,14 +55,14 @@ J15d      ok     drum skirt edge z (shadow gap 19.51 and under-skirt 18.47 depen
 J23       ok     fan wheel not built (puck_fan not in this run)                         -                  limit pending  [run without --quick]
 J25b      ok     drum top's highest point (collar top; nothing above z 37.0 changes)    37.0               limit 37.00
 J28       ok     balls are full spheres: volume of the three free balls; the modelled b 24.544 mm3; z 3.577 limit 24.544 mm3; z 3.577
-J24a      FAILED hub spanner lies flat: underside z, and where it rests (r of the touch z 3.70; r 48.0-51.2 limit on the relieved flange (definition 8.3), three equal seats  [volume on the flange (r 48-54) moved 0.05 down: 0.0000 mm3]
+J24a      ok     hub spanner lies flat: underside z, and where it rests (r of the touch z 2.10; r 48.0-48.1 limit on the relieved flange (definition 8.3), three equal seats  [volume on the flange (r 48-54) moved 0.05 down: 1.0076 mm3]
 J24b      ok     spanner bears on the block flanks (post and lug), height               2.0                limit 2.0
-J24c      ok     spanner turned 3 deg either way overlaps the blocks                    43.8958            limit > 0
-J24d      FAILED spanner fits one way only: turned 115-125 or 235-245 deg it overlaps   0.0                limit > 0
+J24c      ok     spanner turned 3 deg either way overlaps the blocks                    31.4741            limit > 0
+J24d      ok     spanner fits one way only: turned 115-125 or 235-245 deg it overlaps   49.4222            limit > 0
 JC-F1a    ok     crush ribs in the barrel holes: rib tips' radius (largest of 4 holes); r 2.295; 0.180-0.205 limit 0.15 or more nominal, so that it still grips with the ribs printed 0.3 large on the diameter  [with MJF +-0.3 on the diameter: 0.030 to 0.355 per side (the 1.0 x 0.5 rib's tip crushes, the 1.4 stub wall does not)]
 JC-F1b    ok     each column's barrel held by its ribs (common volume per column, least 0.994              limit > 0 at every column (play 0.00)  [check F1 measured 0.15 free sideways and 0.17 deg free turn before]
 JC-F3     ok     stop block on the lug's stop flank: contact area per block (drum turne 9.4 / 9.4 / 9.4 mm2 limit 7.5 or more each (brief 10.37 item 3)  [5 N m on one block: 9.4 MPa (88.5 N); check F3 measured 3.0-3.6 mm2 before]
-JC-F7     ok     stop block's wall corner rounded R1.0: material 0.3 from the stop face 0.0000 mm3 (least of 3) limit > 0 at all three
+JC-F7     ok     stop block's wall corner rounded R1.0: material 0.3 from the stop face 3 of 3             limit 3 of 3
 JC-F4     ok     plunger plugs: pin ribs dia 4.2 in the hole's crests dia 3.5 (M4 roots 0.350 per side; 3.03 mm3 limit 0.2 or more per side into the crests; > 0 mm3  [a pick takes it out; RTV108 under the head (assembly)]
 JC-F5a    ok     the drum's catches for the pilot sleeve: thickness (r 38.8, 60 deg)    1.0                limit 1.00 (MJF wall 1.0; were 0.60)
 JC-F5b    ok     pilot sleeve: rim wall (z 9.8) and skirt wall over the bore (z 3.0)    0.800; 0.800       limit 0.80 each (CNC_AL 0.8; were 0.40 and 0.70)
@@ -73,4 +73,4 @@ JC-JP9    ok     hub: upright inside corners without a radius (a cutter cannot m
 JC-JP3    ok     hub: shortest edge; narrowest face (audit: slits 0.005, flakes 0.05, 4 0.0343 (3 under 0.05); 0.0324 (8 under 0.05) limit nothing under 0.03 (the r3 audit class G-15)  [left on purpose: 6 square ends 0.3 x 0.3 of the lug's lower flank rounds at r 55.2; 2 ends of the post's round above the ramp at r 51.6; 3 creases where a round's tail crosses the relief's kink at r 51.0]
 JC-X10    ok     practice block M-X10 (brief 10.37 item 8): valid, one solid, mass      True, 1, 2.72 g    limit valid, 1
 JC-F2     ok     drum top's skin thickness r 31.5 / 33 / 35 / 36 / 37 / 38 (inside r3,  1.59 / 1.58 / 1.55 / 1.54 / 1.42 / 1.22 limit r3 + 0.3 from the neck's foot to r 36 (brief 10.36)  [skin stress under 50 N at the head's top (check's strip model scaled by (1.80 / 1.54)^2): 8.8 to 16.3 MPa (est.), limit 12: FOR THE LEAD]
-r4 checks joint: 75 rows, 2 FAILED
+r4 checks joint: 75 rows, 0 FAILED

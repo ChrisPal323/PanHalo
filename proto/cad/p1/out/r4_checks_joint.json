@@ -154,7 +154,7 @@
  {
   "id": "J4a",
   "what": "seat: foot top under the lug undersides, total area (lugs moved 0.05 down into the feet)",
-  "value": 138.6567,
+  "value": 138.6566,
   "limit": "3 x 40 = 120 mm2 or more",
   "ok": true,
   "note": ""
@@ -458,10 +458,10 @@
  {
   "id": "J24a",
   "what": "hub spanner lies flat: underside z, and where it rests (r of the touching places)",
-  "value": "z 3.70; r 48.0-51.2",
+  "value": "z 2.10; r 48.0-48.1",
   "limit": "on the relieved flange (definition 8.3), three equal seats",
-  "ok": false,
-  "note": "volume on the flange (r 48-54) moved 0.05 down: 0.0000 mm3"
+  "ok": true,
+  "note": "volume on the flange (r 48-54) moved 0.05 down: 1.0076 mm3"
  },
  {
   "id": "J24b",
@@ -474,7 +474,7 @@
  {
   "id": "J24c",
   "what": "spanner turned 3 deg either way overlaps the blocks",
-  "value": 43.8958,
+  "value": 31.4741,
   "limit": "> 0",
   "ok": true,
   "note": ""
@@ -482,9 +482,9 @@
  {
   "id": "J24d",
   "what": "spanner fits one way only: turned 115-125 or 235-245 deg it overlaps",
-  "value": 0.0,
+  "value": 49.4222,
   "limit": "> 0",
-  "ok": false,
+  "ok": true,
   "note": ""
  },
  {
@@ -514,8 +514,8 @@
  {
   "id": "JC-F7",
   "what": "stop block's wall corner rounded R1.0: material 0.3 from the stop face at r 58.9, z 7.5 (a sharp corner leaves air there)",
-  "value": "0.0000 mm3 (least of 3)",
-  "limit": "> 0 at all three",
+  "value": "3 of 3",
+  "limit": "3 of 3",
   "ok": true,
   "note": ""
  },

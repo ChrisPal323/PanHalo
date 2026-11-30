@@ -472,8 +472,12 @@ def build_pack(frame):
     pot = rect_profile(rp, r_bore - G, z0 + G, z1 - G).revolve()
     # r4 corrections (cart_check F3): each notch is filled with potting to its bottom and past it, round the web: from r 63.5, 11 wide.
     # Each piece is cut by the frame BEFORE the fuse (fusing first and cutting after gave OCC a wrong result: 675 mm3 of frame kept)
+    # The pads are annular sectors (11 wide at r 63.5): box-shaped pads round the webs at 120 and 240 deg came back from OCC's cut with
+    # the web's volume left inside once the parts were turned into the lid (216 mm3 of overlap with the frame)
     npr, npw = C4["pack_notch_pot"]
-    pot = fuse_all(pot.cut(frame), [rot(box(npr, r_bore - G, -npw / 2, npw / 2, z0 + G, z1 - G), a).cut(frame) for a in C4["c10_spoke_ang"]])
+    hp = degrees(npw / 2 / npr)
+    pads = [Profile("notch pad").pt(npr, z0 + G).pt(r_bore - G, z0 + G).pt(r_bore - G, z1 - G).pt(npr, z1 - G).revolve(2 * hp, a - hp) for a in C4["c10_spoke_ang"]]
+    pot = fuse_all(pot.cut(frame), [p.cut(frame) for p in pads])
     xd, wd, hd = C4["pack_beads_dirty"]
     xc, wc, hc = C4["pack_beads_clean"]
     beads = []
@@ -483,10 +487,13 @@ def build_pack(frame):
     seal = fuse_all(pot, beads)
     # the media inside the potting is the potting's (soaked): cut it there first, so that media and potting only touch when fused
     # (fusing the overlapping bodies after the r4 corrections gave OCC a pack that overlapped the frame by 221 mm3)
-    env = fuse_all(rect_profile(rp, pr + 1.0, z0 - 2.0, z1 + 2.0).revolve(), [rot(box(npr, pr + 1.0, -npw / 2, npw / 2, z0 - 2.0, z1 + 2.0), a)
-                                                                               for a in C4["c10_spoke_ang"]])
-    media = media.cut(env).cut(frame)
+    env = fuse_all(rect_profile(rp, pr + 1.0, z0 - 2.0, z1 + 2.0).revolve(),
+                   [Profile("pad env").pt(npr, z0 - 2.0).pt(pr + 1.0, z0 - 2.0).pt(pr + 1.0, z1 + 2.0).pt(npr, z1 + 2.0).revolve(2 * hp, a - hp)
+                    for a in C4["c10_spoke_ang"]])
+    notched = media.cut(frame)                             # the media as cut round M-X01 (row K29 measures its notches against the webs)
+    media = notched.cut(env)
     pack = fuse_all(media, [seal])
+    build_pack.notched = notched
     return pack, seal, media
 
 
@@ -585,7 +592,7 @@ def build(Pp=None, shift=0.0):
                       "CUT", "silicone cord 70 Shore A", shape=place(cord), density=P["rho"]["SIL"], asm_step="L16", asm_with="cartridge",
                       level="real", owner="lid", bought=True))
     return parts, dict(variants=variants, part_frame=frames, ring_crest={k: v[1] for k, v in rings.items()}, shift=shift,
-                       cart=dict(c10=c10, c11=c11, g11=g11, seal=seal, media=media, fold_deg=fold_deg, lip_r_dev=ro_dev, lip_tip=tip,
+                       cart=dict(c10=c10, c11=c11, g11=g11, seal=seal, media=media, media_notched=build_pack.notched, fold_deg=fold_deg, lip_r_dev=ro_dev, lip_tip=tip,
                                  rot=rd))
 
 

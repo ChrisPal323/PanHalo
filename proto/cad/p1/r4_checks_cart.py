@@ -512,7 +512,7 @@ def run(parts=None, D=None):
     R.add("K28", "clean-face pitch beads (x = +-13, top z -20.0) to the frame (spokes, feet, cup, floor)", round(d28, 3), ">= 1.0", d28 >= 1.0,
           "calc G: %.2f at x 13, %.2f at x 15" % (cj["beads_room"]["13.0"], cj["beads_room"]["15.0"]))
     webs = [LC.c10_web(a) for a in Q["c10_spoke_ang"]]
-    d29 = min(cart["media"].distance(w.intersect(cylinder(66.5, -40.0, 0.0))) for w in webs)
+    d29 = min(cart["media_notched"].distance(w.intersect(cylinder(66.5, -40.0, 0.0))) for w in webs)
     R.add("K29", "pack edge notches 9 x 3 against the 8.0 webs: smallest media-to-web distance", round(d29, 3), "0.5 (+-0.05)", abs(d29 - 0.5) <= 0.05, "webs inside r 66.5; at the pack's outer corner the web's R0.5 root on the bore comes to 0.2 of the notch's edge (soft media)")
     pb = _probe(c10, A, 66.0, 67.3, -29.7, -28.3)
     R.add("K30", "potting beads on the ring's bore: height", round(67.2 - pb.xmin, 3), "0.6 +-0.02, 45 deg flanks (profile)", abs(67.2 - pb.xmin - 0.6) <= 0.02)

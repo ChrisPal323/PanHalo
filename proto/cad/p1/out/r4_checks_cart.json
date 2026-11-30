@@ -34,7 +34,7 @@
  {
   "id": "K2",
   "what": "overlap M-C10 / BP-05",
-  "value": 895.9589,
+  "value": 221.1144,
   "limit": "0 mm3",
   "ok": false,
   "note": ""
@@ -42,7 +42,7 @@
  {
   "id": "K2",
   "what": "largest overlap of the six cartridge parts with each other and with every lower-lid part (14 neighbours)",
-  "value": 895.9589,
+  "value": 221.1144,
   "limit": "0 mm3 (<= 0.001)",
   "ok": false,
   "note": ""
@@ -202,10 +202,10 @@
  {
   "id": "K14",
   "what": "pack open face inside the potting (cm2)",
-  "value": 130.7,
+  "value": 130.5,
   "limit": ">= 130",
   "ok": true,
-  "note": "potting from r 64.50"
+  "note": "potting from r 64.45"
  },
  {
   "id": "K15",
@@ -250,7 +250,7 @@
  {
   "id": "K18",
   "what": "frame M-C10 mass (g, PA12 1.01)",
-  "value": 15.35,
+  "value": 15.38,
   "limit": "13 to 18",
   "ok": true,
   "note": "M-C11 0.74 g; G11 1.43 g; pack 19 g (est.); honeycomb 14 g (est.); cloth discs 7.2 g"
@@ -314,7 +314,7 @@
  {
   "id": "K25",
   "what": "spoke sections at r 33.3 and r 64.0 (w x d, solid); stress for 10 N on the cup (calc E)",
-  "value": "2.00 x 5.78; 7.95 x 2.21; 6.8 MPa",
+  "value": "2.00 x 5.78; 8.00 x 2.21; 6.8 MPa",
   "limit": ">= 2.0 x 5.5; >= 8.0 x 2.2; <= 8 MPa",
   "ok": true,
   "note": "section at r 64.5 (the web's inner face), above the web's top (z > -21.0)"
@@ -322,7 +322,7 @@
  {
   "id": "K26",
   "what": "tab thickness (>= 2.0, brief 10.15); tab length at r 69.25; hook lip thickness and reach; fingernail room over the hook",
-  "value": "2.40; 19.9; 2.00, 1.50; 2.08",
+  "value": "2.40; 19.9; 2.00, 1.50; 2.33",
   "limit": "2.4; 20 less the end breaks; 2.0, 1.5; >= 2.0",
   "ok": true,
   "note": "cart_check F1: was 2.5 x 14 flat"
@@ -346,9 +346,9 @@
  {
   "id": "K29",
   "what": "pack edge notches 9 x 3 against the 8.0 webs: smallest media-to-web distance",
-  "value": 0.5,
+  "value": 0.876,
   "limit": "0.5 (+-0.05)",
-  "ok": true,
+  "ok": false,
   "note": "webs inside r 66.5; at the pack's outer corner the web's R0.5 root on the bore comes to 0.2 of the notch's edge (soft media)"
  },
  {
@@ -393,11 +393,11 @@
  },
  {
   "id": "LI-2",
-  "what": "cap M-C01 = r3 cap less the lead-in only (boolean differences)",
-  "value": "removed 61.69 mm3, added 134.5765 mm3",
-  "limit": "added 0; removed only at the chimney's top outer edge",
-  "ok": false,
-  "note": "removed z 7.25..8.25, r <= 35.25"
+  "what": "cap M-C01 = r3 cap less the lead-in, plus the thicker neck (boolean differences)",
+  "value": "removed 61.69 mm3, added 134.58 mm3",
+  "limit": "removed only at the chimney's top outer edge; added only at the neck (r <= 72.0, z -21.4..-20.4)",
+  "ok": true,
+  "note": "removed z 7.25..8.25, r <= 35.25; added z -21.40..-20.40, r <= 72.00 (audit CG-1)"
  },
  {
   "id": "HB-1",
@@ -513,24 +513,24 @@
  },
  {
   "id": "FX-1e",
-  "what": "cap M-C01 to M-D01 glass-dome (smallest distance; the neck moved only at r 71.2 to 71.5, z -20.4 to -21.4)",
-  "value": 5.323,
+  "what": "cap's changed neck region (r 71.2 to 72.0, z -21.4 to -20.4) to M-D01 glass-dome (smallest distance)",
+  "value": 7.097,
   "limit": "> 0",
   "ok": true,
   "note": ""
  },
  {
   "id": "FX-1e",
-  "what": "cap M-C01 to M-H02 clamp-nut (smallest distance; the neck moved only at r 71.2 to 71.5, z -20.4 to -21.4)",
-  "value": 0.0,
+  "what": "cap's changed neck region (r 71.2 to 72.0, z -21.4 to -20.4) to M-H02 clamp-nut (smallest distance)",
+  "value": 13.018,
   "limit": "> 0",
-  "ok": false,
+  "ok": true,
   "note": ""
  },
  {
   "id": "FX-1e",
-  "what": "cap M-C01 to M-H01 hub (smallest distance; the neck moved only at r 71.2 to 71.5, z -20.4 to -21.4)",
-  "value": 0.2,
+  "what": "cap's changed neck region (r 71.2 to 72.0, z -21.4 to -20.4) to M-H01 hub (smallest distance)",
+  "value": 25.946,
   "limit": "> 0",
   "ok": true,
   "note": ""
@@ -538,23 +538,23 @@
  {
   "id": "FX-2",
   "what": "frame M-C10: sliver faces (narrower than 0.05) and edges shorter than 0.05",
-  "value": "6 faces, 6 edges",
+  "value": "0 faces, 0 edges",
   "limit": "0, 0 (audit CG-2: 12 crescents)",
-  "ok": false,
-  "note": "0.011 at (-23.6, -60.1, -21.0); 0.011 at (-40.2, 50.5, -21.0); 0.011 at (-33.7, 55.1, -21.0); 0.011 at (63.8, 9.6, -21.0)"
+  "ok": true,
+  "note": ""
  },
  {
   "id": "FX-6",
   "what": "holding comb M-X02c: smallest gap (rays) and sliver faces",
-  "value": "0.198; 0",
+  "value": "0.789; 0",
   "limit": ">= 0.5 (MJF slot); 0 (audit CG-6: 0.018)",
-  "ok": false,
+  "ok": true,
   "note": ""
  },
  {
   "id": "FX-3",
-  "what": "web notches: open volume between media, potting and frame (r 63.0 to the bore, 11 wide, 0.1 inside each face)",
-  "value": 115.3403,
+  "what": "web notches: open volume between media, potting and frame (r 63.5 to the bore, 11 wide, 0.1 inside each face; 3 webs)",
+  "value": -216.1473,
   "limit": "0 mm3 (cart_check F3: 96 % open)",
   "ok": false,
   "note": ""
@@ -570,10 +570,26 @@
  {
   "id": "FX-5",
   "what": "web faces and pack notches are arcs (r 64.5 and 64.0): media to the web, smallest",
-  "value": 0.5,
+  "value": 0.876,
   "limit": "0.5 +-0.05 everywhere",
-  "ok": true,
+  "ok": false,
   "note": ""
+ },
+ {
+  "id": "DOC-1",
+  "what": "drawing specs: M-C01 lead-in, bore 67.50 +0.10/0, neck dia 143.0; M-K01 hook band dia 150.60; no M-C04",
+  "value": "ok",
+  "limit": "all present",
+  "ok": true,
+  "note": "cart_check F2, F5"
+ },
+ {
+  "id": "DOC-2",
+  "what": "order rows: M-C10, M-C11 (MJF natural grey, 4 each), home-print M-X01/M-X08/M-X09, M-X02c; no M-C04, no M-X04",
+  "value": "ok",
+  "limit": "all present",
+  "ok": true,
+  "note": "cart_check F2"
  },
  {
   "id": "T-M-X01",
