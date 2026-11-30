@@ -170,3 +170,5 @@ All looked at. Made with `renders_simple` (no OpenGL), black parts drawn a littl
 ## 8. The lead's rulings on this note (30 November, 22:23 UTC)
 
 The corrections engineer follows `proto/PROTO_BRIEF.md` section **10.38**: (1) the bolt is released through one dia 2.0 hole in the cap's side wall at the bolt's slot (straight push with the 1.3 mm key while the cap is turned clockwise); the foot hole, the tab and the ramp go; (2) the plate rests on pads standing on a perforated 0.4 mm floor sheet of the tray, made from the board model's part list (no spokes); (3) the front segment's 2.9 to 1 is accepted for the first build; (4) root radii and the segments' retention are drawn; (5) the ray test of the open port and the missing rows are written.
+
+Added 22:40 UTC: `proto/PROTO_BRIEF.md` section **10.40** rules on the geometry audit (HG-1 to HG-15) and gives the order of work: bolt and release; open USB port (no line of sight to the board); plate support; button (own retaining bead, cap lips deleted, flexing ring 0.45); thin places, the sealed hollow, the fin; radii and the segments' hold; rows; documents. Commit after each.
