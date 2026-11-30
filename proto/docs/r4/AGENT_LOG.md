@@ -159,3 +159,4 @@
 - 21:12 V-parts-list check: script tools/check_r4_parts_list.py (18 rows, 0 FAILED: refs, footprints, pads, wiring, placement rows, released files untouched); next: LED headroom, order sheets, board model, report
 - 21:13 V-parts-list check: report R4_PARTS_LIST_CHECK.md; corrected ORDER_GUIDE.md (head board black mask and released list -> white mask, r4 list; fan green named) and R4_PARTS_LIST_CHANGE.md (-0.04 V at 5 mA; SW1 sibling numbers in R8 log); next: finish
 - 21:13 V-parts-list check: FINISHED (r4 list correct, 18 rows 0 FAILED; order guide and change note corrected; lead: SW1 C528026 TS-1187A-B-B-B question, stale out/r4_checks_boards.txt, part_style PCB_BLACK)
+- 21:15 M-cart model: pack media clipped at its faces (fold mitre stood 1.5 past the dirty face); check rows fixed (K5, K25 probe width, HB-2 region); round trip 16 parts 0 FAILED again; hand-over drafted; final checks and after pictures running

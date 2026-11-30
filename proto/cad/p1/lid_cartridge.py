@@ -433,7 +433,9 @@ def build_pack(frame):
     poly = [(0.0, y, z) for y, z in up + dn[::-1]]
     sheet = cq.Solid.extrudeLinear(cq.Face.makeFromWires(cq.Wire.makePolygon([V(*p) for p in poly], close=True)), V(160.0, 0, 0)).translate(V(-80.0, 0, 0))
     pr = C4["pack_r"]
-    media = sheet.intersect(cylinder(pr, z0 - 1.0, z1 - G))
+    # the offset outline's sharp folds would stand 1.5 past the fold line (a mitre at the 17 deg fold); real folds are round:
+    # clip the media at its faces (dirty fold tips z -31.225, clean fold tips on the spokes' undersides, less the contact gap)
+    media = sheet.intersect(cylinder(pr, z0 - h, z1 - G))
     nw, nd = C4["pack_web_notch"]
     media = cut_all(media, [rot(box(pr - nd, pr + 1.0, -nw / 2, nw / 2, z0 - 2.0, z1 + 1.0), a) for a in C4["c10_spoke_ang"]])
     rp = pr - C4["pack_pot_w"]                             # 64.5
@@ -512,31 +514,31 @@ def build(Pp=None, shift=0.0):
                       "basket's ledge, two lip ribs with the groove for G11, two potting beads, three webs and spokes (2.0 x 5.5 at the cup, 8.0 at "
                       "the ring), cup dia 66.5 with floor grid and 0.6 chamfer, two finger tabs with hook lips", "lid", "MJF",
                       "PA12 (JLC3DP MJF), natural grey, undyed", shape=place(c10), density=P["rho"]["PA12"], asm_step=stp, asm_dir=(0, 0, 1),
-                      asm_with="cartridge-r4", level="real", owner="lid", order=4, rules=dict(wall=1.0, hole=0.0),
+                      asm_with="frame", level="real", owner="lid", order=4, rules=dict(wall=1.0, hole=0.0),
                       notes="R4_cartridge.md rev B section 2.1. Order 4 (three cartridges and one to practise on). MJF +-0.3; no closed cavity. "
                             "Natural grey (undyed); black accepted if the order form offers only black (brief 10.29 item 10)."))
     parts.append(Part("M-C11", "cartridge-top-grid", "Cartridge top grid: dia 64.0 x 1.2, rings, hub, three bars, three tabs into the cup's notches; bonded "
                       "with three dabs of DOWSIL 748 when the cartridge is made; the template for the two cloth discs", "lid", "MJF",
                       "PA12 (JLC3DP MJF), natural grey, undyed", shape=place(c11), density=P["rho"]["PA12"], asm_step=stp, asm_dir=(0, 0, 1),
-                      asm_with="cartridge-r4", level="real", owner="lid", order=4, rules=dict(wall=1.2, hole=0.0)))
+                      asm_with="frame", level="real", owner="lid", order=4, rules=dict(wall=1.2, hole=0.0)))
     parts.append(Part("G11", "cartridge-lip", "Cartridge lip seal G11: ring cut from the 0.8 silicone sheet (line 10) round template M-X08, inside dia "
                       "134.0, outside dia 140.5, stretched 2.1 %% into the frame's groove; drawn folded in the skirt's bore (%.0f deg)" % fold_deg,
                       "lid", "CUT", "silicone rubber sheet 0.8, translucent", shape=place(g11), density=P["rho"]["SIL"], asm_step=stp,
-                      asm_with="cartridge-r4", level="real", owner="lid", bought=True,
+                      asm_with="frame", level="real", owner="lid", bought=True,
                       unconfirmed=["G11 sheet hardness (50A to 60A wanted; purchase line 10 does not say) and its drag 7 to 50 N (est.)"]))
     parts.append(Part("BP-05", "pleat-pack", "Pleat pack, potted: 45 pleats at 3.0 of glass-free polypropylene media (first build: Filtrete MPR 1900; "
                       "product: Fibertex Pleatex E-Flow), 10 deep, disc dia 134 with three notches 9 x 3, potted at the edge with DOWSIL 748 "
                       "(r 64.5 to the ring), four pitch beads (dirty face x +-30, clean face x +-13)", "lid", "BOUGHT",
                       "polypropylene filter media 0.45 (no glass fibre) with DOWSIL 748 potting", shape=place(pack), fixed_mass=19.0,
-                      asm_step=stp, asm_with="cartridge-r4", level="real", owner="lid", bought=True,
+                      asm_step=stp, asm_with="frame", level="real", owner="lid", bought=True,
                       unconfirmed=["BP-05 media thickness 0.45 and its stiffness at 110 C (R12; est.)", "BP-05 mass 19 g with 12 ml of sealant (est.)"]))
     parts.append(Part("BP-06", "carbon-honeycomb", "Carbon: mineral-bonded honeycomb disc dia 64.0 x 15.5, cut by the maker (sample request); "
                       "until it comes, one pad disc dia 65.5 x 3.2 (not drawn)", "lid", "BOUGHT", "activated-carbon honeycomb",
-                      shape=place(honey), fixed_mass=14.0, asm_step=stp, asm_with="cartridge-r4", level="real", owner="lid", bought=True,
+                      shape=place(honey), fixed_mass=14.0, asm_step=stp, asm_with="frame", level="real", owner="lid", bought=True,
                       unconfirmed=["BP-06 honeycomb sample: maker, binder, size 64.0 x 15.5 cut by the maker, 10.8 to 18 g"]))
     parts.append(Part("BP-06", "carbon-cloth-discs", "Two closing cloth discs dia 64.0 cut round M-C11 from 40-mesh stainless cloth (line 17), one under and "
                       "one over the carbon", "lid", "CUT", "304 woven wire cloth 40 mesh", shape=place(cloth), density=P["rho"]["SS"] * 0.30,
-                      asm_step=stp, asm_with="cartridge-r4", level="real", owner="lid", bought=True))
+                      asm_step=stp, asm_with="frame", level="real", owner="lid", bought=True))
     # basket cord in the skirt's groove (the basket's bore is line to line with it)
     gw_, gdia, gz = P["cord_groove"]
     cr = gdia / 2 + P["s5_cord"][0] / 2

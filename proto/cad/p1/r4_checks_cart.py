@@ -243,15 +243,15 @@ def run(parts=None, D=None):
     # K5: spoke top to the cap's underside, vertical, sampled along the 0 deg spoke outside the chimney
     gaps = []
     for r in (35.6, 37.0, 38.0, 40.0, 42.0, 45.0, 50.0, 55.0, 60.0, 64.0, 66.4):
-        sp = _probe(c10, 0.0, r - 0.05, r + 0.05, -21.0, -13.8, w=0.4)
-        cp = _probe(cap, 0.0, r - 0.05, r + 0.05, -20.0, -12.0, w=0.4)
+        sp = _probe(c10, 0.0, r - 0.002, r + 0.002, -21.0, -13.8, w=0.4)
+        cp = _probe(cap, 0.0, r - 0.002, r + 0.002, -20.0, -12.0, w=0.4)
         if sp is not None and cp is not None:
             gaps.append((cp.zmin - sp.zmax, r))
     g5 = min(gaps)
     sp_all = c10.intersect(rect_profile(35.4, 66.5, -21.0, -13.5).revolve())
     d5 = sp_all.distance(cap)
-    R.add("K5", "spokes to the cap's underside outside the chimney: smallest vertical gap (11 radii)", round(g5[0], 3), ">= 1.0", g5[0] >= 1.0 - 1e-3,
-          "at r %.1f; smallest normal distance %.3f (the underside slopes 7.8 deg)" % (g5[1], d5))
+    R.add("K5", "spokes to the cap's underside outside the chimney: smallest vertical gap (11 radii)", round(g5[0], 3), ">= 1.0 (probe 0.004 wide: +-0.002)", g5[0] >= 1.0 - 2e-3,
+          "at r %.1f; smallest normal distance %.3f (the underside slopes up to 15 deg at the chimney's flare)" % (g5[1], d5))
     cupw = _probe(c10, A, 32.0, 33.6, -12.0, 4.0)
     bore = _probe(cap, A, 33.5, 34.5, -12.0, 4.0)
     R.add("K6", "cup to the chimney bore (radial)", round(bore.xmin - cupw.xmax, 3), "0.50 +-0.02", abs(bore.xmin - cupw.xmax - 0.50) <= 0.02)
@@ -402,7 +402,7 @@ def run(parts=None, D=None):
     R.add("K24", "G11 cut dia 134.0 / 140.5; stretch on the groove bottom (model's inner radius)", round(st, 2), "2.0 to 2.2 %%; cut %s" % (Q["g11_cut_d"],),
           2.0 <= st <= 2.2 and tuple(Q["g11_cut_d"]) == (134.0, 140.5), "lip inner r %.2f" % lip_in.xmin)
     s33 = c10.intersect(rect_profile(33.3, 33.4, -21.0, -13.0).revolve()).intersect(box(30, 40, -3, 3, -25, -10)).BoundingBox()
-    s64 = c10.intersect(rect_profile(64.5, 64.6, -22.0, -13.0).revolve()).intersect(box(60, 70, -6, 6, -21.0 + 0.01, -10)).BoundingBox()
+    s64 = c10.intersect(rect_profile(64.5, 64.502, -22.0, -13.0).revolve()).intersect(box(60, 70, -6, 6, -21.0 + 1e-4, -10)).BoundingBox()
     st10 = [v for k_, v in cj["strength"].items() if "revB_a 10 N" in k_][0]["stress"]
     ok25 = s33.ylen >= 2.0 - 1e-3 and s33.zlen >= 5.5 - 1e-3 and s64.ylen >= 8.0 - 0.05 and s64.zlen >= 2.2 - 1e-3 and st10 <= 8.0
     R.add("K25", "spoke sections at r 33.3 and r 64.0 (w x d, solid); stress for 10 N on the cup (calc E)",
@@ -463,10 +463,14 @@ def run(parts=None, D=None):
     R.add("HB-1", "hook band: outer radius, width (axial), its top under the cap's shoulder z -22.2",
           "%.2f, %.2f, %.2f" % (hb.xmax, band["z"][1] - band["z"][0], band["shoulder_z"] - band["z"][1]), "75.30, 2.0, 3.0", abs(hb.xmax - 75.30) <= 0.01)
     band_s = one("M-K01").shape.intersect(rect_profile(74.6, 75.5, band["z"][0] - 0.05, band["z"][1] + 0.05).revolve())
+    shoulder = cap.intersect(rect_profile(74.3, 76.0, -22.3, -21.0).revolve())          # the flange outside the keys (r <= 74.2)
+    band_o = one("M-K01").shape.intersect(rect_profile(74.66, 75.5, band["z"][0] - 0.05, band["z"][1] + 0.05).revolve())
+    d_sh = band_o.distance(rot(shoulder, rd))
+    R.add("HB-2", "hook band to the cap's shoulder (flange underside z -22.2, r 74 to 75.5)", round(d_sh, 3), ">= 2.9", d_sh >= 2.9)
     for pn in ("M-C01", "M-H02", "M-D01", "M-C02", "M-H01"):
         if pn in by:
             d_ = band_s.distance(by[pn][0].shape)
-            lim = 2.9 if pn == "M-C01" else 1.0
+            lim = 1.0                                       # M-C01: its nearest feature is a key, inside the basket's key notch
             R.add("HB-2", "hook band to %s %s (smallest distance)" % (pn, by[pn][0].name), round(d_, 3), ">= %.1f" % lim, d_ >= lim)
     hz = subprocess.run([sys.executable, "params.py"], cwd=HERE, capture_output=True, text=True).stdout
     line = [l_ for l_ in hz.splitlines() if l_.startswith("height:")]

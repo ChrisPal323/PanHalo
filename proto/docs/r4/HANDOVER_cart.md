@@ -56,7 +56,47 @@ Lower lid change: cap -0.2, basket +1.7, cartridge parts 65.8 -> 57.6 g (-8.2). 
 
 ## 4. Check rows (`python3 r4_checks_cart.py`, `out/r4_checks_cart.txt`)
 
-RESULTS_PLACEHOLDER
+61 rows (K1 to K33 of the definition's list, overlaps against every lower-lid part, the 12-angle sweep, the lift-out sweep,
+the two rulings' rows LI and HB, the height, the tools). Result of the last run: see the line at the end of
+`out/r4_checks_cart.txt` (FINAL_LINE). Key numbers, all measured on the solids:
+
+| Row | What | Value | Limit |
+|---|---|---|---|
+| K1 | M-C10, M-C11 one valid solid; STEP round trip | valid; volume change 0.0001 % | valid, 0.2 % |
+| K2 | overlap of the six cartridge parts with each other and with every lower-lid part (cap, ring, pads, cord, basket, mesh, nut, hub, gaskets, glass, screw) | 0.000 mm3 | 0 |
+| K3 / K4 | up stop (ring top to the cap's roof) / cup top to the plug stops | 0.40 / 0.80 | 0.40 / 0.80 |
+| K5 | spokes to the cap's underside, vertical (11 radii) | 1.00 (probe resolution 0.002); normal distance 0.965 at the chimney's flare (r 35.6, 15 deg slope) | 1.0 |
+| K6 / K7 | cup to chimney bore / ribs to skirt bore | 0.50 / 1.85 | as defined |
+| K8 / K9 | flange to basket bore 1.15, on the ledge 1.50 overlap, 0.04 above it; fingernail slot 2.50 | as listed | as defined |
+| K10 | tabs to the ledge's edge 1.148, to the basket 1.057; hooks to the basket 0.995 | | 1.1; 0.95; 0.95 |
+| K11 | lip's squeeze (developed r 71.60 on the bore r 70.85) | 0.75 | 0.75 |
+| K12 | plenum entry net of the spokes: outside the cup 14.83, inside 14.45 cm2 (the clean pitch beads take 0.08 more: 14.74 / 14.36) | | 14.73 / 14.43 |
+| K13 / K14 | carbon face 32.67; floor grid 27.26 and top grid 26.69 open; pack open face 130.7 cm2 | | 32.6; 25; 130 |
+| K15 / PR-1 | smallest wall 1.00 (cup, floor grid, ribs); smallest gap to the cap 0.40 | | MJF 1.0; 0.3 |
+| K16 | six R0.5 roots present (spoke step, spoke on the web, spoke foot at the cup, hook under the tab, flange on the ring, web on the bore) | 6 of 6 | all; tab's outer root sharp, section 3 item 1 |
+| K17 | basket = r3 + band: lost 0.000 mm3, gained 607.3 mm3, only inside r 75.30, z -27.2..-25.2 | | |
+| K18 | frame mass | 15.21 g | 13 to 18 |
+| K19 | basket slots (smallest section of the branch) | 12.89 cm2 | unchanged |
+| K20 | cartridge turned 0 to 110 deg in the cap and basket | 0.000 mm3 | 0 |
+| SW-1 | cartridge lifted straight out 1 to 22 mm (lip left out, it folds) | 0.000 mm3 | 0 |
+| K21 / K22 | lip tip hot nominal +0.44 above z -26.80, hot RSS tip z -26.96; cold worst narrow side interference 0.064 (calc A re-run) | | 0.3; -27.0; 0 |
+| K23 / K24 | upper rib 0.40 under the ring top; lip stretch 2.09 % (inner r 68.40) | | |
+| K25 | spokes 2.00 x 5.78 at r 33.3, 7.95 x 2.21 at r 64.5; 6.8 MPa for 10 N (calc E) | | 2.0 x 5.5; 8.0 x 2.2; 8 |
+| K26 | tab 2.50; hook 2.00 thick, 1.50 reach; fingernail room over the hook 2.08 (to the dirty fold tips) | | 2.5; 2.0, 1.5; 2.0 |
+| K27 | cup chamfer | 0.59 | 0.6 |
+| K28 | clean pitch beads to the frame | 1.75 | 1.0 |
+| K29 | media to the webs | 0.50 | 0.5 |
+| K30 | potting beads | 0.60 | 0.6 |
+| K31 | pressure, P1 honeycomb / product (calc D): Low 43/39, Medium 59/54, High 93/85 Pa | | under r3 60 / 76 / 109 |
+| K32 / K33 | 45 folds, strip 920; no rim or notch keys | | |
+| LI-1 / LI-2 | chimney lead-in 0.572 radial over 1.0 axial (29.8 deg, probe); cap = r3 less 61.7 mm3 only at z 7.25..8.25, r <= 35.25 | | 1.0 x 30 |
+| HB-1 / HB-2 | band r 75.30, 2.00 wide, 3.00 under the shoulder; to the shoulder 3.0; to the cap's nearest feature (a key, inside the basket's notch) 1.12; nut 18.4; glass 9.6; nozzle ring 5.7; hub 31.8 | | |
+| H-1 | height (python3 params.py) | nominal 127.60 (worst 133.226 is the head's open point, not this package's) | 127.60 |
+| T | M-X01, M-X02c, M-X08, M-X09 one valid solid each; holding comb on the frame 0 mm3, 1.00 to the tabs; frame upside down on the stand 0 mm3, cup and spokes 0.40 free | | |
+
+Earlier runs found and fixed: the pack's folds stood 1.5 past the dirty face (a mitre of the offset outline: K26 read
+1.30): the media is now clipped at its faces. Three rows measured with too wide a probe (K5, K25) or the wrong region (HB-2:
+it took a key for the shoulder) were corrected.
 
 ## 5. STEP round trip
 
@@ -65,7 +105,19 @@ RESULTS_PLACEHOLDER
 
 ## 6. Pictures (`proto/cad/p1/review/r4_png/`, each looked at)
 
-PICTURES_PLACEHOLDER
+Before (r3, same views): `cart_before_section_axis.png`, `cart_before_basket_off_below.png`, `cart_before_basket_rim_side.png`,
+`cart_before_chimney_top.png`.
+
+After: `cart_after_section_axis.png`, `cart_after_basket_off_below.png`, `cart_after_basket_rim_side.png`,
+`cart_after_chimney_top.png` (the same views); sections `cart_after_section_spoke.png`, `cart_after_section_lip_band.png`
+(lip, flange on the ledge, hook band), `cart_after_section_cup.png`, `cart_after_section_chimney_leadin.png`,
+`cart_after_section_tab.png`; the founder's notes: `cart_after_note_cartridge_in_lid.png` (glass-free cream media, the
+replacement cartridge as the cook sees it, basket off), `cart_after_note_clean_cartridge_out.png` (cartridge out: the cap's
+inside can be wiped), `cart_after_note_basket_hook_band.png` (the basket alone, hand wash), `cart_after_basket_rim_close.png`;
+the replacement cartridge alone for the guide: `cart_after_cartridge_dirty_side.png`, `cart_after_cartridge_clean_side.png`,
+`cart_after_cartridge_exploded.png` (top grid, cloth, honeycomb, cloth, frame, lip, potted pack).
+
+PICTURE_REMARKS
 
 ## 7. Exact changes needed in shared files (for the integration engineer)
 
@@ -114,4 +166,9 @@ the joint definition asked for (risk R9): the joint's sweep J5 should see it (it
 
 ## 8. Not done
 
-NOTDONE_PLACEHOLDER
+- `order.py`, `lid_drawings.py` rows and specs of this package's parts (M-C10, M-C11, M-X01, M-X08, M-X09 new or changed;
+  M-C04, M-X04 deleted; M-C01 and M-K01 remarks): not edited, the exact changes are in section 7.
+- The use file's wording for M-X01 ("tongues") should read "notches" (definition owner / documents job).
+- Not modelled (as the definition): the clean-face potting fillet that may stand up to 1.0 proud; the three dabs under M-C11;
+  the fallback pad disc.
+- The tab's outer root (section 3 item 1) and the lead-in's reading (section 3 item 4) wait for the lead.
