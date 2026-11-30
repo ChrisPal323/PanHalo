@@ -32,10 +32,16 @@ PARTS = [
      "Use the quote request text in proto/docs/P1_glass_dome_RFQ.md as it stands (section confirmed in writing before samples).",
      ["Look: no chips at the edge or at the hole; no scratches across the middle.", "Ruler: diameter 280 to 282 across the rim; hole about 92 across.",
       "Try: the hub's sleeve goes through the hole by hand."], ""),
-    ("M-D02", "seat-ring", "Seat ring: web 1.2, gland wall and outer wall (one closed band dia 304), 12 pockets between them, 12 x M3 tapped through", CNC,
+    ("M-D02", "seat-ring", "Seat ring: web 1.2, gland wall and outer wall (one closed band dia 304), 12 pockets, 12 bays with pads and stop webs between them, 12 holes dia 3.4 countersunk from below (no thread)", CNC,
      "CNC milling, two set-ups", "aluminium 6061-T651 plate 340 x 340 x 12",
      "clear", "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-D02_seat-ring_r2.step", "drawings/P1_M-D02_seat-ring_r2.pdf"],
-     REMARK_AL % "clear" + " 12 x M3-6H tapped THRU: please mask or chase after anodising. Web 1.2 over dia 329: please confirm before machining. "
+     REMARK_AL % "clear" + " NO THREADS in this part (drawing issue C, R4_rim rev B). 12 x dia 3.4 +0.1/0 THRU on dia 296.30 +-0.05 at 15 deg + 12 x 30 deg, "
+     "each within dia 0.05 of its true position, same set-up as the channel and the 12 bays; 12 x countersink 90 +-1 deg to dia 6.8 +0.1/0 from the "
+     "underside, each concentric with its hole within 0.05 (pick the part up on the holes after turning it over). Channel faces dia 291.00 and "
+     "dia 301.60, each +-0.05, concentric with the outside dia 304.00 within 0.05. 12 bays: floor (pad) 1.25 0/-0.10 above the web top, round end "
+     "R2.65 centred 1.10 before each hole, TOP EDGES OF EACH BAY 0.5 x 45 +0.1/0; 12 stop webs 2.5 +-0.2. This part and M-D05 are a pair: before "
+     "shipping, M-D05 must drop into the channel with its 12 bosses and turn to the stop. Please add one anodised offcut about 40 x 40 from the same "
+     "batch. Web 1.2 over dia 329: please confirm before machining. "
      "Underside flat within 0.3 when pressed down (ISO 10579-NR). Two walls 1.2 thick x 8.48 high with 12 pockets 5.3 wide between them "
      "(ends R2.65, cutter dia 5 or less): please confirm. The tops of both walls and of the 12 webs are ONE plane, 8.48 +-0.05 above the web. "
      "Band outside dia 304.00 +-0.05: it must be flush with the top ring M-D05. The 12 breather slots 3.0 x 0.3 across the outer wall's top are "
@@ -43,15 +49,24 @@ PARTS = [
      ["Look: bright satin anodise, not grey-blasted; web not bent or dished. The band is closed all round on the outside: no posts, no openings, "
       "only 12 small breather slots (3 mm wide) at its top edge. Root to the brim rounded, brim edge rounded.",
       "Ruler: outside about 329 across; the band about 304 across and 8.5 high above the brim.",
-      "Try: an M3 x 10 countersunk screw from the kit runs into every one of the 12 holes by hand. Lay the top ring M-D05 on the band: it does not "
-      "rock, and a fingernail run across the joint at four places feels no step."], GATE_G3),
-    ("M-D05", "top-ring", "Rim top ring: bore dia 278.0, outside dia 304.00 flush with the seat ring's band, 12 countersinks", CNC, "CNC milling",
-     "aluminium 6061-T651 plate", "clear",
+      "Try (dry fit, R4_rim 6.1 checks 4 to 8): top ring M-D05 face down on a towel, lower this ring onto it walls down, turn it clockwise until it "
+      "stops; fit the twelve flat-head screws 92125A128 by hand: each runs in freely and ends in the middle of its countersink; a strip of printer "
+      "paper does not enter the joint line; the long edge of a bank card laid over each head does not rock and shows no light."], GATE_G3),
+    ("M-D05", "top-ring", "Rim top ring: bore dia 278.0, outside dia 304.00 flush with the seat ring's band, unbroken top face, 12 stadium bosses with blind M3-6H underneath", CNC, "CNC milling",
+     "aluminium 6061-T651 plate 320 x 320 x 10", "clear",
      "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-D05_top-ring_r2.step", "drawings/P1_M-D05_top-ring_r2.pdf"],
-     REMARK_AL % "clear" + " Outside dia 304.00 +-0.05: it must be flush with the band of the seat ring M-D02; lower outer edge 0.3 x 45 "
-     "(drawing issue B, 29 Nov 2026).",
-     ["Look: flat, no blasting; 12 countersinks clean; a small even chamfer on the lower outer edge.", "Ruler: bore about 278, outside about 304.",
-      "Try: an M3 countersunk head sits about flush in a countersink (lay the ruler across: it rocks on the head only slightly or not at all). "
+     REMARK_AL % "clear" + " TOP FACE IS THE SEEN FACE: no holes, no marks, no witness of the blind holes below; even finish Ra 1.6 (drawing issue C, "
+     "R4_rim rev B). 12 bosses underneath, slot shape 4.80 0/-0.05 x 7.00 +-0.10, round ends R2.40, 7.00 0/-0.10 high, on dia 296.30 +-0.05 at "
+     "15 deg + 12 x 30 deg, each within dia 0.05, ROOT RADIUS R0.5 +0.1/0 ALL ROUND, end chamfer 0.3 x 45. 12 x M3-6H blind at the centre of each "
+     "boss: FULL THREAD 6.5 MIN; tap drill dia 2.5 118 deg, its full diameter 0.30 MAX past the plate's underside, or flat-bottomed dia 2.5 0.90 MAX; "
+     "0.85 MIN of solid metal under the top face; thread mill or bottoming tap, TAPER AND PLUG TAPS NOT ACCEPTABLE; lead-in 0.4 x 45; please confirm "
+     "the method in the quote. Rinse the blind holes after anodising; gauge the threads after anodising: an M3 x 8 flat-head screw runs in by hand "
+     "until its head touches the boss end, at every boss. Outside dia 304.00 +-0.05: flush with the band of the seat ring M-D02; lower outer edge "
+     "0.3 x 45. Rough both faces before finishing either.",
+     ["Look: flat, no blasting; the top face has no hole, no mark, no dimple over the twelve bosses; a small even chamfer on the lower outer edge.",
+      "Ruler: bore about 278, outside about 304; bosses about 7 high.",
+      "Try: one rim screw 92125A128 (only this flat-head screw) runs by hand into each of the twelve bosses until its head touches the boss end; a gap "
+      "under the head means a short thread: the part goes back. A stiff screw: run it in and out twice with a trace of grease BP-51; never force it. "
       "On the seat ring M-D02 its outside is level with the band's all round (fingernail across the joint)."], GATE_G3),
     ("M-H01", "hub", "Hub: flange with 3 lugs, sleeve with the M87.6 x 1.5 thread, 12 lock notches", CNC, "CNC turning and milling (thread milled)",
      "aluminium 6061-T6 bar", "black", "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-H01_hub_r2.step", "drawings/P1_M-H01_hub_r2.pdf"],

@@ -34,7 +34,11 @@ def _local(shape, ang, box6):
         return None
 
 
-def _items(parts, ang, box6, hide=()):
+TINT = {"M-D05": (0.60, 0.70, 0.86, 1.0)}     # section pictures: the top ring tinted blue so that it reads apart from the seat ring
+TINTED = ("section_screw", "plan_z65", "developed_cut")
+
+
+def _items(parts, ang, box6, hide=(), tint=False):
     import renders_simple as R
     out = []
     for p in parts:
@@ -42,7 +46,7 @@ def _items(parts, ang, box6, hide=()):
             continue
         s = _local(p.shape, ang, box6)
         if s is not None:
-            out.append((s, R.colour(p)))
+            out.append((s, TINT[p.pn] if tint and p.pn in TINT else R.colour(p)))
     return out
 
 
@@ -61,7 +65,7 @@ VIEWS = [
      (118, 172, 0, 40, -80, -50), (), False),
 ]
 VIEWS_AFTER = [
-    ("section_pocket", 0, -90, "Section between two screws (30 deg after the screw, through a pocket), seen along +y", (147, 0, -66), 11,
+    ("section_pocket", 0, -90, "Section midway between two screws (at 30 deg: a pocket and a breather slot), seen along +y", (147, 0, -66), 11,
      (118, 172, 0, 40, -80, -50), (), False),
     ("plan_z65", 90, -90, "Plan cut at z -65 seen from above: stadium boss in its bay, stop web, pocket (screw at +x)", (148, 0, -65), 10,
      (130, 166, -25, 25, -80, -65), (), False),
@@ -74,7 +78,7 @@ VIEWS_AFTER = [
 ]
 
 
-def pictures(which):
+def pictures(which, only=()):
     import renders_simple  # noqa: F401
     from review.r4_tools import picture
     import lid_glass
@@ -90,8 +94,13 @@ def pictures(which):
     os.makedirs(PNG, exist_ok=True)
     out = []
     for name, elev, azim, title, centre, hw, box6, hide, below in views:
+        if only and name not in only:
+            continue
         a = ang + (15.0 if name == "section_pocket" else 0.0)
-        its = _items(parts, a, box6, hide)
+        tint = which == "after" and name in TINTED
+        its = _items(parts, a, box6, hide, tint)
+        if tint:
+            title += "; the top ring tinted blue to tell it from the seat ring"
         path = os.path.join(PNG, "rim_%s_%s.png" % (which, name))
         picture(its, path, elev, azim, "%s (%s)" % (title, "r3" if which == "before" else "r4"), centre=centre, half_w=hw,
                 tol=0.01, ang=0.05, below=below)
@@ -220,6 +229,9 @@ def run(quick=False):
           "0.20 to 0.30", turn is not None and 0.20 <= turn <= 0.30)
     R.add("RIM-09b", "sweep of the closing turn, 0 to 0.20 mm in steps of 0.05 (boss with its root radius against the seat ring): largest common volume",
           sweep_v, "<= 0.02 mm3", sweep_v <= VT)
+    drop = max(common_volume(top_near.translate(V(0, 0, dz)), seat4) for dz in (0.5, 2.0, 4.0, 7.5))
+    R.add("RIM-A1", "assembly step L7: the top ring lowered straight onto the band (bosses into the channel), at 7.5 / 4 / 2 / 0.5 mm above its "
+          "place: largest common volume with the seat ring (one screw place; the twelve are the same solid turned)", drop, "<= 0.02 mm3", drop <= VT)
     ride = common_volume(rot(top_near, -degrees((turn - 0.02) / RS)), seat4) if turn else float("nan")
     R.add("RIM-26", "at the stop (0.02 before contact): the root radius does not ride on the stop web's edge: common volume", ride, "<= 0.02 mm3",
           ride <= VT)
@@ -488,6 +500,6 @@ def compound_of(shapes):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "pictures":
-        pictures(a[1] if len(a) > 1 else "after")
+        pictures(a[1] if len(a) > 1 else "after", tuple(a[2:]))
         sys.exit(0)
     sys.exit(run(quick="--quick" in a).report())
