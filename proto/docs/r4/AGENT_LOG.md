@@ -44,3 +44,4 @@
 - 18:39 F-boards corrections and documents: finished; hand-over table, STATUS, table regenerated, r4 board STEPs rewritten; open: print ruling, head clearances (BRD-60), harness plug/wires (BRD-51)
 - 18:41 D-cart design: started, reading handoff and baseline; next the skeleton of R4_cartridge.md
 - 18:41 D-cart making and use: started; reading handoff, rulings, baseline, R12; next the skeleton of R4_cartridge_use.md
+- 18:41 D-cart making and use: skeleton of R4_cartridge_use.md committed (unfinished); next materials, making procedure with the cutting plan calc
