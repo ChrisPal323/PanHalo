@@ -1,0 +1,49 @@
+channel mid radius / width                                                     148.15 / 5.30  
+head under flush, csk 6.8, McMaster 6.0x1.7                                    0.20  
+head under flush, csk 6.8, ISO 10642 sharp 6.72, k 1.86                        0.04  
+head under flush, csk 6.8, small 5.7x1.45 (est.)                               0.45  
+head under flush, csk 6.9, McMaster 6.0x1.7                                    0.25  
+head under flush, csk 6.9, ISO 10642 sharp 6.72, k 1.86                        0.09  
+head under flush, csk 6.9, small 5.7x1.45 (est.)                               0.50  
+fasteners.csk_seat('92125A128', 0.2) -> dia / real head depth in it            6.40 / 0.00  (asked 0.20: the 0.2 band is ignored)
+head depth with 0.10 of csk-to-thread offset: McMaster in 6.8 / ISO sharp in 6.8 0.10 / -0.06  (negative = proud)
+head depth with 0.15 of csk-to-thread offset: McMaster in 6.8 / ISO sharp in 6.8 0.05 / -0.11  (negative = proud)
+wall height above web top                                                      8.48  
+boss end to pad nominal / least / most                                         0.23 / 0.18 / 0.48  
+metal under the head web+pad / cone depth csk 6.8 to 3.4 / plain hole left     2.45 / 1.70 / 0.75  
+boss to each wall nominal (dia 4.8 in 5.3)                                     0.25  
+screw tip z / boss end z / engaged (nominal)                                   -62.80 / -68.32 / 4.62  
+engaged least (short screw, ISO max head, short boss, ring high)               4.02  
+full thread needed from boss end, nominal / worst (long screw, small head, long boss, ring low) 5.52 / 6.16  
+margin to FULL THREAD 6.5 MIN at worst                                         0.34  
+drill 7.3 full dia, bottoming tap, 1.5 pitches chamfer: full thread / worst margin 6.55 / 0.39  (negative = screw jams in the tap's lead)
+drill 7.3 full dia, bottoming tap, 2 pitches: full thread / worst margin       6.30 / 0.14  (negative = screw jams in the tap's lead)
+drill 7.3 full dia, plug tap, 4 pitches: full thread / worst margin            5.30 / -0.86  (negative = screw jams in the tap's lead)
+metal over the drill: full dia / point (118 deg, dia 2.5)                      1.70 / 0.95  
+M3 x 10 tip z (head 0.2 under) / top face                                      -60.80 / -59.32  
+A2-70 screw: break / proof load                                                3521 / 2264 N  
+hand torque 0.6 N m (K 0.25) -> screw tension / screw stress                   800 N / 159 MPa  
+hand torque 1.0 N m (K 0.25) -> screw tension / screw stress                   1333 N / 265 MPa  
+hand torque 1.5 N m (K 0.25) -> screw tension / screw stress                   2000 N / 398 MPa  
+strip load of 6061 thread at least engagement (0.875 pi d L, 207 MPa shear)    6862 N  
+boss root tension at 800 N: nominal / x Kt 2.6 (R0.2, est.) / x Kt 1.9 (R0.5, est.) 73 / 189 / 138 MPa  (6061-T6 yield 276)
+boss root tension at 1200 N: nominal / x Kt 2.6 (R0.2, est.) / x Kt 1.9 (R0.5, est.) 109 / 283 / 207 MPa  (6061-T6 yield 276)
+boss root tension at 2000 N: nominal / x Kt 2.6 (R0.2, est.) / x Kt 1.9 (R0.5, est.) 181 / 472 / 345 MPa  (6061-T6 yield 276)
+boss section modulus / lateral load to yield at 3.5 mm lever                   9.2 mm3 / 726 N  
+friction before the top ring slides on the walls (12 x 800 N x mu 0.3)         2880 N  
+root R0.2, wall break 0.2 x 45: least distance root fillet to wall edge (nominal) 0.177  
+root R0.5, wall break 0.2 x 45: least distance root fillet to wall edge (nominal) -0.035  
+root R0.5, wall break 0.5 x 45: least distance root fillet to wall edge (nominal) 0.177  
+root R0.5, wall break 0.6 x 45: least distance root fillet to wall edge (nominal) 0.247  
+wall land at a bay with a 0.6 break: gland wall (1.2 - 0.6 - 0.2) / outer wall (1.2 - 0.6 - 0.3 V) 0.4 / 0.3  
+boss axis past the hole axis at the stop / screw play in dia 3.4               0.25 / 0.20  
+top ring: + bosses - blind holes + filled r3 countersinks                      +4.0 g (definition: 62.3 -> 66.3 = +4.0)  
+seat ring per screw r4 - r3, x12                                               -4.2 g (definition: 189.2 -> 185.0 = -4.2)  
+pan that seals on the screw circle                                             dia 296.3 mm = 11.67 in  
+pan band on S1 (10 to 12.5 in, rim radius)                                     r 127.0 to 158.8  
+S1 rings (dia 326) from a 500 mm square sheet                                  1  
+S1 rings (dia 326) from a 914 mm square sheet                                  4  
+line load of a 1.4 kg lid on a pan rim at the screw circle                     0.015 N/mm  
+grip-length mismatch at +150 K (al loop vs stainless, grip 4.6)                4.3 um -> about 0.35 kN at 80 kN/mm (est.)  
+tube on the ring at 0.2 N/mm: normal force / torque to turn the ring (mu 0.5 to 1.0) 178 N / 12.5 to 25.1 N m  
+travel at r 148 for a 30 deg turn                                              78 mm  
