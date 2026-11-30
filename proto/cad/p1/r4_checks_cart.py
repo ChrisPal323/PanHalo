@@ -181,7 +181,7 @@ R3_REV = "9cc99b9~1"     # the last commit before this package changed lid_cartr
 def run(parts=None, D=None):
     import json
     import subprocess
-    from lib import box, cylinder, rect_profile, rot
+    from lib import box, cut_all, cylinder, fuse_all, rect_profile, rot
     from params import P
     import lid_cartridge as LC
     R = Rows("cart")
@@ -270,7 +270,11 @@ def run(parts=None, D=None):
     hooks = c10.intersect(box(-80, 80, -80, 80, -36.0, -33.3 - 0.005)).intersect(rect_profile(60.0, 66.99, -36.0, -33.0).revolve())
     tab_only = tabs.cut(rect_profile(60.0, 66.99, -36.0, -30.0).revolve())
     ledge_lip = bk.intersect(rect_profile(70.9, 73.7, -32.2, -31.0).revolve())
-    R.add("K10a", "finger tabs to the basket ledge's inner edge (smallest distance)", round(tab_only.distance(ledge_lip), 3), ">= 1.1", tab_only.distance(ledge_lip) >= 1.1)
+    d10 = tab_only.distance(ledge_lip)
+    hot10 = d10 - 69.9 * (110e-6 - 23e-6) * 84.0             # calc: PA12 110 ppm/K against 6061 23 ppm/K, 20 -> 104 C, at the root's edge r 69.9
+    worst10 = d10 - 69.9 * (150e-6 - 23e-6) * 84.0 - 0.2     # calc: 150 ppm/K and the print 0.2 large in radius (cart_check section 3 method)
+    R.add("K10a", "finger tabs (with the R0.5 outer root) to the basket ledge's inner edge: cold measured; hot, worst calc", "%.3f; %.2f; %.2f" % (d10, hot10, worst10),
+          ">= 1.0 cold (brief 10.39 item 2); hot > 0", d10 >= 1.0 - 1e-3 and hot10 > 0, "r3-shaped tab without the root: 1.148 cold (cart_check F1, audit CG-4)")
     R.add("K10b", "finger tabs to the basket (smallest distance)", round(tab_only.distance(bk), 3), ">= 0.95 (mock-up 1.06)", tab_only.distance(bk) >= 0.95)
     R.add("K10c", "hook lips to the basket (smallest distance)", round(hooks.distance(bk), 3), ">= 0.95 (mock-up 0.99)", hooks.distance(bk) >= 0.95)
     k11 = cart["lip_r_dev"] - P["skirt"][1] / 2
@@ -279,14 +283,21 @@ def run(parts=None, D=None):
 
     # ---- K12 plenum entry net of the spokes, K13 carbon face and grids, K14 pack open face
     zt, zb = Q["c10_cup_z"][0], Q["pack_z"][1]
-    for rid, nm, r, lim in (("K12a", "outside the cup", Q["c10_cup_r"][1] + 0.06, 14.73), ("K12b", "inside the cup wall", Q["c10_cup_r"][0] - 0.06, 14.43)):
-        sh = rect_profile(r - 0.05, r + 0.05, zb, zt).revolve()
+    # cart_check F4: the rows count the clean-face pitch beads (they cross every radius of the clean plenum). r3 values by the same
+    # method (cart_check vc_measure.txt 6): 15.03 at the cup, 15.51 at r 38. Limits: r3 -2 % (brief 10.15); inside the cup the ruled
+    # -3.9 % (10.29 item 5, counted without the beads). The two that fail are for the lead (accept, or slimmer clean beads)
+    zb_ = zb                                                # the beads stand on the clean face z -21.0 (up to 1.0 over it)
+    for rid, nm, r, ref, lim in (("K12a", "outside the cup", Q["c10_cup_r"][1] + 0.06, 15.03, 15.03 * 0.98), ("K12b", "inside the cup wall", Q["c10_cup_r"][0] - 0.06, 15.03, 14.43),
+                                 ("K12c", "under the flared mouth (named section)", 38.0, 15.51, 15.51 * 0.98)):
+        top = zt if r < P["chim_r"][1] + 0.01 else LC.cap_under(r)
+        sh = rect_profile(r - 0.05, r + 0.05, zb_, top).revolve()
         blk = c10.intersect(sh).Volume() / 0.1
         blk2 = pack.intersect(sh).Volume() / 0.1
-        gross = 2 * pi * r * (zt - zb)
-        net = (gross - blk) / 100
-        R.add(rid, "clean plenum entry %s (r %.2f), net of the spokes (cm2)" % (nm, r), round(net, 2), ">= %.2f" % lim, net >= lim,
-              "r3 %.2f; the clean-face pitch beads block another %.3f cm2 there (net %.2f)" % (2 * pi * 33.0 * (zt - zb) / 100, blk2 / 100, net - blk2 / 100))
+        gross = 2 * pi * r * (top - zb)
+        net = (gross - blk - blk2) / 100
+        R.add(rid, "clean plenum entry %s (r %.2f), net of the spokes AND the clean pitch beads (cm2)" % (nm, r), round(net, 2), ">= %.2f" % lim, net >= lim - 1e-3,
+              "r3 %.2f (%+.1f %%); spokes %.3f, beads %.3f cm2%s" % (ref, (net / ref - 1) * 100, blk / 100, blk2 / 100,
+                                                                   "" if net >= lim - 1e-3 else "; LEAD TO RULE (cart_check F4: accept, or clean beads 1.5 x 0.7)"))
     c0 = Q["c10_cup_r"][0]
     face = pi * c0 ** 2 / 100
     fz = Q["c10_cup_z"][0]
@@ -334,6 +345,7 @@ def run(parts=None, D=None):
         "spoke foot at the cup (r 33.25, z -14.75)": (c1 + k, 0.0, -14.75 + k),
         "hook lip root under the tab (90 deg)": (0.0, 67.0 - k, -33.3 + k),
         "flange root on the ring's outside": (68.4 + k * 1.0, 0.0, -29.5 + k) if True else None,
+        "tab's outer root under the flange (90 deg)": (0.0, Q["c10_tab_r"][1] + k, Q["c10_flange_z"][0] - k),
     }
     a_web = radians(0.0)
     hw = Q["c10_web_w"] / 2
@@ -342,8 +354,25 @@ def run(parts=None, D=None):
     roots["web flank at the ring's bore (plan)"] = (xx, yy, -25.0)
     res = {nm: filled(*pt) for nm, pt in roots.items()}
     R.add("K16", "R0.5 roots present (probe 0.12 into each corner)", "%d of %d" % (sum(res.values()), len(res)), "all",
-          all(res.values()), "; ".join("%s %s" % (nm, "R" if v else "SHARP") for nm, v in res.items()) +
-          "; tab outer root under the flange left sharp on purpose (R0.5 there leaves 0.6 to the basket's ledge lip, against K10's 1.1)")
+          all(res.values()), "; ".join("%s %s" % (nm, "R" if v else "SHARP") for nm, v in res.items()))
+    # K16b edge breaks where the fingers go (cart_check F7): a point 0.05 inside each convex corner along its bisector lies OUTSIDE
+    # the part only if the corner is broken (R0.3 needs 0.088, R0.2 0.059)
+    t0_, t1_ = Q["c10_tab_r"]
+    tz_ = Q["c10_tab_z"]
+    hr_, _, hz1_ = Q["c10_hook"]
+    e = 0.05 / _sq(2)
+    half = degrees(Q["c10_tab_len"] / t1_) / 2
+
+    def pol(r_, a_, z_):
+        return (r_ * cos(radians(a_)), r_ * sin(radians(a_)), z_)
+    corners = {"hook's lower inner edge": pol(hr_ + e, 90.0, tz_ + e), "tab's lower outer edge": pol(t1_ - e, 90.0, tz_ + e),
+               "hook's top inner edge (R0.2)": pol(hr_ + e, 90.0, hz1_ - e),
+               "end face / outer face": pol(t1_ - 0.035, 90.0 + half - degrees(0.035 / t1_), -32.5),
+               "end face / lower face": pol(68.2, 90.0 + half - degrees(0.035 / 68.2), tz_ + 0.035),
+               "end face / hook's inner face": pol(hr_ + 0.035, 90.0 - half + degrees(0.035 / hr_), -34.3)}
+    brk = {nm: not filled(*pt) for nm, pt in corners.items()}
+    R.add("K16b", "edge breaks on the tabs and hooks (probe 0.05 into each convex corner)", "%d of %d" % (sum(brk.values()), len(brk)), "all broken",
+          all(brk.values()), "; ".join("%s %s" % (nm, "broken" if v else "SHARP") for nm, v in brk.items()))
 
     # ---- K17 basket: r3 + the hook band only
     try:
@@ -411,9 +440,13 @@ def run(parts=None, D=None):
     tab_t = _probe(c10, 90.0, 66.9, 70.0, -35.0, -34.0)
     hk = _probe(c10, 90.0, 64.0, 66.4, -36.0, -32.0)
     room = hooks.distance(pack)
-    ok26 = abs(tab_t.xmax - Q["c10_tab_r"][0] - 2.5) <= 0.02 and abs(hk.zlen - 2.0) <= 0.02 and abs(67.0 - hk.xmin - 1.5) <= 0.02 and room >= 2.0
-    R.add("K26", "tab thickness; hook lip thickness and reach; fingernail room over the hook (to the potted pack)",
-          "%.2f; %.2f, %.2f; %.2f" % (tab_t.xmax - Q["c10_tab_r"][0], hk.zlen, 67.0 - hk.xmin, room), "2.5; 2.0, 1.5; >= 2.0", ok26)
+    tab_arc = c10.intersect(rect_profile(Q["c10_tab_r"][1] - 0.2, Q["c10_tab_r"][1] - 0.1, -33.0, -32.0).revolve())
+    tb = tab_arc.Solids()[0].BoundingBox() if tab_arc.Solids() else None
+    tlen = (tab_arc.Volume() / 2 / (0.1 * 1.0)) if tb else 0.0                      # arc length of one tab at r 69.25 (mean of the two)
+    ok26 = abs(tab_t.xmax - Q["c10_tab_r"][0] - 2.4) <= 0.02 and abs(hk.zlen - 2.0) <= 0.02 and abs(67.0 - hk.xmin - 1.5) <= 0.02 and room >= 2.0 and tlen >= 19.5
+    R.add("K26", "tab thickness (>= 2.0, brief 10.15); tab length at r 69.25; hook lip thickness and reach; fingernail room over the hook",
+          "%.2f; %.1f; %.2f, %.2f; %.2f" % (tab_t.xmax - Q["c10_tab_r"][0], tlen, hk.zlen, 67.0 - hk.xmin, room), "2.4; 20 less the end breaks; 2.0, 1.5; >= 2.0", ok26,
+          "cart_check F1: was 2.5 x 14 flat")
     chm = _probe(c10, A, 32.0, 34.0, Q["c10_cup_z"][1] - 0.31, Q["c10_cup_z"][1] - 0.29)
     ch_meas = Q["c10_cup_r"][1] - chm.xmax + 0.3
     R.add("K27", "cup's outer top chamfer (45 deg): radial depth at the top, from the radius 0.3 under the top", round(ch_meas, 3), "0.6 +-0.02", abs(ch_meas - 0.6) <= 0.02)
@@ -476,6 +509,69 @@ def run(parts=None, D=None):
     line = [l_ for l_ in hz.splitlines() if l_.startswith("height:")]
     R.add("H-1", "head height (python3 params.py): the cartridge is inside the lower lid, in no stack", line[0] if line else "?", "nominal 127.60 or lower",
           bool(line) and "nominal 127.60" in line[0], "worst case is the head package's (brief 10.15, 10.31 item 6)")
+    # ---- r4 corrections (cart_check.md, cart_geometry_audit.md; brief 10.39): one row per corrected finding, so that none comes back
+    from lib import Profile
+    import review.geom_tools as GT
+    # CG-1: the cap's neck under the shoulder and its roof, measured as the metal between the air on either side (a 20 deg sector)
+    sect = lambda r0, r1, z0, z1: rot(Profile("s").pt(r0, z0).pt(r1, z0).pt(r1, z1).pt(r0, z1).revolve(20.0, 0.0), 90.0)  # noqa: E731
+    air_up = sect(71.0, 76.0, -21.39, -20.6).cut(cap)                 # over the pad ledge, outside the body
+    air_bore = sect(69.25, 70.84, -23.0, -21.05).cut(cap)             # in the skirt's bore under the roof step
+    neck = air_up.distance(air_bore)
+    air_flat = sect(68.6, 69.3, -20.39, -19.6).cut(cap)               # over the flat (the nozzle ring's down stop)
+    air_roof = sect(67.7, 69.15, -21.3, -20.95).cut(cap)              # under the roof (the frame's up stop)
+    roof = air_flat.distance(air_roof)
+    R.add("FX-1a", "cap M-C01 neck under the shoulder (metal between the air over the pad ledge and in the skirt's bore)", round(neck, 3), ">= 0.8 (CNC_AL; audit CG-1)",
+          neck >= 0.8 - 1e-3, "r3 0.56: the body's outer face moved 71.2 -> 71.5 on the outside only (brief 10.39 item 1)")
+    R.add("FX-1b", "cap M-C01 roof between the flat (ring's down stop z -20.4) and the frame's up-stop roof (z -21.0)", round(roof, 3), "r3 0.60 kept; drawing remark 'confirm'",
+          abs(roof - 0.60) <= 0.02, "both faces carry a function: 0.8 is not reachable on the outside (brief 10.39 item 1, last sentence): LEAD TO NOTE")
+    cap_l = one("M-C01").shape
+    for pn, lim in (("S4", 0.0), ("M-C02", 0.0), ("M-K01", 0.0)):
+        if pn in by:
+            ov = _cv(cap_l, by[pn][0].shape)
+            dd = cap_l.distance(by[pn][0].shape)
+            R.add("FX-1c", "cap M-C01 (thicker neck) against %s %s: overlap; smallest distance" % (pn, by[pn][0].name), "%.4f mm3; %.3f" % (ov, dd), "0 mm3",
+                  ov <= 0.001, {"S4": "pads drawn squeezed on r 73.6 (r3 73.3)", "M-C02": "the ring's down stop (flat z -20.4) unchanged",
+                                "M-K01": "basket on the cord; hook band 3.0 under the shoulder"}[pn])
+    pads = by["S4"][0].shape
+    pb_ = rot(pads, -rd).Solids()[0].BoundingBox()
+    R.add("FX-1d", "pads S4 on the ledge: inner face to the neck's root tangent (r 72.0), outer face to the ledge's round (r 75.2)",
+          "%.2f; %.2f" % (pb_.xmin - 72.0, 75.2 - pb_.xmax), ">= 0; >= 0", pb_.xmin >= 72.0 - 1e-3 and pb_.xmax <= 75.2 + 1e-3)
+    for pn in ("M-D01", "M-H02", "M-H01"):
+        if pn in by:
+            dd = cap_l.distance(by[pn][0].shape)
+            R.add("FX-1e", "cap M-C01 to %s %s (smallest distance; the neck moved only at r 71.2 to 71.5, z -20.4 to -21.4)" % (pn, by[pn][0].name), round(dd, 3), "> 0",
+                  dd > 0.0)
+    # CG-2: no crescent slivers on the frame (web faces are arcs now); CG-6: no crack in the holding comb
+    A2 = GT.analyse_solid(one("M-C10").shape, rays=False)
+    R.add("FX-2", "frame M-C10: sliver faces (narrower than 0.05) and edges shorter than 0.05", "%d faces, %d edges" % (len(A2["sliver_faces"]), len(A2["small_edges"])),
+          "0, 0 (audit CG-2: 12 crescents)", not A2["sliver_faces"] and not A2["small_edges"],
+          "; ".join("%.3f at (%.1f, %.1f, %.1f)" % ((d_["width"],) + tuple(d_["at"])) for d_ in A2["sliver_faces"][:4]))
+    A6 = GT.analyse_solid(tools["M-X02c"].shape, rays=True)
+    g6 = min([g_["g"] for g_ in A6["gaps"]] or [99.0])
+    R.add("FX-6", "holding comb M-X02c: smallest gap (rays) and sliver faces", "%.3f; %d" % (g6, len(A6["sliver_faces"])), ">= 0.5 (MJF slot); 0 (audit CG-6: 0.018)",
+          g6 >= 0.5 - 1e-3 and not A6["sliver_faces"])
+    # F3: the strip at the bottom of each web notch is filled with potting: no open volume between the faces
+    zz0, zz1 = Q["pack_z"]
+    npr, npw = Q["pack_notch_pot"]
+    zone = [rot(box(npr - 0.5, Q["c10_ring_r"][0] - 0.05, -npw / 2, npw / 2, zz0 + 0.1, zz1 - 0.1), a) for a in Q["c10_spoke_ang"]]
+    strip = cut_all(fuse_all(zone[0], zone[1:]), [pack, c10])
+    R.add("FX-3", "web notches: open volume between media, potting and frame (r 63.0 to the bore, 11 wide, 0.1 inside each face)", round(strip.Volume(), 4), "0 mm3 (cart_check F3: 96 % open)",
+          strip.Volume() <= 0.01)
+    # F1: the tab's stress in the definition's pull case x 3, from the measured section (51 N on two tabs, pulled at the hook's middle)
+    sec_ = c10.intersect(rect_profile(66.5, 70.5, -32.25, -32.20).revolve()).intersect(box(-15, 15, 60, 75, -40, -20))
+    sb = sec_.BoundingBox()
+    A_ = sec_.Volume() / 0.05
+    t_ = sb.ymax - Q["c10_tab_r"][0] if sb.ymax > 0 else 0.0
+    L_ = A_ / t_ if t_ else 0.0
+    I_ = L_ * t_ ** 3 / 12.0
+    F_ = 51.0 / 2 * 3.0
+    ecc = (Q["c10_tab_r"][0] + t_ / 2) - 0.5 * (Q["c10_hook"][0] + Q["c10_tab_r"][0])
+    sig = F_ / A_ + F_ * ecc * (t_ / 2) / I_
+    R.add("FX-4", "finger tab in the pull case x 3 (25.5 N x 3 at the hook's middle): tension + bending on the measured section", "%.1f MPa (A %.1f mm2, %.2f x %.1f)" % (sig, A_, t_, L_),
+          "<= 12 MPa (brief 10.15 shock)", sig <= 12.0, "cart_check F1: 12.7 MPa on the r3-shaped 2.5 x 14 tab")
+    # K29 again with the arc notch bottom: media to the web's arc face, at the web's centre line and at its corners
+    R.add("FX-5", "web faces and pack notches are arcs (r 64.5 and 64.0): media to the web, smallest", round(d29, 3), "0.5 +-0.05 everywhere", abs(d29 - 0.5) <= 0.05)
+
     # tools
     for pn in ("M-X01", "M-X08", "M-X09", "M-X02c"):
         s = tools[pn].shape

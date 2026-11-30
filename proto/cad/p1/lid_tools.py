@@ -237,14 +237,21 @@ def press():
     t0, t1 = Q["c10_tab_r"]
     tl = Q["c10_tab_len"]
     tc = X2["tab_clear"]
-    hold = cut_all(hold, [rot(box(Q["c10_hook"][0] - tc, t1 + tc, -tl / 2 - tc, tl / 2 + tc, zf - h - 1.0, zf + 1.0), a) for a in Q["c10_tab_ang"]])
+    # r4 corrections (cart_check F1): the tabs are arcs 20 long with an R0.5 outer root (to r 69.9): the cut-outs are annular sectors
+    # from the hook's inner face less 1.0 to the root's edge plus 1.0, 1.0 longer than the tab at each end (about 22 long)
+    hr_ = Q["c10_hook"][0]
+    half = degrees(tl / t1) / 2 + degrees(tc / (hr_ - tc))
+    from lib import Profile
+    sec = Profile("tab cut-out").pt(hr_ - tc, zf - h - 1.0).pt(t1 + Q["c10_root_R"] + tc, zf - h - 1.0).pt(t1 + Q["c10_root_R"] + tc, zf + 1.0).pt(hr_ - tc, zf + 1.0)
+    hold = cut_all(hold, [sec.revolve(2 * half, a - half) for a in Q["c10_tab_ang"]])
     wt, wb, nd = P["comb_notch_w"], 0.6, 1.0
     cuts = []
     for y in bottoms:
         pts = [(y - wb / 2, zf - G - nd), (y + wb / 2, zf - G - nd), (y + wt / 2, zf + 0.01), (y - wt / 2, zf + 0.01)]
         prof = cq.Workplane("YZ").polyline(pts).close().extrude(200.0).translate((-100.0, 0, 0)).val()
         cuts.append(prof)
-    hold = hold.cut(compound(cuts).intersect(cylinder(Q["pack_r"] - Q["pack_pot_w"], zf - 5.0, zf + 1.0)))
+    # the fold notches end 0.5 inside the stencil slots' ends (r 64.0, slots to r 64.5): no crack or spike where they meet (audit CG-6)
+    hold = hold.cut(compound(cuts).intersect(cylinder(Q["pack_r"] - Q["pack_pot_w"] - 0.5, zf - 5.0, zf + 1.0)))
     hold = hold.clean() if hold.clean().isValid() else hold
     assert hold.isValid() and len(hold.Solids()) == 1, "holding comb: not one body (%d)" % len(hold.Solids())
     holder = Part("M-X02c", "press-holding-comb", "Holding comb (r4): ring on the cartridge frame's flange with cut-outs round the two tabs, two bars across "
@@ -269,7 +276,8 @@ def cartridge_tools():
     d, t = X1["d"], X1["t"]
     nw, nd = X1["notch"]
     g = cylinder(d / 2, 0.0, t)
-    g = cut_all(g, [rot(box(d / 2 - nd, d / 2 + 1.0, -nw / 2, nw / 2, -1.0, t + 1.0), a) for a in X1["notch_ang"]])
+    # r4 corrections: the notch's bottom is an arc r 64.0 (the knife follows it), so the pack's notch stands 0.5 off the web's arc face
+    g = cut_all(g, [rot(box(d / 2 - nd - 1.0, d / 2 + 1.0, -nw / 2, nw / 2, -1.0, t + 1.0).cut(cylinder(d / 2 - nd, -2.0, t + 2.0)), a) for a in X1["notch_ang"]])
     sx, sw, sd = X1["sight"]
     g = cut_all(g, [box(x - sw / 2, x + sw / 2, -d / 2 - 1.0, d / 2 + 1.0, t - sd, t + 1.0) for x in (-sx, sx)])
     out = {"M-X01": Part("M-X01", "disc-guide", "Filter-disc cutting guide (r4, home print): disc dia %.0f x %.0f, three notches %.0f x %.0f at 0/120/240 deg, "

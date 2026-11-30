@@ -52,9 +52,11 @@ def cap_profile():
     # the chimney's top inner corner is left square in the model: the three plug stops stand flush in it (drawing: break 0.2)
     la, lang = P["r4_lid"]["cap_chim_lead"]               # r4 (brief 10.32 item 7): lead-in on the chimney's top outer edge, 1.0 x 30 deg to the axis
     lr = la * tan(radians(lang))                           # 0.577 in radius
+    rn = P["r4_lid"]["cap_neck_r"]                        # r4 corrections (audit CG-1, brief 10.39 item 1): outer face 71.2 -> 71.5, neck 0.56 -> 0.82
+    assert abs(P["cap_flat"][1][1] - rn) < 1e-9 and abs(P["cap_ledge"][1][0] - rn) < 1e-9
     pts = [((c0, zc0), 0.2), ((c0, zc1), 0.0), ((c1 - lr, zc1), 0.0), ((c1, zc1 - la), 0.0), ((c1, -12.7), 0.5), ((40.0, -12.7), 0.0), ((42.0, -13.5), 0.0),
            ((68.8, floor(68.8)), 0.15), ((68.8, rz1), 0.0), ((68.8 - rd, rz1), 0.0), ((68.8 - rd, rz0), 0.0),      # land, then its relief (turned)
-           ((71.2, -20.4), 0.2), ((71.2, -21.4), 0.5), ((75.5, -21.4), 0.3),
+           ((rn, -20.4), 0.2), ((rn, -21.4), 0.5), ((75.5, -21.4), 0.3),
            ((75.5, -22.2), 0.3), ((73.0, -22.2), 0.5), ((73.0, -27.0), 0.3), ((70.85, -27.0), 0.2), ((70.85, -21.4), 0.2),
            ((69.2, -21.4), 0.2), ((69.2, -21.0), 0.2), ((67.6, -21.0), 0.2), ((67.6, -18.22), 0.5), ((42.0, -14.7), 0.0),
            ((38.0, -14.5), 0.0), ((c1, zc0), 0.0)]
@@ -281,30 +283,52 @@ def c10_web(a):
     zt_in, zt_out = C4["c10_web_top_z"]
     r_bore = C4["c10_ring_r"][0]
     z0 = C4["c10_ring_z"][0]
-    web = tab_solid(r_bore, w0, ww / 2, C4["c10_root_R"], z0, zt_in, overlap=w1 - r_bore + 0.3)
-    web = web.cut(box(C4["c10_spoke_r_out"], 70.0, -10.0, 10.0, zt_out, zt_in + 1.0))
+    web = tab_solid(r_bore, w0 - 0.5, ww / 2, C4["c10_root_R"], z0, zt_in, overlap=w1 - r_bore + 0.3)
+    # r4 corrections (audit CG-2): the web's inner face and its top step are arcs (r 64.5, r 66.6), as the spoke's revolved ends, so
+    # that no crescent sliver is left where they meet (was: planes x = 64.5 and x = 66.6)
+    web = web.cut(cylinder(w0, z0 - 1.0, zt_in + 1.0))
+    web = web.cut(rect_profile(C4["c10_spoke_r_out"], 70.0, zt_out, zt_in + 1.0).revolve())
     return rot(web, a)
 
 
 def c10_tab(a):
-    """Finger tab (r 67.0 to 69.5, z -35.3 to the flange) with its hook lip (r 65.5 to 67.0, z -35.3 to -33.3), as one outline
-    extruded 14.0 along the tangent: roots R0.5 at the tab's outer face under the flange and at the hook under the tab."""
+    """Finger tab with its hook lip, revolved as an arc (r4 corrections: cart_check F1, F7; audit CG-4; brief 10.39 item 2): tab r 67.0
+    to 69.4 (2.4 thick), z -35.3 to the flange, 20.0 long at its outer face; hook lip r 65.5 to 67.0, z -35.3 to -33.3. Roots R0.5 at
+    the tab's outer face under the flange (its round ends at r 69.9 on the flange: 1.1 to the basket ledge's edge cold) and at the
+    hook under the tab. Free edges R0.3 (along the arc in the outline; the two end faces' edges by a fillet), the hook's top inner
+    edge, on which the fingernail pulls, R0.2."""
     t0, t1 = C4["c10_tab_r"]
     tz = C4["c10_tab_z"]
     hr, hz0, hz1 = C4["c10_hook"]
     R = C4["c10_root_R"]
+    e3, e2 = C4["c10_tab_edge"]
     fz0, fz1 = C4["c10_flange_z"]
     r_bore = C4["c10_ring_r"][0]
     assert abs(hz0 - tz) < 1e-9
-    pts = [((hr, tz), 0.0), ((t1, tz), 0.0), ((t1, fz0), 0.0), ((t1 + 1.0, fz0), 0.0), ((t1 + 1.0, fz0 + 1.0), 0.0), ((r_bore, fz0 + 1.0), 0.0),
-           ((r_bore, fz0), 0.0), ((t0, fz0), 0.0), ((t0, hz1), R), ((hr, hz1), 0.0)]
+    pts = [((hr, tz), e3), ((t1, tz), e3), ((t1, fz0), R), ((t1 + 1.0, fz0), 0.0), ((t1 + 1.0, fz0 + 1.0), 0.0), ((r_bore, fz0 + 1.0), 0.0),
+           ((r_bore, fz0), 0.0), ((t0, fz0), 0.0), ((t0, hz1), R), ((hr, hz1), e2)]
     pr = Profile("tab")
     for (r, z), f in pts:
         pr.pt(r, z, f)
-    L = C4["c10_tab_len"]
-    w = pr.wire(plane="RZ")
-    s = cq.Workplane("XY").add(cq.Face.makeFromWires(w)).val()
-    tab = cq.Solid.extrudeLinear(s, V(0, L, 0)).translate(V(0, -L / 2, 0))
+    span = degrees(C4["c10_tab_len"] / t1)
+    tab = pr.revolve(span, -span / 2)
+    # edge breaks on the two end faces (radial planes): every edge of an end face that lies wholly under the flange
+    ends = []
+    for fc in tab.Faces():
+        if fc.geomType() != "PLANE":
+            continue
+        n = fc.normalAt()
+        if abs(n.z) > 1e-6:
+            continue
+        ends += [e for e in fc.Edges() if e.BoundingBox().zmax < fz0 - 0.05]
+    for sel in (ends, [e for e in ends if e.geomType() == "LINE"]):
+        try:
+            f_ = tab.fillet(e3, sel)
+            if f_.isValid() and len(f_.Solids()) == 1:
+                tab = f_
+                break
+        except Exception:  # noqa  (keep the sharp end edges if OCC refuses; the row K16b says which)
+            pass
     return rot(tab, a)
 
 
@@ -437,10 +461,15 @@ def build_pack(frame):
     # clip the media at its faces (dirty fold tips z -31.225, clean fold tips on the spokes' undersides, less the contact gap)
     media = sheet.intersect(cylinder(pr, z0 - h, z1 - G))
     nw, nd = C4["pack_web_notch"]
-    media = cut_all(media, [rot(box(pr - nd, pr + 1.0, -nw / 2, nw / 2, z0 - 2.0, z1 + 1.0), a) for a in C4["c10_spoke_ang"]])
+    # the notch's bottom is an arc r 64.0 (cut along M-X01's arc): 0.5 off the web's arc face everywhere (r4 corrections, audit CG-2/3)
+    notch = [rot(box(pr - nd - 1.0, pr + 1.0, -nw / 2, nw / 2, z0 - 2.0, z1 + 1.0).cut(cylinder(pr - nd, z0 - 3.0, z1 + 2.0)), a) for a in C4["c10_spoke_ang"]]
+    media = cut_all(media, notch)
     rp = pr - C4["pack_pot_w"]                             # 64.5
     r_bore = C4["c10_ring_r"][0]
-    pot = rect_profile(rp, r_bore - G, z0 + G, z1 - G).revolve().cut(frame)
+    pot = rect_profile(rp, r_bore - G, z0 + G, z1 - G).revolve()
+    # r4 corrections (cart_check F3): each notch is filled with potting to its bottom and past it, round the web: from r 63.5, 11 wide
+    npr, npw = C4["pack_notch_pot"]
+    pot = fuse_all(pot, [rot(box(npr, r_bore - G, -npw / 2, npw / 2, z0 + G, z1 - G), a) for a in C4["c10_spoke_ang"]]).cut(frame)
     xd, wd, hd = C4["pack_beads_dirty"]
     xc, wc, hc = C4["pack_beads_clean"]
     beads = []
