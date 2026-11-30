@@ -178,6 +178,47 @@ on the pitch envelopes at every glass, thread 3.43 to 4.41 turns.
 0.8 squeezed 0.75 between glass and nut (template D); G6 band on the collar (RL-2), 0.23 from the smallest hole at every glass;
 one M3 x 6 dog-point screw (1.5 key from below), tip 0.125 under the notch roof.
 
+**Round r4: the replaceable filter cartridge, the cap's lead-in and neck, the basket's hook band** (brief 10.16, 10.29, 10.32 item 7,
+10.34, 10.39; definition `proto/docs/r4/R4_cartridge.md` and `R4_cartridge_use.md` rev B; hand-over `proto/docs/r4/HANDOVER_cart.md`;
+independent check `proto/docs/r4/cart_check.md` and geometry audit `proto/docs/r4/cart_geometry_audit.md`, both corrected).
+Checked by `python3 r4_checks_cart.py` (rows measured on the solids, `out/r4_checks_cart.txt`), the STEP round trip
+`python3 review/r4_tools.py roundtrip lid_cartridge lid_basket` (12 parts, 0 FAILED) and of the four tools (0 FAILED), and pictures
+`review/r4_png/cart_*.png` (looked at). The aluminium frame M-C04, the band G7, the wrap G8, the carbon plug and the coring jig M-X04a/b are deleted.
+
+- **M-C10 cartridge frame** (MJF PA12, natural grey, undyed; order 4). What it is: the one printed part of the replacement cartridge, a
+  "top hat": ring r 67.2 to 68.4 (z -31.0 to -21.4; its top is the up stop, 0.40 under the cap's roof), flange dia 145.0 x 1.5 that lies on
+  the basket's ledge (1.50 overlap, 1.15 to the basket's bore), two lip ribs with the 0.9 groove for G11, two potting beads 0.6 on the
+  bore, three webs 8.0 wide (their inner face and top step are arcs r 64.5 and r 66.6, so the spokes meet them without slivers), three
+  spokes (2.0 x 5.5 at the cup, 8.0 x 2.2 at the web, 1.0 under the cap), a cup dia 66.5 (wall 1.0, 0.50 inside the chimney, 0.6
+  chamfer) with a floor grid, and **two finger tabs: arcs r 67.0 to 69.4 (2.4 thick) x 20 long, R0.5 outer root under the flange,
+  R0.3 free edges, hook lip 2.0 x 1.5 with R0.5 root and an R0.2 pull edge** (r4 correction, check F1 / audit CG-4: 9.4 MPa in the pull
+  case x 3, was 12.7). How it is held: it lies on the basket's ledge; the basket holds it up; nothing screws or snaps. Critical sizes:
+  flange dia 145.0 (cannot enter the skirt's bore dia 141.7: one way up), cup dia 66.5, the ring's top z -21.4, tab to the ledge's
+  edge 1.1 cold. Mass 15.4 g.
+- **M-C11 top grid** (MJF PA12 natural grey; order 4): dia 64.0 x 1.2, bonded on the cup with three dabs of DOWSIL 748 when the cartridge
+  is made; it is the cutting template of the two cloth discs. 0.7 g.
+- **G11 lip seal** (0.8 silicone sheet, cut round M-X08: dia 134.0 / 140.5): stretched 2.1 % into the groove; drawn folded on the
+  skirt's bore (65 deg); squeeze 0.75 in radius. 1.4 g.
+- **BP-05 pleat pack** (made by hand from glass-free polypropylene media; not ordered from its STEP): dia 134, 45 pleats at 3.0, 10 deep,
+  three notches 9 x 3 for the webs with **arc bottoms r 64.0** (cut along M-X01), **potted at the edge from r 64.5 and in each notch from
+  r 63.5, 11 wide, round the web** (r4 correction, check F3: the open strip at each notch is closed), four pitch beads (dirty face x +-30
+  2.5 x 1.0, clean face x +-13 2.0 x 1.0). 19 g (est.).
+- **BP-06 carbon**: honeycomb dia 64.0 x 15.5 between two 40-mesh stainless cloth discs dia 64.0 x 0.5, in the cup. 14 g (est.) + 7.2 g.
+- **M-C01 cap, r4 changes only:** the chimney's top outer edge has a lead-in 1.0 along the axis x 30 deg to the axis (0.58 radial; top
+  land r 33.75 to 34.67) for the drum's pilot sleeve; **the body's outer face under the flat moves from r 71.2 to r 71.5** (metal on the
+  outside only), so the skirt hangs on a neck 0.82 thick (was 0.56; audit CG-1). The roof over the frame stays 0.60 (both its faces
+  carry a function: the nozzle ring's down stop above, the frame's up stop below): the drawing asks the shop to confirm it. Chimney bore
+  dia 67.50 +0.10/0 on the drawing (check F5). 76.6 g (r3 76.4).
+- **S4 pads:** six pieces on the ledge, now on r 73.6 (r3 73.3), clear of the thicker neck's root.
+- **M-K01 basket, r4 change only:** a turned hook band dia 150.60 x 2.0 (0.65 proud, z -25.2 to -27.2, 3.0 under the cap's shoulder) for a
+  fingernail. 68.2 g.
+- **Tools:** M-X01 disc guide (home FDM, dia 134 x 3, three 9 x 3 notches with arc bottoms r 64.0, two sight grooves at x +-13); M-X02c
+  holding comb (MJF PA12): ring on the frame's flange, cut-outs (annular, about 22 long) round the two tabs with 1.0 of room, two bars with
+  2.5 stencil slots at x +-30; its fold notches end at r 64.0, 0.5 before the slots' ends (audit CG-6: no crack); M-X08 lip template and
+  M-X09 potting stand (home FDM).
+- Not drawn: the clean-face potting fillet, the three dabs under M-C11, the stop-gap pad disc. Process "FDM" of the home-printed tools has no
+  row in `fits.PROCESS` yet (audit CG-7: integration).
+
 **M-C01 cap with chimney** (`lid_cartridge.py`). Definition 4.5 profile with the chimney in one part; three ears 2.0 x 1.3 x 1.1
 with R0.3 lower corners; **three plain plug stops 5.5 wide, r 29.6 to the chimney wall, z 5.75 to 8.25, at 270/30/150 deg (the carbon plug's seat; no pockets, brief 10.12)**;
 land dia 137.60 with its 0.25 relief z -20.4 to -17.9; flat; pad ledge; skirt dia 146.0 with the cord groove (bottom dia 143.3);
@@ -189,14 +230,14 @@ Black on black: fill the marks with paint (assembly guide). Ears R0.5, keys R0.4
 **M-C02 nozzle ring (acetal, the only ring).** Profile of definition 4.6 with the snap bead (0.3 tall, 0.15 lead chamfer), 12 ribs 1.5
 wide on the sphere R 169.0 with R0.5 top edges, their outer ends on the crest's radius r 75.5. Bore 137.68 (brief 10.10), bead 137.30. The ring floats: in the model it sits on its six pads with the ribs on the glass.
 
-**S4, BP-06, G8.** Six 8 mm pads on the ledge, squeezed 1.0 (0.75 to 1.28 over the glass cases [L3]); carbon plug dia 66 x 19.5
+**S4, BP-06, G8 (r3; in r4 the pads are on r 73.6 and the carbon plug and G8 are deleted: see the r4 block above).** Six 8 mm pads on the ledge, squeezed 1.0 (0.75 to 1.28 over the glass cases [L3]); carbon plug dia 66 x 19.5
 with its 0.8 wrap, its top against the cap's three plug stops.
 
-**M-C04 filter frame.** Wall r 69.2 to 70.1, flange to r 73.0 (the G10 face, 0.02 above the basket's ledge in the model), band
+**M-C04 filter frame (r3; DELETED in r4, replaced by M-C10).** Wall r 69.2 to 70.1, flange to r 73.0 (the G10 face, 0.02 above the basket's ledge in the model), band
 groove 4.7 x 0.1, two comb bars 2.0 wide at y +-30, under the wall's bottom face and one body with it, with 40 plain slots 1.0 wide x 1.0 deep at the
 pack's bottom folds (RL-3; a dia 1.0 end mill; the last tooth 0.8). Mass 15.4 g.
 
-**BP-05 pleat pack, G7.** Modelled pleat by pleat: 46 pleats at 3.0, 10 deep, media 0.45, in the dia 138 disc; it sits in the
+**BP-05 pleat pack, G7 (r3; in r4 the pack is dia 134 in M-C10 and G7 is deleted).** Modelled pleat by pleat: 46 pleats at 3.0, 10 deep, media 0.45, in the dia 138 disc; it sits in the
 comb's notches without touching them. Band G7 in the groove, 0.05 a side in the skirt.
 
 **M-K01 basket, BP-28 mesh, S5 cord** (`lid_basket.py`, as the skeleton built it; turned with the cartridge). Bore 147.3, 116 slots

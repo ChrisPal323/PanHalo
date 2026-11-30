@@ -9,6 +9,7 @@ script gives, re-run here).
     python3 r4_checks_cart.py                    all rows -> out/r4_checks_cart.txt / .json, exit code 1 on a FAIL
     python3 r4_checks_cart.py --pictures before  pictures of the r3 parts into review/r4_png/cart_before_*.png
     python3 r4_checks_cart.py --pictures after   the same views of the r4 parts, sections, the founder's views
+    python3 r4_checks_cart.py --pictures fix     after the corrections: every view the independent check and the audit criticised
 """
 import os
 import sys
@@ -140,6 +141,58 @@ def pictures(stage):
         dz = 30.0 if p.pn == "BP-06" else off.get(p.pn, 0.0)
         ex.append((p.shape.translate(V(0, 0, dz)), COL.get(p.pn, (0.6, 0.6, 0.6, 1.0))))
     shot("cartridge_exploded", ex, 18, -60, "replacement cartridge, exploded: top grid M-C11, cloth, honeycomb, cloth, frame M-C10, lip G11, potted pack")
+    return out
+
+
+def pictures_fix():
+    """Pictures of every view the independent check and the geometry audit criticised, after the corrections (F-cart):
+    review/r4_png/cart_fix_*.png. The 'before' of each is the checker's own picture named in the title."""
+    import copy
+    from lib import rot
+    from params import P
+    parts, D = build(MODS + ["lid_tools"])
+    rd = P["nut_rot"]
+
+    def turned(ps, a):
+        q = []
+        for p in ps:
+            c = copy.copy(p)
+            c.shape = rot(p.shape, a) if p.shape is not None else None
+            q.append(c)
+        return q
+    cf = turned([p for p in parts if p.pn not in ("M-D01", "S7")], -rd)
+    out = []
+
+    def shot(name, its, *a, **k):
+        fpath = os.path.join(PNG, "cart_fix_" + name + ".png")
+        picture(its, fpath, *a, **k)
+        out.append(fpath)
+        print("picture", fpath)
+    frame = [p for p in cf if p.pn == "M-C10"]
+    fp = [p for p in cf if p.pn in ("M-C10", "BP-05")]
+    shot("tab_free_end", _its(frame), -25, 75, "after (before: check vc_28, audit cg_s2): finger tab 2.4 x 20 arc, R0.5 outer root, R0.3 edges",
+         centre=(0, 68.0, -33.0), half_w=13, below=True, tol=0.01, ang=0.05)
+    tf = turned(cf, -90.0)
+    shot("section_tab", _sec(tf, keep=("M-C10", "BP-05", "M-K01", "M-C01", "S5", "G11")), 0, -90,
+         "after (before: check vc_10, audit cg_s2): section through a tab: R0.5 root under the flange, 1.1 to the ledge",
+         centre=(68.5, 0, -32.0), half_w=6, aspect=0.75, tol=0.005, ang=0.03)
+    shot("web_notch_dirty", _its(fp), -70, -90, "after (before: check vc_26): web notch from the dirty face: potted to its bottom, no open strip",
+         centre=(64.5, 0, -31.0), half_w=9, below=True, tol=0.01, ang=0.05)
+    shot("web_notch_clean", _its(fp + [p for p in cf if p.pn == "M-C11"]), 60, -90, "after (before: check vc_27): web notch from the clean face",
+         centre=(64.5, 0, -21.0), half_w=9, tol=0.01, ang=0.05)
+    shot("web_spoke_top", _its(frame), 45, -60, "after (before: audit cg_04): web top step and spoke end both arcs r 66.6: no crescent",
+         centre=(66.0, 0, -21.2), half_w=4.5, tol=0.005, ang=0.03)
+    shot("web_spoke_under", _its(frame), -45, -60, "after (before: audit cg_05): web inner face and spoke root both arcs r 64.5: no crescent",
+         centre=(64.5, 0, -22.0), half_w=4.5, below=True, tol=0.005, ang=0.03)
+    shot("cap_neck_section", _sec(cf, keep=("M-C01", "M-C02", "S4", "M-C10", "G11", "M-K01", "S5")), 0, -90,
+         "after (before: audit cg_s6): cap neck 0.82 (outer face r 71.5), roof 0.60 kept; pads on r 73.6",
+         centre=(71.3, 0, -21.6), half_w=4.0, aspect=0.75, tol=0.005, ang=0.03)
+    comb = D["lid_tools"]["variants"]["M-X02c"]
+    import renders_simple as RS
+    shot("comb_slot_end", [(comb.shape, RS.colour(comb))], 60, -60, "after (before: audit cg_08): holding comb: fold notches end 0.5 before the slot's end",
+         centre=(30.0, 56.5, -31.5), half_w=5, tol=0.005, ang=0.03)
+    shot("comb_on_frame", [(comb.shape, RS.colour(comb))] + _its([p for p in parts if p.pn == "M-C10"]), -50, 60,
+         "after: holding comb on the frame: the cut-outs clear the longer tabs by 1.0", centre=(0, 0, -32.0), half_w=80, below=True)
     return out
 
 
@@ -572,6 +625,22 @@ def run(parts=None, D=None):
     # K29 again with the arc notch bottom: media to the web's arc face, at the web's centre line and at its corners
     R.add("FX-5", "web faces and pack notches are arcs (r 64.5 and 64.0): media to the web, smallest", round(d29, 3), "0.5 +-0.05 everywhere", abs(d29 - 0.5) <= 0.05)
 
+    # F2, F5: the order package carries the package's changes (order rows and drawing specs); they cannot silently go back
+    import lid_drawings
+    import order
+    SP = lid_drawings.specs()
+    c01 = " ".join(" ".join(map(str, r_)) for r_ in SP["M-C01"]["rows"])
+    k01 = " ".join(" ".join(map(str, r_)) for r_ in SP["M-K01"]["rows"])
+    okd = ("67.50 +0.10 / 0" in c01 and "30 deg" in c01 and "143.0" in c01 and "150.60" in k01 and "M-C04" not in SP)
+    R.add("DOC-1", "drawing specs: M-C01 lead-in, bore 67.50 +0.10/0, neck dia 143.0; M-K01 hook band dia 150.60; no M-C04", "ok" if okd else "missing", "all present",
+          okd, "cart_check F2, F5")
+    pns = [r_[0] for r_ in order.PARTS] + [r_[0] for r_ in order.TOOLS]
+    okr = all(p_ in pns for p_ in ("M-C10", "M-C11", "M-X01", "M-X08", "M-X09", "M-X02c")) and "M-C04" not in pns and "M-X04a" not in pns
+    rowc10 = [r_ for r_ in order.PARTS if r_[0] == "M-C10"]
+    okr = okr and bool(rowc10) and rowc10[0][8] == 4 and "UNDYED" in rowc10[0][6]
+    R.add("DOC-2", "order rows: M-C10, M-C11 (MJF natural grey, 4 each), home-print M-X01/M-X08/M-X09, M-X02c; no M-C04, no M-X04", "ok" if okr else "missing", "all present",
+          okr, "cart_check F2")
+
     # tools
     for pn in ("M-X01", "M-X08", "M-X09", "M-X02c"):
         s = tools[pn].shape
@@ -595,6 +664,7 @@ def run(parts=None, D=None):
 if __name__ == "__main__":
     a = sys.argv[1:]
     if "--pictures" in a:
-        pictures(a[a.index("--pictures") + 1])
+        st_ = a[a.index("--pictures") + 1]
+        pictures_fix() if st_ == "fix" else pictures(st_)
         sys.exit(0)
     sys.exit(run().report())

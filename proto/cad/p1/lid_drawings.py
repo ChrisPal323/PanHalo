@@ -273,6 +273,20 @@ def rim_notes(pn):
                 "TAPER AND PLUG TAPS ARE NOT ACCEPTABLE (thread mill or bottoming tap). Quote: confirm the method and the 0.80 least wall."]
     return []
 
+def cart_notes(pn):
+    """Notes of the cartridge package's two machined parts, issue C (round r4; R4_cartridge.md rev B; brief 10.32 item 7, 10.34 item 3,
+    10.39 item 1; cart_check F5)."""
+    if pn == "M-C01":
+        return ["Drawing issue C (round r4) replaces issue B: chimney top outer edge chamfer 1.0 x 30 deg (row A); chimney bore dia 67.50 +0.10/0 (row A); "
+                "neck under the shoulder thickened on the outside to dia 143.0 (row E). Nothing else changes.",
+                "Thin ring, intended (r3 shape): the roof over the cartridge is 0.60 thick between the flat z -20.4 and the roof z -21.0, from r 68.55 to 69.2. "
+                "Please confirm you can turn it (both faces carry a function and cannot move)."]
+    if pn == "M-K01":
+        return ["Drawing issue C (round r4) replaces issue B: a turned hook band dia 150.60 0/-0.1 x 2.0 on the rim's outside, z -25.2 to -27.2 (row F). "
+                "Nothing else changes; the basket has no notch at its rim top other than the three key notches."]
+    return []
+
+
 def specs():
     th = P["thread"]
     from math import cos as _c, radians as _r, sin as _s
@@ -410,14 +424,18 @@ def specs():
                       dims=[("h", (33.75, 8.25), (35.25, 8.25), 1.2, "1.5")], widths=[1.15, 1.15, 0.9],
                       balloons=[("A", (35.25, 2.0)), ("B", (36.0, -10.5)), ("C", (32.1, 6.6), 1), ("D", (68.8, -18.5)), ("E", (73.0, -26.5), 0, (20, -16)), ("F", (71.9, -25.2), 0, (-26, -14)),
                                 ("G", (74.0, -23.2), 1), ("H", (65.0, -16.6)), ("H", (-62.5, -18.0), 2, (-30, 10))],
-                      rows=[("A", "Chimney outside, r 33.75-35.25, z -13.75 to 8.25", "dia 70.50", "0 / -0.05"),
+                      rows=[("A", "Chimney outside, r 33.75-35.25, z -13.75 to 8.25; its top outer edge chamfered 1.0 (along the axis) x 30 deg to the axis "
+                                  "(0.58 on the radius; top land r 33.75 to 34.67) for the drum's pilot sleeve (r4); chimney BORE dia 67.50 +0.10 / 0, same set-up",
+                             "dia 70.50", "0 / -0.05; chamfer +-0.1 x +-1 deg"),
                             ("B", "3 ears machined at 45/165/285 deg: 2.0 wide x 1.3 high (z -11.1 to -9.8) x 1.1 proud (to r 36.35), lower corners R0.3", "-",
                              "ear underside to the pad ledge (z -21.4): +-0.05; flank-to-chimney corners R%.1f max (cutter dia %.0f)" % (
                                  P["cap_root_R"]["ear"], 2 * P["cap_root_R"]["ear"])),
-                            ("C", "3 plug stops inside the chimney top at 30/150/270 deg: 5.5 wide, from r 29.6 to the chimney wall, z 5.75-8.25 (the carbon plug's seat)", "5.5 wide",
+                            ("C", "3 plug stops inside the chimney top at 30/150/270 deg: 5.5 wide, from r 29.6 to the chimney wall, z 5.75-8.25 (they back up the cartridge's top grid)", "5.5 wide",
                              "underside z 5.75 +-0.1; milled from above; corners to the wall R%.1f" % P["cap_root_R"]["stop"]),
                             ("D", "Land (ring seat) from the slot floor down to z -17.9; below it a turned relief 0.25 deep down to the flat at z -20.4", "dia 137.60", "0 / -0.05"),
-                            ("E", "Skirt outside, down to z -27.0; skirt bore dia 141.7 +0.1/0", "dia 146.0", "0 / -0.1"),
+                            ("E", "Skirt outside, down to z -27.0; skirt bore dia 141.7 +0.1/0. Neck (r4): the body's outer face between the flat (z -20.4) and the "
+                                  "pad ledge (z -21.4) is dia 143.0 (r3 142.4), root R0.5: 0.82 of metal over the bore's top corner. Roof over the frame: 0.60 "
+                                  "between the flat and the roof z -21.0 (r 68.55 to 69.2): please confirm", "dia 146.0", "0 / -0.1; dia 143.0 +-0.05"),
                             ("F", "Cord groove 2.2 wide, centre z -25.2, turned right across the key ring", "bottom dia 143.3", "+-0.05"),
                             ("G", "3 keys 1.0 wide out to r 74.2, z %.1f to -22.2 (their underside is the cord groove's top face), at 30/150/270 deg (milled from below)"
                              % (P["cord_groove"][2] + P["cord_groove"][0] / 2), "-", "flank-to-skirt corners R%.1f, R1.0 at most" % P["cap_root_R"]["key"]),
@@ -435,25 +453,13 @@ def specs():
                             ("B", "Bore", "dia 137.68", "+0.05 / 0 (sized for acetal at 15 C, brief 10.10)"),
                             ("C", "Snap bead at the bore's lower edge, 0.3 tall", "inside dia 137.30", "+-0.05"),
                             ("D", "Bottom flat to the rib tips", "-", "+-0.1")]),
-        "M-C04": dict(views=[(95.0, (60, 75), (-33, -20)),
-                             (("y", 30.0, "Cut along a comb bar (plane y = 30), +x end: slots, last tooth, bar under the wall"), (49, 72), (-34, -27))],
-                      plan=True, qty=4, colour="clear", gate=False,
-                      material="aluminium 6061-T6", process="JLCCNC CNC turning and milling",
-                      dims=[("v", (73.0, -31.0), (73.0, -30.0), 1.5, "1.0"), ("h", (57.0, -30.0), (58.0, -30.0), 0.8, "1.0", 1), ("h", (59.0, -30.0), (59.8, -30.0), 0.8, "0.8", 1),
-                            ("v", (51.5, -31.0), (51.5, -30.0), -1.2, "1.0", 1)],
-                      balloons=[("A", (71.5, -31.0)), ("B", (70.05, -24.0)), ("C", (55.0, -31.5), 1, (0, -26))],
-                      rows=[("A", "Flange underside (the G10 face on the basket's ledge)", "flat 0.1", "-"),
-                            ("B", "Band groove on the outside, z -26.2 to -21.5", "4.7 x 0.1 deep", "+-0.03 on the depth"),
-                            ("C", "Two comb bars 2.0 wide at y +-30. Lower strip z -32.0 to -31.0 over the whole length: it passes under the wall's bottom face and ends "
-                                  "flush with the wall's outside (r 70.1). Upper strip z -31.0 to -30.0 between x = -59.8 and +59.8, with 40 slots at x = -58.5 + 3k",
-                             "slots 1.0 wide x 1.0 deep", "dia 1.0 end mill; +0.1 / 0 wide; the tooth after the last slot is 0.8; beyond it the bar's top is the wall's bottom plane"),
-                            ("", "Wall r 69.2-70.1, z -31.0 to -21.4", "-", "-")]),
         "M-K01": dict(views=[(90.0, (0, 78), (-45, -17)), (90.0, (66, 77), (-39, -20.5)), (30.0, (66, 77), (-39, -20.5))], widths=[1.5, 0.75, 0.75],
                       plan=True, qty=2, colour="clear", gate=False,
                       material="aluminium 6061-T6", process="JLCCNC CNC turning, 116 slots milled from above",
                       dims=[("h", (73.65, -22.5), (74.65, -22.5), 0.8, "1.0", 1)],
                       balloons=[("A", (73.65, -28.0), 0, (-30, 10)), ("B", (45.0, -40.0)), ("A", (73.65, -28.0), 1, (-34, 6)), ("C", (73.4, -23.9), 1, (-34, 4)),
-                                ("E", (72.3, -33.5), 1, (-26, -22)), ("D", (74.2, -24.0), 2, (-34, 16)), ("E", (72.3, -33.5), 2, (-26, -22))],
+                                ("E", (72.3, -33.5), 1, (-26, -22)), ("D", (74.2, -24.0), 2, (-34, 16)), ("E", (72.3, -33.5), 2, (-26, -22)),
+                                ("F", (75.3, -26.2), 1, (16, -10))],
                       rows=[("A", "Bore (plain, line to line with the cord)", "dia 147.3", "+0.1 / 0"),
                             ("B", "116 radial slots in the cone, milled from above", "1.5 wide", "+-0.1; 1.0 above the dish floor, 0.9 below the bend"),
                             ("C", "Detent bead on 3 arcs of 10 mm at 90/210/330 deg, 0.4 high, 45 deg flanks, z -24.4 to -23.4", "-",
@@ -461,6 +467,8 @@ def specs():
                             ("D", "3 key notches through the wall at 30/150/270 deg, from the rim top", "1.3 x 2.0", "+0.1 / 0 wide"),
                             ("E", "Ledge lip r 71.0 to 73.65, z -32.05 to -31.05; the space under it down to the flange is a turned undercut", "-",
                              "internal grooving tool (lathe)"),
+                            ("F", "Hook band on the rim's outside (r4), turned in the rim's set-up: z -25.2 to -27.2 (2.0 wide), 0.65 proud; upper (pull) edge "
+                                  "broken 0.1, lower edge 0.2", "dia 150.60", "0 / -0.1; width +-0.1"),
                             ("", "Wall 1.0; rim top z -22.5; dish underside z -43.0", "-", "-")]),
     }
 
@@ -535,6 +543,7 @@ def drawing(pn, parts_by_pn, spec, frames=None):
         notes.append("Custom thread M87.6 x 1.5, external 6g / internal 6H, pitch diameter reduced (external) / enlarged (internal) by 0.10 mm before anodising. "
                      "Please confirm you can thread-mill this diameter and pitch. Type II anodise, not hardcoat. Thread grease on assembly: silicone-free PTFE.")
     notes += rim_notes(pn)                                 # M-D02, M-D05: drawing issue C (round r4)
+    notes += cart_notes(pn)                                # M-C01, M-K01: drawing issue C (round r4, cartridge package)
     if pn == "M-H02":
         notes.append("CAD corrections L-1 (the spokes rise into the underside outboard of r 43.95) and L-2 (the lumps' holes go on through the thread) are in the STEP file.")
         notes.append("The L-slots in the STEP file are the volumes the cutters sweep (keyseat cutter dia %.1f x %.1f, entry end mill R1.1): "
@@ -616,7 +625,6 @@ SHEET_NOTES = {
                "while you run the knife round it."],
     "M-X03D": ["Template D for G2 (nut gasket 0.8, McMaster 86465K21 measured 0.70 to 0.90)."],
     "M-X03E": ["Template E: the mesh sleeve's development from the basket's cone, with a 5 mm overlap at the seam; cut two layers of 40-mesh 304."],
-    "M-X01": ["Disc dia 138: lay it on the folded pack in its holding comb and knife round it."],
     "M-X06a": ["Hub spanner: the three notches fit the hub's lugs (20 deg in 21 deg); handle hole dia 6 at r 130 (a cord loop to hang it up)."],
     "M-X06b": ["Nut key. Flat pattern shown: the tongue (20 x 60 from the disc edge) is bent 50 deg DOWN along the disc edge (r 64), inside radius 2.0, +-0.3 deg "
                "[JLCCNC one bend], or by the customer in a vice. Six holes dia 3.6 on r 58 at 0 + 60k deg; centre opening dia 78."],

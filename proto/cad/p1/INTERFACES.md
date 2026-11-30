@@ -2,6 +2,26 @@
 
 **Review (28 November 2026, late; single review, corrections by the reviewer, no second check):** `review/REVIEW.md`. It changes: fan board J5 link plug and J3 wire link modelled (brief 10.13 item 1); M-T01 skin relief 0.30 over the wheel (r 26.2-40.8, flat z 25.56) and crush ribs from z 25.56; pack - wire route and the head board's fitting order (board tilted 60 deg on its back edge); carbon plug = two 67 mm pad discs, coring jig M-X04 not ordered; no M2 nut fall-back on M-FW03; ruler check on the button cap. Open before ordering: motor screw pattern (hat, hub cup), Jauch wire gauge (pack).
 
+## Round r4: cartridge (30 November 2026; brief 10.16, 10.29, 10.32 item 7, 10.34, 10.39; package "cart": `lid_cartridge.py`, `lid_basket.py`, `lid_tools.py`)
+
+Definition `proto/docs/r4/R4_cartridge.md` and `R4_cartridge_use.md` rev B; checks `r4_checks_cart.py` (`out/r4_checks_cart.txt`);
+hand-over `proto/docs/r4/HANDOVER_cart.md`; independent check `proto/docs/r4/cart_check.md` and geometry audit
+`proto/docs/r4/cart_geometry_audit.md`, both corrected (F-cart). Parts: M-C10 frame, M-C11 top grid, G11 lip, BP-05 pack, BP-06 honeycomb +
+two cloth discs (new); M-C01 cap (lead-in, thicker neck), M-K01 basket (hook band), S4 pads (r 73.6) changed; M-C04, G7, G8, the carbon plug and
+M-X04a/b deleted; tools M-X01, M-X02c changed, M-X08, M-X09 new. No fastener in this package.
+
+| Interface | With | Numbers (measured on the solids unless "calc") |
+|---|---|---|
+| Drum's pilot sleeve onto the cap's chimney | package "joint" (M-F02, `puck_drum.py`) | chimney top z 8.25, outside dia 70.50; lead-in 1.0 axial x 30 deg (0.58 radial), top land r 33.75 to 34.67 (row LI-1). The sleeve lowered 1.0 to 1.5 off centre in 8 directions always lands on the 30 deg face (cart_check, `check/cart/vc_pilot.txt`). Cap = r3 less 61.7 mm3 at the lead-in plus 0.3 on the neck's outer face (rows LI-2, FX-1a) |
+| Cap on the clamp nut and hub | package "joint" (M-H02, M-H01, G1) | the cap hangs on the nut as in r3 (turned with it, 5 deg); its neck change lies at r 71.2 to 71.5, z -20.4 to -21.4, under the nozzle ring, away from the nut and hub (rows FX-1e). Cartridge parts to the nut 2.25, to the hub 2.20 (cart_check) |
+| Nozzle ring and pads | M-C02, S4 (this package) | the ring's down stop (flat z -20.4) unchanged; pads drawn on r 73.6 (r3 73.3), squeezed 1.0, inner face 0.1 outside the neck's root tangent r 72.0 (row FX-1d); cap to ring overlap 0 (row FX-1c) |
+| Glass | M-D01 (package "rim") | the cartridge and basket touch nothing of the glass; the nozzle ring's ribs on the glass as r3; cap to glass row FX-1e |
+| Air path, clean side | head and fan (packages "joint", "head") | carbon face 32.67 cm2 (r3 33.65, -2.9 %, ruled 10.29 item 5); plenum entry net of spokes AND clean pitch beads: rows K12a/b/c (see the hand-over: two figures wait for the lead, cart_check F4); basket slots 12.89 cm2 unchanged (the smallest section of the branch) |
+| Basket on the cap | M-K01, S5 (this package) | basket = r3 + the hook band (row K17); band dia 150.60 x 2.0, 3.0 under the cap's shoulder (HB-1, HB-2); flange of M-C10 on the ledge 1.50, tabs 1.1 cold from the ledge's edge with the R0.5 root (K10a) |
+| Height | the whole lid (brief 10.15) | the cartridge is in no stack: `params.py` nominal 127.60 (row H-1) |
+| Order and purchase (not this package's files) | order package, purchase list | M-C10 and M-C11: JLC3DP MJF PA12 natural grey (undyed), 4 each; M-C01 and M-K01: drawing issue C (lead-in, bore 67.50 +0.10/0, neck dia 143.0, roof 0.60 "confirm"; band dia 150.60); M-X01, M-X08, M-X09 home prints; media, DOWSIL 748, honeycomb dia 64.0 x 15.5, cloth, 0.8 silicone sheet: purchase list lines (documents job) |
+| Shared files (integration) | `part_style.py`, `revision.py`, `checks.py` L12/L14/L16 and the carbon-face row, `lid_checks.py` flow rows, `fits.PROCESS` "FDM" | exact changes: `HANDOVER_cart.md` section 7 (and its r4 corrections section); `revision.py` r4 entries also rename the drawings' `_r3` files and give the title block "r4 / issue C"; then re-run `python3 lid_drawings.py M-C01 M-K01` |
+
 ## Round r4: rim (30 November 2026; brief 10.18 item 2, 10.23, 10.30; package "rim": `lid_rim.py`, `lid_glass.py`)
 
 Definition `proto/docs/r4/R4_rim.md` rev B; checks `r4_checks_rim.py` (63 rows); hand-over `proto/docs/r4/HANDOVER_rim.md`; independent

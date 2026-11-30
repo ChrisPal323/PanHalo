@@ -87,14 +87,18 @@ PARTS = [
      "3 x M3-6H in the lumps from below, to the depth drawn (drawing issue B, 29 Nov 2026).",
      ["Look: three L-slots open and deburred; six posts straight; three sight notches on the lip.",
       "Try: runs onto the hub by hand; the M3 x 6 set screw runs into each lump by hand."], GATE_G3),
-    ("M-C01", "cap", "Cartridge cap with chimney, 3 ears, 3 plug stops, cord groove, 3 keys, engraved marks and LOCK", CNC,
+    ("M-C01", "cap", "Cartridge cap with chimney (1.0 x 30 deg lead-in on its top outer edge), 3 ears, 3 plug stops, cord groove, 3 keys, engraved marks and LOCK", CNC,
      "CNC turning and milling, four set-ups", "aluminium 6061-T6 bar dia 155 x 40 (or plate)", "black", "Type II anodise, NO bead blasting", 2,
      ["out/step/P1_M-C01_cap_r2.step", "drawings/P1_M-C01_cap_r2.pdf"],
      REMARK_AL % "black" + " Engraving (3 lines, LOCK, arrow): single passes of a dia 0.5 cutter, 0.3 deep, before anodising; the cutter paths "
-     "are in the STEP (drawing issue B, 29 Nov 2026).",
+     "are in the STEP. Round r4 (drawing issue C, 30 Nov 2026): chimney top outer edge chamfer 1.0 along the axis x 30 deg to the axis; chimney "
+     "bore dia 67.50 +0.10/0, turned in the same set-up as the chimney's outside dia 70.50 0/-0.05; body outer face under the flat dia 143.0 +-0.05 "
+     "(R0.5 to the pad ledge). Thin ring, intended: the roof over the cartridge is 0.60 thick (between the flat z -20.4 and the roof z -21.0, r 68.55 "
+     "to 69.2): please confirm you can turn it.",
      ["Look: three ears and three keys present; three engraved lines, and beside the line at 180 deg the word LOCK with an arrow, on the flat ring "
       "outside where the nut's lip will be. Fill the lines, the word and the arrow with a white paint marker or nail varnish and wipe the face: "
       "black on black they hardly show through the glass.", "Ruler: skirt about 146 across.",
+      "Look (r4): a narrow bright-edged bevel all round the chimney's top outer edge (the drum's pilot sleeve finds it).",
       "Try: the chimney slides into the hub's well; in the bare nut the ears drop into the detent and the three lines meet the nut's three notches."], GATE_G3),
     ("M-C02", "nozzle-ring", "Nozzle ring 2.0 mm, acetal, 12 ribs", CNC, "CNC turning and milling (plastic)", "acetal copolymer POM-C",
      "black (or natural)", "as machined", 2, ["out/step/P1_M-C02_nozzle-ring_r2.step", "drawings/P1_M-C02_nozzle-ring_r2.pdf"],
@@ -103,15 +107,38 @@ PARTS = [
      "drawn, do not thicken it, confirm you can hold it. Untoleranced sizes ISO 2768-m.",
      ["Look: 12 ribs all the same, lip edge unbroken all round; read the inspection report's rib heights (2.00 +-0.05).",
       "Try: it snaps over the cap's land and turns freely."], GATE_G3),
-    ("M-C04", "filter-frame", "Filter frame with two comb bars (40 slots 1.0 wide each)", CNC, "CNC turning and milling", "aluminium 6061-T6", "clear",
-     "Type II anodise, NO bead blasting", 4, ["out/step/P1_M-C04_filter-frame_r2.step", "drawings/P1_M-C04_filter-frame_r2.pdf"],
-     REMARK_AL % "clear" + " Comb slots 1.0 wide x 1.0 deep (dia 1.0 end mill). The bars pass under the wall's bottom face and are one piece "
-     "with it (drawing issue B, 29 Nov 2026).",
-     ["Look: two comb bars with 40 slots each, joined to the frame under its wall at both ends (push a bar with a finger: it does not move); "
-      "flange flat (lay it on the table: it does not rock).", "Try: slides into the cap's skirt by hand."], ""),
-    ("M-K01", "basket", "Basket: cone with 116 slots, bead arcs, key notches", CNC, "CNC turning, slots milled from above", "aluminium 6061-T6",
-     "clear", "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-K01_basket_r2.step", "drawings/P1_M-K01_basket_r2.pdf"], REMARK_AL % "clear",
-     ["Look: 116 slots all open and even; three bead arcs; three key notches.", "Ruler: about 149 across."], ""),
+    # M-C04 filter frame: DELETED in round r4 (R4_cartridge.md rev B; brief 10.29): replaced by the printed cartridge frame M-C10 below.
+    ("M-K01", "basket", "Basket: cone with 116 slots, bead arcs, key notches, turned hook band on the rim (r4)", CNC, "CNC turning, slots milled from above", "aluminium 6061-T6",
+     "clear", "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-K01_basket_r2.step", "drawings/P1_M-K01_basket_r2.pdf"],
+     REMARK_AL % "clear" + " Round r4 (drawing issue C, 30 Nov 2026): a hook band on the rim's outside, dia 150.60 0/-0.1, 2.0 wide (z -25.2 to "
+     "-27.2), turned in the same set-up as the rim; upper edge broken 0.1, lower edge 0.2. Nothing else changes.",
+     ["Look: 116 slots all open and even; three bead arcs; three key notches; a narrow raised band round the outside of the rim, 3 mm under its top.",
+      "Ruler: about 149 across (151 over the band).", "Try: a fingernail catches under the band's upper edge."], ""),
+    ("M-C10", "cartridge-frame", "Replacement filter cartridge frame: ring with flange, lip ribs, three webs and spokes, cup with floor grid, two hook tabs",
+     JLC3DP, "MJF", "PA12 (PA12-HP or PA12S-HP)", "natural grey, UNDYED (black accepted only if the form offers no natural)", "as printed", 4,
+     ["out/step/P1_M-C10_cartridge-frame_r2.step"],
+     "MJF PA12, natural grey, NOT dyed (it is near food; brief 10.29 item 10); standard finish as printed (no polishing, no painting, no coating). "
+     "Keep every slot and opening open as modelled (cup floor grid, notches, the 0.9 lip groove); do not add drain holes. Tolerance +-0.3 as standard "
+     "(round r4, R4_cartridge.md rev B, 30 Nov 2026). Quantity 4: three cartridges and one to practise on.",
+     ["Look: one piece; three spokes and the cup whole; the two hook tabs whole, their edges rounded; the lip groove open all round.",
+      "Try: it lies on the basket's ledge inside the basket without touching the wall; the cup enters the cap's chimney from below."], ""),
+    ("M-C11", "cartridge-top-grid", "Cartridge top grid dia 64.0 x 1.2: rings, hub, three bars, three tabs (bonded on the cup when the cartridge is made)",
+     JLC3DP, "MJF", "PA12 (PA12-HP or PA12S-HP)", "natural grey, UNDYED", "as printed", 4, ["out/step/P1_M-C11_cartridge-top-grid_r2.step"],
+     "MJF PA12, natural grey, NOT dyed; as printed. Small flat part 64 x 64 x 1.2: keep it flat (lay it flat in the build). Order together with "
+     "M-C10 (round r4, 30 Nov 2026).",
+     ["Look: flat (lies on the table without rocking); three tabs whole.", "Try: it drops into the top of M-C10's cup with its tabs in the three notches."], ""),
+    ("M-X01", "disc-guide", "Filter-disc cutting guide (assembly aid): disc dia 134 x 3, three notches 9 x 3 with arc bottoms, two sight grooves",
+     "home print (FDM): not ordered", "FDM, any 0.4 nozzle printer", "PLA or PETG", "any", "as printed", 1, ["out/step/P1_M-X01_disc-guide_r2.step"],
+     "Not ordered: print it at home, flat on the bed, grooves up; 0.2 layers, 3 walls, 20 % infill (est.). Round r4: replaces the r3 laser-cut "
+     "aluminium guide dia 138.", ["Ruler: 134 across; three notches 9 wide."], ""),
+    ("M-X08", "lip-template", "Lip template (assembly aid): ring 134.0 / 140.5 x 3 for cutting the lip seal G11", "home print (FDM): not ordered",
+     "FDM, any 0.4 nozzle printer", "PLA or PETG", "any", "as printed", 1, ["out/step/P1_M-X08_lip-template_r2.step"],
+     "Not ordered: print it at home, flat; 0.2 layers, 3 walls (est.). The knife runs round both edges on the 0.8 silicone sheet.",
+     ["Ruler: 140.5 outside, 134 inside."], ""),
+    ("M-X09", "potting-stand", "Potting stand (assembly aid): tube r 67.3 to 68.3, 32 tall, on a base dia 160: carries the frame by its ring while the pack is potted",
+     "home print (FDM): not ordered", "FDM, any 0.4 nozzle printer", "PLA or PETG", "any", "as printed", 1, ["out/step/P1_M-X09_potting-stand_r2.step"],
+     "Not ordered: print it at home, base on the bed; 0.2 layers, 3 walls, 15 % infill (est.).",
+     ["Try: the frame M-C10 stands on the tube upside down on its ring's top face; the cup and spokes are free inside."], ""),
     ("M-T02", "hat", "Hat: motor pocket, 3 posts M3 blind, lead slot (one file, published motor height)", CNC, "CNC turning and milling",
      "aluminium 6061-T6 bar dia 55", "black", "Type II anodise, NO bead blasting; seat, post tops and threads masked", 2,
      ["out/step/P1_M-T02_hat_r2.step", "drawings/P1_M-T02_hat_r2.pdf"],
@@ -222,7 +249,6 @@ HOME_PRINT = {   # brief 10.14 items 1 and 2: parts the founder may print on his
 }
 
 TOOLS = [   # assembly aids of the lower lid (made, not bought; the brief puts no bought tools on the list)
-    ("M-X01", "disc-guide", "Filter-disc cutting guide dia 138", SHEET, "aluminium 5052, 1.5 mm", 1, "dxf"),
     ("M-X03A", "template-A", "Template A (pan silicone S1)", SHEET, "aluminium 5052, 1.5 mm", 1, "dxf"),
     ("M-X03B", "template-B", "Template B (seat gasket S2 and its shim ring)", SHEET, "aluminium 5052, 1.5 mm", 1, "dxf"),
     ("M-X03C", "template-C", "Template C (hub gasket G1), a plain ring without pin holes", SHEET, "aluminium 5052, 1.5 mm", 1, "dxf"),
@@ -232,9 +258,9 @@ TOOLS = [   # assembly aids of the lower lid (made, not bought; the brief puts n
     ("M-X06b", "nut-key", "Nut key (one bend 50 deg)", SHEET, "stainless 304, 2.0 mm", 1, "dxf+step"),
     ("M-X02a", "press-female", "Pleating press, female comb", JLC3DP, "PA12", 1, "step"),
     ("M-X02b", "press-male", "Pleating press, male comb", JLC3DP, "PA12", 1, "step"),
-    ("M-X02c", "press-holding-comb", "Pleating press, holding comb", JLC3DP, "PA12", 1, "step"),
-    # M-X04a / M-X04b carbon coring jig: NOT ordered [REVIEW R-4; brief 10.13 item 2]: the first build's carbon plug is two
-    # 67 mm discs of a 10 mm carbon pad cut with scissors (no hole saw); the jig is only for the later honeycomb upgrade.
+    ("M-X02c", "press-holding-comb", "Pleating press, holding comb for the cartridge frame M-C10 (r4: ring on the flange, cut-outs round the two tabs, two stencil slots)", JLC3DP, "PA12", 1, "step"),
+    # M-X04a / M-X04b carbon coring jig: DELETED in round r4 (the honeycomb disc comes cut to dia 64.0 x 15.5 by its maker; brief 10.34 item 5 b).
+    # M-X01 disc guide, M-X08 lip template, M-X09 potting stand: home prints, listed in PARTS above (round r4).
 ]
 
 
