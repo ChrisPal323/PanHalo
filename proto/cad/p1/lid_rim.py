@@ -263,6 +263,29 @@ def bay_tool(a):
     return slot_tool(a - DA_BC, a + DA_P0, Z_PAD, R4["bay_break"])
 
 
+def stop_break_geometry():
+    """[rim_check F4] The stop web's bay face (the bay's clockwise round end, R2.65 about its centre c) is broken b0 x 45 at its
+    middle and runs out into the bay's own 0.5 x 45 at +-th0 deg: a 45 deg cone whose axis is moved e from c towards the stop
+    web, radius Rt at the hard-stop plane. On the round end the break is b(th) = Rt - |c + 2.65 (cos th, sin th) - (c + e u)|:
+    b(0) = b0, b(+-th0) = 0.5; beyond +-th0 and along the walls the cone lies inside the bay's 0.5 break and cuts nothing.
+    Returns (e, Rt)."""
+    b0, th0 = R4["stop_break"]
+    bb = R4["bay_break"]
+    K = RE + b0 - bb
+    e = (K * K - RE * RE) / (2.0 * (K - RE * cos(radians(th0))))
+    return e, RE - e + b0
+
+
+def stop_break_tool(a, depth=1.5):
+    """The cone of stop_break_geometry() at the bay of the screw at a (deg), from depth below the hard-stop plane to 0.5 above it."""
+    e, Rt = stop_break_geometry()
+    phi = radians(a - DA_BC)                               # centre of the bay's clockwise round end
+    cx, cy = R_CH * cos(phi), R_CH * sin(phi)
+    ux, uy = sin(phi), -cos(phi)                           # towards the stop web (clockwise, seen from above)
+    p = V(cx + e * ux, cy + e * uy, Z_ROOF - depth)
+    return cq.Solid.makeCone(Rt - depth, Rt + 0.5, depth + 0.5, p, V(0, 0, 1))
+
+
 def csk_tool(a, d=None):
     """90 deg countersink from the seat ring's underside (z -71.0) to dia d at the face, and the dia 3.4 hole through pad and web."""
     d = CSK_D if d is None else d
@@ -275,6 +298,7 @@ def build_seat_ring_body():
     pr = seat_ring_profile()                     # web, lips, recess, gland wall, outer wall, root, joint V: the r3 section
     body = pr.revolve()
     body = cut_all(body, [pocket_tool_r4(a) for a in BOSS_ANG] + [bay_tool(a) for a in BOSS_ANG], sequential=True)
+    body = cut_all(body, [stop_break_tool(a) for a in BOSS_ANG], sequential=True)      # [rim_check F4] stop web's face 0.7 x 45
     body = cut_all(body, [csk_tool(a) for a in BOSS_ANG], sequential=True)
     body = cut_all(body, [vent_tool(k) for k in range(P["rim_vent"][0])])
     return body, pr
@@ -293,9 +317,12 @@ def build_seat_ring():
                       "top (one facing cut); channel faces dia 291.00 / 301.60 +-0.05 concentric with A (outside dia 304.00 +-0.05) within 0.05; "
                       "12 x dia 3.4 +0.1/0 THRU on dia 296.30 +-0.05 at 15 + 30k deg, each within dia 0.05; 12 countersinks 90 +-1 deg to dia 6.8 "
                       "+0.1/0 from the underside, each concentric with its hole within 0.05; pads 1.25 0/-0.10 above the web top; bay round end "
-                      "R2.65 centred 1.10 before each hole, top edges of each bay 0.5 x 45 +0.1/0 (other channel edges 0.2); stop webs 2.5 +-0.2. "
-                      "NO THREADS in this part. Gland wall inner face dia 288.6 +-0.1 Ra 1.6; underside flat within 0.3 restrained. Rack marks in "
-                      "the recess only.")
+                      "R2.65 centred 1.10 before each hole, top edges of each bay 0.5 x 45 +0.1/0 (other channel edges 0.2); the stop web's "
+                      "face 0.7 x 45 +0.1/0 at its middle, running out to the bay's 0.5 at 80 deg either side [rim_check F4]; stop webs 2.5 +-0.2. "
+                      "NO THREADS in this part. Gland wall inner face dia 288.6 +-0.1 Ra 1.6; underside flat within 0.3 restrained. Deburr: "
+                      "break the pad steps into the pockets and the hole mouths on the pads 0.1 to 0.2 [geometry audit GR-2]. The two screw "
+                      "circles (this part's holes, M-D05's bosses) are a pair: +-0.05 is not negotiable; if it cannot be held, measure both "
+                      "circles and send the values with the parts [rim_check F5]. Rack marks in the recess only.")
 
 
 def boss_solid(a, dr=0.0):
@@ -354,8 +381,11 @@ def build_top_ring():
                       "ROOT R0.5 +0.1/0 all round, end chamfer 0.3 x 45. 12 x M3-6H blind at the middle of each boss: full thread 6.5 MIN; tap drill "
                       "dia 2.5 118 deg, full diameter 0.30 MAX past the plate's underside (or flat-bottomed dia 2.5, 0.90 MAX); 0.85 MIN of metal "
                       "under the top face; thread mill or bottoming tap (taper and plug taps NOT acceptable); lead-in 0.4 x 45; gauge after "
-                      "anodising (a 92125A128 runs in by hand to the boss end). Bore 278.0 +0.2/0, lower inner edge R0.5; thickness 2.00 +-0.05; "
-                      "flat within 0.5; rough both faces before finishing either. Made from plate 320 x 320 x 10.")
+                      "anodising (a 92125A128 runs in by hand to the boss end). Least boss wall round the thread 0.80 (boss 4.75, thread "
+                      "major 3.10): please confirm in the quote [geometry audit GR-1]. The bosses' circle and M-D02's hole circle are a pair: "
+                      "+-0.05 is not negotiable; if it cannot be held, measure both circles and send the values [rim_check F5]. Bore 278.0 "
+                      "+0.2/0, lower inner edge R0.5; thickness 2.00 +-0.05; flat within 0.5; rough both faces before finishing either. Made "
+                      "from plate 320 x 320 x 10.")
 
 
 def build_screws():
