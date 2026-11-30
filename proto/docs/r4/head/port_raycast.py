@@ -31,8 +31,9 @@ WIN_CLEAR = 0.15                     # shroud window to the socket's shell, each
 R_SHROUD = 38.2                      # shroud's front face (0.3 inside the cap's bore)
 R_BROW_IN = 37.45                    # shroud's upper band stands 0.15 in front of the board's edge (r 37.3)
 X_SHROUD = 9.0                       # half width of the shroud
-Z_SHROUD = (44.0, 53.3)
-Y_BACK = 29.6                        # back of the shroud's block (behind the socket's rear, y 30.6)
+Z_SHROUD = (38.5, 53.3)            # the block stands on the base floor: a block that starts at z 44 lets the strap notch show the pack (first run)
+Y_BACK = 28.0                        # back web y 28.0 to 29.0: the socket's rear (y 30.6) is at 29.4 while the board is lowered 1.2 forward
+Y_BLOCK = 34.5                       # back of the front block: 0.55 in front of D20 and U5 under the board
 NOTCH = (4.4, 2.5)                   # strap notch under the opening: width, depth below the opening's lower edge
 
 
@@ -60,13 +61,19 @@ def cap_mock():
 
 
 def shroud_mock(with_brow=True):
-    """The base's port shroud: a block behind the opening with a channel for the socket's shell (open upward for the board
-    that comes down), a face that follows r 38.2, and an upper band in front of the board's edge with the brow that closes
-    the window's top (the board is slid 1.2 mm back into it)."""
+    """The base's port shroud. A block in front of the board's underside parts (it starts at y 34.5: the diode D20 and the
+    chip U5 end at y 33.95) with a front face on r 38.2; behind it two cheeks, a shelf and a back web round the socket's
+    shell (as r3); a channel for the shell, open upward for the board that comes down; an upper band in front of the
+    board's edge, with the brow that closes the window's top (the board is slid 1.2 mm back into it)."""
     keep = cyl(R_SHROUD, 30, 60)
-    blk = box(-X_SHROUD, X_SHROUD, Y_BACK, 40.0, Z_SHROUD[0], 50.9).intersect(keep)
     half = SHELL_W / 2 + WIN_CLEAR
-    blk = blk.cut(box(-half, half, Y_BACK - 1, 40.0, SHELL_Z[0] - WIN_CLEAR, 51.0))          # channel and window
+    blk = box(-X_SHROUD, X_SHROUD, Y_BLOCK, 40.0, Z_SHROUD[0], 50.9).intersect(keep)
+    for sgn in (1, -1):
+        x0, x1 = sorted((sgn * half, sgn * (half + 1.0)))
+        blk = blk.fuse(box(x0, x1, Y_BACK, Y_BLOCK + 0.1, Z_SHROUD[0], 50.5))                 # cheeks
+    blk = blk.fuse(box(-half - 1.0, half + 1.0, Y_BACK, Y_BACK + 1.0, Z_SHROUD[0], 50.85))    # back web
+    blk = blk.fuse(box(-half - 1.0, half + 1.0, Y_BACK, Y_BLOCK + 0.1, SHELL_Z[0] - WIN_CLEAR - 1.0, SHELL_Z[0] - WIN_CLEAR))   # shelf under the shell
+    blk = blk.cut(box(-half, half, Y_BACK + 1.0, 40.0, SHELL_Z[0] - WIN_CLEAR, 51.0))          # channel and window
     band = box(-X_SHROUD, X_SHROUD, 30.0, 40.0, 50.9, Z_SHROUD[1]).intersect(keep).cut(cyl(R_BROW_IN, 30, 60))
     if not with_brow:
         band = band.cut(box(-half, half, 30.0, 40.0, 50.0, 60.0))
@@ -151,8 +158,6 @@ def main():
             t = tris_of(sh)
             c = t.mean(axis=1)
             m = ((c > lo) & (c < hi)).all(axis=1)
-            if lab.startswith("cap "):
-                m &= c[:, 1] > 20.0                               # the cap's far side is never the first thing met
             tri.append(t[m])
             owner.append(np.full(int(m.sum()), i))
         tri, owner = np.concatenate(tri), np.concatenate(owner)
@@ -168,12 +173,22 @@ def main():
                 dvec = -np.array([math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)])   # from the eye toward the port
                 o, t = first_hits_parallel(dvec, xs, zs, 40.2, tri, owner)      # parallel lines (an eye 300 mm away sees within 1.5 degrees of them)
                 counts = {}
-                for k in o:
-                    lab = "nothing" if k < 0 else sol[k][0]
+                u = np.linspace(0.0, 90.0, 1801)
+                for i, k in enumerate(o):
+                    if k < 0:                                       # met nothing: does the line pass through the head's outline at all?
+                        pts = tg[i][None, :] + u[:, None] * dvec[None, :]
+                        rr = np.hypot(pts[:, 0], pts[:, 1])
+                        inside = (rr <= 40.0) & (pts[:, 2] >= 37.0) & (pts[:, 2] <= 54.6) & (rr + pts[:, 2] <= 92.4)
+                        deep = inside & (rr < R_BORE)                # inside the bore: then something must have been met
+                        lab = ("NOTHING although the line enters the head (error)" if deep.any() else
+                               "sky: the line only clips the opening's bite in the chamfer" if inside.any() else
+                               "sky: the line passes over or beside the head")
+                    else:
+                        lab = sol[k][0]
                     counts[lab] = counts.get(lab, 0) + 1
                 rows.append((az, el, counts))
         results[variant] = rows
-        allowed = lambda lab: lab.startswith("cap ") or lab.startswith("shroud") or lab.startswith("socket")  # noqa
+        allowed = lambda lab: lab.startswith("cap ") or lab.startswith("shroud") or lab.startswith("socket") or lab.startswith("head base") or lab.startswith("sky")  # noqa  (the base is black nylon too)
         tot, bad = {}, {}
         for az, el, counts in rows:
             for lab, n in counts.items():
@@ -188,7 +203,7 @@ def main():
             for lab, lst in bad.items():
                 lines.append("  where '%s' is seen (side angle, up angle, lines): %s" % (lab, ", ".join("(%d, %d, %d)" % x for x in lst[:12])))
         else:
-            lines.append("  RESULT: only the cap, the shroud and the socket are met. PASS")
+            lines.append("  RESULT: only the cap, the shroud, the black base and the socket are met. PASS")
         print("\n".join(lines))
         sys.stdout.flush()
         with open(os.path.join(HERE, "port_raycast_results.txt"), "a" if variant.startswith("open") else "w") as f:

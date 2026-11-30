@@ -1,0 +1,10 @@
+board shifted -1.2 mm in y: overlap with head base M-G01 (r3, port surround removed)   0.000 mm3, smallest distance 0.00 mm
+board shifted -1.2 mm in y: overlap with pack                                          0.000 mm3, smallest distance 0.49 mm
+board shifted -0.9 mm in y: overlap with head base M-G01 (r3, port surround removed)   0.000 mm3, smallest distance 0.00 mm
+board shifted -0.9 mm in y: overlap with pack                                          0.000 mm3, smallest distance 0.49 mm
+board shifted -0.6 mm in y: overlap with head base M-G01 (r3, port surround removed)   0.000 mm3, smallest distance 0.00 mm
+board shifted -0.6 mm in y: overlap with pack                                          0.000 mm3, smallest distance 0.49 mm
+board shifted -0.3 mm in y: overlap with head base M-G01 (r3, port surround removed)   0.000 mm3, smallest distance 0.00 mm
+board shifted -0.3 mm in y: overlap with pack                                          0.000 mm3, smallest distance 0.49 mm
+board shifted +0.0 mm in y: overlap with head base M-G01 (r3, port surround removed)   0.000 mm3, smallest distance 0.00 mm
+board shifted +0.0 mm in y: overlap with pack                                          0.000 mm3, smallest distance 0.49 mm

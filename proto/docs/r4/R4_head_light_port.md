@@ -64,8 +64,10 @@ pictures: `proto/docs/r4/head/light_*` and `port_*`.
 | Foil roof | Aluminium foil tape on the plate's underside (z 53.6), about 0.1 thick (UNCONFIRMED), so the roof is at z 53.5; r 33.5 to 37.6, +-36 degrees | Three strips per cap |
 | Window slot in the cap | A band on the chamfer face from 0.55 to 2.55 mm above the chamfer's lower edge (2.0 wide), +-35.0 degrees. Both long lips are square to the chamfer face: upper lip from (38.20, 54.20) to (37.60, 53.60); lower lip from (39.61, 52.79) to (38.50, 51.68) | The lower lip cuts a 0.72 x 0.72 corner off the top inside edge of the cap's wall in the lit arcs (request M-1) |
 | Black lines | 0.55 of black chamfer below the band and 0.56 above | As the V2 picture's "shadow gaps" (halo_gap 0.6) |
-| Window segment M-G08 | Outer face on the chamfer, 0.1 under flush. Inner face parallel to the chamfer at the wall thickness t: **1.2 mm, dipping to 0.45 mm at +-18 degrees** (cosine ramp, 10 degrees each side). Nothing of it inside r 37.8 below the roof; nothing below z 52.6 | Thickness measured square to the chamfer |
+| Window segment M-G08 | Outer face on the chamfer, 0.1 under flush. Inner face parallel to the chamfer at the wall thickness t: **1.2 mm, dipping to 0.45 mm at +-18 degrees** (cosine ramp, 10 degrees each side). Inside the bore (r under 38.5) nothing of it lies inside r 37.8 below the roof or below z 52.6 | Thickness measured square to the chamfer. Where the r 37.8 limit cuts it (the band's upper third in front of the white LEDs) the wall is 0.6 to 0.9: the band may be a little brighter along its upper edge there (est.) |
 | Slot ends | Cut at 45 degrees, so the slot is longer inside than outside | The segment's ends seat on them: the stop that sets it 0.1 under flush |
+
+Picture of both sections: `head/light_sketch_section.png`.
 
 Chamfer (unchanged): 45 degrees x 2.2, from (40.0, 52.4) to (37.8, 54.6). The inside corner of the cap is only 0.21 mm
 from the chamfer face at (38.5, 53.6): in the two bridges and at the back the corner needs a 45 degree fillet from
@@ -270,21 +272,23 @@ The nose's corners are at r 38.21: **0.29 mm inside the cap's bore** (r 38.5), a
 
 ## B2. The shroud round the socket's shell, and the order of assembly
 
+Picture: `head/port_sketch.png` (section at x = 0 and plan at the socket's height).
+
 The shroud is one closed shape, part of the head base M-G01 (black MJF nylon):
 
 | Feature | Size | Note |
 |---|---|---|
-| Block behind the opening | x -9.0 to 9.0; from y 29.6 to a front face on r 38.2 (0.3 inside the bore); z 44.0 (or the floor) to 50.9 | The face follows the cap's bore, so the cap turns past it |
-| Channel for the shell | x -4.62 to 4.62 (shell 8.94 + 0.15 a side), from z 47.44 (0.15 under the shell) up, open at the top, running from the block's back to its front | The board with its socket comes down into it; the board is its lid |
+| Front block | x -9.0 to 9.0; from y 34.5 to a front face on r 38.2 (0.3 inside the bore); from the base's floor (z 38.5) to the board's underside (z 50.9) | Its back stands 0.55 in front of the diode D20 and the chip U5 under the board (they end at y 33.95). Its face follows the bore, so the cap turns past it. It runs down to the floor because the strap notch would otherwise show the pack (B3, first run) |
+| Channel for the shell | x -4.62 to 4.62 (shell 8.94 + 0.15 a side), from z 47.44 (0.15 under the shell) up, open at the top, from y 29.0 to the front | The board with its socket comes down into it; the board is its lid |
+| Cheeks, shelf, back web | cheeks x 4.62 to 5.62 each side, y 28.0 to 34.5, to z 50.5; shelf 1.0 thick under the shell; back web y 28.0 to 29.0 | As r3, but the web stands 1.6 behind the socket's rear (y 30.6) so that the board can be lowered 1.2 forward. Clear of J2 and J3 (from x 6.1) by 0.48 |
 | Upper band | r 37.45 to 38.2 (0.75 thick), z 50.9 to 53.3, x -9.0 to 9.0 | Stands 0.15 in front of the board's edge and hides it and everything above the board |
-| Brow | the part of the upper band over the channel; its underside at z 50.90, the level of the posts' tops | Closes the window's top. With it the window is a closed frame 9.24 x 3.46 round the shell: 0.15 a side and below, 0 to 0.05 above |
+| Brow | the part of the upper band over the channel; its underside at z 50.90, the level of the posts' tops | Closes the window's top. With it the window is a closed frame 9.24 x 3.46 round the shell: 0.15 a side and below, 0 to 0.05 above. The socket's nose stands in the frame, 0.25 behind its face at the middle and level with it at the nose's corners |
 
 **The order (this is how a closed frame and a board from above go together):**
 1. Base, pack and wires as before. Plug the wires into the board's underside.
 2. Lower the board **1.2 mm toward the front** of its final place (toward the cook's side) onto the four posts: the
    socket's nose comes down in the channel, **behind** the brow (0.65 mm clear of it at the middle, 0.43 at the corners).
-3. Slide the board **back 1.2 mm** until the socket's nose is in the window and the four holes are over the inserts. The
-   nose then stands in the frame, 0.2 behind its front face.
+3. Slide the board **back 1.2 mm** until the socket's nose is in the window and the four holes are over the inserts.
 4. Tray on, four M2 screws in. The board's holes (dia 2.4) let it settle 0.2 mm each way to where the socket sits in
    its frame; the countersunk screws centre the tray.
 5. Cap on from above and turned shut (mechanics definition).
@@ -351,7 +355,7 @@ with 0.15 and 0.3 of clearance. Question 2 for the lead.
     seg_t_gap=0.45,                        # thinnest, at the dips
     seg_dip_deg=(-18.0, 18.0),             # dip centres from the group's centre (amber and red LED)
     seg_dip_half_deg=10.0,                 # cosine ramp each side of a dip
-    seg_keepout=(37.8, 52.6),              # nothing of the segment inside this r below the roof, nothing below this z
+    seg_keepout=(37.8, 52.6, 38.5),        # inside the bore (r under 38.5): nothing of the segment inside r 37.8 below the roof, nothing below z 52.6
     seg_crush=(0.1, 2),                    # crush ribs: proud, number per long side
     # ---- port: opening, cover, tether
     port_open=(13.2, 7.3, 49.25),          # stadium width, height, centre z: plug body 12.35 x 6.5 + 0.4 a side
@@ -366,8 +370,10 @@ with 0.15 and 0.3 of clearance. Question 2 for the lead.
     # ---- port: shroud (part of the base M-G01)
     shroud_half_w=9.0,                     # x extent each side
     shroud_face_r=38.2,                    # front face follows the bore, 0.3 inside it
-    shroud_z=(44.0, 53.3),                 # block from 44.0 (or the floor) to the board's underside; band above to 53.3
-    shroud_back_y=29.6,                    # back of the block (the socket's rear is at y 30.6)
+    shroud_z=(38.5, 53.3),                 # front block from the base's floor to the board's underside (50.9); band above to 53.3
+    shroud_block_y0=34.5,                  # back of the front block: 0.55 in front of D20 and U5 (to y 33.95) under the board
+    shroud_cheek=(1.0, 28.0, 50.5),        # cheeks beside the shell: thickness, back y, top z; shelf 1.0 under the shell
+    shroud_web_y=(28.0, 29.0),             # back web: 1.6 behind the socket's rear, so the board can come down 1.2 forward
     shell=(8.94, 47.59, 50.90, 37.95),     # socket shell: width, z0, z1, front y (board model)
     shell_clear=0.15,                      # channel and window to the shell: each side and below (0.2 or less)
     band_r_in=37.45,                       # upper band's back face: 0.15 in front of the board's edge
@@ -443,7 +449,9 @@ with 0.15 and 0.3 of clearance. Question 2 for the lead.
 - **M-3** The socket's nose is at r 38.21: keep the bore at r 38.5 or more over the angles the port's wall sweeps, and
   say which way the cap turns (the shroud is symmetric; either way works).
 - **M-4** Keep the board free to be lowered 1.2 mm toward 270 degrees and slid back: no post pin, rib or wall within
-  1.5 mm in front of any underside part of the board above z 45, and flat post tops.
+  1.5 mm in front of any underside part of the board above z 45, and flat post tops. The shroud's front block stands on
+  the base's floor below z 44 (x -9 to 9, y 34.5 to r 38.2): keep that place free. The supply wires' path (r3: to
+  y 28.7) must stay in front of the back web (y 28.0).
 - **M-5** Give the places (r, angle, diameter) of the top plate's support pads; they hang on spokes 1.5 x 0.6 from the
   tray's hoop. Keep cap lugs, stop and latch out of the anchor recess (x -4.5 to 4.5, z 42.2 to 45.6 at the port).
 - **M-6** Tray lug tops are at z 53.2 with the screw heads flush: the plate's underside (53.6) clears them by 0.4 while

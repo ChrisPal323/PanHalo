@@ -68,3 +68,4 @@
 - 19:06 D-cart design: cart_mockup.py (frame against r3 parts, running) and cart_calc.py (seal, leak, thermal, pressure, strength) written; next the sections 2 to 9 of the file
 - 19:07 D-head light and port: full text of R4_head_light_port.md written (A1 to A6, B1, B2, closing sections); B3 ray-cast results still to come
 - 19:13 lens review joint (founder's eye, user's hands): mock-up pictures (jh_*.png) and hand numbers (jh_numbers.out) done and viewed; writing R4_joint_review_hands.md next (unfinished)
+- 19:13 D-head light and port: shroud reshaped after the first ray-cast (block to the floor, clear of D20/U5, web moved for the slide); sketches drawn; final ray-cast running, then B3 and the last commit
