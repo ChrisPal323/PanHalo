@@ -71,12 +71,18 @@ def top_profile(full_collar=False):
     # ended at the R3.5 round's start r 31.5 instead of r 30 (r4)
     from lib import _circle_from_3
     (ccx, ccz), crr = _circle_from_3((rs, top_z(rs)), (45.0, top_z(45.0)), (rn + 2.0, top_z(rn + 2.0)))
-    zf = ccz + sqrt(crr * crr - (rn + fr - ccx) ** 2)
-    rm_ = 0.5 * (45.0 + rn + fr)
-    pr.arc((45.0, top_z(45.0)), (rm_, ccz + sqrt(crr * crr - (rm_ - ccx) ** 2)))
-    pr.arc((0.5 * (rm_ + rn + fr), ccz + sqrt(crr * crr - (0.5 * (rm_ + rn + fr) - ccx) ** 2)), (rn + fr, zf))
+    crz = lambda r: ccz + sqrt(crr * crr - (r - ccx) ** 2)                     # noqa: E731  the r3 crown circle
+    # r4 corrections (brief 10.36, joint_check F2): the inside stays exactly r3 over the fan wheel; the drum top's skin gets its extra
+    # 0.3 on the OUTSIDE: raised 0.3 from the neck's foot round (r 31.5) to r 36, running out to nothing by r 38 (under the head)
+    sk = J["neck_foot"]
+    up, r_up, r_out = sk.get("raise", 0.3), sk["skin_r"][1], sk.get("raise_out_r", 38.0)
+    zf = crz(rn + fr) + up
+    pr.arc((45.0, top_z(45.0)), (r_out, crz(r_out)))                           # r3 crown from r 57.5 to r 38
+    pr.arc((0.5 * (r_out + r_up), crz(0.5 * (r_out + r_up)) + 0.5 * up + 0.04), (r_up, crz(r_up) + up))   # run-out r 38 -> 36 (0.3 up)
+    pr.arc((0.5 * (r_up + rn + fr), crz(0.5 * (r_up + rn + fr)) + up), (rn + fr, zf))                       # raised 0.3: r 36 -> 31.5
     a = radians(225.0)
-    pr.arc((rn + fr + fr * cos(a), zf + fr + fr * sin(a)), (rn, zf + fr))      # R3.5 round at the neck's foot
+    bR = fr - up                                                               # the round still meets the neck where it did (z 30.35): 3.5 across,
+    pr.arc((rn + fr + fr * cos(a), zf + bR + bR * sin(a)), (rn, zf + bR))      # 3.2 up (the collar's root round sits just above it)
     rc, z_col = U["collar_r"], zct - U["collar_t"] + (0.0 if full_collar else 0.6)   # the collar's lower 0.6 and its lobes are collar_solid() (one solid, one edge round)
     pr.pt(rn, z_col)
     pr.pt(rc, z_col)
@@ -85,14 +91,8 @@ def top_profile(full_collar=False):
     pr.pt(rb, zct)                                                             # collar top z 37.0 to the bore
     pr.pt(rb, P["hat_flange"][1][1])                                           # bore dia 52.0 down to z 27.0
     pr.pt(r_open, P["hat_flange"][1][1])                                       # opening dia 52.4 for the hat flange
-    nf = J["neck_foot"]                                                        # r4: skin 1.8 thick from r 28 to r 36, thickened downward [brief 10.32 item 3]
-    s0, s1 = nf["skin_r"]
-    zs0, zs1 = top_z(s0) - nf["skin_t"], top_z(s1) - nf["skin_t"]
-    pr.pt(r_open, zs0)
-    pr.pt(s0, zs0)
-    pr.arc((0.5 * (s0 + s1), top_z(0.5 * (s0 + s1)) - nf["skin_t"]), (s1, zs1))
-    pr.pt(s1 + (skin_under(s1) - zs1), skin_under(s1 + (skin_under(s1) - zs1)))  # 45 deg back up to the 1.5 skin
-    pr.arc((44.0, skin_under(44.0)), (P["cap_band"][0], skin_under(P["cap_band"][0])))   # skin underside 1.5 under the crown
+    pr.pt(r_open, skin_under(r_open))                                          # r4 corrections (brief 10.36): the underside is r3's again
+    pr.arc((40.0, skin_under(40.0)), (P["cap_band"][0], skin_under(P["cap_band"][0])))   # skin underside 1.5 under the crown (r3)
     pr.pt(P["cap_band"][0], zup(P["cap_band"][0]) + P["seam_lip_t"] / cos(radians(P["seam_deg"])))
     rf = P["seam_floor_r"]
     pr.pt(rf, zup(rf) + P["seam_lip_t"] / cos(radians(P["seam_deg"])))
@@ -126,7 +126,14 @@ def build_top():
     for a in (0.0, 120.0, 240.0):
         adds.append(rim_box(r_open - prd, r_open + 0.05, -rw / 2, rw / 2, max(skin_under(r_open) + 0.05, SKIN_RELIEF[2]), P["hat_flange"][1][1], a))   # [REVIEW R-3] ribs start at the relief
     body = fuse_all(body, adds)
-    body = fuse_all(body, [collar])
+    bc = body.fuse(collar)                                                     # r4 corrections: lib.fuse_all's clean() returned no solid here
+    try:
+        bcc = bc.clean()
+        bc = bcc if (bcc.isValid() and len(bcc.Solids()) == 1) else bc
+    except Exception:  # noqa
+        pass
+    assert bc.isValid() and len(bc.Solids()) == 1, "drum top: collar fuse failed"
+    body = bc
     ins = c["insert"]
     for ang in c["angles"]:                                                    # r4: blind hole for the M3 heat-set insert, from the column's end
         x, y = polar_xy(c["r"], ang)
@@ -138,8 +145,8 @@ def build_top():
     # [REVIEW R-3] relief 0.30 deep in the skin's underside over the wheel's back plate (r 26.2 to 40.8, flat at z 25.56):
     # the back plate to the skin was 1.16 nominal, 0.06 at the definition's worst stack (1.10); the founder's rule is
     # 0.3 or more at the worst. With the relief: 1.46 nominal, 0.36 at the worst. Skin left 1.20 at r 40 (MJF wall >= 1.0).
-    # r4: the 1.8 skin from r 28 to r 36 [brief 10.32 item 3]: the relief stays only outside it (r 36.6 to 40.8, after the 45 deg step)
-    cuts.append(cylinder(SKIN_RELIEF[1], SKIN_RELIEF[2] - 1.0, SKIN_RELIEF[2]).cut(cylinder(J["neck_foot"]["skin_r"][1] + 0.6, SKIN_RELIEF[2] - 2.0, SKIN_RELIEF[2] + 1.0)))
+    # r4 corrections (brief 10.36, F2): the r3 relief is kept whole (r 26.2 to 40.8, flat z 25.56): the wheel keeps its r3 clearances
+    cuts.append(cylinder(SKIN_RELIEF[1], SKIN_RELIEF[2] - 1.0, SKIN_RELIEF[2]).cut(cylinder(SKIN_RELIEF[0], SKIN_RELIEF[2] - 2.0, SKIN_RELIEF[2] + 1.0)))
     body = cut_all(body, cuts)
     # LOCK and its arrow, engraved 0.45 with a 0.8 cutter, at 270 deg: read from the cook's side with the letter tops towards the head
     lock = lock_cutter()
@@ -298,9 +305,10 @@ def build(Pp=None):
     parts = []
     top, pr = build_top()
     parts.append(Part("M-T01", "drum-top", "Drum top with the neck: crowned skin 1.5 with the R4 edge, R5 at the neck's foot, cap band, seam roof, "
-                      "r4: 4 plain round columns dia 8.4 with M3 insert holes 4.0 x 5.0, skin 1.8 from r 28 to 36, R3.5 at the neck's foot, index triangle at 60 deg; neck dia 56 x 10, collar ring dia 70.4 x 1.2 with two smooth lobes (front and back) that hold the 4 "
-                      "head-floor nuts in closed slots entered from the neck's bore, 4 pilasters, key, 3 crush ribs, clean top skin with LOCK and a clockwise "
-                      "arrow engraved 0.45 (single-line letters, 0.8 strokes, 4.0 tall); 0.30 relief in the skin's underside over the wheel (r 26.2-40.8, flat z 25.56, skin 1.20 at r 40) [REVIEW R-3]",
+                      "r4: 4 plain round columns dia 8.4 with M3 insert holes 4.0 x 5.0, top raised 0.3 from the neck's foot to r 36 (out to nothing by r 38; inside as r3), R3.5 at the neck's foot, "
+                      "index triangle at 60 deg; neck dia 56 x 10, collar ring dia 70.4 x 1.2 with two smooth lobes (front and back, to z 30.8) that hold the 4 M3 "
+                      "heat-set inserts for the head's base, 4 pilasters, key, 3 crush ribs, clean top skin with LOCK and a clockwise "
+                      "arrow engraved 0.45 (single-line letters, 0.8 strokes, 3.2 tall); 0.30 relief in the skin's underside over the wheel (r 26.2-40.8, flat z 25.56, as r3)",
                       "puck", "MJF", "MJF PA12, black, matte", shape=top, density=P["rho"]["PA12"], profiles=[top_profile(full_collar=True)], asm_step="D5",
                       asm_dir=(0, 0, -1), asm_with="drum-top", owner="puck", rules=dict(wall=1.2, hole=3.5),
                       notes="Opening dia 52.4 with 3 crush ribs (class R) for the hat flange; key 3.0 in the hat's 3.8 notch; neck bore dia 52.0. Four holes dia 4.0 x 5.0 from the column ends: free of powder (R4_joint 8.2)."))

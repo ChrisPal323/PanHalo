@@ -244,17 +244,35 @@ def build_lower_drum():
         upright = bb.zlen > 1.5 and abs(r - wr) < 0.05 and bb.zmin > fz1 - 0.05      # r4 corrections F7: the edge runs z 6.3-8.7 (above the foot's R1.0), 2.4 long
         under_beam = bb.zlen < 0.01 and abs(bb.zmax - J["beam"][1]) < 0.01 and r < wr and r > J["beam"][0][0] + 0.4
         return on_web and (upright if stop_root.kind == "upright" else under_beam)
-    for kind in ("upright", "under_beam"):                                      # two passes (one pass with both sets was refused)
-        stop_root.kind = kind
-        body, note = _round_edges(body, stop_root, J["web_root_R"], "stop block roots (%s)" % kind)
-        notes.append(note)
+    stop_root.kind = "under_beam"
+    body, note = _round_edges(body, stop_root, J["web_root_R"], "stop block roots under the beam")
+    notes.append(note)
+    # r4 corrections F7: R1.0 upright where each stop block's face meets the thick wall (r 59.0), z 6.3 (top of the foot's R1.0) up into the
+    # beam. OCC's fillet refuses this corner (3 rounds meet there), so the round is added as a filler: the corner square less the R1.0 disc
+    # tangent to the stop face and to the wall's cylinder (exact tangency, no sliver)
+    R1, wr_ = J["web_root_R"], J["wall_r"]
+    xc = sqrt((wr_ - R1) ** 2 - R1 ** 2)
+    tp = (xc * wr_ / (wr_ - R1), -R1 * wr_ / (wr_ - R1))                          # tangent point on the wall
+    k = 1.0 / sqrt((wr_ - xc) ** 2 + R1 ** 2)
+    mid = (xc + R1 * (wr_ - xc) * k, -R1 + R1 * R1 * k)
+    far = 0.5 + wr_
+    fill = cq.Workplane("XY").workplane(offset=fz1 + R1).moveTo(xc, 0.0).lineTo(far, 0.0).lineTo(far * xc / (wr_ - R1), -far * R1 / (wr_ - R1))\
+        .lineTo(*tp).threePointArc(mid, (xc, 0.0)).close().extrude(J["beam"][1] - fz1 - R1 + 0.05).val()
+    fillers = [fill.rotate(O, Z, zn["web"][0]) for zn in zs]
+    try:
+        f_ = fuse_all(body, fillers)
+        assert f_.isValid() and len(f_.Solids()) == 1
+        body = f_
+        notes.append("stop block wall corners R1.0 upright (filler, z %.1f to the beam)" % (fz1 + R1))
+    except Exception as ex:  # noqa
+        notes.append("stop block wall corners R1.0 NOT made (%s)" % type(ex).__name__)
     assert body.isValid() and len(body.Solids()) == 1, "r4 lower drum is not one valid solid"
     return body, pr, notes
 
 
 def column_ribs():
     """r4 corrections F1 (BLOCKER of the independent check): three crush ribs in each of the four barrel holes of the lower drum (class R,
-    slender: 1.0 wide at the hole's wall, 0.4 at the tip, tips on dia 4.60 against the barrel dia 5.00 0/-0.05), from the pocket floor up
+    1.0 wide, tips on dia 4.60 against the barrel dia 5.00 0/-0.05), from the pocket floor up
     to the relief under the joint face, with a 0.5 x 45 lead-in at their lower ends: the two drum halves locate on the steel barrels."""
     c, q = J["col"], J["col_ribs"]
     rh, rt = q["hole_d"] / 2.0, q["tip_d"] / 2.0
@@ -409,7 +427,7 @@ def build(Pp=None):
     parts.append(Part("M-F04", "plunger-plugs", "3 x plug: pin dia 3.4 x 1.2 with 3 crush ribs to dia 4.2 (grip in the plunger hole's threaded top), head dia 5.2 x 1.0 "
                       "(MJF wall rule 1.0), pressed in after the setting with a touch of RTV108 under the head; a pick takes it out",
                       "puck", "MJF", "MJF PA12, black", shape=compound(plugs), density=P["rho"]["PA12"], asm_step="D4c", asm_dir=(0, 0, -1), asm_with="drum",
-                      owner="puck", qty=3, rules=dict(wall=0.6), notes="Order 6. R4_joint 2.3; brief 10.37 item 4: crush ribs 0.6 wide, 0.35 per side into the hole's crests; head 1.0 thick (MJF wall rule)"))
+                      owner="puck", qty=3, rules=dict(wall=1.0), notes="Order 6. R4_joint 2.3; brief 10.37 item 4: crush ribs 1.0 wide (class R), 0.35 per side into the hole's crests; head 1.0 thick (MJF wall rule)"))
     c = J["col"]
     zfl = c["split_z"] - c["sleeve"]["length"]                                   # 13.30: flange's lower face; the screw's head bears on it
     sleeves, screws = [], []

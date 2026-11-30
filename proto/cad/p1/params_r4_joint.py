@@ -139,13 +139,14 @@ CORR = dict(
     # F3: the stop block's face reaches in to r 54.2 (definition 54.6, the foot's inner end), so that it bears on the lug from r 54.2 to the
     # lug's plan corner (r 57.5) over z 5.3 to 8.0: 3.3 x 2.7 = 8.9 mm2 (rule 7.5). Not further in: at 205 deg the column pocket's mouth is near.
     web_r0=54.2,
-    # F1 (BLOCKER): the four holes for the column sleeves' barrels are printed dia 5.60 with three crush ribs to dia 4.60 (class R, made
-    # slender: 1.0 wide at the wall, 0.4 at the tip, 0.5 x 45 lead-in at the bottom). Interference on the barrel dia 5.00 0/-0.05 per side:
-    # 0.175 to 0.20 nominal; 0.025 to 0.05 with the ribs printed 0.3 large (MJF +-0.3); 0.325 to 0.35 printed 0.3 small (the tip crushes).
-    col_ribs=dict(hole_d=5.60, tip_d=4.60, n=3, base_w=1.0, tip_w=0.4, lead=0.5),
+    # F1 (BLOCKER): the four holes for the column sleeves' barrels are printed dia 5.60 with three crush ribs to dia 4.60 (class R of
+    # fits.py: 1.0 wide, here 0.5 proud; 0.5 x 45 lead-in at the bottom). Interference on the barrel dia 5.00 0/-0.05, per side:
+    # 0.175 to 0.20 nominal; 0.025 to 0.05 with the ribs printed 0.3 large on the diameter (MJF +-0.3); 0.325 to 0.35 printed 0.3 small
+    # (the rib's tip crushes: a 1.0 x 0.5 rib against 1.4 of stub wall gives way first).
+    col_ribs=dict(hole_d=5.60, tip_d=4.60, n=3, base_w=1.0, tip_w=1.0, lead=0.5),
     # F4: plug pin with three crush ribs pressed into the plunger hole's threaded top (crests dia 3.5, M4 roots dia 4.0): core dia 3.4,
     # ribs to dia 4.2 (0.35 per side into the crests, 0.10 into the roots), 1.2 long; head dia 5.2 x 1.0; RTV108 under the head
-    plug_pin=dict(core_d=3.4, rib_d=4.2, n=3, rib_w=0.6, length=1.2),
+    plug_pin=dict(core_d=3.4, rib_d=4.2, n=3, rib_w=1.0, length=1.2),
 )
 R4.update(CORR)
 # F5a / JP-5: the drum's three catches 1.0 thick (were 0.60); JP-1: the pilot's rim needs room, so the catch legs move out 0.5
@@ -164,3 +165,7 @@ OVERRIDE = dict(
 
 SUPERSEDED = {
 }
+# F2 / brief 10.36: the drum top's inside stays r3 over the fan wheel (the r3 0.30 relief, r 26.2-40.8, flat z 25.56); the extra 0.3 of
+# skin goes on the OUTSIDE: the top is raised 0.3 from the neck's foot round (r 31.5) to r 36, running out to nothing by r 38
+R4["neck_foot"] = dict(R4["neck_foot"], raise_=0.3, raise_out_r=38.0, skin_t=None)
+R4["neck_foot"]["raise"] = R4["neck_foot"].pop("raise_")
