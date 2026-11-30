@@ -184,3 +184,5 @@ r3 rows that measured hooks, seat ribs, the sponge seal, the 9.0 sleeve, the nut
 ## The lead's rulings on the check and the audit (30 November, 22:20 UTC)
 
 The corrections engineer follows `proto/PROTO_BRIEF.md` section **10.37** (nine rulings on F1 to F11 and JP-1 to JP-11) and section **10.36** (where the thicker skin goes). In short: crush ribs locate the two drum halves (F1); the inside of the drum top stays as r3 over the wheel (F2); stop faces 7.5 mm2 or more (F3); plugs that grip (F4); no wall under the process rule except the two listed places (F5); hub without flakes, slits or sharp upright corners; the practice block is M-X10.
+
+Added 22:45 UTC: brief 10.37 has a new item 10 for the check's finding F12 (the column screw heads seen from below through the glass): each pocket is closed by a black printed cap M-F05, pressed in flush.
