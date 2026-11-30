@@ -42,7 +42,7 @@ def tray():
             solids.append(sector(BAFFLE[0], BAFFLE[1], Z_BOARD + 0.2, BAFFLE[2], g + a - db, g + a + db))
         for sgn in (1, -1):
             a0, a1 = sorted((g + sgn * END[0], g + sgn * END[1]))
-            solids.append(sector(WALL[0], FLOOR[1], Z_BOARD, WALL[2], a0, a1))
+            solids.append(sector(WALL[0], BAFFLE[1], Z_BOARD, WALL[2], a0, a1))        # full height only inside r 37.5: the window block turns outside it
     out = solids[0]
     for s in solids[1:]:
         out = out.fuse(s)
@@ -76,7 +76,7 @@ def main():
     kinds = {}
     for nm, dt, du, h in rows:
         k = "white LED" if "WHITE" in nm else "amber/red LED" if ("AMBER" in nm or "RED" in nm) else "ballast resistor" if nm.split()[0][3:].startswith("R1") and len(nm.split()[0]) >= 7 else nm
-        a = kinds.setdefault(k, [9, 9, 0, 0])
+        a = kinds.setdefault(k, [99, 99, 0, 0])
         a[0], a[1], a[2], a[3] = min(a[0], dt), min(a[1], du), max(a[2], h), a[3] + 1
     for k, a in kinds.items():
         lines.append("%-22s %10.3f %14.3f %8.2f   (%d parts, smallest distance of the group)" % (k, a[0], a[1], a[2], a[3]))

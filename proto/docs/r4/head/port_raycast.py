@@ -6,7 +6,7 @@ base without its r3 port surround, plate, spacers). From eye points all round th
 the opening; the first solid each line meets is recorded. Only the cap, the shroud and the socket J4 may be met.
 A torch shines along the same lines (the light source is beside the eye), so one table serves both.
 
-Run:  cd proto/docs/r4/head && python3 port_raycast.py        (about 2 minutes; writes port_raycast_results.txt, port_raycast.png)
+Run:  cd proto/docs/r4/head && python3 port_raycast.py        (about 2 minutes; writes port_raycast_results.txt)
 """
 import math
 import os
@@ -80,29 +80,37 @@ def tris_of(shape, tol=0.03):
     return v[t]                                                                              # (n, 3, 3)
 
 
-def first_hits(orig, dirs, tri, owner, chunk=400):
-    """Moeller-Trumbore, numpy. Returns the owner index of the first triangle met by each ray (-1: none) and the distance."""
-    v0, e1, e2 = tri[:, 0], tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]
-    best_t = np.full(len(orig), np.inf)
-    best_o = np.full(len(orig), -1)
-    for a in range(0, len(orig), chunk):
-        o, d = orig[a:a + chunk], dirs[a:a + chunk]
-        p = np.cross(d[:, None, :], e2[None, :, :])
-        det = (e1[None] * p).sum(-1)
-        ok = np.abs(det) > 1e-12
-        inv = np.where(ok, 1.0 / np.where(ok, det, 1.0), 0.0)
-        tv = o[:, None, :] - v0[None]
-        u = (tv * p).sum(-1) * inv
-        q = np.cross(tv, e1[None])
-        v = (d[:, None, :] * q).sum(-1) * inv
-        t = (e2[None] * q).sum(-1) * inv
-        hit = ok & (u >= -1e-9) & (v >= -1e-9) & (u + v <= 1 + 1e-9) & (t > 1e-6)
-        t = np.where(hit, t, np.inf)
-        k = t.argmin(axis=1)
-        tt = t[np.arange(len(o)), k]
-        best_t[a:a + chunk] = tt
-        best_o[a:a + chunk] = np.where(np.isfinite(tt), owner[k], -1)
-    return best_o, best_t
+def first_hits_parallel(dvec, xs, zs, y_plane, tri, owner):
+    """Parallel lines of sight along dvec through the grid (xs, zs) on the plane y = y_plane: a depth buffer.
+    Every triangle is projected along dvec onto the plane; for each grid point inside it the distance along the line is
+    compared with the smallest so far. Returns the owner index of the first triangle on each line (-1: none)."""
+    t = (tri[:, :, 1] - y_plane) / dvec[1]                       # distance along the line from the plane to each corner
+    px = tri[:, :, 0] - t * dvec[0]
+    pz = tri[:, :, 2] - t * dvec[2]
+    keep = (t.max(axis=1) > 0) & (px.max(axis=1) >= xs[0]) & (px.min(axis=1) <= xs[-1]) & (pz.max(axis=1) >= zs[0]) & (pz.min(axis=1) <= zs[-1])
+    depth = np.full((len(zs), len(xs)), np.inf)
+    own = np.full((len(zs), len(xs)), -1)
+    dx, dz = xs[1] - xs[0], zs[1] - zs[0]
+    for k in np.where(keep)[0]:
+        x, z, tt = px[k], pz[k], t[k]
+        i0, i1 = max(0, int(np.ceil((x.min() - xs[0]) / dx))), min(len(xs) - 1, int(np.floor((x.max() - xs[0]) / dx)))
+        j0, j1 = max(0, int(np.ceil((z.min() - zs[0]) / dz))), min(len(zs) - 1, int(np.floor((z.max() - zs[0]) / dz)))
+        if i1 < i0 or j1 < j0:
+            continue
+        gx, gz = np.meshgrid(xs[i0:i1 + 1], zs[j0:j1 + 1])
+        den = (z[1] - z[2]) * (x[0] - x[2]) + (x[2] - x[1]) * (z[0] - z[2])
+        if abs(den) < 1e-12:
+            continue
+        l0 = ((z[1] - z[2]) * (gx - x[2]) + (x[2] - x[1]) * (gz - z[2])) / den
+        l1 = ((z[2] - z[0]) * (gx - x[2]) + (x[0] - x[2]) * (gz - z[2])) / den
+        l2 = 1 - l0 - l1
+        d = l0 * tt[0] + l1 * tt[1] + l2 * tt[2]
+        sub = depth[j0:j1 + 1, i0:i1 + 1]
+        m = (l0 >= -1e-9) & (l1 >= -1e-9) & (l2 >= -1e-9) & (d > 1e-6) & (d < sub)
+        if m.any():
+            sub[m] = d[m]
+            own[j0:j1 + 1, i0:i1 + 1][m] = owner[k]
+    return own.ravel(), depth.ravel()
 
 
 def main():
@@ -138,11 +146,13 @@ def main():
         sol.append(("cap M-G02 (r4 mock-up)", "ok", cap_mock()))
         sol.append(("shroud of M-G01 (r4 mock-up)", "ok", shroud_mock(with_brow=variant.startswith("r4"))))
         tri, owner = [], []
-        lo, hi = np.array([-30.0, 15.0, 36.0]), np.array([30.0, 41.0, 56.0])      # only what lies near the port matters
+        lo, hi = np.array([-45.0, -45.0, 30.0]), np.array([45.0, 41.0, 56.0])      # only what lies near the port matters
         for i, (lab, cls, sh) in enumerate(sol):
             t = tris_of(sh)
             c = t.mean(axis=1)
             m = ((c > lo) & (c < hi)).all(axis=1)
+            if lab.startswith("cap "):
+                m &= c[:, 1] > 20.0                               # the cap's far side is never the first thing met
             tri.append(t[m])
             owner.append(np.full(int(m.sum()), i))
         tri, owner = np.concatenate(tri), np.concatenate(owner)
@@ -156,8 +166,7 @@ def main():
             for el in (0, 30, -30, 60, -60):
                 a, e = math.radians(az), math.radians(el)
                 dvec = -np.array([math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)])   # from the eye toward the port
-                eye_o = tg - dvec[None, :] * 300.0               # parallel lines of sight (an eye 300 mm away sees within 1.5 degrees of this)
-                o, t = first_hits(eye_o, np.tile(dvec, (len(tg), 1)), tri, owner)
+                o, t = first_hits_parallel(dvec, xs, zs, 40.2, tri, owner)      # parallel lines (an eye 300 mm away sees within 1.5 degrees of them)
                 counts = {}
                 for k in o:
                     lab = "nothing" if k < 0 else sol[k][0]

@@ -12,3 +12,6 @@ case                                                out  max/min    max at    mi
 3h chosen, roof white paint (R 0.75, no mirror)   0.019      3.1        6°       18°  well 0.14 gap_wall 0.18 gap_floor 0.01 roof 0.32 white 0.18 window_abs 0.01 cap 0.00 led 0.14
 3i chosen + roof black over the four baffles      0.013      3.1        0°      -28°  well 0.13 gap_wall 0.19 gap_floor 0.01 roof 0.36 white 0.16 window_abs 0.01 cap 0.00 led 0.13
 4 chosen + WHITE solder mask, no tray floor       0.030      2.0       -6°       10°  well 0.02 gap_wall 0.21 gap_floor 0.04 roof 0.21 white 0.27 window_abs 0.02 cap 0.01 led 0.20
+4a white mask + roof black over the baffles       0.017      3.6        0°       -8°  well 0.02 gap_wall 0.19 gap_floor 0.02 roof 0.36 white 0.21 window_abs 0.01 cap 0.01 led 0.18
+5 chosen, amber LED alone                         0.109      nan      -18°      nan°  well 0.13 gap_wall 0.18 gap_floor 0.07 roof 0.19 white 0.17 window_abs 0.02 cap 0.00 led 0.12  patch 3.2 mm long at half peak, peak 0.02595 per mm
+6 chosen, red LED alone                           0.110      nan       18°      nan°  well 0.13 gap_wall 0.18 gap_floor 0.07 roof 0.19 white 0.17 window_abs 0.02 cap 0.00 led 0.12  patch 3.2 mm long at half peak, peak 0.02627 per mm
