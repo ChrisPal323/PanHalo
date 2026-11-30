@@ -6,3 +6,19 @@
   G6         centring-band          solids   1  valid True   volume     844.36 ->     844.36 mm3  ok
   BP-50(lid) lock-screw             solids   1  valid True   volume      35.54 ->      35.54 mm3  ok
   M-FW01     lower-drum             solids   1  valid True   volume   31611.20 ->   31611.21 mm3  ok
+  M-F01      inlet-guard            solids   1  valid True   volume     954.07 ->     954.07 mm3  ok
+  M-F02      pilot-sleeve           solids   1  valid True   volume    2154.15 ->    2154.15 mm3  ok
+  BP-57      guard-ring             solids   1  valid True   volume      75.11 ->      75.11 mm3  ok
+  BP-72      ball-plungers          solids   3  valid True   volume     334.04 ->     334.04 mm3  ok
+  M-F04      plunger-plugs          solids   3  valid True   volume      91.92 ->      91.92 mm3  ok
+  M-S01      column-sleeve          solids   4  valid True   volume     206.55 ->     206.55 mm3  ok
+  BP-16      column-screws          solids   4  valid True   volume     480.03 ->     480.03 mm3  ok
+  M-T01      drum-top               solids   1  valid True   volume   29009.92 ->   28994.63 mm3  ok
+  BP-70      column-inserts         solids   4  valid True   volume     202.76 ->     202.76 mm3  ok
+  BP-70      collar-inserts         solids   4  valid True   volume     202.76 ->     202.76 mm3  ok
+  BP-42      pilaster-pads          solids   4  valid True   volume      66.63 ->      66.63 mm3  ok
+STEP round trip: 19 parts, 0 FAILED
+
+real	0m57.292s
+user	0m53.941s
+sys	0m0.515s
