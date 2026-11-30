@@ -46,3 +46,4 @@
 - 18:41 D-cart making and use: started; reading handoff, rulings, baseline, R12; next the skeleton of R4_cartridge_use.md
 - 18:41 D-cart making and use: skeleton of R4_cartridge_use.md committed (unfinished); next materials, making procedure with the cutting plan calc
 - 18:41 D-head light and port: skeleton of R4_head_light_port.md committed (unfinished); next: measure LEDs, resistors, socket on the model, then the section A2
+- 18:42 D-cart design: skeleton of R4_cartridge.md committed (unfinished); next the mock-up script and section 2
