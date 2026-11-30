@@ -172,3 +172,4 @@
 - 21:35 G-cart geometry audit: started; reading HANDOFF, brief 10.12+, HANDOVER_cart, r3 audit tools
 - 21:36 V-cart independent check: started (independent check of cartridge r4 model: M-C10, M-C11, G11, BP-05/06, cap lead-in, basket hook band, tools); next: build, round trip, own measurements
 - 21:36 G-joint geometry audit: FINISHED. joint_geometry_audit.md: 1 BLOCKER (JP-1 pilot sleeve rim 0.40, CNC_AL 0.8, radial seat), 5 MAJOR (JP-2 hub lug-root flakes 0.05, JP-3 hub slits 0.005/slivers, JP-4 pilot flats' knife edges 10.9 deg, JP-5 drum catches 0.60, JP-6 sleeve flange 0.60), 5 MINOR; round trip 33 parts 0 FAILED; LOCK reads right; fasteners on axis 0.000
+- 21:40 G-cart geometry audit: script check/cart_geo/cart_geo.py (adapted from joint_geo); r4 parts building; next: r3 build, changed/parts/holes/text/roundtrip, pictures, report
