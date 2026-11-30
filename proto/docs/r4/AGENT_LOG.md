@@ -41,3 +41,4 @@
 - 18:32 D-joint definition: mock-up script runs (sweep clean, flow sections unchanged at the named stations); feet and lugs moved up to z 2.3-8.3 so the inlet section passes under them; next: wide key lug, pictures, strength and torque numbers, then the text
 - 18:32 D-head mechanics: skeleton of R4_head.md committed (unfinished); next: measure the r3 head on the model, then section 2 stack and section 3 closure
 - 18:35 F-boards corrections and documents: export.py writes the board part STEPs in colour (finding 8), PARTS_PUCK and INTERFACES sections written, correction pictures boards_fix*.png; full checks and STEPs running
+- 18:39 F-boards corrections and documents: finished; hand-over table, STATUS, table regenerated, r4 board STEPs rewritten; open: print ruling, head clearances (BRD-60), harness plug/wires (BRD-51)

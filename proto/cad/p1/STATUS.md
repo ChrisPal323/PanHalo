@@ -158,3 +158,7 @@
 - M-E01 / M-E02 are now drawn part by part in true colours (board_models.py; 121 + 59 placed parts, unplaced parts not shown); each board is a named sub-assembly in the STEP (Part.subs, export.part_node).
 - Checks: python3 r4_checks_boards.py 204 rows 0 FAILED; round trip boards 0 FAILED; export.py --only puck runs (read-back OK).
 - New board files: proto/pcb/for_cad/P1_M-E01_head-board_r4.step, P1_M-E02_fan-board_r4.step; table docs/r4/R4_board_models.md; hand-over docs/r4/HANDOVER_boards.md.
+### r4 boards package, corrections after the independent check (30 Nov 2026, F-boards)
+- Gold mask openings from the released gerbers inlaid (board_artwork.py, for_cad/*_r4_artwork.json); parts turned by the KiCad pads (11 transistors, fan U3 fixed); USB stakes inside the shell; J5 plug cavity; export.py writes the board part STEPs in colour.
+- r4_checks_boards.py: 246 rows, 25 FAILED = interface rows against the r3 head (L1 touches the cap; LEDs, Q1, Q8, Q10, Q13 under 0.2) and the r3 harness (J5 plug off centre, J3 wire ends); --quick 209 rows 0 FAILED. Round trip boards 0 FAILED; r4 board STEPs 13.2 / 9.5 MB, all solids valid.
+- White print not drawn (145 MB measured): lead to rule on brief 10.20 item 1. Details: proto/docs/r4/HANDOVER_boards.md.
