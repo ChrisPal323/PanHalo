@@ -1,0 +1,95 @@
+A. PRESSURE LOSS, clean, air at 95 C
+  carbon pad: 104 g / 0.4955 m2 = 210 g/m2 (R12 table says 300 to 350: an arithmetic slip)
+  pad stack solidity 0.063 to 0.070 (carbon 40 to 60 % of its mass, est.)
+  Davies check on a 1 in polyester furnace pad at 1.52 m/s (300 ft/min): 17 Pa (such pads are sold at about 20 to 30 Pa there, recalled)
+  pad stack 15.5 mm at Medium, solidity 0.030, fibres 100 um: 47 Pa
+  pad stack 15.5 mm at Medium, solidity 0.065, fibres 100 um: 153 Pa
+  pad stack 15.5 mm at Medium, solidity 0.065, fibres 50 um: 417 Pa
+  Low    mesh 40 (open 0.37, Re 37): 6.5 Pa a disc, 8.8 on the grid; definition takes 9.4 for both
+         pad stack 5 x 3.2 -> 15.5 mm (Davies): 99 / 308 / 777 Pa (fibres 100 / 50 / 30 um); definition 6 (3 to 12)
+         pack Filtrete 18.6 (20 Pa media: 23.9), Pleatex 14.3; honeycomb 9.5
+         TOTAL first build (pads): 133 / 342 / 811 Pa; first build with honeycomb 43; product 39;  r3 basis clean 60, filter due 105
+  Medium mesh 40 (open 0.37, Re 47): 9.8 Pa a disc, 13.2 on the grid; definition takes 12.0 for both
+         pad stack 5 x 3.2 -> 15.5 mm (Davies): 146 / 436 / 1069 Pa (fibres 100 / 50 / 30 um); definition 8 (4 to 15)
+         pack Filtrete 24.1 (20 Pa media: 30.9), Pleatex 18.7; honeycomb 12.2
+         TOTAL first build (pads): 194 / 483 / 1116 Pa; first build with honeycomb 59; product 54;  r3 basis clean 76, filter due 135
+  High   mesh 40 (open 0.37, Re 66): 17.3 Pa a disc, 23.5 on the grid; definition takes 16.9 for both
+         pad stack 5 x 3.2 -> 15.5 mm (Davies): 261 / 732 / 1721 Pa (fibres 100 / 50 / 30 um); definition 11 (6 to 21)
+         pack Filtrete 35.0 (20 Pa media: 44.6), Pleatex 27.4; honeycomb 17.2
+         TOTAL first build (pads): 336 / 808 / 1797 Pa; first build with honeycomb 93; product 85;  r3 basis clean 109, filter due 191
+
+B. FLOW AREAS
+  carbon face (bore dia 64.5) 32.67 cm2 (r3 33.65: -2.9 %); floor grid open 27.26; top grid open 26.73 (incl. the 0.25 ring round it)
+  pack open face inside the potting 130.7 cm2 (r3 like for like 138.9: -5.9 %); spokes cover 2.1 cm2 of fold tips on the clean face
+
+C. LIP G11: 0.8 silicone, inner r 68.4 on the groove bottom, hinge at the lower rib (r 69.0), tip r 71.8; bore r 70.85
+  cold nominal                                             interf  0.95 free 2.80 fold  49 deg | Fn definition model (70A) 13.7 N | buckled-lip model 50A/60A/70A 19.6 / 28.7 / 44.0 N | hoop at tip 1.3 % (wrinkles near 3.8 %)
+  cold, print small 0.21, cut small 0.3                    interf  0.65 free 2.71 fold  41 deg | Fn definition model (70A) 14.1 N | buckled-lip model 50A/60A/70A 20.9 / 30.7 / 47.0 N | hoop at tip 0.9 % (wrinkles near 4.1 %)
+  cold, as above + ring 0.4 oval (narrow side)             interf  0.25 free 2.71 fold  25 deg | Fn definition model (70A) 13.3 N | buckled-lip model 50A/60A/70A 20.9 / 30.7 / 47.0 N | hoop at tip 0.4 % (wrinkles near 4.1 %)
+  cold nominal, ring off centre 0.5 (cup gap), narrow side interf  0.45 free 2.80 fold  33 deg | Fn definition model (70A) 12.8 N | buckled-lip model 50A/60A/70A 19.6 / 28.7 / 44.0 N | hoop at tip 0.6 % (wrinkles near 3.8 %)
+  cold worst: small, oval 0.2, off centre 0.5              interference -0.05: DOES NOT TOUCH THE BORE
+  cold, print large + cut large                            interf  1.25 free 2.89 fold  55 deg | Fn definition model (70A) 13.4 N | buckled-lip model 50A/60A/70A 18.4 / 27.0 / 41.3 N | hoop at tip 1.7 % (wrinkles near 3.6 %)
+  hot 104 C nominal, lip grows as nylon (definition)       interf  1.47 free 2.83 fold  61 deg | Fn definition model (70A) 14.5 N | buckled-lip model 50A/60A/70A 19.3 / 28.3 / 43.3 N | hoop at tip 2.0 % (wrinkles near 3.7 %)
+  hot 104 C nominal, lip grows as silicone                 interf  2.62 free 3.97 fold  70 deg | Fn definition model (70A)  7.8 N | buckled-lip model 50A/60A/70A  9.7 / 14.3 / 21.9 N | hoop at tip 3.6 % (wrinkles near 1.9 %)
+  hot, silicone, print large, cut large, PA12 150 ppm/K    interf  2.93 free 3.83 fold  76 deg | Fn definition model (70A)  8.9 N | buckled-lip model 50A/60A/70A 10.5 / 15.3 / 23.5 N | hoop at tip 4.0 % (wrinkles near 2.0 %)
+  trimming the lip by 0.5 / 1.0 mm (the definition's remedy for a hard pull): buckled-lip push x 1.48 / x 2.42; definition's own model x 1.40 / x 1.00
+  sheet 0.8 mm 60A: buckled-lip push 28.7 N all round
+  sheet 0.5 mm 60A: buckled-lip push 7.0 N all round
+  hot: washer's natural inner r 70.12, groove bottom 69.03, rib edges 69.64 / 69.84; hoop push to reseat it 0.0022 N/mm (the lip pushes about 0.032 N/mm)
+
+D. THERMAL GROWTH (gap = aluminium bore - nylon; print tolerance from R1 6.1: +-0.3 to 100 mm, +-0.3 % above, on the diameter)
+  upper rib r 69.2 / skirt bore r 70.85    cold 1.65  hot at 80/110/150 ppm/K: 1.32 / 1.15 / 0.92   worst (print large) 1.11 / 0.94 / 0.71
+  lower rib r 69.0 (the lip's hinge)       cold 1.85  hot at 80/110/150 ppm/K: 1.52 / 1.35 / 1.12   worst (print large) 1.31 / 1.14 / 0.91
+  flange r 72.5 / basket bore r 73.65      cold 1.15  hot at 80/110/150 ppm/K: 0.81 / 0.62 / 0.38   worst (print large) 0.59 / 0.40 / 0.16
+  tab corner r 69.85 / ledge lip r 71.0    cold 1.15  hot at 80/110/150 ppm/K: 0.82 / 0.64 / 0.41   worst (print large) 0.61 / 0.43 / 0.20
+  cup r 33.25 / chimney r 33.75            cold 0.50  hot at 80/110/150 ppm/K: 0.34 / 0.26 / 0.15   worst (print large) 0.19 / 0.11 / -0.00
+  baseline ring r 70.4 / skirt bore        cold 0.45  hot at 80/110/150 ppm/K: 0.12 / -0.06 / -0.30   worst (print large) -0.09 / -0.27 / -0.51
+  axial: the 9.6 ring (flange underside to ring top) grows 0.07 more than the cap: up stop 0.40 -> 0.33 hot; with print -0.3: 0.03
+
+E. STRENGTH (MJF PA12: 48 MPa and 1,700 MPa at 20 C, HP data sheet recalled; at 110 C about half the strength, 24 MPa,
+   and about 400 MPa (est.). Brief 10.15: 3 MPa long-term, 12 MPa in a shock with factor 3, nylon at 110 C)
+  spoke (fixed at the web r 64.5, guided at the cup r 33.25): highest stress at r 33.3, 3.43 MPa per N on one spoke
+  weight of cup + carbon, 40 g honeycomb case, x3 shock, 110 C   1.34 MPa (limit 12), cup moves 0.260 mm
+  weight of cup + carbon, 40 g, long-term, 110 C                 0.45 MPa (limit 3), cup moves 0.087 mm
+  standing on its cup while potting: 10 N hand push, 20 C        11.42 MPa (limit 16), cup moves 0.519 mm
+  the same, 20 N                                                 22.84 MPa (limit 16), cup moves 1.039 mm
+  cartridge dropped onto its cup: spokes take 0.046 J before 48 MPa (14.0 N a spoke): a fall of 0.13 m breaks them (ring side 36 g)
+  tab 2.0 thick, 10 N pinch at its tip (lever 4.3): 4.6 MPa, x3 shock 13.8 MPa (12 MPa rule; at handling temperature PA12 about 35 to 48 MPa)
+  tab 2.5 thick, 10 N pinch at its tip (lever 4.3): 2.9 MPa, x3 shock 8.8 MPa (12 MPa rule; at handling temperature PA12 about 35 to 48 MPa)
+
+F. WHAT HOLDS THE CARTRIDGE
+  lip normal force cold 6.3 to 47.0 N (50A to 70A, all cold cases); drag 1.9 to 47.0 N (mu 0.3 greasy to 1.0 dry silicone on anodise)
+  basket off, lid upright: weight 0.46 N against the drag: 4 to 102 times
+  basket off, lid upright: weight 0.60 N against the drag: 3 to 78 times
+  Medium: up-force on the first-build cartridge 1.84 N (pack 24 Pa on 141 cm2 + carbon stack 459 Pa on 32.7 cm2), weight 0.46 N
+  High: up-force on the first-build cartridge 3.02 N (pack 35 Pa on 141 cm2 + carbon stack 773 Pa on 32.7 cm2), weight 0.46 N
+  flange 0.10 off the ledge: bypass of slots + mesh (38 / 70 Pa) through the notch: 0.02 L/s (0.4 %) at Medium, 0.04 L/s (0.5 %) at High
+  flange 0.45 off the ledge: bypass of slots + mesh (38 / 70 Pa) through the notch: 0.25 L/s (5.0 %) at Medium, 0.46 L/s (6.4 %) at High
+  flange 0.75 off the ledge: bypass of slots + mesh (38 / 70 Pa) through the notch: 0.72 L/s (14.2 %) at Medium, 1.32 L/s (18.4 %) at High
+  lid dropped upright: basket + cartridge 162 g leave the cord (36 to 74 N) above 23 to 47 g of deceleration
+  lid dropped upright: basket + cartridge 177 g leave the cord (36 to 74 N) above 21 to 43 g of deceleration
+  pad discs cut dia 64 in the bore 64.5: edge gap past the carbon (laminar slot, 15.5 long):
+     gap 0.25, stack loss   8 Pa: 0.006 L/s = 0.1 % of Medium
+     gap 0.25, stack loss  50 Pa: 0.039 L/s = 0.8 % of Medium
+     gap 0.25, stack loss 150 Pa: 0.118 L/s = 2.3 % of Medium
+     gap 0.50, stack loss   8 Pa: 0.050 L/s = 1.0 % of Medium
+     gap 0.50, stack loss  50 Pa: 0.315 L/s = 6.2 % of Medium
+     gap 0.50, stack loss 150 Pa: 0.946 L/s = 18.6 % of Medium
+     gap 0.75, stack loss   8 Pa: 0.170 L/s = 3.3 % of Medium
+     gap 0.75, stack loss  50 Pa: 1.065 L/s = 20.9 % of Medium
+     gap 0.75, stack loss 150 Pa: 3.194 L/s = 62.6 % of Medium
+
+G. CARBON LIFE (method of R12 3.1: carbon holds 2 to 4 % of its mass hot; frying gives 0.2 to 1 mg/min; central 3 % and 0.45 mg/min)
+  pad 5 discs          carbon 1.4 to 2.0 g: life 0.5 to 7 h, central 1.9 h
+  honeycomb 64 x 15.5  carbon 10.8 to 18.0 g: life 3.6 to 60 h, central 16.0 h
+  contact time in 15.5 mm at Low: 12.7 ms (r3 plug 20 mm on 34.21 cm2: 17.1 ms)
+  contact time in 15.5 mm at Medium: 9.9 ms (r3 plug 20 mm on 34.21 cm2: 13.4 ms)
+  contact time in 15.5 mm at High: 7.0 ms (r3 plug 20 mm on 34.21 cm2: 9.5 ms)
+
+H. TEMPERATURES (air at the cartridge: induction 87 to 104 C, baseline; gas medium flame 160 to 166 C, lid definition 8 and R9)
+  frame MJF PA12                   limit 100 to 110 long-term, 150 for minutes (brief 10.5)           induction margin   +6 K; gas  -16 K
+  Filtrete media, polypropylene    limit shape to about 110 (oven gate), melts about 160 to 165 (PP, recalled) induction margin   +6 K; gas   -6 K
+  Pleatex polyester media          limit fibre 120 to 150 (recalled); binder UNCONFIRMED              induction margin  +16 K; gas  -16 K
+  DOWSIL 748                       limit 149 (one distributor) to 177 (Dow)                           induction margin  +45 K; gas  +11 K
+  lip G11, silicone sheet          limit 200 or more (UNCONFIRMED for 86465K21)                       induction margin  +96 K; gas  +34 K
+  carbon pad carrier, polyester    limit 100 to 130 (R12, est.)                                       induction margin   -4 K; gas  -36 K

@@ -91,3 +91,4 @@
 - 19:30 lens review head (strength, physics, tolerances): started; reading HANDOFF, brief 10.12+, LEAD_NOTES B, R4_head.md, R4_head_light_port.md and head/ scripts; next own recomputation scripts
 - 19:31 closing revision rim: FINISHED. R4_rim.md is revision B, closed; script re-run 66 rows 54 ok 0 failed; sketches looked at; R4_rim_closing.md has every finding's decision and 7 points for the lead (purchase line 12 opaque x 2, tolerances in the quote, fasteners.csk_seat)
 - 19:32 M-rim model: started; reading definition rev B, closing note, brief 10.30, model files
+- 19:35 lens review cart (strength, physics, tolerances): own scripts cp_calc.py (pressure, lip, thermal, strength, hold, life, temps) and cp_geom.py (r3 cap and basket probed) written; next the review text (unfinished)
