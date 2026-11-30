@@ -1,0 +1,26 @@
+E1 KiCad origin of the board centre: (50.000, 50.000)
+E1 D20   D_SMA                        bot rot    0.0  pads span x 4.00 y 0.00 | drawn box x 5.00 y 2.60, body x 3.70 y 2.60 | band at (-11.15, 32.45), pad 1 (cathode) at (-11.30, 32.45) 
+E1 Q1    VSON-8_3.3x3.3mm_P0.65mm_Nex top rot   90.0  pads span x 1.94 y 1.82 | drawn box x 3.22 y 3.30, body x 3.22 y 3.22 
+E1 Q2    VSON-8_3.3x3.3mm_P0.65mm_Nex top rot  -90.0  pads span x 1.94 y 1.82 | drawn box x 3.22 y 3.30, body x 3.22 y 3.22 
+E1 Q4    SOT-323_SC-70                top rot    0.0  pads span x 1.88 y 1.30 | drawn box x 2.10 y 2.00, body x 1.25 y 2.00 SINGLE LEAD ON THE WRONG SIDE (pad 3 at -5.06, -9.00)
+E1 Q5    SOT-323_SC-70                top rot   90.0  pads span x 1.30 y 1.88 | drawn box x 2.00 y 2.10, body x 2.00 y 1.25 SINGLE LEAD ON THE WRONG SIDE (pad 3 at 8.31, 7.95)
+E1 Q6    SOT-323_SC-70                top rot   90.0  pads span x 1.30 y 1.88 | drawn box x 2.00 y 2.10, body x 2.00 y 1.25 SINGLE LEAD ON THE WRONG SIDE (pad 3 at 6.38, 4.45)
+E1 Q7    SOT-323_SC-70                top rot   90.0  pads span x 1.30 y 1.88 | drawn box x 2.00 y 2.10, body x 2.00 y 1.25 SINGLE LEAD ON THE WRONG SIDE (pad 3 at 10.85, 6.85)
+E1 Q8    SOT-323_SC-70                top rot   90.0  pads span x 1.30 y 1.88 | drawn box x 2.00 y 2.10, body x 2.00 y 1.25 SINGLE LEAD ON THE WRONG SIDE (pad 3 at 14.19, 18.93)
+E1 Q10   SOT-323_SC-70                top rot    0.0  pads span x 1.88 y 1.30 | drawn box x 2.10 y 2.00, body x 1.25 y 2.00 SINGLE LEAD ON THE WRONG SIDE (pad 3 at 10.94, 21.60)
+E1 Q12   SOT-323_SC-70                top rot    0.0  pads span x 1.88 y 1.30 | drawn box x 2.10 y 2.00, body x 1.25 y 2.00 SINGLE LEAD ON THE WRONG SIDE (pad 3 at 8.49, -20.93)
+E1 Q13   SOT-323_SC-70                top rot    0.0  pads span x 1.88 y 1.30 | drawn box x 2.10 y 2.00, body x 1.25 y 2.00 SINGLE LEAD ON THE WRONG SIDE (pad 3 at 13.43, -19.43)
+E1 SW1   SW_Push_1P1T_XKB_TS-1187A    top rot    0.0  pads span x 6.00 y 3.75 | drawn box x 7.00 y 5.10, body x 5.10 y 5.10 
+E1 U2    VQFN-16_3x3_BQ24075_Vias     top rot    0.0  pads span x 2.88 y 2.88 | drawn box x 3.00 y 3.00, body x 2.92 y 2.92 
+E1 U3    Texas_DRC0010J_NoVias        top rot   90.0  pads span x 2.00 y 2.80 | drawn box x 2.92 y 3.00, body x 2.92 y 2.92 
+E1 U4    QFN-24-1EP_4x4mm_P0.5mm_EP2. top rot    0.0  pads span x 3.92 y 3.92 | drawn box x 4.00 y 4.00, body x 3.92 y 3.92 
+E1 U5    SOT-23-6                     bot rot  -90.0  pads span x 1.90 y 2.27 | drawn box x 2.90 y 2.80, body x 2.90 y 1.60 
+E2 KiCad origin of the board centre: (50.000, 50.000)
+E2 Q1    SOT-23                       bot rot  -90.0  pads span x 1.90 y 1.88 | drawn box x 2.90 y 2.40, body x 2.90 y 1.30 LEADS TURNED 90 SINGLE LEAD ON THE WRONG SIDE (pad 3 at -9.69, 15.78)
+E2 Q2    SOT-23                       bot rot  180.0  pads span x 1.88 y 1.90 | drawn box x 2.40 y 2.90, body x 1.30 y 2.90 LEADS TURNED 90 SINGLE LEAD ON THE WRONG SIDE (pad 3 at -10.99, 20.36)
+E2 Q3    SOT-23                       bot rot  180.0  pads span x 1.88 y 1.90 | drawn box x 2.40 y 2.90, body x 1.30 y 2.90 LEADS TURNED 90 SINGLE LEAD ON THE WRONG SIDE (pad 3 at -12.69, -16.98)
+E2 U1    TI_RGF0040E_MCF8316A         top rot  180.0  pads span x 4.80 y 6.80 | drawn box x 5.00 y 7.00, body x 4.92 y 6.92 
+E2 U2    TPS61088_RHL-20              top rot  180.0  pads span x 3.30 y 4.30 | drawn box x 3.50 y 4.50, body x 3.42 y 4.42 
+E2 U3    TPS2596_DDA-8                top rot   90.0  pads span x 3.81 y 5.56 | drawn box x 6.00 y 4.90, body x 3.90 y 4.90 LEADS TURNED 90
+E2 U4    SOT-23-8                     bot rot    0.0  pads span x 2.27 y 1.95 | drawn box x 2.80 y 2.90, body x 1.60 y 2.90 
+FLAGGED: [('E1', 'Q4', ['SINGLE LEAD ON THE WRONG SIDE (pad 3 at -5.06, -9.00)']), ('E1', 'Q5', ['SINGLE LEAD ON THE WRONG SIDE (pad 3 at 8.31, 7.95)']), ('E1', 'Q6', ['SINGLE LEAD ON THE WRONG SIDE (pad 3 at 6.38, 4.45)']), ('E1', 'Q7', ['SINGLE LEAD ON THE WRONG SIDE (pad 3 at 10.85, 6.85)']), ('E1', 'Q8', ['SINGLE LEAD ON THE WRONG SIDE (pad 3 at 14.19, 18.93)']), ('E1', 'Q10', ['SINGLE LEAD ON THE WRONG SIDE (pad 3 at 10.94, 21.60)']), ('E1', 'Q12', ['SINGLE LEAD ON THE WRONG SIDE (pad 3 at 8.49, -20.93)']), ('E1', 'Q13', ['SINGLE LEAD ON THE WRONG SIDE (pad 3 at 13.43, -19.43)']), ('E2', 'Q1', ['LEADS TURNED 90', 'SINGLE LEAD ON THE WRONG SIDE (pad 3 at -9.69, 15.78)']), ('E2', 'Q2', ['LEADS TURNED 90', 'SINGLE LEAD ON THE WRONG SIDE (pad 3 at -10.99, 20.36)']), ('E2', 'Q3', ['LEADS TURNED 90', 'SINGLE LEAD ON THE WRONG SIDE (pad 3 at -12.69, -16.98)']), ('E2', 'U3', ['LEADS TURNED 90'])]

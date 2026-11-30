@@ -1,0 +1,8057 @@
+{
+ "A": {
+  "E1": [
+   {
+    "ref": "C1",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     13.85,
+     14.65,
+     10.07,
+     11.67,
+     51.9,
+     52.7
+    ],
+    "step": [
+     13.85,
+     14.65,
+     10.07,
+     11.67,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C3",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     11.01,
+     12.61,
+     8.11,
+     8.91,
+     51.9,
+     52.7
+    ],
+    "step": [
+     11.01,
+     12.61,
+     8.11,
+     8.91,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C4",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     19.95,
+     20.75,
+     16.2,
+     17.8,
+     51.9,
+     52.7
+    ],
+    "step": [
+     19.95,
+     20.75,
+     16.2,
+     17.8,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C6",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     10.8,
+     12.4,
+     28.5,
+     29.3,
+     51.9,
+     52.7
+    ],
+    "step": [
+     10.8,
+     12.4,
+     28.5,
+     29.3,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C7",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     13.2,
+     14.0,
+     24.7,
+     26.3,
+     51.9,
+     52.7
+    ],
+    "step": [
+     13.2,
+     14.0,
+     24.7,
+     26.3,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C8",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     6.0,
+     6.8,
+     24.7,
+     26.3,
+     51.9,
+     52.7
+    ],
+    "step": [
+     6.0,
+     6.8,
+     24.7,
+     26.3,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C9",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -8.0,
+     -7.2,
+     23.8,
+     25.4,
+     51.9,
+     52.7
+    ],
+    "step": [
+     -8.0,
+     -7.2,
+     23.8,
+     25.4,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C10",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -4.97,
+     -4.17,
+     24.78,
+     26.38,
+     51.9,
+     52.7
+    ],
+    "step": [
+     -4.97,
+     -4.17,
+     24.78,
+     26.38,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C11",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -13.8,
+     -13.0,
+     23.8,
+     25.4,
+     51.9,
+     52.7
+    ],
+    "step": [
+     -13.8,
+     -13.0,
+     23.8,
+     25.4,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C12",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -13.8,
+     -13.0,
+     27.1,
+     28.7,
+     51.9,
+     52.7
+    ],
+    "step": [
+     -13.8,
+     -13.0,
+     27.1,
+     28.7,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C13",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -3.1,
+     -1.5,
+     -23.0,
+     -22.2,
+     51.9,
+     52.7
+    ],
+    "step": [
+     -3.1,
+     -1.5,
+     -23.0,
+     -22.2,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C14",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -3.04,
+     -1.44,
+     -21.5,
+     -20.7,
+     51.9,
+     52.7
+    ],
+    "step": [
+     -3.04,
+     -1.44,
+     -21.5,
+     -20.7,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C15",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     0.96,
+     2.56,
+     -21.5,
+     -20.7,
+     51.9,
+     52.7
+    ],
+    "step": [
+     0.96,
+     2.56,
+     -21.5,
+     -20.7,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C16",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -5.03,
+     -4.23,
+     0.45,
+     2.05,
+     51.9,
+     52.7
+    ],
+    "step": [
+     -5.03,
+     -4.23,
+     0.45,
+     2.05,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C18",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     7.81,
+     8.61,
+     -24.8,
+     -23.2,
+     51.9,
+     52.7
+    ],
+    "step": [
+     7.81,
+     8.61,
+     -24.8,
+     -23.2,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C20",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     10.14,
+     11.74,
+     -23.38,
+     -22.58,
+     51.9,
+     52.7
+    ],
+    "step": [
+     10.14,
+     11.74,
+     -23.38,
+     -22.58,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C21",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -7.78,
+     -6.18,
+     -11.43,
+     -10.63,
+     51.9,
+     52.7
+    ],
+    "step": [
+     -7.78,
+     -6.18,
+     -11.43,
+     -10.63,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C22",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     10.08,
+     11.68,
+     -21.83,
+     -21.03,
+     51.9,
+     52.7
+    ],
+    "step": [
+     10.08,
+     11.68,
+     -21.83,
+     -21.03,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C23",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     8.8,
+     10.4,
+     -4.01,
+     -3.21,
+     51.9,
+     52.7
+    ],
+    "step": [
+     8.8,
+     10.4,
+     -4.01,
+     -3.21,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C24",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     6.85,
+     7.65,
+     -3.6,
+     -2.0,
+     51.9,
+     52.7
+    ],
+    "step": [
+     6.85,
+     7.65,
+     -3.6,
+     -2.0,
+     51.895,
+     52.695
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "D1",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 60.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     30.518,
+     32.01,
+     -18.943,
+     -17.157,
+     51.9,
+     53.0
+    ],
+    "step": [
+     30.518,
+     32.01,
+     -18.943,
+     -17.157,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.27,
+      1.19
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.39,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D2",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 72.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     33.705,
+     34.961,
+     -12.04,
+     -10.272,
+     51.9,
+     53.0
+    ],
+    "step": [
+     33.705,
+     34.961,
+     -12.04,
+     -10.272,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.2,
+      1.07
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.4,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D3",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 84.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     35.421,
+     36.383,
+     -4.61,
+     -2.936,
+     51.9,
+     53.0
+    ],
+    "step": [
+     35.421,
+     36.383,
+     -4.61,
+     -2.936,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.08,
+      0.9
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.52,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D4",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 96.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     35.421,
+     36.383,
+     2.936,
+     4.61,
+     51.9,
+     53.0
+    ],
+    "step": [
+     35.421,
+     36.383,
+     2.936,
+     4.61,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.08,
+      0.9
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.52,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D5",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 108.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     33.705,
+     34.961,
+     10.272,
+     12.04,
+     51.9,
+     53.0
+    ],
+    "step": [
+     33.705,
+     34.961,
+     10.272,
+     12.04,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.2,
+      1.07
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.4,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D6",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 120.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     30.518,
+     32.01,
+     17.157,
+     18.943,
+     51.9,
+     53.0
+    ],
+    "step": [
+     30.518,
+     32.01,
+     17.157,
+     18.943,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.27,
+      1.19
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.39,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D7",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 240.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -32.01,
+     -30.518,
+     17.157,
+     18.943,
+     51.9,
+     53.0
+    ],
+    "step": [
+     -32.01,
+     -30.518,
+     17.157,
+     18.943,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.27,
+      1.19
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.39,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D8",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 252.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -34.961,
+     -33.705,
+     10.272,
+     12.04,
+     51.9,
+     53.0
+    ],
+    "step": [
+     -34.961,
+     -33.705,
+     10.272,
+     12.04,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.2,
+      1.07
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.4,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D9",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 264.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -36.383,
+     -35.421,
+     2.936,
+     4.61,
+     51.9,
+     53.0
+    ],
+    "step": [
+     -36.383,
+     -35.421,
+     2.936,
+     4.61,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.08,
+      0.9
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.52,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D10",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 276.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -36.383,
+     -35.421,
+     -4.61,
+     -2.936,
+     51.9,
+     53.0
+    ],
+    "step": [
+     -36.383,
+     -35.421,
+     -4.61,
+     -2.936,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.08,
+      0.9
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.52,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D11",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 288.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -34.961,
+     -33.705,
+     -12.04,
+     -10.272,
+     51.9,
+     53.0
+    ],
+    "step": [
+     -34.961,
+     -33.705,
+     -12.04,
+     -10.272,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.2,
+      1.07
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.4,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D12",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 300.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -32.01,
+     -30.518,
+     -18.943,
+     -17.157,
+     51.9,
+     53.0
+    ],
+    "step": [
+     -32.01,
+     -30.518,
+     -18.943,
+     -17.157,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.27,
+      1.19
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.39,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D13",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 330.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -18.943,
+     -17.157,
+     -32.01,
+     -30.518,
+     51.9,
+     53.0
+    ],
+    "step": [
+     -18.943,
+     -17.157,
+     -32.01,
+     -30.518,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.27,
+      1.19
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.39,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D14",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 159.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -13.827,
+     -12.047,
+     -34.362,
+     -33.042,
+     51.9,
+     53.0
+    ],
+    "step": [
+     -13.827,
+     -12.047,
+     -34.362,
+     -33.042,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.22,
+      1.11
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.38,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D15",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 354.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -4.61,
+     -2.936,
+     -36.383,
+     -35.421,
+     51.9,
+     53.0
+    ],
+    "step": [
+     -4.61,
+     -2.936,
+     -36.383,
+     -35.421,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.08,
+      0.9
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.52,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D16",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 186.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     2.936,
+     4.61,
+     -36.383,
+     -35.421,
+     51.9,
+     53.0
+    ],
+    "step": [
+     2.936,
+     4.61,
+     -36.383,
+     -35.421,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.08,
+      0.9
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.52,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D17",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 18.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     10.272,
+     12.04,
+     -34.961,
+     -33.705,
+     51.9,
+     53.0
+    ],
+    "step": [
+     10.272,
+     12.04,
+     -34.961,
+     -33.705,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.2,
+      1.07
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.4,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D18",
+    "fp": "LED_0603_1608Metric",
+    "face": "top",
+    "rot": 30.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     17.157,
+     18.943,
+     -32.01,
+     -30.518,
+     51.9,
+     53.0
+    ],
+    "step": [
+     17.157,
+     18.943,
+     -32.01,
+     -30.518,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.1,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.27,
+      1.19
+     ],
+     "height": 1.1,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      1.1
+     ],
+     "d_len": 0.39,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   },
+   {
+    "ref": "D20",
+    "fp": "D_SMA",
+    "face": "bottom",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -11.8,
+     -6.8,
+     31.15,
+     33.75,
+     48.68,
+     50.9
+    ],
+    "step": [
+     -11.8,
+     -6.8,
+     31.1,
+     33.8,
+     48.595,
+     50.815
+    ],
+    "d_faces_xy": 0.05,
+    "h_drawn": 2.22,
+    "h_step": 2.305,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      3.7,
+      2.6
+     ],
+     "height": 2.22,
+     "want": [
+      4.3,
+      2.6,
+      2.2,
+      2.44
+     ],
+     "d_len": 0.6,
+     "over_max": -0.22,
+     "under_nom": -0.02
+    }
+   },
+   {
+    "ref": "F2",
+    "fp": "Fuse_1206_3216Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -18.1,
+     -14.9,
+     21.6,
+     23.2,
+     51.9,
+     52.45
+    ],
+    "step": [
+     -18.1,
+     -14.9,
+     21.6,
+     23.2,
+     51.895,
+     52.445
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.55,
+    "h_step": 0.635,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.2,
+      1.6
+     ],
+     "height": 0.55,
+     "want": [
+      3.2,
+      1.6,
+      0.55,
+      0.8
+     ],
+     "d_len": 1.0,
+     "over_max": -0.25,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "J2",
+    "fp": "WAGO_2060-452_998-404",
+    "face": "bottom",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -19.2,
+     -6.1,
+     22.2,
+     30.1,
+     46.4,
+     50.9
+    ],
+    "step": [
+     -19.2,
+     -6.1,
+     22.2,
+     30.1,
+     46.315,
+     50.815
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 4.5,
+    "h_step": 4.585,
+    "turn_ok": true
+   },
+   {
+    "ref": "J3",
+    "fp": "WAGO_2060-452_998-404",
+    "face": "bottom",
+    "rot": 180.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     6.1,
+     19.2,
+     22.2,
+     30.1,
+     46.4,
+     50.9
+    ],
+    "step": [
+     6.1,
+     19.2,
+     22.2,
+     30.1,
+     46.315,
+     50.815
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 4.5,
+    "h_step": 4.585,
+    "turn_ok": true
+   },
+   {
+    "ref": "J4",
+    "fp": "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+    "face": "bottom",
+    "rot": 0.0,
+    "d_cpl": 0.005,
+    "state": "STEP body at its place",
+    "drawn": [
+     -4.77,
+     4.77,
+     30.6,
+     37.95,
+     47.59,
+     50.9
+    ],
+    "step": [
+     -4.47,
+     4.47,
+     30.165,
+     37.945,
+     47.505,
+     51.765
+    ],
+    "d_faces_xy": 0.435,
+    "h_drawn": 3.31,
+    "h_step": 3.395,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      8.94,
+      7.35
+     ],
+     "height": 3.31,
+     "want": [
+      8.94,
+      7.35,
+      3.31,
+      3.31
+     ],
+     "d_len": 0.0,
+     "over_max": 0.0,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "J5",
+    "fp": "Molex_PicoBlade_53398-0671_Vertical_TightCrtYd",
+    "face": "bottom",
+    "rot": 90.0,
+    "d_cpl": 0.5,
+    "state": "STEP body at its place",
+    "drawn": [
+     6.59,
+     10.79,
+     -34.625,
+     -21.975,
+     46.2,
+     50.9
+    ],
+    "step": [
+     6.59,
+     10.79,
+     -34.625,
+     -21.975,
+     46.115,
+     50.815
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 4.7,
+    "h_step": 4.785,
+    "turn_ok": true
+   },
+   {
+    "ref": "L1",
+    "fp": "L_1008_2520Metric",
+    "face": "top",
+    "rot": 180.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -11.75,
+     -9.25,
+     21.7,
+     23.7,
+     51.9,
+     53.1
+    ],
+    "step": [
+     -11.75,
+     -9.25,
+     21.7,
+     23.7,
+     51.895,
+     53.095
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.2,
+    "h_step": 1.285,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.0,
+      1.6
+     ],
+     "height": 1.2,
+     "want": [
+      2.5,
+      2.0,
+      1.2,
+      1.5
+     ],
+     "d_len": 0.5,
+     "over_max": -0.3,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "Q1",
+    "fp": "VSON-8_3.3x3.3mm_P0.65mm_NexFET",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     15.99,
+     19.21,
+     15.95,
+     19.25,
+     51.9,
+     52.9
+    ],
+    "step": [
+     15.96,
+     19.24,
+     15.95,
+     19.25,
+     51.895,
+     52.865
+    ],
+    "d_faces_xy": 0.03,
+    "h_drawn": 1.0,
+    "h_step": 1.055,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      3.22,
+      3.22
+     ],
+     "height": 1.0,
+     "want": [
+      3.3,
+      3.3,
+      1.0,
+      1.05
+     ],
+     "d_len": 0.08,
+     "over_max": -0.05,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "Q2",
+    "fp": "VSON-8_3.3x3.3mm_P0.65mm_NexFET",
+    "face": "top",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     1.89,
+     5.11,
+     4.85,
+     8.15,
+     51.9,
+     52.9
+    ],
+    "step": [
+     1.86,
+     5.14,
+     4.85,
+     8.15,
+     51.895,
+     52.865
+    ],
+    "d_faces_xy": 0.03,
+    "h_drawn": 1.0,
+    "h_step": 1.055,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      3.22,
+      3.22
+     ],
+     "height": 1.0,
+     "want": [
+      3.3,
+      3.3,
+      1.0,
+      1.05
+     ],
+     "d_len": 0.08,
+     "over_max": -0.05,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "Q4",
+    "fp": "SOT-323_SC-70",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -7.05,
+     -4.95,
+     -10.0,
+     -8.0,
+     51.9,
+     52.9
+    ],
+    "step": [
+     -7.05,
+     -4.95,
+     -10.0,
+     -8.0,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.0,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.0,
+      1.25
+     ],
+     "height": 1.0,
+     "want": [
+      2.0,
+      1.25,
+      0.95,
+      1.1
+     ],
+     "d_len": 0.0,
+     "over_max": -0.1,
+     "under_nom": -0.05
+    }
+   },
+   {
+    "ref": "Q5",
+    "fp": "SOT-323_SC-70",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     7.31,
+     9.31,
+     5.96,
+     8.06,
+     51.9,
+     52.9
+    ],
+    "step": [
+     7.31,
+     9.31,
+     5.96,
+     8.06,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.0,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.0,
+      1.25
+     ],
+     "height": 1.0,
+     "want": [
+      2.0,
+      1.25,
+      0.95,
+      1.1
+     ],
+     "d_len": 0.0,
+     "over_max": -0.1,
+     "under_nom": -0.05
+    }
+   },
+   {
+    "ref": "Q6",
+    "fp": "SOT-323_SC-70",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     5.38,
+     7.38,
+     2.46,
+     4.56,
+     51.9,
+     52.9
+    ],
+    "step": [
+     5.38,
+     7.38,
+     2.46,
+     4.56,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.0,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.0,
+      1.25
+     ],
+     "height": 1.0,
+     "want": [
+      2.0,
+      1.25,
+      0.95,
+      1.1
+     ],
+     "d_len": 0.0,
+     "over_max": -0.1,
+     "under_nom": -0.05
+    }
+   },
+   {
+    "ref": "Q7",
+    "fp": "SOT-323_SC-70",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     9.85,
+     11.85,
+     4.86,
+     6.96,
+     51.9,
+     52.9
+    ],
+    "step": [
+     9.85,
+     11.85,
+     4.86,
+     6.96,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.0,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.0,
+      1.25
+     ],
+     "height": 1.0,
+     "want": [
+      2.0,
+      1.25,
+      0.95,
+      1.1
+     ],
+     "d_len": 0.0,
+     "over_max": -0.1,
+     "under_nom": -0.05
+    }
+   },
+   {
+    "ref": "Q8",
+    "fp": "SOT-323_SC-70",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     13.19,
+     15.19,
+     16.94,
+     19.04,
+     51.9,
+     52.9
+    ],
+    "step": [
+     13.19,
+     15.19,
+     16.94,
+     19.04,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.0,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.0,
+      1.25
+     ],
+     "height": 1.0,
+     "want": [
+      2.0,
+      1.25,
+      0.95,
+      1.1
+     ],
+     "d_len": 0.0,
+     "over_max": -0.1,
+     "under_nom": -0.05
+    }
+   },
+   {
+    "ref": "Q10",
+    "fp": "SOT-323_SC-70",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     8.95,
+     11.05,
+     20.6,
+     22.6,
+     51.9,
+     52.9
+    ],
+    "step": [
+     8.95,
+     11.05,
+     20.6,
+     22.6,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.0,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.0,
+      1.25
+     ],
+     "height": 1.0,
+     "want": [
+      2.0,
+      1.25,
+      0.95,
+      1.1
+     ],
+     "d_len": 0.0,
+     "over_max": -0.1,
+     "under_nom": -0.05
+    }
+   },
+   {
+    "ref": "Q12",
+    "fp": "SOT-323_SC-70",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     6.5,
+     8.6,
+     -21.93,
+     -19.93,
+     51.9,
+     52.9
+    ],
+    "step": [
+     6.5,
+     8.6,
+     -21.93,
+     -19.93,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.0,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.0,
+      1.25
+     ],
+     "height": 1.0,
+     "want": [
+      2.0,
+      1.25,
+      0.95,
+      1.1
+     ],
+     "d_len": 0.0,
+     "over_max": -0.1,
+     "under_nom": -0.05
+    }
+   },
+   {
+    "ref": "Q13",
+    "fp": "SOT-323_SC-70",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     11.44,
+     13.54,
+     -20.43,
+     -18.43,
+     51.9,
+     52.9
+    ],
+    "step": [
+     11.44,
+     13.54,
+     -20.43,
+     -18.43,
+     51.895,
+     52.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.0,
+    "h_step": 1.185,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.0,
+      1.25
+     ],
+     "height": 1.0,
+     "want": [
+      2.0,
+      1.25,
+      0.95,
+      1.1
+     ],
+     "d_len": 0.0,
+     "over_max": -0.1,
+     "under_nom": -0.05
+    }
+   },
+   {
+    "ref": "R1",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     2.29,
+     3.89,
+     8.93,
+     9.73,
+     51.9,
+     52.35
+    ],
+    "step": [
+     2.29,
+     3.89,
+     8.93,
+     9.73,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R2",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     0.42,
+     1.22,
+     7.52,
+     9.12,
+     51.9,
+     52.35
+    ],
+    "step": [
+     0.42,
+     1.22,
+     7.52,
+     9.12,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R3",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     11.2,
+     12.8,
+     9.6,
+     10.4,
+     51.9,
+     52.35
+    ],
+    "step": [
+     11.2,
+     12.8,
+     9.6,
+     10.4,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R4",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     11.01,
+     12.61,
+     11.09,
+     11.89,
+     51.9,
+     52.35
+    ],
+    "step": [
+     11.01,
+     12.61,
+     11.09,
+     11.89,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R5",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     19.27,
+     20.07,
+     13.12,
+     14.72,
+     51.9,
+     52.35
+    ],
+    "step": [
+     19.27,
+     20.07,
+     13.12,
+     14.72,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R6",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     20.78,
+     21.58,
+     12.66,
+     14.26,
+     51.9,
+     52.35
+    ],
+    "step": [
+     20.78,
+     21.58,
+     12.66,
+     14.26,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R7",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     21.55,
+     22.35,
+     15.8,
+     17.4,
+     51.9,
+     52.35
+    ],
+    "step": [
+     21.55,
+     22.35,
+     15.8,
+     17.4,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R8",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -2.7,
+     -1.1,
+     28.5,
+     29.3,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -2.7,
+     -1.1,
+     28.5,
+     29.3,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R9",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     1.1,
+     2.7,
+     28.5,
+     29.3,
+     51.9,
+     52.35
+    ],
+    "step": [
+     1.1,
+     2.7,
+     28.5,
+     29.3,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R10",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     5.98,
+     6.78,
+     10.02,
+     11.62,
+     51.9,
+     52.35
+    ],
+    "step": [
+     5.98,
+     6.78,
+     10.02,
+     11.62,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R11",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     3.23,
+     4.83,
+     11.1,
+     11.9,
+     51.9,
+     52.35
+    ],
+    "step": [
+     3.23,
+     4.83,
+     11.1,
+     11.9,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R12",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     7.6,
+     9.2,
+     28.5,
+     29.3,
+     51.9,
+     52.35
+    ],
+    "step": [
+     7.6,
+     9.2,
+     28.5,
+     29.3,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R15",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     15.5,
+     16.3,
+     24.7,
+     26.3,
+     51.9,
+     52.35
+    ],
+    "step": [
+     15.5,
+     16.3,
+     24.7,
+     26.3,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R16",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     4.4,
+     6.0,
+     28.5,
+     29.3,
+     51.9,
+     52.35
+    ],
+    "step": [
+     4.4,
+     6.0,
+     28.5,
+     29.3,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R17",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     5.6,
+     7.2,
+     22.0,
+     22.8,
+     51.9,
+     52.35
+    ],
+    "step": [
+     5.6,
+     7.2,
+     22.0,
+     22.8,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R18",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     13.2,
+     14.0,
+     21.5,
+     23.1,
+     51.9,
+     52.35
+    ],
+    "step": [
+     13.2,
+     14.0,
+     21.5,
+     23.1,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R19",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     5.84,
+     7.44,
+     20.41,
+     21.21,
+     51.9,
+     52.35
+    ],
+    "step": [
+     5.84,
+     7.44,
+     20.41,
+     21.21,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R20",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     15.0,
+     15.8,
+     21.5,
+     23.1,
+     51.9,
+     52.35
+    ],
+    "step": [
+     15.0,
+     15.8,
+     21.5,
+     23.1,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R21",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     16.8,
+     17.6,
+     21.5,
+     23.1,
+     51.9,
+     52.35
+    ],
+    "step": [
+     16.8,
+     17.6,
+     21.5,
+     23.1,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R22",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -6.52,
+     -5.72,
+     24.34,
+     25.94,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -6.52,
+     -5.72,
+     24.34,
+     25.94,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R23",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -13.69,
+     -12.89,
+     20.5,
+     22.1,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -13.69,
+     -12.89,
+     20.5,
+     22.1,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R25",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     0.9,
+     2.5,
+     -23.0,
+     -22.2,
+     51.9,
+     52.35
+    ],
+    "step": [
+     0.9,
+     2.5,
+     -23.0,
+     -22.2,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R26",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     5.26,
+     6.86,
+     -26.74,
+     -25.94,
+     51.9,
+     52.35
+    ],
+    "step": [
+     5.26,
+     6.86,
+     -26.74,
+     -25.94,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R27",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -3.36,
+     -1.76,
+     3.17,
+     3.97,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -3.36,
+     -1.76,
+     3.17,
+     3.97,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R28",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -3.24,
+     -1.64,
+     4.68,
+     5.48,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -3.24,
+     -1.64,
+     4.68,
+     5.48,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R30",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     2.15,
+     2.95,
+     -25.8,
+     -24.2,
+     51.9,
+     52.35
+    ],
+    "step": [
+     2.15,
+     2.95,
+     -25.8,
+     -24.2,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R31",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -4.8,
+     -3.2,
+     -17.4,
+     -16.6,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -4.8,
+     -3.2,
+     -17.4,
+     -16.6,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R32",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -4.74,
+     -3.14,
+     -15.9,
+     -15.1,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -4.74,
+     -3.14,
+     -15.9,
+     -15.1,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R33",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     9.17,
+     9.97,
+     9.45,
+     11.05,
+     51.9,
+     52.35
+    ],
+    "step": [
+     9.17,
+     9.97,
+     9.45,
+     11.05,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R34",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     7.66,
+     8.46,
+     9.7,
+     11.3,
+     51.9,
+     52.35
+    ],
+    "step": [
+     7.66,
+     8.46,
+     9.7,
+     11.3,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R35",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     12.82,
+     13.62,
+     -23.46,
+     -21.86,
+     51.9,
+     52.35
+    ],
+    "step": [
+     12.82,
+     13.62,
+     -23.46,
+     -21.86,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R37",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     0.16,
+     1.76,
+     10.79,
+     11.59,
+     51.9,
+     52.35
+    ],
+    "step": [
+     0.16,
+     1.76,
+     10.79,
+     11.59,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R38",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -0.13,
+     1.47,
+     -27.68,
+     -26.88,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -0.13,
+     1.47,
+     -27.68,
+     -26.88,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R39",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     10.01,
+     11.61,
+     -24.93,
+     -24.13,
+     51.9,
+     52.35
+    ],
+    "step": [
+     10.01,
+     11.61,
+     -24.93,
+     -24.13,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R40",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -5.82,
+     -4.22,
+     -7.37,
+     -6.57,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -5.82,
+     -4.22,
+     -7.37,
+     -6.57,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R41",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -9.01,
+     -8.21,
+     -8.94,
+     -7.34,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -9.01,
+     -8.21,
+     -8.94,
+     -7.34,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R43",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     14.36,
+     15.16,
+     -22.66,
+     -21.06,
+     51.9,
+     52.35
+    ],
+    "step": [
+     14.36,
+     15.16,
+     -22.66,
+     -21.06,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R44",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     4.54,
+     5.34,
+     -21.37,
+     -19.77,
+     51.9,
+     52.35
+    ],
+    "step": [
+     4.54,
+     5.34,
+     -21.37,
+     -19.77,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R45",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     9.41,
+     10.21,
+     -19.5,
+     -17.9,
+     51.9,
+     52.35
+    ],
+    "step": [
+     9.41,
+     10.21,
+     -19.5,
+     -17.9,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R46",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     5.35,
+     6.15,
+     -3.64,
+     -2.04,
+     51.9,
+     52.35
+    ],
+    "step": [
+     5.35,
+     6.15,
+     -3.64,
+     -2.04,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R101",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 60.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     28.093,
+     29.585,
+     -17.543,
+     -15.757,
+     51.9,
+     52.35
+    ],
+    "step": [
+     28.093,
+     29.585,
+     -17.543,
+     -15.757,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.27,
+      1.19
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.39,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R102",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 72.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     31.042,
+     32.298,
+     -11.174,
+     -9.406,
+     51.9,
+     52.35
+    ],
+    "step": [
+     31.042,
+     32.298,
+     -11.174,
+     -9.406,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.2,
+      1.07
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.4,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R103",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 84.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     32.637,
+     33.599,
+     -4.318,
+     -2.644,
+     51.9,
+     52.35
+    ],
+    "step": [
+     32.637,
+     33.599,
+     -4.318,
+     -2.644,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.08,
+      0.9
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.52,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R104",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 96.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     32.637,
+     33.599,
+     2.644,
+     4.318,
+     51.9,
+     52.35
+    ],
+    "step": [
+     32.637,
+     33.599,
+     2.644,
+     4.318,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.08,
+      0.9
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.52,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R105",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 108.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     31.042,
+     32.298,
+     9.406,
+     11.174,
+     51.9,
+     52.35
+    ],
+    "step": [
+     31.042,
+     32.298,
+     9.406,
+     11.174,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.2,
+      1.07
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.4,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R106",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 120.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     28.093,
+     29.585,
+     15.757,
+     17.543,
+     51.9,
+     52.35
+    ],
+    "step": [
+     28.093,
+     29.585,
+     15.757,
+     17.543,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.27,
+      1.19
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.39,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R107",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 240.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -29.585,
+     -28.093,
+     15.757,
+     17.543,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -29.585,
+     -28.093,
+     15.757,
+     17.543,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.27,
+      1.19
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.39,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R108",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 252.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -32.298,
+     -31.042,
+     9.406,
+     11.174,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -32.298,
+     -31.042,
+     9.406,
+     11.174,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.2,
+      1.07
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.4,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R109",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 264.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -33.599,
+     -32.637,
+     2.644,
+     4.318,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -33.599,
+     -32.637,
+     2.644,
+     4.318,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.08,
+      0.9
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.52,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R110",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 276.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -33.599,
+     -32.637,
+     -4.318,
+     -2.644,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -33.599,
+     -32.637,
+     -4.318,
+     -2.644,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.08,
+      0.9
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.52,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R111",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 288.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -32.298,
+     -31.042,
+     -11.174,
+     -9.406,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -32.298,
+     -31.042,
+     -11.174,
+     -9.406,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.2,
+      1.07
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.4,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R112",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 300.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -29.585,
+     -28.093,
+     -17.543,
+     -15.757,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -29.585,
+     -28.093,
+     -17.543,
+     -15.757,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.27,
+      1.19
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.39,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R113",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 331.5,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -16.783,
+     -14.995,
+     -29.998,
+     -28.532,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -16.783,
+     -14.995,
+     -29.998,
+     -28.532,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.26,
+      1.18
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.38,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R114",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 326.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -19.508,
+     -17.734,
+     -28.386,
+     -26.828,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -19.508,
+     -17.734,
+     -28.386,
+     -26.828,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.28,
+      1.22
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.42,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R115",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -0.8,
+     0.8,
+     -34.1,
+     -33.3,
+     51.9,
+     52.35
+    ],
+    "step": [
+     -0.8,
+     0.8,
+     -34.1,
+     -33.3,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R116",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 6.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     2.686,
+     4.36,
+     -33.996,
+     -33.034,
+     51.9,
+     52.35
+    ],
+    "step": [
+     2.686,
+     4.36,
+     -33.996,
+     -33.034,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.08,
+      0.9
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.52,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R117",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 18.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     9.53,
+     11.298,
+     -32.679,
+     -31.423,
+     51.9,
+     52.35
+    ],
+    "step": [
+     9.53,
+     11.298,
+     -32.679,
+     -31.423,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.2,
+      1.07
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.4,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R118",
+    "fp": "R_0603_1608Metric",
+    "face": "top",
+    "rot": 30.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     15.757,
+     17.543,
+     -29.585,
+     -28.093,
+     51.9,
+     52.35
+    ],
+    "step": [
+     15.757,
+     17.543,
+     -29.585,
+     -28.093,
+     51.895,
+     52.345
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.27,
+      1.19
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.39,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "RT2",
+    "fp": "R_0402_1005Metric",
+    "face": "bottom",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     17.75,
+     18.25,
+     -2.5,
+     -1.5,
+     50.55,
+     50.9
+    ],
+    "step": [
+     17.75,
+     18.25,
+     -2.5,
+     -1.5,
+     50.465,
+     50.815
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "SW1",
+    "fp": "SW_Push_1P1T_XKB_TS-1187A",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -3.5,
+     3.5,
+     -2.55,
+     2.55,
+     51.9,
+     53.4
+    ],
+    "step": [
+     -3.5,
+     3.5,
+     -2.55,
+     2.55,
+     51.895,
+     53.395
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.5,
+    "h_step": 1.585,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      5.1,
+      5.1
+     ],
+     "height": 1.5,
+     "want": [
+      5.1,
+      5.1,
+      1.5,
+      1.5
+     ],
+     "d_len": 0.0,
+     "over_max": 0.0,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "TH1",
+    "fp": "R_0402_1005Metric",
+    "face": "bottom",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     17.75,
+     18.25,
+     1.5,
+     2.5,
+     50.55,
+     50.9
+    ],
+    "step": [
+     17.75,
+     18.25,
+     1.5,
+     2.5,
+     50.465,
+     50.815
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "U1",
+    "fp": "ESP32-C3-MINI-1",
+    "face": "bottom",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -10.9,
+     5.7,
+     -35.1,
+     -21.9,
+     48.5,
+     50.9
+    ],
+    "step": [
+     -10.83,
+     5.77,
+     -35.1,
+     -21.9,
+     48.416,
+     50.815
+    ],
+    "d_faces_xy": 0.07,
+    "h_drawn": 2.4,
+    "h_step": 2.484,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      16.6,
+      13.2
+     ],
+     "height": 2.4,
+     "want": [
+      16.6,
+      13.2,
+      2.4,
+      2.55
+     ],
+     "d_len": 0.0,
+     "over_max": -0.15,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "U2",
+    "fp": "VQFN-16_3x3_BQ24075_Vias",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     8.5,
+     11.5,
+     24.0,
+     27.0,
+     51.9,
+     52.7
+    ],
+    "step": [
+     8.5,
+     11.5,
+     24.0,
+     27.0,
+     51.895,
+     52.67
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.86,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.92,
+      2.92
+     ],
+     "height": 0.8,
+     "want": [
+      3.0,
+      3.0,
+      0.9,
+      1.0
+     ],
+     "d_len": 0.08,
+     "over_max": -0.2,
+     "under_nom": 0.1
+    }
+   },
+   {
+    "ref": "U3",
+    "fp": "Texas_DRC0010J_NoVias",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -11.96,
+     -9.04,
+     24.65,
+     27.65,
+     51.9,
+     52.9
+    ],
+    "step": [
+     -11.988,
+     -9.012,
+     24.65,
+     27.65,
+     51.895,
+     52.655
+    ],
+    "d_faces_xy": 0.028,
+    "h_drawn": 1.0,
+    "h_step": 0.845,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.92,
+      2.92
+     ],
+     "height": 1.0,
+     "want": [
+      3.0,
+      3.0,
+      0.9,
+      1.0
+     ],
+     "d_len": 0.08,
+     "over_max": 0.0,
+     "under_nom": -0.1
+    }
+   },
+   {
+    "ref": "U4",
+    "fp": "QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     5.0,
+     9.0,
+     -9.0,
+     -5.0,
+     51.9,
+     52.65
+    ],
+    "step": [
+     5.0,
+     9.0,
+     -9.0,
+     -5.0,
+     51.895,
+     52.665
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.75,
+    "h_step": 0.855,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      3.92,
+      3.92
+     ],
+     "height": 0.75,
+     "want": [
+      4.0,
+      4.0,
+      0.75,
+      0.8
+     ],
+     "d_len": 0.08,
+     "over_max": -0.05,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "U5",
+    "fp": "SOT-23-6",
+    "face": "bottom",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     6.1,
+     9.0,
+     31.15,
+     33.95,
+     49.45,
+     50.9
+    ],
+    "step": [
+     6.1,
+     9.0,
+     31.15,
+     33.95,
+     49.265,
+     50.815
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.45,
+    "h_step": 1.635,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.9,
+      1.6
+     ],
+     "height": 1.45,
+     "want": [
+      2.9,
+      1.6,
+      1.15,
+      1.45
+     ],
+     "d_len": 0.0,
+     "over_max": 0.0,
+     "under_nom": -0.3
+    }
+   }
+  ],
+  "E2": [
+   {
+    "ref": "C1",
+    "fp": "C_1206_3216Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -6.3,
+     -4.7,
+     14.7,
+     17.9,
+     31.6,
+     33.2
+    ],
+    "step": [
+     -6.3,
+     -4.7,
+     14.7,
+     17.9,
+     31.595,
+     33.195
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.6,
+    "h_step": 1.685,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.2,
+      1.6
+     ],
+     "height": 1.6,
+     "want": [
+      3.2,
+      1.6,
+      1.6,
+      1.8
+     ],
+     "d_len": 1.0,
+     "over_max": -0.2,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "C2",
+    "fp": "C_1206_3216Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -8.6,
+     -7.0,
+     14.7,
+     17.9,
+     31.6,
+     33.2
+    ],
+    "step": [
+     -8.6,
+     -7.0,
+     14.7,
+     17.9,
+     31.595,
+     33.195
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.6,
+    "h_step": 1.685,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.2,
+      1.6
+     ],
+     "height": 1.6,
+     "want": [
+      3.2,
+      1.6,
+      1.6,
+      1.8
+     ],
+     "d_len": 1.0,
+     "over_max": -0.2,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "C3",
+    "fp": "C_0402_1005Metric",
+    "face": "top",
+    "rot": 180.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -12.7,
+     -11.7,
+     10.55,
+     11.05,
+     31.6,
+     32.1
+    ],
+    "step": [
+     -12.7,
+     -11.7,
+     10.55,
+     11.05,
+     31.595,
+     32.095
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.5,
+    "h_step": 0.585,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.5,
+     "want": [
+      1.0,
+      0.5,
+      0.5,
+      0.55
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C4",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 180.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -13.9,
+     -12.3,
+     3.65,
+     4.45,
+     31.6,
+     32.4
+    ],
+    "step": [
+     -13.9,
+     -12.3,
+     3.65,
+     4.45,
+     31.595,
+     32.395
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C5",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -9.4,
+     -8.6,
+     2.65,
+     4.25,
+     31.6,
+     32.4
+    ],
+    "step": [
+     -9.4,
+     -8.6,
+     2.65,
+     4.25,
+     31.595,
+     32.395
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C6",
+    "fp": "C_0402_1005Metric",
+    "face": "top",
+    "rot": 180.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -14.8,
+     -13.8,
+     10.55,
+     11.05,
+     31.6,
+     32.1
+    ],
+    "step": [
+     -14.8,
+     -13.8,
+     10.55,
+     11.05,
+     31.595,
+     32.095
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.5,
+    "h_step": 0.585,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.5,
+     "want": [
+      1.0,
+      0.5,
+      0.5,
+      0.55
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C7",
+    "fp": "C_0402_1005Metric",
+    "face": "bottom",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -17.7,
+     -16.7,
+     3.75,
+     4.25,
+     30.1,
+     30.6
+    ],
+    "step": [
+     -17.7,
+     -16.7,
+     3.75,
+     4.25,
+     30.015,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.5,
+    "h_step": 0.585,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.5,
+     "want": [
+      1.0,
+      0.5,
+      0.5,
+      0.55
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C8",
+    "fp": "C_0402_1005Metric",
+    "face": "bottom",
+    "rot": 180.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -18.0,
+     -17.0,
+     5.7,
+     6.2,
+     30.1,
+     30.6
+    ],
+    "step": [
+     -18.0,
+     -17.0,
+     5.7,
+     6.2,
+     30.015,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.5,
+    "h_step": 0.585,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.5,
+     "want": [
+      1.0,
+      0.5,
+      0.5,
+      0.55
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C9",
+    "fp": "C_1206_3216Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -19.55,
+     -17.95,
+     7.65,
+     10.85,
+     31.6,
+     33.2
+    ],
+    "step": [
+     -19.55,
+     -17.95,
+     7.65,
+     10.85,
+     31.595,
+     33.195
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.6,
+    "h_step": 1.685,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.2,
+      1.6
+     ],
+     "height": 1.6,
+     "want": [
+      3.2,
+      1.6,
+      1.6,
+      1.8
+     ],
+     "d_len": 1.0,
+     "over_max": -0.2,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "C10",
+    "fp": "C_1206_3216Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -22.9,
+     -19.7,
+     4.8,
+     6.4,
+     31.6,
+     33.2
+    ],
+    "step": [
+     -22.9,
+     -19.7,
+     4.8,
+     6.4,
+     31.595,
+     33.195
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.6,
+    "h_step": 1.685,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.2,
+      1.6
+     ],
+     "height": 1.6,
+     "want": [
+      3.2,
+      1.6,
+      1.6,
+      1.8
+     ],
+     "d_len": 1.0,
+     "over_max": -0.2,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "C11",
+    "fp": "C_1206_3216Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -21.85,
+     -20.25,
+     7.45,
+     10.65,
+     31.6,
+     33.2
+    ],
+    "step": [
+     -21.85,
+     -20.25,
+     7.45,
+     10.65,
+     31.595,
+     33.195
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.6,
+    "h_step": 1.685,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.2,
+      1.6
+     ],
+     "height": 1.6,
+     "want": [
+      3.2,
+      1.6,
+      1.6,
+      1.8
+     ],
+     "d_len": 1.0,
+     "over_max": -0.2,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "C12",
+    "fp": "C_0603_1608Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -16.95,
+     -16.15,
+     8.7,
+     10.3,
+     31.6,
+     32.4
+    ],
+    "step": [
+     -16.95,
+     -16.15,
+     8.7,
+     10.3,
+     31.595,
+     32.395
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C13",
+    "fp": "C_0603_1608Metric",
+    "face": "bottom",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -19.09,
+     -17.49,
+     -7.59,
+     -6.79,
+     29.8,
+     30.6
+    ],
+    "step": [
+     -19.09,
+     -17.49,
+     -7.59,
+     -6.79,
+     29.715,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.8,
+    "h_step": 0.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.8,
+     "want": [
+      1.6,
+      0.8,
+      0.8,
+      0.9
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "C14",
+    "fp": "C_0402_1005Metric",
+    "face": "bottom",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -21.76,
+     -20.76,
+     5.86,
+     6.36,
+     30.1,
+     30.6
+    ],
+    "step": [
+     -21.76,
+     -20.76,
+     5.86,
+     6.36,
+     30.015,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.5,
+    "h_step": 0.585,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.5,
+     "want": [
+      1.0,
+      0.5,
+      0.5,
+      0.55
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C15",
+    "fp": "C_0402_1005Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     2.3,
+     2.8,
+     -0.4,
+     0.6,
+     31.6,
+     32.1
+    ],
+    "step": [
+     2.3,
+     2.8,
+     -0.4,
+     0.6,
+     31.595,
+     32.095
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.5,
+    "h_step": 0.585,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.5,
+     "want": [
+      1.0,
+      0.5,
+      0.5,
+      0.55
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C16",
+    "fp": "C_1206_3216Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     3.8,
+     7.0,
+     0.2,
+     1.8,
+     31.6,
+     33.2
+    ],
+    "step": [
+     3.8,
+     7.0,
+     0.2,
+     1.8,
+     31.595,
+     33.195
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.6,
+    "h_step": 1.685,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.2,
+      1.6
+     ],
+     "height": 1.6,
+     "want": [
+      3.2,
+      1.6,
+      1.6,
+      1.8
+     ],
+     "d_len": 1.0,
+     "over_max": -0.2,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "C17",
+    "fp": "C_1206_3216Metric",
+    "face": "bottom",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -16.64,
+     -13.44,
+     -15.85,
+     -14.25,
+     29.0,
+     30.6
+    ],
+    "step": [
+     -16.64,
+     -13.44,
+     -15.85,
+     -14.25,
+     28.915,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.6,
+    "h_step": 1.685,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.2,
+      1.6
+     ],
+     "height": 1.6,
+     "want": [
+      3.2,
+      1.6,
+      1.6,
+      1.8
+     ],
+     "d_len": 1.0,
+     "over_max": -0.2,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "C19",
+    "fp": "C_0402_1005Metric",
+    "face": "top",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     1.85,
+     2.35,
+     -7.8,
+     -6.8,
+     31.6,
+     32.1
+    ],
+    "step": [
+     1.85,
+     2.35,
+     -7.8,
+     -6.8,
+     31.595,
+     32.095
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.5,
+    "h_step": 0.585,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.5,
+     "want": [
+      1.0,
+      0.5,
+      0.5,
+      0.55
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C20",
+    "fp": "C_1206_3216Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     3.3,
+     6.5,
+     -9.2,
+     -7.6,
+     31.6,
+     33.2
+    ],
+    "step": [
+     3.3,
+     6.5,
+     -9.2,
+     -7.6,
+     31.595,
+     33.195
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.6,
+    "h_step": 1.685,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.2,
+      1.6
+     ],
+     "height": 1.6,
+     "want": [
+      3.2,
+      1.6,
+      1.6,
+      1.8
+     ],
+     "d_len": 1.0,
+     "over_max": -0.2,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "C21",
+    "fp": "C_1206_3216Metric",
+    "face": "bottom",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     15.68,
+     18.88,
+     -5.02,
+     -3.42,
+     29.0,
+     30.6
+    ],
+    "step": [
+     15.68,
+     18.88,
+     -5.02,
+     -3.42,
+     28.915,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.6,
+    "h_step": 1.685,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.2,
+      1.6
+     ],
+     "height": 1.6,
+     "want": [
+      3.2,
+      1.6,
+      1.6,
+      1.8
+     ],
+     "d_len": 1.0,
+     "over_max": -0.2,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "C22",
+    "fp": "C_0402_1005Metric",
+    "face": "top",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     2.45,
+     2.95,
+     -2.9,
+     -1.9,
+     31.6,
+     32.1
+    ],
+    "step": [
+     2.45,
+     2.95,
+     -2.9,
+     -1.9,
+     31.595,
+     32.095
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.5,
+    "h_step": 0.585,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.5,
+     "want": [
+      1.0,
+      0.5,
+      0.5,
+      0.55
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C23",
+    "fp": "C_0805_2012Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     3.9,
+     5.9,
+     -1.975,
+     -0.725,
+     31.6,
+     32.85
+    ],
+    "step": [
+     3.9,
+     5.9,
+     -1.975,
+     -0.725,
+     31.595,
+     32.845
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.25,
+    "h_step": 1.335,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.25,
+      1.2
+     ],
+     "height": 1.25,
+     "want": [
+      2.0,
+      1.25,
+      1.25,
+      1.35
+     ],
+     "d_len": 0.75,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C24",
+    "fp": "C_0402_1005Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -4.7,
+     -4.2,
+     -2.65,
+     -1.65,
+     31.6,
+     32.1
+    ],
+    "step": [
+     -4.7,
+     -4.2,
+     -2.65,
+     -1.65,
+     31.595,
+     32.095
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.5,
+    "h_step": 0.585,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.5,
+     "want": [
+      1.0,
+      0.5,
+      0.5,
+      0.55
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "C25",
+    "fp": "C_0805_2012Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -1.605,
+     -0.355,
+     -10.91,
+     -8.91,
+     31.6,
+     32.85
+    ],
+    "step": [
+     -1.605,
+     -0.355,
+     -10.91,
+     -8.91,
+     31.595,
+     32.845
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.25,
+    "h_step": 1.335,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.25,
+      1.2
+     ],
+     "height": 1.25,
+     "want": [
+      2.0,
+      1.25,
+      1.25,
+      1.35
+     ],
+     "d_len": 0.75,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "J1",
+    "fp": "WAGO_2060-453_998-404",
+    "face": "top",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP placeholder (envelope box)",
+    "drawn": [
+     4.4,
+     16.3,
+     3.8,
+     16.9,
+     31.6,
+     36.1
+    ],
+    "step": [
+     4.4,
+     16.3,
+     3.8,
+     16.9,
+     31.595,
+     36.095
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 4.5,
+    "h_step": 4.585,
+    "turn_ok": true
+   },
+   {
+    "ref": "J2",
+    "fp": "WAGO_2060-452_998-404",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -4.05,
+     3.85,
+     5.4,
+     18.5,
+     31.6,
+     36.1
+    ],
+    "step": [
+     -4.05,
+     3.85,
+     5.4,
+     18.5,
+     31.595,
+     36.095
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 4.5,
+    "h_step": 4.585,
+    "turn_ok": true
+   },
+   {
+    "ref": "J3",
+    "fp": "WAGO_2060-452_998-404",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -14.7,
+     -6.8,
+     -16.5,
+     -3.4,
+     31.6,
+     36.1
+    ],
+    "step": [
+     -14.7,
+     -6.8,
+     -16.5,
+     -3.4,
+     31.595,
+     36.095
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 4.5,
+    "h_step": 4.585,
+    "turn_ok": true
+   },
+   {
+    "ref": "J4",
+    "fp": "Molex_PicoBlade_53261-0671_TightCrtYd",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -2.525,
+     10.125,
+     -16.2,
+     -11.0,
+     31.6,
+     35.0
+    ],
+    "step": [
+     -2.525,
+     10.125,
+     -16.2,
+     -11.0,
+     31.595,
+     34.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 3.4,
+    "h_step": 3.485,
+    "turn_ok": true
+   },
+   {
+    "ref": "J5",
+    "fp": "Molex_PicoBlade_53261-0571_TightCrtYd",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     9.6,
+     21.0,
+     -9.7,
+     -4.5,
+     31.6,
+     35.0
+    ],
+    "step": [
+     9.6,
+     21.0,
+     -9.7,
+     -4.5,
+     31.595,
+     34.995
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 3.4,
+    "h_step": 3.485,
+    "turn_ok": true
+   },
+   {
+    "ref": "L1",
+    "fp": "L_Sunlord_MWSA0603S",
+    "face": "top",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -11.02,
+     -4.42,
+     5.9,
+     12.9,
+     31.6,
+     34.4
+    ],
+    "step": [
+     -11.02,
+     -4.42,
+     5.895,
+     12.905,
+     31.595,
+     34.395
+    ],
+    "d_faces_xy": 0.005,
+    "h_drawn": 2.8,
+    "h_step": 2.885,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      6.6,
+      5.0
+     ],
+     "height": 2.8,
+     "want": [
+      7.0,
+      6.6,
+      2.8,
+      3.0
+     ],
+     "d_len": 1.6,
+     "over_max": -0.2,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "Q1",
+    "fp": "SOT-23",
+    "face": "bottom",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -11.14,
+     -8.24,
+     15.52,
+     17.92,
+     29.5,
+     30.6
+    ],
+    "step": [
+     -11.19,
+     -8.19,
+     15.47,
+     17.97,
+     29.315,
+     30.515
+    ],
+    "d_faces_xy": 0.05,
+    "h_drawn": 1.1,
+    "h_step": 1.285,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.9,
+      1.3
+     ],
+     "height": 1.1,
+     "want": [
+      2.9,
+      1.3,
+      1.0,
+      1.12
+     ],
+     "d_len": 0.0,
+     "over_max": -0.02,
+     "under_nom": -0.1
+    }
+   },
+   {
+    "ref": "Q2",
+    "fp": "SOT-23",
+    "face": "bottom",
+    "rot": 180.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -11.25,
+     -8.85,
+     18.91,
+     21.81,
+     29.5,
+     30.6
+    ],
+    "step": [
+     -11.3,
+     -8.8,
+     18.86,
+     21.86,
+     29.315,
+     30.515
+    ],
+    "d_faces_xy": 0.05,
+    "h_drawn": 1.1,
+    "h_step": 1.285,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.9,
+      1.3
+     ],
+     "height": 1.1,
+     "want": [
+      2.9,
+      1.3,
+      1.0,
+      1.12
+     ],
+     "d_len": 0.0,
+     "over_max": -0.02,
+     "under_nom": -0.1
+    }
+   },
+   {
+    "ref": "Q3",
+    "fp": "SOT-23",
+    "face": "bottom",
+    "rot": 180.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -12.95,
+     -10.55,
+     -18.43,
+     -15.53,
+     29.5,
+     30.6
+    ],
+    "step": [
+     -13.0,
+     -10.5,
+     -18.48,
+     -15.48,
+     29.315,
+     30.515
+    ],
+    "d_faces_xy": 0.05,
+    "h_drawn": 1.1,
+    "h_step": 1.285,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.9,
+      1.3
+     ],
+     "height": 1.1,
+     "want": [
+      2.9,
+      1.3,
+      1.0,
+      1.12
+     ],
+     "d_len": 0.0,
+     "over_max": -0.02,
+     "under_nom": -0.1
+    }
+   },
+   {
+    "ref": "R1",
+    "fp": "R_0402_1005Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -10.55,
+     -10.05,
+     3.4,
+     4.4,
+     31.6,
+     31.95
+    ],
+    "step": [
+     -10.55,
+     -10.05,
+     3.4,
+     4.4,
+     31.595,
+     31.945
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R2",
+    "fp": "R_0402_1005Metric",
+    "face": "bottom",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -16.05,
+     -15.55,
+     3.1,
+     4.1,
+     30.25,
+     30.6
+    ],
+    "step": [
+     -16.05,
+     -15.55,
+     3.1,
+     4.1,
+     30.165,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R3",
+    "fp": "R_0402_1005Metric",
+    "face": "bottom",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -18.15,
+     -17.15,
+     6.7,
+     7.2,
+     30.25,
+     30.6
+    ],
+    "step": [
+     -18.15,
+     -17.15,
+     6.7,
+     7.2,
+     30.165,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R4",
+    "fp": "R_0402_1005Metric",
+    "face": "bottom",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -16.45,
+     -15.95,
+     7.5,
+     8.5,
+     30.25,
+     30.6
+    ],
+    "step": [
+     -16.45,
+     -15.95,
+     7.5,
+     8.5,
+     30.165,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R5",
+    "fp": "R_0402_1005Metric",
+    "face": "bottom",
+    "rot": 180.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -17.65,
+     -16.65,
+     4.75,
+     5.25,
+     30.25,
+     30.6
+    ],
+    "step": [
+     -17.65,
+     -16.65,
+     4.75,
+     5.25,
+     30.165,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R6",
+    "fp": "R_0402_1005Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -12.55,
+     -11.55,
+     2.6,
+     3.1,
+     31.6,
+     31.95
+    ],
+    "step": [
+     -12.55,
+     -11.55,
+     2.6,
+     3.1,
+     31.595,
+     31.945
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R7",
+    "fp": "R_0603_1608Metric",
+    "face": "bottom",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -20.14,
+     -18.54,
+     -6.12,
+     -5.32,
+     30.15,
+     30.6
+    ],
+    "step": [
+     -20.14,
+     -18.54,
+     -6.12,
+     -5.32,
+     30.065,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.45,
+    "h_step": 0.535,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      1.0,
+      0.8
+     ],
+     "height": 0.45,
+     "want": [
+      1.6,
+      0.8,
+      0.45,
+      0.55
+     ],
+     "d_len": 0.6,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "R8",
+    "fp": "R_0402_1005Metric",
+    "face": "bottom",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -18.57,
+     -17.57,
+     -11.53,
+     -11.03,
+     30.25,
+     30.6
+    ],
+    "step": [
+     -18.57,
+     -17.57,
+     -11.53,
+     -11.03,
+     30.165,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R9",
+    "fp": "R_0402_1005Metric",
+    "face": "bottom",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -18.33,
+     -17.33,
+     -10.56,
+     -10.06,
+     30.25,
+     30.6
+    ],
+    "step": [
+     -18.33,
+     -17.33,
+     -10.56,
+     -10.06,
+     30.165,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R10",
+    "fp": "R_0402_1005Metric",
+    "face": "bottom",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -19.03,
+     -18.03,
+     -4.76,
+     -4.26,
+     30.25,
+     30.6
+    ],
+    "step": [
+     -19.03,
+     -18.03,
+     -4.76,
+     -4.26,
+     30.165,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R11",
+    "fp": "R_0402_1005Metric",
+    "face": "bottom",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -9.58,
+     -9.08,
+     -17.12,
+     -16.12,
+     30.25,
+     30.6
+    ],
+    "step": [
+     -9.58,
+     -9.08,
+     -17.12,
+     -16.12,
+     30.165,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R12",
+    "fp": "R_1206_3216Metric",
+    "face": "bottom",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -22.83,
+     -21.23,
+     -7.68,
+     -4.48,
+     30.05,
+     30.6
+    ],
+    "step": [
+     -22.83,
+     -21.23,
+     -7.68,
+     -4.48,
+     29.965,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.55,
+    "h_step": 0.635,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.2,
+      1.6
+     ],
+     "height": 0.55,
+     "want": [
+      3.2,
+      1.6,
+      0.55,
+      0.7
+     ],
+     "d_len": 1.0,
+     "over_max": -0.15,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R13",
+    "fp": "R_1206_3216Metric",
+    "face": "top",
+    "rot": 180.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     3.3,
+     6.5,
+     -6.8,
+     -5.2,
+     31.6,
+     32.15
+    ],
+    "step": [
+     3.3,
+     6.5,
+     -6.8,
+     -5.2,
+     31.595,
+     32.145
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.55,
+    "h_step": 0.635,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.2,
+      1.6
+     ],
+     "height": 0.55,
+     "want": [
+      3.2,
+      1.6,
+      0.55,
+      0.7
+     ],
+     "d_len": 1.0,
+     "over_max": -0.15,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "R14",
+    "fp": "R_0402_1005Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -5.29,
+     -4.29,
+     1.27,
+     1.77,
+     31.6,
+     31.95
+    ],
+    "step": [
+     -5.29,
+     -4.29,
+     1.27,
+     1.77,
+     31.595,
+     31.945
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R15",
+    "fp": "R_0402_1005Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -6.04,
+     -5.54,
+     -0.39,
+     0.61,
+     31.6,
+     31.95
+    ],
+    "step": [
+     -6.04,
+     -5.54,
+     -0.39,
+     0.61,
+     31.595,
+     31.945
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R16",
+    "fp": "R_0402_1005Metric",
+    "face": "top",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -3.9,
+     -2.9,
+     -7.5,
+     -7.0,
+     31.6,
+     31.95
+    ],
+    "step": [
+     -3.9,
+     -2.9,
+     -7.5,
+     -7.0,
+     31.595,
+     31.945
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R17",
+    "fp": "R_0402_1005Metric",
+    "face": "top",
+    "rot": 180.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -3.75,
+     -2.75,
+     -8.5,
+     -8.0,
+     31.6,
+     31.95
+    ],
+    "step": [
+     -3.75,
+     -2.75,
+     -8.5,
+     -8.0,
+     31.595,
+     31.945
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R18",
+    "fp": "R_0402_1005Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -5.98,
+     -5.48,
+     -3.05,
+     -2.05,
+     31.6,
+     31.95
+    ],
+    "step": [
+     -5.98,
+     -5.48,
+     -3.05,
+     -2.05,
+     31.595,
+     31.945
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R19",
+    "fp": "R_0402_1005Metric",
+    "face": "top",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -6.04,
+     -5.54,
+     -4.93,
+     -3.93,
+     31.6,
+     31.95
+    ],
+    "step": [
+     -6.04,
+     -5.54,
+     -4.93,
+     -3.93,
+     31.595,
+     31.945
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R20",
+    "fp": "R_0402_1005Metric",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -6.13,
+     -5.63,
+     -6.8,
+     -5.8,
+     31.6,
+     31.95
+    ],
+    "step": [
+     -6.13,
+     -5.63,
+     -6.8,
+     -5.8,
+     31.595,
+     31.945
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R21",
+    "fp": "R_0402_1005Metric",
+    "face": "bottom",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -7.69,
+     -7.19,
+     17.16,
+     18.16,
+     30.25,
+     30.6
+    ],
+    "step": [
+     -7.69,
+     -7.19,
+     17.16,
+     18.16,
+     30.165,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "R22",
+    "fp": "R_0402_1005Metric",
+    "face": "bottom",
+    "rot": 270.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -7.87,
+     -7.37,
+     19.03,
+     20.03,
+     30.25,
+     30.6
+    ],
+    "step": [
+     -7.87,
+     -7.37,
+     19.03,
+     20.03,
+     30.165,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.35,
+    "h_step": 0.435,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      0.5,
+      0.5
+     ],
+     "height": 0.35,
+     "want": [
+      1.0,
+      0.5,
+      0.35,
+      0.4
+     ],
+     "d_len": 0.5,
+     "over_max": -0.05,
+     "under_nom": -0.0
+    }
+   },
+   {
+    "ref": "U1",
+    "fp": "TI_RGF0040E_MCF8316A",
+    "face": "top",
+    "rot": 180.0,
+    "d_cpl": 0.0,
+    "state": "STEP placeholder (envelope box)",
+    "drawn": [
+     -3.4,
+     1.6,
+     -5.9,
+     1.1,
+     31.6,
+     32.5
+    ],
+    "step": [
+     -3.4,
+     1.6,
+     -5.9,
+     1.1,
+     31.595,
+     32.495
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.9,
+    "h_step": 0.985,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      6.92,
+      4.92
+     ],
+     "height": 0.9,
+     "want": [
+      5.0,
+      7.0,
+      0.9,
+      1.0
+     ],
+     "d_len": 0.08,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "U2",
+    "fp": "TPS61088_RHL-20",
+    "face": "top",
+    "rot": 180.0,
+    "d_cpl": 0.0,
+    "state": "STEP placeholder (envelope box)",
+    "drawn": [
+     -15.35,
+     -11.85,
+     5.25,
+     9.75,
+     31.6,
+     32.5
+    ],
+    "step": [
+     -15.35,
+     -11.85,
+     5.25,
+     9.75,
+     31.595,
+     32.495
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 0.9,
+    "h_step": 0.985,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      4.42,
+      3.42
+     ],
+     "height": 0.9,
+     "want": [
+      3.5,
+      4.5,
+      0.9,
+      1.0
+     ],
+     "d_len": 0.08,
+     "over_max": -0.1,
+     "under_nom": 0.0
+    }
+   },
+   {
+    "ref": "U3",
+    "fp": "TPS2596_DDA-8",
+    "face": "top",
+    "rot": 90.0,
+    "d_cpl": 0.0,
+    "state": "STEP placeholder (envelope box)",
+    "drawn": [
+     -21.7,
+     -15.7,
+     -10.95,
+     -6.05,
+     31.6,
+     33.2
+    ],
+    "step": [
+     -21.15,
+     -16.25,
+     -11.5,
+     -5.5,
+     31.595,
+     33.195
+    ],
+    "d_faces_xy": 0.55,
+    "h_drawn": 1.6,
+    "h_step": 1.685,
+    "turn_ok": false,
+    "size": {
+     "drawn_body": [
+      4.9,
+      3.9
+     ],
+     "height": 1.6,
+     "want": [
+      4.9,
+      3.9,
+      1.5,
+      1.7
+     ],
+     "d_len": 0.0,
+     "over_max": -0.1,
+     "under_nom": -0.1
+    }
+   },
+   {
+    "ref": "U4",
+    "fp": "SOT-23-8",
+    "face": "bottom",
+    "rot": 0.0,
+    "d_cpl": 0.0,
+    "state": "STEP body at its place",
+    "drawn": [
+     -21.58,
+     -18.78,
+     2.49,
+     5.39,
+     29.45,
+     30.6
+    ],
+    "step": [
+     -21.58,
+     -18.78,
+     2.49,
+     5.39,
+     29.315,
+     30.515
+    ],
+    "d_faces_xy": 0.0,
+    "h_drawn": 1.15,
+    "h_step": 1.285,
+    "turn_ok": true,
+    "size": {
+     "drawn_body": [
+      2.9,
+      1.6
+     ],
+     "height": 1.15,
+     "want": [
+      2.9,
+      1.6,
+      1.2,
+      1.45
+     ],
+     "d_len": 0.0,
+     "over_max": -0.3,
+     "under_nom": 0.05
+    }
+   }
+  ]
+ },
+ "F": {
+  "E2_cable_band_hits": [],
+  "E1_antenna_keepout": [
+   "D14"
+  ],
+  "E1_U1_can_x": [
+   -5.3,
+   5.5
+  ],
+  "E1_U1_carrier_x": [
+   -10.9,
+   5.7
+  ]
+ },
+ "C": [
+  {
+   "board": "E1",
+   "nb": "BP-54:head-cable",
+   "hits": [
+    [
+     "J5",
+     3.93
+    ]
+   ]
+  },
+  {
+   "board": "E1",
+   "nb": "BP-55:supply-wires",
+   "hits": [
+    [
+     "J3",
+     0.8965
+    ]
+   ]
+  }
+ ],
+ "D": [
+  {
+   "board": "E1",
+   "nb": "M-G01:head-base",
+   "dmin": 0.0,
+   "nearest": "board"
+  },
+  {
+   "board": "E1",
+   "nb": "M-G02:head-cap",
+   "dmin": 0.0,
+   "nearest": "L1"
+  },
+  {
+   "board": "E1",
+   "nb": "M-G06:light-arcs",
+   "dmin": 0.1,
+   "nearest": "board"
+  },
+  {
+   "board": "E1",
+   "nb": "M-G03:button-cap",
+   "dmin": 0.0,
+   "nearest": "SW1"
+  },
+  {
+   "board": "E1",
+   "nb": "BP-52:pack",
+   "dmin": 0.49,
+   "nearest": "RT2"
+  },
+  {
+   "board": "E1",
+   "nb": "BP-16:collar-screws",
+   "dmin": 2.04,
+   "nearest": null
+  },
+  {
+   "board": "E1",
+   "nb": "BP-59:cap-screws",
+   "dmin": 0.2,
+   "nearest": "board"
+  },
+  {
+   "board": "E1",
+   "nb": "BP-59:post-nuts",
+   "dmin": 2.15,
+   "nearest": null
+  },
+  {
+   "board": "E1",
+   "nb": "M-G07:usb-cover",
+   "dmin": 0.03,
+   "nearest": "J4"
+  },
+  {
+   "board": "E1",
+   "nb": "BP-52:pack-wires",
+   "dmin": 0.0,
+   "nearest": "J2"
+  },
+  {
+   "board": "E2",
+   "nb": "M-T01:drum-top",
+   "dmin": 1.0,
+   "nearest": "board"
+  },
+  {
+   "board": "E2",
+   "nb": "BP-18:collar-nuts",
+   "dmin": 3.609,
+   "nearest": null
+  },
+  {
+   "board": "E2",
+   "nb": "BP-42:pilaster-pads",
+   "dmin": 0.03,
+   "nearest": "board"
+  },
+  {
+   "board": "E2",
+   "nb": "M-T02:hat",
+   "dmin": 0.0,
+   "nearest": "board"
+  },
+  {
+   "board": "E2",
+   "nb": "BP-50:motor",
+   "dmin": 2.3,
+   "nearest": null
+  },
+  {
+   "board": "E2",
+   "nb": "BP-50:motor-leads",
+   "dmin": 0.3,
+   "nearest": "board"
+  },
+  {
+   "board": "E2",
+   "nb": "BP-59:motor-screws",
+   "dmin": 0.35,
+   "nearest": "board"
+  },
+  {
+   "board": "E2",
+   "nb": "BP-16:fan-board-screws",
+   "dmin": 0.03,
+   "nearest": "board"
+  },
+  {
+   "board": "E2",
+   "nb": "BP-30:thermal-pad",
+   "dmin": 0.03,
+   "nearest": "board"
+  },
+  {
+   "board": "E2",
+   "nb": "M-G01:head-base",
+   "dmin": 0.9,
+   "nearest": "J1"
+  },
+  {
+   "board": "E2",
+   "nb": "M-G02:head-cap",
+   "dmin": 15.358,
+   "nearest": null
+  },
+  {
+   "board": "E2",
+   "nb": "M-G05:spreader-plate",
+   "dmin": 2.9,
+   "nearest": null
+  },
+  {
+   "board": "E2",
+   "nb": "BP-56:aerogel-disc",
+   "dmin": 1.93,
+   "nearest": null
+  },
+  {
+   "board": "E2",
+   "nb": "BP-57:head-silicone-ring",
+   "dmin": 5.004,
+   "nearest": null
+  },
+  {
+   "board": "E2",
+   "nb": "M-S02:floor-spacer",
+   "dmin": 6.436,
+   "nearest": null
+  },
+  {
+   "board": "E2",
+   "nb": "BP-16:collar-screws",
+   "dmin": 4.79,
+   "nearest": null
+  },
+  {
+   "board": "E2",
+   "nb": "BP-54:head-cable",
+   "dmin": 2.783,
+   "nearest": null
+  },
+  {
+   "board": "E2",
+   "nb": "BP-55:supply-wires",
+   "dmin": 1.678,
+   "nearest": null
+  },
+  {
+   "board": "E2",
+   "nb": "BP-55:J3-wire-link",
+   "dmin": 0.0,
+   "nearest": "J3"
+  }
+ ],
+ "E": {
+  "E1": {
+   "file": "P1_M-E01_head-board_r4.step",
+   "mb": 8.33,
+   "solids": 456,
+   "valid": 456,
+   "parts": 122,
+   "no_colour": [],
+   "dup_names": 0,
+   "main_colours": {
+    "(0.07, 0.07, 0.08)": 1,
+    "(0.74, 0.6, 0.4)": 20,
+    "(0.96, 0.96, 0.94)": 20,
+    "(0.11, 0.11, 0.12)": 16,
+    "(0.9, 0.89, 0.85)": 1,
+    "(0.82, 0.83, 0.85)": 1,
+    "(0.93, 0.89, 0.78)": 1,
+    "(0.28, 0.28, 0.3)": 1,
+    "(0.1, 0.1, 0.1)": 60,
+    "(0.09, 0.09, 0.1)": 1
+   },
+   "vol": 6083.55,
+   "vol_model": 6083.55
+  },
+  "E2": {
+   "file": "P1_M-E02_fan-board_r4.step",
+   "mb": 4.84,
+   "solids": 257,
+   "valid": 257,
+   "parts": 60,
+   "no_colour": [],
+   "dup_names": 0,
+   "main_colours": {
+    "(0.09, 0.4, 0.19)": 1,
+    "(0.74, 0.6, 0.4)": 24,
+    "(0.96, 0.96, 0.94)": 3,
+    "(0.93, 0.89, 0.78)": 2,
+    "(0.28, 0.28, 0.3)": 1,
+    "(0.11, 0.11, 0.12)": 7,
+    "(0.1, 0.1, 0.1)": 22
+   },
+   "vol": 4068.83,
+   "vol_model": 4068.83
+  }
+ }
+}

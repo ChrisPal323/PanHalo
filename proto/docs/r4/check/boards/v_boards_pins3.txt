@@ -1,0 +1,17 @@
+E1 J5 B.Cu rot 90.0 pin 1 in CAD (10.44, -31.42)
+E1 J2 B.Cu rot 0.0 pin 1 in CAD (-17.90, 24.15)
+E1 J3 B.Cu rot 180.0 pin 1 in CAD (17.90, 28.15)
+E1 Q4   SOT-323_SC-70  top    CPL rot    0.0  pads 1-2 -> 3 points    0 deg, drawn  180 deg: error  180 deg
+E1 Q5   SOT-323_SC-70  top    CPL rot   90.0  pads 1-2 -> 3 points   90 deg, drawn  -90 deg: error -180 deg
+E1 Q6   SOT-323_SC-70  top    CPL rot   90.0  pads 1-2 -> 3 points   90 deg, drawn  -90 deg: error -180 deg
+E1 Q7   SOT-323_SC-70  top    CPL rot   90.0  pads 1-2 -> 3 points   90 deg, drawn  -90 deg: error -180 deg
+E1 Q8   SOT-323_SC-70  top    CPL rot   90.0  pads 1-2 -> 3 points   90 deg, drawn  -90 deg: error -180 deg
+E1 Q10  SOT-323_SC-70  top    CPL rot    0.0  pads 1-2 -> 3 points    0 deg, drawn -180 deg: error -180 deg
+E1 Q12  SOT-323_SC-70  top    CPL rot    0.0  pads 1-2 -> 3 points    0 deg, drawn -180 deg: error -180 deg
+E1 Q13  SOT-323_SC-70  top    CPL rot    0.0  pads 1-2 -> 3 points    0 deg, drawn  180 deg: error  180 deg
+E2 J4 F.Cu rot 0.0 pin 1 in CAD (0.67, -11.20)
+E2 J5 F.Cu rot 0.0 pin 1 in CAD (12.80, -4.70)
+E2 J1 F.Cu rot -90.0 pin 1 in CAD (14.35, 15.60)
+E2 Q1   SOT-23         bottom CPL rot  -90.0  pads 1-2 -> 3 points  -90 deg, drawn   90 deg: error -180 deg
+E2 Q2   SOT-23         bottom CPL rot  180.0  pads 1-2 -> 3 points  180 deg, drawn    0 deg: error -180 deg
+E2 Q3   SOT-23         bottom CPL rot  180.0  pads 1-2 -> 3 points  180 deg, drawn   -0 deg: error  180 deg

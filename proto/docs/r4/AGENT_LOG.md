@@ -25,3 +25,4 @@
 - 17:59 D-lid definition: rim check script runs (45 rows, 0 failed; rim mass -1.4 g against r3; pictures looked at); next: full text of R4_rim.md
 - 17:59 V-boards independent check: started; building boards and neighbours, round trip, own measurements next
 - 18:05 D-lid definition: R4_rim.md complete in first full text (six closing sections, parameter block for params_r4_rim.py); picture being re-made; next: cartridge (R12 is in)
+- 18:09 V-boards independent check: measurements, pin/turn check, mated-pair check and pictures done (unfinished: report boards_check.md next)
