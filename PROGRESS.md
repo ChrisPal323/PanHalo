@@ -7,41 +7,46 @@ then `git log --oneline -30`, and carries on from "Next step" below. It does not
 
 ## Next step (always kept exact)
 
-**Wave 1 is running** (six small workflows started 30 Nov about 17:35 UTC, session 1: R11 with a link check, R12, R13, and the three definitions each followed by its review; the definitions started at the same time as the research and pick R12 / R13 up when those are written). They write into the repository as they go:
+**State at 17:45 UTC, 30 Nov (session 1).** Research is finished and ruled; three design definitions and the board-model job are running.
 
-| Job | Output (committed by the job as it works) | State |
+| Job | Output | State |
 |---|---|---|
-| R11 purchase links (web), then an independent link check | `proto/research/R11_purchase_links.md`, `R11_link_check.md`, rewrites `proto/order/PURCHASE_LIST.md` + `purchase_list.csv` | running |
-| R12 food-safe filter (web) | `proto/research/R12_food_safe_filter.md`, `R12_products.csv` | running |
-| R13 fasteners and inserts (web) | `proto/research/R13_fasteners_inserts.md`, `R13_fasteners.csv` | running |
-| D-lid definition | `proto/docs/r4/R4_rim.md` first, then `proto/docs/r4/R4_cartridge.md` | running |
-| D-joint definition | `proto/docs/r4/R4_joint.md` | running |
-| D-head definition | `proto/docs/r4/R4_head.md` | running |
-| First-round reviews | `proto/docs/r4/R4_lid_review.md`, `R4_joint_review.md`, `R4_head_review.md` | after each definition |
+| R11 purchase links | `proto/research/R11_purchase_links.md`; `proto/order/PURCHASE_LIST.md` + `purchase_list.csv` rewritten with exact links | **done**; an independent link check is running (`proto/research/R11_link_check.md`) |
+| R12 food-safe filter | `proto/research/R12_food_safe_filter.md`, `R12_products.csv` | **done**, ruled in brief 10.24 |
+| R13 fasteners and inserts | `proto/research/R13_fasteners_inserts.md`, `R13_fasteners.csv` | **done**, ruled in brief 10.23; exact parts in `proto/cad/p1/bought/fasteners.py` |
+| D-lid definition | `proto/docs/r4/R4_rim.md` first, then `R4_cartridge.md`; then its review `R4_lid_review.md` | running (started 17:32) |
+| D-joint definition | `proto/docs/r4/R4_joint.md`; then `R4_joint_review.md` | running (started 17:32) |
+| D-head definition | `proto/docs/r4/R4_head.md`; then `R4_head_review.md` | running (started 17:32) |
+| Boards package (item h): model, check, corrections | `proto/cad/p1/boards.py`, `board_models.py`, `proto/docs/r4/HANDOVER_boards.md`, `R4_board_models.md` | running (started 17:44) |
 
-The jobs log their progress in `proto/docs/r4/AGENT_LOG.md` (newest line last).
+The jobs log their progress in `proto/docs/r4/AGENT_LOG.md` (newest line last). Their full task texts are in
+`proto/docs/r4/workflows/` (see its README).
+
+**What comes next, in this order:**
+1. When a definition and its review are both in: the lead reads them, rules on their questions (brief 10.26 onward), and
+   starts that package's model job: `proto/docs/r4/workflows/r4_model.js` with `args: {flow: "cart" | "rim" | "joint" | "head"}`
+   (each runs: model, independent check on the exported files, corrections and documents). `cart` and `rim` both follow
+   the lid definition's two files; `joint` also takes the collar inserts from the head definition.
+2. When all packages are corrected: integration (assembly, full checks, `out/P1_assembly_r4.step` + zip, renders), then the
+   order package, the purchase list's fastener lines, the guides and START_HERE, then the final whole-package check.
 
 **If this session was cut off:** look at `proto/docs/r4/AGENT_LOG.md` and at which of the files above exist and are complete
-(each definition ends with six numbered closing sections; a file without them is unfinished). Re-run only the missing jobs:
-their full task texts are in this session's workflow script; the short form is in "Job briefs" at the end of this file.
-Then go on with wave 2.
-
-**After wave 1:** the lead reads the three definitions and reviews, rules on their open questions (new brief sections
-10.23 onward), then wave 2 = model the lower lid (cartridge, rim) and the joint (hub, lower drum, drum top columns);
-wave 3 = model the head and the board models; wave 4 = integration, order package, guides.
+(each definition ends with its numbered closing sections; a file without them is unfinished; a model package is finished
+when `proto/docs/r4/<package>_check.md` exists and `HANDOVER_<package>.md` has its "finding -> what was done" table).
+Re-run only the missing jobs (the scripts tell an interrupted job's successor to continue from the files it finds).
 
 ## Items of the founder's notes (HANDOFF.md section 1), in working order
 
 | # | Item | Status | Where |
 |---|---|---|---|
-| a | Purchase list with exact links: McMaster part numbers and quantities for screws and inserts; real, checked Amazon pages (4-pack of motors) | in progress (R11 links, R13 fasteners; fastener lines are completed after the r4 design is modelled) | `proto/order/PURCHASE_LIST.md`, `purchase_list.csv` |
+| a | Purchase list with exact links: McMaster part numbers and quantities for screws and inserts; real, checked Amazon pages (4-pack of motors) | **non-fastener lines done** (exact pages, confirmed through search results only: this machine cannot open shop pages; link check running). Left: lines 5 to 8 (fasteners and inserts with McMaster numbers and packs, after the model), 18, 19 (filter, from brief 10.24), 30 (light-ring material) | `proto/order/PURCHASE_LIST.md`, `purchase_list.csv` |
 | b | No glass fibre near food: food-safe filter media; replacement filter cartridge designed and documented; dirty parts cleanable | in progress (R12 research, definition `R4_cartridge.md`) | brief 10.16 |
 | c | Rigid upper-lid twist-lock that will not break and is easy to undo; intentional-looking fresh-air inlet gap | in progress (definition `R4_joint.md`) | brief 10.17 |
 | d | No visible bolt heads anywhere, especially the rim; heat-set inserts instead of trapped nuts at the exhaust lip (exact insert in the BOM); exact bolts modelled in the STEP | in progress (definitions `R4_rim.md`, `R4_joint.md` section 7, `R4_head.md`) | brief 10.18 |
 | e | Smaller top button that feels good, cannot wobble, cannot be pressed by accident in a drawer | in progress (definition `R4_head.md`) | brief 10.19 item 2 |
 | f | LED light-up chamfer like the V2 design review, at no extra cost | in progress (definition `R4_head.md`) | brief 10.19 item 3 |
 | g | USB-C port that does not show the PCB when the plug is out | in progress (definition `R4_head.md`) | brief 10.19 item 4 |
-| h | Colour-accurate PCBs; a model for every PCB part (made from the drawing where none exists) | not started (wave 3) | brief 10.20 |
+| h | Colour-accurate PCBs; a model for every PCB part (made from the drawing where none exists) | in progress (boards package started 17:44) | brief 10.20 |
 | i | Every part structurally sound and actually needed; full assembly STEP, checks, order package, purchase list, assembly guide, START_HERE | not started (wave 4) | brief 10.15, 10.22 |
 
 ## Decisions taken (written into `proto/PROTO_BRIEF.md` as 10.15 to 10.22)
@@ -54,6 +59,9 @@ wave 3 = model the head and the board models; wave 4 = integration, order packag
 6. **10.20 Boards in the model:** head board black mask, fan board green, gold pads, real part colours; a 3D body for every placed part; unplaced parts not shown.
 7. **10.21 Purchase list:** exact product pages, confirmed on the day; McMaster part number, pack size and packs for every fastener and insert.
 8. **10.22 Names:** definitions in `proto/docs/r4/`, research R11 to R13, new part numbers from M-G08, M-C10, M-F03, BP-70; outputs `out/P1_assembly_r4.step` (zipped).
+9. **10.23 Fasteners (after R13):** heat-set inserts McMaster 94459A130 (M3 x 4.3, 4.0 hole) and 94459A120 (M2 x 4.0, 3.3 hole); screws only from the listed 18-8 families (M3 flat 92125A1xx with a 6.0 x 1.7 head, M3 socket 91292A11x, low head 92855A30x, button 92095A1xx, M2 socket 91292A83x, M2 flat 92125A052); black-oxide screws only in dry hidden places; two stated exceptions to the one-supplier rule (dog-point set screw, short M2 motor screws). Reason: these are the numbers the research could confirm; the model takes all fastener geometry from `bought/fasteners.py`.
+10. **10.24 Filter (after R12):** first build from a Filtrete MPR 1900 furnace filter (polypropylene, no glass fibre, charged: efficiency stated discharged; oven check at 110 C); product grade Fibertex Pleatex E-Flow (polyester with nanofibre) by sample request; carbon as scissor-cut pad discs closed by scrim, honeycomb disc as upgrade; DOWSIL 748 for potting; cartridge life 20 fan hours (est.).
+11. **10.25 Motor:** the Amazon four-pack is very probably a different motor ("2004 Plus 1800KV", LANNRC / SparkHobby, 1 mm shorter); the design stays on the genuine FlyFishRC Flash 2004 (two pieces from a US shop); the four-pack is an option only if three ruler checks pass, fitted with 1.0 mm of washers. The founder is asked for the link of the four-pack they saw.
 
 Facts found on the way: this machine cannot open shop sites directly (network policy), so links are confirmed through the
 web search and page-fetch tools; pages those cannot open are marked in the list. CadQuery 2.8.0 installs with
@@ -67,7 +75,8 @@ See "Next step". Nothing in the model (`proto/cad/p1/*.py`) has been changed yet
 
 - `PROGRESS.md` (new), `proto/PROTO_BRIEF.md` (10.15 to 10.22 added).
 - `proto/cad/p1/params.py`: a hook that merges `params_r4_lid.py`, `params_r4_joint.py`, `params_r4_head.py` (new, empty so far: one parameter file per model owner, so that engineers working at the same time never edit the same file). No value changed.
-- Wave 1 outputs as listed above (as they appear).
+- Research R11, R12, R13 (new files in `proto/research/`), `proto/order/PURCHASE_LIST.md` and `purchase_list.csv` (rewritten), brief 10.23 to 10.25.
+- `proto/cad/p1/bought/fasteners.py` (new: exact fasteners and inserts by McMaster number), `proto/cad/p1/review/r4_tools.py` (new: STEP round trip, pictures, check rows), `params_r4_rim.py` (new), `proto/docs/r4/workflows/` (the workflow scripts).
 
 ## How to check that the model still builds
 
