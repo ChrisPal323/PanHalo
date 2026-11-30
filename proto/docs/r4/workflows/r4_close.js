@@ -43,8 +43,9 @@ const PKG = {
     lead: 'section C, points 1 and 2',
   },
   cart: {
-    files: 'proto/docs/r4/R4_cartridge.md (scripts in proto/docs/r4/lid/; the rim files in that folder belong to another closing job: do not touch them)',
-    general: 'proto/docs/r4/R4_lid_review.md (its findings on the cartridge)',
+    files: 'proto/docs/r4/R4_cartridge.md (the cartridge\'s design) and proto/docs/r4/R4_cartridge_use.md (making it, changing it, its life, cleaning, the product version), both written from the lead\'s baseline proto/docs/r4/R4_cartridge_baseline.md (scripts in proto/docs/r4/lid/ with names beginning cart_; the rim files in that folder belong to another job: do not touch them)',
+    general: 'proto/docs/r4/R4_cart_review.md',
+    inlineGeneral: true,
     scriptdir: 'lid',
     notes: 'no glass fibre near food and filters reasonably safe; a replacement filter cartridge and what it looks like; the parts that get dirty are cleanable; parts structurally sound and actually required',
     physics: 'pressure loss of the pleat pack and carbon at Low 4.0, Medium 5.1 and High 7.2 L/s against the r3 budget (proto/research/R5 and R12), every flow area of proto/docs/P1_r2_lid_group.md section 6, the seals\' squeeze and the force to seat and remove the unit by hand, temperatures of every plastic against its limit (section 8 of the lid definition), thermal growth of a printed frame in the machined cap, what holds the unit when the lid is turned over or dropped, the filter\'s life estimate',
