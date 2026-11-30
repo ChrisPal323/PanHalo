@@ -1,0 +1,28 @@
+block  90: stop block to lug flank, locked: least distance 0.0000
+   turned 0.01 deg further (0.010 mm at r 56.5): overlap 0.0300 mm3 -> mean area 3.0 mm2
+   turned 0.02 deg further (0.020 mm at r 56.5): overlap 0.0637 mm3 -> mean area 3.2 mm2
+   turned 0.05 deg further (0.049 mm at r 56.5): overlap 0.1795 mm3 -> mean area 3.6 mm2
+   turned 0.10 deg further (0.099 mm at r 56.5): overlap 0.4079 mm3 -> mean area 4.1 mm2
+   turned 0.20 deg further (0.197 mm at r 56.5): overlap 0.9656 mm3 -> mean area 4.9 mm2
+   turned 0.40 deg further (0.394 mm at r 56.5): overlap 2.3957 mm3 -> mean area 6.1 mm2
+   contact piece at 0.1 deg: 0.0019 mm3, r 54.60..55.00, z 5.30..5.35
+   contact piece at 0.1 deg: 0.4059 mm3, r 54.60..57.93, z 5.80..7.34
+block 205: stop block to lug flank, locked: least distance 0.0000
+   turned 0.01 deg further (0.010 mm at r 56.5): overlap 0.0300 mm3 -> mean area 3.0 mm2
+   turned 0.02 deg further (0.020 mm at r 56.5): overlap 0.0637 mm3 -> mean area 3.2 mm2
+   turned 0.05 deg further (0.049 mm at r 56.5): overlap 0.1795 mm3 -> mean area 3.6 mm2
+   turned 0.10 deg further (0.099 mm at r 56.5): overlap 0.4079 mm3 -> mean area 4.1 mm2
+   turned 0.20 deg further (0.197 mm at r 56.5): overlap 0.9656 mm3 -> mean area 4.9 mm2
+   turned 0.40 deg further (0.394 mm at r 56.5): overlap 2.3957 mm3 -> mean area 6.1 mm2
+   contact piece at 0.1 deg: 0.0019 mm3, r 54.60..55.00, z 5.30..5.35
+   contact piece at 0.1 deg: 0.4059 mm3, r 54.60..57.93, z 5.80..7.34
+block 330: stop block to lug flank, locked: least distance 0.0000
+   turned 0.01 deg further (0.010 mm at r 56.5): overlap 0.0300 mm3 -> mean area 3.0 mm2
+   turned 0.02 deg further (0.020 mm at r 56.5): overlap 0.0637 mm3 -> mean area 3.2 mm2
+   turned 0.05 deg further (0.049 mm at r 56.5): overlap 0.1795 mm3 -> mean area 3.6 mm2
+   turned 0.10 deg further (0.099 mm at r 56.5): overlap 0.4079 mm3 -> mean area 4.1 mm2
+   turned 0.20 deg further (0.197 mm at r 56.5): overlap 0.9656 mm3 -> mean area 4.9 mm2
+   turned 0.40 deg further (0.394 mm at r 56.5): overlap 2.3957 mm3 -> mean area 6.1 mm2
+   contact piece at 0.1 deg: 0.4059 mm3, r 54.60..57.93, z 5.80..7.34
+   contact piece at 0.1 deg: 0.0019 mm3, r 54.60..55.00, z 5.30..5.35
+done

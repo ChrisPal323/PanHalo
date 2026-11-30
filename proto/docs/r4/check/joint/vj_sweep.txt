@@ -26,3 +26,7 @@ turn phi 30.0 dz -0.400: worst 0.0000 mm3
 turn phi 30.0 dz +0.000 (held at the locked height): worst 0.0000 mm3 
 turn phi 29.5 dz -0.400: worst 0.0000 mm3 
 turn phi 29.5 dz +0.000 (held at the locked height): worst 0.0000 mm3 
+turn phi 29.0 dz -0.400: worst 0.0000 mm3 
+turn phi 29.0 dz +0.000 (held at the locked height): worst 0.0000 mm3 
+turn phi 28.5 dz -0.400: worst 0.0000 mm3 
+turn phi 28.5 dz +0.000 (held at the locked height): worst 0.0000 mm3 

@@ -1,0 +1,255 @@
+{
+ "catalogue_size": 30,
+ "parts": [
+  {
+   "part": "M-C01:cap",
+   "module": "lid_cartridge",
+   "process": "CNC_AL",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "M-C02:nozzle-ring",
+   "module": "lid_cartridge",
+   "process": "CNC_PLASTIC",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "S4:ring-pads",
+   "module": "lid_cartridge",
+   "process": "CUT",
+   "bought": true,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 6
+  },
+  {
+   "part": "M-C10:cartridge-frame",
+   "module": "lid_cartridge",
+   "process": "MJF",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "M-C11:cartridge-top-grid",
+   "module": "lid_cartridge",
+   "process": "MJF",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "G11:cartridge-lip",
+   "module": "lid_cartridge",
+   "process": "CUT",
+   "bought": true,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "BP-05:pleat-pack",
+   "module": "lid_cartridge",
+   "process": "BOUGHT",
+   "bought": true,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "BP-06:carbon-honeycomb",
+   "module": "lid_cartridge",
+   "process": "BOUGHT",
+   "bought": true,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "BP-06:carbon-cloth-discs",
+   "module": "lid_cartridge",
+   "process": "CUT",
+   "bought": true,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 2
+  },
+  {
+   "part": "S5:basket-cord",
+   "module": "lid_cartridge",
+   "process": "CUT",
+   "bought": true,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "M-K01:basket",
+   "module": "lid_basket",
+   "process": "CNC_AL",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "BP-28:mesh-sleeve",
+   "module": "lid_basket",
+   "process": "CUT",
+   "bought": true,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "M-X03A:template-A",
+   "module": "lid_tools",
+   "process": "SHEET",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "M-X03B:template-B",
+   "module": "lid_tools",
+   "process": "SHEET",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "M-X03C:template-C",
+   "module": "lid_tools",
+   "process": "SHEET",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "M-X03D:template-D",
+   "module": "lid_tools",
+   "process": "SHEET",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": true,
+   "solids": 1
+  },
+  {
+   "part": "M-X03E:template-E",
+   "module": "lid_tools",
+   "process": "SHEET",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "M-X06a:hub-spanner",
+   "module": "lid_tools",
+   "process": "SHEET",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "M-X06b:nut-key",
+   "module": "lid_tools",
+   "process": "SHEET",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": true,
+   "solids": 1
+  },
+  {
+   "part": "M-X02a:press-female",
+   "module": "lid_tools",
+   "process": "MJF",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "M-X02b:press-male",
+   "module": "lid_tools",
+   "process": "MJF",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "M-X02c:press-holding-comb",
+   "module": "lid_tools",
+   "process": "MJF",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "M-X01:disc-guide",
+   "module": "lid_tools",
+   "process": "FDM",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "M-X08:lip-template",
+   "module": "lid_tools",
+   "process": "FDM",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  },
+  {
+   "part": "M-X09:potting-stand",
+   "module": "lid_tools",
+   "process": "FDM",
+   "bought": false,
+   "mcmaster": [],
+   "in_catalogue": [],
+   "fastener_words": false,
+   "solids": 1
+  }
+ ]
+}

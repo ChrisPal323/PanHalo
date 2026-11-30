@@ -1,0 +1,112 @@
+== fasteners
+  S4:ring-pads                       lid_cartridge CUT     bought True  McMaster [] words False
+  G11:cartridge-lip                  lid_cartridge CUT     bought True  McMaster [] words False
+  BP-05:pleat-pack                   lid_cartridge BOUGHT  bought True  McMaster [] words False
+  BP-06:carbon-honeycomb             lid_cartridge BOUGHT  bought True  McMaster [] words False
+  BP-06:carbon-cloth-discs           lid_cartridge CUT     bought True  McMaster [] words False
+  S5:basket-cord                     lid_cartridge CUT     bought True  McMaster [] words False
+  BP-28:mesh-sleeve                  lid_basket    CUT     bought True  McMaster [] words False
+  M-X03D:template-D                  lid_tools     SHEET   bought False McMaster [] words True
+  M-X06b:nut-key                     lid_tools     SHEET   bought False McMaster [] words True
+== fasteners done in 7 s
+== text
+  8 engraving floors in r 62.5-67.8: angles [65.0, 185.0, 188.3, 192.4, 195.6, 199.0, 208.4, 305.0]
+[
+{
+"a": 65.0,
+"wires": 1,
+"area": 2.469,
+"du": 0.0,
+"dv": -0.0,
+"width_u": 0.5,
+"height_v": 5.0
+},
+{
+"a": 185.0,
+"wires": 1,
+"area": 2.469,
+"du": -0.0,
+"dv": 0.0,
+"width_u": 0.5,
+"height_v": 5.0
+},
+{
+"a": 188.33,
+"wires": 1,
+"area": 2.92,
+"du": -0.57,
+"dv": -0.57,
+"width_u": 2.42,
+"height_v": 4.0
+},
+{
+"a": 192.4,
+"wires": 2,
+"area": 5.014,
+"du": 0.0,
+"dv": -0.01,
+"width_u": 2.738,
+"height_v": 4.0
+},
+{
+"a": 195.6,
+"wires": 1,
+"area": 4.071,
+"du": -0.26,
+"dv": -0.015,
+"width_u": 2.738,
+"height_v": 4.004
+},
+{
+"a": 199.02,
+"wires": 1,
+"area": 4.689,
+"du": -0.281,
+"dv": 0.02,
+"width_u": 2.759,
+"height_v": 4.009
+},
+{
+"a": 208.44,
+"wires": 1,
+"area": 8.293,
+"du": 1.157,
+"dv": 0.049,
+"width_u": 12.232,
+"height_v": 2.198
+},
+{
+"a": 305.0,
+"wires": 1,
+"area": 2.469,
+"du": -0.0,
+"dv": 0.0,
+"width_u": 0.5,
+"height_v": 5.0
+}
+]
+== text done in 1 s
+== holes
+M-C01:cap: 52 holes
+   dia 0.500 at r 63.2 z -16.6, length 0.33, span 180 deg: 3 x at [185.0, 305.0, 65.0]; occupied False []
+   dia 0.500 at r 63.4 z -16.6, length 0.31, span 45 deg: 4 x at [191.97, 192.82, 195.4, 196.25]; occupied False []
+   dia 0.500 at r 63.4 z -16.6, length 0.33, span 180 deg: 2 x at [188.0, 198.29]; occupied False []
+   dia 0.500 at r 63.4 z -16.6, length 0.36, span 180 deg: 1 x at [200.22]; occupied False []
+   dia 0.500 at r 64.0 z -16.7, length 0.32, span 44 deg: 3 x at [191.43, 193.36, 194.86]; occupied False []
+   dia 0.500 at r 64.0 z -16.7, length 0.36, span 180 deg: 1 x at [196.79]; occupied False []
+   dia 0.500 at r 64.3 z -16.7, length 0.33, span 113 deg: 1 x at [210.87]; occupied False []
+   dia 0.500 at r 64.9 z -16.8, length 0.32, span 39 deg: 1 x at [198.87]; occupied False []
+   dia 0.500 at r 65.2 z -16.8, length 0.36, span 133 deg: 1 x at [212.58]; occupied False []
+   dia 0.500 at r 65.2 z -16.8, length 0.37, span 180 deg: 1 x at [202.25]; occupied False []
+   dia 0.500 at r 66.0 z -17.0, length 0.33, span 114 deg: 1 x at [210.87]; occupied False []
+   dia 0.500 at r 66.3 z -17.0, length 0.32, span 46 deg: 3 x at [191.43, 193.36, 194.86]; occupied False []
+   dia 0.500 at r 66.3 z -17.0, length 0.36, span 180 deg: 1 x at [196.79]; occupied False []
+   dia 0.500 at r 66.9 z -17.1, length 0.31, span 45 deg: 4 x at [191.97, 192.82, 196.25, 195.4]; occupied False []
+   dia 0.500 at r 66.9 z -17.1, length 0.33, span 91 deg: 1 x at [188.0]; occupied False []
+   dia 0.500 at r 66.9 z -17.1, length 0.33, span 180 deg: 1 x at [198.29]; occupied False []
+   dia 0.500 at r 66.9 z -17.1, length 0.36, span 180 deg: 1 x at [200.22]; occupied False []
+   dia 0.500 at r 66.9 z -17.1, length 0.37, span 180 deg: 1 x at [189.64]; occupied False []
+   dia 0.500 at r 67.8 z -17.2, length 0.33, span 180 deg: 3 x at [185.0, 305.0, 65.0]; occupied False []
+   dia 0.800 at r 73.4 z -23.2, length 1.89, span 89 deg: 6 x at [34.3, 275.7, 274.3, 155.7, 154.3, 35.7]; occupied True ['M-K01:basket 0.01']
+   dia 1.000 at r 35.8 z -10.3, length 1.00, span 88 deg: 6 x at [47.6, 52.4, 167.6, 172.4, 287.6, 292.4]; occupied False []
+   dia 2.000 at r 32.8 z 7.0, length 2.50, span 97 deg: 6 x at [28.42, 41.58, 148.42, 161.58, 268.42, 281.58]; occupied False []

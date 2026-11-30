@@ -414,7 +414,13 @@ def run_sections():
     for name, ks, deg, win, title in SECTIONS:
         if want and name not in want:
             continue
-        G.section_png([(by[k]["shape"], COL[col], k) for k, col in ks], deg, win, os.path.join(pd, name + ".png"), title)
+        if isinstance(deg, list):              # [deg, r]: the plane across the radius r at angle deg, seen from outside (x = tangential)
+            from cadquery import Vector as V
+            a, rp = deg
+            tr = lambda s: s.rotate(V(0, 0, 0), V(0, 0, 1), -a).translate(V(-rp, 0, 0)).rotate(V(0, 0, 0), V(0, 0, 1), 90.0)
+            G.section_png([(tr(by[k]["shape"]), COL[col], k) for k, col in ks], 0.0, win, os.path.join(pd, name + ".png"), title)
+        else:
+            G.section_png([(by[k]["shape"], COL[col], k) for k, col in ks], deg, win, os.path.join(pd, name + ".png"), title)
         print("  %s" % name, flush=True)
 
 

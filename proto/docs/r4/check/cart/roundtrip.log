@@ -1,0 +1,17 @@
+  M-C01      cap                    solids   1  valid True   volume   28239.20 ->   28239.20 mm3  ok
+  M-C02      nozzle-ring            solids   1  valid True   volume    6168.38 ->    6168.13 mm3  ok
+  S4         ring-pads              solids   6  valid True   volume     275.04 ->     275.04 mm3  ok
+  M-C10      cartridge-frame        solids   1  valid True   volume   15058.79 ->   15058.79 mm3  ok
+  M-C11      cartridge-top-grid     solids   1  valid True   volume     732.63 ->     732.63 mm3  ok
+  G11        cartridge-lip          solids   1  valid True   volume    1247.14 ->    1247.14 mm3  ok
+  BP-05      pleat-pack             solids   1  valid True   volume   48413.46 ->   48413.46 mm3  ok
+  BP-06      carbon-honeycomb       solids   1  valid True   volume   49670.34 ->   49670.34 mm3  ok
+  BP-06      carbon-cloth-discs     solids   2  valid True   volume    3023.97 ->    3023.97 mm3  ok
+  S5         basket-cord            solids   1  valid True   volume    1349.30 ->    1349.30 mm3  ok
+  M-K01      basket                 solids   1  valid True   volume   25251.99 ->   25251.99 mm3  ok
+  BP-28      mesh-sleeve            solids   1  valid True   volume    2660.50 ->    2660.50 mm3  ok
+STEP round trip: 12 parts, 0 FAILED
+
+real	2m40.331s
+user	1m8.418s
+sys	0m0.999s

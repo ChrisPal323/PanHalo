@@ -35,10 +35,9 @@ def col(p, diag=False):
 def its(ps, diag=False):
     o = []
     for p in ps:
-        if getattr(p, "subs", None):
-            o += RS.part_items(p)
-        else:
-            o.append((p.shape, col(p, diag)))
+        if p.pn in ("M-E01", "M-E02"):
+            continue                      # boards: inside the head, not seen from outside; left out for speed
+        o.append((p.shape, col(p, diag)))
     return o
 
 
@@ -83,12 +82,6 @@ lower = [p for p in near if p.group == "lid" and p.pn != "M-D01"]
 upper = [p for p in near if p.group != "lid"]
 P_ = lambda r, a, z: (r * math.cos(math.radians(a)), r * math.sin(math.radians(a)), z)  # noqa
 
-# 1. the whole lid as the founder turns it in a STEP viewer (diagnostic colours: magenta = a fastener)
-pic("whole_side_0", its(allp, True), 0, -90, "V-joint: whole lid, side, eye level (fasteners magenta)")
-pic("whole_low_-20", its(allp, True), -20, -60, "V-joint: whole lid from 20 deg below (fasteners magenta)", below=True)
-pic("whole_below_-60", its(allp, True), -60, -120, "V-joint: whole lid from 60 deg below, through the glass (fasteners magenta)", below=True)
-pic("whole_below_-89", its(allp, True), -89, -90, "V-joint: whole lid from straight below (fasteners magenta)", below=True)
-pic("whole_above_60", its(allp, True), 60, -60, "V-joint: whole lid from 60 deg above (fasteners magenta)")
 # 2. the inlet, at a block, at an opening/rail, at the key block, three eye heights
 for a, tag in ((330.0, "block330"), (125.0, "rail125"), (90.0, "key90"), (60.0, "open60")):
     for e in (0, 8, 20):
@@ -123,4 +116,10 @@ pic("sec_col125", sec(near, -125.0, True), 0, -90, "V-joint: section through the
 pic("sec_collar", sec(near, -math.degrees(math.atan2(26.5, -16.0)), True), 0, -90, "V-joint: section through the collar insert at (-16, 26.5)", centre=(31, 0, 33), half_w=10)
 pic("sec_pilot", sec(near, -60.0), 0, -90, "V-joint: section through the pilot sleeve and a catch (60 deg)", centre=(40, 0, 6), half_w=9)
 pic("sec_neck", sec(near, 0.0), 0, -90, "V-joint: section through the neck foot and skin (0 deg)", centre=(36, 0, 27), half_w=14)
+# 1. the whole lid as the founder turns it in a STEP viewer (diagnostic colours: magenta = a fastener)
+pic("whole_side_0", its(allp, True), 0, -90, "V-joint: whole lid, side, eye level (fasteners magenta)")
+pic("whole_low_-20", its(allp, True), -20, -60, "V-joint: whole lid from 20 deg below (fasteners magenta)", below=True)
+pic("whole_below_-60", its(allp, True), -60, -120, "V-joint: whole lid from 60 deg below, through the glass (fasteners magenta)", below=True)
+pic("whole_below_-89", its(allp, True), -89, -90, "V-joint: whole lid from straight below (fasteners magenta)", below=True)
+pic("whole_above_60", its(allp, True), 60, -60, "V-joint: whole lid from 60 deg above (fasteners magenta)")
 print("done")

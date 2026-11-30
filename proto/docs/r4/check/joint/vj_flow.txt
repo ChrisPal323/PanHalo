@@ -10,3 +10,25 @@ cylinder r 50.00, from z 1.52 to 10.19: gross 27.22 cm2, free 25.14 cm2
 cylinder r 51.00, from z 1.23 to 10.19: gross 28.70 cm2, free 27.07 cm2
 cylinder r 52.00, from z 0.91 to 10.19: gross 30.31 cm2, free 26.41 cm2
 cylinder r 53.00, from z 0.59 to 10.19: gross 31.95 cm2, free 27.94 cm2
+cylinder r 53.90, from z -0.16 to 10.19: gross 35.06 cm2, free 30.64 cm2
+cylinder r 54.50, from z -2.59 to 10.19: gross 43.77 cm2, free 42.20 cm2
+cylinder r 55.00, from z -2.76 to 10.19: gross 44.76 cm2, free 40.58 cm2
+cylinder r 55.50, from z -2.93 to 10.19: gross 45.75 cm2, free 41.44 cm2
+cylinder r 56.00, from z -3.10 to 10.19: gross 46.77 cm2, free 42.41 cm2
+cylinder r 56.50, from z -3.27 to 10.19: gross 47.80 cm2, free 43.40 cm2
+cylinder r 57.00, from z -3.45 to 10.19: gross 48.85 cm2, free 33.42 cm2
+cylinder r 57.50, from z -3.63 to 10.19: gross 49.92 cm2, free 34.15 cm2
+cylinder r 58.00, from z -3.80 to 10.19: gross 51.00 cm2, free 35.22 cm2
+cylinder r 58.50, from z -3.98 to 10.19: gross 52.10 cm2, free 37.21 cm2
+cylinder r 59.00, from z -4.17 to 10.19: gross 53.22 cm2, free 35.74 cm2
+cylinder r 59.50, from z -4.35 to 10.19: gross 54.36 cm2, free 33.92 cm2
+cylinder r 59.90, from z -4.50 to 10.19: gross 55.28 cm2, free 34.43 cm2
+smallest cylinder section r 42-60: 17.40 cm2 at r 43.00 (named under-deck r 42: 17.15; under-skirt throat 18.47)
+under-deck gap at r 42.05, 35 angles: min 8.103 max 8.103 -> 2 pi r h 21.41 cm2
+pilot sleeve outer radius below its flange 37.000 -> annulus entry pi(42^2 - r^2) = 12.41 cm2
+annulus r 34.85-42.0 at z -3.0: free 13.34 cm2 (hub, sleeve, cartridge cap removed)
+annulus r 34.85-42.0 at z +0.5: free 13.34 cm2 (hub, sleeve, cartridge cap removed)
+annulus r 34.85-42.0 at z +1.2: free 14.58 cm2 (hub, sleeve, cartridge cap removed)
+annulus r 34.85-42.0 at z +2.5: free 12.97 cm2 (hub, sleeve, cartridge cap removed)
+annulus r 34.85-42.0 at z +3.3: free 12.97 cm2 (hub, sleeve, cartridge cap removed)
+done

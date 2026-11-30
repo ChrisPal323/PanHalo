@@ -1,0 +1,8 @@
+== parts
+  M-C01   cap              valid True solids 1 shells [1] faces 222  wall 0.226 (rule 0.80)  gap 0.036  knife 0  slivers e0/f0  sharp-in 137 (vert 0)  12 s
+  M-C10   cartridge-frame  valid True solids 1 shells [1] faces 232  wall 1.000 (rule 1.00)  gap 0.944  knife 0  slivers e0/f12  sharp-in 199 (vert 72)  14 s
+  M-C11   cartridge-top-grid valid True solids 1 shells [1] faces 38  wall 1.200 (rule 1.00)  gap 6.432  knife 0  slivers e0/f0  sharp-in 30 (vert 30)  1 s
+  G11     cartridge-lip    valid True solids 1 shells [1] faces 7  wall 0.674 (rule 0.00)  gap -  knife 0  slivers e0/f0  sharp-in 1 (vert 0)  0 s
+  BP-05   pleat-pack       valid True solids 1 shells [1] faces 859  wall 0.006 (rule 0.00)  gap 0.003  knife 13  slivers e1/f6  sharp-in 1985 (vert 966)  70 s
+  BP-06   carbon-honeycomb valid True solids 1 shells [1] faces 3  wall 15.440 (rule 0.00)  gap -  knife 0  slivers e0/f0  sharp-in 0 (vert 0)  0 s
+  BP-06   carbon-cloth-discs valid True solids 2 shells [1] faces 6  wall 0.470 (rule 0.00)  gap 15.500  knife 0  slivers e0/f0  sharp-in 0 (vert 0)  0 s

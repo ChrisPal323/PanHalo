@@ -1,0 +1,3 @@
+  r3 lid_cartridge   9 parts  30.4 s
+  r3 lid_basket      2 parts  28.4 s
+  r3 lid_tools      13 parts   4.3 s

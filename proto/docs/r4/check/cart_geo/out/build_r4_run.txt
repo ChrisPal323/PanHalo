@@ -1,0 +1,5 @@
+  r4 lid_cartridge  10 parts 104.6 s
+  r4 lid_basket      2 parts  34.5 s
+  r4 lid_tools      13 parts   7.5 s
+  r4 lid_hub_nut     7 parts  63.3 s
+  r4 lid_glass       1 parts   0.0 s

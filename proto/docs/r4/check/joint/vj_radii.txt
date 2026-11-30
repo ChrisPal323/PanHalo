@@ -1,0 +1,3 @@
+M-H01 faces between r 44-59, z 0.0-9.0: BSPLINE x6, CONE x15, EXTRUSION x18, PLANE x80, cylinder R1.00 (axis z 1.00) x6, cylinder R1.50 (axis z -0.00) x3, cylinder R1.50 (axis z 0.00) x3, torus minor R1.00 x3, torus minor R1.50 x3
+M-FW01 faces between r 54-61, z 2.0-10.3: CONE x6, PLANE x44, cylinder R1.00 (axis z -0.00) x1, cylinder R1.00 (axis z 0.00) x2, torus minor R1.00 x3
+done

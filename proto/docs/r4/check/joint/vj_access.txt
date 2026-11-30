@@ -31,3 +31,14 @@ lower drum set onto the drum top: moving ['M-FW01', 'M-F02', 'M-F01', 'BP-57', '
   lower drum at dz  -1.5: worst 0.000 mm3 
   lower drum at dz  -1.0: worst 0.000 mm3 
   lower drum at dz  -0.5: worst 0.000 mm3 
+  lower drum at dz  -0.2: worst 0.000 mm3 
+  lower drum at dz  +0.0: worst 0.000 mm3 
+  hub at dz +20.0: vs glass 0.000, G1 0.000, nut 0.000 mm3
+  hub at dz +10.0: vs glass 0.000, G1 0.000, nut 0.000 mm3
+  hub at dz  +5.0: vs glass 0.000, G1 0.000, nut 266.177 mm3
+  hub at dz  +2.0: vs glass 0.000, G1 0.000, nut 914.011 mm3
+  hub at dz  +1.0: vs glass 0.000, G1 0.000, nut 1126.369 mm3
+  hub at dz  +0.5: vs glass 0.000, G1 0.000, nut 1232.039 mm3
+  hub at dz  +0.0: vs glass 0.000, G1 0.000, nut 1333.949 mm3
+drum top below z 17.0 between r 40 and 62: none
+done
