@@ -183,3 +183,5 @@
 - 22:09 V-joint independent check: report joint_check.md drafted (findings F1-F11: 2 BLOCKER, 3 MAJOR); 22 pictures viewed (inlet, seam); next: remaining pictures, sections 3-4
 - 22:20 V-joint independent check: report sections 1-4 written; 37 pictures viewed; whole-lid views still rendering; next: view them, finish
 - 22:20 M-head model: FINISHED this session (package unfinished): checks 50 rows, 6 FAILED in the full run (sweep 0 overlap at every step); plate dia 72.4 and tray top clip fixed after; round trip 16 parts 0 FAILED; hand-over HANDOVER_head.md; lead: bolt release, front segment evenness, tray pads
+- 22:20 G-head geometry audit: started; reading HANDOFF, brief 10.12+, HANDOVER_head, r3 audit tools and the joint/cart geo scripts
+- 22:20 LEAD: rulings on the joint's check and audit are in PROTO_BRIEF.md 10.37 (and 10.36); F-joint follows them; a pointer is at the end of HANDOVER_joint.md
