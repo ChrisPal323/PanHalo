@@ -74,7 +74,7 @@ OUT["latch"] = dict(ux_per_N=float(ux_per_N), F_pop_free=F_pop_free, ratio_free=
 # preload and release (definition: k 1.19 N/mm at 23 C, straight-cantilever formula)
 k_rad = 1 / C[0, 0] * (1700 / 1000)
 say("   radial stiffness of the tooth (23 C, my curved-bar value): %.2f N/mm; riding on the pad 1.9 mm: %.1f N; nail release 2.1 mm: %.1f N, strain %.2f %%"
-    % (k_rad, 1.9 * k_rad, 2.1 * k_rad, 100 * 1.5 * t * 2.1 / 24.5 ** 2 * 2))
+    % (k_rad, 1.9 * k_rad, 2.1 * k_rad, 100 * 1.5 * t * 2.1 / 24.5 ** 2))
 
 # ------------------------------------------------------------------ 2. hard stop with print tolerances
 say("\n== 2. HARD STOP (3.4): 4 key flanks on 4 stop walls; overlap 1.15 x 5.0 = 5.75 mm2 nominal")

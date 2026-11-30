@@ -1,0 +1,14 @@
+window 1.2 in front of whites, 0.45 at the dips, ramp +-10 deg, LED top 52.7: out 2.2 %, brightest/darkest 3.41
+window 1.2 in front of whites, 0.45 at the dips, ramp +-10 deg, LED top 53.0: out 2.1 %, brightest/darkest 5.56
+window 1.6 in front of whites, 0.45 at the dips, ramp +-12 deg, LED top 52.7: out 1.8 %, brightest/darkest 2.38
+window 1.6 in front of whites, 0.45 at the dips, ramp +-12 deg, LED top 53.0: out 1.8 %, brightest/darkest 3.64
+window 1.6 in front of whites, 0.30 at the dips, ramp +-12 deg, LED top 52.7: out 1.9 %, brightest/darkest 2.11
+window 1.6 in front of whites, 0.30 at the dips, ramp +-12 deg, LED top 53.0: out 1.8 %, brightest/darkest 2.82
+window 2.0 in front of whites, 0.30 at the dips, ramp +-12 deg, LED top 52.7: out 1.6 %, brightest/darkest 1.55
+window 2.0 in front of whites, 0.30 at the dips, ramp +-12 deg, LED top 53.0: out 1.5 %, brightest/darkest 2.17
+window 1.0 in front of whites, 0.45 at the dips, ramp +-10 deg, LED top 52.7: out 2.5 %, brightest/darkest 4.24
+window 1.0 in front of whites, 0.45 at the dips, ramp +-10 deg, LED top 53.0: out 2.4 %, brightest/darkest 6.48
+window 1.0 in front of whites, 0.45 at the dips, ramp +-10 deg, LED top 52.7, white mask: out 2.5 %, brightest/darkest 3.45
+window 1.0 in front of whites, 0.30 at the dips, ramp +-12 deg, LED top 52.7: out 2.6 %, brightest/darkest 3.44
+window 1.0 in front of whites, 0.30 at the dips, ramp +-12 deg, LED top 53.0: out 2.5 %, brightest/darkest 5.28
+window 1.0 in front of whites, 0.30 at the dips, ramp +-12 deg, LED top 52.7, white mask: out 2.7 %, brightest/darkest 2.65

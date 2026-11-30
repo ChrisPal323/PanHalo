@@ -34,8 +34,9 @@ at 5 mA, 120 degrees (R8). Everything with "(est.)" is a calculation of mine; "U
   0.45 mm likely, 0.8 worst: it rattles or will not close), the button's pre-travel (minus 0.27 to plus 0.57 likely:
   the click force runs from 2 to 10 N, and the button can be held down), and the USB socket's metal nose, which the
   turning cap can scrape.
-- **The light:** my Monte Carlo gives about 3.3 to 1 along a lit segment (the definition: 2.5 to 1). Two more facts
-  make it worse: taller LEDs (5.7 to 1 at 1.1 mm) and four white LEDs sharing one current source (about 4 to 1 typical).
+- **The light:** my Monte Carlo gives about 3.3 to 1 along a lit segment (the definition: 2.5 to 1), and 4.2 to 1
+  with the window as thick as its slot really allows. More facts make it worse: taller LEDs (5.7 to 1 at 1.1 mm) and
+  four white LEDs sharing one current source (about 4 to 1 typical with the 1.2 mm window).
   The 2 to 1 target is not reached by the chosen design. Brightness about 160 cd/m2 at 2.5 mA (definition 200).
 - **What holds:** the turn direction, the lift through the lips, the skin at nominal sizes, the pack temperature
   (53.4 to 53.7 C at Medium), the height (132.80 mm worst with the design glass), growth to 70 C, the inserts.
@@ -78,7 +79,7 @@ at 5 mA, 120 degrees (R8). Everything with "(est.)" is a calculation of mine; "U
 | Head's loss to the air | 0.25 W/K | 0.24 W/K (5.9's coefficients, my areas) | - | agrees |
 | Height, design glass | 132.80 mm | 132.80 (132.60 with the home-printed tray at +-0.1; about 132.9 with an est. 0.1 bow of the plate) | 133.0 | holds |
 | Height, most unfavourable glass | 133.53 | 133.53 | 10.15 asks the design glass | as ruled |
-| Evenness along a lit segment | 2.5 to 1 (2.2 to 4.1) | **3.2 to 3.5** (two seeds, 500 000 rays per LED) | about 2 to 1 | **fails** (F7) |
+| Evenness along a lit segment | 2.5 to 1 (2.2 to 4.1) | **3.2 to 3.5** (two seeds, 500 000 rays per LED) with 1.2 mm in front of the whites; **4.2** with the 1.0 mm the slot really gives there | about 2 to 1 | **fails** (F7) |
 | The same, LEDs 1.1 tall | 4.1 | **5.7** | about 2 | fails (F7) |
 | The same, white solder mask | 2.0 | 2.65 | about 2 | fails |
 | The same, four LEDs on one 10 mA port | not studied | median 4.0, 90 % 4.6 (Vf +-0.05 V, est.); median 3.7 at +-0.03 V | about 2 | fails (F7) |
@@ -100,8 +101,8 @@ gives 0.40 (barely), with greasy fingers (0.1) 0.19: it slips. If it holds, the 
 (10.15: 2.0 mm). Consequence: a hard twist to lock the drum turns the cap 12 degrees to its open position; the next
 lift by the head can pull the cap off a hot lid (10.19 item 1: "can never pull the cap off").
 **Fix (numbers):** a rigid **backstop on the base** 0.2 mm on the +y side of the tooth's inner end (a block r 35.0 to
-37.3, z 39.5 to 49.5, about 172 to 176 degrees; its face radial, so the tooth still slides in 2.1 mm for release; check
-the space under the board there on the model). The push then goes tooth -> backstop: bearing 130 N / (1.6 x 10) =
+37.3, z 39.5 to 49.5, about 172 to 176 degrees; its face radial, so the tooth still slides in 2.1 mm for release; the
+board model has no part under the board between 150 and 200 degrees beyond r 30, checked; the pack ends at x -20.5). The push then goes tooth -> backstop: bearing 130 N / (1.6 x 10) =
 8.1 MPa, tooth bending about 5.6 MPa (tooth 4.0 x 10, lever 1.15 mm), shear 3.3 MPa at 5 N m; the bar only sees the
 0.2 mm closing the gap (about 1 N). R1.0 at the bar's root. Alternative: a radial sliding bolt in a guide.
 
@@ -174,8 +175,9 @@ much. Amber and red: 3.0 mm dashes; per unit of LED light about 11 times brighte
 currents do not give equal brightness. **The modelled 1.2 mm is not in the part either:** at the window's inner face
 (r 37.8) the slot gives 1.32 mm square to the chamfer at z 52.6 and 0.68 at z 53.5 (outer face r + z = 92.26), so the
 real grading is weaker than both models take. Variants in my model (`hp_light_variants.txt`, 300 000 rays per LED):
-1.6 / 0.45 gives 2.4; 1.6 / 0.30 (ramp +-12 degrees) 2.1 (2.8 with 1.1 mm LEDs); 2.0 / 0.30 1.55, at 1.6 % out; the
-thickness the slot really gives (about 1.0 in front of the whites) is in the same file. **Fix:** thinner dips (0.30, two
+1.6 / 0.45 gives 2.4; 1.6 / 0.30 (ramp +-12 degrees) 2.1 (2.8 with 1.1 mm LEDs); 2.0 / 0.30 1.55, at 1.6 % out. With
+the 1.0 mm the slot really gives in front of the whites: 1.0 / 0.45 gives 4.2 (6.5 with 1.1 mm LEDs; 3.45 with a white
+mask); 1.0 / 0.30 gives 3.4 (5.3 with 1.1 mm LEDs; 2.65 with a white mask). **Fix:** thinner dips (0.30, two
 0.15 layers) and the +-12 degree ramp cost nothing; a thicker wall in front of the whites needs the window's inner face
 lower than z 52.6 or further in than r 37.8, which collides with the baffles' 0.3 turning gap: the closing revision
 must choose. Tie the white hold level to 5 mA per LED where the heat budget allows (C5 rule 1: halves the sharing
