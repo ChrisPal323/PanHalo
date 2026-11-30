@@ -248,12 +248,17 @@ def press():
     hold = cut_all(hold, [sec.revolve(2 * half, a - half) for a in Q["c10_tab_ang"]])
     wt, wb, nd = P["comb_notch_w"], 0.6, 1.0
     cuts = []
+    # a fold notch runs right across both rails of a bar or is not cut at all: only folds whose notch stays inside r 63.95 (0.5 inside the
+    # stencil slots' ends) over the whole bar width get one, so no notch ends obliquely in a rail (audit CG-6: a 0.018 crack; then 0.14 wedges)
+    r_n = Q["pack_r"] - Q["pack_pot_w"] - 0.5
+    y_max = sqrt(r_n ** 2 - (xs + bw / 2) ** 2) - wt / 2
     for y in bottoms:
+        if abs(y) > y_max:
+            continue
         pts = [(y - wb / 2, zf - G - nd), (y + wb / 2, zf - G - nd), (y + wt / 2, zf + 0.01), (y - wt / 2, zf + 0.01)]
         prof = cq.Workplane("YZ").polyline(pts).close().extrude(200.0).translate((-100.0, 0, 0)).val()
         cuts.append(prof)
-    # the fold notches end 0.5 inside the stencil slots' ends (r 64.0, slots to r 64.5): no crack or spike where they meet (audit CG-6)
-    hold = hold.cut(compound(cuts).intersect(cylinder(Q["pack_r"] - Q["pack_pot_w"] - 0.5, zf - 5.0, zf + 1.0)))
+    hold = hold.cut(compound(cuts).intersect(cylinder(r_n, zf - 5.0, zf + 1.0)))
     hold = hold.clean() if hold.clean().isValid() else hold
     assert hold.isValid() and len(hold.Solids()) == 1, "holding comb: not one body (%d)" % len(hold.Solids())
     holder = Part("M-X02c", "press-holding-comb", "Holding comb (r4): ring on the cartridge frame's flange with cut-outs round the two tabs, two bars across "
