@@ -15,10 +15,10 @@ R4 = dict(
     lug_root_R=1.0,                    # fillet under the lug at r 54.0 (the turning tool's corner radius) [brief 10.17: >= 1.0]
     lug_edge_chamfer=0.6,              # 0.6 x 45 deg on the lug's lower outer edge (clears the foot's R1 root) and upper outer edge
     stem_r=(51.6, 54.0),               # the block's post under the lug: from the flange top up to z 8.3, 2.4 radial, as wide as the block
-    tongue_w_deg=20.0,                 # every tongue is 20 deg wide (also on the 26 deg key block): the ramp ends at its edge
+    tongue_w_deg=20.0,                 # every tongue is 20 deg wide (the posts and lugs are 16 or 22 deg): the ramp ends at the tongue's edge
     tongue_r=(46.0, 51.6),             # the hub top plane (z 3.7) carried outward to the post over the block's width: the ball track
     track_r=48.3,                      # radius of the plunger ball's track on the tongue
-    ramp_deg=(3.0, 10.0),              # ramp on the tongue's counter-clockwise side: from +3 deg (z 3.7) over 7 deg (to the edge of a 20 deg block)
+    ramp_deg=(3.0, 10.0),              # ramp on the tongue's counter-clockwise side: from +3 deg (z 3.7) to the tongue's edge at +10 deg
     ramp_drop=0.80,                    # the ramp's edge is 0.80 below the track (z 2.90): slope 7.8 deg at r 48.3
     dimple=(3.0, 0.10, -0.12),         # detent pocket: sphere radius (dia 6 ball-nose cutter), depth, centre angle from the block's centre (0.10 mm past the ball's stop place)
     base_ring_r=(54.3, 55.9),          # continuous base ring at the flange's edge: lip inner face, outer face

@@ -348,7 +348,7 @@ def sweep_checks(hub, drum, joint, bosses, blk, glass, g1, res):
     c_turn = common_volume(moved(joint, -2.0, 0.0), blk)
     c_low = common_volume(moved(drum, 0.0, -0.6), blk)
     out("  control: locked drum lifted 1.0 without turning: %.2f mm3 (> 0: the feet hold)" % c_lift)
-    out("  control: locked drum turned 2 deg further clockwise: %.2f mm3 (> 0: the stop webs hold)" % c_turn)
+    out("  control: locked drum turned 2 deg further clockwise: %.2f mm3 (> 0: the stop blocks hold)" % c_turn)
     out("  control: locked drum pushed down 0.6: %.2f mm3 (> 0: the ring beam is the down stop at 0.4)" % c_low)
     res.update(control_lift=c_lift, control_turn=c_turn, control_down=c_low)
 
@@ -392,7 +392,7 @@ def keying_scan(joint, blk, res):
                 rng.append("%d-%d" % (st, a) if a != st else "%d" % a)
                 st = None
         per.append(rng)
-        out("  block %d alone (volume %.0f mm3) can pass the ring of feet, webs and rails at drum angles: %s" % (i + 1, b.Volume(), ", ".join(rng)))
+        out("  block %d alone (volume %.0f mm3) can pass the ring of shelves, feet, stop blocks and rails at drum angles: %s" % (i + 1, b.Volume(), ", ".join(rng)))
     res["per_block_pass"] = per
 
 
@@ -420,7 +420,7 @@ def clearance_table(hub, blk, drum, joint, bosses, glass, res):
     add("foot inner end to the post face (radial)", f0 - R4["stem_r"][1], "0.60 nominal")
     d = min_distance(joint, blk)
     add("least distance drum joint features to hub blocks, locked (0 = the seat faces and stops touch)", d, "0 by design")
-    d2 = min_distance(moved(joint, 2.0, 0.2), blk)
+    d2 = min_distance(moved(joint, 2.0, -0.2), blk)
     add("  the same 2 deg before the stop and 0.2 low", d2, "> 0")
     add("boss face to the track (hub top plane)", R4["boss"][2] - P["hub_top_z"], "0.45 nominal")
     add("boss outer edge to the stem's inner face (radial)", R4["stem_r"][0] - (R4["boss"][0] + R4["boss"][1] / 2), "0.50 nominal")
@@ -431,7 +431,7 @@ def clearance_table(hub, blk, drum, joint, bosses, glass, res):
     add("  the same measured on the solids (hub to glass)", min_distance(hub, glass), "about 0.56")
     add("opening for a lug: width minus lug width (deg), every lug", 2 * R4["open_slack"], "4.0 deg = 4.0 mm at r 57")
     slip, sponge, sleeve = seal_parts()
-    add("slip ring inner edge to the chimney (r %.2f)" % P["chim_r"][1], R4["slip_ring"][0] - P["chim_r"][1], "0.56 nominal")
+    add("slip ring inner edge to the chimney (r %.2f)" % P["chim_r"][1], R4["slip_ring"][0] - P["chim_r"][1], "0.65 nominal")
     add("slip ring on the well rim r 35.45-36.6: width of the contact band", P["well_r"][1] - R4["slip_ring"][0], "0.70 nominal")
     res["clearances"] = [(n, round(v, 4), r) for n, v, r in rows]
 
@@ -745,13 +745,30 @@ def pictures(hub4, drum4, glass, g1, extra):
     # the drum from below (what the model engineer builds)
     xl, yl = RS.frame(-55.0, 300.0, (0, 0, 5.0), 70.0, aspect=0.8)
     RS.draw([(drum4, (0.55, 0.56, 0.60, 1.0))] + [(s, c) for s, c in extra["r4_drum_only"]], os.path.join(HERE, "drum_r4_from_below.png"), -55.0, 300.0,
-            "r4 mock-up: lower drum from below, drawn grey to show its shape (it is black): feet with stop webs, ring beam with rails, plunger bosses, column pockets",
+            "r4 mock-up: lower drum from below, drawn grey to show its shape (it is black): shelves, feet, stop blocks, ring beam with rails, plunger bosses, column pockets",
             size=(11, 9), dpi=100, xlim=xl, ylim=yl, tol=0.04, ang=0.1, light_from=[0.3, -0.4, -0.85])
     xl, yl = RS.frame(40.0, 300.0, (0, 0, 2.0), 66.0, aspect=0.8)
     RS.draw([(hub4, (0.55, 0.56, 0.60, 1.0)), (g1, SIL), (glass, GLS)], os.path.join(HERE, "hub_r4_from_above.png"), 40.0, 300.0,
             "r4 mock-up: hub on the glass from above, drawn grey to show its shape (it is black): bevelled base ring, three blocks (tongue with ramp and pocket, post, lug)",
             size=(11, 9), dpi=100, xlim=xl, ylim=yl, tol=0.04, ang=0.1)
     out("  wrote drum_r4_from_below.png, hub_r4_from_above.png")
+
+
+def _pictures_only(hub4, drum4, glass, g1, hub3, drum3):
+    import puck_top
+    top = puck_top.build_top()[0]
+    slip, sponge, sleeve = seal_parts()
+    nut = LH.build_nut()[0]
+    g2 = LH.build_g2()
+    body, balls0 = plungers()
+    BLK = (0.13, 0.13, 0.14, 1.0)
+    ANO = (0.10, 0.10, 0.11, 1.0)
+    SIL = (0.86, 0.84, 0.80, 1.0)
+    STL = (0.72, 0.72, 0.74, 1.0)
+    common = [(top, BLK), (nut, ANO), (g2, SIL)]
+    extra = dict(r4=common + [(slip, BLK), (sponge, (0.2, 0.2, 0.2, 1.0)), (sleeve, BLK), (body, STL)],
+                 r3=common, hub3=hub3, drum3=drum3, r4_drum_only=[(body, STL), (plungers(0.0)[1], STL)])
+    pictures(hub4, drum4, glass, g1, extra)
 
 
 def main():
@@ -775,8 +792,11 @@ def main():
     out("  hub mass r3 %.1f g -> r4 %.1f g (6061); lower drum r3 %.1f g -> r4 %.1f g (PA12)" % (res["hub_mass_g"] + res["drum_mass_g"]))
     out("  hub outside dia r3 %.1f -> r4 %.1f (bar stock)" % (2 * P["lug_r"][1], 2 * R4["lug_r"][1]))
     for zn in zones():
-        out("  lug %5.1f: opening %6.1f..%6.1f  foot %6.1f..%6.1f  web %6.1f..%6.1f  closed arc (rail) %6.1f..%6.1f" % (
-            zn["a"], zn["opening"][0], zn["opening"][1], zn["foot"][0], zn["foot"][1], zn["web"][0], zn["web"][1], zn["closed"][0], zn["closed"][1]))
+        out("  lug %5.1f (%2.0f deg): opening %5.1f..%5.1f  shelf %5.1f..%5.1f  foot %5.1f..%5.1f  stop block %5.1f..%5.1f  closed arc (rail) %5.1f..%5.1f" % (
+            zn["a"], zn["w"], zn["opening"][0], zn["opening"][1], zn["shelf"][0], zn["shelf"][1], zn["foot"][0], zn["foot"][1], zn["web"][0], zn["web"][1], zn["closed"][0], zn["closed"][1]))
+    if "--pictures-only" in sys.argv:
+        _pictures_only(hub4, drum4, glass, g1, hub3, drum3)
+        return
     sweep_checks(hub4, drum4, joint, bosses, blk, glass, g1, res)
     keying_scan(joint, blk, res)
     clearance_table(hub4, blk, drum4, joint, bosses, glass, res)
@@ -799,20 +819,7 @@ def main():
     flow_checks(hub4, drum4, res)
     if "--pictures" in sys.argv:
         out("\n== 6. PICTURES ==")
-        import puck_top
-        top = puck_top.build_top()[0]
-        slip, sponge, sleeve = seal_parts()
-        nut = LH.build_nut()[0]
-        g2 = LH.build_g2()
-        body, balls0 = plungers()
-        BLK = (0.13, 0.13, 0.14, 1.0)
-        ANO = (0.10, 0.10, 0.11, 1.0)
-        SIL = (0.86, 0.84, 0.80, 1.0)
-        STL = (0.72, 0.72, 0.74, 1.0)
-        common = [(top, BLK), (nut, ANO), (g2, SIL)]
-        extra = dict(r4=common + [(slip, BLK), (sponge, (0.2, 0.2, 0.2, 1.0)), (sleeve, BLK), (body, STL)],
-                     r3=common, hub3=hub3, drum3=drum3, r4_drum_only=[(body, STL), (plungers(0.0)[1], STL)])
-        pictures(hub4, drum4, glass, g1, extra)
+        _pictures_only(hub4, drum4, glass, g1, hub3, drum3)
     res["seconds"] = round(time.time() - t0, 1)
     out("\n  done in %.0f s" % (time.time() - t0))
     open(os.path.join(HERE, "r4_joint_mock.out"), "w").write("\n".join(LOG) + "\n")

@@ -1,17 +1,17 @@
 {
  "hub_mass_g": [
   36.98,
-  43.3
+  42.97
  ],
  "drum_mass_g": [
   26.45,
-  31.27
+  31.69
  ],
  "sweep_positions": 44,
  "sweep_worst_mm3": 0.0,
- "control_lift": 230.40129258611316,
- "control_turn": 67.15105385578107,
- "control_down": 11.82885605048844,
+ "control_lift": 189.60028364406605,
+ "control_turn": 67.08839695814396,
+ "control_down": 17.836392290765076,
  "down_angles": [
   0,
   1,
@@ -131,6 +131,11 @@
    "0.40 nominal"
   ],
   [
+   "shelf and rail inner radius under the lug top's flat (r 58.5 less the 0.6 chamfer): overlap",
+   1.3,
+   ">= 1.2 (0.8 with the drum 0.5 off centre)"
+  ],
+  [
    "lug outer end to the thick wall (radial)",
    0.5,
    "0.50 nominal"
@@ -147,7 +152,7 @@
   ],
   [
    "  the same 2 deg before the stop and 0.2 low",
-   0.0,
+   0.2,
    "> 0"
   ],
   [
@@ -172,13 +177,13 @@
   ],
   [
    "lip of the base ring to the glass (square to the glass)",
-   0.6631,
-   "0.65 nominal"
+   0.5674,
+   "0.56 nominal"
   ],
   [
    "  the same measured on the solids (hub to glass)",
-   0.6631,
-   "about 0.66"
+   0.5663,
+   "about 0.56"
   ],
   [
    "opening for a lug: width minus lug width (deg), every lug",
@@ -199,6 +204,24 @@
  "ball_compression": [
   0.35,
   0.25
+ ],
+ "ball_free_clearance": [
+  [
+   30.0,
+   1.0028616958463643
+  ],
+  [
+   24.0,
+   1.0028616958463632
+  ],
+  [
+   18.0,
+   1.002861695846363
+  ],
+  [
+   12.0,
+   1.002861695846363
+  ]
  ],
  "flow_named": {
   "shadow gap": 19.51,
@@ -241,57 +264,49 @@
    "skirt inner face, z 2.3",
    22.685,
    22.685,
-   22.416,
-   22.416,
-   -1.19
-  ],
-  [
-   "deck underside r 57",
-   36.116,
-   32.346,
-   36.199,
-   30.42,
-   -5.96
+   21.662,
+   21.662,
+   -4.51
   ],
   [
    "deck underside r 54",
    29.844,
    28.801,
-   29.93,
-   27.266,
-   -5.33
+   30.026,
+   27.844,
+   -3.32
   ],
   [
    "deck underside r 51",
    23.498,
    23.03,
-   23.555,
-   22.566,
-   -2.02
+   23.621,
+   22.598,
+   -1.87
   ],
   [
    "deck underside r 49",
    20.511,
    20.306,
-   20.536,
-   19.418,
-   -4.37
+   20.564,
+   19.526,
+   -3.84
   ],
   [
    "deck underside r 47",
    19.195,
    19.195,
-   19.199,
-   18.155,
-   -5.42
+   19.202,
+   18.309,
+   -4.62
   ],
   [
    "deck underside r 45",
    18.378,
    18.105,
-   18.382,
-   17.994,
-   -0.62
+   18.387,
+   18.387,
+   1.55
   ],
   [
    "deck underside r 42 (named 17.15)",
@@ -304,6 +319,60 @@
  ],
  "under_skirt_frit_0.16": 17.90676578526733,
  "under_skirt_frit_0.00": 18.46667788725374,
+ "claw_section": {
+  "r3": {
+   "total": 19.333,
+   "rows": [
+    [
+     "open arcs",
+     288.0,
+     6.334,
+     18.148
+    ],
+    [
+     "hook arcs (air passes under the hook foot, corner r 52.0)",
+     72.0,
+     1.038,
+     0.676
+    ],
+    [
+     "side panels, 6",
+     0.0,
+     0.0,
+     0.509
+    ]
+   ]
+  },
+  "r4": {
+   "total": 18.207,
+   "rows": [
+    [
+     "open arcs",
+     276.0,
+     5.981,
+     16.607
+    ],
+    [
+     "lead shelves (corner r 56.6)",
+     27.0,
+     3.299,
+     0.86
+    ],
+    [
+     "feet under the lugs (closed by lug and post)",
+     57.0,
+     0.0,
+     0.0
+    ],
+    [
+     "side panels under the feet, 9",
+     0.0,
+     0.0,
+     0.739
+    ]
+   ]
+  }
+ },
  "occ_sections": [
   [
    42.0,
@@ -318,17 +387,17 @@
    18.316
   ],
   [
-   54.03934426229508,
+   54.08275862068966,
    10.2,
-   27.266,
-   27.212
+   27.844,
+   27.856
   ],
   [
-   49.02295081967213,
+   49.04827586206896,
    10.2,
-   19.418,
-   19.902
+   19.526,
+   20.009
   ]
  ],
- "seconds": 525.9
+ "seconds": 575.2
 }

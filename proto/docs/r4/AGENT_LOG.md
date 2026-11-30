@@ -83,3 +83,4 @@
 - 19:24 lens review joint (strength, physics, tolerances): finished R4_joint_review_physics.md (39 rows; 1 BLOCKER drum not located sideways -> 45 deg cone seat; 4 MAJOR: down-stop access and deck creep, boss-post hot jam + thin boss, detent vs stop, rigid-setting torque; 5 MINOR); lead to rule on findings 1 and 5
 - 19:24 closing revision joint: started, reading handoff, brief, definition and three reviews
 - 19:26 closing revision rim: R4_rim_closing.md written (every finding decided; 7 points for the lead); final script run and picture check in progress
+- 19:26 D-joint definition: finished. R4_joint.md complete (15 sections, six closing sections), scripts and pictures in proto/docs/r4/joint/; lead to rule on its section 15 (preload against torque, 50 N rock rule, un-named flow sections, plunger thread, plunger data UNCONFIRMED)
