@@ -37,8 +37,8 @@ const PKG = {
   cart: {
     name: 'cartridge',
     founder: 'no glass fibre near food; a replacement filter cartridge; dirty parts cleanable',
-    defs: 'proto/docs/r4/R4_cartridge.md',
-    review: 'proto/docs/r4/R4_lid_review.md (the findings on the cartridge)',
+    defs: 'proto/docs/r4/R4_cartridge.md (the design: the part to model) and proto/docs/r4/R4_cartridge_use.md (making, changing, cleaning: read it for what the parts must allow)',
+    review: 'proto/docs/r4/R4_cart_closing.md',
     mine: 'proto/cad/p1/lid_cartridge.py, lid_basket.py, lid_tools.py (all but the hub spanner function, which the joint engineer edits at the same time: keep your edits to that file small and re-read it right before each edit), params_r4_lid.py (block P["r4_lid"]), r4_checks_cart.py (new), review/r4_png/cart_*.png, proto/docs/r4/HANDOVER_cart.md',
     modules: 'lid_cartridge lid_basket lid_tools (neighbours to build for clearances: lid_hub_nut lid_glass)',
     extra: 'The cartridge is consumable: also export the replacement cartridge alone as one named assembly picture (exploded and assembled) for the founder\'s guide. If the definition changes a machined part (cap M-C01, basket M-K01, nut M-H02 faces), change only the faces it names. The nut M-H02 and hub M-H01 live in lid_hub_nut.py, which belongs to the joint engineer in this round: if the cartridge definition needs a change there, put it in your hand-over note under "for the joint engineer" and tell the lead in your final message.',
@@ -46,8 +46,8 @@ const PKG = {
   rim: {
     name: 'rim',
     founder: 'no visible bolt heads, especially around the rim; the exact bolts in the STEP',
-    defs: 'proto/docs/r4/R4_rim.md',
-    review: 'proto/docs/r4/R4_lid_review.md (the findings on the rim)',
+    defs: 'proto/docs/r4/R4_rim.md (revision B, closed)',
+    review: 'proto/docs/r4/R4_rim_closing.md',
     mine: 'proto/cad/p1/lid_rim.py, params_r4_rim.py (block P["r4_rim"]), r4_checks_rim.py (new), review/r4_png/rim_*.png, proto/docs/r4/HANDOVER_rim.md',
     modules: 'lid_rim lid_glass',
     extra: 'Views the founder will use: the rim from above (no screw, hole or mark on the top ring), from a low angle outside, from below with the pan silicone S1 shown and with S1 hidden (heads flush), and a section through a screw. Keep every size that holds the glass, the tube gland and the pan range; prove it with rows that compare the r3 and r4 solids in those regions (boolean difference volume 0 where nothing may change).',
@@ -56,7 +56,7 @@ const PKG = {
     name: 'twist-lock, fresh-air inlet and drum columns',
     founder: 'a rigid upper-lid twist-lock that will not break and is easy to undo; an intentional-looking fresh-air inlet; heat-set inserts instead of trapped nuts at the exhaust lip; no visible fasteners',
     defs: 'proto/docs/r4/R4_joint.md, and from proto/docs/r4/R4_head.md only its section on the heat-set inserts in the collar of the drum top (the collar is part of M-T01 in puck_top.py, which is yours; the head itself is another engineer\'s)',
-    review: 'proto/docs/r4/R4_joint_review.md',
+    review: 'proto/docs/r4/R4_joint_closing.md',
     mine: 'proto/cad/p1/lid_hub_nut.py (the hub M-H01 and what the joint definition changes on it; leave the nut M-H02 alone unless a ruling says otherwise), puck_drum.py, puck_top.py, the hub spanner function in lid_tools.py (only that function; the cartridge engineer edits the rest of that file at the same time: small edits right after re-reading), params_r4_joint.py (block P["r4_joint"]), r4_checks_joint.py (new), review/r4_png/joint_*.png, proto/docs/r4/HANDOVER_joint.md',
     modules: 'lid_hub_nut puck_drum puck_top (neighbours: lid_glass lid_cartridge puck_fan puck_head)',
     extra: 'Do the hub first and commit it, then the drum top\'s columns and collar inserts, then the lower drum\'s lock features and foot, then the turn sweep: the drum turned from its entry position to locked in 1 degree steps with the overlap volume against the hub at every step (0 except where the definition says parts touch), and the same pressed down by the fitting travel. Views the founder will use: the upper lid seen from the side at glass level and at 20 and 45 degrees above it (what shows through the inlet gap), the lower lid alone from above (the hub\'s lock features: do they look like something that will break?), the upper lid alone from below, the exhaust seam looked into from outside at the column positions (nothing but smooth nylon), a section through a lug and a hook, and a section through a column with its insert, sleeve and screw.',
@@ -64,8 +64,8 @@ const PKG = {
   head: {
     name: 'head',
     founder: 'a smaller top button that feels good and cannot wobble or be pressed by accident; the LED light-up chamfer of the V2 design review; no visible bolt heads; a USB-C port that does not show the circuit board when the plug is out',
-    defs: 'proto/docs/r4/R4_head.md',
-    review: 'proto/docs/r4/R4_head_review.md',
+    defs: 'proto/docs/r4/R4_head.md (mechanics) and proto/docs/r4/R4_head_light_port.md (the light and the USB port), both closed',
+    review: 'proto/docs/r4/R4_head_closing.md',
     mine: 'proto/cad/p1/puck_head.py, harness.py, params_r4_head.py (block P["r4_head"]), r4_checks_head.py (new), review/r4_png/head_*.png, proto/docs/r4/HANDOVER_head.md. The collar of the drum top (puck_top.py) is the joint engineer\'s and already carries the inserts for the head: build against it and report any mismatch; do not edit it',
     modules: 'puck_head harness boards (neighbours: puck_top puck_fan)',
     extra: 'Views the founder will use: the head from above on the cook\'s side (one black unit, the small recessed button, the chamfer ring), the same with the three lit segments shown in a light colour, from the side, from below (no fastener, the latch if there is one), the USB port with the cover open from straight on and from 30 degrees each side and above and below (nothing but black plastic and the socket\'s mouth: test it with rays or a picture at high resolution), sections through the button over the switch, through the chamfer ring over an LED and between two LEDs, through the closure, and through the port. Sweep the cap through its fitting move (down, then the turn if it turns) against the board and every part on it (the board\'s STEP is in boards.py): 0 overlap at every step.',
@@ -85,13 +85,13 @@ Do: (1) list every placed part of both boards and whether the STEP has a body fo
 function modelPrompt(p) {
   return `YOUR JOB (name: M-${p.key} model): bring the CadQuery model of P1 to the r4 design of the work package "${p.name}".
 The founder's notes this package answers: ${p.founder}.
-The design: ${p.defs}. Its first-round review: ${p.review}. The lead's rulings on both are in the brief (10.23 onward) and win where they differ; where the review found a fault and the lead has not ruled otherwise, follow the review's fix.
+The design: ${p.defs}. The definition was reviewed by three independent engineers and then closed: its closing note ${p.review} lists every finding and what was decided, and the definition's text already carries those decisions. The lead's rulings are in the brief (10.23 onward) and win where they differ from the definition.
 
 Yours (you may edit only these): ${p.mine}.
 Modules of this package: ${p.modules}.
 
 Steps
-1. Read the definition, the review and the rulings fully. Make "before" pictures of the r3 parts you will change.
+1. Read the definition, its closing note and the rulings fully. Make "before" pictures of the r3 parts you will change.
 2. Put the definition's parameter block (as corrected) into your params_r4 file; python3 params.py must pass.
 3. Model part by part in the definition's order. After each part: its module builds, the part is one valid solid, the process rules hold; commit.
 4. Write your r4_checks module (one row per check the definition lists, plus overlap rows against every neighbour and, for moving parts, the sweep). Run it until every row passes or is explained in your hand-over note with numbers.
