@@ -28,3 +28,4 @@
 - 18:09 V-boards independent check: measurements, pin/turn check, mated-pair check and pictures done (unfinished: report boards_check.md next)
 - 18:10 lens review rim (hands): started; reading HANDOFF, brief 10.12+, R4_rim.md, LEAD_NOTES C1-C2
 - 18:10 lens review rim (strength, physics, tolerances): started; reading R4_rim.md, its scripts, r3 lid group 4.1/4.2/9
+- 18:13 V-boards independent check: finished; boards_check.md written (verdict: done after corrections; 1 blocker by ruling (print, exposed pads), 2 major (height rows/L1 touches cap; coloured single-part STEPs at integration), turn errors on 12 parts)
