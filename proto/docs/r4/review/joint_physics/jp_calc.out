@@ -1,0 +1,119 @@
+== A. PRELOAD ==
+  flush  ball pushed in 0.350 on the track, 0.250 in the pocket: 6.71 / 5.94 N each, three 20.1 / 17.8 N; ball travel left on the track 0.450
+  rigid  ball pushed in 0.713 on the track, 0.613 in the pocket: 9.52 / 8.75 N each, three 28.6 / 26.2 N; ball travel left on the track 0.088
+  seal squeeze 0.65 nominal -> 4.9 N soft (24 kPa at 25 %), 9.8 N medium (48 kPa) (est.)
+  rigid setting: seat force 29.0 N (plungers in the pocket 26.2 + seal 4.9 - upper lid 2.1); independent of the printed step
+  with the plunger's force at 4 to 10 N (lead's note) and spring scatter +-20 % (est.): three plungers 21.0 to 31.5 N
+
+== B. TWIST TORQUE (N m): T = N mu_s r_s + 3 F r_t tan(slope + phi_b) + F_seal mu_r r_rim ==
+  ramp 7.77 deg; pocket steepest slope 14.84 deg (sphere R3.0, 0.10 deep), reached when the ball centre is 0.448 from the pocket centre
+  flush  soft sponge nominal               spring x1.0 | greasy 0.36 / 0.44 | dry 20 C 0.70 / 0.74 | dry 100 C 0.87 / 0.91  (lock / unlock)
+  flush  soft sponge nominal               spring x1.2 | greasy 0.42 / 0.51 | dry 20 C 0.81 / 0.87 | dry 100 C 1.02 / 1.06  (lock / unlock)
+  flush  medium sponge likely high (0.87)  spring x1.0 | greasy 0.45 / 0.53 | dry 20 C 0.93 / 0.97 | dry 100 C 1.18 / 1.21  (lock / unlock)
+  flush  medium sponge likely high (0.87)  spring x1.2 | greasy 0.52 / 0.61 | dry 20 C 1.04 / 1.10 | dry 100 C 1.33 / 1.37  (lock / unlock)
+  rigid  soft sponge nominal               spring x1.0 | greasy 0.49 / 0.62 | dry 20 C 0.94 / 1.05 | dry 100 C 1.18 / 1.28  (lock / unlock)
+  rigid  soft sponge nominal               spring x1.2 | greasy 0.58 / 0.74 | dry 20 C 1.11 / 1.24 | dry 100 C 1.39 / 1.50  (lock / unlock)
+  rigid  medium sponge likely high (0.87)  spring x1.0 | greasy 0.58 / 0.71 | dry 20 C 1.17 / 1.28 | dry 100 C 1.49 / 1.58  (lock / unlock)
+  rigid  medium sponge likely high (0.87)  spring x1.2 | greasy 0.68 / 0.83 | dry 20 C 1.34 / 1.47 | dry 100 C 1.70 / 1.81  (lock / unlock)
+  lead's limits: 1.0 N m at room temperature, 1.3 N m dry at 100 C; brief 10.17: 0.3 or more
+
+== C. DETENT: does the ball pull the drum into the stop? ==
+  greasy  ball friction angle 2.9 deg:
+     ball -0.20 mm before the pocket centre at the stop: slope -6.6 deg -> pull into the stop 0.00 N (rigid setting)   <- the ball pushes the drum AWAY from the stop
+     ball -0.05 mm before the pocket centre at the stop: slope -1.6 deg -> pull into the stop 0.00 N (rigid setting)   <- the ball pushes the drum AWAY from the stop
+     ball +0.00 mm before the pocket centre at the stop: slope 0.0 deg -> pull into the stop 0.00 N (rigid setting)   <- no pull: friction holds
+     ball +0.15 mm before the pocket centre at the stop: slope 4.9 deg -> pull into the stop 0.94 N (rigid setting)
+     ball +0.26 mm before the pocket centre at the stop: slope 8.5 deg -> pull into the stop 2.61 N (rigid setting)
+     ball +0.35 mm before the pocket centre at the stop: slope 11.5 deg -> pull into the stop 4.00 N (rigid setting)
+     ball +0.45 mm before the pocket centre at the stop: slope 14.8 deg -> pull into the stop 5.56 N (rigid setting)
+     ball +0.50 mm before the pocket centre at the stop: slope 14.8 deg -> pull into the stop 5.56 N (rigid setting)
+  dry20   ball friction angle 6.8 deg:
+     ball -0.20 mm before the pocket centre at the stop: slope -6.6 deg -> pull into the stop 0.00 N (rigid setting)   <- the ball pushes the drum AWAY from the stop
+     ball -0.05 mm before the pocket centre at the stop: slope -1.6 deg -> pull into the stop 0.00 N (rigid setting)   <- the ball pushes the drum AWAY from the stop
+     ball +0.00 mm before the pocket centre at the stop: slope 0.0 deg -> pull into the stop 0.00 N (rigid setting)   <- no pull: friction holds
+     ball +0.15 mm before the pocket centre at the stop: slope 4.9 deg -> pull into the stop 0.00 N (rigid setting)   <- no pull: friction holds
+     ball +0.26 mm before the pocket centre at the stop: slope 8.5 deg -> pull into the stop 0.78 N (rigid setting)
+     ball +0.35 mm before the pocket centre at the stop: slope 11.5 deg -> pull into the stop 2.15 N (rigid setting)
+     ball +0.45 mm before the pocket centre at the stop: slope 14.8 deg -> pull into the stop 3.68 N (rigid setting)
+     ball +0.50 mm before the pocket centre at the stop: slope 14.8 deg -> pull into the stop 3.68 N (rigid setting)
+  dry100  ball friction angle 8.5 deg:
+     ball -0.20 mm before the pocket centre at the stop: slope -6.6 deg -> pull into the stop 0.00 N (rigid setting)   <- the ball pushes the drum AWAY from the stop
+     ball -0.05 mm before the pocket centre at the stop: slope -1.6 deg -> pull into the stop 0.00 N (rigid setting)   <- the ball pushes the drum AWAY from the stop
+     ball +0.00 mm before the pocket centre at the stop: slope 0.0 deg -> pull into the stop 0.00 N (rigid setting)   <- no pull: friction holds
+     ball +0.15 mm before the pocket centre at the stop: slope 4.9 deg -> pull into the stop 0.00 N (rigid setting)   <- no pull: friction holds
+     ball +0.26 mm before the pocket centre at the stop: slope 8.5 deg -> pull into the stop 0.01 N (rigid setting)
+     ball +0.35 mm before the pocket centre at the stop: slope 11.5 deg -> pull into the stop 1.38 N (rigid setting)
+     ball +0.45 mm before the pocket centre at the stop: slope 14.8 deg -> pull into the stop 2.90 N (rigid setting)
+     ball +0.50 mm before the pocket centre at the stop: slope 14.8 deg -> pull into the stop 2.90 N (rigid setting)
+  pull of 1 N or more dry at 100 C needs the slope >= 11.5 deg: ball >= 0.35 mm before the centre; the sphere ends at 0.45: window 0.10 mm
+  the definition's own range of this position: likely -0.05 to 0.35, worst -0.2 to 0.5 (fit table): wider than the window
+
+== D. SIDEWAYS PUSH ON THE HEAD ==
+  flush  push at z 46.0 (arm 40.7): no tilt below 13.7 N (holding 0.56 N m); down-stop 74 mm (plunger) / 84 mm (claw) from the pivot line
+  flush  push at z 54.6 (arm 49.3): no tilt below 11.3 N (holding 0.56 N m); down-stop 74 mm (plunger) / 84 mm (claw) from the pivot line
+  rigid  push at z 46.0 (arm 40.7): no tilt below 19.4 N (holding 0.79 N m); down-stop 74 mm (plunger) / 84 mm (claw) from the pivot line
+  rigid  push at z 54.6 (arm 49.3): no tilt below 16.0 N (holding 0.79 N m); down-stop 74 mm (plunger) / 84 mm (claw) from the pivot line
+  deck 1.3 thick round the boss, plate radius 8: rigid preload, creep 1,000 h (E 120)     P 8.7 N: boss moves 0.114 mm, stress 3.44 MPa (limit 3 long)
+  deck 1.3 thick round the boss, plate radius 8: rigid preload, creep pessimistic (E 80)  P 8.7 N: boss moves 0.170 mm, stress 3.44 MPa (limit 3 long)
+  deck 1.3 thick round the boss, plate radius 8: rigid preload, 23 C (E 1,700)            P 8.7 N: boss moves 0.008 mm, stress 3.44 MPa (limit 3 long)
+  deck 1.3 thick round the boss, plate radius 9: rigid preload, creep 1,000 h (E 120)     P 8.7 N: boss moves 0.175 mm, stress 3.92 MPa (limit 3 long)
+  deck 1.3 thick round the boss, plate radius 9: rigid preload, creep pessimistic (E 80)  P 8.7 N: boss moves 0.263 mm, stress 3.92 MPa (limit 3 long)
+  deck 1.3 thick round the boss, plate radius 9: rigid preload, 23 C (E 1,700)            P 8.7 N: boss moves 0.012 mm, stress 3.92 MPa (limit 3 long)
+  creep, E 120: wall turns 0.0463 rad -> seat sinks 0.113; deck under the boss 0.175; the down-stop's play grows from 0.087 to 0.376 mm (est.)
+  creep, E 80: wall turns 0.0694 rad -> seat sinks 0.170; deck under the boss 0.263; the down-stop's play grows from 0.087 to 0.520 mm (est.)
+  in-plane: the three stop webs push in one sense only; a translation needs the drum to turn back 'unlock-wise' by s x k / r, k 0.5 to 1
+  flush  greasy  seat friction 2.5 N + balls 0.9 N + detent 1.0 N -> the drum starts to slide sideways at about 4 N at the seat (est.)
+  flush  dry20   seat friction 6.2 N + balls 2.1 N + detent 1.6 N -> the drum starts to slide sideways at about 10 N at the seat (est.)
+  flush  dry100  seat friction 8.2 N + balls 2.7 N + detent 1.8 N -> the drum starts to slide sideways at about 13 N at the seat (est.)
+  rigid  greasy  seat friction 3.5 N + balls 1.3 N + detent 1.5 N -> the drum starts to slide sideways at about 6 N at the seat (est.)
+  rigid  dry20   seat friction 8.7 N + balls 3.1 N + detent 2.3 N -> the drum starts to slide sideways at about 14 N at the seat (est.)
+  rigid  dry100  seat friction 11.6 N + balls 3.9 N + detent 2.7 N -> the drum starts to slide sideways at about 18 N at the seat (est.)
+  free sideways travel of the drum, nominal     20 C  : lug end to wall 0.50, foot end to post 0.60 -> up to 0.85 mm in the worst direction
+  free sideways travel of the drum, nominal     110 C : lug end to wall 0.91, foot end to post 0.98 -> up to 1.55 mm in the worst direction
+  free sideways travel of the drum, worst print 20 C  : lug end to wall 0.88, foot end to post 0.98 -> up to 1.50 mm in the worst direction
+  free sideways travel of the drum, worst print 110 C : lug end to wall 1.29, foot end to post 1.36 -> up to 2.19 mm in the worst direction
+  free sideways travel of the drum, least print 20 C  : lug end to wall 0.12, foot end to post 0.22 -> up to 0.20 mm in the worst direction
+  free sideways travel of the drum, least print 110 C : lug end to wall 0.53, foot end to post 0.60 -> up to 0.90 mm in the worst direction
+
+== E. THERMAL GROWTH 20 -> 110 C (PA12 drum over the 6061 hub: 0.00693) ==
+  lug end r 58.5 to thick wall r 59.0 (nylon outside)                            cold 0.50 (worst 0.12)  hot 0.91 (worst 0.53)
+  foot inner end r 54.6 to post r 54.0 (nylon outside)                           cold 0.60 (worst 0.22)  hot 0.98 (worst 0.60)
+  plunger boss outer edge r 51.1 to post inner face r 51.6 (nylon INSIDE)        cold 0.50 (worst 0.15)  hot 0.15 (worst -0.20)
+  slip ring inner edge r 35.9 on the well rim r 36.6: contact band (nylon over Al) cold 0.70 (worst 0.35)  hot 0.45 (worst 0.10)
+  slip ring inner edge to the chimney r 35.25 (ring grows away)                  cold 0.65 (worst 0.30)  hot 0.66 (worst 0.31)
+  ball at r 48.3 moves 0.33 mm radially off the pocket centre when hot: pocket depth seen by the ball 0.068 instead of 0.10 (est.)
+  axial: lug top to ring beam (3.4 printed against 3.0 machined) opens by 0.024; boss face to track changes by 0.010 (negligible)
+
+  parameters read: lug widths (22.0, 16.0, 16.0) deg, stop web 8.0 deg, ring beam ((56.6, 60.0), 8.7)
+
+== F. STRENGTH ROWS RECOMPUTED (lift 45 N on the feet, shock and 130 C included in the limit 12 MPa) ==
+  foot root bending (3.0 x 16.5, arm 2.45)                                    1.49 MPa  limit    12  factor    8.1
+  foot root with R1.0, Kt 1.6 (est.)                                          2.38 MPa  limit    12  factor    5.0
+  skirt wall 2.5 above the foot, bending by F x e (e 3.70)                    3.17 MPa  limit    12  factor    3.8
+  same, permanent under the rigid preload (9.7 N per foot)                    2.04 MPa  limit     3  factor    1.5
+  seat bearing, lift (43 mm2 per lug)                                         0.35 MPa  limit    12  factor   34.1
+  hub lug root, 6061 (3.0 x 15.1, arm 2.55)                                   1.69 MPa  limit   215  factor  127.1
+  hub post, 6061 (2.4 x 14.7): tension + bending                              4.40 MPa  limit   215  factor   48.9
+  stop web bearing, 5 N m on one web (3.0 x 3.9 = 11.7 mm2)                   7.56 MPa  limit    12  factor    1.6
+  stop web as a rib, 5 N m on one web (7.9 x 7.9, arm 2.45)                   2.64 MPa  limit    12  factor    4.5
+  deck round the boss, rigid preload 8.7 N, long (plate radius 9)             3.92 MPa  limit     3  factor    0.8
+  deck round the boss, 17 N down-stop load at 50 N push, 130 C                7.61 MPa  limit    12  factor    1.6
+  plunger boss under the thread (dia 5.6 / 4.0 major): 17 N axial             1.41 MPa  limit    12  factor    8.5
+  column screw 18-8 M3 (lead Q5): 0.5 N m clamp (K 0.2) + 12.4 N, MPa       168.14 MPa  limit   450  factor    2.7
+  column sleeve flange on the pocket floor via RTV (12.2 mm2)                 1.01 MPa  limit    12  factor   11.9
+  boss wall round the M4 thread: 0.80 mm from the thread's major dia (1.10 from the 3.4 hole); boss dia / thread dia 1.40 (thread-forming rule of thumb for nylon 2.0 to 2.5, est.)
+  deck deflection at the boss under the 17 N down-stop load, 130 C: 0.136 mm (adds to the 0.0875 play)
+
+== G. DRUM-TOP SKIN AT THE NECK'S FOOT (definition's plate formulas, est.; lead's Q6: foot R3.5, relief from r 33) ==
+  lift 49.4 N: k 0.323 -> 7.1 MPa at the foot (1.5 skin)
+  side 50 N at z 46.0: moment 0.98 N m, beta 1.23 -> 9.6 MPa (limit 12)
+  side 50 N at z 54.6: moment 1.42 N m, beta 1.23 -> 13.8 MPa (limit 12)
+
+== H. COLUMN: THE LOWER DRUM HANGS ON CURED RTV ==
+  RTV 0.10 thick (shape factor 3.2, Ec 15.6 MPa): static hang (1.55 kg / 4)  3.8 N per column -> the lower drum drops 0.002 mm
+  RTV 0.10 thick (shape factor 3.2, Ec 15.6 MPa): lift with shock 3          12.3 N per column -> the lower drum drops 0.007 mm
+  RTV 0.40 thick (shape factor 0.8, Ec 1.8 MPa): static hang (1.55 kg / 4)  3.8 N per column -> the lower drum drops 0.068 mm
+  RTV 0.40 thick (shape factor 0.8, Ec 1.8 MPa): lift with shock 3          12.3 N per column -> the lower drum drops 0.220 mm
+  RTV 0.70 thick (shape factor 0.5, Ec 1.2 MPa): static hang (1.55 kg / 4)  3.8 N per column -> the lower drum drops 0.179 mm
+  RTV 0.70 thick (shape factor 0.5, Ec 1.2 MPa): lift with shock 3          12.3 N per column -> the lower drum drops 0.580 mm
+  E of RTV108 from Shore A 25 by Gent's relation: 0.93 MPa (est.)

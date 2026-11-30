@@ -1,0 +1,62 @@
+built r4 hub (valid True) and r4 lower drum (valid True) in 5 s
+
+== 1. SEAT CONTACT (drum lifted 0.05 into the lug undersides) ==
+  lug  90.0: common volume 2.740 mm3 -> contact area 54.8 mm2
+  lug 205.0: common volume 2.171 mm3 -> contact area 43.4 mm2
+  lug 330.0: common volume 2.171 mm3 -> contact area 43.4 mm2
+
+== 2. STOP WEB ON THE LUG FLANK (drum turned 0.05 deg further clockwise) ==
+  lug  90.0: common volume 0.5596 mm3 -> flank contact about 11.3 mm2 (arc 0.0493 at r 56.5)
+  lug 205.0: common volume 0.0000 mm3 -> flank contact about 0.0 mm2 (arc 0.0493 at r 56.5)
+  lug 330.0: common volume 0.0000 mm3 -> flank contact about 0.0 mm2 (arc 0.0493 at r 56.5)
+
+== 3. IN-PLANE FREE PLAY: locked drum 0.02 below its seat, 0.6 deg anti-clockwise, moved sideways ==
+  least distance at the start: 0.020 mm (the seat gap 0.02 or a corner)
+  direction   0.0 deg: free sideways travel 0.30 mm
+  direction  15.0 deg: free sideways travel 0.29 mm
+  direction  30.0 deg: free sideways travel 0.29 mm
+  direction  45.0 deg: free sideways travel 0.30 mm
+  direction  60.0 deg: free sideways travel 0.33 mm
+  direction  75.0 deg: free sideways travel 0.39 mm
+  direction  90.0 deg: free sideways travel 0.47 mm
+  direction 105.0 deg: free sideways travel 0.37 mm
+  direction 120.0 deg: free sideways travel 0.32 mm
+  direction 135.0 deg: free sideways travel 0.29 mm
+  direction 150.0 deg: free sideways travel 0.29 mm
+  direction 165.0 deg: free sideways travel 0.29 mm
+  direction 180.0 deg: free sideways travel 0.32 mm
+  direction 195.0 deg: free sideways travel 0.37 mm
+  direction 210.0 deg: free sideways travel 0.47 mm
+  direction 225.0 deg: free sideways travel 0.36 mm
+  direction 240.0 deg: free sideways travel 0.31 mm
+  direction 255.0 deg: free sideways travel 0.29 mm
+  direction 270.0 deg: free sideways travel 0.29 mm
+  direction 285.0 deg: free sideways travel 0.29 mm
+  direction 300.0 deg: free sideways travel 0.31 mm
+  direction 315.0 deg: free sideways travel 0.35 mm
+  direction 330.0 deg: free sideways travel 0.43 mm
+  direction 345.0 deg: free sideways travel 0.34 mm
+  smallest 0.29 mm, largest 0.47 mm (nominal solids; 0.5 lug end to thick wall and 0.6 foot end to post as drawn)
+
+== 4. HOT: drum grows 0.00693 more than the hub (PA12 100e-6, 6061 23e-6 per K, fits.ALPHA; 90 K) ==
+  plunger boss to hub block (least distance, locked, 0.02 low): cold 0.430, hot 0.146 mm
+  hot drum turned  0.0 deg back from locked, 0.02 low: common volume 0.0000 mm3, least distance 0.000
+  hot drum turned 10.0 deg back from locked, 0.02 low: common volume 0.0000 mm3, least distance 0.020
+  hot drum turned 20.0 deg back from locked, 0.02 low: common volume 0.0000 mm3, least distance 0.020
+  hot drum turned 30.0 deg back from locked, 0.02 low: common volume 0.0000 mm3, least distance 0.909
+  lug  90.0: (radial clearances hot follow from the scale: lug end +0.41, foot end +0.38, boss -0.35 mm)
+  lug 205.0: (radial clearances hot follow from the scale: lug end +0.41, foot end +0.38, boss -0.35 mm)
+  lug 330.0: (radial clearances hot follow from the scale: lug end +0.41, foot end +0.38, boss -0.35 mm)
+
+== 5. LOWER COLUMN STUB AGAINST THE SEAM ENTRY (r 55.87) ==
+  stub dia 9.4 up to z 15.3 at r 51.2: outer reach r 55.90; seam entry r 55.87; inside by -0.03 (definition's check J22 asks 0.4 or more)
+  the seam's lower lip edge at r 55.87 is at z 15.20: the stub's dia 9.4 part (to z 15.3) reaches it
+  measured: drum material in r 55.4 to 56.2, z 15.21 to 15.30 round the column at 40 deg: 0.406 mm3 (> 0: the stub stands at the entry)
+
+== 6. THE DECK ROUND THE PLUNGER BOSS ==
+  r 52.0, 6 deg beside the boss: drum material from z 10.20 to 11.50 (1.30 thick)
+  r 54.0, 6 deg beside the boss: drum material from z 10.20 to 11.50 (1.30 thick)
+  r 56.0, 6 deg beside the boss: drum material from z 10.20 to 14.00 (3.80 thick)
+  deck: underside z 10.20, top z 11.50: 1.30 mm thick between the boss (r 51.1) and the ring beam (r 56.6)
+
+done in 96 s

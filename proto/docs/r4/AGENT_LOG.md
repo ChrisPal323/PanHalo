@@ -76,3 +76,6 @@
 - 19:18 lens review joint (founder's eye, user's hands): finished R4_joint_review_hands.md (14 findings: 1 BLOCKER plunger setting not reachable / slot end UNCONFIRMED -> through boss, set from above on the lower drum alone; 4 MAJOR: rigid setting ball rubs flange + 1.04 N m, lip slit water trap -> black G1 no slit, blocks read as hooks -> radii, seal ring cutting/curing); lead to rule on Q9 reopen
 - 19:18 D-cart design: final mock-up numbers in the text (all clearances as written, 0 overlap); shaded pictures rendering; next: look at them, final commit
 - 19:19 D-cart design: FINISHED. R4_cartridge.md (11 sections), lid/cart_mockup.py, cart_calc.py, numbers and four pictures committed; 11 questions for the lead in section 10.7
+- 19:19 lens review cart (strength, physics, tolerances): started; reading HANDOFF, brief 10.12+, LEAD_NOTES C, R4_cartridge*.md and cart_ scripts; next own recomputation scripts
+- 19:19 lens review cart (founder's eye, user's hands): started; reading HANDOFF, brief 10.12+, LEAD_NOTES C, R4_cartridge*.md and cart_ scripts
+- 19:20 lens review joint (strength, physics, tolerances): scripts jp_calc.py and jp_geom.py run (outputs saved); findings: drum not located sideways (0.3-0.5 mm free, slips at 6-18 N), down-stop setting cannot be reached or kept, boss-post fit closes hot; writing R4_joint_review_physics.md next

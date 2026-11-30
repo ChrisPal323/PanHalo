@@ -1,0 +1,242 @@
+{
+ "preload": {
+  "flush": 20.586444140381623,
+  "rigid": 29.01456914038163
+ },
+ "torque": [
+  [
+   "flush",
+   "soft sponge nominal",
+   1.0,
+   0.36,
+   0.44,
+   0.7,
+   0.74,
+   0.87,
+   0.91
+  ],
+  [
+   "flush",
+   "soft sponge nominal",
+   1.2,
+   0.42,
+   0.51,
+   0.81,
+   0.87,
+   1.02,
+   1.06
+  ],
+  [
+   "flush",
+   "medium sponge likely high (0.87)",
+   1.0,
+   0.45,
+   0.53,
+   0.93,
+   0.97,
+   1.18,
+   1.21
+  ],
+  [
+   "flush",
+   "medium sponge likely high (0.87)",
+   1.2,
+   0.52,
+   0.61,
+   1.04,
+   1.1,
+   1.33,
+   1.37
+  ],
+  [
+   "rigid",
+   "soft sponge nominal",
+   1.0,
+   0.49,
+   0.62,
+   0.94,
+   1.05,
+   1.18,
+   1.28
+  ],
+  [
+   "rigid",
+   "soft sponge nominal",
+   1.2,
+   0.58,
+   0.74,
+   1.11,
+   1.24,
+   1.39,
+   1.5
+  ],
+  [
+   "rigid",
+   "medium sponge likely high (0.87)",
+   1.0,
+   0.58,
+   0.71,
+   1.17,
+   1.28,
+   1.49,
+   1.58
+  ],
+  [
+   "rigid",
+   "medium sponge likely high (0.87)",
+   1.2,
+   0.68,
+   0.83,
+   1.34,
+   1.47,
+   1.7,
+   1.81
+  ]
+ ],
+ "hold_flush": 0.5592174517978524,
+ "hold_rigid": 0.7895434018103572,
+ "deck_creep_8": [
+  0.17049366738367397,
+  3.4417787211066297
+ ],
+ "deck_23_8": [
+  0.008023231406290523,
+  3.4417787211066315
+ ],
+ "deck_creep_9": [
+  0.26251907227016746,
+  3.9179787531526005
+ ],
+ "deck_23_9": [
+  0.012353838695066706,
+  3.917978753152602
+ ],
+ "creep_play_E120": 0.37590073416277914,
+ "creep_play_E80": 0.5201011012441694,
+ "slip_flush_greasy": 4.400246164303066,
+ "slip_flush_dry20": 9.897044558523248,
+ "slip_flush_dry100": 12.725395921939365,
+ "slip_rigid_greasy": 6.324755747378905,
+ "slip_rigid_dry20": 14.186155255076663,
+ "slip_rigid_dry100": 18.22151203822477,
+ "travel_nominal_20 C": 0.8506508083520399,
+ "travel_nominal_110 C": 1.5462620003738372,
+ "travel_worst print_20 C": 1.4971454226995902,
+ "travel_worst print_110 C": 2.1927566147213873,
+ "travel_least print_20 C": 0.20415619400448956,
+ "travel_least print_110 C": 0.8997673860262866,
+ "thermal": [
+  [
+   "lug end r 58.5 to thick wall r 59.0 (nylon outside)",
+   0.5,
+   0.12,
+   0.9088700000000001,
+   0.52887
+  ],
+  [
+   "foot inner end r 54.6 to post r 54.0 (nylon outside)",
+   0.6,
+   0.22,
+   0.978378,
+   0.5983780000000001
+  ],
+  [
+   "plunger boss outer edge r 51.1 to post inner face r 51.6 (nylon INSIDE)",
+   0.5,
+   0.15,
+   0.14587699999999998,
+   -0.20412300000000003
+  ],
+  [
+   "slip ring inner edge r 35.9 on the well rim r 36.6: contact band (nylon over Al)",
+   0.7,
+   0.35,
+   0.452662,
+   0.102662
+  ],
+  [
+   "slip ring inner edge to the chimney r 35.25 (ring grows away)",
+   0.65,
+   0.3,
+   0.65585,
+   0.30584999999999996
+  ]
+ ],
+ "rows": [
+  [
+   "foot root bending (3.0 x 16.5, arm 2.45)",
+   1.4870197013458881,
+   12
+  ],
+  [
+   "foot root with R1.0, Kt 1.6 (est.)",
+   2.3792315221534213,
+   12
+  ],
+  [
+   "skirt wall 2.5 above the foot, bending by F x e (e 3.70)",
+   3.1667210917604023,
+   12
+  ],
+  [
+   "same, permanent under the rigid preload (9.7 N per foot)",
+   2.0418010681152667,
+   3
+  ],
+  [
+   "seat bearing, lift (43 mm2 per lug)",
+   0.3518013773030406,
+   12
+  ],
+  [
+   "hub lug root, 6061 (3.0 x 15.1, arm 2.55)",
+   1.691021270351386,
+   215
+  ],
+  [
+   "hub post, 6061 (2.4 x 14.7): tension + bending",
+   4.397813923770634,
+   215
+  ],
+  [
+   "stop web bearing, 5 N m on one web (3.0 x 3.9 = 11.7 mm2)",
+   7.5570367347555685,
+   12
+  ],
+  [
+   "stop web as a rib, 5 N m on one web (7.9 x 7.9, arm 2.45)",
+   2.6389290309667808,
+   12
+  ],
+  [
+   "deck round the boss, rigid preload 8.7 N, long (plate radius 9)",
+   3.917978753152602,
+   3
+  ],
+  [
+   "deck round the boss, 17 N down-stop load at 50 N push, 130 C",
+   7.61479257490181,
+   12
+  ],
+  [
+   "plunger boss under the thread (dia 5.6 / 4.0 major): 17 N axial",
+   1.4091843919594902,
+   12
+  ],
+  [
+   "column screw 18-8 M3 (lead Q5): 0.5 N m clamp (K 0.2) + 12.4 N, MPa",
+   168.1378396288933,
+   450
+  ],
+  [
+   "column sleeve flange on the pocket floor via RTV (12.2 mm2)",
+   1.0122950819672132,
+   12
+  ]
+ ],
+ "deck50": [
+  0.13605847356434092,
+  7.61479257490181
+ ],
+ "skin": 13.759751984126984
+}
