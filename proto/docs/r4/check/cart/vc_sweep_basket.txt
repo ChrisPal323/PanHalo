@@ -1,0 +1,20 @@
+build 410 s; neighbours: M-D01 glass-dome, M-H01 hub, M-H02 clamp-nut, G1 hub-gasket, S7 hub-spring-ring, G2 nut-gasket, G6 centring-band, BP-50(lid) lock-screw, M-C01 cap, M-C02 nozzle-ring, S4 ring-pads, S5 basket-cord, M-K01 basket, BP-28 mesh-sleeve
+
+== 3. basket pushed home from 30 mm out (1 mm steps), cartridge in place
+  basket and mesh against the cartridge: largest 0.0000 mm3
+  basket against the cap: largest 0.0000 mm3
+  basket against the cord S5 (the designed squeeze of the bead): -2.0:1.19, -1.0:4.41
+
+== 4. the lip, flat as fitted (r 68.4 to 71.6, z -23.7 to -22.9), on its way into the skirt
+  lip  12.0 mm short of home (its underside at z -35.70): overlap with the cap 0.000 mm3
+  lip   6.0 mm short of home (its underside at z -29.70): overlap with the cap 0.000 mm3
+  lip   4.5 mm short of home (its underside at z -28.20): overlap with the cap 0.000 mm3
+  lip   4.0 mm short of home (its underside at z -27.70): overlap with the cap 30.127 mm3
+  lip   3.5 mm short of home (its underside at z -27.20): overlap with the cap 197.560 mm3
+  lip   3.0 mm short of home (its underside at z -26.70): overlap with the cap 268.512 mm3
+  lip   2.0 mm short of home (its underside at z -25.70): overlap with the cap 268.512 mm3
+  lip   1.0 mm short of home (its underside at z -24.70): overlap with the cap 268.512 mm3
+  lip  -0.0 mm short of home (its underside at z -23.70): overlap with the cap 268.512 mm3
+  skirt end region vertices (r, z): [(70.85, -26.8), (70.85, -26.0), (71.05, -27.0), (71.65, -26.3), (71.65, -26.0), (72.5, -27.0), (72.5, -26.3)]
+
+done 842 s

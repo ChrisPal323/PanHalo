@@ -207,7 +207,14 @@ what the cook sees); tab close-up (`vc_06`); cartridge out (`vc_07`: the cap's i
 wipeable); sections through a spoke, the lip, a tab, the cup and the spoke's foot (`vc_08` to `vc_12`: lip folded like
 a wiper onto the bore, flange on the ledge, cloth/honeycomb/cloth/grid in the cup 0.5 inside the chimney, foot under the
 floor); the web notch from both faces (`vc_26`, `vc_27`: finding 1); the tab's free end (`vc_28`: finding 6).
-PICTURES_2
+`vc_13`: the lead-in in section, a clean 30 deg bevel and a flat top land; `vc_14` to `vc_16`: the replacement
+cartridge alone (dirty side: pleats, two beads, two tabs, the webs in the potted edge; clean side: cup with its grid,
+three spokes, two clean beads; from the side: cup, spokes, lip, flange, a tab below): it reads as one tidy part;
+`vc_17` to `vc_19`: the bare frame as printed (ring, ribs, webs, spokes stepping at r 45, floor grid, the spoke's foot
+under the floor): no loose body, no sliver, no thin fin; `vc_20`, `vc_21`: the band is a thin turned ridge 3.0 under the
+cap's shoulder, 0.7 below the bottom of the basket's (r3) key notches; `vc_22`: the cap's chimney with its fine bevel
+and the three plug stops; `vc_23` to `vc_25`: the holding comb on the flange (tabs through its cut-outs), the frame
+upside down on the potting stand (only the ring's top face carries it), the disc guide and the lip template.
 No fastener, insert or pocket shows; no loose body; no text in this package; nothing shows a circuit board.
 
 **Manufacture.** MJF (fits.PROCESS, R1 6.1): walls 1.00 and up; slots inside the frame 0.9 (groove) and up, over the
