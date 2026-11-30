@@ -577,3 +577,9 @@ Revision B of `docs/r4/R4_head.md` and `R4_head_light_port.md` is accepted as th
 6. **The cap is held by a small separate sliding bolt M-G09, released with the 1.3 mm hex key** through a small hole under the head's left side, in place of the fingernail latch of 10.31 item 2: accepted (the base's foot leaves no path for a nail; the head is opened only to change the pack).
 7. Two head bases are ordered (the M2 inserts sit beside 0.82 mm of nylon; the second is the spare for a spoiled insert).
 8. The cap's side gets a grip for a greasy hand (10.32 item 7): the model engineer chooses fine vertical ribs or two shallow flats and shows it in a picture.
+
+### 10.36 Drum top: where the thicker skin goes (30 November)
+
+The joint's model shows that the 1.8 mm skin of 10.32 item 3, thickened downward, leaves the fan wheel's back plate only 0.90 mm nominal (r3: 1.40 with its 0.30 relief; 0.36 at the worst), so the wheel could rub at the worst stack. **The inside of the drum top stays exactly as r3 over the wheel** (the 0.30 relief and the r3 clearances are kept). **The extra 0.3 mm goes on the outside:** between the neck's foot radius and r 36 the top surface is raised by 0.3 mm, running out to nothing by r 38. It lies under the head, changes no flow section and not the height (the head's top is the highest point), and takes 0.3 mm of finger room. This is the one place where the drum's outside of 10.1 is changed, and only there. The row that measures skin to wheel uses the r3 limits.
+
+Also recorded from the head board's parts-list check (`pcb/head_board/R4_PARTS_LIST_CHECK.md`): the switch SW1 stays as released (no part number for a 2.5 N grade could be confirmed); in the worst corner (lowest supply, highest LED voltage) a white LED cannot reach the 5 mA boost of 10.31 item 8 and is simply dimmer: the firmware treats 5 mA as "up to".

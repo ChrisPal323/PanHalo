@@ -1,0 +1,8 @@
+  M-H01      hub                    solids   1  valid True   volume   13519.10 ->   13519.10 mm3  ok
+  M-H02      clamp-nut              solids   1  valid True   volume   17352.10 ->   17352.10 mm3  ok
+  G1         hub-gasket             solids   1  valid True   volume    1691.39 ->    1691.39 mm3  ok
+  S7         hub-spring-ring        solids   1  valid True   volume    1622.76 ->    1622.76 mm3  ok
+  G2         nut-gasket             solids   1  valid True   volume    4507.74 ->    4507.74 mm3  ok
+  G6         centring-band          solids   1  valid True   volume     844.36 ->     844.36 mm3  ok
+  BP-50(lid) lock-screw             solids   1  valid True   volume      35.54 ->      35.54 mm3  ok
+  M-FW01     lower-drum             solids   1  valid True   volume   31611.20 ->   31611.21 mm3  ok

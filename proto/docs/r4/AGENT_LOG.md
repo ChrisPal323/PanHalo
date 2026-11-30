@@ -162,3 +162,5 @@
 - 21:15 M-cart model: pack media clipped at its faces (fold mitre stood 1.5 past the dirty face); check rows fixed (K5, K25 probe width, HB-2 region); round trip 16 parts 0 FAILED again; hand-over drafted; final checks and after pictures running
 - 21:17 M-head model: r4_checks_head.py (48 rows; quick run 7 FAILED before fixes: shroud band into the cap's corner fillet, guide/tongue root on the spreader plate, bolt release); fixes made; STEP round trip 16 parts 0 FAILED; next: full run with sweep, after pictures, hand-over
 - 21:22 M-joint model: FINISHED. r4_checks_joint 87 rows, 1 FAILED (J25a skin to wheel 0.90 nominal, for the lead); round trip 0 FAILED; 13 after pictures viewed; plug head 1.0 (MJF rule); HANDOVER_joint.md; not done: order.py, drawing specs, M-X08, J16
+- 21:23 G-joint geometry audit: started; reading HANDOFF, brief 10.12+, HANDOVER_joint, r3 audit tools
+- 21:23 V-joint independent check: started (independent check of twist-lock, fresh-air inlet, drum columns r4 model); next: read brief, R4_joint, build, round trip
