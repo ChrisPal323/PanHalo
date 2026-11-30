@@ -10,11 +10,12 @@ tallest parts on the top face:
   E1-D4 WHITE                top z 53.00  centre r 36.10
 LEDs on r 36.1: 18, angles [6.0, 18.0, 30.0, 150.0, 162.0, 174.0, 186.0, 198.0, 210.0, 240.0, 249.0, 264.0, 276.0, 288.0, 300.0, 330.0, 342.0, 354.0]; top z 53.00
 pack: x -20.50..33.50 y -17.25..17.25 z 39.56..50.06
-socket nose vs cap wall, nominal bore r 38.5, centred                                   distance 0.288 mm, overlap 0.000 mm3
-socket nose vs cap wall, bore -0.15 (diameter -0.3), centred                            distance 0.138 mm, overlap 0.000 mm3
-socket nose vs cap wall, bore r 38.5, cap 0.3 toward the back (play to the base rim)    distance 0.586 mm, overlap 0.000 mm3
-socket nose vs cap wall, bore -0.15 and 0.3 toward the back                             distance 0.436 mm, overlap 0.000 mm3
-socket nose vs cap wall, bore -0.15, 0.3 toward the back, board 0.2 back (2.4 holes on M2) distance 0.634 mm, overlap 0.000 mm3
+socket nose vs cap wall, nominal bore r 38.5, centred                                       distance 0.288 mm, overlap 0.000 mm3
+socket nose vs cap wall, bore -0.15 (diameter -0.3), centred                                distance 0.138 mm, overlap 0.000 mm3
+socket nose vs cap wall, bore r 38.5, cap pushed 0.3 to the front onto the shroud's face    distance 0.000 mm, overlap 0.001 mm3
+socket nose vs cap wall, bore -0.15, cap pushed 0.15 to the front onto the shroud's face    distance 0.000 mm, overlap 0.001 mm3
+socket nose vs cap wall, bore -0.15, pushed 0.15, board 0.2 toward the back (hole play)     distance 0.000 mm, overlap 0.295 mm3
+socket nose vs cap wall, bore -0.15, shroud face -0.15 (so 0.3 push), board 0.2 back        distance 0.000 mm, overlap 0.874 mm3
 latch: root section centre (-28.60, -22.67), tooth face centre (-38.45, 0.00); force along +y; lever about the root 9.85 mm
 latch bar: arc length 24.5 mm, sagitta of the arc 2.03 mm
 latch bar mock solid volume 391.4 mm3 (1.6 x 10 x 24.5 = 391.4)

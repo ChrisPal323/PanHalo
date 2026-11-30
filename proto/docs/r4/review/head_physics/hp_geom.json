@@ -46,19 +46,24 @@
    0.0
   ],
   [
-   "bore r 38.5, cap 0.3 toward the back (play to the base rim)",
-   0.5855779418965525,
-   0.0
+   "bore r 38.5, cap pushed 0.3 to the front onto the shroud's face",
+   0.0,
+   0.0005347898651111223
   ],
   [
-   "bore -0.15 and 0.3 toward the back",
-   0.43557794189655397,
-   0.0
+   "bore -0.15, cap pushed 0.15 to the front onto the shroud's face",
+   0.0,
+   0.0006732313557126558
   ],
   [
-   "bore -0.15, 0.3 toward the back, board 0.2 back (2.4 holes on M2)",
-   0.634175734845698,
-   0.0
+   "bore -0.15, pushed 0.15, board 0.2 toward the back (hole play)",
+   0.0,
+   0.29549706453736935
+  ],
+  [
+   "bore -0.15, shroud face -0.15 (so 0.3 push), board 0.2 back",
+   0.0,
+   0.8742117533844417
   ]
  ],
  "latch": {

@@ -63,18 +63,22 @@ j4s = [s for n, s in subs if "J4" in n]
 j4u = j4s[0]
 for s in j4s[1:]:
     j4u = j4u.fuse(s)
-cases = [("nominal bore r 38.5, centred", 38.5, 0, 0),
-         ("bore -0.15 (diameter -0.3), centred", 38.35, 0, 0),
-         ("bore r 38.5, cap 0.3 toward the back (play to the base rim)", 38.5, 0, 0.3),
-         ("bore -0.15 and 0.3 toward the back", 38.35, 0, 0.3),
-         ("bore -0.15, 0.3 toward the back, board 0.2 back (2.4 holes on M2)", 38.35, 0, 0.5)]
+# the adverse direction: the cap pushed toward the FRONT (-y) brings its back wall's bore toward the socket's nose; the
+# cap can go until its bore meets the shroud's face at r 38.2 (0.3 nominal; 0.15 if the bore is 0.15 small). The board
+# (2.4 holes on M2 screws; the shroud's frame locates x and z only) can sit up to 0.2 further toward the back (+y).
+cases = [("nominal bore r 38.5, centred", 38.5, 0.0, 0.0),
+         ("bore -0.15 (diameter -0.3), centred", 38.35, 0.0, 0.0),
+         ("bore r 38.5, cap pushed 0.3 to the front onto the shroud's face", 38.5, 0.3, 0.0),
+         ("bore -0.15, cap pushed 0.15 to the front onto the shroud's face", 38.35, 0.15, 0.0),
+         ("bore -0.15, pushed 0.15, board 0.2 toward the back (hole play)", 38.35, 0.15, 0.2),
+         ("bore -0.15, shroud face -0.15 (so 0.3 push), board 0.2 back", 38.35, 0.3, 0.2)]
 OUT["socket_cases"] = []
-for name, rin, dx, dy in cases:
-    w = wall(rin, dx, -dy).val()          # moving the cap toward -y is the same as moving the board toward +y
-    w = w.translate(cq.Vector(0, 2 * dy, 0))
-    d = dist(w, j4u)
-    vol = w.intersect(j4u).Volume() if d < 1e-6 else 0.0
-    say("socket nose vs cap wall, %-62s distance %.3f mm, overlap %.3f mm3" % (name, d, vol))
+for name, rin, s_cap, s_board in cases:
+    w = wall(rin, 0.0, -s_cap).val()
+    j = j4u.translate(cq.Vector(0, s_board, 0))
+    d = dist(w, j)
+    vol = w.intersect(j).Volume() if d < 1e-6 else 0.0
+    say("socket nose vs cap wall, %-66s distance %.3f mm, overlap %.3f mm3" % (name, d, vol))
     OUT["socket_cases"].append((name, d, vol))
 
 # ---- 5. latch bar lever (definition 3.5, 10.2: beam r 35.7-37.3, z 39.5-49.5, from 218.4 deg to 180 deg; tooth 1.5 deep)
