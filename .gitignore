@@ -20,3 +20,5 @@ cad/out_v4/panhalo_v4_assembly.step
 proto/cad/p1/out/P1_assembly_r2.step
 proto/cad/p1/out/P1_assembly_r3.step
 proto/cad/p1/out/P1_upper_lid_r3.step
+# round r4 work-in-progress STEP round-trip files (regenerable: python3 proto/cad/p1/review/r4_tools.py roundtrip ...)
+proto/cad/p1/out/r4_wip/
