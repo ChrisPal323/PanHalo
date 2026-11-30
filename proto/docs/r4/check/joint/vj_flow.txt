@@ -1,0 +1,12 @@
+cylinder r 42.05, from z 2.10 to 10.19: gross 21.38 cm2, free 21.38 cm2
+cylinder r 43.00, from z 3.70 to 10.19: gross 17.53 cm2, free 17.40 cm2
+cylinder r 44.00, from z 3.68 to 10.19: gross 18.00 cm2, free 17.80 cm2
+cylinder r 45.00, from z 2.99 to 10.19: gross 20.36 cm2, free 19.30 cm2
+cylinder r 46.00, from z 2.68 to 10.19: gross 21.69 cm2, free 20.42 cm2
+cylinder r 47.00, from z 2.39 to 10.19: gross 23.02 cm2, free 21.78 cm2
+cylinder r 48.00, from z 2.10 to 10.19: gross 24.39 cm2, free 22.97 cm2
+cylinder r 49.00, from z 1.81 to 10.19: gross 25.79 cm2, free 24.03 cm2
+cylinder r 50.00, from z 1.52 to 10.19: gross 27.22 cm2, free 25.14 cm2
+cylinder r 51.00, from z 1.23 to 10.19: gross 28.70 cm2, free 27.07 cm2
+cylinder r 52.00, from z 0.91 to 10.19: gross 30.31 cm2, free 26.41 cm2
+cylinder r 53.00, from z 0.59 to 10.19: gross 31.95 cm2, free 27.94 cm2

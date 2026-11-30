@@ -1,0 +1,15 @@
+drum top to lower drum, as modelled: least distance 0.0000; common volume 0.0000 mm3
+drum top moved 0.05 down: common volume 4.150 mm3 -> contact area 83.0 mm2 (the joint faces)
+drum top + inserts + screws + sleeves moved 0.03 sideways (8 directions): overlap with the lower drum min 0.0000 max 0.0000 mm3
+drum top + inserts + screws + sleeves moved 0.05 sideways (8 directions): overlap with the lower drum min 0.0000 max 0.0000 mm3
+drum top + inserts + screws + sleeves moved 0.10 sideways (8 directions): overlap with the lower drum min 0.0000 max 0.0000 mm3
+drum top + inserts + screws + sleeves moved 0.15 sideways (8 directions): overlap with the lower drum min 0.0000 max 0.0000 mm3
+drum top + inserts + screws + sleeves moved 0.20 sideways (8 directions): overlap with the lower drum min 1.1798 max 1.1798 mm3
+drum top + inserts + screws + sleeves moved 0.30 sideways (8 directions): overlap with the lower drum min 5.9768 max 5.9768 mm3
+turned 0.05 deg (0.045 mm at r 51.2): overlap 0.0000 / 0.0000 mm3
+turned 0.10 deg (0.089 mm at r 51.2): overlap 0.0000 / 0.0000 mm3
+turned 0.17 deg (0.152 mm at r 51.2): overlap 0.0100 / 0.0100 mm3
+turned 0.25 deg (0.223 mm at r 51.2): overlap 2.1109 / 2.1109 mm3
+turned 0.35 deg (0.313 mm at r 51.2): overlap 6.6835 / 6.6835 mm3
+sleeve barrels to the lower drum: least distance 0.1500 (radial play of the barrel dia 5.0 in the hole dia 5.3)
+done

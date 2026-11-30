@@ -1,3 +1,28 @@
 moving (upper lid, 22 parts): M-FW01:lower-drum, M-F01:inlet-guard, M-F02:pilot-sleeve, BP-57:guard-ring, M-F04:plunger-plugs, M-S01:column-sleeve, BP-16:column-screws, M-T01:drum-top, BP-70:column-inserts, BP-70:collar-inserts, BP-42:pilaster-pads, M-T02:hat, BP-50:motor, BP-50:motor-leads, BP-59:motor-screws, M-FW03:hub-cup, BP-59:cup-screws, M-FW05:clamp-ring, BP-59:clamp-screws, M-FW02:wheel, BP-16:fan-board-screws, BP-30:thermal-pad
 fixed (lower lid, 20 parts): M-D01:glass-dome, M-H01:hub, M-H02:clamp-nut, G1:hub-gasket, S7:hub-spring-ring, G2:nut-gasket, G6:centring-band, BP-50(lid):lock-screw, M-C01:cap, M-C02:nozzle-ring, S4:ring-pads, M-C10:cartridge-frame, M-C11:cartridge-top-grid, G11:cartridge-lip, BP-05:pleat-pack, BP-06:carbon-honeycomb, BP-06:carbon-cloth-discs, S5:basket-cord, M-K01:basket, BP-28:mesh-sleeve
 pairs that can meet: 25
+lower at phi 30, dz +20.0: worst 0.0000 mm3 
+lower at phi 30, dz +16.0: worst 0.0000 mm3 
+lower at phi 30, dz +12.0: worst 0.0000 mm3 
+lower at phi 30, dz +10.0: worst 0.0000 mm3 
+lower at phi 30, dz  +8.0: worst 0.0000 mm3 
+lower at phi 30, dz  +7.0: worst 0.0000 mm3 
+lower at phi 30, dz  +6.0: worst 0.0000 mm3 
+lower at phi 30, dz  +5.0: worst 0.0000 mm3 
+lower at phi 30, dz  +4.0: worst 0.0000 mm3 
+lower at phi 30, dz  +3.5: worst 0.0000 mm3 
+lower at phi 30, dz  +3.0: worst 0.0000 mm3 
+lower at phi 30, dz  +2.5: worst 0.0000 mm3 
+lower at phi 30, dz  +2.0: worst 0.0000 mm3 
+lower at phi 30, dz  +1.5: worst 0.0000 mm3 
+lower at phi 30, dz  +1.0: worst 0.0000 mm3 
+lower at phi 30, dz  +0.7: worst 0.0000 mm3 
+lower at phi 30, dz  +0.4: worst 0.0000 mm3 
+lower at phi 30, dz  +0.2: worst 0.0000 mm3 
+lower at phi 30, dz  +0.0: worst 0.0000 mm3 
+lower at phi 30, dz  -0.2: worst 0.0000 mm3 
+lower at phi 30, dz  -0.4: worst 0.0000 mm3 
+turn phi 30.0 dz -0.400: worst 0.0000 mm3 
+turn phi 30.0 dz +0.000 (held at the locked height): worst 0.0000 mm3 
+turn phi 29.5 dz -0.400: worst 0.0000 mm3 
+turn phi 29.5 dz +0.000 (held at the locked height): worst 0.0000 mm3 

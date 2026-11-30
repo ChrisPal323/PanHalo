@@ -1,0 +1,33 @@
+upper-lid parts: M-FW01:lower-drum step D5, M-F01:inlet-guard step D1, M-F02:pilot-sleeve step D1, BP-57:guard-ring step D1, BP-72:ball-plungers step D4b, M-F04:plunger-plugs step D4c, M-S01:column-sleeve step D5, BP-16:column-screws step D5, M-T01:drum-top step D5, BP-70:column-inserts step D4a, BP-70:collar-inserts step H0, BP-42:pilaster-pads step B2, M-T02:hat step A2, BP-50:motor step A2, BP-50:motor-leads step A2, BP-59:motor-screws step A2, M-FW03:hub-cup step A3, BP-59:cup-screws step A3, M-FW05:clamp-ring step A4, BP-59:clamp-screws step A4, M-FW02:wheel step A4, BP-16:fan-board-screws step B4, BP-30:thermal-pad step B4
+column insert  40: iron tip dia 5 x 6 vs bare drum top 2.121 mm3; barrel dia 12 below it 0.000 mm3; flat block dia 12 on the column face 0.000 mm3
+column insert 125: iron tip dia 5 x 6 vs bare drum top 2.121 mm3; barrel dia 12 below it 0.000 mm3; flat block dia 12 on the column face 0.000 mm3
+column insert 225: iron tip dia 5 x 6 vs bare drum top 2.121 mm3; barrel dia 12 below it 0.000 mm3; flat block dia 12 on the column face 0.000 mm3
+column insert 310: iron tip dia 5 x 6 vs bare drum top 2.121 mm3; barrel dia 12 below it 0.000 mm3; flat block dia 12 on the column face 0.000 mm3
+collar insert (+16, +26.5): iron tip dia 5 x 6 above z 37.3 vs drum top 0.000 mm3; barrel dia 12 above 0.000 mm3
+collar insert (-16, +26.5): iron tip dia 5 x 6 above z 37.3 vs drum top 0.000 mm3; barrel dia 12 above 0.000 mm3
+collar insert (+16, -26.5): iron tip dia 5 x 6 above z 37.3 vs drum top 0.000 mm3; barrel dia 12 above 0.000 mm3
+collar insert (-16, -26.5): iron tip dia 5 x 6 above z 37.3 vs drum top 0.000 mm3; barrel dia 12 above 0.000 mm3
+plunger  90: shaft dia 4 from the deck top z 14.3 up 60 mm vs lower drum alone 0.000 mm3; handle dia 25 above z 74 0.000 mm3
+              with guard and pilot sleeve in: 0.000 mm3
+plunger 205: shaft dia 4 from the deck top z 14.3 up 60 mm vs lower drum alone 0.000 mm3; handle dia 25 above z 74 0.000 mm3
+              with guard and pilot sleeve in: 0.000 mm3
+plunger 330: shaft dia 4 from the deck top z 14.3 up 60 mm vs lower drum alone 0.000 mm3; handle dia 25 above z 74 0.000 mm3
+              with guard and pilot sleeve in: 0.000 mm3
+column screw  40: key dia 2.5 z -40 to 10.3 vs lower drum 0.000 mm3; vs pilot sleeve 0.000; finger room (dia 14, z -40 to 0): 0.000
+column screw 125: key dia 2.5 z -40 to 10.3 vs lower drum 0.000 mm3; vs pilot sleeve 0.000; finger room (dia 14, z -40 to 0): 0.000
+column screw 225: key dia 2.5 z -40 to 10.3 vs lower drum 0.000 mm3; vs pilot sleeve 0.000; finger room (dia 14, z -40 to 0): 0.000
+column screw 310: key dia 2.5 z -40 to 10.3 vs lower drum 0.000 mm3; vs pilot sleeve 0.000; finger room (dia 14, z -40 to 0): 0.000
+lower drum set onto the drum top: moving ['M-FW01', 'M-F02', 'M-F01', 'BP-57', 'BP-72', 'M-F04']; fixed ['M-T01:drum-top', 'BP-70:column-inserts', 'BP-70:collar-inserts', 'BP-42:pilaster-pads', 'M-T02:hat', 'BP-50:motor', 'BP-50:motor-leads', 'BP-59:motor-screws', 'M-FW03:hub-cup', 'BP-59:cup-screws', 'M-FW05:clamp-ring', 'BP-59:clamp-screws', 'M-FW02:wheel', 'BP-30:thermal-pad']
+  lower drum at dz -30.0: worst 0.000 mm3 
+  lower drum at dz -20.0: worst 0.000 mm3 
+  lower drum at dz -15.0: worst 0.000 mm3 
+  lower drum at dz -10.0: worst 0.000 mm3 
+  lower drum at dz  -8.0: worst 0.000 mm3 
+  lower drum at dz  -6.0: worst 0.000 mm3 
+  lower drum at dz  -5.0: worst 0.000 mm3 
+  lower drum at dz  -4.0: worst 0.000 mm3 
+  lower drum at dz  -3.0: worst 0.000 mm3 
+  lower drum at dz  -2.0: worst 0.000 mm3 
+  lower drum at dz  -1.5: worst 0.000 mm3 
+  lower drum at dz  -1.0: worst 0.000 mm3 
+  lower drum at dz  -0.5: worst 0.000 mm3 

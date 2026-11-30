@@ -107,3 +107,43 @@ column at  40 deg along its axis: M-T01 z intervals ['23.50-26.60']
 column at 125 deg along its axis: M-T01 z intervals ['23.50-26.60']
 column at 225 deg along its axis: M-T01 z intervals ['23.50-26.60']
 column at 310 deg along its axis: M-T01 z intervals ['23.50-26.60']
+
+== drum-top skin and neck foot
+drum top at r 27.0: z intervals (0 deg) ['25.08-37.00']; (90 deg) ['25.08-37.00']
+drum top at r 28.5: z intervals (0 deg) ['35.66-37.00']; (90 deg) ['25.08-28.56', '30.66-37.00']
+drum top at r 30.0: z intervals (0 deg) ['35.80-37.00']; (90 deg) ['30.80-37.00']
+drum top at r 31.5: z intervals (0 deg) ['25.05-26.85', '35.80-37.00']; (90 deg) ['30.80-37.00']
+drum top at r 33.0: z intervals (0 deg) ['25.04-26.84', '35.80-37.00']; (90 deg) ['25.04-26.84', '30.80-37.00']
+drum top at r 34.5: z intervals (0 deg) ['25.02-26.82', '35.80-37.00']; (90 deg) ['30.80-37.00']
+drum top at r 35.9: z intervals (0 deg) ['25.00-26.81']; (90 deg) ['25.00-26.81']
+drum top at r 37.0: z intervals (0 deg) ['25.56-26.79']; (90 deg) ['25.56-26.79']
+drum top at r 38.5: z intervals (0 deg) ['25.56-26.78']; (90 deg) ['25.56-26.78']
+drum top at r 40.0: z intervals (0 deg) ['25.56-26.76']; (90 deg) ['25.56-26.76']
+drum top at r 42.0: z intervals (0 deg) ['25.23-26.73']; (90 deg) ['25.23-26.73']
+M-T01 torus faces (major R, minor r, z of centre), inside r 45: [(29.0, 1.0, 29.8), (29.0, 1.0, 34.8), (31.5, 3.5, 30.35), (34.7, 0.5, 31.3), (34.7, 0.5, 36.3), (34.8, 0.4, 36.6)]
+drum top at z 27.0 along 0 deg: r intervals ['25.80-30.52']
+drum top at z 29.0 along 0 deg: r intervals ['26.00-28.28']
+drum top at z 31.0 along 0 deg: r intervals ['26.00-28.00']
+drum top at z 34.0 along 0 deg: r intervals ['26.00-28.00']
+drum top to fan wheel least distance 0.904
+
+== strip model of the skin
+strip model: neck r 28.0, strip length 15 (support r 43), skin 1.80, root z 26: moment 1430 N mm, bending share 0.22, line moment 3.62 N mm/mm, stress 6.7 MPa
+strip model: neck r 28.0, strip length 15 (support r 43), skin 1.80, root z 27: moment 1380 N mm, bending share 0.22, line moment 3.50 N mm/mm, stress 6.5 MPa
+strip model: neck r 28.0, strip length 23 (support r 51), skin 1.80, root z 26: moment 1430 N mm, bending share 0.31, line moment 5.05 N mm/mm, stress 9.4 MPa
+strip model: neck r 28.0, strip length 23 (support r 51), skin 1.80, root z 27: moment 1380 N mm, bending share 0.31, line moment 4.87 N mm/mm, stress 9.0 MPa
+strip model: neck r 28.0, strip length 33 (support r 61), skin 1.80, root z 26: moment 1430 N mm, bending share 0.40, line moment 6.48 N mm/mm, stress 12.0 MPa
+strip model: neck r 28.0, strip length 33 (support r 61), skin 1.80, root z 27: moment 1380 N mm, bending share 0.40, line moment 6.25 N mm/mm, stress 11.6 MPa
+
+== STEP read-back of M-T01
+M-T01 model 29009.92 mm3, read back 28994.63 mm3; model minus read-back 0.000 mm3, read-back minus model 0.000 mm3
+read-back: 1 solids, valid True, faces 241 (model 241)
+
+== wall thickness (ray method)
+M-H01   rule >= 0.8: rays 4001, smallest 0.107, under the rule 141 rays; thinnest places: t 0.11 at r 54.7 a 213 z 5.35; t 0.11 at r 54.7 a 101 z 5.35; t 0.11 at r 54.7 a 322 z 5.35; t 0.11 at r 54.7 a 79 z 5.35; t 0.11 at r 54.7 a 197 z 5.35; t 0.11 at r 54.7 a 338 z 5.35; t 0.73 at r 46.7 a 345 z 2.16; t 0.73 at r 46.7 a 105 z 2.16
+M-FW01  rule >= 1.0: rays 8656, smallest 0.600, under the rule 385 rays; thinnest places: t 0.60 at r 38.6 a 299 z 8.45; t 0.60 at r 38.6 a 181 z 8.45; t 0.60 at r 38.6 a 61 z 8.45; t 0.95 at r 26.9 a 354 z 15.81; t 0.95 at r 26.9 a 223 z 15.81; t 0.95 at r 26.9 a 340 z 15.81; t 0.95 at r 26.9 a 98 z 15.81; t 0.95 at r 26.9 a 114 z 15.81
+M-T01   rule >= 1.0: rays 10195, smallest 1.000, under the rule 0 rays; thinnest places: t 1.00 at r 26.1 a 359 z 26.52; t 1.00 at r 26.1 a 241 z 26.52; t 1.00 at r 26.1 a 119 z 26.52; t 1.02 at r 44.3 a 277 z 26.22; t 1.02 at r 44.3 a 260 z 26.22; t 1.02 at r 44.1 a 266 z 26.23; t 1.02 at r 44.1 a 272 z 26.23; t 1.02 at r 45.7 a 269 z 26.20
+M-F02   rule >= 0.8: rays 969, smallest 0.126, under the rule 128 rays; thinnest places: t 0.13 at r 38.8 a 12 z 9.89; t 0.13 at r 38.8 a 228 z 9.89; t 0.13 at r 38.8 a 348 z 9.89; t 0.13 at r 38.8 a 252 z 9.89; t 0.13 at r 38.8 a 108 z 9.89; t 0.13 at r 38.8 a 132 z 9.89; t 0.36 at r 39.1 a 266 z 9.57; t 0.36 at r 39.1 a 147 z 9.57
+M-S01   rule >= 0.8: rays 504, smallest 0.600, under the rule 168 rays; thinnest places: t 0.60 at r 48.2 a 39 z 13.30; t 0.60 at r 49.7 a 37 z 13.30; t 0.60 at r 49.8 a 43 z 13.30; t 0.60 at r 51.4 a 37 z 13.30; t 0.60 at r 51.6 a 43 z 13.30; t 0.60 at r 53.0 a 37 z 13.30; t 0.60 at r 53.1 a 43 z 13.30; t 0.89 at r 48.7 a 40 z 15.97
+M-F04   rule >= 1.0: rays 332, smallest 1.000, under the rule 0 rays; thinnest places: t 1.00 at r 46.2 a 92 z 14.30; t 1.00 at r 47.9 a 93 z 14.30; t 1.00 at r 45.7 a 88 z 14.30; t 1.00 at r 49.5 a 92 z 14.30; t 1.00 at r 47.4 a 88 z 14.30; t 1.00 at r 49.0 a 88 z 14.30
+done
