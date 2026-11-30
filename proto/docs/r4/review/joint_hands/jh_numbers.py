@@ -66,7 +66,7 @@ out("   lid on a pan turns on the pan's rim at about 1.1 N m (definition 4.2): a
 
 # 4. Carrying by the head at an angle; knocking the head
 W = 1.40 * 9.81
-for tilt, zc in ((30, 25.0), (45, 25.0), (90, 25.0)):
+for tilt, zc in ((30, 48.0), (45, 48.0), (90, 48.0)):   # CG of the lower lid (glass dome, rim) about 48 mm under the joint (est.)
     M = W * zc / 1000 * sin(radians(tilt))
     out("\n4. Lower lid hanging from the joint, lid tipped %d deg, centre of mass %.0f mm under the joint (est.): moment %.2f N m" % (tilt, zc, M)) if tilt == 30 else out("   tipped %d deg: %.2f N m" % (tilt, M))
 for v, s in ((0.3, 1.0), (0.5, 1.0), (0.5, 0.5)):
