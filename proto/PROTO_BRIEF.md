@@ -465,3 +465,11 @@ Facts: no shop page could be opened from the build machine; every part number be
 4. **Sealant for the pleat pack: DOWSIL 748** (food-contact statement in its data sheet once cured; -55 to 177 C).
 5. **Cartridge life: 20 hours of fan running** (est., range 10 to 40) as the firmware's first value; the counter is reset by a long press with the lid off the pan (the head definition gives the gesture).
 6. Product frame: a heat-stabilised polypropylene or polyamide (the cartridge definition chooses and says why); P1's frame is printed.
+
+### 10.25 The fan motor and the Amazon four-pack: ruling on research R11 (30 November)
+
+Fact (R11, from search results; no shop page could be opened): the four-pack that an Amazon search for the motor's name shows first is very probably **not** the FlyFishRC Flash 2004. It is most likely the "2004 Plus 1800KV" sold under the names LANNRC and SparkHobby (ASIN B0D266RKY6, option "4pcs 2004 1800kv"): the same class of motor (20 x 4 mm stator, 12N14P, 1800KV, 12 x 12 mm base pattern, 22 AWG leads of 150 mm), but 25.7 x 15.5 mm against 26.0 x 16.5 mm, and its listings disagree about the shaft (1.5 mm stub on a 2.5 mm shaft, or 2.5 mm). No FlyFishRC Flash 2004 was found on amazon.com at all.
+
+1. **The design stays on the FlyFishRC Flash 2004 1800KV**, whose dimensions the maker publishes and the hat and hub cup are drawn for. The purchase list's main line is the genuine motor, two pieces, from a named US shop (its page as the exact link), with a second exact source.
+2. **The four-pack is listed as an option, with its real name and the reason in plain words:** cheaper, a different motor, about 1.0 mm shorter. It may be used only if three checks with a ruler pass on arrival: (a) the shaft end that sticks out of the bell is 1.5 mm thick (the hub cup's bore); (b) the bell face has two threaded M2 holes 5 mm apart; (c) the base has four M2 holes on a 12 mm square. It is then fitted with 1.0 mm of M2 washers between its base and the hat (so that the wheel sits at the drawn height) and motor screws 1 mm longer. The assembly guide carries this as a boxed note; nothing in the model changes for it.
+3. The lead asks the founder for the link of the four-pack they saw, so that the next session can confirm which motor it is.
