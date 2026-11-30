@@ -1,0 +1,13 @@
+  M-D01      glass-dome             solids   1  valid True   volume  211194.34 ->  211194.34 mm3  ok
+  M-D02      seat-ring              solids   1  valid True   volume   68579.48 ->   68579.20 mm3  ok
+  M-D05      top-ring               solids   1  valid True   volume   25460.36 ->   25460.36 mm3  ok
+  BP-17      rim-screws             solids  12  valid True   volume     850.89 ->     850.89 mm3  ok
+  S1         pan-silicone           solids   1  valid True   volume   68503.80 ->   68503.80 mm3  ok
+  S2         seat-gasket            solids   1  valid True   volume   14397.78 ->   14397.78 mm3  ok
+  S3         edge-tube              solids   1  valid True   volume   10917.72 ->   10917.72 mm3  ok
+STEP round trip: 7 parts, 0 FAILED
+
+real	0m25.773s
+user	0m48.108s
+sys	0m0.682s
+exit 0

@@ -1,4 +1,4 @@
-"""R4 joint: geometry check on CadQuery mock-ups of the new hub and drum features against the r3 parts.
+"""R4 joint, REVISION B: geometry check on CadQuery mock-ups of the new hub and drum features against the r3 parts.
 
     cd proto/docs/r4/joint && python3 r4_joint_mock.py            # all checks, writes r4_joint_mock.out and .json
     python3 r4_joint_mock.py --pictures                           # also the pictures of the inlet gap (png)
@@ -65,9 +65,8 @@ def hub_profile_r4(thread_r):
     r_meet = ri + R3 - sqrt(R3 ** 2 - (ztop - z3) ** 2)
     cx = ri + R3
     a_mid = (cx - sqrt(R3 ** 2 - (0.5 * (ztop - z3)) ** 2), z3 + 0.5 * (ztop - z3))
-    r_li, r_lo = R4["base_ring_r"]
-    (rv0, zv0), (rv1, zv1) = R4["base_ring_bevel"]
-    g = R4["lip_gap"]
+    br = R4["base_ring"]
+    rel = R4["flange_relief"]
     s = Profile("r4 hub sleeve and flange")
     s.pt(ri, zb)
     s.pt(thread_r, zb)
@@ -78,31 +77,40 @@ def hub_profile_r4(thread_r):
     s.pt(gc - gw / 2, zg1 + gd)
     s.pt(gc + gw / 2, LH._cone(fu0, fu1, gc + gw / 2) + gd)
     s.pt(gc + gw / 2, LH._cone(fu0, fu1, gc + gw / 2))
-    s.pt(r_li, LH._cone(fu0, fu1, r_li))                 # the gasket cone runs on to the lip's inner face
-    s.pt(r_li, glass_top(r_li) + g)                       # lip, underside parallel to the glass
-    s.pt(r_lo, glass_top(r_lo) + g)
-    s.pt(rv1, zv1)                                         # outer face up to the bevel
-    s.pt(rv0, zv0)                                         # bevel up to the r3 rim top (54.0, 0.27)
-    s.pt(rB, zB)
-    s.pt(rC, zC, R3)
+    s.pt(br["r"], LH._cone(fu0, fu1, br["r"]))            # the gasket cone to the flange's edge r 54.0, as r3 (no lip)
+    s.pt(br["r"], br["face_z"][1])                         # upright face
+    s.pt(br["r"] - br["chamfer"], flange_top_r4(br["r"] - br["chamfer"]))   # 0.8 x 45 deg edge chamfer
+    s.pt(rel[2][0], rel[2][1])                             # (51.0, 1.23)
+    s.pt(rel[1][0], rel[1][1])                             # (44.9, 3.00): the relief between the blocks
+    s.pt(rel[0][0], rel[0][1])                             # (44.2, 3.70): end of the hub top plane
     s.pt(r_meet, ztop)
     s.arc(a_mid, (ri, z3))
     return s
 
 
 def flange_top_r4(r):
-    """Top surface of the r4 hub between the blocks (revolved part), r 42.96 to 54.0 (the R3 on the step is ignored)."""
-    (rA, zA), (rB, zB), (rC, zC) = P["hub_flange_top"]
-    if r <= rC:
+    """Top surface of the r4 hub between the blocks (revolved part): the relief polyline of R4['flange_relief']."""
+    pts = sorted(R4["flange_relief"])
+    if r <= pts[0][0]:
         return P["hub_top_z"]
-    if r <= rB:
-        return zC + (zB - zC) * (r - rC) / (rB - rC)
-    return zB + (zA - zB) * (r - rB) / (rA - rB)
+    for (r0, z0), (r1, z1) in zip(pts[:-1], pts[1:]):
+        if r <= r1:
+            return z0 + (z1 - z0) * (r - r0) / (r1 - r0)
+    return pts[-1][1]
+
+
+def tongue_span(w):
+    """Angles of a block's tongue from its centre: 10 deg clockwise (the post's half width if larger) to +14 deg."""
+    t0, t1 = R4["tongue_deg"]
+    return min(t0, -w / 2.0), t1
 
 
 def hub_block(a, w):
-    """One lug block at angle a: tongue (hub top plane to the stem), stem, lug with its root fillet and edge chamfers, the ball
-    ramp and the detent pocket. Returns (solid to fuse, list of cutters)."""
+    """One lug block at angle a: tongue (hub top plane to the post), post, lug with its root fillet and lower edge chamfer,
+    the ball ramp (one flat plane) and the detent
+    notch (straight 15 deg flank and 45 deg back face). The blend radii of R4 (block_foot_R, lug_corner_R, lug_top_R) are
+    NOT in this mock-up: they only take material off the lug or add it where nothing of the drum comes.
+    Returns (solid to fuse, list of cutters)."""
     t0, t1 = R4["tongue_r"]
     s0, s1 = R4["stem_r"]
     l0, l1 = R4["lug_r"]
@@ -110,8 +118,8 @@ def hub_block(a, w):
     ztr = P["hub_top_z"]
     ch = R4["lug_edge_chamfer"]
     rr = R4["lug_root_R"]
-    tw = R4["tongue_w_deg"]
-    tongue = sec(t0 - 0.5, t1 + 0.05, 0.6, ztr, a - tw / 2, a + tw / 2)
+    ta, tb = tongue_span(w)
+    tongue = sec(t0 - 0.5, 48.5, 1.9, ztr, a + ta, a + tb).fuse(sec(48.5, t1 + 0.05, 0.95, ztr, a + ta, a + tb))
     stem = sec(s0, s1, 0.0, z1, a - w / 2, a + w / 2)
     lugp = Profile("lug").pt(l0 - 0.05, z0).pt(l1 - ch, z0).pt(l1, z0 + ch).pt(l1, z1 - ch).pt(l1 - ch, z1).pt(l0 - 0.05, z1)
     lug = lugp.revolve(w, a - w / 2)
@@ -119,20 +127,30 @@ def hub_block(a, w):
     root = Profile("lug root").pt(l0 - 0.05, z0 - rr).pt(l0, z0 - rr).arc((l0 + k, z0 - k), (l0 + rr, z0)).pt(l0 + rr, z0 + 0.05).pt(l0 - 0.05, z0 + 0.05)
     root = root.revolve(w, a - w / 2)
     solid = fuse_all(stem, [tongue, lug, root])
-    # ramp: a plane on the tongue's counter-clockwise side, from +ramp_deg[0] (z = track) down to the edge at +ramp_deg[1]
-    d0 = R4["ramp_deg"][0]
-    d1 = d0 + (R4["ramp_deg"][1] - R4["ramp_deg"][0])        # 7 deg long; on the key block the ramp ends 3 deg inside the edge
+    cuts = []
+    # ramp: one flat plane, z = track at y0 (the line +3 deg at the track radius), falling to ramp_low_z at y1 (+14 deg at the
+    # track radius); y is measured square to the block's centre line. Cut only inside the tongue's sector.
+    d0, d1 = R4["ramp_deg"]
+    rtk = R4["track_r"]
+    y0, y1 = rtk * sin(radians(d0)), rtk * sin(radians(d1))
+    sl = (ztr - R4["ramp_low_z"]) / (y1 - y0)
+    y2 = y1 + 4.0
+    wedge = cq.Solid.extrudeLinear(cq.Wire.makePolygon([V(38.0, y0, ztr), V(38.0, y2, ztr - sl * (y2 - y0)), V(38.0, y2, ztr + 0.6), V(38.0, y0, ztr + 0.6)], close=True),
+                                   [], V(16.0, 0, 0))
+    wedge = wedge.intersect(sec(t0, t1 + 0.1, 0.0, ztr + 0.8, d0 - 0.5, tb + 0.6)).rotate(O, Z, a)
+    cuts.append(wedge)
+    dt = R4["detent"]
     rt = R4["track_r"]
-    y0, y1 = rt * sin(radians(d0)), rt * sin(radians(d1 + 1.5))
-    zr1 = ztr - R4["ramp_drop"] * (y1 - y0) / (rt * sin(radians(d1)) - y0)
-    x0 = t0 + 0.3
-    ramp = cq.Solid.extrudeLinear(cq.Wire.makePolygon([V(x0, y0, ztr), V(x0, y1, zr1), V(x0, y1, ztr + 0.5), V(x0, y0, ztr + 0.5)], close=True),
-                                  [], V(t1 - x0 - 0.05, 0, 0))
-    ramp = ramp.rotate(O, Z, a)
-    Rd, hd, ad = R4["dimple"]
-    x, y = polar_xy(rt, a + ad)
-    pocket = cq.Solid.makeSphere(Rd, V(x, y, ztr - hd + Rd))
-    return solid, [ramp, pocket]
+    lh = dt["flank_len"] * cos(radians(dt["flank_deg"]))
+    dp = dt["flank_len"] * sin(radians(dt["flank_deg"]))
+    y_top = dt["rest"]
+    y_bot = y_top - lh
+    y_back = y_bot - dp / tan(radians(dt["back_deg"]))
+    x0, x1 = dt["r"]
+    notch = cq.Solid.extrudeLinear(cq.Wire.makePolygon([V(x0, y_top, ztr), V(x0, y_bot, ztr - dp), V(x0, y_back, ztr), V(x0, y_back, ztr + 0.3), V(x0, y_top, ztr + 0.3)],
+                                                       close=True), [], V(x1 - x0, 0, 0)).rotate(O, Z, a)
+    cuts.append(notch)
+    return solid, cuts
 
 
 def build_hub_r4():
@@ -142,10 +160,12 @@ def build_hub_r4():
     well, sleeve = well_pr.revolve(), sl_pr.revolve()
     n, t, a0, (rr0, rr1), (_, rz1) = P["hub_rib"]
     rz0, z3 = P["hub_rib_z0"], P["sleeve_R3_z"]
-    ribs = [rot(box(rr0 - 0.2, rr1 + 0.2, -t / 2, t / 2, rz0, z3 + 0.05).fuse(box(rr0 - 0.2, rr1 + 0.85, -t / 2, t / 2, z3, rz1)), a0 + 360.0 * i / n)
-            for i in range(n)]
+    ribs = [rot(box(rr0 - 0.2, rr1 + 0.2, -t / 2, t / 2, rz0, R4["rib_top_z"]), a0 + 360.0 * i / n) for i in range(n)]   # rib tops z 0.9 (r3: 3.2)
     hub = fuse_all(sleeve, [well] + ribs)
-    hub = LH._window_corners(hub, n, t, a0, rr0, rr1, z3)
+    try:
+        hub = LH._window_corners(hub, n, t, a0, rr0, rr1, z3)
+    except AssertionError:
+        pass            # the r3 corner-radius helper expects ribs up to z 3.2; with the rib tops at z 0.9 the mock-up leaves the window corners sharp
     base = hub                                             # the revolved part with its ribs (no blocks): for the flow sections
     blocks, cuts = [], []
     for a, w in zip(R4["lug_angles"], R4["lug_w_deg"]):
@@ -154,6 +174,8 @@ def build_hub_r4():
         cuts += c
     hub = fuse_all(hub, blocks)
     hub = cut_all(hub, cuts)
+    reg = R4["rim_reg"]
+    hub = hub.cut(ring(reg["d"] / 2.0, P["well_r"][1] + 0.3, reg["z"][0], P["hub_top_z"] + 0.3))      # the pilot's register on the well rim
     nw, nd = P["notch"]
     notches = [rot(box(P["sleeve_r_in"] - 0.5, thread_major + 0.5, -nw / 2, nw / 2, P["sleeve_z_bot"] - 0.5, P["sleeve_z_bot"] + nd), 360.0 * i / P["notch_n"])
                for i in range(P["notch_n"])]
@@ -267,23 +289,24 @@ def build_drum_r4(with_cols=True):
         adds.append(s)
         joint.append(s)
     rb, db, zb0, zb1 = R4["boss"]
-    dh, zh, dv = R4["boss_hole"]
+    dh = R4["boss_hole"][0]
+    pd, pz = R4["pad"]
     bosses = []
     for a in R4["lug_angles"]:
         x, y = polar_xy(rb, a)
         bs = cylinder(db / 2, zb0, zb1, x, y)
         adds.append(bs)
+        adds.append(cylinder(pd / 2, pz, P["deck_z0_outer"] + 0.05, x, y))      # deck pad round the boss
         bosses.append(bs)
-        cuts.append(cylinder(dh / 2, zb0 - 0.5, zh, x, y))
-        cuts.append(cylinder(dv / 2, zh - 0.1, zb1 + 0.5, x, y))
+        cuts.append(cylinder(dh / 2, zb0 - 0.5, zb1 + 0.5, x, y))               # through hole
     c = R4["col"]
     if with_cols:
-        sd, sz, hd = c["stub_d"]
+        sd, sz, hd, sz1 = c["stub_d"]
         for ang in c["angles"]:
             x, y = polar_xy(c["r"], ang)
             stub = cylinder(sd / 2, P["deck_top"][1][2] - 0.05, sz, x, y)
-            cone = cq.Solid.makeCone(sd / 2, hd / 2, c["split_z"] - sz, V(x, y, sz), Z)
-            adds += [stub, cone]
+            cone = cq.Solid.makeCone(sd / 2, hd / 2, sz1 - sz, V(x, y, sz), Z)
+            adds += [stub, cone, cylinder(hd / 2, sz1 - 0.02, c["split_z"], x, y)]
             cuts.append(cylinder(c["pocket"][0] / 2, P["deck_z0_outer"] - 1.5, c["pocket"][1], x, y))
             cuts.append(cylinder(c["hole_d"] / 2, c["pocket"][1] - 0.1, c["split_z"] + 0.5, x, y))
     body = fuse_all(body, adds)
@@ -292,27 +315,31 @@ def build_drum_r4(with_cols=True):
 
 
 def plungers(dz_ball=0.0):
-    """Three plungers as bought (body dia 4 x 9, ball dia 2.5 standing travel proud), body end flush with the boss face."""
+    """Three plungers as bought (body dia 4 x 9, ball dia 2.5 standing its travel proud), the body's end stop_play over the
+    track (the 'rigid' setting of brief 10.28). Full spheres (review F6: makeSphere without angles gives half a sphere)."""
     pl = R4["plunger"]
     rb, db, zb0, zb1 = R4["boss"]
     bodies, balls = [], []
     for a in R4["lug_angles"]:
         x, y = polar_xy(rb, a)
-        z0 = zb0 - R4["plunger_set"]
+        z0 = P["hub_top_z"] + R4["stop_play"]
         bodies.append(cylinder(2.0, z0, z0 + pl["length"], x, y))
-        balls.append(cq.Solid.makeSphere(pl["ball_d"] / 2, V(x, y, z0 - pl["travel"] + pl["ball_d"] / 2 + dz_ball)))
+        balls.append(cq.Solid.makeSphere(pl["ball_d"] / 2, V(x, y, z0 - pl["travel"] + pl["ball_d"] / 2 + dz_ball), Z, -90, 90, 360))
     return compound(bodies), compound(balls)
 
 
-def seal_parts():
-    r0, r1 = R4["seal_r"]
-    s0, s1, st = R4["slip_ring"]
-    zr = P["hub_top_z"]
-    (tr0, tr1), (_, tz1) = P["sleeve_tube"]
-    slip = ring(s0, s1, zr + 0.03, zr + st)
-    sponge = ring(r0, r1, zr + st + 0.03, R4["sleeve_foot_z"] - 0.03)
-    sleeve = ring(tr0, tr1, R4["sleeve_foot_z"], tz1)
-    return slip, sponge, sleeve
+def pilot_sleeve():
+    """Pilot sleeve M-F02 r4 rev B (turned 6061): flange with rim, tube, pilot bore over the hub's register. Moves with the drum."""
+    q = R4["pilot"]
+    (f0, f1), (fz0, fz1) = q["flange_r"], q["flange_z"]
+    (m0, m1), mz = q["rim"]
+    t0, t1 = q["tube_r"]
+    rb = q["bore_d"] / 2.0
+    bz0, bz1 = q["bore_z"]
+    sr, sz = q["top_step"]
+    pr = Profile("pilot sleeve").pt(t0, bz1).pt(rb, bz1).pt(rb, bz0).pt(t1, bz0).pt(t1, fz0).pt(f1, fz0).pt(m1, mz).pt(m0, mz).pt(m0, fz1 - 0.03)
+    pr.pt(sr, fz1 - 0.03).pt(sr, sz).pt(t0, sz)
+    return pr.revolve()
 
 
 # ============================================================================================ checks
@@ -351,6 +378,24 @@ def sweep_checks(hub, drum, joint, bosses, blk, glass, g1, res):
     out("  control: locked drum turned 2 deg further clockwise: %.2f mm3 (> 0: the stop blocks hold)" % c_turn)
     out("  control: locked drum pushed down 0.6: %.2f mm3 (> 0: the ring beam is the down stop at 0.4)" % c_low)
     res.update(control_lift=c_lift, control_turn=c_turn, control_down=c_low)
+    # pilot sleeve (moves with the drum) against the hub: the whole path at the locked height and 0.75 low (the worst print's drop)
+    slv = pilot_sleeve()
+    body, balls = plungers()
+    w2 = 0.0
+    for dz in [12.0, 8.0, 5.0, 3.0, 2.0, 1.5, 1.0, 0.5, 0.0, -0.4, -0.75]:
+        w2 = max(w2, common_volume(moved(slv, T, dz), hub))
+    for phi in (30.0, 20.0, 10.0, 0.0):
+        for dz in (0.0, -0.75):
+            w2 = max(w2, common_volume(moved(slv, phi, dz), hub))
+    out("  pilot sleeve against the hub, lowering and turning, at the locked height and 0.75 low: worst common volume %.5f mm3" % w2)
+    # plunger bodies and free balls: free turn (30 to 16 deg) with the drum 0.75 low; bodies at the locked height from 14 to 0 deg
+    w3 = 0.0
+    for phi in (30.0, 26.0, 22.0, 18.0, 16.0):
+        w3 = max(w3, common_volume(moved(body, phi, -0.75), hub), common_volume(moved(balls, phi, -0.75), hub), common_volume(moved(bosses, phi, -0.75), hub))
+    w4 = max(common_volume(moved(body, phi, 0.0), hub) for phi in (14.0, 10.0, 6.0, 3.0, 1.0, 0.0))
+    out("  plunger bodies, free balls and bosses on the free turn (30 to 16 deg) with the drum 0.75 low: worst common volume %.5f mm3" % w3)
+    out("  plunger bodies from 14 deg to locked at the locked height (0.0875 over the track): worst common volume %.5f mm3" % w4)
+    res.update(sleeve_sweep=w2, plunger_free_turn=w3, plunger_body_locked=w4)
 
 
 def keying_scan(joint, blk, res):
@@ -422,17 +467,24 @@ def clearance_table(hub, blk, drum, joint, bosses, glass, res):
     add("least distance drum joint features to hub blocks, locked (0 = the seat faces and stops touch)", d, "0 by design")
     d2 = min_distance(moved(joint, 2.0, -0.2), blk)
     add("  the same 2 deg before the stop and 0.2 low", d2, "> 0")
-    add("boss face to the track (hub top plane)", R4["boss"][2] - P["hub_top_z"], "0.45 nominal")
-    add("boss outer edge to the stem's inner face (radial)", R4["stem_r"][0] - (R4["boss"][0] + R4["boss"][1] / 2), "0.50 nominal")
+    add("boss face to the track (hub top plane)", R4["boss"][2] - P["hub_top_z"], "0.80 nominal")
+    add("boss outer edge to the post's inner face (radial)", R4["stem_r"][0] - (R4["boss"][0] + R4["boss"][1] / 2), "0.80 nominal (0.45 hot)")
+    add("boss inner edge outside the hub top plane's edge r %.1f (radial)" % R4["hub_flat_r"], R4["boss"][0] - R4["boss"][1] / 2 - R4["hub_flat_r"], "0.20 nominal")
+    body, balls = plungers()
+    add("plunger body to the hub, locked (the down stop), measured on the solids", min_distance(body, hub), "0.0875 = one eighth of a turn")
+    add("free balls to the hub on the free turn, drum at the locked height (30, 22, 16 deg): least", min(min_distance(balls.rotate(O, Z, p), hub) for p in (30.0, 22.0, 16.0)), ">= 0.75 (the drum can drop that far)")
+    add("plunger body to the hub on the free turn, drum at the locked height: least", min(min_distance(body.rotate(O, Z, p), hub) for p in (30.0, 22.0, 16.0)), ">= 0.85")
+    slv = pilot_sleeve()
+    add("pilot sleeve to the hub, locked: least distance (the radial fit)", min_distance(slv, hub), "0.05 nominal (0.05 to 0.10)")
+    add("pilot bore's length over the register, locked", P["hub_top_z"] - R4["pilot"]["bore_z"][0], "1.8 (0.9 of full cylinder after both chamfers)")
+    add("pilot skirt's end above the rib tops, locked", R4["pilot"]["foot_z"] - R4["rib_top_z"], "1.0 (0.25 with the drum 0.75 low)")
+    add("pilot bore's shoulder above the well rim, locked", R4["pilot"]["bore_z"][1] - P["hub_top_z"], "0.9 (0.15 with the drum 0.75 low)")
+    add("pilot tube bore to the chimney (r %.2f)" % P["chim_r"][1], R4["pilot"]["tube_r"][0] - P["chim_r"][1], "0.55 as r3")
     add("foot underside above the skirt's edge (hidden from eye level and from 20 deg below)", fz0 - P["drum_z0"], ">= 0.2")
     zg = glass_top(f0)
     add("foot underside to the glass at the foot's inner end (vertical)", fz0 - zg, "> 3")
-    add("lip of the base ring to the glass (square to the glass)", R4["lip_gap"] * cos(math.atan(R4["base_ring_r"][1] / sqrt(P["gl_R"] ** 2 - R4["base_ring_r"][1] ** 2))), "0.56 nominal")
-    add("  the same measured on the solids (hub to glass)", min_distance(hub, glass), "about 0.56")
+    add("hub to the glass, least distance (flange edge r 54.0 over the glass; gasket G1 fills it to r 53.7)", min_distance(hub, glass), "about 1.4: no slit")
     add("opening for a lug: width minus lug width (deg), every lug", 2 * R4["open_slack"], "4.0 deg = 4.0 mm at r 57")
-    slip, sponge, sleeve = seal_parts()
-    add("slip ring inner edge to the chimney (r %.2f)" % P["chim_r"][1], R4["slip_ring"][0] - P["chim_r"][1], "0.65 nominal")
-    add("slip ring on the well rim r 35.45-36.6: width of the contact band", P["well_r"][1] - R4["slip_ring"][0], "0.70 nominal")
     res["clearances"] = [(n, round(v, 4), r) for n, v, r in rows]
 
 
@@ -474,9 +526,10 @@ def walls(rev):
         up += [(rw, dk)]
     up += [(42.0, dk)]
     if rev == "r4":
-        r_edge = R4["base_ring_r"][1]
-        (rv0, zv0), (rv1, zv1) = R4["base_ring_bevel"]
-        hub = [(r_edge, glass_top(r_edge) + R4["lip_gap"]), (rv1, zv1), (rv0, zv0), (51.0, 1.23), (47.0, 3.7), (42.0, 3.7)]
+        br = R4["base_ring"]
+        rel = R4["flange_relief"]
+        r_edge = br["r"]
+        hub = [(r_edge, br["face_z"][0]), (r_edge, br["face_z"][1]), (r_edge - br["chamfer"], flange_top_r4(r_edge - br["chamfer"])), rel[2], rel[1], rel[0], (42.0, 3.7)]
     else:
         r_edge = 54.0
         hub = [(54.0, -0.93), (54.0, 0.27), (51.0, 1.23), (47.0, 3.7), (42.0, 3.7)]
@@ -492,11 +545,13 @@ def blockers(rev):
         for (r0, r1, z0, z1, a0, a1, name) in drum_features():
             S.append((r0, r1, z0, z1, a0, a1))
         for a, w in zip(R4["lug_angles"], R4["lug_w_deg"]):
-            S.append((R4["tongue_r"][0], R4["tongue_r"][1], 0.0, P["hub_top_z"], a - R4["tongue_w_deg"] / 2, a + R4["tongue_w_deg"] / 2))
+            ta, tb = tongue_span(w)
+            S.append((R4["tongue_r"][0], R4["tongue_r"][1], 0.0, P["hub_top_z"], a + ta, a + tb))
             S.append((R4["stem_r"][0], R4["stem_r"][1], 0.0, R4["lug_z"][1], a - w / 2, a + w / 2))
             S.append((R4["lug_r"][0], R4["lug_r"][1], R4["lug_z"][0], R4["lug_z"][1], a - w / 2, a + w / 2))
             x, y = polar_xy(R4["boss"][0], a)
             C.append((x, y, R4["boss"][1] / 2, R4["boss"][2], P["deck_z0_outer"]))
+            C.append((x, y, R4["pad"][0] / 2, R4["pad"][1], P["deck_z0_outer"]))
     else:
         h = P["hooks"]
         for a in h["angles"]:
@@ -599,7 +654,7 @@ def claw_section(rev):
         gk, Qk = _nearest(K, low)
         ak = min(a0, per_deg(K, Qk, gk))
         post = (R4["stem_r"][1], fz0)
-        rim = (R4["base_ring_bevel"][0][0], R4["base_ring_bevel"][0][1])
+        rim = (R4["base_ring"]["r"], R4["base_ring"]["face_z"][1])
         deg_lug = deg_shelf = 0.0
         panels = 0.0
         for zn in zones():
@@ -651,8 +706,8 @@ def flow_checks(hub4, drum4, res):
     for k in ("shadow gap", "under-deck channel r 42", "hub annulus", "seam entry", "seam exit"):
         out("      %-28s %6.2f   (definition %.2f)" % (k, named[k]["p1"], named[k]["definition"]))
     ann_entry_r3 = pi * (P["sleeve_r_in"] ** 2 - max(P["sleeve_tube"][0][1], P["seal_r"][1]) ** 2) / 100.0
-    ann_entry_r4 = pi * (P["sleeve_r_in"] ** 2 - max(P["sleeve_tube"][0][1], R4["seal_r"][1], R4["slip_ring"][1]) ** 2) / 100.0
-    out("      %-28s %6.2f   r3 %.2f (P1_r2_checks.py formula: pi (42^2 - r_seal^2); seal outer radius stays 37.0)" % ("annulus entry beside sleeve", ann_entry_r4, ann_entry_r3))
+    ann_entry_r4 = pi * (P["sleeve_r_in"] ** 2 - R4["pilot"]["tube_r"][1] ** 2) / 100.0
+    out("      %-28s %6.2f   r3 %.2f (P1_r2_checks.py formula: pi (42^2 - 37.0^2); the pilot sleeve's outside stays r 37.0, also below the hub top down to z 1.9)" % ("annulus entry beside sleeve", ann_entry_r4, ann_entry_r3))
     res["flow_named"] = {k: named[k]["p1"] for k in named}
     res["flow_named"]["annulus entry beside the sleeve"] = round(ann_entry_r4, 3)
     # 5b sections between the drum and the hub / glass, net of every lug, foot, web, rail, boss (V4 method)
@@ -732,7 +787,9 @@ def pictures(hub4, drum4, glass, g1, extra):
     SIL = (0.86, 0.84, 0.80, 1.0)
     GLS = (0.75, 0.88, 0.95, 0.22)
     sh = lambda c: RS._shade(c)   # noqa: E731
-    items4 = [(drum4, sh(BLK)), (hub4, sh(ANO)), (g1, SIL), (glass, GLS)] + [(s, sh(c)) for s, c in extra["r4"]]
+    G1B = (0.07, 0.07, 0.07, 1.0)                           # gasket G1 cut from black sheet (rev B)
+    g1b = extra.get("g1_r4", g1)
+    items4 = [(drum4, sh(BLK)), (hub4, sh(ANO)), (g1b, sh(G1B)), (glass, GLS)] + [(s, sh(c)) for s, c in extra["r4"]]
     items3 = [(extra["drum3"], sh(BLK)), (extra["hub3"], sh(ANO)), (g1, SIL), (glass, GLS)] + [(s, sh(c)) for s, c in extra["r3"]]
     az = 300.0
     for rev, items in (("r4", items4), ("r3", items3)):
@@ -748,8 +805,8 @@ def pictures(hub4, drum4, glass, g1, extra):
             "r4 mock-up: lower drum from below, drawn grey to show its shape (it is black): shelves, feet, stop blocks, ring beam with rails, plunger bosses, column pockets",
             size=(11, 9), dpi=100, xlim=xl, ylim=yl, tol=0.04, ang=0.1, light_from=[0.3, -0.4, -0.85])
     xl, yl = RS.frame(40.0, 300.0, (0, 0, 2.0), 66.0, aspect=0.8)
-    RS.draw([(hub4, (0.55, 0.56, 0.60, 1.0)), (g1, SIL), (glass, GLS)], os.path.join(HERE, "hub_r4_from_above.png"), 40.0, 300.0,
-            "r4 mock-up: hub on the glass from above, drawn grey to show its shape (it is black): bevelled base ring, three blocks (tongue with ramp and pocket, post, lug)",
+    RS.draw([(hub4, (0.55, 0.56, 0.60, 1.0)), (g1b, G1B), (glass, GLS)], os.path.join(HERE, "hub_r4_from_above.png"), 40.0, 300.0,
+            "r4 rev B mock-up: hub on the glass from above, drawn grey (it is black): relieved flange, three blocks (tongue, ramp, detent notch, post, lug), register on the well rim. Blend radii not drawn",
             size=(11, 9), dpi=100, xlim=xl, ylim=yl, tol=0.04, ang=0.1)
     out("  wrote drum_r4_from_below.png, hub_r4_from_above.png")
 
@@ -757,17 +814,19 @@ def pictures(hub4, drum4, glass, g1, extra):
 def _pictures_only(hub4, drum4, glass, g1, hub3, drum3):
     import puck_top
     top = puck_top.build_top()[0]
-    slip, sponge, sleeve = seal_parts()
+    slv = pilot_sleeve()
     nut = LH.build_nut()[0]
     g2 = LH.build_g2()
     body, balls0 = plungers()
     BLK = (0.13, 0.13, 0.14, 1.0)
     ANO = (0.10, 0.10, 0.11, 1.0)
-    SIL = (0.86, 0.84, 0.80, 1.0)
+    G2C = (0.30, 0.29, 0.28, 1.0)                           # G2 as in the STEP: silicone seen on the black nut (part_style SIL_ON_BLACK), not pale [hands 13]
     STL = (0.72, 0.72, 0.74, 1.0)
-    common = [(top, BLK), (nut, ANO), (g2, SIL)]
-    extra = dict(r4=common + [(slip, BLK), (sponge, (0.2, 0.2, 0.2, 1.0)), (sleeve, BLK), (body, STL)],
-                 r3=common, hub3=hub3, drum3=drum3, r4_drum_only=[(body, STL), (plungers(0.0)[1], STL)])
+    g1r = R4["g1"]["r"]
+    g1b = g1.intersect(cylinder(g1r[1], -5.0, 3.0))          # G1 cut 0.3 inside the flange's edge
+    common = [(top, BLK), (nut, ANO), (g2, G2C)]
+    extra = dict(r4=common + [(slv, ANO), (body, STL)], g1_r4=g1b,
+                 r3=common, hub3=hub3, drum3=drum3, r4_drum_only=[(body, STL), (plungers(0.0)[1], STL), (slv, (0.35, 0.36, 0.40, 1.0))])
     pictures(hub4, drum4, glass, g1, extra)
 
 
@@ -800,22 +859,26 @@ def main():
     sweep_checks(hub4, drum4, joint, bosses, blk, glass, g1, res)
     keying_scan(joint, blk, res)
     clearance_table(hub4, blk, drum4, joint, bosses, glass, res)
-    # plunger: ball against the track and in the pocket
+    # plunger: ball against the track and on the detent flank ('rigid' setting: body 0.0875 over the track)
     body, balls = plungers()
-    out("\n== 4b. PLUNGERS ==")
-    out("  plunger bodies inside the bosses: common volume with the hub %.4f mm3; body top z %.2f under the boss top %.2f"
-        % (common_volume(body, hub4), R4["boss"][2] + R4["plunger"]["length"], R4["boss"][3]))
-    pen = common_volume(balls, hub4)
-    out("  free balls against the hub at the locked position (the overlap is the spring's travel used): %.3f mm3" % pen)
-    ztip = R4["boss"][2] - R4["plunger_set"] - R4["plunger"]["travel"]
-    out("  ball tip free at z %.2f; track z %.2f; pocket floor z %.2f: compression on the track %.2f, in the pocket %.2f (travel %.1f)" % (
-        ztip, P["hub_top_z"], P["hub_top_z"] - R4["dimple"][1], P["hub_top_z"] - ztip, P["hub_top_z"] - R4["dimple"][1] - ztip, R4["plunger"]["travel"]))
-    res["ball_compression"] = (round(P["hub_top_z"] - ztip, 3), round(P["hub_top_z"] - R4["dimple"][1] - ztip, 3))
-    free = []
-    for phi in (30.0, 24.0, 18.0, 12.0):
-        free.append((phi, min_distance(balls.rotate(O, Z, phi), hub4)))
-    out("  free balls to the hub during the free part of the turn (drum at the locked height): " + ", ".join("%.0f deg: %.2f" % f for f in free) + " mm")
-    res["ball_free_clearance"] = free
+    out("\n== 4b. PLUNGERS ('rigid' setting) ==")
+    ztip = P["hub_top_z"] + R4["stop_play"] - R4["plunger"]["travel"]
+    dt = R4["detent"]
+    drop = dt["rest"] * tan(radians(dt["flank_deg"])) - R4["plunger"]["ball_d"] / 2 * (1.0 / cos(radians(dt["flank_deg"])) - 1.0)
+    out("  ball tip free at z %.3f; track z %.2f: pushed in %.3f on the track, %.3f on the detent flank (the tip is %.3f below the track there); travel %.1f"
+        % (ztip, P["hub_top_z"], P["hub_top_z"] - ztip, P["hub_top_z"] - ztip - drop, drop, R4["plunger"]["travel"]))
+    res["ball_compression"] = (round(P["hub_top_z"] - ztip, 4), round(P["hub_top_z"] - ztip - drop, 4))
+    # the ball as a true sphere at its rest place, lowered until it touches the flank: measured on the solid
+    one = balls.Solids()[1]
+    lo, hi = 0.0, 0.8
+    for _ in range(18):
+        mid = 0.5 * (lo + hi)
+        if common_volume(one.translate(V(0, 0, mid)), hub4) > 1e-7:
+            lo = mid
+        else:
+            hi = mid
+    out("  on the solids: the free ball at its rest place must be lifted %.3f to clear the flank: pushed in %.3f on the flank (formula %.3f)" % (hi, hi, P["hub_top_z"] - ztip - drop))
+    res["ball_on_flank_solid"] = round(hi, 4)
     flow_checks(hub4, drum4, res)
     if "--pictures" in sys.argv:
         out("\n== 6. PICTURES ==")

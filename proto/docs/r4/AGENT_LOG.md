@@ -117,3 +117,4 @@
 - 20:05 V-rim independent check: started; reading HANDOFF, brief 10.12+, R4_rim.md rev B, building lid_rim lid_glass
 - 20:05 G-rim geometry audit: started; reading brief, HANDOVER_rim, geom tools
 - 20:07 review of R4_head: FINISHED R4_head_review.md (14 findings: 2 BLOCKER latch tooth pulled out at 0.29-0.50 N m greasy -> guided tooth; closure's lower 2 mm, release and pinch backing undone by the 10.31 foot -> raise 2.0, backing ring, release via foot slot; 7 MAJOR: foot 1.5 = 13.2 MPa, pad-shroud 0.19 mm, TPU button 10x softer (1.65-2.04 N with 1.6 N switch), LED current sharing 1.3-2.2:1, slots free the plate over 210 deg, brow fit 0-0.05, overlap 0.55-0.68 off-centre; 5 MINOR); lead to rule on release, foot, switch grade, evenness, slot lips, 1.3 key
+- 20:08 closing revision head: started; reading definitions, scripts, three reviews, brief 10.15-10.31, LEAD_NOTES B

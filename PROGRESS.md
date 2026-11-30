@@ -7,20 +7,27 @@ then `git log --oneline -30`, and carries on from "Next step" below. It does not
 
 ## Next step (always kept exact)
 
-**State at 19:35 UTC, 30 Nov (session 1).** Research done and ruled. Item h (board models) done. The rim is defined, reviewed three times, closed and ruled (brief 10.30) and is being modelled. The joint and cartridge definitions are written and ruled (brief 10.28, 10.29) and are in closing. The head's two definitions are being finished.
+**State at 20:10 UTC, 30 Nov (session 1).** Research done and ruled. Item h (board models) done. Rim: modelled, now under independent check. Joint, cartridge and head: definitions written, each reviewed three times, closing revisions running.
 
-| Job | Output | State |
+**Model use (founder, 19:55: "use less" of the main session's model).** From then on every job names the cheaper model in its call (closing revisions, independent checks and the final check included). The one job left on the main session's model is the joint's closing revision, which was half done. The main session itself runs on whatever `/model` is set to.
+
+| Package | Where it stands | Next step |
 |---|---|---|
-| R11 purchase links + independent link check | `proto/research/R11_purchase_links.md`, `R11_link_check.md`; `proto/order/PURCHASE_LIST.md` + `purchase_list.csv` | **done** (search-result confirmation only: this machine cannot open shop pages) |
-| R12 food-safe filter, R13 fasteners and inserts | `proto/research/R12_*`, `R13_*`; `proto/cad/p1/bought/fasteners.py` | **done**, ruled in brief 10.23, 10.24 |
-| Boards package (item h) | `proto/cad/p1/boards.py`, `board_models.py`, `board_artwork.py`, `r4_checks_boards.py`, `proto/pcb/for_cad/*_r4.step`, `proto/docs/r4/HANDOVER_boards.md`, `boards_check.md`, `R4_board_models.md` | **done** (brief 10.26, 10.27). 25 rows of its check wait for the head package |
-| Rim | definition `proto/docs/r4/R4_rim.md` **revision B, closed** (`R4_rim_closing.md`; reviews `R4_rim_review*.md`); ruled in brief 10.30 | **being modelled** since 19:33: `workflows/r4_model.js` flow `rim` (model, then independent check + geometry audit, then corrections). Outputs: `proto/cad/p1/lid_rim.py`, `params_r4_rim.py`, `r4_checks_rim.py`, `proto/docs/r4/HANDOVER_rim.md`, `rim_check.md`, `rim_geometry_audit.md` |
-| Joint (twist-lock, inlet, columns) | definition `proto/docs/r4/R4_joint.md` written (15 sections; scripts and pictures in `proto/docs/r4/joint/`); ruled in brief 10.28 | **in closing** since 19:00: reviews `R4_joint_review.md` (general), `R4_joint_review_physics.md`, `R4_joint_review_hands.md`, then `R4_joint_closing.md`. Then: `r4_model.js` flow `joint` |
-| Cartridge | definitions `proto/docs/r4/R4_cartridge.md` (design) and `R4_cartridge_use.md` (making, changing, cleaning, product version), from `R4_cartridge_baseline.md`; ruled in brief 10.29 | **in closing** since 19:19 (inside `workflows/r4_cart_def.js`): three reviews `R4_cart_review*.md`, then `R4_cart_closing.md`. Then: `r4_model.js` flow `cart` |
-| Head | from `proto/docs/r4/R4_head_baseline.md`: `R4_head_light_port.md` (written 19:07, ray-cast results being added) and `R4_head.md` (mechanics, in work) | **being written** (inside `workflows/r4_head_def.js`); then three reviews and `R4_head_closing.md` run by the same workflow. Then: `r4_model.js` flow `head` |
+| Purchase list (item a) | Non-fastener lines done with exact pages (`proto/order/PURCHASE_LIST.md`; evidence `proto/research/R11_*`), confirmed by search results only | Fastener, insert, filter and light-ring lines are completed by the documents job at release (`workflows/r4_release.js` flow `documents`) |
+| Boards (item h) | **Done**: `proto/cad/p1/boards.py`, `board_models.py`, `board_artwork.py`, `r4_checks_boards.py`, coloured STEPs in `proto/pcb/for_cad/*_r4.step` | The head board's colour becomes white (brief 10.31 item 7): change at integration |
+| Rim (item d) | Definition revision B closed (`proto/docs/r4/R4_rim.md`, `R4_rim_closing.md`), ruled 10.30. **Modelled**: `lid_rim.py`, `params_r4_rim.py`, `r4_checks_rim.py` (59 rows; 2 wait for the purchase list and guide), STEP round trip clean, pictures `proto/cad/p1/review/r4_png/rim_*`, `proto/docs/r4/HANDOVER_rim.md` | Running since 20:06: independent check (`rim_check.md`) + geometry audit (`rim_geometry_audit.md`), then corrections (`r4_model.js`, `args {flow: "rim", from: "check"}`) |
+| Joint (item c; columns of item d) | Definition `R4_joint.md` + three reviews (`R4_joint_review*.md`); ruled 10.28. The reviews found that the locked drum is not held sideways and that the set-once down-stop jams as drawn | Closing revision running since 19:25 (`R4_joint_closing.md`; it has chosen a turned pilot sleeve on the hub's well rim for the sideways location). When it is in: the lead rules on its "For the lead" points, then `r4_model.js` `args {flow: "joint"}` |
+| Cartridge (item b) | Definitions `R4_cartridge.md` + `R4_cartridge_use.md`, three reviews (`R4_cart_review*.md`); ruled 10.29 | Closing revision running since 20:03 (`R4_cart_closing.md`). Then the lead rules, then `r4_model.js` `args {flow: "cart"}` |
+| Head (items d, e, f, g) | Definitions `R4_head.md` + `R4_head_light_port.md` (from `R4_head_baseline.md`), three reviews (`R4_head_review*.md`); ruled 10.31. The reviews found blockers: the latch slips, the cap lock's overlap is too small at the worst prints, the light is less even than estimated | Closing revision running since 20:08 (`R4_head_closing.md`). Then the lead rules, then `r4_model.js` `args {flow: "head"}` |
+| Release (item i) | Not started | After all four packages are corrected: `r4_release.js` flows `integrate`, `documents`, `final` |
 
 The jobs log their progress in `proto/docs/r4/AGENT_LOG.md` (newest line last). Their full task texts are in
 `proto/docs/r4/workflows/` (see its README). The lead's notes for the reviewers and closers: `proto/docs/r4/LEAD_NOTES.md`.
+
+**If this session was cut off:** for each package look for its closing note / hand-over / check files named above. A
+closing revision that did not finish: `r4_close.js` with `args {flow: "<rim|cart|joint|head>", closeOnly: true}`. A model
+package: `r4_model.js` with `from: "check"` or `from: "fix"` if its earlier stages are complete (HANDOVER and check files
+exist), else from the start (the job continues from the files it finds).
 
 **What went wrong, and the rule that follows.** The first head engineer and the first lid engineer (on the cartridge)
 each spent 25 minutes at a time thinking without writing, twice, and hit the output limit with nothing on disk; about an
@@ -75,6 +82,7 @@ Re-run only the missing jobs (the scripts tell an interrupted job's successor to
 13. **10.28 Joint:** concept accepted (solid blocks with 3 mm lugs on the hub, closed 3 mm claws in the drum, ball spring plungers, bevelled base ring over the gasket, inserts in closed columns). Rigidity first: a set-once down-stop (0.10 mm play or less), no movement up to 20 N at the head, twist torque up to 1.0 N m at room temperature; stainless screws in the drum's pockets; neck foot R3.5; BP-70 / BP-71 / BP-72 for the M3 insert, the M2 insert and the plunger.
 14. **10.29 Cartridge:** concept accepted ("top hat": ring with the pleat pack dia 134, three spokes, cup with carbon dia 64 x 15.5 in the chimney; printed grey frame M-C10 + grid M-C11; a bending silicone lip; two finger tabs; cap unchanged). For P1 a tell-tale (grey band seen through a notch in the basket's rim) instead of an interlock; an interlock is recorded for the product.
 15. **10.30 Rim:** closed definition accepted (M3 x 8 flat heads 92125A128 from below into stadium bosses of the top ring, stop webs, heads 0.07 to 0.26 under flush). The pan silicone must be opaque (red), two sheets; `fasteners.csk_seat()` corrected.
+16. **10.31 Head:** fingers lift on the hidden base's full-diameter foot, so the cap's twist-lock (four keys, 1.15 mm overlap, counter-clockwise to lock, one printed latch) carries only the cap; button = sealed black TPU insert (face dia 12 in a 0.5 dish) with a 0.6 s hold to start and a 45 min auto-off; top plate on pads of the light tray; **head board ordered with white solder mask** (the light chamber's floor); light = white tray with baffles + three window segments with graded wall, home-printed white PETG, bench test as the gate; shroud band 0.75 accepted.
 
 Facts found on the way: this machine cannot open shop sites directly (network policy), so links are confirmed through the
 web search and page-fetch tools; pages those cannot open are marked in the list. CadQuery 2.8.0 installs with

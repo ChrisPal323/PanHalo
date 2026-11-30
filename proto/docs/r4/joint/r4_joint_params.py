@@ -1,31 +1,44 @@
-"""R4 joint (twist-lock, inlet, drum columns): the proposed parameter block, one place for the definition's numbers.
+"""R4 joint (twist-lock, inlet, drum columns): the parameter block, REVISION B (closed), one place for the definition's numbers.
 
 Read by r4_joint_mock.py (geometry check), r4_joint_calc.py (strength, torque) and r4_joint_figs.py (sketches); quoted in
-R4_joint.md closing section 2. Lid frame: r from the axis, z up, mm; z = 0 is the glass's outer surface at r 46;
+R4_joint.md section 11. Lid frame: r from the axis, z up, mm; z = 0 is the glass's outer surface at r 46;
 angles in degrees counter-clockwise from +x seen from above. "Locked" positions unless a comment says otherwise.
 The model engineer copies R4 into proto/cad/p1/params_r4_joint.py (R4 = ...), not this file.
+
+Revision B against revision A (see R4_joint_closing.md): pilot sleeve on the well rim instead of sponge and slip ring;
+plunger body as the down stop in a through hole at r 47.6; hub top relieved between the blocks; long ramp; straight
+detent flank instead of the spherical pocket; base ring without lip (gasket G1 black); stub cone lower; 18-8 screws.
 """
 
 R4 = dict(
+    rev="B",
     # ---------------------------------------------------------------- hub M-H01 (machined 6061-T6, black anodise Type II)
-    lug_angles=(90.0, 205.0, 330.0),   # kept from r3 (brief 10.8): three lug blocks, spans 115 / 125 / 120 deg
-    lug_w_deg=(22.0, 16.0, 16.0),      # post and lug widths: the block at 90 deg is the KEY, 22 deg wide; the other two 16 deg (15.8 mm at r 56.5)
-    lug_r=(54.0, 58.5),                # the lug proper: it overhangs the block's post (face r 54.0) by 4.5; a turned relief under it
-    lug_z=(5.3, 8.3),                  # lug 3.0 thick; underside z 5.3 = the hard seat of the drum's feet (+-0.05 to the hub top)
-    lug_root_R=1.0,                    # fillet under the lug at r 54.0 (the turning tool's corner radius) [brief 10.17: >= 1.0]
-    lug_edge_chamfer=0.6,              # 0.6 x 45 deg on the lug's lower outer edge (clears the foot's R1 root) and upper outer edge
-    stem_r=(51.6, 54.0),               # the block's post under the lug: from the flange top up to z 8.3, 2.4 radial, as wide as the block
-    tongue_w_deg=20.0,                 # every tongue is 20 deg wide (the posts and lugs are 16 or 22 deg): the ramp ends at the tongue's edge
-    tongue_r=(46.0, 51.6),             # the hub top plane (z 3.7) carried outward to the post over the block's width: the ball track
-    track_r=48.3,                      # radius of the plunger ball's track on the tongue
-    ramp_deg=(3.0, 10.0),              # ramp on the tongue's counter-clockwise side: from +3 deg (z 3.7) to the tongue's edge at +10 deg
-    ramp_drop=0.80,                    # the ramp's edge is 0.80 below the track (z 2.90): slope 7.8 deg at r 48.3
-    dimple=(3.0, 0.10, -0.12),         # detent pocket: sphere radius (dia 6 ball-nose cutter), depth, centre angle from the block's centre (0.10 mm past the ball's stop place)
-    base_ring_r=(54.3, 55.9),          # continuous base ring at the flange's edge: lip inner face, outer face
-    base_ring_bevel=((54.0, 0.27), (55.9, -2.17)),   # the flange top stays as r3 to (54.0, 0.27); from there a bevel falls to the ring's outer face
-    lip_gap=0.60,                      # lip underside parallel to the glass, this far above it; its edge (z -2.47) is lower than the gasket's foot (z -2.43)
+    lug_angles=(90.0, 205.0, 330.0),   # kept from r3 (brief 10.8): three blocks, spans 115 / 125 / 120 deg
+    lug_w_deg=(22.0, 16.0, 16.0),      # post and lug widths: the block at 90 deg is the KEY, 22 deg wide; the other two 16 deg
+    lug_r=(54.0, 58.5),                # the lug: it overhangs the post's face (r 54.0) by 4.5; a turned relief under it. OD dia 117.0 0 / -0.1
+    lug_z=(5.3, 8.3),                  # lug 3.00 +-0.05 thick; underside z 5.3 = the hard seat of the drum's feet (1.60 +-0.05 above the hub top)
+    lug_root_R=1.0,                    # fillet under the lug at r 54.0 [brief 10.17: >= 1.0]
+    lug_edge_chamfer=0.6,              # 0.6 x 45 deg on the lug's lower outer edge (clears the foot's R1 root)
+    lug_top_R=1.5,                     # radius on the lug's outer upper edge (rev A: 0.6 chamfer) [hands 4]
+    lug_corner_R=1.0,                  # radius in plan on the lug's two outer upright corners [hands 4]; stop face left 3.5 x 3.0
+    block_foot_R=3.0,                  # radius where every flank of a block (post and tongue) meets the flange top: left by the dia 6 ball-nose [hands 4]
+    stem_r=(51.6, 54.0),               # the post under the lug: from the flange top up to z 8.3, 2.4 radial; its outer face is FLUSH with the base ring's face
+    hub_flat_r=44.2,                   # the hub top plane z 3.70 ends here between the blocks (r3: 47.0)
+    flange_relief=((44.2, 3.70), (44.9, 3.00), (51.0, 1.23), (54.0, 0.27)),   # flange top between the blocks (milled); r3: (47.0, 3.70), (51.0, 1.23), (54.0, 0.27)
+    tongue_r=(44.2, 51.6),             # at each block the hub top plane z 3.70 is carried out to the post: ball track and down-stop land
+    tongue_deg=(-10.0, 14.0),          # tongue from 10 deg clockwise of the block's centre (11 at the key block) to 14 deg counter-clockwise
+    track_r=47.6,                      # radius of the plunger's axis (rev A: 48.3) [physics 3]
+    ramp_deg=(3.0, 14.0),              # ramp on the tongue's counter-clockwise side: z 3.70 at +3 deg, falling to ramp_low_z at +14 deg (the tongue's edge)
+    ramp_low_z=2.20,                   # 1.50 below the track: slope 9.4 deg at r 47.6; radially level; across the whole tongue r 44.2 to 51.6
+    detent=dict(flank_deg=15.0, flank_len=1.5, rest=0.62, back_deg=45.0, r=(46.6, 48.6)),
+    #   straight flank falling 15 deg in the locking direction (clockwise), 1.5 long (0.39 deep), then a 45 deg back face; the ball's
+    #   centre rests 0.62 past the flank's top edge when the stop block meets the lug (window 0.17 to 1.08)
+    base_ring=dict(r=54.0, chamfer=0.8, face_z=(-0.93, -0.274)),   # flange edge as r3 at r 54.0 with a 0.8 x 45 deg chamfer; NO lip, NO slit (rev A: ring to r 55.9 with a lip)
+    g1=dict(r=(50.0, 53.7), t=1.6, colour="black"),   # gasket G1: cut from BLACK silicone sheet, its edge 0.3 inside the ring's face (lid definition's part)
+    rim_reg=dict(d=72.50, tol="0 / -0.05", z=(1.3, 3.70), chamfer=0.4),   # well rim: outside turned to dia 72.50 (r 36.25, wall 0.80) = the pilot's register
+    rib_top_z=0.9,                     # the six ribs r 36.6 to 42 end at z 0.9 (r3: 3.2): room for the pilot skirt
     # ---------------------------------------------------------------- lower drum M-FW01 (MJF PA12)
-    beam=((56.6, 60.0), 8.7),          # ring beam under the deck, all round: r, underside z (0.4 over the lug tops = the down stop)
+    beam=((56.6, 60.0), 8.7),          # ring beam under the deck, all round: r, underside z (0.4 over the lug tops: landing face while turning)
     beam_chamfer=0.5,                  # 45 deg on the beam's lower inner edge
     wall_r=59.0,                       # skirt inner face in the three travel zones, z 5.3 to 8.7 (wall 2.5 thick; 0.5 from the lug ends)
     wall_lead=1.0,                     # 45 deg lead-in at the thick wall's lower edge: (60.0, 4.3) to (59.0, 5.3)
@@ -37,32 +50,42 @@ R4 = dict(
     # per lug of half width h (deg), from the block's centre, drum locked: opening -30-h-2 .. -30+h+2; lead shelf -30+h+2 .. -h-1;
     # foot -h-1 .. +h (stop face); stop block +h .. +h+8 (from the foot's top level up); closed arc (rail) from the block's end to the next opening
     foot_chamfer=0.6,                  # 0.6 x 45 deg on the foot's inner top edge (clears the lug's R1 root)
-    foot_lead=(0.8, 8.0),              # lead-in on the shelf's top at its leading end: 0.8 down over 8 deg (the sponge can hold the drum 0.4 to 0.6 high at entry)
+    foot_lead=(0.8, 8.0),              # lead-in on the shelf's top at its leading end: 0.8 down over 8 deg
     foot_root_R=1.0,                   # fillet where the foot's top meets the thick wall [brief 10.17]
     web_w_deg=8.0,                     # stop block: from the foot's top level (z 5.3) up into the deck, 8 deg = 7.9 mm thick at r 56.5; nothing below z 5.3
+    web_root_R=1.0,                    # R1.0 where the stop block meets the thick wall and the ring beam, and at the shelf's root [review F16.2]
     rail_z=5.7,                        # in the three closed arcs the ring beam hangs down to this z: a lug cannot enter there
     turn=30.0,                         # degrees, clockwise seen from above to lock [brief 10.8, 10.17]
-    boss=(48.3, 5.6, 4.15, 14.3),      # plunger boss: axis radius, diameter, lower face z (0.45 over the track), top z (bump on the deck)
-    boss_hole=(3.4, 13.75, 2.0),       # hole for the M4 plunger: diameter (it cuts its own thread), blind end z, vent through the top
-    # ---------------------------------------------------------------- bought: ball-nose spring plunger (3 per lid)
-    plunger=dict(pn="85015A46", thread="M4 x 0.7", length=9.0, ball_d=2.5, travel=0.8, f_ext=4.0, f_comp=10.2,
-                 note="McMaster-Carr, 18-8 stainless, slotted. Ball, travel and forces are READ FROM A SEARCH SNIPPET: UNCONFIRMED"),
-    plunger_set=0.0,                   # the plunger body's end is set flush with the boss face (0.0); + = proud
-    # ---------------------------------------------------------------- fresh-air seal on the well rim
-    sleeve_foot_z=7.25,                # inlet sleeve M-F02: tube r 35.8-37.0 now ends here (r3: 5.9): 2.55 left for the 3.2 sponge (20 %)
-    seal_r=(35.9, 37.0),               # sponge ring (3.2 sheet squeezed to 2.55) and slip ring
-    slip_ring=(35.9, 37.0, 1.0),       # M-F03 slip ring (MJF PA12): r, r, thickness; bonded under the sponge; rides on the rim z 3.7
+    boss=(47.6, 6.4, 4.50, 14.3),      # plunger boss: axis radius, diameter (1.2 of nylon outside the thread), lower face z (0.80 over the track), top z
+    boss_hole=(3.5, "through"),        # THROUGH hole dia 3.5 as printed: the M4 plunger cuts its own thread; driven and set from above
+    boss_chamfer=0.3,                  # 0.3 x 45 deg on the boss's lower edge and on the column pocket mouths [hands 9]
+    pad=(11.0, 9.4),                   # deck doubled round each boss: pad dia 11 about the plunger's axis, underside z 9.4 (deck 2.1 thick there) [physics 2]
+    catches=dict(angles=(60.0, 180.0, 300.0), catch_r=38.3, leg_r=(39.3, 40.4), z=(7.85, 8.45), w=4.0),   # three RIGID catches for the pilot sleeve's flange (r3: snap hooks)
+    # ---------------------------------------------------------------- bought: ball-nose spring plunger BP-72 (3 per lid)
+    plunger=dict(bp="BP-72", pn="85015A46", thread="M4 x 0.7", length=9.0, ball_d=2.5, travel=0.8, f_ext=4.0, f_comp=10.2,
+                 note="McMaster-Carr, 18-8 stainless, slotted. Ball, travel, forces and the slot's end are READ FROM A SEARCH SNIPPET: UNCONFIRMED"),
+    stop_play=0.0875,                  # the plunger body's end stands this far over the track when locked: one eighth of a turn of M4 x 0.7 back from touching
+    plug=dict(pn="M-F04", pin=(3.5, 1.0), head=(5.2, 0.6)),   # printed black plug in the top of each plunger hole (hides the plunger's end from the exhaust seam)
+    # ---------------------------------------------------------------- pilot sleeve M-F02 (turned 6061, black anodise): centres the drum, seals the fresh air
+    pilot=dict(flange_r=(35.8, 39.1), flange_z=(8.5, 9.5), rim=((38.7, 39.1), 10.1), tube_r=(35.8, 37.0), foot_z=1.9,
+               bore_d=72.60, bore_tol="+0.05 / 0", bore_z=(1.9, 4.6), bore_chamfer=0.5, top_step=(36.6, 9.0),
+               flats_r=38.2, flats_at=(0.0, 120.0, 240.0)),
+    #   radial clearance on the hub's register 0.05 to 0.10; skirt wall 0.70; three flats pass the catches, then the sleeve is turned 60 deg
     # ---------------------------------------------------------------- drum columns (4, at r 51.2, angles kept)
-    col=dict(r=51.2, angles=(40.0, 125.0, 225.0, 310.0), split_z=17.0,
-             insert=dict(pn="94459A130", thread="M3 x 0.5", length=4.3, od=4.7, hole_d=4.0, hole_depth=5.0,
+    col=dict(r=51.2, angles=(40.0, 125.0, 225.0, 310.0), split_z=17.0, split_chamfer=0.3,
+             insert=dict(bp="BP-70", pn="94459A130", thread="M3 x 0.5", length=4.3, od=4.7, hole_d=4.0, hole_depth=5.0,
                          note="McMaster-Carr brass heat-set insert, straight. OD 4.7 is an estimate; hole 4.0 from a reseller: UNCONFIRMED (R13)"),
              head_d=8.4,                 # drum top: one plain round column dia 8.4 from the skin down to z 17.0 (no head block, no slot)
              sleeve=dict(d=5.0, bore=3.2, flange_d=6.6, flange_t=0.6, length=3.70),   # M-S01 r4: flanged, SUS304, length +-0.03
-             pocket=(7.0, 14.3),         # lower drum: pocket for head and flange from the deck underside: diameter, floor z
+             pocket=(7.0, 14.3),         # lower drum: pocket for head and flange from the deck underside: diameter, floor z (floor to joint face 2.70 +0 / -0.2)
              hole_d=5.3,                 # lower drum: hole for the sleeve's barrel above the pocket
-             stub_d=(9.4, 15.3, 8.4),    # lower drum stub: diameter up to z 15.3, then a cone to dia 8.4 at z 17.0
-             screw=dict(pn="91290A113", size="M3 x 8", head=(5.5, 3.0), key=2.5,
-                        note="McMaster-Carr black-oxide alloy steel socket head cap screw; alternate 18-8: 91292A112")),
+             stub_d=(9.4, 13.4, 8.4, 15.1),   # lower drum stub: dia 9.4 up to z 13.4, cone to dia 8.4 at z 15.1, dia 8.4 to z 17.0 [physics 8]
+             screw=dict(bp="BP-16", pn="91292A112", size="M3 x 8", head=(5.5, 3.0), key=2.5,
+                        note="McMaster-Carr 18-8 stainless socket head cap screw [brief 10.28 item 4]")),
+    # ---------------------------------------------------------------- for the drum top M-T01 (owned by the head / drum-top engineer)
+    index_mark=dict(angle=60.0, size=3.0, r=57.0),   # engraved triangle on the drum top's face: over the wide key block at the entry position [hands 6]
+    neck_foot=dict(relief_from_r=33.0, foot_R=3.5),  # brief 10.28 item 5
+    test_block=dict(pn="M-X08", size=(20.0, 15.0, 10.0), holes=((4.0, 5.0), (4.0, 5.0), (3.3, 4.7), (3.5, "through"))),   # practice piece [hands 11]
 )
 
 # r3 keys of params.P that r4 changes or deletes (for the model engineer's OVERRIDE / SUPERSEDED tables)
@@ -70,13 +93,20 @@ R3_CHANGED = dict(
     lug_r="(47.5, 55.5) -> R4['lug_r'] (54.0, 58.5), on a post and tongue",
     lug_z="(3.0, 4.2) -> R4['lug_z'] (5.3, 8.3)",
     lug_w_deg="20.0 -> (22.0, 16.0, 16.0): the block at 90 deg is the key",
-    hub_flange_r="54.0 -> 55.9 (base ring); the flange top line to (54.0, 0.27) is kept",
-    hub_rim_t="1.2 -> replaced by the bevelled base ring and its lip",
-    hooks="deleted (feet, webs, ring beam instead)",
-    seat_ribs="deleted (the ring beam's underside on the lug tops is the landing face and the down stop)",
+    hub_flange_top="((54.0, 0.27), (51.0, 1.23), (47.0, 3.7)) -> R4['flange_relief'] between the blocks; tongues at the blocks",
+    hub_flange_r="54.0 kept (rev A's 55.9 ring with lip is withdrawn)",
+    hub_rim_t="1.2 -> the flange edge with a 0.8 x 45 deg chamfer (R4['base_ring'])",
+    hub_rib="top z 3.2 -> R4['rib_top_z'] 0.9",
+    well_r="(35.45, 36.6): outside turned to r 36.25 from z 1.3 to 3.70 (R4['rim_reg'])",
+    hooks="deleted (feet, stop blocks, ring beam instead)",
+    seat_ribs="deleted",
     drum_press="0.5 -> not used (no pressing down to turn)",
-    seal_r="(35.5, 37.0) -> (35.9, 37.0)",
-    sleeve_tube="foot z 5.9 -> 6.9",
-    cols="head block and nut slot deleted; sleeve 5 x 9 -> flanged 5 x 3.70; screw M3 x 12 button -> M3 x 8 socket head; nut -> insert",
-    spanner="notch_r (48.0, 56.5) -> (48.0, 59.3); notch widths 21 deg -> 23 deg at 90, 17 deg at 205 and 330; opening dia 96 kept",
+    seal_r="deleted: no sponge ring (BP-42 deleted), no slip ring",
+    sleeve_flange="((35.8, 38.5), (8.5, 9.5)) -> R4['pilot'] flange r 35.8 to 39.1 with a rim",
+    sleeve_tube="((35.8, 37.0), (5.9, 8.5)) -> tube to z 1.9 with the pilot bore (R4['pilot']); the part is turned aluminium",
+    up14_snap="snap hooks -> R4['catches'] (rigid)",
+    cols="head block and nut slot deleted; sleeve 5 x 9 -> flanged 5 x 3.70; screw M3 x 12 button -> M3 x 8 socket head 91292A112; nut -> insert",
+    spanner="notches: 26 deg wide from r 44 to 51.8 (from 11 deg clockwise to 15 deg counter-clockwise of each block's centre), "
+            "then 17 deg (23 at the key) from r 51.8 to 59.3; opening dia 96 kept [review F13]",
+    g1="colour: black sheet; outer r 54.0 -> 53.7",
 )

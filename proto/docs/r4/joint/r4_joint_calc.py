@@ -32,7 +32,7 @@ INP = dict(
     W_above=45.0 + 0.15 * 9.81 * 3,   # N above the feet: plus drum, hat, motor, wheel, fan board (0.15 kg) at the same shock [arch 3.7]
     W_static=1.374 * 9.81,        # N: the heaviest lower lid (4.0 mm glass), no shock [params lid_mass_t4]
     F_side=50.0,                  # N sideways on the head [brief 10.17 item 1]
-    z_push=46.0,                  # height of the sideways push: mid height of the head (z 37.0 to 54.6)
+    z_push=54.6,                  # height of the sideways push: the head's top [brief 10.28 item 1; review F5]
     T_abuse=5.0,                  # N m at the hard stop without damage [brief 10.19 item 1]
     W_upper=0.218 * 9.81,         # N: the upper lid's own weight (218 g, out/checks_p1.json mass rows)
     # nylon MJF PA12 [brief 10.15; arch 3.7; R1]
@@ -57,167 +57,170 @@ WL = min(R4["lug_w_deg"])                                           # the narrow
 pl = R4["plunger"]
 K_PL = (pl["f_comp"] - pl["f_ext"]) / pl["travel"]                # N/mm per plunger
 ZTR = P["hub_top_z"]
-C_TRACK = ZTR - (R4["boss"][2] - R4["plunger_set"] - pl["travel"])  # ball compression on the track
-C_POCKET = C_TRACK - R4["dimple"][1]                              # in the detent pocket
+DT = R4["detent"]
+C_TRACK = pl["travel"] - R4["stop_play"]                          # ball pushed in on the track: the body stands stop_play over the track ('rigid' setting)
+DROP = DT["rest"] * tan(radians(DT["flank_deg"])) - pl["ball_d"] / 2 * (1.0 / cos(radians(DT["flank_deg"])) - 1.0)   # ball tip below the track at its rest place on the flank
+C_POCKET = C_TRACK - DROP                                         # pushed in on the detent flank, locked
 R_P = R4["track_r"] / 1000.0
 band = (R4["foot_r"][0] + R4["foot_chamfer"], R4["lug_r"][1] - R4["lug_edge_chamfer"])   # seat band r 55.2 to 57.9
 R_F = 0.5 * (band[0] + band[1]) / 1000.0
-R_R = 0.5 * (R4["slip_ring"][0] + P["well_r"][1]) / 1000.0        # slip ring on the rim
-RAMP = degrees(atan(R4["ramp_drop"] / (R4["track_r"] * (sin(radians(R4["ramp_deg"][1])) - sin(radians(R4["ramp_deg"][0]))))))
-Rd, hd, _ = R4["dimple"]
-GAMMA = degrees(asin(sqrt(2 * Rd * hd - hd * hd) / Rd))            # steepest slope of the pocket, at its mouth
+RAMP = degrees(atan((ZTR - R4["ramp_low_z"]) / (R4["track_r"] * (sin(radians(R4["ramp_deg"][1])) - sin(radians(R4["ramp_deg"][0]))))))
+GAMMA = DT["flank_deg"]                                           # the detent's flank: the ball climbs it to unlock
+Z_SEAT = R4["lug_z"][0]
+Z_TOP = 54.6                                                      # the head's top [brief 10.28 item 1 names it]
+LIMIT_RT, LIMIT_HOT = 1.0, 1.3                                    # N m [brief 10.28 item 1]
 
 
-def f_plunger(c):
-    """Force of one plunger at compression c (mm); 0 if the ball does not touch."""
-    return 0.0 if c <= 0 else pl["f_ext"] + K_PL * min(c, pl["travel"])
-
-
-def seal_force(grade="soft", squeeze=None):
-    """Sponge ring 3.2 thick between the sleeve foot and the slip ring: force at a given squeeze (mm), linear in the squeeze
-    about the 25 % value (est.)."""
-    r0, r1 = R4["seal_r"]
-    area = pi * (r1 ** 2 - r0 ** 2)
-    gap = R4["sleeve_foot_z"] - ZTR - R4["slip_ring"][2]
-    sq = (3.2 - gap) if squeeze is None else squeeze
-    return max(0.0, area * INP["sponge_kPa"][grade] / 1000.0 * (sq / 3.2) / 0.25), area, gap, sq
+def f_plunger(c, scale=1.0):
+    """Force of one plunger with its ball pushed in c (mm); 0 if the ball does not touch. scale: spring scatter."""
+    return 0.0 if c <= 0 else scale * (pl["f_ext"] + K_PL * min(c, pl["travel"]))
 
 
 # ============================================================================================ A. preload
 def sec_preload():
-    out("== A. PRELOAD (drum pushed up against the three lugs) ==")
-    out("  plunger %s (UNCONFIRMED data): %.1f N extended, %.1f N compressed, travel %.1f mm -> rate %.2f N/mm each" % (pl["pn"], pl["f_ext"], pl["f_comp"], pl["travel"], K_PL))
-    out("  ball compression: %.2f mm on the track, %.2f mm in the pocket (body end flush with the boss face, boss face %.2f over the track)" % (
-        C_TRACK, C_POCKET, R4["boss"][2] - ZTR))
-    Fs, area, gap, sq = seal_force("soft")
-    Fm = seal_force("medium")[0]
-    out("  seal: sponge ring r %.1f to %.1f (%.0f mm2), 3.2 thick in a %.2f gap: squeeze %.2f mm (%.0f %%): %.1f N with soft sponge, %.1f N with medium (est.)" % (
-        R4["seal_r"][0], R4["seal_r"][1], area, gap, sq, 100 * sq / 3.2, Fs, Fm))
-    # tolerance chain of the ball's compression: printed step foot top -> boss face; hub lug underside -> track; setting; pocket depth; nose
-    chain = [("printed step, foot top to boss face (%.2f)" % (R4["foot_z"][1] - R4["boss"][2]), INP["tol_print"][0], INP["tol_print"][1]),
-             ("hub, lug underside to track (machined)", 0.05, 0.05), ("plunger set flush by eye and straight edge", 0.10, 0.10),
-             ("pocket depth", 0.03, 0.03), ("ball's stand-out (plunger maker, est.)", 0.05, 0.05)]
-    likely = sqrt(sum(a * a for _, a, _ in chain))
-    worst = sum(b for _, _, b in chain)
-    for n, a, b in chain:
-        out("    tolerance: %-52s likely +-%.2f   worst +-%.2f" % (n, a, b))
-    out("    ball compression in the pocket: %.2f nominal; likely %.2f to %.2f (root sum of squares +-%.2f); worst %.2f to %.2f (straight sum +-%.2f)" % (
-        C_POCKET, C_POCKET - likely, C_POCKET + likely, likely, C_POCKET - worst, C_POCKET + worst, worst))
-    rows = []
-    for name, c in (("nominal", C_POCKET), ("likely low", C_POCKET - likely), ("likely high", C_POCKET + likely), ("worst low", C_POCKET - worst), ("worst high", C_POCKET + worst)):
-        fp = 3 * f_plunger(c)
-        rows.append((name, c, fp))
-    # seal tolerance: sleeve (print) + foot-to-land (print) + hub
-    sl_likely, sl_worst = sqrt(2 * INP["tol_print"][0] ** 2 + 0.07 ** 2), 2 * INP["tol_print"][1] + 0.1
-    out("    seal squeeze: %.2f nominal; likely %.2f to %.2f; worst %.2f to %.2f (two prints and the hub)" % (sq, sq - sl_likely, sq + sl_likely, sq - sl_worst, sq + sl_worst))
-    out("  %-12s %12s %14s %16s %16s %18s" % ("case", "ball comp.", "3 plungers N", "seal soft N", "total soft N", "total medium N"))
+    out("== A. PRELOAD (drum pushed up against the three lugs by the three plungers; revision B: no sponge) ==")
+    out("  plunger %s (UNCONFIRMED data): %.1f N at first touch, %.1f N pushed flush, travel %.1f mm -> rate %.2f N/mm each" % (pl["pn"], pl["f_ext"], pl["f_comp"], pl["travel"], K_PL))
+    out("  setting ('rigid', brief 10.28 item 1): body turned in until it touches the tongue with the drum locked, then back one eighth of a turn = %.4f mm" % R4["stop_play"])
+    out("  ball pushed in: %.4f mm on the track, %.4f mm on the detent flank (tip %.3f below the track at the rest place %.2f past the flank's edge)" % (C_TRACK, C_POCKET, DROP, DT["rest"]))
+    out("  travel left before the ball is solid: %.4f mm on the track (the body touches the tongue first: the ball cannot bottom)" % (pl["travel"] - C_TRACK))
     tab = []
-    for (name, c, fp), dsq in zip(rows, (0.0, -sl_likely, sl_likely, -sl_worst, sl_worst)):
-        fs = seal_force("soft", sq + dsq)[0]
-        fm = seal_force("medium", sq + dsq)[0]
-        out("  %-12s %12.2f %14.1f %16.1f %16.1f %18.1f" % (name, c, fp, fs, fp + fs, fp + fm))
-        tab.append((name, round(c, 3), round(fp, 2), round(fs, 2), round(fp + fs, 2), round(fp + fm, 2)))
-    RES["preload"] = dict(rows=tab, k=K_PL, c_track=C_TRACK, c_pocket=C_POCKET, seal_soft=Fs, seal_medium=Fm, likely=likely, worst=worst)
-    out("  trim: one quarter turn of a plunger (M4 x 0.7) moves it 0.175 mm = %.2f N each, %.1f N for three" % (0.175 * K_PL, 3 * 0.175 * K_PL))
-    out("  'rigid' setting: every plunger half a turn in from flush (body 0.35 proud, 0.10 over the track): pocket compression %.2f, three plungers %.1f N, "
-        "down-stop play 0.10 on steel" % (C_POCKET + 0.35, 3 * f_plunger(C_POCKET + 0.35)))
-    return Fs, Fm
+    out("  %-44s %10s %12s %14s" % ("case", "ball in", "one plunger", "three, N"))
+    for name, c, sc in (("nominal", C_POCKET, 1.0), ("spring 20 % weak (est. scatter)", C_POCKET, 0.8), ("spring 20 % strong", C_POCKET, 1.2),
+                        ("set one sixteenth of a turn too far back", C_POCKET - 0.044, 1.0), ("ball at the flank's top (stop 0.45 early)", C_POCKET + DROP - 0.03, 1.0),
+                        ("ball at the flank's foot (stop 0.45 late)", C_POCKET - 0.12, 1.0)):
+        f = f_plunger(c, sc)
+        out("  %-44s %10.3f %12.2f %14.1f" % (name, c, f, 3 * f))
+        tab.append((name, round(c, 4), round(f, 2), round(3 * f, 2)))
+    out("  the printed step from the foot's top to the boss face is no longer in this chain: the body is set against the hub itself")
+    RES["preload"] = dict(rows=tab, k=K_PL, c_track=C_TRACK, c_locked=C_POCKET, drop=DROP)
+    return 0.0, 0.0
 
 
 # ============================================================================================ B. torque
-def torque(fp_each_track, fp_each_pocket, f_seal, mu):
-    mu_s, mu_b, mu_r = mu
+def torque(sc, mu, c_tr=None, c_dk=None):
+    mu_s, mu_b, _ = mu
     W = INP["W_upper"]
-    n_tr = max(0.0, 3 * fp_each_track + f_seal - W)
-    n_pk = max(0.0, 3 * fp_each_pocket + f_seal - W)
+    ft = f_plunger(C_TRACK if c_tr is None else c_tr, sc)
+    fd = f_plunger(C_POCKET if c_dk is None else c_dk, sc)
+    n_tr = max(0.0, 3 * ft - W)
+    n_dk = max(0.0, 3 * fd - W)
     phi = degrees(atan(mu_b))
-    t_free = max(0.0, f_seal - W) * mu_s * R_F + f_seal * mu_r * R_R            # feet rubbing under the lugs by the seal's push only
-    t_lock = n_tr * mu_s * R_F + 3 * fp_each_track * R_P * tan(radians(RAMP + phi)) + f_seal * mu_r * R_R
-    t_track = n_tr * mu_s * R_F + 3 * fp_each_track * R_P * mu_b + f_seal * mu_r * R_R
-    t_unlock = n_pk * mu_s * R_F + 3 * fp_each_pocket * R_P * tan(radians(GAMMA + phi)) + f_seal * mu_r * R_R
-    t_detent = 3 * fp_each_pocket * R_P * tan(radians(GAMMA + phi))
-    return t_free, t_lock, t_track, t_unlock, t_detent, n_pk
+    t_lock = n_tr * mu_s * R_F + 3 * ft * R_P * tan(radians(RAMP + phi))
+    t_track = n_tr * mu_s * R_F + 3 * ft * R_P * mu_b
+    t_unlock = n_dk * mu_s * R_F + 3 * fd * R_P * tan(radians(GAMMA + phi))
+    t_detent = 3 * fd * R_P * tan(radians(GAMMA + phi))
+    pull = 3 * fd * tan(radians(max(0.0, GAMMA - phi)))           # tangential force of the three balls pushing the drum onto its stop, N at the track radius
+    return t_lock, t_track, t_unlock, t_detent, pull, n_dk
 
 
 def sec_torque(Fs, Fm):
     out("\n== B. TWIST TORQUE (N m) ==")
-    out("  radii: seat band r %.1f to %.1f (mean %.2f); ball track r %.1f; slip ring on the rim r %.2f" % (band[0], band[1], R_F * 1000, R_P * 1000, R_R * 1000))
-    out("  ramp %.1f deg (%.2f mm over %.0f deg of turn); pocket: sphere R%.1f, %.2f deep, steepest slope %.1f deg at its mouth, mouth dia %.2f" % (
-        RAMP, R4["ramp_drop"], R4["ramp_deg"][1] - R4["ramp_deg"][0], Rd, hd, GAMMA, 2 * sqrt(2 * Rd * hd - hd * hd)))
-    out("  T lock   = N seat x mu seat x r seat + F plungers x r track x tan(ramp + ball friction angle) + F seal x mu x r rim")
-    out("  T unlock = the same with the pocket's steepest slope in place of the ramp")
+    out("  radii: seat band r %.1f to %.1f (mean %.2f); ball track r %.1f. No sponge and no slip ring any more: the pilot sleeve carries no load while turning" % (band[0], band[1], R_F * 1000, R_P * 1000))
+    out("  ramp %.2f deg (%.2f mm over %.0f deg of turn); detent flank %.0f deg, %.1f long" % (RAMP, ZTR - R4["ramp_low_z"], R4["ramp_deg"][1] - R4["ramp_deg"][0], GAMMA, DT["flank_len"]))
+    out("  T lock   = N seat x mu seat x r seat + F plungers x r track x tan(ramp + ball friction angle)")
+    out("  T unlock = the same with the detent flank in place of the ramp. Free turn before the ramp: the drum's own weight only, under 0.02 N m")
+    out("  limits [brief 10.28 item 1]: %.1f N m at room temperature, %.1f N m dry at 100 C" % (LIMIT_RT, LIMIT_HOT))
     tab = []
-    cases = [("nominal, soft sponge", C_TRACK, C_POCKET, Fs), ("nominal, medium sponge", C_TRACK, C_POCKET, Fm),
-             ("likely low (ball -0.20, seal low)", C_TRACK - 0.20, C_POCKET - 0.20, 0.7 * Fs), ("likely high (ball +0.20, seal high, medium)", C_TRACK + 0.20, C_POCKET + 0.20, 1.3 * Fm),
-             ("trimmed -1/4 turn, soft sponge", C_TRACK - 0.175, C_POCKET - 0.175, Fs), ("'rigid' +1/2 turn, soft sponge", C_TRACK + 0.35, C_POCKET + 0.35, Fs)]
-    out("  %-44s %-9s %7s %7s %7s %8s %8s %8s" % ("case", "state", "free", "lock", "slide", "unlock", "detent", "N seat"))
-    for name, ct, cp, fs in cases:
+    cases = [("nominal", 1.0, None, None), ("spring 20 % strong", 1.2, None, None), ("spring 20 % weak", 0.8, None, None),
+             ("set a quarter turn back instead of an eighth", 1.0, C_TRACK - 0.0875, C_POCKET - 0.0875)]
+    out("  %-44s %-9s %7s %7s %8s %8s %9s %8s" % ("case", "state", "lock", "slide", "unlock", "detent", "pull, N", "N seat"))
+    for name, sc, ct, cd in cases:
         for st, mu in INP["mu"].items():
-            t = torque(f_plunger(ct), f_plunger(cp), fs, mu)
-            flag = "" if (0.3 <= t[3] <= 0.8 and t[1] <= 0.8) else "  <-- outside 0.3 to 0.8"
-            out("  %-44s %-9s %7.2f %7.2f %7.2f %8.2f %8.2f %8.1f%s" % (name, st, t[0], t[1], t[2], t[3], t[4], t[5], flag))
+            t = torque(sc, mu, ct, cd)
+            lim = LIMIT_HOT if st == "dry_100C" else LIMIT_RT
+            flag = "" if max(t[0], t[2]) <= lim else "  <-- over %.1f" % lim
+            out("  %-44s %-9s %7.2f %7.2f %8.2f %8.2f %9.1f %8.1f%s" % (name, st, t[0], t[1], t[2], t[3], t[4], t[5], flag))
             tab.append((name, st) + tuple(round(x, 3) for x in t))
     RES["torque"] = tab
-    # the detent's force
-    fp = f_plunger(C_POCKET)
-    for st, mu in INP["mu"].items():
-        phi = degrees(atan(mu[1]))
-        out("  detent, %-9s: tangential force to leave the pockets %.1f N at r %.1f (three balls, %.2f N each pressing down); it pulls the drum into the stop with up to %.1f N" % (
-            st, 3 * fp * tan(radians(GAMMA + phi)), R_P * 1000, fp, 3 * fp * tan(radians(max(0.0, GAMMA - phi)))))
-    # the physical limit behind the brief's two numbers
-    out("  why 25 N and 0.8 N m meet only when the faces are not both dry and hot: friction alone under N = 25 N at r %.1f is %.2f N m at mu 0.40, %.2f at 0.30, %.2f at 0.12" % (
-        R_F * 1000, 25 * 0.40 * R_F, 25 * 0.30 * R_F, 25 * 0.12 * R_F))
+    # with PTFE grease on the three seat faces only (care step): seat friction 0.12, balls dry
+    for st, mu in (("seats greased, 20 C", (0.12, 0.12, 0)), ("seats greased, 100 C", (0.12, 0.15, 0))):
+        t = torque(1.2, mu)
+        out("  spring 20 %% strong, %-22s lock %.2f, unlock %.2f" % (st + ":", t[0], t[2]))
     # Hertz pressure of the ball on the anodised track
     Es = 1.0 / ((1 - 0.3 ** 2) / 200e3 + (1 - 0.33 ** 2) / 69e3)
-    for nm, F, Reff in (("on the flat track", f_plunger(C_TRACK), pl["ball_d"] / 2), ("in the pocket (R3 against R1.25)", f_plunger(C_POCKET), 1.0 / (1.0 / (pl["ball_d"] / 2) - 1.0 / Rd))):
-        p0 = (6 * F * Es ** 2 / (pi ** 3 * Reff ** 2)) ** (1.0 / 3.0)
-        out("  ball contact %s: %.1f N, Hertz peak pressure %.0f MPa (est.; 6061-T6 starts to yield under the surface at about 1.6 x 240 = 380 MPa)" % (nm, F, p0))
-        RES["hertz_" + nm.split()[0] + "_" + nm.split()[-1]] = p0
+    F = f_plunger(C_TRACK)
+    p0 = (6 * F * Es ** 2 / (pi ** 3 * (pl["ball_d"] / 2) ** 2)) ** (1.0 / 3.0)
+    out("  ball on the flat track: %.1f N, Hertz peak pressure %.0f MPa (est.): the balls polish a bright line on each tongue" % (F, p0))
+    RES["hertz_track"] = p0
+    # the detent's window
+    lh = DT["flank_len"] * cos(radians(DT["flank_deg"]))
+    s_min = pl["ball_d"] / 2 * tan(radians(DT["flank_deg"] / 2))
+    incl = radians(180.0 - DT["flank_deg"] - DT["back_deg"])
+    s_max = lh - (pl["ball_d"] / 2 / sin(incl / 2)) * sin(radians((DT["back_deg"] - DT["flank_deg"]) / 2))
+    out("  detent window: the ball's centre is wholly on the flank from %.2f to %.2f mm past the flank's top edge; rest place %.2f: room %.2f before, %.2f after "
+        "(stop tolerance of the prints: likely +-0.20, worst +-0.35)" % (s_min, s_max, DT["rest"], DT["rest"] - s_min, s_max - DT["rest"]))
+    RES["detent_window"] = (round(s_min, 3), round(s_max, 3))
 
 
-# ============================================================================================ C. tilt
+# ============================================================================================ C. tilt, sideways, carrying
 def sec_tilt(Fs):
-    out("\n== C. SIDEWAYS PUSH ON THE HEAD: when does the drum start to tilt, and how far can it go ==")
+    out("\n== C. PUSH ON THE HEAD'S TOP (z %.1f), SIDEWAYS LOCATION, CARRYING ==" % Z_TOP)
     A = R4["lug_angles"]
     rf = R_F * 1000
     feet = [(rf * cos(radians(a)), rf * sin(radians(a))) for a in A]
     pls = [(R4["track_r"] * cos(radians(a)), R4["track_r"] * sin(radians(a))) for a in A]
-    fp = f_plunger(C_POCKET)
-    arm = INP["z_push"] - R4["lug_z"][0]
+    arm = Z_TOP - Z_SEAT
     worst = None
-    for i in range(3):
-        a, b = feet[i], feet[(i + 1) % 3]                # the two feet that stay in contact
-        c = feet[(i + 2) % 3]
-        nx, ny = -(b[1] - a[1]), (b[0] - a[0])
-        L = math.hypot(nx, ny)
-        nx, ny = nx / L, ny / L
-        if (c[0] - a[0]) * nx + (c[1] - a[1]) * ny < 0:
-            nx, ny = -nx, -ny                             # normal pointing to the foot that opens
-        d = lambda p: (p[0] - a[0]) * nx + (p[1] - a[1]) * ny    # noqa: E731
-        m = sum(fp * d(p) for p in pls) + (Fs - INP["W_upper"]) * d((0.0, 0.0))      # N mm restoring moment about the pivot line
-        d_stop = d((R4["beam"][0][0] + 0.6) * cos(radians(A[(i + 2) % 3])) if False else (57.9 * cos(radians(A[(i + 2) % 3])), 57.9 * sin(radians(A[(i + 2) % 3]))))
-        row = (A[i], A[(i + 1) % 3], A[(i + 2) % 3], d((0, 0)), m / 1000.0, m / arm, d_stop)
-        out("  pivot on the feet at %3.0f and %3.0f deg (line %.1f mm from the axis); the foot at %3.0f opens: holding moment %.2f N m = %.1f N at the head (z %.0f, arm %.1f mm); down stop %.0f mm from the line" % (
-            row[0], row[1], row[3], row[2], row[4], row[5], INP["z_push"], arm, row[6]))
-        if worst is None or row[4] < worst[4]:
-            worst = row
-    M = INP["F_side"] * arm / 1000.0
-    out("  the 50 N push is %.2f N m about the seat plane (z %.1f). The smallest holding moment is %.2f N m (%.1f N at the head)." % (M, R4["lug_z"][0], worst[4], worst[5]))
-    dn = R4["beam"][1] - R4["lug_z"][1]
-    for nm, dd in (("nominal", dn), ("least, worst print", max(0.05, dn - INP["tol_print"][1] - 0.05)), ("most, worst print", dn + INP["tol_print"][1] + 0.05)):
-        tilt = dd / worst[6]
-        out("  beyond that the drum tilts until the ring beam meets the lug top: play %.2f mm (%s) = %.2f deg = %.2f mm sideways at the head's top (z 54.6)" % (
-            dd, nm, degrees(tilt), tilt * (54.6 - R4["lug_z"][0])))
-    f_stop = (M - worst[4]) * 1000.0 / worst[6]
-    out("  at 50 N the down stop then carries %.0f N (nylon on the lug top, %.0f mm2: %.1f MPa) and each of the two feet up to %.0f N" % (
-        f_stop, 1.3 * radians(WL) * 57.25, f_stop / (1.3 * radians(WL) * 57.25), (f_stop + 3 * fp + Fs) / 2))
-    out("  with the 'rigid' setting the play is 0.10 mm on the steel plunger bodies: %.2f deg, %.2f mm at the head's top" % (degrees(0.10 / (worst[3] + R4["track_r"])), 0.10 / (worst[3] + R4["track_r"]) * (54.6 - R4["lug_z"][0])))
-    # what the lid on a pan can pass on
-    Wlid = (1.194 + 0.218) * 9.81
-    out("  on a pan the whole lid (%.1f N) slides at mu x W = %.1f N (mu 0.6) to %.1f N (mu 1.0), or tips about the rim at about %.1f N (10 in pan, r 128, push at 119 mm above the seat):" % (
-        Wlid, 0.6 * Wlid, Wlid, Wlid * 128.0 / 119.0))
-    out("  so a lid that only sits on a pan cannot pass more than about %.0f N sideways to the joint; the 50 N case needs the rim to be held." % (Wlid * 128.0 / 119.0))
-    RES["tilt"] = dict(hold_Nm=worst[4], hold_N_at_head=worst[5], lever=worst[6], M50=M)
+    for sc_name, sc in (("nominal", 1.0), ("spring 20 % weak", 0.8)):
+        fp = f_plunger(C_POCKET, sc)
+        for i in range(3):
+            a, b = feet[i], feet[(i + 1) % 3]                # the two feet that stay in contact
+            c = feet[(i + 2) % 3]
+            nx, ny = -(b[1] - a[1]), (b[0] - a[0])
+            L = math.hypot(nx, ny)
+            nx, ny = nx / L, ny / L
+            if (c[0] - a[0]) * nx + (c[1] - a[1]) * ny < 0:
+                nx, ny = -nx, -ny                             # normal pointing to the foot that opens
+            d = lambda p: (p[0] - a[0]) * nx + (p[1] - a[1]) * ny    # noqa: E731
+            m = sum(fp * d(p) for p in pls) - INP["W_upper"] * d((0.0, 0.0))      # N mm holding moment about the pivot line, lid upright on a pan
+            d_stop = d(pls[(i + 2) % 3])                      # the down stop = the plunger body at the opening claw
+            row = (A[i], A[(i + 1) % 3], A[(i + 2) % 3], d((0, 0)), m / 1000.0, m / arm, d_stop, sc_name)
+            if sc == 1.0:
+                out("  pivot on the feet at %3.0f and %3.0f deg (line %.1f mm from the axis); the foot at %3.0f opens: holding moment %.2f N m = %.1f N at the head's top (arm %.1f mm); down stop %.1f mm from the line" % (
+                    row[0], row[1], row[3], row[2], row[4], row[5], arm, row[6]))
+            if sc == 1.0 and (worst is None or row[4] < worst[4]):
+                worst = row
+            if sc != 1.0 and row[0] == worst[0]:
+                out("  %s: %.2f N m = %.1f N at the head's top" % (sc_name, row[4], row[5]))
+    out("  TILT: no movement up to %.1f N at the head's top (lead's rule: 20 N). Past that the drum tilts until the plunger body meets the tongue:" % worst[5])
+    p = R4["stop_play"]
+    tilt = p / worst[6]
+    d_tilt = tilt * arm
+    out("    play %.4f mm at the stop (r %.1f), %.1f mm from the pivot line: %.3f deg = %.3f mm sideways at the head's top" % (p, R4["track_r"], worst[6], degrees(tilt), d_tilt))
+    M50 = INP["F_side"] * arm / 1000.0
+    f_stop = (M50 - worst[4]) * 1000.0 / worst[6]
+    a_body = pi * (2.0 ** 2 - 1.25 ** 2) - 1.2
+    out("    at 50 N (%.2f N m) the stop carries %.0f N: steel on aluminium, %.1f mm2: %.1f MPa; the boss on its pad gives about %.3f mm more (est.)" % (M50, f_stop, a_body, f_stop / a_body, 0.14 * (1.3 / 2.1) ** 3 * f_stop / 17.0))
+    d_boss = 0.14 * (1.3 / 2.1) ** 3 * f_stop / 17.0 * arm / worst[6]
+    q = R4["pilot"]
+    c_lo = (q["bore_d"] - R4["rim_reg"]["d"]) / 2.0
+    c_hi = c_lo + 0.05
+    out("  SIDEWAYS: the pilot sleeve on the hub's register: radial clearance %.2f to %.2f mm (bore dia %.2f %s on dia %.2f %s), the same hot (both aluminium)" % (
+        c_lo, c_hi, q["bore_d"], q["bore_tol"], R4["rim_reg"]["d"], R4["rim_reg"]["tol"]))
+    for st, mu in INP["mu"].items():
+        n = 3 * f_plunger(C_POCKET) - INP["W_upper"]
+        out("    inside that clearance only seat friction holds: %-9s %.1f N" % (st, n * mu[0]))
+    out("  HEAD'S TOP AT 50 N, all causes: tilt %.3f + boss %.3f + pilot %.2f to %.2f = %.2f to %.2f mm (lead's rule: 0.15)" % (
+        d_tilt, d_boss, c_lo, c_hi, d_tilt + d_boss + c_lo, d_tilt + d_boss + c_hi))
+    out("    revision A at its 'rigid' setting: 0.36 to 0.62 mm (physics review row 16)")
+    dT = c_lo / (23e-6 * R4["rim_reg"]["d"] / 2.0)
+    out("  a cold sleeve on a hot hub: the fit closes when the hub is %.0f K warmer than the sleeve (least clearance); it frees itself as the thin skirt warms" % dT)
+    # leak through the pilot fit
+    for c in (c_lo, c_hi):
+        Lf = ZTR - q["foot_z"] - q["bore_chamfer"] - R4["rim_reg"]["chamfer"]
+        Q = pi * R4["rim_reg"]["d"] / 1000 * (c / 1000) ** 3 * 80.0 / (12 * 1.85e-5 * Lf / 1000.0) * 1000.0
+        out("    leak through the fit at %.2f clearance, 80 Pa, %.1f mm long: %.3f l/s = %.1f %% of 3.4 l/s (centred; up to 2.5 times off centre)" % (c, Lf, Q, 100 * Q / 3.4))
+    # carrying the lid by its head, tilted: the lower lid hangs from the joint
+    Wl = INP["W_static"]
+    out("  CARRYING by the head, lid tilted (90 deg = glass upright); lower lid %.1f N, its centre of mass 48 mm under the seat plane (est.; range 35 to 65):" % Wl)
+    fp3 = 3 * f_plunger(C_POCKET)
+    for th in (30.0, 45.0, 60.0, 90.0):
+        hold = (fp3 + Wl * cos(radians(th))) * worst[3] / 1000.0
+        dem = [Wl * sin(radians(th)) * h / 1000.0 for h in (35.0, 48.0, 65.0)]
+        out("    %2.0f deg: tilting moment %.2f / %.2f / %.2f N m against %.2f N m of hold -> %s; sideways %.1f N on the pilot (hard)" % (
+            th, dem[0], dem[1], dem[2], hold, "holds" if hold > dem[2] else ("holds at 48, opens by the stop's play at 65" if hold > dem[1] else "opens by the stop's play"), Wl * sin(radians(th))))
+    RES["tilt"] = dict(hold_Nm=worst[4], hold_N_at_top=worst[5], lever=worst[6], M50=M50, d_tilt=d_tilt, d_boss=d_boss, pilot=(c_lo, c_hi),
+                       top_50N=(d_tilt + d_boss + c_lo, d_tilt + d_boss + c_hi), stop_N=f_stop)
     return worst
 
 
@@ -247,20 +250,20 @@ def sec_strength(Fs):
     # 3 skin as a ring plate between the neck's foot and the cap band [arch 3.7 formula; Timoshenko plate with a rigid central plug, clamped rim]
     k_tab = [(1.25, 0.115), (1.5, 0.220), (2.0, 0.405), (3.0, 0.703)]
     a_o = 56.0
-    for fil, t, tag in ((5.0, 1.5, "definition (R5 foot, 1.5 skin)"), (P["up14"]["foot_R"], 1.5, "r3 model (R%.0f foot, 1.5 skin)" % P["up14"]["foot_R"]),
-                        (P["up14"]["foot_R"], 1.30, "r3 model with the 0.30 relief of REVIEW R-3 under the foot (skin 1.30 at r 30)")):
+    for fil, t, tag in ((3.5, 1.5, "brief 10.28 item 5 (R3.5 foot, 1.5 skin)"), (3.5, 1.8, "the same with the skin 1.8 at the foot"),
+                        (P["up14"]["foot_R"], 1.30, "r3 model (R%.0f foot, 0.30 relief under it: skin 1.30)" % P["up14"]["foot_R"])):
         b_i = 28.0 + fil
         ratio = a_o / b_i
         kk = next(k0 + (k1 - k0) * (ratio - r0) / (r1 - r0) for (r0, k0), (r1, k1) in zip(k_tab, k_tab[1:]) if r0 <= ratio <= r1)
         row("drum-top skin, ring plate", "lift", "bending at the neck's foot, %s, k %.3f" % (tag, kk), kk * Wa / t ** 2, INP["s_shock"],
-            "outside this definition: for the lead" if t < 1.5 or fil < 5 else "")
+            "outside this definition (M-T01): for the lead")
         # sideways: plate with a rigid hub under a moment, rim fixed (Roark, trunnion loading): sigma = beta M / (a t^2)
         bt_tab = [(0.3, 2.947), (0.4, 2.062), (0.5, 1.489), (0.6, 1.067), (0.7, 0.731)]      # recalled from Roark, not re-opened: est.
         ba = b_i / a_o
         beta = next(k0 + (k1 - k0) * (ba - r0) / (r1 - r0) for (r0, k0), (r1, k1) in zip(bt_tab, bt_tab[1:]) if r0 <= ba <= r1)
         m_skin = INP["F_side"] * (INP["z_push"] - 26.3)
         row("drum-top skin, ring plate", "side 50 N", "bending at the neck's foot, %s, beta %.2f (est.)" % (tag, beta), beta * m_skin / (a_o * t ** 2), INP["s_shock"],
-            "outside this definition: for the lead" if t < 1.5 or fil < 5 else "")
+            "outside this definition (M-T01): for the lead")
     # 4 cap band as a ring on four columns [arch 3.7]
     I_band = 5.5 * 5.0 ** 3 / 12 - 2.7 * 2.2 ** 3 / 12
     c = P["cols"]
@@ -276,7 +279,7 @@ def sec_strength(Fs):
     row("column, nylon over the pocket (%.1f thick)" % t_roof, "lift", "shear round dia %.1f" % C["pocket"][0], Wa / 4 / (pi * C["pocket"][0] * t_roof), INP["s_shock"] * 0.58)
     a_stub = pi * (C["stub_d"][0] ** 2 - C["pocket"][0] ** 2) / 4
     row("column stub wall dia %.1f / %.1f" % (C["stub_d"][0], C["pocket"][0]), "lift", "tension", Wa / 4 / a_stub, INP["s_shock"])
-    row("column screw M3 (stress area 5.03 mm2)", "lift", "tension added to the clamp load (against 12.9 proof 970 MPa)", Wa / 4 / 5.03, 970.0)
+    row("column screw M3 18-8 (stress area 5.03 mm2)", "lift + clamp 0.5 N m", "tension, clamp 833 N (K 0.2, est.) plus the lift (against proof 450 MPa)", (833.0 + Wa / 4) / 5.03, 450.0)
     m_col = INP["F_side"] * (INP["z_push"] - C["split_z"])
     lev = 2 * C["r"] * cos(radians(min(spans) / 2.0))
     row("columns, joint plane z 17", "side 50 N", "pull per column on the far side (N against 200 N), lever %.0f mm" % lev, m_col / lev / 2, 200.0)
@@ -300,7 +303,7 @@ def sec_strength(Fs):
     a_band = (band[1] - band[0]) * radians(WL) * R_F * 1000
     row("seat face foot / lug (%.1f mm2 each)" % a_band, "lift", "bearing", F1 / a_band, INP["s_shock"])
     row("seat face foot / lug", "static weight %.1f N" % INP["W_static"], "bearing, long term", INP["W_static"] / 3 / a_band, INP["s_long"])
-    n_pre = 3 * f_plunger(C_POCKET) + Fs - INP["W_upper"]
+    n_pre = 3 * f_plunger(C_POCKET) - INP["W_upper"]
     row("seat face foot / lug", "preload %.1f N" % n_pre, "bearing, permanent", n_pre / 3 / a_band, INP["s_long"])
     row("foot at its root", "preload %.1f N" % n_pre, "bending, permanent", 6 * (n_pre / 3) * arm_f / (bf * 3.0 ** 2), INP["s_long"])
     row("skirt wall above a foot", "preload %.1f N" % n_pre, "bending, permanent", 6 * (n_pre / 3) * e / (wl * t_w ** 2), INP["s_long"])
@@ -309,12 +312,23 @@ def sec_strength(Fs):
     dfoot = (n_pre / 3) * arm_f ** 3 / (3 * INP["E_creep"] * bf * 27.0 / 12)
     dcr = thc * (R4["wall_r"] - R_F * 1000) + dfoot
     out("    creep under the preload (%.1f N per foot, creep modulus %.0f MPa, est.): wall turns %.4f rad, foot bends %.4f mm: the seat band sinks %.3f mm; "
-        "three plungers lose %.1f N of %.1f N (%.0f %%). The neighbouring wall and the shelf are not counted: the real figure is smaller." % (
-            n_pre / 3, INP["E_creep"], thc, dfoot, dcr, 3 * dcr * K_PL, 3 * f_plunger(C_POCKET), 100 * 3 * dcr * K_PL / (3 * f_plunger(C_POCKET))))
+        "the plungers follow it (their bodies move with the drum). The neighbouring wall and the shelf are not counted: the real figure is smaller." % (
+            n_pre / 3, INP["E_creep"], thc, dfoot, dcr))
     RES["creep_mm"] = dcr
     # boss under the plunger: the plunger pushes up into the blind hole
-    a_boss = pi * (R4["boss_hole"][0] / 2) ** 2
-    row("plunger boss, blind end", "plunger fully compressed %.1f N" % pl["f_comp"], "bearing of the body's end (permanent)", pl["f_comp"] / a_boss, INP["s_long"])
+    # deck round the plunger boss: the physics review's own plate derivation gave 3.4 to 3.9 MPa for the 1.3 deck under 8.75 N (jp_calc row 23);
+    # a clamped plate's stress goes with 1 / t2 and its deflection with 1 / t3: scaled to the pad (deck 2.1 thick, dia 11)
+    t_pad = P["deck_top"][1][2] - R4["pad"][1]
+    fpk = f_plunger(C_TRACK)
+    row("deck pad round the plunger boss (%.1f thick)" % t_pad, "plunger %.1f N, permanent" % fpk, "plate bending at the boss, 3.9 MPa x (1.3 / t)2 x F / 8.75 (est.)", 3.9 * (1.3 / t_pad) ** 2 * fpk / 8.75, INP["s_long"])
+    row("deck, 1.3 thick, at the pad's edge", "plunger %.1f N, permanent" % fpk, "plate bending, about 0.45 of the boss-edge moment (est.)", 0.45 * 3.9 * fpk / 8.75, INP["s_long"])
+    row("plunger thread in the nylon (dia 3.5 hole, 8.2 long, half engaged)", "stop load 110 N (knock)", "shear of the nylon thread, area pi x 3.75 x 8.2 x 0.4", 110.0 / (pi * 3.75 * 8.2 * 0.4), INP["s_shock"] * 0.58)
+    out("    creep of the down stop's play (1,000 h hot, creep modulus %.0f MPa, est.): deck with the pad 0.18 x (1.3 / %.1f)3 = %.3f mm (rev A: 0.18), wall above the foot %.3f mm: play %.3f -> about %.2f mm if never re-set" % (
+        INP["E_creep"], t_pad, 0.18 * (1.3 / t_pad) ** 3, dcr, R4["stop_play"], R4["stop_play"] + 0.18 * (1.3 / t_pad) ** 3 + dcr))
+    RES["stop_play_after_creep"] = R4["stop_play"] + 0.18 * (1.3 / t_pad) ** 3 + dcr
+    # pilot sleeve
+    row("pilot fit, aluminium on aluminium (dia 72.5 x 0.9)", "side 50 N", "bearing on the projected area", INP["F_side"] / (72.5 * 0.9), INP["s_al"])
+    row("pilot sleeve's rim on the drum's land (nylon, dia 77.2 x 0.6)", "side 50 N", "bearing on the projected area", INP["F_side"] / (77.2 * 0.6), INP["s_shock"])
     # 7 hub: lug, post
     bl = radians(WL) * R4["lug_r"][0]
     arm_l = R_F * 1000 - R4["lug_r"][0]
@@ -326,13 +340,13 @@ def sec_strength(Fs):
     row("hub post (%.1f x %.1f, 6061)" % (tp, bp), "lift", "tension + bending, load %.2f mm from its mid plane" % arm_p, F1 / (tp * bp) + 6 * F1 * arm_p / (bp * tp ** 2), INP["s_al"])
     # 8 stop: abuse torque
     Ft = INP["T_abuse"] / R_F
-    a_stop = 3.0 * (R4["lug_r"][1] - R4["foot_r"][0])
+    a_stop = 3.0 * (R4["lug_r"][1] - R4["foot_r"][0] - 0.4)          # the lug's corner radius R1.0 takes 0.4 of the flank
     row("stop block on the lug's flank (%.1f mm2)" % a_stop, "5 N m on ONE block", "bearing", Ft / a_stop, INP["s_shock"])
     row("stop block on the lug's flank", "5 N m on three blocks", "bearing", Ft / 3 / a_stop, INP["s_shock"])
     h_web = P["deck_z0_outer"] - R4["foot_z"][1]
     t_web = radians(R4["web_w_deg"]) * R_F * 1000
     row("stop block as a rib from the wall (%.1f x %.1f)" % (t_web, h_web), "5 N m on ONE block", "bending (deck and ring beam not counted)", 6 * Ft * arm_f / (h_web * t_web ** 2), INP["s_shock"])
-    row("stop block as a rib from the wall", "0.8 N m twist, one block", "bending", 6 * (0.8 / R_F) * arm_f / (h_web * t_web ** 2), INP["s_shock"])
+    row("stop block as a rib from the wall", "1.3 N m twist, one block", "bending", 6 * (1.3 / R_F) * arm_f / (h_web * t_web ** 2), INP["s_shock"])
     # 9 sideways: shear at the joint
     row("lug end on the thick wall", "side 50 N on one lug", "bearing (3.0 x 8 mm projected)", INP["F_side"] / 24.0, INP["s_shock"])
     # 10 glass
@@ -358,7 +372,7 @@ def sec_strength(Fs):
 
 
 def main():
-    out("R4 JOINT CALCULATIONS")
+    out("R4 JOINT CALCULATIONS, REVISION B")
     Fs, Fm = sec_preload()
     sec_torque(Fs, Fm)
     sec_tilt(Fs)

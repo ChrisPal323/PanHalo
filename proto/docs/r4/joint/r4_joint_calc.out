@@ -1,90 +1,88 @@
-R4 JOINT CALCULATIONS
-== A. PRELOAD (drum pushed up against the three lugs) ==
-  plunger 85015A46 (UNCONFIRMED data): 4.0 N extended, 10.2 N compressed, travel 0.8 mm -> rate 7.75 N/mm each
-  ball compression: 0.35 mm on the track, 0.25 mm in the pocket (body end flush with the boss face, boss face 0.45 over the track)
-  seal: sponge ring r 35.9 to 37.0 (252 mm2), 3.2 thick in a 2.55 gap: squeeze 0.65 mm (20 %): 4.9 N with soft sponge, 9.8 N with medium (est.)
-    tolerance: printed step, foot top to boss face (1.15)           likely +-0.15   worst +-0.30
-    tolerance: hub, lug underside to track (machined)               likely +-0.05   worst +-0.05
-    tolerance: plunger set flush by eye and straight edge           likely +-0.10   worst +-0.10
-    tolerance: pocket depth                                         likely +-0.03   worst +-0.03
-    tolerance: ball's stand-out (plunger maker, est.)               likely +-0.05   worst +-0.05
-    ball compression in the pocket: 0.25 nominal; likely 0.05 to 0.45 (root sum of squares +-0.20); worst -0.28 to 0.78 (straight sum +-0.53)
-    seal squeeze: 0.65 nominal; likely 0.43 to 0.87; worst -0.05 to 1.35 (two prints and the hub)
-  case           ball comp.   3 plungers N      seal soft N     total soft N     total medium N
-  nominal              0.25           17.8              4.9             22.7               27.6
-  likely low           0.05           13.3              3.2             16.5               19.7
-  likely high          0.45           22.4              6.6             29.0               35.6
-  worst low           -0.28            0.0              0.0              0.0                0.0
-  worst high           0.78           30.1             10.2             40.3               50.5
-  trim: one quarter turn of a plunger (M4 x 0.7) moves it 0.175 mm = 1.36 N each, 4.1 N for three
-  'rigid' setting: every plunger half a turn in from flush (body 0.35 proud, 0.10 over the track): pocket compression 0.60, three plungers 25.9 N, down-stop play 0.10 on steel
+R4 JOINT CALCULATIONS, REVISION B
+== A. PRELOAD (drum pushed up against the three lugs by the three plungers; revision B: no sponge) ==
+  plunger 85015A46 (UNCONFIRMED data): 4.0 N at first touch, 10.2 N pushed flush, travel 0.8 mm -> rate 7.75 N/mm each
+  setting ('rigid', brief 10.28 item 1): body turned in until it touches the tongue with the drum locked, then back one eighth of a turn = 0.0875 mm
+  ball pushed in: 0.7125 mm on the track, 0.5905 mm on the detent flank (tip 0.122 below the track at the rest place 0.62 past the flank's edge)
+  travel left before the ball is solid: 0.0875 mm on the track (the body touches the tongue first: the ball cannot bottom)
+  case                                            ball in  one plunger       three, N
+  nominal                                           0.590         8.58           25.7
+  spring 20 % weak (est. scatter)                   0.590         6.86           20.6
+  spring 20 % strong                                0.590        10.29           30.9
+  set one sixteenth of a turn too far back          0.546         8.24           24.7
+  ball at the flank's top (stop 0.45 early)         0.682         9.29           27.9
+  ball at the flank's foot (stop 0.45 late)         0.470         7.65           22.9
+  the printed step from the foot's top to the boss face is no longer in this chain: the body is set against the hub itself
 
 == B. TWIST TORQUE (N m) ==
-  radii: seat band r 55.2 to 57.9 (mean 56.55); ball track r 48.3; slip ring on the rim r 36.25
-  ramp 7.8 deg (0.80 mm over 7 deg of turn); pocket: sphere R3.0, 0.10 deep, steepest slope 14.8 deg at its mouth, mouth dia 1.54
-  T lock   = N seat x mu seat x r seat + F plungers x r track x tan(ramp + ball friction angle) + F seal x mu x r rim
-  T unlock = the same with the pocket's steepest slope in place of the ramp
-  case                                         state        free    lock   slide   unlock   detent   N seat
-  nominal, soft sponge                         greasy       0.04    0.36    0.23     0.44     0.27     20.6
-  nominal, soft sponge                         dry_20C      0.10    0.70    0.56     0.74     0.34     20.6
-  nominal, soft sponge                         dry_100C     0.13    0.87    0.74     0.91     0.37     20.6  <-- outside 0.3 to 0.8
-  nominal, medium sponge                       greasy       0.09    0.41    0.28     0.49     0.27     25.5
-  nominal, medium sponge                       dry_20C      0.24    0.83    0.70     0.88     0.34     25.5  <-- outside 0.3 to 0.8
-  nominal, medium sponge                       dry_100C     0.32    1.06    0.92     1.09     0.37     25.5  <-- outside 0.3 to 0.8
-  likely low (ball -0.20, seal low)            greasy       0.02    0.27    0.17     0.32     0.20     14.5
-  likely low (ball -0.20, seal low)            dry_20C      0.06    0.52    0.41     0.54     0.25     14.5
-  likely low (ball -0.20, seal low)            dry_100C     0.08    0.65    0.54     0.65     0.27     14.5
-  likely high (ball +0.20, seal high, medium)  greasy       0.13    0.52    0.36     0.63     0.35     33.1
-  likely high (ball +0.20, seal high, medium)  dry_20C      0.32    1.05    0.88     1.13     0.43     33.1  <-- outside 0.3 to 0.8
-  likely high (ball +0.20, seal high, medium)  dry_100C     0.43    1.34    1.17     1.40     0.47     33.1  <-- outside 0.3 to 0.8
-  trimmed -1/4 turn, soft sponge               greasy       0.04    0.30    0.19     0.35     0.21     16.5
-  trimmed -1/4 turn, soft sponge               dry_20C      0.10    0.58    0.47     0.60     0.26     16.5
-  trimmed -1/4 turn, soft sponge               dry_100C     0.13    0.72    0.61     0.73     0.29     16.5
-  'rigid' +1/2 turn, soft sponge               greasy       0.04    0.49    0.30     0.62     0.40     28.7
-  'rigid' +1/2 turn, soft sponge               dry_20C      0.10    0.94    0.74     1.04     0.50     28.7  <-- outside 0.3 to 0.8
-  'rigid' +1/2 turn, soft sponge               dry_100C     0.13    1.17    0.98     1.26     0.54     28.7  <-- outside 0.3 to 0.8
-  detent, greasy   : tangential force to leave the pockets 5.7 N at r 48.3 (three balls, 5.94 N each pressing down); it pulls the drum into the stop with up to 3.8 N
-  detent, dry_20C  : tangential force to leave the pockets 7.1 N at r 48.3 (three balls, 5.94 N each pressing down); it pulls the drum into the stop with up to 2.5 N
-  detent, dry_100C : tangential force to leave the pockets 7.7 N at r 48.3 (three balls, 5.94 N each pressing down); it pulls the drum into the stop with up to 2.0 N
-  why 25 N and 0.8 N m meet only when the faces are not both dry and hot: friction alone under N = 25 N at r 56.5 is 0.57 N m at mu 0.40, 0.42 at 0.30, 0.17 at 0.12
-  ball contact on the flat track: 6.7 N, Hertz peak pressure 1397 MPa (est.; 6061-T6 starts to yield under the surface at about 1.6 x 240 = 380 MPa)
-  ball contact in the pocket (R3 against R1.25): 5.9 N, Hertz peak pressure 936 MPa (est.; 6061-T6 starts to yield under the surface at about 1.6 x 240 = 380 MPa)
+  radii: seat band r 55.2 to 57.9 (mean 56.55); ball track r 47.6. No sponge and no slip ring any more: the pilot sleeve carries no load while turning
+  ramp 9.44 deg (1.50 mm over 11 deg of turn); detent flank 15 deg, 1.5 long
+  T lock   = N seat x mu seat x r seat + F plungers x r track x tan(ramp + ball friction angle)
+  T unlock = the same with the detent flank in place of the ramp. Free turn before the ramp: the drum's own weight only, under 0.02 N m
+  limits [brief 10.28 item 1]: 1.0 N m at room temperature, 1.3 N m dry at 100 C
+  case                                         state        lock   slide   unlock   detent   pull, N   N seat
+  nominal                                      greasy       0.48    0.25     0.55     0.39       5.5     23.6
+  nominal                                      dry_20C      0.85    0.61     0.89     0.49       3.7     23.6
+  nominal                                      dry_100C     1.04    0.80     1.07     0.53       2.9     23.6
+  spring 20 % strong                           greasy       0.57    0.30     0.67     0.47       6.6     28.7
+  spring 20 % strong                           dry_20C      1.02    0.74     1.08     0.59       4.4     28.7  <-- over 1.0
+  spring 20 % strong                           dry_100C     1.26    0.97     1.29     0.64       3.5     28.7
+  spring 20 % weak                             greasy       0.38    0.19     0.44     0.32       4.4     18.4
+  spring 20 % weak                             dry_20C      0.67    0.48     0.71     0.39       3.0     18.4
+  spring 20 % weak                             dry_100C     0.82    0.63     0.84     0.43       2.3     18.4
+  set a quarter turn back instead of an eighth greasy       0.44    0.23     0.51     0.36       5.1     21.6
+  set a quarter turn back instead of an eighth dry_20C      0.78    0.57     0.82     0.45       3.4     21.6
+  set a quarter turn back instead of an eighth dry_100C     0.96    0.74     0.98     0.49       2.7     21.6
+  spring 20 % strong, seats greased, 20 C:   lock 0.69, unlock 0.78
+  spring 20 % strong, seats greased, 100 C:  lock 0.75, unlock 0.83
+  ball on the flat track: 9.5 N, Hertz peak pressure 1570 MPa (est.): the balls polish a bright line on each tongue
+  detent window: the ball's centre is wholly on the flank from 0.16 to 1.08 mm past the flank's top edge; rest place 0.62: room 0.46 before, 0.46 after (stop tolerance of the prints: likely +-0.20, worst +-0.35)
 
-== C. SIDEWAYS PUSH ON THE HEAD: when does the drum start to tilt, and how far can it go ==
-  pivot on the feet at  90 and 205 deg (line 30.4 mm from the axis); the foot at 330 opens: holding moment 0.60 N m = 14.8 N at the head (z 46, arm 40.7 mm); down stop 88 mm from the line
-  pivot on the feet at 205 and 330 deg (line 26.1 mm from the axis); the foot at  90 opens: holding moment 0.56 N m = 13.7 N at the head (z 46, arm 40.7 mm); down stop 84 mm from the line
-  pivot on the feet at 330 and  90 deg (line 28.3 mm from the axis); the foot at 205 opens: holding moment 0.58 N m = 14.3 N at the head (z 46, arm 40.7 mm); down stop 86 mm from the line
-  the 50 N push is 2.04 N m about the seat plane (z 5.3). The smallest holding moment is 0.56 N m (13.7 N at the head).
-  beyond that the drum tilts until the ring beam meets the lug top: play 0.40 mm (nominal) = 0.27 deg = 0.23 mm sideways at the head's top (z 54.6)
-  beyond that the drum tilts until the ring beam meets the lug top: play 0.05 mm (least, worst print) = 0.03 deg = 0.03 mm sideways at the head's top (z 54.6)
-  beyond that the drum tilts until the ring beam meets the lug top: play 0.75 mm (most, worst print) = 0.51 deg = 0.44 mm sideways at the head's top (z 54.6)
-  at 50 N the down stop then carries 18 N (nylon on the lug top, 21 mm2: 0.8 MPa) and each of the two feet up to 20 N
-  with the 'rigid' setting the play is 0.10 mm on the steel plunger bodies: 0.08 deg, 0.07 mm at the head's top
-  on a pan the whole lid (13.9 N) slides at mu x W = 8.3 N (mu 0.6) to 13.9 N (mu 1.0), or tips about the rim at about 14.9 N (10 in pan, r 128, push at 119 mm above the seat):
-  so a lid that only sits on a pan cannot pass more than about 15 N sideways to the joint; the 50 N case needs the rim to be held.
+== C. PUSH ON THE HEAD'S TOP (z 54.6), SIDEWAYS LOCATION, CARRYING ==
+  pivot on the feet at  90 and 205 deg (line 30.4 mm from the axis); the foot at 330 opens: holding moment 0.69 N m = 13.9 N at the head's top (arm 49.3 mm); down stop 77.9 mm from the line
+  pivot on the feet at 205 and 330 deg (line 26.1 mm from the axis); the foot at  90 opens: holding moment 0.65 N m = 13.1 N at the head's top (arm 49.3 mm); down stop 73.7 mm from the line
+  pivot on the feet at 330 and  90 deg (line 28.3 mm from the axis); the foot at 205 opens: holding moment 0.67 N m = 13.5 N at the head's top (arm 49.3 mm); down stop 75.7 mm from the line
+  spring 20 % weak: 0.51 N m = 10.3 N at the head's top
+  TILT: no movement up to 13.1 N at the head's top (lead's rule: 20 N). Past that the drum tilts until the plunger body meets the tongue:
+    play 0.0875 mm at the stop (r 47.6), 73.7 mm from the pivot line: 0.068 deg = 0.059 mm sideways at the head's top
+    at 50 N (2.46 N m) the stop carries 25 N: steel on aluminium, 6.5 mm2: 3.8 MPa; the boss on its pad gives about 0.048 mm more (est.)
+  SIDEWAYS: the pilot sleeve on the hub's register: radial clearance 0.05 to 0.10 mm (bore dia 72.60 +0.05 / 0 on dia 72.50 0 / -0.05), the same hot (both aluminium)
+    inside that clearance only seat friction holds: greasy    2.8 N
+    inside that clearance only seat friction holds: dry_20C   7.1 N
+    inside that clearance only seat friction holds: dry_100C  9.4 N
+  HEAD'S TOP AT 50 N, all causes: tilt 0.059 + boss 0.032 + pilot 0.05 to 0.10 = 0.14 to 0.19 mm (lead's rule: 0.15)
+    revision A at its 'rigid' setting: 0.36 to 0.62 mm (physics review row 16)
+  a cold sleeve on a hot hub: the fit closes when the hub is 60 K warmer than the sleeve (least clearance); it frees itself as the thin skirt warms
+    leak through the fit at 0.05 clearance, 80 Pa, 0.9 mm long: 0.011 l/s = 0.3 % of 3.4 l/s (centred; up to 2.5 times off centre)
+    leak through the fit at 0.10 clearance, 80 Pa, 0.9 mm long: 0.091 l/s = 2.7 % of 3.4 l/s (centred; up to 2.5 times off centre)
+  CARRYING by the head, lid tilted (90 deg = glass upright); lower lid 13.5 N, its centre of mass 48 mm under the seat plane (est.; range 35 to 65):
+    30 deg: tilting moment 0.24 / 0.32 / 0.44 N m against 0.98 N m of hold -> holds; sideways 6.7 N on the pilot (hard)
+    45 deg: tilting moment 0.33 / 0.46 / 0.62 N m against 0.92 N m of hold -> holds; sideways 9.5 N on the pilot (hard)
+    60 deg: tilting moment 0.41 / 0.56 / 0.76 N m against 0.85 N m of hold -> holds; sideways 11.7 N on the pilot (hard)
+    90 deg: tilting moment 0.47 / 0.65 / 0.88 N m against 0.67 N m of hold -> holds at 48, opens by the stop's play at 65; sideways 13.5 N on the pilot (hard)
 
 == D. STRENGTH, SECTION BY SECTION ==
   lifting case: 45 N on the feet, 49.4 N above them (shock factor 3 in the load); nylon limit 12 MPa in a shock [brief 10.15], yield 10 MPa at 130 C (est.)
     stiffness: the 2.5 wall between foot and ring beam (3.4 long) turns 0.0287 rad under 15 N per foot at 130 C: the foot's inner end drops 0.126 mm (est.; shelf and neighbouring wall not counted)
-    creep under the preload (6.9 N per foot, creep modulus 120 MPa, est.): wall turns 0.0328 rad, foot bends 0.0071 mm: the seat band sinks 0.088 mm; three plungers lose 2.0 N of 17.8 N (11 %). The neighbouring wall and the shelf are not counted: the real figure is smaller.
+    creep under the preload (7.9 N per foot, creep modulus 120 MPa, est.): wall turns 0.0376 rad, foot bends 0.0082 mm: the seat band sinks 0.100 mm; the plungers follow it (their bodies move with the drum). The neighbouring wall and the shelf are not counted: the real figure is smaller.
+    creep of the down stop's play (1,000 h hot, creep modulus 120 MPa, est.): deck with the pad 0.18 x (1.3 / 2.1)3 = 0.043 mm (rev A: 0.18), wall above the foot 0.100 mm: play 0.087 -> about 0.23 mm if never re-set
   element                                      case                           what                                                                           value   limit  factor
   collar, 4 x M3 insert (R4_head)              lift                           pull-out per insert (N against 200 N hot, est.)                                12.35   200.0    16.2  the head definition owns the collar
   neck wall dia 56 / 52                        lift                           tension                                                                         0.15    12.0    82.4  
   neck wall                                    carried on edge                bending, 49 N x 90 mm                                                           1.01    12.0    11.9  
-  neck wall at its foot (z 27)                 side 50 N                      bending, 50 N x 19 mm                                                           0.21    12.0    55.9  
-  drum-top skin, ring plate                    lift                           bending at the neck's foot, definition (R5 foot, 1.5 skin), k 0.293             6.43    12.0     1.9  
-  drum-top skin, ring plate                    side 50 N                      bending at the neck's foot, definition (R5 foot, 1.5 skin), beta 1.11 (est      8.69    12.0     1.4  
-  drum-top skin, ring plate                    lift                           bending at the neck's foot, r3 model (R2 foot, 1.5 skin), k 0.356               7.81    12.0     1.5  outside this definition: for the lead
-  drum-top skin, ring plate                    side 50 N                      bending at the neck's foot, r3 model (R2 foot, 1.5 skin), beta 1.34 (est.)     10.46    12.0     1.1  outside this definition: for the lead
-  drum-top skin, ring plate                    lift                           bending at the neck's foot, r3 model with the 0.30 relief of REVIEW R-3 un     10.40    12.0     1.2  outside this definition: for the lead
-  drum-top skin, ring plate                    side 50 N                      bending at the neck's foot, r3 model with the 0.30 relief of REVIEW R-3 un     13.93    12.0     0.9  outside this definition: for the lead
+  neck wall at its foot (z 27)                 side 50 N                      bending, 50 N x 28 mm                                                           0.31    12.0    38.5  
+  drum-top skin, ring plate                    lift                           bending at the neck's foot, brief 10.28 item 5 (R3.5 foot, 1.5 skin), k 0.      7.09    12.0     1.7  outside this definition (M-T01): for the lead
+  drum-top skin, ring plate                    side 50 N                      bending at the neck's foot, brief 10.28 item 5 (R3.5 foot, 1.5 skin), beta     13.76    12.0     0.9  outside this definition (M-T01): for the lead
+  drum-top skin, ring plate                    lift                           bending at the neck's foot, the same with the skin 1.8 at the foot, k 0.32      4.92    12.0     2.4  outside this definition (M-T01): for the lead
+  drum-top skin, ring plate                    side 50 N                      bending at the neck's foot, the same with the skin 1.8 at the foot, beta 1      9.56    12.0     1.3  outside this definition (M-T01): for the lead
+  drum-top skin, ring plate                    lift                           bending at the neck's foot, r3 model (R2 foot, 0.30 relief under it: skin      10.40    12.0     1.2  outside this definition (M-T01): for the lead
+  drum-top skin, ring plate                    side 50 N                      bending at the neck's foot, r3 model (R2 foot, 0.30 relief under it: skin      20.01    12.0     0.6  outside this definition (M-T01): for the lead
   cap band, ring on 4 columns                  lift                           bending, longest span 100 deg                                                   5.32    12.0     2.3  
   column, M3 insert in the drum top            lift                           pull-out per insert (N against 200 N hot, est.)                                12.35   200.0    16.2  the clamp itself is steel on brass: no load on the nylon
   column, sleeve flange on the pocket floor    lift                           bearing (12.2 mm2 each)                                                         1.02    12.0    11.8  
   column, nylon over the pocket (2.7 thick)    lift                           shear round dia 7.0                                                             0.21     7.0    33.5  
   column stub wall dia 9.4 / 7.0               lift                           tension                                                                         0.40    12.0    30.0  
-  column screw M3 (stress area 5.03 mm2)       lift                           tension added to the clamp load (against 12.9 proof 970 MPa)                    2.46   970.0   395.0  
-  columns, joint plane z 17                    side 50 N                      pull per column on the far side (N against 200 N), lever 75 mm                  9.60   200.0    20.8  
+  column screw M3 18-8 (stress area 5.03 mm2)  lift + clamp 0.5 N m           tension, clamp 833 N (K 0.2, est.) plus the lift (against proof 450 MPa)      168.06   450.0     2.7  
+  columns, joint plane z 17                    side 50 N                      pull per column on the far side (N against 200 N), lever 75 mm                 12.45   200.0    16.1  
   column sleeve in its hole                    side 50 N                      bearing of 50 N / 4 on dia 5.0 x 2.7                                            0.93    12.0    13.0  
   skirt wall above a foot (2.5 thick)          lift                           tension, 16 deg of wall                                                         0.36    12.0    33.6  
   skirt wall above a foot                      lift                           bending by the foot's moment 15 N x 3.70 mm (16 deg of wall; shelf, beam n      3.17    12.0     3.8  
@@ -93,20 +91,24 @@ R4 JOINT CALCULATIONS
   foot                                         lift                           shear (1.5 F / A)                                                               0.43     7.0    16.2  
   seat face foot / lug (42.6 mm2 each)         lift                           bearing                                                                         0.35    12.0    34.1  
   seat face foot / lug                         static weight 13.5 N           bearing, long term                                                              0.11     3.0    28.5  
-  seat face foot / lug                         preload 20.6 N                 bearing, permanent                                                              0.16     3.0    18.6  
-  foot at its root                             preload 20.6 N                 bending, permanent                                                              0.64     3.0     4.7  
-  skirt wall above a foot                      preload 20.6 N                 bending, permanent                                                              1.45     3.0     2.1  
-  plunger boss, blind end                      plunger fully compressed 10.2  bearing of the body's end (permanent)                                           1.12     3.0     2.7  
+  seat face foot / lug                         preload 23.6 N                 bearing, permanent                                                              0.18     3.0    16.3  
+  foot at its root                             preload 23.6 N                 bending, permanent                                                              0.73     3.0     4.1  
+  skirt wall above a foot                      preload 23.6 N                 bending, permanent                                                              1.66     3.0     1.8  
+  deck pad round the plunger boss (2.1 thick)  plunger 9.5 N, permanent       plate bending at the boss, 3.9 MPa x (1.3 / t)2 x F / 8.75 (est.)               1.63     3.0     1.8  
+  deck, 1.3 thick, at the pad's edge           plunger 9.5 N, permanent       plate bending, about 0.45 of the boss-edge moment (est.)                        1.91     3.0     1.6  
+  plunger thread in the nylon (dia 3.5 hole, 8 stop load 110 N (knock)        shear of the nylon thread, area pi x 3.75 x 8.2 x 0.4                           2.85     7.0     2.4  
+  pilot fit, aluminium on aluminium (dia 72.5  side 50 N                      bearing on the projected area                                                   0.77   215.0   280.6  
+  pilot sleeve's rim on the drum's land (nylon side 50 N                      bearing on the projected area                                                   1.08    12.0    11.1  
   hub lug at its root (3.0 x 15.1, 6061)       lift                           bending, load 2.55 mm from the root                                             1.69   215.0   127.1  
   hub lug                                      lift                           shear                                                                           0.50   124.7   250.7  
   hub post (2.4 x 14.7, 6061)                  lift                           tension + bending, load 3.75 mm from its mid plane                              4.40   215.0    48.9  
-  stop block on the lug's flank (11.7 mm2)     5 N m on ONE block             bearing                                                                         7.56    12.0     1.6  
-  stop block on the lug's flank                5 N m on three blocks          bearing                                                                         2.52    12.0     4.8  
+  stop block on the lug's flank (10.5 mm2)     5 N m on ONE block             bearing                                                                         8.42    12.0     1.4  
+  stop block on the lug's flank                5 N m on three blocks          bearing                                                                         2.81    12.0     4.3  
   stop block as a rib from the wall (7.9 x 4.9 5 N m on ONE block             bending (deck and ring beam not counted)                                        4.25    12.0     2.8  
-  stop block as a rib from the wall            0.8 N m twist, one block       bending                                                                         0.68    12.0    17.6  
+  stop block as a rib from the wall            1.3 N m twist, one block       bending                                                                         1.11    12.0    10.8  
   lug end on the thick wall                    side 50 N on one lug           bearing (3.0 x 8 mm projected)                                                  2.08    12.0     5.8  
-  glass round the hole (3.0 mm, tempered)      side 50 N                      plate bending, beta 2.5 M / (a t2), a 140.5 (est.; the dome is stiffer)         4.70    40.0     8.5  40 MPa = design value for tempered soda-lime (est.)
-  gasket G1 under the flange (r 50 to 54)      side 50 N                      pressure change at the edge (MPa against the clamp's 0.14, est.)                0.07     0.1     1.9  the gasket stays squeezed all round
+  glass round the hole (3.0 mm, tempered)      side 50 N                      plate bending, beta 2.5 M / (a t2), a 140.5 (est.; the dome is stiffer)         5.55    40.0     7.2  40 MPa = design value for tempered soda-lime (est.)
+  gasket G1 under the flange (r 50 to 54)      side 50 N                      pressure change at the edge (MPa against the clamp's 0.14, est.)                0.09     0.1     1.6  the gasket stays squeezed all round
   glass hanging from the hub and nut           lift                           plate bending, 1.5 W / t2 (est.; rim 14 N at the edge, glass 16 N)              4.90    40.0     8.2  
-  smallest factor among this definition's own sections: 1.4 (drum-top skin, ring plate, side 50 N)
-  smallest factor of the whole path: 0.86 (drum-top skin, ring plate, side 50 N, bending at the neck's foot, r3 model with the 0.30 relief of REVIEW R-3 under the foot (skin 1.30 at r 30), beta 1.34 (est.))
+  smallest factor among this definition's own sections: 1.4 (stop block on the lug's flank (10.5 mm2), 5 N m on ONE block)
+  smallest factor of the whole path: 0.60 (drum-top skin, ring plate, side 50 N, bending at the neck's foot, r3 model (R2 foot, 0.30 relief under it: skin 1.30), beta 1.34 (est.))
