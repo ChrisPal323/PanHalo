@@ -22,3 +22,4 @@
 - 17:51 M-boards model: board_models.py (180 placed parts drawn, true colours), boards.py uses it, Part.subs in lib/export/renders_simple, r4 board STEPs written and read back (all solids valid); checks and pictures next
 - 17:52 D-joint definition: concept chosen (lugs on blocks beyond the flange edge, closed nylon claws, drum pushed up by 3 ball plungers, base ring with a lip over the gasket); first draft file saved; next: plunger data, mock-up script, numbers
 - 17:58 M-boards model: finished; checks 204 rows 0 FAILED, round trip 0 FAILED, pictures boards_*.png, table and hand-over written; export --only puck rewrote out/ (not committed)
+- 17:59 D-lid definition: rim check script runs (45 rows, 0 failed; rim mass -1.4 g against r3; pictures looked at); next: full text of R4_rim.md
