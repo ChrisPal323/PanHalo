@@ -35,7 +35,7 @@ Class: B = blocker, M = major, m = minor. Decision: A = accepted, P = accepted i
 
 | Finding | Decision | What changed in the definition, or the proof |
 |---|---|---|
-| F1 (B) rigid setting jams the turn | A, and more | Hub top flat only to r 44.2, then (44.9, 3.00) to (51.0, 1.23) between the blocks (2.1). Ramp 11 degrees long from z 2.20 (2.1). Setting by feel (13.2). The review's own fix (slope from r 45.5) was not enough: with the sponge gone the drum can ride 0.4 to 0.75 mm low on the free turn. Now: ball 0.77 clear (0.37 when 0.4 low), body 1.0 clear (0.25 when 0.75 low). Checks J10b, J10c |
+| F1 (B) rigid setting jams the turn | A, and more | Hub top flat only to r 44.2, then (44.9, 3.00) to (51.0, 1.23) between the blocks (2.1). Ramp 11 degrees long from z 2.20 (2.1). Setting by feel (13.2). The review's own fix (slope from r 45.5) was not enough: with the sponge gone the drum can ride 0.4 to 0.75 mm low on the free turn. Now: ball 0.69 clear (0.31 when 0.4 low), body 0.95 clear (0.2 when 0.75 low). Checks J10b, J10c |
 | F2 (B) drum not located sideways | A, by option (c) in another place | Pilot sleeve on the well rim (1.1, 2.3). The review's ring over the lug ends cannot be put in: the feet reach in to r 54.6 below it. The cone options (a) and (b) are rejected (section 1 above). Check J18 |
 | F3 (M) detent does not push onto the stop | A | Straight 15 degree flank, 1.5 long, ball resting 0.62 past its edge: 2.9 to 5.5 N onto the stop (4.3). Not the review's 20 degree cone pocket: a cone also wedges across the track, and the ball sits 0.33 mm further out when hot. Check J11 |
 | F4 (M) torque over the limit at the rigid setting | A | No sponge and no slip ring rub any more; track at r 47.6. Nominal 0.48 to 0.89 N m at 20 C, 1.07 dry at 100 C (limits 1.0 and 1.3). With a 20 % strong spring 1.08 dry at 20 C: PTFE grease on the seats (0.78) is the care step (4.2) |
@@ -103,7 +103,7 @@ Class: B = blocker, M = major, m = minor. Decision: A = accepted, P = accepted i
 | A5 the view from the lower lid alone | Radii and flush posts (2.1). The mock-up picture has no radii: check J26 asks for the model's picture |
 | A6 cleaning | Claws drain upside down; through holes are plugged; no closed cavity; no slit on the hub |
 | Q1, Q2 rigid standard | Applied. Where it is not met as written: for the lead, point 1 |
-| Q3 flow sections | Accepted in writing by the lead; in revision B most of them are larger than in r3 (5.2) |
+| Q3 flow sections | Accepted in writing by the lead. In revision B two un-named sections are still smaller than in r3 (r 54: -4.7 %, r 45: -1.4 %); the others are larger, and the section at the claws is 20.58 cm2 against 19.33 (5.2) |
 | Q4 thread in nylon | Applied |
 | Q5 18-8 screws 91292A112 | Applied (7.1) |
 | Q6 skin at the neck's foot | Recorded for M-T01 (`neck_foot` in the block). See point 3 |
@@ -135,9 +135,20 @@ Class: B = blocker, M = major, m = minor. Decision: A = accepted, P = accepted i
 | Head's top at 50 N | 0.36 to 0.62 mm | 0.14 to 0.19 mm | 0.15 mm |
 | Push onto the stop by the detent | 0 dry | 2.9 to 5.5 N | more than 0 |
 | Named flow sections | unchanged | unchanged | -2 % |
-| Hub mass | 43.0 g | 36.4 g (r3: 37.0) | - |
+| Hub mass | 43.0 g | 36.3 g (r3: 37.0) | - |
+| Section at the claws (est.) | 18.21 cm2 | 20.58 cm2 (r3: 19.33) | - |
 
 ## 4. For the lead
+
+**Ruled in brief 10.32 (written after this note was first committed).** All seven points are ruled as recommended, and
+`R4_joint.md` is brought in line with 10.32 (skin 1.8 mm from r 28 to r 36, G1 black, who models what).
+**One correction to point 1 (a), found when the figures were added up for 10.32:** the wording proposed here, "0.10 mm
+or less up to 20 N", holds only up to 13 N. Between 13 and 20 N, in a direction that tilts the drum, the down stop's
+0.06 mm adds to the pilot's 0.05 to 0.10: **0.11 to 0.17 mm at 20 N.** At 50 N the 0.20 holds (0.14 to 0.19). The
+choices are in `R4_joint.md` section 15: (a) write the rule as "0.10 up to 13 N, 0.17 at 20 N, 0.20 at 50 N"
+(recommended, no cost); (b) set the stop one sixteenth of a turn back (0.08 to 0.14 at 20 N; a finer setting by hand);
+(c) also a pilot fit of 0.03 to 0.07 (0.06 to 0.11; needs JLCCNC's word on the tolerance). The text below is as the
+lead read it.
 
 1. **"No movement up to 20 N at the head's top."** Revision B: tilt starts at 13.1 N (10 to 16 N over the spring's
    scatter) and is stopped after 0.06 mm; sideways the drum can shift 0.05 to 0.10 mm under 3 to 9 N. Carrying the lid

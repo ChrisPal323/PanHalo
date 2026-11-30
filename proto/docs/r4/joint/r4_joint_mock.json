@@ -1,17 +1,20 @@
 {
  "hub_mass_g": [
   36.98,
-  42.97
+  36.27
  ],
  "drum_mass_g": [
   26.45,
-  31.69
+  31.89
  ],
  "sweep_positions": 44,
  "sweep_worst_mm3": 0.0,
- "control_lift": 189.60028364406605,
+ "control_lift": 189.6002836440661,
  "control_turn": 67.08839695814396,
- "control_down": 17.836392290765076,
+ "control_down": 10.838494654893665,
+ "sleeve_sweep": 0.0,
+ "plunger_free_turn": 0.011220427944275135,
+ "plunger_body_locked": 0.0,
  "down_angles": [
   0,
   1,
@@ -157,13 +160,58 @@
   ],
   [
    "boss face to the track (hub top plane)",
-   0.45,
-   "0.45 nominal"
+   0.8,
+   "0.80 nominal"
   ],
   [
-   "boss outer edge to the stem's inner face (radial)",
-   0.5,
-   "0.50 nominal"
+   "boss outer edge to the post's inner face (radial)",
+   0.8,
+   "0.80 nominal (0.45 hot)"
+  ],
+  [
+   "boss inner edge outside the hub top plane's edge r 44.2 (radial)",
+   0.2,
+   "0.20 nominal"
+  ],
+  [
+   "plunger body to the hub, locked (the down stop), measured on the solids",
+   0.0875,
+   "0.0875 = one eighth of a turn"
+  ],
+  [
+   "free balls to the hub on the free turn, drum at the locked height (30, 22, 16 deg): least",
+   0.6909,
+   ">= 0.75 (the drum can drop that far)"
+  ],
+  [
+   "plunger body to the hub on the free turn, drum at the locked height: least",
+   0.9514,
+   ">= 0.85"
+  ],
+  [
+   "pilot sleeve to the hub, locked: least distance (the radial fit)",
+   0.05,
+   "0.05 nominal (0.05 to 0.10)"
+  ],
+  [
+   "pilot bore's length over the register, locked",
+   1.8,
+   "1.8 (0.9 of full cylinder after both chamfers)"
+  ],
+  [
+   "pilot skirt's end above the rib tops, locked",
+   1.0,
+   "1.0 (0.25 with the drum 0.75 low)"
+  ],
+  [
+   "pilot bore's shoulder above the well rim, locked",
+   0.9,
+   "0.9 (0.15 with the drum 0.75 low)"
+  ],
+  [
+   "pilot tube bore to the chimney (r 35.25)",
+   0.55,
+   "0.55 as r3"
   ],
   [
    "foot underside above the skirt's edge (hidden from eye level and from 20 deg below)",
@@ -176,53 +224,21 @@
    "> 3"
   ],
   [
-   "lip of the base ring to the glass (square to the glass)",
-   0.5674,
-   "0.56 nominal"
-  ],
-  [
-   "  the same measured on the solids (hub to glass)",
-   0.5663,
-   "about 0.56"
+   "hub to the glass, least distance (flange edge r 54.0 over the glass; gasket G1 fills it to r 53.7)",
+   1.3851,
+   "about 1.4: no slit"
   ],
   [
    "opening for a lug: width minus lug width (deg), every lug",
    4.0,
    "4.0 deg = 4.0 mm at r 57"
-  ],
-  [
-   "slip ring inner edge to the chimney (r 35.25)",
-   0.65,
-   "0.65 nominal"
-  ],
-  [
-   "slip ring on the well rim r 35.45-36.6: width of the contact band",
-   0.7,
-   "0.70 nominal"
   ]
  ],
  "ball_compression": [
-  0.35,
-  0.25
+  0.7125,
+  0.5905
  ],
- "ball_free_clearance": [
-  [
-   30.0,
-   1.0028616958463643
-  ],
-  [
-   24.0,
-   1.0028616958463632
-  ],
-  [
-   18.0,
-   1.002861695846363
-  ],
-  [
-   12.0,
-   1.002861695846363
-  ]
- ],
+ "ball_on_flank_solid": 0.5903,
  "flow_named": {
   "shadow gap": 19.51,
   "under-deck channel r 42": 17.15,
@@ -264,49 +280,49 @@
    "skirt inner face, z 2.3",
    22.685,
    22.685,
-   21.662,
-   21.662,
-   -4.51
+   23.787,
+   23.787,
+   4.86
   ],
   [
    "deck underside r 54",
    29.844,
    28.801,
-   30.026,
-   27.844,
-   -3.32
+   31.363,
+   27.444,
+   -4.71
   ],
   [
    "deck underside r 51",
    23.498,
    23.03,
-   23.621,
-   22.598,
-   -1.87
+   27.042,
+   25.085,
+   8.92
   ],
   [
    "deck underside r 49",
    20.511,
    20.306,
-   20.564,
-   19.526,
-   -3.84
+   24.302,
+   22.289,
+   9.76
   ],
   [
    "deck underside r 47",
    19.195,
    19.195,
-   19.202,
-   18.309,
-   -4.62
+   20.325,
+   19.296,
+   0.52
   ],
   [
    "deck underside r 45",
    18.378,
    18.105,
-   18.387,
-   18.387,
-   1.55
+   18.364,
+   17.851,
+   -1.4
   ],
   [
    "deck underside r 42 (named 17.15)",
@@ -344,19 +360,19 @@
    ]
   },
   "r4": {
-   "total": 18.207,
+   "total": 20.576,
    "rows": [
     [
      "open arcs",
      276.0,
-     5.981,
-     16.607
+     6.426,
+     18.237
     ],
     [
      "lead shelves (corner r 56.6)",
      27.0,
-     3.299,
-     0.86
+     3.659,
+     0.953
     ],
     [
      "feet under the lugs (closed by lug and post)",
@@ -368,7 +384,7 @@
      "side panels under the feet, 9",
      0.0,
      0.0,
-     0.739
+     1.386
     ]
    ]
   }
@@ -389,15 +405,15 @@
   [
    54.08275862068966,
    10.2,
-   27.844,
-   27.856
+   27.444,
+   27.326
   ],
   [
    49.04827586206896,
    10.2,
-   19.526,
-   20.009
+   22.289,
+   22.956
   ]
  ],
- "seconds": 575.2
+ "seconds": 521.8
 }

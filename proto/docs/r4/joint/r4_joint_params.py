@@ -84,7 +84,7 @@ R4 = dict(
                         note="McMaster-Carr 18-8 stainless socket head cap screw [brief 10.28 item 4]")),
     # ---------------------------------------------------------------- for the drum top M-T01 (owned by the head / drum-top engineer)
     index_mark=dict(angle=60.0, size=3.0, r=57.0),   # engraved triangle on the drum top's face: over the wide key block at the entry position [hands 6]
-    neck_foot=dict(relief_from_r=33.0, foot_R=3.5),  # brief 10.28 item 5
+    neck_foot=dict(relief_from_r=33.0, foot_R=3.5, skin_t=1.8, skin_r=(28.0, 36.0)),  # brief 10.28 item 5 and 10.32 item 3: skin 1.8 thick from r 28 to r 36
     test_block=dict(pn="M-X08", size=(20.0, 15.0, 10.0), holes=((4.0, 5.0), (4.0, 5.0), (3.3, 4.7), (3.5, "through"))),   # practice piece [hands 11]
 )
 
