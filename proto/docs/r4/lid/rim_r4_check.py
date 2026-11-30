@@ -35,7 +35,7 @@ RIM = dict(
     rim_pad_tol=(-0.10, 0.0),        # pad height tolerance (it can only be lower: the boss must never land on it)
     rim_bay_len=4.0,                 # from the screw axis to where the lightening pocket begins (apex of its round end)
     rim_stop_web=2.5,                # full-height web left on the clockwise side of each boss, at mid-channel
-    rim_boss=(4.8, 7.0, 0.3, 0.3),   # boss dia (0 / -0.10), height (0 / -0.10), end chamfer, root radius (max)
+    rim_boss=(4.8, 7.0, 0.3, 0.2),   # boss dia (0 / -0.10), height (0 / -0.10), end chamfer, root radius (max: it must stay clear of the walls' top edges)
     rim_boss_tol=(-0.10, 0.0),
     rim_thread=(6.5, 7.3, 2.5),      # blind M3-6H: full thread from the boss end (min), tap drill depth to full diameter (max), tap drill dia
     rim_wall_tol=0.05,               # wall top above the web top 8.48 +-0.05 (unchanged)
@@ -242,7 +242,7 @@ def main():
     row("boss to the nearest wall or stop (boss centred on the screw axis)", d_wall, ">= 0.20", ok=d_wall >= 0.20)
     boss_full = boss_solid(ANG[0])
     d_root = min_distance(boss_full.intersect(rect_profile(100.0, 200.0, Z_ROOF - BRR - 0.02, Z_ROOF - 0.001).revolve()), seat4)
-    row("boss root radius R%.1f to the walls' top edges (they have the 0.2 break)" % BRR, d_root, ">= 0.05", ok=d_root >= 0.05)
+    row("boss root radius R%.1f to the walls' top edges (they have the 0.2 break); boss and walls may be 0.10 out of place" % BRR, d_root, ">= 0.15", ok=d_root >= 0.15)
     step = degrees(0.01 / RS)
     turn_cw = None
     for i in range(0, 200):
@@ -356,7 +356,7 @@ def main():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     col = dict(seat="#9fb4c7", top="#c9d3dc", screw="#7a5c2e", s1="#c0392b", s2="#e8e2d0", tube="#e3c9a0", glass="#bfe3f0")
-    fig, axs = plt.subplots(1, 3, figsize=(17, 5.6), gridspec_kw=dict(width_ratios=[1.25, 1.0, 1.5]))
+    fig, axs = plt.subplots(1, 4, figsize=(23, 5.6), gridspec_kw=dict(width_ratios=[1.25, 1.0, 1.5, 1.35]))
     for ax, deg, ttl in ((axs[0], ANG[0], "Section through a screw (15 deg)"), (axs[1], ANG[0] + 13.0, "Section through a pocket (28 deg)")):
         L4.draw(ax, L4.section_polys(glass, deg), col["glass"], zorder=2)
         L4.draw(ax, L4.section_polys(by3["S1"].shape, deg), col["s1"], zorder=2)
@@ -388,6 +388,22 @@ def main():
     L4.note(ax, (BD / 2, -65.0), "turn the ring this way\n(clockwise) to the stop  <--", (5.0, -59.0))
     L4.finish(fig, ax, (-15.5, 15.5, -74.0, -58.0), "Developed section along the screw circle r 148.15 (seen from outside)", os.path.join(HERE, "rim_r4_sections.png"),
               xlabel="along the channel from the screw axis (mm); + = counter-clockwise seen from above")
+    ax = axs[3]
+    zc = -65.0
+    def swap(polys):                                         # a true view from above with the radius up the page: across = -y
+        return [([(-y, x) for x, y in loop], hole) for loop, hole in polys]
+    L4.draw(ax, swap(L4.plan_polys(seat4, zc, ANG[0])), col["seat"], zorder=3)
+    L4.draw(ax, swap(L4.plan_polys(top4, zc, ANG[0])), col["top"], zorder=4)
+    L4.draw(ax, swap(L4.plan_polys(screws[0], zc, ANG[0])), col["screw"], zorder=5)
+    L4.draw(ax, swap(L4.plan_polys(by3["S3"].shape, zc, ANG[0])), col["tube"], zorder=2)
+    L4.draw(ax, swap(L4.plan_polys(glass, zc, ANG[0])), col["glass"], zorder=2)
+    L4.note(ax, (3.9, RS), "stop web", (8.0, 153.6))
+    L4.note(ax, (-1.2, RS + 1.9), "boss dia 4.8 in the bay\n(0.25 all round)", (-11.6, 153.2))
+    L4.note(ax, (-9.0, RS), "pocket", (-11.6, 147.0))
+    L4.note(ax, (9.0, 144.9), "gland wall", (6.5, 141.2))
+    L4.note(ax, (9.5, 151.4), "outer wall (the band)", (2.0, 155.0))
+    L4.finish(fig, ax, (-12.0, 12.0, 139.5, 156.0), "Plan cut at z -65, seen from above (clockwise, the closing turn, is to the right)", os.path.join(HERE, "rim_r4_sections.png"),
+              xlabel="along the channel (mm)", ylabel="r (mm)")
     print("wrote rim_r4_sections.png, rim_r4_numbers.json")
     return len(bad)
 

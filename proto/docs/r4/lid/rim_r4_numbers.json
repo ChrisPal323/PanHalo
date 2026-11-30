@@ -30,7 +30,7 @@
    4.8,
    7.0,
    0.3,
-   0.3
+   0.2
   ],
   "rim_boss_tol": [
    -0.1,
@@ -47,7 +47,7 @@
  "numbers": {
   "boss_pad_gap": 0.23000000000000398,
   "boss_wall_gap": 0.2499999999999986,
-  "boss_root_gap": 0.12266497869665655,
+  "boss_root_gap": 0.19019403540723923,
   "stop_travel": 0.25,
   "head_under_flush": [
    0.04000000000000625,
@@ -74,10 +74,10 @@
    "seat_r3": 189.24658664480813,
    "top_r3": 62.32925442265645,
    "seat_r4": 185.0169885697876,
-   "top_r4": 66.32900531931008,
+   "top_r4": 66.3235773959633,
    "screws_r3": 7.794714186908427,
    "screws_r4": 6.672404351224371,
-   "gain": -1.352157014050988
+   "gain": -1.3575849373977462
   },
   "section": {
    "I_pocket": 466.38025948792125,
@@ -133,7 +133,7 @@
   },
   {
    "what": "top ring plate (z above the wall tops): r4 volume + the 12 hole ends against the plain r3 section revolved",
-   "value": 3.2741809263825417e-11,
+   "value": 1.8189894035458565e-11,
    "unit": "mm3",
    "limit": "+-0.5 mm3",
    "ok": true
@@ -202,10 +202,10 @@
    "ok": true
   },
   {
-   "what": "boss root radius R0.3 to the walls' top edges (they have the 0.2 break)",
-   "value": 0.12266497869665655,
+   "what": "boss root radius R0.2 to the walls' top edges (they have the 0.2 break); boss and walls may be 0.10 out of place",
+   "value": 0.19019403540723923,
    "unit": "mm",
-   "limit": ">= 0.05",
+   "limit": ">= 0.15",
    "ok": true
   },
   {
@@ -357,7 +357,7 @@
   },
   {
    "what": "rim metal and screws: r4 less r3",
-   "value": -1.352157014050988,
+   "value": -1.3575849373977462,
    "unit": "g",
    "limit": "<= +15 g [task]",
    "ok": true

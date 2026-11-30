@@ -97,6 +97,43 @@ def cyl_section_polys(shape, r, a0, a1, z0, z1):
     return out
 
 
+def plan_polys(shape, z, deg=0.0, size=400.0):
+    """Cut a solid with the horizontal plane at height z (a 0.02 slab); the solid is first turned by -deg about the axis, so that
+    the place of interest lies on +x. Returns outlines [(x, y), ...]."""
+    slab = box(-size, size, -size, size, z - 0.01, z + 0.01)
+    s = shape.rotate(Z0, ZAX, -deg) if deg else shape
+    try:
+        cut = s.intersect(slab)
+    except Exception:  # noqa
+        return []
+    out = []
+    for f in cut.Faces():
+        n = f.normalAt()
+        if abs(n.z - 1.0) > 1e-3:
+            continue
+        for w, hole in [(f.outerWire(), False)] + [(iw, True) for iw in f.innerWires()]:
+            pts = []
+            for e in w.Edges():
+                k = max(2, min(400, int(e.Length() / 0.15) + 2))
+                seg = [e.positionAt(i / (k - 1.0)) for i in range(k)]
+                pts.append([(q.x, q.y) for q in seg])
+            loop = pts.pop(0)
+            while pts:
+                last = loop[-1]
+                best, bi, rev = 1e9, -1, False
+                for i, sg in enumerate(pts):
+                    d0 = (sg[0][0] - last[0]) ** 2 + (sg[0][1] - last[1]) ** 2
+                    d1 = (sg[-1][0] - last[0]) ** 2 + (sg[-1][1] - last[1]) ** 2
+                    if d0 < best:
+                        best, bi, rev = d0, i, False
+                    if d1 < best:
+                        best, bi, rev = d1, i, True
+                sg = pts.pop(bi)
+                loop += (sg[::-1] if rev else sg)
+            out.append((loop, hole))
+    return out
+
+
 def draw(ax, polys, colour, alpha=1.0, edge="#222222", lw=0.6, zorder=1):
     """Fill section outlines; holes are painted white on top."""
     from matplotlib.patches import Polygon
