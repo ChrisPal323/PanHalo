@@ -32,7 +32,7 @@ to the fan. The cartridge is the only part that is thrown away. Everything befor
 | Frame M-C10 (ring, spokes, cup, grid ring) | JLC3DP MJF PA12, black | Heat deflection 175 C at 0.45 MPa, about 95 C at 1.82 MPa; keep long-term under 100 to 110 C (R1, citing JLC3DP and Materialise) | That an unloaded frame in 87 to 104 C fumes keeps its shape (est.: it carries only its own weight and the pack's push of about 0.5 N). JLC gives **no food statement** for any material (R1). MJF parts are porous and take up grease (R1): one more reason not to wash and reuse the frame | Nylon is listed under 21 CFR 177.1500 (recalled; the MJF powder grade is not certified). The frame is downstream of nothing that touches food |
 | Pleat media, first build | Cut from a **Filtrete MPR 1900** 1 in furnace filter | 3M: polypropylene (US listing, 4 in size); 3M Canada lists the 1 in size as polyester (conflict). No glass named, but "no fiberglass" is not stated | **UNCONFIRMED until the lighter test** below. Charged media: catches roughly a quarter to a third of the finest smoke once cooking oil has removed the charge (R12 1.3, est.). Keeps its shape at 110 C (est.): the oven check below | Polypropylene: 21 CFR 177.1520; polyester: 177.1630 |
 | Pleat media, product grade | Fibertex Pleatex E-Flow 100S35NP0 (sample) | Polyester with a nanofibre layer; "Fibertex products do not contain any glass fibre"; 11 Pa at 5.33 cm/s; ePM1 55 to 60 % measured discharged | Temperature limit **not published** (UNCONFIRMED); gate: 24 h at 120 C (brief 10.24 item 2) | 177.1630; ask Fibertex for the letter with the sample |
-| Carbon, first build | Discs of a **polyester carbon pad** (R12: GreenR3 16 x 48 x 1/8 in, 104 g) | Listing: carbon-impregnated non-woven. Fibre and binder not stated | Polyester carrier (est.); cut edges shed a few grains (R12); holds only about 2 to 3 g of carbon in the cup (calc, section 4.4) | Carbon is not a food-contact polymer; it is closed in on both faces (10.16 item 3) |
+| Carbon, first build | Discs of a **polyester carbon pad** (R12: GreenR3 16 x 48 x 1/8 in, 104 g) | Listing: carbon-impregnated non-woven. Fibre and binder not stated | Polyester carrier (est.); cut edges shed a few grains (R12); holds only about 2 to 3 g of carbon in the cup (calc, section 4.3) | Carbon is not a food-contact polymer; it is closed in on both faces (10.16 item 3) |
 | Carbon, upgrade | Mineral-bonded honeycomb disc dia 64 x 20 (KLC International sample) | Activated carbon honeycomb, cells about 1.5 mm | Binder mineral, not polymer: **UNCONFIRMED** (ask); 15 to 25 g of carbon (est.) | as above |
 | Closing discs on both faces of the carbon | **Stainless 304 wire cloth, 40 mesh, 0.25 mm wire**: offcuts of purchase-list line 17 (the basket's mesh) | Maker: 304 stainless | Stops grains of 0.4 mm and larger; finer dust passes (est.). Costs about 4 to 8 Pa per disc at Medium (calc, `cart_use/cart_use_calc.py` item 4) | Stainless 304 is a usual food-equipment metal (NSF 51 practice) |
 | Pack potting | **DOWSIL 748** (line 21) | Neutral cure (gives off methanol, no acid); "when fully cured and washed, meets FDA 21 CFR 177.2600"; listed in Dow's NSF 51 table; -55 to 177 C, 204 C short | One distributor says 149 C: take 149 C as the safe figure (R5). We bake it instead of washing it (the media cannot be washed): the bake drives off the methanol; the "washed" condition of the claim is not met (honest note) | 177.2600 (rubber articles for repeated use) |
@@ -363,8 +363,8 @@ A reset without a change cannot be detected; the guide says not to.
 (40 h at Medium, twice the value)** the sign is also shown once every 10 minutes while the fan runs, as "overdue". No
 other consequence.
 
-**The value is one constant** (`FILTER_DUE_UNITS = 360000`), so that the founder's smell and weight tests (section
-4.4) can change it in one line. For the first-build cartridges with the thin pad carbon, see section 4.4 and question
+**The value is one constant** (`FILTER_DUE_UNITS = 360000`), so that the founder's smell and weight tests (sections
+4.3 and 3.9) can change it in one line. For the first-build cartridges with the thin pad carbon, see section 4.3 and question
 8.6 item 2.
 
 ## 6. Cleaning every part that gets dirty
@@ -480,8 +480,128 @@ carbon filters (R12 2: changed every 3 to 6 months; their prices are not in R12,
 ## 8. Closing sections
 
 ### 8.1 Purchase-list lines (three cartridges)
+
+For `proto/order/PURCHASE_LIST.md` lines 17 to 21 (the purchase-list job writes them; the links are R12's, read in
+search-result text only, no shop page opened). **Line 18's present text ("the r3 MERV 13 furnace filter ... withdrawn:
+do not buy them") is wrong under brief 10.24 item 1 and must be replaced.**
+
+| # | Part: what to match | Need / **buy** | USD | Main link (exact page) | Confirmed | Alternate | Check when it arrives |
+|---|---|---|---|---|---|---|---|
+| 18 | **Filter media, first build: 3M Filtrete MPR 1900 Healthy Living Ultimate Allergen, 16 x 25 x 1 in, 4-pack** (polypropylene, no glass named: lighter test per filter). Media for 3 packs = 2 filters; 2 filters spare | 2 filters / **1 four-pack** | 80 to 96 (48 to 57 on Amazon, page not found) | [Staples product 24592649](https://www.staples.com/filtrete-high-performance-air-filter-16-x-25-x-1-4-pack-1900-mpr/product_24592649), USD 95.79 | Search result only (R12); page not opened | [Walmart 55588972](https://www.walmart.com/ip/55588972), USD 79.57 to 83.98 | Label MPR 1900 and 16 x 25 x 1; **lighter test** on a snip (section 2.1); which way the folds run (3.3) |
+| 18b | **Product-grade media: sample requests, not a purchase**: Fibertex Pleatex E-Flow 100S35NP0 (fibertex@fibertex.com), Ahlstrom Flow2Save F2S-PM170 / PM180 (filtration@ahlstrom.com), HIFYBER (info@hifyber.com); ask for 1 m of roll width, composition, highest continuous temperature, discharged efficiency, food-contact letter (R12 6.1) | 1 m each / **free (est.)** | 0 | e-mail the same day | - | - | 24 h at 120 C oven gate (10.24 item 2) |
+| 19 | **Carbon pad, first build: cut-to-fit activated-carbon pad, polyester non-woven, about 3 mm (1/8 in), 16 x 48 in** (GreenR3, 104 g). **Not the polyurethane-foam pad** | 18 discs (6 a cartridge) / **1 sheet** (108 discs) | 15 (est.) | **Exact Amazon page not found (UNCONFIRMED):** R12 saw the listing only on a mirror ([desertcart 355062831](https://www.desertcart.co.za/products/355062831-carbon-filter-cut-to-fit-carbon-pad-16-x-48)); the purchase-list job finds its /dp/ page | Search result only (mirror) | Tommy At Home cut-to-fit carbon pad 16 x 48 in, 110 g ([desertcart mirror 253597089](https://www.desertcart.sg/products/253597089-tommy-at-home-cut-to-fit-carbon-pad-pre-filter)); same doubt | Tears like felt, not like sponge; black; about 3 mm on the ruler |
+| 19b | **Honeycomb carbon, upgrade: sample request**, KLC International, mineral-bonded honeycomb, a disc dia 64 x 20 or a block 100 x 100 x 20 ("mineral or carbon binder, no polymer") | 3 discs / **sample** | 0 to 30 (est.) | [KLC honeycomb page](https://www.klcintl.com/air-purification-materials-honeycomb-activated-carbon-particles) (B2B) | Search result only | Made-in-China honeycomb makers (R12 3) | Binder stated mineral; cells about 1.5 mm |
+| 17 | Stainless wire cloth 40 mesh (unchanged): the **six closing discs dia 64** (2 a cartridge) come from the offcuts of the two 12 x 12 in pieces (template E takes 112 x 123 of each) | no change | - | as the list | - | - | - |
+| 21 | DOWSIL 748, 90 ml tube: **buy 2** (was 1). Three cartridges take about 35 ml plus practice (calc 3.6); an opened tube cures in its nozzle in some weeks (est.), so the second stays sealed for the next batch | 1 / **2** | 36 | as the list (Ellsworth) | as the list | as the list (Applied 101915578) | Label 748; expiry 6 months or more away |
+| 10 | Silicone sheet 0.8 mm (unchanged): also the cartridges' bands (each: two 221 mm pieces outside, one 210 mm inside; width from the design). About 10,000 mm2 for three cartridges of the 93,000 mm2 sheet (calc at 5 mm width) | no change (check with the design's widths) | - | - | - | - | - |
+
+Not on the purchase list (the order): **frames M-C10, JLC3DP MJF PA12 black: 4** (three cartridges and one for practice
+and the sealant test; question 8.6 item 5). Household: isopropyl alcohol, toothpicks, nitrile gloves, zip bags (the
+spare cartridges are kept sealed: the carbon takes up kitchen smells while it waits).
+
 ### 8.2 Changed assembly and use steps for the guides
+
+`proto/guide/ASSEMBLY.md` and the lower-lid definition 11.2 (written by the documents job; brief 10.22 names two new
+guides, `FILTER_CARTRIDGE.md` and `CLEANING.md`):
+- **ASSEMBLY step 11 / 11.2 step 12 (cap):** delete "the two 67 mm discs cut from the carbon pad, in their G8 wrap,
+  pushed up to the three plug stops" and the three dabs of sealant: the carbon is now in the cartridge.
+- **ASSEMBLY step 13 / 11.2 step 14 (filter):** replace by "Make three cartridges: `FILTER_CARTRIDGE.md`" (this file's
+  2.1 lighter test, 3.2 to 3.9). The frame M-C04 and the band G7 of r3 go.
+- **ASSEMBLY step 16 / 11.2 step 17:** stays as the cap's lock into the nut (20 degrees); add a new step after the
+  basket's cord: "Cartridge in: section 4.2 steps 7 and 8".
+- **11.2 step 18 (final list):** "cartridge (pack, carbon, bands) seated, basket clicks" replaces "carbon; frame with pack".
+- **11.2 step 19:** the first warm run without food after the cartridges' 48 h cure and 2 h bake.
+- **FILTER_CARTRIDGE.md (new):** sections 2.1 (materials, lighter test), 3 (making), 4.2 (changing), 4.3 and 4.4 (life
+  and signs), 5 (the light and the reset as the cook sees them). With pictures of the press, the disc cut, the potting
+  and the lamp check (to be photographed at the first build).
+- **CLEANING.md (new):** section 6 with its table and the two routines.
+- **"Using it" (ASSEMBLY):** "The cook takes off the basket and the cartridge"; "**switch the fan on before the lid goes
+  on the pan and leave it on until the lid is off**" (finding F-3); "when the light shows change filter: section 4.2,
+  then plug in and hold the button 5 s"; "wash the basket by hand only" stays.
+
 ### 8.3 The firmware rule in one table
+
+| Item | Rule |
+|---|---|
+| Counted | Fan running time, any mode; each second adds **4 at Low, 5 at Medium, 7 at High** |
+| Due | **360,000 units = 20 h at Medium** (constant `FILTER_DUE_UNITS`; brief 10.24 item 5) |
+| Stored | 32-bit count in the head board's non-volatile memory; written at every switch-off and every 10 min of running; saturates, never wraps |
+| Sign | From due on: the "change filter" pattern for about 3 s **at every switch-on (before the speed shows) and at every switch-off**; pattern chosen by the head definition, distinct from speed and battery signs (suggestion: all segments pulse slowly three times) |
+| Overdue | From 720,000 units (40 h at Medium): the pattern also once every 10 min while the fan runs |
+| Reset | Recommended: **with USB-C plugged in, hold the button 5 s**; one sweep of the light confirms; count to zero (head definition decides the gesture) |
+| Never | The firmware never slows or stops the fan because the filter is due |
+
 ### 8.4 Risks and UNCONFIRMED
-### 8.5 Requests to the other definition (design)
-### 8.6 Questions for the lead, each with a recommendation
+
+| # | Risk or open fact | What settles it |
+|---|---|---|
+| 1 | **First-build carbon is thin:** the 3.2 mm pad stack holds about 2 to 3 g of carbon; smell passes after about 3 h of frying (calc, 1 to 10 h), not 20 h | Honeycomb sample; the smell test; question 8.6 item 2 |
+| 2 | Which way the Filtrete's folds run: one way gives two strips per filter, the other none of 940 mm (calc) | Look at the first filter; the half-strip fall-back in 3.3 |
+| 3 | Filtrete 1 in media: polypropylene or polyester (3M's two listings disagree); "no fiberglass" not stated in words | Lighter test (2.1) |
+| 4 | Filtrete media at 110 C: shape kept (est.) | Oven check (3.2) |
+| 5 | DOWSIL 748's own cure rate for 3 to 5 mm (the 3 mm per 24 h is a typical figure) and its bond to MJF PA12 when hot | The tube's data sheet; a bead on the spare frame, 24 h at 110 C, peel by hand |
+| 6 | The cap's underside is 0.0 to 3.0 mm above the pack between r 66 and 69.6 (r3, measured): potting and spokes must fit there | Request 8.5 item 7 |
+| 7 | Pack-entry conflict: spokes on the clean side and comb bars on the dirty side would trap the pack | Request 8.5 item 1 |
+| 8 | Pressure loss of the 20 mm pad stack at 1.2 to 2.2 m/s face velocity: not known (R12 says "low", est.) | The design's flow table; the founder's flow check |
+| 9 | Two 40-mesh closing discs: 4 to 8 Pa each at Medium (calc est.) | Request 8.5 item 4 |
+| 10 | Grease load of the pack per hour: 1 to 5 mg/min of fine smoke (est.); oil may raise the pressure faster than dust | Weight gain (3.9) and flow at the seam |
+| 11 | Carbon life in Medium-hours: every number in 4.3 is an estimate | The founder's smell test |
+| 12 | The fingernail slot (3.0 x 2.6 mm, r3) alone is a poor grip with greasy fingers | Pinch tabs, request 8.5 item 2 |
+| 13 | F-1 to F-3: fan wheel, drum inside and the hub's fresh-air passage cannot be reached | Lead's ruling, question 8.6 item 7 |
+| 14 | Whether the guard and sleeve still come out by hand in r4 (r3: sleeve snaps under three hooks) | `R4_joint.md` |
+| 15 | The product frame in PBT: its long-term limit (about 120 C) and food rule are recalled, not read | The resin maker's data sheet for the grade chosen |
+| 16 | The exact Amazon page for the carbon pad | The purchase-list job |
+
+### 8.5 Requests to the other definition (design, `R4_cartridge.md`)
+
+1. **The pack must be able to enter the ring.** With the spokes over the clean face, a comb bar under the dirty face
+   that is one body with the ring traps the pack. This file assumes the pack goes in **from the flange side (dirty
+   side)** and its top folds rest against the spokes (pleat ribs under them, from the design), with nothing of M-C10
+   across the dirty face. The holding comb M-X02c must then fit the **flange side** of M-C10 and keep the pitch while
+   the sealant cures.
+2. **A grip on the dirty side:** the spokes are behind the pack (measured, 4.1). Recommended: two pinch tabs at 90 and
+   270 degrees on the ring's dirty-side edge over the potted band (r 66 to 69), 12 wide, 2.0 thick, 3.5 proud of the
+   flange face (the basket's inner face is at z -36.46 at r 69.6: 1.0 clearance). Keep the 3.0 x 2.6 slot under the
+   cap's skirt as the fingernail way.
+3. **Cup:** inside dia (baseline 64.3) and the clear height between the floor grid and the grid ring: **20 mm of carbon
+   plus two wire discs (about 0.5 mm each) = about 21 mm**; the grid ring's outside usable as the 64 mm template for
+   the wire discs; the honeycomb's diameter and its edge seal (it does not squeeze like the pad).
+4. **Pressure loss:** include the two 40-mesh discs (4 to 8 Pa each at Medium, est.), the cup's floor grid and the grid
+   ring, and the pad stack at 1.6 m/s, in the flow table; if over budget, say what open area the grids need or whether a
+   20-mesh cloth is enough to hold grains.
+5. **Bands:** widths and grooves. The outer band (about 442 mm) is longer than the 305 mm sheet: two pieces, or printed
+   lips instead.
+6. **Key** visible to the cook in the upturned lid, with a mark on the flange and on the cap's skirt; and the "cannot be
+   left out unnoticed" feature.
+7. **Room for the potting:** the cap's underside is 2.95 mm above the pack at r 66, 0.06 mm at r 68, and it rests on
+   the frame at r 69.6 (r3, measured). The clean-face potting is flush with the folds (3.6 step 5); the spokes' roots
+   and their pleat ribs must leave a toothpick's room (about 2 mm) at the wall between them, and the ring's top edge
+   must not carry sealant that the cap would wipe off.
+8. **A flat place on the flange** about 15 x 5 mm for the mass in paint pen (3.9).
+9. **Temperature of PA12** for 20 h at 87 to 104 C (est.) unloaded, and the sealant's bond to MJF PA12: say how much
+   the frame may bow (R1: flat faces over 100 mm bow 0.3 to 0.8 mm) and whether the band takes it up.
+
+### 8.6 Questions for the lead, each with my recommendation
+
+1. **The spokes cannot be the handle** (they are behind the pack, measured). Rule a grip on the dirty side.
+   *Recommendation:* two pinch tabs (8.5 item 2) plus the fingernail slot that exists.
+2. **First-build carbon and the 20 h counter.** The pad stack catches smell for about 3 h of frying (calc, 1 to 10 h).
+   Brief 10.24 item 3 says a pad "about 10 mm thick"; the product R12 found is 3.2 mm (six discs make the 20 mm).
+   *Recommendation:* keep `FILTER_DUE_UNITS` at 20 h (it is right for the honeycomb); for pad cartridges the founder
+   changes on smell (4.4 sign 1) and records the hours; send the KLC honeycomb sample request the same day; accept six
+   3.2 mm discs as the stack.
+3. **Reset gesture.** *Recommendation:* only with USB-C plugged in, hold 5 s (the firmware cannot sense "lid off the
+   pan"; no clash with the 0.6 s start and the 2 s stop). The head definition decides.
+4. **Count weighted by speed** (Medium-hours, 4 / 5 / 7). *Recommendation:* yes (section 5).
+5. **Four frames M-C10, not three** (one to practise on and to test the sealant's hot bond). *Recommendation:* yes;
+   a frame costs a few dollars (est.).
+6. **DOWSIL 748: two tubes.** *Recommendation:* yes (USD 18 more).
+7. **Findings F-1 and F-2** (fan wheel passages and drum inside cannot be reached; 10.16 item 6 says such a part is
+   redesigned). *Recommendation:* for P1, accept a founder's clean with tools every 3 months (est.) and a torch look
+   through the guard; make "wheel or lower drum removable by hand" a product requirement. F-3: the guide rule "fan on
+   whenever the lid is on a hot pan".
+8. **Product frame material** (10.24 item 6, the design's choice). *Recommendation from this side:* unfilled PBT;
+   heat-stabilised PP only if P1 measures 95 C or less at the cartridge; no glass-filled grade (10.16 item 1).
+9. **Product life target.** At 20 h and USD 27 a 3-pack, a cook who runs the fan 4 h a week pays about USD 94 a year.
+   *Recommendation:* set the product target at **40 h or more** (more carbon in the chimney, or a carbon layer that
+   also uses the clean plenum) and let P1's measured life decide.
