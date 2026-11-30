@@ -1,0 +1,25 @@
+1. strip length: 46 x 2 x 10.11 = 930 mm; with 10 mm for the ends: 940 -> cut 940; width 150 (disc 138 + 12)
+   k 2.0: A (old folds along 16 in): sheet 369 x 1194 -> 2 strips;  B (old folds along 25 in): sheet 597 x 737 -> 0 strips
+   k 2.3: A (old folds along 16 in): sheet 369 x 1373 -> 2 strips;  B (old folds along 25 in): sheet 597 x 848 -> 0 strips
+   k 2.6: A (old folds along 16 in): sheet 369 x 1553 -> 2 strips;  B (old folds along 25 in): sheet 597 x 958 -> 3 strips
+   strip area 0.141 m2; one cartridge's pack media in the disc about 0.09 m2 (baseline)
+2. sealant: pot band 8.9 ml + fillets 2.7 ml = 11.7 ml per cartridge (calc); x3 = 35 ml; tube 90 ml
+3. cup inside dia 64.3; disc dia 64: 32.2 cm2. GreenR3 pad 210 g/m2 (with carrier), 3.2 mm thick
+   pad 3.2 mm x 6 layers = 19.2 mm stack; pad mass 4.1 g (carbon about half: 2.0 g, est.)
+   pad 10.0 mm x 2 layers = 20.0 mm stack; pad mass nan g (carbon about half: nan g, est.)
+   discs dia 64 on a 66 grid from one 16x48 in sheet: 108 (3 cartridges x 6 = 18)
+4. Low    4.0 L/s: carbon face 1.24 m/s; contact time in 20 mm 16 ms; one 40-mesh disc (open 36 %) 4.8 Pa (est.); a disc of Filtrete media there would cost about 352 Pa (15 Pa at 0.053 m/s, linear)
+4. Medium 5.1 L/s: carbon face 1.59 m/s; contact time in 20 mm 13 ms; one 40-mesh disc (open 36 %) 7.7 Pa (est.); a disc of Filtrete media there would cost about 449 Pa (15 Pa at 0.053 m/s, linear)
+4. High   7.2 L/s: carbon face 2.24 m/s; contact time in 20 mm 9 ms; one 40-mesh disc (open 36 %) 15.4 Pa (est.); a disc of Filtrete media there would cost about 633 Pa (15 Pa at 0.053 m/s, linear)
+5. carbon life (R12 3.1 method): held = carbon g x 2..4 %; captured smell 0.2..1 mg/min of frying (est.)
+   pad stack (first build)  1.0 to 10 h, central 3.0 h
+   honeycomb 15 g           5.0 to 50 h, central 15.0 h
+   honeycomb 25 g           8.3 to 83 h, central 25.0 h
+   pack grease load: fine smoke reaching the pack 1..5 mg/min of frying (est.), caught 30..60 %% (discharged media, est.)
+   10 h: 0.2 to 1.8 g on 0.09 m2 = 2 to 20 g/m2 (Pleatex dust-holding 63 g/m2 for test dust, R12_products.csv)
+   20 h: 0.4 to 3.6 g on 0.09 m2 = 4 to 40 g/m2 (Pleatex dust-holding 63 g/m2 for test dust, R12_products.csv)
+   40 h: 0.7 to 7.2 g on 0.09 m2 = 8 to 80 g/m2 (Pleatex dust-holding 63 g/m2 for test dust, R12_products.csv)
+6. Low    weight 0.78 (flow / Medium flow); 20 h-at-Medium lasts 25.5 h at Low only
+6. Medium weight 1.00 (flow / Medium flow); 20 h-at-Medium lasts 20.0 h at Medium only
+6. High   weight 1.41 (flow / Medium flow); 20 h-at-Medium lasts 14.2 h at High only
+   integer form: count seconds x (4, 5, 7) for Low, Medium, High; due at 20 h x 3600 x 5 = 360000 units; 32-bit counter

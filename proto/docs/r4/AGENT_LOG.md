@@ -48,3 +48,4 @@
 - 18:41 D-head light and port: skeleton of R4_head_light_port.md committed (unfinished); next: measure LEDs, resistors, socket on the model, then the section A2
 - 18:42 D-cart design: skeleton of R4_cartridge.md committed (unfinished); next the mock-up script and section 2
 - 18:46 review of R4_rim: recomputation script done (head depth, engagement, tap, stresses, masses confirmed; csk_seat band error, S1 sheet transparent/one ring); solids check running; review text next (unfinished)
+- 18:48 D-cart making and use: section 2 (materials, food-safe, lighter test) and calc script cart_use_calc.py; next section 3 making
