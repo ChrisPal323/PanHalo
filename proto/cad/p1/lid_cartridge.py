@@ -296,7 +296,7 @@ def c10_tab(a):
     fz0, fz1 = C4["c10_flange_z"]
     r_bore = C4["c10_ring_r"][0]
     assert abs(hz0 - tz) < 1e-9
-    pts = [((hr, tz), 0.0), ((t1, tz), 0.0), ((t1, fz0), R), ((t1 + 1.0, fz0), 0.0), ((t1 + 1.0, fz0 + 1.0), 0.0), ((r_bore, fz0 + 1.0), 0.0),
+    pts = [((hr, tz), 0.0), ((t1, tz), 0.0), ((t1, fz0), 0.0), ((t1 + 1.0, fz0), 0.0), ((t1 + 1.0, fz0 + 1.0), 0.0), ((r_bore, fz0 + 1.0), 0.0),
            ((r_bore, fz0), 0.0), ((t0, fz0), 0.0), ((t0, hz1), R), ((hr, hz1), 0.0)]
     pr = Profile("tab")
     for (r, z), f in pts:

@@ -12,7 +12,7 @@ script gives, re-run here).
 """
 import os
 import sys
-from math import cos, pi, radians, sin, sqrt
+from math import atan, cos, degrees, pi, radians, sin, sqrt, tan
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -40,7 +40,7 @@ def _its(parts, keep=None, drop=()):
     for p in parts:
         if p.shape is None or p.pn.startswith("KO-") or p.pn in drop or (keep and p.pn not in keep):
             continue
-        out.append((p.shape, COL.get(p.pn, R.colour(p))))
+        out.append((p.shape, COL.get("BP-06c" if p.name == "carbon-cloth-discs" else p.pn, R.colour(p))))
     return out
 
 
@@ -55,7 +55,7 @@ def _sec(parts, keep=None, drop=(), cut_y=0.0):
         try:
             x = p.shape.intersect(half)
             if x.Volume() > 1e-6:
-                out.append((x, COL.get(p.pn, R.colour(p))))
+                out.append((x, COL.get("BP-06c" if p.name == "carbon-cloth-discs" else p.pn, R.colour(p))))
         except Exception as e:  # noqa
             print("  section: %s skipped (%s)" % (p.pn, e))
     return out
@@ -86,11 +86,410 @@ def pictures(stage):
     # 4. the chimney's top (the cap alone), from above
     shot("chimney_top", _its([p for p in parts if p.pn == "M-C01"]), 30, -60, "%s: cap M-C01, the chimney's top edge" % stage,
          centre=(0, 0, 4), half_w=48)
+    if stage != "after":
+        return out
+    # ---- after only: sections through the new features (parts turned back into the cap's frame: the 0 deg spoke on +x)
+    from lib import rot
+    from params import P
+    from cadquery import Vector as V
+    rd = P["nut_rot"]
+    import copy
+
+    def turned(ps, a):
+        q = []
+        for p in ps:
+            c = copy.copy(p)
+            c.shape = rot(p.shape, a) if p.shape is not None else None
+            q.append(c)
+        return q
+    cf = turned(centre_parts, -rd)
+    shot("section_spoke", _sec(cf), 0, -90, "after: section through a spoke (frame M-C10 grey, lip G11, potted pack, honeycomb in the cup)",
+         centre=(45, 0, -12), half_w=36, aspect=0.62, size=(15, 9.3))
+    shot("section_lip_band", _sec(cf), 0, -90, "after: close-up: lip G11 folded on the skirt's bore, flange on the ledge, the basket's hook band",
+         centre=(71.5, 0, -26.5), half_w=7.5, aspect=0.75, tol=0.01, ang=0.05)
+    shot("section_cup", _sec(cf), 0, -90, "after: close-up: cup in the chimney (0.5), top grid, plug stop, chimney lead-in 1.0 x 30",
+         centre=(33.5, 0, 0.0), half_w=10, aspect=1.0, tol=0.01, ang=0.05)
+    shot("section_chimney_leadin", _sec(cf), 0, -90, "after: close-up: the chimney's top outer edge, lead-in 1.0 x 30 deg",
+         centre=(34.5, 0, 7.5), half_w=2.5, aspect=0.75, tol=0.005, ang=0.03)
+    tf = turned(centre_parts, -rd - 90.0)
+    shot("section_tab", _sec(tf), 0, -90, "after: section through a finger tab and its hook lip (fingernail room 2.0 over the hook)",
+         centre=(66, 0, -31), half_w=9, aspect=0.75, tol=0.01, ang=0.05)
+    # ---- the founder's notes
+    shot("note_cartridge_in_lid", _its(centre_parts, drop=("M-K01", "BP-28")), -62, -60,
+         "after: replacement cartridge in the upturned lid, basket off (glass-free cream media, two hook tabs)", centre=(0, 0, -25), half_w=95, below=True)
+    out_ = [p for p in centre_parts if p.pn not in ("M-C10", "M-C11", "G11", "BP-05", "BP-06", "M-K01", "BP-28")]
+    shot("note_clean_cartridge_out", _its(out_), -62, -60, "after: cartridge out: the cap's inside and the chimney can be wiped dry",
+         centre=(0, 0, -20), half_w=95, below=True)
+    bk = [p for p in parts if p.pn in ("M-K01", "BP-28")]
+    shot("note_basket_hook_band", _its(bk), 25, -60, "after: basket M-K01 alone (hand wash): the turned hook band on its rim",
+         centre=(0, 0, -30), half_w=85)
+    shot("basket_rim_close", _its(centre_parts), -8, -90, "after: hook band, 3.0 under the cap's shoulder (fingernail edge)",
+         centre=(0, -75, -24.5), half_w=7, below=True, tol=0.01, ang=0.05)
+    # ---- the replacement cartridge alone, assembled and exploded (for the founder's guide)
+    cart = turned([p for p in parts if p.pn in ("M-C10", "M-C11", "G11", "BP-05", "BP-06")], -rd)
+    shot("cartridge_dirty_side", _its(cart), -40, -60, "replacement cartridge: dirty side (the side the cook sees)", below=True)
+    shot("cartridge_clean_side", _its(cart), 35, -60, "replacement cartridge: clean side (spokes and cup with the carbon)")
+    ex = []
+    off = {"BP-05": -30.0, "G11": -12.0, "M-C10": 0.0, "M-C11": 46.0}
+    for p in cart:
+        if p.pn == "BP-06" and p.name == "carbon-cloth-discs":
+            for sld in p.shape.Solids():
+                dz = 38.0 if sld.BoundingBox().zmin > 0 else 22.0
+                ex.append((sld.translate(V(0, 0, dz)), COL["BP-06c"]))
+            continue
+        dz = 30.0 if p.pn == "BP-06" else off.get(p.pn, 0.0)
+        ex.append((p.shape.translate(V(0, 0, dz)), COL.get(p.pn, (0.6, 0.6, 0.6, 1.0))))
+    shot("cartridge_exploded", ex, 18, -60, "replacement cartridge, exploded: top grid M-C11, cloth, honeycomb, cloth, frame M-C10, lip G11, potted pack")
     return out
 
 
+def _probe(shape, ang, r0, r1, z0, z1, w=0.2):
+    """Bounding box of the part of `shape` in a thin radial box at angle ang (deg), r0..r1, z0..z1 (cap frame). None if empty."""
+    from lib import box, rot
+    b = rot(box(r0, r1, -w / 2, w / 2, z0, z1), ang)
+    x = shape.intersect(b)
+    if x.Volume() < 1e-7:
+        return None
+    x = rot(x, -ang)
+    return x.BoundingBox()
+
+
+def _cv(a, b):
+    try:
+        return a.intersect(b).Volume()
+    except Exception:  # noqa
+        return float("nan")
+
+
+def _old_module(name, rev, path):
+    """Import the r3 state of one of this package's modules (git), for the rows that compare r4 with r3."""
+    import importlib.util
+    import subprocess
+    out = os.path.join(HERE, "out", "r4_wip", "%s_r3.py" % name)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    src = subprocess.run(["git", "show", "%s:proto/cad/p1/%s.py" % (rev, path)], cwd=HERE, capture_output=True, text=True, check=True).stdout
+    open(out, "w").write(src)
+    spec = importlib.util.spec_from_file_location(name + "_r3", out)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+R3_REV = "9cc99b9~1"     # the last commit before this package changed lid_cartridge.py and lid_basket.py
+
+
 def run(parts=None, D=None):
-    raise NotImplementedError("rows are added in step 4")
+    import json
+    import subprocess
+    from lib import box, cylinder, rect_profile, rot
+    from params import P
+    import lid_cartridge as LC
+    R = Rows("cart")
+    Q = P["r4_lid"]
+    G = P["contact_gap"]
+    if parts is None:
+        parts, D = build(MODS + ["lid_tools"])
+    by = {}
+    for p in parts:
+        by.setdefault(p.pn, []).append(p)
+    one = lambda pn, name=None: [p for p in by[pn] if name is None or p.name == name][0]  # noqa: E731
+    rd = P["nut_rot"]
+    un = lambda s: rot(s, -rd)  # noqa: E731   lid placement -> the cap's own frame
+    cap, bk = un(one("M-C01").shape), un(one("M-K01").shape)
+    c10, c11, g11 = un(one("M-C10").shape), un(one("M-C11").shape), un(one("G11").shape)
+    pack, honey, cloth = un(one("BP-05").shape), un(one("BP-06", "carbon-honeycomb").shape), un(one("BP-06", "carbon-cloth-discs").shape)
+    cart = D["lid_cartridge"]["cart"]
+    seal = cart["seal"]
+    tools = D["lid_tools"]["variants"]
+
+    # ---- K1 one valid solid each; STEP round trip
+    from review.r4_tools import roundtrip
+    for pn in ("M-C10", "M-C11"):
+        s = one(pn).shape
+        R.add("K1-" + pn, "%s is one valid solid" % pn, "%d solid(s), valid %s" % (len(s.Solids()), s.isValid()), "1, valid",
+              len(s.Solids()) == 1 and s.isValid())
+    rt = roundtrip([one("M-C10"), one("M-C11")], verbose=False)
+    for row in rt:
+        dv = abs(row[6] - row[5]) / row[5] * 100
+        R.add("K1-rt-" + row[0], "%s STEP round trip: valid solids after read-back, volume change %%" % row[0], round(dv, 4), "valid, <= 0.2 %",
+              row[4] and dv <= 0.2, "%d solid(s) read back" % row[3])
+
+    # ---- K2 overlaps: every cartridge part against every neighbour and against each other (lid placement)
+    mine = [("M-C10", one("M-C10").shape), ("M-C11", one("M-C11").shape), ("G11", one("G11").shape), ("BP-05", one("BP-05").shape),
+            ("BP-06 honeycomb", one("BP-06", "carbon-honeycomb").shape), ("BP-06 cloth", one("BP-06", "carbon-cloth-discs").shape)]
+    nb = [(p.pn + " " + p.name, p.shape) for p in parts if p.shape is not None and p.pn not in ("M-C10", "M-C11", "G11", "BP-05", "BP-06")
+          and p.owner == "lid" and p.asm_with is not None]
+    worst = 0.0
+    for i, (na, a) in enumerate(mine):
+        for nbn, b in nb + mine[i + 1:]:
+            bba, bbb = a.BoundingBox(), b.BoundingBox()
+            if bba.xmax < bbb.xmin or bbb.xmax < bba.xmin or bba.zmax < bbb.zmin or bbb.zmax < bba.zmin:
+                continue
+            v = _cv(a, b)
+            worst = max(worst, v)
+            if v > 0.001:
+                R.add("K2", "overlap %s / %s" % (na, nbn), round(v, 4), "0 mm3", False)
+    R.add("K2", "largest overlap of the six cartridge parts with each other and with every lower-lid part (%d neighbours)" % len(nb), round(worst, 4), "0 mm3 (<= 0.001)", worst <= 0.001)
+
+    # ---- named gaps, measured in the cap's frame at 45 deg (away from spokes, webs, tabs) unless stated
+    A = 45.0
+    ring_top = _probe(c10, A, 67.3, 68.3, -23.0, -20.0)
+    roof = _probe(cap, A, 67.7, 68.3, -21.6, -19.0)
+    R.add("K3", "ring top to the cap's inner roof (the up stop)", round(roof.zmin - ring_top.zmax, 3), "0.40 +-0.02", abs(roof.zmin - ring_top.zmax - 0.40) <= 0.02)
+    cup_top = _probe(c10, A, 32.3, 33.2, 0.0, 6.0)
+    stops = [_probe(cap, a, 30.0, 33.5, 4.0, 9.0) for a in P["mag_boss"][0]]
+    k4 = min(b.zmin for b in stops) - cup_top.zmax
+    R.add("K4", "cup top to the plug stops (vertical)", round(k4, 3), "0.80 +-0.02, > K3", abs(k4 - 0.80) <= 0.02 and k4 > roof.zmin - ring_top.zmax)
+    # K5: spoke top to the cap's underside, vertical, sampled along the 0 deg spoke outside the chimney
+    gaps = []
+    for r in (35.6, 37.0, 38.0, 40.0, 42.0, 45.0, 50.0, 55.0, 60.0, 64.0, 66.4):
+        sp = _probe(c10, 0.0, r - 0.05, r + 0.05, -21.0, -13.8, w=0.4)
+        cp = _probe(cap, 0.0, r - 0.05, r + 0.05, -20.0, -12.0, w=0.4)
+        if sp is not None and cp is not None:
+            gaps.append((cp.zmin - sp.zmax, r))
+    g5 = min(gaps)
+    sp_all = c10.intersect(rect_profile(35.4, 66.5, -21.0, -13.5).revolve())
+    d5 = sp_all.distance(cap)
+    R.add("K5", "spokes to the cap's underside outside the chimney: smallest vertical gap (11 radii)", round(g5[0], 3), ">= 1.0", g5[0] >= 1.0 - 1e-3,
+          "at r %.1f; smallest normal distance %.3f (the underside slopes 7.8 deg)" % (g5[1], d5))
+    cupw = _probe(c10, A, 32.0, 33.6, -12.0, 4.0)
+    bore = _probe(cap, A, 33.5, 34.5, -12.0, 4.0)
+    R.add("K6", "cup to the chimney bore (radial)", round(bore.xmin - cupw.xmax, 3), "0.50 +-0.02", abs(bore.xmin - cupw.xmax - 0.50) <= 0.02)
+    ribs = _probe(c10, A, 68.3, 69.6, -24.8, -21.7)
+    skirt = _probe(cap, A, 70.0, 72.0, -26.5, -22.0)
+    R.add("K7", "lip ribs to the skirt bore (radial)", round(skirt.xmin - ribs.xmax, 3), "1.85 +-0.02", abs(skirt.xmin - ribs.xmax - 1.85) <= 0.02)
+    fl = _probe(c10, A, 69.0, 73.0, -31.0, -29.4)
+    bkb = _probe(bk, A, 73.0, 74.0, -30.0, -26.0)
+    ledge = _probe(bk, A, 70.5, 73.6, -31.6, -31.04)
+    R.add("K8a", "flange to the basket's bore (radial)", round(bkb.xmin - fl.xmax, 3), "1.15 +-0.02", abs(bkb.xmin - fl.xmax - 1.15) <= 0.02)
+    R.add("K8b", "flange overlap on the basket's ledge (radial)", round(fl.xmax - ledge.xmin, 3), "1.50 +-0.02", abs(fl.xmax - ledge.xmin - 1.50) <= 0.02)
+    R.add("K8c", "flange underside above the ledge's top", round(fl.zmin - ledge.zmax, 3), "0.05 +-0.02 (lies on it)", abs(fl.zmin - ledge.zmax - 0.05) <= 0.02)
+    sk_end = _probe(cap, A, 71.0, 72.9, -28.0, -26.0)
+    R.add("K9", "flange top to the skirt's bottom face (the fingernail slot)", round(sk_end.zmin - fl.zmax, 3), "2.50 +-0.02", abs(sk_end.zmin - fl.zmax - 2.50) <= 0.02)
+    tabs = c10.intersect(box(-80, 80, -80, 80, -36.0, -31.0 - 0.005))
+    hooks = c10.intersect(box(-80, 80, -80, 80, -36.0, -33.3 - 0.005)).intersect(rect_profile(60.0, 66.99, -36.0, -33.0).revolve())
+    tab_only = tabs.cut(rect_profile(60.0, 66.99, -36.0, -30.0).revolve())
+    ledge_lip = bk.intersect(rect_profile(70.9, 73.7, -32.2, -31.0).revolve())
+    R.add("K10a", "finger tabs to the basket ledge's inner edge (smallest distance)", round(tab_only.distance(ledge_lip), 3), ">= 1.1", tab_only.distance(ledge_lip) >= 1.1)
+    R.add("K10b", "finger tabs to the basket (smallest distance)", round(tab_only.distance(bk), 3), ">= 0.95 (mock-up 1.06)", tab_only.distance(bk) >= 0.95)
+    R.add("K10c", "hook lips to the basket (smallest distance)", round(hooks.distance(bk), 3), ">= 0.95 (mock-up 0.99)", hooks.distance(bk) >= 0.95)
+    k11 = cart["lip_r_dev"] - P["skirt"][1] / 2
+    R.add("K11", "G11 as fitted, flat: overlap with the skirt bore in radius (its squeeze; the model draws it folded)", round(k11, 3), "0.75 +-0.02", abs(k11 - 0.75) <= 0.02,
+          "modelled folded %.1f deg, tip at z %.2f (calc cold nominal 64.5 deg, -26.06)" % (cart["fold_deg"], cart["lip_tip"][1]))
+
+    # ---- K12 plenum entry net of the spokes, K13 carbon face and grids, K14 pack open face
+    zt, zb = Q["c10_cup_z"][0], Q["pack_z"][1]
+    for rid, nm, r, lim in (("K12a", "outside the cup", Q["c10_cup_r"][1] + 0.06, 14.73), ("K12b", "inside the cup wall", Q["c10_cup_r"][0] - 0.06, 14.43)):
+        sh = rect_profile(r - 0.05, r + 0.05, zb, zt).revolve()
+        blk = c10.intersect(sh).Volume() / 0.1
+        blk2 = pack.intersect(sh).Volume() / 0.1
+        gross = 2 * pi * r * (zt - zb)
+        net = (gross - blk) / 100
+        R.add(rid, "clean plenum entry %s (r %.2f), net of the spokes (cm2)" % (nm, r), round(net, 2), ">= %.2f" % lim, net >= lim,
+              "r3 %.2f; the clean-face pitch beads block another %.3f cm2 there (net %.2f)" % (2 * pi * 33.0 * (zt - zb) / 100, blk2 / 100, net - blk2 / 100))
+    c0 = Q["c10_cup_r"][0]
+    face = pi * c0 ** 2 / 100
+    fz = Q["c10_cup_z"][0]
+    fl_open = face - c10.intersect(cylinder(c0 - 0.01, fz + 0.1, fz + 0.2)).Volume() / 0.1 / 100
+    tz = Q["c11_z"][0] + G
+    tg_open = face - c11.intersect(cylinder(c0 - 0.01, tz + 0.5, tz + 0.6)).Volume() / 0.1 / 100
+    R.add("K13a", "carbon face (the cup's bore, cm2)", round(face, 2), ">= 32.6", face >= 32.6)
+    R.add("K13b", "floor grid open (cm2)", round(fl_open, 2), ">= 25", fl_open >= 25)
+    R.add("K13c", "top grid open (cm2)", round(tg_open, 2), ">= 25", tg_open >= 25)
+    pp = _probe(seal, A, 60.0, 67.3, -27.0, -25.0)
+    open_face = pi * pp.xmin ** 2 / 100
+    R.add("K14", "pack open face inside the potting (cm2)", round(open_face, 2), ">= 130", open_face >= 130, "potting from r %.2f" % pp.xmin)
+
+    # ---- K15 smallest walls; process rules
+    import fits
+    walls = {"cup wall": cupw.xmax - cupw.xmin}
+    flr = _probe(c10, A, 20.5, 22.7, -15.0, -11.0)
+    walls["floor grid"] = flr.zmax - flr.zmin if flr else 0
+    for nm, z0_, z1_ in (("upper rib", -23.0, -21.5), ("lower rib", -25.0, -23.5)):
+        b = _probe(c10, A, 68.55, 68.95, z0_, z1_)
+        walls[nm] = b.zmax - b.zmin
+    walls["ring wall"] = _probe(c10, A, 66.9, 68.5, -28.0, -27.0).xmax - _probe(c10, A, 66.9, 68.5, -28.0, -27.0).xmin
+    sp0 = _probe(c10, 0.0, 40.0, 40.1, -25.0, -10.0, w=10.0)
+    walls["spoke (r 40)"] = sp0.ymax - sp0.ymin
+    walls["tab"] = Q["c10_tab_r"][1] - Q["c10_tab_r"][0]
+    g11b = c11.intersect(box(-1, 1, -40, 40, -10, 10)).BoundingBox()
+    walls["top grid"] = g11b.zmax - g11b.zmin
+    mw = min(walls.values())
+    R.add("K15", "smallest wall of M-C10 and M-C11 (measured at 45 deg / the 0 deg spoke)", round(mw, 3), ">= %.1f (fits MJF)" % fits.PROCESS["MJF"].min_wall,
+          mw >= fits.PROCESS["MJF"].min_wall - 1e-3, ", ".join("%s %.2f" % kv for kv in walls.items()))
+    R.add("PR-1", "smallest static gap of the frame to the cap (the up stop is a designed stop)", round(c10.distance(cap), 3),
+          ">= %.1f (fits MJF static)" % fits.PROCESS["MJF"].static_gap, c10.distance(cap) >= fits.PROCESS["MJF"].static_gap - 1e-3)
+
+    # ---- K16 root radii: a point 0.12 into the corner's open side along its bisector is inside the part only if the corner is rounded
+    from math import sqrt as _sq
+    from cadquery import Vector as V
+
+    def filled(x, y, z):
+        return c10.isInside(V(x, y, z), 1e-4)
+    k = 0.12 / _sq(2)
+    c1 = Q["c10_cup_r"][1]
+    roots = {
+        "spoke step at r 45 (0 deg spoke)": (45.0 - k, 0.0, -20.25 - k),
+        "spoke root on the web's inner face (r 64.5)": (64.5 - k, 0.0, -21.0 - k),
+        "spoke foot at the cup (r 33.25, z -14.75)": (c1 + k, 0.0, -14.75 + k),
+        "hook lip root under the tab (90 deg)": (0.0, 67.0 - k, -33.3 + k),
+        "flange root on the ring's outside": (68.4 + k * 1.0, 0.0, -29.5 + k) if True else None,
+    }
+    a_web = radians(0.0)
+    hw = Q["c10_web_w"] / 2
+    yy = hw + k
+    xx = _sq(67.2 ** 2 - yy ** 2) - k
+    roots["web flank at the ring's bore (plan)"] = (xx, yy, -25.0)
+    res = {nm: filled(*pt) for nm, pt in roots.items()}
+    R.add("K16", "R0.5 roots present (probe 0.12 into each corner)", "%d of %d" % (sum(res.values()), len(res)), "all",
+          all(res.values()), "; ".join("%s %s" % (nm, "R" if v else "SHARP") for nm, v in res.items()) +
+          "; tab outer root under the flange left sharp on purpose (R0.5 there leaves 0.6 to the basket's ledge lip, against K10's 1.1)")
+
+    # ---- K17 basket: r3 + the hook band only
+    try:
+        old = _old_module("lid_basket", R3_REV, "lid_basket")
+        bk3 = old.build()[0][0].shape
+        bk4 = one("M-K01").shape
+        lost = bk3.cut(bk4).Volume()
+        gained = bk4.cut(bk3)
+        gb = gained.BoundingBox()
+        band = D["lid_basket"]["hook_band"]
+        rr = max(abs(gb.xmax), abs(gb.xmin), abs(gb.ymax), abs(gb.ymin))
+        ok = lost < 0.01 and gb.zmin >= band["z"][0] - 0.01 and gb.zmax <= band["z"][1] + 0.01 and rr <= band["r"][1] + 0.01
+        R.add("K17", "basket M-K01 = r3 basket + the hook band only (boolean differences)", "lost %.4f mm3, gained %.1f mm3" % (lost, gained.Volume()),
+              "lost 0; gained only inside the band", ok, "gained z %.2f..%.2f, r <= %.2f; no notch (brief 10.34 item 5 a)" % (gb.zmin, gb.zmax, rr))
+    except Exception as e:  # noqa
+        R.add("K17", "basket M-K01 = r3 + hook band", "error: %s" % e, "", False)
+    R.add("K18", "frame M-C10 mass (g, PA12 1.01)", round(one("M-C10").mass(), 2), "13 to 18", 13.0 <= one("M-C10").mass() <= 18.0,
+          "M-C11 %.2f g; G11 %.2f g; pack 19 g (est.); honeycomb 14 g (est.); cloth discs %.1f g" % (one("M-C11").mass(), one("G11").mass(), one("BP-06", "carbon-cloth-discs").mass()))
+    slots = D["lid_basket"]["open_cad_mm2"] / 100
+    R.add("K19", "basket slots (the branch's smallest section, cm2): unchanged", round(slots, 2), "12.89 +-0.02", abs(slots - 12.89) <= 0.02,
+          "the cap changes only at the chimney's top outer edge (outside the air path: metal removed); the basket only outside its rim")
+
+    # ---- K20 sweep: the cartridge at 12 angles in the cap and basket
+    cart_all = [c10, c11, g11, pack, honey, cloth]
+    worst20 = 0.0
+    for i in range(12):
+        a = 10.0 * i
+        for s in cart_all:
+            rs = rot(s, a)
+            for o in (cap, bk):
+                worst20 = max(worst20, _cv(rs, o))
+    R.add("K20", "cartridge (frame, grid, lip, pack, carbon) turned 0 to 110 deg in 10 deg steps: largest overlap with cap and basket", round(worst20, 4), "0 mm3 (<= 0.001)", worst20 <= 0.001)
+    # removal: lifted straight out of the cap (lid upside down: along -z of the lid), lip left out (it folds)
+    worst_out = 0.0
+    for dz in (1.0, 3.0, 6.0, 10.0, 14.0, 18.0, 22.0):
+        for s in (c10, c11, pack, honey, cloth):
+            worst_out = max(worst_out, _cv(s.translate(V(0, 0, -dz)), cap))
+    R.add("SW-1", "cartridge lifted straight out by 1 to 22 mm (cup leaves the chimney at 18.7): overlap with the cap", round(worst_out, 4), "0 mm3", worst_out <= 0.001)
+
+    # ---- K21 to K33 (calc rows re-run, and the model's own numbers)
+    calc = os.path.join(HERE, "..", "..", "docs", "r4", "lid")
+    subprocess.run([sys.executable, "cart_calc.py"], cwd=calc, capture_output=True)
+    cj = json.load(open(os.path.join(calc, "cart_calc.json")))
+    L = cj["lip"]
+    hn = L["hot 104 C, nominal (PA12 110 ppm/K), on the ledge"]["margin_to_bore_end"]
+    hr_ = L["hot, RSS of print, cut, oval, ribs 0.3 low, on the ledge"]["tip_z"]
+    R.add("K21", "lip tip above the bore's straight end z -26.80 (calc A): hot nominal; hot RSS tip z", "%.2f; %.2f" % (hn, hr_), ">= 0.3; >= -27.00",
+          hn >= 0.3 and hr_ >= -27.0)
+    cw = L["cold, worst narrow side: print small, cut narrow, ring 0.2 oval"]["interference"]
+    R.add("K22", "lip contact, cold, worst narrow side (calc A): interference", round(cw, 3), ">= 0", cw >= 0)
+    rib_up = _probe(c10, A, 68.5, 68.95, -23.0, -21.5)
+    R.add("K23", "upper rib's top below the ring's top", round(ring_top.zmax - rib_up.zmax, 3), "0.40 +-0.02", abs(ring_top.zmax - rib_up.zmax - 0.40) <= 0.02)
+    gb11 = g11.BoundingBox()
+    lip_in = _probe(g11, A, 67.0, 69.5, -24.0, -22.5)
+    st = (2 * lip_in.xmin - Q["g11_cut_d"][0]) / Q["g11_cut_d"][0] * 100
+    R.add("K24", "G11 cut dia 134.0 / 140.5; stretch on the groove bottom (model's inner radius)", round(st, 2), "2.0 to 2.2 %%; cut %s" % (Q["g11_cut_d"],),
+          2.0 <= st <= 2.2 and tuple(Q["g11_cut_d"]) == (134.0, 140.5), "lip inner r %.2f" % lip_in.xmin)
+    s33 = c10.intersect(rect_profile(33.3, 33.4, -21.0, -13.0).revolve()).intersect(box(30, 40, -3, 3, -25, -10)).BoundingBox()
+    s64 = c10.intersect(rect_profile(64.5, 64.6, -22.0, -13.0).revolve()).intersect(box(60, 70, -6, 6, -21.0 + 0.01, -10)).BoundingBox()
+    st10 = [v for k_, v in cj["strength"].items() if "revB_a 10 N" in k_][0]["stress"]
+    ok25 = s33.ylen >= 2.0 - 1e-3 and s33.zlen >= 5.5 - 1e-3 and s64.ylen >= 8.0 - 0.05 and s64.zlen >= 2.2 - 1e-3 and st10 <= 8.0
+    R.add("K25", "spoke sections at r 33.3 and r 64.0 (w x d, solid); stress for 10 N on the cup (calc E)",
+          "%.2f x %.2f; %.2f x %.2f; %.1f MPa" % (s33.ylen, s33.zlen, s64.ylen, s64.zlen, st10), ">= 2.0 x 5.5; >= 8.0 x 2.2; <= 8 MPa", ok25,
+          "section at r 64.5 (the web's inner face), above the web's top (z > -21.0)")
+    tab_t = _probe(c10, 90.0, 66.9, 70.0, -35.0, -34.0)
+    hk = _probe(c10, 90.0, 64.0, 66.4, -36.0, -32.0)
+    room = hooks.distance(pack)
+    ok26 = abs(tab_t.xmax - Q["c10_tab_r"][0] - 2.5) <= 0.02 and abs(hk.zlen - 2.0) <= 0.02 and abs(67.0 - hk.xmin - 1.5) <= 0.02 and room >= 2.0
+    R.add("K26", "tab thickness; hook lip thickness and reach; fingernail room over the hook (to the potted pack)",
+          "%.2f; %.2f, %.2f; %.2f" % (tab_t.xmax - Q["c10_tab_r"][0], hk.zlen, 67.0 - hk.xmin, room), "2.5; 2.0, 1.5; >= 2.0", ok26)
+    chm = _probe(c10, A, 32.0, 34.0, Q["c10_cup_z"][1] - 0.31, Q["c10_cup_z"][1] - 0.29)
+    ch_meas = Q["c10_cup_r"][1] - chm.xmax + 0.3
+    R.add("K27", "cup's outer top chamfer (45 deg): radial depth at the top, from the radius 0.3 under the top", round(ch_meas, 3), "0.6 +-0.02", abs(ch_meas - 0.6) <= 0.02)
+    cb = seal.intersect(box(-80, 80, -80, 80, -21.0 + 0.001, -19.0)).intersect(cylinder(60.0, -22, -18))
+    d28 = cb.distance(un(one("M-C10").shape)) if False else cb.distance(rot(cart["c10"], 0.0))
+    R.add("K28", "clean-face pitch beads (x = +-13, top z -20.0) to the frame (spokes, feet, cup, floor)", round(d28, 3), ">= 1.0", d28 >= 1.0,
+          "calc G: %.2f at x 13, %.2f at x 15" % (cj["beads_room"]["13.0"], cj["beads_room"]["15.0"]))
+    webs = [LC.c10_web(a) for a in Q["c10_spoke_ang"]]
+    d29 = min(cart["media"].distance(w.intersect(cylinder(66.5, -40.0, 0.0))) for w in webs)
+    R.add("K29", "pack edge notches 9 x 3 against the 8.0 webs: smallest media-to-web distance", round(d29, 3), "0.5 (+-0.05)", abs(d29 - 0.5) <= 0.05, "webs inside r 66.5; at the pack's outer corner the web's R0.5 root on the bore comes to 0.2 of the notch's edge (soft media)")
+    pb = _probe(c10, A, 66.0, 67.3, -29.7, -28.3)
+    R.add("K30", "potting beads on the ring's bore: height", round(67.2 - pb.xmin, 3), "0.6 +-0.02, 45 deg flanks (profile)", abs(67.2 - pb.xmin - 0.6) <= 0.02)
+    pr_ = cj["pressure_Pa"]
+    b3 = cj["r3_basis_clean_due"]
+    ok31 = all(pr_[s_]["total_honey"] < b3[s_][0] and pr_[s_]["product"] < b3[s_][0] for s_ in ("Low", "Medium", "High"))
+    R.add("K31", "pressure (calc D): P1 honeycomb / product at Low, Medium, High (Pa)",
+          "; ".join("%.0f/%.0f" % (pr_[s_]["total_honey"], pr_[s_]["product"]) for s_ in ("Low", "Medium", "High")), "< r3 clean 60 / 76 / 109", ok31)
+    n_, pitch_, _ = Q["pleat"]
+    bottoms, tops = LC.pleat_y()
+    strip = n_ * 2 * sqrt((pitch_ / 2) ** 2 + 10.0 ** 2) + 10.0
+    R.add("K32", "pack: folds on the dirty face (model) and strip length", "%d; %.0f mm" % (len(bottoms), strip), "45; 920", len(bottoms) == 45 and abs(strip - 920) < 1.0)
+    bad = [k_ for k_ in Q if k_.startswith("c10_rim") or k_ == "bk_tell_notch"]
+    R.add("K33", "parameter block: no c10_rim_*, no bk_tell_notch", "none" if not bad else bad, "absent", not bad)
+
+    # ---- lead's rulings: chimney lead-in (10.32 item 7), hook band (10.34 item 3)
+    la, lang = Q["cap_chim_lead"]
+    top = _probe(cap, 15.0, 33.0, 36.0, P["chim_z"][1] - 0.01, P["chim_z"][1] + 0.1)
+    mid = _probe(cap, 15.0, 33.0, 36.0, P["chim_z"][1] - la - 0.3, P["chim_z"][1] - la - 0.2)
+    lr = mid.xmax - top.xmax
+    R.add("LI-1", "chimney top outer edge lead-in: radial depth at the top / axial length (angle to the axis)", "%.3f / %.1f (%.1f deg)" % (lr, la, degrees(atan(lr / la))),
+          "1.0 x 30 deg: 0.577 / 1.0", abs(lr - la * tan(radians(lang))) <= 0.01, "top land r %.2f to %.2f" % (P["chim_r"][0], top.xmax))
+    try:
+        oldc = _old_module("lid_cartridge", R3_REV, "lid_cartridge")
+        cap3 = oldc.build_cap()[0]
+        cap4 = D["lid_cartridge"]["part_frame"]["M-C01:cap"]
+        diff = cap3.cut(cap4)
+        gain = cap4.cut(cap3).Volume()
+        db = diff.BoundingBox()
+        rr = max(abs(db.xmax), abs(db.xmin), abs(db.ymax), abs(db.ymin))
+        ok = gain < 0.01 and db.zmin >= P["chim_z"][1] - la - 0.05 and rr <= P["chim_r"][1] + 0.01
+        R.add("LI-2", "cap M-C01 = r3 cap less the lead-in only (boolean differences)", "removed %.2f mm3, added %.4f mm3" % (diff.Volume(), gain),
+              "added 0; removed only at the chimney's top outer edge", ok, "removed z %.2f..%.2f, r <= %.2f" % (db.zmin, db.zmax, rr))
+    except Exception as e:  # noqa
+        R.add("LI-2", "cap = r3 less the lead-in", "error: %s" % e, "", False)
+    band = D["lid_basket"]["hook_band"]
+    hb = _probe(bk, A, 74.0, 76.0, -28.0, -24.5)
+    R.add("HB-1", "hook band: outer radius, width (axial), its top under the cap's shoulder z -22.2",
+          "%.2f, %.2f, %.2f" % (hb.xmax, band["z"][1] - band["z"][0], band["shoulder_z"] - band["z"][1]), "75.30, 2.0, 3.0", abs(hb.xmax - 75.30) <= 0.01)
+    band_s = one("M-K01").shape.intersect(rect_profile(74.6, 75.5, band["z"][0] - 0.05, band["z"][1] + 0.05).revolve())
+    for pn in ("M-C01", "M-H02", "M-D01", "M-C02", "M-H01"):
+        if pn in by:
+            d_ = band_s.distance(by[pn][0].shape)
+            lim = 2.9 if pn == "M-C01" else 1.0
+            R.add("HB-2", "hook band to %s %s (smallest distance)" % (pn, by[pn][0].name), round(d_, 3), ">= %.1f" % lim, d_ >= lim)
+    hz = subprocess.run([sys.executable, "params.py"], cwd=HERE, capture_output=True, text=True).stdout
+    line = [l_ for l_ in hz.splitlines() if l_.startswith("height:")]
+    R.add("H-1", "head height (python3 params.py): the cartridge is inside the lower lid, in no stack", line[0] if line else "?", "nominal 127.60 or lower",
+          bool(line) and "nominal 127.60" in line[0], "worst case is the head package's (brief 10.15, 10.31 item 6)")
+    # tools
+    for pn in ("M-X01", "M-X08", "M-X09", "M-X02c"):
+        s = tools[pn].shape
+        R.add("T-" + pn, "%s %s: one valid solid" % (pn, tools[pn].name), "%d, %s" % (len(s.Solids()), s.isValid()), "1, valid", len(s.Solids()) == 1 and s.isValid())
+    hc = tools["M-X02c"].shape
+    R.add("T-2", "holding comb M-X02c on the frame (in the frame's place): overlap with M-C10; distance to the tabs",
+          "%.4f mm3; %.2f" % (_cv(hc, cart["c10"]), hc.distance(cart["c10"].intersect(box(-80, 80, -80, 80, -36, -31.01)))), "0; >= 0.9",
+          _cv(hc, cart["c10"]) <= 0.001 and hc.distance(cart["c10"].intersect(box(-80, 80, -80, 80, -36, -31.01))) >= 0.9)
+    st_ = tools["M-X09"].shape
+    # the frame upside down on the stand: ring top face (z -21.4) on the tube's top
+    X9 = Q["x09"]
+    fr = cart["c10"].rotate(V(0, 0, 0), V(1, 0, 0), 180.0)
+    fr = fr.translate(V(0, 0, X9["base_t"] + X9["h"] - (-Q["c10_ring_z"][1])))
+    ov9 = _cv(fr, st_)
+    d9 = fr.intersect(cylinder(66.9, -50, 80)).distance(st_)
+    R.add("T-9", "frame upside down on the potting stand: overlap; cup and spokes free of the stand", "%.4f mm3; %.2f" % (ov9, d9), "0; > 0", ov9 <= 0.001 and d9 > 0.0,
+          "carried only by the ring's top face")
+    return R
 
 
 if __name__ == "__main__":

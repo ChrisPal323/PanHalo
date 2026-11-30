@@ -147,3 +147,4 @@
 - 20:53 closing revision head: FINISHED. R4_head.md and R4_head_light_port.md revision B closed; R4_head_closing.md (35 review findings + B1-B9 decided; 6 questions for the lead); scripts re-run (mech_calc, mech_sweep + quick, mech_sketch, light_mc_closing, light_mc_tune)
 - 20:55 M-head model: started; reading HANDOFF, brief 10.12+, R4_head rev B, light-port rev B, closing note
 - 20:56 B-parts-list head board r4: started (brief 10.31.7, 10.35.2 and .5 for M-E01: r4 parts list, white mask order, board model colours); next: read the board files
+- 21:00 M-cart model: r4_checks_cart.py written (K1-K33, overlaps vs every lower-lid part, 12-angle sweep, lift-out sweep, lead-in, hook band, tools); STEP round trip lid_cartridge lid_basket + 4 tools: 16 parts 0 FAILED; tab outer root left sharp (K10); checks and after pictures running
