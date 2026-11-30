@@ -64,9 +64,9 @@ BP-54,head-cable,,board,puck,envelope,BOUGHT,"Molex 15134 class, 28 AWG",0.205,,
 BP-55,supply-wires,,board,puck,envelope,BOUGHT,22 AWG silicone wire,0.089,,1.4,fixed (bought or estimate),True
 BP-52,pack-wires,,puck,puck,envelope,BOUGHT,pack wires,0.11,,0.0,fixed (bought or estimate),True
 BP-55,J3-wire-link,,board,puck,envelope,BOUGHT,22 AWG silicone wire,0.027,,0.15,fixed (bought or estimate),True
-M-E02,fan-board,,board,board,real,PCB,"FR-4 TG170 1.0, 4 layers, ENIG",3.814,,11.1,fixed (bought or estimate),True
+M-E02,fan-board,,board,board,real,PCB,"FR-4 TG170 1.0, 4 layers, ENIG, green mask",4.069,,11.1,fixed (bought or estimate),True
 BP-54,fan-board-plugs,,board,puck,envelope,BOUGHT,Molex 51021 housings on 28 AWG,0.334,,0.0,fixed (bought or estimate),True
-M-E01,head-board,,board,board,real,PCB,"FR-4 TG155 1.0, 4 layers, ENIG, black mask",5.822,,14.0,fixed (bought or estimate),True
+M-E01,head-board,,board,board,real,PCB,"FR-4 TG155 1.0, 4 layers, ENIG, black mask",6.084,,14.0,fixed (bought or estimate),True
 S2b,seat-shim-0.8,shim,lid,lid,real,CUT,silicone rubber,7.151,1.15,8.22,CAD volume x density,False
 M-X03A,template-A,,lid,lid,real,SHEET,"aluminium 5052, 1.5 mm, laser cut, deburred",52.136,2.7,140.77,CAD volume x density,False
 M-X03B,template-B,,lid,lid,real,SHEET,"aluminium 5052, 1.5 mm, laser cut, deburred",14.47,2.7,39.07,CAD volume x density,False

@@ -422,11 +422,11 @@ def clearance_table(hub, blk, drum, joint, bosses, glass, res):
     add("foot underside above the skirt's edge (hidden from eye level and from 20 deg below)", fz0 - P["drum_z0"], ">= 0.2")
     zg = glass_top(f0)
     add("foot underside to the glass at the foot's inner end (vertical)", fz0 - zg, "> 3")
-    add("lip of the base ring to the glass (square to the glass)", R4["lip_gap"] * cos(math.atan(R4["base_ring_r"][1] / sqrt(P["gl_R"] ** 2 - R4["base_ring_r"][1] ** 2))), "0.65 nominal")
-    add("  the same measured on the solids (hub to glass)", min_distance(hub, glass), "about 0.66")
+    add("lip of the base ring to the glass (square to the glass)", R4["lip_gap"] * cos(math.atan(R4["base_ring_r"][1] / sqrt(P["gl_R"] ** 2 - R4["base_ring_r"][1] ** 2))), "0.56 nominal")
+    add("  the same measured on the solids (hub to glass)", min_distance(hub, glass), "about 0.56")
     add("opening for a lug: width minus lug width (deg), every lug", 2 * R4["open_slack"], "4.0 deg = 4.0 mm at r 57")
     slip, sponge, sleeve = seal_parts()
-    add("slip ring inner edge to the chimney (r %.2f)" % P["chim_r"][1], R4["slip_ring"][0] - P["chim_r"][1], "0.65 nominal")
+    add("slip ring inner edge to the chimney (r %.2f)" % P["chim_r"][1], R4["slip_ring"][0] - P["chim_r"][1], "0.56 nominal")
     add("slip ring on the well rim r 35.45-36.6: width of the contact band", P["well_r"][1] - R4["slip_ring"][0], "0.70 nominal")
     res["clearances"] = [(n, round(v, 4), r) for n, v, r in rows]
 
@@ -676,12 +676,13 @@ def pictures(hub4, drum4, glass, g1, extra):
             out("  wrote %s" % os.path.relpath(path, HERE))
     # the drum from below (what the model engineer builds)
     xl, yl = RS.frame(-55.0, 300.0, (0, 0, 5.0), 70.0, aspect=0.8)
-    RS.draw([(drum4, sh(BLK))] + [(s, sh(c)) for s, c in extra["r4_drum_only"]], os.path.join(HERE, "drum_r4_from_below.png"), -55.0, 300.0,
-            "r4 mock-up: lower drum from below: three feet with stop webs, ring beam with rails, plunger bosses, column pockets", size=(11, 9), dpi=100,
-            xlim=xl, ylim=yl, tol=0.04, ang=0.1, light_from=[0.3, -0.4, -0.85])
+    RS.draw([(drum4, (0.55, 0.56, 0.60, 1.0))] + [(s, c) for s, c in extra["r4_drum_only"]], os.path.join(HERE, "drum_r4_from_below.png"), -55.0, 300.0,
+            "r4 mock-up: lower drum from below, drawn grey to show its shape (it is black): feet with stop webs, ring beam with rails, plunger bosses, column pockets",
+            size=(11, 9), dpi=100, xlim=xl, ylim=yl, tol=0.04, ang=0.1, light_from=[0.3, -0.4, -0.85])
     xl, yl = RS.frame(40.0, 300.0, (0, 0, 2.0), 66.0, aspect=0.8)
-    RS.draw([(hub4, sh((0.25, 0.25, 0.27, 1.0))), (g1, SIL), (glass, GLS)], os.path.join(HERE, "hub_r4_from_above.png"), 40.0, 300.0,
-            "r4 mock-up: hub from above: base ring, three blocks (tongue with ramp and pocket, stem, lug)", size=(11, 9), dpi=100, xlim=xl, ylim=yl, tol=0.04, ang=0.1)
+    RS.draw([(hub4, (0.55, 0.56, 0.60, 1.0)), (g1, SIL), (glass, GLS)], os.path.join(HERE, "hub_r4_from_above.png"), 40.0, 300.0,
+            "r4 mock-up: hub on the glass from above, drawn grey to show its shape (it is black): bevelled base ring, three blocks (tongue with ramp and pocket, post, lug)",
+            size=(11, 9), dpi=100, xlim=xl, ylim=yl, tol=0.04, ang=0.1)
     out("  wrote drum_r4_from_below.png, hub_r4_from_above.png")
 
 
@@ -722,6 +723,11 @@ def main():
     out("  ball tip free at z %.2f; track z %.2f; pocket floor z %.2f: compression on the track %.2f, in the pocket %.2f (travel %.1f)" % (
         ztip, P["hub_top_z"], P["hub_top_z"] - R4["dimple"][1], P["hub_top_z"] - ztip, P["hub_top_z"] - R4["dimple"][1] - ztip, R4["plunger"]["travel"]))
     res["ball_compression"] = (round(P["hub_top_z"] - ztip, 3), round(P["hub_top_z"] - R4["dimple"][1] - ztip, 3))
+    free = []
+    for phi in (30.0, 24.0, 18.0, 12.0):
+        free.append((phi, min_distance(balls.rotate(O, Z, phi), hub4)))
+    out("  free balls to the hub during the free part of the turn (drum at the locked height): " + ", ".join("%.0f deg: %.2f" % f for f in free) + " mm")
+    res["ball_free_clearance"] = free
     flow_checks(hub4, drum4, res)
     if "--pictures" in sys.argv:
         out("\n== 6. PICTURES ==")

@@ -1,0 +1,19 @@
+tray volume 331.4 mm3, turning envelope checked against 49 board parts
+tray to turning envelope (foil roof, window block): 0.000 mm
+board part                to tray     to turning   height
+E1-C6 1uF                   9.000          0.800     0.80   (1 parts, smallest distance of the group)
+E1-C7 10uF                  9.000          0.826     0.80   (1 parts, smallest distance of the group)
+E1-C11 22uF                 9.000          1.355     0.80   (1 parts, smallest distance of the group)
+E1-C12 22uF                 9.000          0.800     0.80   (1 parts, smallest distance of the group)
+white LED                   0.337          0.500     1.10   (12 parts, smallest distance of the group)
+amber/red LED               0.337          0.500     1.10   (6 parts, smallest distance of the group)
+E1-L1 2.2uH                 9.000          3.570     1.20   (1 parts, smallest distance of the group)
+E1-R8 5.1k                  9.000          1.286     0.45   (1 parts, smallest distance of the group)
+E1-R9 5.1k                  9.000          1.286     0.45   (1 parts, smallest distance of the group)
+E1-R12 1k                   9.000          1.150     0.45   (1 parts, smallest distance of the group)
+E1-R15 1.2k                 9.000          1.150     0.45   (1 parts, smallest distance of the group)
+E1-R16 68k                  9.000          1.154     0.45   (1 parts, smallest distance of the group)
+E1-R21 100k                 9.000          1.497     0.45   (1 parts, smallest distance of the group)
+ballast resistor            0.390          1.150     0.45   (18 parts, smallest distance of the group)
+E1-SW1 USER BUTTON          9.000          9.000     1.50   (1 parts, smallest distance of the group)
+E1-U3 TPS63001DRCR          9.000          0.600     1.00   (1 parts, smallest distance of the group)

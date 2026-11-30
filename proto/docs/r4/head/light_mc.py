@@ -48,6 +48,7 @@ BASE = dict(
     t_of_s=None,        # function s -> wall thickness (mm); None = t_const
     t_const=1.0,
     baffles=(),         # boxes (s0, s1, y0, y1, z_top) standing on the floor, white
+    roof_black=(),      # patches of the roof left black (no foil): (s0, s1, y0): from y0 outward
     n=120000, seed=1,
 )
 
@@ -157,10 +158,13 @@ def run(cfg):
             # roof
             m = (~isb) & (kind == 1)
             if m.any():
-                R[m] = c["R_roof"]
+                Rr = np.full(n, c["R_roof"])
+                for (b0, b1, by) in c["roof_black"]:
+                    Rr = np.where((s >= b0) & (s <= b1) & (y >= by), c["R_black"], Rr)
+                R[m] = Rr[m]
                 nrm[m, 2] = -1.0
                 spec[m] = rng.random(int(m.sum())) < c["spec_roof"]
-                loss["roof"] += float((w * (1 - c["R_roof"]))[m].sum())
+                loss["roof"] += float((w * (1 - Rr))[m].sum())
             # inner wall and end walls: white up to z_wall, the turning gap above is a loss
             for k, ax, sg in ((2, 1, 1.0), (4, 0, -1.0), (5, 0, 1.0)):
                 m = (~isb) & (kind == k)
@@ -215,7 +219,7 @@ def ratio(centres, prof, s_lo, s_hi):
     return float(sm.max() / max(sm.min(), 1e-12)), float(cm[sm.argmax()] / DEG), float(cm[sm.argmin()] / DEG), float(sm.max()), float(sm.min())
 
 
-def graded(t_led=1.2, t_gap=0.45, centres_deg=(-18.0, 18.0), half_deg=6.0):
+def graded(t_led=1.2, t_gap=0.45, centres_deg=(-18.0, 18.0), half_deg=10.0):
     """Wall thickness of the window along the ring: t_led everywhere, with a smooth dip to t_gap centred on the
     amber and the red LED (the middle of each 15 mm gap between white LEDs), 'half_deg' wide each side."""
     def f(s):
@@ -231,6 +235,12 @@ WHITE = (-30.0, -6.0, 6.0, 30.0)
 def baffles(half=3.0, z_top=53.2, y0=36.9, y1=37.5):
     """One white wall between each white LED and the window: 'half' mm each side of the LED along the ring."""
     return tuple((a * DEG - half, a * DEG + half, y0, y1, z_top) for a in WHITE)
+
+
+def black_patches(half=2.0, y0=36.6):
+    """The roof left black (no foil) over each white LED's baffle, 'half' mm each side: it swallows the light that
+    would leak over the baffle straight to the window."""
+    return tuple((a * DEG - half, a * DEG + half, y0) for a in WHITE)
 
 
 CHOSEN = dict(baffles=baffles(), t_of_s=graded())
@@ -252,7 +262,9 @@ if __name__ == "__main__":
         ("3f chosen, window clearer (ell 0.40)", dict(CHOSEN, win_ell=0.40)),
         ("3g chosen, window milkier (ell 0.15)", dict(CHOSEN, win_ell=0.15)),
         ("3h chosen, roof white paint (R 0.75, no mirror)", dict(CHOSEN, R_roof=0.75, spec_roof=0.0)),
+        ("3i chosen + roof black over the four baffles", dict(CHOSEN, roof_black=black_patches())),
         ("4 chosen + WHITE solder mask, no tray floor", dict(CHOSEN, **WHITE_MASK)),
+        ("4a white mask + roof black over the baffles", dict(CHOSEN, roof_black=black_patches(), **WHITE_MASK)),
         ("5 chosen, amber LED alone", dict(CHOSEN, lit=(1,))),
         ("6 chosen, red LED alone", dict(CHOSEN, lit=(4,))),
     ]
@@ -282,7 +294,7 @@ if __name__ == "__main__":
         import matplotlib.pyplot as plt
         fig, ax = plt.subplots(2, 1, figsize=(9, 6.5), sharex=True)
         for k, style in (("1 plain chamber, 1.0 window, no baffle", "k:"), ("2 baffles only, 1.0 window", "b--"), ("3 CHOSEN: baffles + window 1.2 / 0.45", "r-"),
-                         ("4 chosen + WHITE solder mask, no tray floor", "g-"), ("5 chosen, amber LED alone", "y-")):
+                         ("3i chosen + roof black over the four baffles", "m-"), ("4 chosen + WHITE solder mask, no tray floor", "g-"), ("5 chosen, amber LED alone", "y-")):
             cs, sm = prof[k]
             ax[0].plot(cs / DEG, sm * 100, style, label=k)
         ax[0].set_ylabel("light leaving the window\n(% of ONE LED's light per mm of ring)")

@@ -14,16 +14,16 @@ R4 = dict(
     lug_z=(5.3, 8.3),                  # lug 3.0 thick; underside z 5.3 = the hard seat of the drum's feet (+-0.05 to the hub top)
     lug_root_R=1.0,                    # fillet under the lug at r 54.0 (the turning tool's corner radius) [brief 10.17: >= 1.0]
     lug_edge_chamfer=0.6,              # 0.6 x 45 deg on the lug's lower outer edge (clears the foot's R1 root) and upper outer edge
-    stem_r=(51.3, 54.0),               # the block's post under the lug: from the flange top up to z 8.3, 2.7 radial, 20 deg wide
+    stem_r=(51.6, 54.0),               # the block's post under the lug: from the flange top up to z 8.3, 2.4 radial, as wide as the block
     tongue_w_deg=20.0,                 # every tongue is 20 deg wide (also on the 26 deg key block): the ramp ends at its edge
-    tongue_r=(46.0, 51.3),             # the hub top plane (z 3.7) carried outward to the post over the block's width: the ball track
-    track_r=47.8,                      # radius of the plunger ball's track on the tongue
+    tongue_r=(46.0, 51.6),             # the hub top plane (z 3.7) carried outward to the post over the block's width: the ball track
+    track_r=48.3,                      # radius of the plunger ball's track on the tongue
     ramp_deg=(3.0, 10.0),              # ramp on the tongue's counter-clockwise side: from +3 deg (z 3.7) over 7 deg (to the edge of a 20 deg block)
-    ramp_drop=0.80,                    # the ramp's edge is 0.80 below the track (z 2.90): slope 7.9 deg at r 47.8
+    ramp_drop=0.80,                    # the ramp's edge is 0.80 below the track (z 2.90): slope 7.8 deg at r 48.3
     dimple=(3.0, 0.10, -0.18),         # detent pocket: sphere radius (dia 6 ball-nose cutter), depth, centre angle from the block's centre
-    base_ring_r=(54.3, 55.1),          # continuous base ring at the flange's edge: lip inner face, outer face
-    base_ring_bevel=((54.0, 0.27), (55.1, -1.70)),   # the flange top stays as r3 to (54.0, 0.27); from there a bevel falls to the ring's outer face
-    lip_gap=0.70,                      # lip underside parallel to the glass, this far above it (hides the gasket G1's edge)
+    base_ring_r=(54.3, 55.9),          # continuous base ring at the flange's edge: lip inner face, outer face
+    base_ring_bevel=((54.0, 0.27), (55.9, -2.17)),   # the flange top stays as r3 to (54.0, 0.27); from there a bevel falls to the ring's outer face
+    lip_gap=0.60,                      # lip underside parallel to the glass, this far above it; its edge (z -2.47) is lower than the gasket's foot (z -2.43)
     # ---------------------------------------------------------------- lower drum M-FW01 (MJF PA12)
     beam=((57.3, 60.0), 8.7),          # ring beam under the deck, all round: r, underside z (0.4 over the lug tops = the down stop)
     beam_chamfer=0.5,                  # 45 deg on the beam's lower inner edge
@@ -40,7 +40,7 @@ R4 = dict(
     web_w_deg=5.0,                     # stop web: full height (foot underside to the deck), 5 deg = 4.9 mm thick at r 56.5
     rail_z=5.7,                        # in the three closed arcs the ring beam hangs down to this z: a lug cannot enter there
     turn=30.0,                         # degrees, clockwise seen from above to lock [brief 10.8, 10.17]
-    boss=(47.8, 6.0, 4.15, 14.3),      # plunger boss: axis radius, diameter, lower face z (0.45 over the track), top z (bump on the deck)
+    boss=(48.3, 5.6, 4.15, 14.3),      # plunger boss: axis radius, diameter, lower face z (0.45 over the track), top z (bump on the deck)
     boss_hole=(3.4, 13.75, 2.0),       # hole for the M4 plunger: diameter (it cuts its own thread), blind end z, vent through the top
     # ---------------------------------------------------------------- bought: ball-nose spring plunger (3 per lid)
     plunger=dict(pn="85015A46", thread="M4 x 0.7", length=9.0, ball_d=2.5, travel=0.8, f_ext=4.0, f_comp=10.2,
@@ -68,7 +68,7 @@ R3_CHANGED = dict(
     lug_r="(47.5, 55.5) -> R4['lug_r'] (54.0, 58.5), on a post and tongue",
     lug_z="(3.0, 4.2) -> R4['lug_z'] (5.3, 8.3)",
     lug_w_deg="20.0 -> (26.0, 20.0, 20.0): the block at 90 deg is the key",
-    hub_flange_r="54.0 -> 55.1 (base ring); the flange top line to (54.0, 0.27) is kept",
+    hub_flange_r="54.0 -> 55.9 (base ring); the flange top line to (54.0, 0.27) is kept",
     hub_rim_t="1.2 -> replaced by the bevelled base ring and its lip",
     hooks="deleted (feet, webs, ring beam instead)",
     seat_ribs="deleted (the ring beam's underside on the lug tops is the landing face and the down stop)",

@@ -20,32 +20,32 @@ R4 JOINT CALCULATIONS
   'rigid' setting: every plunger half a turn in from flush (body 0.35 proud, 0.10 over the track): pocket compression 0.60, three plungers 25.9 N, down-stop play 0.10 on steel
 
 == B. TWIST TORQUE (N m) ==
-  radii: seat band r 55.2 to 57.9 (mean 56.55); ball track r 47.8; slip ring on the rim r 36.25
-  ramp 7.9 deg (0.80 mm over 7 deg of turn); pocket: sphere R3.0, 0.10 deep, steepest slope 14.8 deg at its mouth, mouth dia 1.54
+  radii: seat band r 55.2 to 57.9 (mean 56.55); ball track r 48.3; slip ring on the rim r 36.25
+  ramp 7.8 deg (0.80 mm over 7 deg of turn); pocket: sphere R3.0, 0.10 deep, steepest slope 14.8 deg at its mouth, mouth dia 1.54
   T lock   = N seat x mu seat x r seat + F plungers x r track x tan(ramp + ball friction angle) + F seal x mu x r rim
   T unlock = the same with the pocket's steepest slope in place of the ramp
   case                                         state        free    lock   slide   unlock   detent   N seat
-  nominal, soft sponge                         greasy       0.04    0.36    0.22     0.43     0.27     20.6
-  nominal, soft sponge                         dry_20C      0.10    0.69    0.56     0.74     0.34     20.6
-  nominal, soft sponge                         dry_100C     0.13    0.87    0.73     0.90     0.37     20.6  <-- outside 0.3 to 0.8
+  nominal, soft sponge                         greasy       0.04    0.36    0.23     0.44     0.27     20.6
+  nominal, soft sponge                         dry_20C      0.10    0.70    0.56     0.74     0.34     20.6
+  nominal, soft sponge                         dry_100C     0.13    0.87    0.74     0.91     0.37     20.6  <-- outside 0.3 to 0.8
   nominal, medium sponge                       greasy       0.09    0.41    0.28     0.49     0.27     25.5
-  nominal, medium sponge                       dry_20C      0.24    0.83    0.69     0.88     0.34     25.5  <-- outside 0.3 to 0.8
-  nominal, medium sponge                       dry_100C     0.32    1.05    0.92     1.09     0.37     25.5  <-- outside 0.3 to 0.8
-  likely low (ball -0.20, seal low)            greasy       0.02    0.27    0.17     0.31     0.20     14.5
-  likely low (ball -0.20, seal low)            dry_20C      0.06    0.52    0.41     0.53     0.25     14.5
+  nominal, medium sponge                       dry_20C      0.24    0.83    0.70     0.88     0.34     25.5  <-- outside 0.3 to 0.8
+  nominal, medium sponge                       dry_100C     0.32    1.06    0.92     1.09     0.37     25.5  <-- outside 0.3 to 0.8
+  likely low (ball -0.20, seal low)            greasy       0.02    0.27    0.17     0.32     0.20     14.5
+  likely low (ball -0.20, seal low)            dry_20C      0.06    0.52    0.41     0.54     0.25     14.5
   likely low (ball -0.20, seal low)            dry_100C     0.08    0.65    0.54     0.65     0.27     14.5
-  likely high (ball +0.20, seal high, medium)  greasy       0.13    0.52    0.36     0.62     0.34     33.1
+  likely high (ball +0.20, seal high, medium)  greasy       0.13    0.52    0.36     0.63     0.35     33.1
   likely high (ball +0.20, seal high, medium)  dry_20C      0.32    1.05    0.88     1.13     0.43     33.1  <-- outside 0.3 to 0.8
-  likely high (ball +0.20, seal high, medium)  dry_100C     0.43    1.33    1.16     1.40     0.46     33.1  <-- outside 0.3 to 0.8
-  trimmed -1/4 turn, soft sponge               greasy       0.04    0.29    0.19     0.34     0.21     16.5
-  trimmed -1/4 turn, soft sponge               dry_20C      0.10    0.57    0.47     0.59     0.26     16.5
-  trimmed -1/4 turn, soft sponge               dry_100C     0.13    0.72    0.61     0.73     0.28     16.5
-  'rigid' +1/2 turn, soft sponge               greasy       0.04    0.49    0.30     0.61     0.40     28.7
-  'rigid' +1/2 turn, soft sponge               dry_20C      0.10    0.93    0.74     1.03     0.49     28.7  <-- outside 0.3 to 0.8
+  likely high (ball +0.20, seal high, medium)  dry_100C     0.43    1.34    1.17     1.40     0.47     33.1  <-- outside 0.3 to 0.8
+  trimmed -1/4 turn, soft sponge               greasy       0.04    0.30    0.19     0.35     0.21     16.5
+  trimmed -1/4 turn, soft sponge               dry_20C      0.10    0.58    0.47     0.60     0.26     16.5
+  trimmed -1/4 turn, soft sponge               dry_100C     0.13    0.72    0.61     0.73     0.29     16.5
+  'rigid' +1/2 turn, soft sponge               greasy       0.04    0.49    0.30     0.62     0.40     28.7
+  'rigid' +1/2 turn, soft sponge               dry_20C      0.10    0.94    0.74     1.04     0.50     28.7  <-- outside 0.3 to 0.8
   'rigid' +1/2 turn, soft sponge               dry_100C     0.13    1.17    0.98     1.26     0.54     28.7  <-- outside 0.3 to 0.8
-  detent, greasy   : tangential force to leave the pockets 5.7 N at r 47.8 (three balls, 5.94 N each pressing down); it pulls the drum into the stop with up to 3.8 N
-  detent, dry_20C  : tangential force to leave the pockets 7.1 N at r 47.8 (three balls, 5.94 N each pressing down); it pulls the drum into the stop with up to 2.5 N
-  detent, dry_100C : tangential force to leave the pockets 7.7 N at r 47.8 (three balls, 5.94 N each pressing down); it pulls the drum into the stop with up to 2.0 N
+  detent, greasy   : tangential force to leave the pockets 5.7 N at r 48.3 (three balls, 5.94 N each pressing down); it pulls the drum into the stop with up to 3.8 N
+  detent, dry_20C  : tangential force to leave the pockets 7.1 N at r 48.3 (three balls, 5.94 N each pressing down); it pulls the drum into the stop with up to 2.5 N
+  detent, dry_100C : tangential force to leave the pockets 7.7 N at r 48.3 (three balls, 5.94 N each pressing down); it pulls the drum into the stop with up to 2.0 N
   why 25 N and 0.8 N m meet only when the faces are not both dry and hot: friction alone under N = 25 N at r 56.5 is 0.57 N m at mu 0.40, 0.42 at 0.30, 0.17 at 0.12
   ball contact on the flat track: 6.7 N, Hertz peak pressure 1397 MPa (est.; 6061-T6 starts to yield under the surface at about 1.6 x 240 = 380 MPa)
   ball contact in the pocket (R3 against R1.25): 5.9 N, Hertz peak pressure 936 MPa (est.; 6061-T6 starts to yield under the surface at about 1.6 x 240 = 380 MPa)
@@ -99,7 +99,7 @@ R4 JOINT CALCULATIONS
   plunger boss, blind end                      plunger fully compressed 10.2  bearing of the body's end (permanent)                                           1.12     3.0     2.7  
   hub lug at its root (3.0 x 18.8, 6061)       lift                           bending, load 2.55 mm from the root                                             1.35   215.0   158.9  
   hub lug                                      lift                           shear                                                                           0.40   124.7   313.4  
-  hub post (2.7 x 18.4, 6061)                  lift                           tension + bending, load 3.90 mm from its mid plane                              2.92   215.0    73.6  
+  hub post (2.4 x 18.4, 6061)                  lift                           tension + bending, load 3.75 mm from its mid plane                              3.52   215.0    61.1  
   stop web on the lug's flank (11.7 mm2)       5 N m on ONE web               bearing                                                                         7.56    12.0     1.6  
   stop web on the lug's flank                  5 N m on three webs            bearing                                                                         2.52    12.0     4.8  
   stop web as a rib from the wall (4.9 x 7.9)  5 N m on ONE web               bending (deck and foot not counted)                                             6.76    12.0     1.8  

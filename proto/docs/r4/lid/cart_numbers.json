@@ -1,0 +1,86 @@
+{
+ "frame_volume_cm3": 16.336430670861652,
+ "frame_mass_g": 16.499794977570268,
+ "top_grid_mass_g": 0.7399528082246802,
+ "comb_slots_per_bar": 38,
+ "frame_bbox": [
+  -72.7,
+  72.7,
+  -72.7,
+  72.7,
+  -35.3,
+  4.95
+ ],
+ "entry_outside_cup_cm2": 14.933009905977997,
+ "entry_outside_cup_blocked_cm2": 0.24072553122802706,
+ "entry_inside_cup_cm2": 14.44813653434195,
+ "entry_inside_cup_blocked_cm2": 0.21540425592108634,
+ "r3_entry_cm2": 15.032520847427161,
+ "carbon_face_cm2": 32.674527092742345,
+ "floor_grid_open_cm2": 27.259922834265325,
+ "top_grid_open_cm2": 26.686655240600807,
+ "pack_open_face_cm2": 130.69810837096938,
+ "pack_media_open_cm2": 881.0685540540221,
+ "pack_media_gross_cm2": 950.6920832037752,
+ "strip_len_mm": 899.8449303108941,
+ "pack_open_face_r3_cm2": 138.92908112337463,
+ "carbon_h_mm": 16.1,
+ "carbon_vol_cm3": 51.79355312414277,
+ "clear": {
+  "M-C01": {
+   "name": "cap",
+   "dist": 0.342,
+   "overlap_mm3": 0.0
+  },
+  "M-K01": {
+   "name": "basket",
+   "dist": 0.05,
+   "overlap_mm3": 0.0
+  },
+  "BP-28": {
+   "name": "mesh-sleeve",
+   "dist": 3.036,
+   "overlap_mm3": 0.0
+  },
+  "M-H02": {
+   "name": "clamp-nut",
+   "dist": 2.25,
+   "overlap_mm3": 0.0
+  },
+  "M-H01": {
+   "name": "hub",
+   "dist": 2.2,
+   "overlap_mm3": 0.0
+  },
+  "M-D01": {
+   "name": "glass-dome",
+   "dist": 7.933,
+   "overlap_mm3": 0.0
+  },
+  "M-C02": {
+   "name": "nozzle-ring",
+   "dist": 2.01,
+   "overlap_mm3": 0.0
+  },
+  "S5": {
+   "name": "basket-cord",
+   "dist": 1.33,
+   "overlap_mm3": 0.0
+  }
+ },
+ "named": {
+  "spokes to the cap (smallest)": 0.528,
+  "ring top to the cap's roof z -21.0 (the up stop)": 0.4,
+  "upper rib to the skirt bore r 70.85": 1.65,
+  "ring wall to the skirt bore": 2.45,
+  "flange rim top to the skirt's bottom z -27.0": 0.5,
+  "flange to the basket bore r 73.65": 0.95,
+  "flange overlap on the basket's ledge (r 71.0)": 1.7,
+  "flange underside above the ledge top": 0.05,
+  "cup to the chimney bore r 33.75": 0.5,
+  "cup top to the plug stops z 5.75": 0.8,
+  "finger tab to the basket (smallest)": 0.544,
+  "comb bar to the basket (smallest)": 2.6,
+  "lip G11 relaxed: overlap with the skirt bore (interference, radial)": 0.65
+ }
+}

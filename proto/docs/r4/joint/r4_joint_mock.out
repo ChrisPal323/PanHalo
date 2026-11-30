@@ -1,25 +1,28 @@
-R4 JOINT MOCK-UP CHECK  2026-11-30 18:28
+R4 JOINT MOCK-UP CHECK  2026-11-30 18:48
 
 == 1. BUILD ==
-  r4 hub           valid True, solids 1, volume   15846.0 mm3, r <= 58.50, z -7.00 to 8.30
-  r4 lower drum    valid True, solids 1, volume   30896.5 mm3, r <= 61.50, z 0.30 to 18.23
+  r4 hub           valid True, solids 1, volume   16037.1 mm3, r <= 58.50, z -7.00 to 8.30
+  r4 lower drum    valid True, solids 1, volume   30961.8 mm3, r <= 61.50, z 0.30 to 18.23
   glass (r3)       valid True, solids 1, volume  211194.3 mm3, r <= 140.50, z -68.25 to -0.23
   gasket G1 (r3)   valid True, solids 1, volume    1837.3 mm3, r <= 54.00, z -2.40 to 0.25
-  hub mass r3 37.0 g -> r4 42.8 g (6061); lower drum r3 26.4 g -> r4 31.2 g (PA12)
+  hub mass r3 37.0 g -> r4 43.3 g (6061); lower drum r3 26.4 g -> r4 31.3 g (PA12)
   hub outside dia r3 111.0 -> r4 117.0 (bar stock)
-  lug  90.0: opening   48.0..  72.0  foot   72.0.. 100.0  web  100.0.. 104.0  closed arc (rail)  104.0.. 163.0
-  lug 205.0: opening  163.0.. 187.0  foot  187.0.. 215.0  web  215.0.. 219.0  closed arc (rail)  219.0.. 288.0
-  lug 330.0: opening  288.0.. 312.0  foot  312.0.. 340.0  web  340.0.. 344.0  closed arc (rail)  344.0.. 408.0
+  lug  90.0: opening   45.0..  75.0  foot   75.0.. 103.0  web  103.0.. 108.0  closed arc (rail)  108.0.. 163.0
+  lug 205.0: opening  163.0.. 187.0  foot  187.0.. 215.0  web  215.0.. 220.0  closed arc (rail)  220.0.. 288.0
+  lug 330.0: opening  288.0.. 312.0  foot  312.0.. 340.0  web  340.0.. 345.0  closed arc (rail)  345.0.. 405.0
 
 == 2. THE PATH: lowering at 30 deg, then 30 deg to 0 deg in 2 deg steps (common volume, mm3) ==
   44 positions tested, worst common volume 0.00000 mm3 (limit 0.02)
-  control: locked drum lifted 1.0 without turning: 211.59 mm3 (> 0: the feet hold)
+  control: locked drum lifted 1.0 without turning: 230.40 mm3 (> 0: the feet hold)
   control: locked drum turned 2 deg further clockwise: 67.15 mm3 (> 0: the stop webs hold)
-  control: locked drum pushed down 0.6: 11.47 mm3 (> 0: the ring beam is the down stop at 0.4)
+  control: locked drum pushed down 0.6: 11.83 mm3 (> 0: the ring beam is the down stop at 0.4)
 
 == 3. KEYING: every drum angle from 0 to 359 deg, drum lowered to the riding height ==
-  angles (deg, counter-clockwise from locked) at which the drum could be down: 0-32, 125-147, 245-267
+  angles (deg, counter-clockwise from locked) at which the drum could be down: 0-32, 125-149, 248-267
   of these, reachable by lowering the drum straight down: [28, 29, 30, 31, 32]
+  block 1 alone (volume 1180 mm3) can pass the ring of feet, webs and rails at drum angles: 28-32
+  block 2 alone (volume 977 mm3) can pass the ring of feet, webs and rails at drum angles: 28-32, 140-150, 263-267
+  block 3 alone (volume 977 mm3) can pass the ring of feet, webs and rails at drum angles: 28-32, 153-157, 265-275
 
 == 4. CLEARANCES measured on the solids (mm), drum locked at its nominal height ==
   foot top to lug underside, locked (the seat: contact)                            0.000   0 (contact)
@@ -35,7 +38,7 @@ R4 JOINT MOCK-UP CHECK  2026-11-30 18:28
   foot underside to the glass at the foot's inner end (vertical)                   4.931   > 3
   lip of the base ring to the glass (square to the glass)                          0.663   0.65 nominal
     the same measured on the solids (hub to glass)                                 0.663   about 0.66
-  opening for a lug: width minus lug width (deg)                                   4.000   4.0 deg = 4.0 mm at r 57
+  opening for a lug: width minus lug width (deg), every lug                        4.000   4.0 deg = 4.0 mm at r 57
   slip ring inner edge to the chimney (r 35.25)                                    0.650   0.65 nominal
   slip ring on the well rim r 35.45-36.6: width of the contact band                0.700   0.70 nominal
 
@@ -59,8 +62,8 @@ R4 JOINT MOCK-UP CHECK  2026-11-30 18:28
       foot outer edge r 61.5 (the shadow gap)            19.27     19.27     19.27     19.27    +0.0%
       foot inner edge r 61.0 (under-skirt throat)        18.47     18.47     18.47     18.47    +0.0%
       skirt inner face, z 2.3                            22.69     22.69     22.42     22.42    -1.2%
-      deck underside r 57                                36.12     32.35     36.20     30.86    -4.6%
-      deck underside r 54                                29.84     28.80     29.93     27.43    -4.8%
+      deck underside r 57                                36.12     32.35     36.20     30.42    -6.0%
+      deck underside r 54                                29.84     28.80     29.93     27.27    -5.3%
       deck underside r 51                                23.50     23.03     23.56     22.57    -2.0%
       deck underside r 49                                20.51     20.31     20.54     19.42    -4.4%
       deck underside r 47                                19.20     19.20     19.20     18.15    -5.4%
@@ -71,7 +74,16 @@ R4 JOINT MOCK-UP CHECK  2026-11-30 18:28
   5c. the same sections cut on the r4 solids (0.02 mm cone shells minus hub and drum):
       drum point (42.00, 10.20): sampled net 17.15; on the solids 17.05 (gross 17.05)
       drum point (61.00, 0.30): sampled net 18.47; on the solids 18.32 (gross 18.32)
-      drum point (54.04, 10.20): sampled net 27.43; on the solids 27.37 (gross 29.80)
+      drum point (54.04, 10.20): sampled net 27.27; on the solids 27.21 (gross 29.80)
       drum point (49.02, 10.20): sampled net 19.42; on the solids 19.90 (gross 20.42)
 
-  done in 152 s
+== 6. PICTURES ==
+  wrote inlet_view_r4_00.png
+  wrote inlet_view_r4_20.png
+  wrote inlet_view_r4_45.png
+  wrote inlet_view_r3_00.png
+  wrote inlet_view_r3_20.png
+  wrote inlet_view_r3_45.png
+  wrote drum_r4_from_below.png, hub_r4_from_above.png
+
+  done in 526 s

@@ -1,15 +1,14 @@
 case                                                out  max/min    max at    min at  losses (share of the LEDs' light)
 1 plain chamber, 1.0 window, no baffle            0.072     14.5        6°       17°  well 0.14 gap_wall 0.18 gap_floor 0.08 roof 0.19 white 0.17 window_abs 0.04 cap 0.01 led 0.12
 2 baffles only, 1.0 window                        0.027      5.3        6°      -17°  well 0.15 gap_wall 0.20 gap_floor 0.02 roof 0.21 white 0.22 window_abs 0.01 cap 0.01 led 0.15
-3 CHOSEN: baffles + window 1.2 / 0.45             0.024      2.8       -6°      -15°  well 0.15 gap_wall 0.20 gap_floor 0.02 roof 0.21 white 0.22 window_abs 0.02 cap 0.01 led 0.15
-3a chosen, tray reflectance 0.78                  0.020      3.1        6°      -22°  well 0.14 gap_wall 0.19 gap_floor 0.02 roof 0.19 white 0.29 window_abs 0.01 cap 0.00 led 0.13
-3b chosen, tray reflectance 0.90                  0.029      2.5        6°      -22°  well 0.16 gap_wall 0.22 gap_floor 0.03 roof 0.22 white 0.16 window_abs 0.02 cap 0.01 led 0.16
-3c chosen, roof 0.2 lower (z 53.3)                0.020      4.1        6°      -21°  well 0.17 gap_wall 0.20 gap_floor 0.03 roof 0.22 white 0.18 window_abs 0.01 cap 0.00 led 0.17
-3d chosen, roof 0.2 higher (z 53.7)               0.030      2.2       -6°       25°  well 0.14 gap_wall 0.20 gap_floor 0.02 roof 0.19 white 0.26 window_abs 0.02 cap 0.01 led 0.13
-3e chosen, LEDs 1.1 tall                          0.026      4.5        6°      -14°  well 0.12 gap_wall 0.20 gap_floor 0.02 roof 0.22 white 0.18 window_abs 0.02 cap 0.00 led 0.22
-3f chosen, window clearer (ell 0.40)              0.034      2.8        6°       14°  well 0.15 gap_wall 0.20 gap_floor 0.02 roof 0.20 white 0.22 window_abs 0.02 cap 0.01 led 0.15
-3g chosen, window milkier (ell 0.15)              0.017      2.7       -6°       23°  well 0.15 gap_wall 0.21 gap_floor 0.03 roof 0.21 white 0.22 window_abs 0.02 cap 0.01 led 0.15
-3h chosen, roof white paint (R 0.75, no mirror)   0.018      3.2       -6°       21°  well 0.14 gap_wall 0.18 gap_floor 0.01 roof 0.32 white 0.18 window_abs 0.01 cap 0.00 led 0.14
-4 chosen + WHITE solder mask, no tray floor       0.028      2.2        6°      -11°  well 0.02 gap_wall 0.21 gap_floor 0.04 roof 0.21 white 0.27 window_abs 0.02 cap 0.01 led 0.21
-5 chosen, amber LED alone                         0.097      nan      -18°      nan°  well 0.14 gap_wall 0.18 gap_floor 0.07 roof 0.19 white 0.17 window_abs 0.03 cap 0.00 led 0.12  patch 2.3 mm long at half peak, peak 0.02608 per mm
-6 chosen, red LED alone                           0.098      nan       18°      nan°  well 0.13 gap_wall 0.18 gap_floor 0.07 roof 0.19 white 0.17 window_abs 0.03 cap 0.00 led 0.12  patch 2.3 mm long at half peak, peak 0.02654 per mm
+3 CHOSEN: baffles + window 1.2 / 0.45             0.026      2.5       -6°      -18°  well 0.15 gap_wall 0.20 gap_floor 0.02 roof 0.21 white 0.22 window_abs 0.02 cap 0.01 led 0.15
+3a chosen, tray reflectance 0.78                  0.021      2.8       -6°      -18°  well 0.14 gap_wall 0.19 gap_floor 0.02 roof 0.19 white 0.29 window_abs 0.01 cap 0.00 led 0.13
+3b chosen, tray reflectance 0.90                  0.031      2.4       -6°      -18°  well 0.17 gap_wall 0.22 gap_floor 0.03 roof 0.22 white 0.16 window_abs 0.02 cap 0.01 led 0.16
+3c chosen, roof 0.2 lower (z 53.3)                0.021      3.7        6°       18°  well 0.17 gap_wall 0.20 gap_floor 0.03 roof 0.22 white 0.18 window_abs 0.01 cap 0.00 led 0.17
+3d chosen, roof 0.2 higher (z 53.7)               0.032      2.2        6°      -26°  well 0.14 gap_wall 0.20 gap_floor 0.01 roof 0.19 white 0.26 window_abs 0.02 cap 0.01 led 0.13
+3e chosen, LEDs 1.1 tall                          0.027      4.1        6°       18°  well 0.12 gap_wall 0.20 gap_floor 0.02 roof 0.22 white 0.18 window_abs 0.02 cap 0.00 led 0.22
+3f chosen, window clearer (ell 0.40)              0.035      2.9        6°      -19°  well 0.15 gap_wall 0.20 gap_floor 0.02 roof 0.20 white 0.22 window_abs 0.01 cap 0.01 led 0.15
+3g chosen, window milkier (ell 0.15)              0.018      2.4       -6°       18°  well 0.15 gap_wall 0.20 gap_floor 0.03 roof 0.21 white 0.22 window_abs 0.02 cap 0.01 led 0.15
+3h chosen, roof white paint (R 0.75, no mirror)   0.019      3.1        6°       18°  well 0.14 gap_wall 0.18 gap_floor 0.01 roof 0.32 white 0.18 window_abs 0.01 cap 0.00 led 0.14
+3i chosen + roof black over the four baffles      0.013      3.1        0°      -28°  well 0.13 gap_wall 0.19 gap_floor 0.01 roof 0.36 white 0.16 window_abs 0.01 cap 0.00 led 0.13
+4 chosen + WHITE solder mask, no tray floor       0.030      2.0       -6°       10°  well 0.02 gap_wall 0.21 gap_floor 0.04 roof 0.21 white 0.27 window_abs 0.02 cap 0.01 led 0.20
