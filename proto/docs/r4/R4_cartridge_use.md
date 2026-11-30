@@ -1,6 +1,7 @@
 # Round r4: the replacement filter cartridge M-C10. Making it, changing it, its life, cleaning the lid, the product cartridge
 
-Job: D-cart making and use (brief 10.16 items 4 to 6, 10.24; lead's notes C3 and C4). Written 30 November 2026. UNFINISHED.
+Job: D-cart making and use (brief 10.16 items 4 to 6, 10.24; lead's notes C3 and C4). Written 30 November 2026.
+Status: first issue, for the three reviews and the closing revision. Scripts and outputs: `cart_use/`.
 Companion: `R4_cartridge.md` (the cartridge's design, written at the same time from the same baseline `R4_cartridge_baseline.md`).
 Where a size is set only by the design, this file says "(from the design)" and lists it in section 8.5.
 
@@ -9,7 +10,30 @@ Frame: r from the lid axis, z up, mm; z = 0 is the glass's outer surface at r 46
 
 ## 1. In plain words
 
-(written last)
+- **The cartridge** is one black printed part (a ring with the pleated filter in it, three thin spokes, and a cup with
+  the carbon) plus the filter, the carbon, silicone sealant and two silicone bands. Every material is one that US food
+  law allows near food, or is closed in; **there is no glass fibre anywhere**. The first-build filter media is cut from
+  a Filtrete MPR 1900 furnace filter; a 10 s lighter test on each filter proves it is plastic, not glass.
+- **Making one** takes about 70 minutes of work at a kitchen table when you make three at once (about 2 h 15 min for
+  the very first): cut a 150 x 940 mm strip, fold it on the printed press, cut the 138 mm disc on the guide, put it in
+  the ring, seal its edge with DOWSIL 748, fill the cup with six carbon-pad discs between two wire-cloth discs. Then
+  **48 hours of cure and a 2-hour bake at 60 to 70 C** before it is used. Two furnace filters give three cartridges and
+  a spare strip.
+- **Changing one** takes about a minute with bare hands: lid upside down in a bowl, basket off, cartridge out, new one
+  in (it goes in one way), basket on, then plug in the charger and hold the button 5 s to reset the counter. The old
+  one goes in the bin; it is never washed.
+- **Measured on the model: the three spokes cannot be the handle**, because they sit behind the filter where no finger
+  can reach. The design is asked for two small pinch tabs on the side the cook sees.
+- **Life: 20 hours of fan running at Medium** (14 h if always on High, 25 h if always on Low). The firmware counts it
+  and the light shows "change filter" at every switch-on and switch-off after that; it never slows the fan. The carbon
+  sets the life. **The first-build carbon pad is thin: expect smell to come through after about 3 hours of frying**;
+  the honeycomb carbon (a free sample to ask for) is what makes 20 hours true.
+- **Cleaning:** after every cook, wash the basket by hand and wipe the glass, rim, nut, cap and nozzle ring (2 to 3
+  minutes). Nothing anodised goes in the dishwasher. The upper lid is never wet. Three places cannot be reached (the
+  fan wheel's passages, the drum's inside, the fresh-air passage in the hub): they go to the lead as findings.
+- **A factory cartridge** (moulded PBT frame, glass-free nanofibre media, honeycomb carbon, silicone seal) would cost
+  about **USD 1.1 to 1.9** each at 10,000 (est.) and sell at about **USD 27 for three** (est.). At 20 hours of life a
+  regular cook would pay about USD 94 a year, so the product should aim for 40 hours or more.
 
 ## 2. What the cartridge is, and why it is safe beside food
 
@@ -557,8 +581,9 @@ guides, `FILTER_CARTRIDGE.md` and `CLEANING.md`):
 1. **The pack must be able to enter the ring.** With the spokes over the clean face, a comb bar under the dirty face
    that is one body with the ring traps the pack. This file assumes the pack goes in **from the flange side (dirty
    side)** and its top folds rest against the spokes (pleat ribs under them, from the design), with nothing of M-C10
-   across the dirty face. The holding comb M-X02c must then fit the **flange side** of M-C10 and keep the pitch while
-   the sealant cures.
+   across the dirty face. The holding comb M-X02c must then fit the **flange side** of M-C10, keep the pitch while
+   the sealant cures, and leave the corner between the pack and the ring's wall open for the nozzle and a toothpick (about 3 mm).
+   While the dirty face is potted the cartridge stands on its cup (dia 66.7): the cup must carry that.
 2. **A grip on the dirty side:** the spokes are behind the pack (measured, 4.1). Recommended: two pinch tabs at 90 and
    270 degrees on the ring's dirty-side edge over the potted band (r 66 to 69), 12 wide, 2.0 thick, 3.5 proud of the
    flange face (the basket's inner face is at z -36.46 at r 69.6: 1.0 clearance). Keep the 3.0 x 2.6 slot under the

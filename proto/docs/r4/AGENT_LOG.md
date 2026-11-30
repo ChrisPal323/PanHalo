@@ -61,3 +61,4 @@
 - 18:58 D-cart making and use: section 7 product cartridge (PBT frame, silicone potting, honeycomb, cost 1.1-1.9 USD at 10k, running cost) and measured clean-face potting limit; next closing sections
 - 18:58 D-head light and port: model measured (light_measure), Monte Carlo script and first results (plain chamber 15:1; baffles + graded window about 2.8:1, unfinished); next: port ray-cast, then the text
 - 18:59 D-cart making and use: closing sections 8.1 to 8.6 written; next plain words, final read-through
+- 18:59 D-cart making and use: finished R4_cartridge_use.md (plain words, 8 sections, scripts in cart_use/); next: reviews and the lead's rulings on 8.6
