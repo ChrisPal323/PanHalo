@@ -6,7 +6,7 @@ dip thickness at which the band is most even in the model."""
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, "light_mc_closing.py")).read()
-exec(src[:src.index("LOG, RES = [], {}")])
+exec(src[:src.rindex("LOG, RES = [], {}")])
 rng = np.random.default_rng(23)
 LOG = []
 def say(s): print(s, flush=True); LOG.append(s)
@@ -34,6 +34,5 @@ for I_mean, R_br in ((2.5e-3, 68.0), (5.0e-3, 136.0)):
         evs.append(evenness(sum(Ii / I_mean * pr for Ii, pr in zip(I, base)))[0])
     evs = np.array(evs)
     say("T2 with the four whites sharing one port, %.1f mA per LED: median %.2f, 90th percentile %.2f" % (I_mean * 1e3, np.median(evs), np.percentile(evs, 90)))
-flux = 4 * math.pi * 0.180 * sum(WT[:, 0].sum() for WT in []) if False else None
 np.save(os.path.join(HERE, "light_mc_tune_profiles.npy"), np.array([sum(per[c[0]]) for c in cases]))
 open(os.path.join(HERE, "light_mc_tune.txt"), "w").write("\n".join(LOG) + "\n")

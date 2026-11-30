@@ -4,23 +4,39 @@
    worst case, design glass (+3.5): 132.800 (limit 133.0, margin 0.200)
    worst case, most unfavourable glass (+4.226): 133.526 (over the limit by 0.526; r3 was 133.226)
 
-== 2. closure: radial overlap 1.15 mm at r 38.28; 5 N m = 131 N at the keys, 0.8 N m = 21 N
-   hard stop (4 key flanks 1.15 x 5.0 = 5.75 mm2 each): 5.7 MPa if all four share, 11.4 MPa if two do; at 0.8 N m 0.9 MPa
-   latch tooth: bearing (1.5 - 0.2 edge) x 10 = 13.0 mm2 -> 10.0 MPa at 5 N m, 1.6 MPa at 0.8 N m; shear area 40 mm2 -> 3.3 MPa; beam in tension 16 mm2 -> 8.2 MPa
-   latch beam: free length 24.5 mm, k 1.19 N/mm at 23 C; preload at rest (0.4 mm) 0.5 N; riding on the pad (1.9 mm) 2.3 N; release with the nail (2.1 mm) 2.5 N; strain at release 0.84 %
-   lift 45 N (shock included): lip faces 1.15 x 7.76 = 8.9 mm2 each: bearing 1.26 MPa (4 share), 2.52 MPa (2 share)
-   lip, 4 keys share: 11.2 N per key; lip root bending 1.5 MPa; skin 0.8: bending if alone 18.0 MPa, with the stop wall's help (torsion of the lip, decay length 9.0 mm) mean 3.5, peak 5.1 MPa; key root bending 0.4 MPa
-   lip, 2 keys share: 22.5 N per key; lip root bending 3.0 MPa; skin 0.8: bending if alone 36.0 MPa, with the stop wall's help (torsion of the lip, decay length 9.0 mm) mean 6.9, peak 10.3 MPa; key root bending 0.7 MPa
-   pinch 30 N on the cup alone, E 1700: bottom edge moves in 6.6 mm each side (a bare ring of the same wall: 32 mm)
-   pinch 30 N on the cup alone, E 1000: bottom edge moves in 11.3 mm each side (a bare ring of the same wall: 55 mm)
-   with the base inside: the wall touches the base's rim after 0.3 mm (0.6 at the worst tolerance); the bulge 90 deg away is about the same
-   overlap left on a key that sits on the bulge: nominal 1.15 - 0.3 = 0.85; worst 1.15 - 0.3 (tolerance) - 0.6 = 0.25 mm (still engaged); the keys 90 deg away gain overlap
+== 2. closure, revision B (est.; nylon at 60-70 C unless stated)
+   radial overlap 1.15 mm at r 38.28; cone 20 deg: key height 7.10 at r 37.7, 7.52 at the tip (mean 7.31)
+   BOLT (first hard stop both ways): 5.0 wide x 9.5 tall, engaged depth 1.10 -> flank bearing 10.4 mm2
+     5 N m abuse                  130 N at r 38.35: flank bearing 12.5 MPa; at the worst depth (0.80) 17.2 MPa
+     1.3 N m drum lock, hot dry   34 N at r 38.35: flank bearing 3.2 MPa; at the worst depth (0.80) 4.5 MPa
+     1.0 N m drum lock            26 N at r 38.35: flank bearing 2.5 MPa; at the worst depth (0.80) 3.4 MPa
+     bolt in bending at the guide's front lip (lever 0.95): 3.1 MPa; in shear 2.7 MPa; bearing on the guide's pocket wall (4.0 x 9.5, peak x2) 6.9 MPa
+     guide block at its root (width 14.2 at r 34, radial 6.4, pocket 5.3; load 6.6 above the floor): 4.2 MPa
+     the twist pushes on a SQUARE flank of a bolt that slides radially in a guide: no force can push it out of the slot (review finding 1 / physics F1 removed)
+   KEYS' stop walls (second stop, 0.3 mm after the bolt): one key at 5 N m (if the bolt has given 0.3): 15.5 MPa on 8.4 mm2; two keys 7.8 MPa
+     closing at the drum's 1.3 N m, if a key were first: 4.0 MPa
+   bolt spring tongue (1.2 x 8.0 x 20): k 0.73 N/mm at 23 C; out (0.4 preload) 0.3 N; riding on the pad (in 1.3) 1.2 N; released (in 1.6) 1.5 N; strain 0.90 %; resting stress 3.1 MPa
+   lift 45 N through the cap, 4 keys carry: 11.2 N each; lip bearing on the cone 1.26 MPa; radial pull on the lip 4.1 N (it centres the cap): lip band in bending 3.7 MPa (band 2.3 x 2.1, est., the skin above not counted)
+   lift 45 N through the cap, 2 keys carry: 22.5 N each; lip bearing on the cone 2.52 MPa; radial pull on the lip 8.2 N (it centres the cap): lip band in bending 7.4 MPa (band 2.3 x 2.1, est., the skin above not counted)
+   skin 0.8 above the lip: 5.1 MPa peak with four keys, 10.3 with two (revision A's method; the cone centres the cap, so four keys share)
+   hooked overlap: nominal 1.15; key tip -0.15 and pad +0.15 (MJF +-0.3 on a diameter): 0.85; the cone takes the cap's 0.3 of radial play out under any lift, so this is the worst under load (10.31 item 1 asks 0.8)
 
-== 4. top plate 1.0 on 88 tray pads + 12 seat pads round the button (pads dia 2.0, 0.6 clear of every part)
-   30 N over E1-L1 2.2uH            (top z 53.10): nearest pads 7.2 mm apart, sag 0.18 mm at 60-70 C, clearance left 0.32 mm
-   30 N over E1-U3 TPS63001DRCR     (top z 52.90): nearest pads 9.5 mm apart, sag 0.31 mm at 60-70 C, clearance left 0.39 mm
-   30 N over E1-C6 1uF              (top z 52.70): nearest pads 12.1 mm apart, sag 0.51 mm at 60-70 C, clearance left 0.39 mm
-   30 N over E1-U2 BQ24075RGTR      (top z 52.70): nearest pads 12.0 mm apart, sag 0.51 mm at 60-70 C, clearance left 0.39 mm
+== 3. the foot (10.31 item 1): the fingers lift the lid on the base's foot, 45 N (1.4 kg x shock 3), two hands
+   contact 15 mm per hand: overhang beyond the rim wall 2.4 MPa (2.0 thick); under the moat (1.5 thick) 2.6 MPa; the foot's root at the collar is backed by the rim wall (L-section): under 3 MPa
+   contact 25 mm per hand: overhang beyond the rim wall 1.4 MPa (2.0 thick); under the moat (1.5 thick) 1.6 MPa; the foot's root at the collar is backed by the rim wall (L-section): under 3 MPa
+   revision A's 1.5 mm foot without a wall: 13.2 MPa at 15 mm contact (general review 3)
+   pinch 30 N on the cup: the wall meets the rim wall after 0.3 (0.6 at the worst fit) over z 39.0 to 44.5; the wall's top edge meets the tray's baffles / rim after 0.3 to 0.6 through the window segments
+   finger room under the grip sides: foot underside z 36.5, drum top z 26.8 at r 35 to 40 (measured, general review): 9.7 mm high
+
+== 3b. the cap's up-down fit: base (key underside to post top +-0.3), board (+-0.1), tray pads (+-0.1, home FDM), cap (plate underside to lip top +-0.3)
+   without fitting: +-0.45 likely, +-0.80 worst (physics review: +-0.45 / +-0.80)
+   with the tray printed in three pad heights (53.4, 53.6, 53.8) (steps 0.2) and the tallest that turns home fitted: left 0 to +0.2 of interference, taken by the board on its posts and the plate (about 50 N/mm, est.): 0 to 10 N of preload, 0 to 0.2 N m more to close; no lift play
+
+== 4. top plate 1.0 on 20 tray pads (B: fewest that leave 0.15 under 30 N; 10.31 item 5 asks 0.1) + 12 seat pads round the button (pads dia 2.0, 0.6 clear of every part)
+   30 N over E1-Q13 2N7002W         (top z 52.90): nearest pads 12.2 mm apart, sag 0.52 mm at 60-70 C, clearance left 0.18 mm
+   30 N over E1-U3 TPS63001DRCR     (top z 52.90): nearest pads 12.2 mm apart, sag 0.52 mm at 60-70 C, clearance left 0.18 mm
+   30 N over E1-L1 2.2uH            (top z 53.10): nearest pads 8.9 mm apart, sag 0.28 mm at 60-70 C, clearance left 0.22 mm
+   30 N over E1-C6 1uF              (top z 52.70): nearest pads 13.9 mm apart, sag 0.67 mm at 60-70 C, clearance left 0.23 mm
    unpressed clearances: L1 0.50, 1.0-tall parts 0.70 (0.60 at their largest height), LEDs (light zone) 0.60
    for comparison, the baseline's 4 pads (spans of about 31 mm): sag 1.4 mm at 60-70 C: the plate would land on the parts
 
@@ -28,11 +44,13 @@
    A. baseline nylon diaphragm (0.5 thick, r 7.8 to 12): k 214 N/mm -> 75 N at 0.35 mm; with 0.4 to 0.65 thick: 109 to 469 N/mm; stress at the click about 70 MPa (0.235 P / t^2)
       even a plain 0.5 nylon membrane of dia 24 with no boss: 7.4 N/mm -> 2.6 N at 0.35 mm
    B. separate nylon button on a 3-arm printed flexure (arms 18 x 2.5 x 1.0): k 0.55 to 2.19 N/mm -> 0.2 to 0.8 N added; total 1.8 to 2.4 N (1.6 N switch); arm stress 5.5 MPa
-   C. TPU 95A diaphragm insert (ring r 6.0 to 11.5, 0.6 thick, E 45 MPa est.): k 4.2 N/mm -> 1.5 N at 0.35 mm, 1.7 N at 0.40;
-      spread (E 26 to 70 MPa, ring 0.5 to 0.7 thick): k 1.4 to 10.5 N/mm -> finger force 2.0 to 5.8 N with the 1.6 N switch, 2.9 to 6.7 N with the 2.5 N switch
-      ring strain at 0.4 mm about 2.4 % (TPU 95A: several hundred % at break): no fatigue limit in reach; a 30 N poke lands the boss on the switch
-      preload if the pad stood 0.2 into the switch (worst stack): 0.8 N nominal (2.1 at the stiffest): below the 1.6 N switch force only for the nominal ring
-      drawer bodies: flat plate bridges the dia 23 dish: cannot reach (recess 0.35 to 0.55). Ball dia 10 and rod dia 3 are smaller than the dish: they reach the button like a finger
+   C. REVISION B section: TPU boss r 0 to 4.5 (0.5 to 0.55 thick), ring r 4.5 to 11.5, 0.45 thick: k about 0.48 N/mm (E 45, est.); 0.20 to 1.37 over E 26 to 70 and ring 0.40 to 0.55
+      (revision A's drawn section had a 0.45 centre under a 0.6 ring: 0.14 to 1.09 N/mm by the general review; its 4.2 N/mm assumed a rigid centre)
+      switch 1.6 N: with the select fit (pre-travel 0.05 to 0.25, travel 0.25): click at 1.66 to 2.28 N; without it (pre-travel -0.27 to +0.57 likely): 1.60 to 2.72 N; resting force at the worst scatter (-0.81): 1.11 N (held down only if this reaches the switch's force)
+      switch 2.5 N: with the select fit (pre-travel 0.05 to 0.25, travel 0.25): click at 2.56 to 3.18 N; without it (pre-travel -0.27 to +0.57 likely): 2.50 to 3.62 N; resting force at the worst scatter (-0.81): 1.11 N (held down only if this reaches the switch's force)
+      travel to the click with the select fit: 0.30 to 0.50 mm; the face's underside (z 53.6) over Q2 / Q6 (1.0 nominal, 1.1 at most): 0.60 to 0.70 mm: 0.10 or more left
+      ring strain at 0.5 mm: about 1.4 % (TPU 95A: several hundred % at break)
+      drawer bodies: a flat plate bridges the dish (face 0.5 under the top); a 10 mm ball and a 3 mm rod reach the face like a finger: protection is the firmware (0.6 s hold to start, stuck-button and 45 min rules)
 
 == 6. board 1.0 FR-4 on its four posts, 10 N at the centre: 0.14 to 0.24 mm (simply supported square to point supports; architecture 3.6: 0.23 to 0.39 at 10 N); room over the 10.5 mm pack 0.84
 == 6. board 1.0 FR-4 on its four posts, 30 N at the centre: 0.42 to 0.72 mm (simply supported square to point supports; architecture 3.6: 0.23 to 0.39 at 10 N); room over the 10.5 mm pack 0.84

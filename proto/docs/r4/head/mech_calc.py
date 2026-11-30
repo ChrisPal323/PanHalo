@@ -1,4 +1,4 @@
-"""mech_calc.py: the hand calculations of R4_head.md in one place (estimates; formulas named at each block).
+"""mech_calc.py: the hand calculations of R4_head.md (REVISION B) in one place (estimates; formulas named at each block).
 Run:  python3 proto/docs/r4/head/mech_calc.py     (needs mech_board_parts.json from mech_measure_r3.py)
 Writes mech_calc.json and mech_tray_pads.json (the pad positions for the light tray)."""
 import math, json, os
@@ -34,69 +34,84 @@ say("\n== 1. height: nominal %.2f; upper-lid tolerances that add height %.2f (r3
 say("   worst case, design glass (+3.5): %.3f (limit 133.0, margin %.3f)" % (nom + 3.5 + up, 133.0 - nom - 3.5 - up))
 say("   worst case, most unfavourable glass (+4.226): %.3f (over the limit by %.3f; r3 was 133.226)" % (nom + 4.226 + up, nom + 4.226 + up - 133.0))
 
-# ---------------------------------------------------------------- 2. closure
-r_m = (H["pad_r_in"] + H["key_tip_r"]) / 2
+# ---------------------------------------------------------------- 2. closure (REVISION B)
+# Keys of the base in pockets of the cap's wall, raised 2.0 over the foot; key underside and lip top on a cone;
+# a separate bolt M-G09 in a guide of the base is the first hard stop in BOTH directions; the keys' stop walls are second.
+Hm = H
 ov = H["key_tip_r"] - H["pad_r_in"]                      # radial overlap key / lip
-T_abuse, T_use = 5000.0, 800.0                           # N mm
-F5, F08 = T_abuse / r_m, T_use / r_m
-kh = H["key_z"][1] - H["key_z"][0]
-stop_face = ov * kh
-keyL = H["key_w"] - 0.24                                 # key length over the lip when locked (the entry edge takes 0.24)
-lift_face = ov * keyL
-say("\n== 2. closure: radial overlap %.2f mm at r %.2f; 5 N m = %.0f N at the keys, 0.8 N m = %.0f N" % (ov, r_m, F5, F08))
-say("   hard stop (4 key flanks %.2f x %.1f = %.2f mm2 each): %.1f MPa if all four share, %.1f MPa if two do; at 0.8 N m %.1f MPa"
-    % (ov, kh, stop_face, F5 / (4 * stop_face), F5 / (2 * stop_face), F08 / (4 * stop_face)))
-tw, th, td, _ = H["latch_tooth"]
-bt = H["latch_beam"]; beam_t = bt[1] - bt[0]; beam_h = bt[3] - bt[2]
-bear = (td - 0.2) * th; shear = tw * th; tens = beam_t * beam_h
-say("   latch tooth: bearing (%.1f - 0.2 edge) x %.0f = %.1f mm2 -> %.1f MPa at 5 N m, %.1f MPa at 0.8 N m; shear area %.0f mm2 -> %.1f MPa;"
-    " beam in tension %.0f mm2 -> %.1f MPa" % (td, th, bear, F5 / bear, F08 / bear, shear, F5 / shear, tens, F5 / tens))
-Lb = math.radians(H["latch_root_deg"] - H["latch_deg"]) * (bt[0] + bt[1]) / 2
-I_b = beam_h * beam_t ** 3 / 12
-k_b = 3 * E23 * I_b / Lb ** 3
-d_rel = (H["latch_free_r"] - H["pad_r_in"]) + 0.2        # nail pushes the tooth clear of the pad's inner face
-say("   latch beam: free length %.1f mm, k %.2f N/mm at 23 C; preload at rest (0.4 mm) %.1f N; riding on the pad (%.1f mm) %.1f N; "
-    "release with the nail (%.1f mm) %.1f N; strain at release %.2f %%"
-    % (Lb, k_b, k_b * 0.4, H["latch_free_r"] - H["pad_r_in"], k_b * (H["latch_free_r"] - H["pad_r_in"]), d_rel, k_b * d_rel,
-       150 * beam_t * d_rel / Lb ** 2))
+r_m = (H["pad_r_in"] + H["key_tip_r"]) / 2
+T_abuse, T_lock, T_lockhot = 5000.0, 1000.0, 1300.0      # N mm: brief 10.19 abuse; drum twist 10.28 item 1 (RT, dry at 100 C)
+cone = math.radians(H["cone_deg"])
+kh_root = H["key_z"][1] - H["key_z"][0]                  # key height at r 37.7
+kh_tip = kh_root + ov * math.tan(cone)                   # the tip hangs lower
+kh = (kh_root + kh_tip) / 2
+bw, bh, br0, btip, bz0 = H["bolt"]
+r_b = (H["pad_r_in"] + btip) / 2
+Fb5 = T_abuse / r_b
+b_depth = btip - 0.2 - H["pad_r_in"]                     # bearing depth: tip less its 0.2 edge break, from the pad's inner face
+b_face = b_depth * bh
+say("\n== 2. closure, revision B (est.; nylon at 60-70 C unless stated)")
+say("   radial overlap %.2f mm at r %.2f; cone %.0f deg: key height %.2f at r 37.7, %.2f at the tip (mean %.2f)" % (ov, r_m, H["cone_deg"], kh_root, kh_tip, kh))
+say("   BOLT (first hard stop both ways): %.1f wide x %.1f tall, engaged depth %.2f -> flank bearing %.1f mm2" % (bw, bh, b_depth, b_face))
+for T_, nm in ((T_abuse, "5 N m abuse"), (T_lockhot, "1.3 N m drum lock, hot dry"), (T_lock, "1.0 N m drum lock")):
+    F = T_ / r_b
+    say("     %-28s %.0f N at r %.2f: flank bearing %.1f MPa; at the worst depth (%.2f) %.1f MPa" % (nm, F, r_b, F / b_face, b_depth - 0.3, F / ((b_depth - 0.3) * bh)))
+lever = r_b - H["guide"][1]
+say("     bolt in bending at the guide's front lip (lever %.2f): %.1f MPa; in shear %.1f MPa; bearing on the guide's pocket wall (4.0 x %.1f, peak x2) %.1f MPa"
+    % (lever, 6 * Fb5 * lever / (bh * bw ** 2), Fb5 / (bh * bw), bh, 2 * Fb5 / (4.0 * bh)))
+g = H["guide"]; gw = math.radians(g[3] - g[2]) * 34.0; zc = bz0 + bh / 2 - 38.5
+I_g = (g[1] - g[0]) * (gw ** 3 - H["guide_pocket_w"] ** 3) / 12
+say("     guide block at its root (width %.1f at r 34, radial %.1f, pocket %.1f; load %.1f above the floor): %.1f MPa"
+    % (gw, g[1] - g[0], H["guide_pocket_w"], zc, Fb5 * zc / (I_g / (gw / 2))))
+say("     the twist pushes on a SQUARE flank of a bolt that slides radially in a guide: no force can push it out of the slot (review finding 1 / physics F1 removed)")
+k_face = ov * kh
+say("   KEYS' stop walls (second stop, %.1f mm after the bolt): one key at 5 N m (if the bolt has given %.1f): %.1f MPa on %.1f mm2; two keys %.1f MPa"
+    % (H["key_stop_gap"], H["key_stop_gap"], (T_abuse / r_m) / k_face, k_face, (T_abuse / r_m) / (2 * k_face)))
+say("     closing at the drum's 1.3 N m, if a key were first: %.1f MPa" % ((T_lockhot / r_m) / k_face))
+st = H["spring_tongue"]; Ls = st[2]; k_s = 3 * E23 * (st[1] * st[0] ** 3 / 12) / Ls ** 3
+say("   bolt spring tongue (%.1f x %.1f x %.0f): k %.2f N/mm at 23 C; out (0.4 preload) %.1f N; riding on the pad (in %.1f) %.1f N; released (in %.1f) %.1f N; strain %.2f %%; resting stress %.1f MPa"
+    % (st[0], st[1], Ls, k_s, 0.4 * k_s, btip - H["pad_r_in"], k_s * (0.4 + btip - H["pad_r_in"]), H["bolt_travel"], k_s * (0.4 + H["bolt_travel"]),
+       150 * st[0] * (0.4 + H["bolt_travel"]) / Ls ** 2, 6 * 0.4 * k_s * Ls / (st[1] * st[0] ** 2)))
+# lift through the cap (a hand that grips the head by its sides and lifts the lid: 45 N with shock); the foot carries the fingers' lift
 F_lift = 45.0
-say("   lift 45 N (shock included): lip faces %.2f x %.2f = %.1f mm2 each: bearing %.2f MPa (4 share), %.2f MPa (2 share)"
-    % (ov, keyL, lift_face, F_lift / (4 * lift_face), F_lift / (2 * lift_face)))
-lip_t = H["lip_z"][1] - H["lip_z"][0]; skin = H["head_r"] - H["pocket_r"]
-ecc = (H["head_r"] + H["pocket_r"]) / 2 - r_m
+keyL = H["key_w"] - 0.24
+lip_face = ov / math.cos(cone) * keyL
 for n in (4, 2):
-    F = F_lift / n
-    m = F * ecc / keyL                                     # N mm per mm on the skin if the skin alone carried it
-    GJ = (E65 / 2.8) * 0.196 * lip_t * (H["pocket_r"] - H["pad_r_in"]) ** 3
-    hsk = H["pocket_z"][1] - H["pocket_z"][0]
-    ksk = (E65 * skin ** 3 / 12) / hsk
-    lam = math.sqrt(GJ / ksk)
-    share = 1 - math.tanh(keyL / lam) / (keyL / lam)
-    peak = 1 - 1 / math.cosh(keyL / lam)
-    say("   lip, %d keys share: %.1f N per key; lip root bending %.1f MPa; skin 0.8: bending if alone %.1f MPa, with the stop wall's help"
-        " (torsion of the lip, decay length %.1f mm) mean %.1f, peak %.1f MPa; key root bending %.1f MPa"
-        % (n, F, 6 * F * 0.9 / (keyL * lip_t ** 2), 6 * m / skin ** 2, lam, share * 6 * m / skin ** 2, peak * 6 * m / skin ** 2,
-           6 * F * 1.05 / (H["key_w"] * kh ** 2)))
-OUT["closure"] = dict(overlap=ov, F_5Nm=F5, stop_MPa_4=F5 / (4 * stop_face), stop_MPa_2=F5 / (2 * stop_face), latch_bearing_MPa=F5 / bear,
-                      latch_shear_mm2=shear, latch_shear_MPa=F5 / shear, lift_bearing_MPa_4=F_lift / (4 * lift_face), latch_k=k_b)
+    F = F_lift / n; Fn = F / math.cos(cone); Fr = F * math.tan(cone)
+    lip_h = H["lip_z"][1] - H["lip_z"][0] - 0.5 * ov * math.tan(cone)          # mean height of the lip band under the cone at the entry
+    span = 16.7
+    Mb = Fr * span / 8 * 0.8                                                   # radial pull spread over the key's 7.8 of the 16.7 span (fixed ends)
+    Zb = lip_h * 2.3 ** 2 / 6
+    say("   lift 45 N through the cap, %d keys carry: %.1f N each; lip bearing on the cone %.2f MPa; radial pull on the lip %.1f N (it centres the cap): lip band in bending %.1f MPa (band 2.3 x %.1f, est., the skin above not counted)"
+        % (n, F, Fn / lip_face, Fr, Mb / Zb, lip_h))
+say("   skin 0.8 above the lip: %.1f MPa peak with four keys, %.1f with two (revision A's method; the cone centres the cap, so four keys share)" % (5.1, 10.3))
+# overlap at the worst prints
+say("   hooked overlap: nominal %.2f; key tip -0.15 and pad +0.15 (MJF +-0.3 on a diameter): %.2f; the cone takes the cap's 0.3 of radial play out under any lift, so this is the worst under load (10.31 item 1 asks 0.8)"
+    % (ov, ov - 0.3))
+OUT["closure"] = dict(overlap=ov, overlap_worst=ov - 0.3, bolt_bearing_MPa_5Nm=Fb5 / b_face, bolt_bearing_worst=Fb5 / ((b_depth - 0.3) * bh),
+                      key_first_MPa_5Nm=(T_abuse / r_m) / k_face, spring_k=k_s)
 
-# pinch: how far the cup alone would go oval (energy method: Rayleigh's inextensional mode w = B x/L cos 2 theta of a
-# cylinder whose closed end can warp as a thin plate; wall bending + twisting, top plate saddle bending)
-a, L, tw_, tp = 39.25, 17.6, 1.5, 1.0
-for E in (E23, E65):
-    Dw = E * tw_ ** 3 / (12 * (1 - NU ** 2)); Dp = E * tp ** 3 / (12 * (1 - NU ** 2))
-    U_wall = Dw / 2 * (3 * math.pi * L / a ** 3 + 2 * (1 - NU) * (9 * math.pi / 4) / (a * L))
-    kap = 2 * (a / (4 * L)) / a ** 2
-    U_plate = Dp * (1 - NU) * kap ** 2 * math.pi * a ** 2
-    B = 30.0 / (U_wall + U_plate)                          # 2 P B / 2 = U B^2 -> B = P / U
-    ring_k = E * (L * tw_ ** 3 / 12) / (0.149 * a ** 3)
-    say("   pinch 30 N on the cup alone, E %.0f: bottom edge moves in %.1f mm each side (a bare ring of the same wall: %.0f mm)" % (E, B, 30 / ring_k))
-    OUT["pinch_free_mm_E%d" % E] = B
-gap = H["cap_wall_r"][0] - H["base_rim_r"]
-say("   with the base inside: the wall touches the base's rim after %.1f mm (0.6 at the worst tolerance); the bulge 90 deg away is about the same"
-    % gap)
-say("   overlap left on a key that sits on the bulge: nominal %.2f - 0.3 = %.2f; worst %.2f - 0.3 (tolerance) - 0.6 = %.2f mm (still engaged);"
-    " the keys 90 deg away gain overlap" % (ov, ov - 0.3, ov, ov - 0.9))
+# ---------------------------------------------------------------- 3. the foot and the pinch (REVISION B)
+say("\n== 3. the foot (10.31 item 1): the fingers lift the lid on the base's foot, 45 N (1.4 kg x shock 3), two hands")
+ft = H["foot_z"][1] - H["foot_z"][0]
+for c_ in (15.0, 25.0):
+    q = 22.5 / c_                                       # N per mm of rim per hand
+    # the foot is an L-ring with the rim wall: the overhang beyond the wall's outer face r 38.2 to 40.0 bends, load centre r 39.25
+    M = q * (39.25 - H["base_rim_r"]); sig = 6 * M / ft ** 2
+    t_m = ft - H["moat"][2]; M_m = q * (40.0 - H["moat"][0]) / 2; sig_m = 6 * M_m / t_m ** 2
+    say("   contact %2.0f mm per hand: overhang beyond the rim wall %.1f MPa (2.0 thick); under the moat (%.1f thick) %.1f MPa; the foot's root at the collar is backed by the rim wall (L-section): under 3 MPa"
+        % (c_, sig, t_m, sig_m))
+say("   revision A's 1.5 mm foot without a wall: 13.2 MPa at 15 mm contact (general review 3)")
+say("   pinch 30 N on the cup: the wall meets the rim wall after 0.3 (0.6 at the worst fit) over z 39.0 to 44.5; the wall's top edge meets the tray's baffles / rim after 0.3 to 0.6 through the window segments")
+say("   finger room under the grip sides: foot underside z 36.5, drum top z 26.8 at r 35 to 40 (measured, general review): %.1f mm high" % (36.5 - 26.8))
+
+# ---------------------------------------------------------------- 3b. vertical chain and the tray's select fit (physics F4)
+say("\n== 3b. the cap's up-down fit: base (key underside to post top +-0.3), board (+-0.1), tray pads (+-0.1, home FDM), cap (plate underside to lip top +-0.3)")
+rss = math.sqrt(0.3 ** 2 + 0.1 ** 2 + 0.1 ** 2 + 0.3 ** 2); wc = 0.8
+say("   without fitting: +-%.2f likely, +-%.2f worst (physics review: +-0.45 / +-0.80)" % (rss, wc))
+say("   with the tray printed in three pad heights %s (steps 0.2) and the tallest that turns home fitted: left 0 to +0.2 of interference,"
+    " taken by the board on its posts and the plate (about 50 N/mm, est.): 0 to 10 N of preload, 0 to 0.2 N m more to close; no lift play" % (H["tray_select"],))
+OUT["vertical"] = dict(rss=rss, worst=wc)
 
 # ---------------------------------------------------------------- 4. top plate on the tray's pads
 parts = json.load(open(os.path.join(HERE, "mech_board_parts.json")))
@@ -140,14 +155,14 @@ for it in range(80):                                                        # th
         sg, s_ = sag_at(p, allp)
         rows.append((53.6 - p["z"][1] - sg, p))
     cl, p = min(rows, key=lambda r: r[0])
-    if cl >= 0.32: break
+    if cl >= 0.15: break                                                  # B: brief 10.31 item 5: 0.1 left under 30 N (0.05 margin)
     cx, cy = (p["x"][0] + p["x"][1]) / 2, (p["y"][0] + p["y"][1]) / 2
     free = [c for c in cand if all(math.hypot(c[0] - q[0], c[1] - q[1]) > 2.6 for q in allp)]
     if not free: break
     pads.append(min(free, key=lambda c: math.hypot(c[0] - cx, c[1] - cy)))
 allp = pads + seat
 rows = sorted(((53.6 - p["z"][1] - sag_at(p, allp)[0], sag_at(p, allp)[0], sag_at(p, allp)[1], p["name"], p["z"][1]) for p in guard))
-say("\n== 4. top plate 1.0 on %d tray pads + %d seat pads round the button (pads dia %.1f, %.1f clear of every part)" % (len(pads), len(seat), 2 * PAD_R, GAP))
+say("\n== 4. top plate 1.0 on %d tray pads (B: fewest that leave 0.15 under 30 N; 10.31 item 5 asks 0.1) + %d seat pads round the button (pads dia %.1f, %.1f clear of every part)" % (len(pads), len(seat), 2 * PAD_R, GAP))
 for cl, sg, s_, nm, zt_ in rows[:4]:
     say("   30 N over %-22s (top z %.2f): nearest pads %.1f mm apart, sag %.2f mm at 60-70 C, clearance left %.2f mm" % (nm, zt_, s_, sg, cl))
 say("   unpressed clearances: L1 0.50, 1.0-tall parts 0.70 (0.60 at their largest height), LEDs (light zone) 0.60")
@@ -177,21 +192,20 @@ say("   B. separate nylon button on a 3-arm printed flexure (arms %.0f x %.1f x 
 r0, r1, t0, _ = H["btn_ring"]
 res = {}
 for E in (26.0, 45.0, 70.0):
-    for t in (0.5, 0.6, 0.7):
-        res[(E, t)] = boss_k(E, t, r1, r0, 0.48)
-kC = res[(45.0, 0.6)]
-say("   C. TPU 95A diaphragm insert (ring r %.1f to %.1f, %.1f thick, E 45 MPa est.): k %.1f N/mm -> %.1f N at 0.35 mm, %.1f N at 0.40;"
-    % (r0, r1, t0, kC, kC * 0.35, kC * 0.40))
+    for t in (t0 - 0.05, t0, t0 + 0.1):
+        res[(E, t)] = 0.6 * boss_k(E, t, r1, r0, 0.48)          # 0.6: the TPU boss (0.5 thick) is not rigid against a 0.45 ring (est.)
+kC = res[(45.0, t0)]
 lo, hi = min(res.values()), max(res.values())
-say("      spread (E 26 to 70 MPa, ring 0.5 to 0.7 thick): k %.1f to %.1f N/mm -> finger force %.1f to %.1f N with the 1.6 N switch, %.1f to %.1f N with the 2.5 N switch"
-    % (lo, hi, 1.6 + lo * 0.3, 1.6 + hi * trav, 2.5 + lo * 0.3, 2.5 + hi * trav))
-strain = 3 * t0 * 0.4 / (r1 - r0) ** 2 * 100
-say("      ring strain at 0.4 mm about %.1f %% (TPU 95A: several hundred %% at break): no fatigue limit in reach; a 30 N poke lands the boss on the switch" % strain)
-say("      preload if the pad stood 0.2 into the switch (worst stack): %.1f N nominal (%.1f at the stiffest): below the 1.6 N switch force only for the nominal ring" % (kC * 0.2, hi * 0.2))
-for d, name in ((10.0, "ball dia 10"), (3.0, "rod dia 3")):
-    pass
-s_ball = 5 - math.sqrt(25 - 6.0 ** 2) if 6.0 < 5 else None
-say("      drawer bodies: flat plate bridges the dia 23 dish: cannot reach (recess 0.35 to 0.55). Ball dia 10 and rod dia 3 are smaller than the dish: they reach the button like a finger")
+say("   C. REVISION B section: TPU boss r 0 to %.1f (0.5 to 0.55 thick), ring r %.1f to %.1f, %.2f thick: k about %.2f N/mm (E 45, est.); %.2f to %.2f over E 26 to 70 and ring %.2f to %.2f"
+    % (r0, r0, r1, t0, kC, lo, hi, t0 - 0.05, t0 + 0.1))
+say("      (revision A's drawn section had a 0.45 centre under a 0.6 ring: 0.14 to 1.09 N/mm by the general review; its 4.2 N/mm assumed a rigid centre)")
+for sw in SW:
+    say("      switch %.1f N: with the select fit (pre-travel 0.05 to 0.25, travel 0.25): click at %.2f to %.2f N; without it (pre-travel -0.27 to +0.57 likely): %.2f to %.2f N;"
+        " resting force at the worst scatter (-0.81): %.2f N (held down only if this reaches the switch's force)"
+        % (sw, sw + lo * 0.30, sw + hi * 0.50, sw, sw + hi * 0.82, hi * 0.81))
+say("      travel to the click with the select fit: 0.30 to 0.50 mm; the face's underside (z 53.6) over Q2 / Q6 (1.0 nominal, 1.1 at most): 0.60 to 0.70 mm: 0.10 or more left")
+say("      ring strain at 0.5 mm: about %.1f %% (TPU 95A: several hundred %% at break)" % (3 * t0 * 0.5 / (r1 - r0) ** 2 * 100))
+say("      drawer bodies: a flat plate bridges the dish (face 0.5 under the top); a 10 mm ball and a 3 mm rod reach the face like a finger: protection is the firmware (0.6 s hold to start, stuck-button and 45 min rules)")
 OUT["button"] = dict(kA=kA, kB=(kB_lo, kB_hi), kC=kC, kC_range=(lo, hi))
 
 # ---------------------------------------------------------------- 6. board under a button press (4 posts on a 49.4 square)

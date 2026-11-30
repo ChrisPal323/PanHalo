@@ -36,8 +36,8 @@ R4_HEAD = dict(
     key_w=8.0,                   # key width along the circle at r 38.3 (mm)
     key_tip_r=38.85,             # key tip radius: 0.35 short of the pocket floor
     key_root_r=34.0,             # key block runs in to this radius (it merges with the floor screw boss beside it)
-    key_z=(41.9, 49.0),          # B: key underside at r 37.7 at its stop-side edge (raised 2.0 over the foot), key top (taller: 7.1 at r 37.7, 7.8 at the tip)
-    cone_deg=30.0,               # B: key underside and lip top are a cone that falls 30 deg toward the outside (the key's tip hangs 0.66 lower than at r 37.7): a lift pulls the lip INWARD and centres the cap (general review 9)
+    key_z=(41.9, 49.0),          # B: key underside at r 37.7 at its stop-side edge (raised 2.0 over the foot), key top (taller: 7.1 at r 37.7, 7.5 at the tip)
+    cone_deg=20.0,               # B: key underside and lip top are a cone that falls 20 deg toward the outside (the key's tip hangs 0.42 lower than at r 37.7): a lift pulls the lip INWARD and centres the cap (general review 9 asked 30; 20 keeps the lip band under 12 MPa with two keys)
     key_foot_r=37.4,             # below the key's underside the block stays inside this radius (the cap's lip passes outside)
     pad_r_in=37.7,               # pad = wall thickened inward to this radius
     pocket_r=39.2,               # pocket floor radius: 0.8 of skin left to the outside (10.31 item 1)
@@ -52,16 +52,16 @@ R4_HEAD = dict(
     end_wall=1.7,                # B: was 2.0: the pad at 54.5 deg ends 0.48 from the port shroud (general review 4)
     # ---- B: latch = a separate BOLT M-G09 sliding radially in a guide of the base (replaces the spring bar's tooth)
     latch_deg=180.0,             # bolt centre (the cook's left; nothing hangs under the board there)
-    bolt=(5.0, 9.2, 33.0, 39.0, 40.5),     # B: width along the circle, height, inner end r, tip r (bolt out), underside z  -> z 40.5 to 49.7
+    bolt=(5.0, 9.5, 33.0, 39.0, 40.4),     # B: width along the circle, height, inner end r, tip r (bolt out), underside z  -> z 40.4 to 49.9; a release tab hangs under it to z 38.9 (r 36.0 to 37.9)
     bolt_travel=1.6,             # B: pushed in by 1.6 the tip is at r 37.4: 0.3 inside the latch pad's inner face
     bolt_chamfer=1.0,            # B: 45 deg chamfer on the bolt's top outer edge (the latch pad's bottom pushes it in when the cap is lowered); 0.3 on its tip's vertical edges
-    bolt_shoulder_r=36.6,        # B: the bolt's shoulder meets the guide's front lip here when out: the tip stops at r 39.0, 0.2 short of the slot floor (the skin is never pushed)
+    bolt_shoulder_r=36.6,        # B: outward stop: a 0.4 high step on the bolt's top inside r 36.6 meets the guide's front roof (r 36.6 to 37.4, z 50.0 to 50.4): the tip stops at r 39.0, 0.2 short of the slot floor (the skin is never pushed)
     guide=(31.0, 37.4, 168.0, 192.0, 38.5, 50.4),   # B: guide block on the base: r from, r to, from deg, to deg, z from, z to; pocket 5.3 wide (0.15 a side), open at the top (the board above keeps the bolt in)
     guide_pocket_w=5.3,
-    spring_tongue=(1.6, 8.0, 20.0),        # B: printed tongue of the base behind the bolt: thickness, height, free length; 0.5 N with the bolt out, 2.5 N pushed in (a spring only: the twist never reaches it)
-    release_ramp=((37.0, 39.2), (38.6, 40.8)),   # B: 45 deg face under the bolt (bolt out): the hex key pushed up through release_hole meets it at z 39.2 and moves the bolt in 1.6 by z 40.8
+    spring_tongue=(1.2, 8.0, 20.0),        # B: printed tongue of the base behind the bolt, running clockwise from the guide (r 31.6 to 32.8): thickness, height, free length; 0.3 N with the bolt out, 1.5 N pushed in; a spring only: the twist never reaches it
+    release_ramp=((37.0, 38.9), (37.9, 39.8)),   # B: 45 deg face on the release tab's outer lower edge (bolt out): the hex key pushed up through release_hole meets it at z 38.9; about 1.8 mm more moves the bolt in 1.6 (check HEAD-M12)
     latch_pad_deg=(171.5, 197.5),          # B: latch pad on the cap (locked), z 39.0 to 50.7 like the other pads
-    latch_slot=(5.3, 40.2, 50.0),          # B: slot for the bolt: width along the circle (0.15 a side), z from, z to; r 37.7 to 39.2 (0.8 of skin)
+    latch_slot=(5.3, 40.2, 50.1),          # B: slot for the bolt: width along the circle (0.15 a side), z from, z to; r 37.7 to 39.2 (0.8 of skin)
     latch_pad_top_z=50.7,
     # ---- top plate support (pads are part of the light tray M-G06, stationary)
     tray_pad_d=2.0, tray_pad_top_z=53.6,   # round pads on the tray; their tops carry the cap's plate
