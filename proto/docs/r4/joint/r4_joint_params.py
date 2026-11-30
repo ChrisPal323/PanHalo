@@ -35,7 +35,7 @@ R4 = dict(
     #   centre rests 0.62 past the flank's top edge when the stop block meets the lug (window 0.17 to 1.08)
     base_ring=dict(r=54.0, chamfer=0.8, face_z=(-0.93, -0.274)),   # flange edge as r3 at r 54.0 with a 0.8 x 45 deg chamfer; NO lip, NO slit (rev A: ring to r 55.9 with a lip)
     g1=dict(r=(50.0, 53.7), t=1.6, colour="black"),   # gasket G1: cut from BLACK silicone sheet, its edge 0.3 inside the ring's face (lid definition's part)
-    rim_reg=dict(d=72.50, tol="0 / -0.05", z=(1.3, 3.70), chamfer=0.4),   # well rim: outside turned to dia 72.50 (r 36.25, wall 0.80) = the pilot's register
+    rim_reg=dict(d=72.50, tol="0 / -0.05", z=(0.9, 3.70), chamfer=0.4),   # well rim: outside turned to dia 72.50 (r 36.25, wall 0.80) = the pilot's register
     rib_top_z=0.9,                     # the six ribs r 36.6 to 42 end at z 0.9 (r3: 3.2): room for the pilot skirt
     # ---------------------------------------------------------------- lower drum M-FW01 (MJF PA12)
     beam=((56.6, 60.0), 8.7),          # ring beam under the deck, all round: r, underside z (0.4 over the lug tops: landing face while turning)
@@ -97,7 +97,7 @@ R3_CHANGED = dict(
     hub_flange_r="54.0 kept (rev A's 55.9 ring with lip is withdrawn)",
     hub_rim_t="1.2 -> the flange edge with a 0.8 x 45 deg chamfer (R4['base_ring'])",
     hub_rib="top z 3.2 -> R4['rib_top_z'] 0.9",
-    well_r="(35.45, 36.6): outside turned to r 36.25 from z 1.3 to 3.70 (R4['rim_reg'])",
+    well_r="(35.45, 36.6): outside turned to r 36.25 from z 0.9 to 3.70 (R4['rim_reg'])",
     hooks="deleted (feet, stop blocks, ring beam instead)",
     seat_ribs="deleted",
     drum_press="0.5 -> not used (no pressing down to turn)",
