@@ -11,6 +11,8 @@ Each script holds the full task text of every job (the short form is in `PROGRES
 | `r4_model.js` | one work package per run: model to the definition, independent check on the exported files, corrections and documents | `args: {flow: "cart" \| "rim" \| "joint" \| "head" \| "boards"}`; packages with separate files run at the same time |
 | `r4_release.js` | flow `integrate`: assembly, full checks, STEP export with read-back, renders; flow `documents`: order package and guides; flow `final`: the final independent check and its corrections | one after the other |
 
+The jobs that run on the main session's model are given the effort level `xhigh` from the closing revisions onward (the first three definitions ran at the session's own level and thought in single steps of 15 to 25 minutes).
+
 Model choice per job follows `HANDOFF.md` section 6: the design definitions and the final checks run on the main session's
 model (no `model` in the call); research, modelling to a decided design, documents and first-round reviews name the
 cheaper model in the call.

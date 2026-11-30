@@ -96,7 +96,7 @@ if (flow === 'documents') {
   return { order, guides }
 }
 if (flow === 'final') {
-  const check = await agent(PRE + FINAL, { label: 'V-final final check', phase: 'Final check' })
+  const check = await agent(PRE + FINAL, { label: 'V-final final check', phase: 'Final check', effort: 'xhigh' })
   const fix = await agent(PRE + FIXFINAL, { label: 'F-final corrections', phase: 'Correct', ...OPX })
   return { check, fix }
 }

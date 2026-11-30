@@ -154,7 +154,7 @@ const model = await agent(PRE + modelPrompt(p), { label: 'M-' + flow + ' model',
 const [check, geo] = await parallel([
   () => agent(PRE + checkPrompt(p), flow === 'boards'
     ? { label: 'V-' + flow + ' check', phase: 'Check', ...OPUS }
-    : { label: 'V-' + flow + ' independent check', phase: 'Check' }),
+    : { label: 'V-' + flow + ' independent check', phase: 'Check', effort: 'xhigh' }),
   () => agent(PRE + geoPrompt(p), { label: 'G-' + flow + ' geometry audit', phase: 'Check', ...OPUS }),
 ])
 const fix = await agent(PRE + fixPrompt(p), { label: 'F-' + flow + ' corrections and documents', phase: 'Correct', ...OPUS })

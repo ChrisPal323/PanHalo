@@ -90,5 +90,5 @@ const [phys, hands] = await parallel([
   () => agent(PRE + PHYS + NOTES, { label: 'lens ' + flow + ': strength and physics', phase: 'Lens reviews', model: 'opus', effort: 'xhigh' }),
   () => agent(PRE + HANDS + NOTES, { label: 'lens ' + flow + ': founder\'s eye and hands', phase: 'Lens reviews', model: 'opus', effort: 'xhigh' }),
 ])
-const closing = await agent(PRE + CLOSE + NOTES, { label: 'closing revision ' + flow, phase: 'Close' })
+const closing = await agent(PRE + CLOSE + NOTES, { label: 'closing revision ' + flow, phase: 'Close', effort: 'xhigh' })
 return { package: flow, physics: phys, hands, closing }
