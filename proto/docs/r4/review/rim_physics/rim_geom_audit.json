@@ -1,0 +1,178 @@
+{
+ "valid / mass g: seat3_real": "True / 189.25",
+ "valid / mass g: seat3_mock": "True / 189.08",
+ "valid / mass g: seat4_mock": "True / 184.83",
+ "valid / mass g: top3_real": "True / 62.33",
+ "valid / mass g: top3_mock": "True / 62.33",
+ "valid / mass g: top4_mock": "True / 66.34",
+ "mass seat ring r4 - r3 (mock vs mock), g": -4.249811443124075,
+ "mass top ring r4 - r3 (mock vs mock), g": 4.012579884433585,
+ "method error: seat r3 mock - real, g": -0.16201683190490584,
+ "method error: top r3 mock - real, g": 1.2769305612891912e-13,
+ "seat ring outside the channel and countersink zones: volume in one and not the other, mm3": 0.0,
+ "section at 28.00 deg (pocket): seat ring area r3 / r4, mm2": "73.05 / 72.99",
+ "section at 28.00 deg (pocket): top ring area r3 / r4, mm2": "25.70 / 25.70",
+ "  top ring section z range r3 / r4": "-61.320..-59.320 / -61.320..-59.320",
+ "sec_pocket": {
+  "seat3": {
+   "A": 73.05286259854111,
+   "rc": 144.99801580192516,
+   "zc": -69.08396185422667,
+   "I_out": 474.42036528832796,
+   "I_in": 8523.59147395799
+  },
+  "seat4": {
+   "A": 72.98556209561943,
+   "rc": 144.9951092573103,
+   "zc": -69.078854826801,
+   "I_out": 476.7483507767588,
+   "I_in": 8522.525298422668
+  },
+  "top3": {
+   "A": 25.702035375555482,
+   "rc": 145.54141649670385,
+   "zc": -60.3228737550049,
+   "I_out": 8.451298462375888,
+   "I_in": 354.14203019288834
+  },
+  "top4": {
+   "A": 25.702035375555482,
+   "rc": 145.54141649670385,
+   "zc": -60.3228737550049,
+   "I_out": 8.451298462375888,
+   "I_in": 354.14203019288834
+  }
+ },
+ "section at 15.00 deg (screw axis): seat ring area r3 / r4, mm2": "93.73 / 68.39",
+ "section at 15.00 deg (screw axis): top ring area r3 / r4, mm2": "16.50 / 40.02",
+ "sec_screw_axis": {
+  "seat3": {
+   "A": 93.72956209562277,
+   "rc": 145.73207048941185,
+   "zc": -68.14515661494043,
+   "I_out": 825.7323374074546,
+   "I_in": 8793.053908948787
+  },
+  "seat4": {
+   "A": 68.39056209562273,
+   "rc": 144.78313961532348,
+   "zc": -68.9461410410671,
+   "I_out": 462.49802379360165,
+   "I_in": 8465.888127005426
+  },
+  "top3": {
+   "A": 16.499535375555183,
+   "rc": 144.1701588113145,
+   "zc": -60.39485481609139,
+   "I_out": 5.210475432589499,
+   "I_in": 248.815149682865
+  },
+  "top4": {
+   "A": 40.02319065832477,
+   "rc": 146.47482357405798,
+   "zc": -62.08780553293638,
+   "I_out": 268.75616102297573,
+   "I_in": 471.0089037321741
+  }
+ },
+ "section at 13.49 deg (stop web mid): seat ring area r3 / r4, mm2": "88.59 / 117.93",
+ "section at 13.49 deg (stop web mid): top ring area r3 / r4, mm2": "25.70 / 25.70",
+ "sec_stop_web_mid": {
+  "seat3": {
+   "A": 88.59055774480551,
+   "rc": 145.5553127544954,
+   "zc": -68.47003854125109,
+   "I_out": 725.0610065586204,
+   "I_in": 8728.356328344205
+  },
+  "seat4": {
+   "A": 117.92956209561994,
+   "rc": 146.19746604571654,
+   "zc": -67.73778810421354,
+   "I_out": 1090.4970311816369,
+   "I_in": 8904.588158375584
+  },
+  "top3": {
+   "A": 25.702035375555486,
+   "rc": 145.54141649670382,
+   "zc": -60.3228737550049,
+   "I_out": 8.451298462395702,
+   "I_in": 354.14203019288834
+  },
+  "top4": {
+   "A": 25.702035375555486,
+   "rc": 145.54141649670382,
+   "zc": -60.3228737550049,
+   "I_out": 8.451298462395702,
+   "I_in": 354.14203019288834
+  }
+ },
+ "top ring bore radius r3 / r4 (least distance to the axis)": "139.0000 / 139.0000",
+ "gland wall inner face radius r3 / r4": "144.2732 / 144.2732",
+ "seat ring r3: z top (hard stop) / z bottom (lips) / outer radius": "-61.320 / -72.000 / 164.500",
+ "seat ring r4: z top (hard stop) / z bottom (lips) / outer radius": "-61.320 / -72.000 / 164.500",
+ "boss end to seat ring (pad), mm": 0.23000000000000398,
+ "boss side to walls / stop web, mm": 0.24999999999999933,
+ "closing turn: boss travel past the screw axis to the stop web, mm": 0.24989700317382812,
+ "boss_travel": 0.24989700317382812,
+ "countersink to the nearest lightening pocket, mm": 1.2370421149784887,
+ "countersink to the gland floor (under S2 and the tube), mm": 1.1313708498984814,
+ "countersink to the brim's top outside the band, mm": 2.6832815729997392,
+ "metal under the pad from cone to pad top at the channel face (r 2.65 from the axis), mm": 1.7000000000000028,
+ "I_out / I_in / area: r3 seat, pocket": "474.4 / 8523.6 / 73.05",
+ "I_r3 seat, pocket": {
+  "A": 73.05286259854111,
+  "rc": 144.99801580192516,
+  "zc": -69.08396185422667,
+  "I_out": 474.42036528832796,
+  "I_in": 8523.59147395799
+ },
+ "I_out / I_in / area: r3 seat, web at screw": "1090.5 / 8904.6 / 117.93",
+ "I_r3 seat, web at screw": {
+  "A": 117.9295620956195,
+  "rc": 146.19746604571657,
+  "zc": -67.73778810421356,
+  "I_out": 1090.4970311817056,
+  "I_in": 8904.588158375584
+ },
+ "I_out / I_in / area: r4 seat, pocket": "476.7 / 8522.5 / 72.99",
+ "I_r4 seat, pocket": {
+  "A": 72.98556209561943,
+  "rc": 144.9951092573103,
+  "zc": -69.078854826801,
+  "I_out": 476.7483507767588,
+  "I_in": 8522.525298422668
+ },
+ "I_out / I_in / area: r4 seat, stop web": "1090.5 / 8904.6 / 117.93",
+ "I_r4 seat, stop web": {
+  "A": 117.92956209561994,
+  "rc": 146.19746604571654,
+  "zc": -67.73778810421354,
+  "I_out": 1090.4970311816369,
+  "I_in": 8904.588158375584
+ },
+ "I_out / I_in / area: r4 seat, pad (bay, 2 mm ccw of the axis)": "467.4 / 8548.7 / 74.75",
+ "I_r4 seat, pad (bay, 2 mm ccw of the axis)": {
+  "A": 74.75475867202226,
+  "rc": 145.0706519188408,
+  "zc": -68.99805211915549,
+  "I_out": 467.359129402348,
+  "I_in": 8548.704742912902
+ },
+ "I_out / I_in / area: r3 top ring": "8.5 / 354.1 / 25.70",
+ "I_r3 top ring": {
+  "A": 25.702035375555482,
+  "rc": 145.54141649670385,
+  "zc": -60.3228737550049,
+  "I_out": 8.451298462375888,
+  "I_in": 354.14203019288834
+ },
+ "I_out / I_in / area: r4 top ring at a boss (1.0 off its axis)": "313.7 / 475.0 / 45.05",
+ "I_r4 top ring at a boss (1.0 off its axis)": {
+  "A": 45.04951929257359,
+  "rc": 146.66027928311405,
+  "zc": -62.29575417828375,
+  "I_out": 313.7108597865689,
+  "I_in": 475.0256483380217
+ }
+}

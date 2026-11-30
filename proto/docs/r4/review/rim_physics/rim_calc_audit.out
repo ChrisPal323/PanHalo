@@ -1,0 +1,113 @@
+1. clamp force from the tightening torque (countersunk head: bearing friction on a 90 deg cone, factor 1/sin 45)
+  preload at 0.4 N m, friction 0.10, N                                           706.266 
+  preload at 0.4 N m, friction 0.15, N                                           493.980 
+  preload at 0.4 N m, friction 0.25, N                                           308.516 
+  preload at 0.6 N m, friction 0.10, N                                           1059.399 
+  preload at 0.6 N m, friction 0.15, N                                           740.970 
+  preload at 0.6 N m, friction 0.25, N                                           462.773 
+  preload at 1.0 N m, friction 0.10, N                                           1765.665 
+  preload at 1.0 N m, friction 0.15, N                                           1234.950 
+  preload at 1.0 N m, friction 0.25, N                                           771.289 
+  screw breaking load, A2-70 (ISO 3506), N                                       3521.000 
+  screw breaking load, 18-8, 70 ksi as McMaster tables print for 18-8 (R13 snippet), N 2429.490 
+  screw at 1.0 N m, mu 0.10: axial / torsion / von Mises, MPa                    351 / 130 / 417 
+
+2. thread stripping of the 6061 boss (internal thread shear area, FED-STD-H28 / Machinery's Handbook form)
+  shear area at 4.62 mm engaged, mm2 (definition used pi*3*L*0.875 = 38.1)       25.625 
+  shear area at 4.02 mm engaged, mm2 (definition used pi*3*L*0.875 = 33.2)       22.297 
+  strip load at 4.02 mm, aluminium at 24 C (shear 202 MPa), N                    4492.924 
+  strip load at 4.02 mm, aluminium at 100 C (shear 188 MPa), N                   4203.058 
+  strip load at 4.02 mm, aluminium at 149 C (shear 152 MPa), N                   3391.433 
+  strip load at 4.02 mm, aluminium at 204 C (shear 85 MPa), N                    1898.623 
+  strip load at 4.02 mm, aluminium at 245 C (shear 47 MPa), N                    1049.729 
+  strip / screw break (A2-70) at 24 C                                            1.276 
+  strip / screw break (70 ksi 18-8) at 24 C                                      1.849 
+  torque that would strip the boss at mu 0.10 (a 2.0 key / socket gives at about 1.5 to 2 N m, est.), N m 2.614 
+
+3. thermal change of the clamp (folded path: walls up 8.6, boss down 4.3; net = screw length 4.35)
+  stiffness screw / members / in series, kN per mm                               117 / 75 / 46 
+  clamp gain at dT 90 K (aluminium grows more), N                                112.605 
+  clamp gain at dT 150 K (aluminium grows more), N                               187.675 
+  clamp gain at dT 180 K (aluminium grows more), N                               225.210 
+  clamp gain at dT 225 K (aluminium grows more), N                               281.513 
+
+4. the boss: tension, hoop, root, bending
+  boss net area beside the thread (dia 4.70 min / thread major 3.10) / at the root (tap drill), mm2 9.80 / 12.44 
+  boss tension beside the thread, 0.6 N m, mu 0.15, cold (F 741 N), MPa          75.596 
+  boss tension beside the thread, 0.6 N m, mu 0.10, cold (F 1059 N), MPa         108.082 
+  boss tension beside the thread, 1.0 N m, mu 0.10, cold (F 1766 N), MPa         180.137 
+  boss tension beside the thread, 0.6 N m mu 0.10, induction 115 C (F 1178 N), MPa 120.209 
+  boss tension beside the thread, 0.6 N m mu 0.10, gas 200 C (F 1285 N), MPa     131.059 
+  boss tension beside the thread, 0.6 N m mu 0.10, gas 245 C (F 1341 N), MPa     136.803 
+  yield of 6061-T6 at 24 / 115 / 200 / 245 C (10,000 h values), MPa              276 / 247 / 111 / 52 
+  peak at the root R0.2 (Kt 2.30) / R0.5 (Kt 1.75), 1.0 N m mu 0.10 cold, MPa    326 / 248 
+  hoop stress at the bore of the boss (0.6 N m, mu 0.10; definition 35 MPa at 1,000 N), MPa 45.988 
+  von Mises in the boss wall, axial + hoop (+ radial -p), same case, MPa         109.286 
+  boss bending: Z / Zp at the root, mm3; arm to the thread centroid, mm          10.06 / 15.83 / 4.29 
+  side force on the thread for first yield / full plastic at the root (276 MPa), N 647 / 1018 
+  boss side stiffness at the thread centroid, N per mm                           57809.354 
+
+5. head in the countersink: flush, with angle tolerance, position mismatch and tilt
+  csk dia 6.8, McMaster 92125A128, 6.0 : nominal / worst angle (csk 90+-1, head 88..90) 0.200 / 0.124 
+  csk dia 6.8, ISO 10642 theoretical ma: nominal / worst angle (csk 90+-1, head 88..90) 0.040 / -0.048 
+  csk dia 6.8, ISO 10642 smallest real : nominal / worst angle (csk 90+-1, head 88..90) 0.530 / 0.463 
+  csk dia 6.9, McMaster 92125A128, 6.0 : nominal / worst angle (csk 90+-1, head 88..90) 0.250 / 0.174 
+  csk dia 6.9, ISO 10642 theoretical ma: nominal / worst angle (csk 90+-1, head 88..90) 0.090 / 0.001 
+  csk dia 6.9, ISO 10642 smallest real : nominal / worst angle (csk 90+-1, head 88..90) 0.580 / 0.512 
+  csk dia 7.0, McMaster 92125A128, 6.0 : nominal / worst angle (csk 90+-1, head 88..90) 0.300 / 0.223 
+  csk dia 7.0, ISO 10642 theoretical ma: nominal / worst angle (csk 90+-1, head 88..90) 0.140 / 0.050 
+  csk dia 7.0, ISO 10642 smallest real : nominal / worst angle (csk 90+-1, head 88..90) 0.630 / 0.561 
+  csk dia 7.1, McMaster 92125A128, 6.0 : nominal / worst angle (csk 90+-1, head 88..90) 0.350 / 0.272 
+  csk dia 7.1, ISO 10642 theoretical ma: nominal / worst angle (csk 90+-1, head 88..90) 0.190 / 0.099 
+  csk dia 7.1, ISO 10642 smallest real : nominal / worst angle (csk 90+-1, head 88..90) 0.680 / 0.610 
+  head raised by a centre offset of 0.05 between countersink and boss thread (45 deg flank), mm 0.050 
+  head raised by a centre offset of 0.10 between countersink and boss thread (45 deg flank), mm 0.100 
+  ring pair radial stiffness per screw (hoop), N per mm                          4912.178 
+  circle mismatch 0.05 on the radius: side force on each boss, N (wedge can give 784) 245.609 
+    boss root bending stress from it (no Kt / Kt 2.3 at R0.2), MPa               105 / 241 
+  circle mismatch 0.10 on the radius: side force on each boss, N (wedge can give 784) 491.218 
+    boss root bending stress from it (no Kt / Kt 2.3 at R0.2), MPa               210 / 482 
+
+6. tolerance stacks
+  boss end to pad, least / most (wall 8.48+-0.05, boss 7.00 0/-0.10, pad 1.25 0/-0.10) 0.18 / 0.48 
+    less elastic closing at 1 kN (boss stretch, wall squeeze, pad lift), mm      0.011 
+    anodise 8-15 um on the four faces: net change of the gap, mm                 0.000 (two faces raise the ring, two close the gap)
+  boss to wall, least: drawing as defined (channel faces not located: wall 1.2 general +-0.10), mm -0.100 
+  boss to wall, least: definition's own stack (walls +-0.05), mm                 0.100 
+  boss to wall, least: proposed: channel faces dia +-0.05, circles +-0.05, csk on hole 0.05, mm 0.125 
+  drill point length (118 deg, dia 2.5), mm                                      0.751 
+  metal over the drill point: nominal / short boss 6.90 and plate 1.95, mm       0.95 / 0.80 
+  thread engaged, least engagement, mm                                           4.020 
+  thread engaged, nominal, mm                                                    4.620 
+  screw tip to end of full thread, least (small head 0.55 under, long screw, long boss, low ring), mm 0.290 
+
+7. flatness and stiffness between screws
+  top ring span between screws, mm                                               77.571 
+  top ring sag under the tube's 0.2 N/mm, built-in ends, mm                      0.032 
+  free-state warp 0.5 (amplitude 0.25, 2 lobes) pulled down at 12 screws: gap left between screws (chord rule), mm 0.034 
+  free-state warp 0.5 (amplitude 0.25, 3 lobes) pulled down at 12 screws: gap left between screws (chord rule), mm 0.077 
+
+8. thermal: glass against the top ring's bore (r3 numbers; r4 changes no size)
+  smallest glass 280.0 minus bore 278.2, cold, mm (dia)                          1.800 
+  smallest glass 280.0 minus bore 278.2, induction, mm (dia)                     1.398 
+  smallest glass 280.0 minus bore 278.2, gas medium, mm (dia)                    0.946 
+  smallest glass 280.0 minus bore 278.2, gas upper bound, mm (dia)               0.650 
+  ring-to-ring temperature lag: diffusion time over the 8.5 mm walls, s          1.042 
+  ring-to-ring temperature difference that would close the 0.25 boss gap, K      71.503 
+
+9. separating loads against the clamp (per screw)
+  tube pushing up on the ring (0.2 N/mm upper bound, r3), N                      15.514 
+  top ring's own weight x 900 g in a flat drop (66 g), N                         48.560 
+  preload per screw at 0.6 N m (mu 0.25 / 0.15 / 0.10), N                        463 / 741 / 1059 
+  friction in the joint, 12 screws, mu 0.3, preload at mu 0.15, N                2667.491 
+
+10. drop of the whole lid on its rim (est.)
+  energy of a 0.9 m fall, 1.41 kg, J                                             12.449 
+  energy of the rim metal alone (0.35 kg; glass and hub follow on the soft tube), J 3.090 
+  dent depth / peak force for 3.1 J, mm / kN                                     0.45 / 17.3 
+  dent depth / peak force for 12.4 J, mm / kN                                    0.78 / 39.8 
+  joint's in-plane capacity: friction + 12 bosses at first yield (no Kt), kN     10.433 
+
+11. pan silicone S1: rings per bought sheet
+  S1 rings of dia 326 from a 500 x 500 sheet                                     1 
+  S1 rings of dia 326 from a 914 x 914 sheet                                     4 

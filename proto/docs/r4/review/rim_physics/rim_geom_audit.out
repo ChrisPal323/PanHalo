@@ -1,0 +1,48 @@
+building r3 (real parts), r3 mock, r4 mock ...
+  valid / mass g: seat3_real                                             True / 189.25 
+  valid / mass g: seat3_mock                                             True / 189.08 
+  valid / mass g: seat4_mock                                             True / 184.83 
+  valid / mass g: top3_real                                              True / 62.33 
+  valid / mass g: top3_mock                                              True / 62.33 
+  valid / mass g: top4_mock                                              True / 66.34 
+  mass seat ring r4 - r3 (mock vs mock), g                               -4.2498 
+  mass top ring r4 - r3 (mock vs mock), g                                4.0126 
+  method error: seat r3 mock - real, g                                   -0.1620 (floor radii and 0.2 breaks not modelled)
+  method error: top r3 mock - real, g                                    0.0000 
+
+A. sizes that hold the glass, the tube and the pan range: r3 vs r4 outside the channel
+  seat ring outside the channel and countersink zones: volume in one and not the other, mm3 0.0000 
+  section at 28.00 deg (pocket): seat ring area r3 / r4, mm2             73.05 / 72.99 
+  section at 28.00 deg (pocket): top ring area r3 / r4, mm2              25.70 / 25.70 
+    top ring section z range r3 / r4                                     -61.320..-59.320 / -61.320..-59.320 
+  section at 15.00 deg (screw axis): seat ring area r3 / r4, mm2         93.73 / 68.39 
+  section at 15.00 deg (screw axis): top ring area r3 / r4, mm2          16.50 / 40.02 
+    top ring section z range r3 / r4                                     -61.320..-59.320 / -68.320..-59.320 
+  section at 13.49 deg (stop web mid): seat ring area r3 / r4, mm2       88.59 / 117.93 
+  section at 13.49 deg (stop web mid): top ring area r3 / r4, mm2        25.70 / 25.70 
+    top ring section z range r3 / r4                                     -61.320..-59.320 / -61.320..-59.320 
+  top ring bore radius r3 / r4 (least distance to the axis)              139.0000 / 139.0000 
+  gland wall inner face radius r3 / r4                                   144.2732 / 144.2732 
+  seat ring r3: z top (hard stop) / z bottom (lips) / outer radius       -61.320 / -72.000 / 164.500 
+  seat ring r4: z top (hard stop) / z bottom (lips) / outer radius       -61.320 / -72.000 / 164.500 
+
+B. bosses in the channel (r4 mock)
+  boss end to seat ring (pad), mm                                        0.2300 
+  boss side to walls / stop web, mm                                      0.2500 
+  closing turn: boss travel past the screw axis to the stop web, mm      0.2499 
+
+C. metal round the countersink (dia 6.9, the largest the drawing allows)
+  countersink to the nearest lightening pocket, mm                       1.2370 
+  countersink to the gland floor (under S2 and the tube), mm             1.1314 
+  countersink to the brim's top outside the band, mm                     2.6833 
+  metal under the pad from cone to pad top at the channel face (r 2.65 from the axis), mm 1.7000 
+
+D. section second moments from the cut faces (out-of-plane bending, about the horizontal radial axis)
+  I_out / I_in / area: r3 seat, pocket                                   474.4 / 8523.6 / 73.05 
+  I_out / I_in / area: r3 seat, web at screw                             1090.5 / 8904.6 / 117.93 
+  I_out / I_in / area: r4 seat, pocket                                   476.7 / 8522.5 / 72.99 
+  I_out / I_in / area: r4 seat, stop web                                 1090.5 / 8904.6 / 117.93 
+  I_out / I_in / area: r4 seat, pad (bay, 2 mm ccw of the axis)          467.4 / 8548.7 / 74.75 
+  I_out / I_in / area: r3 top ring                                       8.5 / 354.1 / 25.70 
+  I_out / I_in / area: r4 top ring at a boss (1.0 off its axis)          313.7 / 475.0 / 45.05 
+wrote rim_geom_audit.json
