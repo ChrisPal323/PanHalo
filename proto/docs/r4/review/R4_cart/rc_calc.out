@@ -80,3 +80,9 @@
 9. Potting the dirty face with the cartridge standing on its cup: a 5 N push of the nozzle at the ring (one spoke takes most)
    share 1.0: moment 156 N mm; stress at the cup end (2.0 x 4.0) 29.3 MPa; at the web (5.0 x 3.2) 18.2 MPa
    share 0.5: moment 78 N mm; stress at the cup end (2.0 x 4.0) 14.6 MPa; at the web (5.0 x 3.2) 9.1 MPa
+
+10. Clean-face beads 2 wide, 1.0 high (top z -20.0) along x = +-X, folds parallel to the 0-degree spoke:
+    smallest vertical room between a bead's top and a spoke's underside where they cross in plan
+    X = 15.0: smallest room 1.14 mm 
+    X = 20.0: smallest room -0.77 mm (touches)
+    X = 30.0: smallest room -1.00 mm (touches)

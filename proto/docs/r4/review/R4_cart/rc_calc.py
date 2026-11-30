@@ -168,3 +168,33 @@ for share in (1.0, 0.5):
         share, M, M / (2.0 * 16 / 6), M / (5.0 * 3.21 ** 2 / 6)))
 
 open(os.path.join(HERE, "rc_calc.out"), "w").write("\n".join(OUT) + "\n")
+
+# ---------------------------------------------------------------- 10. clean-face pitch beads (fix of F2): do lines x = +-X miss the spokes?
+say("\n10. Clean-face beads 2 wide, 1.0 high (top z -20.0) along x = +-X, folds parallel to the 0-degree spoke:")
+say("    smallest vertical room between a bead's top and a spoke's underside where they cross in plan")
+from math import atan2
+
+
+def spoke_under_full(r):
+    if r >= 33.25:
+        return under(r)
+    return -18.75 + (33.25 - r) / 3.75 * 4.99        # the foot's underside, up to z -13.76 at r 29.5
+
+
+for X in (15.0, 20.0, 30.0):
+    worst = 99.0
+    for sx in (-1, 1):
+        for xb in [sx * X + d / 10.0 for d in range(-10, 11)]:
+            for ang in (0.0, 120.0, 240.0):
+                for i in range(0, 375):
+                    r = 29.5 + i * 0.1
+                    w = width(r) if r >= 33.25 else 2.0
+                    cx, cy = r * cos(radians(ang)), r * sin(radians(ang))
+                    # the spoke's plan strip: points within w/2 of the radial line
+                    nx, ny = -sin(radians(ang)), cos(radians(ang))
+                    for s in (-w / 2, 0.0, w / 2):
+                        px = cx + s * nx
+                        if abs(px - xb) < 0.05 and r <= 66.6:
+                            worst = min(worst, spoke_under_full(r) - (-20.0))
+    say("    X = %4.1f: smallest room %.2f mm %s" % (X, worst, "(touches)" if worst <= 0.05 else ""))
+open(os.path.join(HERE, "rc_calc.out"), "w").write("\n".join(OUT) + "\n")
