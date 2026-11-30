@@ -1,4 +1,4 @@
-"""mech_sweep.py: the r4 cap is lowered onto the head and turned home, against the real board model (every component),
+"""mech_sweep.py (REVISION B): the r4 cap is lowered onto the head and turned home, against the real board model (every component),
 the pack, the base and the tray's envelope. Proxy solids built from mech_params.R4_HEAD (the model does not exist yet).
 Run:  cd proto/cad/p1 && python3 ../../docs/r4/head/mech_sweep.py
 Prints for every step the overlap volume and the smallest distance; writes mech_sweep.json.
@@ -25,33 +25,40 @@ def ring(r0, r1, z0, z1):
 
 def mm2deg(mm, r=38.45): return math.degrees(mm / r)
 
-T = H["turn_deg"]; hw = mm2deg(H["entry_w"] / 2); sw = mm2deg(H["stop_wall"]); ew = mm2deg(H["end_wall"])
+T = H["turn_deg"]; hw = mm2deg(H["entry_w"] / 2); sw = mm2deg(H["stop_wall"]); ew = mm2deg(H["end_wall"]); kg = mm2deg(H["key_stop_gap"])
 kw = mm2deg(H["key_w"] / 2, 38.3)
-zu, zt = H["z_under"], H["z_top"]; ri, ro = H["cap_wall_r"]; rp, rk = H["pad_r_in"], H["pocket_r"]
-
+zu, zt = H["z_under"], H["z_top"]; zc = H["cap_bottom_z"]; ri, ro = H["cap_wall_r"]; rp, rk = H["pad_r_in"], H["pocket_r"]
+# REVISION B proxies. Cones and the lip ramp are drawn flat at their lowest (lip) / highest (key) points: conservative for clearance.
 # ---------------- cap (locked position), rigid nylon
-cap = ring(ri, ro, zu, H["cap_plate_z"][0]).union(ring(12.0, ro, *H["cap_plate_z"]))
+cap = ring(ri, ro, zc, H["cap_plate_z"][0]).union(ring(12.0, ro, *H["cap_plate_z"]))
 pads = []
 for K in H["key_deg"]:
-    a0, a1 = K - hw - sw, K + T + hw + ew
-    pads.append((a0, a1))
-    cap = cap.union(sector(rp, ri + 0.01, a0, a1, zu, H["pad_top_z"]))
+    a0, a1 = K - hw - kg - sw, K + T + hw + ew
+    pads.append((round(a0, 2), round(a1, 2)))
+    cap = cap.union(sector(rp, ri + 0.01, a0, a1, zc, H["pad_top_z"]))
 for K in H["key_deg"]:
-    cap = cap.cut(sector(rp - 0.01, rk, K - hw, K + T + hw, *H["pocket_z"]))                 # travel + top of the entry
-    cap = cap.cut(sector(rp - 0.01, rk, K + T - hw, K + T + hw, zu - 0.01, H["pocket_z"][1]))   # entry channel
+    cap = cap.cut(sector(rp - 0.01, rk, K - hw - kg, K + T + hw, H["lip_z"][1] - 0.42, H["pocket_z"][1]))   # travel + top of the entry
+    cap = cap.cut(sector(rp - 0.01, rk, K + T - hw, K + T + hw, zc - 0.01, H["pocket_z"][1]))                # entry channel
 la0, la1 = H["latch_pad_deg"]
-cap = cap.union(sector(rp, ri + 0.01, la0, la1, zu, H["latch_pad_top_z"]))
-sl = mm2deg(H["latch_slot_w"] / 2)
-cap = cap.cut(sector(rp - 0.01, rk, H["latch_deg"] - sl, H["latch_deg"] + sl, 39.2, 50.2))
-# TPU button (rides with the cap)
-btn = (ring(0, H["btn_pad"][0], H["btn_pad"][1], H["btn_face_z"]).union(ring(H["btn_pad"][0] - 0.01, H["btn_boss_r"], 53.6, H["btn_face_z"]))
-       .union(ring(H["btn_boss_r"] - 0.01, 11.5, H["btn_ring"][3], H["btn_ring"][3] + H["btn_ring"][2])).union(ring(11.49, 12.0, 53.6, 54.6)))
+cap = cap.union(sector(rp, ri + 0.01, la0, la1, zc, H["latch_pad_top_z"]))
+sl = mm2deg(H["latch_slot"][0] / 2, 38.35)
+cap = cap.cut(sector(rp - 0.01, rk, H["latch_deg"] - sl, H["latch_deg"] + sl, H["latch_slot"][1], H["latch_slot"][2]))
+ur, ua0, ua1, uz0, uz1 = H["usb_relief"]
+cap = cap.cut(sector(ri - 0.01, ur, ua0, ua1, uz0, uz1))
+opening = cq.Workplane("XY").box(13.2, 6.0, 7.3).translate((0, 39.0, 49.25))            # the plug opening (stadium drawn as its box)
+cap = cap.cut(opening)
+# TPU button (rides with the cap): revision B section, revolved
+btn = cq.Workplane("XZ").polyline([p for p in H["btn_section"]]).close().revolve(360, (0, 0, 0), (0, 1, 0))
 
-# ---------------- base (fixed)
-base = ring(0, H["base_rim_r"], zu, 38.5)
-cut_ranges = [(K - T - hw - sw - 1.0, K + T + hw + ew + 1.0) for K in H["key_deg"]] + [(la0 - T - 1.0, la1 + 1.0)]
+# ---------------- base (fixed): floor, foot, rim wall, posts, keys, bolt guide, port shroud
+fz0, fz1 = H["foot_z"]
+base = ring(0, H["foot_inner_r"], zu, fz1).union(ring(H["foot_inner_r"] - 0.01, H["head_r"], fz0, fz1))
+rw_t, rw_z0, rw_z1 = H["rim_wall"]
+base = base.union(ring(H["base_rim_r"] - rw_t, H["base_rim_r"], rw_z0, rw_z1))
+cut_ranges = [(K - T - hw - kg - sw - 1.0, K + T + hw + ew + 1.0) for K in H["key_deg"]] + [(la0 - T - 1.0, la1 + 1.0)]
 for a0, a1 in cut_ranges:
-    base = base.cut(sector(H["base_rim_r_pad"], 39.0, a0, a1, zu - 0.1, 38.6))
+    base = base.cut(sector(H["base_rim_r_pad"], 39.0, a0, a1, rw_z0, rw_z1 + 0.1))
+    base = base.union(sector(H["base_rim_r_pad"] - rw_t, H["base_rim_r_pad"], a0, a1, rw_z0, rw_z1))
 pt = H["post_trim_r"]
 for sx in (1, -1):
     for sy in (1, -1):
@@ -59,10 +66,20 @@ for sx in (1, -1):
         post = post.intersect(ring(0, pt, 38.5, 51.0))
         base = base.union(post)
 for K in H["key_deg"]:
-    base = base.union(sector(H["key_root_r"], H["key_tip_r"], K - kw, K + kw, *H["key_z"]))
+    base = base.union(sector(H["key_root_r"], H["key_tip_r"], K - kw, K + kw, H["key_z"][0] - 0.42, H["key_z"][1]))
     base = base.union(sector(H["key_root_r"], H["key_foot_r"], K - kw, K + kw, 38.5, H["key_z"][0]))
-b = H["latch_beam"]
-base = base.union(sector(b[0], b[1], H["latch_deg"] - 3.0, H["latch_root_deg"] + 1.0, b[2], b[3]))    # beam, rooted in the post at 225 deg (the tooth flexes: left out)
+g = H["guide"]
+guide = sector(g[0], g[1], g[2], g[3], g[4], g[5])
+pw = mm2deg(H["guide_pocket_w"] / 2, 34.0)
+guide = guide.cut(sector(H["bolt"][2] - 0.4, g[1] + 0.1, H["latch_deg"] - pw, H["latch_deg"] + pw, H["bolt"][4] - 0.1, g[5] + 0.1))
+base = base.union(guide)
+bwd = mm2deg(H["bolt"][0] / 2, 38.0)
+bolt_in = sector(H["bolt"][2] - H["bolt_travel"], H["bolt"][3] - H["bolt_travel"], H["latch_deg"] - bwd, H["latch_deg"] + bwd, H["bolt"][4], H["bolt"][4] + H["bolt"][1])
+bolt_out = sector(H["bolt"][2], H["bolt"][3], H["latch_deg"] - bwd, H["latch_deg"] + bwd, H["bolt"][4], H["bolt"][4] + H["bolt"][1])
+shroud = (cq.Workplane("XY").box(18.0, 5.0, 12.4).translate((0, 34.5 + 2.5, 38.5 + 6.2))).intersect(ring(0, 38.2, 38.0, 51.0))
+band = (cq.Workplane("XY").box(18.0, 2.0, 2.4).translate((0, 38.0, 50.9 + 1.2))).intersect(ring(37.45, 38.2, 50.0, 54.0))
+shroud = shroud.union(band).cut(cq.Workplane("XY").box(9.24, 12.0, 3.46).translate((0, 36.0, 47.44 + 1.73)))
+base_sweep = base.union(bolt_in).union(shroud)          # while the cap is lowered and turned the bolt is pushed in
 
 # ---------------- obstacles from the model
 parts, D, _ = assembly.build(verbose=False, only=["puck_head", "boards"])
@@ -70,8 +87,8 @@ P = {p.name: p for p in parts}
 board = P["head-board"].shape
 pack = P["pack"].shape
 tray = None
-for c in (0.0, 180.0, 270.0):
-    s = sector(33.0, 37.3, c - 36.0, c + 36.0, 51.9, 53.3)
+for c in (0.0, 180.0, 270.0):                              # B: walls and baffles to z 53.4 (0.1 under the foil, 0.2 under the plate), baffles out to r 37.5
+    s = sector(34.5, 37.5, c - 37.0, c + 37.0, 51.9, H["tray_wall_top_z"])
     tray = s if tray is None else tray.union(s)
 for sx in (1, -1):
     for sy in (1, -1):
@@ -96,7 +113,7 @@ def near(sh):
 comps = [(s_["name"], s_["shape"]) for s_ in subs if near(s_["shape"])]
 board_disc = ring(0, H["board_r"], *H["board_z"])          # proxy for the bare board: a full disc of the measured radius
 print("components tested one by one:", len(comps), "of", len(subs), "(the rest lie inside r 36.0 and below z 52.5)", flush=True)
-obst = dict(board_disc=[("board", board_disc)], components=comps, pack=[("pack", pack)], base=[("base", base)], tray_envelope=[("tray", tray)])
+obst = dict(board_disc=[("board", board_disc)], components=comps, pack=[("pack", pack)], base=[("base", base_sweep)], tray_envelope=[("tray", tray)])
 steps = [(dz, -T) for dz in (17, 15, 13, 11, 9, 7, 5, 4, 3, 2, 1.5, 1.0, 0.6, 0.3, 0.0)] + [(0.0, -T + i) for i in range(1, int(T) + 1)]
 rows, worst = [], {k: (9e9, None, None) for k in obst}
 print("  dz   turn | " + " | ".join("%-14s" % k for k in obst), flush=True)
@@ -123,13 +140,30 @@ for name, o in (("switch SW1", next(s["shape"] for s in P["head-board"].subs if 
 others = [s for s in P["head-board"].subs if "SW1" not in s["name"] and s["shape"].BoundingBox().zmax > 51.95]
 d_o = min(dist(moved(btn, 0.0, a), s["shape"]) for a in (-T, 0.0) for s in others)
 print("TPU button to every other top-face part: smallest distance %.3f mm" % d_o)
-plate = ring(12.0, 33.0, *H["cap_plate_z"])
+plate = ring(12.5, 33.0, *H["cap_plate_z"])
 d_p = min((dist(plate, s["shape"]), s["name"]) for s in others)
 print("cap plate (r 12 to 33) to the nearest top-face part: %.3f mm (%s)" % d_p)
+# B: static checks of the base (keys to z 49.0, bolt guide, bolt out, shroud) against every board part, the pack and the wires' room
+allsubs = [(s_["name"], s_["shape"]) for s_ in subs]
+d_bp = min((dist(base.union(bolt_out).union(shroud), sh), n) for n, sh in allsubs)
+print("STATIC base (keys, guide, bolt out, shroud, rim wall, posts) to the nearest board part: %.3f mm (%s)" % d_bp, flush=True)
+d_pack = dist(base.union(bolt_out), pack)
+print("STATIC base to the pack: %.3f mm" % d_pack, flush=True)
+capL = cap
+d_slot = dist(capL, bolt_out)
+print("LOCKED cap to the bolt (out, in its slot): %.3f mm (flank 0.15 each side, tip to slot floor 0.2)" % d_slot, flush=True)
+d_cs = dist(capL, shroud)
+print("LOCKED cap to the port shroud: %.3f mm; lowered (12 deg clockwise): %.3f mm" % (d_cs, dist(moved(capL, 0.0, -T), shroud)), flush=True)
+J4 = next(s_["shape"] for s_ in subs if "J4" in s_["name"])
+print("cap to the USB socket J4 over the turn (bore relief r %.1f): %.3f mm" % (ur, min(dist(moved(capL, 0.0, a), J4) for a in (-T, -T * 0.75, -T / 2, -T / 4, 0.0))), flush=True)
+d_rw = dist(capL, base)
+print("LOCKED cap to the base (foot, rim wall, keys): %.3f mm" % d_rw, flush=True)
 # the baseline lug, for the record
 lug = sector(36.0, 38.5, 45.0 - mm2deg(7.0), 45.0 + mm2deg(7.0), 35.5, 37.0)
 vb = max(vol_common(moved(lug, dz, 0.0), board_disc) for dz in (15.0, 14.5, 14.0))
 print("BASELINE lug (r 36.0 to 38.5, 14 long) passing the board's level: overlap %.1f mm3 (radial 37.3 - 36.0 = 1.3 mm)" % vb)
-json.dump(dict(steps=rows, worst={k: dict(min_dist=round(v[0], 3), at=v[1], nearest=v[2]) for k, v in worst.items()}, button=bt, button_other=d_o,
+json.dump(dict(revision="B", static_base_to_board=round(d_bp[0], 3), static_nearest=d_bp[1], base_to_pack=round(d_pack, 3), cap_to_bolt_locked=round(d_slot, 3),
+               cap_to_shroud_locked=round(d_cs, 3), cap_to_base_locked=round(d_rw, 3),
+               steps=rows, worst={k: dict(min_dist=round(v[0], 3), at=v[1], nearest=v[2]) for k, v in worst.items()}, button=bt, button_other=d_o,
                plate_nearest=dict(d=round(d_p[0], 3), part=d_p[1]), baseline_lug_overlap_mm3=round(vb, 1), pads_locked_deg=pads),
           open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mech_sweep.json"), "w"), indent=1)

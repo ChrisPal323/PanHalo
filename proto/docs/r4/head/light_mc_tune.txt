@@ -1,0 +1,9 @@
+T1 foil-backed baffles to 53.4, dips 0.45 +-12                   out 2.0 %; brightest/darkest 5.64 (brightest at -11.3 mm, darkest at -17.5 mm)
+T2 foil-backed baffles to 53.4, dips 0.60 +-12                   out 1.9 %; brightest/darkest 5.75 (brightest at -0.1 mm, darkest at +18.3 mm)
+T3 foil-backed baffles to 53.4, dips 0.80 +-12                   out 1.8 %; brightest/darkest 4.53 (brightest at -0.2 mm, darkest at -18.7 mm)
+T4 foil-backed baffles to 53.4, dips 0.60 +-12, LEDs 1.1 tall    out 1.6 %; brightest/darkest 3.99 (brightest at +0.2 mm, darkest at +18.3 mm)
+T5 foil-backed baffles to 53.4, dips 0.60 +-12, roof 0.2 lower   out 1.4 %; brightest/darkest 32.45 (brightest at -0.1 mm, darkest at -18.0 mm)
+T6 foil-backed baffles to 53.4, dips 0.60 +-12, dull white       out 1.0 %; brightest/darkest 5.71 (brightest at +11.6 mm, darkest at -5.4 mm)
+T7 plain white baffles (T 0.29) to 53.4, dips 0.60 +-12          out 6.5 %; brightest/darkest 5.67 (brightest at +18.8 mm, darkest at +8.8 mm)
+T2 with the four whites sharing one port, 2.5 mA per LED: median 6.02, 90th percentile 7.59
+T2 with the four whites sharing one port, 5.0 mA per LED: median 5.75, 90th percentile 6.14

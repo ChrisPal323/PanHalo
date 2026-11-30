@@ -1,7 +1,43 @@
 {
+ "revision": "B",
+ "static_base_to_board": 0.701,
+ "static_nearest": "E1-J2 WAGO 2060-452",
+ "base_to_pack": 0.0,
+ "cap_to_bolt_locked": 0.125,
+ "cap_to_shroud_locked": 0.3,
+ "cap_to_base_locked": 0.3,
  "steps": [
   {
    "dz": 17,
+   "turn_from_locked": -12.0,
+   "board_disc": {
+    "min_dist": 4.119,
+    "nearest": "board",
+    "overlap_mm3": 0.0
+   },
+   "components": {
+    "min_dist": 3.228,
+    "nearest": "E1-D12 WHITE",
+    "overlap_mm3": 0.0
+   },
+   "pack": {
+    "min_dist": 5.996,
+    "nearest": "pack",
+    "overlap_mm3": 0.0
+   },
+   "base": {
+    "min_dist": 2.717,
+    "nearest": "base",
+    "overlap_mm3": 0.0
+   },
+   "tray_envelope": {
+    "min_dist": 2.608,
+    "nearest": "tray",
+    "overlap_mm3": 0.0
+   }
+  },
+  {
+   "dz": 15,
    "turn_from_locked": -12.0,
    "board_disc": {
     "min_dist": 2.138,
@@ -10,7 +46,7 @@
    },
    "components": {
     "min_dist": 1.555,
-    "nearest": "E1-D18 WHITE",
+    "nearest": "E1-D12 WHITE",
     "overlap_mm3": 0.0
    },
    "pack": {
@@ -19,18 +55,18 @@
     "overlap_mm3": 0.0
    },
    "base": {
-    "min_dist": 3.114,
+    "min_dist": 0.762,
     "nearest": "base",
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.806,
+    "min_dist": 0.632,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
   },
   {
-   "dz": 15,
+   "dz": 13,
    "turn_from_locked": -12.0,
    "board_disc": {
     "min_dist": 0.412,
@@ -48,18 +84,18 @@
     "overlap_mm3": 0.0
    },
    "base": {
-    "min_dist": 1.14,
+    "min_dist": 0.3,
     "nearest": "base",
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
   },
   {
-   "dz": 13,
+   "dz": 11,
    "turn_from_locked": -12.0,
    "board_disc": {
     "min_dist": 0.4,
@@ -82,36 +118,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
-    "nearest": "tray",
-    "overlap_mm3": 0.0
-   }
-  },
-  {
-   "dz": 11,
-   "turn_from_locked": -12.0,
-   "board_disc": {
-    "min_dist": 0.4,
-    "nearest": "board",
-    "overlap_mm3": 0.0
-   },
-   "components": {
-    "min_dist": 0.288,
-    "nearest": "E1-J4 USB4105-GF-A",
-    "overlap_mm3": 0.0
-   },
-   "pack": {
-    "min_dist": 0.82,
-    "nearest": "pack",
-    "overlap_mm3": 0.0
-   },
-   "base": {
-    "min_dist": 0.3,
-    "nearest": "base",
-    "overlap_mm3": 0.0
-   },
-   "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -135,12 +142,12 @@
     "overlap_mm3": 0.0
    },
    "base": {
-    "min_dist": 0.3,
+    "min_dist": 0.279,
     "nearest": "base",
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -169,7 +176,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -198,7 +205,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -227,7 +234,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.4,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -256,7 +263,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.4,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -285,7 +292,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.4,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -299,7 +306,7 @@
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
+    "min_dist": 0.298,
     "nearest": "E1-J4 USB4105-GF-A",
     "overlap_mm3": 0.0
    },
@@ -314,7 +321,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.4,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -328,7 +335,7 @@
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
+    "min_dist": 0.328,
     "nearest": "E1-J4 USB4105-GF-A",
     "overlap_mm3": 0.0
    },
@@ -343,7 +350,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.566,
+    "min_dist": 0.283,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -357,7 +364,7 @@
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
+    "min_dist": 0.373,
     "nearest": "E1-J4 USB4105-GF-A",
     "overlap_mm3": 0.0
    },
@@ -372,7 +379,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.894,
+    "min_dist": 0.632,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -381,12 +388,12 @@
    "dz": 0.3,
    "turn_from_locked": -12.0,
    "board_disc": {
-    "min_dist": 0.412,
+    "min_dist": 0.4,
     "nearest": "board",
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
+    "min_dist": 0.437,
     "nearest": "E1-J4 USB4105-GF-A",
     "overlap_mm3": 0.0
    },
@@ -401,7 +408,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.6,
+    "min_dist": 0.5,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -410,13 +417,13 @@
    "dz": 0.0,
    "turn_from_locked": -12.0,
    "board_disc": {
-    "min_dist": 0.566,
+    "min_dist": 0.447,
     "nearest": "board",
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
-    "nearest": "E1-J4 USB4105-GF-A",
+    "min_dist": 0.5,
+    "nearest": "E1-L1 2.2uH",
     "overlap_mm3": 0.0
    },
    "pack": {
@@ -430,7 +437,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -439,13 +446,13 @@
    "dz": 0.0,
    "turn_from_locked": -11.0,
    "board_disc": {
-    "min_dist": 0.566,
+    "min_dist": 0.447,
     "nearest": "board",
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
-    "nearest": "E1-J4 USB4105-GF-A",
+    "min_dist": 0.5,
+    "nearest": "E1-L1 2.2uH",
     "overlap_mm3": 0.0
    },
    "pack": {
@@ -459,7 +466,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -468,13 +475,13 @@
    "dz": 0.0,
    "turn_from_locked": -10.0,
    "board_disc": {
-    "min_dist": 0.566,
+    "min_dist": 0.447,
     "nearest": "board",
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
-    "nearest": "E1-J4 USB4105-GF-A",
+    "min_dist": 0.5,
+    "nearest": "E1-L1 2.2uH",
     "overlap_mm3": 0.0
    },
    "pack": {
@@ -488,7 +495,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -497,13 +504,13 @@
    "dz": 0.0,
    "turn_from_locked": -9.0,
    "board_disc": {
-    "min_dist": 0.566,
+    "min_dist": 0.447,
     "nearest": "board",
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
-    "nearest": "E1-J4 USB4105-GF-A",
+    "min_dist": 0.5,
+    "nearest": "E1-L1 2.2uH",
     "overlap_mm3": 0.0
    },
    "pack": {
@@ -517,7 +524,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -526,13 +533,13 @@
    "dz": 0.0,
    "turn_from_locked": -8.0,
    "board_disc": {
-    "min_dist": 0.566,
+    "min_dist": 0.447,
     "nearest": "board",
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
-    "nearest": "E1-J4 USB4105-GF-A",
+    "min_dist": 0.5,
+    "nearest": "E1-L1 2.2uH",
     "overlap_mm3": 0.0
    },
    "pack": {
@@ -546,7 +553,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -555,13 +562,13 @@
    "dz": 0.0,
    "turn_from_locked": -7.0,
    "board_disc": {
-    "min_dist": 0.566,
+    "min_dist": 0.447,
     "nearest": "board",
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
-    "nearest": "E1-J4 USB4105-GF-A",
+    "min_dist": 0.5,
+    "nearest": "E1-L1 2.2uH",
     "overlap_mm3": 0.0
    },
    "pack": {
@@ -575,7 +582,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -584,13 +591,13 @@
    "dz": 0.0,
    "turn_from_locked": -6.0,
    "board_disc": {
-    "min_dist": 0.566,
+    "min_dist": 0.447,
     "nearest": "board",
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
-    "nearest": "E1-J4 USB4105-GF-A",
+    "min_dist": 0.5,
+    "nearest": "E1-L1 2.2uH",
     "overlap_mm3": 0.0
    },
    "pack": {
@@ -604,7 +611,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -613,13 +620,13 @@
    "dz": 0.0,
    "turn_from_locked": -5.0,
    "board_disc": {
-    "min_dist": 0.566,
+    "min_dist": 0.447,
     "nearest": "board",
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
-    "nearest": "E1-J4 USB4105-GF-A",
+    "min_dist": 0.5,
+    "nearest": "E1-L1 2.2uH",
     "overlap_mm3": 0.0
    },
    "pack": {
@@ -633,7 +640,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -642,13 +649,13 @@
    "dz": 0.0,
    "turn_from_locked": -4.0,
    "board_disc": {
-    "min_dist": 0.566,
+    "min_dist": 0.447,
     "nearest": "board",
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
-    "nearest": "E1-J4 USB4105-GF-A",
+    "min_dist": 0.5,
+    "nearest": "E1-L1 2.2uH",
     "overlap_mm3": 0.0
    },
    "pack": {
@@ -662,7 +669,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -671,13 +678,13 @@
    "dz": 0.0,
    "turn_from_locked": -3.0,
    "board_disc": {
-    "min_dist": 0.566,
+    "min_dist": 0.447,
     "nearest": "board",
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
-    "nearest": "E1-J4 USB4105-GF-A",
+    "min_dist": 0.5,
+    "nearest": "E1-L1 2.2uH",
     "overlap_mm3": 0.0
    },
    "pack": {
@@ -691,7 +698,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -700,13 +707,13 @@
    "dz": 0.0,
    "turn_from_locked": -2.0,
    "board_disc": {
-    "min_dist": 0.566,
+    "min_dist": 0.447,
     "nearest": "board",
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
-    "nearest": "E1-J4 USB4105-GF-A",
+    "min_dist": 0.5,
+    "nearest": "E1-L1 2.2uH",
     "overlap_mm3": 0.0
    },
    "pack": {
@@ -720,7 +727,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -729,13 +736,13 @@
    "dz": 0.0,
    "turn_from_locked": -1.0,
    "board_disc": {
-    "min_dist": 0.566,
+    "min_dist": 0.447,
     "nearest": "board",
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
-    "nearest": "E1-J4 USB4105-GF-A",
+    "min_dist": 0.5,
+    "nearest": "E1-L1 2.2uH",
     "overlap_mm3": 0.0
    },
    "pack": {
@@ -749,7 +756,7 @@
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -758,13 +765,13 @@
    "dz": 0.0,
    "turn_from_locked": 0.0,
    "board_disc": {
-    "min_dist": 0.566,
+    "min_dist": 0.447,
     "nearest": "board",
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
-    "nearest": "E1-J4 USB4105-GF-A",
+    "min_dist": 0.5,
+    "nearest": "E1-L1 2.2uH",
     "overlap_mm3": 0.0
    },
    "pack": {
@@ -773,12 +780,12 @@
     "overlap_mm3": 0.0
    },
    "base": {
-    "min_dist": 0.279,
+    "min_dist": 0.3,
     "nearest": "base",
     "overlap_mm3": 0.0
    },
    "tray_envelope": {
-    "min_dist": 0.3,
+    "min_dist": 0.2,
     "nearest": "tray",
     "overlap_mm3": 0.0
    }
@@ -788,7 +795,7 @@
   "board_disc": {
    "min_dist": 0.4,
    "at": [
-    13,
+    1.0,
     -12.0
    ],
    "nearest": "board"
@@ -796,7 +803,7 @@
   "components": {
    "min_dist": 0.288,
    "at": [
-    11,
+    9,
     -12.0
    ],
    "nearest": "E1-J4 USB4105-GF-A"
@@ -804,7 +811,7 @@
   "pack": {
    "min_dist": 0.82,
    "at": [
-    11,
+    9,
     -12.0
    ],
    "nearest": "pack"
@@ -812,15 +819,15 @@
   "base": {
    "min_dist": 0.279,
    "at": [
-    7,
+    0.6,
     -12.0
    ],
    "nearest": "base"
   },
   "tray_envelope": {
-   "min_dist": 0.3,
+   "min_dist": 0.2,
    "at": [
-    7,
+    2,
     -12.0
    ],
    "nearest": "tray"
@@ -838,20 +845,20 @@
  "baseline_lug_overlap_mm3": 17.3,
  "pads_locked_deg": [
   [
-   42.13186033917859,
-   75.88786504375601
+   41.68,
+   75.44
   ],
   [
-   118.6318603391786,
-   152.387865043756
+   118.18,
+   151.94
   ],
   [
-   216.6318603391786,
-   250.387865043756
+   216.18,
+   249.94
   ],
   [
-   293.1318603391786,
-   326.887865043756
+   292.68,
+   326.44
   ]
  ]
 }
