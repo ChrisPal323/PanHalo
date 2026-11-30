@@ -1,6 +1,6 @@
 {
- "frame_volume_cm3": 15.5604337269102,
- "frame_mass_g": 15.716038064179301,
+ "frame_volume_cm3": 15.549653726911336,
+ "frame_mass_g": 15.70515026418045,
  "top_grid_mass_g": 0.7399528082246802,
  "comb_slots_per_bar": 0,
  "frame_bbox": [
@@ -29,7 +29,7 @@
  "clear": {
   "M-C01": {
    "name": "cap",
-   "dist": 0.342,
+   "dist": 0.4,
    "overlap_mm3": 0.0
   },
   "M-K01": {
@@ -79,9 +79,9 @@
   "flange underside above the ledge top": 0.05,
   "cup to the chimney bore r 33.75": 0.5,
   "cup top to the plug stops z 5.75": 0.8,
-  "finger tab to the basket (smallest)": 1.082,
-  "finger tab corner to the ledge lip r 71.0 (radial)": 1.14,
-  "finger tab underside above the basket's flange (vertical, at r 69.4)": 1.158,
+  "finger tab to the basket (smallest)": 1.078,
+  "finger tab corner to the ledge lip r 71.0 (radial)": 1.148,
+  "finger tab underside above the basket's flange (vertical, at the tab's outer face)": 1.163,
   "upper rib top to the cap's roof z -21.0": 1.1,
   "lip G11 relaxed: overlap with the skirt bore (interference, radial)": 0.95
  }

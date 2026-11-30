@@ -89,7 +89,7 @@ snap legs would also stand 1 mm into the carbon. Bonded at making is sure. Quest
 
 | Between | Clearance (mm) | Note |
 |---|---|---|
-| Frame and cap M-C01, smallest anywhere | 0.34 | Web corner to the cap's inner corner at r 67.6. No overlap (0.000 mm3) |
+| Frame and cap M-C01, smallest anywhere | 0.40 | It is the up stop of the next row. No overlap (0.000 mm3) |
 | Ring top (z -21.4) to the cap's roof (z -21.0) | 0.40 | **The up stop** (section 3) |
 | Upper lip rib to the cap's roof | 1.10 | |
 | Ring wall to the skirt bore r 70.85 | 2.45 | |
@@ -99,11 +99,11 @@ snap legs would also stand 1 mm into the carbon. Bonded at making is sure. Quest
 | Flange underside to the ledge top | 0.05 | As r3: it lies on the ledge |
 | Flange overlap on the ledge | 1.50 | 1.3 at the worst print |
 | Finger tab to the ledge's inner edge r 71.0 | 1.15 | 0.63 hot, 0.19 worst |
-| Finger tab underside to the basket's flange | 1.2 | Vertical, at r 69.5 |
-| Spokes to the cap's underside | 1.00 | 0.60 against the up stop |
+| Finger tab underside to the basket's flange | 1.16 | Vertical, at r 69.5 |
+| Spokes to the cap's underside | 1.00 | 0.60 against the up stop. The spokes' feet inside the chimney are 0.50 from its bore, as the cup |
 | Cup to the chimney bore r 33.75 | 0.50 | 0.26 hot, 0.00 worst |
 | Cup top (z 4.95) to the plug stops (z 5.75) | 0.80 | 0.54 hot. The cup never reaches the stops before the ring reaches the roof |
-| Frame to basket mesh BP-28 | 3.0 | |
+| Frame to basket mesh BP-28 | 14.0 | |
 | Frame to clamp nut, hub, nozzle ring | 2.25, 2.20, 2.01 | |
 | Frame to basket cord S5 | 1.33 | |
 | Frame to glass | 7.9 | |
@@ -188,8 +188,9 @@ made. The lip is dry. Nothing is applied at a change.
 
 ### 5.1 One way only
 
-The shape is the key. The cup (dia 66.5, standing 19 mm proud) fits only into the chimney. Upside down, the cup points
-at the basket and the basket stops 8 mm short of its click (the dish is 11 mm below the pack, the cup is 19 mm high).
+The shape is the key. The cup (dia 66.5, standing 19 mm proud) fits only into the chimney. Upside down the cartridge
+does not go in at all: its flange (dia 145.0) is larger than the skirt's bore (dia 141.7). It sits on the skirt's end
+with the cup pointing at the cook, and the basket cannot be put on.
 **Every angle is right:** ring, lip, flange and cup are round, and the spokes touch nothing. So there is no angular
 key. A key would only make the cook hunt for the angle with greasy fingers. Question 6 for the lead.
 
@@ -291,7 +292,7 @@ Medium; media term with the flow, channel term with flow to the power 1.5; 1.012
 | **r4 product:** Pleatex pack 14.2 / 18.5 / 27.2, honeycomb 64 x 16: 9.5 / 12.2 / 17.2, two closing discs | **33.2** | **42.7** | **61.3** |
 
 - The smaller pack costs 1.5 Pa at Medium (23.9 against 22.4 for dia 138).
-- Both builds are 33 Pa or more under the r3 basis at Medium, and under it at their worst. The fan points do not move
+- Both builds are 32 Pa or more under the r3 basis at Medium, and still under it at their worst. The fan points do not move
   up. The grids add under 1 Pa (open 27 cm2, 1.6 m/s).
 - UNCONFIRMED: the pad's and the closing discs' loss at 1.6 m/s. Nobody has measured them.
 
@@ -306,7 +307,7 @@ service under about 100 to 110 C. The cartridge sees fumes of 87 to 104 C (est.)
 |---|---|---|
 | Spokes, weight of cup and carbon (30 g) with shock factor 3 | 1.1 MPa at the web end, 0.9 at the cup | 3 MPa long, 12 MPa shock |
 | Spokes, a 10 N push on the cup by a hand (not a service load) | 12.9 MPa at the web end, 9.8 at the cup | 12 MPa: at the limit; nylon breaks at about 48 MPa cold |
-| Finger tabs, 20 N pull with shock factor 3 | 1.0 MPa | 12 MPa |
+| Finger tabs, 20 N pull with shock factor 3 | 1.1 MPa | 12 MPa |
 | Lip ribs under the lip's line load | 0.24 MPa | 3 MPa |
 | Ring wall under the basket's push (74 N on the up stop) | 0.2 MPa | 12 MPa |
 
@@ -544,3 +545,12 @@ Its section 8.5 asked nine things of this file. The answers are in the text abov
 9. **Comb bars deleted;** pitch held by two sealant beads. *Recommendation: accept.*
 10. **Frames in natural grey.** *Recommendation: yes;* confirm the colour on the order form.
 11. **Product frame: unfilled PBT** (section 8.3). *Recommendation: accept.*
+
+## 11. Files
+
+- `proto/docs/r4/lid/cart_mockup.py`: the CadQuery mock-up and its measurements; `cart_numbers.json`: its numbers.
+  `python3 cart_mockup.py` (about 3 minutes); `--draw` only redraws the 2-D section; `--shaded` adds the CAD pictures.
+- `proto/docs/r4/lid/cart_calc.py`: the calculations; `cart_calc.json`: their numbers. Runs in a second.
+- `proto/docs/r4/lid/cart_section_2d.png`: the section through a spoke (drawn from the definition's numbers and the r3
+  profiles). `cart_section.png`: the same cut through the CAD solids, shaded. `cart_frame_top.png`,
+  `cart_frame_below.png`: the frame alone.

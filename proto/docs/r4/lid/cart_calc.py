@@ -22,7 +22,7 @@ for name, r_nylon, r_al, tol in (("baseline ring r 70.4 in the skirt bore r 70.8
                                  ("r4 ring wall r 68.4 in the skirt bore", 68.4, 70.85, 0.21),
                                  ("r4 upper rib r 69.2 in the skirt bore", 69.2, 70.85, 0.21),
                                  ("r4 flange r 72.5 in the basket bore r 73.65", 72.5, 73.65, 0.22),
-                                 ("r4 finger tab corner r 69.86 inside the ledge lip r 71.0", 69.86, 71.0, 0.21),
+                                 ("r4 finger tab corner r 69.85 inside the ledge lip r 71.0", 69.85, 71.0, 0.21),
                                  ("r4 cup r 33.25 in the chimney bore r 33.75", 33.25, 33.75, 0.15)):
     cold = r_al - r_nylon
     g = (A_PA - A_AL) * DT * r_nylon
@@ -146,8 +146,8 @@ for label, F in (("weight of cup and carbon x 3 (shock)", m_cup * 9.81 * 3), ("a
     st[label] = dict(M=Mb, s_out=Mb / W_out, s_in=Mb / W_in)
     print("  spokes, %-38s M %.1f N mm per spoke: %.1f MPa at the web end, %.1f MPa at the cup" % (label, Mb, Mb / W_out, Mb / W_in))
 pull = 20.0
-st["tab_tension_MPa"] = pull / 2 * 3 / (1.8 * 16.0)
-print("  finger tabs: 20 N pull on two tabs x 3 shock: %.1f MPa tension at the root (1.8 x 16 mm)" % st["tab_tension_MPa"])
+st["tab_tension_MPa"] = pull / 2 * 3 / (2.0 * 14.0)
+print("  finger tabs: 20 N pull on two tabs x 3 shock: %.1f MPa tension at the root (2.0 x 14 mm)" % st["tab_tension_MPa"])
 q_lip = 0.05                                           # N/mm line load of the lip on the upper rib region
 print("  lip ribs: line load about %.2f N/mm on a rib 1.0 thick, 0.8 proud: bending %.2f MPa" % (q_lip, 6 * q_lip * 0.8 / 1.0 ** 2))
 dp, A_pack = 35.0, pi * 67.0 ** 2

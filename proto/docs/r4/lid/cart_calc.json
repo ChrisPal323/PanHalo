@@ -24,11 +24,11 @@
    "hot": 0.6238240000000057,
    "hot_worst": 0.16022400000000592
   },
-  "r4 finger tab corner r 69.86 inside the ledge lip r 71.0": {
-   "cold": 1.1400000000000006,
-   "growth": 0.5070159360000001,
-   "hot": 0.6329840640000005,
-   "hot_worst": 0.1882544640000008
+  "r4 finger tab corner r 69.85 inside the ledge lip r 71.0": {
+   "cold": 1.1500000000000057,
+   "growth": 0.50694336,
+   "hot": 0.6430566400000057,
+   "hot_worst": 0.19836064000000597
   },
   "r4 cup r 33.25 in the chimney bore r 33.75": {
    "cold": 0.5,
@@ -172,7 +172,7 @@
    "s_out": 12.913223140495866,
    "s_in": 9.765625000000002
   },
-  "tab_tension_MPa": 1.0416666666666667
+  "tab_tension_MPa": 1.0714285714285714
  },
  "carbon": {
   "vol_cm3": 49.86335859777719,
