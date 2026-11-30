@@ -2,6 +2,24 @@
 
 **Review (28 November 2026, late; single review, corrections by the reviewer, no second check):** `review/REVIEW.md`. It changes: fan board J5 link plug and J3 wire link modelled (brief 10.13 item 1); M-T01 skin relief 0.30 over the wheel (r 26.2-40.8, flat z 25.56) and crush ribs from z 25.56; pack - wire route and the head board's fitting order (board tilted 60 deg on its back edge); carbon plug = two 67 mm pad discs, coring jig M-X04 not ordered; no M2 nut fall-back on M-FW03; ruler check on the button cap. Open before ordering: motor screw pattern (hat, hub cup), Jauch wire gauge (pack).
 
+## Round r4: rim (30 November 2026; brief 10.18 item 2, 10.23, 10.30; package "rim": `lid_rim.py`, `lid_glass.py`)
+
+Definition `proto/docs/r4/R4_rim.md` rev B; checks `r4_checks_rim.py` (63 rows); hand-over `proto/docs/r4/HANDOVER_rim.md`; independent
+check `proto/docs/r4/rim_check.md` and geometry audit `proto/docs/r4/rim_geometry_audit.md`, both corrected. Parts: M-D02 seat ring and
+M-D05 top ring changed, BP-17 = 12 x McMaster-Carr 92125A128 from below, S1 opaque red and bonded last; S2, S3, S2b and the glass M-D01
+unchanged (boolean difference against r3: 0.000 mm3).
+
+| Interface | With | Numbers (measured on the solids) |
+|---|---|---|
+| Glass on its seat | M-D01 glass (same package), S2, S3 | unchanged from r3: glass to top ring 2.049 nominal, 0.863 least over the 11 glass cases of lid_checks L1 (rule 0.40); S2 squeeze 1.6 to 1.55; tube squeeze 1.6 |
+| Pan seal | the pan (10 to 12.5 in) | unchanged: seat plane z -73.000 (S1 underside), S1 r 124.5 to 163.0, 2.0 thick; S1 covers all 12 countersink mouths (r 144.75 to 151.55) |
+| Height | the whole lid (brief 10.15) | the rim adds nothing: seat plane -73.000, rim top -59.320 as r3; `params.py` nominal 127.60 |
+| Hub, nut, cartridge, basket | packages "joint" and "cart" | no contact: their largest extent from the axis is r 75.9, the rim starts at r 123.0 (RIM-N2: common volume 0). Their only link to the rim is through the glass |
+| Twelve screws | BP-17, 92125A128 (`bought/fasteners.py`) | from below through dia 3.4 holes and dia 6.8 countersinks in M-D02 into blind M3-6H in M-D05's bosses; head 0.20 under (0.07 to 0.26); 4.60 engaged (4.05 least); 0.4 to 0.6 N m; touch only M-D05 (11.02 mm3 thread overlap, all inside dia 3.0) |
+| Purchase list (not this package's file) | order package | BP-17 = McMaster-Carr 92125A128, 1 pack of 100; line 12 = opaque red (or black) silicone sheet 2.0, 200 C or more, food grade wanted, 350 x 350 or larger, QUANTITY 2 (rim_check F2; row RIM-35 waits for it) |
+| Assembly guide (not this package's file) | `proto/guide/ASSEMBLY.md`, `CLEANING.md` | R4_rim sections 6.1 to 6.4 as written (grip by the key's short arm, bank card, paper strip, step 7b+, tape tick, sealant rings, board 340 mm and 4 to 5 kg, spare ring, drain upside down for five seconds); add "on gas, aim for the lower end of the grip" (rim_check F6). Row RIM-36 waits for it |
+| Shared files (integration) | `lid_checks.py` L7, `checks.py` ALLOWED / KEYS, `part_style.py`, `revision.py` | exact changes in HANDOVER_rim.md section 7; `revision.py` r4 entries also make the drawings' title block say r4 / issue C and rename `_r2` / `_r3` files; then re-run `python3 lid_drawings.py M-D02 M-D05` |
+
 ## Round r4: circuit boards in the model (30 November 2026; brief 10.20; package "boards")
 
 The two boards are drawn part by part (`board_models.py`, `board_artwork.py`, `boards.py`); nothing of their outlines, holes,

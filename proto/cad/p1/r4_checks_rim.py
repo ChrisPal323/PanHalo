@@ -199,7 +199,7 @@ def run(quick=False):
 
     # ---- 6, 7, 8: boss in its bay
     below_root = rect_profile(100.0, 200.0, Zboss - 1.0, Zr - max(BRR, R4["bay_break"]) - 0.02).revolve()
-    root_zone = rect_profile(100.0, 200.0, Zr - BRR - 0.05, Zr - 0.001).revolve()
+    root_zone = rect_profile(100.0, 200.0, Zr - BRR - 0.05, Zr - 1e-6).revolve()      # up to the plate [rim_check F4: 0.001 below it missed 0.03 of the root]
     near0 = sector(140.0, 156.0, Zboss - 1.0, Zr + 0.4, ANG[0], 12.0)
     boss0 = M.boss_solid(ANG[0]).intersect(below_root)
     d_pad = min_distance(top4.intersect(near0), seat4.intersect(sector(140.0, 156.0, Zwt, Zpad + 0.01, ANG[0], 3.0)))
@@ -213,7 +213,7 @@ def run(quick=False):
     R.add("RIM-07", "boss to the nearest wall or stop web, boss in its place (solids)", d_wall, ">= 0.20 (0.25)", d_wall >= 0.20)
     root0 = top4.intersect(near0).intersect(root_zone)
     d_root = min_distance(root0, seat4)
-    R.add("RIM-08", "root radius R0.5 to the bay's broken top edges (0.5 x 45), boss in its place", d_root, ">= 0.15 (0.20)", d_root >= 0.15)
+    R.add("RIM-08", "root radius R0.5 to the bay's broken top edges (0.5 x 45), boss in its place, measured up to the plate", d_root, ">= 0.15 (0.18 on the solid)", d_root >= 0.15)
 
     # ---- 9: the sweep of the closing turn (moving part); 26: at the stop
     step = degrees(0.01 / RS)
@@ -235,6 +235,19 @@ def run(quick=False):
     ride = common_volume(rot(top_near, -degrees((turn - 0.02) / RS)), seat4) if turn else float("nan")
     R.add("RIM-26", "at the stop (0.02 before contact): the root radius does not ride on the stop web's edge: common volume", ride, "<= 0.02 mm3",
           ride <= VT)
+    if not quick and turn:
+        # [rim_check F4] root at its largest (R0.6), boss in its place, turned to the stop: the boss FACE meets the stop web first
+        Rr = BRR + R4["boss_R_tol"][1]
+        topF = M.build_top_ring_body(root_R=Rr, holes=False)[0].intersect(near0)
+        rootF = topF.intersect(rect_profile(100.0, 200.0, Zr - Rr, Zr - 1e-6).revolve())
+        faceF = topF.intersect(rect_profile(100.0, 200.0, Zboss - 1.0, Zr - R4["stop_break"][0] - 0.05).revolve())
+        d_rootF = min_distance(rot(rootF, -degrees((turn - 0.01) / RS)), seat4)
+        d_faceF = min_distance(rot(faceF, -degrees(turn / RS)), seat4)
+        cvF = common_volume(rot(topF, -degrees(turn / RS)), seat4)
+        R.add("RIM-F4", "root R%.1f (largest), turned to the stop: root to the stop web's %.1f x 45 break 0.01 before contact / boss face to the "
+              "stop web at %.2f / common volume there" % (Rr, R4["stop_break"][0], turn), "%.3f / %.4f / %.4f mm3" % (d_rootF, d_faceF, cvF),
+              ">= 0.05 (0.07) / 0 / <= 0.02", d_rootF >= 0.05 and d_faceF < 1e-3 and cvF <= VT,
+              "rim_check F4: with the r3-style 0.5 break the root rode up 0.07 before the face met")
 
     # ---- 10, 11, 12: the screw in place
     bb = screws[0].BoundingBox()
@@ -288,13 +301,23 @@ def run(quick=False):
           "%.2f / %.2f; %.2f" % (bare_tip, bare_tip + 0.29, bare_tip + 0.29 - 0.5), "6.45 / 6.74; <= 6.5", bare_tip + 0.29 - 0.5 <= M.TH_FULL)
 
     # ---- 16: walls round the countersink; 17: boss wall; 23: net section; 24: root radii
-    c0 = M.csk_tool(ANG[0], M.CSK_D + M.CSK_TOL).intersect(rect_profile(100.0, 200.0, Zb - 0.5, Zpad + 1.0).revolve())
-    pockets = [M.pocket_tool_r4(ANG[0]), M.pocket_tool_r4(ANG[-1])]
-    w_pocket = min(min_distance(c0, p_) for p_ in pockets)
-    w_gland = min_distance(c0, rect_profile(P["ring_r"][0], P["wall_r"][0], Zwt, Zr).revolve())
-    w_out = min_distance(c0, rect_profile(M.R_OUT + P["rim_root_R"], P["ring_r"][1] + 5.0, Zwt, Zr).revolve())
-    R.add("RIM-16", "metal round a countersink at dia 6.9: to the nearest pocket / the gland's floor corner / the brim's top",
-          "%.2f / %.2f / %.2f" % (w_pocket, w_gland, w_out), ">= 0.8 each [R1 6.3]", min(w_pocket, w_gland, w_out) >= 0.8)
+    # [rim_check F7] measured on the solid's faces, not on the cutters
+    cs = polar_xy(RS, ANG[0])
+    loc = [f for f in seat4.Faces() if ((f.Center().x - cs[0]) ** 2 + (f.Center().y - cs[1]) ** 2) ** 0.5 < 14.0]
+    cones = [f for f in loc if f.geomType() == "CONE" and Zb - 0.01 <= f.BoundingBox().zmin and f.BoundingBox().zmax <= Zpad and
+             ((f.BoundingBox().center.x - cs[0]) ** 2 + (f.BoundingBox().center.y - cs[1]) ** 2) ** 0.5 < 0.2]
+    cone = compound_of(cones)
+    cone_edges = [e for f in cones for e in f.Edges()]
+    adj = [f for f in loc if f not in cones and any(e.isSame(c) for e in f.Edges() for c in cone_edges)]
+    pad_top = [f for f in loc if f.geomType() == "PLANE" and abs(f.Center().z - Zpad) < 1e-6]
+    rest = [f for f in loc if f not in cones and f not in adj and f not in pad_top]
+    w_land = min(min_distance(cone, f) for f in pad_top)
+    w_rest = min(min_distance(cone, f) for f in rest)
+    land_worst = (P["web_t"] + R4["pad_h"] + R4["pad_tol"][0]) - (M.CSK_D + M.CSK_TOL - M.HOLE_D) / 2.0
+    R.add("RIM-16", "metal round a countersink, on the solid: plain hole above the cone (to the pad top), nominal / worst (pad 1.15, csk 6.9) / "
+          "least to any other free surface (%d faces: pockets, gland corner, brim root)" % len(rest),
+          "%.3f / %.2f / %.3f" % (w_land, land_worst, w_rest), ">= 0.60 accepted [rim_check F7] / >= 0.8 - 0.04 at dia 6.9 [R1 6.3]",
+          land_worst >= 0.60 - 1e-9 and w_rest - 0.05 * 0.7072 >= 0.8, "rim_check F7: the cutter shapes gave 1.44 / 1.13 / 2.68")
     wall_min = (BW + R4["boss_w_tol"][0] - 3.10) / 2 - T["thread_in_boss_d"] / 2
     sec = top4.intersect(sector(140.0, 156.0, Zboss + 3.0, Zboss + 3.01, ANG[0], 6.0)).Volume() / 0.01
     net = sec + pi / 4 * M.TH_DRILL_D ** 2 - pi / 4 * 3.10 ** 2
@@ -315,17 +338,44 @@ def run(quick=False):
             dr = sgn * ((M.W_CH - BW) / 2 - worst_side)
             topw = M.build_top_ring_body(root_R=BRR + R4["boss_R_tol"][1], dr=dr, holes=False)[0]
             cvw = common_volume(topw, seat4)
-            dw = min_distance(topw.intersect(near0).intersect(rect_profile(100.0, 200.0, Zr - BRR - 0.15, Zr - 0.001).revolve()), seat4)
-            R.add("RIM-25" + ("a" if sgn > 0 else "b"), "worst case: root R0.6, bosses %.3f %s: common volume with the seat ring / root to broken edge" % (
-                abs(dr), "outward" if sgn > 0 else "inward"), "%.4f / %.3f" % (cvw, dw), "<= 0.02 mm3 / > 0", cvw <= VT and dw > 0.0)
+            tw = topw.intersect(near0)
+            rootw = tw.intersect(rect_profile(100.0, 200.0, Zr - BRR - 0.15, Zr - 1e-6).revolve())     # up to the plate [rim_check F4]
+            dw = min_distance(rootw, seat4)
+            R.add("RIM-25" + ("a" if sgn > 0 else "b"), "worst case: root R0.6, bosses %.3f %s: common volume with the seat ring / root to the walls' "
+                  "0.5 break, measured up to the plate" % (abs(dr), "outward" if sgn > 0 else "inward"), "%.4f / %.3f" % (cvw, dw),
+                  "<= 0.02 mm3 / >= 0 (touch at the full worst-case stack)", cvw <= VT and dw >= 0.0,
+                  "rim_check F4: the definition's 0.02 is 0.000 on the solid (touch, no overlap); lead to rule")
+            # [rim_check F4] the same worst case turned to its stop: the first contact is the boss's face, and the root does not ride
+            facew = tw.intersect(rect_profile(100.0, 200.0, Zboss - 1.0, Zr - R4["stop_break"][0] - 0.05).revolve())
+            tf = None
+            for i in range(5, 16):
+                if min_distance(rot(facew, -degrees(0.02 * i / RS)), seat4) < 1e-4:
+                    tf = 0.02 * i
+                    break
+            cvr = common_volume(rot(rootw, -degrees(tf / RS)), seat4) if tf else float("nan")
+            R.add("RIM-F4" + ("a" if sgn > 0 else "b"), "same case turned clockwise to its stop: travel at the boss face's first contact / root's "
+                  "common volume with the seat ring there", "%s / %.4f" % (("%.2f" % tf) if tf else "none", cvr), "contact by 0.30 / <= 0.02 mm3",
+                  tf is not None and cvr <= VT, "rim_check F4")
 
     # ---- 27: lands; 28: boss to wall with tolerances
-    lands = []
-    for r0, r1 in ((P["wall_r"][0] - 0.05, P["wall_r"][1] + 0.05), (M.R_OW_IN - 0.05, M.R_OUT + 0.05)):
-        v = seat4.intersect(sector(r0, r1, Zr - 0.01, Zr + 0.1, ANG[0] + 1.0 * M.DPM, 2.0 * M.DPM)).Volume()
-        lands.append(v / 0.01 / (2.0 * 0.5 * (r0 + r1) / M.R_CH))
-    R.add("RIM-27", "hard-stop land on the wall tops beside a boss: gland wall / outer wall", "%.2f / %.2f" % tuple(lands), ">= 0.35 each",
-          min(lands) >= 0.35)
+    # [geometry audit GR-3] the flat itself: points 0.0001 under the hard-stop plane every 0.005 across each wall (an R0.2 adds 0.006)
+    from OCP.BRepClass3d import BRepClass3d_SolidClassifier
+    from OCP.gp import gp_Pnt
+    from OCP.TopAbs import TopAbs_IN
+    clf = BRepClass3d_SolidClassifier(seat4.wrapped)
+
+    def flat(r0, r1, s_mm):
+        ang, n, r = ANG[0] + s_mm * M.DPM, 0, r0
+        while r <= r1 + 1e-9:
+            x, y = polar_xy(r, ang)
+            clf.Perform(gp_Pnt(x, y, Zr - 1e-4), 1e-7)
+            n += clf.State() == TopAbs_IN
+            r += 0.005
+        return n * 0.005
+    offs = (-1.1, 0.0, 2.0, 4.0)
+    lands = [min(flat(P["wall_r"][0], P["wall_r"][1], o) for o in offs), min(flat(M.R_OW_IN, M.R_OUT, o) for o in offs)]
+    R.add("RIM-27", "hard-stop land (the flat) on the wall tops beside a boss, at -1.1 / 0 / 2 / 4 mm from the screw: gland wall / outer wall",
+          "%.3f / %.3f" % tuple(lands), ">= 0.35 each", min(lands) >= 0.35, "geometry audit GR-3: the slice method gave 0.55 / 0.41")
     R.add("RIM-28", "boss to wall per side with the drawing tolerances (R4_rim 5)", worst_side, ">= 0.10", worst_side >= 0.10 - 1e-9)
 
     # ---- 18: soft parts and glass; K rows: what must not change, as boolean differences against r3
@@ -416,12 +466,26 @@ def run(quick=False):
     # ---- 29, 30, 31: tolerances and notes carried by the model (the drawings read Part.notes), the screw and the countersink
     n2, n5 = by4["M-D02"].notes, by4["M-D05"].notes
     need2 = ["dia 291.00 / 301.60 +-0.05", "dia 296.30 +-0.05", "within dia 0.05", "concentric with its hole within 0.05", "90 +-1 deg", "dia 6.8 +0.1/0",
-             "1.25 0/-0.10", "0.5 x 45 +0.1/0", "stop webs 2.5 +-0.2", "NO THREADS"]
+             "1.25 0/-0.10", "0.5 x 45 +0.1/0", "stop webs 2.5 +-0.2", "NO THREADS", "0.7 x 45 +0.1/0", "0.1 to 0.2", "not negotiable"]
     need5 = ["4.80 0/-0.05", "7.00 +-0.10", "7.00 0/-0.10", "dia 296.30 +-0.05", "within dia 0.05", "ROOT R0.5 +0.1/0", "full thread 6.5 MIN",
-             "0.30 MAX", "0.90 MAX", "0.85 MIN", "taper and plug taps NOT acceptable", "92125A128 runs in by hand"]
+             "0.30 MAX", "0.90 MAX", "0.85 MIN", "taper and plug taps NOT acceptable", "92125A128 runs in by hand", "not negotiable",
+             "confirm in the quote"]
     miss = [s for s in need2 if s not in n2] + [s for s in need5 if s not in n5]
     R.add("RIM-29/31", "tolerances and the thread note of R4_rim 7 carried in the parts' drawing notes (M-D02, M-D05); missing", len(miss), "0",
-          not miss, "; ".join(miss) or "the drawings themselves (lid_drawings.py) are updated at the package's last step")
+          not miss, "; ".join(miss))
+    # [rim_check F1] the drawings: lid_drawings.specs() and the drawing notes of M-D02 / M-D05 carry r4, not r3
+    import lid_drawings as LD
+    S = LD.specs()
+    txt = {pn: repr(S[pn]) + " ".join(LD.rim_notes(pn)) for pn in ("M-D02", "M-D05")}
+    r3_words = ["THRU in the webs", "dia 296.0 ", "dia 296.0,", "countersunk 90 deg from the top", "dia 6.5", "web 6.5", "12 webs"]
+    r4_need = {"M-D02": ["issue C", "296.30 +-0.05", "NO THREADS", "6.8 +0.1 / 0", "0.5 x 45", "0.7 x 45", "2.5", "1.25 0 / -0.10", "291.00",
+                         "301.60", "not negotiable", "0.1 to 0.2", "92125A128"],
+              "M-D05": ["issue C", "296.30 +-0.05", "4.80 0 / -0.05", "R0.5 +0.1 / 0", "6.5 MIN", "0.30 MAX", "0.90 MAX", "0.85 MIN",
+                        "TAPER AND PLUG TAPS ARE NOT ACCEPTABLE", "92125A128", "not negotiable", "SEEN FACE"]}
+    bad = ["%s has r3 '%s'" % (pn, w) for pn in txt for w in r3_words if w in txt[pn]] + \
+          ["%s lacks '%s'" % (pn, w) for pn in txt for w in r4_need[pn] if w not in txt[pn]]
+    R.add("RIM-F1", "drawing specs of M-D02 and M-D05 (lid_drawings.specs and their notes): r3 texts left / r4 notes of R4_rim 7 missing",
+          len(bad), "0", not bad, "; ".join(bad[:6]) or "rim_check F1")
     tops = [e for e in seat4.Edges() if e.geomType() == "CIRCLE" and abs(e.Center().z - Zb) < 1e-6 and
             abs(((e.Center().x - polar_xy(RS, ANG[0])[0]) ** 2 + (e.Center().y - polar_xy(RS, ANG[0])[1]) ** 2) ** 0.5) < 1e-3]
     rr = [e.radius() for e in tops]

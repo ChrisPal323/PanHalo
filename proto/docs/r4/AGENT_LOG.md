@@ -140,3 +140,4 @@
 - 20:41 F-rim corrections and documents: F1 done: lid_drawings specs and notes of M-D02/M-D05 at drawing issue C (sections at a screw and a stop web, z-cut, plan zooms), PDFs regenerated and looked at; order.py rows carry F4/F5/GR-1/GR-2; check rows running
 - 20:43 M-cart model: basket M-K01 hook band (68.2 g, +1.7); lid_tools r4: M-X01 home-print dia 134 with notches and sight grooves, M-X02c for M-C10 with stencil slots, M-X08 lip template, M-X09 potting stand, M-X04 deleted (spanner untouched); all valid; next: r4_checks_cart rows
 - 20:44 closing revision head: R4_head_closing.md written; waiting for the sweep re-run to fill its numbers
+- 20:46 F-rim corrections and documents: FINISHED. checks 63 rows 2 FAILED (RIM-35/36 other owners), roundtrip 0 FAILED, drawings issue C, PARTS_LID, INTERFACES 'Round r4: rim', HANDOVER section 0; lead: F8, worst-case root touch, revision.py

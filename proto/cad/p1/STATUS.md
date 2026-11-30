@@ -166,3 +166,8 @@
 - lid_rim.py builds the rim of R4_rim.md rev B: 12 x McMaster 92125A128 (M3 x 8 flat head) from below, heads 0.20 under the seat ring's underside under S1; top ring with an unbroken top face and 12 stadium bosses 4.8 x 7.0 x 7.0 (root R0.5, blind M3-6H); seat ring with pads, bays, stop webs, countersinks dia 6.8; masses 185.2 / 68.7 / 6.7 g (+1.3 g); r3 rim kept as build_r3_reference() for comparisons.
 - r4_checks_rim.py: 59 rows, 2 FAILED = RIM-35 / RIM-36 (purchase list and guide, other owners); every solid row passes (r3 regions unchanged: boolean differences 0). Round trip lid_rim lid_glass: 7 parts, 0 FAILED. Pictures review/r4_png/rim_*.png.
 - order.py rows M-D02 / M-D05 updated; lid_drawings specs NOT updated (drawings still r3). Shared-file changes (lid_checks L7, checks.py ALLOWED and KEYS, part_style, revision): proto/docs/r4/HANDOVER_rim.md section 7.
+
+### 30 Nov 2026, round r4, rim corrections (F-rim)
+- rim_check F1/F4/F5/F7 and audit GR-1/2/3 corrected: stop web's bay face 0.7 x 45 (root R0.6 clears it by 0.078 at the stop); drawings M-D02/M-D05 at issue C (lid_drawings.py, PDFs regenerated); order rows updated.
+- r4_checks_rim.py 63 rows, 2 FAILED (RIM-35/36: purchase list and guide, other owners); roundtrip lid_rim lid_glass 7 parts 0 FAILED; height nominal 127.60 unchanged.
+- Open: purchase line 12 opaque x2 and BP-17 = 92125A128 (F2), guide (F3), revision.py r4 entries (drawing title block/file names), lead: F8 csk 6.8/6.9, worst-case root touch 0.001.

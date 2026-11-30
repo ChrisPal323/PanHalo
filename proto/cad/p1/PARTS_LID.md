@@ -100,8 +100,8 @@ stem, and where a stroke's floor meets its downhill side on the sloped face). Th
 | Part | What | Process, material | Qty | Mass (g, CAD) | Gate |
 |---|---|---|---|---|---|
 | M-D01 | Glass dome, sphere R 172, 3.0 thick, dia 281, hole 92.0 at the inner face | Pan-lid factory, tempered soda-lime | 2 | 528.0 (4.0 mm: 699) | RFQ |
-| M-D02 | Seat ring with the closed band (gland wall + outer wall, 12 pockets) | JLCCNC milling, 6061-T651 plate, clear Type II | 2 | 189.2 | G3 |
-| M-D05 | Top ring, flush with the band | JLCCNC milling, 6061-T651 plate, clear Type II | 2 | 62.3 | G3 |
+| M-D02 | Seat ring with the closed band; r4: 12 bays with pads and stop webs, 12 holes countersunk from below, no thread | JLCCNC milling, 6061-T651 plate, clear Type II | 2 | 185.1 | G3 |
+| M-D05 | Top ring, flush with the band; r4: unbroken top face, 12 stadium bosses with blind M3 underneath | JLCCNC milling, 6061-T651 plate 10, clear Type II | 2 | 68.7 | G3 |
 | M-H01 | Hub with the M87.6 x 1.5 thread | JLCCNC turning and milling, 6061-T6, black Type II | 2 | 37.0 | G3 |
 | M-H02 | Clamp nut with bayonet ring, lumps, posts | JLCCNC turning, milling, keyseat cutter, 6061-T6, black Type II | 2 | 46.9 | G3 |
 | M-C01 | Cartridge cap with chimney, ears, 3 plug stops | JLCCNC turning and milling, 6061-T6, black Type II | 2 | 76.4 | G3 |
@@ -123,22 +123,43 @@ square to the glass, hole 92.0 at the inner face (93.6 at the outer). The model 
 diameter 280 to 282, the factory's tall and low moulds) for the checks. Held on S2 by the edge tube, under the top ring; centred by
 the tube. Checked: [L1] eleven glass cases, below.
 
-**M-D02 seat ring** (`lid_rim.py`). Web 1.2 r 123.0 to 164.5 (one plane, z -71.0 to -69.8), two edge lips 1.2 x 1.0, gland wall
-r 144.3 to 145.5 and **outer wall r 150.8 to 152.0**, both up to z -61.32 (8.48 +-0.05 above the web: the clamp's hard stop, one
-facing cut with the 12 webs). Between the walls 12 pockets 5.3 wide with R2.65 ends and R0.5 floors; the web left between two
-pocket ends carries each M3-6H thread, tapped through web and band (modelled dia 2.5). Band outside dia 304.00 +-0.05, flush with
-M-D05; root R2.0; joint 0.3 x 45; brim edge R1.0 above, R0.7 below; 12 breather slots 3.0 x 0.3 in the outer wall's top, inside
-the joint's V. Inside corners of the section under the gaskets R0.2 (S1 and S2 stand 0.2 to 0.3 from the walls: RL-4). Flat within
-0.3 restrained. Checked: interference, process rules (walls 1.2, pockets 1.6 x their width), [L7] unchanged solids, flush, closed,
-rim screws cannot bottom (tip 1.79 above S1 nominal, 0.89 worst; 7.9 of thread), mass, sweep of the glass out of it.
+**Round r4 (brief 10.18 item 2, 10.30; definition `proto/docs/r4/R4_rim.md` rev B; hand-over `proto/docs/r4/HANDOVER_rim.md`).**
+The twelve rim screws come from below and their heads are hidden under the pan silicone; the top ring's upper face has no hole and no mark.
+Checked by `python3 r4_checks_rim.py` (63 rows, every row measured on the solids passes; RIM-35/36 wait for the purchase list and the guide)
+and `python3 review/r4_tools.py roundtrip lid_rim lid_glass` (7 parts, 0 FAILED). Drawings: issue C (`lid_drawings.py M-D02 M-D05`).
 
-**M-D05 top ring.** Bore 278.0 +0.2/0, outside dia 304.00 +-0.05 (flush with the band), 2.0 thick on the gland wall, the 12 webs and
-the outer wall; 12 holes dia 3.4 countersunk 90 deg to dia 6.5; lower inner edge R0.5, upper 0.6 x 45; lower outer edge 0.3 x 45
-(the joint's V), upper outer edge R0.3. With the largest real ISO 10642 head the screw stands 0.11 proud (RL-6). Checked: [L1] to
-the glass 2.05 nominal, 0.86 at the tallest mould and 0.92 at the tightest glass (rule 0.40); the tube has 0.9 of room under it.
+**M-D02 seat ring** (`lid_rim.py`). What it is: the lower half of the rim; it carries the glass on S2 and the pan silicone S1 underneath.
+Process: JLCCNC milling from 6061-T651 plate 340 x 340 x 12, two set-ups (top: channel, bays, pads, stop webs, holes, edge breaks;
+below: recess and countersinks, picked up on the holes). Finish: clear Type II anodise 8 to 15 um, NO bead blasting. Unchanged from r3:
+web 1.2 r 123.0 to 164.5 (z -71.0 to -69.8), lips 1.2 x 1.0, gland wall r 144.3 to 145.5 (inner face dia 288.6 +-0.1), outer wall
+r 150.8 to 152.0, both up to z -61.32 (8.48 +-0.05 above the web, one facing cut: the clamp's hard stop), band outside dia 304.00
++-0.05, root R2.0, joint 0.3 x 45, brim edges R1.0 / R0.7, 12 breather slots 3.0 x 0.3. **New in r4:** no thread; 12 holes dia 3.4
++0.1/0 on dia 296.30 +-0.05 with 90 deg countersinks dia 6.8 +0.1/0 from the underside; at each screw a pad (channel floor raised
+1.25 0/-0.10, 2.45 of metal for the countersink), a bay (channel at full width, top edges 0.5 x 45 +0.1/0) and a full-height stop web
+2.5 +-0.2 on the bay's clockwise side, whose bay face is broken **0.7 x 45** at its middle, running out to 0.5 at 80 deg either side
+(correction F4 of `rim_check.md`); channel faces dia 291.00 / 301.60 +-0.05; pocket ends 6.65 after / 8.90 before each screw. 185.1 g.
+Held by: twelve 92125A128 screws into M-D05's bosses (clamp metal on metal on the wall and stop-web tops). Critical: the two screw
+circles are a pair (+-0.05, not negotiable). Checked: valid one solid, r3 sizes kept (boolean differences 0.000 mm3), plain hole above
+the countersink 0.75 (0.60 worst, accepted), least other metal round the countersink 0.875, lands beside the bays 0.51 / 0.41 (flat),
+hex key path free, mass.
 
-**S1, S2, S2b, S3, BP-17.** S1 2.0 (template A) bonded under the web; S2b 0.8 shim as a variant file. S2 1.6 squeezed to 1.55, out to the wall (the tube's floor). S3 6 x 4 tube on S2 against the wall, drawn as the free circle
-less the glass pressing into it. 12 x M3 x 10 ISO 10642 A2, 2.0 key from above.
+**M-D05 top ring.** What it is: the upper half of the rim, the seen metal ring round the glass. Process: JLCCNC milling from 6061-T651
+plate 320 x 320 x 10, two set-ups (underside: bosses, blind holes; top). Finish as M-D02. Bore 278.0 +0.2/0 (R0.5 below, 0.6 x 45
+above), outside dia 304.00 +-0.05, plate 2.00 +-0.05, lower outer edge 0.3 x 45, upper R0.3 (as r3). **New in r4:** top face unbroken
+(Ra 1.6, no witness); 12 stadium bosses 4.80 0/-0.05 x 7.00 +-0.10 x 7.00 0/-0.10 high on dia 296.30 +-0.05, root R0.5 +0.1/0 all round,
+end chamfer 0.3; blind M3-6H at each boss's middle, full thread 6.5 MIN, tap drill dia 2.5 (full diameter 0.30 MAX into the plate),
+0.85 MIN of metal under the seen face (0.95 as modelled), thread mill or bottoming tap. 68.7 g. Held by: the twelve screws from below;
+it locates by turning clockwise until its bosses stop on M-D02's stop webs (0.25 mm past its place). Checked: boss 0.25 from both
+walls and the stop web, 0.23 above the pad, root to the bay breaks 0.18 (0.000 at the full worst-case stack, no overlap), at the stop
+the boss face meets the web first with the root at R0.6 (0.078 left), boss wall round the thread 0.80 least, thread strip 4.4 x the
+largest tension, boss 50 MPa (63 hot), glass 2.049 as r3.
+
+**S1, S2, S2b, S3, BP-17.** **BP-17 (r4): 12 x McMaster-Carr 92125A128**, M3 x 8 flat head 18-8 stainless, head 6.0 x 1.7, 2.0 key
+(solids from `bought/fasteners.py`), from below, head 0.20 under the seat ring's underside (0.07 to 0.26 with the tolerances), 4.60 of
+thread engaged (4.05 least), 0.4 to 0.6 N m with the key's long arm in the screw. **S1** pan silicone 2.0, same solid as r3, now
+**opaque red** (brief 10.30 item 1), bonded LAST over the heads with a paper square on each head; two sheets bought (one spare ring).
+S2 1.6 squeezed to 1.55, out to the wall (the tube's floor); S2b 0.8 shim as a variant file. S3 6 x 4 tube on S2 against the wall,
+drawn as the free circle less the glass pressing into it. S2, S3 and the glass: unchanged.
 
 **M-H01 hub** (`lid_hub_nut.py`). As the skeleton built it (definition 4.3): thread blank at the major diameter, pitch-diameter
 envelope for interference, 12 notches 2.2 x 1.2, spring groove, partial R3 (reading R-1). Probed hub top z 3.70. Since 29 Nov: the six ribs run on into the

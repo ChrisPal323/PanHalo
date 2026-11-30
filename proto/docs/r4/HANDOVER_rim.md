@@ -9,6 +9,51 @@ rim as boolean differences), `python3 proto/cad/p1/review/r4_tools.py roundtrip 
 and pictures rendered from the solids and looked at one by one. Estimates are marked (est.); what nobody has confirmed is
 marked UNCONFIRMED.
 
+## 0. Corrections after the independent check and the geometry audit (F-rim, 30 November 2026)
+
+The independent check (`rim_check.md`: F1 to F9) and the geometry audit (`rim_geometry_audit.md`: GR-1 to GR-3) were read finding by
+finding. **This section wins over sections 1 to 9 below** (the first modeller's note), where they differ. How it was checked: the module
+built and every part one valid solid after each change; `python3 proto/cad/p1/r4_checks_rim.py` (now 63 rows, 61 ok, 2 FAILED = RIM-35 /
+RIM-36, other owners' files); `python3 proto/cad/p1/review/r4_tools.py roundtrip lid_rim lid_glass` (7 parts, 0 FAILED); the two drawings
+regenerated and one page of each looked at; pictures rendered and looked at.
+
+| Finding | Class | What was done | Evidence |
+|---|---|---|---|
+| F1 drawings still r3 | MAJOR | `lid_drawings.py` specs of M-D02 and M-D05 rewritten to R4_rim section 7 (drawing issue C): sections through a screw and a stop web, a z -65 cut, plan zooms (M-D05 from below), every tolerance in the table, short notes (pair, issue C, taps). PDFs regenerated: `proto/cad/p1/drawings/P1_M-D02_seat-ring_r3.pdf`, `P1_M-D05_top-ring_r3.pdf` | new row RIM-F1: 0 r3 texts left, 0 r4 notes missing; pages looked at. The title block still reads "release r3, drawing issue B" and the file names keep `_r3`: they come from `revision.py` (integration, see below) |
+| F2 purchase list line 12 transparent, qty 1; BP-17 not named | BLOCKER (order package) | not this package's file: the exact change is in `INTERFACES.md` "Round r4: rim" and below | RIM-35 still FAILED (waits for the purchase-list owner) |
+| F3 guide still r3 | MAJOR | not this package's file: exact content named in `INTERFACES.md` | RIM-36 still FAILED (9 of 10 items missing) |
+| F4 root R0.6 rides the stop web's 0.5 break | MINOR | **model changed:** the stop web's bay face is broken **0.7 x 45** at its middle, running out to the bay's 0.5 at 80 deg either side (a 45 deg cone on an axis 0.230 towards the web, radius 3.120 at the hard-stop plane; `params_r4_rim.py` `stop_break`, `lid_rim.stop_break_tool`). The walls keep 0.5. RIM-08 / RIM-25 now measure up to the plate | new rows RIM-F4 (root R0.6 at the stop: **0.078** left 0.01 before the face meets; face contact at 0.25; 0 mm3), RIM-F4a/b (bosses 0.15 out of place: face contact at 0.20, root 0 mm3); RIM-08 **0.1775** (was 0.198 measured short of the plate); pictures `rim_fixF4_before/after_root_at_stop.png`, `rim_fixF4_before/after_stop_web.png` |
+| F4, second half: root to the walls' 0.5 break at the full worst-case stack | MINOR | **not changed; for the lead.** Measured up to the plate, RIM-25a/b give **0.001** (touch, no overlap; common volume 0.0000) against the definition's 0.02. A positive margin needs a larger wall break (0.55 leaves the outer land at 0.35, its limit) | RIM-25a/b, limit now ">= 0 (touch at the full worst-case stack)" and said so in the row |
+| F5 boss bending if the rings cannot slide | MINOR | drawing and order notes: "the two screw circles are a pair: +-0.05 is not negotiable; if not held, measure both circles and send the values" | RIM-29/31 and RIM-F1 look for "not negotiable" |
+| F6 hot clamp increment | MINOR | no geometry; for the guide owner: "on gas, aim for the lower end of the grip" (INTERFACES.md) | - |
+| F7 RIM-16 measured the cutters | MINOR | RIM-16 now measures the solid's faces: plain hole above the countersink **0.750** (0.60 worst: pad 1.15, countersink 6.9; accepted as the check proposes), least to any other free surface **0.875** (the bay floor's R0.5 at the gland side; 0.84 at dia 6.9) | RIM-16 |
+| F8 head at the ISO limit | MINOR | **not changed; for the lead.** Countersink stays dia 6.8 (brief 10.30) with the founder's page check of the 1.7 head and the bank-card check at assembly; dia 6.9 is the fall-back | RIM-10b 0.07 / 0.26 |
+| F9 shared files | MINOR | not this package's files: exact changes in section 7 below (unchanged and confirmed by the checker) | - |
+| GR-1 boss wall 0.80 at the rule | MINOR | accepted as the definition; drawing note and order remark ask JLCCNC to confirm the 0.80 least wall in the quote | RIM-17 0.80 |
+| GR-2 24 sharp edges at pads and hole mouths | MINOR | drawing row and order remark: "break pad steps and hole mouths 0.1 to 0.2"; no model change (inside the closed channel, nothing slides on them) | RIM-29/31, RIM-F1 look for "0.1 to 0.2" |
+| GR-3 RIM-27 read 0.55 / 0.41 | MINOR | RIM-27 now classifies points 0.0001 under the hard-stop plane every 0.005 across each wall at -1.1 / 0 / 2 / 4 mm from the screw: the flat | RIM-27 **0.510 / 0.405** (limit 0.35) |
+
+**Final numbers (r4 rim after the corrections).** Masses: seat ring **185.1 g** (r3 189.2), top ring **68.7 g** (62.3), screws 6.75 g
+(7.8); rim metal and screws **+1.26 g** against r3 (limit +15 g). Clearances: boss to walls and stop web 0.25 (0.10 worst), boss end to
+pad 0.23 (0.18 to 0.48), root to the bay breaks 0.18 nominal (0.001 at the full worst-case stack), root R0.6 to the stop web's break at the
+stop 0.078, closing turn 0.25 mm, head 0.20 under (0.07 to 0.26), thread engaged 4.60 (4.05), tip to the end of the full thread 1.00
+(0.58), metal over the drill point 0.95, glass to top ring 2.049 (0.863 least). Strength: thread strip 4.4 x the largest tension (1,059 N
+at 0.6 N m), boss 50 MPa cold / 63 MPa hot. Flow areas: none touched (the rim is outside every flow path; S1, S2, S3 and the glass are the
+r3 solids). Height: seat plane -73.000 and rim top -59.320 as r3; `params.py` nominal **127.60** (its worst case 133.226 is the head's
+P-14, not the rim). STEP round trip: 7 parts, 0 FAILED (seat ring 68,572.17 -> 68,571.90 mm3, 425 faces; smallest face 0.295 mm2,
+smallest edge 0.10).
+
+**Files changed by the corrections:** `proto/cad/p1/lid_rim.py`, `params_r4_rim.py`, `r4_checks_rim.py`, `lid_drawings.py` (rim specs and
+`rim_notes()` only), `order.py` (rows M-D02, M-D05), `drawings/P1_M-D02_seat-ring_r3.pdf`, `drawings/P1_M-D05_top-ring_r3.pdf`,
+`PARTS_LID.md` (rim parts), `INTERFACES.md` (section "Round r4: rim"), pictures `review/r4_png/rim_fixF4_*.png` (new) and
+`rim_after_plan_z65.png`, `rim_after_seat_ring_bay.png`, `rim_after_developed_cut.png` (re-rendered).
+
+**For the lead.** (1) F4 second half: accept "touch, no overlap" at the full worst-case stack of root and boss place, or widen the
+walls' bay break to 0.55 (outer land 0.35). (2) F8: countersink 6.8 with the page check, or 6.9. (3) RIM-35 / RIM-36 stay FAILED until
+the purchase list and the guide take over R4_rim; move them to the integration check if preferred. (4) Integration: `revision.py` r4
+entries for M-D02 / M-D05 (title block and file names of the drawings), then `python3 lid_drawings.py M-D02 M-D05`; the stale S1 comment
+in `part_style.py` (it names a Zoro sheet).
+
 ## 1. Files
 
 | File | What |
