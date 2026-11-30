@@ -76,6 +76,12 @@ above (so +-0.21 on the ring's radius, +-0.15 on the cup's), no closed cavity, s
 Mass 15.7 g [mock-up, at 1.01 g/cm3]. One solid, valid. Smallest wall 1.0 (cup wall, floor grid, ribs). No closed
 cavity. Loaded corners (webs, spokes, tabs) get R0.5.
 
+Pictures of the mock-up, looked at: `lid/cart_frame_top.png` (from above, with the top grid) and
+`lid/cart_frame_below.png` (the side the cook sees: flange, two tabs, the open ring for the pack). The mock-up has no
+fillets and no grip ridges yet; the model adds them.
+
+![frame from below](lid/cart_frame_below.png)
+
 **Top grid M-C11** (second printed part, same process, 0.74 g): a flat grid 1.2 thick, z 3.75 to 4.95. Outer ring
 r 30.4 to 32.0 (**outside dia 64.0: it is also the cutting template for the carbon and its closing discs**), ring r 15.0
 to 16.2, hub dia 8, three bars 1.5 wide, three tabs 5.0 wide reaching r 33.0 at 60, 180, 300 degrees. Open area
