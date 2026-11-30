@@ -1,28 +1,27 @@
 """PanHalo P1 - lower lid: the cartridge. Cap with chimney M-C01, nozzle ring M-C02 (acetal, the only ring), six pads S4,
-filter frame M-C04 with its comb, pleat pack BP-05, frame band G7, carbon plug BP-06 with its wrap G8, basket cord S5.
+basket cord S5, and the r4 replaceable filter cartridge: frame M-C10, top grid M-C11, lip G11, pleat pack BP-05, carbon BP-06.
 
-Source: lid definition 4.5 (cap), 4.6 (rings), 4.7 (frame), 2.2 (S4, S5, G7, G8), 2.3 (BP-05, BP-06), 10 (joint),
-11.2 steps 12 to 17; brief 10.9, 10.10 item 2, 10.12 (simplification: no magnets, no pockets, no 1.5 mm ring, no PEEK ring);
-P1_r2_lid_numbers.json (ear.*, ring.*, pad.*, frame.*).
+Round r4 (R4_cartridge.md Revision B, closed; brief 10.29, 10.32 item 7, 10.34): the aluminium frame M-C04, the frame band G7,
+the carbon wrap G8 and the carbon plug in the chimney are DELETED. The cartridge is one unit shaped like a top hat: a printed
+ring with the potted pleat pack, three spokes, a cup with the carbon that goes up into the cap's chimney (0.5 gap, no seal), a
+silicone lip G11 on the skirt's bore, two hook tabs. It lies on the basket's ledge and stops 0.40 under the cap's inner roof.
+The cap's only r4 change: a 1.0 x 30 deg lead-in on the chimney's top outer edge (for the drum's pilot sleeve). Parameters of
+the cartridge: P["r4_lid"] (params_r4_lid.py); checks: r4_checks_cart.py.
+
+Source (r3 parts): lid definition 4.5 (cap), 4.6 (rings), 2.2 (S4, S5), 10 (joint), 11.2 steps 12 to 17; brief 10.9, 10.10
+item 2, 10.12 (simplification: no magnets, no pockets, no 1.5 mm ring, no PEEK ring); P1_r2_lid_numbers.json (ear.*, ring.*, pad.*).
 Every height is the LOCKED state (ears in the detent), 3.0 mm glass. The cartridge hangs on the nut, so it is turned with the
 nut (params nut_rot) and moves down with it on thicker glass (lid_hub_nut.nut_shift). Angles below are the cap's own frame.
 
 CAP M-C01, 6061-T6 from bar dia 155 x 40 (or plate), black anodise Type II, NO bead blasting. Lathe from above and from below;
 mill from above (ears' flanks, the engraved lines and LOCK text); mill from below (keys).
-  Plug stops: the definition's three bosses (270, 30, 150 deg; 5.5 wide; r 29.6 to the chimney wall; z 5.75 to 8.25) are the
-       carbon plug's top seat (plug top z 5.75). Brief 10.12 removes the magnets and their pockets and keeps the plug's seat, so
-       the bosses stay, plain. The full magnet ring of correction L-3 is gone with the magnets: the carbon face is the
-       definition's 33.65 cm2 again (the ring had cut it to 27.5).
-  The acetal ring with its bore sized for 15 C (dia 137.68) is the only nozzle ring (brief 10.10 item 2, 10.12 item 4). A PEEK
-  ring from an outside shop is only what a later gas test would need; it is not modelled or ordered.
-  RL-3 the comb bars at y +-30 are 124.7 long: they carry the notches of the folds they cross (40, not 46). Since the audit of
-       29 Nov (G-14) the notches are plain slots 1.0 wide x 1.0 deep (a dia 1.0 end mill; a sharp V would pinch the 0.45 media,
-       and the earlier 0.6 flat needed a 0.6 cutter), the last tooth is 0.8 wide, and the bars are joined to the frame under
-       the wall's bottom face over their whole width.
+  Plug stops: the definition's three bosses (270, 30, 150 deg; 5.5 wide; r 29.6 to the chimney wall; z 5.75 to 8.25). In r4
+       they stand 0.80 over the cartridge cup's top and back up its bonded top grid M-C11.
+  The acetal ring with its bore sized for 15 C (dia 137.68) is the only nozzle ring (brief 10.10 item 2, 10.12 item 4).
 """
 import os
 import sys
-from math import asin, atan2, cos, degrees, pi, radians, sin, sqrt
+from math import asin, atan2, cos, degrees, pi, radians, sin, sqrt, tan
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -51,7 +50,9 @@ def cap_profile():
     assert abs(P["land_d"] / 2 - 68.8) < 1e-9 and abs(rz0 - P["cap_flat"][0]) < 1e-9
     pr = Profile("cap with chimney M-C01")
     # the chimney's top inner corner is left square in the model: the three plug stops stand flush in it (drawing: break 0.2)
-    pts = [((c0, zc0), 0.2), ((c0, zc1), 0.0), ((c1, zc1), 0.2), ((c1, -12.7), 0.5), ((40.0, -12.7), 0.0), ((42.0, -13.5), 0.0),
+    la, lang = P["r4_lid"]["cap_chim_lead"]               # r4 (brief 10.32 item 7): lead-in on the chimney's top outer edge, 1.0 x 30 deg to the axis
+    lr = la * tan(radians(lang))                           # 0.577 in radius
+    pts = [((c0, zc0), 0.2), ((c0, zc1), 0.0), ((c1 - lr, zc1), 0.0), ((c1, zc1 - la), 0.0), ((c1, -12.7), 0.5), ((40.0, -12.7), 0.0), ((42.0, -13.5), 0.0),
            ((68.8, floor(68.8)), 0.15), ((68.8, rz1), 0.0), ((68.8 - rd, rz1), 0.0), ((68.8 - rd, rz0), 0.0),      # land, then its relief (turned)
            ((71.2, -20.4), 0.2), ((71.2, -21.4), 0.5), ((75.5, -21.4), 0.3),
            ((75.5, -22.2), 0.3), ((73.0, -22.2), 0.5), ((73.0, -27.0), 0.3), ((70.85, -27.0), 0.2), ((70.85, -21.4), 0.2),
@@ -210,71 +211,213 @@ def build_ring(material, gap=None):
     return body, pr, z_crest
 
 
-# ============================================================================================ frame M-C04 and pack
-def frame_profile():
-    f0, f1 = P["frame_r"]
-    z0, z1 = P["frame_z"]
-    (fl0, fl1), (fz0, fz1) = P["frame_flange"]
-    gw, gd, (gz0, gz1) = P["frame_band_groove"]
-    pr = Profile("filter frame M-C04")
-    # the wall's inner bottom corner is square in the model: the comb bars pass under the wall there (drawing: break 0.2)
-    pr.pt(f0, z0, 0.0).pt(fl1, z0, 0.2).pt(fl1, fz1, 0.2).pt(f1, fz1, 0.5).pt(f1, gz0).pt(f1 - gd, gz0).pt(f1 - gd, gz1)
-    pr.pt(f1, gz1).pt(f1, z1).pt(f0, z1, 0.2)
+# ============================================================================================ r4: the replacement cartridge
+# R4_cartridge.md Revision B (closed), section 2 (frame M-C10, top grid M-C11), 4.1 (lip G11), 6 (pack BP-05, carbon BP-06);
+# brief 10.29, 10.34. Parameters: P["r4_lid"] (params_r4_lid.py). Every height with the cap locked, 3.0 glass, the cap's own angles.
+C4 = P["r4_lid"]
+
+
+def cap_under(r):
+    """Underside of the cap's body (the cap profile above): (35.25,-13.75) (38,-14.5) (42,-14.7) (67.6,-18.22)."""
+    pts = [(P["chim_r"][1], P["chim_z"][0]), (38.0, -14.5), (42.0, -14.7), (67.6, -18.22)]
+    for (r0, z0), (r1, z1) in zip(pts, pts[1:]):
+        if r0 <= r <= r1:
+            return z0 + (z1 - z0) * (r - r0) / (r1 - r0)
+    raise ValueError(r)
+
+
+def c10_ring_profile():
+    """Ring wall, flange (no rim), the two lip ribs with the groove between them [R4_cartridge 2.1]. The lower rib's outer top
+    edge is the lip's hinge: R0.4. The flange's root on the ring's outside R0.5."""
+    r0, r1 = C4["c10_ring_r"]
+    z0, z1 = C4["c10_ring_z"]
+    fr, (fz0, fz1) = C4["c10_flange_r"], C4["c10_flange_z"]
+    ru, ruz0, ruz1 = C4["c10_rib_up"]
+    rl, rlz0, rlz1 = C4["c10_rib_lo"]
+    assert abs(C4["c10_groove"][0] - r1) < 1e-9 and abs(C4["c10_groove"][1] - rlz1) < 1e-9 and abs(C4["c10_groove"][2] - ruz0) < 1e-9
+    pr = Profile("cartridge frame M-C10 ring")
+    for (r, z), f in [((r0, z0), 0.0), ((fr, z0), 0.0), ((fr, fz1), 0.3), ((r1, fz1), C4["c10_root_R"]), ((r1, rlz0), 0.0),
+                      ((rl, rlz0), 0.0), ((rl, rlz1), 0.4), ((r1, rlz1), 0.0), ((r1, ruz0), 0.0), ((ru, ruz0), 0.0),
+                      ((ru, ruz1), 0.0), ((r1, ruz1), 0.0), ((r1, z1), 0.0), ((r0, z1), 0.0)]:
+        pr.pt(r, z, f)
     return pr
 
 
-def pleat_x():
-    n, pitch, _ = P["pleat"]
-    r = P["pack_r"]
+def c10_spoke_profile():
+    """(r, z) outline of one spoke, cut to its plan afterwards. Top 1.0 under the cap's underside; underside on the fold tips
+    (z -21.0) out to the web, a step at r 45 to z -20.25 (root R0.5), the foot under the cup's floor to r 29.5. The outline runs
+    1.0 down into the web (r 64.5 to 66.6) so that the spoke's root on the web's inner face is a real R0.5 [R4_cartridge 2.1]."""
+    g = C4["c10_spoke_gap_cap"]
+    ro = C4["c10_spoke_r_out"]
+    R = C4["c10_root_R"]
+    c1 = C4["c10_cup_r"][1]
+    cz0 = C4["c10_cup_z"][0]
+    (u0r, u0z), (u1r, u1z), (u2r, u2z), (u3r, u3z) = C4["c10_spoke_under"]
+    (f0r, f0z), (f1r, f1z) = C4["c10_spoke_foot"]
+    w0 = C4["c10_web_r"][0]
+    assert abs(u3r - c1) < 1e-9 and abs(f0r - c1) < 1e-9 and abs(f1z - cz0) < 1e-9 and abs(u0r - ro) < 1e-9
+    pr = Profile("spoke side")
+    for (r, z), f in [((f1r, cz0), 0.0), ((c1, cz0), 0.0), ((c1, cap_under(P["chim_r"][1]) - g), R), ((P["chim_r"][1], cap_under(P["chim_r"][1]) - g), 0.0),
+                      ((38.0, cap_under(38.0) - g), 0.0), ((42.0, cap_under(42.0) - g), 0.0), ((ro, cap_under(ro) - g), 0.0),
+                      ((ro, u0z - 1.0), 0.0), ((w0, u0z - 1.0), 0.0), ((w0, u0z), R), ((u1r, u1z), 0.25), ((u2r, u2z), R),
+                      ((u3r, u3z), 0.0), ((f0r, f0z), 0.0)]:
+        pr.pt(r, z, f)
+    return pr
+
+
+def c10_spoke(a):
+    w, wo = C4["c10_spoke_w"]
+    w0 = C4["c10_web_r"][0]
+    side = c10_spoke_profile().revolve()
+    plan = cq.Workplane("XY").polyline([(20.0, -w / 2), (50.0, -w / 2), (w0, -wo / 2), (68.0, -wo / 2), (68.0, wo / 2), (w0, wo / 2),
+                                        (50.0, w / 2), (20.0, w / 2)]).close().extrude(40.0).translate((0, 0, -35.0)).val()
+    return rot(side.intersect(plan), a)
+
+
+def c10_web(a):
+    """The web: a radial tab standing in the ring's bore, 8.0 wide, r 64.5 to the ring, with R0.5 where its flanks meet the bore
+    (plan); its top z -21.0 inside r 66.6, z -21.4 outside (level with the ring's top: the ring alone is the up stop)."""
+    (w0, w1), ww = C4["c10_web_r"], C4["c10_web_w"]
+    zt_in, zt_out = C4["c10_web_top_z"]
+    r_bore = C4["c10_ring_r"][0]
+    z0 = C4["c10_ring_z"][0]
+    web = tab_solid(r_bore, w0, ww / 2, C4["c10_root_R"], z0, zt_in, overlap=w1 - r_bore + 0.3)
+    web = web.cut(box(C4["c10_spoke_r_out"], 70.0, -10.0, 10.0, zt_out, zt_in + 1.0))
+    return rot(web, a)
+
+
+def c10_tab(a):
+    """Finger tab (r 67.0 to 69.5, z -35.3 to the flange) with its hook lip (r 65.5 to 67.0, z -35.3 to -33.3), as one outline
+    extruded 14.0 along the tangent: roots R0.5 at the tab's outer face under the flange and at the hook under the tab."""
+    t0, t1 = C4["c10_tab_r"]
+    tz = C4["c10_tab_z"]
+    hr, hz0, hz1 = C4["c10_hook"]
+    R = C4["c10_root_R"]
+    fz0, fz1 = C4["c10_flange_z"]
+    r_bore = C4["c10_ring_r"][0]
+    assert abs(hz0 - tz) < 1e-9
+    pts = [((hr, tz), 0.0), ((t1, tz), 0.0), ((t1, fz0), R), ((t1 + 1.0, fz0), 0.0), ((t1 + 1.0, fz0 + 1.0), 0.0), ((r_bore, fz0 + 1.0), 0.0),
+           ((r_bore, fz0), 0.0), ((t0, fz0), 0.0), ((t0, hz1), R), ((hr, hz1), 0.0)]
+    pr = Profile("tab")
+    for (r, z), f in pts:
+        pr.pt(r, z, f)
+    L = C4["c10_tab_len"]
+    w = pr.wire(plane="RZ")
+    s = cq.Workplane("XY").add(cq.Face.makeFromWires(w)).val()
+    tab = cq.Solid.extrudeLinear(s, V(0, L, 0)).translate(V(0, -L / 2, 0))
+    return rot(tab, a)
+
+
+def c10_cup():
+    c0, c1 = C4["c10_cup_r"]
+    cz0, cz1 = C4["c10_cup_z"]
+    ch = C4["c10_cup_chamfer"]
+    ft = C4["c10_floor_t"]
+    cup = poly_profile([(c0, cz0), (c1, cz0), (c1, cz1 - ch), (c1 - ch, cz1), (c0, cz1)], "cup").revolve()
+    nw, nd, nang = C4["c10_top_notch"]
+    cup = cut_all(cup, [rot(box(c0 - 0.5, c1 + 0.5, -nw / 2, nw / 2, cz1 - nd, cz1 + 0.5), a) for a in nang])
+    grid = [rect_profile(g0, g1, cz0, cz0 + ft).revolve() for g0, g1 in C4["c10_floor_rings"]]
+    grid.append(cylinder(C4["c10_floor_hub_d"] / 2, cz0, cz0 + ft))
+    for bw, angs in C4["c10_floor_bars"]:
+        grid += [rot(box(0.0, c0 + 0.3, -bw / 2, bw / 2, cz0, cz0 + ft), a) for a in angs]
+    return fuse_all(cup, grid)
+
+
+def build_c10():
+    """Frame M-C10: ring + two potting beads + three webs and spokes + cup with floor grid + two hook tabs; one solid."""
+    ring = c10_ring_profile().revolve()
+    (b0, b1), (b2, b3), bh = C4["c10_pot_bead"]
+    r0 = C4["c10_ring_r"][0]
+    adds = [poly_profile([(r0 + 0.05, z0), (r0 - bh, z0 + bh), (r0 - bh, z1 - bh), (r0 + 0.05, z1)], "bead").revolve() for z0, z1 in ((b0, b1), (b2, b3))]
+    for a in C4["c10_spoke_ang"]:
+        adds += [c10_web(a), c10_spoke(a)]
+    adds.append(c10_cup())
+    adds += [c10_tab(a) for a in C4["c10_tab_ang"]]
+    body = fuse_all(ring, adds)
+    if not (body.isValid() and len(body.Solids()) == 1):
+        acc = ring
+        for s in adds:
+            acc = acc.fuse(s)
+        body = acc.clean() if acc.clean().isValid() else acc
+    assert body.isValid() and len(body.Solids()) == 1, "M-C10 is not one valid solid (%d)" % len(body.Solids())
+    return body
+
+
+def build_c11():
+    """Top grid M-C11: outer ring (dia 64.0, the cloth discs' template), inner ring, hub, three bars, three tabs into the cup's
+    notches. Drawn 0.03 (contact_gap) above the notches' floor, on which it is bonded with three dabs."""
+    z0, z1 = C4["c11_z"]
+    z0, z1 = z0 + G, z1 + G
+    parts = [rect_profile(*C4["c11_ring_r"], z0, z1).revolve(), rect_profile(*C4["c11_ring2_r"], z0, z1).revolve(), cylinder(C4["c11_hub_d"] / 2, z0, z1)]
+    bw = C4["c11_bar_w"]
+    parts += [rot(box(0.0, C4["c11_ring_r"][0] + 0.3, -bw / 2, bw / 2, z0, z1), a) for a in C4["c10_spoke_ang"]]
+    tw, tr, tang = C4["c11_tab"]
+    parts += [rot(box(C4["c11_ring_r"][1] - 0.3, tr, -tw / 2, tw / 2, z0, z1), a) for a in tang]
+    body = fuse_all(parts[0], parts[1:])
+    assert body.isValid() and len(body.Solids()) == 1
+    return body
+
+
+def lip_fold():
+    """The lip G11 as it lies in the skirt's bore: flat on the lower rib in the groove (r 68.4 to 69.0), folded down over the rib's
+    corner (the hinge, r 69.0, z -23.7) like a wiper toward the dirty side, its outer top corner on the bore (r 70.85, less the
+    model's contact gap). A rigid flap of the sheet's thickness (the definition's model, section 4.1). Returns the (r, z) outline,
+    the fold angle (deg, from the flat) and the developed outer radius."""
+    from math import acos, atan2, degrees as deg
+    ri, ro = C4["g11_r_fitted"]
+    t = C4["g11_t"]
+    zl, zt = C4["g11_z"]
+    hr = C4["c10_rib_lo"][0]
+    L = ro - hr                                            # 2.6: the part of the lip outside the hinge
+    rb = P["skirt"][1] / 2 - G                             # the bore, less the contact gap
+    th = 0.5
+    for _ in range(60):                                    # hr + L cos th + t sin th = rb
+        f = hr + L * cos(th) + t * sin(th) - rb
+        th -= f / (-L * sin(th) + t * cos(th))
+    d = (cos(th), -sin(th))
+    n = (sin(th), cos(th))
+    A = (hr, zl)
+    B = (hr + L * d[0], zl + L * d[1])
+    Cc = (B[0] + t * n[0], B[1] + t * n[1])
+    Dd = (A[0] + t * n[0], A[1] + t * n[1])
+    pts = [(ri, zl), A, B, Cc, Dd, (hr, zt), (ri, zt)]
+    return pts, deg(th), hr + L, B
+
+
+def build_g11():
+    pts, th, ro_dev, tip = lip_fold()
+    return poly_profile(pts, "lip G11 folded").revolve(), th, ro_dev, tip
+
+
+def pleat_y():
+    """Fold positions across the pack (the folds run along x, parallel to the 0 degree spoke): dirty folds (z -31.0) and clean
+    folds (z -21.0) [R4_cartridge 6.1]."""
+    n, pitch, _ = C4["pleat"]
+    r = C4["pack_r"]
     bottoms = [-r + pitch / 2 + pitch * k for k in range(n)]
     tops = [-r + pitch * k for k in range(n + 1)]
     return bottoms, tops
 
 
-def build_frame():
-    """Frame with its two comb bars [lid 4.7], the bars built as they are machined (audit G-14):
-      lower strip  z -32.0 to -31.0, the bar's full length; it passes UNDER the wall's bottom face (z -31.0) and ends flush with the
-                   wall's outside (r 70.1), 0.9 inside the basket's ledge: the bar hangs from the wall over its whole width
-      upper strip  z -31.0 to -30.0, only between the last slots (|x| <= xe): beyond it the bar's top is the wall's bottom plane, so
-                   the pack's outer folds lie on it and nothing meets the wall's face in a knife edge
-      slots        1.0 wide x 1.0 deep (dia 1.0 end mill) at the pack's bottom folds x = -67.5 + 3k that the bar crosses; the tooth
-                   after the last slot is 0.8 wide."""
-    pr = frame_profile()
-    body = pr.revolve()
-    bw, (bz0, bz1), by, nn, nd, pitch = P["comb"]
-    f0, f1 = P["frame_r"]
-    z_wall = P["frame_z"][0]                              # -31.0: wall bottom = pack underside
-    sw, tooth = P["comb_slot"]
-    bottoms, _ = pleat_x()
-    lim = sqrt(f0 ** 2 - (by + bw / 2) ** 2) - sw / 2 - tooth - 0.5      # the last slot and its tooth stay 0.5 clear of the wall
-    xs_ = [x for x in bottoms if abs(x) <= lim]
-    xe = max(abs(x) for x in xs_) + sw / 2 + tooth
-    outer = cylinder(f1, bz0 - 1.0, bz1 + 1.0)
-    bars = []
-    for y in (-by, by):
-        lower = box(-80.0, 80.0, y - bw / 2, y + bw / 2, bz0, z_wall).intersect(outer)
-        upper = box(-xe, xe, y - bw / 2, y + bw / 2, z_wall, bz1)
-        slots = [box(x - sw / 2, x + sw / 2, y - bw / 2 - 0.5, y + bw / 2 + 0.5, bz1 - nd, bz1 + 0.5) for x in xs_]
-        upper = cut_all(upper, slots, sequential=False)
-        bars.append(lower.fuse(upper))
-    body = fuse_all(body, bars)
-    assert body.isValid() and len(body.Solids()) == 1, "frame: the comb bars are not one body with the frame"
-    return body, pr, len(xs_)
+pleat_x = pleat_y                                          # the r3 name (lid_tools and old scripts)
 
 
-def build_pack():
-    """Pleat pack BP-05 folded from flat media: 46 pleats at 3.0 pitch, 10 deep, media 0.45, as a zigzag sheet in the r 69.0 disc."""
-    n, pitch, tm = P["pleat"]
-    z0, z1 = P["pack_z"]
-    bottoms, tops = pleat_x()
-    xs = sorted([(x, z0) for x in bottoms] + [(x, z1) for x in tops])
+def build_pack(frame):
+    """Pleat pack BP-05 as made: 45 folds of 0.45 media at 3.0 pitch, 10 deep, folds along x; disc dia 134 with three notches
+    9 x 3 at the webs; potted at the edge (r 64.5 to the ring's bore, full depth, round the webs and beads); four pitch beads of
+    sealant (dirty face x = +-30, 2.5 x 1.0; clean face x = +-13, 2.0 x 1.0). Returns (media + potting + beads as one solid,
+    the potting and beads alone for the pictures). The media's cut ends that meet the ring's two beads are cut back by them
+    (in the real pack they bend aside, R4_cartridge 2.1)."""
+    n, pitch, tm = C4["pleat"]
+    z0, z1 = C4["pack_z"]
+    bottoms, tops = pleat_y()
+    ys = sorted([(y, z0) for y in bottoms] + [(y, z1) for y in tops])
     h = tm / 2
 
     def offset_line(p, q, s):
-        dx, dz = q[0] - p[0], q[1] - p[1]
-        L = sqrt(dx * dx + dz * dz)
-        nx, nz = -dz / L * s, dx / L * s
-        return (p[0] + nx, p[1] + nz), (q[0] + nx, q[1] + nz)
+        dy, dz = q[0] - p[0], q[1] - p[1]
+        L = sqrt(dy * dy + dz * dz)
+        return (p[0] - dz / L * s, p[1] + dy / L * s), (q[0] - dz / L * s, q[1] + dy / L * s)
 
     def inter(l1, l2):
         (x1, y1), (x2, y2) = l1
@@ -284,17 +427,41 @@ def build_pack():
         return ((a * (x3 - x4) - (x1 - x2) * b) / d, (a * (y3 - y4) - (y1 - y2) * b) / d)
 
     def side(s):
-        lines = [offset_line(xs[i], xs[i + 1], s) for i in range(len(xs) - 1)]
-        pts = [lines[0][0]] + [inter(lines[i], lines[i + 1]) for i in range(len(lines) - 1)] + [lines[-1][1]]
-        return pts
+        lines = [offset_line(ys[i], ys[i + 1], s) for i in range(len(ys) - 1)]
+        return [lines[0][0]] + [inter(lines[i], lines[i + 1]) for i in range(len(lines) - 1)] + [lines[-1][1]]
     up, dn = side(h), side(-h)
-    poly = up + dn[::-1]
-    sheet = cq.Workplane("XZ").polyline(poly).close().extrude(-160.0).translate((0, -80.0, 0)).val()
-    disc = cylinder(P["pack_r"], z0, z1 - G)
-    return sheet.intersect(disc)
+    poly = [(0.0, y, z) for y, z in up + dn[::-1]]
+    sheet = cq.Solid.extrudeLinear(cq.Face.makeFromWires(cq.Wire.makePolygon([V(*p) for p in poly], close=True)), V(160.0, 0, 0)).translate(V(-80.0, 0, 0))
+    pr = C4["pack_r"]
+    media = sheet.intersect(cylinder(pr, z0 - 1.0, z1 - G))
+    nw, nd = C4["pack_web_notch"]
+    media = cut_all(media, [rot(box(pr - nd, pr + 1.0, -nw / 2, nw / 2, z0 - 2.0, z1 + 1.0), a) for a in C4["c10_spoke_ang"]])
+    rp = pr - C4["pack_pot_w"]                             # 64.5
+    r_bore = C4["c10_ring_r"][0]
+    pot = rect_profile(rp, r_bore - G, z0 + G, z1 - G).revolve().cut(frame)
+    xd, wd, hd = C4["pack_beads_dirty"]
+    xc, wc, hc = C4["pack_beads_clean"]
+    beads = []
+    for x, w, zb0, zb1 in ((xd, wd, z0 - hd, z0 + 0.3), (-xd, wd, z0 - hd, z0 + 0.3), (xc, wc, z1 - 0.3, z1 + hc - G), (-xc, wc, z1 - 0.3, z1 + hc - G)):
+        L = sqrt(rp ** 2 - (abs(x) + w / 2) ** 2)
+        beads.append(box(x - w / 2, x + w / 2, -L, L, zb0, zb1))
+    seal = fuse_all(pot, beads)
+    media = media.cut(frame)
+    pack = fuse_all(media, [seal])
+    return pack, seal, media
 
 
-# ============================================================================================ assembly of the cartridge
+def build_carbon():
+    """BP-06: the honeycomb disc dia 64.0 x 15.5 between two 40-mesh stainless cloth discs dia 64.0 x 0.5, in the cup between the
+    floor grid (z -12.75) and the top grid (z 3.75) [R4_cartridge 6.2]. Drawn with the model's contact gaps."""
+    r = C4["carbon_r"]
+    c0, c1 = C4["carbon_z"]
+    t = C4["carbon_disc_t"]
+    honey = cylinder(r, c0 + G, c1 - G)
+    cloth = compound([cylinder(r, c0 - t + G, c0), cylinder(r, c1, c1 + t - G)])
+    return honey, cloth
+
+
 def build(Pp=None, shift=0.0):
     rd = P["nut_rot"]
 
@@ -302,13 +469,15 @@ def build(Pp=None, shift=0.0):
         s = rot(s, rd)
         return s.translate(V(0, 0, -shift)) if shift else s
     cap, cap_pr = build_cap()
-    parts = [Part("M-C01", "cap", "Cartridge cap with chimney: 3 machined ears, 3 plug stops inside the chimney top, "
-                  "land dia 137.60 with relief, pad ledge, skirt dia 146.0 with the cord groove, 3 keys, 3 engraved lock lines and LOCK", "lid",
+    parts = [Part("M-C01", "cap", "Cartridge cap with chimney: 3 machined ears, 3 plug stops inside the chimney top, 1.0 x 30 deg lead-in on the "
+                  "chimney's top outer edge (r4), land dia 137.60 with relief, pad ledge, skirt dia 146.0 with the cord groove, 3 keys, 3 engraved lock lines and LOCK", "lid",
                   "CNC_AL", "aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting", shape=place(cap), density=P["rho"]["AL"],
                   profiles=[cap_pr], asm_step="L17", asm_dir=(0, 0, 1), asm_turn=P["cart_turn"], asm_with="cartridge", level="real", owner="lid",
                   rules=dict(wall=0.8, hole=0.0),
                   notes="Chimney dia 70.50 0/-0.05; land dia 137.60 0/-0.05; skirt dia 146.0 0/-0.1; cord groove bottom dia 143.3 +-0.05; "
-                        "ledge to the ears' underside +-0.05. Three plug stops 5.5 wide r 29.6-33.75 z 5.75-8.25 at 270/30/150 (the carbon plug's seat; no pockets, brief 10.12).")]
+                        "ledge to the ears' underside +-0.05. Three plug stops 5.5 wide r 29.6-33.75 z 5.75-8.25 at 270/30/150 (they back up the "
+                        "cartridge's top grid; no pockets, brief 10.12). r4 (brief 10.32 item 7): chimney top outer edge chamfer 1.0 x 30 deg to the axis "
+                        "(0.58 radial, top land r 33.75 to 34.67), the drum's pilot sleeve finds it.")]
     variants = {}
     rings = {}
     frames = {"M-C01:cap": cap}                            # own frames (definition angles, no modelling gaps) for STEP and drawings
@@ -330,35 +499,44 @@ def build(Pp=None, shift=0.0):
                       "squeezed 1.0 when locked", "lid", "CUT", "silicone tube 2 x 3", shape=place(pads), density=P["rho"]["SIL"],
                       fixed_mass=n * 3.14159 / 4 * 5.0 * L * P["rho"]["SIL"] / 1000.0, asm_step="L12", asm_with="cartridge", level="real",
                       owner="lid", bought=True))
-    # carbon plug and its wrap
-    hr, hz0, hz1 = P["honey"]
-    parts.append(Part("BP-06", "carbon-plug", "Carbon plug, first build [brief 10.13 item 2; REVIEW R-4]: two discs dia 67 cut with scissors from a cut-to-fit activated-carbon pad about 10 mm thick, stacked (drawn as dia 66 x 19.5 inside the G8 wrap; the pad squeezes); later upgrade: honeycomb 100 x 100 x 20 cored to dia 66", "lid", "BOUGHT",
-                      "activated-carbon honeycomb", shape=place(cylinder(hr, hz0, hz1 - G)), fixed_mass=24.5, asm_step="L12",
-                      asm_dir=(0, 0, 1), asm_with="carbon", level="real", owner="lid", bought=True,
-                      unconfirmed=["BP-06 pad thickness 'about 10 mm' (two discs make 19 to 21 when stacked, est.; the plug stops and the cord hold it)"]))
-    g8t, (g8w, g8l) = P["g8_t"], P["g8"][1:]
-    parts.append(Part("G8", "carbon-wrap", "Carbon wrap G8: 0.8 silicone (BP-45) 19 x 210 round the plug, a slip fit; three dabs of DOWSIL 748",
-                      "lid", "CUT", "silicone rubber", shape=place(rect_profile(hr + G, hr + G + g8t, hz0 + G, hz0 + g8w - G).revolve()),
-                      density=P["rho"]["SIL"], asm_step="L12", asm_with="carbon", level="real", owner="lid", bought=True))
-    # frame with its comb, the pack, the band
-    frame, fpr, n_notch = build_frame()
-    frames["M-C04:filter-frame"] = frame
-    parts.append(Part("M-C04", "filter-frame", "Filter frame: wall r 69.2-70.1, flange to r 73.0 (the G10 face), band groove 0.1 deep, two comb bars "
-                      "at y +-30 with %d slots each" % n_notch, "lid", "CNC_AL", "aluminium 6061-T6, clear anodise Type II, NO bead blasting",
-                      shape=place(frame.translate(V(0, 0, -G))), density=P["rho"]["AL"], profiles=[fpr], asm_step="L14", asm_dir=(0, 0, 1),
-                      asm_with="frame", level="real", owner="lid", rules=dict(wall=min(0.8, P["comb_slot"][1]), web=P["comb"][0], gap=P["comb_slot"][0]),
-                      notes="Flange underside flat within 0.1. Comb slots %.1f wide x 1.0 deep at the pack's bottom folds (x = -67.5 + 3k), reading RL-3; "
-                            "the bars pass under the wall's bottom face and end flush with its outside; beyond the last slot their top is the "
-                            "wall's bottom plane." % P["comb_slot"][0]))
-    parts.append(Part("BP-05", "pleat-pack", "Pleat pack: flat filter media (first build: the media of a MERV 13 furnace filter with NO wire backing, cut off its old folds and laid flat; later glass-fibre F7-F8) folded on the press M-X02, 46 pleats at 3.0, 10 deep, cut to dia 138 [REVIEW R-4] "
-                      "with M-X01, potted into the frame with DOWSIL 748", "lid", "BOUGHT", "glass-fibre filter media 0.45", shape=place(build_pack().translate(V(0, 0, -G))),
-                      fixed_mass=21.0, asm_step="L14", asm_with="frame", level="real", owner="lid", bought=True,
-                      unconfirmed=["BP-05 media thickness 0.45 and its stiffness for 3.0 mm pleats (R5; est.)"]))
-    gw, gd, (gz0, gz1) = P["frame_band_groove"]
-    f1 = P["frame_r"][1] - gd
-    parts.append(Part("G7", "frame-band", "Frame band G7: 0.8 silicone (BP-45) 4.5 x 440 in two pieces in the frame's groove: a slip fit in the skirt",
-                      "lid", "CUT", "silicone rubber", shape=place(rect_profile(f1 + G, f1 + P["g7"][0] - G, gz0 + 0.1, gz1 - 0.1).revolve().translate(V(0, 0, -G))),
-                      density=P["rho"]["SIL"], asm_step="L14", asm_with="frame", level="real", owner="lid", bought=True))
+    # ---- r4: the replacement cartridge (R4_cartridge.md Rev B): frame M-C10, top grid M-C11, lip G11, pack BP-05, carbon BP-06
+    c10 = build_c10()
+    c11 = build_c11()
+    g11, fold_deg, ro_dev, tip = build_g11()
+    pack, seal, media = build_pack(c10)
+    honey, cloth = build_carbon()
+    frames["M-C10:cartridge-frame"] = c10
+    frames["M-C11:cartridge-top-grid"] = c11.translate(V(0, 0, -G))
+    stp = "L14"
+    parts.append(Part("M-C10", "cartridge-frame", "Replacement filter cartridge frame: ring r 67.2-68.4 (its top the up stop), flange dia 145.0 on the "
+                      "basket's ledge, two lip ribs with the groove for G11, two potting beads, three webs and spokes (2.0 x 5.5 at the cup, 8.0 at "
+                      "the ring), cup dia 66.5 with floor grid and 0.6 chamfer, two finger tabs with hook lips", "lid", "MJF",
+                      "PA12 (JLC3DP MJF), natural grey, undyed", shape=place(c10), density=P["rho"]["PA12"], asm_step=stp, asm_dir=(0, 0, 1),
+                      asm_with="cartridge-r4", level="real", owner="lid", order=4, rules=dict(wall=1.0, hole=0.0),
+                      notes="R4_cartridge.md rev B section 2.1. Order 4 (three cartridges and one to practise on). MJF +-0.3; no closed cavity. "
+                            "Natural grey (undyed); black accepted if the order form offers only black (brief 10.29 item 10)."))
+    parts.append(Part("M-C11", "cartridge-top-grid", "Cartridge top grid: dia 64.0 x 1.2, rings, hub, three bars, three tabs into the cup's notches; bonded "
+                      "with three dabs of DOWSIL 748 when the cartridge is made; the template for the two cloth discs", "lid", "MJF",
+                      "PA12 (JLC3DP MJF), natural grey, undyed", shape=place(c11), density=P["rho"]["PA12"], asm_step=stp, asm_dir=(0, 0, 1),
+                      asm_with="cartridge-r4", level="real", owner="lid", order=4, rules=dict(wall=1.2, hole=0.0)))
+    parts.append(Part("G11", "cartridge-lip", "Cartridge lip seal G11: ring cut from the 0.8 silicone sheet (line 10) round template M-X08, inside dia "
+                      "134.0, outside dia 140.5, stretched 2.1 %% into the frame's groove; drawn folded in the skirt's bore (%.0f deg)" % fold_deg,
+                      "lid", "CUT", "silicone rubber sheet 0.8, translucent", shape=place(g11), density=P["rho"]["SIL"], asm_step=stp,
+                      asm_with="cartridge-r4", level="real", owner="lid", bought=True,
+                      unconfirmed=["G11 sheet hardness (50A to 60A wanted; purchase line 10 does not say) and its drag 7 to 50 N (est.)"]))
+    parts.append(Part("BP-05", "pleat-pack", "Pleat pack, potted: 45 pleats at 3.0 of glass-free polypropylene media (first build: Filtrete MPR 1900; "
+                      "product: Fibertex Pleatex E-Flow), 10 deep, disc dia 134 with three notches 9 x 3, potted at the edge with DOWSIL 748 "
+                      "(r 64.5 to the ring), four pitch beads (dirty face x +-30, clean face x +-13)", "lid", "BOUGHT",
+                      "polypropylene filter media 0.45 (no glass fibre) with DOWSIL 748 potting", shape=place(pack), fixed_mass=19.0,
+                      asm_step=stp, asm_with="cartridge-r4", level="real", owner="lid", bought=True,
+                      unconfirmed=["BP-05 media thickness 0.45 and its stiffness at 110 C (R12; est.)", "BP-05 mass 19 g with 12 ml of sealant (est.)"]))
+    parts.append(Part("BP-06", "carbon-honeycomb", "Carbon: mineral-bonded honeycomb disc dia 64.0 x 15.5, cut by the maker (sample request); "
+                      "until it comes, one pad disc dia 65.5 x 3.2 (not drawn)", "lid", "BOUGHT", "activated-carbon honeycomb",
+                      shape=place(honey), fixed_mass=14.0, asm_step=stp, asm_with="cartridge-r4", level="real", owner="lid", bought=True,
+                      unconfirmed=["BP-06 honeycomb sample: maker, binder, size 64.0 x 15.5 cut by the maker, 10.8 to 18 g"]))
+    parts.append(Part("BP-06", "carbon-cloth-discs", "Two closing cloth discs dia 64.0 cut round M-C11 from 40-mesh stainless cloth (line 17), one under and "
+                      "one over the carbon", "lid", "CUT", "304 woven wire cloth 40 mesh", shape=place(cloth), density=P["rho"]["SS"] * 0.30,
+                      asm_step=stp, asm_with="cartridge-r4", level="real", owner="lid", bought=True))
     # basket cord in the skirt's groove (the basket's bore is line to line with it)
     gw_, gdia, gz = P["cord_groove"]
     cr = gdia / 2 + P["s5_cord"][0] / 2
@@ -366,13 +544,15 @@ def build(Pp=None, shift=0.0):
     parts.append(Part("S5", "basket-cord", "Basket cord S5: 2.0 silicone cord, red 232 C (BP-46), 456 mm joined in the groove with RTV108", "lid",
                       "CUT", "silicone cord 70 Shore A", shape=place(cord), density=P["rho"]["SIL"], asm_step="L16", asm_with="cartridge",
                       level="real", owner="lid", bought=True))
-    return parts, dict(variants=variants, part_frame=frames, ring_crest={k: v[1] for k, v in rings.items()},
-                       comb_notches=n_notch, shift=shift)
+    return parts, dict(variants=variants, part_frame=frames, ring_crest={k: v[1] for k, v in rings.items()}, shift=shift,
+                       cart=dict(c10=c10, c11=c11, g11=g11, seal=seal, media=media, fold_deg=fold_deg, lip_r_dev=ro_dev, lip_tip=tip,
+                                 rot=rd))
 
 
 if __name__ == "__main__":
     parts, D = build()
     for p in parts + list(D["variants"].values()):
         bb = p.shape.BoundingBox()
-        print("%-7s %-18s valid %s %7.1f g  z %.2f..%.2f r %.2f" % (p.pn, p.name, p.shape.isValid(), p.mass(), bb.zmin, bb.zmax, bb.xmax))
-    print({k: v for k, v in D.items() if k != "variants"})
+        print("%-7s %-20s valid %s solids %d %7.1f g  z %.2f..%.2f r %.2f" % (p.pn, p.name, p.shape.isValid(), len(p.shape.Solids()), p.mass(), bb.zmin, bb.zmax, bb.xmax))
+    c = D["cart"]
+    print("lip fold %.1f deg, developed outer r %.2f, tip %s" % (c["fold_deg"], c["lip_r_dev"], c["lip_tip"]))
