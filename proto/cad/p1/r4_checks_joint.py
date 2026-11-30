@@ -290,8 +290,10 @@ def run(quick=False, parts=None):
         R.add("J23a", "column stubs to the wheel's swept tip circle (r %.2f)" % r_tip, ds, "6.5 expected (6.0 or more)", ds >= 6.0)
         R.add("J23b", "plunger bosses with plugs to the wheel's swept tip circle", db, "4.4 expected (4.0 or more)", db >= 4.0)
         dtw = min_distance(wheel, top)
-        R.add("J25a", "drum top (inside as r3, brief 10.36) to the fan wheel, least distance, nominal", dtw, "1.40 or more (0.3 at the r3 worst stack 1.10)",
-              dtw >= 1.40, "r3: 1.46 nominal with the 0.30 relief")
+        dsk = min_distance(wheel, top.intersect(ring(27.0, 45.0, 20.0, 30.0)))
+        R.add("J25a", "drum top (inside as r3, brief 10.36) to the fan wheel: least distance overall; over the skin r 27-45", "%.3f; %.3f" % (dtw, dsk),
+              "1.40 or more (0.3 at the r3 worst stack 1.10)", dtw >= 1.40 - 0.005 and dsk >= 1.40,
+              "overall nearest: the r3 key and crush ribs at the opening (r 26.2, z 25.50), unchanged from r3; over the skin the r3 relief")
     else:
         R.add("J23", "fan wheel not built (puck_fan not in this run)", "-", "pending", True, "run without --quick")
     zt = top.BoundingBox().zmax

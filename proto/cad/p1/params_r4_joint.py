@@ -172,3 +172,6 @@ R4["neck_foot"]["raise"] = R4["neck_foot"].pop("raise_")
 # J24 after the corrections: the hub spanner's inner notch step starts clear of the R3.0 rounds beside each block's clockwise flank (they
 # reach 3 mm = 3.6 to 3.9 deg from the flank), so that the plate lies on the relieved flange at three equal seats (definition 8.3)
 R4["spanner"] = dict(R4["spanner"], inner_cw=(-15.5, -12.5, -12.5))
+# J5 after the corrections: the R1.0 under the ring beam at each stop block met the lug's top corner once the lug's flank edges became R0.3
+# (F3): with the beam 0.40 over the lug tops the round there is R0.40 (it then ends level with the lug's top)
+R4["web_beam_R"] = 0.4

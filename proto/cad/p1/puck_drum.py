@@ -245,7 +245,7 @@ def build_lower_drum():
         under_beam = bb.zlen < 0.01 and abs(bb.zmax - J["beam"][1]) < 0.01 and r < wr and r > J["beam"][0][0] + 0.4
         return on_web and (upright if stop_root.kind == "upright" else under_beam)
     stop_root.kind = "under_beam"
-    body, note = _round_edges(body, stop_root, J["web_root_R"], "stop block roots under the beam")
+    body, note = _round_edges(body, stop_root, J.get("web_beam_R", J["web_root_R"]), "stop block roots under the beam")   # r4 corrections: R0.4 (beam 0.4 over the lug)
     notes.append(note)
     # r4 corrections F7: R1.0 upright where each stop block's face meets the thick wall (r 59.0), z 6.3 (top of the foot's R1.0) up into the
     # beam. OCC's fillet refuses this corner (3 rounds meet there), so the round is added as a filler: the corner square less the R1.0 disc

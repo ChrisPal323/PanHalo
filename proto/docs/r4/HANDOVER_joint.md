@@ -227,3 +227,59 @@ drum top measured with the audit's own tool (`review/geom_tools.analyse_solid`, 
 | **JP-10** stale titles | M-T01's title (inserts, not nuts; inside as r3), M-F02, M-S01, M-F04 titles and notes corrected; this note's section 1 is the first model's record (M-F04 head was 0.6 there: the model has 1.0) | - |
 | **JP-11** M-X08 clash | Practice block is **M-X10** (10.37 item 8): modelled in `puck_drum.practice_block()` (variant, not in the assembly): 20 x 15 x 10, 2 x M3 insert holes 4.0 x 5.0, 2 x M2 insert holes 3.3 x 4.7, plunger hole dia 3.5 through; 2.72 g; order 2 | JC-X10; round trip 0 FAILED |
 | J24 (spanner) | `lid_tools.spanner()`: inner notch steps start 15.5 deg (key) / 12.5 deg clockwise of the block centre, clear of the R3.0 rounds: the plate now lies on the relieved flange (definition 8.3) | J24a: rests at z 2.10, three seats; J24b-d pass |
+
+### 9.2 Final numbers (measured on the solids unless marked est.)
+
+| Quantity | Value |
+|---|---|
+| Masses | hub M-H01 36.4 g; lower drum M-FW01 32.0 g; drum top M-T01 28.8 g; pilot sleeve M-F02 6.7 g (turned aluminium); column sleeves M-S01 4 x 0.43 g; plugs M-F04 3 x 0.03 g; practice block M-X10 2.7 g; screws BP-16 3.8 g, inserts BP-70 2 x 1.7 g, plungers BP-72 2.4 g (est.) |
+| Seat | 3 lugs 3.00 on 3 feet 3.00; seat area 138.7 mm2 for the three (was 133; the key block's is the largest; rule 3 x 40) |
+| Stop | 9.4 mm2 per block (rule 7.5); 5 N m on one block 9.4 MPa (limit 12) |
+| Fits | lug top to ring beam 0.40; lug end to thick wall 0.50; foot to post 0.60; boss to post 0.80; boss face to track 0.80; plunger body 0.0875 over the tongue; pilot 0.050 radial; crush ribs 0.18-0.21 per side on the barrels |
+| Walls (the rule's minimum) | catches 1.00 (MJF 1.0); pilot rim and skirt 0.80 (CNC 0.8); M-S01 flange 0.80 (0.8); hub over the spring groove at the ramps 1.04 (0.8); hub: no upright sharp inside corner, narrowest face 0.032 (was 0.006) |
+| Flow (fresh air) | under-deck at r 43 17.42 cm2 (named 17.15); annulus entry 12.18 (-1.9 % of 12.41, within the 2 % of 10.37 item 5c); hub annulus 12.84 (-0.4 %); skirt edge z 0.30 (shadow gap and under-skirt unchanged) |
+| Drum top's skin | 1.54-1.59 from r 31.5 to 36 (inside r3, top raised 0.3); stress under 50 N at the head's top 8.9 to 16.4 MPa (est., the check's strip model scaled), limit 12 |
+| Height | unchanged: 127.60 nominal; 132.50 at the worst with the design glass 3.0-3.2 (`python3 params.py`); nothing of this package above z 37.0 |
+| Rigidity (10.33, 10.37 items 1 and 6; est.) | crush ribs: about 4,000 N/mm per rib at 20 C and 1,900 at 100 C (PA12 E 1,700 / 800 MPa, 1.0 x 1.2 contact, 0.5 tall), about 24,000 / 11,500 N/mm for the four columns sideways: 50 N gives 0.002 to 0.004 at the joint (the check's F1 added 0.11 to 0.30 before). The four RTV rings under the flanges (40 to 120 N/mm) are now in parallel with the ribs and do not count. The pilot's RTV bed: flat bed about 350 mm2 x 0.4 (G 0.3 to 1.0 MPa: 260 to 870 N/mm) plus the rim's 0.10 layer (about 2,300 N/mm, est.): 2,600 to 3,200 N/mm, under about 20 N at the pilot for 13 N at the head (est.) 0.006 to 0.008. So the definition's figures accepted in 10.33 (0.10 or less to 13 N, 0.17 at 20 N, 0.20 at 50 N, which include the pilot's 0.05-0.10 clearance) stand, with about 0.01 added (est.) |
+
+Full-run rows (`out/r4_checks_joint.txt`): see 9.6.
+
+### 9.3 Shared files (integration engineer), in addition to section 5
+
+- `part_style.py`: `"M-X10:practice-block"` black PA12; `"M-F02:pilot-sleeve"` black aluminium (was `inlet-sleeve`); G1 black; BP-70 brass.
+- `checks.py` ALLOWED: (`M-S01:column-sleeve`, `M-FW01:lower-drum`) "crush ribs grip the barrels (class R)"; (`M-F04:plunger-plugs`, `M-FW01:lower-drum`)
+  "plug pin's crush ribs in the hole's threaded top". r3 rows on the sleeve 9.0 and the nut slots: replaced by J19-J21 and JC-F1.
+- `revision.py` r4: M-X10 new; M-S01, M-F02, M-F04, M-H01, M-FW01, M-T01, M-X06a changed again by these corrections (drawing title blocks
+  still say "release r3"/"unchanged since r2": names and issue letters are the integration's).
+- F5g: the bellmouth's 0.95 place (r 26.9, z 15.8, r3 geometry from `params.py` `bm`) is not this package's file: thicken to 1.0 on the side
+  away from the flow at integration if the lead wants it.
+- `export.py`: the variant M-X10 (`puck_drum` derived `variants`) gets its STEP like the cartridge's tools.
+
+### 9.4 For the lead to rule
+
+1. **F2, the drum top's skin stress.** With 10.36 applied (inside as r3, +0.3 outside) the skin is 1.54-1.59 thick from r 31.5 to 36 (not
+   1.8): the check's strip model scaled gives 8.9 to 16.4 MPa under 50 N at the head's top (est.), limit 12. Choices: (a) accept (the
+   upper figure assumes the skin held only at r 61); (b) raise the outside by 0.55 instead of 0.3 (skin 1.8 again; finger room under the head
+   0.55 less between r 31.5 and 36); (c) a 1.8 skin only at the neck's foot round (r 28-31.5), where the stress peaks (needs a new estimate).
+2. **F12 (MAJOR, not in 10.37): a column screw head seen from below through the glass** (the check's ray test: 750 of 31,104 rays, 10-30 deg
+   below the horizon along the lid's edge). Not changed. The check's fix (a black cap in the pocket's mouth, head moved 1.0 up) does not fit
+   as written: with the head 1.0 higher the pocket floor goes to z 15.5, where the stub is dia 8.4 and the nylon round a dia 7.0 pocket is
+   0.70 (MJF 1.0). It works if the pocket shrinks to dia 6.2 with the sleeve's flange dia 5.8 (the head dia 5.5 still bears on it):
+   nylon 1.10; sleeve 2.70 long (flange 0.8, barrel 1.9); crush ribs 1.2 long; a new black MJF cap M-F05 dia 6.2 x 1.0 with crush ribs,
+   flush with the deck's underside, taken out with a knife tip. Alternative without moving anything: a black cap clipped into the screw's
+   hex socket standing 1.0 below the deck (z 9.2-10.2): 0.9 over the lug tops locked, 0.5 on the free turn, 0.15 with the drum 0.75 low
+   (tight). Recommendation: the first. One picture (`joint_fix_below_colscrew.png`, one direction) shows no screw; the ray test was not re-run.
+3. The lug's lower flank round R0.3 runs from r 55.2 (where the foot's top is flat) and stops square there: inside r 55.2 the lug's R1.0 root
+   blends the underside into the post, and a round there would leave a knife edge. Accept as modelled.
+4. Residual small faces on the hub (0.032 to 0.036 wide, 11 in all, listed in JC-JP3): the order file has no slit or flake; accept.
+5. The hub spanner now lies on the relieved flange (definition 8.3) at z 2.10 and bears on the posts' flanks over 2.0 (z 2.1-4.1), not on
+   the lugs: accept.
+6. The collar inserts: `R4_head_closing.md` exists and `R4_head.md` is revision B, closed; its section 7 and brief 10.31 item 6 are what the
+   model has (lobes to z 30.8, holes dia 4.0 x 5.0, 1.20 under each, 2.25 round). Nothing to look at again from this package.
+
+### 9.5 Documents brought up to date
+
+`PARTS_LID.md` (M-H01, G1), `PARTS_PUCK.md` (M-FW01, M-F04 new, M-X10 new, M-F02, M-S01, M-T01), `INTERFACES.md` (new section "Round r4:
+twist-lock, fresh-air inlet and drum columns"), `order.py` rows M-H01, M-S01, M-FW01, M-F02 (now JLCCNC, turned aluminium, 2), M-F04 (new, 6),
+M-X10 (new, 2), M-T01; drawing specs `lid_drawings.py` (M-H01, M-X06a), `puck_drawings.py` (M-S01 flanged, M-F02 new); drawings regenerated
+for these four and looked at (one page each). `order.py` was not run (it writes every sheet; integration).
