@@ -80,7 +80,7 @@ Classes: BLOCKER = does not work, breaks, or breaks a ruling; MAJOR = must be fi
 - Evidence (`vj_stop.txt`): stop block to lug flank at locked 0.000; turned 0.01 / 0.05 / 0.10 / 0.40 deg further: 3.0 /
   3.6 / 4.1 / 6.1 mm2; the contact patch is r 54.60 to 57.93, **z 5.80 to 7.34** (1.5 mm of the lug's 3.0). The hub carries
   R1.5 rounds on the lugs' flank top edges (six horizontal-axis R1.5 cylinders, `vj_radii.txt`), where the definition asks
-  R0.3 ("others R0.3"; R1.5 only on the outer upper edge), and the lower 0.5 mm of the flank does not meet the block either.
+  R0.3 ("others R0.3"; R1.5 only on the outer upper edge; the lug's top reads rounded on all sides in `png/vj_block330_close.png`), and the lower 0.5 mm of the flank does not meet the block either.
 - What it does: brief 10.19 item 1 asks 5 N m without damage through the drum's twist-lock. On one block alone (the three
   share only within print tolerance, plus or minus 0.3 at r 56): 88.5 N on 3.6 mm2 = 24.6 MPa (definition 8.4; limit 12).
   The nylon face dents by a few tenths before the area grows. At 1.3 N m working torque: 6.4 MPa (fine).
@@ -102,7 +102,7 @@ Classes: BLOCKER = does not work, breaks, or breaks a ruling; MAJOR = must be fi
 on every changed part (`vj_measure.txt`, section "wall thickness").**
 | Part | Where | Measured | Rule | In the hand-over? | Fix (proposed) |
 |---|---|---|---|---|---|
-| M-FW01 | the three catches for the pilot sleeve (r 38.3-39.3, z 7.85-8.45) | **0.60** | MJF 1.0 | no | catch z 7.45 to 8.45 (1.0 thick); nothing else moves |
+| M-FW01 | the three catches for the pilot sleeve (r 38.3-39.3, z 7.85-8.45; seen as a thin tab under the flange in `png/vj_sec_pilot.png`) | **0.60** | MJF 1.0 | no | catch z 7.45 to 8.45 (1.0 thick); nothing else moves |
 | M-F02 | the rim r 38.7-39.1 round the land | **0.40**; knife edges **0.013 to 0.15** where the three flats cut the rim (at about 11 deg from each flat's centre) | CNC 0.8 | no | rim r 38.7-39.5 (0.8) with the catch legs moved out to r 39.8-40.9, or delete the rim and let the RTV bed and the land fit centre the sleeve; end the flats in R1.0 so no knife edge is left |
 | M-F02 | pilot skirt | 0.70 | CNC 0.8 | yes | definition's fall-back U7, or ask JLCCNC in the quote |
 | M-S01 | flange | 0.60 | CNC steel 0.8 | yes | flange 0.8 thick (sleeve 3.90, pocket floor z 14.5) or ask JLCCNC |
@@ -114,7 +114,7 @@ on every changed part (`vj_measure.txt`, section "wall thickness").**
 55.0 and 3 deg long (2.9 mm) stands past the flank (`vj_hubthin.txt`: at 212.5 deg the hub is solid at z 5.251-5.350 and
 again from 5.413; at 213.5 deg nothing); the root sweep under the lug runs past the flank. Twelve more micro-faces of 0.002
 to 0.012 mm2 at the tongues' ends (r 51.6, z 3.78 and r 44.1, z 3.67). They show as stray edges in the STEP and on the
-drawing and cannot be machined. Fix: cut the R1.0 root sweep with the block's own sector before it is fused.
+drawing and cannot be machined; under the key lug they show as a saw-tooth edge (`png/vj_block90_close_low.png`). Fix: cut the R1.0 root sweep with the block's own sector before it is fused.
 
 **F7 MINOR. The stop block's root at the thick wall is sharp.** The definition (2.2) asks R1.0 where the stop block meets
 the thick wall and the ring beam; the lower drum carries only three R1.0 rounds with a horizontal axis in the claw zone and
