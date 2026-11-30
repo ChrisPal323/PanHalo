@@ -64,3 +64,15 @@ URL, not from an opened page, unless it says "page opened".
 31. Zoro ZUSA-RC-330 -> G502584425 2 mm red 70A 100 ft USD 31.69.
 32. 40x40 0.010 304 -> McMaster category only (no part number seen); TWP Inc page; Online Metals mp-00002030;
     Motion 11743697 12x12 USD 22.43 (quote); Zoro 48x48 USD 95.39.
+[lines 20-31]
+33. Zoro RTV108 -> G7189940 RTV108-3TG 2.8 oz translucent -75..400 F USD 15.55; Boeing RTV108-2-80Z.
+34. DOWSIL 748 90 ml -> Ellsworth USD 18.17 in stock; Applied 101915578; Motion 00786482 (12-pack); EIS out of stock.
+35. Super Lube 21030 -> Zoro G5124366 USD 8.00/10.99; Applied 106507104; no Amazon page found.
+36. 3M foil tape -> B007ZTAQBC not found; Amazon 3M 425 2 in x 5 yd B007Y7DOWI (300 F); 2 in x 60 yd B000SUIOB4.
+37. thermal pad 0.5 -> AIYUNNI B08JQN7PBD; Hilitand B0B14B1HL8; OwlTree 4-pack B096ZNHY8F.
+38. Loctite 243 6 ml -> B004L439FE (1330799) USD 9.40.
+39. GENNEL G104 -> B01M0TE8WJ not found; 20 g B019MRN4JA; 100 g B019MSVEBY (-50..300 C, non-conductive).
+40. uni PX-20 white -> Zoro G907455481; Staples product_501007 USD 7.89; Sharpie 35558 Staples product_1667998.
+41. 60 W iron -> SREMTCH B0C4XZYRGS; MotyGarlo B0969CV712; Plusivo B07Q2B4ZY9.
+42. insert tips -> Preciva kit with iron B0DX76CVSX; FEITA kit with 90 W iron B0H5HNYNSX; HANGLIFE tips B0CS662NVK; KADRICK B0DB1SSKVN.
+43. TPU 95A black -> eSUN B07PM2R9ZM; OVERTURE B0BGMP1MZ7; SUNLU B0BXNWK6NS.

@@ -11,3 +11,4 @@
 - 17:35 R13 fasteners and inserts: section 1 (inserts, tips) written; screws next
 - 17:38 R11 purchase links: lines 9-17 evidence done; next 20-30, sponge (24), soldering iron
 - 17:38 R13 fasteners and inserts: finished (inserts, screws, washers, plungers, keys, family); many McMaster numbers only from search snippets, page fetch blocked
+- 17:39 R11 purchase links: evidence for all lines done; next rewrite PURCHASE_LIST.md and csv

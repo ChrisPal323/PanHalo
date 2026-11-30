@@ -128,3 +128,70 @@ Set by the r4 design and job R13 (McMaster-Carr part numbers, pack sizes, number
 - McMaster-Carr sells it (its 40 x 40 304 row with 0.010 in wire is on https://www.mcmaster.com/products/stainless-steel-wire-cloth/ ) but the exact part number for the 12 x 12 in piece was not visible in any search result. UNCONFIRMED part number.
 - **Main: TWP Inc "40 mesh T304 stainless .010 wire dia"**, https://www.twpinc.com/40-mesh-t304-stainless-010-wire-dia (US maker-distributor; sells cut pieces). Price not seen. Page not opened.
 - Alternate: Online Metals "40x40 Mesh 0.010" Wire Diameter Stainless Wire Mesh 304 Plain Weave", https://www.onlinemetals.com/en/buy/stainless-steel/40x40-mesh-0-010-wire-diameter-stainless-steel-woven-wire-mesh-304/pid/mp-00002030 (cut to size). Motion sku 11743697 lists a 12 x 12 sheet at USD 22.43 (quote request).
+
+## Lines 18, 19: filter media and carbon
+
+Set by the r4 design: glass-free media and enclosed carbon are being chosen by job R12 (brief 10.16). The r3 entries (MERV 13 furnace filter, glass-fibre paper samples) are withdrawn: MERV 13 furnace media are often glass or mixed fibre, and glass fibre is ruled out near food. Not searched here.
+
+## Line 20: food-side silicone, Momentive RTV108 translucent 2.8 oz
+
+- **Main: Zoro, Momentive RTV108-3TG, 2.8 oz (82.8 ml) tube, translucent, -75 to 400 F, FDA 21 CFR 177.2600 and NSF 51, USD 15.55, Zoro G7189940.** https://www.zoro.com/momentive-sealant-silicone-28-oz-clear-28-oz-translucent-temp-range-75-to-400-degrees-f-rtv108-3tg/i/G7189940/ . The title says "Clear" and the specification "Translucent": same product (RTV108 is the translucent grade). Full cure 3 days. Page not opened.
+- Alternate: Boeing Distribution RTV108-2-80Z, translucent 2.8 oz, https://shop.boeing.com/cpd/bdi_rtv108-2-80z=02 (price not seen).
+
+## Line 21: neutral-cure silicone, DOWSIL 748, 90 ml
+
+- **Main: Ellsworth Adhesives, "Dow DOWSIL 748 Non-Corrosive Sealant Silicone White 90 mL Tube", USD 18.17 for 1 to 11, shown in stock.** https://www.ellsworth.com/products/by-market/consumer-products/sealants/silicone/dow-748-non-corrosive-sealant-silicone-white-90-ml-tube . Page not opened.
+- Alternate: Applied Industrial 101915578 (r3 line), https://www.applied.com/c-dowsil-lentus-748-90ml-tube/p/101915578 (price not seen). Do not buy the Motion listing: it is a 12-pack.
+
+## Line 22: hub thread grease, Super Lube 21030, 3 oz
+
+- **Main: Zoro, Super Lube 21030, multi-purpose synthetic grease, 3 oz tube, NSF H1 food grade, NLGI 2, Zoro G5124366, USD 8.00 to 10.99** (two cached copies). https://www.zoro.com/super-lube-3-oz-multipurpose-grease-tube-translucent-white-21030/i/G5124366/ . Page not opened.
+- Alternate: Applied Industrial 106507104, https://www.applied.com/c-brands/c-super-lube/21030/Multi-Purpose-Synthetic-Grease-with-Syncolon-/p/106507104 . (No Amazon page for 21030 came up in the search.)
+
+## Line 23: aluminium foil tape, 50 mm
+
+- r3's "3M 4380, ASIN B007ZTAQBC" could not be found in any search result today. Replaced.
+- **Main: Amazon "3M 425 Shiny Silver Aluminum Foil Tape, 2" Width x 5yd Length (1 roll)", ASIN B007Y7DOWI**, model 2-5-425, 4.6 mil, acrylic adhesive, rated to 300 F (149 C). https://www.amazon.com/dp/B007Y7DOWI . A 5 yd roll covers the 0.5 m needed; much cheaper than a 55 yd roll. Sold by a 3M converter (TapeCase) per the listing. Price not seen. Page not opened.
+- Alternate: Amazon 3M 425 2 in x 60 yd, ASIN B000SUIOB4, https://www.amazon.com/dp/B000SUIOB4 (larger roll).
+
+## Line 24: closed-cell silicone sponge 1/32 in (about 0.8 mm), replaces the aerogel sheet
+
+- Brief 10.16 item 1 strikes the aerogel sheet (fibre/dust). The design's second choice (r3 line 24 alternate) becomes the line: closed-cell silicone sponge about 1.0 mm. The nearest stock thickness is **1/32 in = 0.79 mm**; no 1.0 mm sheet at an exact page was found. The head definition must confirm 0.8 mm insulates enough under the battery (UNCONFIRMED).
+- **Main: C&S Hyde, commercial grade closed-cell silicone sponge, 1/32 x 12 x 12 in, plain back, part 72-CG-.032M-12x12, USD 18.82** (search result). https://cshyde.com/viewitems/silicone-rubber-products/silicone-sponge-commercial . The listing page for the series; select 72-CG-.032M-12x12 (not the -A, adhesive-backed, USD 27.09). Temperature rating not stated in the result: silicone sponge of this kind is commonly -100 to 500 F (other makers' sheets, search results), so 200 C is expected but UNCONFIRMED for this item. Page not opened.
+- Alternate: none exact found at 1/32 in in Zoro's or McMaster's silicone sponge (Zoro's closed-cell series starts at 1/16 in with adhesive, ZUSASSR-B-109, USD 40.35, G2444777; McMaster's 1/32 in silicone foam that came up, 1400N11, is a thermally conductive grade, which is wrong for an insulator). If C&S Hyde cannot ship: Zoro ZUSASSR-B-109 1/16 in (1.6 mm) and the head design checks the extra 0.8 mm.
+
+## Line 25: thermal pad 0.5 mm
+
+- **Main: Amazon "AIYUNNI Thermal Pad, 100x100x0.5mm ... 6.0 W/mK, Insulated Heat Resistant Silicone Pad", ASIN B08JQN7PBD** (r3 line; seen again today). https://www.amazon.com/dp/B08JQN7PBD . Temperature range from r3: -40 to 200 C (not re-seen today). Price not seen. Page not opened.
+- Alternate: Amazon "Hilitand 5 Pcs Silicone Thermal Conductivity Pad 100x100x0.5mm", ASIN B0B14B1HL8, https://www.amazon.com/dp/B0B14B1HL8 (1.5 W/mK; enough for a 30 mm disc under a fan board).
+
+## Line 26: thermal paste, silicone, non-conductive, 200 C
+
+- r3's ASIN B01M0TE8WJ was not found in today's results. Replaced by the same paste's indexed page.
+- **Main: Amazon "GENNEL G104 20g White Thermal Paste, CPU Heat Sink Paste, Thermal Grease", ASIN B019MRN4JA.** https://www.amazon.com/dp/B019MRN4JA . Listing: over 1.63 W/m K, -50 to 300 C, non-conductive, spatula included. 20 g is the smallest size: best value for a smear. Page not opened.
+- Alternate: GENNEL G104 100 g tube, ASIN B019MSVEBY, https://www.amazon.com/dp/B019MSVEBY .
+
+## Line 27: threadlocker, Loctite 243, 6 ml
+
+- **Main: Amazon "Loctite 1330799 243 Blue Oil Resistant Threadlocker Tube - 6 ml", ASIN B004L439FE, USD 9.40** (search snapshot). https://www.amazon.com/dp/B004L439FE . Page not opened.
+- Alternate: Loctite 243 10 ml, part 1329837 (Amazon listing seen as a search snippet, ASIN not shown). Use Permatex 24200 blue only if neither: it is a different product (medium strength) not the exact 243.
+
+## Line 28: white oil-based paint marker, uni PAINT PX-20 (63613)
+
+- **Main: Zoro, "uni-ball uniPAINT PX-20 Oil-Based Medium Point Marker, White", UBC63613, Zoro G907455481.** https://www.zoro.com/uni-ball-unipaint-px20-oilbased-medium-point-marker-white-ubc63613/i/G907455481 . Price not seen. Page not opened. (Staples sells 63613 at USD 7.89 but titles it a "fabric marker": the same pen; the oil-based PX-20 is what matters.)
+- Alternate: Staples "Sharpie Paint Oil-Based Marker, Medium Point, White (35558)", https://www.staples.com/sharpie-paint-oil-based-marker-medium-point-white-35558/product_1667998 .
+
+## Line 29: OPTIONAL TPU 95A filament, black, 1.75 mm
+
+- **Main: Amazon "eSUN TPU 95A Filament 1.75mm ... 1KG Spool ... Black", ASIN B07PM2R9ZM.** https://www.amazon.com/dp/B07PM2R9ZM . +/-0.05 mm, 20 to 50 mm/s. Price not seen. Page not opened.
+- Alternate: Amazon "OVERTURE TPU 95A Flexible 3D Printer Filament 1.75mm, 1kg Black", ASIN B0BGMP1MZ7, https://www.amazon.com/dp/B0BGMP1MZ7 .
+
+## Line 30: OPTIONAL light-ring material
+
+Set by the r4 design: the translucent chamfer ring's material is being chosen by the head definition (brief 10.19 item 3). The r3 PETG for three light arcs is withdrawn. Not searched here.
+
+## New line 31: soldering iron with heat-set insert tips (only if you do not own a soldering iron)
+
+- Brief 10.18 item 3: heat-set inserts are pressed in with a soldering iron; that is the one tool added.
+- **Main: Amazon "Preciva Heat-Set Insert Tip Set - Soldering Iron with 350Pcs Thread Inserts, 6Pcs Heat-Set Insert Tips (M2 M3 M4 M5 M6 M8), 2Pcs Soldering Tip Connecting Rods and 1Pc Tweezers", ASIN B0DX76CVSX.** https://www.amazon.com/dp/B0DX76CVSX . One box: an adjustable iron (60 W per the search summary; UNCONFIRMED) and the M2 and M3 insert tips. Its 350 inserts are NOT used (the lid uses the McMaster inserts of the fastener lines). Price not seen. Page not opened. The founder checks on the page that an iron is in the box and it is 110/120 V US plug.
+- Alternate (two items): Amazon "SREMTCH 60W Soldering Irons Kit with Adjustable Temperature knob (392-842F) ... 5 Soldering Iron Tips ...", ASIN B0C4XZYRGS, https://www.amazon.com/dp/B0C4XZYRGS , plus a tip set that fits its tip system. UNCONFIRMED which tip system the SREMTCH iron takes; tip sets seen: HANGLIFE (Hakko 900M/T18 and Weller SP40, M2 to M8) B0CS662NVK, KADRICK (900M/T18) B0DB1SSKVN. Or: Amazon "FEITA Heat-Set Insert Tip Set" with a 90 W digital iron, ASIN B0H5HNYNSX, https://www.amazon.com/dp/B0H5HNYNSX (one box, dearer est.).
