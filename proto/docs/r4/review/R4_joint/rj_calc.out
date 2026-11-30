@@ -1,0 +1,67 @@
+C1  sideways push on the head that starts to tilt the drum (seat plane z 5.3)
+    flush, nominal (ball in pocket 0.25)   plungers 3 x 5.94 N:  point 0.560 N m = 11.4 N at the head's top (13.8 at z 46)  hull 0.715 N m = 14.5 N at the head's top (17.6 at z 46)
+    flush, likely low print (0.05)         plungers 3 x 4.39 N:  point 0.433 N m = 8.8 N at the head's top (10.6 at z 46)  hull 0.553 N m = 11.2 N at the head's top (13.6 at z 46)
+    rigid: half a turn in (0.60)           plungers 3 x 8.65 N:  point 0.782 N m = 15.9 N at the head's top (19.2 at z 46)  hull 0.998 N m = 20.2 N at the head's top (24.5 at z 46)
+    rigid, likely low print (0.40)         plungers 3 x 7.10 N:  point 0.655 N m = 13.3 N at the head's top (16.1 at z 46)  hull 0.836 N m = 17.0 N at the head's top (20.5 at z 46)
+    for 20 N at the head's top (0.986 N m), point model: each plunger 11.1 N, three 33.4 N
+    for 20 N at the head's top (0.986 N m), hull model: each plunger 8.5 N, three 25.6 N
+    pressing straight down on the head: moves once the push passes plungers + seal - weight: flush nominal 20.6 N, likely low 14.3 N, rigid 28.7 N
+
+C2  sideways location of the locked drum (nothing radial fits closer than 0.5 mm: lug end to thick wall 0.50, foot to post 0.60)
+    flush nominal  greasy    seat friction 2.5 N; balls at the pocket's mouth (after about 0.45 mm of travel) at most 3.8 N more
+    flush nominal  dry 20 C  seat friction 6.2 N; balls at the pocket's mouth (after about 0.45 mm of travel) at most 2.5 N more
+    flush nominal  dry 100 C seat friction 8.2 N; balls at the pocket's mouth (after about 0.45 mm of travel) at most 2.0 N more
+    rigid          greasy    seat friction 3.4 N; balls at the pocket's mouth (after about 0.45 mm of travel) at most 5.5 N more
+    rigid          dry 20 C  seat friction 8.6 N; balls at the pocket's mouth (after about 0.45 mm of travel) at most 3.6 N more
+    rigid          dry 100 C seat friction 11.5 N; balls at the pocket's mouth (after about 0.45 mm of travel) at most 2.9 N more
+    -> a sideways force of 3 to 11 N at the joint moves the drum until a lug end meets the thick wall (0.12 to 0.88 mm, 0.5 nominal)
+    option: seat faces as a 30 deg cone, rigid preload 28.7 N, greasy  : sideways hold 12.3 N (est.), seat friction torque 0.23 N m (flat seat 0.20)
+    option: seat faces as a 30 deg cone, rigid preload 28.7 N, dry 20 C: sideways hold 6.8 N (est.), seat friction torque 0.56 N m (flat seat 0.49)
+    option: seat faces as a 45 deg cone, rigid preload 28.7 N, greasy  : sideways hold 22.6 N (est.), seat friction torque 0.28 N m (flat seat 0.20)
+    option: seat faces as a 45 deg cone, rigid preload 28.7 N, dry 20 C: sideways hold 15.5 N (est.), seat friction torque 0.69 N m (flat seat 0.49)
+
+C3  does the ball push the drum onto its stop? Ball R 1.25 in a spherical pocket R 3.0, depth 0.10
+    ball centre 0.05 mm before the pocket centre: slope 1.6 deg; push per ball 0.17 N frictionless, 0.00 N greasy (mu 0.05), 0.00 N dry (mu 0.12)
+    ball centre 0.10 mm before the pocket centre: slope 3.3 deg; push per ball 0.34 N frictionless, 0.04 N greasy (mu 0.05), 0.00 N dry (mu 0.12)
+    ball centre 0.20 mm before the pocket centre: slope 6.6 deg; push per ball 0.68 N frictionless, 0.38 N greasy (mu 0.05), 0.00 N dry (mu 0.12)
+    ball centre 0.30 mm before the pocket centre: slope 9.9 deg; push per ball 1.03 N frictionless, 0.73 N greasy (mu 0.05), 0.31 N dry (mu 0.12)
+    ball centre 0.45 mm before the pocket centre: slope 14.9 deg; push per ball 1.58 N frictionless, 1.27 N greasy (mu 0.05), 0.84 N dry (mu 0.12)
+    pocket mouth radius 0.77 mm; the ball stays on the pocket's face while its centre is within 0.45 mm
+    option: conical pocket, 20 deg flanks: push per ball 1.39 N dry; detent share of the unlock torque 0.44 N m dry (now 0.34)
+    option: conical pocket, 25 deg flanks: push per ball 1.95 N dry; detent share of the unlock torque 0.53 N m dry (now 0.34)
+
+C4  twist torque, the definition's formula, rigid setting (ball 0.70 on the track, 0.60 in the pocket), soft sponge 4.9 N
+    nominal print              greasy    lock 0.49, unlock 0.62 N m (brief 10.28 limit 1.0)
+    nominal print              dry 20 C  lock 0.94, unlock 1.04 N m (brief 10.28 limit 1.0)  OVER
+    nominal print              dry 100 C lock 1.17, unlock 1.26 N m (brief 10.28 limit 1.3)
+    likely high print (+0.20)  greasy    lock 0.56, unlock 0.72 N m (brief 10.28 limit 1.0)
+    likely high print (+0.20)  dry 20 C  lock 1.07, unlock 1.21 N m (brief 10.28 limit 1.0)  OVER
+    likely high print (+0.20)  dry 100 C lock 1.35, unlock 1.46 N m (brief 10.28 limit 1.3)  OVER
+    check against the definition's table (flush, nominal, dry 20 C: 0.70 / 0.74): 0.70 / 0.74
+
+C5  column screw M3 x 8 into the insert, clamping steel sleeve on brass (R4_joint 7.2, guide step D5 'snug, then a quarter turn')
+    0.4 N m, nut factor 0.2: clamp 667 N
+    0.4 N m, nut factor 0.3: clamp 444 N
+    0.6 N m, nut factor 0.2: clamp 1000 N
+    0.6 N m, nut factor 0.3: clamp 667 N
+    a quarter turn past snug = 0.125 mm of stretch; with a joint stiffness of 50 kN/mm (est., all metal): 6.2 kN
+    a quarter turn past snug = 0.125 mm of stretch; with a joint stiffness of 150 kN/mm (est., all metal): 18.8 kN
+    M3 stainless A2-70: proof load 2.3 kN, breaking load 3.5 kN; rotation from snug to 0.8 kN at 50 to 150 kN/mm: 4 to 12 deg
+
+C6  the cured RTV108 ring under each sleeve flange (0.40 thick nominal, 0.10 to 0.70)
+    layer 0.10, lid hanging, static  3.4 N per column: 0.28 MPa, compression 0.002 mm (Shore A 25, E 0.92 MPa, shape factor 3.25, est.)
+    layer 0.10, shock case           12.4 N per column: 1.02 MPa, compression 0.007 mm (Shore A 25, E 0.92 MPa, shape factor 3.25, est.)
+    layer 0.40, lid hanging, static  3.4 N per column: 0.28 MPa, compression 0.061 mm (Shore A 25, E 0.92 MPa, shape factor 0.81, est.)
+    layer 0.40, shock case           12.4 N per column: 1.02 MPa, compression 0.222 mm (Shore A 25, E 0.92 MPa, shape factor 0.81, est.)
+    layer 0.70, lid hanging, static  3.4 N per column: 0.28 MPa, compression 0.161 mm (Shore A 25, E 0.92 MPa, shape factor 0.46, est.)
+    layer 0.70, shock case           12.4 N per column: 1.02 MPa, compression 0.585 mm (Shore A 25, E 0.92 MPa, shape factor 0.46, est.)
+
+C7  plunger boss dia 5.6 round a self-cut M4 thread in a dia 3.4 hole
+    wall outside the thread crests (dia 4.0): 0.80 mm; boss dia / thread dia 1.40 (thread-forming in plastics: 2.0 to 2.5, est.)
+    boss to post inner face (r 51.6), nominal     cold 0.50 mm; at 100 C (nylon grows 0.31 more than aluminium at r 51) 0.19 mm; drum 0.35 off centre: -0.16
+    boss to post inner face (r 51.6), worst print cold 0.15 mm; at 100 C (nylon grows 0.31 more than aluminium at r 51) -0.16 mm; drum 0.35 off centre: -0.51
+
+C8  the lid carried by its head with the glass upright (to the sink): the lower lid's weight across the joint (est.)
+    lower-lid centre of mass at z -30 (est.): moment on the joint 0.48 N m (flush nominal holds 0.56 to 0.71; rigid 0.78 to 1.00)
+    lower-lid centre of mass at z -45 (est.): moment on the joint 0.69 N m (flush nominal holds 0.56 to 0.71; rigid 0.78 to 1.00)
+    lower-lid centre of mass at z -60 (est.): moment on the joint 0.90 N m (flush nominal holds 0.56 to 0.71; rigid 0.78 to 1.00)

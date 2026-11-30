@@ -94,3 +94,4 @@
 - 19:35 lens review cart (strength, physics, tolerances): own scripts cp_calc.py (pressure, lip, thermal, strength, hold, life, temps) and cp_geom.py (r3 cap and basket probed) written; next the review text (unfinished)
 - 19:38 lens review cart (founder's eye, user's hands): review text written (17 findings, 6 MAJOR: one-tab pull wedges the cup, spokes under a thumb, basket pull greasy, tell-tale notch, two cartridges in two files, no picture of the cartridge); notch pictures still rendering (unfinished)
 - 19:39 M-rim model: params_r4_rim block in, lid_rim.py builds the r4 seat ring (185.2 g), top ring (68.7 g), screws 92125A128 (6.7 g), all valid single solids; before pictures done; next r4_checks_rim rows
+- 19:40 review of R4_joint: scripts rj_geom.py and rj_calc.py run (outputs saved); finding: the mock's detent pockets and balls are hemispheres (makeSphere default), ball free-turn clearance 0.20 not 1.00; writing R4_joint_review.md next (unfinished)
