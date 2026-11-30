@@ -42,3 +42,5 @@
 - 18:32 D-head mechanics: skeleton of R4_head.md committed (unfinished); next: measure the r3 head on the model, then section 2 stack and section 3 closure
 - 18:35 F-boards corrections and documents: export.py writes the board part STEPs in colour (finding 8), PARTS_PUCK and INTERFACES sections written, correction pictures boards_fix*.png; full checks and STEPs running
 - 18:39 F-boards corrections and documents: finished; hand-over table, STATUS, table regenerated, r4 board STEPs rewritten; open: print ruling, head clearances (BRD-60), harness plug/wires (BRD-51)
+- 18:41 D-cart design: started, reading handoff and baseline; next the skeleton of R4_cartridge.md
+- 18:41 D-cart making and use: started; reading handoff, rulings, baseline, R12; next the skeleton of R4_cartridge_use.md

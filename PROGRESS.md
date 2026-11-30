@@ -7,21 +7,27 @@ then `git log --oneline -30`, and carries on from "Next step" below. It does not
 
 ## Next step (always kept exact)
 
-**State at 18:12 UTC, 30 Nov (session 1).** Research is finished and ruled. The rim definition is written and is being closed; the cartridge, joint and head definitions are being written; the board models are modelled and under check.
+**State at 18:45 UTC, 30 Nov (session 1).** Research done and ruled. Item h (board models) done. The rim definition is written and in closing. The joint definition is being written. The head and the cartridge definitions were restarted at 18:30 and 18:42 from the lead's baselines (see "What went wrong" below).
 
 | Job | Output | State |
 |---|---|---|
-| R11 purchase links + independent link check | `proto/research/R11_purchase_links.md`, `R11_link_check.md`; `proto/order/PURCHASE_LIST.md` + `purchase_list.csv` rewritten with exact links | **done** (search-result confirmation only: this machine cannot open shop pages) |
-| R12 food-safe filter | `proto/research/R12_food_safe_filter.md`, `R12_products.csv` | **done**, ruled in brief 10.24 |
-| R13 fasteners and inserts | `proto/research/R13_fasteners_inserts.md`, `R13_fasteners.csv` | **done**, ruled in brief 10.23; exact parts in `proto/cad/p1/bought/fasteners.py` |
-| D-lid definition, part 1: rim | `proto/docs/r4/R4_rim.md` (41 kB, six closing sections, parameter block, check script 45 rows ok) | **written**; closing flow running since 18:11: three reviews (`R4_rim_review.md`, `R4_rim_review_physics.md`, `R4_rim_review_hands.md`), then the closing revision (`R4_rim_closing.md`, revision B of the definition) |
-| D-lid definition, part 2: cartridge | `proto/docs/r4/R4_cartridge.md`; then the general review `R4_lid_review.md` | being written (same engineer, started 18:05) |
-| D-joint definition | `proto/docs/r4/R4_joint.md` (concept: lugs on blocks beyond the flange's edge, closed nylon claws, three ball plungers, base ring over the gasket); then `R4_joint_review.md` | being written (started 17:32) |
-| D-head definition | `proto/docs/r4/R4_head.md`; then `R4_head_review.md` | being written (started 17:32) |
-| Boards package (item h) | `proto/cad/p1/boards.py`, `board_models.py` (180 placed parts in true colours), `r4_checks_boards.py` (204 rows ok), `proto/pcb/for_cad/*_r4.step`, `proto/docs/r4/HANDOVER_boards.md`, `R4_board_models.md` | **modelled**; independent check running (`proto/docs/r4/boards_check.md`), then corrections |
+| R11 purchase links + independent link check | `proto/research/R11_purchase_links.md`, `R11_link_check.md`; `proto/order/PURCHASE_LIST.md` + `purchase_list.csv` | **done** (search-result confirmation only: this machine cannot open shop pages) |
+| R12 food-safe filter, R13 fasteners and inserts | `proto/research/R12_*`, `R13_*`; `proto/cad/p1/bought/fasteners.py` | **done**, ruled in brief 10.23, 10.24 |
+| Boards package (item h): model, independent check, corrections | `proto/cad/p1/boards.py`, `board_models.py`, `board_artwork.py`, `r4_checks_boards.py`, `proto/pcb/for_cad/*_r4.step`, `proto/docs/r4/HANDOVER_boards.md`, `boards_check.md`, `R4_board_models.md` | **done** (brief 10.26, 10.27). 25 rows of its check wait for the head package (clearances to the head's parts) |
+| Rim definition | `proto/docs/r4/R4_rim.md` | **written**; closing flow running since 18:11: reviews `R4_rim_review.md`, `R4_rim_review_physics.md`, `R4_rim_review_hands.md`, then `R4_rim_closing.md` (revision B of the definition) |
+| Joint definition | `proto/docs/r4/R4_joint.md` (scripts in `proto/docs/r4/joint/`), then its general review `R4_joint_review.md` | being written since 17:32 (mock-up and sweep run; text in work) |
+| Head definition (restarted 18:30) | from `proto/docs/r4/R4_head_baseline.md`: `R4_head.md` (mechanics) and `R4_head_light_port.md` (light and USB port), then three reviews and `R4_head_closing.md` | running (`workflows/r4_head_def.js`) |
+| Cartridge definition (restarted 18:42) | from `proto/docs/r4/R4_cartridge_baseline.md`: `R4_cartridge.md` (design) and `R4_cartridge_use.md` (making, changing, cleaning, product version), then three reviews and `R4_cart_closing.md` | running (`workflows/r4_cart_def.js`) |
 
 The jobs log their progress in `proto/docs/r4/AGENT_LOG.md` (newest line last). Their full task texts are in
 `proto/docs/r4/workflows/` (see its README). The lead's notes for the reviewers and closers: `proto/docs/r4/LEAD_NOTES.md`.
+
+**What went wrong, and the rule that follows.** The first head engineer and the first lid engineer (on the cartridge)
+each spent 25 minutes at a time thinking without writing, twice, and hit the output limit with nothing on disk; about an
+hour was lost on each. Both jobs were stopped and restarted with (1) a baseline design written by the lead, (2) the rule
+"write the skeleton in ten minutes, then one sub-system at a time, each decision written and tested before the next",
+(3) a lower effort level for the job, (4) two parallel jobs per definition with a stated envelope between them.
+**For any further design job: give a baseline, demand small written steps, and set the effort level in the call.**
 
 **What comes next, in this order:**
 1. When a definition is written: its closing flow (`proto/docs/r4/workflows/r4_close.js`, `args: {flow: "rim" | "cart" | "joint" | "head"}`:
@@ -49,7 +55,7 @@ Re-run only the missing jobs (the scripts tell an interrupted job's successor to
 | e | Smaller top button that feels good, cannot wobble, cannot be pressed by accident in a drawer | in progress (definition `R4_head.md`) | brief 10.19 item 2 |
 | f | LED light-up chamfer like the V2 design review, at no extra cost | in progress (definition `R4_head.md`) | brief 10.19 item 3 |
 | g | USB-C port that does not show the PCB when the plug is out | in progress (definition `R4_head.md`) | brief 10.19 item 4 |
-| h | Colour-accurate PCBs; a model for every PCB part (made from the drawing where none exists) | in progress (boards package started 17:44) | brief 10.20 |
+| h | Colour-accurate PCBs; a model for every PCB part (made from the drawing where none exists) | **done and checked** in the model (180 placed parts with true colours, gold pads; black head board, green fan board; coloured board STEPs `proto/pcb/for_cad/*_r4.step`); white print not drawn (brief 10.27); enters the assembly STEP at integration | brief 10.20 |
 | i | Every part structurally sound and actually needed; full assembly STEP, checks, order package, purchase list, assembly guide, START_HERE | not started (wave 4) | brief 10.15, 10.22 |
 
 ## Decisions taken (written into `proto/PROTO_BRIEF.md` as 10.15 to 10.22)
@@ -65,6 +71,7 @@ Re-run only the missing jobs (the scripts tell an interrupted job's successor to
 9. **10.23 Fasteners (after R13):** heat-set inserts McMaster 94459A130 (M3 x 4.3, 4.0 hole) and 94459A120 (M2 x 4.0, 3.3 hole); screws only from the listed 18-8 families (M3 flat 92125A1xx with a 6.0 x 1.7 head, M3 socket 91292A11x, low head 92855A30x, button 92095A1xx, M2 socket 91292A83x, M2 flat 92125A052); black-oxide screws only in dry hidden places; two stated exceptions to the one-supplier rule (dog-point set screw, short M2 motor screws). Reason: these are the numbers the research could confirm; the model takes all fastener geometry from `bought/fasteners.py`.
 10. **10.24 Filter (after R12):** first build from a Filtrete MPR 1900 furnace filter (polypropylene, no glass fibre, charged: efficiency stated discharged; oven check at 110 C); product grade Fibertex Pleatex E-Flow (polyester with nanofibre) by sample request; carbon as scissor-cut pad discs closed by scrim, honeycomb disc as upgrade; DOWSIL 748 for potting; cartridge life 20 fan hours (est.).
 11. **10.25 Motor:** the Amazon four-pack is very probably a different motor ("2004 Plus 1800KV", LANNRC / SparkHobby, 1 mm shorter); the design stays on the genuine FlyFishRC Flash 2004 (two pieces from a US shop); the four-pack is an option only if three ruler checks pass, fitted with 1.0 mm of washers. The founder is asked for the link of the four-pack they saw.
+12. **10.26, 10.27 Board models:** exposed gold pads drawn; white print not drawn (145 MB as solids); the heights on the head board's top face are a contract for the head (L1 is 1.20 mm tall and touched the r3 cap).
 
 Facts found on the way: this machine cannot open shop sites directly (network policy), so links are confirmed through the
 web search and page-fetch tools; pages those cannot open are marked in the list. CadQuery 2.8.0 installs with
