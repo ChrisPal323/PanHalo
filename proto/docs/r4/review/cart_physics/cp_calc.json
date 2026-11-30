@@ -1,0 +1,480 @@
+{
+ "spoke_cover_cm2": 2.1374999999999993,
+ "pad_gsm": 209.89625312583962,
+ "pad_solidity": [
+  0.06329269904916623,
+  0.07040699467872366
+ ],
+ "davies_check_Pa": 17.422184419103285,
+ "pressure": {
+  "Low": {
+   "pack_filtrete": 18.563470611791324,
+   "pack_filtrete_hi": 23.867385247030747,
+   "pack_pleatex": 14.320338903599783,
+   "mesh_one": 6.511071010909294,
+   "mesh_one_on_grid": 8.806260543638473,
+   "mesh_two": 15.317331554547767,
+   "pads": [
+    31.961942272523878,
+    103.34591992473992,
+    294.55949168062085
+   ],
+   "honey_64x15p5": 9.546112327717067,
+   "def_closing_two": 9.411764705882353,
+   "def_pads": [
+    3.1372549019607843,
+    6.2745098039215685,
+    11.76470588235294
+   ],
+   "r3_clean": 59.68436682209126,
+   "r3_due": 105.21404839071872,
+   "first_build": [
+    65.84274443886298,
+    137.226722091079,
+    328.44029384695995
+   ],
+   "product": 39.183782785864615,
+   "first_build_honey": 43.42691449405616
+  },
+  "Medium": {
+   "pack_filtrete": 24.105105280526907,
+   "pack_filtrete_hi": 30.867596440457177,
+   "pack_pleatex": 18.695112352582694,
+   "mesh_one": 9.761189404133903,
+   "mesh_one_on_grid": 13.202064140381994,
+   "mesh_two": 22.963253544515897,
+   "pads": [
+    47.19402295216543,
+    152.59741336600845,
+    417.22608281672166
+   ],
+   "honey_64x15p5": 12.17129321783926,
+   "def_closing_two": 12.0,
+   "def_pads": [
+    4.0,
+    8.0,
+    15.000000000000002
+   ],
+   "r3_clean": 76.49114399999999,
+   "r3_due": 134.54148800000002,
+   "first_build": [
+    94.26238177720825,
+    199.66577219105125,
+    464.2944416417645
+   ],
+   "product": 53.829659114937854,
+   "first_build_honey": 59.23965204288207
+  },
+  "High": {
+   "pack_filtrete": 35.0449354966263,
+   "pack_filtrete_hi": 44.59198184005727,
+   "pack_pleatex": 27.407298421881535,
+   "mesh_one": 17.342296499441808,
+   "mesh_one_on_grid": 23.455554569014907,
+   "mesh_two": 40.797851068456715,
+   "pads": [
+    83.99072472159996,
+    271.5760712377358,
+    701.3139157715253
+   ],
+   "honey_64x15p5": 17.18300218989072,
+   "def_closing_two": 16.941176470588236,
+   "def_pads": [
+    5.647058823529411,
+    11.294117647058822,
+    21.176470588235293
+   ],
+   "r3_clean": 108.9015862574809,
+   "r3_due": 190.8550130810103,
+   "first_build": [
+    159.83351128668298,
+    347.4188578028188,
+    777.1567023366083
+   ],
+   "product": 85.38815168022896,
+   "first_build_honey": 93.02578875497373
+  }
+ },
+ "floor_open_cm2": 27.262449465473786,
+ "top_grid_open_cm2": 26.725093873319906,
+ "pack_open_face_cm2": 130.69810837096938,
+ "carbon_face_cm2": 32.674527092742345,
+ "lip": {
+  "cold nominal": {
+   "free_len": 2.799999999999997,
+   "interference": 0.9500000000000028,
+   "fold_def": 48.645628946492586,
+   "Fn_def": 13.701033310032063,
+   "Fn_euler": {
+    "50": 19.573388969702048,
+    "60": 28.733259337564117,
+    "70": 43.99970995066758
+   },
+   "hoop_tip": 0.013231197771587783,
+   "hoop_crit": 0.03804609406315634
+  },
+  "cold, print small 0.21, cut small 0.3": {
+   "free_len": 2.7099999999999937,
+   "interference": 0.6500000000000057,
+   "fold_def": 40.522788163490176,
+   "Fn_def": 14.075698974305139,
+   "Fn_euler": {
+    "50": 20.89505446854815,
+    "60": 30.67343217092676,
+    "70": 46.970728341557795
+   },
+   "hoop_tip": 0.00909090909090917,
+   "hoop_crit": 0.04061510293366736
+  },
+  "cold, as above + ring 0.4 oval (narrow side)": {
+   "free_len": 2.7099999999999937,
+   "interference": 0.25,
+   "fold_def": 24.80387920505704,
+   "Fn_def": 13.34414801911292,
+   "Fn_euler": {
+    "50": 20.89505446854815,
+    "60": 30.67343217092676,
+    "70": 46.970728341557795
+   },
+   "hoop_tip": 0.003516174402250352,
+   "hoop_crit": 0.04061510293366736
+  },
+  "cold nominal, ring off centre 0.5 (cup gap), narrow side": {
+   "free_len": 2.799999999999997,
+   "interference": 0.45000000000000284,
+   "fold_def": 32.935230497156724,
+   "Fn_def": 12.807035526285288,
+   "Fn_euler": {
+    "50": 19.573388969702048,
+    "60": 28.733259337564117,
+    "70": 43.99970995066758
+   },
+   "hoop_tip": 0.006311360448807894,
+   "hoop_crit": 0.03804609406315634
+  },
+  "cold worst: small, oval 0.2, off centre 0.5": {
+   "free_len": 2.7099999999999937,
+   "interference": -0.04999999999999716,
+   "touches": false
+  },
+  "cold, print large + cut large": {
+   "free_len": 2.8900000000000006,
+   "interference": 1.25,
+   "fold_def": 55.42572936457308,
+   "Fn_def": 13.358733204397621,
+   "Fn_euler": {
+    "50": 18.373267743736744,
+    "60": 26.971510543037333,
+    "70": 41.30191520853832
+   },
+   "hoop_tip": 0.0173370319001387,
+   "hoop_crit": 0.03571333885551477
+  },
+  "hot 104 C nominal, lip grows as nylon (definition)": {
+   "free_len": 2.825872000000004,
+   "interference": 1.472978960000006,
+   "fold_def": 61.396048171309936,
+   "Fn_def": 14.54392367578273,
+   "Fn_euler": {
+    "50": 19.254720106633528,
+    "60": 28.26546119082888,
+    "70": 43.28336299782114
+   },
+   "hoop_tip": 0.02032720393370281,
+   "hoop_crit": 0.037352628412328774
+  },
+  "hot 104 C nominal, lip grows as silicone": {
+   "free_len": 3.9718000000000018,
+   "interference": 2.618906960000004,
+   "fold_def": 70.08506347035238,
+   "Fn_def": 7.847777461310586,
+   "Fn_euler": {
+    "50": 9.746920853133284,
+    "60": 14.30824294399405,
+    "70": 21.910446428762
+   },
+   "hoop_tip": 0.03557845034924912,
+   "hoop_crit": 0.01890825266611057
+  },
+  "hot, silicone, print large, cut large, PA12 150 ppm/K": {
+   "free_len": 3.8348739999999992,
+   "interference": 2.926466959999999,
+   "fold_def": 76.29749961565655,
+   "Fn_def": 8.86877971901043,
+   "Fn_euler": {
+    "50": 10.455383906422206,
+    "60": 15.348249489245012,
+    "70": 23.503025460616357
+   },
+   "hoop_tip": 0.03959130007040336,
+   "hoop_crit": 0.02028261474599601
+  }
+ },
+ "inner_edge_hot": {
+  "natural_r": 70.12368,
+  "groove_bottom": 69.032016,
+  "lower_rib": 69.63756,
+  "upper_rib": 69.83940799999999,
+  "q_needed": 0.002176920259449819
+ },
+ "thermal": {
+  "upper rib r 69.2 / skirt bore r 70.85": {
+   "cold": 1.6499999999999915,
+   "tol": 0.21,
+   "80": {
+    "hot": 1.3221580799999915,
+    "worst": 1.1121580799999915
+   },
+   "110": {
+    "hot": 1.1477740799999916,
+    "worst": 0.9377740799999915
+   },
+   "150": {
+    "hot": 0.9152620799999915,
+    "worst": 0.7052620799999916
+   }
+  },
+  "lower rib r 69.0 (the lip's hinge)": {
+   "cold": 1.8499999999999943,
+   "tol": 0.21,
+   "80": {
+    "hot": 1.5231055999999943,
+    "worst": 1.3131055999999943
+   },
+   "110": {
+    "hot": 1.3492255999999943,
+    "worst": 1.1392255999999943
+   },
+   "150": {
+    "hot": 1.1173855999999944,
+    "worst": 0.9073855999999945
+   }
+  },
+  "flange r 72.5 / basket bore r 73.65": {
+   "cold": 1.1500000000000057,
+   "tol": 0.22,
+   "80": {
+    "hot": 0.8065240000000057,
+    "worst": 0.5865240000000057
+   },
+   "110": {
+    "hot": 0.6238240000000057,
+    "worst": 0.40382400000000573
+   },
+   "150": {
+    "hot": 0.3802240000000059,
+    "worst": 0.16022400000000592
+   }
+  },
+  "tab corner r 69.85 / ledge lip r 71.0": {
+   "cold": 1.1500000000000057,
+   "tol": 0.21,
+   "80": {
+    "hot": 0.8190786400000057,
+    "worst": 0.6090786400000058
+   },
+   "110": {
+    "hot": 0.6430566400000057,
+    "worst": 0.43305664000000577
+   },
+   "150": {
+    "hot": 0.40836064000000594,
+    "worst": 0.19836064000000597
+   }
+  },
+  "cup r 33.25 / chimney r 33.75": {
+   "cold": 0.5,
+   "tol": 0.15,
+   "80": {
+    "hot": 0.34247479999999997,
+    "worst": 0.19247479999999997
+   },
+   "110": {
+    "hot": 0.2586848,
+    "worst": 0.10868479999999997
+   },
+   "150": {
+    "hot": 0.14696480000000006,
+    "worst": -0.00303519999999996
+   }
+  },
+  "baseline ring r 70.4 / skirt bore": {
+   "cold": 0.44999999999998863,
+   "tol": 0.21,
+   "80": {
+    "hot": 0.11647295999998863,
+    "worst": -0.09352704000001136
+   },
+   "110": {
+    "hot": -0.06093504000001149,
+    "worst": -0.27093504000001145
+   },
+   "150": {
+    "hot": -0.29747904000001124,
+    "worst": -0.5074790400000112
+   }
+  }
+ },
+ "axial_upstop_hot": [
+  0.33032704,
+  0.03032704
+ ],
+ "spoke": {
+  "x0": 12.867363783220116,
+  "comp": 264.8855066980436,
+  "s_per_N": 3.4265925420343604,
+  "at_r": 33.2890625
+ },
+ "strength": {
+  "weight of cup + carbon, 40 g honeycomb case, x3 shock, 110 C": {
+   "stress": 1.3445949134942832,
+   "defl": 0.2598526820707808,
+   "limit": 12
+  },
+  "weight of cup + carbon, 40 g, long-term, 110 C": {
+   "stress": 0.44819830449809434,
+   "defl": 0.08661756069026026,
+   "limit": 3
+  },
+  "standing on its cup while potting: 10 N hand push, 20 C": {
+   "stress": 11.421975140114535,
+   "defl": 0.5193833464667522,
+   "limit": 16.0
+  },
+  "the same, 20 N": {
+   "stress": 22.84395028022907,
+   "defl": 1.0387666929335044,
+   "limit": 16.0
+  },
+  "drop_on_cup": {
+   "P_break_per_spoke": 14.008085119890708,
+   "energy_J": 0.045862537322092584,
+   "h_break_m": 0.12986334047483455
+  },
+  "tab_pinch_10N_2.0": 4.607142857142857,
+  "tab_pinch_10N_2.5": 2.9485714285714284
+ },
+ "drag_range_N": [
+  1.887100481416289,
+  46.970728341557795
+ ],
+ "bypass": {
+  "0.10_Medium": {
+   "dp": 38.27425384042172,
+   "Lps": 0.019686253558932,
+   "share": 0.0038600497174376466
+  },
+  "0.10_High": {
+   "dp": 70.09231292109742,
+   "Lps": 0.036051781713363006,
+   "share": 0.005007191904633751
+  },
+  "0.45_Medium": {
+   "dp": 38.27425384042172,
+   "Lps": 0.25246909893945557,
+   "share": 0.04950374489008933
+  },
+  "0.45_High": {
+   "dp": 70.09231292109742,
+   "Lps": 0.4623510927098152,
+   "share": 0.0642154295430299
+  },
+  "0.75_Medium": {
+   "dp": 38.27425384042172,
+   "Lps": 0.7218838817755605,
+   "share": 0.14154585917167853
+  },
+  "0.75_High": {
+   "dp": 70.09231292109742,
+   "Lps": 1.3219986245864217,
+   "share": 0.18361092008144747
+  }
+ },
+ "basket_path_Pa": {
+  "Low": 25.02874584932672,
+  "Medium": 38.27425384042172,
+  "High": 70.09231292109742
+ },
+ "life": {
+  "pad 5 discs": {
+   "g": [
+    1.3504686629604585,
+    2.0257029944406875
+   ],
+   "h": [
+    0.4501562209868195,
+    6.752343314802291
+   ],
+   "central": 1.8756509207784144
+  },
+  "honeycomb 64 x 15.5": {
+   "g": [
+    10.820348815717653,
+    17.950809095199794
+   ],
+   "h": [
+    3.6067829385725507,
+    59.83603031733264
+   ],
+   "central": 15.983976617176358
+  }
+ },
+ "temps": [
+  [
+   "frame MJF PA12",
+   "100 to 110 long-term, 150 for minutes (brief 10.5)",
+   110,
+   150
+  ],
+  [
+   "Filtrete media, polypropylene",
+   "shape to about 110 (oven gate), melts about 160 to 165 (PP, recalled)",
+   110,
+   160
+  ],
+  [
+   "Pleatex polyester media",
+   "fibre 120 to 150 (recalled); binder UNCONFIRMED",
+   120,
+   150
+  ],
+  [
+   "DOWSIL 748",
+   "149 (one distributor) to 177 (Dow)",
+   149,
+   177
+  ],
+  [
+   "lip G11, silicone sheet",
+   "200 or more (UNCONFIRMED for 86465K21)",
+   200,
+   200
+  ],
+  [
+   "carbon pad carrier, polyester",
+   "100 to 130 (R12, est.)",
+   100,
+   130
+  ]
+ ],
+ "lip_tip": {
+  "as defined: hinge 2.6 under the ring top, at z -23.6; G11 outer dia 143.6": {
+   "cold nominal": "interference 0.95, fold 49 deg, tip z -25.70 (+1.10 to the bore's end)",
+   "cold worst narrow side (small, cut small, oval 0.2, off centre 0.5)": "no contact (short by 0.05)",
+   "hot nominal (silicone 300, PA12 110 ppm/K)": "interference 2.62, fold 70 deg, tip z -27.33 (-0.53 to the bore's end)",
+   "hot worst (print large, cut large, PA12 150 ppm/K)": "interference 2.93, fold 76 deg, tip z -27.33 (-0.53 to the bore's end)"
+  },
+  "proposal: upper rib flush with the ring top, hinge 1.9 under it (z -22.9); G11 dia 143.6": {
+   "cold nominal": "interference 0.95, fold 49 deg, tip z -25.00 (+1.80 to the bore's end)",
+   "cold worst narrow side (small, cut small, oval 0.2, off centre 0.5)": "no contact (short by 0.05)",
+   "hot nominal (silicone 300, PA12 110 ppm/K)": "interference 2.62, fold 70 deg, tip z -26.63 (+0.17 to the bore's end)",
+   "hot worst (print large, cut large, PA12 150 ppm/K)": "interference 2.93, fold 76 deg, tip z -26.63 (+0.17 to the bore's end)"
+  },
+  "proposal: hinge z -22.9; G11 outer dia 143.2": {
+   "cold nominal": "interference 0.75, fold 45 deg, tip z -24.73 (+2.07 to the bore's end)",
+   "cold worst narrow side (small, cut small, oval 0.2, off centre 0.5)": "no contact (short by 0.25)",
+   "hot nominal (silicone 300, PA12 110 ppm/K)": "interference 2.41, fold 69 deg, tip z -26.42 (+0.38 to the bore's end)",
+   "hot worst (print large, cut large, PA12 150 ppm/K)": "interference 2.72, fold 76 deg, tip z -26.41 (+0.39 to the bore's end)"
+  }
+ }
+}

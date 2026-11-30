@@ -89,13 +89,16 @@ def main(which):
         T.picture(others + cart + [bkn, mesh], out("ch_04_notch_through_glass.png"), 12, 0,
                   "lid on a pan, seen from the side through the glass: the basket's tell-tale notch (8.0 wide) at the centre",
                   centre=(70, 0, -28), half_w=40)
-        T.picture(others + cart + [bkn, mesh], out("ch_05_notch_upturned.png"), -35, 0,
+    if "updown" in which:
+        # the cook's look at the notch with the lid upside down (the rim and the glass left out: they would stand in front)
+        near = [lid[pn] for pn in ("M-C01", "M-C02", "M-H02", "S5") if pn in lid]
+        T.picture(near + cart + [bkn, mesh], out("ch_05_notch_upturned.png"), -55, 0,
                   "lid upside down, basket on: the tell-tale through the notch (grey band = cartridge in)",
-                  centre=(74, 0, -28), half_w=18, below=True)
-        T.picture(others + [bkn, mesh], out("ch_06_notch_no_cartridge.png"), -35, 0,
+                  centre=(74, 0, -28), half_w=22, below=True)
+        T.picture(near + [bkn, mesh], out("ch_06_notch_no_cartridge.png"), -55, 0,
                   "the same, no cartridge in: what the tell-tale shows",
-                  centre=(74, 0, -28), half_w=18, below=True)
+                  centre=(74, 0, -28), half_w=22, below=True)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["cook", "dirty", "clean", "notch"])
+    main(sys.argv[1:] or ["cook", "dirty", "clean", "notch", "updown"])

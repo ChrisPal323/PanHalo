@@ -114,7 +114,7 @@ def spoke(ang):
     top = [(33.25, -14.75), (35.25, -14.75), (38.0, -15.5), (42.0, -15.7), (66.6, -19.08), (66.6, -21.4), (67.25, -21.4)]
     bot = [(67.25, -21.0), (66.6, -21.0), (45.0, -21.0), (33.25, -18.75), (29.5, -18.75), (29.5, -13.75)]
     pts = top + bot[::-1][::-1]
-    pts = [(29.5, -13.75), (33.25, -13.75)] + top[1:5] + [(66.6, -21.0), (45.0, -21.0), (33.25, -18.75), (29.5, -18.75)]
+    pts = [(29.5, -13.75), (33.25, -13.75)] + top[0:5] + [(66.6, -21.0), (45.0, -21.0), (33.25, -18.75), (29.5, -18.75)]
     prof = poly_profile(pts, "sp").revolve()
     # width 2.0 to r 50, then widening linearly to 5.0 at r 64.5
     wed = cq.Solid.makeLoft([cq.Wire.makePolygon([cq.Vector(0, -1.0, -40), cq.Vector(0, 1.0, -40), cq.Vector(0, 1.0, 10),
@@ -168,8 +168,8 @@ fa = {}
 for r in (33.3, 34.0, 35.25, 36.0, 38.0, 40.0, 42.0, 45.0, 50.0):
     zc = under[r] if r in under else None
     if zc is None:
-        iv = probe_z(cap, r, A)
-        zc = min(i[0] for i in iv if i[1] > -25)
+        iv = [i for i in probe_z(cap, r, A) if i[1] > -25]
+        zc = min(i[0] for i in iv) if iv else -13.75
     ztop = min(zc, -13.75) if r < 33.75 else zc
     gross = 2 * pi * r * (ztop - pack_top)
     shell = rect_profile(r - 0.05, r + 0.05, pack_top, ztop).revolve()

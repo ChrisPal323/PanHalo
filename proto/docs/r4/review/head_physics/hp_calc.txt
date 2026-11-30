@@ -1,0 +1,120 @@
+== 1. LATCH (R4_head 3.5): curved bar r 35.7-37.3 (1.6 thick), z 39.5-49.5 (10 high), from 218.4 deg (root) to 180 deg (tooth)
+   flexibility at 60-70 C, tooth free to turn: radial (x) motion 0.498 mm per N of tangential push, tangential 0.195 mm/N
+   sign: + x is INWARD at 180 deg (toward the axis): the bar straightens and pulls the tooth out of its 1.5 deep slot
+   with no grip on the flank the tooth leaves the slot at 3.0 N of push = 0.12 N m (the drum's lock needs up to 1.0-1.3 N m, abuse 5 N m)
+   to hold the tooth at its depth the flank must give a radial force of 0.38 x the push (tooth free to turn)
+   ... and 0.34 x the push if the slot also stops the tooth turning (best case), with a moment 0.6 N mm per N
+   flank's grip with a 5 deg back rake and friction 0.1: up to 0.19 x the push -> tooth SLIPS OUT
+   flank's grip with a 5 deg back rake and friction 0.3: up to 0.40 x the push -> tooth HOLDS
+   1.0 N m (push 26 N): largest stress in the bar 11 MPa if the slot holds the tooth fully; 61 MPa if the tooth is free to turn (definition: 8.2 MPa, pure tension)
+   1.3 N m (push 34 N): largest stress in the bar 14 MPa if the slot holds the tooth fully; 80 MPa if the tooth is free to turn (definition: 8.2 MPa, pure tension)
+   5.0 N m (push 130 N): largest stress in the bar 53 MPa if the slot holds the tooth fully; 306 MPa if the tooth is free to turn (definition: 8.2 MPa, pure tension)
+   radial stiffness of the tooth (23 C, my curved-bar value): 1.30 N/mm; riding on the pad 1.9 mm: 2.5 N; nail release 2.1 mm: 2.7 N, strain 1.68 %
+
+== 2. HARD STOP (3.4): 4 key flanks on 4 stop walls; overlap 1.15 x 5.0 = 5.75 mm2 nominal
+   overlap 1.15: 5 N m -> 131 N: one stop alone 22.7 MPa, two 11.4, four 5.7
+   overlap 0.85: 5 N m -> 131 N: one stop alone 30.7 MPa, two 15.4, four 7.7
+   overlap 0.55: 5 N m -> 131 N: one stop alone 47.5 MPa, two 23.7, four 11.9
+   a stop's stiffness about 1438 N/mm (bearing on 4 mm of nylon, est.): 131 N closes only 0.09 mm; key and stop positions scatter +-0.3 each (MJF), so up to 0.6 mm between stops: ONE stop carries first, a second only after the cap shifts in its 0.3 play
+
+== 3. OVERLAP key over lip (3.2, 3.8): nominal 1.15 = key tip r 38.85 - pad r 37.7
+   nominal sizes, centred, no pinch                                               smallest overlap 1.15 mm
+   radii +-0.15 (diameter +-0.3), cap in its 0.3 play                             smallest overlap 0.55 mm
+   same + 30 N pinch (wall in 0.3, out 0.3 at 90 deg)                             smallest overlap 0.25 mm
+   radii +-0.15, play grows to 0.6 (rim and wall at tolerance), pinch out 0.6     smallest overlap -0.35 mm
+   every surface +-0.3 (the task's rule), play 0.9, pinch out 0.6                 smallest overlap -0.95 mm
+   (the play and the pinch are not both at full value in one direction: a pinch centres the cap along its own axis; the scan still allows it -> pessimistic)
+   likely (RSS of radii 0.15+0.15, offset 0.3 x 0.58, grip-side pinch 0.3 x 0.33): 1.15 - 0.29 = 0.86 mm
+
+== 4. LIFT PLAY (3.6): lip top (cap) against key underside (base) when the plate sits on the tray pads
+   +-0.30  base: key underside to post top, 11.0 mm, MJF
+   +-0.10  board 1.0, FR-4 +-10 %
+   +-0.10  tray pads 1.7, home FDM PETG (0.2 layers)
+   +-0.30  cap: plate underside to lip top, 13.7 mm, MJF
+   worst case +-0.80 mm, likely (RSS) +-0.45 mm; definition: +-0.3 (est.)
+   tight side: 0.45 mm interference -> at the definition's 50 N/mm, 22 N on the pads and the board, cap torque about 0.4 N m (0.3 N m per 0.3 mm)
+   loose side: 0.45 mm of lift play -> the cap (14 g) can tick when shaken; a button press first pushes the whole cap down
+
+== 5. BUTTON (5): pre-travel = pad bottom - switch top, nominal 0.15
+   +-0.30  cap plate thickness 1.0 (the insert hangs from the top face by its cone), MJF
+   +-0.19  cap cone radius +-0.15 over a cone slope 0.8 mm per mm -> axial
+   +-0.12  insert cone (TPU FDM) +-0.1 radius -> axial
+   +-0.10  insert pad length, TPU FDM
+   +-0.10  tray seat pads 1.7, PETG FDM
+   +-0.10  switch height 1.5 (TS-1187A class, est.)
+   +-0.05  switch solder joint
+   pre-travel worst -0.81 to 1.11 mm; likely (RSS) -0.27 to 0.57 mm; definition: -0.3 to +0.6 worst, -0.1 to +0.4 likely; task window 0.05 to 0.3
+   ring stiffness (clamped annular plate with a rigid boss, my evaluation): 4.2 N/mm nominal, 1.4 to 10.5 over E 26-70 and t 0.5-0.7 (definition 4.2; 1.4-10.5)
+   pre-travel -0.81, ring 1.4 N/mm, switch 1.6 N: finger force at the click 2.0 N rests 0.08 into the switch with 1.0 N
+   pre-travel -0.81, ring 4.2 N/mm, switch 1.6 N: finger force at the click 0.0 N rests 0.43 into the switch with 1.6 N: HELD DOWN
+   pre-travel -0.81, ring 10.5 N/mm, switch 1.6 N: finger force at the click 0.0 N rests 0.66 into the switch with 1.6 N: HELD DOWN
+   pre-travel -0.27, ring 1.4 N/mm, switch 1.6 N: finger force at the click 2.0 N rests 0.03 into the switch with 0.3 N
+   pre-travel -0.27, ring 4.2 N/mm, switch 1.6 N: finger force at the click 2.7 N rests 0.06 into the switch with 0.9 N
+   pre-travel -0.27, ring 10.5 N/mm, switch 1.6 N: finger force at the click 4.2 N rests 0.12 into the switch with 1.6 N  (over 4 N)
+   pre-travel -0.27, ring 10.5 N/mm, switch 2.5 N: finger force at the click 5.1 N rests 0.09 into the switch with 1.9 N  (over 4 N)
+   pre-travel +0.05, ring 1.4 N/mm, switch 1.6 N: finger force at the click 2.0 N 
+   pre-travel +0.05, ring 4.2 N/mm, switch 1.6 N: finger force at the click 2.9 N 
+   pre-travel +0.05, ring 10.5 N/mm, switch 1.6 N: finger force at the click 4.7 N   (over 4 N)
+   pre-travel +0.05, ring 10.5 N/mm, switch 2.5 N: finger force at the click 5.6 N   (over 4 N)
+   pre-travel +0.15, ring 1.4 N/mm, switch 1.6 N: finger force at the click 2.2 N 
+   pre-travel +0.15, ring 4.2 N/mm, switch 1.6 N: finger force at the click 3.3 N 
+   pre-travel +0.15, ring 4.2 N/mm, switch 2.5 N: finger force at the click 4.2 N   (over 4 N)
+   pre-travel +0.15, ring 10.5 N/mm, switch 1.6 N: finger force at the click 5.8 N   (over 4 N)
+   pre-travel +0.15, ring 10.5 N/mm, switch 2.5 N: finger force at the click 6.7 N   (over 4 N)
+   pre-travel +0.30, ring 1.4 N/mm, switch 1.6 N: finger force at the click 2.4 N 
+   pre-travel +0.30, ring 4.2 N/mm, switch 1.6 N: finger force at the click 3.9 N 
+   pre-travel +0.30, ring 4.2 N/mm, switch 2.5 N: finger force at the click 4.8 N   (over 4 N)
+   pre-travel +0.30, ring 10.5 N/mm, switch 1.6 N: finger force at the click 7.3 N   (over 4 N)
+   pre-travel +0.30, ring 10.5 N/mm, switch 2.5 N: finger force at the click 8.2 N   (over 4 N)
+   pre-travel +0.57, ring 1.4 N/mm, switch 1.6 N: finger force at the click 2.8 N 
+   pre-travel +0.57, ring 4.2 N/mm, switch 1.6 N: finger force at the click 5.1 N   (over 4 N)
+   pre-travel +0.57, ring 4.2 N/mm, switch 2.5 N: finger force at the click 6.0 N   (over 4 N)
+   pre-travel +0.57, ring 10.5 N/mm, switch 1.6 N: finger force at the click 10.1 N   (over 4 N)
+   pre-travel +0.57, ring 10.5 N/mm, switch 2.5 N: finger force at the click 11.0 N   (over 4 N)
+   pre-travel +1.11, ring 1.4 N/mm, switch 1.6 N: finger force at the click 3.5 N 
+   pre-travel +1.11, ring 1.4 N/mm, switch 2.5 N: finger force at the click 4.4 N   (over 4 N)
+   pre-travel +1.11, ring 4.2 N/mm, switch 1.6 N: finger force at the click 7.4 N   (over 4 N)
+   pre-travel +1.11, ring 4.2 N/mm, switch 2.5 N: finger force at the click 8.3 N   (over 4 N)
+   pre-travel +1.11, ring 10.5 N/mm, switch 1.6 N: finger force at the click 15.8 N   (over 4 N)
+   pre-travel +1.11, ring 10.5 N/mm, switch 2.5 N: finger force at the click 16.7 N   (over 4 N)
+   with a softer ring of 2.0 N/mm (t 0.47 at E 45): RSS window -0.27..0.57 gives 2.1..3.2 N (1.6 N switch); at -0.27 it rests 0.03 into the switch with 0.5 N (not held)
+   ring strain at the clamp (est., 1.5 x the mean): 3.6 % at 0.4 mm of travel, 8.9 % at 1.0 mm: TPU fatigue no issue (several hundred % at break)
+   creep at 60 C: the ring is loaded only while pressed (or while it rests on the switch, < 1.6 N): relaxation moves it OFF the switch: safe direction
+   30 N press: pad on the switch (switch stop rating UNCONFIRMED), board bends 0.4-0.7 mm (my plate formula), pad stress 30/12.6 = 2.4 MPa in TPU
+
+== 6. TOP PLATE over the lit arcs: with the light definition's slots (M-1) the plate is NOT joined to the wall over 3 x 70 deg
+   30 N with a finger at r 36 (last pads at r 31.5): plate cantilever 4.5 mm, width 19 mm -> 0.58 mm down at 60-70 C (definition: 'spans 5.5 mm, stiff')
+   it lands on the tray's inner wall and baffles after 0.3 (foil 0.1 + 0.2): LEDs (top 53.0) keep about 0.5 - 0.3 = 0.2 mm under the press; nothing breaks
+
+== 7. LIFT 45 N (shock included) through the cap (3.7)
+   overlap 1.15, 4 keys: 11.2 N per key, lever to the skin 1.32 mm; skin bending if it alone carried it 18 MPa; with the definition's stop-wall help (peak 0.57 of it) 10.3 MPa; bearing 1.3 MPa
+   overlap 1.15, 2 keys: 22.5 N per key, lever to the skin 1.32 mm; skin bending if it alone carried it 36 MPa; with the definition's stop-wall help (peak 0.57 of it) 20.5 MPa; bearing 2.5 MPa
+   overlap 0.55, 4 keys: 11.2 N per key, lever to the skin 1.62 mm; skin bending if it alone carried it 22 MPa; with the definition's stop-wall help (peak 0.57 of it) 12.6 MPa; bearing 2.6 MPa
+   overlap 0.55, 2 keys: 22.5 N per key, lever to the skin 1.62 mm; skin bending if it alone carried it 44 MPa; with the definition's stop-wall help (peak 0.57 of it) 25.2 MPa; bearing 5.3 MPa
+   limit 12 MPa (shock, 110 C). The 0.8 skin is under R1's 1.0 mm MJF wall (brief 10.15: no wall under the process minimum)
+
+== 8. HEIGHT (2): nominal 54.6 + 73.0 = 127.6
+   upper-lid tolerances that add height: [0.1, 0.3, 0.3, 0.3, 0.1, 0.3, 0.3] = 1.70; with the design glass +3.5: 132.80 mm (limit 133.0); with the PETG tray at +-0.1: 132.60
+   not in the definition's sum: bow of the 80 mm MJF plate (R1: flats over about 100 mm bow 0.3-0.8; an 80 mm cup much less, est. 0.1): 132.9
+
+== 9. POCKET HEAT: architecture 5.9 Medium: 53 C, 0.32 W own + 0.51 W from the neck (13.9 mW/K from a 90 C fan board)
+   sponge k 0.05 W/m K, air 0.2 mm: layer 10.9 K/W (aerogel 22.4), path 16.6 mW/K -> Medium 53.4 C (+0.36 K)
+   sponge k 0.05 W/m K, air 0.2 mm: layer 10.9 K/W (aerogel 22.4), path 16.6 mW/K -> Low 56.3 C (+0.33 K)
+   sponge k 0.08 W/m K, air 0.2 mm: layer 8.1 K/W (aerogel 22.4), path 17.4 mW/K -> Medium 53.5 C (+0.47 K)
+   sponge k 0.08 W/m K, air 0.2 mm: layer 8.1 K/W (aerogel 22.4), path 17.4 mW/K -> Low 56.4 C (+0.43 K)
+   sponge k 0.10 W/m K, air 0.2 mm: layer 7.1 K/W (aerogel 22.4), path 17.7 mW/K -> Medium 53.5 C (+0.51 K)
+   sponge k 0.10 W/m K, air 0.2 mm: layer 7.1 K/W (aerogel 22.4), path 17.7 mW/K -> Low 56.5 C (+0.47 K)
+   sponge k 0.10 W/m K, air 0.0 mm: layer 3.8 K/W (aerogel 22.4), path 18.8 mW/K -> Medium 53.7 C (+0.66 K)
+   sponge k 0.10 W/m K, air 0.0 mm: layer 3.8 K/W (aerogel 22.4), path 18.8 mW/K -> Low 56.6 C (+0.61 K)
+   head's loss to the air 0.25 W/K checked: top 5.0e-3 m2 x 24.7 + side 4.4e-3 x 10.6 + radiation 9.4e-3 x 7.3 = 0.24 W/K
+
+== 10. THERMAL GROWTH 20 -> 70 C (CTE PA12 1.0e-4, PETG 0.65e-4, FR-4 0.16e-4, TPU 1.8e-4 /K, est.)
+   cap bore r 38.5 vs board edge r 37.3       gap grows by +0.159 mm
+   cap bore vs USB socket (metal on FR-4)     gap grows by +0.160 mm
+   cap bore vs PETG tray floor r 38.2         gap grows by +0.067 mm
+   TPU insert rim r 12 in the PA12 cone       gap grows by -0.048 mm
+   cap and base are the same nylon at nearly the same temperature: their fits do not change. Every radial gap to the board, socket and tray OPENS when hot.
+   TPU insert: 0.04 mm tighter in its cone; misfit strain 0.75 % against a buckling strain of the ring about 3.9 %: no snap-through, pre-travel shift < 0.02
+
+== 11. M2 INSERT next to the post's flat (6): hole 3.3, flat leaves 0.82 mm of nylon
+   the knurl of an M2 heat-set insert stands about 0.25-0.35 proud of the hole radius (est.: knurl dia about 3.9 for a 3.3 hole): the melt zone reaches 0.82 - 0.3 = about 0.5 mm from the flat: the flat bulges 0.1-0.3 (est.) into the 0.3 path of the cap's pads

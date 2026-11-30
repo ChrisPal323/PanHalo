@@ -1,0 +1,39 @@
+r4 hub built from the definition's parameter block: valid True, volume 15915 mm3
+
+G1  ball (dia 2.5, free stand-out 0.8 below the boss face z 4.15) against the hub, drum at its locked height
+    phi = degrees still to turn (30 = entry, 0 = locked). Clearance > 0: ball free; < 0: ball pushed in by that much
+  block at 90 deg
+    flush (definition)                           free turn (phi 10.6 to 30): least clearance +0.20 mm at phi 28.5; on the track (phi 0.5 to 3): -0.35; locked (phi 0): -0.35
+    flush, boss face printed 0.3 low             free turn (phi 10.6 to 30): least clearance -0.06 mm at phi 25.5; on the track (phi 0.5 to 3): -0.65; locked (phi 0): -0.65
+    rigid: half a turn in (0.35)                 free turn (phi 10.6 to 30): least clearance -0.10 mm at phi 25.5; on the track (phi 0.5 to 3): -0.70; locked (phi 0): -0.70
+    rigid, boss face printed 0.15 low (likely)   free turn (phi 10.6 to 30): least clearance -0.23 mm at phi 19.0; on the track (phi 0.5 to 3): -0.85; locked (phi 0): -0.85
+  block at 205 deg
+    flush (definition)                           free turn (phi 10.6 to 30): least clearance +0.20 mm at phi 22.0; on the track (phi 0.5 to 3): -0.35; locked (phi 0): -0.35
+    flush, boss face printed 0.3 low             free turn (phi 10.6 to 30): least clearance -0.06 mm at phi 28.0; on the track (phi 0.5 to 3): -0.65; locked (phi 0): -0.65
+    rigid: half a turn in (0.35)                 free turn (phi 10.6 to 30): least clearance -0.10 mm at phi 28.0; on the track (phi 0.5 to 3): -0.70; locked (phi 0): -0.70
+    rigid, boss face printed 0.15 low (likely)   free turn (phi 10.6 to 30): least clearance -0.23 mm at phi 20.5; on the track (phi 0.5 to 3): -0.85; locked (phi 0): -0.85
+    (the definition's J10 'free tip above the ramp's edge 0.4 or more' is measured on the ball's axis only)
+
+G2  plunger body end (dia 4.0) against the hub, rigid setting (body end 0.35 below the boss face), free turn phi 11 to 30
+    nominal print                  least distance +0.100 mm (negative = common volume in mm3)
+    boss face 0.15 low (likely)    least distance -0.023 mm (negative = common volume in mm3)
+    boss face 0.3 low (worst)      least distance -0.232 mm (negative = common volume in mm3)
+
+G3  hub spanner M-X06a as described in R4_joint 8.3 (plate 2.0, opening dia 96, notches to r 59.3, 23 deg at 90, 17 at 205 and 330)
+    plate z 3.10 to 5.10: common volume with the r4 hub 5.71 mm3
+    plate z 3.40 to 5.40: common volume with the r4 hub 2.86 mm3
+    plate z 3.70 to 5.70: common volume with the r4 hub 0.00 mm3
+    plate z 3.75 to 5.75: common volume with the r4 hub 0.00 mm3
+    with the notches widened to 21 deg between r 47 and 51.8 (clear of the 20 deg tongues), plate at z 3.10: 0.00 mm3
+    lug underside z 5.30: a plate resting at z 3.70 has its top at 5.70, above the lug underside, but outside the lugs' arcs
+
+G4  glass top z (design sphere R172) and the lip
+    glass top at r 53.0: z -2.104
+    glass top at r 54.0: z -2.431
+    glass top at r 54.3: z -2.531
+    glass top at r 55.9: z -3.072
+    lip edge z -2.472 (r 55.9); gasket foot at r 54.0 z -2.431: hidden by 0.041 mm at eye level
+    hub seated 0.00 higher (gasket G1 thicker / less squeezed): gasket edge visible below the lip: 0.00 mm; with G1 cut to r 53.0: 0.00 mm
+    hub seated 0.10 higher (gasket G1 thicker / less squeezed): gasket edge visible below the lip: 0.06 mm; with G1 cut to r 53.0: 0.00 mm
+    hub seated 0.28 higher (gasket G1 thicker / less squeezed): gasket edge visible below the lip: 0.24 mm; with G1 cut to r 53.0: 0.00 mm
+    hub seated 0.39 higher (gasket G1 thicker / less squeezed): gasket edge visible below the lip: 0.35 mm; with G1 cut to r 53.0: 0.02 mm

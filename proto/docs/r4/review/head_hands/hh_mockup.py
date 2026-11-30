@@ -24,7 +24,8 @@ WHITE = (0.93, 0.93, 0.90, 1.0)      # white PETG window
 DRUM = (0.20, 0.20, 0.21, 1.0)
 METAL = (0.75, 0.75, 0.78, 1.0)
 GREEN = (0.05, 0.05, 0.06, 1.0)      # head board: black mask
-CTX = "/tmp/claude-0/-home-user-PanHalo/80a5c16f-7489-518b-8071-7e48a3ca7124/scratchpad/ctx"
+import tempfile  # noqa: E402
+CTX = os.path.join(tempfile.gettempdir(), "hh_ctx")   # written by hh_context.py
 LOG = []
 
 

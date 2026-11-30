@@ -1,10 +1,13 @@
 """Writes the r3 drum and drum top (context for hh_mockup.py) as BREP files into the scratch folder CTX of hh_mockup.py. Run once: python3 hh_context.py"""
 import sys, os, time
-sys.path.insert(0, "/home/user/PanHalo/proto/cad/p1"); sys.path.insert(0, "/home/user/PanHalo/proto/cad/p1/review")
+import tempfile
+CAD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "cad", "p1"))
+sys.path[:0] = [CAD, os.path.join(CAD, "review")]
+os.chdir(CAD)
 import r4_tools as T
 t=time.time()
 parts, D = T.build(["puck_top","puck_drum"])
-out="/tmp/claude-0/-home-user-PanHalo/80a5c16f-7489-518b-8071-7e48a3ca7124/scratchpad/ctx"
+out = os.path.join(tempfile.gettempdir(), "hh_ctx")   # CTX of hh_mockup.py
 os.makedirs(out, exist_ok=True)
 for p in parts:
     if p.shape is None: continue

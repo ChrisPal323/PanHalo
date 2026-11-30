@@ -1,0 +1,21 @@
+head board: 122 sub-shapes; bbox z 46.20..53.40
+board-like sub-shapes (width > 60): E1 board black mask  r 37.30 z 50.90-51.90
+USB-C socket E1-J4 USB4105-GF-A: x -4.47..4.47 y 30.60..37.95 z 47.59..50.90; nose corner radius 38.212
+tallest parts on the top face:
+  E1-SW1 USER BUTTON         top z 53.40  centre r 0.00
+  E1-L1 2.2uH                top z 53.10  centre r 25.01
+  E1-D1 WHITE                top z 53.00  centre r 36.10
+  E1-D2 AMBER                top z 53.00  centre r 36.10
+  E1-D3 WHITE                top z 53.00  centre r 36.10
+  E1-D4 WHITE                top z 53.00  centre r 36.10
+LEDs on r 36.1: 18, angles [6.0, 18.0, 30.0, 150.0, 162.0, 174.0, 186.0, 198.0, 210.0, 240.0, 249.0, 264.0, 276.0, 288.0, 300.0, 330.0, 342.0, 354.0]; top z 53.00
+pack: x -20.50..33.50 y -17.25..17.25 z 39.56..50.06
+socket nose vs cap wall, nominal bore r 38.5, centred                                   distance 0.288 mm, overlap 0.000 mm3
+socket nose vs cap wall, bore -0.15 (diameter -0.3), centred                            distance 0.138 mm, overlap 0.000 mm3
+socket nose vs cap wall, bore r 38.5, cap 0.3 toward the back (play to the base rim)    distance 0.586 mm, overlap 0.000 mm3
+socket nose vs cap wall, bore -0.15 and 0.3 toward the back                             distance 0.436 mm, overlap 0.000 mm3
+socket nose vs cap wall, bore -0.15, 0.3 toward the back, board 0.2 back (2.4 holes on M2) distance 0.634 mm, overlap 0.000 mm3
+latch: root section centre (-28.60, -22.67), tooth face centre (-38.45, 0.00); force along +y; lever about the root 9.85 mm
+latch bar: arc length 24.5 mm, sagitta of the arc 2.03 mm
+latch bar mock solid volume 391.4 mm3 (1.6 x 10 x 24.5 = 391.4)
+latch bar to pack: 8.95 mm

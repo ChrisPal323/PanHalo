@@ -6,17 +6,17 @@ A. PRESSURE LOSS, clean, air at 95 C
   pad stack 15.5 mm at Medium, solidity 0.065, fibres 100 um: 153 Pa
   pad stack 15.5 mm at Medium, solidity 0.065, fibres 50 um: 417 Pa
   Low    mesh 40 (open 0.37, Re 37): 6.5 Pa a disc, 8.8 on the grid; definition takes 9.4 for both
-         pad stack 5 x 3.2 -> 15.5 mm (Davies): 99 / 308 / 777 Pa (fibres 100 / 50 / 30 um); definition 6 (3 to 12)
+         pad stack 5 x 3.2 -> 15.5 mm (Davies): 32 / 103 / 295 Pa (solidity 3 % / 6.5 % / 6.5 %, fibres 100 / 100 / 50 um); definition 6 (3 to 12)
          pack Filtrete 18.6 (20 Pa media: 23.9), Pleatex 14.3; honeycomb 9.5
-         TOTAL first build (pads): 133 / 342 / 811 Pa; first build with honeycomb 43; product 39;  r3 basis clean 60, filter due 105
+         TOTAL first build (pads): 66 / 137 / 328 Pa; first build with honeycomb 43; product 39;  r3 basis clean 60, filter due 105
   Medium mesh 40 (open 0.37, Re 47): 9.8 Pa a disc, 13.2 on the grid; definition takes 12.0 for both
-         pad stack 5 x 3.2 -> 15.5 mm (Davies): 146 / 436 / 1069 Pa (fibres 100 / 50 / 30 um); definition 8 (4 to 15)
+         pad stack 5 x 3.2 -> 15.5 mm (Davies): 47 / 153 / 417 Pa (solidity 3 % / 6.5 % / 6.5 %, fibres 100 / 100 / 50 um); definition 8 (4 to 15)
          pack Filtrete 24.1 (20 Pa media: 30.9), Pleatex 18.7; honeycomb 12.2
-         TOTAL first build (pads): 194 / 483 / 1116 Pa; first build with honeycomb 59; product 54;  r3 basis clean 76, filter due 135
+         TOTAL first build (pads): 94 / 200 / 464 Pa; first build with honeycomb 59; product 54;  r3 basis clean 76, filter due 135
   High   mesh 40 (open 0.37, Re 66): 17.3 Pa a disc, 23.5 on the grid; definition takes 16.9 for both
-         pad stack 5 x 3.2 -> 15.5 mm (Davies): 261 / 732 / 1721 Pa (fibres 100 / 50 / 30 um); definition 11 (6 to 21)
+         pad stack 5 x 3.2 -> 15.5 mm (Davies): 84 / 272 / 701 Pa (solidity 3 % / 6.5 % / 6.5 %, fibres 100 / 100 / 50 um); definition 11 (6 to 21)
          pack Filtrete 35.0 (20 Pa media: 44.6), Pleatex 27.4; honeycomb 17.2
-         TOTAL first build (pads): 336 / 808 / 1797 Pa; first build with honeycomb 93; product 85;  r3 basis clean 109, filter due 191
+         TOTAL first build (pads): 160 / 347 / 777 Pa; first build with honeycomb 93; product 85;  r3 basis clean 109, filter due 191
 
 B. FLOW AREAS
   carbon face (bore dia 64.5) 32.67 cm2 (r3 33.65: -2.9 %); floor grid open 27.26; top grid open 26.73 (incl. the 0.25 ring round it)
@@ -61,8 +61,8 @@ F. WHAT HOLDS THE CARTRIDGE
   lip normal force cold 6.3 to 47.0 N (50A to 70A, all cold cases); drag 1.9 to 47.0 N (mu 0.3 greasy to 1.0 dry silicone on anodise)
   basket off, lid upright: weight 0.46 N against the drag: 4 to 102 times
   basket off, lid upright: weight 0.60 N against the drag: 3 to 78 times
-  Medium: up-force on the first-build cartridge 1.84 N (pack 24 Pa on 141 cm2 + carbon stack 459 Pa on 32.7 cm2), weight 0.46 N
-  High: up-force on the first-build cartridge 3.02 N (pack 35 Pa on 141 cm2 + carbon stack 773 Pa on 32.7 cm2), weight 0.46 N
+  Medium: up-force on the first-build cartridge 0.91 N (pack 24 Pa on 141 cm2 + carbon stack 176 Pa on 32.7 cm2), weight 0.46 N
+  High: up-force on the first-build cartridge 1.51 N (pack 35 Pa on 141 cm2 + carbon stack 312 Pa on 32.7 cm2), weight 0.46 N
   flange 0.10 off the ledge: bypass of slots + mesh (38 / 70 Pa) through the notch: 0.02 L/s (0.4 %) at Medium, 0.04 L/s (0.5 %) at High
   flange 0.45 off the ledge: bypass of slots + mesh (38 / 70 Pa) through the notch: 0.25 L/s (5.0 %) at Medium, 0.46 L/s (6.4 %) at High
   flange 0.75 off the ledge: bypass of slots + mesh (38 / 70 Pa) through the notch: 0.72 L/s (14.2 %) at Medium, 1.32 L/s (18.4 %) at High
@@ -93,3 +93,21 @@ H. TEMPERATURES (air at the cartridge: induction 87 to 104 C, baseline; gas medi
   DOWSIL 748                       limit 149 (one distributor) to 177 (Dow)                           induction margin  +45 K; gas  +11 K
   lip G11, silicone sheet          limit 200 or more (UNCONFIRMED for 86465K21)                       induction margin  +96 K; gas  +34 K
   carbon pad carrier, polyester    limit 100 to 130 (R12, est.)                                       induction margin   -4 K; gas  -36 K
+
+C2. LIP TIP HEIGHT, cartridge at its up stop (ring top on the roof z -21.0: pushed home, held by the lip, lifted by the suction);
+    straight strip hinged at the lower rib's edge; the bore's cylinder ends at z -26.80 (measured in cp_geom.py)
+  as defined: hinge 2.6 under the ring top, at z -23.6; G11 outer dia 143.6
+     cold nominal                                                           interference 0.95, fold 49 deg, tip z -25.70 (+1.10 to the bore's end)
+     cold worst narrow side (small, cut small, oval 0.2, off centre 0.5)    no contact (short by 0.05)
+     hot nominal (silicone 300, PA12 110 ppm/K)                             interference 2.62, fold 70 deg, tip z -27.33 (-0.53 to the bore's end)
+     hot worst (print large, cut large, PA12 150 ppm/K)                     interference 2.93, fold 76 deg, tip z -27.33 (-0.53 to the bore's end)
+  proposal: upper rib flush with the ring top, hinge 1.9 under it (z -22.9); G11 dia 143.6
+     cold nominal                                                           interference 0.95, fold 49 deg, tip z -25.00 (+1.80 to the bore's end)
+     cold worst narrow side (small, cut small, oval 0.2, off centre 0.5)    no contact (short by 0.05)
+     hot nominal (silicone 300, PA12 110 ppm/K)                             interference 2.62, fold 70 deg, tip z -26.63 (+0.17 to the bore's end)
+     hot worst (print large, cut large, PA12 150 ppm/K)                     interference 2.93, fold 76 deg, tip z -26.63 (+0.17 to the bore's end)
+  proposal: hinge z -22.9; G11 outer dia 143.2
+     cold nominal                                                           interference 0.75, fold 45 deg, tip z -24.73 (+2.07 to the bore's end)
+     cold worst narrow side (small, cut small, oval 0.2, off centre 0.5)    no contact (short by 0.25)
+     hot nominal (silicone 300, PA12 110 ppm/K)                             interference 2.41, fold 69 deg, tip z -26.42 (+0.38 to the bore's end)
+     hot worst (print large, cut large, PA12 150 ppm/K)                     interference 2.72, fold 76 deg, tip z -26.41 (+0.39 to the bore's end)

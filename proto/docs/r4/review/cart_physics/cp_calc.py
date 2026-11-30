@@ -80,9 +80,9 @@ rows = {}
 for lab, q in Q.items():
     mesh1, a_m, re_m = wieghardt(q, face_c)
     mesh1_g = wieghardt(q, grid_open)[0]          # the disc lying on the floor grid sees the grid's open area (upper bound)
-    pads_lo = davies(q, face_c, 15.5, alphas[0], 100)
-    pads_mid = davies(q, face_c, 15.5, sum(alphas) / 2, 50)
-    pads_hi = davies(q, face_c, 15.5, alphas[1], 30)
+    pads_lo = davies(q, face_c, 15.5, 0.03, 100)          # most open plausible: solidity 3 %, coarse 100 um fibres
+    pads_mid = davies(q, face_c, 15.5, 0.065, 100)        # solidity from the pad's mass, coarse fibres
+    pads_hi = davies(q, face_c, 15.5, 0.065, 50)          # solidity from the pad's mass, 50 um fibres
     rows[lab] = dict(
         pack_filtrete=pack(15, q, fr_sp), pack_filtrete_hi=pack(20, q, fr_sp), pack_pleatex=pack(11, q, fr_sp),
         mesh_one=mesh1, mesh_one_on_grid=mesh1_g, mesh_two=mesh1 + mesh1_g,
@@ -96,7 +96,7 @@ for lab, q in Q.items():
     r["first_build_honey"] = r["pack_filtrete"] + r["mesh_two"] + r["honey_64x15p5"]
     pr("  %-6s mesh 40 (open %.2f, Re %.0f): %.1f Pa a disc, %.1f on the grid; definition takes %.1f for both" % (
         lab, a_m, re_m, mesh1, mesh1_g, r["def_closing_two"]))
-    pr("         pad stack 5 x 3.2 -> 15.5 mm (Davies): %.0f / %.0f / %.0f Pa (fibres 100 / 50 / 30 um); definition %.0f (%.0f to %.0f)" % (
+    pr("         pad stack 5 x 3.2 -> 15.5 mm (Davies): %.0f / %.0f / %.0f Pa (solidity 3 %% / 6.5 %% / 6.5 %%, fibres 100 / 100 / 50 um); definition %.0f (%.0f to %.0f)" % (
         r["pads"][0], r["pads"][1], r["pads"][2], r["def_pads"][1], r["def_pads"][0], r["def_pads"][2]))
     pr("         pack Filtrete %.1f (20 Pa media: %.1f), Pleatex %.1f; honeycomb %.1f" % (
         r["pack_filtrete"], r["pack_filtrete_hi"], r["pack_pleatex"], r["honey_64x15p5"]))
@@ -349,4 +349,30 @@ TT = [("frame MJF PA12", "100 to 110 long-term, 150 for minutes (brief 10.5)", 1
 for nm, lim, lo, hi in TT:
     pr("  %-32s limit %-60s induction margin %+4.0f K; gas %+4.0f K" % (nm, lim, lo - 104, hi - 166))
 N["temps"] = TT
+json.dump(N, open(os.path.join(HERE, "cp_calc.json"), "w"), indent=1, default=str)
+
+# ============================================================ C2. the lip's tip against the end of the bore (z -26.80, measured on the r3 cap)
+pr("\nC2. LIP TIP HEIGHT, cartridge at its up stop (ring top on the roof z -21.0: pushed home, held by the lip, lifted by the suction);\n    straight strip hinged at the lower rib's edge; the bore's cylinder ends at z -26.80 (measured in cp_geom.py)")
+BORE_END = -26.80
+tipz = {}
+for lab, hz, ro in (("as defined: hinge 2.6 under the ring top, at z -23.6; G11 outer dia 143.6", -23.6, 71.8),
+                    ("proposal: upper rib flush with the ring top, hinge 1.9 under it (z -22.9); G11 dia 143.6", -22.9, 71.8),
+                    ("proposal: hinge z -22.9; G11 outer dia 143.2", -22.9, 71.6)):
+    row = {}
+    for case, rb, rt, R, dz in (("cold nominal", 69.0, ro, 70.85, 0.0),
+                                ("cold worst narrow side (small, cut small, oval 0.2, off centre 0.5)", 68.09, ro - 0.3 - 0.2 - 0.5 + 0.0, 70.85, 0.0),
+                                ("hot nominal (silicone 300, PA12 110 ppm/K)", 69.0 * (1 + ALPHA_PA * DT), ro * (1 + ALPHA_SI * DT), 70.85 * (1 + ALPHA_AL * DT), 0.0),
+                                ("hot worst (print large, cut large, PA12 150 ppm/K)", 69.21 * (1 + 150e-6 * DT), (ro + 0.3) * (1 + ALPHA_SI * DT), 70.85 * (1 + ALPHA_AL * DT), 0.0)):
+        L, span = rt - rb, R - rb
+        if L <= span:
+            row[case] = "no contact (short by %.2f)" % (span - L)
+            continue
+        th = acos(span / L)
+        z = hz + dz - L * sin(th)
+        row[case] = "interference %.2f, fold %.0f deg, tip z %.2f (%+.2f to the bore's end)" % (rt - R, degrees(th), z, z - BORE_END)
+    tipz[lab] = row
+    pr("  " + lab)
+    for k, v in row.items():
+        pr("     %-70s %s" % (k, v))
+N["lip_tip"] = tipz
 json.dump(N, open(os.path.join(HERE, "cp_calc.json"), "w"), indent=1, default=str)

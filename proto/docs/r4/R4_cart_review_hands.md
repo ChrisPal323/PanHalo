@@ -18,11 +18,13 @@ How I checked:
 
 The cartridge answers the founder's main wish well: one throw-away unit, no glass fibre, no tool and no sealant at a
 change, wrong way up impossible, carbon closed in for good, cheaper than r3's machined frame. From the dirty side, in
-the upturned lid, it looks like an orderly panel filter (`ch_01`). What a person does with it has four real problems:
-the cup wedges if the cartridge is pulled out by one tab (F2); the spokes break under the most natural hand action,
-pressing the middle (F3); the first step of every change, pulling the basket off, needs a grip a greasy hand does not
-have (F5); and the tell-tale notch is a cut in a finished metal part for a weak signal (F4). The two files still give
-the founder two different cartridges to make (F6). None needs the cap to change.
+the upturned lid, it looks like an orderly panel filter (`ch_01`). What a person sees and does with it has four real
+problems: the tell-tale notch is a cut in a finished metal part, seen through the glass from the side with the red
+cord in it, for a weak signal (F4, the one BLOCKER: the founder rejected r3 for exactly this kind of look); the cup
+wedges if the cartridge is pulled out by one tab (F2); the spokes break under the most natural hand action, pressing
+the middle (F3); and the first step of every change, pulling the basket off, needs a grip a greasy hand does not have
+(F5). The two files still give the founder two different cartridges to make (F6). None of the changes needs the cap
+to change.
 
 ## 2. The founder's sentences, one by one
 
@@ -47,7 +49,7 @@ product cartridge (PBT, moulded lip); one colour in both files (see F4).
 **F2 MAJOR. Pulled out by one tab, the cup wedges in the chimney.** The cup slides in the chimney with 0.5 mm a side
 over 18.7 mm. A pull that is off the axis by more than L / (2 mu) jams it like a drawer: 31 mm dry (mu 0.3, est.),
 62 mm greasy (mu 0.15), less as the cup comes out (8 to 17 mm at 5 mm engaged). A tab is 68.5 mm off the axis: **a
-one-tab pull always wedges** once the cartridge has tilted 3.1 degrees (one tab 7.3 mm higher than the other). The
+one-tab pull always wedges** (rigid-body friction model, est.) once the cartridge has tilted 3.1 degrees (one tab 7.3 mm higher than the other). The
 lip lets go after 3 mm (1.3 degrees), so a one-handed lift reaches the wedge every time. The cook then yanks, and the
 yank goes through the spokes (F3). *Change:* (a) the guide says "a thumb and finger on each tab, both hands, lift
 straight"; (b) a 0.5 x 45 degree chamfer on the cup's outer top edge (wall 1.0 keeps 0.5 flat) so a tilted cup slides
@@ -65,11 +67,13 @@ then loses 0.36 instead of 0.24 cm2, -1.5 % against r3, inside the 2 % rule (est
 the spokes' feet inside the cup stay 2.0, so the -3.9 % row does not move; (b) the steps say "drop it in, do not press
 the middle; the basket pushes it home" (the definition already allows this, 3).
 
-**F4 MAJOR. The tell-tale notch looks like a fault and tells little.** An 8.0 x 8.5 mm slot through the 1.0 wall of
-an otherwise round machined basket, at one place only, is the "orphan or cut-off feature" of brief 10.14 item 5. From
-outside through the glass (`ch_04`) [observation: see the picture note at the end of this section]. Upside down
-(`ch_05`, `ch_06`) the signal is a grey band 8 x 3.5 mm against the black skirt and the red cord; it must be looked
-for, and the definition says so itself (10.5 item 6). It costs a change to M-K01 (if the r3 basket has been ordered, a
+**F4 BLOCKER. The tell-tale notch looks like a fault, is seen from outside, and tells little.** An 8.0 x 8.5 mm slot through the 1.0 wall of
+an otherwise round machined basket, at one place only, is the "orphan or cut-off feature" of brief 10.14 item 5.
+**It is seen from outside:** `ch_04` looks at the lid on a pan from the side, 12 degrees above level, through the
+glass (the basket's rim at z -22.5 to -31 is 40 mm above the pan's rim, so nothing hides it): a dark square gap in the
+light basket rim with a **red stripe** (the cord S5) and a grey patch in it, right under the cap. The founder will see
+it in the STEP at once and read it as a damaged part. Upside down (`ch_05`, `ch_06`) the signal is a grey band
+8 x 3.5 mm behind the cord; it must be looked for, and the definition says so itself (10.5 item 6). It costs a change to M-K01 (if the r3 basket has been ordered, a
 re-machine) and it needs the flange rim, which closes the old fingernail slot to 0.5 mm (F12). Meanwhile the real
 signal is already there: with the basket off, a cream 134 mm pleated disc (`ch_01`) against a black cap and a 67 mm
 hole. *Change:* delete the notch and the flange rim; the basket stays exactly r3; the frame may then be dyed black like
@@ -156,7 +160,10 @@ with the fold tops because in r3 the cap was 0.06 mm above the pack at r 68. In 
 cap's underside is 2.9 mm above it (r 64.5: 3.2 mm). *Change:* allow the fillet to stand up to 1.0 mm proud; it is
 quicker and seals better.
 
-[notch picture note]
+Pictures, looked at: `ch_01` upturned lid, basket off (the dirty face reads as an orderly filter; the tabs read as two
+small stubs; the red cord shows all round as in r3); `ch_02`, `ch_03` the cartridge in the hand; `ch_04` the notch
+through the glass; `ch_05`, `ch_06` the notch upside down, with and without a cartridge. In the mock-up the pitch beads
+are drawn as neat 2.5 mm strips and the clean-face potting is not drawn.
 
 ## 4. Walk-throughs, first person
 

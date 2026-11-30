@@ -28,17 +28,27 @@ plug stops seen at r 32.5 (angle, bottom z): [(35, 5.75), (155, 5.75), (275, 5.7
   basket at z -28.00: material at r [(73.65, 74.65)]
   basket at z -26.00: material at r [(73.65, 74.65)]
   basket at z -24.00: material at r [(73.65, 74.65)]
-mock frame valid: True solids: 2 volume 16.7 cm3
-mock frame nominal                  distance / overlap: {'M-C01': (0.4, 0.0), 'M-K01': (0.05, 0.0), 'M-H02': (2.25, 0.0), 'M-H01': (2.2, 0.0), 'M-C02': (2.01, 0.0), 'S5': (1.335, 0.0), 'BP-28': (18.96, 0.0)}
-mock frame at its up stop (+0.40)   distance / overlap: {'M-C01': (0.0, 0.0), 'M-K01': (0.45, 0.0), 'M-H02': (2.25, 0.0), 'M-H01': (2.2, 0.0), 'M-C02': (1.62, 0.0), 'S5': (0.936, 0.0), 'BP-28': (18.976, 0.0)}
-mock frame on the ledge (-0.05)     distance / overlap: {'M-C01': (0.45, 0.0), 'M-K01': (0.0, 0.0), 'M-H02': (2.25, 0.0), 'M-H01': (2.2, 0.0), 'M-C02': (2.059, 0.0), 'S5': (1.385, 0.0), 'BP-28': (18.959, 0.0)}
-Traceback (most recent call last):
-  File "/home/user/PanHalo/proto/docs/r4/review/cart_physics/cp_geom.py", line 155, in <module>
-    sp_d = min(s.distance(cap) for s in spokes)
-  File "/home/user/PanHalo/proto/docs/r4/review/cart_physics/cp_geom.py", line 155, in <genexpr>
-    sp_d = min(s.distance(cap) for s in spokes)
-               ~~~~~~~~~~^^^^^
-  File "/usr/local/lib/python3.13/site-packages/cadquery/occ_impl/shapes.py", line 1559, in distance
-    return dist_calc.Value()
-           ~~~~~~~~~~~~~~~^^
-OCP.OCP.StdFail.StdFail_NotDone: BRepExtrema_DistShapeShape::Value: There's no solution 
+mock frame valid: False solids: 2 volume 17.8 cm3
+mock frame nominal                  distance / overlap: {'M-C01': (0.4, 0.0), 'M-K01': (0.05, 0.0), 'M-H02': (2.25, 0.0), 'M-H01': (2.2, 0.0), 'M-C02': (2.01, 0.0), 'S5': (1.335, 0.0), 'BP-28': (14.036, 0.0)}
+mock frame at its up stop (+0.40)   distance / overlap: {'M-C01': (0.0, 0.0), 'M-K01': (0.45, 0.0), 'M-H02': (2.25, 0.0), 'M-H01': (2.2, 0.0), 'M-C02': (1.62, 0.0), 'S5': (0.936, 0.0), 'BP-28': (14.436, 0.0)}
+mock frame on the ledge (-0.05)     distance / overlap: {'M-C01': (0.45, 0.0), 'M-K01': (0.0, 0.0), 'M-H02': (2.25, 0.0), 'M-H01': (2.2, 0.0), 'M-C02': (2.05, 0.0), 'S5': (1.385, 0.0), 'BP-28': (13.986, 0.0)}
+spoke volumes (mm3): [364.5, 364.5, 364.5] frame solids' volumes: [9559.7, 8208.9]
+spokes to the cap: nominal 0.528, at the up stop 0.500
+tabs to the basket: 1.078
+  plenum at r 33.30: height 7.25, gross 15.17 cm2, spokes 0.241, net 14.93 cm2
+  plenum at r 34.00: height 7.25, gross 15.49 cm2, spokes 0.249, net 15.24 cm2
+  plenum at r 35.25: height 7.24, gross 16.05 cm2, spokes 0.263, net 15.78 cm2
+  plenum at r 36.00: height 7.04, gross 15.92 cm2, spokes 0.259, net 15.66 cm2
+  plenum at r 38.00: height 6.50, gross 15.52 cm2, spokes 0.250, net 15.27 cm2
+  plenum at r 40.00: height 6.40, gross 16.08 cm2, spokes 0.267, net 15.82 cm2
+  plenum at r 42.00: height 6.30, gross 16.62 cm2, spokes 0.283, net 16.33 cm2
+  plenum at r 45.00: height 5.88, gross 16.64 cm2, spokes 0.293, net 16.35 cm2
+  plenum at r 50.00: height 5.20, gross 16.33 cm2, spokes 0.252, net 16.07 cm2
+  lip cold nominal                                   fold  48.6 deg, tip at z -26.10 (0.70 above the end of the bore's cylinder z -26.8)
+  lip cold, frame on the ledge, rib printed 0.3 low  fold  48.6 deg, tip at z -26.45 (0.35 above the end of the bore's cylinder z -26.8)
+  lip cold, print large + lip cut large              fold  55.4 deg, tip at z -26.38 (0.42 above the end of the bore's cylinder z -26.8)
+  lip hot 104 C, lip grows as nylon (definition)     fold  61.4 deg, tip at z -26.48 (0.32 above the end of the bore's cylinder z -26.8)
+  lip hot 104 C, lip grows as silicone 300 ppm/K     fold  68.0 deg, tip at z -27.68 (-0.88 above the end of the bore's cylinder z -26.8)
+  lip hot, silicone, rib low 0.35, cut large 0.3     fold  69.6 deg, tip at z -28.35 (-1.55 above the end of the bore's cylinder z -26.8)
+written cp_geom.json
+exit 0
