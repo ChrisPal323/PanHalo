@@ -1,0 +1,515 @@
+[
+ {
+  "part": "BP-05:pleat-pack",
+  "module": "lid_cartridge",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 41865.776,
+  "vol_r4": 48413.46,
+  "faces_r3": 278,
+  "faces_r4": 859,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 63613.7915,
+  "title_changed": true,
+  "material_changed": true,
+  "where": {
+   "lost": {
+    "mm3": 28533.052,
+    "z": [
+     -31.03,
+     -21.06
+    ],
+    "r": [
+     0.54,
+     69.0
+    ]
+   },
+   "gained": {
+    "mm3": 35080.74,
+    "z": [
+     -32.0,
+     -20.03
+    ],
+    "r": [
+     0.54,
+     67.17
+    ]
+   }
+  },
+  "changed": true
+ },
+ {
+  "part": "BP-06:carbon-cloth-discs",
+  "module": "lid_cartridge",
+  "in_r3": false,
+  "in_r4": true,
+  "changed": true
+ },
+ {
+  "part": "BP-06:carbon-honeycomb",
+  "module": "lid_cartridge",
+  "in_r3": false,
+  "in_r4": true,
+  "changed": true
+ },
+ {
+  "part": "BP-06:carbon-plug",
+  "module": "lid_cartridge",
+  "in_r3": true,
+  "in_r4": false,
+  "changed": true
+ },
+ {
+  "part": "BP-28:mesh-sleeve",
+  "module": "lid_basket",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 2660.505,
+  "vol_r4": 2660.505,
+  "faces_r3": 4,
+  "faces_r4": 4,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "G11:cartridge-lip",
+  "module": "lid_cartridge",
+  "in_r3": false,
+  "in_r4": true,
+  "changed": true
+ },
+ {
+  "part": "G7:frame-band",
+  "module": "lid_cartridge",
+  "in_r3": true,
+  "in_r4": false,
+  "changed": true
+ },
+ {
+  "part": "G8:carbon-wrap",
+  "module": "lid_cartridge",
+  "in_r3": true,
+  "in_r4": false,
+  "changed": true
+ },
+ {
+  "part": "M-C01:cap",
+  "module": "lid_cartridge",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 28300.885,
+  "vol_r4": 28239.197,
+  "faces_r3": 222,
+  "faces_r4": 222,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 61.6886,
+  "title_changed": true,
+  "material_changed": false,
+  "where": {
+   "lost": {
+    "mm3": 61.689,
+    "z": [
+     7.25,
+     8.25
+    ],
+    "r": [
+     34.67,
+     35.25
+    ]
+   }
+  },
+  "changed": true
+ },
+ {
+  "part": "M-C02:nozzle-ring",
+  "module": "lid_cartridge",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 6168.377,
+  "vol_r4": 6168.377,
+  "faces_r3": 131,
+  "faces_r4": 131,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "M-C04:filter-frame",
+  "module": "lid_cartridge",
+  "in_r3": true,
+  "in_r4": false,
+  "changed": true
+ },
+ {
+  "part": "M-C10:cartridge-frame",
+  "module": "lid_cartridge",
+  "in_r3": false,
+  "in_r4": true,
+  "changed": true
+ },
+ {
+  "part": "M-C11:cartridge-top-grid",
+  "module": "lid_cartridge",
+  "in_r3": false,
+  "in_r4": true,
+  "changed": true
+ },
+ {
+  "part": "M-K01:basket",
+  "module": "lid_basket",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 24644.662,
+  "vol_r4": 25251.994,
+  "faces_r3": 506,
+  "faces_r4": 512,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 607.3324,
+  "title_changed": true,
+  "material_changed": false,
+  "where": {
+   "gained": {
+    "mm3": 607.332,
+    "z": [
+     -27.2,
+     -25.2
+    ],
+    "r": [
+     74.65,
+     75.3
+    ]
+   }
+  },
+  "changed": true
+ },
+ {
+  "part": "M-X01:disc-guide",
+  "module": "lid_tools",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 22435.684,
+  "vol_r4": 41974.265,
+  "faces_r3": 3,
+  "faces_r4": 22,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 22341.0378,
+  "title_changed": true,
+  "material_changed": true,
+  "where": {
+   "lost": {
+    "mm3": 1401.228,
+    "z": [
+     0.0,
+     1.5
+    ],
+    "r": [
+     64.16,
+     69.0
+    ]
+   },
+   "gained": {
+    "mm3": 20939.81,
+    "z": [
+     1.5,
+     3.0
+    ],
+    "r": [
+     64.16,
+     67.0
+    ]
+   }
+  },
+  "changed": true
+ },
+ {
+  "part": "M-X02a:press-female",
+  "module": "lid_tools",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 264937.655,
+  "vol_r4": 264937.655,
+  "faces_r3": 214,
+  "faces_r4": 214,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "M-X02b:press-male",
+  "module": "lid_tools",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 262475.736,
+  "vol_r4": 262475.736,
+  "faces_r3": 208,
+  "faces_r4": 208,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "M-X02c:press-holding-comb",
+  "module": "lid_tools",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 9590.147,
+  "vol_r4": 8885.611,
+  "faces_r3": 331,
+  "faces_r4": 635,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 18475.7587,
+  "title_changed": true,
+  "material_changed": false,
+  "where": {
+   "lost": {
+    "mm3": 9590.147,
+    "z": [
+     -24.4,
+     -18.4
+    ],
+    "r": [
+     28.5,
+     72.5
+    ]
+   },
+   "gained": {
+    "mm3": 8885.611,
+    "z": [
+     -34.0,
+     -31.0
+    ],
+    "r": [
+     26.75,
+     72.5
+    ]
+   }
+  },
+  "changed": true
+ },
+ {
+  "part": "M-X03A:template-A",
+  "module": "lid_tools",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 52136.128,
+  "vol_r4": 52136.128,
+  "faces_r3": 6,
+  "faces_r4": 6,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "M-X03B:template-B",
+  "module": "lid_tools",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 14470.286,
+  "vol_r4": 14470.286,
+  "faces_r3": 6,
+  "faces_r4": 6,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "M-X03C:template-C",
+  "module": "lid_tools",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 1960.354,
+  "vol_r4": 1960.354,
+  "faces_r3": 4,
+  "faces_r4": 4,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "M-X03D:template-D",
+  "module": "lid_tools",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 7988.395,
+  "vol_r4": 7988.395,
+  "faces_r3": 6,
+  "faces_r4": 6,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "M-X03E:template-E",
+  "module": "lid_tools",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 4063.863,
+  "vol_r4": 4063.863,
+  "faces_r3": 150,
+  "faces_r4": 150,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "M-X04a:coring-base",
+  "module": "lid_tools",
+  "in_r3": true,
+  "in_r4": false,
+  "changed": true
+ },
+ {
+  "part": "M-X04b:coring-guide",
+  "module": "lid_tools",
+  "in_r3": true,
+  "in_r4": false,
+  "changed": true
+ },
+ {
+  "part": "M-X06a:hub-spanner",
+  "module": "lid_tools",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 14413.12,
+  "vol_r4": 14044.25,
+  "faces_r3": 63,
+  "faces_r4": 82,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 511.0698,
+  "title_changed": true,
+  "material_changed": false,
+  "where": {
+   "lost": {
+    "mm3": 439.97,
+    "z": [
+     0.0,
+     2.0
+    ],
+    "r": [
+     48.0,
+     59.3
+    ]
+   },
+   "gained": {
+    "mm3": 71.1,
+    "z": [
+     0.0,
+     2.0
+    ],
+    "r": [
+     51.79,
+     56.5
+    ]
+   }
+  },
+  "changed": true
+ },
+ {
+  "part": "M-X06b:nut-key",
+  "module": "lid_tools",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 18471.609,
+  "vol_r4": 18471.609,
+  "faces_r3": 46,
+  "faces_r4": 46,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "M-X08:lip-template",
+  "module": "lid_tools",
+  "in_r3": false,
+  "in_r4": true,
+  "changed": true
+ },
+ {
+  "part": "M-X09:potting-stand",
+  "module": "lid_tools",
+  "in_r3": false,
+  "in_r4": true,
+  "changed": true
+ },
+ {
+  "part": "S4:ring-pads",
+  "module": "lid_cartridge",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 275.04,
+  "vol_r4": 275.04,
+  "faces_r3": 36,
+  "faces_r4": 36,
+  "solids_r3": 6,
+  "solids_r4": 6,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ },
+ {
+  "part": "S5:basket-cord",
+  "module": "lid_cartridge",
+  "in_r3": true,
+  "in_r4": true,
+  "vol_r3": 1349.301,
+  "vol_r4": 1349.301,
+  "faces_r3": 1,
+  "faces_r4": 1,
+  "solids_r3": 1,
+  "solids_r4": 1,
+  "symdiff_mm3": 0.0,
+  "title_changed": false,
+  "material_changed": false,
+  "where": {},
+  "changed": false
+ }
+]

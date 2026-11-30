@@ -216,6 +216,8 @@ def run_holes():
     for r in rows:
         if r["module"] not in PACKAGE or key(r) not in CHANGED or r["pn"].startswith(("BP-", "G")):
             continue
+        if key(r) in os.environ.get("CG_SKIP", "").split(","):
+            continue                       # e.g. M-K01: its r3-to-r4 difference is only material gained in the band (stage changed)
         res = []
         for h in G.holes(r["shape"]):
             L = max(h["length"], 0.2)

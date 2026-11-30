@@ -178,3 +178,4 @@
 - 21:50 V-cart independent check: round trip re-run (12 parts 0 FAILED; tools 13/13 valid), own scripts check/cart/vc_*.py running (walls, fits, flow r3 vs r4, strength, sweeps, pilot lead-in, pictures); next: results, report
 - 21:55 G-cart geometry audit: report drafted (1 BLOCKER by rule: cap neck 0.56 under the shoulder, r3 geometry; 6 MINOR), round trip 25 parts 0 FAILED; next: r3-vs-r4 table, final commit
 - 22:00 M-head model: after pictures (views, lit, grip, USB open 5 directions, sections) looked at; check run with overlap-volume sweep running; next: results into the hand-over, STATUS
+- 22:01 G-cart geometry audit: r3-vs-r4 table (no unlisted change), holes; report complete; next: final read-through and commit

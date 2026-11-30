@@ -40,7 +40,25 @@ Places are (r mm from the lid's axis, angle deg, z mm; z 0 = glass top at r 46),
 
 ## 1. Which parts changed: the hand-over's list against the solids and `git diff`
 
-@@CHANGED
+`git diff 15ff3c4 bed9134`: `lid_cartridge.py` +296/-114 lines (r4 build of the cartridge), `lid_basket.py` +15/-2 (the band),
+`lid_tools.py` +91/-62 (the four cartridge tools and, from the joint package, the hub spanner), `params_r4_lid.py` and
+`r4_checks_cart.py` new; none of them changed after `bed9134`. Every part of the three modules was built at r3 and at r4 and
+compared solid against solid (volume of the symmetric difference and where it lies, faces, title): `out/changed.json`.
+
+| Part | Hand-over (HANDOVER_cart 1) | Found (r3 -> r4) | Agrees |
+|---|---|---|---|
+| M-C01 cap | lead-in 1.0 x 30 deg only | 61.69 mm3 lost, **only** at z 7.25-8.25, r 34.67-35.25; faces 222 -> 222 | yes |
+| M-K01 basket | hook band only | 607.33 mm3 gained, **only** at z -27.2 to -25.2, r 74.65-75.30; faces 506 -> 512 | yes |
+| BP-05 pleat pack | dia 134, 45 pleats, potted, beads | changed throughout (63,614 mm3; faces 278 -> 859) | yes |
+| M-C10, M-C11, G11, BP-06 honeycomb, BP-06 cloth discs | new | new | yes |
+| M-C04, G7, G8, BP-06 carbon plug | deleted | deleted | yes |
+| M-X01 disc guide, M-X02c holding comb | changed | changed (22,341 and 18,476 mm3; new shapes) | yes |
+| M-X08, M-X09 new; M-X04a/b deleted | as listed | as listed | yes |
+| M-C02, S4, S5, BP-28 mesh, M-X02a/b, M-X03A-E, M-X06b | unchanged | **0.000 mm3**, same faces, same titles | yes |
+| M-X06a hub spanner | (joint package) | 511 mm3, the stepped notches | joint audit |
+
+**No part of the package changed without being listed.** The cartridge hangs on the nut (5 deg turn, no shift with the 3.0
+glass), and the joint package's changes to the nut moved none of it (cap, ring, pads, cord: 0.000 mm3).
 
 ## 2. One row per part
 
@@ -75,7 +93,8 @@ Numbers: `check/cart_geo/out/parts.json`, `parts_run.txt`.
   engraving cutter's round ends and bends of the letters, lock lines and arrow, 0.3 deep), dia 0.8 (the keys' corner rounds), dia
   1.0 (the ears' roots), dia 2.0 (the plug stops' roots): all corner rounds of milled features, none a drilled hole. M-C10: dia 1.0
   x 14 (the hook's R0.5 root under each tab) and dia 1.0 x 10 (the webs' R0.5 roots to the bore, filled by the pack's potting).
-  M-C11: none. M-K01: the 116 slot ends (stadium, dia 1.5) and the notch corners, as r3. **Holes that go nowhere: 0.**
+  M-C11, M-X01, M-X02c, M-X08, M-X09: none. M-K01 not re-run: its r3-to-r4 difference is material gained in the band only
+  (section 1), so no hole was added or removed. **Holes that go nowhere: 0.**
 - **Text** (`out/text.json`, `out/engrave.json`, `png/cg_01_cap_lock_from_cook.png`): the cap's engraved LOCK lies on the slot
   floor at r 63.4 to 66.9. Four letter floors along increasing angle (counter-clockwise seen from above) at 188.3, 192.4, 195.6,
   199.0 deg; the floor with two wires (the O) is second; the L's area centre lies 0.57 back along the reading direction and 0.57

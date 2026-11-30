@@ -12,3 +12,22 @@
   M-C04:filter-frame                 lid_cartridge r3 True  r4 False DELETED
   M-C10:cartridge-frame              lid_cartridge r3 False r4 True  NEW
   M-C11:cartridge-top-grid           lid_cartridge r3 False r4 True  NEW
+  M-K01:basket                       lid_basket   r3 True  r4 True  symdiff 607.3324 mm3, faces 506 -> 512, vol 24644.7 -> 25252.0, title changed True {'gained': {'mm3': 607.332, 'z': (-27.2, -25.2), 'r': (74.65, 75.3)}}
+  M-X01:disc-guide                   lid_tools    r3 True  r4 True  symdiff 22341.0378 mm3, faces 3 -> 22, vol 22435.7 -> 41974.3, title changed True {'lost': {'mm3': 1401.228, 'z': (0.0, 1.5), 'r': (64.16, 69.0)}, 'gained': {'mm3': 20939.81, 'z': (1.5, 3.0), 'r': (64.16, 67.0)}}
+  M-X02a:press-female                lid_tools    r3 True  r4 True  symdiff 0.0 mm3, faces 214 -> 214, vol 264937.7 -> 264937.7, title changed False {}
+  M-X02b:press-male                  lid_tools    r3 True  r4 True  symdiff 0.0 mm3, faces 208 -> 208, vol 262475.7 -> 262475.7, title changed False {}
+  M-X02c:press-holding-comb          lid_tools    r3 True  r4 True  symdiff 18475.7587 mm3, faces 331 -> 635, vol 9590.1 -> 8885.6, title changed True {'lost': {'mm3': 9590.147, 'z': (-24.4, -18.4), 'r': (28.5, 72.5)}, 'gained': {'mm3': 8885.611, 'z': (-34.0, -31.0), 'r': (26.75, 72.5)}}
+  M-X03A:template-A                  lid_tools    r3 True  r4 True  symdiff 0.0 mm3, faces 6 -> 6, vol 52136.1 -> 52136.1, title changed False {}
+  M-X03B:template-B                  lid_tools    r3 True  r4 True  symdiff 0.0 mm3, faces 6 -> 6, vol 14470.3 -> 14470.3, title changed False {}
+  M-X03C:template-C                  lid_tools    r3 True  r4 True  symdiff 0.0 mm3, faces 4 -> 4, vol 1960.4 -> 1960.4, title changed False {}
+  M-X03D:template-D                  lid_tools    r3 True  r4 True  symdiff 0.0 mm3, faces 6 -> 6, vol 7988.4 -> 7988.4, title changed False {}
+  M-X03E:template-E                  lid_tools    r3 True  r4 True  symdiff 0.0 mm3, faces 150 -> 150, vol 4063.9 -> 4063.9, title changed False {}
+  M-X04a:coring-base                 lid_tools    r3 True  r4 False DELETED
+  M-X04b:coring-guide                lid_tools    r3 True  r4 False DELETED
+  M-X06a:hub-spanner                 lid_tools    r3 True  r4 True  symdiff 511.0698 mm3, faces 63 -> 82, vol 14413.1 -> 14044.2, title changed True {'lost': {'mm3': 439.97, 'z': (0.0, 2.0), 'r': (48.0, 59.3)}, 'gained': {'mm3': 71.1, 'z': (0.0, 2.0), 'r': (51.79, 56.5)}}
+  M-X06b:nut-key                     lid_tools    r3 True  r4 True  symdiff 0.0 mm3, faces 46 -> 46, vol 18471.6 -> 18471.6, title changed False {}
+  M-X08:lip-template                 lid_tools    r3 False r4 True  NEW
+  M-X09:potting-stand                lid_tools    r3 False r4 True  NEW
+  S4:ring-pads                       lid_cartridge r3 True  r4 True  symdiff 0.0 mm3, faces 36 -> 36, vol 275.0 -> 275.0, title changed False {}
+  S5:basket-cord                     lid_cartridge r3 True  r4 True  symdiff 0.0 mm3, faces 1 -> 1, vol 1349.3 -> 1349.3, title changed False {}
+== changed done in 748 s
