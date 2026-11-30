@@ -1,0 +1,45 @@
+1. Ball against the flange top between the blocks (slope 31.7 deg), ball dia 2.50, stand-out 0.80
+   flush (definition)                   ball tip z 3.35; ramp edge z 2.90 -> tip 0.45 over it; clearance to the flange slope +0.20 mm
+   likely low print -0.20               ball tip z 3.15; ramp edge z 2.90 -> tip 0.25 over it; clearance to the flange slope +0.03 mm
+   worst low print -0.53                ball tip z 2.82; ramp edge z 2.90 -> tip -0.08 over it; clearance to the flange slope -0.25 mm  <- ball rubs
+   'rigid': body 0.10 over the track    ball tip z 3.00; ramp edge z 2.90 -> tip 0.10 over it; clearance to the flange slope -0.10 mm  <- ball rubs
+   (the definition's own check J10 asks the free tip 0.4 or more over the ramp's edge)
+
+2. Upper lid set down at angle phi (deg counter-clockwise of locked) and turned clockwise: support under each lug
+   phi  360.0  heights at the lugs 90/205/330:   6.0   6.0   6.0   level
+   phi  335.0  heights at the lugs 90/205/330:   6.0   2.6   2.6   tilted 3.4 mm across
+   phi  329.0  heights at the lugs 90/205/330:   2.6   2.6   2.6   level
+   phi  276.0  heights at the lugs 90/205/330:   6.0   2.6   2.6   tilted 3.4 mm across
+   phi  275.0  heights at the lugs 90/205/330:   6.0   2.6  -0.4   tilted 6.4 mm across
+   phi  267.0  heights at the lugs 90/205/330:   6.0  -0.4  -0.4   tilted 6.4 mm across
+   phi  265.0  heights at the lugs 90/205/330:   6.0  -0.4   6.0   tilted 6.4 mm across
+   phi  263.0  heights at the lugs 90/205/330:   6.0   6.0   6.0   level
+   phi  217.0  heights at the lugs 90/205/330:   2.6   6.0   6.0   tilted 3.4 mm across
+   phi  212.0  heights at the lugs 90/205/330:   2.6   6.0   2.6   tilted 3.4 mm across
+   phi  210.0  heights at the lugs 90/205/330:   2.6   2.6   2.6   level
+   phi  157.0  heights at the lugs 90/205/330:   2.6   2.6  -0.4   tilted 3.0 mm across
+   phi  153.0  heights at the lugs 90/205/330:   2.6   2.6   6.0   tilted 3.4 mm across
+   phi  151.0  heights at the lugs 90/205/330:   6.0   2.6   6.0   tilted 3.4 mm across
+   phi  150.0  heights at the lugs 90/205/330:   6.0  -0.4   6.0   tilted 6.4 mm across
+   phi  140.0  heights at the lugs 90/205/330:   6.0   6.0   6.0   level
+   phi  100.0  heights at the lugs 90/205/330:   6.0   6.0   2.6   tilted 3.4 mm across
+   phi   92.0  heights at the lugs 90/205/330:   2.6   6.0   2.6   tilted 3.4 mm across
+   phi   87.0  heights at the lugs 90/205/330:   2.6   2.6   2.6   level
+   phi   32.0  heights at the lugs 90/205/330:  -0.4  -0.4  -0.4   level
+   phi   28.0  heights at the lugs 90/205/330:   6.0   6.0   6.0   level
+   number of changes of support while turning one full turn: 21
+
+3. Twist by hand
+   0.74 N m on the head cup dia 80 (R4_head): 18 N round the cup; with greasy fingers (mu 0.3, est.) 62 N of squeeze; on the rim (r 150) 4.9 N to hold
+   1.00 N m on the head cup dia 80 (R4_head): 25 N round the cup; with greasy fingers (mu 0.3, est.) 83 N of squeeze; on the rim (r 150) 6.7 N to hold
+   1.04 N m on the head cup dia 80 (R4_head): 26 N round the cup; with greasy fingers (mu 0.3, est.) 87 N of squeeze; on the rim (r 150) 6.9 N to hold
+   1.26 N m on the head cup dia 80 (R4_head): 32 N round the cup; with greasy fingers (mu 0.3, est.) 105 N of squeeze; on the rim (r 150) 8.4 N to hold
+   1.30 N m on the head cup dia 80 (R4_head): 32 N round the cup; with greasy fingers (mu 0.3, est.) 108 N of squeeze; on the rim (r 150) 8.7 N to hold
+   lid on a pan turns on the pan's rim at about 1.1 N m (definition 4.2): above that the rim must be held
+
+4. Lower lid hanging from the joint, lid tipped 30 deg, centre of mass 25 mm under the joint (est.): moment 0.17 N m
+   tipped 45 deg: 0.24 N m
+   tipped 90 deg: 0.34 N m
+   head knocks a shelf edge carried at 0.3 m/s, stopped in 1.0 mm (est.): 63 N at the head, 2.8 N m about the joint (lever 45 mm)
+   head knocks a shelf edge carried at 0.5 m/s, stopped in 1.0 mm (est.): 175 N at the head, 7.9 N m about the joint (lever 45 mm)
+   head knocks a shelf edge carried at 0.5 m/s, stopped in 0.5 mm (est.): 350 N at the head, 15.7 N m about the joint (lever 45 mm)
