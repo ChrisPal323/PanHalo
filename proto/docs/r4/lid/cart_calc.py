@@ -21,7 +21,8 @@ therm = {}
 for name, r_nylon, r_al, tol in (("baseline ring r 70.4 in the skirt bore r 70.85", 70.4, 70.85, 0.21),
                                  ("r4 ring wall r 68.4 in the skirt bore", 68.4, 70.85, 0.21),
                                  ("r4 upper rib r 69.2 in the skirt bore", 69.2, 70.85, 0.21),
-                                 ("r4 flange r 72.7 in the basket bore r 73.65", 72.7, 73.65, 0.22),
+                                 ("r4 flange r 72.5 in the basket bore r 73.65", 72.5, 73.65, 0.22),
+                                 ("r4 finger tab corner r 69.86 inside the ledge lip r 71.0", 69.86, 71.0, 0.21),
                                  ("r4 cup r 33.25 in the chimney bore r 33.75", 33.25, 33.75, 0.15)):
     cold = r_al - r_nylon
     g = (A_PA - A_AL) * DT * r_nylon
@@ -37,11 +38,12 @@ print("  axial: the frame is 35.95 high (flange underside to cup top): it grows 
 E_SIL = 5.0             # MPa, silicone sheet about 70 Shore A (est.; 60 Shore A is about 3.6)
 t = 0.8
 R_BORE = 70.85
-print("\nA. lip washer G11 (0.8 silicone, flat annulus r 68.4 to 71.5 in the groove between two ribs; hinge at the lower rib r 69.0)")
+print("\nA. lip washer G11 (0.8 silicone, flat annulus r 68.4 to 71.8 in the groove between two ribs; hinge at the lower rib r 69.0)")
 lip = {}
-for label, hinge, tip in (("cold, nominal", 69.0, 71.5), ("cold, print small + lip cut small", 69.0 - 0.21, 71.5 - 0.3),
-                          ("cold, print large + lip cut large", 69.0 + 0.21, 71.5 + 0.3), ("hot 104 C, nominal", 69.0 + 0.50, 71.5 + 0.52),
-                          ("hot 104 C, print large + cut large, 150 ppm/K", 69.0 + 0.21 + 0.75, 71.5 + 0.3 + 0.78)):
+for label, hinge, tip in (("cold, nominal", 69.0, 71.8), ("cold, print small + lip cut small", 69.0 - 0.21, 71.8 - 0.3),
+                          ("cold, small and the ring 0.4 out of round (narrow side)", 69.0 - 0.21 - 0.4, 71.8 - 0.3 - 0.4),
+                          ("cold, print large + lip cut large", 69.0 + 0.21, 71.8 + 0.3), ("hot 104 C, nominal", 69.0 + 0.50, 71.8 + 0.52),
+                          ("hot 104 C, print large + cut large, 150 ppm/K", 69.0 + 0.21 + 0.75, 71.8 + 0.3 + 0.78)):
     L = tip - hinge
     span = R_BORE - hinge
     interf = tip - R_BORE
@@ -101,7 +103,7 @@ def pack(F, Q, area_ratio=1.0):
 chk = [pack(46, q) for _, q in FLOWS]
 print("  check against R12's table, rule media 46 Pa, r3 pack: %.1f / %.1f / %.1f Pa (R12: 47.9 / 61.5 / 87.8)" % tuple(chk))
 face_r3, face_r4 = 34.21, pi * 3.225 ** 2
-h_r3, h_r4 = 20.0, 16.1
+h_r3, h_r4 = 20.0, 15.5
 
 
 def honey(Q, face, h):                                 # R5: 15 Pa at Medium for the 66 x 20 plug; laminar cells: ~ velocity x depth
@@ -112,15 +114,15 @@ def pads(Q, lo_mid_hi=1):                              # first-build polyester c
     return (4.0, 8.0, 15.0)[lo_mid_hi] * (Q / 5.1)
 
 
-def scrims(Q):                                         # two light scrims at 1.56 m/s face velocity: est. 4 Pa each at Medium
-    return 8.0 * (Q / 5.1)
+def scrims(Q):                                         # two closing discs (40-mesh cloth or scrim) at 1.56 m/s: 4 to 8 Pa each at Medium (est., the use definition's figure): 12 taken
+    return 12.0 * (Q / 5.1)
 
 
 rows = {}
 rows["r3 basis: rule media 46 Pa + honeycomb 66 x 20"] = [pack(46, q) + honey(q, face_r3, h_r3) for _, q in FLOWS]
-rows["r4 first build: Filtrete (15 Pa est.) + pad discs + 2 scrims"] = [pack(15, q, ar) + pads(q) + scrims(q) for _, q in FLOWS]
+rows["r4 first build: Filtrete (15 Pa est.) + pad discs + 2 closing discs"] = [pack(15, q, ar) + pads(q) + scrims(q) for _, q in FLOWS]
 rows["   the same, worst (media 20 Pa, pads 15 Pa)"] = [pack(20, q, ar) + pads(q, 2) + scrims(q) for _, q in FLOWS]
-rows["r4 product: Pleatex (11 Pa) + honeycomb 64 x 16 + 2 scrims"] = [pack(11, q, ar) + honey(q, face_r4, h_r4) + scrims(q) for _, q in FLOWS]
+rows["r4 product: Pleatex (11 Pa) + honeycomb 64 x 16 + 2 closing discs"] = [pack(11, q, ar) + honey(q, face_r4, h_r4) + scrims(q) for _, q in FLOWS]
 rows["   pack alone, Filtrete, dia 134"] = [pack(15, q, ar) for _, q in FLOWS]
 rows["   pack alone, Filtrete, dia 138 (R12)"] = [pack(15, q) for _, q in FLOWS]
 rows["   pack alone, Pleatex, dia 134"] = [pack(11, q, ar) for _, q in FLOWS]
@@ -153,9 +155,9 @@ print("  suction on the pack at High: %.0f Pa x %.0f cm2 = %.2f N upward; cartri
 N["strength"] = st
 
 # ---------------------------------------------------------------- F. carbon
-vol = pi * 32.0 ** 2 * 16.1 / 1000
+vol = pi * 32.0 ** 2 * 15.5 / 1000
 vol_r3 = pi * 33.0 ** 2 * 20.0 / 1000
-print("\nF. carbon in the cup: dia 64 x 16.1 = %.1f cm3 (R12's plug 66 x 20 = %.1f cm3: x %.2f)" % (vol, vol_r3, vol / vol_r3))
+print("\nF. carbon in the cup: dia 64 x 15.5 (clear height 16.5 less two 0.5 mesh discs) = %.1f cm3 (R12's plug 66 x 20 = %.1f cm3: x %.2f)" % (vol, vol_r3, vol / vol_r3))
 print("  first build, polyester carbon pad discs: about %.1f g of carbon (R12: 3 g in the 66 x 20 plug)" % (3.0 * vol / vol_r3))
 print("  honeycomb disc dia 64 x 16: block %.0f to %.0f g, carbon about %.0f to %.0f g (R12: 15 to 25 g in 66 x 20)" % (
     vol * 0.35, vol * 0.45, 15 * vol / vol_r3, 25 * vol / vol_r3))

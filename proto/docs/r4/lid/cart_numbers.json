@@ -1,13 +1,13 @@
 {
- "frame_volume_cm3": 16.336430670861652,
- "frame_mass_g": 16.499794977570268,
+ "frame_volume_cm3": 15.5604337269102,
+ "frame_mass_g": 15.716038064179301,
  "top_grid_mass_g": 0.7399528082246802,
- "comb_slots_per_bar": 38,
+ "comb_slots_per_bar": 0,
  "frame_bbox": [
-  -72.7,
-  72.7,
-  -72.7,
-  72.7,
+  -72.5,
+  72.5,
+  -72.5,
+  72.5,
   -35.3,
   4.95
  ],
@@ -24,8 +24,8 @@
  "pack_media_gross_cm2": 950.6920832037752,
  "strip_len_mm": 899.8449303108941,
  "pack_open_face_r3_cm2": 138.92908112337463,
- "carbon_h_mm": 16.1,
- "carbon_vol_cm3": 51.79355312414277,
+ "carbon_h_mm": 15.5,
+ "carbon_vol_cm3": 49.86335859777719,
  "clear": {
   "M-C01": {
    "name": "cap",
@@ -39,7 +39,7 @@
   },
   "BP-28": {
    "name": "mesh-sleeve",
-   "dist": 3.036,
+   "dist": 14.036,
    "overlap_mm3": 0.0
   },
   "M-H02": {
@@ -64,7 +64,7 @@
   },
   "S5": {
    "name": "basket-cord",
-   "dist": 1.33,
+   "dist": 1.335,
    "overlap_mm3": 0.0
   }
  },
@@ -74,13 +74,15 @@
   "upper rib to the skirt bore r 70.85": 1.65,
   "ring wall to the skirt bore": 2.45,
   "flange rim top to the skirt's bottom z -27.0": 0.5,
-  "flange to the basket bore r 73.65": 0.95,
-  "flange overlap on the basket's ledge (r 71.0)": 1.7,
+  "flange to the basket bore r 73.65": 1.15,
+  "flange overlap on the basket's ledge (r 71.0)": 1.5,
   "flange underside above the ledge top": 0.05,
   "cup to the chimney bore r 33.75": 0.5,
   "cup top to the plug stops z 5.75": 0.8,
-  "finger tab to the basket (smallest)": 0.544,
-  "comb bar to the basket (smallest)": 2.6,
-  "lip G11 relaxed: overlap with the skirt bore (interference, radial)": 0.65
+  "finger tab to the basket (smallest)": 1.082,
+  "finger tab corner to the ledge lip r 71.0 (radial)": 1.14,
+  "finger tab underside above the basket's flange (vertical, at r 69.4)": 1.158,
+  "upper rib top to the cap's roof z -21.0": 1.1,
+  "lip G11 relaxed: overlap with the skirt bore (interference, radial)": 0.95
  }
 }
