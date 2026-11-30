@@ -69,7 +69,7 @@ R4 = dict(
     # ---------------------------------------------------------------- pilot sleeve M-F02 (turned 6061, black anodise): centres the drum, seals the fresh air
     pilot=dict(flange_r=(35.8, 39.1), flange_z=(8.5, 9.5), rim=((38.7, 39.1), 10.1), tube_r=(35.8, 37.0), foot_z=1.9,
                bore_d=72.60, bore_tol="+0.05 / 0", bore_z=(1.9, 4.6), bore_chamfer=0.5, top_step=(36.6, 9.0),
-               flats_r=38.2, flats_at=(0.0, 120.0, 240.0)),
+               flats_r=38.0, flats_at=(0.0, 120.0, 240.0)),
     #   radial clearance on the hub's register 0.05 to 0.10; skirt wall 0.70; three flats pass the catches, then the sleeve is turned 60 deg
     # ---------------------------------------------------------------- drum columns (4, at r 51.2, angles kept)
     col=dict(r=51.2, angles=(40.0, 125.0, 225.0, 310.0), split_z=17.0, split_chamfer=0.3,

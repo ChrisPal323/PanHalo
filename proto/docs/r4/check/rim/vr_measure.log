@@ -1,0 +1,55 @@
+== V-rim independent measurements (solids read back from STEP) ==
+RT M-D02  solids 1->1 valid True vol 68579.48->68579.20 (-4.0 ppm) area +0.001 faces 395->395  1.60 MB
+RT M-D05  solids 1->1 valid True vol 25460.36->25460.36 (-0.0 ppm) area +0.000 faces 200->200  0.64 MB
+RT BP-17  solids 12->12 valid True vol 850.89->850.89 (0.0 ppm) area -0.000 faces 156->156  0.45 MB
+RT S1     solids 1->1 valid True vol 68503.80->68503.80 (0.0 ppm) area +0.000 faces 4->4  0.01 MB
+RT S2     solids 1->1 valid True vol 14397.78->14397.78 (0.0 ppm) area +0.000 faces 4->4  0.01 MB
+RT S3     solids 1->1 valid True vol 10917.72->10917.72 (-0.2 ppm) area +0.000 faces 6->6  0.04 MB
+RT M-D01  solids 1->1 valid True vol 211194.34->211194.34 (0.0 ppm) area +0.000 faces 4->4  0.01 MB
+MASS seat ring 185.16 g, top ring 68.74 g (read-back volumes x 0.00270 g/mm3)
+FIT gland            min 0.2500 max 0.2500 (12 places)
+FIT outer            min 0.2500 max 0.2500 (12 places)
+FIT web              min 0.2500 max 0.2500 (12 places)
+FIT pad              min 0.2300 max 0.2300 (12 places)
+FIT root             min 0.1838 max 0.1838 (12 places)
+FIT cv_top_seat      min 0.0000 max 0.0000 (12 places)
+FIT head_under       min 0.1800 max 0.1800 (12 places)
+FIT screw_seat_d     min 0.0141 max 0.0141 (12 places)
+FIT cv_screw_seat    min 0.0000 max 0.0000 (12 places)
+FIT shank_hole       min 0.0700 max 0.0700 (12 places)
+FIT cv_screw_top     min 11.0152 max 11.0152 (12 places)
+FIT cv_screw_top_out min 0.0000 max 0.0000 (12 places)
+FIT tip_z            min -62.8200 max -62.8200 (12 places)
+FIT root closest point (local, screw at +x): (151.036, -1.121, -61.32)
+TURN from +3.00 mm (ccw of its place) clockwise to -0.30: largest common volume before contact 0.0000 mm3; first contact at (-0.25, 0.0, 0.0, (148.1240046561293, -3.7498992729167044, -61.82))
+TURN with the ring shifted -0.24 mm radially: largest common volume over +3.0..-0.2 mm: 0.8573 mm3
+TURN with the ring shifted +0.24 mm radially: largest common volume over +3.0..-0.2 mm: 0.8179 mm3
+DROP at +2.0 mm ccw, dz 10 -> 0: largest common volume 0.0000 mm3
+DROP whole top ring vs tube S3 / glass: [(8.0, 0.0, 0.0), (4.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 0.0, 0.0)]
+PLACE top ring to tube S3 0.960, to glass 2.049
+SCREW path along +z (dz, common with seat ring, common with top ring): [(-12.0, 0.0, 0.0), (-9.0, 0.0, 0.0), (-7.0, 0.0, 0.0), (-6.0, 0.0, 0.0), (-5.0, 0.0, 0.216), (-4.0, 0.0, 2.376), (-3.0, 0.0, 4.536), (-2.0, 0.0, 6.696), (-1.0, 0.0, 8.855), (-0.5, 0.0, 9.935), (0.0, 0.0, 11.015)]
+START at the stop: thread axis 0.25 mm from the hole axis; hole radius 1.70, screw radius 1.50: radial room in the hole 0.20
+KEY 2.0 along the 12 axes from 80 mm below up to the head: common volume with any part 0.0000 mm3
+WALL seat ring csk (dia 6.8) to bay / pockets (hole excepted) 0.000  at (146.0, 38.34, -70.5)
+WALL seat ring csk to S2's space inside the gland wall        1.250  at (139.33, 37.33, -69.74)
+WALL seat ring csk to the brim's top outside the band         1.995  at (147.39, 39.49, -69.21)
+WALL seat ring stop web: bay end to pocket end                2.499  at (144.55, 32.26, -61.82)
+WALL seat ring: with the countersink at dia 6.9 every csk wall above is 0.05 x cos45 = 0.035 thinner
+WALL top ring drill dia 2.5 to boss side                0.808 (a dia 3.10 thread major takes 0.30 more: 0.508)
+WALL top ring drill point to the seen face              0.949
+BOSS gross section (with the dia 2.5 drill) from the boss end to the root: min 23.346 max 23.747 mm2
+BOSS net section beside a dia 3.10 thread (min): 20.707 mm2
+BOSS mid-height face (with dia 2.5 hole): area 23.747 mm2, centroid x 148.146 y -0.000; I about the radial axis 90.84 mm4 (bending along the channel), about the tangential axis 44.42 mm4 (bending across the channel)
+SECTIONS (r-z cut areas, mm2): {'top_at_pocket': 25.7, 'seat_at_pocket': 72.76, 'seat_at_screw': 68.25, 'seat_at_stopweb': 117.93, 'top_at_screw': 39.97}
+FACES seat: 395 faces, 0 below 0.05 mm2: []; shortest edges [0.1, 0.1, 0.1, 0.1, 0.1]
+FACES top: 200 faces, 0 below 0.05 mm2: []; shortest edges [0.4243, 0.4243, 0.4243, 0.4243, 0.4243]
+TORUS faces on the top ring: 50 (bore edge R0.5 counted if torus)
+TOP FACE: 1 plane face(s) at z -59.32, inner wires [1]
+S1 over the 12 countersink mouths (dia 6.9 discs): 884.0 mm3 of silicone; S1 inner/outer r 124.50 / 163.00
+PAIRS common volume: {'M-D02/M-D05': 0.0, 'M-D02/BP-17': 0.0, 'M-D02/S1': 0.0, 'M-D02/S2': 0.0, 'M-D02/S3': 0.0, 'M-D02/M-D01': 0.0, 'M-D05/BP-17': 132.1825, 'M-D05/S1': 0.0, 'M-D05/S2': 0.0, 'M-D05/S3': 0.0, 'M-D05/M-D01': 0.0, 'BP-17/S1': 0.0, 'BP-17/S2': 0.0, 'BP-17/S3': 0.0, 'BP-17/M-D01': 0.0, 'S1/S2': 0.0, 'S1/S3': 0.0, 'S1/M-D01': 0.0, 'S2/S3': 0.0, 'S2/M-D01': 0.0, 'S3/M-D01': 0.0}
+written /home/user/PanHalo/proto/docs/r4/check/rim/vr_measure.out
+
+real	2m41.728s
+user	2m32.940s
+sys	0m0.874s
+exit 0

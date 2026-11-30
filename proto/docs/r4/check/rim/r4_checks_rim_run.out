@@ -1,0 +1,66 @@
+building the glass, the r4 rim (lid_rim.build) and the r3 rim (lid_rim.build_r3_reference) ...
+RIM-01-M-D02 ok     M-D02 seat-ring: valid, one solid                                      True / 1           limit True / 1
+RIM-01-M-D05 ok     M-D05 top-ring: valid, one solid                                       True / 1           limit True / 1
+RIM-01-BP-17 ok     rim screws: 12 valid solids, each the bought 92125A128 (volume of each 12 valid / 0.000 mm3 limit 12 / 0.000
+RIM-02    ok     seat ring less the channel, the 12 countersinks and the 12 old tapped  0.000 mm3 / 0.000 mm2 / 0.00000 mm limit 0.05 / 0.5 / 0.0001
+RIM-02b   ok     the same two solids: boolean difference volume (in one and not in the  0.0                limit <= 0.05 mm3
+RIM-03    ok     top ring's upper face: one face, its only inner edge the bore (no hole 1 face / 1 inner wire limit 1 / 1
+RIM-04    ok     top ring plate above z -61.32: r4 + the 12 hole ends against the r3 se 0.0                limit +-0.5 mm3
+RIM-04b   ok     the same as a boolean difference: (r4 plate + hole ends) against the p -0.0               limit <= 0.5 mm3
+RIM-05    ok     top ring against the seat ring: common volume (rests on the wall and w 0.0                limit <= 0.02 mm3
+RIM-06    ok     boss end to the pad (solids)                                           0.23               limit 0.23 +-0.005 (0.18 to 0.48 with the drawing tolerances: RIM-06b)
+RIM-06b   ok     boss end to pad with the tolerances, least / most (wall 8.48 +-0.05, b 0.18 / 0.48        limit > 0.10 / <= 0.50
+RIM-07    ok     boss to the nearest wall or stop web, boss in its place (solids)       0.25               limit >= 0.20 (0.25)
+RIM-08    ok     root radius R0.5 to the bay's broken top edges (0.5 x 45), boss in its 0.1984             limit >= 0.15 (0.20)
+RIM-09    ok     top ring turned clockwise (seen from above) on the solids: travel past 0.25               limit 0.20 to 0.30
+RIM-09b   ok     sweep of the closing turn, 0 to 0.20 mm in steps of 0.05 (boss with it 0.0                limit <= 0.02 mm3
+RIM-A1    ok     assembly step L7: the top ring lowered straight onto the band (bosses  0.0                limit <= 0.02 mm3
+RIM-26    ok     at the stop (0.02 before contact): the root radius does not ride on th 0.0                limit <= 0.02 mm3
+RIM-10    ok     head top under the seat ring's underside, measured on the solid (drawn 0.2                limit 0.20 +-0.01; never proud (0.07 to 0.26 by calculation: RIM-10b)
+RIM-10b   ok     bought head over the countersink's diameter and angle, head angle 88-9 0.07 / 0.26        limit > 0 / <= 0.30
+RIM-11    ok     each screw against the seat ring: largest common volume                0.0                limit <= 0.02 mm3
+RIM-12    ok     screw against the top ring: common volume (the thread: major dia 3.0 i 11.02 / 0.0000 mm3 limit about 11 / <= 0.02
+RIM-13    ok     thread engaged, nominal (screw tip on the solid) / least (short screw, 4.60 / 4.05        limit >= 4.5 / >= 3.6
+RIM-14    ok     screw tip to the end of the full thread, nominal / least (long screw,  1.00 / 0.58        limit >= 0.3 / >= 0.15
+RIM-15    ok     metal under the seen face: over the drill's full dia / over its point  1.70 / 0.95 / 0.90 limit >= 1.5 / >= 0.9 / >= 0.85
+RIM-32    ok     arrival check 2 by calculation: tip of a rim screw run into a bare bos 6.45 / 6.74; 6.24  limit 6.45 / 6.74; <= 6.5
+RIM-16    ok     metal round a countersink at dia 6.9: to the nearest pocket / the glan 1.44 / 1.13 / 2.68 limit >= 0.8 each [R1 6.3]
+RIM-17    ok     boss wall round the thread, least (boss 4.75, thread major 3.10, 0.025 0.8                limit >= 0.80
+RIM-23    ok     boss section at mid-height on the solid, net of a dia 3.10 thread (sta 21.1079            limit >= 20.5 mm2
+RIM-24    ok     root radius faces R0.5 at the bosses (4 per boss, 12 bosses; the bore' 48                 limit 48
+RIM-25a   ok     worst case: root R0.6, bosses 0.150 outward: common volume with the se 0.0000 / 0.024     limit <= 0.02 mm3 / > 0
+RIM-25b   ok     worst case: root R0.6, bosses 0.150 inward: common volume with the sea 0.0000 / 0.024     limit <= 0.02 mm3 / > 0
+RIM-27    ok     hard-stop land on the wall tops beside a boss: gland wall / outer wall 0.55 / 0.41        limit >= 0.35 each
+RIM-28    ok     boss to wall per side with the drawing tolerances (R4_rim 5)           0.1                limit >= 0.10
+RIM-18-S1 ok     S1 against the r4 seat ring, top ring and screws: common volume        0.0                limit <= 0.02 mm3
+RIM-18-S2 ok     S2 against the r4 seat ring, top ring and screws: common volume        0.0                limit <= 0.02 mm3
+RIM-18-S3 ok     S3 against the r4 seat ring, top ring and screws: common volume        0.0                limit <= 0.02 mm3
+RIM-18-glass ok     glass against the r4 rim: common volume / least distance to the top ri 0.000 / 2.049      limit 0 / as r3 (2.05)
+RIM-K1-S1 ok     S1 r4 against r3: boolean difference volume (pan seal, glass seat, tub 0.0                limit <= 0.05 mm3
+RIM-K1-S2 ok     S2 r4 against r3: boolean difference volume (pan seal, glass seat, tub 0.0                limit <= 0.05 mm3
+RIM-K1-S3 ok     S3 r4 against r3: boolean difference volume (pan seal, glass seat, tub 0.0                limit <= 0.05 mm3
+RIM-K2    ok     seat ring inside r 145.5 (web, inner lip, recess, gland wall, its inne 0.0                limit <= 0.05 mm3
+RIM-K3    ok     seat ring's underside and both lips (the pan band r 123 to 164.5, less 0.0                limit <= 0.05 mm3
+RIM-K4    ok     seat ring's outer wall, root, joint V, brim and breather slots (r > 15 0.0                limit <= 0.05 mm3
+RIM-K5    ok     top ring inside r 144.65 (bore dia 278.0, its R0.5 / 0.6 edges, 2.0 pl 0.0                limit <= 0.05 mm3
+RIM-K6    ok     top ring outside r 151.35 (outside dia 304.0, the joint V, the R0.3 ed 0.0                limit <= 0.05 mm3
+RIM-22    ok     glass cases of lid_checks L1 (11): top ring to the glass, r4 against r 0.0000 / 0.863     limit 0.000 / >= 0.40 [lid 4.1]
+RIM-19    ok     rim metal and screws, r4 less r3 (seat 189.2 -> 185.2 g, top 62.3 -> 6 1.2846             limit <= +15 g (expected +1.3)
+RIM-20    ok     2.0 hex key and the screw's head (dia 6.0) from below along each of th 0.000 / 0.000      limit 0 / 0 mm3
+RIM-21    ok     looks: S1 covers every countersink mouth (share) / screws inside the b 1.0000 / 151.05, -70.82, -62.82 limit 1 / <= 152.0, >= -71.0, < -61.32  [pictures: review/r4_png/rim_after_*.png]
+RIM-29/31 ok     tolerances and the thread note of R4_rim 7 carried in the parts' drawi 0                  limit 0  [the drawings themselves (lid_drawings.py) are updated at the package's last step]
+RIM-30    ok     screws are fasteners.solid('92125A128') (RIM-01) and the countersink m 6.800              limit 6.800
+RIM-33    ok     thread strip load at the least engagement against the largest screw te 4.3946             limit >= 3 (4.4)
+RIM-34    ok     boss tension stress at the largest tension, cold / hot on gas (+0.28 k 50 / 63 MPa        limit <= 92 / <= 103
+RIM-35    FAILED purchase list: BP-17 is 92125A128 (1 pack) and line 12 an opaque sheet 92125A128 False, opaque False limit both  [PENDING: purchase-list job (not this package's file)]
+RIM-36    FAILED assembly guide carries the rim steps of R4_rim 6 (grip, bank card, pap 9                  limit 0  [PENDING: guide job (not this package's file): short arm, bank card, paper strip, 7b+, tape tick, 92125a128, sealant ring, 340 mm, five seconds]
+RIM-H1    ok     seat plane (S1's underside) and the rim's highest point, r4 / r3       -73.000, -59.320 / -73.000, -59.320 limit equal
+RIM-H2    ok     head top above the seat plane, nominal (params.height_budget; the rim  127.6              limit <= 127.60  [worst case 133.226 is r3's P-14 (printed cap, head package), not the rim]
+RIM-N1    ok     every pair among the rim's parts and the glass (20 pairs; the screw th 0.0                limit <= 0.02 mm3
+RIM-N2    ok     other lower-lid parts (hub, nut, cartridge, basket: 18 parts): largest 75.9 / 0.000       limit < 123.0 (the rim starts at r 123.0) / 0
+r4 checks rim: 59 rows, 2 FAILED
+
+real	6m36.094s
+user	7m50.903s
+sys	0m2.733s
+exit 1
