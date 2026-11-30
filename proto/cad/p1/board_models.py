@@ -29,7 +29,9 @@ PCB = os.path.normpath(os.path.join(HERE, "..", "..", "pcb"))
 FOR_CAD = os.path.join(PCB, "for_cad")
 
 # ---------------------------------------------------------------- colours (sRGB 0..1, alpha 1)
-MASK_BLACK = (0.07, 0.07, 0.08, 1.0)     # head board: matte black solder mask (brief 10.20)
+MASK_BLACK = (0.07, 0.07, 0.08, 1.0)     # head board until r4: matte black solder mask (brief 10.20); kept for the record
+MASK_WHITE = (0.93, 0.91, 0.86, 1.0)     # head board r4: white solder mask, drawn a warm paper white (brief 10.31 item 7);
+                                         # its black print is not drawn (10.27)
 MASK_GREEN = (0.09, 0.40, 0.19, 1.0)     # fan board: green solder mask
 GOLD = (0.85, 0.68, 0.25, 1.0)           # ENIG pads, the fan board's bare ring underneath
 SILK = (0.95, 0.95, 0.95, 1.0)           # white print
@@ -260,7 +262,7 @@ CONN = {
 
 # ---------------------------------------------------------------- the board files
 BOARDS = {
-    "E1": dict(name="P1_M-E01_head-board", dir="head_board", mask=MASK_BLACK, centre=(37.3, 37.3)),
+    "E1": dict(name="P1_M-E01_head-board", dir="head_board", mask=MASK_WHITE, centre=(37.3, 37.3), bom_r4=True),
     "E2": dict(name="P1_M-E02_fan-board", dir="fan_board", mask=MASK_GREEN, centre=(24.843, 25.0)),
 }
 
@@ -270,7 +272,11 @@ def read_csv(board):
     name = BOARDS[board]["name"]
     cpl = {r["Designator"]: r for r in csv.DictReader(open(os.path.join(d, name + "_cpl_jlc.csv")))}
     bom = {}
-    for r in csv.DictReader(open(os.path.join(d, name + "_bom_jlc.csv"))):
+    bom_file = os.path.join(d, name + "_bom_jlc.csv")
+    r4 = os.path.join(d, name + "_bom_jlc_r4.csv")
+    if BOARDS[board].get("bom_r4") and os.path.exists(r4):
+        bom_file = r4        # r4 parts list of the head board: all 18 LEDs white (brief 10.35 item 2; head_board/R4_PARTS_LIST_CHANGE.md)
+    for r in csv.DictReader(open(bom_file)):
         for ref in r["Designator"].split(","):
             bom[ref.strip()] = dict(value=r["Comment"], fp=r["Footprint"], lcsc=r["LCSC Part #"])
     return cpl, bom
@@ -403,7 +409,7 @@ def build_board(board, z0, t=1.0, gold_pads=()):
     body = body.translate(V(-cx, -cy, 0))
     golds = [g.translate(V(-cx, -cy, 0)) for g in golds]
     mask = B["mask"]
-    entries.append(dict(name="%s board %s" % (board, "black mask ENIG" if board == "E1" else "green mask ENIG"), pieces=[(body, mask)] + [(g, GOLD) for g in golds],
+    entries.append(dict(name="%s board %s" % (board, "white mask ENIG" if board == "E1" else "green mask ENIG"), pieces=[(body, mask)] + [(g, GOLD) for g in golds],
                         colour=mask, ref="board", fp="FR-4 1.0", value="", source="released STEP board solid, extruded to 1.0", step_state="board", top=0.0))
     for ref in sorted(cpl, key=lambda r: (r.rstrip("0123456789"), int("".join(ch for ch in r if ch.isdigit()) or 0))):
         r = cpl[ref]
@@ -556,7 +562,7 @@ def write_table(path=None):
          "'Released STEP' says what the board program's STEP had for that part: 'at its place' (used only as a check of position",
          "and height, rows BRD-20/21), or 'placeholder (envelope box)' (replaced). Sizes marked 'recalled' or '(est.)' are standard",
          "package sizes not read from the maker's drawing here: UNCONFIRMED.", ""]
-    for p, z0, title in ((boards.head_board(), P["hb"]["z"][0], "Head board M-E01 (black mask, ENIG)"),
+    for p, z0, title in ((boards.head_board(), P["hb"]["z"][0], "Head board M-E01 (white mask, ENIG; r4 parts list: all 18 LEDs white)"),
                          (boards.fan_board(), P["fb"]["z"][0], "Fan board M-E02 (green mask, ENIG ring underneath)")):
         b = "E1" if p.pn == "M-E01" else "E2"
         infos = [sx["info"] for sx in p.subs[1:]]
@@ -587,7 +593,10 @@ def write_table(path=None):
         L.append("| %s | %.2f %.2f %.2f |" % (v, k[0], k[1], k[2]))
     L += ["", "UNCONFIRMED colours: the 1206 fuse body (white ceramic assumed), the 0402 NTC bodies (dark grey assumed), the WAGO 2060 buttons",
           "(white like the housing; drawn a shade darker so they read).", "",
-          "**White print (silkscreen) is not drawn** (lead to rule, brief 10.20 item 1): its polygons are read from the released gerbers",
+          "Round r4: the head board is ordered with white solder mask and black print (brief 10.31 item 7) and its LEDs come from the",
+          "r4 parts list `head_board/fab/P1_M-E01_head-board_bom_jlc_r4.csv` (all 18 white, brief 10.35 item 2); the amber and red",
+          "lens colours above belong to the released list (the alternative) and are not used in the model.", "",
+          "**The print (silkscreen: black on the head board, white on the fan board) is not drawn** (brief 10.27): its polygons are read from the released gerbers",
           "and kept in the artwork files (head board 505 polygons with 9600 vertices, fan board 308 with 6300), but inlaid as solids they",
           "made the head board's STEP alone 145 MB (measured, 30 Nov) and cost 90 s of booleans per build. The pads cost 4 s.", ""]
     open(path, "w").write("\n".join(L))

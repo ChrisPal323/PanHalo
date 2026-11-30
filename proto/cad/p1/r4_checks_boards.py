@@ -170,8 +170,8 @@ def run(quick=False):
         R.add("BRD-23-%s" % b, "%s turn: the lone lead of each 3-lead part (%d) points at pad 3 (error in degrees)" % (b, n3), len(bad_t), "0 wrong", not bad_t, "; ".join(bad_t))
         # ---- colours
         mask = body["colour"]
-        want_mask = BM.MASK_BLACK if b == "E1" else BM.MASK_GREEN
-        R.add("BRD-30-%s" % b, "%s solder mask colour (brief 10.20: head black, fan green)" % b, "%.2f %.2f %.2f" % mask[:3], "%.2f %.2f %.2f" % want_mask[:3], mask == want_mask)
+        want_mask = BM.MASK_WHITE if b == "E1" else BM.MASK_GREEN
+        R.add("BRD-30-%s" % b, "%s solder mask colour (brief 10.31 item 7: head white; 10.20: fan green)" % b, "%.2f %.2f %.2f" % mask[:3], "%.2f %.2f %.2f" % want_mask[:3], mask == want_mask)
         golds = [x for x, c in body["pieces"] if c == BM.GOLD]
         art = BA.load_artwork(b)
         from cadquery import Vector as Vv
@@ -197,14 +197,16 @@ def run(quick=False):
         R.add("BRD-34-%s" % b, "%s artwork frame: KiCad pads (CAD frame) that fall on no mask opening of the gerbers" % b, miss,
               "0 of %d" % sum(st_[f]["kicad_pads"] for f in ("top", "bot")), miss == 0, "white print not drawn: see HANDOVER_boards.md (file size)")
         if b == "E1":
-            bad = []
+            bad, n_white = [], 0
             for s in p.subs[1:]:
                 i = s["info"]
                 if i["fp"].startswith("LED"):
                     lens = s["pieces"][-1][1]
+                    n_white += lens == BM.LENS["WHITE"]
                     if lens != BM.LENS[i["value"]]:
                         bad.append(i["ref"])
-            R.add("BRD-32-E1", "E1 LED lens colours follow the parts list (12 white, 3 amber, 3 red)", len(bad), "0 wrong", not bad)
+            R.add("BRD-32-E1", "E1 LED lens colours follow the r4 parts list (all 18 white, brief 10.35 item 2): wrong / white", "%d / %d" % (len(bad), n_white),
+                  "0 / 18", not bad and n_white == 18)
         grey = [s["name"] for s in p.subs if s["colour"][:3] == (0.5, 0.5, 0.5)]
         R.add("BRD-33-%s" % b, "%s parts left in a default grey" % b, len(grey), "0", not grey)
         # ---- validity, mass, shape

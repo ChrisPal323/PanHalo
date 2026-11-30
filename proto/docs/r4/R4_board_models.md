@@ -11,7 +11,7 @@ above the board face; 'max' is the package drawing's largest height where it is 
 and height, rows BRD-20/21), or 'placeholder (envelope box)' (replaced). Sizes marked 'recalled' or '(est.)' are standard
 package sizes not read from the maker's drawing here: UNCONFIRMED.
 
-## Head board M-E01 (black mask, ENIG): 121 placed parts
+## Head board M-E01 (white mask, ENIG; r4 parts list: all 18 LEDs white): 121 placed parts
 
 | Ref | Value | Footprint | Face | x, y (mm) | Body L x W x H (mm) | Height | Max | Turn | Colours | Released STEP | Source of the size |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -36,22 +36,22 @@ package sizes not read from the maker's drawing here: UNCONFIRMED.
 | C23 | 1uF | C_0603_1608Metric | top | 9.60, -3.61 | 1.6 x 0.8 x 0.8 | 0.80 | 0.90 | +0 | CER_TAN, TIN | body at its place | EIA 0603 MLCC (recalled) |
 | C24 | 100nF | C_0603_1608Metric | top | 7.25, -2.80 | 1.6 x 0.8 x 0.8 | 0.80 | 0.90 | +0 | CER_TAN, TIN | body at its place | EIA 0603 MLCC (recalled) |
 | D1 | WHITE | LED_0603_1608Metric | top | 31.26, -18.05 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
-| D2 | AMBER | LED_0603_1608Metric | top | 34.33, -11.16 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens AMBER | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
+| D2 | WHITE | LED_0603_1608Metric | top | 34.33, -11.16 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
 | D3 | WHITE | LED_0603_1608Metric | top | 35.90, -3.77 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
 | D4 | WHITE | LED_0603_1608Metric | top | 35.90, 3.77 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
-| D5 | RED | LED_0603_1608Metric | top | 34.33, 11.16 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens RED | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
+| D5 | WHITE | LED_0603_1608Metric | top | 34.33, 11.16 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
 | D6 | WHITE | LED_0603_1608Metric | top | 31.26, 18.05 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
 | D7 | WHITE | LED_0603_1608Metric | top | -31.26, 18.05 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
-| D8 | AMBER | LED_0603_1608Metric | top | -34.33, 11.16 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens AMBER | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
+| D8 | WHITE | LED_0603_1608Metric | top | -34.33, 11.16 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
 | D9 | WHITE | LED_0603_1608Metric | top | -35.90, 3.77 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
 | D10 | WHITE | LED_0603_1608Metric | top | -35.90, -3.77 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
-| D11 | RED | LED_0603_1608Metric | top | -34.33, -11.16 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens RED | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
+| D11 | WHITE | LED_0603_1608Metric | top | -34.33, -11.16 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
 | D12 | WHITE | LED_0603_1608Metric | top | -31.26, -18.05 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
 | D13 | WHITE | LED_0603_1608Metric | top | -18.05, -31.26 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
-| D14 | AMBER | LED_0603_1608Metric | top | -12.94, -33.70 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens AMBER | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
+| D14 | WHITE | LED_0603_1608Metric | top | -12.94, -33.70 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
 | D15 | WHITE | LED_0603_1608Metric | top | -3.77, -35.90 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
 | D16 | WHITE | LED_0603_1608Metric | top | 3.77, -35.90 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
-| D17 | RED | LED_0603_1608Metric | top | 11.16, -34.33 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens RED | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
+| D17 | WHITE | LED_0603_1608Metric | top | 11.16, -34.33 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
 | D18 | WHITE | LED_0603_1608Metric | top | 18.05, -31.26 | 1.6 x 0.8 x 1.1 | 1.10 |  | +0 | LED_BODY, TIN, LED lens WHITE | body at its place | 0603 LED, KENTO KT-0603W/R, Everlight 19-217 (R8 item 6: height UNCONFIRMED, allow 1.1) |
 | D20 | SMAJ22A | D_SMA | bottom | -9.30, 32.45 | 4.3 x 2.6 x 2.2, leads to 5.0 | 2.22 |  | +0 | CHIP, TIN | body at its place | JEDEC DO-214AC (SMAJ22A) |
 | F2 | 5A | Fuse_1206_3216Metric | top | -16.50, 22.40 | 3.2 x 1.6 x 0.55 | 0.55 |  | +0 | FUSE_WHITE, TIN | body at its place | 1206 chip fuse (released STEP height; colour UNCONFIRMED) |
@@ -111,22 +111,22 @@ package sizes not read from the maker's drawing here: UNCONFIRMED.
 | R45 | 4.7k | R_0603_1608Metric | top | 9.81, -18.70 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
 | R46 | 10k | R_0603_1608Metric | top | 5.75, -2.84 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
 | R101 | 33 | R_0603_1608Metric | top | 28.84, -16.65 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
-| R102 | 68 | R_0603_1608Metric | top | 31.67, -10.29 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
+| R102 | 33 | R_0603_1608Metric | top | 31.67, -10.29 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
 | R103 | 33 | R_0603_1608Metric | top | 33.12, -3.48 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
 | R104 | 33 | R_0603_1608Metric | top | 33.12, 3.48 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
-| R105 | 68 | R_0603_1608Metric | top | 31.67, 10.29 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
+| R105 | 33 | R_0603_1608Metric | top | 31.67, 10.29 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
 | R106 | 33 | R_0603_1608Metric | top | 28.84, 16.65 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
 | R107 | 33 | R_0603_1608Metric | top | -28.84, 16.65 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
-| R108 | 68 | R_0603_1608Metric | top | -31.67, 10.29 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
+| R108 | 33 | R_0603_1608Metric | top | -31.67, 10.29 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
 | R109 | 33 | R_0603_1608Metric | top | -33.12, 3.48 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
 | R110 | 33 | R_0603_1608Metric | top | -33.12, -3.48 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
-| R111 | 68 | R_0603_1608Metric | top | -31.67, -10.29 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
+| R111 | 33 | R_0603_1608Metric | top | -31.67, -10.29 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
 | R112 | 33 | R_0603_1608Metric | top | -28.84, -16.65 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
 | R113 | 33 | R_0603_1608Metric | top | -15.89, -29.26 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
-| R114 | 68 | R_0603_1608Metric | top | -18.62, -27.61 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
+| R114 | 33 | R_0603_1608Metric | top | -18.62, -27.61 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
 | R115 | 33 | R_0603_1608Metric | top | 0.00, -33.70 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
 | R116 | 33 | R_0603_1608Metric | top | 3.52, -33.52 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
-| R117 | 68 | R_0603_1608Metric | top | 10.41, -32.05 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
+| R117 | 33 | R_0603_1608Metric | top | 10.41, -32.05 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
 | R118 | 33 | R_0603_1608Metric | top | 16.65, -28.84 | 1.6 x 0.8 x 0.45 | 0.45 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0603 thick-film chip (recalled) |
 | RT2 | 10k B3950 | R_0402_1005Metric | bottom | 18.00, -2.00 | 1.0 x 0.5 x 0.35 | 0.35 |  | +0 | RES_BLACK, TIN | body at its place | EIA 0402 thick-film chip (UNIROYAL/YAGEO data sheet values, recalled) |
 | SW1 | USER BUTTON | SW_Push_1P1T_XKB_TS-1187A | top | 0.00, 0.00 | 5.1 x 5.1 x 1.5, legs to 7.0 | 1.50 |  | +0 | CHIP, CAN, BUTTON_BLACK, TIN | body at its place | XKB TS-1187A drawing (released STEP 7.0 x 5.1 x 1.5) |
@@ -214,6 +214,7 @@ Bare gold (ENIG) drawn from the released solder-mask gerbers (`board_artwork.py`
 | Use | Colour |
 |---|---|
 | MASK_BLACK | 0.07 0.07 0.08 |
+| MASK_WHITE | 0.93 0.91 0.86 |
 | MASK_GREEN | 0.09 0.40 0.19 |
 | GOLD | 0.85 0.68 0.25 |
 | SILK | 0.95 0.95 0.95 |
@@ -237,6 +238,10 @@ Bare gold (ENIG) drawn from the released solder-mask gerbers (`board_artwork.py`
 UNCONFIRMED colours: the 1206 fuse body (white ceramic assumed), the 0402 NTC bodies (dark grey assumed), the WAGO 2060 buttons
 (white like the housing; drawn a shade darker so they read).
 
-**White print (silkscreen) is not drawn** (lead to rule, brief 10.20 item 1): its polygons are read from the released gerbers
+Round r4: the head board is ordered with white solder mask and black print (brief 10.31 item 7) and its LEDs come from the
+r4 parts list `head_board/fab/P1_M-E01_head-board_bom_jlc_r4.csv` (all 18 white, brief 10.35 item 2); the amber and red
+lens colours above belong to the released list (the alternative) and are not used in the model.
+
+**The print (silkscreen: black on the head board, white on the fan board) is not drawn** (brief 10.27): its polygons are read from the released gerbers
 and kept in the artwork files (head board 505 polygons with 9600 vertices, fan board 308 with 6300), but inlaid as solids they
 made the head board's STEP alone 145 MB (measured, 30 Nov) and cost 90 s of booleans per build. The pads cost 4 s.

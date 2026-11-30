@@ -191,8 +191,8 @@ def head_board():
         subs, shape = [], env
     return Part("M-E01", "head-board", "Head board dia 74.6 x 1.0 at z 50.9-51.9: the 121 placed parts of the simplified build (module, terminals, "
                 "USB-C, socket, switch, 18 LEDs, the two thermistors; the buzzer, accelerometer, PH socket and other parts of removed functions are "
-                "not placed and not shown, brief 10.12 / 10.20), each drawn in true colours on black mask with ENIG pads (%s)" % ("r4 part models" if stp else "ENVELOPE until pcb/for_cad/ holds its STEP"),
-                "board", "PCB", "FR-4 TG155 1.0, 4 layers, ENIG, black mask",
+                "not placed and not shown, brief 10.12 / 10.20), each drawn in true colours on white mask with ENIG pads (r4, brief 10.31 item 7; black print not drawn; all 18 LEDs white, r4 parts list) (%s)" % ("r4 part models" if stp else "ENVELOPE until pcb/for_cad/ holds its STEP"),
+                "board", "PCB", "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
                 shape=shape, fixed_mass=14.0, asm_step="C5", asm_dir=(0, 0, -1), asm_with="head-board",
                 level="real" if stp else "envelope", owner="board", subs=subs)
 
