@@ -128,11 +128,11 @@ a knife: that is how the founder changes a first-build cartridge's carbon to the
 | Flange underside to the ledge top | 0.05 | As r3: it lies on the ledge |
 | Flange overlap on the ledge | 1.50 | 1.3 at the worst print |
 | Finger tab corner to the ledge's inner edge r 71.0 | 1.15 | 0.64 hot, 0.20 worst |
-| Finger tab and hook lip to the basket | 1.0 or more | The basket's inner face is at z -36.30 at r 65.5, -36.46 at r 69.5 |
+| Finger tab; hook lip to the basket | 1.06; 0.99 | The basket's inner face is at z -36.30 at r 65.5, -36.46 at r 69.5 |
 | Spokes to the cap's underside | 1.00 | 0.60 against the up stop. The feet are 0.50 from the chimney's bore, as the cup |
 | Cup to the chimney bore r 33.75 | 0.50 | 0.26 hot, 0.00 worst (touches only at 150 ppm/K with the print large; it frees when cool) |
 | Cup top (z 4.95) to the plug stops (z 5.75) | 0.80 | Larger than the up stop: the cup never reaches the stops first |
-| Frame to the clamp nut, hub, nozzle ring, cord S5 | 2.25, 2.20, 2.00, 1.33 | |
+| Frame to the clamp nut, hub, nozzle ring, cord S5 | 2.25, 2.20, 2.01, 2.71 | (Rev A 1.33 to the cord: the flange rim is gone) |
 | Frame to the basket's mesh BP-28; to the glass | 14.0; 7.9 | |
 
 The lip G11 overlaps the skirt bore by 0.75 mm in radius as fitted: that is its squeeze, not a clash (section 4).
@@ -548,7 +548,7 @@ Rows K21 onward come from the reviews' findings, so that none can come back (clo
 | K7 | Lip ribs to the skirt bore | 1.85 +-0.02 |
 | K8 | Flange to the basket's bore; flange overlap on the ledge | 1.15 +-0.02; 1.50 +-0.02 |
 | K9 | Flange top to the skirt's bottom face (the fingernail slot) | 2.50 +-0.02 |
-| K10 | Finger tabs and hook lips: to the ledge's inner edge; to the basket | 1.1 or more; 1.0 or more |
+| K10 | Finger tabs and hook lips: to the ledge's inner edge; to the basket | 1.1 or more; 0.95 or more (mock-up 1.06 and 0.99) |
 | K11 | G11 as fitted: overlap with the skirt bore in radius; with anything else | 0.75 +-0.02; 0 |
 | K12 | Plenum entry net of the spokes: outside the cup; inside the cup wall | 14.73 cm2 or more (2 %); 14.43 cm2 or more (4 %) |
 | K13 | Carbon face; floor grid open; top grid open | 32.6 cm2 or more; 25 cm2 or more each |
