@@ -21,8 +21,12 @@ cook. "(est.)" = estimate by calculation. "UNCONFIRMED" = nobody has checked it 
 
 ## 3. The closure
 
-(open) Baseline: four lugs on the cap's lower edge (r 36.0 to 38.5, z 35.5 to 37.0, 14 mm long), four notches in the
-base's rim (16 mm long, r 35.9 to 38.2), turn about 20 degrees, hard stop, printed latch on the base.
+(open; first finding, measured: `head/mech_measure_r3.py`) **The baseline's lugs cannot be fitted.** The head board is a
+full disc of r 37.30 (LED corners reach r 37.20) and it is on its posts when the cap goes on. A lug whose inner edge is at
+r 36.0 would have to pass through the board: 1.3 mm of overlap. Everything of the cap that ends up below the board must
+come down outside r 37.7 (0.4 clear of the board), so the cap has only the ring r 37.7 to 40.0 (2.3 mm) for its wall
+and its lock. The closure is therefore redrawn: **keys on the base that reach outward into pockets in thickened pads of
+the cap's wall** (radial overlap 1.15 mm, not 2.0). Numbers follow.
 
 ## 4. The top plate
 
