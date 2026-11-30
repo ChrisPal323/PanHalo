@@ -366,7 +366,68 @@ other consequence.
 
 ## 6. Cleaning every part that gets dirty
 
-(to follow)
+Brief 10.16 item 6. The cook takes off **the basket and the cartridge** by hand, and twists the **upper lid** off (30
+degrees, brief 10.17). Everything else stays on; the nozzle ring, the guard and the sleeve are the founder's.
+
+**Three rules for every part:**
+- **Anodised aluminium never goes in a dishwasher** (basket, cap, nut, hub, rim): dishwasher detergent is strongly
+  alkaline and hot, and it dissolves the anodised layer: the part turns chalky grey, then the bare aluminium pits
+  (est., common experience with anodised cookware). No oven cleaner, no bleach, no steel wool or scouring powder
+  either (they scratch or etch it). Hot water, dish soap, a soft brush.
+- **Printed nylon (MJF PA12) is washed by hand.** Its surface is porous and takes up grease and detergent (R1), and
+  the black dye may fade; the dishwasher has not been tried (UNCONFIRMED). The cartridge's frame is not washed at all.
+- **The upper lid (drum and head) never meets running water**: it holds the boards, the battery and the motor. It is
+  wiped with a wrung-out cloth only, held so that nothing runs inside.
+
+| Part | Gets dirty with | How it comes off | Dishwasher / hand wash / wipe | Must stay dry? | How often |
+|---|---|---|---|---|---|
+| **Basket M-K01 with its bonded mesh BP-28** (anodised 6061, 304 mesh bonded with RTV108) | Grease spatter and the oil droplets the mesh catches (it is the first thing the fumes meet); steam water with fat; food bits in the dish | Pulled off by hand (36 to 74 N), no tool | **Hand wash**: hot water and dish soap, a soft dish brush on both faces of the mesh and through the slots; heavy grease: soak 15 min first. Rinse, shake, towel. Not in the dishwasher (anodised) | Dry before it goes back (water in the mesh blocks air and drips onto the cartridge): towel, then 30 min in the air | **After every cook** |
+| **Glass dome M-D01, inside** (the food side) | Steam water with fat, spatter | Stays on | **Wipe**: warm soapy cloth, damp cloth, dry towel. The glass with its rim is one assembly that does not go in the dishwasher or under the tap (anodised rim, bonded silicone, the rim's hollow band, the hub's air passage) | It may get wet on its faces; not soaked | After every cook |
+| **Glass dome, outside** | Kitchen grease film, fingerprints, steam drips | Stays on | **Wipe**: soapy cloth or glass cleaner sprayed on the cloth, never at the head | - | Weekly |
+| **Rim with its pan silicone S1** (seat ring, top ring; `R4_rim.md` may change them) | Grease and food on the silicone where it sits on the pan; spatter on the seat ring | Stays on | **Wipe**: warm soapy cloth, a soft brush on the silicone's face; do not lift S1's edge. If water got into the rim's band: stand the lid on its edge for a minute | Not soaked | After every cook |
+| **Nut M-H02 and cap M-C01 faces under the glass**, with the cord S5 in the cap's skirt | Steam water with fat, spatter | Stay on (the cord too) | **Wipe**: soapy cloth; an old soft toothbrush round the nut's posts and lumps. With the basket off, the cap's skirt and the cord's groove are open: wipe them too | Not soaked | After every cook |
+| **Nozzle ring M-C02** (acetal or PEEK) and its 2.0 mm slot | Fat at its lip; fumes that rise into the slot while the fan is off (est.) | Stays on (founder's) | **Wipe** its face; the toothbrush along the slot between the ribs; never prise it. Founder: if a 1.8 mm pin no longer enters the slot (lower-lid definition 11.2 step 17), the ring comes off and is washed by hand | - | Wipe after every cook; brush weekly; pin check monthly (founder) |
+| **Cartridge M-C10, outside** | Grease on the pack's dirty face | Lifted out by hand (section 4) | **Not washable.** Wipe a greasy flange with a dry paper towel when changing; never wet the cartridge | **Yes** | Changed at the counter (20 h at Medium) |
+| **Cap's inside**: its underside over the pack and the chimney's bore (the cup's seat) | A light film of what got through the pack | Reachable when the cartridge is out | **Wipe** with a dry or barely damp paper towel | **Dry before the cartridge goes back** | At every cartridge change |
+| **Hub's top and lock features** (lugs, ramps and dimples, base ring; `R4_joint.md`) | Kitchen dust, a grease film from the kitchen air, steam when the fan is off | Seen when the upper lid is twisted off | **Wipe** with a damp cloth; a cotton bud in the dimples and under the lugs; dry | Dry before the upper lid goes back | Monthly, or when the twist feels gritty |
+| **Drum's inlet gap** (fresh air, just above the glass) and the dark ring seen through it | Kitchen dust and lint, a grease film | Stays on (upper lid) | **Dry brush** (a clean soft paintbrush) round the gap; a wrung-out cloth on its outer edge | **Yes** (upper lid) | Monthly |
+| **Inlet guard M-F01** (304 stainless, 511 holes) | Oily film from the smoke that gets through the filter; drips when the fan stops (est.) | Upper lid off, held **upside down** | Cook: **wipe** in place with a cloth and a drop of dish soap, then a damp cloth, then dry, the upper lid upside down so nothing runs into the fan. Founder: sleeve and guard out (below): the guard can go in the **dishwasher** (plain stainless, no anodise) or be hand washed | The upper lid behind it: **yes** | Wipe monthly; founder wash every 3 months (est.) |
+| **Inlet sleeve M-F02** (PA12) with its sponge ring | As the guard | Founder: unsnaps from the drum's three hooks with a fingernail (r3; confirm in `R4_joint.md`) | **Hand wash** the sleeve (printed nylon); **wipe** the sponge ring only (it holds water) | Dry before refit | Every 3 months (est.) |
+| **Fan wheel M-FW02** (PA12) | A thin oily film and carbon dust from the cartridge (est.) | **Cannot be reached by the cook.** With the guard out, only the wheel's eye (throat dia 52) is open | Founder: a cotton bud with soapy water, then a damp bud, then a dry one, into the eye; the blade passages under the shroud cannot be reached (**finding F-1**) | Yes (motor and fan board behind it) | Look with a torch through the guard every 3 months |
+| **Drum's inside and the exhaust seam** (M-FW01, the seam's lips) | Oily film at the seam's lips (est.) | Seam: from outside. Inside: **cannot be reached** (**finding F-2**) | **Wipe** the seam's lips; cotton buds into the seam | **Yes** | Monthly |
+| **Head's outside** (cap, light ring, button, USB cover) | Fingerprints, kitchen grease | Stays on | **Wipe** with a wrung-out cloth and a drop of dish soap, then dry; USB cover closed; no spray | **Yes** | Weekly |
+
+### 6.1 After each cook (about 2 to 3 minutes of work)
+
+1. Fan off, wait 10 to 15 minutes; lift the lid by the head; upside down in the bowl with the towel.
+2. Basket off, into the sink: soapy water, brush both faces of the mesh, rinse, shake, towel, leave it to dry.
+3. In the upturned lid: soapy cloth over the glass's inside, the nut and cap faces, the nozzle ring's face and the rim's
+   silicone; then a damp cloth; then a dry towel. Do not wet the cartridge's pack.
+4. Lid right way up on the counter: wipe the glass's outside and the head with a wrung-out cloth.
+5. Basket back on once it is dry.
+
+### 6.2 Deeper clean (monthly, or every 10 h of cooking)
+
+1. The routine above; the basket soaked 15 minutes in hot soapy water first.
+2. Cartridge out (section 4): wipe the cap's inside and the chimney's bore dry; look at the pack (4.4 sign 4); cartridge
+   back in, or a new one.
+3. Toothbrush along the nozzle slot.
+4. Upper lid off (30 degrees anticlockwise seen from above), set on a towel. Wipe the hub's top and lock features; dry
+   brush round the drum's inlet gap; holding the upper lid upside down, wipe the guard; cotton buds into the exhaust
+   seam from outside.
+5. Founder, every 3 months (est.): sleeve and guard out and washed; a torch through the wheel's eye; the nozzle pin check.
+6. Everything dry before it goes back together.
+
+### 6.3 Places that cannot be reached for cleaning (findings for the design)
+
+| ID | Place | Why it matters | What would remove it | Recommendation |
+|---|---|---|---|---|
+| **F-1** | The fan wheel's blade passages (under its shroud) | Every bit of smoke that gets through the filter passes them; a film builds up and adds mass on one side (balance) (est.) | A wheel that comes off its motor by hand (for the product), or a guard and sleeve that come out by hand so that at least the eye can be wiped (P1, if they still do in r4) | P1: founder opens the drum (its screws) if a film shows; the product: wheel removable by hand. Lead to rule (10.16 item 6 says "redesigned") |
+| **F-2** | The drum's inside (round the wheel, behind the seam's lips) | As F-1, less flow speed: deposits less (est.) | A lower drum that comes off with the twist-lock (the product) | As F-1 |
+| **F-3** | The fresh-air passage inside the hub (from the inlet gap down to the nozzle) | With the fan off on a hot pan, steam and fumes rise through the nozzle into the hub and out of the inlet gap (est.): grease can build up where nobody can reach | Use: **fan on before the lid goes on the pan and until it comes off** (guide rule). Design: none cheap | The guide rule; the founder looks into the inlet gap with a torch at every deep clean |
+| **F-4** | Between the nozzle ring's bore and the cap's land, and the six pads S4 | Grease can creep into the ring's sliding fit and stiffen it | Founder takes the ring off (lower-lid procedure) | Founder's pin check monthly |
+
+The clean plenum (cap's underside) and the chimney's bore, closed in r3, are now reached at every cartridge change.
 
 ## 7. The product's cartridge
 

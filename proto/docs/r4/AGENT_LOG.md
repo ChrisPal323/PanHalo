@@ -56,3 +56,5 @@
 - 18:53 D-head mechanics: measured the board and r3 head (mech_measure_r3.py); finding: baseline lugs (r 36.0) cannot pass the board (r 37.3); closure redrawn as base keys in wall pockets; next: calc script, sweep, sections 2-5
 - 18:54 D-cart making and use: section 4 written (spokes are behind the pack: measured; grip request; cook's steps; life 20 h reasoning, pad carbon about 3 h); next section 6 cleaning
 - 18:55 review of R4_rim: finished R4_rim_review.md (1 BLOCKER clear S1 sheet; 3 MAJOR: one S1 ring per sheet, boss root R0.2 against 10.15, channel/hole positions not toleranced; 9 MINOR incl. fasteners.csk_seat 0.2 mm error); verdict ready after fixes; lead to rule F3
+- 18:55 closing revision rim: started, reading definition, reviews and rulings
+- 18:55 D-cart making and use: section 6 cleaning table (15 rows), routines and findings F-1 to F-4 written; next section 7 product, closing sections
