@@ -85,9 +85,10 @@ Do
 5. Write proto/docs/r4/R4_${flow}_closing.md: a table "finding (review, number, class) -> decision -> what changed in the definition (section, numbers) or the proof it is wrong", then "For the lead": only the genuine choices that need the lead's ruling (each with your recommendation and what it costs either way), then "Not confirmed by anybody" (what only a built part can show).
 Aim for about 45 minutes. A closed definition with every blocker and major finding resolved comes first; minor findings after.`
 
+const NOTES = (args && args.notes) ? `\n\nTHE LEAD'S NOTES ON THIS DEFINITION (points the lead engineer wants examined and, in the closing revision, decided with numbers):\n${args.notes}\n` : ''
 const [phys, hands] = await parallel([
-  () => agent(PRE + PHYS, { label: 'lens ' + flow + ': strength and physics', phase: 'Lens reviews', model: 'opus', effort: 'xhigh' }),
-  () => agent(PRE + HANDS, { label: 'lens ' + flow + ': founder\'s eye and hands', phase: 'Lens reviews', model: 'opus', effort: 'xhigh' }),
+  () => agent(PRE + PHYS + NOTES, { label: 'lens ' + flow + ': strength and physics', phase: 'Lens reviews', model: 'opus', effort: 'xhigh' }),
+  () => agent(PRE + HANDS + NOTES, { label: 'lens ' + flow + ': founder\'s eye and hands', phase: 'Lens reviews', model: 'opus', effort: 'xhigh' }),
 ])
-const closing = await agent(PRE + CLOSE, { label: 'closing revision ' + flow, phase: 'Close' })
+const closing = await agent(PRE + CLOSE + NOTES, { label: 'closing revision ' + flow, phase: 'Close' })
 return { package: flow, physics: phys, hands, closing }
