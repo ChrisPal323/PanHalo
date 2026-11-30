@@ -37,6 +37,7 @@ R4_HEAD = dict(
     key_w=8.0,                   # key width along the circle at r 38.3 (mm)
     key_tip_r=38.85,             # key tip radius: 0.35 short of the pocket floor
     key_root_r=34.0,             # key block runs in to this radius (it merges with the floor screw boss beside it)
+    key_step=(46.1, 36.0),       # B: above z 46.1 the key's inner face steps out to r 36.0: terminal J3 under the board (r 35.7, from z 46.4) stands over the key at 54.5 deg (the static check found 0.000)
     key_z=(41.9, 49.0),          # B: key underside at r 37.7 at its stop-side edge (raised 2.0 over the foot), key top (taller: 7.1 at r 37.7, 7.5 at the tip)
     cone_deg=20.0,               # B: key underside and lip top are a cone that falls 20 deg toward the outside (the key's tip hangs 0.42 lower than at r 37.7): a lift pulls the lip INWARD and centres the cap (general review 9 asked 30; 20 keeps the lip band under 12 MPa with two keys)
     key_foot_r=37.4,             # below the key's underside the block stays inside this radius (the cap's lip passes outside)

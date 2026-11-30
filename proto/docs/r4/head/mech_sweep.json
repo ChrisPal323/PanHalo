@@ -1,11 +1,12 @@
 {
  "revision": "B",
- "static_base_to_board": 0.701,
- "static_nearest": "E1-J2 WAGO 2060-452",
- "base_to_pack": 0.0,
+ "static_base_to_board": 0.0,
+ "static_nearest": "E1 board black mask ENIG",
+ "base_to_pack": 1.059,
  "cap_to_bolt_locked": 0.125,
  "cap_to_shroud_locked": 0.3,
- "cap_to_base_locked": 0.3,
+ "cap_to_base_locked": 0.279,
+ "cap_to_J4": 0.288,
  "steps": [
   {
    "dz": 17,
@@ -17,7 +18,7 @@
    },
    "components": {
     "min_dist": 3.228,
-    "nearest": "E1-D12 WHITE",
+    "nearest": "E1-D18 WHITE",
     "overlap_mm3": 0.0
    },
    "pack": {
@@ -46,7 +47,7 @@
    },
    "components": {
     "min_dist": 1.555,
-    "nearest": "E1-D12 WHITE",
+    "nearest": "E1-D18 WHITE",
     "overlap_mm3": 0.0
    },
    "pack": {
@@ -248,7 +249,7 @@
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
+    "min_dist": 0.302,
     "nearest": "E1-J4 USB4105-GF-A",
     "overlap_mm3": 0.0
    },
@@ -277,7 +278,7 @@
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.288,
+    "min_dist": 0.41,
     "nearest": "E1-J4 USB4105-GF-A",
     "overlap_mm3": 0.0
    },
@@ -306,7 +307,7 @@
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.298,
+    "min_dist": 0.66,
     "nearest": "E1-J4 USB4105-GF-A",
     "overlap_mm3": 0.0
    },
@@ -335,7 +336,7 @@
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.328,
+    "min_dist": 0.688,
     "nearest": "E1-J4 USB4105-GF-A",
     "overlap_mm3": 0.0
    },
@@ -364,7 +365,7 @@
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.373,
+    "min_dist": 0.688,
     "nearest": "E1-J4 USB4105-GF-A",
     "overlap_mm3": 0.0
    },
@@ -393,7 +394,7 @@
     "overlap_mm3": 0.0
    },
    "components": {
-    "min_dist": 0.437,
+    "min_dist": 0.688,
     "nearest": "E1-J4 USB4105-GF-A",
     "overlap_mm3": 0.0
    },
@@ -780,7 +781,7 @@
     "overlap_mm3": 0.0
    },
    "base": {
-    "min_dist": 0.3,
+    "min_dist": 0.279,
     "nearest": "base",
     "overlap_mm3": 0.0
    },
@@ -795,7 +796,7 @@
   "board_disc": {
    "min_dist": 0.4,
    "at": [
-    1.0,
+    5,
     -12.0
    ],
    "nearest": "board"
@@ -819,7 +820,7 @@
   "base": {
    "min_dist": 0.279,
    "at": [
-    0.6,
+    9,
     -12.0
    ],
    "nearest": "base"
@@ -827,7 +828,7 @@
   "tray_envelope": {
    "min_dist": 0.2,
    "at": [
-    2,
+    13,
     -12.0
    ],
    "nearest": "tray"
@@ -845,19 +846,19 @@
  "baseline_lug_overlap_mm3": 17.3,
  "pads_locked_deg": [
   [
-   41.68,
+   42.13,
    75.44
   ],
   [
-   118.18,
+   118.63,
    151.94
   ],
   [
-   216.18,
+   216.63,
    249.94
   ],
   [
-   292.68,
+   293.13,
    326.44
   ]
  ]

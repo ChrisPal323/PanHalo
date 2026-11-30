@@ -68,7 +68,8 @@ for sx in (1, -1):
         post = post.intersect(ring(0, pt, 38.5, 51.0))
         base = base.union(post)
 for K in H["key_deg"]:
-    base = base.union(sector(H["key_root_r"], H["key_tip_r"], K - kw, K + kw, H["key_z"][0] - 0.42, H["key_z"][1]))
+    base = base.union(sector(H["key_root_r"], H["key_tip_r"], K - kw, K + kw, H["key_z"][0] - 0.42, H["key_step"][0]))
+    base = base.union(sector(H["key_step"][1], H["key_tip_r"], K - kw, K + kw, H["key_step"][0] - 0.01, H["key_z"][1]))
     base = base.union(sector(H["key_root_r"], H["key_foot_r"], K - kw, K + kw, 38.5, H["key_z"][0]))
 g = H["guide"]
 guide = sector(g[0], g[1], g[2], g[3], g[4], g[5])
@@ -148,9 +149,9 @@ plate = ring(12.5, 33.0, *H["cap_plate_z"])
 d_p = min((dist(plate, s["shape"]), s["name"]) for s in others)
 print("cap plate (r 12 to 33) to the nearest top-face part: %.3f mm (%s)" % d_p)
 # B: static checks of the base (keys to z 49.0, bolt guide, bolt out, shroud) against every board part, the pack and the wires' room
-allsubs = [(s_["name"], s_["shape"]) for s_ in subs]
+allsubs = [(s_["name"], s_["shape"]) for s_ in subs if " board " not in s_["name"]]   # the bare PCB rests on the posts' tops by design
 d_bp = min((dist(base.union(bolt_out).union(shroud), sh), n) for n, sh in allsubs)
-print("STATIC base (keys, guide, bolt out, shroud, rim wall, posts) to the nearest board part: %.3f mm (%s)" % d_bp, flush=True)
+print("STATIC base (keys, guide, bolt out, shroud, rim wall, posts) to the nearest board component (the bare PCB rests on the posts): %.3f mm (%s)" % d_bp, flush=True)
 d_pack = dist(base.union(bolt_out), pack)
 print("STATIC base to the pack: %.3f mm" % d_pack, flush=True)
 capL = cap

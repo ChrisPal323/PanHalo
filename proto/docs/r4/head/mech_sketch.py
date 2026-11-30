@@ -19,7 +19,7 @@ a.add_patch(Rectangle((H["moat"][0], fz1 - H["moat"][2]), H["moat"][1] - H["moat
 a.text(28.3, 37.5, "base floor and FOOT (fingers lift here)", fontsize=7)
 rw = H["rim_wall"]; box(a, H["base_rim_r_pad"] - rw[0], H["base_rim_r_pad"], rw[1], rw[2], BASE)
 kz0, kz1 = H["key_z"]; kr0, kt = H["key_root_r"], H["key_tip_r"]; rp = H["pad_r_in"]
-a.add_patch(Polygon([(kr0, fz1), (H["key_foot_r"], fz1), (H["key_foot_r"], kz0 + (rp - H["key_foot_r"]) * cz), (rp, kz0), (kt, kz0 - (kt - rp) * cz), (kt, kz1), (kr0, kz1)], fc=BASE, ec="k", lw=0.5))
+a.add_patch(Polygon([(kr0, fz1), (H["key_foot_r"], fz1), (H["key_foot_r"], kz0 + (rp - H["key_foot_r"]) * cz), (rp, kz0), (kt, kz0 - (kt - rp) * cz), (kt, kz1), (H["key_step"][1], kz1), (H["key_step"][1], H["key_step"][0]), (kr0, H["key_step"][0])], fc=BASE, ec="k", lw=0.5))
 a.text(34.2, 45.0, "KEY\n(base)", fontsize=8, color="w")
 cb = H["cap_bottom_z"]; lz = H["lip_z"][1] + 0.6          # lip top at the stop
 a.add_patch(Polygon([(rp, cb), (40.0, cb), (40.0, 52.4), (37.8, 54.6), (28.0, 54.6), (28.0, 53.6), (38.5, 53.6), (38.5, H["pad_top_z"] + 0.8), (rp, H["pad_top_z"]),
