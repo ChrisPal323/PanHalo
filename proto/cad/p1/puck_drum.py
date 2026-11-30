@@ -1,4 +1,4 @@
-"""PanHalo P1 - puck: the lower drum M-FW01 with what is fitted to it: inlet guard M-F01, inlet sleeve M-F02, the
+"""PanHalo P1 - puck (round r4: R4_joint.md rev B; the r3 constants below are kept for the r3 check rows only): the lower drum M-FW01 with what is fitted to it: inlet guard M-F01, inlet sleeve M-F02, the
 fresh-air sponge ring, the guard's silicone ring, the four column sleeves M-S01 (turned SUS304, made part) and screws (BP-16).
 
 Source: architecture r2 3.2 (outside and air path = CAD V4 deck_profile, drum construction, hooks, seat ribs, guard,
@@ -16,7 +16,7 @@ Readings made here (INTERFACES "Conflicts found", P-x rows):
 """
 import os
 import sys
-from math import cos, degrees, radians, sin, sqrt, tan
+from math import atan2, cos, degrees, radians, sin, sqrt, tan
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -24,6 +24,7 @@ import cadquery as cq  # noqa: E402
 from cadquery import Vector as V  # noqa: E402
 
 from fits import M3  # noqa: E402
+from bought import fasteners as F  # noqa: E402
 from lib import Part, Profile, box, compound, cut_all, cylinder, fuse_all, polar_xy, ring, rot, sector  # noqa: E402
 from params import P  # noqa: E402
 
@@ -79,44 +80,212 @@ def drum_profile():
     return pr
 
 
+J = P["r4_joint"]
+
+
+def drum_profile_r4():
+    """r4 (R4_joint 2.2): drum_profile() with the ring beam under the deck all round (r 56.6 to the skirt, underside z 8.7, 0.5 x 45
+    on its lower inner edge). Everything else of the revolved section is r3."""
+    bt, bz, bR, bw = P["bm"]
+    cx, cz = bt + bR, bz
+    a = radians(225.0)
+    R = P["drum_r"]
+    rf = P["seam_floor_r"]
+    zlo = lambda r: P["seam_face_z"][0] - (R - r) * K30      # noqa: E731
+    rw = P["skirt_r_in"]
+    (b0, b1), bzu = J["beam"]
+    bc = J["beam_chamfer"]
+    pr = Profile("r4 lower drum")
+    pr.pt(bt, bz)
+    pr.arc((cx + bR * cos(a), cz + bR * sin(a)), (cx, cz - bR))
+    pr.pt(P["deck_recess"][1], P["deck_recess"][2])
+    pr.pt(P["deck_land"][0], P["deck_land"][2])
+    pr.pt(P["deck_land"][1], P["deck_land"][2])
+    pr.pt(P["deck_land"][1], P["deck_z0_outer"])
+    pr.pt(b0, P["deck_z0_outer"])                                               # ring beam
+    pr.pt(b0, bzu + bc)
+    pr.pt(b0 + bc, bzu)
+    pr.pt(rw, bzu)
+    rc, zc = P["skirt_chamfer"]
+    pr.pt(rw, zc)
+    pr.pt(rc, P["drum_z0"])
+    pr.pt(R, P["drum_z0"], 0.25)
+    pr.pt(R, P["seam_face_z"][0], P["up14"]["seam_lip_R"])
+    pr.pt(rf, zlo(rf))
+    pr.pt(rf, zlo(rf) - LTV)
+    pr.pt(rw, zlo(rw) - LTV)
+    pr.pt(rw, P["deck_top"][1][2])
+    pr.pt(P["deck_top"][1][0], P["deck_top"][1][2])
+    pr.pt(P["deck_top"][0][1], P["deck_top"][0][2])
+    pr.pt(cx, cz - bR + bw)
+    pr.arc((cx + (bR - bw) * cos(a), cz + (bR - bw) * sin(a)), (bt + bw, bz))
+    return pr
+
+
+def zones():
+    """Angles (drum locked) of every claw feature, per block (R4_joint 2.2 table): opening, lead shelf, foot, stop block, the thick
+    wall's zone, the closed arc with its rail."""
+    A, W = J["lug_angles"], J["lug_w_deg"]
+    T, sl, ww, fm = J["turn"], J["open_slack"], J["web_w_deg"], J["foot_margin"]
+    zs = []
+    for i, a in enumerate(A):
+        h = W[i] / 2.0
+        j = (i + 1) % len(A)
+        nxt_open0 = a + ((A[j] - a) % 360.0) - T - W[j] / 2.0 - sl
+        zs.append(dict(a=a, w=W[i], opening=(a - T - h - sl, a - T + h + sl), shelf=(a - T + h + sl, a - h - fm), foot=(a - h - fm, a + h),
+                       web=(a + h, a + h + ww), zone=(a - T - h - sl, a + h + ww), closed=(a + h + ww, nxt_open0)))
+    return zs
+
+
+def _sec(r0, r1, z0, z1, a0, a1):
+    return sector(r0, r1, z0, z1, 0.5 * (a0 + a1), a1 - a0)
+
+
+def claw_features():
+    """The claws as plain sectors (r0, r1, z0, z1, a0, a1, name), as R4_joint 2.2; the solids add the chamfers, rounds and lead-in."""
+    f = []
+    dk = P["deck_z0_outer"]
+    f0, f1 = J["foot_r"]
+    fz0, fz1 = J["foot_z"]
+    (b0, b1), bzu = J["beam"]
+    for zn in zones():
+        f.append((J["shelf_r"], f1 + 1.0, fz0, fz1, zn["shelf"][0], zn["shelf"][1], "shelf"))
+        f.append((f0, f1 + 1.0, fz0, fz1, zn["foot"][0], zn["foot"][1], "foot"))
+        f.append((f0, f1 + 1.0, fz1, dk + 0.05, zn["web"][0], zn["web"][1], "web"))
+        f.append((J["wall_r"], f1 + 0.05, fz1, bzu + 0.05, zn["zone"][0], zn["web"][0], "thick wall"))
+        f.append((b0, b1 + 0.05, J["rail_z"], bzu + 0.05, zn["closed"][0], zn["closed"][1], "rail"))
+    return f
+
+
+def _round_edges(body, pick, R, what):
+    es = [e for e in body.Edges() if pick(e)]
+    if not es:
+        return body, "%s: no edges" % what
+    try:
+        f = body.fillet(R, es)
+        assert f.isValid() and len(f.Solids()) == 1
+        return f, "%s R%.1f (%d edges)" % (what, R, len(es))
+    except Exception as ex:  # noqa
+        return body, "%s refused (%s)" % (what, type(ex).__name__)
+
+
 def build_lower_drum():
-    pr = drum_profile()
+    """r4 lower drum M-FW01 (R4_joint 2.2): r3 outside, skirt, deck, bellmouth, seam; ring beam; three closed claws (opening, lead
+    shelf with lead-in, foot 3.0 thick under the locked lug, stop block 7.9 thick, thick wall 2.5, rail in the closed arc);
+    three plunger bosses dia 6.4 with deck pads dia 11 and through holes dia 3.5; three rigid catches for the pilot sleeve;
+    four column stubs (dia 9.4, cone, dia 8.4 to z 17.0) with pockets dia 7.0 for the screw heads and sleeve flanges.
+    Deleted: hooks, teeth, detent bumps, seat ribs, snap hooks."""
+    pr = drum_profile_r4()
     body = pr.revolve()
-    adds = []
-    h = P["hooks"]
-    for ang in h["angles"]:                                                    # bayonet hooks (locked: centred on the lugs)
-        foot = sector(h["foot_r"][0], h["foot_r"][1], h["foot_z"][0], h["foot_z"][1], ang, h["deg"])
-        leg = sector(h["leg_r"][0], h["leg_r"][1], h["foot_z"][0], P["deck_z0_outer"] + 0.05, ang, h["deg"])
-        tooth = sector(h["tooth_r"], h["leg_r"][0] + 0.05, h["tooth_z"][0], h["tooth_z"][1], ang, 6.0)
-        bump = sector(h["foot_r"][0] + 0.5, h["leg_r"][0], h["foot_z"][1] - 0.05, h["foot_z"][1] + 0.2, ang - h["deg"] / 2 + 0.75, 1.5)   # detent, CW end
-        adds += [foot, leg, tooth, bump]
-    angs, rt, (rr0, rr1), rz0 = P["seat_ribs"]
-    for ang in angs:
-        adds.append(rim_box(rr0, rr1, -rt / 2, rt / 2, rz0, P["deck_z0_outer"] + 0.05, ang))
-    n, pd, pr_ = P["guard_pips"]
+    adds, cuts, notes = [], [], []
+    fz0, fz1 = J["foot_z"]
+    f0, f1 = J["foot_r"]
+    fc, rr, wr = J["foot_chamfer"], J["foot_root_R"], J["wall_r"]
+    zs = zones()
+    for (r0, r1, z0, z1, a0, a1, name) in claw_features():
+        if name == "foot":
+            k = rr * (1 - cos(radians(45)))
+            fp = Profile("foot").pt(r0, z0).pt(r1, z0).pt(r1, z1 + rr).pt(wr, z1 + rr).arc((wr - k, z1 + k), (wr - rr, z1)).pt(r0 + fc, z1).pt(r0, z1 - fc)
+            sol = fp.revolve(a1 - a0, a0)
+        elif name == "thick wall":
+            sol = Profile("thick wall").pt(r0, z0).pt(r1, z0 - J["wall_lead"]).pt(r1, z1).pt(r0, z1).revolve(a1 - a0, a0)
+        else:
+            sol = _sec(r0, r1, z0, z1, a0, a1)
+        if name in ("foot", "shelf"):
+            ld, la = J["foot_lead"]                                            # lead-in on the shelf's leading (clockwise) end
+            lead0 = [zn["shelf"][0] for zn in zs if zn["shelf"][0] - 1e-6 <= a0 <= zn["foot"][1]][0]
+            ym, rl0 = 58.0, J["foot_r"][0]
+            lead = cq.Solid.extrudeLinear(cq.Wire.makePolygon([V(rl0 - 1, 0, z1 - ld), V(rl0 - 1, radians(la) * ym, z1), V(rl0 - 1, radians(la) * ym, z1 + 2),
+                                                               V(rl0 - 1, -1.0, z1 + 2), V(rl0 - 1, -1.0, z1 - ld)], close=True), [], V(r1 - rl0 + 2, 0, 0)).rotate(O, Z, lead0)
+            sol = sol.cut(lead)
+        adds.append(sol)
+    rb, db, zb0, zb1 = J["boss"]
+    pd, pz = J["pad"]
+    for a in J["lug_angles"]:
+        x, y = polar_xy(rb, a)
+        bs = cq.Workplane("XY").workplane(offset=zb0).center(x, y).circle(db / 2).extrude(zb1 - zb0).faces("<Z").edges().chamfer(J["boss_chamfer"]).val()
+        adds.append(bs)
+        adds.append(cylinder(pd / 2, pz, P["deck_z0_outer"] + 0.05, x, y))          # deck pad dia 11, deck 2.1 thick there
+        cuts.append(cylinder(J["boss_hole"][0] / 2, zb0 - 0.5, zb1 + 0.5, x, y))      # through hole dia 3.5: the plunger cuts its thread
+    ca = J["catches"]
+    for ang in ca["angles"]:                                                     # three RIGID catches for the pilot sleeve's flange
+        (l0, l1), (cz0, cz1), w = ca["leg_r"], ca["z"], ca["w"]
+        leg = rim_box(l0, l1, -w / 2, w / 2, cz0, P["deck_z0_outer"] + 0.05, 0.0)
+        catch = rim_box(ca["catch_r"], l0 + 0.05, -w / 2, w / 2, cz0, cz1, 0.0)
+        adds.append(t_local(leg.fuse(catch), ang))
+    n, pdd, pr_ = P["guard_pips"]
     for i in range(n):
         x, y = polar_xy(pr_, 60.0 * i)
-        adds.append(cylinder(pd / 2, P["guard_z"][1] + P["contact_gap"], P["deck_recess"][2] + 0.05, x, y))
-    sn = P["up14"]["snap"]                                                     # three snap hooks for the inlet sleeve's flange [audit G-6]:
-    (lr0, lr1), (sz0, sz1), sw, sc = sn["leg_r"], sn["z"], sn["w"], sn["chamfer"]   # leg 1.1 thick and 0.6 clear of the land's step, catch 0.6 tall
-    for ang in (60.0, 180.0, 300.0):                                           # with a lead-in chamfer; the sleeve's ring gives (0.2 % strain), not the hook
-        hook = fuse_all(rim_box(lr0, lr1, -sw / 2, sw / 2, sz0, P["deck_z0_outer"] + 0.05, 0.0),
-                        [rim_box(sn["catch_r"], lr0 + 0.05, -sw / 2, sw / 2, sz0, sz1, 0.0)])
-        w_ = cq.Wire.makePolygon([V(sn["catch_r"] - 0.2, -sw / 2 - 0.2, sz0 - 0.2), V(sn["catch_r"] + sc, -sw / 2 - 0.2, sz0 - 0.2),
-                                  V(sn["catch_r"] - 0.2, -sw / 2 - 0.2, sz0 + sc)], close=True)
-        hook = hook.cut(cq.Solid.extrudeLinear(w_, [], V(0, sw + 0.4, 0)))
-        adds.append(t_local(hook, ang))
-    c = P["cols"]
-    for ang in c["angles"]:                                                    # column stubs dia 8 to the joint face z 17.0
-        x, y = polar_xy(c["r"], ang)
-        adds.append(cylinder(c["stub_d"] / 2, P["deck_top"][1][2] - 0.05, c["split_z"], x, y))
-    body = fuse_all(body, adds)
-    cuts = []
+        adds.append(cylinder(pdd / 2, P["guard_z"][1] + P["contact_gap"], P["deck_recess"][2] + 0.05, x, y))
+    c = J["col"]
+    sd, sz, hd, sz1 = c["stub_d"]
     for ang in c["angles"]:
         x, y = polar_xy(c["r"], ang)
-        cuts.append(cylinder(c["hole_d"] / 2, P["deck_z0_outer"] - 1.5, c["split_z"] + 0.5, x, y))
+        stub = cylinder(sd / 2, P["deck_top"][1][2] - 0.05, sz, x, y)
+        cone = cq.Solid.makeCone(sd / 2, hd / 2, sz1 - sz, V(x, y, sz), Z)
+        top = cq.Workplane("XY").workplane(offset=sz1 - 0.02).center(x, y).circle(hd / 2).extrude(c["split_z"] - sz1 + 0.02).faces(">Z").edges().chamfer(c["split_chamfer"]).val()
+        adds += [stub, cone, top]
+        ch = J["boss_chamfer"]
+        pk = cq.Solid.makeCylinder(c["pocket"][0] / 2, c["pocket"][1] - P["deck_z0_outer"] + 1.5, V(x, y, P["deck_z0_outer"] - 1.5), Z)
+        pk = pk.fuse(cq.Solid.makeCone(c["pocket"][0] / 2 + ch + 0.5, c["pocket"][0] / 2, ch + 0.5, V(x, y, P["deck_z0_outer"] - 0.5), Z))   # 0.3 x 45 at the mouth
+        cuts.append(pk)
+        cuts.append(cylinder(c["hole_d"] / 2, c["pocket"][1] - 0.1, c["split_z"] + 0.5, x, y))
+        cuts.append(cylinder(5.9 / 2, c["split_z"] - 0.3, c["split_z"] + 0.5, x, y))   # relief dia 5.9 x 0.3 at the joint face (raised nylon round the insert)
+    body = fuse_all(body, adds)
     body = cut_all(body, cuts)
-    return body, pr
+    # R1.0 where each stop block meets the thick wall (upright edge at r 59.0) and the ring beam's underside
+    def stop_root(e):
+        bb = e.BoundingBox()
+        p = e.positionAt(0.5)
+        r = sqrt(p.x * p.x + p.y * p.y)
+        ang = degrees(atan2(p.y, p.x)) % 360.0
+        on_web = any(abs(((ang - zn["web"][1] + 180) % 360) - 180) < 0.3 or abs(((ang - zn["web"][0] + 180) % 360) - 180) < 0.3 for zn in zs)
+        upright = bb.zlen > 3.0 and abs(r - wr) < 0.05 and bb.zmin > fz1 - 0.05
+        under_beam = bb.zlen < 0.01 and abs(bb.zmax - J["beam"][1]) < 0.01 and r < wr and r > J["beam"][0][0] + 0.4
+        return on_web and (upright or under_beam)
+    body, note = _round_edges(body, stop_root, J["web_root_R"], "stop block roots")
+    notes.append(note)
+    assert body.isValid() and len(body.Solids()) == 1, "r4 lower drum is not one valid solid"
+    return body, pr, notes
+
+
+def plunger_solids():
+    """BP-72 ball spring plungers as bought (McMaster-Carr 85015A46, data UNCONFIRMED): body M4 (dia 4.0) x 9, slotted at its top
+    end; ball dia 2.5. Set: the body's lower end 0.0875 over the tongue (one eighth of a turn back from touching); the ball where
+    it rests locked on the detent flank (pushed in 0.59: its lowest point 0.21 under the body's end). Full spheres (J28)."""
+    pl = J["plunger"]
+    rb = J["boss"][0]
+    out = []
+    for a in J["lug_angles"]:
+        x, y = polar_xy(rb, a)
+        z0 = P["hub_top_z"] + J["stop_play"]
+        body = cylinder(2.0, z0, z0 + pl["length"], x, y).cut(box(-0.3, 0.3, -2.5, 2.5, pl["length"] - 0.8, pl["length"] + 0.1).translate(V(x, y, z0)).rotate(V(x, y, 0), V(x, y, 1), a))
+        zc = z0 - pl["travel"] + 0.59 + pl["ball_d"] / 2
+        ball = cq.Solid.makeSphere(pl["ball_d"] / 2, V(x, y, zc), Z, -90, 90, 360)
+        out.append(body.fuse(ball))
+    return out
+
+
+def pilot_sleeve():
+    """Pilot sleeve M-F02 r4 (R4_joint 2.3): turned 6061-T6, black anodise. Tube r 35.8-37.0 down to z 1.9 with the pilot bore dia
+    72.60 from z 1.9 to the shoulder at z 4.6 (0.5 x 45 at its mouth); flange r 35.8-39.1, z 8.5-9.5 (top stepped to z 9.0 inside
+    r 36.6 under the guard's ring); rim r 38.7-39.1 up to z 10.1 round the drum's land; three flats to r 38.0 at 0, 120, 240 deg
+    (they pass the catches; the sleeve is then turned 60 deg: modelled in its locked place)."""
+    q = J["pilot"]
+    (f0, f1), (fz0, fz1) = q["flange_r"], q["flange_z"]
+    (m0, m1), mz = q["rim"]
+    t0, t1 = q["tube_r"]
+    rb = q["bore_d"] / 2.0
+    bz0, bz1 = q["bore_z"]
+    sr, sz = q["top_step"]
+    ch = q["bore_chamfer"]
+    pr = Profile("pilot sleeve").pt(t0, bz1).pt(rb, bz1).pt(rb, bz0 + ch).pt(rb + ch, bz0).pt(t1, bz0).pt(t1, fz0).pt(f1, fz0).pt(m1, fz0).pt(m1, mz).pt(m0, mz)
+    pr.pt(m0, fz1 - 0.03).pt(sr, fz1 - 0.03).pt(sr, sz).pt(t0, sz)
+    s = pr.revolve()
+    flats = [rim_box(q["flats_r"], 45.0, -15.0, 15.0, fz0 - 1.0, mz + 1.0, a) for a in q["flats_at"]]
+    s = cut_all(s, flats)
+    # in the drum it is turned 60 deg after passing the catches: flats at 60 deg from the catches
+    return s.rotate(O, Z, 0.0), pr
 
 
 def build_guard():
@@ -154,44 +323,69 @@ def build_sleeve():
     return pr.revolve(), pr
 
 
+def column_sleeve_local():
+    """M-S01 r4: flanged, SUS304. Barrel dia 5.0 x 3.10, flange dia 6.6 x 0.60, bore 3.2, overall 3.70; flange at z 0 (its lower
+    face), barrel up to z 3.70."""
+    sl = J["col"]["sleeve"]
+    b = cylinder(sl["d"] / 2, 0.0, sl["length"]).fuse(cylinder(sl["flange_d"] / 2, 0.0, sl["flange_t"]))
+    return b.cut(cylinder(sl["bore"] / 2, -1.0, sl["length"] + 1.0))
+
+
 def build(Pp=None):
     parts = []
-    drum, pr = build_lower_drum()
-    parts.append(Part("M-FW01", "lower-drum", "Lower drum: skirt, deck, bellmouth, seam floor with the sharp lip, 3 hooks with teeth and detents, "
-                      "3 seat ribs, guard recess with 6 pips, 3 snap hooks (leg 1.1, catch 0.6 with a lead-in), 4 column stubs dia 8 (holes 5.3) for the steel sleeves", "puck", "MJF", "MJF PA12, black, matte as printed",
-                      shape=drum, density=P["rho"]["PA12"], profiles=[pr], asm_step="D5", asm_dir=(0, 0, 1), asm_with="drum", owner="puck",
-                      rules=dict(wall=1.0, hole=P["cols"]["hole_d"]),
-                      notes="Outside and air path = CAD V4. Column faces flat within 0.2. Guard recess r 37.0. Readings P-2 to P-4."))
+    drum, pr, rnotes = build_lower_drum()
+    parts.append(Part("M-FW01", "lower-drum", "Lower drum r4: skirt, deck, bellmouth, seam floor with the lip; ring beam; 3 closed claws (feet 3.0 thick under the "
+                      "locked lugs, stop blocks 7.9, thick wall 2.5, lead shelves, rails); 3 plunger bosses dia 6.4 with deck pads dia 11 and through holes "
+                      "dia 3.5; 3 rigid catches for the pilot sleeve; guard recess with 6 pips; 4 column stubs (dia 9.4 / 8.4) with pockets dia 7.0",
+                      "puck", "MJF", "MJF PA12, black, matte as printed", shape=drum, density=P["rho"]["PA12"], profiles=[pr], asm_step="D5", asm_dir=(0, 0, 1),
+                      asm_with="drum", owner="puck", rules=dict(wall=1.2, hole=J["boss_hole"][0]),
+                      notes="R4_joint.md rev B 2.2, 8.2. Three foot top faces functional: no support marks, no filler; flat within 0.1. Holes dia 3.5 and 5.3 "
+                            "and pockets dia 7.0 free of powder. Pocket floor to joint face 2.70 +0/-0.2. Rounds: " + "; ".join(rnotes)))
     g, gdisc, nh = build_guard()
     parts.append(Part("M-F01", "inlet-guard", "Inlet guard dia 73.3 x 0.5, %d holes dia 2.4 on a 2.9 hex pitch inside r 35.5 (P-6)" % nh,
-                      "puck", "SHEET", "304 stainless 0.5, laser cut, deburred", shape=g, density=P["rho"]["SS"], envelope=gdisc.cut(cylinder(0.01, 0, 20)) if False else None,
+                      "puck", "SHEET", "304 stainless 0.5, laser cut, deburred", shape=g, density=P["rho"]["SS"],
                       asm_step="D1", asm_dir=(0, 0, 1), asm_with="drum", owner="puck", rules=dict(hole=P["guard_fine"][2], wall=0.5)))
-    sl, spr = build_sleeve()
-    parts.append(Part("M-F02", "inlet-sleeve", "Inlet sleeve: flange r 35.8-38.5 (top z 9.0 under the guard, 9.5 at the land), tube r 35.8-37.0 to its foot z 5.9",
-                      "puck", "MJF", "MJF PA12, black", shape=sl, density=P["rho"]["PA12"], profiles=[spr], asm_step="D1", asm_dir=(0, 0, 1),
-                      asm_with="drum", owner="puck", rules=dict(wall=1.0)))
-    zr = P["well_z"] if "well_z" in P else P["hub_top_z"]
+    sl, spr = pilot_sleeve()
+    parts.append(Part("M-F02", "pilot-sleeve", "Pilot sleeve r4: turned aluminium; tube r 35.8-37.0 to z 1.9 with the pilot bore dia 72.60 over the hub's register; "
+                      "flange r 35.8-39.1 with a rim round the drum's land; 3 flats (pass the catches, then turned 60 deg); bedded in RTV108",
+                      "puck", "CNC_AL", "aluminium 6061-T6, black anodise Type II, NO bead blasting", shape=sl, density=P["rho"]["AL"], profiles=[spr],
+                      asm_step="D1", asm_dir=(0, 0, 1), asm_turn=60.0, asm_with="drum", owner="puck", rules=dict(wall=0.7),
+                      notes="Bore dia 72.60 +0.05/0 Ra 1.6, dimensions after anodising; skirt wall 0.70: do not clamp on it. Order 2 (one spare). R4_joint 2.3, 8.3"))
     gap = P["contact_gap"]
-    parts.append(Part("BP-42", "seal-ring", "Fresh-air seal: silicone sponge ring r 35.5-37.0 under the sleeve's foot, 3.2 sheet squeezed to 2.2 (31 %)",
-                      "puck", "CUT", "closed-cell silicone sponge (2.4 / 3.2 / 4.0 chosen at D1)", shape=ring(P["seal_r"][0], P["seal_r"][1], zr + gap, P["sleeve_tube"][1][0] - gap),
-                      density=P["rho"]["SIL_SPONGE"], asm_step="D1", asm_with="drum", owner="puck", bought=True))
     parts.append(Part("BP-57", "guard-ring", "Silicone ring 0.5 under the guard's rim on the sleeve flange (r 35.8-36.6)", "puck", "CUT", "solid silicone 0.5",
-                      shape=ring(P["sleeve_tube"][0][0] + 0.05, 36.6, P["sleeve_flange"][1][1] - 0.5 + gap, P["guard_z"][0] - gap),
+                      shape=ring(J["pilot"]["tube_r"][0] + 0.05, 36.6, J["pilot"]["top_step"][1] + gap, P["guard_z"][0] - gap),
                       density=P["rho"]["SIL"], asm_step="D1", asm_with="drum", owner="puck", bought=True))
-    c = P["cols"]
+    pls = plunger_solids()
+    parts.append(Part("BP-72", "ball-plungers", "3 x ball-nose spring plunger M4 x 0.7 x 9, ball dia 2.5, 18-8 stainless, slotted (McMaster-Carr 85015A46)",
+                      "puck", "BOUGHT", "18-8 stainless steel", shape=compound(pls), fixed_mass=3 * 0.8, asm_step="D4b", asm_dir=(0, 0, -1), asm_with="drum",
+                      owner="puck", bought=True, qty=3,
+                      unconfirmed=["85015A46: thread, length, ball, travel 0.8, forces 4.0 / 10.2 N and the slot's end read from a search snippet (R4_joint U1, U2); "
+                                   "not in bought/fasteners.py (not a screw, washer or insert); mass 0.8 g each est."]))
+    rb, db, zb0, zb1 = J["boss"]
+    pin, head = J["plug"]["pin"], J["plug"]["head"]
+    plugs = []
+    for a in J["lug_angles"]:
+        x, y = polar_xy(rb, a)
+        plugs.append(cylinder(pin[0] / 2 - 0.02, zb1 - pin[1], zb1, x, y).fuse(cylinder(head[0] / 2, zb1, zb1 + head[1], x, y)))
+    parts.append(Part("M-F04", "plunger-plugs", "3 x plug: pin dia 3.5 x 1.0, head dia 5.2 x 0.6, pushed into the top of each plunger hole after the setting",
+                      "puck", "MJF", "MJF PA12, black", shape=compound(plugs), density=P["rho"]["PA12"], asm_step="D4c", asm_dir=(0, 0, -1), asm_with="drum",
+                      owner="puck", qty=3, rules=dict(wall=0.6), notes="Order 6. R4_joint 2.3"))
+    c = J["col"]
+    zfl = c["split_z"] - c["sleeve"]["length"]                                   # 13.30: flange's lower face; the screw's head bears on it
     sleeves, screws = [], []
     for ang in c["angles"]:
         x, y = polar_xy(c["r"], ang)
-        sleeves.append(cylinder(SLEEVE[0] / 2, SLEEVE_Z[0], SLEEVE_Z[1], x, y).cut(cylinder(SLEEVE[1] / 2, SLEEVE_Z[0] - 1, SLEEVE_Z[1] + 1, x, y)))
-        screws.append(M3.screw_solid("button", 12.0, x, y, SLEEVE_Z[0], up=True))
-    parts.append(Part("M-S01", "column-sleeve", "Column sleeve dia 5.0 x 9.0, bore 3.2 (x4 in the drum's columns, z 10.0-19.0): the clamp runs through steel",
-                      "puck", "CNC_STEEL", "stainless steel SUS304, no finish (as machined, deburred)", shape=compound(sleeves), density=P["rho"]["SS"],
-                      asm_step="D5", asm_with="drum", owner="puck", qty=4, level="real", rules=dict(wall=0.9, hole=3.2),
-                      notes="Length 9.00 +-0.05 (the clamp, P-2); OD 5.0 and bore 3.2 ISO 2768-m; both ends square and deburred. Brief 10.11 item 1."))
-    parts.append(Part("BP-16", "column-screws", "4 x M3 x 12 button head ISO 7380 from below, head on the sleeve", "puck", "BOUGHT", "A2 stainless",
-                      shape=compound(screws), fixed_mass=4 * M3.mass("button", 12.0), asm_step="D5", asm_with="drum", owner="puck", bought=True, qty=4))
-    one = cylinder(SLEEVE[0] / 2, 0.0, SLEEVE[2]).cut(cylinder(SLEEVE[1] / 2, -1.0, SLEEVE[2] + 1.0))   # one sleeve in its own frame (STEP, drawing)
-    return parts, dict(guard_holes=nh, part_frame={"M-S01:column-sleeve": one})
+        sleeves.append(column_sleeve_local().translate(V(x, y, zfl)))
+        screws.append(F.solid(c["screw"]["pn"], x, y, zfl, up=True))
+    parts.append(Part("M-S01", "column-sleeve", "Column sleeve r4, flanged: barrel dia 5.0 x 3.10, flange dia 6.6 x 0.60, bore 3.2, overall 3.70 (x4, z 13.30-17.00): "
+                      "screw head, sleeve and insert clamp steel on brass", "puck", "CNC_STEEL", "stainless steel SUS304, no finish (as machined, deburred)",
+                      shape=compound(sleeves), density=P["rho"]["SS"], asm_step="D5", asm_with="drum", owner="puck", qty=4, level="real", rules=dict(wall=0.9, hole=3.2),
+                      notes="Barrel 5.00 0/-0.05, flange 6.6 +-0.1 x 0.60 +-0.03, overall 3.70 +-0.03, ends square, deburred. Six ordered, four used. R4_joint 7.1, 8.3"))
+    parts.append(Part("BP-16", "column-screws", F.title(c["screw"]["pn"], 4) + ", head sunk in the lower drum's pockets, on the sleeve flange", "puck", "BOUGHT",
+                      F.material(c["screw"]["pn"]) + " (McMaster-Carr %s)" % c["screw"]["pn"], shape=compound(screws), fixed_mass=4 * F.mass(c["screw"]["pn"]),
+                      asm_step="D5", asm_dir=(0, 0, 1), asm_with="drum", owner="puck", bought=True, qty=4))
+    one = column_sleeve_local()
+    return parts, dict(part_frame={"M-S01:column-sleeve": one}, rounds=rnotes)
 
 
 if __name__ == "__main__":
