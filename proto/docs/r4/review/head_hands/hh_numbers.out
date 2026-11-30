@@ -1,0 +1,35 @@
+1. LIGHT BAND AGAINST THE V2 REVIEW
+   V2 halo: chamfer 3.5 x 45 deg on dia 74 -> slant 4.95 mm, seen from above 3.50 mm, 3 gaps of 4 deg -> 97 % of the ring
+   r4 band: 2.0 on a 2.2 x 45 chamfer (slant 3.11) -> seen from above 1.41 mm; 3 x 70 deg -> 58 % of the ring
+   r4 width / V2 width (slant): 0.40; with the black lines (whole chamfer) 0.63
+   seen from 1 m: band 2.0 mm = 6.9 arcmin; amber dash 3.2 mm = 11.0 arcmin (eye resolves about 1)
+   seen from 3 m: band 2.0 mm = 2.3 arcmin; amber dash 3.2 mm = 3.7 arcmin (eye resolves about 1)
+   seen from 5 m: band 2.0 mm = 1.4 arcmin; amber dash 3.2 mm = 2.2 arcmin (eye resolves about 1)
+    300 lux: unlit band 42 cd/m2; lit/unlit at hold 5.8, at show level 10.5; amber dash (125) over unlit 4.0
+    500 lux: unlit band 70 cd/m2; lit/unlit at hold 3.9, at show level 6.7; amber dash (125) over unlit 2.8
+   1000 lux: unlit band 140 cd/m2; lit/unlit at hold 2.4, at show level 3.9; amber dash (125) over unlit 1.9
+   5000 lux: unlit band 700 cd/m2; lit/unlit at hold 1.3, at show level 1.6; amber dash (125) over unlit 1.2
+2. BUTTON IN A DRAWER: how far a convex object dips into the dish (opening radius a = 11.85 at the top)
+   10 mm ball                           dips 5.00 mm (face 0.50, ring 0.35 under the top): PRESSES
+   back of a teaspoon bowl, R 15        dips 5.80 mm (face 0.50, ring 0.35 under the top): PRESSES
+   back of a tablespoon / ladle, R 30   dips 2.44 mm (face 0.50, ring 0.35 under the top): PRESSES
+   R 60 (large ladle)                   dips 1.18 mm (face 0.50, ring 0.35 under the top): PRESSES
+   with an opening of radius 4.0 a R 30 spoon dips 0.27
+   with an opening of radius 6.0 a R 30 spoon dips 0.61
+   a straight handle or a flat utensil of any width rests on the rim: dips 0
+3. BUTTON FEEL: tilt of the 12 mm face under an off-centre press (est.)
+   k_rot 76 N mm/rad, press 2 mm off centre, 3.2 N: tilt 4.9 deg, face edge (r 6) moves +-0.51 mm (face sits 0.50 under the top)
+   k_rot 76 N mm/rad, press 4 mm off centre, 3.2 N: tilt 9.7 deg, face edge (r 6) moves +-1.02 mm (face sits 0.50 under the top)
+   k_rot 151 N mm/rad, press 2 mm off centre, 3.2 N: tilt 2.4 deg, face edge (r 6) moves +-0.25 mm (face sits 0.50 under the top)
+   k_rot 151 N mm/rad, press 4 mm off centre, 3.2 N: tilt 4.9 deg, face edge (r 6) moves +-0.51 mm (face sits 0.50 under the top)
+4. LATCH: nail groove 8 wide x 1.3 deep x 1.5 high; tab travel 2.1 mm
+   the nail must reach 1.5 mm up and push 2.1 mm in: a nail free edge of about 1 to 2 mm (est.) gives 2.3 to 3.3 mm of push before the fingertip meets the cap's 1.0 skin
+5. WATER: capillary rise in the 0.3 mm ring gap between the cap's bore and the base's floor rim (1.5 mm tall)
+   contact angle 70 deg: rise 16.7 mm (gap is 1.5 tall: water passes)
+   contact angle 80 deg: rise 8.5 mm (gap is 1.5 tall: water passes)
+   contact angle 90 deg: rise 0.0 mm 
+6. USB PLUG: plug face must reach y 38.5 (bore); opening 13.2 x 7.3 starts at y 40.0
+   a plug whose overmould is larger than the opening stops 1.5 mm short of seated (est. contact is lost beyond about 1 mm)
+7. WIRE PINCH: free space between the board's edge r 37.3 / base rim r 38.2 and the cap's pads r 37.7 / bore r 38.5
+   nothing holds the folded slack inside r 37.4 between z 38.5 and 50.9 (r3 lip r 37.1-38.2 deleted); wire dia about 1.2 to 1.6 (22-26 AWG with insulation, est.)
+   a loop that bulges past r 37.7 is caught by a pad's lower edge (0.3 clear to the floor rim) when the cap is lowered or turned 12 deg
