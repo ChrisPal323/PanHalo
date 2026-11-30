@@ -1,4 +1,4 @@
-"""Round r4, cartridge definition: mock-up of the printed frame M-C10 (and top grid M-C11, lip G11) against the r3 cap,
+"""Round r4, cartridge definition (Revision B, closed): mock-up of the printed frame M-C10 (and top grid M-C11, lip G11) against the r3 cap,
 nut, basket and glass. Prints every clearance and overlap, the flow areas it touches and the mass; writes
 cart_numbers.json and the section picture cart_section.png.  Run:  python3 proto/docs/r4/lid/cart_mockup.py
 Frame of reference: the lid's (r from the axis, z up, z = 0 glass outer surface at r 46), cap locked. Angles: the cap's own.
@@ -18,21 +18,20 @@ from lib import Part, box, cylinder, cut_all, fuse_all, poly_profile, rect_profi
 from params import P  # noqa: E402
 
 # ------------------------------------------------------------------ the definition's numbers (R4_cartridge.md 10.2)
-C = dict(
+C = dict(                                                   # Revision B (closed), R4_cartridge.md 10.2
     ring_r=(67.2, 68.4), ring_z=(-31.0, -21.4),
-    flange_r=72.5, flange_z=(-31.0, -29.5),
-    rim_r=(71.3, 72.5), rim_top_z=-27.5,                    # tell-tale rim on the flange
-    rib_up=(69.2, -23.1, -22.1), rib_lo=(69.0, -25.0, -24.0),   # (outer r, z0, z1): the lip's groove is between them
-    lip=(68.4, 71.8, 0.8),                                  # lip washer G11 relaxed: inner r, outer r, thickness
-    pack_r=67.0, pack_z=(-31.0, -21.0), pleats=44, pitch=3.0, pot_w=2.5,
-    pot_bead=((-29.5, -28.5), (-24.0, -23.0), 0.5),        # two beads on the ring's bore that lock the potting: z ranges, height
-    spoke_w=2.0, spoke_w_out=5.0, spoke_ang=(0.0, 120.0, 240.0), spoke_gap_cap=1.0,
-    web_r=(64.5, 67.25),
-    cup_r=(32.25, 33.25), cup_z=(-13.75, 4.95), floor_t=1.0,
+    flange_r=72.5, flange_z=(-31.0, -29.5),                 # no tell-tale rim in Rev B: the fingernail slot under the skirt is 2.5 high
+    rib_up=(69.0, -22.8, -21.8), rib_lo=(69.0, -24.7, -23.7),   # (outer r, z0, z1): the lip's groove is between them; upper rib top 0.4 under the ring top
+    lip=(68.4, 71.6, 0.8),                                  # lip washer G11 mounted (stretched 2 %), relaxed: inner r, outer r, thickness
+    pack_r=67.0, pack_z=(-31.0, -21.0), pleats=45, pitch=3.0, pot_w=2.5,
+    pot_bead=((-29.6, -28.4), (-24.2, -23.0), 0.6),        # two beads on the ring's bore that lock the potting: z ranges, height
+    spoke_w=2.0, spoke_w_out=8.0, spoke_ang=(0.0, 120.0, 240.0), spoke_gap_cap=1.0, spoke_under_in=-20.25,
+    web_r=(64.5, 67.25), web_w=8.0,
+    cup_r=(32.25, 33.25), cup_z=(-13.75, 4.95), floor_t=1.0, cup_chamfer=0.6,
     grid_rings=((10.0, 11.2), (21.0, 22.2)), grid_bar_w=1.2, grid_bar_ang=(60.0, 180.0, 300.0),
     top_t=1.2, top_tab=(5.0, 33.0), top_notch=(5.6, 1.2), top_ang=(60.0, 180.0, 300.0),
-    tab_r=(67.5, 69.5), tab_len=14.0, tab_z=-35.3, tab_ang=(90.0, 270.0),
-    carbon_r=32.0, scrim_t=0.5,                           # closing disc each face: 40-mesh cloth 0.5 (or scrim 0.2)
+    tab_r=(67.0, 69.5), tab_len=14.0, tab_z=-35.3, tab_ang=(90.0, 270.0), hook=(65.5, -35.3, -33.3),
+    carbon_r=32.0, scrim_t=0.5,                           # closing disc each face: 40-mesh stainless cloth 0.5
 )
 RHO_PA12 = P["rho"]["PA12"]
 
@@ -50,10 +49,9 @@ def ring_profile():
     r0, r1 = C["ring_r"]
     z0, z1 = C["ring_z"]
     fr, (fz0, fz1) = C["flange_r"], C["flange_z"]
-    (m0, m1), mz = C["rim_r"], C["rim_top_z"]
     ru, ruz0, ruz1 = C["rib_up"]
     rl, rlz0, rlz1 = C["rib_lo"]
-    return [(r0, z0), (fr, z0), (fr, mz), (m0, mz), (m0, fz1), (r1, fz1), (r1, rlz0), (rl, rlz0), (rl, rlz1), (r1, rlz1),
+    return [(r0, z0), (fr, z0), (fr, fz1), (r1, fz1), (r1, rlz0), (rl, rlz0), (rl, rlz1), (r1, rlz1),
             (r1, ruz0), (ru, ruz0), (ru, ruz1), (r1, ruz1), (r1, z1), (r0, z1)]
 
 
@@ -63,7 +61,8 @@ def spoke_side():
     c1 = C["cup_r"][1]
     top = [(29.5, -13.75), (c1, -13.75), (c1, -13.75 - g), (35.25, -13.75 - g), (38.0, -14.5 - g), (42.0, -14.7 - g),
            (66.6, cap_under(66.6) - g)]
-    bot = [(66.6, -21.0), (45.0, -21.0), (c1, -18.75), (29.5, -13.75 - 0.01)]
+    zi = C["spoke_under_in"]
+    bot = [(66.6, -21.0), (45.0, -21.0), (45.0, zi), (c1, zi), (c1, -18.75), (29.5, -13.75 - 0.01)]
     return top + bot
 
 
@@ -82,15 +81,17 @@ def build_frame():
                                         (50, w / 2), (0, w / 2)]).close().extrude(40).translate((0, 0, -35)).val()
     spoke = side.intersect(plan)
     # web: top at the pack top inside r 66.6, level with the ring top (-21.4) outside it (the cap's wall is at r 67.6)
-    web = box(C["web_r"][0], 66.6, -wo / 2, wo / 2, C["pack_z"][0], C["pack_z"][1]).fuse(
-        box(66.6, C["web_r"][1], -wo / 2, wo / 2, C["pack_z"][0], C["ring_z"][1]))
+    ww = C["web_w"]
+    web = box(C["web_r"][0], 66.6, -ww / 2, ww / 2, C["pack_z"][0], C["pack_z"][1]).fuse(
+        box(66.6, C["web_r"][1], -ww / 2, ww / 2, C["pack_z"][0], C["ring_z"][1]))
     for a in C["spoke_ang"]:
         adds += [rot(spoke, a), rot(web, a)]
     # cup: wall, floor grid (rings, three bars continuing the spokes, three more bars)
     c0, c1 = C["cup_r"]
     cz0, cz1 = C["cup_z"]
     ft = C["floor_t"]
-    cup = rect_profile(c0, c1, cz0, cz1).revolve()
+    ch = C["cup_chamfer"]
+    cup = poly_profile([(c0, cz0), (c1, cz0), (c1, cz1 - ch), (c1 - ch, cz1), (c0, cz1)], "cup").revolve()
     nw, nd = C["top_notch"]
     cup = cut_all(cup, [rot(box(c0 - 0.5, c1 + 0.5, -nw / 2, nw / 2, cz1 - nd, cz1 + 0.5), a) for a in C["top_ang"]])
     adds.append(cup)
@@ -105,6 +106,8 @@ def build_frame():
     t0, t1 = C["tab_r"]
     for a in C["tab_ang"]:
         adds.append(rot(box(t0, t1, -C["tab_len"] / 2, C["tab_len"] / 2, C["tab_z"], C["flange_z"][0] + 0.2), a))
+        hr, hz0, hz1 = C["hook"]
+        adds.append(rot(box(hr, t0 + 0.2, -C["tab_len"] / 2, C["tab_len"] / 2, hz0, hz1), a))
     body = fuse_all(ring, adds)
     return body, n_slots
 
@@ -155,22 +158,24 @@ def draw_2d(path):
     poly([(20, cz1 - C["top_t"]), (c0 - 0.25, cz1 - C["top_t"]), (c0 - 0.25, cz1), (20, cz1)], "#e67e22", z=4, alpha=0.8)
     zc0 = cz0 + C["floor_t"] + C["scrim_t"]
     poly([(20, zc0), (C["carbon_r"], zc0), (C["carbon_r"], zc0 + 15.5), (20, zc0 + 15.5)], "#444444", z=1)
-    lz = C["rib_lo"][2] + 0.05
-    poly([(C["lip"][0], lz), (C["lip"][1], lz), (C["lip"][1], lz + 0.8), (C["lip"][0], lz + 0.8)], "#e74c3c", z=5, alpha=0.45)
-    # the lip as it lies in the bore (folded down, drawn schematically)
-    hx, hz = C["rib_lo"][0], lz + 0.4
+    lz = C["rib_lo"][2]
+    poly([(C["lip"][0], lz), (C["lip"][1], lz), (C["lip"][1], lz + 0.8), (C["lip"][0], lz + 0.8)], "#e74c3c", z=5, alpha=0.30)
+    # the lip as it lies in the bore (folded down over the lower rib's corner; tip from cart_calc.py, cold nominal, on the ledge)
+    hx, hz = C["rib_lo"][0], lz
     L = C["lip"][1] - hx
     from math import acos as _ac
-    th = _ac((70.85 - 0.4 - hx) / L)
+    th = _ac((70.85 - 0.8 * 0.9 - hx) / L)
     tip = (hx + L * cos(th), hz - L * sin(th))
-    ax.plot([C["lip"][0], hx, tip[0]], [hz, hz, tip[1]], color="#c0392b", lw=3.2, zorder=6, solid_capstyle="round")
+    ax.plot([C["lip"][0], hx, tip[0]], [hz + 0.4, hz + 0.4, tip[1] + 0.4], color="#c0392b", lw=3.2, zorder=6, solid_capstyle="round")
     (t0, t1) = C["tab_r"]
+    hr, hz0, hz1 = C["hook"]
     poly([(t0, C["tab_z"]), (t1, C["tab_z"]), (t1, -31.0), (t0, -31.0)], "#2f6fb5", z=3, alpha=0.5)
-    notes = [((52, -11.0), "cap M-C01 (r3, unchanged)"), ((62, -40.5), "basket M-K01 (r3; one tell-tale notch added)"),
-             ((40, -26.0), "pleat pack dia 134 x 10, 44 pleats"), ((62.3, -29.0), "potting\nring"), ((22, -4.0), "carbon dia 64 x 15.5"),
-             ((22, 6.3), "top grid M-C11"), ((50, -19.3), "spoke (3), 1.0 under the cap"), ((74.3, -19.3), "lip G11\n(red: folded in the bore;\npale: as cut)"),
-             ((75.3, -29.5), "flange on the\nbasket's ledge"), ((60.5, -34.6), "finger tab (2)"), ((22, -13.3), "floor grid"),
-             ((36.5, -9.0), "cup wall,\n0.5 gap,\nno seal")]
+    poly([(hr, hz0), (t0, hz0), (t0, hz1), (hr, hz1)], "#2f6fb5", z=3, alpha=0.5)
+    notes = [((52, -11.0), "cap M-C01 (r3, unchanged)"), ((62, -40.5), "basket M-K01 (r3, unchanged)"),
+             ((40, -26.0), "pleat pack dia 134 x 10, 45 pleats"), ((62.3, -29.0), "potting\nring"), ((22, -4.0), "carbon: honeycomb dia 64 x 15.5"),
+             ((22, 6.3), "top grid M-C11"), ((50, -19.3), "spoke (3), 1.0 under the cap"), ((74.3, -19.3), "lip G11, stretched on\n(red: folded in the bore;\npale: as fitted)"),
+             ((75.3, -29.5), "flange on the\nbasket's ledge;\nfingernail slot 2.5"), ((57.0, -34.6), "tab with hook (2)"), ((22, -13.3), "floor grid"),
+             ((36.5, -9.0), "cup wall,\n0.5 gap,\nno seal"), ((36.0, -19.8), "spoke 5.5 deep at the cup")]
     for (x, y), s_ in notes:
         ax.text(x, y, s_, fontsize=9, zorder=9)
     ax.annotate("up stop 0.4", (67.8, -21.2), (58, -23.2), fontsize=8, arrowprops=dict(arrowstyle="->", lw=0.6), zorder=9)
@@ -264,7 +269,7 @@ def main():
     tp = rot(top, rd)
     pack = rot(rect_profile(0.0, C["pack_r"], C["pack_z"][0], C["pack_z"][1]).revolve(), rd)
     carbon = cylinder(C["carbon_r"], C["cup_z"][0] + C["floor_t"] + C["scrim_t"], C["cup_z"][0] + C["floor_t"] + C["scrim_t"] + carbon_h)
-    lip = rect_profile(C["lip"][0] + 0.02, C["lip"][1], C["rib_lo"][2] + 0.05, C["rib_lo"][2] + 0.05 + C["lip"][2]).revolve()
+    lip = rect_profile(C["lip"][0] + 0.02, C["lip"][1], C["rib_lo"][2] + 0.01, C["rib_lo"][2] + 0.01 + C["lip"][2]).revolve()
     N["clear"] = {}
     print("\nclearances of the frame M-C10 (+ top grid) to the r3 parts (smallest distance, mm; overlap volume, mm3):")
     for pn in ("M-C01", "M-K01", "BP-28", "M-H02", "M-H01", "M-D01", "M-C02", "S5"):
@@ -285,7 +290,8 @@ def main():
     named["ring top to the cap's roof z -21.0 (the up stop)"] = -21.0 - C["ring_z"][1]
     named["upper rib to the skirt bore r 70.85"] = 70.85 - C["rib_up"][0]
     named["ring wall to the skirt bore"] = 70.85 - C["ring_r"][1]
-    named["flange rim top to the skirt's bottom z -27.0"] = -27.0 - C["rim_top_z"]
+    named["fingernail slot: flange top to the skirt's bottom z -27.0"] = -27.0 - C["flange_z"][1]
+    named["upper rib top under the outer roof z -21.4 (cartridge on the ledge)"] = -21.4 - C["rib_up"][2] - 0.05
     named["flange to the basket bore r 73.65"] = P["bk_r_in"] - C["flange_r"]
     named["flange overlap on the basket's ledge (r 71.0)"] = C["flange_r"] - P["bk_ledge"][0]
     named["flange underside above the ledge top"] = C["flange_z"][0] - P["bk_ledge"][1]
@@ -296,7 +302,10 @@ def main():
     named["finger tab corner to the ledge lip r 71.0 (radial)"] = P["bk_ledge"][0] - sqrt(C["tab_r"][1] ** 2 + (C["tab_len"] / 2) ** 2)
     named["finger tab underside above the basket's flange (vertical, at the tab's outer face)"] = C["tab_z"] - (P["bk_flange_top_z"] - P["bk_flange_slope"] * (C["tab_r"][1] - 50.0) / 24.0)
     named["upper rib top to the cap's roof z -21.0"] = -21.0 - C["rib_up"][2]
-    named["lip G11 relaxed: overlap with the skirt bore (interference, radial)"] = C["lip"][1] - 70.85
+    named["lip G11 mounted, relaxed: overlap with the skirt bore (interference, radial)"] = C["lip"][1] - 70.85
+    hooks = rot(rot(box(C["hook"][0], C["tab_r"][0] + 0.2, -C["tab_len"] / 2, C["tab_len"] / 2, C["hook"][1], C["hook"][2]), C["tab_ang"][0]), rd)
+    named["hook lip to the basket (smallest)"] = hooks.distance(bk)
+    named["fingernail room over the hook lip (to the pack's dirty face z -31.0)"] = -31.0 - C["hook"][2]
     for k, v in named.items():
         print("  %-66s %6.2f" % (k, v))
     N["named"] = {k: round(v, 3) for k, v in named.items()}

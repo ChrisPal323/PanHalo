@@ -1,0 +1,72 @@
+A. lip washer G11: cut from the 0.8 silicone sheet as a ring inside dia 134.0, outside dia 140.5; stretched 2 % onto the groove bottom (r 68.4); folds down over the lower rib's corner (r 69.0, z -23.7) onto the skirt bore r 70.85 (straight to z -26.80)
+  cold, nominal, frame on the ledge                                                            stretch 2.1 %, free 2.62, interference 0.77, fold 64 deg, tip z -26.06, +0.74 to the bore's end, room 1.85
+  cold, nominal, frame at its up stop (+0.40)                                                  stretch 2.1 %, free 2.62, interference 0.77, fold 64 deg, tip z -25.66, +1.14 to the bore's end, room 1.85
+  cold, worst narrow side: print small, cut narrow, ring 0.2 oval                              stretch 1.8 %, free 2.32, interference 0.06, fold 38 deg, tip z -25.14, +1.66 to the bore's end, room 2.26
+  cold, same, RSS of the three                                                                 stretch 2.1 %, free 2.20, interference 0.35, fold 58 deg, tip z -25.57, +1.23 to the bore's end, room 1.85
+  cold, ring also 0.5 off centre, narrow side (see note)                                       stretch 2.1 %, free 2.62, interference 0.27, fold 48 deg, tip z -25.64, +1.16 to the bore's end, room 2.35
+  cold, worst wide side: print large, cut wide, oval                                           stretch 2.4 %, free 2.91, interference 1.47, fold 81 deg, tip z -26.57, +0.23 to the bore's end, room 1.44
+  hot 104 C, nominal (PA12 110 ppm/K), on the ledge                                            stretch 0.5 %, free 2.72, interference 1.37, fold 78 deg, tip z -26.36, +0.44 to the bore's end, room 1.35
+  hot, nominal, at the up stop                                                                 stretch 0.5 %, free 2.72, interference 1.37, fold 78 deg, tip z -25.96, +0.84 to the bore's end, room 1.35
+  hot, PA12 150 ppm/K, otherwise nominal, on the ledge                                         stretch 0.8 %, free 2.71, interference 1.59, fold 83 deg, tip z -26.39, +0.41 to the bore's end, room 1.12
+  hot, RSS of print, cut, oval, ribs 0.3 low, on the ledge                                     stretch 0.5 %, free 3.14, interference 1.79, fold 82 deg, tip z -26.96, -0.16 to the bore's end, room 1.35
+  hot, linear worst: 150 ppm/K, print large, cut wide, oval, ribs 0.3 low, sheet 0.98, on the ledge stretch 1.1 %, free 3.01, interference 2.30, fold 90 deg, tip z -27.01, -0.21 to the bore's end, room 0.71
+  note: a frame off centre in the cup's 0.5 gap cannot stay there: where the lip loses contact it pushes nothing,
+        so the lip on the other side pushes the frame back until it touches all round (the cup allows +-0.5)
+  for comparison, Rev A, hot nominal, silicone grows freely: interference 2.62, tip -1.13 to the bore's end (the reviews' F1 / F3)
+  hoop strain of the folded tip against the cut ring: +0.4 % (tension: it cannot wrinkle; Rev A had 2 to 4 % compression)
+  sheet 50A: line load 0.051 N/mm, normal force 23 N all round; drag 7 N oiled (mu 0.3) to 23 N dry (mu 1.0)
+  sheet 60A: line load 0.074 N/mm, normal force 33 N all round; drag 10 N oiled (mu 0.3) to 33 N dry (mu 1.0)
+  sheet 70A: line load 0.113 N/mm, normal force 50 N all round; drag 15 N oiled (mu 0.3) to 50 N dry (mu 1.0)
+  basket off, lid upright: weight 0.46 to 0.60 N against at least 7 N of oiled drag (50A): 11 times
+  fitting: the washer (inside dia 134.0) passes the upper rib (dia 138.0) at 3.0 % stretch, then sits at 2.1 %; hot it keeps 0.5 %
+
+B. leak paths (laminar slot; pack 24 Pa, carbon stack with its cloth 35 Pa at Medium 5.1 L/s)
+  ring WITHOUT a working seal (0.45 x 5.6): 0.67 L/s = 13 % of Medium past the pack: the seal is needed
+  cup in the chimney, gap 0.26 x 18.7: 0.027 L/s = 0.5 % of Medium past the carbon (x 2.5 fully off centre: 1.3 %)
+  cup in the chimney, gap 0.50 x 18.7: 0.192 L/s = 3.8 % of Medium past the carbon (x 2.5 fully off centre: 9.4 %)
+  pad disc cut dia 65.5 in the cup bore 64.5: 0.5 of squeeze in diameter, no edge gap (Rev A: discs dia 64.0 left 0.25, 1 to 19 % past the carbon)
+  honeycomb dia 64.0 in the bore 64.5, gap 0.25 x 15.5, 12 Pa: 0.2 % of Medium
+  basket notch: deleted, so the room outside the flange is closed by the cord S5 as in r3; no path round the grease mesh
+
+C. thermal growth 20 -> 104 C, radial (gap = aluminium - nylon; print +-0.21 on the radius)
+  upper and lower rib r 69.0 / skirt bore r 70.85    cold 1.85  hot 1.35  worst (150 ppm/K, print large) 0.91
+  flange r 72.5 / basket bore r 73.65                cold 1.15  hot 0.62  worst (150 ppm/K, print large) 0.16
+  tab corner r 69.85 / ledge lip r 71.0              cold 1.15  hot 0.64  worst (150 ppm/K, print large) 0.20
+  cup r 33.25 / chimney bore r 33.75                 cold 0.50  hot 0.26  worst (150 ppm/K, print large) -0.00
+  upper rib against the roof's step (r 69.2): hot the rib reaches r 69.64, the step 69.34: the rib's top must stay 0.4 under the ring's top (z -21.8), so that it meets the outer roof (z -21.4) no earlier than the ring meets the inner roof
+  axial: the 9.6 ring grows 0.07 more than the cap: up stop 0.40 -> 0.33 hot
+
+D. pressure loss, clean, air at 95 C
+               pack  2 cloth    honey       one pad disc P1 honey  P1 fallback (one pad)        Rev A five pads  product   r3 clean/due
+  Low          18.4     15.3      9.5      7/ 21/ 61       43.2         40/ 55/ 95         66/137/328     39.0       60 / 105
+  Medium       23.9     22.9     12.2     10/ 32/ 86       59.0         57/ 78/133         94/199/464     53.6       76 / 135
+  High         34.7     40.7     17.2     17/ 56/145       92.7         93/132/220        159/347/777     85.1      109 / 191
+  pad columns: open / central / dense structure (Davies with inertia; the pad's fibres and carbon share are not known)
+  verdict: the honeycomb build and the product stay under the r3 clean basis at every speed; one pad disc stays under the r3
+  'filter due' line at Medium even if dense (133 Pa against 135); five pads (Rev A) do not (up to 464 Pa)
+
+E. strength (PA12: 48 MPa at 20 C, about 24 MPa and 400 MPa modulus at 110 C, est.; brief 10.15: 3 MPa long, 12 MPa shock; a hand load at room temperature is held to a third of 48, 16 MPa)
+  spokes Rev A, weight of cup and carbon 40 g x 3, 110 C   peak 1.3 MPa at r 33.3; the cup moves 0.26 mm
+  spokes Rev A, a 10 N push on the cup, 20 C               peak 11.4 MPa at r 33.3; the cup moves 0.52 mm
+  spokes Rev A, a 30 N push on the cup (a thumb), 20 C     peak 34.3 MPa at r 33.3; the cup moves 1.56 mm
+  spokes Rev A: section 2.0 x 4.0 at the cup, 5.0 x 2.2 at the web
+  spokes Rev B, weight of cup and carbon 40 g x 3, 110 C   peak 0.8 MPa at r 64.5; the cup moves 0.17 mm
+  spokes Rev B, a 10 N push on the cup, 20 C               peak 6.8 MPa at r 64.5; the cup moves 0.34 mm
+  spokes Rev B, a 30 N push on the cup (a thumb), 20 C     peak 20.5 MPa at r 64.5; the cup moves 1.03 mm
+  spokes Rev B: section 2.0 x 5.5 at the cup, 8.0 x 2.2 at the web
+  Rev A: a spoke breaks near 14 N; the three store 0.046 J: a fall of 0.13 m onto the cup (ring side 36 g)
+  Rev B: a spoke breaks near 23 N; the three store 0.085 J: a fall of 0.24 m onto the cup (ring side 36 g)
+  finger tabs 2.5 thick x 14 long: 51 N pull on two tabs x 3: 2.2 MPa; 10 N sideways pinch at the tip x 3: 8.8 MPa
+  hook lip 2.0 thick, 1.5 proud: a fingernail pulls 26 N on one tab, x 3: 6.1 MPa at its root
+  lip ribs: 1.0 thick, 0.6 proud (stubs, shorter than thick): 0.11 N/mm of lip push bends them 0.41 MPa
+  basket pushed on over a seated cartridge: 74 N on the ring's top face (r 67.2 to 68.4) 0.14 MPa
+
+F. carbon and life
+  honeycomb dia 64 x 15.5 (P1 and product)       carbon 10.8 to 18.0 g: smell life 3.6 to 60 h of frying, central 16.0 h
+  one pad disc dia 65.5 x 3.2 (P1 fallback)      carbon 0.3 to 0.4 g: smell life 0.1 to 1 h of frying, central 0.4 h
+  five pad discs (Rev A)                         carbon 1.4 to 2.0 g: smell life 0.5 to 7 h of frying, central 1.9 h
+  the pleat pack: 4 to 40 g of grease per m2 at 20 h (use file 4.3, est.): the counter's 20 h stays the first value (ruling 10.29 item 4)
+
+G. two clean-face pitch beads, 2.0 wide, 1.0 high (top z -20.0), across the folds at x = +-13 (folds parallel to the 0-degree spoke)
+  beads at x = +-13: smallest room under a spoke or its foot 5.95 mm
+  beads at x = +-15: smallest room under a spoke or its foot -0.25 mm  (too close)

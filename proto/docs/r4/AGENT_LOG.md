@@ -122,3 +122,4 @@
 - 20:14 closing revision joint: R4_joint_closing.md written (every finding decided; 7 points for the lead); definition text rev B drafted, waits for the final mock-up numbers (unfinished)
 - 20:18 G-rim geometry audit: measurements done (parts, fine rays, holes, screws, access, faces, STEP round trip 7 parts 0 failed) and 7 close-up pictures looked at; nothing under the process rules so far; report next
 - 20:20 V-rim independent check: round trip 7 parts 0 FAILED (faces and volumes as the model), r4_checks_rim run (59 rows, 2 FAILED = RIM-35/36 other owners), own measurements and 15 pictures done and looked at; next: r3-release comparison, strength recompute, rim_check.md (unfinished)
+- 20:21 closing revision cart: decisions taken (lip stretched and raised, notch deleted, honeycomb as P1 carbon with one-pad fallback, spokes 5.5 deep / 8.0 at the web, hook tabs 2.5); cart_calc.py and cart_mockup.py at Rev B; next: definition text (unfinished)
