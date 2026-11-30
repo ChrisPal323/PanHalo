@@ -52,7 +52,7 @@ Classes: B = blocker, M = major, m = minor (as each review classed them).
 | F2 (M) one hard stop | Accepted | 1.1 above. Its own fix (keys 8.5 tall, pad top 50.6) does not fit over the foot: with the closure raised 2.0 the pads would reach z 52.6, into the board's level inside r 38.2; the keys reach 7.1 to 7.5 |
 | F3 (M) overlap at worst 0.25 to 0.55; skin 0.8 under the MJF minimum | Accepted in part | Cone (1.1 above). Its (a), the base's rim at r 37.5 (0.2 gap): not taken, the cone centres the cap and a 0.2 printed fit may need sanding; kept 0.3 (R4_head 3.7 names the residual 0.3 mm shift under a hard side push). Its (b), skin 1.0: rejected, it would bring the worst overlap to 0.65, under 10.31's 0.8 |
 | F4 (M) up-down play +-0.45 likely | **Accepted** | Select fit: tray printed with pad tops at **z 53.4 / 53.6 / 53.8**; the tallest that turns home is fitted: 0 to 0.2 interference, 0 to 10 N of preload on the board (FR-4 does not creep). Height worst case unchanged (the tallest tray is inside the +0.3 counted). R4_head 3.7, step H7 |
-| F5 (M) the turning cap can scrape the socket's nose | **Accepted** | Relief in the bore to **r 38.9** (wall 1.1) from **94 to 110 degrees** (locked), from the wall's bottom to z 51.2: the sweep's first runs showed that the wall under and beside the plug opening passes the socket's corners at 0.29 while the cap is lowered, so the relief covers the whole strip the nose passes (@@J4@@). The board's slide back stops on the band's back face (r 37.45), so the nose cannot stand further out than 0.15. HEAD-M30, LP-14 |
+| F5 (M) the turning cap can scrape the socket's nose | **Accepted** | Relief in the bore to **r 38.9** (wall 1.1) from **94 to 110 degrees** (locked), from the wall's bottom to z 51.2: the sweep's first runs showed that the wall under and beside the plug opening passes the socket's corners at 0.29 while the cap is lowered, so the relief covers the whole strip the nose passes (0.532 mm in the quick re-run with the widened relief). The board's slide back stops on the band's back face (r 37.45), so the nose cannot stand further out than 0.15. HEAD-M30, LP-14 |
 | F6 (M) button scatter -0.27 to +0.57, force 2 to 10 N, can be held down | **Accepted**; contradiction with general 5 decided | The two reviews agree on a soft ring and the select fit; they disagree on the grade: physics 1.6 N (with a 2 N/mm ring), general 2.5 N. **Decided 2.5 N**: with the soft revision B ring the 1.6 N grade clicks at 1.7 to 2.3 N, under the brief's 2 N at its low end; with 2.5 N, 2.6 to 3.2 N, and the worst resting push (1.1 N) still holds nothing down. The design also works with 1.6 N if the lead prefers not to touch the parts list (For the lead 4) |
 | F7 (M) light | Accepted | 1.1 above |
 | F8 (m) plate over the lit arcs is a cantilever | **Accepted** | R4_head 4 corrected: the plate's edge is carried by the segments; under a press it lands on the tray's walls after 0.2 (walls now to 53.4); LEDs keep 0.4 |
@@ -99,6 +99,16 @@ the 2.5 N grade; home-printed (JLC3DP cannot). Item 4 (45 min auto-off): in the 
 mask): applied, the tray lost its floor. Item 8 (white PETG tray and segments, baffles, graded window, bench test as a
 gate, 5 mA then 2.5 mA): applied; the gate's scope is For the lead 2. Item 9 (band 0.75): applied.
 
+### 1.7 Found by this revision's own checks
+
+| What | Decision |
+|---|---|
+| The 0.6 mm white PETG baffles let about 29 % of the light through; both earlier models took them as opaque | Counted in the light's evenness (1.1); a foil strip on their window side is the tuning option |
+| The rim wall touched the pack's corners (r 37.68 at +-27.2 degrees; static check 0.000) | Rim wall interrupted from -33 to +33 degrees: 1.06 mm to the pack |
+| The raised key at 54.5 degrees stood in terminal J3 under the board (static check 0.000) | Above z 46.1 every key's inner face steps out to r 36.0: 0.30 to J3 (HEAD-M35) |
+| The wall under and beside the plug opening passes the socket's corners at 0.29 while the cap is lowered | Relief widened to 94 to 110 degrees from the wall's bottom: 0.53 |
+| The lip's cone at 30 degrees (general review 9) bends the lip band to about 12.5 MPa with two keys | 20 degrees: 7.4 MPa, still centring against dry nylon friction |
+
 ## 2. Final key numbers (revision B)
 
 | Quantity | Value | Source |
@@ -110,7 +120,7 @@ gate, 5 mA then 2.5 mA): applied; the gate's scope is For the lead 2. Item 9 (ba
 | Lip band at a 45 N lift through the cap, two / four keys | 7.4 / 3.7 MPa | `mech_calc.txt` 2 |
 | Plate pads; clearance left under 30 N | 20 + 12; 0.18 mm | `mech_calc.txt` 4 |
 | Button click (2.5 N grade, select fit) | 2.6 to 3.2 N | `mech_calc.txt` 5 |
-| Sweep: board / components / pack / base / tray | @@SWEEPROW@@ | `mech_sweep.log` |
+| Sweep: board / components / pack / base / tray | 0.400 / 0.288 (J4; 0.532 with the widened relief) / 0.820 / 0.279 / 0.200 mm; overlap 0 at every step | `mech_sweep.log` |
 | Light: ruled design / with translucent baffles / likely first build | 3.1 / 5.8 / 3 to 5 to 1 (est.) | `light_mc_closing.txt`, `light_mc_tune.txt` |
 | Band luminance at 2.5 mA per LED | 160 to 500 cd/m2 (est.) | `light_mc_closing.txt` |
 

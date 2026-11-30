@@ -80,8 +80,8 @@ bwd = mm2deg(H["bolt"][0] / 2, 38.0)
 bolt_in = sector(H["bolt"][2] - H["bolt_travel"], H["bolt"][3] - H["bolt_travel"], H["latch_deg"] - bwd, H["latch_deg"] + bwd, H["bolt"][4], H["bolt"][4] + H["bolt"][1])
 bolt_out = sector(H["bolt"][2], H["bolt"][3], H["latch_deg"] - bwd, H["latch_deg"] + bwd, H["bolt"][4], H["bolt"][4] + H["bolt"][1])
 shroud = (cq.Workplane("XY").box(18.0, 5.0, 12.4).translate((0, 34.5 + 2.5, 38.5 + 6.2))).intersect(ring(0, 38.2, 38.0, 51.0))
-band = (cq.Workplane("XY").box(18.0, 2.0, 2.4).translate((0, 38.0, 50.9 + 1.2))).intersect(ring(37.45, 38.2, 50.0, 54.0))
-shroud = shroud.union(band).cut(cq.Workplane("XY").box(9.24, 12.0, 3.46).translate((0, 36.0, 47.44 + 1.73)))
+band = (cq.Workplane("XY").box(18.0, 2.0, 2.35).translate((0, 38.0, 50.95 + 1.175))).intersect(ring(37.45, 38.2, 50.0, 54.0))   # B: brow underside z 50.95
+shroud = shroud.union(band).cut(cq.Workplane("XY").box(9.24, 12.0, 3.51).translate((0, 36.0, 47.44 + 1.755)))   # window round the shell: 0.15 a side and below, 0.05 above
 base_sweep = base.union(bolt_in).union(shroud)          # while the cap is lowered and turned the bolt is pushed in
 
 # ---------------- obstacles from the model
@@ -150,8 +150,10 @@ d_p = min((dist(plate, s["shape"]), s["name"]) for s in others)
 print("cap plate (r 12 to 33) to the nearest top-face part: %.3f mm (%s)" % d_p)
 # B: static checks of the base (keys to z 49.0, bolt guide, bolt out, shroud) against every board part, the pack and the wires' room
 allsubs = [(s_["name"], s_["shape"]) for s_ in subs if " board " not in s_["name"]]   # the bare PCB rests on the posts' tops by design
-d_bp = min((dist(base.union(bolt_out).union(shroud), sh), n) for n, sh in allsubs)
-print("STATIC base (keys, guide, bolt out, shroud, rim wall, posts) to the nearest board component (the bare PCB rests on the posts): %.3f mm (%s)" % d_bp, flush=True)
+d_bp = min((dist(base.union(bolt_out).union(shroud), sh), n) for n, sh in allsubs if "J4" not in n)
+d_j4s = dist(shroud, next(sh for n, sh in allsubs if "J4" in n))
+print("STATIC shroud's window to the socket's shell J4: %.3f mm (0.05 over it by design, LP-13)" % d_j4s, flush=True)
+print("STATIC base (keys, guide, bolt out, shroud, rim wall, posts) to the nearest board component other than J4 (the bare PCB rests on the posts): %.3f mm (%s)" % d_bp, flush=True)
 d_pack = dist(base.union(bolt_out), pack)
 print("STATIC base to the pack: %.3f mm" % d_pack, flush=True)
 capL = cap

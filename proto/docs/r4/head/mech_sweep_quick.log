@@ -11,7 +11,8 @@ TPU button to switch SW1       smallest distance 0.150 mm (cap down, during the 
 TPU button to board_and_parts  smallest distance 0.150 mm (cap down, during the turn)
 TPU button to every other top-face part: smallest distance 0.700 mm
 cap plate (r 12 to 33) to the nearest top-face part: 0.500 mm (E1-L1 2.2uH)
-STATIC base (keys, guide, bolt out, shroud, rim wall, posts) to the nearest board component (the bare PCB rests on the posts): 0.000 mm (E1-J4 USB4105-GF-A)
+STATIC shroud's window to the socket's shell J4: 0.050 mm (0.05 over it by design, LP-13)
+STATIC base (keys, guide, bolt out, shroud, rim wall, posts) to the nearest board component other than J4 (the bare PCB rests on the posts): 0.298 mm (E1-J3 WAGO 2060-452)
 STATIC base to the pack: 1.059 mm
 LOCKED cap to the bolt (out, in its slot): 0.125 mm (flank 0.15 each side, tip to slot floor 0.2)
 LOCKED cap to the port shroud: 0.300 mm; lowered (12 deg clockwise): 0.300 mm
