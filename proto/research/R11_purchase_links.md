@@ -77,3 +77,54 @@ What the amazon.com search returns for these words, as indexed (titles copied fr
 
 - **Main: Amazon BNTECHGO 22 Gauge Silicone Wire, red and black, 10 ft (3 m) each, ASIN B01MFEV8SG.** https://www.amazon.com/dp/B01MFEV8SG . Title as indexed: "BNTECHGO 22 Gauge Silicone Wire red and Black Each 10ft Flexible 22 AWG Stranded Tinned Copper Wire". Listing text (search summaries): 60 strands of 0.08 mm tinned copper, 200 C, 600 V, about 1.7 mm outside. Price not shown in the results (r3 estimate USD 9). Page not opened.
 - **Alternate: the same maker's 25 ft red + black, ASIN B07HGT44XY**, https://www.amazon.com/dp/B07HGT44XY (title "BNTECHGO 22 AWG Silicone Wire Red Black 25ft Stranded Tinned Copper Wire"). Longer than needed; only if B01MFEV8SG is out of stock.
+
+## Lines 5, 6, 7, 7b, 8: fasteners, inserts, shims
+
+Set by the r4 design and job R13 (McMaster-Carr part numbers, pack sizes, number of packs; brief 10.18 item 4). Not searched here.
+
+## Line 9: silicone sheet 0.5 mm (head-floor ring, guard ring, washers)
+
+- **Main: Zoro Select silicone sheet 12 x 12 in x 0.5 mm, 50A, food grade, max 450 F (232 C), Zoro G902585077, maker no. BULK-RS-S50FDA-364.** https://www.zoro.com/zoro-select-rubbersheet-silicone-12inl-12inw-bulk-rs-s50fda-364/i/G902585077/ . Search summary: "12 x 12 inch, 0.5 mm, 50A durometer ... maximum temperature of 450F, and a food-grade listing ... +/-0.100 mm". Price not shown in the result. **Differs from the r3 spec: 50A, not 60A** (softer; for a floor ring and washers this does not matter, est.). Page not opened.
+- Alternate: Amazon "0.5mm x 12" x 12" Silicone Rubber Sheet Self Adhesive High Temp Plate", ASIN B0B56G4QFT, https://www.amazon.com/dp/B0B56G4QFT (-60 to 260 C). It has an adhesive back: peel the backing and dust the glue face with talc, or use it only where the glue does no harm. RS PRO 0205472 (r3 alternate) is rated only 80 C in its own title: dropped.
+
+## Line 10: silicone sheet 1/32 in (0.8 mm), translucent
+
+- **Main: McMaster-Carr 86465K21**, "Extreme-Temperature Silicone Rubber", translucent, plain back, 1/32 in thick, 12 x 12 in, FDA 21 CFR 177.2600, ASTM D2000 Type G Class E. https://www.mcmaster.com/86465K21/ . Search result only (McMaster page not opened from here); temperature and price not shown in the result. 1 sheet per package.
+- Alternate: Zoro Select silicone sheet 20A, 12 x 12 x 1/32 in, red, BULK-RS-S20-66, Zoro G902583981, USD 41.89 (search result). https://www.zoro.com/zoro-select-silicone-sheet-20a-12x12x132-red-bulk-rs-s20-66/i/G902583981/ . Red and much softer (20A): the nut gasket then shows red through the glass. Use only if 86465K21 cannot be had.
+
+## Line 11: silicone sheet 1/16 in (1.6 mm), FDA
+
+- **Main: Zoro Select semi-clear FDA silicone rubber sheet, 60A, 1/16 x 12 x 12 in, BULK-RS-S60CLRFDA-9, Zoro G7806539, USD 8.79** (search result). https://www.zoro.com/zoro-select-semi-clear-fda-silicone-rubber-sheet-60a-116-t-x-12-w-x-12-l-bulk-rs-s60clrfda-9/i/G7806539 . Same item at Motion (sku 11462820, USA Industrials, list USD 39.37, quote). Page not opened.
+- Alternate: Zoro Select silicone 1/16 x 12 x 12 in, 60A, BULK-RS-S60-51, Zoro G6260064, https://www.zoro.com/zoro-select-rubber-silicone-116thick-12x12-60a-bulk-rs-s60-51/i/G6260064/ (not FDA-marked in the title; price not seen).
+
+## Line 12: silicone sheet 2 mm, 350 x 350 mm or larger (pan ring S1, 326 mm across)
+
+- r3's Zoro BULK-RS-S50FDA-436 (36 x 36 in) now shows **USD 246.99** in the search result (r3 estimate was USD 80): too dear for one 326 mm ring. Dropped as main.
+- **Main: Amazon "1pc Transparent Silicone Rubber Sheet Food Grade Rubber Sheet Mat 500 * 500mm ... (500 * 500 * 2mm)", ASIN B0F3WNLBFZ.** https://www.amazon.com/dp/B0F3WNLBFZ . Food grade per the title; temperature rating and price not shown in the result (UNCONFIRMED; the founder checks 200 C or more on the page). Page not opened. **The listing has size/thickness options: select 500 x 500 x 2 mm.**
+- Alternate: Amazon "SOFIALXC Silicone Rubber Sheet 500x500mm Red - Thickness: 2mm", ASIN B0812YRSVZ, https://www.amazon.com/dp/B0812YRSVZ , -60 to 250 C, "hand cut, tolerance +/- 1 in" (still 500 mm, far above 350). Not stated food grade.
+
+## Line 13: silicone sponge 1/8 in (3.2 mm), closed cell, plain back
+
+- **Main: Zoro Select foam sheet, closed cell silicone, 12 x 12 x 1/8 in, black, plain back, ZUSASSR-B-102, Zoro G2444628, USD 37.39** (search result). https://www.zoro.com/zoro-select-foam-sheet-closed-cell-12-in-w-12-in-l-18-in-thick-black-zusassr-b-102/i/G2444628/ . Black is chosen over r3's red because parts of it (pilaster pads, inlet seal ring) may be glimpsed. Temperature not shown in the result (the series is silicone sponge, r3 found -100 to 500 F for the red sibling ZUSASSR-F-202). Page not opened.
+- Alternate: Zoro ZUSASSR-F-202 red, -100 to 500 F, Zoro G2442607 (r3 line), https://www.zoro.com/i/G2442607/ (URL short form; full slug not seen).
+
+## Line 14: silicone tube 4 x 6 mm
+
+- **Main: Zoro Select FDA and 3A silicone tubing, clear, 4 mm ID x 6 mm OD x 1 mm wall, 10 ft, ZUSA-HT-3667, Zoro G600436688, USD 16.65** (search result). https://www.zoro.com/zoro-select-fda-and-3a-silicone-tubing-clear-zusa-ht-3667/i/G600436688 . Page not opened.
+- Alternate: Zoro ZUSA-HT-3668, same tube 5 ft (1.52 m, enough for 0.89 m), Zoro G300436407, https://zoro.com/zoro-select-fda-and-3a-silicone-tubing-clear-5-ft-zusa-ht-3668/i/G300436407 . Price not seen.
+
+## Line 15: silicone tube 2 x 3 mm, clear
+
+- **Main: Amazon uxcell Silicone Tube 2 mm ID x 3 mm OD, 2 m, transparent, ASIN B01MRIQY7E, about USD 6.39** (search result snapshot; 4.3 stars, 283 reviews). https://www.amazon.com/dp/B01MRIQY7E . 2 m covers the 1.5 m needed with 0.5 m spare: best value. Page not opened.
+- Alternate: uxcell same tube 5 m (16.4 ft), ASIN B01MXJHJ6E, -76 to +428 F, 0.5 mm wall. https://www.amazon.com/dp/B01MXJHJ6E (price not seen; r3 line).
+
+## Line 16: silicone cord 2 mm, red, 70A
+
+- **Main: Zoro Select silicone round cord, 2 mm, 100 ft, 70A, red, ZUSA-RC-330, Zoro G502584425, now USD 31.69** (r3: 23.39). FDA 21 CFR 177.2600, -80 to 450 F. https://www.zoro.com/zoro-select-silicone-round-cord-2mm-d-100-l-70a-red-zusa-rc-330/i/G502584425/ . 100 ft for 0.5 m is wasteful, but no shorter 2 mm red 70A cord at an exact page was found today. Page not opened.
+- Alternate: Zoro ZUSA-RC-329, 2.5 mm cord 100 ft 70A, G402584488 (thicker: only if 2 mm is gone; the groove is for 2 mm, so NOT a drop-in). Better alternate for the founder: RobotShop 2 mm red silicone cord 10 ft (r3; exact page not re-found today).
+
+## Line 17: stainless wire cloth 40 x 40, 0.010 in wire, 304
+
+- McMaster-Carr sells it (its 40 x 40 304 row with 0.010 in wire is on https://www.mcmaster.com/products/stainless-steel-wire-cloth/ ) but the exact part number for the 12 x 12 in piece was not visible in any search result. UNCONFIRMED part number.
+- **Main: TWP Inc "40 mesh T304 stainless .010 wire dia"**, https://www.twpinc.com/40-mesh-t304-stainless-010-wire-dia (US maker-distributor; sells cut pieces). Price not seen. Page not opened.
+- Alternate: Online Metals "40x40 Mesh 0.010" Wire Diameter Stainless Wire Mesh 304 Plain Weave", https://www.onlinemetals.com/en/buy/stainless-steel/40x40-mesh-0-010-wire-diameter-stainless-steel-woven-wire-mesh-304/pid/mp-00002030 (cut to size). Motion sku 11743697 lists a 12 x 12 sheet at USD 22.43 (quote request).

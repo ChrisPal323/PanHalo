@@ -49,3 +49,18 @@ URL, not from an opened page, unless it says "page opened".
 [wire]
 20. "BNTECHGO 22 AWG silicone wire ... B01MFEV8SG" -> amazon.com/dp/B01MFEV8SG "BNTECHGO 22 Gauge Silicone Wire red and Black
     Each 10ft ..."; 60 x 0.08 mm tinned, 200 C, 600 V; 25 ft sibling B07HGT44XY.
+[lines 9-17]
+21. McMaster 0.5 mm silicone -> only 3788T22 (1 mm red); 0.5 mm 12x12 on Amazon only with adhesive (B0B56G4QFT, B071WLPKTF).
+22. Zoro 0.5 mm -> BULK-RS-S50FDA-364 G902585077 12x12x0.5 mm 50A FDA 450 F; RS PRO 0205472 rated 80 C (dropped).
+23. McMaster 86465K21 -> "Extreme-Temperature Silicone Rubber", translucent, 1/32, 12x12, FDA. Also 86465K25 (1/8).
+24. Zoro BULK-RS-S60CLRFDA-9 -> G7806539, semi-clear FDA 60A 1/16 12x12, USD 8.79.
+25. Zoro BULK-RS-S50FDA-436 -> G302585776, 36x36x2 mm red, USD 246.99 (too dear).
+26. amazon 2 mm 500x500 -> B0F3WNLBFZ transparent food grade (2 mm option); SOFIALXC B0812YRSVZ red 2 mm -60..250 C.
+27. silicone sponge 1/32 -> C&S Hyde 72-CG-.032M-12x12 USD 18.82 (temp not stated); McMaster 1400N11 is thermally
+    conductive foam (not wanted).
+28. Zoro closed cell silicone sponge -> ZUSASSR-B-102 black 1/8 12x12 plain USD 37.39; no 1/32 in this series.
+29. uxcell 2x3 -> B01MRIQY7E 2 m USD 6.39; B01MXJHJ6E 5 m; B078RNCY8M 1 m.
+30. Zoro ZUSA-HT-3667 -> G600436688, 4x6 mm 10 ft USD 16.65; ZUSA-HT-3668 5 ft G300436407.
+31. Zoro ZUSA-RC-330 -> G502584425 2 mm red 70A 100 ft USD 31.69.
+32. 40x40 0.010 304 -> McMaster category only (no part number seen); TWP Inc page; Online Metals mp-00002030;
+    Motion 11743697 12x12 USD 22.43 (quote); Zoro 48x48 USD 95.39.

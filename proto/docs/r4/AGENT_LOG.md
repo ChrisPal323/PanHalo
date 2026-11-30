@@ -9,3 +9,4 @@
 - 17:33 R12 food-safe filter: resumed (fetch blocked, search only); writing R12 report and products csv
 - 17:35 R11 purchase links: lines 1-4 evidence done (motor: Amazon 4-pack is not the Flash 2004; genuine at Pyrodrone); next lines 9-17
 - 17:35 R13 fasteners and inserts: section 1 (inserts, tips) written; screws next
+- 17:38 R11 purchase links: lines 9-17 evidence done; next 20-30, sponge (24), soldering iron
