@@ -165,3 +165,4 @@
 - 21:23 G-joint geometry audit: started; reading HANDOFF, brief 10.12+, HANDOVER_joint, r3 audit tools
 - 21:23 V-joint independent check: started (independent check of twist-lock, fresh-air inlet, drum columns r4 model); next: read brief, R4_joint, build, round trip
 - 21:29 G-joint geometry audit: script check/joint_geo/joint_geo.py; parts, text, fasteners measured (r3 and r4 built from cache); next: changed/holes/roundtrip/access, pictures, report
+- 21:29 M-head model: hand-over draft HANDOVER_head.md (deviations: band under fillet, tongue root arm, bolt release fails as defined, pads not drawn), section pictures; next: full check results with sweep, after views, STATUS
