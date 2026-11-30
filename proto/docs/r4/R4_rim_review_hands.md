@@ -9,8 +9,7 @@ looked at each; re-computed the hand numbers (straight edges over a head, rings 
 strip, torque and lever) with `proto/docs/r4/review/rim_hands/rim_hands_mockup.py` (run from `proto/cad/p1`, about 2 min;
 pictures `rh_*.png` beside it). I read purchase line 12, `part_style.py`, `bought/fasteners.py` and [lid 11.2].
 
-Classes: **BLOCKER** = the founder's complaint is not answered, or a person cannot do the step; **MAJOR**, **MINOR**.
-(est.) = estimate; UNCONFIRMED = nobody has checked it.
+Classes: **BLOCKER** = the founder's complaint is not answered, or a person cannot do the step; **MAJOR**, **MINOR**. (est.) = estimate.
 
 ---
 
