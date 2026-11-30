@@ -72,7 +72,7 @@ centre. The fresh air passes beside the blocks: they take 66 of 360 degrees.
 | Free turn | 28 to 10 | Feet slide under the lugs. Lead-in 0.5 mm on each foot. Torque 0.04 to 0.13 N m | Running clearance 0.4 mm if the drum is pressed down |
 | Ramp | 10 to 3 | The three balls meet the tongues' ramps (0.80 rise over 5.9 mm) and are pushed in 0.35 mm. The drum is now held up against the lugs with about 20 N. Torque rises to its peak | - |
 | Track | 3 to 0.5 | Balls on the flat track | - |
-| Pocket and stop | 0 | Balls drop 0.10 mm into the pockets: click. The stop webs meet the lugs' flanks 0.15 mm before the balls reach the pocket centres, so the balls keep pressing the drum against the stop | Hard stop: nylon web 4.9 mm thick on aluminium |
+| Pocket and stop | 0 | Balls drop 0.10 mm into the pockets: click. The stop webs meet the lugs' flanks 0.10 mm before the balls reach the pocket centres, so the balls keep pressing the drum against the stop | Hard stop: nylon web 4.9 mm thick on aluminium |
 | Unlock | - | Turn anti-clockwise. The balls climb 0.10 mm out of the pockets (the detent), then run down the ramps, which help | - |
 
 ## 2. Dimensions, tolerances, fits
@@ -98,7 +98,7 @@ windows, twelve notches, hub top z 3.70 flat, the R3 step, and the flange top li
 | Lug root | **R1.0** where the underside meets the post's face (r 54.0) | Brief 10.17: 1.0 or more |
 | Lug edges | 0.6 x 45 degrees on the outer lower and outer upper edge; all other edges R0.3 | The lower chamfer clears the foot's R1.0 root |
 | Ramp | On each tongue's counter-clockwise side: a flat face from the block's centre +3 degrees (z 3.70) falling to z **2.90** at +10 degrees (the tongue's edge); across the tongue from r 46.3 to 51.5 | Slope 7.8 degrees ±1 at r 48.3. Ra 0.8, cusps 0.02 or less |
-| Detent pocket | One per tongue: a sphere of **R3.0** (dia 6 ball-nose cutter) sunk **0.10** below the track, centre at r **48.3**, **0.18 degree clockwise** of the block's centre (at 89.82, 204.82, 329.82) | Depth 0.10 ±0.03. Position ±0.05 |
+| Detent pocket | One per tongue: a sphere of **R3.0** (dia 6 ball-nose cutter) sunk **0.10** below the track, centre at r **48.3**, **0.12 degree clockwise** of the block's centre (at 89.88, 204.88, 329.88) | Depth 0.10 ±0.03. Position ±0.05 |
 
 Note on the lug's height: the lug underside is dimensioned from the hub top plane: **1.60 ±0.05 above it** (5.30 - 3.70).
 That one dimension sets the ball's compression (section 4.1).
@@ -158,6 +158,8 @@ Mass 31 g (mock-up, with the new column stubs; r3 26.4 g).
 ### 2.5 Fit table
 
 "Worst" = every tolerance at its limit (straight sum). "Likely" = root sum of squares with the likely print tolerance.
+Hot: nylon grows more than aluminium. At 100 C the radial clearances grow by about 0.35 mm; heights change by less
+than 0.03 mm. A cold drum on a hot hub loses 0.11 mm of radial clearance. Nothing binds.
 
 | Fit | Nominal | Likely | Worst | State |
 |---|---|---|---|---|
@@ -171,7 +173,7 @@ Mass 31 g (mock-up, with the new column stubs; r3 26.4 g).
 | Boss dia 5.6 to the post's inner face r 51.6 | 0.50 | 0.3 to 0.7 | 0.15 to 0.85 | Turning |
 | Boss face to track | 0.45 | 0.30 to 0.60 | 0.10 to 0.80 | Locked |
 | Ball pushed in, in the pocket | 0.25 | 0.05 to 0.45 | -0.28 to 0.78 | Locked. Below 0 the ball does not touch; over 0.80 it is solid: both cured by the trim of section 4.1 |
-| Ball position at the stop, before the pocket centre | 0.15 | -0.05 to 0.35 | -0.2 to 0.5 | Locked. The pocket's mouth is 0.39 from its centre along the track (ball centre) |
+| Ball position at the stop, before the pocket centre | 0.10 | -0.10 to 0.30 | -0.25 to 0.45 | Locked. The ball is in the pocket while its centre is within 0.45 of the pocket's centre. Past the centre (minus) it rests at the centre and the web has that much play |
 | Stop web to lug flank | 0 (contact) | - | - | Locked: the three flanks also centre the drum (section 5.3) |
 | Lip of the base ring to the glass, square to it | 0.56 | 0.4 to 0.7 | 0.25 to 0.95 | Always. The 1.6 mm gasket sheet varies by ±0.28 (R9). First-fit check: a sheet of paper slides under the lip all round |
 | Slip ring's inner edge to the chimney r 35.25 | 0.65 | 0.4 | 0.30 | Locked, drum 0.35 off centre |
@@ -332,8 +334,8 @@ Read it like this:
 - Force to push the drum out of the detent, at r 48.3: **5.7 N greasy, 7.1 N dry at 20 C, 7.7 N dry at 100 C** (0.27 to
   0.37 N m). This part of the torque hardly depends on grease. The rest is friction under the preload.
 - The balls drop 0.10 mm in the last 0.4 mm of travel: a click of steel on aluminium that is felt and heard.
-- Because the stop comes 0.15 mm before the pocket centre, the balls keep pushing the drum against the stop with 2 to
-  3.8 N. There is no play in angle.
+- Because the stop comes 0.10 mm before the pocket centre, the balls keep pushing the drum against the stop with up to
+  2 to 3.8 N. There is no play in angle (likely case; 0.25 mm at the worst print).
 - Hertz pressure of the ball: about 1,400 MPa on the flat track, 940 MPa in the pocket (est.). Aluminium yields under a
   ball at about 380 MPa, so the balls will polish three bright lines 0.1 mm wide through the anodising on the tongues.
   They are hidden, do no harm, and make the track smoother. Stated so that nobody is surprised.
@@ -639,7 +641,7 @@ PARAMS_BLOCK
 | J8 | Keying: the key block alone against the ring of feet, webs and rails, every angle | Passes at 28 to 32 only |
 | J9 | Fit table: lug top to ring beam; lug end to thick wall; foot end to post; boss to post; boss face to track | 0.40; 0.50; 0.60; 0.50; 0.45 (each ±0.02 on the model) |
 | J10 | Ball: free tip above the ramp's edge; pushed in on the track; in the pocket | 0.4 or more; 0.35; 0.25 |
-| J11 | Ball's place at the stop: before the pocket centre, along the track | 0.15 ±0.02 |
+| J11 | Ball's place at the stop: before the pocket centre, along the track | 0.10 ±0.02 |
 | J12 | Lowest point of every drum feature inside r 60 other than the skirt | z 2.30 or higher |
 | J13 | Nothing of hub or drum at r over 55.9 and under z 2.3 except the skirt (view through the gap) | True; pictures at 0, 20 and 45 degrees viewed |
 | J14 | Lip of the base ring to the glass, least distance; lip's lowest edge against the gasket's foot at r 54.0 | 0.50 to 0.60; lower by 0.02 or more |

@@ -190,7 +190,7 @@ def developed():
     pl = R4["plunger"]
     hb = R4["boss"][1] / 2 / k
     for c, zball, lab, al in ((30.0, zb0 - pl["travel"] + pl["ball_d"] / 2, "A  free (30 deg)", 0.45), (11.2, zb0 - pl["travel"] + pl["ball_d"] / 2 + 0.02, "B  meets the ramp", 0.45),
-                              (d0 + 2.2, ztr - R4["ramp_drop"] * 2.2 / (d1 - d0) + pl["ball_d"] / 2, "C  up the ramp", 0.45), (ad + 0.18, ztr - hd + pl["ball_d"] / 2 + 0.005, "D  in the pocket:\nclick, stop", 1.0)):
+                              (d0 + 2.2, ztr - R4["ramp_drop"] * 2.2 / (d1 - d0) + pl["ball_d"] / 2, "C  up the ramp", 0.45), (ad + 0.12, ztr - hd + pl["ball_d"] / 2 + 0.003, "D  in the pocket:\nclick, stop", 1.0)):
         ax.add_patch(Rectangle((c - hb, zb0), 2 * hb, 2.6, fc=NY, ec="k", lw=0.6, alpha=al, zorder=5))
         ax.add_patch(Rectangle((c - 2.0 / k, zb0), 4.0 / k, 2.6, fc=ST, ec="k", lw=0.5, alpha=al, zorder=6))
         from matplotlib.patches import Ellipse
@@ -201,7 +201,7 @@ def developed():
     from math import atan, degrees
     dim(ax, (d0, 1.9), (d1, 1.9), "ramp %.0f deg = %.1f mm, rises %.2f (%.1f deg)" % (d1 - d0, (d1 - d0) * k, R4["ramp_drop"], degrees(atan(R4["ramp_drop"] / ((d1 - d0) * k)))), off=(0, -0.42))
     dim(ax, (-10, 2.6), (d0, 2.6), "track z 3.7 (hub top plane)", off=(0, 0.42))
-    note(ax, (ad, ztr - hd), (-9.0, 0.2), "pocket: sphere R3.0 (dia 6 ball-nose cutter), 0.10 deep,\ncentre 0.18 deg (0.15 mm) beyond the ball's stop position")
+    note(ax, (ad, ztr - hd), (-9.0, 0.2), "pocket: sphere R3.0 (dia 6 ball-nose cutter), 0.10 deep,\ncentre 0.12 deg (0.10 mm) beyond the ball's stop position")
     note(ax, (11.2 + hb, zb0), (20.0, 2.2), "boss face z 4.15 (0.45 over the track);\nfree ball tip z 3.35")
     ax.text(-9.5, 1.45, "tongue of the hub block (20 deg wide)", fontsize=8, color="k")
     ax.set_xlim(-12, 36)

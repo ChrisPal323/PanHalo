@@ -64,3 +64,4 @@
 - 18:59 D-cart making and use: finished R4_cartridge_use.md (plain words, 8 sections, scripts in cart_use/); next: reviews and the lead's rulings on 8.6
 - 19:01 lens review joint (founder's eye, user's hands): started; reading handoff, brief 10.12+, R4_joint.md and its scripts
 - 19:01 lens review joint (strength, physics, tolerances): started; reading HANDOFF, brief 10.15+, LEAD_NOTES A, R4_joint.md and its scripts; next own recomputation scripts
+- 19:01 D-joint definition: full text written (15 sections); base ring widened so the lip hides the gasket from every eye height, ball track moved to r 48.3; final check run in progress; next: insert pictures, final numbers, parameter copy
