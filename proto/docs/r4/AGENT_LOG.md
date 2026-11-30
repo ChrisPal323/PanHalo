@@ -13,3 +13,4 @@
 - 17:38 R13 fasteners and inserts: finished (inserts, screws, washers, plungers, keys, family); many McMaster numbers only from search snippets, page fetch blocked
 - 17:39 R11 purchase links: evidence for all lines done; next rewrite PURCHASE_LIST.md and csv
 - 17:41 R12 food-safe filter: sections 1-6 written, products csv (33 lines); committing
+- 17:41 R12 food-safe filter: finished and pushed (5b46cfa); lead to rule on media, 20 h life, honeycomb carbon, product frame
