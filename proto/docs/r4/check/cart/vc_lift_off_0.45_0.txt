@@ -1,0 +1,1 @@
+offset (0.45, 0.00), frame and grid lifted 0 to 45 mm in 1 mm steps: largest overlap with the cap 0.0000 mm3 

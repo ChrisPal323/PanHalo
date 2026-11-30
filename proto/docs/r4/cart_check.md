@@ -20,8 +20,9 @@ How I checked (all scripts and outputs in `proto/docs/r4/check/cart/`; nothing i
   r3 -> r4 boolean differences of the cap and the basket, masses, height, strength from cross-sections cut out of the
   frame.
 - `vc_walls.py` -> `vc_walls.txt`: where the frame reads under 1.0 mm, grouped by place.
-- `vc_sweep.py` -> `vc_sweep_rot.txt`, `vc_sweep_lift.txt`, `vc_sweep_basket.txt`: the cartridge turned a full turn,
-  lifted out centred and off centre, the basket pushed home over it, the flat lip on its way in.
+- `vc_sweep.py` -> `vc_sweep_rot.txt`, `vc_sweep_lift_centred.txt`, `vc_sweep_basket.txt`, and `vc_lift_off.py` ->
+  `vc_lift_off_*.txt`: the cartridge turned a full turn, lifted out centred and off centre, the basket pushed home over
+  it, the flat lip on its way in.
 - `vc_pilot.py` -> `vc_pilot.txt`: the drum's pilot sleeve M-F02 lowered off centre onto the new chimney lead-in.
 - `vc_extra.py` -> `vc_extra.txt`: the strip at the bottom of the pack's web notches; the colours the shared style file
   gives the package's parts today.
@@ -199,7 +200,21 @@ z -27.2 to -25.2; 66.54 -> 68.18 g.
 **Masses:** frame 15.21 g (definition 13 to 18), grid 0.74, lip 1.43, pack 19.0 (est.), honeycomb 14.0 (est.), cloth
 discs 7.19; one replacement cartridge 57.6 g.
 
-**Moving** (`vc_sweep_*.txt`): SWEEP_RESULTS
+**Moving** (`vc_sweep_*.txt`, `vc_lift_off_*.txt`): the cartridge turned a full turn in the cap and basket (frame and
+grid every 3 deg, pack every 15 deg; carbon and cloth are round): 0.0000 mm3. Lifted straight out of the upturned lid,
+centred, every part but the folding lip against every lower-lid part but the basket, 1 mm steps to 45 mm: 0.0000 mm3.
+Off centre by 0.45 (inside the cup's 0.5 gap), frame and grid against the cap, toward +x, +y and 225 deg: 0.0000 mm3. The basket pushed home over
+the cartridge from 30 mm, 1 mm steps: 0.0000 mm3 with the cartridge and with the cap; its bead meets the cord S5 only
+in the last 2 mm (1.2 and 4.4 mm3, the designed squeeze), 0 at home. The lip, flat as fitted, first meets the skirt's
+end face 4.0 mm before home (z -27.0, r 71.05 to 71.6, past the bore's R0.2 round), so the skirt pushes its outer edge
+toward the dirty side: the fold direction the definition wants; going in, the tip trails.
+
+**Assembly and use, walked in the model.** Order of the use file: cap on the nut (r3 step; the lead-in only adds metal
+removal), then, lid upside down, the cartridge cup first (the sweep above, reversed), then the basket (sweep above).
+No screw, insert or soldering-iron step belongs to this package. The cook's change: basket off by the band (`vc_20`),
+a fingernail into the 2.08 to 2.3 mm slot over each hook (`vc_10`), both hooks straight up (sweep), wipe the cap's inside
+(`vc_07`), new cartridge in, basket on. The founder's carbon swap: the top grid sits 0.03 above the floors of its three
+notches with nothing over it in the frame, so it lifts straight out once the three dabs are cut.
 
 **The drum's pilot sleeve and the lead-in** (`vc_pilot.txt`): sleeve lowered from 14 mm above home in 0.25 mm steps,
 off centre 1.0, 1.3 and 1.5 mm toward 8 directions: the first contact with the cap is always on the 30 deg face
@@ -236,8 +251,9 @@ tabs; the frame stands upside down on M-X09 on its ring's top face only (`vc_23`
 
 **Done after the listed corrections.** The cartridge works as defined: it goes in and out by hand, fits every
 neighbour with the defined clearances, holds its loads, keeps glass fibre away, and the cap and basket changes are
-exactly the two ruled features. Before it is called done: findings 1, 3, 6 and 7 in the model (tabs 20 long with an arc face and R0.5 root; pack potting at the
-notches; colours; edge breaks), findings 2 and 5 in the order package (order and drawing rows; chimney bore
-tolerance). For the lead to rule: finding 4 (accept -2.4 % at r 38 and -4.5 % inside the cup
+exactly the two ruled features. Before it is called done: findings 1, 3 and 7 in the model (tabs 20 long
+with an arc face and R0.5 root; pack potting at the notches; edge breaks), finding 6 in `part_style.py` (colours),
+findings 2 and 5 in the order package (order and drawing rows; chimney bore tolerance), finding 8 in the definition's
+tables. For the lead to rule: finding 4 (accept -2.4 % at r 38 and -4.5 % inside the cup
 with the beads, or slimmer beads); finding 1 replaces the hand-over's question about the tab root; the lead-in may stay
 at 0.58 x 1.0 (verified).
