@@ -371,20 +371,24 @@ def specs():
                             ("D", "Outside: DATUM A", "dia 304.00", "+-0.05: flush with the band of M-D02; Ra 1.6"),
                             ("E", "Lower outer edge", "0.3 x 45", "+-0.05: the joint's V-line with M-D02; upper outer edge R0.3"),
                             ("F", "Plate thickness", "2.00", "+-0.05; flat within 0.5")]),
-        "M-H01": dict(views=[(240.0, (30, 58), (-9, 8)), (90.0, (30, 58), (-9, 8)), (30.0, (30, 58), (-9, 8)),
+        "M-H01": dict(views=[(240.0, (30, 60), (-9, 9.5)), (90.0, (30, 60), (-9, 9.5)), (30.0, (30, 60), (-9, 9.5)),
                              (("z", -2.0, "Cut at z -2 seen from above: annulus windows, corners R%.1f" % P["hub_window_R"]), (22, 46), (8, 32))],
                       plan=True, qty=2, colour="black", gate=True,
                       material="aluminium 6061-T6 bar", process="JLCCNC turning and milling (thread milled)",
-                      dims=[("v", (35.45, -7.0), (35.45, 3.7), -2.5, "10.7"), ("h", (35.45, 3.7), (47.0, 3.7), 1.6, "top flat r 35.45 to 47.0")],
+                      dims=[("v", (35.45, -7.0), (35.45, 3.7), -2.5, "10.7"), ("h", (36.25, 3.7), (44.2, 3.7), 1.6, "top flat r 36.25 to 44.2")],
                       balloons=[("A", (43.8, -3.0), 0, (26, -8)), ("B", (45.5, 3.7), 0, (30, 14)), ("C", (35.45, -2.0), 0, (-22, 10)), ("D", (43.0, -6.4), 0, (20, -14)),
                                 ("E", (51.5, 3.6), 1), ("F", (48.0, 1.6), 0, (22, -24)),
                                 ("G", (39.3, -1.0), 2), ("G", (39.3 * _c(_r(30.0)) + 2.2, 39.3 * _s(_r(30.0)) + 3.0), 3, (22, 18))],
                       rows=[("A", "Thread, custom: M87.6 x 1.5 external, 6g less 0.10 for anodising, z -7.0 to 0.5", "M87.6 x 1.5",
                              "major dia 87.57 0 / -0.24; pitch dia %.2f 0 / -0.16; root dia 85.76 max; relief groove dia 85.8 z 0.5-1.5. Please confirm you can thread-mill it. Fitted pair with M-H02: the nut must run on by hand over the full length after anodising" % th["ext_pitch"][0]),
-                            ("B", "Hub top (the drum's seat)", "z 3.7", "+-0.1 to the flange underside's cone"),
-                            ("C", "Well bore", "dia 70.90", "+0.07 / 0"),
+                            ("B", "Hub top (the plungers' track and down-stop land), r 36.25 to 44.2 and the three tongues to r 51.6", "z 3.70",
+                             "+-0.05 to the lugs' undersides (1.60 +-0.05 below them); ball track r 46.3-48.9 Ra 0.8; detent flank 15 +-1 deg x 1.5; ramp 9.4 deg"),
+                            ("C", "Well bore; well rim turned outside as the pilot's register, z 0.9 to 3.70, 0.4 x 45 at its top", "dia 70.90; dia 72.50",
+                             "+0.07 / 0; register 0 / -0.05, concentric with the thread within 0.05"),
                             ("D", "12 lock notches across the sleeve's end, every 30 deg from 0 deg", "2.2 x 1.2", "+0.1 / 0 wide; deburr (they cut the first thread turn)"),
-                            ("E", "3 drum lugs at 90, 205, 330 deg, 20 deg wide, r 47.5-55.5, z 3.0-4.2", "-", "the space under the lugs is a turned groove"),
+                            ("E", "3 solid blocks at 90 (key, 22 deg wide), 205 and 330 deg (16 deg): post r 51.6-54.0, lug r 54.0-58.5, z 5.3-8.3",
+                             "lug 3.00", "+-0.05 thick; root R1.0; outer top edge R1.5, outer lower edge 0.6 x 45 (turned); plan corners R1.0; flank edges R0.3; "
+                             "R3.0 at the blocks' feet (dia 6 ball-nose); THE STEP FILE IS THE ORDER FILE for these shapes"),
                             ("F", "Spring groove in the flange underside, r 45.8-50.2 (it lies under the flange's cone: turn it from below with a face-grooving tool)",
                              "0.2 deep", "flange underside cone form within 0.1"),
                             ("G", "6 ribs 1.0 thick at 30 + 60k deg, z %.1f to 3.2 (underside level with the lock notches' roof); the six annulus windows between "
@@ -625,7 +629,9 @@ SHEET_NOTES = {
                "while you run the knife round it."],
     "M-X03D": ["Template D for G2 (nut gasket 0.8, McMaster 86465K21 measured 0.70 to 0.90)."],
     "M-X03E": ["Template E: the mesh sleeve's development from the basket's cone, with a 5 mm overlap at the seam; cut two layers of 40-mesh 304."],
-    "M-X06a": ["Hub spanner: the three notches fit the hub's lugs (20 deg in 21 deg); handle hole dia 6 at r 130 (a cord loop to hang it up)."],
+    "M-X06a": ["Hub spanner (r4): three stepped notches fit the hub's blocks (outer step 17 deg, 23 deg at the key block, to r 59.3; inner step from 12.5 deg "
+               "(15.5 at the key) clockwise to 15 deg counter-clockwise of each block, to r 51.8); it lies on the hub's relieved flange and fits one way only; "
+               "handle hole dia 6 at r 130 (a cord loop to hang it up)."],
     "M-X06b": ["Nut key. Flat pattern shown: the tongue (20 x 60 from the disc edge) is bent 50 deg DOWN along the disc edge (r 64), inside radius 2.0, +-0.3 deg "
                "[JLCCNC one bend], or by the customer in a vice. Six holes dia 3.6 on r 58 at 0 + 60k deg; centre opening dia 78."],
 }

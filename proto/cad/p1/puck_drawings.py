@@ -90,6 +90,35 @@ def turned_spec(pn, L, tol_txt):
                       ("", "FINISH: none (as machined, clean, deburred). No coating, no plating.", "-", "-")])
 
 
+def flanged_sleeve_spec():
+    """M-S01 r4 (R4_joint 7.1, brief 10.37 items 1 and 5d)."""
+    return dict(views=[(0.0, (0, 4.2), (-0.6, 4.3))], plan=True, qty=6, colour=None, gate=False,
+                material="stainless steel SUS304 (A2) round bar dia 7", process="JLCCNC CNC turning",
+                dims=[("v", (2.5, 0.0), (2.5, 3.7), 1.2, "3.70 +-0.03 (A)"), ("h", (0.0, 3.7), (2.5, 3.7), 0.4, "dia 5.00 (B)")],
+                balloons=[("A", (2.5, 1.9)), ("B", (2.5, 3.0)), ("C", (1.6, 2.0)), ("D", (3.3, 0.4))],
+                rows=[("A", "Overall length, both end faces flat and square to the bore", "3.70", "+-0.03 (the screw clamps steel on brass through it)"),
+                      ("B", "Barrel outside diameter (held by crush ribs in the printed drum)", "dia 5.00", "0 / -0.05"),
+                      ("C", "Bore THRU (plain, no thread)", "dia 3.2", "ISO 2768-m (+-0.1)"),
+                      ("D", "Flange", "dia 6.6 x 0.80", "dia +-0.1; thickness +-0.03"),
+                      ("", "Edges", "0.2 x 45", "both ends and the flange, inside and outside; no burrs"),
+                      ("", "FINISH: none (as machined, clean, deburred). No coating, no plating.", "-", "-")])
+
+
+def pilot_sleeve_spec():
+    """M-F02 r4 pilot sleeve (R4_joint 2.3, brief 10.32 items 2 and 5, 10.37 item 5b and 5c). Sections at 60 deg (full) and 0 deg (a notch)."""
+    return dict(views=[(60.0, (34.5, 40.5), (1.0, 10.8)), (0.0, (34.5, 40.5), (1.0, 10.8))], plan=True, qty=2, colour="black", gate=False,
+                material="aluminium 6061-T6 bar", process="JLCCNC turning and milling (three notches)",
+                dims=[],
+                balloons=[("A", (36.3, 3.2)), ("B", (39.5, 9.0)), ("C", (39.1, 9.8)), ("D", (37.1, 5.0)), ("E", (38.0, 9.0), 1)],
+                rows=[("A", "Pilot bore (slides over the hub's register dia 72.50), z 1.9 to 4.6, 0.5 x 45 at its mouth", "dia 72.60",
+                       "+0.05 / 0 AFTER anodising, Ra 1.6; concentric with B within 0.05"),
+                      ("B", "Flange outside, z 8.5 to 9.5", "dia 79.0", "+-0.05"),
+                      ("C", "Rim on the flange, r 38.7 to 39.5, up to z 10.1", "wall 0.80", "+-0.05; please confirm you can turn it"),
+                      ("D", "Skirt outside, z 1.9 to 8.5 (wall over the bore)", "dia 74.20", "+-0.05 (wall 0.80); please confirm you can turn it"),
+                      ("E", "3 notches at 0, 120, 240 deg through flange and rim, flat at r 38.0", "6.6 wide", "+-0.1; inside corners R1.0; sides parallel"),
+                      ("", "FINISH: black anodise Type II 8-15 um, NO bead blasting; all sizes after anodising", "-", "-")])
+
+
 def _single(pn, name, L, title):
     from lib import Part, cylinder
     s = cylinder(2.5, 0.0, L).cut(cylinder(1.6, -1.0, L + 1.0))
@@ -127,8 +156,18 @@ def main(only=None):
         path, dxf = LD.sheet_drawing(pn, prt, wp, notes)
         out += [path, dxf]
     import puck_head
-    for pn, name, L, tol_txt, title in (("M-S01", "column-sleeve", 9.0, "(the column clamp runs through it)", "Column sleeve dia 5 x 9.0, bore 3.2, SUS304"),
-                                        ("M-S02", "floor-spacer", puck_head.SPACER_H, "(0.05 under the head floor's 3.0 boss)", "Head-floor spacer dia 5 x 2.95, bore 3.2, SUS304")):
+    import puck_drum
+    if want("M-S01"):                                                          # r4 (joint package): flanged sleeve
+        prt = puck_drum.Part("M-S01", "column-sleeve", "Column sleeve r4, flanged: barrel dia 5.00 x 2.90, flange dia 6.6 x 0.80, bore 3.2, SUS304", "puck",
+                             "CNC_STEEL", "stainless steel SUS304", shape=puck_drum.column_sleeve_local(), density=P["rho"]["SS"])
+        LD.GENERAL.append("Quantity 6 (4 used, 2 spare). No finish: SUS304 as machined, deburred.")
+        try:
+            out.append(LD.drawing("M-S01", {"M-S01": prt}, flanged_sleeve_spec()))
+        finally:
+            LD.GENERAL.pop()
+    if want("M-F02"):                                                          # r4 (joint package): turned pilot sleeve
+        out.append(LD.drawing("M-F02", {"M-F02": by["M-F02"]}, pilot_sleeve_spec()))
+    for pn, name, L, tol_txt, title in (("M-S02", "floor-spacer", puck_head.SPACER_H, "(0.05 under the head floor's 3.0 boss)", "Head-floor spacer dia 5 x 2.95, bore 3.2, SUS304"),):
         if not want(pn):
             continue
         prt = _single(pn, name, L, title)

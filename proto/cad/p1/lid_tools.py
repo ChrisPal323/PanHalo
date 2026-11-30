@@ -120,7 +120,7 @@ def spanner():
         cuts.append(cq.Workplane("XY").workplane(offset=-1.0).polyline(outer).close().extrude(t + 2.0).val())
     cuts.append(cylinder(S["hole"][0] / 2, -1.0, t + 1.0, *polar_xy(S["hole"][1], ha)))
     body = cut_all(body, cuts)
-    prt = Part("M-X06a", "hub-spanner", "Hub spanner r4: plate 2.0, opening dia 96 with 3 stepped notches (26 deg to r 51.8, then 17 deg / 23 deg at the key to r 59.3) for the hub's blocks; "
+    prt = Part("M-X06a", "hub-spanner", "Hub spanner r4: plate 2.0, opening dia 96 with 3 stepped notches (27.5 deg, 30.5 at the key, to r 51.8, then 17 deg / 23 deg at the key to r 59.3) for the hub's blocks, lies on the relieved flange; "
                "handle 25 wide to r 150 with a dia 6 hole at r 130 (luggage scale: 3.1 kg there is 4 N m)", "lid", "SHEET",
                "stainless 304, 2.0 mm, laser cut, deburred", shape=body, density=P["rho"]["SS"], level="real", owner="lid", order=0,
                rules=dict(wall=2.0, hole=6.0), notes="Handle at %.1f deg in the spanner's frame (notches at the r4 block angles 90, 205, 330; R4_joint 8.3)." % ha)
