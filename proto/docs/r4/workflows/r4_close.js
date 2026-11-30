@@ -29,13 +29,34 @@ const PKG = {
     general: 'proto/docs/r4/R4_lid_review.md',
     notes: 'no glass fibre near food and filters reasonably safe; a replacement filter cartridge and what it looks like; the parts that get dirty are cleanable; no visible bolt heads, especially around the rim; the exact bolt modelled; parts structurally sound and actually required',
     physics: 'the rim: thread strength of the blind M3 threads in the top ring\'s bosses (stripping, the boss wall), the screw\'s clamp force against the edge tube\'s and gaskets\' reaction, the metal-to-metal stop, the countersink\'s remaining metal, flatness and stiffness of both rings between screws, thermal growth of the rim against the glass on a gas flame (the r3 numbers in proto/docs/P1_r2_lid_group.md sections 4.1, 4.2, 9), the tolerance stack that decides whether a head is flush under the pan silicone, the mass. The cartridge: pressure loss of the pleat pack and carbon at Low 4.0, Medium 5.1 and High 7.2 L/s against the r3 budget (proto/research/R5 and R12), every flow area of proto/docs/P1_r2_lid_group.md section 6, the seals\' squeeze and the force to seat and remove the unit by hand, temperatures of every plastic against its limit (section 8 of the lid definition), thermal growth of a printed frame in the machined cap, what holds the unit when the lid is turned over or dropped, the filter\'s life estimate',
+    lead: 'section C', scriptdir: 'lid',
     hands: 'changing the cartridge with wet or greasy hands; putting it in the wrong way or leaving it out; a basket pushed on crooked; washing the basket, glass and rim in a sink and (wrongly) in a dishwasher; closing the rim upside down alone at a kitchen table with the glass, gasket and tube staying in place; bonding the pan silicone over the screw heads and opening the rim again after a broken glass; making a cartridge with scissors, the pleating press and a tube of sealant; what the rim looks like from every side in the STEP',
+  },
+  rim: {
+    files: 'proto/docs/r4/R4_rim.md (its scripts are proto/docs/r4/lid/rim_r4_check.py and r4_lid_lib.py; the same engineer is writing the cartridge definition R4_cartridge.md in that folder at this moment: do not touch the cartridge files)',
+    general: 'proto/docs/r4/R4_rim_review.md',
+    inlineGeneral: true,
+    scriptdir: 'lid',
+    notes: 'no visible bolt heads, "especially around the rim"; the exact bolt modelled in the STEP; parts structurally sound and actually required',
+    physics: 'thread strength of the blind M3 threads in the top ring\'s bosses (stripping, the boss wall of 0.9 mm in tension and bending, a lid dropped on its rim), the screw\'s clamp force against the reaction of the edge tube and gaskets, the metal-to-metal stop and what the bosses and pads do when tolerances stack, the countersink\'s remaining metal and whether every real head (McMaster 6.0 x 1.7 and the ISO extremes) ends flush or under, flatness and stiffness of both rings between screws compared with r3, thermal growth of the rim against the glass on a gas flame (the r3 numbers in proto/docs/P1_r2_lid_group.md sections 4.1, 4.2 and 9), the mass, and every claim that a size holding the glass, the tube gland or the pan range is unchanged (rebuild the r3 and the defined r4 sections and compare)',
+    hands: 'closing the rim upside down alone at a kitchen table with the glass, gasket and tube staying in place (the tape, the bowl, the turn-over); finding the threads by turning the top ring to its stops; a screw that bottoms or a thread that is tight after anodising; bonding the pan silicone over twelve screw heads with paper squares and waiting 72 h; opening the rim again after a broken glass and bonding a new ring (how many rings does the sheet on the purchase list really give: its size is 500 x 500 mm, the ring is 326 mm across); what the rim looks like from above, from the side, from a low angle and from below in the STEP: is any fastener, hole, boss or step visible, and does the band still read as one clean ring',
+    lead: 'section C, points 1 and 2',
+  },
+  cart: {
+    files: 'proto/docs/r4/R4_cartridge.md (scripts in proto/docs/r4/lid/; the rim files in that folder belong to another closing job: do not touch them)',
+    general: 'proto/docs/r4/R4_lid_review.md (its findings on the cartridge)',
+    scriptdir: 'lid',
+    notes: 'no glass fibre near food and filters reasonably safe; a replacement filter cartridge and what it looks like; the parts that get dirty are cleanable; parts structurally sound and actually required',
+    physics: 'pressure loss of the pleat pack and carbon at Low 4.0, Medium 5.1 and High 7.2 L/s against the r3 budget (proto/research/R5 and R12), every flow area of proto/docs/P1_r2_lid_group.md section 6, the seals\' squeeze and the force to seat and remove the unit by hand, temperatures of every plastic against its limit (section 8 of the lid definition), thermal growth of a printed frame in the machined cap, what holds the unit when the lid is turned over or dropped, the filter\'s life estimate',
+    hands: 'changing the cartridge with wet or greasy hands; putting it in the wrong way or leaving it out; lifting it out of an upturned greasy lid without tipping dust or fluff onto the lid; a basket pushed on crooked; washing the basket, glass and rim in a sink and (wrongly) in a dishwasher; making a cartridge with scissors, the pleating press and a tube of sealant, including the oven check; what the cartridge looks like in the STEP and in the founder\'s hand',
+    lead: 'section C, points 3 and 4',
   },
   joint: {
     files: 'proto/docs/r4/R4_joint.md (scripts in proto/docs/r4/joint/)',
     general: 'proto/docs/r4/R4_joint_review.md',
     notes: 'the upper lid\'s twist and lock: "the tabs coming from the lower lid are absolutely gonna break, these need to be super rigid and provide a twist fit that isn\'t too hard to twist apart again"; "make this gap that lets air in more intentional, right now it just looks like a missing gap on the bottom"; the exhaust lip with trapped nuts showing: heat-set inserts instead; no visible bolt heads; parts structurally sound and actually required',
     physics: 'the whole load path when the lid (1.40 kg lower lid) is lifted by the head with a shock factor of 3 and nylon at 130 C, and when the head is pushed sideways with 50 N on a pan: every section from the fingers to the glass (bearing, shear, bending at roots, the inserts, the column screws and sleeves, the collar and neck, the hub flange on its gasket and the glass under it), creep of nylon under the preload, the preload element\'s force over the tolerance stack (plus or minus 0.35 mm) and over temperature, the twist torque to lock and unlock cold, at 100 C, dry and greasy, the detent, thermal growth of the nylon drum against the aluminium hub (20 to 110 C) at every fit of the bayonet, every fresh-air flow section against its r3 value, the seam\'s entry area',
+    lead: 'section A', scriptdir: 'joint',
     hands: 'fitting the upper lid without looking, with greasy hands, at the wrong angle, pressing too hard or twisting past the stop; twisting it off when hot; carrying the lid by the head and knocking the head on a shelf; whether the hub\'s lock features look strong in the STEP of the lower lid alone; what is seen through the fresh-air gap from every height; cleaning the hub and the drum\'s inlet; installing the heat-set inserts in the column heads and collar with a soldering iron (access, order, what happens when one goes in crooked); reaching every screw with its key',
   },
   head: {
@@ -43,12 +64,13 @@ const PKG = {
     general: 'proto/docs/r4/R4_head_review.md',
     notes: 'the button "is easy to press and if stored in a drawer or something could cause issues, so maybe let\'s just make it smaller and make sure the button feels good, it looks like right now it would wobble around"; "the LEDs should look more like from the V2 design review, like that light-up chamfer instead of flat on top ... makes the product look a lot more premium and shouldn\'t cost extra"; hiding bolt heads; the USB-C port: with the plug removed "you can see inside the PCB and stuff too much"; parts structurally sound and actually required',
     physics: 'the closure: lugs, hard stop and latch under 5 N m of twist in both directions, the 45 N lift with shock through the cap, squeezing the cup between fingers (ovalising against the lugs\' overlap), MJF tolerances of plus or minus 0.3 at every fit and thermal growth to 70 C, rattle; the button: the stack over the switch with every tolerance (pre-travel 0.05 to 0.3 mm, never held down, always clicks), the flexure\'s stiffness, stress and fatigue, creep at 60 C, what a 30 N press does; the light: an independent estimate of the evenness along a lit segment for the chosen ring section and material (your own small Monte Carlo of diffuse scattering and reflection, with the assumptions stated), brightness at the LED currents of proto/pcb/head_board/DESIGN.md, leaks; the battery pocket\'s temperature with the new insulation (heat balance of proto/docs/P1_architecture_r2.md 5.9); the height stack, nominal and worst case',
+    lead: 'section B', scriptdir: 'head',
     hands: 'the lid in a drawer under other utensils (can anything press the button; can the cap come open); pressing the button with a wet thumb or a knuckle; what the cook sees of the light from across the kitchen in daylight and what each pattern means; opening the head for the battery and closing it again (alignment marks, which way to turn, what can be pinched: wires, the board); plugging a USB-C cable with a thick plug and what is visible in the port; lifting the hot lid by the head with a towel; the look of the head from every side in the STEP: seams, gaps, the latch, the chamfer ring unlit',
   },
 }
 
 const flow = (args && args.flow) || 'none'
-if (!PKG[flow]) throw new Error('pass args.flow = lid | joint | head')
+if (!PKG[flow]) throw new Error('pass args.flow = lid | rim | cart | joint | head')
 const p = PKG[flow]
 
 const PHYS = `YOUR JOB (name: lens review ${flow}: strength, physics and tolerances): an independent audit of the numbers in the design definition ${p.files}, before anything is modelled. You did not write it. Another reviewer has made a general review (${p.general}); you go deep on the engineering numbers only.
@@ -73,7 +95,7 @@ Write: findings numbered with class BLOCKER (the founder's complaint is not answ
 
 const CLOSE = `YOUR JOB (name: closing revision ${flow}): close the design definition ${p.files}. Three independent reviews are written: the general review ${p.general}, the strength and physics audit proto/docs/r4/R4_${flow}_review_physics.md, and the founder's-eye and user's-hands review proto/docs/r4/R4_${flow}_review_hands.md. You are the senior engineer who decides: resolve every finding, so that a model engineer can follow the definition without asking anybody.
 
-Yours: the definition file(s) themselves (you revise them in place: mark the result "Revision B, closed" at the top and keep a short record of what changed), their scripts under proto/docs/r4/${flow}/, and proto/docs/r4/R4_${flow}_closing.md.
+Yours: the definition file(s) themselves (you revise them in place: mark the result "Revision B, closed" at the top and keep a short record of what changed), their scripts under proto/docs/r4/${p.scriptdir}/, and proto/docs/r4/R4_${flow}_closing.md.
 
 If one of the three review files is missing or does not yet end with its verdict or its findings list, its reviewer is still writing: wait up to 12 minutes (look every 2 minutes) while you read the rest, then go on with what exists and say so in your closing file.
 
@@ -85,10 +107,20 @@ Do
 5. Write proto/docs/r4/R4_${flow}_closing.md: a table "finding (review, number, class) -> decision -> what changed in the definition (section, numbers) or the proof it is wrong", then "For the lead": only the genuine choices that need the lead's ruling (each with your recommendation and what it costs either way), then "Not confirmed by anybody" (what only a built part can show).
 Aim for about 45 minutes. A closed definition with every blocker and major finding resolved comes first; minor findings after.`
 
-const NOTES = (args && args.notes) ? `\n\nTHE LEAD'S NOTES ON THIS DEFINITION (points the lead engineer wants examined and, in the closing revision, decided with numbers):\n${args.notes}\n` : ''
-const [phys, hands] = await parallel([
+const NOTES = `\n\nTHE LEAD'S NOTES: read proto/docs/r4/LEAD_NOTES.md, ${p.lead}: points the lead engineer wants examined and, in the closing revision, decided with numbers.${(args && args.notes) ? ' Also: ' + args.notes : ''}\n`
+const GENERAL = `YOUR JOB (name: review of R4_${flow}): independent first-round review of the design definition ${p.files} (written by another engineer) before anything is modelled. You did not write it. Your job is to find what is wrong, missing or cannot be built, not to praise it.
+
+Yours: ${p.general} and scripts under proto/docs/r4/review/R4_${flow}/. Do not edit the definition, the model modules, the guides or the order files.
+
+Do: read the definition and its scripts; re-compute its key numbers yourself with your own short scripts; build the r3 neighbours from the model (proto/cad/p1) and test the definition's claimed clearances against them; check every ruling of brief 10.15 to the end that applies, line by line (a table: ruling, met / not met / partly, evidence); check manufacturability against proto/research/R1_jlc_processes.md section 6 and R9_lid_parts_and_jlc.md (JLCCNC), and the fastener data against proto/research/R13_fasteners_inserts.md and proto/cad/p1/bought/fasteners.py; walk through the assembly, use and service steps looking for a step that cannot be done with basic hand tools or in the stated order; look for the founder's complaints coming back in another form.
+
+Write: findings numbered, each with its class (BLOCKER / MAJOR / MINOR), the evidence and the fix you propose with numbers. Then a short list "confirmed by recomputation". Then your verdict: ready to model / ready after the listed fixes / needs redesign of <which part>. Under 400 lines. Aim for about 20 minutes.`
+
+const thunks = [
   () => agent(PRE + PHYS + NOTES, { label: 'lens ' + flow + ': strength and physics', phase: 'Lens reviews', model: 'opus', effort: 'xhigh' }),
   () => agent(PRE + HANDS + NOTES, { label: 'lens ' + flow + ': founder\'s eye and hands', phase: 'Lens reviews', model: 'opus', effort: 'xhigh' }),
-])
+]
+if (p.inlineGeneral) thunks.push(() => agent(PRE + GENERAL, { label: 'general review ' + flow, phase: 'Lens reviews', model: 'opus', effort: 'xhigh' }))
+const [phys, hands] = await parallel(thunks)
 const closing = await agent(PRE + CLOSE + NOTES, { label: 'closing revision ' + flow, phase: 'Close', effort: 'xhigh' })
 return { package: flow, physics: phys, hands, closing }
