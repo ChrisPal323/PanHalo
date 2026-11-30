@@ -1,0 +1,37 @@
+2-D section written: cart_section_2d.png
+frame M-C10: one solid, valid; volume 15.05 cm3, mass 15.2 g; top grid M-C11 0.74 g
+plenum entry entry_outside_cup  r 33.31: gross 15.17, blocked by the spokes 0.330, net 14.84 cm2 (r3 15.03: -1.3 %)
+plenum entry entry_inside_cup   r 32.19: gross 14.66, blocked by the spokes 0.215, net 14.45 cm2 (r3 15.03: -3.9 %)
+carbon face (cup bore) 32.67 cm2 (r3 33.65: -2.9 %); floor grid open 27.26 cm2; top grid open 26.69 cm2
+pack dia 134.0: open face (inside a 2.5 potting ring) 130.7 cm2 (r3 dia 138 like for like 138.9: -5.9 %); media open 881 cm2, gross 951 cm2; strip 920 mm for 45 pleats
+carbon stack: dia 64 x 15.50 mm = 49.9 cm3 (r3 plug dia 66 x 19.5 = 66.7 cm3: -25 %)
+
+clearances of the frame M-C10 (+ top grid) to the r3 parts (smallest distance, mm; overlap volume, mm3):
+  M-C01  cap            distance  0.400   overlap    0.000
+  M-K01  basket         distance  0.050   overlap    0.000
+  BP-28  mesh-sleeve    distance 14.036   overlap    0.000
+  M-H02  clamp-nut      distance  2.250   overlap    0.000
+  M-H01  hub            distance  2.200   overlap    0.000
+  M-D01  glass-dome     distance  7.933   overlap    0.000
+  M-C02  nozzle-ring    distance  2.010   overlap    0.000
+  S5     basket-cord    distance  2.714   overlap    0.000
+  spokes to the cap (smallest)                                         0.53
+  ring top to the cap's roof z -21.0 (the up stop)                     0.40
+  upper rib to the skirt bore r 70.85                                  1.85
+  ring wall to the skirt bore                                          2.45
+  fingernail slot: flange top to the skirt's bottom z -27.0            2.50
+  upper rib top under the outer roof z -21.4 (cartridge on the ledge)   0.35
+  flange to the basket bore r 73.65                                    1.15
+  flange overlap on the basket's ledge (r 71.0)                        1.50
+  flange underside above the ledge top                                 0.05
+  cup to the chimney bore r 33.75                                      0.50
+  cup top to the plug stops z 5.75                                     0.80
+  finger tab to the basket (smallest)                                  1.06
+  finger tab corner to the ledge lip r 71.0 (radial)                   1.15
+  finger tab underside above the basket's flange (vertical, at the tab's outer face)   1.16
+  upper rib top to the cap's roof z -21.0                              0.80
+  lip G11 mounted, relaxed: overlap with the skirt bore (interference, radial)   0.75
+  hook lip to the basket (smallest)                                    0.99
+  fingernail room over the hook lip (to the pack's dirty face z -31.0)   2.30
+pictures written
+EXIT 0

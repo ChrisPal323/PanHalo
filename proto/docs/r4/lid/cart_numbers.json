@@ -1,6 +1,6 @@
 {
- "frame_volume_cm3": 15.549653726911336,
- "frame_mass_g": 15.70515026418045,
+ "frame_volume_cm3": 15.052760525123773,
+ "frame_mass_g": 15.203288130375011,
  "top_grid_mass_g": 0.7399528082246802,
  "comb_slots_per_bar": 0,
  "frame_bbox": [
@@ -11,8 +11,8 @@
   -35.3,
   4.95
  ],
- "entry_outside_cup_cm2": 14.933009905977997,
- "entry_outside_cup_blocked_cm2": 0.24072553122802706,
+ "entry_outside_cup_cm2": 14.843685847606816,
+ "entry_outside_cup_blocked_cm2": 0.33004958959920616,
  "entry_inside_cup_cm2": 14.44813653434195,
  "entry_inside_cup_blocked_cm2": 0.21540425592108634,
  "r3_entry_cm2": 15.032520847427161,
@@ -22,7 +22,7 @@
  "pack_open_face_cm2": 130.69810837096938,
  "pack_media_open_cm2": 881.0685540540221,
  "pack_media_gross_cm2": 950.6920832037752,
- "strip_len_mm": 899.8449303108941,
+ "strip_len_mm": 920.0686787270508,
  "pack_open_face_r3_cm2": 138.92908112337463,
  "carbon_h_mm": 15.5,
  "carbon_vol_cm3": 49.86335859777719,
@@ -64,25 +64,28 @@
   },
   "S5": {
    "name": "basket-cord",
-   "dist": 1.335,
+   "dist": 2.714,
    "overlap_mm3": 0.0
   }
  },
  "named": {
   "spokes to the cap (smallest)": 0.528,
   "ring top to the cap's roof z -21.0 (the up stop)": 0.4,
-  "upper rib to the skirt bore r 70.85": 1.65,
+  "upper rib to the skirt bore r 70.85": 1.85,
   "ring wall to the skirt bore": 2.45,
-  "flange rim top to the skirt's bottom z -27.0": 0.5,
+  "fingernail slot: flange top to the skirt's bottom z -27.0": 2.5,
+  "upper rib top under the outer roof z -21.4 (cartridge on the ledge)": 0.35,
   "flange to the basket bore r 73.65": 1.15,
   "flange overlap on the basket's ledge (r 71.0)": 1.5,
   "flange underside above the ledge top": 0.05,
   "cup to the chimney bore r 33.75": 0.5,
   "cup top to the plug stops z 5.75": 0.8,
-  "finger tab to the basket (smallest)": 1.078,
+  "finger tab to the basket (smallest)": 1.057,
   "finger tab corner to the ledge lip r 71.0 (radial)": 1.148,
   "finger tab underside above the basket's flange (vertical, at the tab's outer face)": 1.163,
-  "upper rib top to the cap's roof z -21.0": 1.1,
-  "lip G11 relaxed: overlap with the skirt bore (interference, radial)": 0.95
+  "upper rib top to the cap's roof z -21.0": 0.8,
+  "lip G11 mounted, relaxed: overlap with the skirt bore (interference, radial)": 0.75,
+  "hook lip to the basket (smallest)": 0.995,
+  "fingernail room over the hook lip (to the pack's dirty face z -31.0)": 2.3
  }
 }

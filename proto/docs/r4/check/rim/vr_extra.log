@@ -1,0 +1,28 @@
+r3 released STEP files read: seat ring 70091.33 mm3 valid True, top ring 23084.91 mm3 valid True
+KEEP seat ring r < 144.95 (web, inner lip, recess, gland wall; countersink mouths excepted) r4 vs released r3: 0.0000 mm3
+KEEP seat ring r > 151.60 (outer wall's outside, root, brim, joint V, vents) r4 vs released r3: 0.0000 mm3
+KEEP top ring r < 144.65 / r > 151.30 r4 vs released r3: 0.0000 / 0.0000 mm3
+KEEP top ring plate (z -61.32 to -59.32) away from the 12 screw places r4 vs released r3: 0.0000 mm3
+TOP FACE: top 0.5 mm of the plate, r4 vs released r3: r4 has 170.039 mm3 more (the 12 r3 countersinks filled); r4 holes reaching into it: 0.0000 mm3
+SCREW read back: overall 8.000, head dia 6.000, socket depth 1.080, socket bbox 2.309 x 2.000 (2.0 across flats = 2.0 / 2.309)
+SCREW head volume (z 0 to 1.7 from the head top) 26.654 mm3; part title: 12 x M3 x 8 flat head screw, 18-8 stainless steel (McMaster-Carr 92125A128), from below, heads under the pan silicone
+WALL countersink (dia 6.8) to the nearest pocket / bay surface (its own hole excepted): 0.752 at (144.85, 38.34, -68.55) (r 149.84)
+WALL top ring: drill dia 2.5 to the boss's outside (between boss end + 0.5 and the root): 1.150 (thread major dia 3.10: 0.850)
+TURN ring +0.24 radial: first overlap when turned to -0.08000000000000002 mm (+ = not yet at its place); before that 0
+TURN ring -0.24 radial: first overlap when turned to -0.08000000000000002 mm (+ = not yet at its place); before that 0
+SECTIONS from the solids: boss net 20.71 mm2 (gross with dia 2.5 23.35), I across the channel 44.42 mm4, along 90.84 mm4; top ring r-z 25.70 mm2, seat ring 72.76 mm2 (pocket)
+TENSION from torque (thread + 90 deg head friction): 0.4 N m mu 0.25 -> 309 N; 0.5/0.15 -> 617 N; 0.6/0.10 -> 1059 N; long arm 1.5 N m mu 0.10 -> 2648 N
+THREAD strip: internal shear area at 4.02 mm engaged (d min 2.874, D2 max 2.775) 22.30 mm2 -> 4616 N at 207 MPa: 4.4 x the largest tension
+BOSS tension at 1059 N: 51 MPa on the net section (yield 6061-T651 241 to 276 MPa)
+MISMATCH 0.05: rings free to change size (definition's case): side force 214 N per boss; bending 50 MPa + tension 51 MPa = 101 MPa nominal; x1.75 at the root R0.5: 177 MPa
+MISMATCH 0.05: rings held by clamp friction, head rides up on one side (upper bound): side force 783 N per boss; bending 182 MPa + tension 51 MPa = 233 MPa nominal; x1.75 at the root R0.5: 408 MPa
+MISMATCH springs (N/mm per screw): top ring hoop 6259, seat ring hoop 17717, boss 58156 -> series 4284
+HOT dT 140 K: differential growth 0.0041 mm; with a clamp stiffness of 60 to 120 kN/mm (est.) +249 to +497 N
+HOT dT 180 K: differential growth 0.0053 mm; with a clamp stiffness of 60 to 120 kN/mm (est.) +320 to +640 N
+HOT dT 220 K: differential growth 0.0065 mm; with a clamp stiffness of 60 to 120 kN/mm (est.) +391 to +782 N
+10.17 lid lifted by the head: the seat ring, S1 and S2 (264 g + S2) hang at worst on the 12 screws: x3 shock = 0.7 N per screw (least tension 309 N)
+
+real	0m36.013s
+user	1m24.383s
+sys	0m1.157s
+exit 0
