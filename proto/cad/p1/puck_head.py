@@ -110,13 +110,21 @@ def kidney(expand=0.0, z0=36.0, z1=40.0):
 
 # ============================================================================================ M-G01 head base
 def key_solid(K):
-    tip, kr = R["key_tip_r"], R["key_root_r"]
+    tip, kr = R["key_tip_r"], R["fix"]["key_root_r"]           # HG-9: root at r 33.5 (no 0.15 slit beside the floor screw's clearance)
     zs, rs = R["key_step"]
     zt = R["key_z"][1]
     rf = R["key_foot_r"]
 
+    Rf = R["fix"]["root_R"]
+    a20 = radians(R["cone_deg"])
+    tl = Rf / tan(radians(45.0 - R["cone_deg"] / 2.0))                 # tangent length in the 70 deg corner (0.714 for R0.5)
+
     def sect(psi):
-        return [(kr, 38.2), (rf, 38.2), (rf, z_key(rf, psi, K)), (tip, z_key(tip, psi, K)), (tip, zt), (rs, zt), (rs, zs), (kr, zs)]
+        zc = z_key(rf, psi, K)
+        cxr, czr = rf + Rf, zc - tl                                       # fillet centre: R0.5 between the block's face r 37.4 and the coned underside (10.38 item 4)
+        arc = [(cxr + Rf * cos(radians(a)), czr + Rf * sin(radians(a))) for a in (180.0, 152.5, 125.0, 97.5)]
+        tp = (rf + tl * cos(a20), zc - tl * sin(a20))
+        return [(kr, 38.2), (rf, 38.2)] + arc + [tp, (tip, z_key(tip, psi, K)), (tip, zt), (rs, zt), (rs, zs), (kr, zs)]
     return loft_rz(sect, K - KW, K + KW)
 
 
@@ -140,7 +148,10 @@ def guide_and_tongue():
     g = g.cut(box(-nx, 0.0, -20.0, 20.0, z0 - 1.0, Z_PLATE[1] + 0.1))                  # nothing of the guide inside x -30.5 at the plate's level
     cr, ca0, ca1, cz0, cz1 = X["guide_cutback"]
     nr, na0, na1, nz0, nz1 = X["rim_notch"]
-    cuts = [box(-(r1 + 0.2), -(rg - 0.5), -hw, hw, R["bolt"][4] - 0.1, z1 + 0.5),     # pocket 5.3 wide, open at the top and at the back
+    pk = box(-(r1 + 0.2), -(rg - 0.5), -hw, hw, R["bolt"][4] - 0.1, z1 + 0.5)
+    pe = [e for e in pk.Edges() if abs(e.BoundingBox().zmax - (R["bolt"][4] - 0.1)) < 1e-6 and e.BoundingBox().xlen > 1.0]
+    pk = pk.fillet(X["root_R"], pe)                                                    # R0.5 in the pocket's two bottom corners (10.38 item 4)
+    cuts = [pk,                                                                         # pocket 5.3 wide, open at the top and at the back
             sec(cr, 39.0, cz0, cz1, ca0, ca1),                                         # F2: the rod's path while the cap turns open
             sec(nr, 39.0, nz0, nz1, na0, na1)]
     return g, cuts
@@ -191,8 +202,8 @@ def build_base():
     e = R["foot_edge_R"]
     pr = Profile("head base").pt(0.0, zu).pt(rin, zu).pt(rin, fz0).pt(r1, fz0, e).pt(r1, fz1).pt(0.0, fz1)
     body = pr.revolve()
-    m0, m1, md = R["moat"]
-    body = body.cut(ring(m0, m1, fz1 - md, fz1 + 0.1))                                # capillary break under the cap's wall
+    m0, m1, md = R["fix"]["moat"]
+    body = body.cut(ring(m0, m1, fz1 - md, fz1 + 0.1))                                # capillary break under the cap's wall: r 38.5-39.0, lip outside it 1.0 (HG-5, F7)
     body = body.cut(cylinder(R["recess"][0] / 2, Z_FLOOR_TOP - R["recess"][1], Z_FLOOR_TOP + 0.5))
     zb = Z_FLOOR_TOP - 0.6                                                              # every feature starts inside the floor (z 37.9; in the recess it stands on its floor)
     adds = []
@@ -220,6 +231,8 @@ def build_base():
     adds.append(rw)
     adds += [sec(R["base_rim_r_pad"] - t, R["base_rim_r_pad"], zb, rz1, a0, a1) for a0, a1 in ranges]
     adds += [key_solid(K) for K in R["key_deg"]]
+    sr0, sr1, sz1, sa0, sa1 = R["fix"]["skirt_0deg"]
+    adds.append(sec(sr0, sr1, zb, sz1, sa0, sa1))                                       # F13: black skirt in the shadow line where the rim wall is open over the pack's end
     g, gcuts = guide_and_tongue()
     adds.append(g)
     adds.append(shroud())
@@ -242,6 +255,8 @@ def build_bolt(pushed=0.0):
     zt = z0 + h
     lr, lz = R["fix"]["bolt_lug"]
     body = box(-rt - 0.5, -ri, -w / 2, w / 2, z0, zt).intersect(cylinder(rt, z0 - 1, zt + 1))
+    be = [e for e in body.Edges() if abs(e.BoundingBox().zmax - z0) < 1e-6 and e.BoundingBox().ylen < 1e-6 and e.BoundingBox().xlen > 1.0]
+    body = body.chamfer(R["fix"]["bolt_edge_chamfer"], None, be)                     # 0.3 x 45 on its two bottom long edges: clears the pocket's R0.5 roots
     lug = box(-lr - 0.5, -ri, -w / 2, w / 2, lz, z0 + 0.01).intersect(cylinder(lr, lz - 1, z0 + 1))
     b = body.fuse(lug)
     c = R["bolt_chamfer"]
@@ -267,8 +282,17 @@ def pocket_cut(K):
     rp, rk = R["pad_r_in"] - 0.15, R["pocket_r"]
     zr = R["pocket_z"][1]
 
+    X = R["fix"]
+    rr, rd = X["lip_relief"]
+    Rp = X["pocket_R"]
+    tp_ = Rp / tan(radians(45.0 - R["cone_deg"] / 2.0))
+    a20 = radians(R["cone_deg"])
+
     def sect(phi):
-        return [(rp, z_lip(rp, phi, K)), (rk, z_lip(rk, phi, K)), (rk, zr), (rp, zr)]
+        zl = z_lip(rk, phi, K)
+        cxp, czp = rk - Rp, zl + tp_                                      # R0.2 in the pocket's inside corner (the key's tip leaves 0.35)
+        arc = [(cxp + Rp * cos(radians(a)), czp + Rp * sin(radians(a))) for a in (277.5, 305.0, 332.5)]
+        return [(rp, z_lip(rp, phi, K) - rd), (rr, z_lip(rr, phi, K)), (rk - tp_ * cos(a20), zl + tp_ * sin(a20))] + arc + [(rk, czp), (rk, zr), (rp, zr)]
     lip_end = K + TURN - PD                                                              # the entry channel's clockwise edge
     pk = loft_rz(sect, K - PD, lip_end)
     chan = sec(rp, rk, R["cap_bottom_z"] - 0.1, zr, lip_end - 0.01, K + TURN + PD)
@@ -475,7 +499,15 @@ def build_segment(gdeg):
     r_l = (c_out - lo) / 2.0
     pts = [(ri, L["seg_inner_z0"] + G), (ri, zr), (c_out - zr, zr), (r_l, c_out - r_l), (L["seg_inner_z0"] + G - lo, L["seg_inner_z0"] + G)]
     h = L["win_half_deg"] - 0.05
-    return rev(pts, gdeg - h, gdeg + h)
+    seg = rev(pts, gdeg - h, gdeg + h)
+    rp_, rw, cs = R["fix"]["seg_ribs"]                  # 10.38 item 4: crush ribs on the two ends press on the slot's ends: the segment cannot fall out
+    dth = degrees(rp_ / 38.5)
+    ribs = []
+    for c in cs:
+        band = rev([(36.5, 36.5 + c - rw / 2), (41.0, 41.0 + c - rw / 2), (41.0, 41.0 + c + rw / 2), (36.5, 36.5 + c + rw / 2)], gdeg - h - 1.0, gdeg + h + 1.0)
+        for a0, a1 in ((gdeg + h - 0.01, gdeg + h + dth), (gdeg - h - dth, gdeg - h + 0.01)):
+            ribs.append(rev(pts, a0, a1).intersect(band))
+    return fuse_all(seg, ribs)
 
 
 # ============================================================================================ M-G07 USB cover
@@ -496,17 +528,23 @@ def cover_parts(state="closed"):
     nwid, nhh, ndp = L["cover_nail"]
     stop = stop.cut(box(-nwid / 2, nwid / 2, r_out - ndp, 42.0, zc + h / 2 - nhh, zc + h / 2 + 1.0))
     tongue = box(-tw / 2, tw / 2, 30.0, 42.0, z_lo - th, z_lo + 0.1).intersect(env)
-    strap = box(-sw_ / 2, sw_ / 2, r_in, r_in + st, z_lo - nd - 0.2, z_lo)
-    flange = box(-aw / 2, aw / 2, r_in, r_in + at, z_lo - nd - 0.25, z_lo - nd - 0.25 + ah).intersect(cylinder(38.5 + 0.5 - G, 30, 60))
+    X = R["fix"]
+    fw, fz0, fz1, ft = X["cover_flange"]
+    st = X["cover_strap_t"]
+    arc = lambda r0, r1, hw, z0, z1: box(-hw, hw, 0.0, 45.0, z0, z1).intersect(ring(r0, r1, z0 - 1, z1 + 1))   # noqa: E731  (bent to the cap's radius)
+    strap = arc(r_in, r_in + st, sw_ / 2, z_lo - nd + G, z_lo)                          # HG-8: 0.6 thick, only inside the notch (z 43.12 up)
+    flange = arc(r_in, r_in + ft, fw / 2, fz0, fz1)                                     # F8: 0.45 constant (was flat: 0.23 at its ends); its top overlaps the stopper's round
     closed = fuse_all(stop, [tongue, strap, flange])
     if state == "closed":
         return closed
     if state == "print":
         return closed.translate(V(0, 0, -zc))
-    hang = fuse_all(stop, [tongue]).rotate(V(0, 0, zc), V(1, 0, zc), 180.0).translate(V(0, 2.5, -12.5))
-    strap_o = fuse_all(box(-sw_ / 2, sw_ / 2, r_in, 40.6, z_lo - nd - 0.7, z_lo - nd - 0.2),
-                       [box(-sw_ / 2, sw_ / 2, 40.1, 40.6, z_lo - nd - 6.0, z_lo - nd - 0.2)])
-    return fuse_all(hang, [strap_o, flange])
+    # HG-11: pulled out, the stopper hangs upside down outside the wall below the port, on the strap that runs out through
+    # the notch from the flange: one body (flange, strap through the notch, stopper)
+    zh = z_lo - nd + G
+    hang = fuse_all(stop, [tongue]).rotate(V(0, 40.45, zh + st / 2), V(1, 40.45, zh + st / 2), 180.0)
+    strap_o = box(-sw_ / 2, sw_ / 2, r_in, 41.3, zh, zh + st)
+    return fuse_all(flange, [strap_o, hang])
 
 
 def usb_plug_envelope():

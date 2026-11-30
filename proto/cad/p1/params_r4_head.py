@@ -309,7 +309,13 @@ R4 = dict(
         key_root_r=33.5,                   # HG-9: key block runs in to r 33.5 (was 34.0), so no 0.15 slit is left beside the floor screw's clearance
         cover_flange=(8.4, 42.85, 46.0, 0.45),   # F8: anchor flange as an arc r 38.52 to 38.97 (0.45 constant), width, z from, z to (overlaps the stopper's round: no hairline)
         cover_strap_t=0.6,                 # HG-8: strap 0.6 thick, bent to the cap's radius (r 38.52 to 39.12, only inside the notch)
-        skirt_0deg=(37.2, 38.2, 39.3, -33.0, 33.0),   # F13: black skirt on the base where the rim wall is open over the pack's end: r from, r to, z to, from deg, to deg (0.26 under the pack's lowest corner)
+        skirt_0deg=(37.2, 38.2, 39.3, -33.0, 33.0),
+        # ---- 6. radii and the segments' hold (10.38 item 4)
+        root_R=0.5,                        # keys: R0.5 between the block's face r 37.4 and the coned underside (a 70 deg corner: the round runs 0.71 along each face); bolt guide: R0.5 in the pocket's bottom corners
+        lip_relief=(38.10, 0.30),          # the cap's lip top is relieved from r 37.55 (0.30 down) to r 38.10 so that the key's root round clears it: the lip bears from r 38.10 to the key tip 38.85 (0.75 wide, 6.0 mm2 a key); the hooked overlap (key tip r 38.85 to the pad face r 37.70) stays 1.15
+        pocket_R=0.2,                      # the pocket's inside corner (lip top to the pocket's back wall r 39.2): R0.2, the most the key tip's 0.35 leaves; R0.5 there would need the key's tip at r 38.4 (overlap 0.70): lead to rule
+        bolt_edge_chamfer=0.3,             # bolt's bottom long edges 0.3 x 45, clear of the guide pocket's R0.5
+        seg_ribs=(0.1, 0.4, (13.9, 15.0)), # crush ribs on each end of a window segment: proud, width, at these z - r (two per end): they press on the slot's ends (0.03 gap) so a segment cannot fall out with the cap off   # F13: black skirt on the base where the rim wall is open over the pack's end: r from, r to, z to, from deg, to deg (0.26 under the pack's lowest corner)
     ),
 )
 
