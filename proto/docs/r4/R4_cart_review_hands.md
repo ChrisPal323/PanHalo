@@ -72,8 +72,11 @@ an otherwise round machined basket, at one place only, is the "orphan or cut-off
 **It is seen from outside:** `ch_04` looks at the lid on a pan from the side, 12 degrees above level, through the
 glass (the basket's rim at z -22.5 to -31 is 40 mm above the pan's rim, so nothing hides it): a dark square gap in the
 light basket rim with a **red stripe** (the cord S5) and a grey patch in it, right under the cap. The founder will see
-it in the STEP at once and read it as a damaged part. Upside down (`ch_05`, `ch_06`) the signal is a grey band
-8 x 3.5 mm behind the cord; it must be looked for, and the definition says so itself (10.5 item 6). It costs a change to M-K01 (if the r3 basket has been ordered, a
+it in the STEP at once and read it as a damaged part. **And it hardly tells anything:** the grey band sits 2.15 mm
+behind the basket's outside, so it shows only to a look near level. Seen through the notch: 3.5 mm of grey at 0
+degrees, 2.3 mm at 30, 1.35 mm at 45, 0.4 mm at 55, nothing beyond 59 degrees (`ch_numbers.out` item 7). A cook
+looking down into an upturned lid in a bowl looks at 45 to 70 degrees: `ch_05` (cartridge in) and `ch_06` (none) look
+the same apart from a 0.4 mm grey line. It costs a change to M-K01 (if the r3 basket has been ordered, a
 re-machine) and it needs the flange rim, which closes the old fingernail slot to 0.5 mm (F12). Meanwhile the real
 signal is already there: with the basket off, a cream 134 mm pleated disc (`ch_01`) against a black cap and a 67 mm
 hole. *Change:* delete the notch and the flange rim; the basket stays exactly r3; the frame may then be dyed black like

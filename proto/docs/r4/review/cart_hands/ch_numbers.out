@@ -42,3 +42,12 @@
    r3 items per cartridge: 6 (M-C04 machined frame, G7 band (2 pieces), BP-05 pack, BP-06 carbon (2 discs), G8 wrap, 3 dabs)
    r4 items per cartridge: 8 (M-C10 printed frame, M-C11 top grid, G11 lip, BP-05 pack (3 web notches), BP-06 carbon (5 discs), 2 mesh discs, 3 dabs (grid), 2 pitch beads)
    new tools: M-X07 lip template; changed: M-X01 disc guide 138 -> 134, M-X02c holding comb (flange side), basket notch (one milling step)
+
+7. How much of the tell-tale's grey band (flange rim r 72.5, z -31.0 to -27.5) shows through the notch (bore r 73.65,
+   outside r 74.65, notch z -22.5 to -31.0; skirt r 73.0 down to z -27.0), lid upside down, by the angle of the look
+   look  0 deg below level (toward the cap): grey band seen over 3.50 mm of the notch's height
+   look 15 deg below level (toward the cap): grey band seen over 2.92 mm of the notch's height
+   look 30 deg below level (toward the cap): grey band seen over 2.26 mm of the notch's height
+   look 45 deg below level (toward the cap): grey band seen over 1.35 mm of the notch's height
+   look 55 deg below level (toward the cap): grey band seen over 0.43 mm of the notch's height
+   look 60 deg below level (toward the cap): grey band seen over 0.00 mm of the notch's height

@@ -55,3 +55,12 @@ r4 = ["M-C10 printed frame", "M-C11 top grid", "G11 lip", "BP-05 pack (3 web not
 print("   r3 items per cartridge: %d (%s)" % (len(r3), ", ".join(r3)))
 print("   r4 items per cartridge: %d (%s)" % (len(r4), ", ".join(r4)))
 print("   new tools: M-X07 lip template; changed: M-X01 disc guide 138 -> 134, M-X02c holding comb (flange side), basket notch (one milling step)")
+
+print("\n7. How much of the tell-tale's grey band (flange rim r 72.5, z -31.0 to -27.5) shows through the notch (bore r 73.65,")
+print("   outside r 74.65, notch z -22.5 to -31.0; skirt r 73.0 down to z -27.0), lid upside down, by the angle of the look")
+from math import tan, radians as _r
+for th in (0, 15, 30, 45, 55, 60):
+    t = tan(_r(th))
+    lo = -31.0
+    hi = min(-22.5, -27.5 - 2.15 * t, -27.0 - 0.65 * t)
+    print("   look %2d deg below level (toward the cap): grey band seen over %.2f mm of the notch's height" % (th, max(0.0, hi - lo)))
