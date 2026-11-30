@@ -171,3 +171,7 @@
 - rim_check F1/F4/F5/F7 and audit GR-1/2/3 corrected: stop web's bay face 0.7 x 45 (root R0.6 clears it by 0.078 at the stop); drawings M-D02/M-D05 at issue C (lid_drawings.py, PDFs regenerated); order rows updated.
 - r4_checks_rim.py 63 rows, 2 FAILED (RIM-35/36: purchase list and guide, other owners); roundtrip lid_rim lid_glass 7 parts 0 FAILED; height nominal 127.60 unchanged.
 - Open: purchase line 12 opaque x2 and BP-17 = 92125A128 (F2), guide (F3), revision.py r4 entries (drawing title block/file names), lead: F8 csk 6.8/6.9, worst-case root touch 0.001.
+### r4 joint package (30 Nov 2026, M-joint model)
+- lid_hub_nut.py: hub M-H01 r4 (3 blocks, lugs 3.0, ramps, detent flanks, relieved top, register dia 72.50, R1.0/R1.5/R3.0 rounds; 36.5 g), G1 black to r 53.7. puck_drum.py: lower drum claws, plunger bosses, catches, stubs with pockets (31.9 g); pilot sleeve M-F02 turned aluminium; BP-72, M-F04, flanged M-S01, BP-16 = 91292A112. puck_top.py: columns dia 8.4 with BP-70 inserts, skin 1.8 r 28-36, foot R3.5, index mark, collar BP-70 inserts (lobes z 30.8). lid_tools.spanner: stepped notches.
+- r4_checks_joint.py: 87 rows, 1 FAILED (J25a: drum top 0.90 from the wheel's back plate, -0.20 at the worst stack: lead to rule). Sweep 74 positions in 1 deg steps 0.000 mm3; keying 28-32 only. Round trip 19 parts 0 FAILED (+ M-F04 re-made: ok).
+- Pictures review/r4_png/joint_before_* (8), joint_after_* (13), viewed. Hand-over and shared-file changes: proto/docs/r4/HANDOVER_joint.md. Not done: order.py rows, drawing specs, M-X08 test block, J16.

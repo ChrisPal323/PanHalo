@@ -1,20 +1,17 @@
-  M-H01      hub                    solids   1  valid True   volume   13519.10 ->   13519.10 mm3  ok
-  M-H02      clamp-nut              solids   1  valid True   volume   17352.10 ->   17352.10 mm3  ok
-  G1         hub-gasket             solids   1  valid True   volume    1691.39 ->    1691.39 mm3  ok
-  S7         hub-spring-ring        solids   1  valid True   volume    1622.76 ->    1622.76 mm3  ok
-  G2         nut-gasket             solids   1  valid True   volume    4507.74 ->    4507.74 mm3  ok
-  G6         centring-band          solids   1  valid True   volume     844.36 ->     844.36 mm3  ok
-  BP-50(lid) lock-screw             solids   1  valid True   volume      35.54 ->      35.54 mm3  ok
-  M-FW01     lower-drum             solids   1  valid True   volume   31611.20 ->   31611.21 mm3  ok
-  M-F01      inlet-guard            solids   1  valid True   volume     954.07 ->     954.07 mm3  ok
-  M-F02      pilot-sleeve           solids   1  valid True   volume    2154.15 ->    2154.15 mm3  ok
-  BP-57      guard-ring             solids   1  valid True   volume      75.11 ->      75.11 mm3  ok
-  BP-72      ball-plungers          solids   3  valid True   volume     334.04 ->     334.04 mm3  ok
-  M-F04      plunger-plugs          solids   3  valid True   volume      66.43 ->      66.43 mm3  ok
-  M-S01      column-sleeve          solids   4  valid True   volume     206.55 ->     206.55 mm3  ok
-  BP-16      column-screws          solids   4  valid True   volume     480.03 ->     480.03 mm3  ok
-  M-T01      drum-top               solids   1  valid True   volume   29009.92 ->   28994.63 mm3  ok
-  BP-70      column-inserts         solids   4  valid True   volume     202.76 ->     202.76 mm3  ok
-  BP-70      collar-inserts         solids   4  valid True   volume     202.76 ->     202.76 mm3  ok
-  BP-42      pilaster-pads          solids   4  valid True   volume      66.63 ->      66.63 mm3  ok
-STEP round trip: 19 parts, 0 FAILED
+  M-G01      head-base              solids   1  valid True   volume   12139.41 ->   12139.41 mm3  ok
+  M-G09      latch-bolt             solids   1  valid True   volume     299.43 ->     299.43 mm3  ok
+  M-G02      head-cap               solids   1  valid True   volume    8885.19 ->    8885.20 mm3  ok
+  M-G03      button                 solids   1  valid True   volume     215.69 ->     215.69 mm3  ok
+  M-G06      light-tray             solids   1  valid True   volume     417.63 ->     417.63 mm3  ok
+  M-G08      window-segments        solids   3  valid True   volume     294.46 ->     294.46 mm3  ok
+  M-G07      usb-cover              solids   1  valid True   volume     128.19 ->     128.19 mm3  ok
+  M-G05      spreader-plate         solids   1  valid True   volume    1132.28 ->    1132.28 mm3  ok
+  BP-56      sponge-disc            solids   2  valid True   volume    1526.73 ->    1526.73 mm3  ok
+  BP-57      head-silicone-ring     solids   2  valid True   volume     243.89 ->     243.89 mm3  ok
+  BP-52      pack                   solids   1  valid True   volume   19561.50 ->   19561.50 mm3  ok
+  M-S02      floor-spacer           solids   4  valid True   volume     136.79 ->     136.79 mm3  ok
+  BP-57      floor-washers          solids   4  valid True   volume     130.05 ->     130.05 mm3  ok
+  BP-16      collar-screws          solids   8  valid True   volume     540.91 ->     540.91 mm3  ok
+  BP-71      post-inserts           solids   4  valid True   volume     130.34 ->     130.34 mm3  ok
+  BP-59      tray-screws            solids   4  valid True   volume      95.05 ->      95.05 mm3  ok
+STEP round trip: 16 parts, 0 FAILED

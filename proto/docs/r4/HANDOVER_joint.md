@@ -22,6 +22,7 @@ Pictures opened and looked at. `python3 params.py` passes (height 127.60 nominal
 | **M-FW01 lower drum** | 3 hooks with teeth and bumps, 3 seat ribs, 3 snap hooks, stubs dia 8 with through holes 5.3 | ring beam r 56.6-60, underside z 8.7 (0.5 chamfer); per block: opening, lead shelf (r 56.6, z 2.3-5.3, lead-in 0.8 over 8 deg), **foot 3.0 thick** (r 54.6, z 2.3-5.3, 0.6 chamfer, R1.0 root), **stop block 8 deg = 7.9 at r 56.5** (z 5.3 up into the deck), thick wall r 59.0 (2.5) with 45 deg lead-in, rail to z 5.7 in the closed arcs; 3 plunger bosses dia 6.4 at r 47.6 (face z 4.50, 0.3 chamfer, through hole dia 3.5) with deck pads dia 11 (underside z 9.4); 3 rigid catches (60/180/300 deg); stubs dia 9.4 to z 13.4, cone to dia 8.4 at 15.1, dia 8.4 to 17.0 (0.3 chamfer), pockets dia 7.0 to z 14.30 (0.3 at the mouth), hole 5.3, relief dia 5.9 x 0.3 at the joint face | 26.4 -> **31.9 g** |
 | **M-F02** | inlet sleeve, printed nylon, flange r 35.8-38.5, tube to z 5.9, snapped | **pilot sleeve, turned 6061 black anodised** (renamed `pilot-sleeve`): tube r 35.8-37.0 to z 1.9, pilot bore dia 72.60 z 1.9-4.6 (0.5 chamfer), flange r 35.8-39.1 z 8.5-9.5, rim r 38.7-39.1 to z 10.1, three flats to r 38.0 (modelled in the locked turn, 60 deg from the catches) | 1.6 (with sponge) -> **5.8 g** |
 | **M-T01 drum top** | 4 column heads with nut slots (stub dia 8 + block 8.4 x 8.65); foot R2; skin 1.5 with a 0.30 relief r 26.2-40.8; collar nut slots with bumps, lobes to z 31.8 | 4 plain round **columns dia 8.4** to z 17.0 (0.3 chamfer) with blind holes dia 4.0 x 5.0 + dia 3.4 to z 23.5; **neck foot R3.5**; **skin 1.8 from r 28 to r 36** (thickened downward), 45 deg back to the r3 skin, relief kept from r 36.6 to 40.8; **index triangle** 3 mm, 0.4 deep at 60 deg, tip at r 57.0; collar: **4 insert holes dia 4.0 x 5.0 from z 37.0**, lobes to **z 30.8**, nut slots, bumps and dia 3.5 holes deleted | 26.7 -> **29.3 g** |
+| M-F04 plug (new) | - | pin dia 3.5 x 1.0, head dia 5.2 x **1.0** (definition 0.6: MJF wall rule) | 0.09 g (3) |
 | M-S01 column sleeve | dia 5 x 9.0 plain | flanged: barrel 5.0 x 3.10, flange 6.6 x 0.60, bore 3.2, 3.70 long, at z 13.30-17.00 | 3.3 -> 1.6 g (4) |
 | BP-16 column screws | 4 x M3 x 12 button head | **4 x M3 x 8 socket head 18-8, McMaster-Carr 91292A112** (from `bought/fasteners.py`), head z 10.30-13.30 (0.1 under the deck's underside) | 3.8 g (4) |
 
@@ -37,7 +38,41 @@ to r 59.3.
 
 ## 2. Check rows (`r4_checks_joint.py`, results in `out/r4_checks_joint.txt`)
 
-RESULTS_PLACEHOLDER
+Run 2 (21:20): **87 rows, 1 FAILED** (J25a, a real finding for the lead). Run 1 had 9 FAILED: 6 were faults of the rows
+(filters that picked the neighbours' BP-16 and BP-57 sets, the sweep counting the sprung plunger bodies at 0.4 down on the
+ramps where the ramps lift the drum, J11b taken on the ramp, J23 measured in 3D to the bellmouth), 1 an allowed overlap (crush
+ribs on the hat, as r3); all corrected and re-run.
+
+| Rows | Result (measured on the solids) |
+|---|---|
+| J1 | Every changed or new part valid; one solid each (sets: identical pieces). Masses in section 1 |
+| J2 | Lug 3.00; lug underside 1.60 over the track; foot 3.00; shelf 2.40 at its lead-in end (3.0 behind it); post 2.40; thick wall 2.50; stop block 7.89 at r 56.5 |
+| J4 | Seat: 133 mm2 for three lugs (44 each); radial overlap of the flat faces 2.74 |
+| J5 | **Sweep: 74 positions** (lowered at 30 deg at 12 heights; 30 to 0 deg in **1 deg steps** at the locked height and pressed down 0.4): drum, pilot sleeve, plugs, sleeves, screws against hub, glass, G1, nut and the cartridge cap: **0.000 mm3 at every step** |
+| J5b | Plunger bodies 30 to 0 deg in 1 deg steps at the locked height, and 30 to 16 deg 0.4 down: 0.000 mm3 |
+| J6 | Controls: lifted 1.0: 185 mm3 (feet hold); turned 2 deg on: 57 mm3 (stop blocks hold); pushed 0.6 down: 4.8 mm3 (ring beam on the lug tops at 0.4) |
+| J7, J8 | Keying, 360 angles: the drum can stand down at 0-32, 125-149, 248-267 deg, **reachable by lowering at 28-32 only**; the key block alone: 28-32 only |
+| J9 | Lug top to ring beam 0.40; lug end to thick wall 0.50; foot end to post 0.60; boss to post 0.80; boss face to track 0.80 |
+| J10 | Plunger body to tongue, locked: **0.0875**; balls at their rest place touch the flank (0.000 mm3); free balls 0.69 clear on the free turn (0.31 with the drum 0.4 low); bodies and bosses 0.75 low: 0.000 mm3 |
+| J11 | Ball pushed in 0.590 on the flank, 0.713 on the track |
+| J12-J14, J17 | Nothing of the drum inside r 60 below z 2.30; nothing of hub or drum at r 54-60 below z 2.3; G1 ends at r 53.70; hub 1.42 from the glass outside r 53.7 (no slit); skirt corner 6.52 from the hub between the blocks |
+| J15 | Under-deck r 42: 22.3 cm2 by 2 pi r h on the solids (the named 17.15 is the definition's own net figure: not reduced); annulus entry 12.41; hub annulus 12.84 (-0.4 % of 12.89); skirt edge z 0.30 (shadow gap and under-skirt unchanged) |
+| J18 | Pilot fit 0.050 radial; skirt end 1.0 over the ribs; shoulder 0.9 over the rim; 1.8 of bore over the register; sleeve outside r 37.0; flats pass the catches (0.000 mm3); turned 60 deg it hangs on them |
+| J19-J22 | Sleeve 0.40 longer than nylon plus flange; screw tip level with the insert's end, 2.2 short of the hole's end; head 0.10 under flush; key path clear; inserts' melt-in 68 mm3 (allowed, 82 max); columns 0.4 or more inside the seam entry where the seam is open |
+| J23 | Column stubs 6.5 and bosses with plugs 4.4 from the wheel's swept tip circle (r 40.0) |
+| J24 | Spanner: flat at z 3.70 (on the R3.0 rounds, not on the flange: 4.5); bears 2.0 on the block flanks; turned 3 deg overlaps 42 mm3; fits one way only |
+| **J25a FAILED** | **Drum top to the fan wheel's back plate: 0.904 nominal**, at r 36.0 (skin underside z 25.00, back plate z 24.10). r3 had 1.46 (relief). With the r3 note's worst stack of 1.10 this is **-0.20 (rub)** against the rule of 0.3 at the worst. Brief 10.32 item 3 counted 0.3 from the plain 1.5 skin; the r3 skin over the wheel was 1.2 (relief), so the 1.8 skin takes 0.56 |
+| J25b | Drum top's highest point z 37.00; `python3 params.py`: height 127.60 nominal, unchanged |
+| J28 | The three free balls are full spheres (24.544 mm3); the modelled ball's lowest point z 3.577 (pushed in 0.59) |
+| JN | Every part of this package against every other part of lid_hub_nut, puck_drum, puck_top, lid_glass, lid_cartridge, puck_fan, puck_head (43 parts): 0.000 mm3, except allowed: crush ribs on the hat (0.425, as r3), screws in their inserts (thread not drawn), the inserts' melt-in |
+
+**M-F04 after run 2:** the plug's head was made 1.0 thick (the definition's 0.6 is under the MJF wall rule 1.0, fits.PROCESS);
+re-checked alone: one valid solid each, 5.0 from the wheel's swept tip circle, 0.000 mm3 against every part, round trip ok.
+
+**Process rules (fits.PROCESS) not met, as the definition draws them (lead to rule):** M-F02 pilot sleeve skirt wall 0.70
+(CNC aluminium minimum 0.8; the definition's own fall-back U7: register dia 72.30, rim 0.70, skirt 0.80 - but the hub's rim
+would then be 0.70); M-S01 flange 0.60 thick (CNC steel minimum wall 0.8; it is a turned flange, toleranced 0.60 +-0.03). The
+hub's register rim is 0.80, at the minimum.
 
 ## 3. Pictures (`proto/cad/p1/review/r4_png/`, all opened and looked at)
 
@@ -135,3 +170,13 @@ r3 rows that measured hooks, seat ribs, the sponge seal, the 9.0 sleeve, the nut
 - The shared-file changes of section 5 (integration engineer).
 - The full check run was made with the drum top as it stood before the collar change (the collar inserts were modelled while
   it ran); the collar is covered by the round trip (one valid solid), the section picture and the probe in 4.
+
+## 8. For the lead to rule
+
+1. **J25a:** the 1.8 skin from r 28 to 36 leaves 0.90 nominal to the wheel's back plate (r3: 1.46), -0.20 at the r3 worst
+   stack. Choices (est.): (a) relieve the wheel's back plate 0.6 from r 28 to 36 (puck_fan's part); (b) shim the motor down
+   0.5 with the bought shim washers (10.12 item 4) and check the hub cup; (c) skin 1.8 only from r 28 to r 31.5 (the neck's
+   foot round, where the stress is) and the r3 relief beyond: clearance about 0.98 at r 28-31.5, 1.46 beyond - the skin
+   stress figure of 9.6 MPa (R4_joint 3.2) would need re-checking.
+2. Pilot sleeve skirt 0.70 and sleeve flange 0.60 under the CNC wall rule (section 2); plug head made 1.0 (section 2).
+3. Hub spanner seats on the R3.0 rounds at z 3.70 instead of the flange (4.5): accept, or inner step from -14 deg.

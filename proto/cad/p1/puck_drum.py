@@ -363,13 +363,14 @@ def build(Pp=None):
                                    "not in bought/fasteners.py (not a screw, washer or insert); mass 0.8 g each est."]))
     rb, db, zb0, zb1 = J["boss"]
     pin, head = J["plug"]["pin"], J["plug"]["head"]
+    head_t = max(head[1], 1.0)                                                   # the definition's 0.6 is under the MJF wall rule (fits.PROCESS min_wall 1.0): 1.0
     plugs = []
     for a in J["lug_angles"]:
         x, y = polar_xy(rb, a)
-        plugs.append(cylinder(pin[0] / 2 - 0.02, zb1 - pin[1], zb1, x, y).fuse(cylinder(head[0] / 2, zb1, zb1 + head[1], x, y)))
-    parts.append(Part("M-F04", "plunger-plugs", "3 x plug: pin dia 3.5 x 1.0, head dia 5.2 x 0.6, pushed into the top of each plunger hole after the setting",
+        plugs.append(cylinder(pin[0] / 2 - 0.02, zb1 - pin[1], zb1, x, y).fuse(cylinder(head[0] / 2, zb1, zb1 + head_t, x, y)))
+    parts.append(Part("M-F04", "plunger-plugs", "3 x plug: pin dia 3.5 x 1.0, head dia 5.2 x 1.0 (definition 0.6; MJF wall rule 1.0), pushed into the top of each plunger hole after the setting",
                       "puck", "MJF", "MJF PA12, black", shape=compound(plugs), density=P["rho"]["PA12"], asm_step="D4c", asm_dir=(0, 0, -1), asm_with="drum",
-                      owner="puck", qty=3, rules=dict(wall=0.6), notes="Order 6. R4_joint 2.3"))
+                      owner="puck", qty=3, rules=dict(wall=1.0), notes="Order 6. R4_joint 2.3; head 1.0 thick (the definition's 0.6 is under the MJF wall rule)"))
     c = J["col"]
     zfl = c["split_z"] - c["sleeve"]["length"]                                   # 13.30: flange's lower face; the screw's head bears on it
     sleeves, screws = [], []
