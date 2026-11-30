@@ -1,5 +1,5 @@
-"""PanHalo P1 - puck: the drum top with the neck M-T01 (one MJF part) and what is fitted to it: the column nuts, the
-collar nuts, the four sponge pads on the pilasters.
+"""PanHalo P1 - puck: the drum top with the neck M-T01 (one MJF part) and what is fitted to it: (r4) the column inserts and the
+collar inserts (brass heat-set, BP-70), the four sponge pads on the pilasters.
 
 Source: architecture r2 3.2 (top skin, cap band, seam roof, column heads), 3.5 (neck, collar, pilasters, key, crush ribs).
 Brief 10.12 removes the service channel, the skin hole, the cable groove, the neck's cable hole and the exhaust-probe rails.
@@ -7,8 +7,8 @@ Brief 10.14 item 3 and the audits (looks L-1, L-5, L-10; geometry G-2, G-3, G-13
   * the collar is a thin clean ring under the head (r 35.2, 1.2 thick, underside z 35.8, lower edge R0.5) that runs smoothly
     into TWO LOBES, one at the front and one at the back, 5.2 deep (bottom z 31.8), which hold the four head-floor nuts. Nothing
     is cut off by an edge and no pocket opens to the outside or downward.
-  * each nut slides in from INSIDE the neck's bore, along y, into a closed slot (z 33.0-35.7) and snaps past two bumps; the slot
-    mouths are inside the neck, hidden once the head is on. Walls round each nut: 1.3 roof, 1.2 floor, 1.27 or more outside.
+  * r4 (R4_head.md rev B 7, brief 10.31 item 6): no nuts any more. Four M3 heat-set inserts (BP-70, 94459A130) in blind holes
+    dia 4.0 x 5.0 from the collar's top; the lobes go down to z 30.8 (1.2 of nylon under each hole).
   * the two grip sides (+x and -x) have only the 1.2 ring: finger room under the head 8 mm high or more over 10 mm of depth.
   * LOCK and its arrow are ENGRAVED 0.4, read from the cook's side (-y), letter tops towards the head; the arrow points clockwise.
 Reading P-2 (puck_drum): the column nut slot floor is z 18.8 (arch 19.2) so that the steel sleeve carries the clamp.
@@ -132,21 +132,15 @@ def build_top():
         x, y = polar_xy(c["r"], ang)
         cuts.append(cylinder(ins["hole_d"] / 2, c["split_z"] - 0.5, c["split_z"] + ins["hole_depth"], x, y))   # dia 4.0 x 5.0 (z 17.0 to 22.0)
         cuts.append(cylinder(3.4 / 2, c["split_z"] + ins["hole_depth"] - 0.05, 23.5, x, y))                  # then dia 3.4 to z 23.5 (screw tip room)
-    naf, nz0, nz1, nbump = U["nut_slot"]
-    bumps = []
-    for x, y in xy:                                                            # collar nut slots, entered from the neck's bore along y, and dia 3.5 holes
-        cn, bm = nut_slot(x, y, -90.0 if y > 0 else 90.0, naf, nz0, nz1, 9.5, nbump)
-        cuts.append(cn)
-        bumps += bm
-        cuts.append(cylinder(hole / 2, nz1 - 0.2, P["collar"][2] + 1.0, x, y))  # through the 1.3 roof only: the slot's floor stays closed
+    ci = J["collar_inserts"]                                                   # r4: M3 heat-set inserts in the lobes for the head's base (R4_head.md rev B 7;
+    for x, y in xy:                                                            # brief 10.31 item 6): nut slots, bumps and dia 3.5 holes deleted
+        cuts.append(F.insert_hole_cutter(ci["pn"], x, y, z_open=ci["z_top"] + 0.5, up=False, extra_depth=0.5))   # dia 4.0 x 5.0 from the collar top z 37.0 to 32.0
     # [REVIEW R-3] relief 0.30 deep in the skin's underside over the wheel's back plate (r 26.2 to 40.8, flat at z 25.56):
     # the back plate to the skin was 1.16 nominal, 0.06 at the definition's worst stack (1.10); the founder's rule is
     # 0.3 or more at the worst. With the relief: 1.46 nominal, 0.36 at the worst. Skin left 1.20 at r 40 (MJF wall >= 1.0).
     # r4: the 1.8 skin from r 28 to r 36 [brief 10.32 item 3]: the relief stays only outside it (r 36.6 to 40.8, after the 45 deg step)
     cuts.append(cylinder(SKIN_RELIEF[1], SKIN_RELIEF[2] - 1.0, SKIN_RELIEF[2]).cut(cylinder(J["neck_foot"]["skin_r"][1] + 0.6, SKIN_RELIEF[2] - 2.0, SKIN_RELIEF[2] + 1.0)))
     body = cut_all(body, cuts)
-    wall = cylinder(P["neck"][0] + 20.0, nz0 - 1, nz1 + 1).cut(cylinder(P["neck"][1], nz0 - 2, nz1 + 2))
-    body = fuse_all(body, [bm.intersect(wall) for bm in bumps])                # snap bumps (only where they stand in nylon)
     # LOCK and its arrow, engraved 0.45 with a 0.8 cutter, at 270 deg: read from the cook's side with the letter tops towards the head
     lock = lock_cutter()
     if lock is not None:
@@ -187,7 +181,8 @@ def collar_solid():
     rn = P["neck"][0]
     zct = P["collar"][2]
     rc, zu = U["collar_r"], zct - U["collar_t"]
-    zl, x1, x2, _ = U["lobe"]
+    _, x1, x2, _ = U["lobe"]
+    zl = J["collar_inserts"]["lobe_bottom_z"]                                  # r4: 30.8 (r3 31.8): 1.2 of nylon under the insert's 5.0 deep hole [brief 10.31 item 6]
     e = U["lobe_edge_R"]
     ztop = zu + 0.75                                                           # 0.15 into the profile's collar (from z 36.4), under its R0.4 top round (from 36.6)
     r_in = rn - 0.8
@@ -315,11 +310,11 @@ def build(Pp=None):
     parts.append(Part("BP-70", "column-inserts", F.title(ins, 4) + " in the drum top's columns, set flush with the column ends (z 17.0)", "puck", "BOUGHT",
                       "brass (McMaster-Carr %s)" % ins, shape=compound(inserts), fixed_mass=4 * F.mass(ins), asm_step="D4a", asm_dir=(0, 0, 1), asm_with="drum-top",
                       owner="puck", bought=True, qty=4, unconfirmed=["94459A130: hole 4.0 from a reseller, OD 4.7 est. (R13; R4_joint U4)"]))
-    xy, bd, bz0, af, depth, roof, hole = P["collar_nuts"]
-    naf, nz0, nz1, nbump = U["nut_slot"]
-    cn = [M3.nut_solid(x, y, nz1 - M3.nut[1] - P["contact_gap"]).rotate(V(x, y, 0), V(x, y, 1), 90.0) for x, y in xy]   # drawn up under the roof, flats along y
-    parts.append(Part("BP-18", "collar-nuts", "4 x M3 hex nuts in the collar lobes' slots (slid in from the neck's bore, under the 1.3 roof)", "puck", "BOUGHT", "A2",
-                      shape=compound(cn), fixed_mass=4 * 0.25, asm_step="C1", asm_with="drum-top", owner="puck", bought=True, qty=4))
+    ci = J["collar_inserts"]
+    cins = [F.insert_solid(ci["pn"], x, y, z_open=ci["z_top"], up=False) for x, y in P["collar_nuts"][0]]   # flush with the collar's top, body down
+    parts.append(Part("BP-70", "collar-inserts", F.title(ci["pn"], 4) + " in the collar's lobes at (+-16.0, +-26.5), flush with the collar top z 37.0, for the head's base",
+                      "puck", "BOUGHT", "brass (McMaster-Carr %s)" % ci["pn"], shape=compound(cins), fixed_mass=4 * F.mass(ci["pn"]), asm_step="H0", asm_dir=(0, 0, -1),
+                      asm_with="drum-top", owner="puck", bought=True, qty=4, unconfirmed=["94459A130: hole 4.0 from a reseller, OD 4.7 est. (R13)"]))
     angs, dl, (pr0, pr1), (pz0, pz1), sheet = P["pilasters"]
     pads = [sector(pr0 + 0.2, pr1 - 0.2, pz1 + P["contact_gap"], P["fb"]["z"][0] - P["contact_gap"], a, dl - 2.0) for a in angs]
     parts.append(Part("BP-42", "pilaster-pads", "4 pads of 3.2 silicone sponge on the pilasters, squeezed to 2.0 under the fan board's rim",

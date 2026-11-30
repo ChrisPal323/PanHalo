@@ -104,16 +104,24 @@ def spanner():
     handle = box(0.0, hl - hw, -hw, hw, 0.0, t).fuse(cylinder(hw, 0.0, t, hl - hw, 0.0))
     body = disc.fuse(rot(handle, ha))
     cuts = [cylinder(r_in, -1.0, t + 1.0)]
-    for a in P["lug_angles"]:
-        w = cq.Workplane("XY").workplane(offset=-1.0)
-        pts = [polar_xy(n1, a - S["notch_deg"] / 2 + S["notch_deg"] * i / 12) for i in range(13)] + [polar_xy(r_in - 1.0, a + S["notch_deg"] / 2), polar_xy(r_in - 1.0, a - S["notch_deg"] / 2)]
-        cuts.append(w.polyline(pts).close().extrude(t + 2.0).val())
+    # r4 (R4_joint 8.3, review F13; joint model engineer): stepped notches for the r4 hub's blocks. Inner step from 11 deg clockwise
+    # to 15 deg counter-clockwise of each block's centre out to r 51.8 (clears the tongue); outer step 17 deg wide (23 at the key
+    # block) from r 51.8 to r 59.3: its flanks bear on the posts' flanks. Fits one way only (the key notch is the wide one).
+    SP = P["r4_joint"]["spanner"]
+    for a, wo in zip(P["r4_joint"]["lug_angles"], SP["outer_w"]):
+        i0, i1 = SP["inner"]
+        ri1 = SP["inner_r"][1]
+        ro1 = SP["outer_r"][1]
+        inner = [polar_xy(r_in - 1.0, a + i0)] + [polar_xy(ri1, a + i0 + (i1 - i0) * k / 12) for k in range(13)] + [polar_xy(r_in - 1.0, a + i1)]
+        cuts.append(cq.Workplane("XY").workplane(offset=-1.0).polyline(inner).close().extrude(t + 2.0).val())
+        outer = [polar_xy(ri1 - 0.5, a - wo / 2)] + [polar_xy(ro1, a - wo / 2 + wo * k / 12) for k in range(13)] + [polar_xy(ri1 - 0.5, a + wo / 2)]
+        cuts.append(cq.Workplane("XY").workplane(offset=-1.0).polyline(outer).close().extrude(t + 2.0).val())
     cuts.append(cylinder(S["hole"][0] / 2, -1.0, t + 1.0, *polar_xy(S["hole"][1], ha)))
     body = cut_all(body, cuts)
-    prt = Part("M-X06a", "hub-spanner", "Hub spanner: plate 2.0, opening dia 96 with 3 notches r 48-56.5, 21 deg wide, for the hub's lugs; "
+    prt = Part("M-X06a", "hub-spanner", "Hub spanner r4: plate 2.0, opening dia 96 with 3 stepped notches (26 deg to r 51.8, then 17 deg / 23 deg at the key to r 59.3) for the hub's blocks; "
                "handle 25 wide to r 150 with a dia 6 hole at r 130 (luggage scale: 3.1 kg there is 4 N m)", "lid", "SHEET",
                "stainless 304, 2.0 mm, laser cut, deburred", shape=body, density=P["rho"]["SS"], level="real", owner="lid", order=0,
-               rules=dict(wall=2.0, hole=6.0), notes="Handle at %.1f deg in the spanner's frame (notches at the lug angles)." % ha)
+               rules=dict(wall=2.0, hole=6.0), notes="Handle at %.1f deg in the spanner's frame (notches at the r4 block angles 90, 205, 330; R4_joint 8.3)." % ha)
     return prt, body
 
 
