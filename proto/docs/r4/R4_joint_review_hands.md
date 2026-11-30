@@ -124,9 +124,8 @@ Classes: **BLOCKER** = the founder's complaint is not answered, or a person cann
 ### 5. MAJOR: the seal ring cannot be cut or bonded by hand as written
 
 **What I walked through.**
-- **Step D1.** I must cut a sponge ring 1.1 mm wide (0.8 mm "if firm") and 3.2 mm tall, about 230 mm round, from sheet
-  with a knife. Freehand it comes out wavy, and a strip 1.1 wide by 3.2 tall rolls over when squeezed.
-- I then glue it to a tube end 1.2 mm wide, and glue a 1.0 x 1.1 mm nylon ring under it.
+- **Step D1.** I cut a sponge ring 1.1 mm wide (0.8 "if firm"), 3.2 tall, 230 mm round, with a knife: freehand it comes
+  out wavy, and it rolls over when squeezed. I glue it to a 1.2 mm tube end and a 1.0 x 1.1 mm nylon ring under it.
 - "Lay the drum on a flat table, ring down, with a book on it" presses nothing. The skirt's edge (z 0.30) is the drum's
   lowest point, and the slip ring hangs 3.4 mm above the table.
 
@@ -147,13 +146,12 @@ Classes: **BLOCKER** = the founder's complaint is not answered, or a person cann
   - on the feet it rides 6.0 mm high;
   - on the rails it rides 2.6 mm high;
   - one or two lugs drop into wrong openings, tilting the drum 3.0 to 6.4 mm across.
-- Then comes the one level drop of 3.0 mm at 28 to 32 degrees. A partial drop can be taken for the real one.
+  Then comes the one level drop of 3.0 mm at 28 to 32 degrees. A partial drop can be taken for the real one.
 
 **Change (free).**
 - Engrave a 3 mm triangle on the drum's top face near its edge at **60 degrees** (locked frame), the centre of the key
   opening. In the entry position it stands over the wide key block, which is visible from above before the drum covers it.
-- Guide: "triangle over the wide block, it drops, turn right to the click". Searching blind still works; the click
-  confirms.
+  Guide: "triangle over the wide block, it drops, turn right to the click". Blind searching still works.
 
 ### 7. MINOR: twisting off hot with greasy hands
 
