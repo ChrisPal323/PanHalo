@@ -21,3 +21,15 @@ Method: web search only. Page fetch from this machine: www.mcmaster.com, medesig
 18 search M2 flat head McMaster -> no 92125A/91294A M2 numbers found
 19 search M2 SHCS 91292A -> only 91292A013 M2x20 (Zoro BSC Preferred); 4-8 mm not found
 20 search 91290A M3 black SHCS -> 91290A113 M3x8 (McMaster title + Zoro 100PK), 91290A115 M3x10 (McMaster: class 12.9, 2.5 mm drive, DIN 912/ISO 4762)
+21 search 92125A126/127/128/132 -> McMaster ISO 10642 table: 127 = M3x4 (50), 126 = M3x6 (100), 128 = M3x8 (100); 132 = M3x12 (Lily Bearing, USD 3.10/100); head 6 mm dia, 1.7 high, 90 deg, 2 mm hex
+22 search 92095A177/182/180 -> McMaster ISO 7380 table: 177 = M3x5, 182 = M3x10, head 5.7 x 1.65, 100 pk; 180 not found
+23 search M2 flat head 92125A -> 92125A052 = M2x6, head 4.0 x 1.2, key 1.3 (SKDIN cross-ref); 92125A086 = M2.5x8; M2 x 3/4/5/8 not found
+24 search dog-point M3 -> McMaster DIN 915 page lists M3 extended-tip (half-dog), row garbled: no number; 92855A307 found (low-profile)
+25 search 91292A M2 -> 91292A831 M2x6 (SKDIN, Olander), 91292A832 M2x8 (Olander, says knurled: doubtful), 91292A833 M2x10 (SKDIN, head 3.8)
+26 search spring plungers -> 85015A46 M4 18-8 slotted, 9 lbf compressed (est.), body 9 mm; others not found
+27 search washers -> 93475A210 M3 3.2 x 7.0 x 0.4-0.6, 100 pk; 98689A110 M2 2.2 x 4.5
+28 search 92855A307/308 -> 307 = M3x6 DIN 7984 head 5.5 x 2.0; 309 = M3x8; 308 not found
+29 search 91239A black button -> 91239A113 M3x8 (Fastener Superstore cross-ref only)
+30 search 91290A111/112/117 -> 111 = M3x6, 117 = M3x12 (SKDIN cross-ref); 112 not found
+31 search M2 shims -> no McMaster M2 shim found; M2 18-8 washer row 2.2 x 5.0 x 0.2-0.4
+32 search press-fit plungers -> "sealing press-fit ball-nose spring plungers", 18-8, for plastic; 8262A27 garbled row

@@ -1,0 +1,52 @@
+part_number,family,description,thread,length_mm,head_dia_mm,head_h_mm,key_mm,od_mm,hole_mm,hole_depth_min_mm,material_finish,pack,price_usd,url,how_confirmed,proposed_use
+94459A130,insert straight,Heat-set insert for plastic standard brass,M3x0.5,4.3,,,,,4.0 (reseller),5.0 (est.),brass,50,10.91,https://www.mcmaster.com/94459A130/,McMaster listing (search snippet) + reseller hole,PROPOSED M3 insert (a)
+94459A140,insert straight,Heat-set insert for plastic standard brass,M3x0.5,5.7,,,,,4.0,,brass,,,https://www.mcmaster.com/94459A140/,McMaster table (snippet) + public CAD issue,longer M3 alternative
+94459A769,insert straight,Heat-set insert for plastic standard brass,M3x0.5,3.4 or 4 (unclear),,,,,,,brass,,,https://www.mcmaster.com/94459A769/,UNCONFIRMED (snippets disagree),
+94459A120,insert straight,Heat-set insert for plastic standard brass,M2x0.4,4.0,,,,,3.3,,brass,,,https://www.mcmaster.com/94459A120/,McMaster order summary (Scribd) + Above Board Electronics,PROPOSED M2 insert (c)
+94459A110,insert straight,Heat-set insert for plastic standard brass,M2x0.4,2.5 (est.),,,,,3.3 (est.),,brass,,,https://www.mcmaster.com/94459A110/,McMaster table (snippet garbled),short M2 alternative
+94180A307,insert tapered,Tapered heat-set insert for plastic brass,M2x0.4,2.9,,,,,3.0 (est.),,brass ASTM B16,100,39.19 (Zoro),https://www.mcmaster.com/94180A307/,McMaster table (snippet) + Zoro BSC Preferred,
+94180A312,insert tapered,Tapered heat-set insert for plastic brass,M2x0.4,4.8,,,,,2.7 (est.),,brass ASTM B16,100,36.35 (Zoro),https://www.mcmaster.com/94180A312/,McMaster table (snippet) + Zoro BSC Preferred,
+94180A321,insert tapered,Tapered heat-set insert for plastic brass,M2.5x0.45,3.4,,,,,,,brass ASTM B16,100,,https://www.mcmaster.com/94180A321/,McMaster table (snippet),
+94180A323,insert tapered,Tapered heat-set insert for plastic brass,M2.5x0.45,5.6,,,,,3.58 (0.141 in; drill 9/64 in),,brass ASTM B16,100,,https://www.mcmaster.com/94180A323/,McMaster table (snippet),
+94180A331,insert tapered,Tapered heat-set insert for plastic brass,M3x0.5,3.8,,,,5.56 top / 5.16 bottom (drawing labels est.),5.05 (0.199 in; drill No. 8),4.57,brass ASTM B16,100,,https://www.mcmaster.com/94180A331/,McMaster table (snippet) + McMaster drawing copy (Univ. Wisconsin),alternative M3 insert (boss 8.4+)
+94180A333,insert tapered,Tapered heat-set insert for plastic brass,M3x0.5,6.4,,,,,,,brass,100,,https://www.mcmaster.com/94180A333/,Zoro BSC Preferred listing,
+97171A310,insert flanged,Brass heat-set insert flanged,M3x0.5,5.7,,,,,,,brass,,,https://www.mcmaster.com/97171A310/,McMaster listing (snippet),not proposed (flange shows)
+92160A227,insert tip,Heat-set insert installation tip 1/4 in shank,M3,,,,,,,,,1,,https://www.mcmaster.com/92160A227/,McMaster table (snippet),tool: M3 tip
+92160A311,insert tip,Heat-set insert installation tip 1/4 in shank plug,2-56 / M2,,,,,,,,,1,,https://www.mcmaster.com/92160A311/,McMaster table (snippet),tool: M2 tip
+92160A315,insert tip,Heat-set insert installation tip 1/4 in shank plug,4-40 / M2.5 / M3,,,,,,,,,1,,https://www.mcmaster.com/92160A315/,McMaster table (snippet),
+B08BCRZZS3,insert alternate,ruthex RX-M3x5.7 100 pcs (Amazon ASIN),M3,5.7,,,,4.6 (UNCONFIRMED),4.0 (UNCONFIRMED),,brass,100,,https://www.amazon.com/dp/B08BCRZZS3,price-tracker page; Amazon page not opened,alternate source only
+91292A110,SHCS 18-8,Socket head screw ISO 4762,M3x0.5,5,5.5 (ISO),3.0 (ISO),2.5,,,,18-8 stainless,,,https://www.mcmaster.com/91292A110/,reseller (IBS),
+91292A111,SHCS 18-8,Socket head screw ISO 4762,M3x0.5,6,5.5 (ISO),3.0 (ISO),2.5,,,,18-8 stainless,,,https://www.mcmaster.com/91292A111/,reseller (IBS),
+91292A112,SHCS 18-8,Socket head screw ISO 4762,M3x0.5,8,5.5 (ISO),3.0 (ISO),2.5,,,,18-8 stainless,100,5.92 (old printout),https://www.mcmaster.com/91292A112/,McMaster printout (Carnegie PDF) + IBS,PROPOSED (a) hidden
+91292A113,SHCS 18-8,Socket head screw ISO 4762,M3x0.5,10,5.5 (ISO),3.0 (ISO),2.5,,,,18-8 stainless,,,https://www.mcmaster.com/91292A113/,resellers (OneMonroe; Serendipity),
+91292A114,SHCS 18-8,Socket head screw ISO 4762,M3x0.5,12,5.5 (ISO),3.0 (ISO),2.5,,,,18-8 stainless,,,https://www.mcmaster.com/91292A114/,UNCONFIRMED (eBay lot only),
+91290A111,SHCS black,Black-oxide alloy steel socket head ISO 4762,M3x0.5,6,5.5 (ISO),3.0 (ISO),2.5,,,,alloy steel 12.9 black oxide,,,https://www.mcmaster.com/91290A111/,reseller cross-ref (SKDIN),
+91290A113,SHCS black,Black-oxide alloy steel socket head ISO 4762,M3x0.5,8,5.5 (ISO),3.0 (ISO),2.5,,,,alloy steel 12.9 black oxide,100,,https://www.mcmaster.com/91290A113/,McMaster title (snippet) + Zoro BSC Preferred,PROPOSED (e) dry hidden
+91290A115,SHCS black,Black-oxide alloy steel socket head ISO 4762,M3x0.5,10,5.5 (ISO),3.0 (ISO),2.5,,,,alloy steel 12.9 black oxide,,,https://www.mcmaster.com/91290A115/,McMaster page (snippet),
+91290A117,SHCS black,Black-oxide alloy steel socket head ISO 4762,M3x0.5,12,5.5 (ISO),3.0 (ISO),2.5,,,,alloy steel 12.9 black oxide,,,https://www.mcmaster.com/91290A117/,reseller cross-ref (SKDIN),
+92855A307,low-profile SHCS,Low-profile socket head DIN 7984,M3x0.5,6,5.5,2.0,2.0,,,,18-8 stainless,,,https://www.mcmaster.com/92855A307/,McMaster title (snippet) + SKDIN + Olander,
+92855A309,low-profile SHCS,Low-profile socket head DIN 7984,M3x0.5,8,5.5,2.0,2.0,,,,18-8 stainless,,,https://www.mcmaster.com/92855A309/,McMaster snippet + SKDIN,
+92125A127,FHCS 18-8,Hex drive flat head ISO 10642 90 deg,M3x0.5,4,6.0,1.7,2.0,,,,18-8 stainless,50,,https://www.mcmaster.com/92125A127/,McMaster ISO 10642 table (snippet),
+92125A126,FHCS 18-8,Hex drive flat head ISO 10642 90 deg,M3x0.5,6,6.0,1.7,2.0,,,,18-8 stainless,100,,https://www.mcmaster.com/92125A126/,McMaster ISO 10642 table (snippet) + SKDIN,
+92125A128,FHCS 18-8,Hex drive flat head ISO 10642 90 deg,M3x0.5,8,6.0,1.7,2.0,,,,18-8 stainless,100,,https://www.mcmaster.com/92125A128/,McMaster ISO 10642 table (snippet),PROPOSED (a) flush
+92125A130,FHCS 18-8,Hex drive flat head ISO 10642 90 deg,M3x0.5,10,6.0,1.7,2.0,,,,18-8 stainless,100,,https://www.mcmaster.com/92125A130/,reseller,PROPOSED (b) rim x12
+92125A132,FHCS 18-8,Hex drive flat head ISO 10642 90 deg,M3x0.5,12,6.0,1.7,2.0,,,,18-8 stainless,100,3.10 (Lily Bearing),https://www.mcmaster.com/92125A132/,McMaster table + Lily Bearing,
+91294A128,FHCS black,Black-oxide alloy steel hex drive flat head ISO 10642,M3x0.5,8,6.0 (est.),1.7 (est.),2.0,,,,alloy steel 10.9 black oxide,,,https://www.mcmaster.com/91294A128/,reseller cross-ref (SKDIN),PROPOSED (e) dry hidden
+91294A130,FHCS black,Black-oxide alloy steel hex drive flat head ISO 10642,M3x0.5,10,6.0 (est.),1.7 (est.),2.0,,,,alloy steel 10.9 black oxide,,,https://www.mcmaster.com/91294A130/,reseller cross-ref (SKDIN),
+92095A471,BHCS 18-8,Button head hex drive ISO 7380,M3x0.5,4,5.7,1.65,2.0,,,,18-8 stainless,,,https://www.mcmaster.com/92095A471/,reseller cross-ref,
+92095A177,BHCS 18-8,Button head hex drive ISO 7380,M3x0.5,5,5.7,1.65,2.0,,,,18-8 stainless,100,,https://www.mcmaster.com/92095A177/,McMaster ISO 7380 table (snippet),
+92095A179,BHCS 18-8,Button head hex drive ISO 7380,M3x0.5,6,5.7,1.65,2.0,,,,18-8 stainless,,,https://www.mcmaster.com/92095A179/,McMaster title (snippet) + IBS + SKDIN,
+92095A181,BHCS 18-8,Button head hex drive ISO 7380,M3x0.5,8,5.7,1.65,2.0,,,,18-8 stainless,,,https://www.mcmaster.com/92095A181/,reseller (IBS),
+92095A182,BHCS 18-8,Button head hex drive ISO 7380,M3x0.5,10,5.7,1.65,2.0,,,,18-8 stainless,100,,https://www.mcmaster.com/92095A182/,McMaster ISO 7380 table (snippet),
+92095A183,BHCS 18-8,Button head hex drive ISO 7380,M3x0.5,12,5.7,1.65,2.0,,,,18-8 stainless,,,https://www.mcmaster.com/92095A183/,UNCONFIRMED (cross-ref only),
+91239A113,BHCS black,Black-oxide button head hex drive,M3x0.5,8,5.7 (ISO),1.65 (ISO),2.0,,,,alloy steel black oxide,,,https://www.mcmaster.com/91239A113/,UNCONFIRMED (Fastener Superstore cross-ref),
+92125A052,FHCS 18-8,Hex drive flat head 90 deg,M2x0.4,6,4.0,1.2,1.3,,,,18-8 stainless,,,https://www.mcmaster.com/92125A052/,reseller cross-ref (SKDIN),
+91292A831,SHCS 18-8,Socket head screw ISO 4762,M2x0.4,6,3.8 (ISO),2.0,1.5,,,,18-8 stainless,,,https://www.mcmaster.com/91292A831/,reseller cross-ref (SKDIN; Olander),PROPOSED (c) board screw
+91292A832,SHCS 18-8,Socket head screw ISO 4762,M2x0.4,8,3.8 (ISO),2.0 (ISO),1.5,,,,18-8 stainless,,,https://www.mcmaster.com/91292A832/,UNCONFIRMED (Olander cross-ref says knurled),
+91292A833,SHCS 18-8,Socket head screw ISO 4762,M2x0.4,10,3.8,2.0 (ISO),1.5,,,,18-8 stainless,,,https://www.mcmaster.com/91292A833/,reseller (SKDIN),
+M2x3 FHCS,FHCS 18-8,M2 x 3 flat head hex drive (motor),M2x0.4,3,4.0,1.2,1.3,,,,18-8 stainless,,,,UNCONFIRMED: no McMaster number found; Accu / Aspen M2x3 DIN 7991 A2 meanwhile,(d) motor
+M3x6 dog point,set screw,Extended-tip (half-dog) set screw DIN 915 / ISO 4028,M3x0.5,6,,,1.5,dog 1.75-2.0,,,18-8 stainless,,,https://www.mcmaster.com/din-915-set-screws,UNCONFIRMED number (McMaster DIN 915 page lists M3; row garbled); alternate Accu SSD-M3-6-A2,lock screw
+93475A210,washer,Flat washer DIN 125 / ISO 7089,M3,,,,,7.0,3.2,,18-8 stainless (est.) t 0.4-0.6,100,,https://www.mcmaster.com/93475A210/,McMaster table (snippet),
+98689A110,washer,General purpose washer,M2,,,,,4.5,2.2,,18-8 stainless,,,https://www.mcmaster.com/98689A110/,McMaster snippet,M2 shim substitute
+85015A46,spring plunger,Ball-nose spring plunger threaded slotted,M4x0.7,9 (body),,,,,,,18-8 stainless,,,https://www.mcmaster.com/85015A46/,McMaster M4 table (snippet): 9 lbf = 40 N compressed nose force (est. column),twist-lock detent if 9 mm length fits
+8262A27,spring plunger,Press-fit ball-nose spring plunger,press-fit 6 mm (est.),,,,,,,,,,,https://www.mcmaster.com/8262A27/,UNCONFIRMED (garbled snippet),
