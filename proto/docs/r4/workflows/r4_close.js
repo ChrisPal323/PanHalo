@@ -123,6 +123,6 @@ const thunks = [
   () => agent(PRE + HANDS + NOTES, { label: 'lens ' + flow + ': founder\'s eye and hands', phase: 'Lens reviews', model: 'opus', effort: 'xhigh' }),
 ]
 if (p.inlineGeneral) thunks.push(() => agent(PRE + GENERAL, { label: 'general review ' + flow, phase: 'Lens reviews', model: 'opus', effort: 'xhigh' }))
-const [phys, hands] = await parallel(thunks)
-const closing = await agent(PRE + CLOSE + NOTES, { label: 'closing revision ' + flow, phase: 'Close', effort: 'xhigh' })
+const [phys, hands] = (args && args.closeOnly) ? ['(reviews already written)', '(reviews already written)'] : await parallel(thunks)
+const closing = await agent(PRE + CLOSE + NOTES, { label: 'closing revision ' + flow, phase: 'Close', model: 'opus', effort: 'xhigh' })
 return { package: flow, physics: phys, hands, closing }

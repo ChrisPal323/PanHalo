@@ -13,6 +13,8 @@ Each script holds the full task text of every job (the short form is in `PROGRES
 
 The jobs that run on the main session's model are given the effort level `xhigh` from the closing revisions onward (the first three definitions ran at the session's own level and thought in single steps of 15 to 25 minutes).
 
+**From 30 Nov, about 19:50 UTC (the founder: "use less" of the main session's model): every job names the cheaper model in its call**, including the closing revisions, the independent checks and the final check. The one job left on the main session's model is the joint's closing revision, which was half done at that moment. `r4_close.js` takes `closeOnly: true` (reviews already written); `r4_model.js` takes `from: "check"` or `from: "fix"`.
+
 Model choice per job follows `HANDOFF.md` section 6: the design definitions and the final checks run on the main session's
 model (no `model` in the call); research, modelling to a decided design, documents and first-round reviews name the
 cheaper model in the call.

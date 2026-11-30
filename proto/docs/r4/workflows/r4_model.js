@@ -150,11 +150,12 @@ if (!PKG[flow]) throw new Error('pass args.flow = cart | rim | joint | head | bo
 const p = { key: flow, ...PKG[flow] }
 const OPUS = { model: 'opus', effort: 'xhigh' }
 
-const model = await agent(PRE + modelPrompt(p), { label: 'M-' + flow + ' model', phase: 'Model', ...OPUS })
-const [check, geo] = await parallel([
+const from = (args && args.from) || 'model'
+const model = from === 'model' ? await agent(PRE + modelPrompt(p), { label: 'M-' + flow + ' model', phase: 'Model', ...OPUS }) : '(model stage already done)'
+const [check, geo] = from === 'fix' ? ['(already written)', '(already written)'] : await parallel([
   () => agent(PRE + checkPrompt(p), flow === 'boards'
     ? { label: 'V-' + flow + ' check', phase: 'Check', ...OPUS }
-    : { label: 'V-' + flow + ' independent check', phase: 'Check', effort: 'xhigh' }),
+    : { label: 'V-' + flow + ' independent check', phase: 'Check', ...OPUS }),
   () => agent(PRE + geoPrompt(p), { label: 'G-' + flow + ' geometry audit', phase: 'Check', ...OPUS }),
 ])
 const fix = await agent(PRE + fixPrompt(p), { label: 'F-' + flow + ' corrections and documents', phase: 'Correct', ...OPUS })
