@@ -20,3 +20,4 @@
 - 17:46 D-lid definition: rim concept drafted in R4_rim.md (screws from below into 12 bosses of the top ring, pads and stop webs in the seat ring); next: geometry check script, then the full rim text
 - 17:47 M-boards model: started; STEP audit done (head: U1 ESP32 and U3 bodies misplaced at origin, LEDs 1.1 generic; fan: L1 at origin; unplaced parts present), drawing all placed parts in board_models.py next
 - 17:51 M-boards model: board_models.py (180 placed parts drawn, true colours), boards.py uses it, Part.subs in lib/export/renders_simple, r4 board STEPs written and read back (all solids valid); checks and pictures next
+- 17:52 D-joint definition: concept chosen (lugs on blocks beyond the flange edge, closed nylon claws, drum pushed up by 3 ball plungers, base ring with a lip over the gasket); first draft file saved; next: plunger data, mock-up script, numbers
