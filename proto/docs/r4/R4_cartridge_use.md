@@ -167,8 +167,11 @@ edge to the wall, on both faces.
    at the wall, not at the pack. A smear further in is lifted off at once with the toothpick's tip; do not wipe it
    (wiping pushes it into the media).
 4. Wait 30 minutes (the sealant skins over; est.). Turn the ring over, rest it on its flange edge on the holding comb.
-5. **Clean face** (the spoke side): the same bead and toothpick round the wall, between the spokes; where a spoke meets
-   the wall, work the sealant round its root. No sealant on the spokes' tops (the clean plenum is only a few mm high).
+5. **Clean face** (the spoke side): sealant into each pleat end at the wall with the nozzle and the toothpick, between
+   the spokes, **filled flush with the tops of the folds, no bead standing proud.** Measured on the r3 model: the cap's
+   underside lies 2.95 mm above the pack's top at r 66, **0.06 mm at r 68** and sits on the frame at r 69.6; a proud
+   fillet would be squashed by the cap. Where a spoke meets the wall, work the sealant round its root. No sealant on
+   the spokes' tops (request 8.5 item 7).
 6. **Sealant used: about 12 ml per cartridge** (calc: a 3 mm band in the voids of the pleats plus two fillets);
    three cartridges about 35 ml plus waste: one 90 ml tube.
 7. **Cure:** lay the ring flat, holding comb still on, in a dry room at room temperature (18 to 25 C), not in a closed
@@ -431,7 +434,48 @@ The clean plenum (cap's underside) and the chimney's bore, closed in r3, are now
 
 ## 7. The product's cartridge
 
-R12 section 5: about USD 2.5 to 4 at 1,000 units, USD 1.2 to 2.0 at 10,000 (est.); a 3-pack at USD 25 to 30 (est.). (to follow)
+What a factory would make (from R12 section 5; the design definition fixes the frame material, brief 10.24 item 6;
+this is the making-and-use side's proposal):
+
+| Element | Product version | Why |
+|---|---|---|
+| Frame | **Injection-moulded, unfilled PBT** (polybutylene terephthalate), black; one part with ring, spokes, cup, key and two pinch tabs; the cup's top grid a second small moulding that snaps in | 87 to 104 C fumes (est.): PP homopolymer is good only to about 100 to 110 C unloaded (R12 6.4: margin too small). Heat-stabilised PA grades that hold 100 C are mostly **glass-filled**, which 10.16 item 1 forbids; unfilled PA6 takes up 2 to 3 % water and grows about 0.5 % (0.7 mm on dia 146, est.), which upsets the seals. Unfilled PBT holds about 120 C long-term and takes up little water (est., recalled); its polymer is in 21 CFR 177.1660 (recalled). Fall-back: heat-stabilised PP if P1 measures 95 C or less at the cartridge |
+| Pleat pack | Fibertex Pleatex E-Flow 100S35NP0 (or Ahlstrom Flow2Save PM180), pleated from the roll on a blade pleater at 3.0 mm, the pitch held by ribs moulded in the frame (no EVA hot-melt beads: they soften at 55 to 70 C, R12 5) | Glass-free, uncharged media keeps its efficiency in oil (R12 1.3) |
+| Pack into frame | **Potted at its edge with a two-part, heat-cured silicone** (food-contact grade, 21 CFR 177.2600), dispensed by a meter-mix machine, cured in minutes in a tunnel oven | Polyurethane potting is good to about 100 to 120 C (R12 5): at our limit. Silicone has 70 K margin and the same food rule as P1's DOWSIL 748 |
+| Carbon | **Mineral-bonded honeycomb disc** dia 64 x 20 (15 to 25 g of carbon, est.), pressed into the cup | Most carbon at the least pressure loss, sheds nothing (R12 3) |
+| Closing both faces of the carbon | A polyester spunbond scrim heat-staked to the cup on each face, or the cup's own moulded grids plus fine stainless mesh as in P1. The scrim's pressure loss at about 1.6 m/s must be measured first (UNCONFIRMED; a fine scrim there could cost tens of Pa) | 10.16 item 3 |
+| Seals | A separate moulded silicone ring (LSR) pressed into the frame's groove; the cup's seal as moulded lips | A moulded-on TPE softens at 100 C; LSR onto PBT in one shot needs special grades (est.) |
+| Pull | Two pinch tabs moulded on (section 4.1); the key moulded on | The cook's grip |
+| Packaging | Each cartridge **sealed in a polyethylene bag** (activated carbon takes up household smells while it waits), three in a printed carton with the change steps and "plug in, hold the button 5 s" on the back; date of manufacture on the bag | Carbon kept fresh; the reset step in the cook's hand |
+| Line | Pleat, cut disc, place in frame, pot, cure, press carbon in, stake scrims, fit ring, visual check, flow check of one in 50 on a bench, bag, carton | |
+
+**Cost (est., `cart_use_calc.py` item 7, R12 section 5's lines plus the changes above):**
+
+| | 1,000 cartridges | 10,000 cartridges |
+|---|---|---|
+| Per cartridge, without moulds | **USD 2.6 to 4.3** | **USD 1.1 to 1.9** |
+| Moulds (frame USD 8,000 to 15,000, silicone ring 3,000 to 5,000, est.) | + USD 11 to 20 per cartridge if paid on the first 1,000 | + USD 1.1 to 2.0 if paid on 10,000 |
+| **Retail, pack of three** | | **USD 27** (est.; R12: USD 25 to 30 is in line with replacement filters at USD 10 to 25 each). At 10,000 it is 2.3 to 8 times the factory cost of the three, mould paid or not |
+
+**What it costs the cook to run (calc, life 20 h, USD 27 a 3-pack):** fan 2 h a week: about USD 47 a year; 4 h a week:
+about **USD 94 a year**; 7 h a week: about USD 164 a year. A range-hood owner pays roughly USD 60 to 160 a year for
+carbon filters (R12 2: changed every 3 to 6 months; their prices are not in R12, est.). At 40 h the cook's cost halves.
+**A longer life is worth more to the product than a cheaper cartridge** (question 8.6 item 9).
+
+**What P1 must measure before the product cartridge is fixed:**
+1. **Life:** smell breakthrough against Medium-hours (the founder's smell test at 2, 5, 10 h for pad carbon; 10, 20,
+   30 h for honeycomb) and the weight gain of each used cartridge (3.9).
+2. **Pressure loss** of a new and a used cartridge, and of the carbon stack with its two wire discs, at Low, Medium,
+   High (the fan's speed and the air at the seam; the R5 test rig if it is built).
+3. **Temperature at the cartridge** in real cooking (a kitchen probe thermometer pushed into the exhaust seam reads
+   about the air that left the carbon, est.): it decides PP against PBT.
+4. **Shape and seal after heat:** a used cartridge's lamp test (3.9) and whether the PA12 frame or the bands moved.
+5. **Edge leaks:** incense smoke under the basket with the fan on Low; no smoke at the pack's edge when the basket is
+   off and the cartridge is looked at against a lamp afterwards (no brown line round the edge on the clean side).
+6. **Carbon shedding:** a white paper towel held at the exhaust seam for 10 minutes on High with a new cartridge: no
+   black specks.
+7. **The change by real hands:** time, how hard the lift-out is with greasy fingers, whether anything drops.
+8. **Media in heat:** the oven check and a look at the pack after the first cook (brief 10.24 item 1).
 
 ## 8. Closing sections
 

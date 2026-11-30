@@ -23,3 +23,15 @@
 6. Medium weight 1.00 (flow / Medium flow); 20 h-at-Medium lasts 20.0 h at Medium only
 6. High   weight 1.41 (flow / Medium flow); 20 h-at-Medium lasts 14.2 h at High only
    integer form: count seconds x (4, 5, 7) for Low, Medium, High; due at 20 h x 3600 x 5 = 360000 units; 32-bit counter
+7. media 0.1 m2 incl. waste (R12)                                                                       0.20-0.40 | 0.10-0.30
+7. honeycomb carbon disc 20-30 g, cut (R12)                                                             0.40-0.80 | 0.20-0.40
+7. frame about 15 g without mould share (R12 PP line) + unfilled PBT instead of PP (+0.03, est.)        1.03-1.53 | 0.23-0.33
+7. potting, scrims, lip, assembly, test, bag (R12)                                                      0.80-1.30 | 0.40-0.60
+7. change: two-part silicone potting instead of PU (+0.10 to 0.20, est.)                                0.10-0.20 | 0.10-0.20
+7. change: separate moulded silicone ring instead of a moulded-on lip (+0.05 to 0.10, est.)             0.05-0.10 | 0.05-0.10
+7. total per cartridge: 1,000 units USD 2.58 to 4.33; 10,000 units USD 1.08 to 1.93 (est.)
+   moulds USD 11000 to 20000: paid over 1,000 = 11 to 20 per cartridge; over 10,000 = 1.1 to 2.0
+   3-pack factory cost at 10,000: USD 3.2 to 5.8 (+ mould share 3.3 to 6.0); retail USD 27 = 2.3 to 8.3 times factory cost
+   cook running the fan 2 h a week: 104 h a year = 5.2 cartridges = USD 47 a year at USD 27 per 3-pack (life 20 h); USD 23 at 40 h
+   cook running the fan 4 h a week: 208 h a year = 10.4 cartridges = USD 94 a year at USD 27 per 3-pack (life 20 h); USD 47 at 40 h
+   cook running the fan 7 h a week: 364 h a year = 18.2 cartridges = USD 164 a year at USD 27 per 3-pack (life 20 h); USD 82 at 40 h

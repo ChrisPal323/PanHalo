@@ -58,3 +58,4 @@
 - 18:55 review of R4_rim: finished R4_rim_review.md (1 BLOCKER clear S1 sheet; 3 MAJOR: one S1 ring per sheet, boss root R0.2 against 10.15, channel/hole positions not toleranced; 9 MINOR incl. fasteners.csk_seat 0.2 mm error); verdict ready after fixes; lead to rule F3
 - 18:55 closing revision rim: started, reading definition, reviews and rulings
 - 18:55 D-cart making and use: section 6 cleaning table (15 rows), routines and findings F-1 to F-4 written; next section 7 product, closing sections
+- 18:58 D-cart making and use: section 7 product cartridge (PBT frame, silicone potting, honeycomb, cost 1.1-1.9 USD at 10k, running cost) and measured clean-face potting limit; next closing sections

@@ -65,3 +65,24 @@ for s, f in q.items():
     w = f / 5.1
     P("6. %-6s weight %.2f (flow / Medium flow); 20 h-at-Medium lasts %.1f h at %s only" % (s, w, 20 / w, s))
 P("   integer form: count seconds x (4, 5, 7) for Low, Medium, High; due at 20 h x 3600 x 5 = %d units; 32-bit counter" % (20 * 3600 * 5))
+# ---------- 7. Product cartridge cost (R12 section 5 lines, with this file's choices) and the cook's running cost ----------
+lines = {  # item: (1,000 low, high, 10,000 low, high), USD per cartridge (est.): R12 section 5's four lines plus this file's changes
+    "media 0.1 m2 incl. waste (R12)": (0.20, 0.40, 0.10, 0.30),
+    "honeycomb carbon disc 20-30 g, cut (R12)": (0.40, 0.80, 0.20, 0.40),
+    "frame about 15 g without mould share (R12 PP line) + unfilled PBT instead of PP (+0.03, est.)": (1.03, 1.53, 0.23, 0.33),
+    "potting, scrims, lip, assembly, test, bag (R12)": (0.80, 1.30, 0.40, 0.60),
+    "change: two-part silicone potting instead of PU (+0.10 to 0.20, est.)": (0.10, 0.20, 0.10, 0.20),
+    "change: separate moulded silicone ring instead of a moulded-on lip (+0.05 to 0.10, est.)": (0.05, 0.10, 0.05, 0.10),
+}
+lo1 = sum(v[0] for v in lines.values()); hi1 = sum(v[1] for v in lines.values())
+lo2 = sum(v[2] for v in lines.values()); hi2 = sum(v[3] for v in lines.values())
+for k, v in lines.items():
+    P("7. %-100s %.2f-%.2f | %.2f-%.2f" % (k, *v))
+P("7. total per cartridge: 1,000 units USD %.2f to %.2f; 10,000 units USD %.2f to %.2f (est.)" % (lo1, hi1, lo2, hi2))
+moulds = (8000 + 3000, 15000 + 5000)        # frame mould (R12) + silicone ring mould (est.)
+P("   moulds USD %d to %d: paid over 1,000 = %.0f to %.0f per cartridge; over 10,000 = %.1f to %.1f" % (moulds[0], moulds[1], moulds[0] / 1000, moulds[1] / 1000, moulds[0] / 1e4, moulds[1] / 1e4))
+P("   3-pack factory cost at 10,000: USD %.1f to %.1f (+ mould share %.1f to %.1f); retail USD 27 = %.1f to %.1f times factory cost" %
+  (3 * lo2, 3 * hi2, 3 * moulds[0] / 1e4, 3 * moulds[1] / 1e4, 27 / (3 * hi2 + 3 * moulds[1] / 1e4), 27 / (3 * lo2)))
+for hw in (2, 4, 7):
+    yr = hw * 52; n = yr / 20.0
+    P("   cook running the fan %d h a week: %d h a year = %.1f cartridges = USD %.0f a year at USD 27 per 3-pack (life 20 h); USD %.0f at 40 h" % (hw, yr, n, n / 3 * 27, n / 6 * 27))
