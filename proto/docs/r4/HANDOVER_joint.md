@@ -181,6 +181,6 @@ r3 rows that measured hooks, seat ribs, the sponge seal, the 9.0 sleeve, the nut
 2. Pilot sleeve skirt 0.70 and sleeve flange 0.60 under the CNC wall rule (section 2); plug head made 1.0 (section 2).
 3. Hub spanner seats on the R3.0 rounds at z 3.70 instead of the flange (4.5): accept, or inner step from -14 deg.
 
-## The lead's rulings on the check and the audit (30 November, 22:25 UTC)
+## The lead's rulings on the check and the audit (30 November, 22:20 UTC)
 
 The corrections engineer follows `proto/PROTO_BRIEF.md` section **10.37** (nine rulings on F1 to F11 and JP-1 to JP-11) and section **10.36** (where the thicker skin goes). In short: crush ribs locate the two drum halves (F1); the inside of the drum top stays as r3 over the wheel (F2); stop faces 7.5 mm2 or more (F3); plugs that grip (F4); no wall under the process rule except the two listed places (F5); hub without flakes, slits or sharp upright corners; the practice block is M-X10.
