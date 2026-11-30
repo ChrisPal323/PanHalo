@@ -1,2 +1,10 @@
 - 17:29 R11 purchase links: started; motor first, then battery, cables, wire
 - 17:29 R12 food-safe filter: started; media survey first, then carbon, food-safety frame, cartridge
+- 17:32 R13 fasteners and inserts: started; heat-set inserts first, then screws, plungers, keys
+- 17:32 D-lid definition: started; reading brief and r3 lid files, rim definition (R4_rim.md) first, then cartridge
+- 17:32 D-joint definition: started; reading brief and r3 model, then concept and mock-up script
+- 17:32 D-head definition: started; reading brief, r3 head and board data; closure/button/light first, inserts when R13 is there
+- 17:33 R11 purchase links: second engineer continuing; amazon/maker pages not reachable from here, using search results; motor first
+- 17:33 R13 fasteners and inserts: web fetch blocked for mcmaster/zoro; working from search snippets; inserts table first
+- 17:33 R12 food-safe filter: resumed (fetch blocked, search only); writing R12 report and products csv
+- 17:35 R11 purchase links: lines 1-4 evidence done (motor: Amazon 4-pack is not the Flash 2004; genuine at Pyrodrone); next lines 9-17

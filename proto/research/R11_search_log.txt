@@ -18,3 +18,34 @@ URL, not from an opened page, unless it says "page opened".
    techrolk; upartte. Sellers agree 12N14P, 1.5 mm shaft, 12x12 mount, 16.5x26 mm, about 16.6 g with 150 mm wires.
 7. amazon.com only: "For FlyfishRC Flash 2004 1800KV 2900KV ... (4PCS 2004 1800KV)" -> ZHIPAIJI "2004 2900KV 4S 1800KV 6S
    Brushless Motor ... LR5" B09LT6X65X (Color: 1PC 1800KV); a 2004 1800KV listing with "Size: 25.7x15.5mm".
+
+--- second engineer on R11, 30 Nov 2026 (continues the log above) ---
+8. page reader: https://www.amazon.com/s?k=FlyFishRC+Flash+2004+1800KV -> "host not resolvable" (outside this session's allowed network).
+9. page reader: camelcamelcamel.com (Amazon price history) -> same; www.flyfish-rc.com (maker) -> same. Tool says: stop trying
+   further sites. From here on every line is confirmed from web-search results only (title, URL, ASIN as indexed).
+10. search amazon.com "Flash 2004 1800KV brushless motor 4PCS" -> HGLRC Specter 2004 1800KV B0CG6HZLGH (1PCS);
+    ZHIPAIJI 2004 2900KV 4S 1800KV 6S B09LT6X65X (1PC 1800KV option); "2004 Plus 1800kv 2500kv 3000kv ... 2.5mm Shaft 12N14P"
+    B0D266RKY6; EMAX ECO II 2004 4pcs B0H4PW9J5P (no 1800KV); "Brushless Motor Fit For 1800kv 2500kv Freestyle Models" B0HBHWKWQP;
+    a search-engine summary names a listing "2004 1800kv Brushless Motor 4-6s For Fpv 3.5" Cinewhoop 5" Long Range Drone
+    (2004 1800KV 4pcs)" without an ASIN.
+11. "amazon 2004 1800KV 4pcs 1.5mm shaft 12x12" -> Emax ECO II 2004 B0DQBZ5PN4 (summary mentions a "4pcs 2004 1800kv" option
+    with 1900KV in the text: inconsistent); LANNRC 2004 PLUS 1800/2500/3000KV (druav.com, AliExpress 3256804038721172:
+    "25.7x15.5mm", 12x12, 1.5 mm outer / 2.5 mm inner shaft, 16.5 g, 4-pack sold).
+12. "SparkHobby 2004 Plus 1800KV specifications" -> LANNRC/SparkHobby 2004 Plus: 12N14P, stator 20x4, "Phi25.7 x 15.5mm",
+    shaft "2.5mm (inner) / 1.5mm (outer)", 22AWG 150mm, 16.5-17 g, 1800KV: 4-6S, 208 mOhm, 438 W. amazon.de B0D58DRF3P same.
+13. '"B0D266RKY6"' -> nothing relevant (price of the 4-pack not found).
+14. "ZHIPAIJI 2004 ... FlyFishRC" -> only genuine Flash 2004 shop pages (Pyrodrone, yycdrones, Banggood p-1993177 ~USD 15.29,
+    flyfishrc.com USD 16.90). Nothing on ZHIPAIJI's maker.
+15. "pyrodrone FlyFishRC Flash 2004 1800KV price in stock" -> product page + collection pages, SKU E1-12149, "in stock",
+    USD 21.99 (one copy USD 16.90).
+[battery]
+16. "LP103450JH+PCM+PTC+2 WIRES 70MM Jauch DigiKey" -> digikey.com 9560994 (1908-LP103450JH+PCM+PTC+2WIRES70MM-ND, USD 17.10,
+    air shipment unavailable), digikey.co.uk 21725044 (In-Stock: 50), digikey.de 13540136; 52.0 x 34.5 x 10.8 mm, 1.9 Ah.
+17. "Mouser LP103450JH..." -> not found at Mouser.
+[cables]
+18. "Molex 0151340601 DigiKey WM15265-ND" -> digikey 6198155, "PICOBLADE 6 CIRCUIT 100MM", "reversed", USD 5.06,
+    stock 1,440-3,944, lead 14/20 wk; TTI 2,201.
+19. "Molex 0151340501 ..." -> digikey 6198151 (WM15261-ND, ~1,232), Mouser 538-15134-0501 (197 + 7,300 on order, USD 5.04).
+[wire]
+20. "BNTECHGO 22 AWG silicone wire ... B01MFEV8SG" -> amazon.com/dp/B01MFEV8SG "BNTECHGO 22 Gauge Silicone Wire red and Black
+    Each 10ft ..."; 60 x 0.08 mm tinned, 200 C, 600 V; 25 ft sibling B07HGT44XY.
