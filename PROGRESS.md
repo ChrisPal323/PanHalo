@@ -7,16 +7,16 @@ then `git log --oneline -30`, and carries on from "Next step" below. It does not
 
 ## Next step (always kept exact)
 
-**Wave 1 is running** (a multi-agent workflow started 30 Nov, session 1). It writes into the repository as it goes:
+**Wave 1 is running** (six small workflows started 30 Nov about 17:35 UTC, session 1: R11 with a link check, R12, R13, and the three definitions each followed by its review; the definitions started at the same time as the research and pick R12 / R13 up when those are written). They write into the repository as they go:
 
 | Job | Output (committed by the job as it works) | State |
 |---|---|---|
-| R11 purchase links (web) | `proto/research/R11_purchase_links.md`, rewrites `proto/order/PURCHASE_LIST.md` + `purchase_list.csv` | running |
+| R11 purchase links (web), then an independent link check | `proto/research/R11_purchase_links.md`, `R11_link_check.md`, rewrites `proto/order/PURCHASE_LIST.md` + `purchase_list.csv` | running |
 | R12 food-safe filter (web) | `proto/research/R12_food_safe_filter.md`, `R12_products.csv` | running |
 | R13 fasteners and inserts (web) | `proto/research/R13_fasteners_inserts.md`, `R13_fasteners.csv` | running |
-| D-lid definition | `proto/docs/r4/R4_cartridge.md`, then `proto/docs/r4/R4_rim.md` | starts after R12, R13 |
-| D-joint definition | `proto/docs/r4/R4_joint.md` | starts after R12, R13 |
-| D-head definition | `proto/docs/r4/R4_head.md` | starts after R12, R13 |
+| D-lid definition | `proto/docs/r4/R4_rim.md` first, then `proto/docs/r4/R4_cartridge.md` | running |
+| D-joint definition | `proto/docs/r4/R4_joint.md` | running |
+| D-head definition | `proto/docs/r4/R4_head.md` | running |
 | First-round reviews | `proto/docs/r4/R4_lid_review.md`, `R4_joint_review.md`, `R4_head_review.md` | after each definition |
 
 The jobs log their progress in `proto/docs/r4/AGENT_LOG.md` (newest line last).
@@ -66,6 +66,7 @@ See "Next step". Nothing in the model (`proto/cad/p1/*.py`) has been changed yet
 ## Files changed in this round
 
 - `PROGRESS.md` (new), `proto/PROTO_BRIEF.md` (10.15 to 10.22 added).
+- `proto/cad/p1/params.py`: a hook that merges `params_r4_lid.py`, `params_r4_joint.py`, `params_r4_head.py` (new, empty so far: one parameter file per model owner, so that engineers working at the same time never edit the same file). No value changed.
 - Wave 1 outputs as listed above (as they appear).
 
 ## How to check that the model still builds
