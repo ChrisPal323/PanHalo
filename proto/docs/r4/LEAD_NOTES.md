@@ -65,6 +65,14 @@ answers a point well, the closing revision says so in one line.
 7. **Cost.** The ring replaces three light arcs; the button replaces a larger cap; the four black M2 screws and four
    nuts go. State the head's cost against r3 (est.).
 
+8. **Heights on the board's top face (brief 10.26 item 3, found by the board models' check):** inductor L1 is 1.20 mm
+   tall at (x -10.5, y 22.7) and touched the r3 cap; SW1 1.50; LEDs up to 1.10; small transistors and U3 up to 1.10.
+   The cap, the ring, the button's flexure and the light chamber's floor must clear each by 0.3 mm or more, also while
+   the cap turns. The coloured board model (`proto/cad/p1/boards.py` with `board_models.py`, every part as its own
+   sub-shape) is now in the repository: test against it.
+9. **The USB-C socket's shell** is 8.94 x 3.26 mm at its mouth; the board model's four "legs" beside it were drawn
+   0.3 mm too wide and are being corrected: design the shroud to the shell.
+
 ## C. Lid (R4_rim.md, R4_cartridge.md)
 
 1. **Rim bosses.** A boss of 4.8 mm with an M3 thread has a wall of 0.9 mm. Show the thread's stripping strength and
