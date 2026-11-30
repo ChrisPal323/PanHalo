@@ -44,20 +44,27 @@ def prof_ruled(xmm, t_led=1.2, t_gap=0.45, half=10.0):
         t[m] = t_led - (t_led - t_gap) * 0.5 * (1 + np.cos(np.pi * u[m] / half))
     return t
 
-def run_c(src_deg, mode, n=150000, led_top=52.7, roof_z=Z_RF, t_gap=0.30, half=12.0, block_y=36.9, refl=None):
+def run_c(src_deg, mode, n=150000, led_top=52.7, roof_z=Z_RF, t_gap=0.30, half=12.0, block_y=36.9, refl=None,
+          z_wall=Z_WALL, baffle_T=0.0, shutter=(3.0, 52.6), z_win_min=51.9):
     """mode: 'ruled' (10.31.8: tray baffles, 1D window 1.2/0.45), 'slot' (tray baffles, real slot thickness, dips),
-    'closing' (no tray baffles; thick window blocks in front of the whites, real thickness, dips)."""
+    'blocks' (no tray baffles; thick window blocks in front of the whites), 'shutter' (no tray baffles; BLACK shutters
+    of the cap's nylon close the window's inner face in front of each white LED above z shutter[1], +-shutter[0] mm).
+    z_wall: top of the tray's walls and baffles (the roof is 53.5). baffle_T: share of light that passes THROUGH a
+    0.6 mm white PETG baffle (0 = opaque, as both earlier models assumed; 0.29 = KM S 4 /mm)."""
     rf = dict(white=0.85, foil=0.85, spec=0.6, board=0.80, led=0.45, black=0.05)
     if refl: rf.update(refl)
     z_fl = 51.9
-    z_win0 = 52.6 if mode == "ruled" else 51.9
+    z_win0 = 52.6 if mode == "ruled" else z_win_min
     leds = [deg2x(a) for a in (-30, -18, -6, 6, 18, 30)]
     led_lo = np.array([[x - 0.835, 35.62, 51.9] for x in leds]); led_hi = np.array([[x + 0.835, 36.58, led_top] for x in leds])
     baf, blk = [], []
     if mode in ("ruled", "slot"):
-        baf = [(np.array([deg2x(a) - 3.0, Y_BAF[0], z_fl]), np.array([deg2x(a) + 3.0, Y_BAF[1], Z_WALL])) for a in WHITE]
-    else:
+        baf = [(np.array([deg2x(a) - 3.0, Y_BAF[0], z_fl]), np.array([deg2x(a) + 3.0, Y_BAF[1], z_wall])) for a in WHITE]
+    elif mode == "blocks":
         blk = [(np.array([deg2x(a) - 3.0, block_y, 52.2]), np.array([deg2x(a) + 3.0, Y_OUT, roof_z])) for a in WHITE]
+    shu = []
+    if mode == "shutter":
+        shu = [(np.array([deg2x(a) - shutter[0], 37.0, shutter[1]]), np.array([deg2x(a) + shutter[0], Y_OUT + 0.01, roof_z])) for a in WHITE]
     xs = deg2x(src_deg)
     p = np.column_stack([xs + (rng.random(n) - 0.5) * 1.2, 36.1 + (rng.random(n) - 0.5) * 0.6, np.full(n, led_top + 1e-6)])
     d = diffuse(n, 2, +1)
@@ -94,11 +101,13 @@ def run_c(src_deg, mode, n=150000, led_top=52.7, roof_z=Z_RF, t_gap=0.30, half=1
             t, ax, sg = box_hit(P, Dd, lo, hi); cands.append(t); boxes.append(("baf", ax, sg))
         for lo, hi in blk:
             t, ax, sg = box_hit(P, Dd, lo, hi); cands.append(t); boxes.append(("blk", ax, sg))
+        for lo, hi in shu:
+            t, ax, sg = box_hit(P, Dd, lo, hi); cands.append(t); boxes.append(("shu", ax, sg))
         T = np.column_stack(cands); which = T.argmin(1); tmin = T[np.arange(len(idx)), which]
         Q = P + Dd * tmin[:, None]
         newd = np.zeros_like(Dd); keep = np.zeros(len(idx), bool); refl_p = np.zeros(len(idx))
         m = which == 0                                   # end walls (white inside r 37.5 and below the wall top)
-        gap = m & ((Q[:, 1] > 37.5) | (Q[:, 2] > Z_WALL)); lost["gap"] += w[idx[gap]].sum(); w[idx[gap]] = 0
+        gap = m & ((Q[:, 1] > 37.5) | (Q[:, 2] > z_wall)); lost["gap"] += w[idx[gap]].sum(); w[idx[gap]] = 0
         mm = m & ~gap
         if mm.any():
             sg = -np.sign(Dd[mm, 0]); nd = np.empty((mm.sum(), 3))
@@ -107,7 +116,7 @@ def run_c(src_deg, mode, n=150000, led_top=52.7, roof_z=Z_RF, t_gap=0.30, half=1
                 if q.any(): nd[q] = diffuse(q.sum(), 0, s)
             newd[mm] = nd; refl_p[mm] = rf["white"]; keep[mm] = True
         m = which == 1                                   # tray's inner wall; the 0.3 gap over it is lost
-        gap = m & (Q[:, 2] > Z_WALL); lost["gap"] += w[idx[gap]].sum(); w[idx[gap]] = 0
+        gap = m & (Q[:, 2] > z_wall); lost["gap"] += w[idx[gap]].sum(); w[idx[gap]] = 0
         mm = m & ~gap
         if mm.any(): newd[mm] = diffuse(mm.sum(), 1, +1); refl_p[mm] = rf["white"]; keep[mm] = True
         m = which == 2                                   # window plane r 37.8
@@ -152,7 +161,21 @@ def run_c(src_deg, mode, n=150000, led_top=52.7, roof_z=Z_RF, t_gap=0.30, half=1
                 for s in (-1, 1):
                     q = (axm == a_) & (sgm == s)
                     if q.any(): nd[q] = diffuse(q.sum(), a_, s)
-            newd[m] = nd; refl_p[m] = rf["led"] if kind == "led" else rf["white"]; keep[m] = True
+            newd[m] = nd
+            refl_p[m] = rf["led"] if kind == "led" else (rf["black"] if kind == "shu" else rf["white"]); keep[m] = True
+            if kind == "baf" and baffle_T > 0:          # through the 0.6 PETG: re-emitted from the opposite radial face
+                ii = np.where(m)[0]; yface = (axm == 1)
+                thr = yface & (rng.random(len(ii)) < baffle_T)
+                jj = ii[thr]
+                if len(jj):
+                    s_in = sgm[thr]                        # -1: entered the inner face (y 36.9), +1: the outer face (y 37.5)
+                    Q[jj, 1] = np.where(s_in < 0, Y_BAF[1], Y_BAF[0])
+                    for s_ in (-1, 1):
+                        q = s_in == s_
+                        if q.any(): newd[jj[q]] = diffuse(q.sum(), 1, -s_)
+                    refl_p[jj] = 1.0
+                # what is not transmitted is reflected with R / (1 - T) of a 0.6 mm KM slab (about 0.70 / 0.71)
+                rr = ii[yface & ~thr]; refl_p[rr] = 0.985
         surv = keep & (rng.random(len(idx)) < refl_p)
         lost["absorbed"] += w[idx[keep & ~surv]].sum(); w[idx[keep & ~surv]] = 0
         p[idx] = Q + newd * 1e-6; d[idx] = newd
@@ -163,17 +186,22 @@ def run_c(src_deg, mode, n=150000, led_top=52.7, roof_z=Z_RF, t_gap=0.30, half=1
 
 LOG, RES = [], {}
 def say(s): print(s, flush=True); LOG.append(s)
+T06 = float(km(0.6)[0])
 say("Light along one lit segment, closing revision (the physics review's model; white solder mask in every case; est.)")
 cases = [
-    ("R  ruled 10.31.8: tray baffles, window 1.2/0.45 (1D, as both models assumed)", dict(mode="ruled")),
-    ("S  the same, real slot thickness (0.68 to 1.81), dips 0.30 +-12 deg", dict(mode="slot")),
-    ("C  CLOSING: no baffles, thick window blocks to r 36.9, dips 0.30 +-12 deg", dict(mode="closing")),
-    ("C2 closing, second random seed (noise)", dict(mode="closing")),
-    ("C3 closing, LEDs 1.1 tall", dict(mode="closing", led_top=53.0)),
-    ("C4 closing, roof 0.2 lower (thicker foil, plate sag)", dict(mode="closing", roof_z=53.3)),
-    ("C5 closing, dull white (walls 0.75, mask 0.70, foil 0.75)", dict(mode="closing", refl=dict(white=0.75, board=0.70, foil=0.75))),
-    ("C6 closing, blocks only to r 37.2 (thinner)", dict(mode="closing", block_y=37.2)),
-    ("C7 closing, dips 0.45 (one layer more)", dict(mode="closing", t_gap=0.45)),
+    ("R  ruled 10.31.8: tray baffles (opaque), window 1.2/0.45 1D, walls to 53.2", dict(mode="ruled")),
+    ("R1 the same, baffles 0.6 white PETG pass light (T %.2f)" % 0.289, dict(mode="ruled", baffle_T=0.289)),
+    ("S  tray baffles (T 0.29), REAL slot thickness, dips 0.30 +-12 deg, walls 53.2", dict(mode="slot", baffle_T=0.289)),
+    ("S1 the same, walls and baffles to 53.4 (0.1 under the foil)", dict(mode="slot", baffle_T=0.289, z_wall=53.4)),
+    ("S2 the same, baffles foil-backed (opaque), to 53.4", dict(mode="slot", z_wall=53.4)),
+    ("B  thick window blocks to r 36.9 instead of baffles, walls 53.4", dict(mode="blocks", z_wall=53.4)),
+    ("K  CLOSING: black cap shutters +-3.0 mm above z 52.6, real slot, dips 0.30, walls 53.4", dict(mode="shutter", z_wall=53.4)),
+    ("K2 closing, second random seed (noise)", dict(mode="shutter", z_wall=53.4)),
+    ("K3 closing, shutters +-2.2 mm", dict(mode="shutter", z_wall=53.4, shutter=(2.2, 52.6))),
+    ("K4 closing, shutters down to z 52.3", dict(mode="shutter", z_wall=53.4, shutter=(3.0, 52.3))),
+    ("K5 closing, LEDs 1.1 tall", dict(mode="shutter", z_wall=53.4, led_top=53.0)),
+    ("K6 closing, roof 0.2 lower", dict(mode="shutter", z_wall=53.4, roof_z=53.3)),
+    ("K7 closing, dull white (walls 0.75, mask 0.70, foil 0.75)", dict(mode="shutter", z_wall=53.4, refl=dict(white=0.75, board=0.70, foil=0.75))),
 ]
 per_led = {}
 for name, kw in cases:
@@ -188,8 +216,9 @@ for name, kw in cases:
         % (name, 100 * out, ev, xmx, xmn, 100 * lostsum["gap"], 100 * lostsum["edge"]))
     RES[name] = dict(out=out, evenness=ev, x_max=float(xmx), x_min=float(xmn))
 
-say("\nThe four white LEDs on one port (Vf +-0.05 V within one reel, est.): evenness of the CLOSING design, 2000 draws")
-base = per_led[cases[2][0]]
+say("\nThe four white LEDs on one port (Vf +-0.05 V within one reel, est.): evenness of the CLOSING design (case K), 2000 draws")
+KEY = cases[6][0]
+base = per_led[KEY]
 for I_mean, R_br in ((2.5e-3, 68.0), (5.0e-3, 136.0)):
     evs = []
     for _ in range(2000):
@@ -200,15 +229,15 @@ for I_mean, R_br in ((2.5e-3, 68.0), (5.0e-3, 136.0)):
     say("  %.1f mA per LED: median %.2f, 90th percentile %.2f, worst %.2f" % (I_mean * 1e3, np.median(evs), np.percentile(evs, 90), evs.max()))
     RES["share_%.1fmA" % (I_mean * 1e3)] = dict(median=float(np.median(evs)), p90=float(np.percentile(evs, 90)), worst=float(evs.max()))
 
-X, WT, n, lost = run_c(-18.0, mode="closing")
+X, WT, n, lost = run_c(-18.0, mode="shutter", z_wall=53.4)
 pr = profile(X, WT, n); pk = pr.max(); half_ = XC[pr >= pk / 2]
 say("\nAmber at -18 deg alone (closing): %.1f %% of its light leaves; dash %.1f mm long at half brightness; its peak per mm is %.1f times the white band's mean per LED"
     % (100 * WT[:, 0].sum() / n, half_.max() - half_.min(), pk / (np.mean(sum(base)[np.abs(XC) < 18.9]) / 4)))
 RES["amber"] = dict(out=float(WT[:, 0].sum() / n), fwhm=float(half_.max() - half_.min()))
-for nm in (cases[2][0],):
+for nm in (cases[0][0], KEY):
     flux = 4 * math.pi * 0.180 * RES[nm]["out"]
     area = 2.0 * 2 * deg2x(35.0) * (40.0 / 36.1) * 1e-6
-    say("Band luminance (closing): %.0f cd/m2 at 2.5 mA per LED, %.0f at 5 mA (KT-0603W 360 mcd at 5 mA, R8; Lambertian)" % (flux / area / math.pi, 2 * flux / area / math.pi))
+    say("Band luminance (%s): %.0f cd/m2 at 2.5 mA per LED, %.0f at 5 mA (KT-0603W 360 mcd at 5 mA, R8; Lambertian)" % (nm[:2], flux / area / math.pi, 2 * flux / area / math.pi))
     RES[nm]["cd_m2_2p5mA"] = flux / area / math.pi
 np.save(os.path.join(HERE, "light_mc_closing_profiles.npy"), np.array([sum(per_led[c[0]]) for c in cases]))
 open(os.path.join(HERE, "light_mc_closing.txt"), "w").write("\n".join(LOG) + "\n")

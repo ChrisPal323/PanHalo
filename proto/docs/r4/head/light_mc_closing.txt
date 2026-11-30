@@ -1,17 +1,22 @@
 Light along one lit segment, closing revision (the physics review's model; white solder mask in every case; est.)
-R  ruled 10.31.8: tray baffles, window 1.2/0.45 (1D, as both models assumed)     out 2.2 %; brightest/darkest 3.14 (brightest at -3.2 mm, darkest at -11.9 mm); lost in gaps 20 %, past the board's edge 2 %
-S  the same, real slot thickness (0.68 to 1.81), dips 0.30 +-12 deg              out 3.3 %; brightest/darkest 2.98 (brightest at +4.0 mm, darkest at -14.1 mm); lost in gaps 21 %, past the board's edge 2 %
-C  CLOSING: no baffles, thick window blocks to r 36.9, dips 0.30 +-12 deg        out 9.1 %; brightest/darkest 5.78 (brightest at +4.0 mm, darkest at -9.0 mm); lost in gaps 22 %, past the board's edge 4 %
-C2 closing, second random seed (noise)                                           out 9.1 %; brightest/darkest 6.63 (brightest at -3.5 mm, darkest at -13.2 mm); lost in gaps 22 %, past the board's edge 4 %
-C3 closing, LEDs 1.1 tall                                                        out 7.2 %; brightest/darkest 7.05 (brightest at +3.8 mm, darkest at -13.3 mm); lost in gaps 21 %, past the board's edge 3 %
-C4 closing, roof 0.2 lower (thicker foil, plate sag)                             out 8.4 %; brightest/darkest 6.10 (brightest at +3.5 mm, darkest at +9.4 mm); lost in gaps 8 %, past the board's edge 4 %
-C5 closing, dull white (walls 0.75, mask 0.70, foil 0.75)                        out 7.0 %; brightest/darkest 9.21 (brightest at +3.7 mm, darkest at -12.7 mm); lost in gaps 19 %, past the board's edge 2 %
-C6 closing, blocks only to r 37.2 (thinner)                                      out 8.8 %; brightest/darkest 6.12 (brightest at -3.6 mm, darkest at -13.1 mm); lost in gaps 21 %, past the board's edge 6 %
-C7 closing, dips 0.45 (one layer more)                                           out 8.9 %; brightest/darkest 6.75 (brightest at -3.5 mm, darkest at +10.8 mm); lost in gaps 22 %, past the board's edge 4 %
+R  ruled 10.31.8: tray baffles (opaque), window 1.2/0.45 1D, walls to 53.2       out 2.2 %; brightest/darkest 3.14 (brightest at -3.2 mm, darkest at -11.9 mm); lost in gaps 20 %, past the board's edge 2 %
+R1 the same, baffles 0.6 white PETG pass light (T 0.29)                          out 3.6 %; brightest/darkest 5.79 (brightest at +3.8 mm, darkest at -12.7 mm); lost in gaps 20 %, past the board's edge 3 %
+S  tray baffles (T 0.29), REAL slot thickness, dips 0.30 +-12 deg, walls 53.2    out 6.0 %; brightest/darkest 6.00 (brightest at -3.4 mm, darkest at -8.6 mm); lost in gaps 21 %, past the board's edge 5 %
+S1 the same, walls and baffles to 53.4 (0.1 under the foil)                      out 6.7 %; brightest/darkest 5.08 (brightest at -3.7 mm, darkest at +8.5 mm); lost in gaps 8 %, past the board's edge 6 %
+S2 the same, baffles foil-backed (opaque), to 53.4                               out 2.1 %; brightest/darkest 6.27 (brightest at +11.0 mm, darkest at +17.4 mm); lost in gaps 8 %, past the board's edge 2 %
+B  thick window blocks to r 36.9 instead of baffles, walls 53.4                  out 10.6 %; brightest/darkest 5.66 (brightest at -3.7 mm, darkest at +13.4 mm); lost in gaps 8 %, past the board's edge 5 %
+K  CLOSING: black cap shutters +-3.0 mm above z 52.6, real slot, dips 0.30, walls 53.4 out 1.3 %; brightest/darkest 4.65 (brightest at -11.1 mm, darkest at +3.7 mm); lost in gaps 5 %, past the board's edge 5 %
+K2 closing, second random seed (noise)                                           out 1.3 %; brightest/darkest 4.44 (brightest at +10.8 mm, darkest at +4.6 mm); lost in gaps 5 %, past the board's edge 4 %
+K3 closing, shutters +-2.2 mm                                                    out 2.0 %; brightest/darkest 4.76 (brightest at -0.4 mm, darkest at +18.3 mm); lost in gaps 5 %, past the board's edge 5 %
+K4 closing, shutters down to z 52.3                                              out 0.9 %; brightest/darkest 19.30 (brightest at -10.8 mm, darkest at -3.3 mm); lost in gaps 5 %, past the board's edge 2 %
+K5 closing, LEDs 1.1 tall                                                        out 1.0 %; brightest/darkest 6.41 (brightest at -11.2 mm, darkest at -5.0 mm); lost in gaps 6 %, past the board's edge 4 %
+K6 closing, roof 0.2 lower                                                       out 1.3 %; brightest/darkest 3.27 (brightest at +11.8 mm, darkest at -17.1 mm); lost in gaps 0 %, past the board's edge 6 %
+K7 closing, dull white (walls 0.75, mask 0.70, foil 0.75)                        out 0.9 %; brightest/darkest 4.27 (brightest at -10.8 mm, darkest at +4.7 mm); lost in gaps 5 %, past the board's edge 3 %
 
-The four white LEDs on one port (Vf +-0.05 V within one reel, est.): evenness of the CLOSING design, 2000 draws
-  2.5 mA per LED: median 7.71, 90th percentile 8.84, worst 10.08
-  5.0 mA per LED: median 6.08, 90th percentile 6.30, worst 6.58
+The four white LEDs on one port (Vf +-0.05 V within one reel, est.): evenness of the CLOSING design (case K), 2000 draws
+  2.5 mA per LED: median 5.29, 90th percentile 6.31, worst 8.06
+  5.0 mA per LED: median 4.70, 90th percentile 4.96, worst 5.27
 
-Amber at -18 deg alone (closing): 13.1 % of its light leaves; dash 2.5 mm long at half brightness; its peak per mm is 20.0 times the white band's mean per LED
-Band luminance (closing): 668 cd/m2 at 2.5 mA per LED, 1336 at 5 mA (KT-0603W 360 mcd at 5 mA, R8; Lambertian)
+Amber at -18 deg alone (closing): 13.6 % of its light leaves; dash 2.5 mm long at half brightness; its peak per mm is 134.2 times the white band's mean per LED
+Band luminance (R ): 161 cd/m2 at 2.5 mA per LED, 322 at 5 mA (KT-0603W 360 mcd at 5 mA, R8; Lambertian)
+Band luminance (K ): 97 cd/m2 at 2.5 mA per LED, 194 at 5 mA (KT-0603W 360 mcd at 5 mA, R8; Lambertian)
