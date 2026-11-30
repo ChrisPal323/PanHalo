@@ -153,3 +153,8 @@
 - 04:31 integ: purchase lines 28-30 added (paint pen; optional TPU and PETG filament).
 - 04:35 integ: export.py full run OK (83 part STEP: 25 _r3; P1_assembly_r3.step 79.8 MB + zip 13.6 MB + halves; XCAF read-back 68/68 parts ok, only the glass see-through). Close-up views fixed (late-bound limits), re-rendering; drawings of changed parts running.
 - 04:39 integ: drawings of the 12 changed drawn parts re-made as _r3 (title block 'release r3 (part changed), drawing issue B'; stale _r2 PDF/DXF removed); order.py (Rev row), part_list.py (Rev column) run; ASSEMBLY.md (header, home-print note, template C, paint pen line 28, two close-up pictures), renders/README, drawings/README written. close_1 viewed OK. Running: full checks, close-ups 2-5, four overall renders.
+
+### r4 boards package (30 Nov 2026, M-boards model)
+- M-E01 / M-E02 are now drawn part by part in true colours (board_models.py; 121 + 59 placed parts, unplaced parts not shown); each board is a named sub-assembly in the STEP (Part.subs, export.part_node).
+- Checks: python3 r4_checks_boards.py 204 rows 0 FAILED; round trip boards 0 FAILED; export.py --only puck runs (read-back OK).
+- New board files: proto/pcb/for_cad/P1_M-E01_head-board_r4.step, P1_M-E02_fan-board_r4.step; table docs/r4/R4_board_models.md; hand-over docs/r4/HANDOVER_boards.md.
