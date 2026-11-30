@@ -259,58 +259,104 @@ def title_block(fig, pn, name, material, finish, qty, process, mass, extra=""):
 GATE = "G3: order only after a lid factory has confirmed the dome's section in writing (brief 10.9)"
 
 
+
+def rim_notes(pn):
+    """Notes of the rim's two drawings, issue C (round r4; R4_rim.md section 7; rim_check F1, F5; geometry audit GR-1, GR-2). Short, because
+    the notes box holds about ten lines; every size and tolerance is in the table."""
+    if pn == "M-D02":
+        return ["Drawing issue C (round r4) replaces issue B. Screws now come from BELOW: 12 plain holes countersunk in the underside, NO THREADS. "
+                "PAIR WITH M-D05: both screw circles dia 296.30 +-0.05, not negotiable (if not held, measure both circles and send the values).",
+                "Before shipping: M-D05 drops into the channel and turns clockwise to its stop. Keep the 1.2 walls flat. Add one anodised offcut 40 x 40."]
+    if pn == "M-D05":
+        return ["Drawing issue C (round r4) replaces issue B: NO HOLES IN THE TOP FACE; screws come from below into blind threads in 12 bosses. "
+                "PAIR WITH M-D02: both screw circles dia 296.30 +-0.05, not negotiable (if not held, measure both circles and send the values).",
+                "TAPER AND PLUG TAPS ARE NOT ACCEPTABLE (thread mill or bottoming tap). Quote: confirm the method and the 0.80 least wall."]
+    return []
+
 def specs():
     th = P["thread"]
     from math import cos as _c, radians as _r, sin as _s
     import lid_rim
-    da = lid_rim.pocket_half_angle()
-    sx, sy = 148.0 * _c(_r(15.0)), 148.0 * _s(_r(15.0))           # the screw at 15 deg, for the plan cut of the seat ring
+    pe = lid_rim.pocket_end_angles()                              # r4: the pocket's two ends differ (2.572 / 3.442 deg)
+    rs = lid_rim.RS                                               # 148.15: the screw circle
+    sx, sy = rs * _c(_r(15.0)), rs * _s(_r(15.0))                 # the screw at 15 deg, for the cuts and zooms of the rim parts
+    sw_deg = 15.0 - math.degrees(5.0 / rs)                        # middle of the stop web (5.0 mm clockwise of the screw axis)
+    swx, swy = rs * _c(_r(sw_deg)), rs * _s(_r(sw_deg))
+    pk = 15.0 + math.degrees(9.0 / rs)                            # in the pocket after the screw
+    pkx, pky = rs * _c(_r(pk)), rs * _s(_r(pk))
     kd, kt, ktr = P["keyseat"]
     txt = P["cart_lock_text"]
     return {
-        "M-D02": dict(views=[(15.0, (118, 168), (-74.5, -54.5)), (30.0, (141.5, 156.5), (-72.5, -58.5)),
-                             (("z", -65.0, "Cut at z -65 seen from above: the web at 15 deg with its M3 hole between two pocket ends"),
-                              (sx - 13, sx + 13), (sy - 12, sy + 12))],
-                      plan=True, qty=2, colour="clear", gate=True, widths=[1.25, 1.0, 0.9],
-                      material="aluminium 6061-T651 plate 340 x 340 x 12", process="JLCCNC CNC milling, two set-ups (top; recess from below)",
-                      dims=[("h", (123.0, -72.0), (164.5, -72.0), -1.3, "dia 329.0"), ("v", (152.0, -69.8), (152.0, -61.32), 3.2, "8.48 +-0.05 (A)", 1),
-                            ("v", (143.4, -71.0), (143.4, -69.8), -1.0, "1.2 +-0.1 (B)", 1),
-                            ("h", (144.3, -61.32), (145.5, -61.32), 1.0, "1.2", 1), ("h", (150.8, -61.32), (152.0, -61.32), 1.0, "1.2", 1),
-                            ("h", (145.5, -69.8), (150.8, -69.8), -1.6, "5.3 (J)", 1)],
-                      balloons=[("A", (148.0, -61.4), 0, (0, 26)), ("B", (128.0, -70.4), 0, (-10, 22)), ("C", (144.3, -66.0), 0, (-24, 8)),
-                                ("D", (148.0, -66.0), 0, (-6, -44)), ("E", (138.0, -71.0), 0, (0, -22)), ("F", (152.0, -65.0), 0, (26, 10)),
-                                ("G", (152.6, -69.2), 0, (30, -6)), ("H", (164.3, -70.5), 0, (-8, 26)),
-                                ("J", (148.15, -66.0), 1, (0, 0)), ("K", (151.4, -61.5), 1, (26, 22)), ("F", (152.0, -65.5), 1, (24, 0)),
-                                ("G", (152.6, -69.2), 1, (22, 12)), ("D", (sx, sy), 2, (20, 20)), ("J", (sx - 9.0, sy + 6.2), 2, (-10, 24))],
-                      rows=[("A", "Tops of the gland wall, the 12 webs and the outer wall, all in ONE plane (one facing cut): height above the web top", "8.48",
+        "M-D02": dict(views=[(15.0, (138, 158), (-73.0, -58.5)), (sw_deg, (138, 158), (-73.0, -58.5)),
+                             (("z", -65.0, "Cut at z -65 seen from above: the bay at the screw at 15 deg, its stop web (clockwise side) and the pockets"),
+                              (sx - 11, sx + 11), (sy - 9, sy + 9)),
+                             (("p", None, "Plan view from above, zoom at the screw at 15 deg: bay, pad, hole, stop web with its 0.7 break"),
+                              (sx - 11, sx + 11), (sy - 9, sy + 9))],
+                      plan=True, qty=2, colour="clear", gate=True, widths=[1.0, 1.0, 1.0, 1.0],
+                      material="aluminium 6061-T651 plate 340 x 340 x 12", process="JLCCNC CNC milling, two set-ups (top; underside and recess from below)",
+                      dims=[("v", (152.0, -69.8), (152.0, -61.32), 3.0, "8.48 +-0.05 (A)"),
+                            ("v", (146.2, -69.8), (146.2, -68.55), -3.2, "1.25 (L)"),
+                            ("h", (144.75, -71.0), (151.55, -71.0), -1.0, "dia 6.8 +0.1/0 (D)"),
+                            ("h", (145.5, -61.32), (150.8, -61.32), 1.0, "5.3 (P)"),
+                            ],
+                      balloons=[("A", (144.9, -61.32), 0, (-22, 16)), ("B", (140.0, -70.4), 0, (-6, 26)), ("C", (144.3, -65.0), 0, (-24, 8)),
+                                ("D", (148.15, -70.2), 0, (34, -12)), ("E", (141.5, -71.0), 0, (0, -22)), ("F", (152.0, -65.0), 0, (24, 10)),
+                                ("G", (152.6, -69.2), 0, (24, -10)), ("L", (147.0, -68.55), 0, (-8, 22)), ("M", (145.6, -61.5), 0, (12, 26)),
+                                ("N", (148.15, -65.0), 1, (0, 0)), ("A", (148.15, -61.32), 1, (0, 22)),
+                                ("L", (sx, sy), 2, (20, 20)), ("N", (swx, swy), 2, (-26, -18)), ("J", (pkx, pky), 2, (18, -20)),
+                                ("M", (sx - 0.9, sy + 2.9), 3, (-22, 18))],
+                      rows=[("A", "Tops of the gland wall, the 12 stop webs and the outer wall, all in ONE plane (one facing cut): height above the web top", "8.48",
                              "+-0.05: the clamp's hard stop; the top ring M-D05 sits on all three"),
                             ("B", "Web, one plane with the land", "1.2", "+-0.1; underside z -71.0"),
                             ("C", "Gland wall r 144.3 to 145.5: inner face", "dia 288.6", "+-0.1, Ra 1.6"),
-                            ("D", "12 x M3-6H THRU in the webs on dia 296.0, at 15 + 30k deg", "M3 x 0.5",
-                             "tapped right through web and band (9.7); threads to gauge after coating (chase if needed)"),
-                            ("E", "Underside", "flat 0.3", "restrained: pressed on a flat plate by 12 loads of 10 N on the webs (ISO 10579-NR); free state not specified"),
-                            ("F", "Band outside (outer wall r 150.8 to 152.0)", "dia 304.00", "+-0.05, Ra 1.6: flush with the top ring M-D05 (same size and tolerance there); "
-                             "top outer edge 0.3 x 45 +-0.05 (half of the joint's V-line)"),
+                            ("D", "12 holes THRU pad and web on dia 296.30 at 15 + 30k deg, countersunk 90 deg from the UNDERSIDE (recess side). NO THREADS",
+                             "dia 3.4 / csk dia 6.8", "hole +0.1 / 0, circle dia 296.30 +-0.05 concentric with A within 0.05, each hole within dia 0.05 of "
+                             "true position; countersink 90 +-1 deg to dia 6.8 +0.1 / 0, concentric with its hole within 0.05 (pick up on the holes). For the "
+                             "bought McMaster-Carr 92125A128 (head dia 6.0 x 1.7): it sits 0.07 to 0.26 under the underside"),
+                            ("E", "Underside", "flat 0.3", "restrained: pressed on a flat plate by 12 loads of 10 N on the stop webs (ISO 10579-NR)"),
+                            ("F", "Band outside (outer wall r 150.8 to 152.0): DATUM A", "dia 304.00", "+-0.05, Ra 1.6: flush with M-D05; top outer edge 0.3 x 45 +-0.05"),
                             ("G", "Root where the band meets the brim", "R2.0", "+-0.3"),
-                            ("H", "Brim's outer edge (visible, a hand goes there)", "R1.0 above, R0.7 below", "+-0.2; blend, no step"),
-                            ("J", "12 pockets between the two walls on r 148.15, from the top down to the web top; end centres %.2f deg from the screw axes "
-                                  "(web 6.5 wide at mid-channel)" % da, "5.3 wide x 8.48 deep", "ends R2.65 (full round), floor R0.5, top edge broken 0.2; cutter dia 5 or less"),
-                            ("K", "12 breather slots across the outer wall's top at 0 + 30k deg (the middle of each pocket)", "3.0 wide x 0.3 deep",
-                             "+-0.1; floor level with the foot of the 0.3 x 45 chamfer (the slot lies inside the joint's V)"),
-                            ("", "Edge lips", "1.2 wide x 1.0", "inner r 123.0-124.2, outer r 163.3-164.5"),
+                            ("H", "Brim's outer edge (a hand goes there)", "R1.0 above, R0.7 below", "+-0.2; blend, no step"),
+                            ("P", "Channel faces between the two walls", "dia 291.00 / 301.60", "+-0.05 each, concentric with A within 0.05"),
+                            ("L", "12 bays over pads: channel at full width from the stop web to the pocket; round end R2.65 centred on dia 296.30 at "
+                                  "14.5746 + 30k deg (1.10 before each hole) within dia 0.05", "pad 1.25", "pad top 1.25 0 / -0.10 above the web top, from the "
+                             "stop web to 4.0 past the hole's axis; bay floor R0.5"),
+                            ("M", "Top edges of each bay (on both walls)", "0.5 x 45", "+0.1 / 0 (the top ring's boss root clears them); other channel edges 0.2"),
+                            ("N", "12 stop webs at mid-channel, full height, on the clockwise side of each bay", "2.5", "+-0.2; the bay face's top edge 0.7 x 45 "
+                             "+0.1 / 0 at its middle, running out to the bay's 0.5 at 80 deg either side"),
+                            ("J", "12 pockets on r 148.15 to the web top; round-end centres 6.65 after and 8.90 before each screw axis (%.3f / %.3f deg)" % pe,
+                             "5.3 x 8.48 deep", "ends R2.65 (full round), floor R0.5, top edges 0.2; cutter dia 5 or less"),
+                            ("K", "12 breather slots across the outer wall's top at 0 + 30k deg", "3.0 x 0.3", "+-0.1; inside the joint's V"),
+                            ("", "Edge lips; deburr", "1.2 x 1.0", "lips r 123.0-124.2 and 163.3-164.5; break pad steps and hole mouths on the pads 0.1 to 0.2"),
                             ("", "Rack marks", "-", "in the recess between the lips only")]),
-        "M-D05": dict(views=[(15.0, (134, 157), (-63.5, -57))], plan=True, qty=2, colour="clear", gate=True,
-                      material="aluminium 6061-T651 plate (not laser-cut sheet)", process="JLCCNC CNC milling",
-                      dims=[("h", (139.0, -59.32), (152.0, -59.32), 1.2, "bore dia 278.0 +0.2/0 (A); outside dia 304.00 +-0.05 (D)"),
-                            ("v", (152.0, -61.32), (152.0, -59.32), 2.6, "2.0")],
-                      balloons=[("A", (139.0, -60.3)), ("B", (148.0, -59.6)), ("C", (139.3, -61.1), 0, (-18, -18)), ("D", (152.0, -60.2), 0, (30, 14)),
-                                ("E", (151.85, -61.17), 0, (22, -20))],
-                      rows=[("A", "Bore", "dia 278.0", "+0.2 / 0"), ("B", "12 holes dia 3.4 on dia 296.0 at 15 + 30k deg, countersunk 90 deg from the top", "dia 6.5",
-                             "+0.1 / 0: a real M3 ISO 10642 head sits 0.1 proud to 0.5 under flush"),
-                            ("C", "Inner edge", "R0.5 below, 0.6 x 45 above", "-"),
-                            ("D", "Outside", "dia 304.00", "+-0.05: flush with the band of the seat ring M-D02 (same size and tolerance there); Ra 1.6"),
-                            ("E", "Lower outer edge", "0.3 x 45", "+-0.05: with the same chamfer on M-D02 it makes the joint's even V-line; upper outer edge R0.3"),
-                            ("", "Flatness", "0.5", "-")]),
+        "M-D05": dict(views=[(15.0, (139, 155), (-69.2, -58.4)), (30.0, (137, 155), (-62.6, -58.4)),
+                             (("z", -65.0, "Cut at z -65 seen from above: a stadium boss 4.80 x 7.00 with its blind M3 (screw at 15 deg)"),
+                              (sx - 6, sx + 6), (sy - 5, sy + 5)),
+                             (("p", None, "Plan view from below, zoom at the boss at 15 deg: root R0.5 all round, end chamfer, lead-in"),
+                              (sx - 7, sx + 7), (sy - 6, sy + 6))],
+                      plan=True, plan_top=False, qty=2, colour="clear", gate=True, widths=[1.0, 1.0, 1.0, 1.0],
+                      material="aluminium 6061-T651 plate 320 x 320 x 10 (not laser-cut sheet)", process="JLCCNC CNC milling, two set-ups (underside; top)",
+                      dims=[("v", (152.0, -61.32), (152.0, -59.32), 1.6, "2.00 +-0.05 (F)"),
+                            ("v", (150.55, -68.32), (150.55, -61.32), 2.2, "7.00 0/-0.10 (C)"),
+                            ("h", (145.75, -68.32), (150.55, -68.32), -0.6, "4.80 0/-0.05 (C)"),
+                            ("v", (152.0, -61.32), (152.0, -59.32), 1.2, "2.00 (F)", 1)],
+                      balloons=[("A", (139.0, -60.3), 0, (-10, 22)), ("B", (143.0, -59.32), 0, (0, 20)), ("C", (146.2, -66.0), 0, (-26, 6)),
+                                ("R", (145.6, -61.45), 0, (-24, -14)), ("T", (148.15, -64.0), 0, (22, 26)), ("D", (152.0, -60.2), 0, (16, 18)),
+                                ("E", (151.85, -61.17), 0, (16, -14)), ("B", (146.0, -59.32), 1, (0, 18)), ("T", (sx, sy), 2, (20, 18)),
+                                ("C", (sx + 1.9, sy - 1.6), 2, (18, -18)), ("R", (sx - 2.6, sy - 0.8), 3, (-20, -16))],
+                      rows=[("A", "Bore", "dia 278.0", "+0.2 / 0; lower inner edge R0.5, upper 0.6 x 45"),
+                            ("B", "TOP FACE: THE SEEN FACE", "Ra 1.6", "no holes, no marks, no witness of the blind holes below; even machined finish"),
+                            ("C", "12 bosses on the underside, slot shape (round ends R2.40), on dia 296.30 at 15 + 30k deg", "4.80 x 7.00 x 7.00 high",
+                             "width 4.80 0 / -0.05 (radial), length 7.00 +-0.10, height 7.00 0 / -0.10; circle dia 296.30 +-0.05 concentric with A within "
+                             "0.05, each within dia 0.05 of true position; end chamfer 0.3 x 45"),
+                            ("R", "Root radius, all round every boss", "R0.5", "R0.5 +0.1 / 0 all round: no sharp corner"),
+                            ("T", "12 x M3-6H blind at the centre of each boss (within dia 0.05)", "M3 x 0.5", "FULL THREAD 6.5 MIN from the boss end; tap drill "
+                             "dia 2.5 118 deg: full diameter 0.30 MAX past the plate's underside (or flat-bottomed dia 2.5, 0.90 MAX); 0.85 MIN of metal "
+                             "under the top face; lead-in 0.4 x 45. Gauge after anodising (plug or re-tap); acceptance: a McMaster-Carr 92125A128 (M3 x 8 flat "
+                             "head) runs in by hand to the boss end at every boss. Rinse the holes after anodising"),
+                            ("D", "Outside: DATUM A", "dia 304.00", "+-0.05: flush with the band of M-D02; Ra 1.6"),
+                            ("E", "Lower outer edge", "0.3 x 45", "+-0.05: the joint's V-line with M-D02; upper outer edge R0.3"),
+                            ("F", "Plate thickness", "2.00", "+-0.05; flat within 0.5")]),
         "M-H01": dict(views=[(240.0, (30, 58), (-9, 8)), (90.0, (30, 58), (-9, 8)), (30.0, (30, 58), (-9, 8)),
                              (("z", -2.0, "Cut at z -2 seen from above: annulus windows, corners R%.1f" % P["hub_window_R"]), (22, 46), (8, 32))],
                       plan=True, qty=2, colour="black", gate=True,
@@ -488,12 +534,7 @@ def drawing(pn, parts_by_pn, spec, frames=None):
     if pn in ("M-H01", "M-H02"):
         notes.append("Custom thread M87.6 x 1.5, external 6g / internal 6H, pitch diameter reduced (external) / enlarged (internal) by 0.10 mm before anodising. "
                      "Please confirm you can thread-mill this diameter and pitch. Type II anodise, not hardcoat. Thread grease on assembly: silicone-free PTFE.")
-    if pn == "M-D02":
-        notes.append("The band (gland wall, 12 webs, outer wall) is one machined body. It replaces the 12 round posts of issue A: no upright corner is "
-                     "sharper than R2.65 and no pocket is deeper than 1.6 x its width. Wall 1.2 x 8.48 high twice: please keep them flat and unbent "
-                     "(no bead blasting).")
-        notes.append("Fit with M-D05: the top ring's outside and this band's outside are both dia 304.00 +-0.05 and both carry 0.3 x 45 at the joint, "
-                     "so that the two parts read as one band with an even V-line.")
+    notes += rim_notes(pn)                                 # M-D02, M-D05: drawing issue C (round r4)
     if pn == "M-H02":
         notes.append("CAD corrections L-1 (the spokes rise into the underside outboard of r 43.95) and L-2 (the lumps' holes go on through the thread) are in the STEP file.")
         notes.append("The L-slots in the STEP file are the volumes the cutters sweep (keyseat cutter dia %.1f x %.1f, entry end mill R1.1): "

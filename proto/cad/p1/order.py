@@ -39,13 +39,15 @@ PARTS = [
      "each within dia 0.05 of its true position, same set-up as the channel and the 12 bays; 12 x countersink 90 +-1 deg to dia 6.8 +0.1/0 from the "
      "underside, each concentric with its hole within 0.05 (pick the part up on the holes after turning it over). Channel faces dia 291.00 and "
      "dia 301.60, each +-0.05, concentric with the outside dia 304.00 within 0.05. 12 bays: floor (pad) 1.25 0/-0.10 above the web top, round end "
-     "R2.65 centred 1.10 before each hole, TOP EDGES OF EACH BAY 0.5 x 45 +0.1/0; 12 stop webs 2.5 +-0.2. This part and M-D05 are a pair: before "
-     "shipping, M-D05 must drop into the channel with its 12 bosses and turn to the stop. Please add one anodised offcut about 40 x 40 from the same "
-     "batch. Web 1.2 over dia 329: please confirm before machining. "
+     "R2.65 centred 1.10 before each hole, TOP EDGES OF EACH BAY 0.5 x 45 +0.1/0; 12 stop webs 2.5 +-0.2, the bay face's top edge 0.7 x 45 +0.1/0 "
+     "at its middle, running out to the bay's 0.5 at 80 deg either side. Deburr: break the pad steps and the hole mouths on the pads 0.1 to 0.2. "
+     "This part and M-D05 are a PAIR: both screw circles dia 296.30 +-0.05, not negotiable (if you cannot hold it, measure both circles and send "
+     "the values with the parts); before shipping, M-D05 must drop into the channel with its 12 bosses and turn to the stop. Please add one "
+     "anodised offcut about 40 x 40 from the same batch. Web 1.2 over dia 329: please confirm before machining. "
      "Underside flat within 0.3 when pressed down (ISO 10579-NR). Two walls 1.2 thick x 8.48 high with 12 pockets 5.3 wide between them "
-     "(ends R2.65, cutter dia 5 or less): please confirm. The tops of both walls and of the 12 webs are ONE plane, 8.48 +-0.05 above the web. "
+     "(ends R2.65, cutter dia 5 or less): please confirm. The tops of both walls and of the 12 stop webs are ONE plane, 8.48 +-0.05 above the web. "
      "Band outside dia 304.00 +-0.05: it must be flush with the top ring M-D05. The 12 breather slots 3.0 x 0.3 across the outer wall's top are "
-     "intended: please keep them (drawing issue B, 29 Nov 2026).",
+     "intended: please keep them (drawing issue C, round r4, 30 Nov 2026).",
      ["Look: bright satin anodise, not grey-blasted; web not bent or dished. The band is closed all round on the outside: no posts, no openings, "
       "only 12 small breather slots (3 mm wide) at its top edge. Root to the brim rounded, brim edge rounded.",
       "Ruler: outside about 329 across; the band about 304 across and 8.5 high above the brim.",
@@ -60,7 +62,8 @@ PARTS = [
      "15 deg + 12 x 30 deg, each within dia 0.05, ROOT RADIUS R0.5 +0.1/0 ALL ROUND, end chamfer 0.3 x 45. 12 x M3-6H blind at the centre of each "
      "boss: FULL THREAD 6.5 MIN; tap drill dia 2.5 118 deg, its full diameter 0.30 MAX past the plate's underside, or flat-bottomed dia 2.5 0.90 MAX; "
      "0.85 MIN of solid metal under the top face; thread mill or bottoming tap, TAPER AND PLUG TAPS NOT ACCEPTABLE; lead-in 0.4 x 45; please confirm "
-     "the method in the quote. Rinse the blind holes after anodising; gauge the threads after anodising: an M3 x 8 flat-head screw runs in by hand "
+     "the method in the quote, and that the least wall of 0.80 round the thread (boss 4.75, thread major dia 3.10) is fine. This part and M-D02 "
+     "are a PAIR: both screw circles dia 296.30 +-0.05, not negotiable (if you cannot hold it, measure both circles and send the values). Rinse the blind holes after anodising; gauge the threads after anodising: an M3 x 8 flat-head screw runs in by hand "
      "until its head touches the boss end, at every boss. Outside dia 304.00 +-0.05: flush with the band of the seat ring M-D02; lower outer edge "
      "0.3 x 45. Rough both faces before finishing either.",
      ["Look: flat, no blasting; the top face has no hole, no mark, no dimple over the twelve bosses; a small even chamfer on the lower outer edge.",
