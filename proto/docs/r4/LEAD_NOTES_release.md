@@ -22,7 +22,8 @@ packages' final hand-over notes win where they say something newer. Rulings are 
 5. Quantities that differ from "one per lid": head base M-G01 x 2 (10.35 item 7), latch bolt M-G09 x 2, practice block
    M-X10 x 2, screw caps M-F05 x 8 (four fitted, four spare), plunger plugs with spares as their hand-over says, three
    cartridges' worth of cartridge parts (frame M-C10 and what its hand-over lists).
-6. The pictures the founder will look at first: the lower lid alone from above (the three lock blocks must read as part
+6. Colours of the cartridge in the STEP (cart check finding 6): frame M-C10 and grid M-C11 natural grey (10.29), the pack white, the lip G11 and the carbon in their true colours.
+7. The pictures the founder will look at first: the lower lid alone from above (the three lock blocks must read as part
    of the hub, not as tabs), the fresh-air inlet from glass level, the rim from above and from a low angle (no screw),
    the head from above lit and unlit, the head's left side (the dia 2.0 release pinhole), the open USB port from five
    directions, the whole lid from below through the glass (no bright screw head: 10.37 item 10).

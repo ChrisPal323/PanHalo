@@ -183,3 +183,5 @@ the joint definition asked for (risk R9): the joint's sweep J5 should see it (it
 ## The lead's rulings on the audit and on section 3 (30 November, 22:26 UTC)
 
 The corrections engineer follows `proto/PROTO_BRIEF.md` section **10.39**: the cap's thin neck and roof are brought to 0.8 mm by metal on the outside only (CG-1); the finger tabs' outer root is R0.5 with the tab moved 0.5 mm inward (CG-4); the lead-in stays as modelled; the frame's crescent slivers and the comb's cracks go; how to treat the independent check's findings is item 7.
+
+Added 23:10 UTC: brief 10.39 items 8 to 11 rule on the independent check: tabs 20 long with the arc face at r 69.4 and R0.5; the open strips at the web notches are closed (model and making procedure); the plenum sections with the clean beads are accepted in writing and counted in rows K12; the cap's drawing tolerances the chimney bore.
