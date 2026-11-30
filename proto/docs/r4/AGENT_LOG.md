@@ -148,3 +148,4 @@
 - 20:55 M-head model: started; reading HANDOFF, brief 10.12+, R4_head rev B, light-port rev B, closing note
 - 20:56 B-parts-list head board r4: started (brief 10.31.7, 10.35.2 and .5 for M-E01: r4 parts list, white mask order, board model colours); next: read the board files
 - 21:00 M-cart model: r4_checks_cart.py written (K1-K33, overlaps vs every lower-lid part, 12-angle sweep, lift-out sweep, lead-in, hook band, tools); STEP round trip lid_cartridge lid_basket + 4 tools: 16 parts 0 FAILED; tab outer root left sharp (K10); checks and after pictures running
+- 21:00 B-parts-list head board r4: r4 parts list fab/P1_M-E01_head-board_bom_jlc_r4.csv (18 white LEDs, 18 x 33 ohm; 41 -> 38 lines, 121 parts, no new number; SW1 unchanged) and R4_PARTS_LIST_CHANGE.md committed; next: order sheet, README, white mask
