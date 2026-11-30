@@ -283,3 +283,16 @@ Full-run rows (`out/r4_checks_joint.txt`): see 9.6.
 twist-lock, fresh-air inlet and drum columns"), `order.py` rows M-H01, M-S01, M-FW01, M-F02 (now JLCCNC, turned aluminium, 2), M-F04 (new, 6),
 M-X10 (new, 2), M-T01; drawing specs `lid_drawings.py` (M-H01, M-X06a), `puck_drawings.py` (M-S01 flanged, M-F02 new); drawings regenerated
 for these four and looked at (one page each). `order.py` was not run (it writes every sheet; integration).
+
+### 9.6 Check runs after the corrections
+
+- Full run 1 (`r4_checks_joint.py`, sweep, keying and 45 neighbour parts): 101 rows, 2 FAILED, both answered since:
+  J5 (sweep) 0.18 mm3 with the drum locked and pressed down 0.4: the definition's R1.0 under the ring beam at each stop block met the
+  lug's top corner once the lug's flank edges became R0.3 (F3). The beam stands 0.40 over the lug's top, so that round is now **R0.40**
+  (it ends level with the lug's top): 0.012 mm3 left at that position (the beam landing on the lug tops, as J6c intends), 0.000 locked.
+  J25a: the nearest point to the wheel is the r3 key and crush ribs at the opening (r 26.2, z 25.50): 1.400, r3's own figure; the row now
+  states it and the skin (r3 relief) separately.
+- Quick run 2 after these two changes: 75 rows, 0 FAILED. STEP round trip of `puck_drum` re-run: 8 parts, 0 FAILED.
+- Full run 2: see the last lines of `out/r4_checks_joint.txt` (written when it ends; the result is also in the AGENT_LOG line of F-joint).
+- Keying J7/J8: set down only at 28-32 deg from locked; J10/J11: plunger 0.0875, ball 0.59 / 0.71; J6a-c controls hold; JN: 0 overlap
+  with every part of the package's modules and the neighbours (allowed pairs listed in the rows).

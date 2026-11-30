@@ -118,8 +118,8 @@ R3_CHANGED = dict(
 
 # ---------------------------------------------------------------- added by the model engineer (not in the definition's block)
 MODEL = dict(
-    # head collar: M3 inserts for the head's base [R4_head.md section 7; brief 10.31 item 6]. R4_head_closing.md did not exist
-    # when this was modelled (30 Nov, 21:00): to be looked at again when the head definition is closed
+    # head collar: M3 inserts for the head's base [R4_head.md section 7; brief 10.31 item 6]. Checked again by F-joint (1 Dec):
+    # R4_head.md is revision B, closed, and R4_head_closing.md changes nothing at the collar: as modelled
     collar_inserts=dict(xy=(16.0, 26.5), pn="94459A130", hole=(4.0, 5.0), z_top=37.0, lobe_bottom_z=30.8),
     # hub spanner M-X06a (laser-cut 304, 2.0) stepped notches [R4_joint 8.3; review F13]: inner step from 11 deg clockwise to
     # 15 deg counter-clockwise of each block's centre between r 44 and r 51.8; outer step 17 deg wide (23 at the key) to r 59.3

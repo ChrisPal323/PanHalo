@@ -185,3 +185,8 @@
 - New: M-G09 bolt, M-G08 window segments, BP-71 M2 inserts, BP-59 tray screws 92125A052; M-G01 foot/keys/guide/shroud (order 2), M-G02 coned helical pockets, slots, grip grooves; M-G03 TPU; M-G06 tray (18 baffles); M-G07 tongue cover. 16 parts valid, STEP round trip 0 FAILED.
 - Light (10.35): all 18 white, baffles 5.0 long, even window: about 1.9 to 1 right/left, 2.9 to 1 front (D14 at 249 deg) (est., docs/r4/head/light_mc_six_white.py).
 - Open: bolt release as defined does not push the bolt (HEAD-M12c), tray plate pads not drawn, radii, LP-16 ray test; shared-file changes in docs/r4/HANDOVER_head.md section 5.
+### 1 Dec 2026, round r4, twist-lock corrections (F-joint)
+- joint_check F1-F11 and audit JP-1..JP-11 corrected per brief 10.36/10.37: crush ribs on the column barrels (no play), stop faces 9.4 mm2, plugs grip, walls 0.8/1.0, hub without flakes/slits/sharp upright corners, R1.0 stop-block corners, M-X10 practice block, spanner on the flange.
+- r4_checks_joint.py: quick 75 rows 0 FAILED; full run 1 101 rows 2 FAILED (both fixed, see HANDOVER_joint 9.6); STEP round trip 19 + 2 parts 0 FAILED; pictures review/r4_png/joint_fix_*.
+- Docs: PARTS_LID/PARTS_PUCK sections, INTERFACES 'Round r4: twist-lock...', order rows (M-F02 now turned Al, M-F04, M-X10 new), drawings M-H01, M-F02, M-S01, M-X06a.
+- For the lead: F2 skin stress 8.9-16.4 MPa est. (limit 12) with 10.36's +0.3; F12 column screw seen from below not changed (options in HANDOVER_joint 9.4).
