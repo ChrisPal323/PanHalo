@@ -130,3 +130,4 @@
 - 20:25 F-rim corrections and documents: started; reading HANDOFF, brief 10.12+, rim_check.md, rim_geometry_audit.md, HANDOVER_rim.md
 - 20:28 closing revision head: light recomputed with the white mask (light_mc_closing.py: 10.31.8 design 3.1 to 1, 5.8 with the real translucent baffles); closure redesign under way; next: params, calc, sweep, definitions, closing file
 - 20:28 closing revision cart: R4_cartridge.md and R4_cartridge_use.md at Revision B (closed); pictures of the finished cartridge re-rendering; next: R4_cart_closing.md
+- 20:29 M-joint model: hub M-H01 r4 built (3 blocks, lugs 3.0, ramps, detents, relieved top, register dia 72.50, ribs z 0.9, rounds R1.0/R1.5/R3.0 made; 36.5 g; one valid solid) and G1 black to r 53.7; params_r4_joint.py; next: drum top M-T01

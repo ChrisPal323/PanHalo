@@ -33,7 +33,7 @@ import cadquery as cq  # noqa: E402
 from cadquery import Vector as V  # noqa: E402
 
 from bought import hardware  # noqa: E402
-from lib import Part, Profile, box, common_volume, compound, cut_all, cylinder, fuse_all, polar_xy, rect_profile, rot, sector  # noqa: E402
+from lib import Part, Profile, box, common_volume, compound, cut_all, cylinder, fuse_all, polar_xy, rect_profile, ring, rot, sector  # noqa: E402
 from lid_lib import arc_slot, stroke  # noqa: E402
 from params import GL_CZ, P, glass_top, glass_under  # noqa: E402
 
@@ -116,42 +116,241 @@ def _window_corners(hub, n, t, a0, rr0, rr1, z3):
     return out
 
 
+def build_hub_r3():
+    """The r3 hub (three thin lugs 1.2 thick), kept for 'before' comparisons only; not a part of r4."""
+    thread_major = P["thread"]["ext_major"][0] / 2
+    well_pr, sl_pr = hub_profiles(thread_major)
+    well, sleeve = well_pr.revolve(), sl_pr.revolve()
+    n, t, a0, (rr0, rr1), (_, rz1) = P["hub_rib"]
+    rz0, z3 = P["hub_rib_z0"], P["sleeve_R3_z"]
+    ribs = [rot(box(rr0 - 0.2, rr1 + 0.2, -t / 2, t / 2, rz0, z3 + 0.05).fuse(box(rr0 - 0.2, rr1 + 0.85, -t / 2, t / 2, z3, rz1)), a0 + 360.0 * i / n)
+            for i in range(n)]
+    lugs = [sector(P["lug_r"][0], P["lug_r"][1], P["lug_z"][0], P["lug_z"][1], a, P["lug_w_deg"]) for a in P["lug_angles"]]
+    hub = _window_corners(fuse_all(sleeve, [well] + ribs), n, t, a0, rr0, rr1, z3)
+    return fuse_all(hub, lugs)
+
+
+# ============================================================================================ hub M-H01, round r4 (R4_joint.md rev B 2.1)
+J = P["r4_joint"]
+
+
+def flange_top_r4(r):
+    """Top of the r4 hub between the blocks (milled relief, R4_joint 2.1): z 3.70 to r 44.2, then (44.9, 3.00), (51.0, 1.23), (54.0, 0.27)."""
+    pts = sorted(J["flange_relief"])
+    if r <= pts[0][0]:
+        return P["hub_top_z"]
+    for (r0, z0), (r1, z1) in zip(pts[:-1], pts[1:]):
+        if r <= r1:
+            return z0 + (z1 - z0) * (r - r0) / (r1 - r0)
+    return pts[-1][1]
+
+
+def hub_profile_r4(thread_r):
+    """Sleeve-and-flange profile of the r4 hub: r3 below (thread, relief groove, spring groove, gasket cone to r 54.0); the flange's
+    edge at r 54.0 up to z -0.27 with a 0.8 x 45 deg chamfer (no lip, no slit); the relieved top between the blocks; the hub top
+    z 3.70 from r 44.2 inward; the partial R3 at the annulus mouth as r3. R1.0 on the relief's two corners."""
+    fu0, fu1 = P["hub_flange_under"]
+    ri, zb = P["sleeve_r_in"], P["sleeve_z_bot"]
+    rg, zg0, zg1 = P["relief_groove"][0] / 2, P["relief_groove"][1], P["relief_groove"][2]
+    gc, gw, gd = P["hub_spring_groove"]
+    R3, z3 = P["hub_step_R"], P["sleeve_R3_z"]
+    ztop = P["hub_top_z"]
+    r_meet = ri + R3 - sqrt(R3 ** 2 - (ztop - z3) ** 2)
+    cx = ri + R3
+    a_mid = (cx - sqrt(R3 ** 2 - (0.5 * (ztop - z3)) ** 2), z3 + 0.5 * (ztop - z3))
+    br, rel = J["base_ring"], J["flange_relief"]
+    s = Profile("r4 hub sleeve and flange")
+    s.pt(ri, zb)
+    s.pt(thread_r, zb)
+    s.pt(thread_r, zg0)
+    s.pt(rg, zg0)
+    s.pt(rg, zg1)
+    s.pt(gc - gw / 2, zg1)
+    s.pt(gc - gw / 2, zg1 + gd)
+    s.pt(gc + gw / 2, _cone(fu0, fu1, gc + gw / 2) + gd)
+    s.pt(gc + gw / 2, _cone(fu0, fu1, gc + gw / 2))
+    s.pt(br["r"], _cone(fu0, fu1, br["r"]))                 # gasket cone to the flange's edge r 54.0 (as r3)
+    s.pt(br["r"], br["face_z"][1])                          # upright face of the base ring
+    s.pt(br["r"] - br["chamfer"], flange_top_r4(br["r"] - br["chamfer"]))   # 0.8 x 45 deg chamfer
+    s.pt(rel[2][0], rel[2][1])                              # (51.0, 1.23)
+    s.pt(rel[1][0], rel[1][1], 1.0)                         # (44.9, 3.00), R1.0
+    s.pt(rel[0][0], rel[0][1], 1.0)                         # (44.2, 3.70), R1.0: end of the hub top plane
+    s.pt(r_meet, ztop)
+    s.arc(a_mid, (ri, z3))
+    return s
+
+
+def _sec(r0, r1, z0, z1, a0, a1):
+    return sector(r0, r1, z0, z1, 0.5 * (a0 + a1), a1 - a0)
+
+
+def _tongue_span(w):
+    t0, t1 = J["tongue_deg"]
+    return min(t0, -w / 2.0 - 0.0), t1          # 10 deg clockwise (11 at the 22 deg key block) to 14 deg counter-clockwise
+
+
+def _lug(a, w):
+    """The lug r 54.0 to 58.5, z 5.3 to 8.3 (3.00 thick), as wide as its block: lower outer edge 0.6 x 45, upper outer edge R1.5,
+    the two outer upright corners R1.0 in plan. Built square, corners rounded, then the top edge and the chamfer."""
+    l0, l1 = J["lug_r"]
+    z0, z1 = J["lug_z"]
+    lug = _sec(l0 - 0.05, l1, z0, z1, a - w / 2, a + w / 2)
+    made = []
+    for rad, pick, what in ((J["lug_corner_R"], lambda e, bb: bb.zlen > 2.9 and abs(sqrt(e.x ** 2 + e.y ** 2) - l1) < 0.01, "corners R1.0"),
+                            (J["lug_top_R"], lambda e, bb: bb.zmin > z1 - 0.01 and sqrt(e.x ** 2 + e.y ** 2) > l1 - 1.5, "top edge R1.5"),
+                            (J["lug_edge_chamfer"], lambda e, bb: bb.zmax < z0 + 0.01 and sqrt(e.x ** 2 + e.y ** 2) > l1 - 1.5, "lower edge 0.6")):
+        es = [ed for ed in lug.Edges() if pick(ed.positionAt(0.5), ed.BoundingBox())]
+        try:
+            f = lug.chamfer(rad, None, es) if what.startswith("lower") else lug.fillet(rad, es)
+            assert f.isValid() and len(f.Solids()) == 1
+            lug = f
+            made.append(what)
+        except Exception as ex:  # noqa
+            print("hub lug %.0f: %s refused (%s, %d edges)" % (a, what, type(ex).__name__, len(es)))
+    k = J["lug_root_R"] * (1 - cos(radians(45)))
+    rr = J["lug_root_R"]
+    root = Profile("lug root").pt(l0 - 0.05, z0 - rr).pt(l0, z0 - rr).arc((l0 + k, z0 - k), (l0 + rr, z0)).pt(l0 + rr, z0 + 0.05).pt(l0 - 0.05, z0 + 0.05)
+    return lug.fuse(root.revolve(w, a - w / 2)), made
+
+
+def _cove(theta, side, r0, r1, R, ztop):
+    """The round a dia 6 ball-nose leaves where a radial flank at angle theta meets the relieved flange top (block_foot_R),
+    from r0 to r1, on the flank's side 'side' (+1 = counter-clockwise of the flank). Cut off at ztop. Built segment by segment
+    of the relief's polyline as a straight oblique extrusion of the quarter-round section (the floor is sloped along r only)."""
+    br = J["base_ring"]
+    rc = br["r"] - br["chamfer"]                                   # 53.2: the edge chamfer begins
+
+    def floor(r):
+        return flange_top_r4(r) if r <= rc else flange_top_r4(rc) - (r - rc)
+    pts = sorted(set([r0, r1] + [p[0] for p in J["flange_relief"] if r0 < p[0] < r1] + ([rc] if r0 < rc < r1 else [])))
+    pieces = []
+    for ra, rb in zip(pts[:-1], pts[1:]):
+        za, zb = floor(ra), floor(rb)
+        w = cq.Workplane("YZ").workplane(offset=ra).moveTo(-0.02, za - 0.25).lineTo(R, za - 0.25).lineTo(R, za)\
+            .threePointArc((R - R * sin(radians(45)), za + R - R * cos(radians(45))), (0.0, za + R)).lineTo(-0.02, za + R).close().wires().val()
+        f = cq.Face.makeFromWires(w)
+        pieces.append(cq.Solid.extrudeLinear(f, V(rb - ra, 0, zb - za)))
+    c = pieces[0]
+    for p_ in pieces[1:]:
+        c = c.fuse(p_)
+    c = c.intersect(box(r0 - 1, r1 + 1, -R - 1, R + 1, -2.0, ztop)).intersect(cylinder(br["r"] + 0.3, -3.0, ztop + 1.0))   # trimmed to the base ring's face in build_hub
+    if side < 0:
+        c = c.mirror("XZ")
+    return c.rotate(V(0, 0, 0), V(0, 0, 1), theta)
+
+
+def hub_block(a, w):
+    """One block at angle a, width w (deg): tongue (the hub top plane z 3.70 carried out to the post), post r 51.6 to 54.0 (outer face
+    flush with the base ring's face), lug with its root R1.0 and edge rounds, the R3.0 rounds at the block's feet; and the cutters
+    of the ball ramp (one flat face, 9.4 deg) and of the detent (straight 15 deg flank, 1.5 long, 45 deg back face).
+    Returns (solid to fuse, cutters, the rounds that were made)."""
+    t0, t1 = J["tongue_r"]
+    s0, s1 = J["stem_r"]
+    ztr = P["hub_top_z"]
+    ta, tb = _tongue_span(w)
+    tongue = _sec(t0 - 0.5, 48.5, 1.9, ztr, a + ta, a + tb).fuse(_sec(48.5, t1 + 0.05, 0.95, ztr, a + ta, a + tb))
+    zf = J["base_ring"]["face_z"][1]
+    post = Profile("post").pt(s0, 0.4).pt(s1 - 0.6, zf).pt(s1, zf).pt(s1, J["lug_z"][1]).pt(s0, J["lug_z"][1]).revolve(w, a - w / 2)
+    lug, made = _lug(a, w)
+    R = J["block_foot_R"]
+    coves = []
+    try:
+        coves = [_cove(a - w / 2, -1, s0, s1, R, J["lug_z"][0] - 1.0), _cove(a + w / 2, +1, s0, s1, R, J["lug_z"][0] - 1.0),
+                 _cove(a + ta, -1, J["flange_relief"][1][0], t1, R, ztr)]
+        made.append("feet R3.0 (post flanks, clockwise tongue flank)")
+    except Exception as ex:  # noqa
+        print("hub block %.0f: feet R3.0 not made (%s)" % (a, ex))
+    solid = fuse_all(post, [tongue, lug] + coves)
+    cuts = []
+    d0, d1 = J["ramp_deg"]
+    rtk = J["track_r"]
+    y0, y1 = rtk * sin(radians(d0)), rtk * sin(radians(d1))
+    sl = (ztr - J["ramp_low_z"]) / (y1 - y0)
+    y2 = y1 + 4.0
+    wedge = cq.Solid.extrudeLinear(cq.Wire.makePolygon([V(38.0, y0, ztr), V(38.0, y2, ztr - sl * (y2 - y0)), V(38.0, y2, ztr + 0.6), V(38.0, y0, ztr + 0.6)], close=True),
+                                   [], V(16.0, 0, 0))
+    cuts.append(wedge.intersect(_sec(t0, t1 + 0.1, 0.0, ztr + 0.8, d0 - 0.5, tb + 0.6)).rotate(V(0, 0, 0), V(0, 0, 1), a))
+    dt = J["detent"]
+    lh = dt["flank_len"] * cos(radians(dt["flank_deg"]))
+    dp = dt["flank_len"] * sin(radians(dt["flank_deg"]))
+    y_top = dt["rest"]
+    y_bot = y_top - lh
+    y_back = y_bot - dp / tan(radians(dt["back_deg"]))
+    x0, x1 = dt["r"]
+    notch = cq.Solid.extrudeLinear(cq.Wire.makePolygon([V(x0, y_top, ztr), V(x0, y_bot, ztr - dp), V(x0, y_back, ztr), V(x0, y_back, ztr + 0.3), V(x0, y_top, ztr + 0.3)],
+                                                       close=True), [], V(x1 - x0, 0, 0))
+    cuts.append(notch.rotate(V(0, 0, 0), V(0, 0, 1), a))
+    return solid, cuts, made
+
+
+def _window_corners_r4(hub, n, t, a0, rr0, rr1):
+    """Corner radius R1.5 of the annulus windows where the r4 ribs (tops at z 0.9) meet the well and the bore: 4 upright edges a rib."""
+    R = P["hub_window_R"]
+    sel = []
+    for e in hub.Edges():
+        bb = e.BoundingBox()
+        if bb.zlen < 0.3 or bb.zmax > J["rib_top_z"] + 0.01:
+            continue
+        c = e.Center()
+        r = sqrt(c.x * c.x + c.y * c.y)
+        if not (abs(r - rr0) < 0.02 or abs(r - rr1) < 0.02):
+            continue
+        for i in range(n):
+            a = radians(a0 + 360.0 * i / n)
+            xl, yl = c.x * cos(a) + c.y * sin(a), -c.x * sin(a) + c.y * cos(a)
+            if xl > 0 and abs(abs(yl) - t / 2) < 1e-4:
+                sel.append(e)
+                break
+    assert len(sel) == 4 * n, "r4 hub: %d rib-root edges found, %d expected" % (len(sel), 4 * n)
+    out = hub.fillet(R, sel)
+    assert out.isValid() and len(out.Solids()) == 1, "r4 hub: window corner radius failed"
+    return out
+
+
 def build_hub():
+    """r4 hub M-H01 (R4_joint.md rev B 2.1): the r3 sleeve, thread, grooves, well, annulus windows and notches; three solid blocks
+    (tongue, post, lug 3.0 thick) at 90 (key, 22 deg), 205 and 330 deg; the top relieved between them; the base ring's edge at
+    r 54.0 with a 0.8 chamfer; the well rim turned to dia 72.50 as the pilot's register; the ribs' tops at z 0.9."""
     thread_major = P["thread"]["ext_major"][0] / 2         # 43.785: the turned blank (order geometry)
     thread_pitch = P["thread"]["ext_pitch"][0] / 2         # 43.245: interference envelope
-    parts_geo = {}
+    blocks, cuts, made = [], [], {}
+    for a, w in zip(J["lug_angles"], J["lug_w_deg"]):
+        b, c, m = hub_block(a, w)
+        blocks.append(b)
+        cuts += c
+        made[a] = m
+    reg = J["rim_reg"]
+    w0, w1 = P["well_r"]
+    regcut = Profile("register").pt(reg["d"] / 2.0, reg["z"][0]).pt(w1 + 0.3, reg["z"][0]).pt(w1 + 0.3, P["hub_top_z"] + 0.3)\
+        .pt(reg["d"] / 2.0 - reg["chamfer"] - 0.3, P["hub_top_z"] + 0.3).pt(reg["d"] / 2.0, P["hub_top_z"] - reg["chamfer"]).revolve()
+    n, t, a0, (rr0, rr1), _ = P["hub_rib"]
+    geo = {}
     for key, tr in (("order", thread_major), ("env", thread_pitch)):
-        well_pr, sl_pr = hub_profiles(tr)
-        well, sleeve = well_pr.revolve(), sl_pr.revolve()
-        n, t, a0, (rr0, rr1), (_, rz1) = P["hub_rib"]
-        rz0, z3 = P["hub_rib_z0"], P["sleeve_R3_z"]
-        # each rib: up to z 1.5 it ends in the sleeve's bore wall; above, it runs on into the flange behind the R3 mouth, so that it
-        # meets the mouth's surface with no crack (audit G-15). r 42.85 stays inside the neck (relief groove r 42.9)
-        ribs = [rot(box(rr0 - 0.2, rr1 + 0.2, -t / 2, t / 2, rz0, z3 + 0.05).fuse(box(rr0 - 0.2, rr1 + 0.85, -t / 2, t / 2, z3, rz1)), a0 + 360.0 * i / n)
-                for i in range(n)]
-        lugs = [sector(P["lug_r"][0], P["lug_r"][1], P["lug_z"][0], P["lug_z"][1], a, P["lug_w_deg"]) for a in P["lug_angles"]]
-        hub = fuse_all(sleeve, [well] + ribs)
-        hub = _window_corners(hub, n, t, a0, rr0, rr1, z3)
-        hub = fuse_all(hub, lugs)
+        well = rect_profile(w0, w1, P["well_z_bot"], P["hub_top_z"], name="hub well")
+        sl_pr = hub_profile_r4(tr)
+        ribs = [rot(box(rr0 - 0.2, rr1 + 0.2, -t / 2, t / 2, P["hub_rib_z0"], J["rib_top_z"]), a0 + 360.0 * i / n) for i in range(n)]
+        hub = fuse_all(sl_pr.revolve(), [well.revolve()] + ribs)
+        hub = _window_corners_r4(hub, n, t, a0, rr0, rr1)
+        hub = fuse_all(hub, blocks)
+        trim = ring(J["base_ring"]["r"], 60.0, -3.0, J["lug_z"][0] - J["lug_root_R"] - 0.01)   # the feet's rounds end flush with the base ring's face
+        hub = cut_all(hub, cuts + [regcut, trim], sequential=True)
         nw, nd = P["notch"]
         notches = [rot(box(P["sleeve_r_in"] - 0.5, tr + 0.5, -nw / 2, nw / 2, P["sleeve_z_bot"] - 0.5, P["sleeve_z_bot"] + nd), 360.0 * i / P["notch_n"])
                    for i in range(P["notch_n"])]
         hub = cut_all(hub, notches)
-        parts_geo[key] = (hub, [well_pr, sl_pr])
-    hub, profs = parts_geo["order"]
-    env = parts_geo["env"][0]
-    return Part("M-H01", "hub", "Hub: flange with 3 drum lugs, sleeve through the glass hole with the M87.6 x 1.5 thread, well dia 70.90, "
-                "6 ribs over the fresh-air annulus, 12 lock notches, spring groove", "lid", "CNC_AL",
-                "aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting", shape=hub, envelope=env, density=P["rho"]["AL"],
+        assert hub.isValid() and len(hub.Solids()) == 1, "r4 hub (%s) is not one valid solid" % key
+        geo[key] = (hub, [well, sl_pr])
+    hub, profs = geo["order"]
+    rounds = "; ".join("%d deg: %s" % (a, ", ".join(m)) for a, m in made.items())
+    return Part("M-H01", "hub", "Hub r4: flange with 3 solid blocks (tongue, post, lug 3.0 thick to dia 117; key block 22 deg at 90 deg, 16 deg at 205 and 330), "
+                "ball ramps and detent flanks, top relieved between the blocks, base ring dia 108 with 0.8 chamfer, well rim turned to dia 72.50 (pilot register), "
+                "sleeve through the glass hole with the M87.6 x 1.5 thread, 6 ribs (tops z 0.9), 12 lock notches, spring groove", "lid", "CNC_AL",
+                "aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting", shape=hub, envelope=geo["env"][0], density=P["rho"]["AL"],
                 profiles=profs, asm_step="L8", asm_dir=(0, 0, -1), asm_with="hub", level="real", owner="lid",
-                rules=dict(wall=min(0.88, 0.9), hole=0.0),
-                notes="Annulus windows between the ribs: corner radius R%.1f (cutter dia %.0f or less, 10.7 deep), also where the ribs meet the R3 mouth; "
-                      "rib underside z %.1f, level with the lock notches' roof. Spring groove under the flange: turned from below with a face-grooving tool. " % (
-                          P["hub_window_R"], 2 * P["hub_window_R"], P["hub_rib_z0"]) +
-                      "Thread M87.6 x 1.5 external: major 87.57 0/-0.24, pitch 86.49 0/-0.16, root 85.76 max (6g less 0.10 for anodising); "
-                      "fitted pair with M-H02. Well bore 70.90 +0.07/0. Hub top z 3.7 +-0.1. 'The space under the three lugs is a turned groove.' "
-                      "Partial R3 at the annulus mouth (tangent to the bore at z 1.5, meets the top at r %.2f): CAD reading of lid 4.3." % (
-                          P["sleeve_r_in"] + P["hub_step_R"] - sqrt(P["hub_step_R"] ** 2 - (P["hub_top_z"] - P["sleeve_R3_z"]) ** 2)))
+                rules=dict(wall=0.8, hole=0.0),
+                notes="R4_joint.md rev B 2.1 and 8.1. Lug underside 1.60 +-0.05 above the hub top; lug 3.00 +-0.05; register dia 72.50 0/-0.05 concentric "
+                      "with the thread within 0.05; ball track r 46.3-48.9 Ra 0.8; detent flank 15 +-1 deg. Rounds made: %s. "
+                      "Thread M87.6 x 1.5 external as r3 (fitted pair with M-H02). Bar stock dia 120 x 17." % rounds)
 
 
 # ============================================================================================ clamp nut M-H02
@@ -356,7 +555,7 @@ def nut_shift(t):
 
 # ============================================================================================ soft parts and the lock screw
 def build_g1():
-    r0, r1 = P["g1"][2]
+    r0, r1 = P["r4_joint"]["g1"]["r"]                     # r4: 50.0 to 53.7, its edge 0.3 inside the base ring's face [R4_joint 2.3, brief 10.32 item 4]
     fu0, fu1 = P["hub_flange_under"]
     rm = 0.5 * (r0 + r1)
     pr = Profile("G1")
@@ -423,8 +622,8 @@ def build(Pp=None):
                   notes="Thread M87.6 x 1.5 internal: minor 85.98 +0.30/0, pitch 86.73 +0.21/0 (6H plus 0.10); fitted pair with M-H01. "
                         "Modelled turned on %.0f deg (locked: lump %.0f on the notch at %.0f). Corrections L-1 (spokes joined to the "
                         "underside) and L-2 (lump holes on through the thread)." % (P["nut_rot"], a_nut, a_hub)),
-             Part("G1", "hub-gasket", "Hub gasket G1: 1.6 silicone (BP-08) r 50 to 54, template C, squeezed to 1.5 under the hub flange", "lid",
-                  "CUT", "silicone rubber 232 C, FDA", shape=build_g1(), density=P["rho"]["SIL"], asm_step="L8", asm_with="hub",
+             Part("G1", "hub-gasket", "Hub gasket G1: 1.6 BLACK silicone sheet r 50.0 to 53.7 (edge 0.3 inside the hub's base ring), template C, squeezed to 1.5 under the hub flange", "lid",
+                  "CUT", "black silicone rubber sheet 1.6, 60 Shore A, 200 C (product UNCONFIRMED, R4_joint U8)", shape=build_g1(), density=P["rho"]["SIL"], asm_step="L8", asm_with="hub",
                   level="real", owner="lid", bought=True),
              Part("S7", "hub-spring-ring", "Spring ring S7: 2 x 3 silicone tube (BP-44), 302 mm, ends butted, in the groove under the hub flange, "
                   "squeezed 1.3", "lid", "CUT", "silicone tube 2 x 3", shape=build_s7(), density=P["rho"]["SIL"],
