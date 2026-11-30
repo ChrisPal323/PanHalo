@@ -110,3 +110,7 @@ M-C01:cap: 52 holes
    dia 0.800 at r 73.4 z -23.2, length 1.89, span 89 deg: 6 x at [34.3, 275.7, 274.3, 155.7, 154.3, 35.7]; occupied True ['M-K01:basket 0.01']
    dia 1.000 at r 35.8 z -10.3, length 1.00, span 88 deg: 6 x at [47.6, 52.4, 167.6, 172.4, 287.6, 292.4]; occupied False []
    dia 2.000 at r 32.8 z 7.0, length 2.50, span 97 deg: 6 x at [28.42, 41.58, 148.42, 161.58, 268.42, 281.58]; occupied False []
+M-C10:cartridge-frame: 8 holes
+   dia 1.000 at r 66.5 z -32.8, length 14.00, span 90 deg: 2 x at [275.0, 95.0]; occupied False []
+   dia 1.000 at r 66.7 z -26.0, length 10.00, span 282 deg: 6 x at [248.87, 1.13, 8.87, 121.13, 128.87, 241.13]; occupied True ['BP-05:pleat-pack 3.64']
+M-C11:cartridge-top-grid: 0 holes

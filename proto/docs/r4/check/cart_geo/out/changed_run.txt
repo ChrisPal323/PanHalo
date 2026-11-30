@@ -1,1 +1,14 @@
 == changed
+  BP-05:pleat-pack                   lid_cartridge r3 True  r4 True  symdiff 63613.7915 mm3, faces 278 -> 859, vol 41865.8 -> 48413.5, title changed True {'lost': {'mm3': 28533.052, 'z': (-31.03, -21.06), 'r': (0.54, 69.0)}, 'gained': {'mm3': 35080.74, 'z': (-32.0, -20.03), 'r': (0.54, 67.17)}}
+  BP-06:carbon-cloth-discs           lid_cartridge r3 False r4 True  NEW
+  BP-06:carbon-honeycomb             lid_cartridge r3 False r4 True  NEW
+  BP-06:carbon-plug                  lid_cartridge r3 True  r4 False DELETED
+  BP-28:mesh-sleeve                  lid_basket   r3 True  r4 True  symdiff 0.0 mm3, faces 4 -> 4, vol 2660.5 -> 2660.5, title changed False {}
+  G11:cartridge-lip                  lid_cartridge r3 False r4 True  NEW
+  G7:frame-band                      lid_cartridge r3 True  r4 False DELETED
+  G8:carbon-wrap                     lid_cartridge r3 True  r4 False DELETED
+  M-C01:cap                          lid_cartridge r3 True  r4 True  symdiff 61.6886 mm3, faces 222 -> 222, vol 28300.9 -> 28239.2, title changed True {'lost': {'mm3': 61.689, 'z': (7.25, 8.25), 'r': (34.67, 35.25)}}
+  M-C02:nozzle-ring                  lid_cartridge r3 True  r4 True  symdiff 0.0 mm3, faces 131 -> 131, vol 6168.4 -> 6168.4, title changed False {}
+  M-C04:filter-frame                 lid_cartridge r3 True  r4 False DELETED
+  M-C10:cartridge-frame              lid_cartridge r3 False r4 True  NEW
+  M-C11:cartridge-top-grid           lid_cartridge r3 False r4 True  NEW

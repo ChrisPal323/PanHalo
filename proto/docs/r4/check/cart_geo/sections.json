@@ -111,21 +111,21 @@
   "Section at 65 deg (a cup notch with the top grid's tab): frame (orange), top grid (blue), cloth (green), cap (dark)"
  ],
  [
-  "cg_s4_leadin_30deg",
+  "cg_s4_leadin_95deg",
   [
    [
     "M-C01:cap",
     "DARK"
    ]
   ],
-  30.0,
+  95.0,
   [
    31.0,
    37.0,
    3.0,
    9.0
   ],
-  "Section of the cap at 30 deg: chimney top with the 1.0 x 30 deg lead-in"
+  "Section of the cap at 95 deg (between the plug stops): chimney top with the 1.0 x 30 deg lead-in, land r 33.75-34.67"
  ],
  [
   "cg_s5_hookband_35deg",
@@ -195,5 +195,34 @@
    -20.5
   ],
   "Across the web notch at r 64.3 (5 deg): media cut ends at the notch (y = +-4.5), web (orange) 0.2 off"
+ ],
+ [
+  "cg_s6_cap_neck_100deg",
+  [
+   [
+    "M-C01:cap",
+    "DARK"
+   ],
+   [
+    "M-K01:basket",
+    "GREY"
+   ],
+   [
+    "M-C10:cartridge-frame",
+    "ORANGE"
+   ],
+   [
+    "G11:cartridge-lip",
+    "BLUE"
+   ]
+  ],
+  100.0,
+  [
+   68.0,
+   76.5,
+   -24.0,
+   -19.5
+  ],
+  "Section at 100 deg: the cap's shoulder ring joins its body through a neck 0.56 (r 70.85-71.2 at z -21.4 with R0.2 / R0.5)"
  ]
 ]

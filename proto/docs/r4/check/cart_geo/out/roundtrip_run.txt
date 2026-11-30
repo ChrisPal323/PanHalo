@@ -1,0 +1,27 @@
+== roundtrip
+  M-C01      cap                solids 1/1 valid True vol 28239.197 -> 28239.196 (0.00000 %) faces 222 -> 222 bbox 0.00000
+  M-C02      nozzle-ring        solids 1/1 valid True vol 6168.377 -> 6168.125 (-0.00409 %) faces 131 -> 131 bbox 0.00000
+  S4         ring-pads          solids 6/6 valid True vol 275.040 -> 275.040 (0.00000 %) faces 36 -> 36 bbox 0.00000
+  M-C10      cartridge-frame    solids 1/1 valid True vol 15058.793 -> 15058.785 (-0.00006 %) faces 232 -> 232 bbox 0.00000
+  M-C11      cartridge-top-grid solids 1/1 valid True vol 732.627 -> 732.627 (0.00000 %) faces 38 -> 38 bbox 0.00000
+  G11        cartridge-lip      solids 1/1 valid True vol 1247.137 -> 1247.137 (0.00000 %) faces 7 -> 7 bbox 0.00000
+  BP-05      pleat-pack         solids 1/1 valid True vol 48413.460 -> 48413.459 (0.00000 %) faces 859 -> 859 bbox 0.00000
+  BP-06      carbon-honeycomb   solids 1/1 valid True vol 49670.339 -> 49670.339 (0.00000 %) faces 3 -> 3 bbox 0.00000
+  BP-06      carbon-cloth-discs solids 2/2 valid True vol 3023.971 -> 3023.971 (0.00000 %) faces 6 -> 6 bbox 0.00000
+  S5         basket-cord        solids 1/1 valid True vol 1349.301 -> 1349.301 (0.00000 %) faces 1 -> 1 bbox 0.00000
+  M-K01      basket             solids 1/1 valid True vol 25251.994 -> 25251.994 (0.00000 %) faces 512 -> 512 bbox 0.00000
+  BP-28      mesh-sleeve        solids 1/1 valid True vol 2660.505 -> 2660.505 (0.00000 %) faces 4 -> 4 bbox 0.00000
+  M-X03A     template-A         solids 1/1 valid True vol 52136.128 -> 52136.128 (0.00000 %) faces 6 -> 6 bbox 0.00000
+  M-X03B     template-B         solids 1/1 valid True vol 14470.286 -> 14470.286 (0.00000 %) faces 6 -> 6 bbox 0.00000
+  M-X03C     template-C         solids 1/1 valid True vol 1960.354 -> 1960.354 (0.00000 %) faces 4 -> 4 bbox 0.00000
+  M-X03D     template-D         solids 1/1 valid True vol 7988.395 -> 7988.395 (0.00000 %) faces 6 -> 6 bbox 0.00000
+  M-X03E     template-E         solids 1/1 valid True vol 4063.863 -> 4063.863 (0.00000 %) faces 150 -> 150 bbox 0.00000
+  M-X06a     hub-spanner        solids 1/1 valid True vol 14044.250 -> 14044.250 (0.00000 %) faces 82 -> 82 bbox 0.00000
+  M-X06b     nut-key            solids 1/1 valid True vol 18471.609 -> 18471.609 (0.00000 %) faces 46 -> 46 bbox 0.00000
+  M-X02a     press-female       solids 1/1 valid True vol 264937.655 -> 264937.655 (0.00000 %) faces 214 -> 214 bbox 0.00000
+  M-X02b     press-male         solids 1/1 valid True vol 262475.736 -> 262475.736 (0.00000 %) faces 208 -> 208 bbox 0.00000
+  M-X02c     press-holding-comb solids 1/1 valid True vol 8885.611 -> 8885.611 (0.00000 %) faces 635 -> 635 bbox 0.00000
+  M-X01      disc-guide         solids 1/1 valid True vol 41974.265 -> 41974.265 (0.00000 %) faces 22 -> 22 bbox 0.00000
+  M-X08      lip-template       solids 1/1 valid True vol 4204.040 -> 4204.040 (0.00000 %) faces 4 -> 4 bbox 0.00000
+  M-X09      potting-stand      solids 1/1 valid True vol 73950.578 -> 73950.578 (0.00000 %) faces 7 -> 7 bbox 0.00000
+== roundtrip done in 48 s
