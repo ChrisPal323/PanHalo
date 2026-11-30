@@ -160,7 +160,7 @@ overlap cannot shrink under load. What stays thin: the 0.8 skin outside the pock
 | Lip | The pad's bottom band under the pocket, r 37.7 to 40.0. Its top: a **cone falling 20 degrees outward** (0.42 lower at r 38.85 than at r 37.7), and a helix rising 0.05 mm per degree: **z 41.3 at r 37.7 at the entry, 41.9 at the stop** |
 | Key stop gap | With the bolt on its closing flank, each key's flank stands **0.3 mm** (at r 38.3) short of its stop wall (4.0 of solid pad) |
 | **Latch pad** | Wall thickened to r 37.7 from **171.5 to 197.5 degrees** (locked), z 39.0 to 50.7 with the same lead-out. A 45 degree chamfer 1.0 on its bottom inner edge (it pushes the bolt in when the cap is lowered). **Bolt slot** at 180 degrees: **5.3 wide** (0.15 a side), r 37.7 to 39.2 (0.8 skin), z 40.2 to 50.1 |
-| USB relief | The bore cut back to **r 38.9** (wall 1.1) from 99.8 to 110 degrees (locked), from the wall's bottom (z 39.0) to z 51.2: the strip of wall that passes the socket's nose while the cap is lowered and turned |
+| USB relief | The bore cut back to **r 38.9** (wall 1.1) from 94 to 110 degrees (locked), from the wall's bottom (z 39.0) to z 51.2, opening into the plug opening: the strip of wall that passes the socket's nose while the cap is lowered and turned (the anchor recess, 0.5 deep, lies inside it where they meet) |
 | Radii | R0.5 where the lip's top meets the pocket floor, in every pocket corner and at the slot's flanks. 0.5 x 45 degree lead-in on every pad's bottom inner edge |
 
 Clearances for MJF (assembly fits, used a few times in the product's life): pad to board 0.4; pad to rim wall 0.3;
@@ -430,7 +430,7 @@ answers a review finding so that it cannot come back.
 | HEAD-M27 | Shadow line: cap's bottom edge to the foot's top, all round | 0.50 +-0.02 |
 | HEAD-M28 | Foot: thickness outside r 35.6; under the capillary groove | 2.0; 1.5 or more |
 | HEAD-M29 | Combined sweep with the light and port parts: cap with window segments, cover and strap, against the shroud, tray, board (general review 4) | 0.30 or more (pads to the shroud 0.45 or more) |
-| HEAD-M30 | Cap's bore to the USB socket's nose over the whole turn, board slid 0.2 back | 0.40 or more (physics F5) |
+| HEAD-M30 | Cap's bore to the USB socket's nose while the cap is lowered and turned, board slid 0.2 back | 0.40 or more (physics F5) |
 | HEAD-M31 | Spreader plate and silicone ring to the bolt's guide | 0.50 or more (general review 11) |
 | HEAD-M32 | Rim wall: present on every arc where no key, post, guide or shroud stands, z 38.5 to 44.5, except -33 to +33 degrees; to the pack 0.3 or more (hands review 3) | yes |
 | HEAD-M33 | Cone angle of key underside and lip top; key's tip lower than its root | 20 +-1 degrees; 0.42 +-0.03 |
@@ -491,8 +491,8 @@ coloured water wiped along the shadow line does not reach the floor (hands revie
 4. **Pads near the port:** the pad of the key at 54.5 degrees ends at 75.4 degrees locked (end wall 1.7): 0.48 from the
    shroud's side face.
 5. **Foil tape** only under the plate over the light chambers, not where it rests on pads.
-6. **The USB relief** (r 38.9, 99.8 to 110 degrees, z 39.0 to 51.2) lies outside x 6.5: it does not reach the strap
-   notch or the anchor recess (x -4.5 to 4.5).
+6. **The USB relief** (r 38.9, 94 to 110 degrees, z 39.0 to 51.2) starts at x 2.7: clear of the strap notch (x -2.2 to
+   2.2); where it meets the anchor recess (x up to 4.5, r 39.0) the recess is the deeper of the two.
 7. **Plate underside** flat at z 53.6 everywhere.
 
 ### 10.8 Questions of revision A: settled

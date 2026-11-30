@@ -243,16 +243,17 @@ the light (2.6 % is all there is).
 
 ## A6. Holding, printing, bench test
 
-**Tray M-G06.** One closed ring: hoop, three chambers, four lugs, and the pads for the top plate on spokes (their
-places come from the mechanics definition: request M-5). It is located by its four countersunk holes on the four M2
-flat-head screws (the countersinks centre it within about 0.1) and held by them together with the board (lug 1.3 +
-board 1.0, so 3.7 mm of thread in the insert, as the baseline). Printed flat, floor on the bed, 0.2 layers, no
-supports; baffles are 0.6 wide (one wide bead or two thin ones). 0.33 cm3, 0.4 g.
+**Tray M-G06.** One closed ring: hoop, three chambers (inner wall, end walls, baffles, floor strips; no floor: the
+white mask is the floor), four lugs, and the 20 + 12 pads for the top plate on spokes (`mech_tray_pads.json`). It is
+located by its four countersunk holes on the four M2 flat-head screws (the countersinks centre it within about 0.1) and
+held by them together with the board (lug 1.3 + board 1.0, so 3.7 mm of thread in the insert). Printed flat, hoop,
+strips and spokes on the bed, 0.2 layers, no supports; baffles are 0.6 wide (one wide bead or two thin ones). Printed
+three times, with pad tops at z 53.4, 53.6 and 53.8 (select fit, mechanics 3.7). About 0.3 g each.
 
 **Window segments M-G08.** Each goes into its slot from inside the cap, before the cap goes on the head. It stops on
 the slot's two 45 degree ends, 0.1 under flush. Two crush ribs (0.1 proud) on each long side grip the slot's lips.
-Once the cap is on, the tray's floor and baffles stand 0.3 behind it: it cannot come out of its slot (it would need
-1.6 mm). Not glued. Printed with the chamfer face down on a textured bed sheet (that face is the one seen), 0.15
+Once the cap is on, the tray's baffles and end walls stand 0.3 behind it: it cannot come out of its slot (it would need
+1.6 mm), and it carries the plate's edge to the wall in compression. Not glued. Printed with the chamfer face down on a textured bed sheet (that face is the one seen), 0.15
 layers, no supports. Keyed by shape: only the right way fits (the flat outer face is narrower than the inner).
 
 **Bench test with a phone torch (before the cap is ordered: it gates the slot's look and the leaks, not the evenness):**
@@ -484,7 +485,7 @@ and latch (mechanics). The check must be repeated on the exported r4 solids (che
 | LP-11 | Opening to the plug body 12.35 x 6.5 seated (face at y 38.5) | 0.35 or more all round |
 | LP-12 | Cover closed: nothing of M-G07 inside r 38.5; outer face and tongue under flush | 0 inside; 0.05 to 0.15 |
 | LP-13 | Shroud window to the socket's shell: sides, below / above | 0.10 to 0.20 / 0.05 to 0.10 |
-| LP-14 | Shroud to the cap's bore at every angle of the turn; socket nose to the bore while the cap is lowered and turned (with the mechanics' relief r 38.9 from z 39.0 to 51.2) | 0.30 or more; 0.40 or more |
+| LP-14 | Shroud to the cap's bore at every angle of the turn; socket nose to the bore while the cap is lowered and turned (with the mechanics' relief r 38.9, 94 to 110 degrees, z 39.0 to 51.2) | 0.30 or more; 0.40 or more |
 | LP-15 | Board lowered 1.2 mm forward and slid back in 0.3 steps: overlap with base (r4: posts, keys, rim wall, bolt guide), pack, wires, shroud | 0 at every step |
 | LP-16 | Ray-cast of B3 on the exported STEP solids (25 directions, 0.2 grid) | only cap, shroud, base, socket met; the board's underside through the two slits beside the shell on 0.1 % of the lines or less |
 | LP-17 | Wall left behind the anchor recess; under the strap notch | 1.0 or more |

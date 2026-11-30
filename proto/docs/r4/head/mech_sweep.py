@@ -117,6 +117,8 @@ board_disc = ring(0, H["board_r"], *H["board_z"])          # proxy for the bare 
 print("components tested one by one:", len(comps), "of", len(subs), "(the rest lie inside r 36.0 and below z 52.5)", flush=True)
 obst = dict(board_disc=[("board", board_disc)], components=comps, pack=[("pack", pack)], base=[("base", base_sweep)], tray_envelope=[("tray", tray)])
 steps = [(dz, -T) for dz in (17, 15, 13, 11, 9, 7, 5, 4, 3, 2, 1.5, 1.0, 0.6, 0.3, 0.0)] + [(0.0, -T + i) for i in range(1, int(T) + 1)]
+QUICK = os.environ.get("HEAD_SWEEP_QUICK") == "1"          # only the static and socket checks (the full sweep takes about 15 min)
+if QUICK: steps = []
 rows, worst = [], {k: (9e9, None, None) for k in obst}
 print("  dz   turn | " + " | ".join("%-14s" % k for k in obst), flush=True)
 for dz, ang in steps:
@@ -165,6 +167,8 @@ print("LOCKED cap to the base (foot, rim wall, keys): %.3f mm" % d_rw, flush=Tru
 lug = sector(36.0, 38.5, 45.0 - mm2deg(7.0), 45.0 + mm2deg(7.0), 35.5, 37.0)
 vb = max(vol_common(moved(lug, dz, 0.0), board_disc) for dz in (15.0, 14.5, 14.0))
 print("BASELINE lug (r 36.0 to 38.5, 14 long) passing the board's level: overlap %.1f mm3 (radial 37.3 - 36.0 = 1.3 mm)" % vb)
+if QUICK:
+    print("QUICK run: sweep steps skipped; static and socket checks above"); sys.exit(0)
 json.dump(dict(revision="B", static_base_to_board=round(d_bp[0], 3), static_nearest=d_bp[1], base_to_pack=round(d_pack, 3), cap_to_bolt_locked=round(d_slot, 3),
                cap_to_shroud_locked=round(d_cs, 3), cap_to_base_locked=round(d_rw, 3),
                cap_to_J4=round(d_j4, 3), steps=rows, worst={k: dict(min_dist=round(v[0], 3), at=v[1], nearest=v[2]) for k, v in worst.items()}, button=bt, button_other=d_o,

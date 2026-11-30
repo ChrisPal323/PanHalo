@@ -11,10 +11,12 @@ measure) and adds only what the closing revision changes:
   that reaches z 51.9 outside the board's edge (r 37.3) falls into the head and is lost;
 - the window's thickness is what the slot really gives: t = (92.26 - r - z) / sqrt 2 at the point where light enters
   (outer face r + z = 92.26, 0.1 under the chamfer), and never more than the grading asks for;
-- CLOSING DESIGN: no baffles on the tray. Instead the window segment itself reaches in to r 36.9 in front of each white
-  LED (a "thick block", 6.0 mm along the ring, z 52.2 to 53.5, turning with the cap), so that every ray from a white LED
-  towards the band crosses 1.3 to 2.2 mm of white PETG; at the amber and red LEDs the window is pocketed to 0.30 mm
-  (two 0.15 layers) with a cosine ramp of +-12 degrees.
+- light passing THROUGH the 0.6 mm white PETG baffles (both earlier models took them as opaque): T 0.29 by the same
+  Kubelka-Munk constants, re-emitted diffusely from the baffle's other face;
+- walls and baffles to z 53.4 (0.1 under the foil) instead of 53.2; dips at the amber and red LEDs with a +-12 deg ramp;
+- variants tried: thick window blocks in front of the whites (mode "blocks") and black shutters of the cap in front of
+  them (mode "shutter"); both are worse or over-correct. light_mc_tune.py tunes the dips with foil-backed baffles.
+Revision B's design is case S1 / T7 (plain baffles to 53.4, real slot, dips 0.45 to 0.60), tuned on the real board.
 The four white LEDs of a group share one 10 mA port (board DESIGN.md H): their currents are spread as in the review
 (Vf +-0.05 V within one reel, est., 68 ohm per branch at 2.5 mA, 136 ohm-equivalent spread halving at 5 mA).
 Everything here is an estimate: a ratio study, not a photometric prediction."""

@@ -29,7 +29,7 @@ R4_HEAD = dict(
     cap_chamfer=2.2,             # 45 deg chamfer of the top outer edge (the window slots in it: light definition)
     cap_edge_R=0.3,              # edge break on the wall's bottom outer edge
     pass_r=37.7,                 # NOTHING of the cap below z 51.9 comes inside this radius (0.4 clear of the board)
-    usb_relief=(38.9, 99.8, 110.0, 39.0, 51.2),   # B: relief in the cap's bore over the arc that passes the socket's nose while the cap is lowered and turned: r, from deg, to deg (locked), z from (the wall's bottom), z to (physics F5)
+    usb_relief=(38.9, 94.0, 110.0, 39.0, 51.2),   # B: relief in the cap's bore over the strip that passes the socket's nose while the cap is lowered and turned: r, from deg, to deg (locked), z from (the wall's bottom), z to; it opens into the plug opening (80.2 to 99.8 deg, z 45.6 to 52.9); wall 1.1 behind it (physics F5)
     # ---- closure: 4 keys on the base, 4 pads with L-pockets in the cap's wall
     turn_deg=12.0,               # cap turn from "dropped on" to "locked"
     turn_dir="counter-clockwise to lock, seen from above (the drum locks clockwise)",
