@@ -23,7 +23,7 @@ Places are (r mm from the lid's axis, angle deg, z mm; z 0 = glass top at r 46),
 
 ## Plain summary (for the founder)
 
-- **Every changed or new part is one clean solid** (the two carbon cloth discs are the stated two loose pieces). Nothing
+- **Every changed or new part is one valid solid** (the two carbon cloth discs are the stated two loose pieces). Nothing
   floats, nothing is a second body, nothing is invalid. All 25 parts of the three modules read back from STEP valid, with the
   same faces and the same volume (largest change 0.004 %, on the unchanged nozzle ring).
 - The cap and the basket changed only where the hand-over says (the chimney's lead-in, the hook band), and both new

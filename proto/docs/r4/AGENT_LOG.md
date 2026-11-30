@@ -179,3 +179,4 @@
 - 21:55 G-cart geometry audit: report drafted (1 BLOCKER by rule: cap neck 0.56 under the shoulder, r3 geometry; 6 MINOR), round trip 25 parts 0 FAILED; next: r3-vs-r4 table, final commit
 - 22:00 M-head model: after pictures (views, lit, grip, USB open 5 directions, sections) looked at; check run with overlap-volume sweep running; next: results into the hand-over, STATUS
 - 22:01 G-cart geometry audit: r3-vs-r4 table (no unlisted change), holes; report complete; next: final read-through and commit
+- 22:01 G-cart geometry audit: FINISHED. cart_geometry_audit.md: 1 BLOCKER by rule (CG-1 cap neck 0.56 / roof 0.60 under the shoulder, CNC_AL 0.8, r3 geometry unchanged in r4), 0 MAJOR, 6 MINOR (frame/potting crescent slivers, tab root sharp, K lands, comb cracks, FDM not in fits.PROCESS); no unlisted change; round trip 25 parts 0 FAILED; no fasteners in the package
