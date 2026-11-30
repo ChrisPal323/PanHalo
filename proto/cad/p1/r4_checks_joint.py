@@ -40,7 +40,9 @@ ALLOWED = {frozenset(("M-T01:drum-top", "M-T02:hat")): "the drum top's three cru
            frozenset(("BP-70:column-inserts", "M-T01:drum-top")): "heat-set insert melted into its hole (knurl OD 4.7 in a 4.0 hole)",
            frozenset(("BP-70:collar-inserts", "M-T01:drum-top")): "heat-set insert melted into its hole (knurl OD 4.7 in a 4.0 hole)",
            frozenset(("BP-16:column-screws", "BP-70:column-inserts")): "screw in its insert (thread not drawn)",
-           frozenset(("BP-16:collar-screws", "BP-70:collar-inserts")): "the head's collar screw in its insert (thread not drawn)"}
+           frozenset(("BP-16:collar-screws", "BP-70:collar-inserts")): "the head's collar screw in its insert (thread not drawn)",
+           frozenset(("M-S01:column-sleeve", "M-FW01:lower-drum")): "crush ribs (class R) grip the sleeve barrels: 0.175-0.20 per side nominal (F1, brief 10.37 item 1)",
+           frozenset(("M-F04:plunger-plugs", "M-FW01:lower-drum")): "plug pin's crush ribs pressed into the plunger hole's threaded top (F4, brief 10.37 item 4)"}
 MOVING = ("M-FW01", "M-F02", "BP-72", "M-F04", "M-S01", "BP-16")      # moves with the lower drum
 
 
@@ -190,7 +192,7 @@ def run(quick=False, parts=None):
     R.add("J18d", "pilot bore length over the register (bore z 1.9-4.6, register z 0.9-3.7)", blen, "1.8", abs(blen - 1.8) <= 0.05,
           "of which 0.9 full cylinder after the 0.4 and 0.5 chamfers")
     so = slv.intersect(ring(0, 60, -5, J["pilot"]["flange_z"][0] - 0.01)).BoundingBox()
-    R.add("J18e", "sleeve outside radius below its flange", so.xmax, "37.0 or less (annulus entry 12.41 cm2 kept)", so.xmax <= 37.0 + 1e-3)
+    R.add("J18e", "sleeve outside radius below its flange (skirt 0.80, brief 10.37 item 5c)", so.xmax, "37.1 or less (annulus entry within 2 % of 12.41 cm2)", so.xmax <= 37.1 + 1e-3)
     # J18b: flats pass the catches; turned 60 deg it overlaps them
     sl_un = slv.rotate(O, Z, -60.0)
     worst = max(common_volume(moved(sl_un, 0, -dz), drum) for dz in (0.0, 0.5, 1.0, 1.5, 3.0))
@@ -199,15 +201,15 @@ def run(quick=False, parts=None):
     R.add("J18g", "control: sleeve in its locked turn pulled down 0.8: it hangs on the catches", ctl, "> 0.02 mm3", ctl > TOL)
     c = J["col"]
     zfl = c["split_z"] - c["sleeve"]["length"]
-    R.add("J19", "column sleeve longer than the nylon under it plus flange: 3.70 - (17.0 - 14.3 + 0.60)", c["sleeve"]["length"] - (c["split_z"] - c["pocket"][1] + c["sleeve"]["flange_t"]),
+    R.add("J19", "column sleeve longer than the nylon under it plus flange: 3.70 - (17.0 - 14.5 + 0.80)", c["sleeve"]["length"] - (c["split_z"] - c["pocket"][1] + c["sleeve"]["flange_t"]),
           "0.40 +-0.02", abs(c["sleeve"]["length"] - (c["split_z"] - c["pocket"][1] + c["sleeve"]["flange_t"]) - 0.4) <= 0.02)
     sb_ = pn["BP-16"].shape.BoundingBox()
     ib_ = pn["BP-70"].shape.BoundingBox()
     R.add("J20a", "screw tip against the insert's end (z)", sb_.zmax - ib_.zmax, "0 or more (whole insert engaged)", sb_.zmax - ib_.zmax >= -0.01)
     R.add("J20b", "screw tip short of the hole's end z 23.5", 23.5 - sb_.zmax, "0.5 or more", 23.5 - sb_.zmax >= 0.5)
     R.add("J21", "screw head under flush in its pocket (deck underside z 10.2 to head end)", sb_.zmin - P["deck_z0_outer"], "0.1 (head sunk)", abs(sb_.zmin - P["deck_z0_outer"] - 0.1) <= 0.01)
-    cs = common_volume(pn["BP-16"].shape, drum) + common_volume(pn["M-S01"].shape, drum) + common_volume(pn["BP-16"].shape, pn["M-S01"].shape) + common_volume(pn["BP-16"].shape, top)
-    R.add("J21b", "screws and sleeves against the drum halves and each other", cs, "<= 0.02 mm3", cs <= TOL)
+    cs = common_volume(pn["BP-16"].shape, drum) + common_volume(pn["M-S01"].shape, top) + common_volume(pn["BP-16"].shape, pn["M-S01"].shape) + common_volume(pn["BP-16"].shape, top)
+    R.add("J21b", "screws and sleeves against the drum halves and each other (the sleeves' barrels in the crush ribs: row JC-F1)", cs, "<= 0.02 mm3", cs <= TOL)
     ins = F.get(c["insert"]["pn"])
     melt = 4 * math.pi / 4 * (ins.od ** 2 - ins.hole_d ** 2) * ins.length
     ci = common_volume(pn["BP-70"].shape, top)
@@ -229,18 +231,25 @@ def run(quick=False, parts=None):
         zl = P["seam_face_z"][0] - (P["drum_r"] - P["seam_floor_r"]) * math.tan(radians(P["seam_deg"]))     # 15.20: the lower lip's top at r 55.87
         loc = cylinder(5.2, zl, 17.0, *polar_xy(c["r"], ang)).intersect(ring(P["seam_floor_r"] - 0.4, P["seam_floor_r"], zl, 17.0))
         vv += max(common_volume(loc, drum) - common_volume(loc, rev), 0.0) + max(common_volume(loc, top) - common_volume(loc, rev_t), 0.0)
-    R.add("J22", "columns and stubs between r 55.47 and the seam entry r 55.87 where the seam is open (z 15.20, the lower lip's top, to 17.0)", vv, "0 (0.4 or more inside)", vv <= TOL, "below z 15.2 the stub's cone (dia 9.4 at z 13.4) stands under the lower lip, in the fan chamber: not seen from the seam")
+    R.add("J22", "columns and stubs between r 55.47 and the seam entry r 55.87 where the seam is open (z 15.20, the lower lip's top, to 17.0)", vv, "0 (0.4 or more inside)", vv <= TOL, "below z 15.2 the stub's cone (dia 9.4 up to z 14.2, r4 corrections) stands under the lower lip, in the fan chamber: not seen from the seam")
 
     # ---------------------------------------------------------------- J12 J13 J14 J17: what can be seen in and under the inlet
     inner = drum.intersect(cylinder(59.95, -5, 9.0))
     zmin = inner.BoundingBox().zmin
     R.add("J12a", "lowest point of the drum's features inside r 60 (not the skirt)", zmin, "2.30 or higher", zmin >= 2.3 - 1e-3)
-    sbw = drum.intersect(ring(56.5, 59.95, 2.0, 5.29))
-    sbv = sbw.Volume() if sbw.Solids() else 0.0
-    # the feet and shelves are the only things below z 5.3 out there: everything else (stop blocks, thick wall) starts at 4.3 / 5.3
-    ok12 = all(s.BoundingBox().zmin >= 2.29 for s in sbw.Solids())
-    R.add("J12b", "stop blocks and thick wall: lowest point (feet and shelves at z 2.3 are the only lower features)", min([s.BoundingBox().zmin for s in sbw.Solids()] or [99]),
-          "4.3 or higher for walls (lead-in from 4.3)", ok12)
+    # r4 corrections (F10): measured where only the stop blocks or only the thick wall can be: under each stop block (its sector, z 2.0 to
+    # 5.29: must be empty) and in each opening (the thick wall's sector without foot or shelf: lowest point 4.3 = its lead-in)
+    import puck_drum as PD_
+    from lib import sector as _sec_
+    zs_ = PD_.zones()
+    under_web = sum(common_volume(drum, _sec_(J.get("web_r0", 54.6), 59.95, 2.0, 5.29, 0.5 * (zn["web"][0] + zn["web"][1]), zn["web"][1] - zn["web"][0] - 0.2)) for zn in zs_)
+    lows = []
+    for zn in zs_:
+        o0, o1 = zn["opening"]
+        x_ = drum.intersect(_sec_(56.5, 59.95, 0.0, 8.0, 0.5 * (o0 + o1), o1 - o0 - 0.2))
+        lows.append(x_.BoundingBox().zmin if x_.Solids() else 99.0)
+    R.add("J12b", "under the stop blocks below z 5.3 (mm3); thick wall's lowest point in the openings", "%.3f mm3; z %.2f" % (under_web, min(lows)),
+          "0; 4.30 (its 45 deg lead-in) or higher", under_web <= TOL and min(lows) >= 4.3 - 0.01)
     h13 = hub.intersect(ring(54.02, 70.0, -5.0, 2.3))
     d13 = drum.intersect(ring(54.0, 59.98, -5.0, 2.3))
     v13 = (h13.Volume() if h13.Solids() else 0) + (d13.Volume() if d13.Solids() else 0)
@@ -255,10 +264,12 @@ def run(quick=False, parts=None):
     R.add("J17", "skirt inner corner (60.0, 2.3) to the nearest point of the hub, between the blocks (150 deg)", d17, "6.3 or more", d17 >= 6.3)
 
     # ---------------------------------------------------------------- J15 named flow sections that this package's solids hold
-    dk = [iv for iv in probe_z(drum, 42.0, 30.0) if iv[0] > 5]
-    ht = [iv for iv in probe_z(hub, 42.0, 30.0) if iv[1] < 5]
-    ud = 2 * math.pi * 42.0 * (dk[0][0] - ht[-1][1]) / 100 if dk and ht else -1
-    R.add("J15a", "under-deck channel at r 42 on the solids (2 pi r h)", ud, "17.15 -2 %", ud >= 17.15 * 0.98)
+    # r4 corrections (F10): the narrow place of the under-deck channel is at r 43 (hub top z 3.70 to the deck z 10.19), net of every solid of
+    # the package there: (shell volume - solid volume) / shell thickness, the shell r 42.99-43.01 from z 3.0 to 10.6
+    shell = ring(42.99, 43.01, 3.0, 10.6)
+    solid_ = sum(common_volume(shell, x_) for x_ in (hub, drum, slv) + tuple(pn[k].shape for k in ("BP-72", "M-F04") if k in pn))
+    ud = (shell.Volume() - solid_) / 0.02 / 100.0
+    R.add("J15a", "under-deck channel at r 43 (its narrow place), net of every solid, on the solids", ud, "17.15 -2 % (check: 17.40 before the corrections)", ud >= 17.15 * 0.98)
     ae = math.pi * (P["sleeve_r_in"] ** 2 - so.xmax ** 2) / 100
     R.add("J15b", "annulus entry beside the sleeve (pi (42^2 - r_sleeve^2))", ae, "12.41 -2 %", ae >= 12.41 * 0.98)
     sec = hub.intersect(ring(P["well_r"][1] - 0.01, P["sleeve_r_in"] + 0.01, -3.01, -2.99))
@@ -279,8 +290,8 @@ def run(quick=False, parts=None):
         R.add("J23a", "column stubs to the wheel's swept tip circle (r %.2f)" % r_tip, ds, "6.5 expected (6.0 or more)", ds >= 6.0)
         R.add("J23b", "plunger bosses with plugs to the wheel's swept tip circle", db, "4.4 expected (4.0 or more)", db >= 4.0)
         dtw = min_distance(wheel, top)
-        R.add("J25a", "drum top (skin 1.8 from r 28 to 36) to the fan wheel, least distance, nominal", dtw, "0.3 + 1.10 worst stack = 1.40 or more for 0.3 at the worst",
-              dtw >= 1.40, "r3 relief gave 1.46 nominal; brief 10.32 item 3: the 1.8 skin takes 0.3 (est.) of it")
+        R.add("J25a", "drum top (inside as r3, brief 10.36) to the fan wheel, least distance, nominal", dtw, "1.40 or more (0.3 at the r3 worst stack 1.10)",
+              dtw >= 1.40, "r3: 1.46 nominal with the 0.30 relief")
     else:
         R.add("J23", "fan wheel not built (puck_fan not in this run)", "-", "pending", True, "run without --quick")
     zt = top.BoundingBox().zmax
@@ -306,8 +317,10 @@ def run(quick=False, parts=None):
     zsp = hi_
     spz = sp.translate(V(0, 0, zsp))
     on_flange = common_volume(spz.translate(V(0, 0, -0.05)), hub.intersect(ring(48.0, 54.0, -2.0, 3.2)))
-    R.add("J24a", "hub spanner lies flat: underside z (three equal seats)", zsp, "on the relieved flange (definition 8.3)", True,
-          "rests at z %.2f on the tops of the R3.0 rounds beside the tongues' clockwise flanks, not on the flange: see HANDOVER 4.5" % zsp)
+    seat_ = hub.intersect(spz.translate(V(0, 0, -0.02)))
+    sr_ = sorted(set(round(math.hypot(*v.toTuple()[:2]), 1) for s_ in seat_.Solids() for v in s_.Vertices())) if seat_.Solids() else []
+    R.add("J24a", "hub spanner lies flat: underside z, and where it rests (r of the touching places)", "z %.2f; r %s-%s" % (zsp, sr_[0] if sr_ else "-", sr_[-1] if sr_ else "-"),
+          "on the relieved flange (definition 8.3), three equal seats", on_flange > 1e-5, "volume on the flange (r 48-54) moved 0.05 down: %.4f mm3" % on_flange)
     bear = min(zsp + 2.0, J["lug_z"][1]) - zsp
     R.add("J24b", "spanner bears on the block flanks (post and lug), height", bear, "2.0", bear >= 2.0 - 1e-3)
     t3 = min(common_volume(spz.rotate(O, Z, 3.0), hub), common_volume(spz.rotate(O, Z, -3.0), hub))
@@ -315,6 +328,7 @@ def run(quick=False, parts=None):
     one = min(common_volume(spz.rotate(O, Z, float(a_)), hub) for a_ in (115, 120, 125, 235, 240, 245))
     R.add("J24d", "spanner fits one way only: turned 115-125 or 235-245 deg it overlaps", one, "> 0", one > TOL)
 
+    corrections_rows(R, pn, hub, drum, top, slv)
     print("  [%.0f s] static rows done" % (time.time() - t0))
     if quick:
         return R
@@ -420,6 +434,117 @@ def run(quick=False, parts=None):
     print("  [%.0f s] all rows done" % (time.time() - t0))
     return R
 
+
+
+# ==================================================================================================== rows of the r4 corrections
+def corrections_rows(R, pn, hub, drum, top, slv):
+    """One row per finding of joint_check.md (F1-F12) and joint_geometry_audit.md (JP-1 to JP-11) that the corrections changed, measured on
+    the solids, so that none can come back (brief 10.37)."""
+    from lib import sector
+    c = J["col"]
+    # F1: the drum halves locate on the four steel barrels: three crush ribs per hole grip the barrel
+    q = J["col_ribs"]
+    tips, grips = [], []
+    for ang in c["angles"]:
+        x, y = polar_xy(c["r"], ang)
+        axis = cylinder(0.005, c["pocket"][1] + q["lead"] + 0.1, c["split_z"] - 0.4, x, y)
+        tips.append(min_distance(axis, drum))
+        one = pn["M-S01"].shape.intersect(cylinder(3.0, 13.0, 17.5, x, y))
+        grips.append(common_volume(one, drum))
+    r_tip = max(tips)
+    i_lo, i_hi = (c["sleeve"]["d"] - 0.05) / 2 - r_tip, c["sleeve"]["d"] / 2 - r_tip
+    R.add("JC-F1a", "crush ribs in the barrel holes: rib tips' radius (largest of 4 holes); interference per side on the barrel dia 5.00 0/-0.05",
+          "r %.3f; %.3f-%.3f" % (r_tip, i_lo, i_hi), "0.15 or more nominal, so that it still grips with the ribs printed 0.3 large on the diameter",
+          i_lo >= 0.15 - 1e-3, "with MJF +-0.3 on the diameter: %.3f to %.3f per side (the 1.0 x 0.5 rib's tip crushes, the 1.4 stub wall does not)" % (i_lo - 0.15, i_hi + 0.15))
+    R.add("JC-F1b", "each column's barrel held by its ribs (common volume per column, least of 4): no free sideways or twist play of the drum top",
+          min(grips), "> 0 at every column (play 0.00)", min(grips) > TOL, "check F1 measured 0.15 free sideways and 0.17 deg free turn before")
+    # F3: stop contact per block: the drum turned 0.05 deg further clockwise; contact area = overlap / (r x angle)
+    dth = 0.05
+    areas = []
+    for a, w in zip(J["lug_angles"], J["lug_w_deg"]):
+        zone = sector(50.0, 60.5, 4.0, 9.0, a + w / 2.0 + 2.0, 6.0)
+        ov = drum.rotate(O, Z, -dth).intersect(hub).intersect(zone)
+        if not ov.Solids():
+            areas.append(0.0)
+            continue
+        cc = ov.Center()
+        areas.append(ov.Volume() / (math.hypot(cc.x, cc.y) * radians(dth)))
+    R.add("JC-F3", "stop block on the lug's stop flank: contact area per block (drum turned 0.05 deg past locked; overlap / (r x angle))",
+          "%.1f / %.1f / %.1f mm2" % tuple(areas), "7.5 or more each (brief 10.37 item 3)", min(areas) >= 7.5,
+          "5 N m on one block: %.1f MPa (88.5 N); check F3 measured 3.0-3.6 mm2 before" % (88.5 / max(min(areas), 1e-3)))
+    # F7: R1.0 upright where each stop block meets the thick wall
+    import puck_drum as PD_
+    f7 = []
+    for zn in PD_.zones():
+        w0 = zn["web"][0]
+        inside = common_volume(drum, cq.Solid.makeSphere(0.02, V(*polar_xy(58.9, w0 - degrees_(0.30 / 58.9)), 7.5), Z, -90, 90, 360))
+        f7.append(inside)
+    R.add("JC-F7", "stop block's wall corner rounded R1.0: material 0.3 from the stop face at r 58.9, z 7.5 (a sharp corner leaves air there)",
+          "%.4f mm3 (least of 3)" % min(f7), "> 0 at all three", min(f7) > 1e-6)
+    # F4: the plugs grip
+    pl = pn["M-F04"].shape
+    pb = pl.BoundingBox()
+    pp = J["plug_pin"]
+    cv = common_volume(pl, drum)
+    R.add("JC-F4", "plunger plugs: pin ribs dia %.1f in the hole's crests dia %.1f (M4 roots dia 4.0); pressed-in volume (3 plugs)" % (pp["rib_d"], J["boss_hole"][0]),
+          "%.3f per side; %.2f mm3" % ((pp["rib_d"] - J["boss_hole"][0]) / 2, cv), "0.2 or more per side into the crests; > 0 mm3",
+          (pp["rib_d"] - J["boss_hole"][0]) / 2 >= 0.2 and cv > TOL, "a pick takes it out; RTV108 under the head (assembly)")
+    # F5 / JP-1, JP-4, JP-5, JP-6: walls
+    cz = [iv for iv in probe_z(drum, 38.8, 60.0, 5.0, 10.0) if iv[1] < 9.0]
+    ct = (cz[0][1] - cz[0][0]) if cz else -1
+    R.add("JC-F5a", "the drum's catches for the pilot sleeve: thickness (r 38.8, 60 deg)", ct, "1.00 (MJF wall 1.0; were 0.60)", abs(ct - 1.0) <= 0.02)
+    rim = [iv for iv in probe_r(slv, 9.8, 60.0, 37.0, 41.0)]
+    rt = (rim[0][1] - rim[0][0]) if rim else -1
+    sk = [iv for iv in probe_r(slv, 3.0, 60.0, 35.0, 38.0)]
+    st = (sk[0][1] - sk[0][0]) if sk else -1
+    R.add("JC-F5b", "pilot sleeve: rim wall (z 9.8) and skirt wall over the bore (z 3.0)", "%.3f; %.3f" % (rt, st), "0.80 each (CNC_AL 0.8; were 0.40 and 0.70)",
+          abs(rt - 0.8) <= 0.01 and abs(st - 0.8) <= 0.01)
+    from review.geom_tools import analyse_solid
+    an = analyse_solid(slv, rays=False)
+    R.add("JC-JP4", "pilot sleeve: knife edges (convex edges sharper than 30 deg) and edges under 0.05 (the flats' feather edges)",
+          "%d; %d" % (len(an["knife"]), len(an["small_edges"])), "0; 0 (notches with R1.0 corners and square ends)", not an["knife"] and not an["small_edges"])
+    fx, fy = polar_xy(c["r"], c["angles"][0])
+    fl = [iv for iv in probe_z(pn["M-S01"].shape, 0.0, 0.0, 12.0, 18.0)] if False else []
+    flz = [iv for iv in probe_z(pn["M-S01"].shape.translate(V(-fx, -fy, 0)), 3.0, 0.0, 12.0, 18.0)]
+    ft = (flz[0][1] - flz[0][0]) if flz else -1
+    R.add("JC-F5d", "column sleeve M-S01: flange thickness (r 3.0 from its axis)", ft, "0.80 (CNC steel 0.8; was 0.60)", abs(ft - 0.8) <= 0.01)
+    wl = []
+    for a in J["lug_angles"]:
+        for d_ in (12.0, 13.0, 13.9):
+            iv = [i_ for i_ in probe_z(hub, 46.7, a + d_, -3.0, 5.0)]
+            if iv:
+                wl.append(iv[-1][1] - iv[-1][0])
+    R.add("JC-F5e", "hub over the spring groove at the ramps' run-outs (r 46.7, +12 to +13.9 deg of each block): wall", min(wl) if wl else -1,
+          "0.80 or more (CNC_AL; check F5 measured 0.73)", bool(wl) and min(wl) >= 0.8 - 1e-3)
+    # JP-2, JP-3, JP-9 / F6: the hub is the order file: no flake, slit or upright sharp corner
+    ah = analyse_solid(hub, rays=False)
+    vert = [d for d in ah["inside_sharp"] if d.get("vertical")]
+    small = [d["length"] for d in ah["small_edges"]]
+    thin = [d["width"] for d in ah["sliver_faces"]]
+    R.add("JC-JP9", "hub: upright inside corners without a radius (a cutter cannot make them)", len(vert), "0 (brief 10.37 item 7)", not vert)
+    R.add("JC-JP3", "hub: shortest edge; narrowest face (audit: slits 0.005, flakes 0.05, 45 edges and 34 faces under 0.05)",
+          "%.4f (%d under 0.05); %.4f (%d under 0.05)" % (min(small) if small else 9, len(small), min(thin) if thin else 9, len(thin)),
+          "nothing under 0.03 (the r3 audit class G-15)", (not small or min(small) >= 0.03) and (not thin or min(thin) >= 0.03),
+          "left on purpose: 6 square ends 0.3 x 0.3 of the lug's lower flank rounds at r 55.2; 2 ends of the post's round above the ramp at r 51.6; "
+          "3 creases where a round's tail crosses the relief's kink at r 51.0")
+    # M-X10 practice block
+    xb = PD_.practice_block()
+    R.add("JC-X10", "practice block M-X10 (brief 10.37 item 8): valid, one solid, mass", "%s, %d, %.2f g" % (xb.shape.isValid(), len(xb.shape.Solids()), xb.mass()),
+          "valid, 1", xb.shape.isValid() and len(xb.shape.Solids()) == 1)
+    # F2: the drum top's skin, inside as r3 (brief 10.36): thickness from the neck's foot to r 38
+    sk_ = []
+    for r_ in (31.5, 33.0, 35.0, 36.0, 37.0, 38.0):
+        iv = [i_ for i_ in probe_z(top, r_, 150.0, 20.0, 30.0)]
+        sk_.append((r_, (iv[0][1] - iv[0][0]) if iv else -1))
+    tmin = min(t for r_, t in sk_ if r_ <= 36.0)
+    R.add("JC-F2", "drum top's skin thickness r 31.5 / 33 / 35 / 36 / 37 / 38 (inside r3, top raised 0.3 to r 36, out to nothing by r 38)",
+          " / ".join("%.2f" % t for _, t in sk_), "r3 + 0.3 from the neck's foot to r 36 (brief 10.36)", tmin >= 1.5,
+          "skin stress under 50 N at the head's top (check's strip model scaled by (1.80 / %.2f)^2): %.1f to %.1f MPa (est.), limit 12: FOR THE LEAD" % (
+              tmin, 6.5 * (1.8 / tmin) ** 2, 12.0 * (1.8 / tmin) ** 2))
+
+
+def degrees_(rad):
+    return math.degrees(rad)
 
 
 # ==================================================================================================== review pictures

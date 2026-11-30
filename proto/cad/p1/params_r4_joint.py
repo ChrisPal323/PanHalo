@@ -169,3 +169,6 @@ SUPERSEDED = {
 # skin goes on the OUTSIDE: the top is raised 0.3 from the neck's foot round (r 31.5) to r 36, running out to nothing by r 38
 R4["neck_foot"] = dict(R4["neck_foot"], raise_=0.3, raise_out_r=38.0, skin_t=None)
 R4["neck_foot"]["raise"] = R4["neck_foot"].pop("raise_")
+# J24 after the corrections: the hub spanner's inner notch step starts clear of the R3.0 rounds beside each block's clockwise flank (they
+# reach 3 mm = 3.6 to 3.9 deg from the flank), so that the plate lies on the relieved flange at three equal seats (definition 8.3)
+R4["spanner"] = dict(R4["spanner"], inner_cw=(-15.5, -12.5, -12.5))

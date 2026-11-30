@@ -107,9 +107,11 @@ def spanner():
     # r4 (R4_joint 8.3, review F13; joint model engineer): stepped notches for the r4 hub's blocks. Inner step from 11 deg clockwise
     # to 15 deg counter-clockwise of each block's centre out to r 51.8 (clears the tongue); outer step 17 deg wide (23 at the key
     # block) from r 51.8 to r 59.3: its flanks bear on the posts' flanks. Fits one way only (the key notch is the wide one).
+    # r4 corrections: the inner step starts 15.5 deg (key) / 12.5 deg clockwise of the block's centre, clear of the R3.0 round beside
+    # the block's clockwise flank, so that the plate lies on the relieved flange at three equal seats (definition 8.3)
     SP = P["r4_joint"]["spanner"]
-    for a, wo in zip(P["r4_joint"]["lug_angles"], SP["outer_w"]):
-        i0, i1 = SP["inner"]
+    for a, wo, icw in zip(P["r4_joint"]["lug_angles"], SP["outer_w"], SP.get("inner_cw", (SP["inner"][0],) * 3)):
+        i0, i1 = icw, SP["inner"][1]
         ri1 = SP["inner_r"][1]
         ro1 = SP["outer_r"][1]
         inner = [polar_xy(r_in - 1.0, a + i0)] + [polar_xy(ri1, a + i0 + (i1 - i0) * k / 12) for k in range(13)] + [polar_xy(r_in - 1.0, a + i1)]
