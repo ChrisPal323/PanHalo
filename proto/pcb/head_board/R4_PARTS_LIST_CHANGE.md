@@ -74,9 +74,11 @@ datasheet recalled; white LED forward voltage 2.75 V (est.) at 2.5 mA; 33 ohm; h
   45 mA; with the 5 s boost of 10.31 item 8 (5 mA per LED) it is 90 mA, as already ruled.
 - **Not confirmed:** the AW9523B's lowest port voltage at which it still holds its current (not in the design files),
   and the KT-0603W's highest forward voltage at 2.5 and 5 mA. With R8's highest figure (3.1 V) and the rail at its low
-  end (3.23 V): 3.23 - 3.10 - 0.17 = **about 0 V at 5 mA**, about 0.05 V at 2.5 mA. What happens then: that LED gets
-  less current and is dimmer than its neighbours; nothing is damaged. This was already true of the twelve white LEDs
-  before r4. **UNCONFIRMED; on the "check before you pay" list below.**
+  end (3.23 V): 3.23 - 3.10 - 0.165 = **-0.04 V at 5 mA (below zero: that LED cannot reach 5 mA)**, and
+  3.23 - 3.10 - 0.083 = about 0.05 V at 2.5 mA. What happens then: that LED gets less current and is dimmer than its
+  neighbours; nothing is damaged. This was already true of the twelve white LEDs before r4. **UNCONFIRMED; on the
+  "check before you pay" list below.** (Corrected by the independent check, `R4_PARTS_LIST_CHECK.md`: it said "about
+  0 V at 5 mA".)
 - **For the firmware:** the white port of a segment carries four LEDs, so 5 mA per LED is 20 mA on that port, more
   than the 18.5 mA full scale of the range "1/2" in `head_calcs.out`. Use the range "3/4" (about 27.8 mA full scale,
   datasheet recalled: UNCONFIRMED) and set each port with its 256 dimming steps.
@@ -85,7 +87,11 @@ datasheet recalled; white LED forward voltage 2.75 V (est.) at 2.5 mA; 33 ohm; h
 
 **2.5 N grade: part number UNCONFIRMED, not changed.** SW1 stays XKB TS-1187A-B-A-B, LCSC C318884 (160 gf, about
 1.6 N), as released. Where I looked: the board's files (parts lists, DESIGN.md, `make_schematic.py`) name only
-C318884. Research R8 section 3.5 gives no other grade of the TS-1187A. Its stiffer alternate, Alps SKQGADE010 (260 gf,
+C318884. Research R8 section 3.5 gives no other grade of the TS-1187A. (Added by the independent check: R8's search log,
+`proto/research/R8_search_log.txt` line 73, names three sibling numbers of the same family, LCSC C528026
+TS-1187A-B-B-B, C480267 TS-1187A-C-A-B and C528025 TS-1187A-C-HB, with no force, height or JLC stock recorded. None is
+known to be the 2.5 N grade, so SW1 stays; whether TS-1187A-B-B-B is a stiffer grade on the same 5.1 x 5.1 x 1.5 mm
+body is UNCONFIRMED and is a question for the lead, `R4_PARTS_LIST_CHECK.md` section 4.) Its stiffer alternate, Alps SKQGADE010 (260 gf,
 about 2.55 N), is a different switch on a different footprint (KiCad `SW_SPST_SKQG_WithStem`, 5.2 x 5.2 mm body) with
 no LCSC listing (R8: "JLCPCB's parts sourcing"), so it cannot go into this parts list without a layout change. Brief
 10.35 item 5 then applies: the 1.6 N grade stays and the button clicks at about 2 N; the fallback on record is the hard
@@ -158,3 +164,5 @@ speed).
 - The net names LED_A_* and LED_R_* stay in the board files; they are now white LEDs.
 - The released list with amber and red stays in `fab/` and in `proto/order/JLCPCB/head_board/` as the alternative.
 - The board model (`proto/cad/p1/board_models.py`) reads the r4 list when it is present: white board, 18 white LEDs.
+- Independent check of this list (script, 18 rows, and the order sheets): `R4_PARTS_LIST_CHECK.md`, script
+  `tools/check_r4_parts_list.py`.

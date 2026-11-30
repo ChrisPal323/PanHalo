@@ -7,7 +7,7 @@
 
 | Folder | What | Count |
 |---|---|---|
-| `JLCPCB/head_board/` | Gerber archive, JLC parts list (BOM), placement file (CPL), full parts list for the MPN check | 4 files |
+| `JLCPCB/head_board/` | Gerber archive, JLC parts lists (BOM: **r4 list `_bom_jlc_r4.csv` to upload**, all 18 LEDs white; the released `_bom_jlc.csv` with amber and red is the alternative), placement file (CPL), full parts list for the MPN check | 5 files |
 | `JLCPCB/fan_board/` | the same for the fan board | 4 files |
 | `JLCPCB/SIMPLIFIED_BUILD.md` | what is placed, what plugs where, the board checklist | 1 |
 | `JLCCNC/` | 13 machined parts: STEP + drawing PDF + order sheet each | 39 files |
@@ -32,7 +32,7 @@ Spares are already in the quantities (2 of most parts, 1 of the assembly aids).
 
 | No. | Name | Service | Process | Material | Colour | Finish | Qty | Files (in `proto/order/`) | Remarks to paste |
 |---|---|---|---|---|---|---|---|---|---|
-| M-E01 | Head board, assembled | JLCPCB | 4-layer PCB + assembly, both sides | FR-4 TG155, 1.0 mm | black mask | ENIG | 5 bare, 2 assembled | `JLCPCB/head_board/` (zip, bom_jlc, cpl_jlc) | none needed; answer JLC's engineer emails quickly |
+| M-E01 | Head board, assembled | JLCPCB | 4-layer PCB + assembly, both sides | FR-4 TG155, 1.0 mm | **white mask, black print** (round r4, brief 10.31 item 7) | ENIG | 5 bare, 2 assembled | `JLCPCB/head_board/` (zip, **bom_jlc_r4**, cpl_jlc) | none needed; answer JLC's engineer emails quickly |
 | M-E02 | Fan board, assembled | JLCPCB | 4-layer PCB + assembly, both sides | FR-4 TG170 (or highest), 1.0 mm | any | ENIG | 5 bare, 2 assembled | `JLCPCB/fan_board/` (zip, bom_jlc, cpl_jlc) | none needed |
 | M-D01 | Glass dome dia 281, 3.0 or 3.2 mm tempered, hole 92.0 | pan-lid glass factory | factory mould, tempered | soda-lime glass | clear | edge ground | 5 samples | `glass_dome/` (PDF, DXF, request text) | the request text in `P1_glass_dome_request.txt` |
 | M-C01 | Cartridge cap with chimney, 3 ears, 3 plug stops, cord groove, 3 keys, engraved marks and LOCK | JLCCNC | CNC turning and milling, four set-ups | aluminium 6061-T6 bar dia 155 x 40 (or plate) | black | Type II anodise, NO bead blasting | 2 | `JLCCNC/P1_M-C01_cap_r2.step`, `JLCCNC/P1_M-C01_cap_r2.pdf` | Anodise only (Type II), NO bead blasting. Please do not blast: thin walls and small threads. Colour: black. Coating 8 to 15 um. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at tap-drill size in the STEP). **Gate: dome confirmed first.** |
@@ -79,7 +79,7 @@ Made parts by service: JLCPCB 2 boards (2 assembled of each); JLCCNC machining 1
 
 **Before you pay (each one stops the order if it fails):**
 1. Beep the six-wire cable Molex 0151340601 with the meter, cavity 1 to cavity 1 ... 6 to 6. If 1 beeps to 6 it is the reversed kind: re-pin plug B with a needle (`SIMPLIFIED_BUILD.md` section 5). The boards stay as they are.
-2. Open every LCSC number of both `*_bom_jlc.csv` on jlcpcb.com/parts. The part shown must match the MPN in `*_bom_full.csv` and be **in stock today**. None is confirmed from here.
+2. Open every LCSC number of the two parts lists you upload (head board `P1_M-E01_head-board_bom_jlc_r4.csv`, fan board `P1_M-E02_fan-board_bom_jlc.csv`) on jlcpcb.com/parts. The part shown must match the MPN in `*_bom_full.csv` and be **in stock today**. None is confirmed from here.
 3. Datasheet checks (open the maker's PDF, read one table each):
    - F3/D3: fan C24 (Murata GRM155R70J105KA12D) gives at least 0.7 uF at 3.3 V. If not: change its LCSC number in `pcb/fan_board/make_schematic.py` to a 1 uF 0402 X7R 10 V part and re-run the release (only the parts list changes).
    - **F4/D4: e-fuse TPS259621 with pin 8 (OVCSEL) open must not clamp below 9.5 V. If it does, stop.**
@@ -87,14 +87,16 @@ Made parts by service: JLCPCB 2 boards (2 assembled of each); JLCCNC machining 1
    - **D8: transistor pinouts. If this fails, stop.**
    - D12: ESP32-C3-MINI-1-H4X (the 105 C version). D13: LED driver ports at power-up.
    - F5, D9, D10, D11 no longer apply.
+   - Head board LEDs (round r4): the forward-voltage headroom check of `pcb/head_board/R4_PARTS_LIST_CHANGE.md` section 7 item 4 (UNCONFIRMED; if it fails, the firmware runs the 5 s boost lower: no part change).
+4. Head board (round r4): **white solder mask** (black print) chosen on the order form, and the **r4 parts list** uploaded (form step 4 below).
 
 **On the form, head board M-E01** (`JLCPCB/head_board/`):
 1. Upload `P1_M-E01_head-board_gerbers.zip`.
-2. Layers 4; thickness 1.0 mm; material FR-4 TG155 [unconfirmed option]; surface ENIG; solder mask black; vias tented; default stack-up; outer copper 1 oz; Remove mark; Confirm production file: Yes; PCB quantity 5.
+2. Layers 4; thickness 1.0 mm; material FR-4 TG155 [unconfirmed option]; surface ENIG; **solder mask white, silkscreen black** (round r4, brief 10.31 item 7; if JLC's review cannot hold the thin white mask strips between fine-pitch pads, accept its default openings); vias tented; default stack-up; outer copper 1 oz; Remove mark; Confirm production file: Yes; PCB quantity 5.
 3. PCB Assembly on: **Standard** (Economic places one side only; these boards have parts on both sides [R1 4, web]); **both sides**; assembly quantity 2 (JLC's minimum [R1 4, web]); tooling holes added by JLC; Confirm parts placement: Yes.
-4. BOM: `P1_M-E01_head-board_bom_jlc.csv` (121 parts, 41 lines; `SIMPLIFIED_BUILD.md` says 40, the file has 41 and all 121 parts). CPL: `P1_M-E01_head-board_cpl_jlc.csv` (121 rows).
+4. BOM: **`P1_M-E01_head-board_bom_jlc_r4.csv`** (round r4: all 18 LEDs white, 121 parts, 38 lines; record and checks in `pcb/head_board/R4_PARTS_LIST_CHANGE.md` and `R4_PARTS_LIST_CHECK.md`). CPL: `P1_M-E01_head-board_cpl_jlc.csv` (121 rows), the same for both lists. The released `P1_M-E01_head-board_bom_jlc.csv` (41 lines, 12 white, 3 amber, 3 red LEDs) is the alternative: upload one list, never both. After matching, the parts page must show 18 x C2290 and 18 x C23140, and no C72038, C2286 or C27592.
 
-**On the form, fan board M-E02** (`JLCPCB/fan_board/`): the same, with `P1_M-E02_fan-board_*`, thickness 1.0 mm, **FR-4 TG170** or the highest offered [unconfirmed option], ENIG, vias tented, PCB quantity 5, Standard, both sides, quantity 2. BOM 59 parts, 33 lines (SIMPLIFIED_BUILD.md says 32); CPL 59 rows.
+**On the form, fan board M-E02** (`JLCPCB/fan_board/`): the same, with `P1_M-E02_fan-board_*`, thickness 1.0 mm, **FR-4 TG170** or the highest offered [unconfirmed option], ENIG, solder mask green (JLC's default; the white mask is for the head board only), vias tented, PCB quantity 5, Standard, both sides, quantity 2. BOM 59 parts, 33 lines (SIMPLIFIED_BUILD.md says 32); CPL 59 rows.
 
 **Placement preview (do not skip):** look above all at fan U1 MCF8316A (pin-1 dot at the lower right), head U1 (module outline and antenna end as drawn), every LED's cathode, the gate pin of Q1 to Q13, the mouths of J4 and J5 on both boards. **No part may sit on the pads of parts left out** (head U6, U7, BZ1, D21, Q9, J1; fan U5, U6). A turned part: set its `JLC_Rotation` field and re-run the release; never edit the CSV.
 
