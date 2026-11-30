@@ -101,3 +101,5 @@
 - 19:45 review of R4_cart: started; reading HANDOFF, brief 10.12+, R4_cartridge*.md and cart_ scripts
 - 19:45 lens review head (strength, physics, tolerances): scripts hp_geom.py, hp_calc.py, hp_light_mc.py run (first results: latch bar pulls its tooth out, one hard stop carries, lift-play chain +-0.45, button force 2-10 N, light 3.5 to 1); review text next (unfinished)
 - 19:45 lens review head (founder's eye, user's hands): review updated for brief 10.31 (foot and 0.5 shadow line: findings 3 and 8; white mask; 45 min auto-off); finished
+- 19:46 review of R4_head: started; reading HANDOFF, brief 10.12-10.31, R4_head.md, R4_head_light_port.md and head/ scripts
+- 19:46 review of R4_joint: finished R4_joint_review.md (16 findings: 2 BLOCKER rigid setting jams the turn / drum not located sideways; 9 MAJOR incl. mock's half-sphere pockets, detent push 0, torque over 10.28, 20 N tilt, thin plunger boss, D5 quarter turn, gasket edge returns, slit uncleanable, plunger data; verdict: seat needs redesign, rest ready after fixes); lead to rule on F2/F4/F5, F9, F10
