@@ -1,0 +1,466 @@
+[
+ {
+  "id": "RIM-01-M-D02",
+  "what": "M-D02 seat-ring: valid, one solid",
+  "value": "True / 1",
+  "limit": "True / 1",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-01-M-D05",
+  "what": "M-D05 top-ring: valid, one solid",
+  "value": "True / 1",
+  "limit": "True / 1",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-01-BP-17",
+  "what": "rim screws: 12 valid solids, each the bought 92125A128 (volume of each against fasteners.solid)",
+  "value": "12 valid / 0.000 mm3",
+  "limit": "12 / 0.000",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-02",
+  "what": "seat ring less the channel, the 12 countersinks and the 12 old tapped holes, r4 against r3: volume / surface / centre",
+  "value": "0.000 mm3 / 0.000 mm2 / 0.00000 mm",
+  "limit": "0.05 / 0.5 / 0.0001",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-02b",
+  "what": "the same two solids: boolean difference volume (in one and not in the other)",
+  "value": 0.0,
+  "limit": "<= 0.05 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-03",
+  "what": "top ring's upper face: one face, its only inner edge the bore (no hole, no mark)",
+  "value": "1 face / 1 inner wire",
+  "limit": "1 / 1",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-04",
+  "what": "top ring plate above z -61.32: r4 + the 12 hole ends against the r3 section revolved without holes (32.42 mm3 of hole ends)",
+  "value": 0.0,
+  "limit": "+-0.5 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-04b",
+  "what": "the same as a boolean difference: (r4 plate + hole ends) against the plain r3 plate",
+  "value": -0.0,
+  "limit": "<= 0.5 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-05",
+  "what": "top ring against the seat ring: common volume (rests on the wall and web tops)",
+  "value": 0.0,
+  "limit": "<= 0.02 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-06",
+  "what": "boss end to the pad (solids)",
+  "value": 0.23,
+  "limit": "0.23 +-0.005 (0.18 to 0.48 with the drawing tolerances: RIM-06b)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-06b",
+  "what": "boss end to pad with the tolerances, least / most (wall 8.48 +-0.05, boss 7.00 0/-0.10, pad 1.25 0/-0.10)",
+  "value": "0.18 / 0.48",
+  "limit": "> 0.10 / <= 0.50",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-07",
+  "what": "boss to the nearest wall or stop web, boss in its place (solids)",
+  "value": 0.25,
+  "limit": ">= 0.20 (0.25)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-08",
+  "what": "root radius R0.5 to the bay's broken top edges (0.5 x 45), boss in its place",
+  "value": 0.1984,
+  "limit": ">= 0.15 (0.20)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-09",
+  "what": "top ring turned clockwise (seen from above) on the solids: travel past its place until a boss meets its stop web",
+  "value": 0.25,
+  "limit": "0.20 to 0.30",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-09b",
+  "what": "sweep of the closing turn, 0 to 0.20 mm in steps of 0.05 (boss with its root radius against the seat ring): largest common volume",
+  "value": 0.0,
+  "limit": "<= 0.02 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-26",
+  "what": "at the stop (0.02 before contact): the root radius does not ride on the stop web's edge: common volume",
+  "value": 0.0,
+  "limit": "<= 0.02 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-10",
+  "what": "head top under the seat ring's underside, measured on the solid (drawn 0.02 off its cone, added back)",
+  "value": 0.2,
+  "limit": "0.20 +-0.01; never proud (0.07 to 0.26 by calculation: RIM-10b)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-10b",
+  "what": "bought head over the countersink's diameter and angle, head angle 88-92 deg, 0.05 off-centre: least / most under flush",
+  "value": "0.07 / 0.26",
+  "limit": "> 0 / <= 0.30",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-11",
+  "what": "each screw against the seat ring: largest common volume",
+  "value": 0.0,
+  "limit": "<= 0.02 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-12",
+  "what": "screw against the top ring: common volume (the thread: major dia 3.0 in the dia 2.5 tap drill) / outside dia 3.0",
+  "value": "11.02 / 0.0000 mm3",
+  "limit": "about 11 / <= 0.02",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-13",
+  "what": "thread engaged, nominal (screw tip on the solid) / least (short screw, head high, short boss)",
+  "value": "4.60 / 4.05",
+  "limit": ">= 4.5 / >= 3.6",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-14",
+  "what": "screw tip to the end of the full thread, nominal / least (long screw, head deep, long boss)",
+  "value": "1.00 / 0.58",
+  "limit": ">= 0.3 / >= 0.15",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-15",
+  "what": "metal under the seen face: over the drill's full dia / over its point (on the solid) / over the point with a 1.95 plate",
+  "value": "1.70 / 0.95 / 0.90",
+  "limit": ">= 1.5 / >= 0.9 / >= 0.85",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-32",
+  "what": "arrival check 2 by calculation: tip of a rim screw run into a bare boss, nominal / long screw; full thread it needs",
+  "value": "6.45 / 6.74; 6.24",
+  "limit": "6.45 / 6.74; <= 6.5",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-16",
+  "what": "metal round a countersink at dia 6.9: to the nearest pocket / the gland's floor corner / the brim's top",
+  "value": "1.44 / 1.13 / 2.68",
+  "limit": ">= 0.8 each [R1 6.3]",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-17",
+  "what": "boss wall round the thread, least (boss 4.75, thread major 3.10, 0.025 off-centre)",
+  "value": 0.8,
+  "limit": ">= 0.80",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-23",
+  "what": "boss section at mid-height on the solid, net of a dia 3.10 thread (stadium 4.80 x 7.00, thread at the middle)",
+  "value": 21.1079,
+  "limit": ">= 20.5 mm2",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-24",
+  "what": "root radius faces R0.5 at the bosses (4 per boss, 12 bosses; the bore's R0.5 edge not counted)",
+  "value": 48,
+  "limit": "48",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-25a",
+  "what": "worst case: root R0.6, bosses 0.150 outward: common volume with the seat ring / root to broken edge",
+  "value": "0.0000 / 0.024",
+  "limit": "<= 0.02 mm3 / > 0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-25b",
+  "what": "worst case: root R0.6, bosses 0.150 inward: common volume with the seat ring / root to broken edge",
+  "value": "0.0000 / 0.024",
+  "limit": "<= 0.02 mm3 / > 0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-27",
+  "what": "hard-stop land on the wall tops beside a boss: gland wall / outer wall",
+  "value": "0.55 / 0.41",
+  "limit": ">= 0.35 each",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-28",
+  "what": "boss to wall per side with the drawing tolerances (R4_rim 5)",
+  "value": 0.1,
+  "limit": ">= 0.10",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-18-S1",
+  "what": "S1 against the r4 seat ring, top ring and screws: common volume",
+  "value": 0.0,
+  "limit": "<= 0.02 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-18-S2",
+  "what": "S2 against the r4 seat ring, top ring and screws: common volume",
+  "value": 0.0,
+  "limit": "<= 0.02 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-18-S3",
+  "what": "S3 against the r4 seat ring, top ring and screws: common volume",
+  "value": 0.0,
+  "limit": "<= 0.02 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-18-glass",
+  "what": "glass against the r4 rim: common volume / least distance to the top ring (r3: 2.049)",
+  "value": "0.000 / 2.049",
+  "limit": "0 / as r3 (2.05)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-K1-S1",
+  "what": "S1 r4 against r3: boolean difference volume (pan seal, glass seat, tube: same solids)",
+  "value": 0.0,
+  "limit": "<= 0.05 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-K1-S2",
+  "what": "S2 r4 against r3: boolean difference volume (pan seal, glass seat, tube: same solids)",
+  "value": 0.0,
+  "limit": "<= 0.05 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-K1-S3",
+  "what": "S3 r4 against r3: boolean difference volume (pan seal, glass seat, tube: same solids)",
+  "value": 0.0,
+  "limit": "<= 0.05 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-K2",
+  "what": "seat ring inside r 145.5 (web, inner lip, recess, gland wall, its inner face and height; countersink mouths and the bays' 0.5 top edge excepted): r4 against r3, boolean difference",
+  "value": 0.0,
+  "limit": "<= 0.05 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-K3",
+  "what": "seat ring's underside and both lips (the pan band r 123 to 164.5, less the 12 countersink mouths): r4 against r3",
+  "value": 0.0,
+  "limit": "<= 0.05 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-K4",
+  "what": "seat ring's outer wall, root, joint V, brim and breather slots (r > 151.35, outside the bays' 0.5 edge): r4 against r3",
+  "value": 0.3665,
+  "limit": "<= 0.05 mm3",
+  "ok": false,
+  "note": ""
+ },
+ {
+  "id": "RIM-K5",
+  "what": "top ring inside r 144.65 (bore dia 278.0, its R0.5 / 0.6 edges, 2.0 plate over the glass and the tube): r4 against r3",
+  "value": 0.0,
+  "limit": "<= 0.05 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-K6",
+  "what": "top ring outside r 151.35 (outside dia 304.0, the joint V, the R0.3 edge): r4 against r3",
+  "value": 0.0,
+  "limit": "<= 0.05 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-22",
+  "what": "glass cases of lid_checks L1 (11): top ring to the glass, r4 against r3: largest difference / least distance",
+  "value": "0.0000 / 0.863",
+  "limit": "0.000 / >= 0.40 [lid 4.1]",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-19",
+  "what": "rim metal and screws, r4 less r3 (seat 189.2 -> 185.2 g, top 62.3 -> 68.7 g, screws 7.8 -> 6.7 g)",
+  "value": 1.2846,
+  "limit": "<= +15 g (expected +1.3)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-20",
+  "what": "2.0 hex key and the screw's head (dia 6.0) from below along each of the 12 axes, S1 not yet fitted: common volume with any part",
+  "value": "0.000 / 0.000",
+  "limit": "0 / 0 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-21",
+  "what": "looks: S1 covers every countersink mouth (share) / screws inside the band: largest r, lowest z (underside -71.0), highest z (hard stop -61.32)",
+  "value": "1.0000 / 151.05, -70.82, -62.82",
+  "limit": "1 / <= 152.0, >= -71.0, < -61.32",
+  "ok": true,
+  "note": "pictures: review/r4_png/rim_after_*.png"
+ },
+ {
+  "id": "RIM-29/31",
+  "what": "tolerances and the thread note of R4_rim 7 carried in the parts' drawing notes (M-D02, M-D05); missing",
+  "value": 0,
+  "limit": "0",
+  "ok": true,
+  "note": "the drawings themselves (lid_drawings.py) are updated at the package's last step"
+ },
+ {
+  "id": "RIM-30",
+  "what": "screws are fasteners.solid('92125A128') (RIM-01) and the countersink mouth on the solid is the number 6.8 (not csk_seat)",
+  "value": "6.800",
+  "limit": "6.800",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-33",
+  "what": "thread strip load at the least engagement against the largest screw tension at 0.6 N m",
+  "value": 4.3946,
+  "limit": ">= 3 (4.4)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-34",
+  "what": "boss tension stress at the largest tension, cold / hot on gas (+0.28 kN est.)",
+  "value": "50 / 63 MPa",
+  "limit": "<= 92 / <= 103",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-35",
+  "what": "purchase list: BP-17 is 92125A128 (1 pack) and line 12 an opaque sheet, quantity 2",
+  "value": "92125A128 False, opaque False",
+  "limit": "both",
+  "ok": false,
+  "note": "PENDING: purchase-list job (not this package's file)"
+ },
+ {
+  "id": "RIM-36",
+  "what": "assembly guide carries the rim steps of R4_rim 6 (grip, bank card, paper strip, 7b+, tape tick, screw, rings, board, spare, drain): missing",
+  "value": 9,
+  "limit": "0",
+  "ok": false,
+  "note": "PENDING: guide job (not this package's file): short arm, bank card, paper strip, 7b+, tape tick, 92125a128, sealant ring, 340 mm, five seconds"
+ },
+ {
+  "id": "RIM-H1",
+  "what": "seat plane (S1's underside) and the rim's highest point, r4 / r3",
+  "value": "-73.000, -59.320 / -73.000, -59.320",
+  "limit": "equal",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-H2",
+  "what": "head top above the seat plane, nominal (params.height_budget; the rim adds nothing to the stack)",
+  "value": 127.6,
+  "limit": "<= 127.60",
+  "ok": true,
+  "note": "worst case 133.226 is r3's P-14 (printed cap, head package), not the rim"
+ },
+ {
+  "id": "RIM-N1",
+  "what": "every pair among the rim's parts and the glass (20 pairs; the screw thread in the boss excepted): largest common volume",
+  "value": 0.0,
+  "limit": "<= 0.02 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "RIM-N2",
+  "what": "other lower-lid parts (hub, nut, cartridge, basket: 18 parts): largest extent from the axis / common volume with the rim",
+  "value": "75.9 / 0.000",
+  "limit": "< 123.0 (the rim starts at r 123.0) / 0",
+  "ok": true,
+  "note": ""
+ }
+]

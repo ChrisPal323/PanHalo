@@ -55,11 +55,31 @@ RESULTS_TABLE
 
 ## 5. STEP round trip
 
-ROUNDTRIP_LINE
+`python3 review/r4_tools.py roundtrip lid_rim lid_glass`: **7 parts, 0 FAILED** (M-D01, M-D02, M-D05, BP-17 with 12 solids,
+S1, S2, S3: every solid valid after reading the file back; seat ring 68,579.48 -> 68,579.20 mm3, the others equal). Files in
+`proto/cad/p1/out/r4_wip/` (not committed).
 
 ## 6. Pictures (all looked at)
 
-PICTURES_TABLE
+Folder `proto/cad/p1/review/r4_png/`; made by `python3 r4_checks_rim.py pictures before|after` (each view centred on the
+screw at 15 deg; flat-shaded z-buffer renders of the solids).
+
+| Picture | Founder's view / what it shows | What I saw |
+|---|---|---|
+| `rim_before_above.png` / `rim_after_above.png` | the rim from above | r3: a countersunk head in the top face. r4: the top face is plain metal, no screw, hole or mark |
+| `rim_before_low_outside.png` / `rim_after_low_outside.png` | low angle from outside | the band, the joint's V-line, the brim and the red S1 edge; no fastener in either; r4 the same as r3 |
+| `rim_before_below_S1.png` / `rim_after_below_S1.png` | from below with S1 | only the red S1 ring and the brim edges: no head |
+| `rim_before_below_noS1.png` / `rim_after_below_noS1.png` | from below with S1 hidden | r3: the screw's tip in the web's hole. r4: the flat head sits in its countersink, under flush (a thin ring of countersink shows round the 6.0 head: the 6.8 mouth) |
+| `rim_after_below_close_noS1.png` | straight from below, one head | head flush in the countersink; the hex socket shows as thin lines (looked at square-on, its walls are edge-on) |
+| `rim_before_section_screw.png` / `rim_after_section_screw.png` | section through a screw | r3: screw from above through the top ring into the web. r4: boss hanging into the channel, 0.25 from both walls, 0.23 above the pad; blind hole with its drill point 0.95 under the top face; screw from below, head under S1 (top ring tinted blue) |
+| `rim_after_section_pocket.png` | section midway between two screws | the r3 section: pocket between the walls, unchanged |
+| `rim_after_plan_z65.png` | plan cut at z -65 | stadium boss with the screw at its middle in the bay, pocket ends beyond (top ring tinted blue). The speckle round the screw is the modelled thread overlap (screw dia 3.0 in the dia 2.5 tap drill), not a gap |
+| `rim_after_developed_cut.png` | cut along the screw circle | stop web, 0.25 gap with the 0.5 bay edge break, boss with screw and blind hole, 0.23 above the pad, bay floor running into the pocket |
+| `rim_after_seat_ring_bay.png` | seat ring alone at a screw | bay with its pad and hole, stop web with its round ends, the pockets either side |
+| `rim_after_top_ring_boss.png` | top ring alone from below | stadium boss with its R0.5 root all round, end chamfer, blind hole with lead-in |
+
+Nothing loose, cut off or see-through was seen. The small ticks along long edges in every picture are the renderer's
+triangle seams (they are in the r3 pictures too).
 
 ## 7. Exact changes needed in shared files (not mine; for the integration engineer)
 
@@ -88,10 +108,12 @@ PICTURES_TABLE
 - `"BP-17:rim-screws": "12 x McMaster 92125A128 M3 x 8 flat head 18-8 from below (was 12 x M3 x 10 ISO 10642 from above)"`
 - `"S1:pan-silicone": "opaque, bonded last over the screw heads"`
 
-**`order.py`** rows M-D02 and M-D05 (and `lid_drawings.py` specs M-D02, M-D05: drawing issue C): the remarks, checks on arrival
-and drawing notes of R4_rim section 7 and 6.1. The rows still describe r3 ("12 x M3 tapped through", "12 countersinks", "an M3 x 10
-countersunk screw from the kit"). `lid_drawings.specs()` calls `lid_rim.pocket_half_angle()`, which still returns r3's angle (for
-the r3 drawing code); the r4 drawing needs `lid_rim.pocket_end_angles()` and the bay, pad, stop web, countersink and boss views.
+**`order.py`**: the rows M-D02 and M-D05 are updated by this package (description, stock 320 x 320 x 10 for the top ring, the
+drawing notes of R4_rim 7 in the remark, the arrival checks of R4_rim 6.1); `order.py` imports, but was not run (it writes every
+order sheet: integration). The rows' file names (`_r2.step`, `_r2.pdf`) follow `revision.py` at integration.
+**`lid_drawings.py`** specs M-D02 and M-D05 (drawing issue C): NOT done. `lid_drawings.specs()` calls `lid_rim.pocket_half_angle()`,
+which still returns r3's angle (kept so that the module runs); the r4 drawings need `lid_rim.pocket_end_angles()` and views of the
+bay, pad, stop web, countersink (from below) and boss (top ring from below), with the notes of R4_rim 7 (all in the parts' `notes`).
 
 **Purchase list** (RIM-35 waits for it): BP-17 = McMaster-Carr 92125A128, 1 pack of 100; line 12 = opaque red silicone sheet
 2.0 mm, 200 C or more, food grade wanted, quantity 2, 350 x 350 mm or more (brief 10.30 item 1).
@@ -102,8 +124,8 @@ the model still uses the number 6.8 from `params_r4_rim.py`, as the definition s
 
 ## 8. Not done
 
-- `order.py` and `lid_drawings.py` rows / specs of M-D02 and M-D05 (drawing issue C): not edited (time); the exact content is
-  R4_rim section 7 and is carried in the parts' notes. The drawings of the two rings are therefore still r3's.
+- `lid_drawings.py` specs of M-D02 and M-D05 (drawing issue C): not edited (time); the exact content is R4_rim section 7 and is
+  carried in the parts' notes. The drawings of the two rings are therefore still r3's: they must not be sent to JLCCNC as they are.
 - `export.py` was not run (the release export is the integration step); the round trip of section 5 is the r4 work-in-progress
   check.
 - Rows RIM-35 and RIM-36 fail until the purchase list and the guide are updated by their owners.
