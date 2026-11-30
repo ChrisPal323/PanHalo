@@ -17,3 +17,4 @@
 - 17:41 R11 purchase links: finished. PURCHASE_LIST.md and purchase_list.csv rewritten (exact links, search-result confirmation only; fasteners 5-8, filter 18-19, ring 30 left to r4 design)
 - 17:42 R11 link check: started; opening every main and alternate link of PURCHASE_LIST.md
 - 17:45 R11 link check: finished; R11_link_check.md written, PURCHASE_LIST.md and csv corrected (prices 3/11/13/31, line 28 in threes, new alternates 16 and 23); shop pages not reachable, checked by identifier search
+- 17:46 D-lid definition: rim concept drafted in R4_rim.md (screws from below into 12 bosses of the top ring, pads and stop webs in the seat ring); next: geometry check script, then the full rim text
