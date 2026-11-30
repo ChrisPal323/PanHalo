@@ -143,3 +143,4 @@
 - 20:46 F-rim corrections and documents: FINISHED. checks 63 rows 2 FAILED (RIM-35/36 other owners), roundtrip 0 FAILED, drawings issue C, PARTS_LID, INTERFACES 'Round r4: rim', HANDOVER section 0; lead: F8, worst-case root touch, revision.py
 - 20:47 M-joint model: r4_checks_joint.py written (quick rows 56, 0 FAILED after probe fixes); full run with the 1 deg sweep and keying running; next: hub spanner, collar inserts, round trip, pictures
 - 20:48 M-joint model: hub spanner M-X06a stepped notches (lid_tools.spanner only); collar: 4 x BP-70 inserts in holes 4.0 x 5.0, lobes to z 30.8, nut slots deleted (R4_head rev B closed 7); next: round trip, full check results, pictures, hand-over
+- 20:52 M-joint model: STEP round trip 19 parts 0 FAILED; before pictures made and viewed; hand-over draft; J24 spanner rows added; full check run and after pictures running

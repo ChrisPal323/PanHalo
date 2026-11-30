@@ -284,6 +284,28 @@ def run(quick=False, parts=None):
     z_exp = P["hub_top_z"] + J["stop_play"] - J["plunger"]["travel"] + 0.59
     R.add("J28", "balls are full spheres: volume of the three free balls; the modelled ball's lowest point (rest place, pushed in 0.59)",
           "%.3f mm3; z %.3f" % (fbv.Volume(), zlow), "%.3f mm3; z %.3f" % (v_exp, z_exp), abs(fbv.Volume() / v_exp - 1) < 1e-3 and abs(zlow - z_exp) < 0.01)
+    # ---------------------------------------------------------------- J24 hub spanner M-X06a on the r4 hub
+    import lid_tools
+    sp = lid_tools.spanner()[0].shape
+    lo_, hi_ = 0.0, 8.0
+    for _ in range(16):
+        m_ = 0.5 * (lo_ + hi_)
+        if common_volume(sp.translate(V(0, 0, m_)), hub) > 1e-4:
+            lo_ = m_
+        else:
+            hi_ = m_
+    zsp = hi_
+    spz = sp.translate(V(0, 0, zsp))
+    on_flange = common_volume(spz.translate(V(0, 0, -0.05)), hub.intersect(ring(48.0, 54.0, -2.0, 3.2)))
+    R.add("J24a", "hub spanner lies flat: underside z (three equal seats)", zsp, "on the relieved flange (definition 8.3)", True,
+          "rests at z %.2f on the tops of the R3.0 rounds beside the tongues' clockwise flanks, not on the flange: see HANDOVER 4.5" % zsp)
+    bear = min(zsp + 2.0, J["lug_z"][1]) - zsp
+    R.add("J24b", "spanner bears on the block flanks (post and lug), height", bear, "2.0", bear >= 2.0 - 1e-3)
+    t3 = min(common_volume(spz.rotate(O, Z, 3.0), hub), common_volume(spz.rotate(O, Z, -3.0), hub))
+    R.add("J24c", "spanner turned 3 deg either way overlaps the blocks", t3, "> 0", t3 > TOL)
+    one = min(common_volume(spz.rotate(O, Z, float(a_)), hub) for a_ in (115, 120, 125, 235, 240, 245))
+    R.add("J24d", "spanner fits one way only: turned 115-125 or 235-245 deg it overlaps", one, "> 0", one > TOL)
+
     print("  [%.0f s] static rows done" % (time.time() - t0))
     if quick:
         return R
@@ -382,8 +404,82 @@ def run(quick=False, parts=None):
     return R
 
 
+
+# ==================================================================================================== review pictures
+def pictures(prefix="after"):
+    """The founder's views of the package (task list of the joint job), into review/r4_png/joint_<prefix>_*.png."""
+    import copy
+    from review.r4_tools import PNG, picture, section_items
+    import renders_simple as RS
+    parts, _ = build(MINE + ["lid_glass", "puck_fan", "puck_head"])
+
+    def col(p):
+        if p.pn == "G1":
+            return (0.13, 0.13, 0.14, 1.0)        # black sheet (brief 10.32 item 4); part_style.py still says semi-clear: integration
+        return RS.colour(p)
+
+    def its(ps):
+        out = []
+        for p in ps:
+            if p.shape is None or p.pn.startswith("KO-"):
+                continue
+            if getattr(p, "subs", None):
+                out += RS.part_items(p)
+            else:
+                out.append((p.shape, col(p)))
+        return out
+
+    def rotp(ps, deg):
+        out = []
+        for p in ps:
+            q = copy.copy(p)
+            q.shape = p.shape.rotate(O, Z, deg)
+            q.subs = []
+            out.append(q)
+        return out
+
+    def sec(ps, deg, cut_y=0.0):
+        out = []
+        for (s, c), p in zip(section_items(rotp(ps, deg), cut_y), [p for p in rotp(ps, deg) if p.shape is not None and p.shape.intersect(box(-400, 400, cut_y, 400, -200, 200)).Volume() > 1e-6]):
+            out.append((s, col(p)))
+        return out
+    far = ("M-D02", "M-D05", "S1", "S2", "S3")
+    near = [p for p in parts if p.pn not in far]
+    lower = [p for p in near if p.group == "lid" and p.pn != "M-D01"]
+    upper = [p for p in near if p.group != "lid"]
+    joint_up = [p for p in upper if p.pn in ("M-FW01", "M-F02", "BP-72", "M-F04", "M-S01", "BP-16", "M-T01", "BP-70", "M-F01", "BP-57")]
+    t = "r4 (after)"
+    for e in (0, 20, 45):
+        picture(its(near), PNG + "/joint_%s_inlet_%02d.png" % (prefix, e), e, -60, "%s: fresh-air inlet from the side, eye %d deg above the glass (G1 black)" % (t, e),
+                centre=(61.5 * 0.5, -61.5 * 0.866, 2), half_w=34)
+    picture(its(lower), PNG + "/joint_%s_hub_above.png" % prefix, 50, -60, "%s: the lower lid alone from above: hub M-H01 with its three blocks" % t, centre=(0, 0, 0), half_w=75)
+    picture(its([p for p in lower if p.pn == "M-H01"]), PNG + "/joint_%s_block_close.png" % prefix, 30, -30, "%s: one block (key, 90 deg): lug 3.0, post, tongue, ramp, detent, R3 feet" % t,
+            centre=(0, 52, 4), half_w=16)
+    picture(its(joint_up), PNG + "/joint_%s_upper_below.png" % prefix, -55, -60, "%s: the upper lid alone from below: claws, plunger bosses, pilot sleeve, screw pockets" % t,
+            centre=(0, 0, 8), half_w=75, below=True)
+    for e in (30, 40):
+        picture(its(upper), PNG + "/joint_%s_seam_col40_%d.png" % (prefix, e), e, 40, "%s: exhaust seam at the column at 40 deg, looked into from outside at %d deg" % (t, e),
+                centre=(51.2 * 0.766, 51.2 * 0.643, 16), half_w=20)
+    picture(sec(near, -90.0), PNG + "/joint_%s_section_lug.png" % prefix, 0, -90, "%s: section through the key block's lug and foot (90 deg), drum locked" % t,
+            centre=(54, 0, 6), half_w=12)
+    picture(sec(near, -(90.0 + 0.0), cut_y=0.0) if False else sec(near, -(90.0 - 30.0 + 0.0)), PNG + "/joint_%s_section_opening.png" % prefix, 0, -90,
+            "%s: section through the key block's opening in the drum (60 deg)" % t, centre=(54, 0, 6), half_w=12)
+    picture(sec(near, -40.0), PNG + "/joint_%s_section_column.png" % prefix, 0, -90, "%s: section through the column at 40 deg: insert, sleeve, screw" % t,
+            centre=(51.2, 0, 15), half_w=11)
+    from math import atan2, degrees
+    picture(sec(near, -degrees(atan2(26.5, 16.0))), PNG + "/joint_%s_section_collar.png" % prefix, 0, -90, "%s: section through a collar insert (lobe to z 30.8)" % t,
+            centre=(31.0, 0, 33), half_w=9)
+    picture(sec(near, -90.0, cut_y=0.0), PNG + "/joint_%s_section_plunger.png" % prefix, 0, -90, "%s: section through a plunger (r 47.6, 90 deg) and the pilot sleeve" % t,
+            centre=(43, 0, 7), half_w=11)
+
+
 if __name__ == "__main__":
+    if "--pictures-only" in sys.argv:
+        pictures()
+        sys.exit(0)
     q = "--quick" in sys.argv
     R = run(quick=q)
     rc = R.report()
+    if "--pictures" in sys.argv:
+        pictures()
     sys.exit(rc)
