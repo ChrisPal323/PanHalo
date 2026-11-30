@@ -1,0 +1,20 @@
+R11 purchase links: search log (30 November 2026)
+Tools: web search (US results) and a web page reader. From this machine the page reader could NOT open
+www.amazon.com or pyrodrone.com (host not reachable from this workspace's network). Every Amazon line
+below is therefore confirmed from search-engine results that show the product page's own title and
+URL, not from an opened page, unless it says "page opened".
+
+[motor]
+1. "FlyFishRC Flash 2004 1800KV 4 pack amazon" -> Pyrodrone single 1800KV page (USD 21.99), RaceDayQuads,
+   drone-fpv-racer (EUR 14.92, out of stock), rcdrone.top offers a "4 x Flash 2004" option USD 65.84. No amazon.com 4-pack.
+2. page reader: https://www.amazon.com/s?k=FlyFishRC+Flash+2004+1800KV -> not reachable from here.
+3. page reader: https://pyrodrone.com/products/flyfishrc-flash-2004-brushless-fpv-drone-motor-1800kv -> not reachable from here.
+4. amazon.com only: "FlyFishRC Flash 2004 1800KV brushless motor 4pcs" -> no FlyFishRC Flash 2004 on amazon.com;
+   found "2004 Plus 1800kv 2500kv 3000kv ... 2.5mm Shaft 12N14P" B0D266RKY6 (SparkHobby-type, 2.5 mm shaft: NOT our motor);
+   FLASH HOBBY K2004 3150KV B0C4GZVMKD (not ours); 4pcs FlyFishRC Flash 2506 1550KV B0BXPW9N44 (not ours).
+5. amazon.com only: "2004 1800KV 4pcs 1.5mm shaft" -> 4pcs EMAX ECO II 2004 (1600/2000/2400/3000KV) B0H4PW9J5P;
+   CUIPPWRJ 4PCS 2104T 1800KV B0DRPFXKRF (2104 size, not ours).
+6. "Flash 2004 FlyFishRC 1800KV 2900KV 4PCS" -> amazon.co.uk ZYJOZMD B0FVF9LS6C (1PC/4PCS options); rcdrone.top 4-pack;
+   techrolk; upartte. Sellers agree 12N14P, 1.5 mm shaft, 12x12 mount, 16.5x26 mm, about 16.6 g with 150 mm wires.
+7. amazon.com only: "For FlyfishRC Flash 2004 1800KV 2900KV ... (4PCS 2004 1800KV)" -> ZHIPAIJI "2004 2900KV 4S 1800KV 6S
+   Brushless Motor ... LR5" B09LT6X65X (Color: 1PC 1800KV); a 2004 1800KV listing with "Size: 25.7x15.5mm".

@@ -1,0 +1,2 @@
+- 17:29 R11 purchase links: started; motor first, then battery, cables, wire
+- 17:29 R12 food-safe filter: started; media survey first, then carbon, food-safety frame, cartridge
