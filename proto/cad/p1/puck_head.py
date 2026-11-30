@@ -1,55 +1,101 @@
-"""PanHalo P1 - puck: the grip head after brief 10.14 (appearance corrections, 29 November).
+"""PanHalo P1 - puck: the grip head, round r4 (definitions proto/docs/r4/R4_head.md and R4_head_light_port.md, both
+revision B, closed; brief 10.31 and 10.35; parameters P["r4_head"] = params_r4_head.py).
 
-  M-G01 head base      floor with the dia 54 recess and two kidney slots, 4 floor bosses, pack pocket ribs and end stops, 4 posts
-                       with M2 nut slots, a low lip inside the cap's skirt, the USB-C port's inner surround (two cheeks and a web)
-  M-G02 head cap       ONE printed cup that is the whole visible head: top plate with 18 light slits, the side wall down to the
-                       shadow line at the head's foot, the USB-C opening (a stadium wholly in this part), 4 seat bosses on the board
-  M-G06 light arcs     three identical translucent diffuser arcs pressed into pockets in the cap's underside, over the LEDs
-  M-G07 USB cover      soft cover (TPU), flush in the opening, tethered through the opening by a strap with a toggle bar
-  M-G03 button cap, M-G05 spreader plate, the aerogel disc and silicone pads, the pack, the floor screws with their spacers and
-  washers, the cap screws and M2 nuts. The head board M-E01 is placed by boards.py (released STEP; the boards do not change).
-
-Source: architecture r2 3.1 (stack), 3.6 (head), 3.8 (wires); brief 10.10 item 5 (nothing is added to the head's stack);
-brief 10.14 items 1, 2, 5, 6; audits review/AUDIT_looks.md (L-2, L-3, L-10, L-12) and review/AUDIT_geometry.md (G-1, G-5, G-10,
-G-11, G-12, G-24). Sizes: params P["up14"] (new) and the definition's keys (unchanged stack: floor 37.0-38.5, plate 39.0-39.5,
-pack from 39.56, board 50.9-51.9, cap plate 53.1-54.6, button cap 53.4-54.4).
-Readings: P-9 (superseded: the plate is a strip between the ribs), P-10 the button cap's tab legs are 1.0 thick and only the
-feet hang into the board's slots. P-11 the cap is located by its four screws and by the base's lip (0.3); it sits ONLY on its
-four bosses on the board (one load path, as the definition's ring). P-12 light slits on a regular 12 deg rhythm with the four
-screws: screw, six slits, screw, six slits, screw, six slits, screw; the back quarter (USB side) is plain.
+  M-G01 head base      hidden: floor on the collar, a full-diameter FOOT (z 36.5-38.5) that the fingers lift on, a rim wall
+                       inside the cap, four keys, the bolt's guide with its spring tongue, four posts with M2 inserts, the
+                       pack pocket's ribs and stops, the USB-C port's closed shroud (block, channel, band and brow)
+  M-G09 latch bolt     (new) slides radially in the guide; its square flanks are the cap's hard stop both ways; released by
+                       a 1.3 mm hex key pushed up through a hole in the foot
+  M-G02 head cap       ONE black cup: plate with the conical button hole, the 45 deg chamfer with three window slots, the
+                       wall down to z 39.0 (0.5 shadow line over the foot), four pads with coned helical pockets, the latch
+                       pad with the bolt's slot, the USB opening with strap notch and anchor recess, fine vertical grip grooves
+  M-G03 button         sealed black TPU insert pressed into the cap's cone (face dia 12, 0.5 under the top)
+  M-G06 light tray     white PETG on the board: hoop, inner walls, end walls, a baffle before every LED (brief 10.35), lugs
+  M-G08 window seg.    (new) three identical white PETG bars in the cap's slots: the lit chamfer
+  M-G07 USB cover      black TPU stopper with the notch-filling tongue, strap and anchor flange
+  M-G05 spreader plate (cut back at the bolt's guide), BP-56 sponge disc (replaces the aerogel), BP-57 silicone, the pack,
+  M-S02 spacers, the M3 screws 91292A112 with washers 93475A210 into the collar's inserts (puck_top), the M2 inserts
+  94459A120 (BP-71) in the posts and the M2 flat heads 92125A052 through the tray's lugs and the board.
+Frame: lid frame (r from the axis, z up, angles counter-clockwise from +x seen from above; +y = USB side, -y = cook).
+The cap is modelled LOCKED. Deviations from the definitions are listed in proto/docs/r4/HANDOVER_head.md.
 """
 import os
 import sys
-from math import atan2, cos, degrees, hypot, radians, sin, sqrt
+from math import atan2, cos, degrees, hypot, radians, sin, tan
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import cadquery as cq  # noqa: E402
 from cadquery import Vector as V  # noqa: E402
 
+import params_r4_head  # noqa: E402
 from bought import battery  # noqa: E402
-from fits import M2, M3  # noqa: E402
-from lib import Part, Profile, box, compound, cut_all, cylinder, fuse_all, polar_xy, ring, rot, sector  # noqa: E402
+from bought import fasteners as F  # noqa: E402
+from lib import Part, Profile, box, compound, cut_all, cylinder, fuse_all, poly_profile, ring, sector  # noqa: E402
 from params import P  # noqa: E402
-from puck_lib import arc_slot, fuse_seq, nut_slot, stadium_y, ycyl  # noqa: E402
+from puck_lib import stadium_y, ycyl  # noqa: E402
 
 O, Z = V(0, 0, 0), V(0, 0, 1)
-H = P["head"]
-U = P["up14"]
-Z_FLOOR_TOP = H["z0"] + H["floor"]                    # 38.5
+R = P["r4_head"]
+L = params_r4_head.light()
+H = P["head"]                                          # r3 values still used: floor bosses, recess
+Z_FLOOR_TOP = 38.5
 Z_PLATE = (39.0, 39.5)
-Z_PACK = 39.5 + 0.06                                  # polyimide tape on the plate
-SPACER_H = 2.95                                       # M-S02 turned to 2.95 +-0.05: 0.05 under the 3.0 boss [arch 3.6: 2.5 + shims; brief 10.11]
-RIB_YC = 0.5 * sum(P["pocket_ribs"]["y"])            # pocket ribs' centre line (18.25 for the Jauch pack)
-SIL_WASHER = 0.8                                      # two 0.5 layers squeezed (est.)
-Z_BOARD_TOP = P["hb"]["z"][1]                         # 51.9
-POSTS = P["head_posts"][0]
-GROUPS = (0.0, 180.0, 270.0)                          # LED groups (right, left, front): one light arc each
-SCREW_HEAD_UNDER = 0.05                               # cap screw heads 0.05 under the top face
+Z_PACK = 39.5 + 0.06
+SPACER_H = 2.95
+SIL_WASHER = 0.8
+G = P["contact_gap"]
+POSTS = [(sx * R["post_xy"], sy * R["post_xy"]) for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
+GROUPS = L["groups_deg"]
+T20 = tan(radians(R["cone_deg"]))
+TURN = R["turn_deg"]
+R_ARC = 38.45                                          # the pads' and pockets' mm-to-degree radius (the definition's mm2deg)
+KW = degrees(R["key_w"] / 2.0 / 38.3)                  # key half width (deg)
+PD = degrees(4.3 / R_ARC)                              # pocket's closed end: 4.3 mm clockwise of the key's centre
+SW_DEG = degrees(R["stop_wall"] / R_ARC)
+EW_DEG = degrees(R["end_wall"] / R_ARC)
+M2_INSERT, M2_SCREW = R["m2_insert"][0], R["m2_screw"][0]
+M3_SCREW, M3_WASHER = R["m3_screw"][0], "93475A210"
+
+
+def sec(r0, r1, z0, z1, a0, a1):
+    return sector(r0, r1, z0, z1, 0.5 * (a0 + a1), a1 - a0)
+
+
+def rev(points, a0, a1):
+    """Revolve an (r, z) polygon from angle a0 to a1 (deg, counter-clockwise)."""
+    w = cq.Wire.makePolygon([V(r, 0, z) for r, z in points], close=True)
+    s = cq.Solid.revolve(cq.Face.makeFromWires(w), a1 - a0, O, Z)
+    return s.rotate(O, Z, a0)
+
+
+def loft_rz(fn, a0, a1, n=5):
+    """Loft through n (r, z) polygons fn(angle) placed on vertical half planes from a0 to a1: helical, coned faces."""
+    ws = []
+    for i in range(n):
+        a = a0 + (a1 - a0) * i / (n - 1.0)
+        c, s = cos(radians(a)), sin(radians(a))
+        ws.append(cq.Wire.makePolygon([V(r * c, r * s, z) for r, z in fn(a)], close=True))
+    return cq.Solid.makeLoft(ws, False)
+
+
+def pad_span(K):
+    """Locked angular span of the pad of the key at K: stop wall, pocket, entry channel, end wall."""
+    return K - PD - SW_DEG, K + TURN + PD + EW_DEG
+
+
+def z_lip(r, phi, K):
+    """Top of the cap's lip (cone 20 deg falling outward, helix 0.05 mm/deg): 41.9 at r 37.7 at the pocket's closed end."""
+    return R["key_z"][0] - R["lift_ramp"][0] * (phi - (K - PD)) - T20 * (r - R["pad_r_in"])
+
+
+def z_key(r, psi, K):
+    """Underside of a key (same cone and helix): 41.9 at r 37.7 at its stop-side (clockwise) flank."""
+    return R["key_z"][0] - R["lift_ramp"][0] * (psi - (K - KW)) - T20 * (r - R["pad_r_in"])
 
 
 def kidney(expand=0.0, z0=36.0, z1=40.0):
-    """The two kidney slots inside the neck's bore: |y| from 21.25 (|x| < 6) / 21.75 out to r 26, |x| <= 14 [arch 3.6]."""
+    """The two kidney slots inside the neck's bore (r3, unchanged) [arch 3.6]."""
     k = P["kidney"]
     rb = P["neck"][1] + expand
     out = []
@@ -62,294 +108,333 @@ def kidney(expand=0.0, z0=36.0, z1=40.0):
     return out
 
 
-def post_slot_dir(x, y):
-    """Direction (deg) in which a post's M2 nut slot opens: along the wall, towards the middle of its D-space (x = 0)."""
-    a = degrees(atan2(y, x))
-    return a + (90.0 if x * y > 0 else -90.0)
-
-
 # ============================================================================================ M-G01 head base
-def base_profile():
-    r1, z0 = H["r"], H["z0"]
-    Rb, zr = U["base_R"], U["base_rim_z"]
-    (lr0, lr1), lz = U["lip"]
-    e = U["edge_R"]
-    a = radians(-45.0)
-    pr = Profile("head base")
-    pr.pt(0.0, z0).pt(r1 - Rb, z0)
-    pr.arc((r1 - Rb + Rb * cos(a), z0 + Rb + Rb * sin(a)), (r1, z0 + Rb))      # R1.3 on the bottom outer edge (was a 1.0 chamfer)
-    pr.pt(r1, zr, min(e, zr - z0 - Rb))                                        # 0.2 land, edge broken at the shadow line
-    pr.pt(lr1, zr)                                                             # rim top under the cap's skirt
-    pr.pt(lr1, lz, e)                                                          # lip inside the skirt (0.3 clear), lead-in round
-    pr.pt(lr0, lz)
-    pr.pt(lr0, Z_FLOOR_TOP)
-    pr.pt(0.0, Z_FLOOR_TOP)
-    return pr
+def key_solid(K):
+    tip, kr = R["key_tip_r"], R["key_root_r"]
+    zs, rs = R["key_step"]
+    zt = R["key_z"][1]
+    rf = R["key_foot_r"]
+
+    def sect(psi):
+        return [(kr, 38.2), (rf, 38.2), (rf, z_key(rf, psi, K)), (tip, z_key(tip, psi, K)), (tip, zt), (rs, zt), (rs, zs), (kr, zs)]
+    return loft_rz(sect, K - KW, K + KW)
+
+
+def guide_and_tongue():
+    """Bolt guide (r 31.0-37.4, 168-192 deg) with its radial pocket and front roof; the spring tongue printed with it."""
+    r0, r1, a0, a1, z0, z1 = R["guide"]
+    la = R["latch_deg"]
+    hw = R["guide_pocket_w"] / 2.0
+    tt, th, tl = R["spring_tongue"]
+    rt1 = R["bolt"][2]                                  # the tongue's outer face meets the bolt's inner end (r 33.0)
+    rt0 = rt1 - tt
+    zt0 = 41.5
+    a_free = la - degrees(hw / rt1)                     # free end just past the bolt's clockwise flank
+    a_root = a_free + degrees(tl / (rt0 + tt / 2))
+    g = sec(rt1 + 0.4, r1, z0 - 0.3, z1, a0, a1)        # guide body outside the tongue (0.4 behind it: room to bend)
+    g = fuse_all(g, [sec(r0, r1, z0 - 0.3, z1, a1 - 3.0, a1),                       # root block at the guide's ccw end
+                     sec(rt0, rt1, zt0, zt0 + th, a_free, a_root)])                 # tongue (1.2 x 8.0 x 20)
+    if a_root > a1:
+        g = g.fuse(sec(r0, rt1 + 0.41, z0 - 0.3, zt0 + th, a_root - 3.0, a_root))      # its root post on the floor
+    xin = -(r1 + 0.2)
+    cuts = [box(xin, -(r0 - 0.5), -hw, hw, R["bolt"][4] - 0.1, z1 + 0.5).cut(sec(36.6, 38.0, 50.0, z1 + 1, 170, 190)),   # pocket; front roof r 36.6-37.4 z 50.0-50.4 stays
+            box(-(37.75), -34.2, -hw, hw, Z_FLOOR_TOP, R["bolt"][4] - 0.05)]       # floor slot for the release tab (bolt out and in)
+    return g, cuts
+
+
+def shroud():
+    """USB-C shroud (light-port B2): front block on the floor, channel for the shell, cheeks, shelf, back web, band, brow."""
+    hw = L["shroud_half_w"]
+    rf = L["shroud_face_r"]
+    y0 = L["shroud_block_y0"]
+    sw, sz0, sz1, sy = L["shell"]
+    c = L["shell_clear"]
+    cx = sw / 2 + c                                     # 4.62
+    zch = sz0 - c                                       # 47.44
+    ct, cy0, cz1 = L["shroud_cheek"]
+    wy0, wy1 = L["shroud_web_y"]
+    zb = 38.2
+    block = box(-hw, hw, y0, 40.0, zb, 50.9).intersect(cylinder(rf, zb - 1, 52))
+    cheeks = [box(s * cx if s > 0 else -cx - ct, cx + ct if s > 0 else -cx, cy0, y0 + 0.01, zb, cz1) for s in (1, -1)]
+    shelf = box(-cx - ct, cx + ct, cy0, y0 + 0.01, zch - 1.0, zch)
+    web = box(-cx, cx, wy0, wy1, zb, cz1)
+    band = box(-hw, hw, 30.0, 40.0, 50.9 - 0.01, L["shroud_z"][1]).intersect(ring(L["band_r_in"], rf, 50.0, 54.0))
+    s = fuse_all(block, cheeks + [shelf, web, band])
+    zbr = L["brow_z0"]
+    li = L["brow_leadin"]
+    chan = box(-cx, cx, wy1, 40.0, zch, zbr)                                           # channel and window round the shell, open at the back top
+    chan = chan.fuse(box(-cx, cx, wy1, L["band_r_in"] - 0.6, zch, 51.0))              # behind the band: open up to the board
+    lead = cq.Workplane("YZ").polyline([(L["band_r_in"] - 0.01, zbr - 0.01), (L["band_r_in"] + li, zbr - 0.01), (L["band_r_in"] - 0.01, zbr + li)]).close() \
+        .extrude(2 * cx).translate((-cx, 0, 0)).val()
+    return s.cut(chan).cut(lead)
 
 
 def build_base():
-    z0 = H["z0"]
-    pr = base_profile()
+    zu = R["z_under"]
+    fz0, fz1 = R["foot_z"]
+    rin = R["foot_inner_r"]
+    r1 = R["head_r"]
+    e = R["foot_edge_R"]
+    pr = Profile("head base").pt(0.0, zu).pt(rin, zu).pt(rin, fz0).pt(r1, fz0, e).pt(r1, fz1).pt(0.0, fz1)
     body = pr.revolve()
-    zb = Z_FLOOR_TOP - 0.6                                                     # every added feature starts inside the floor (z 37.9)
-    # 1 the recess for the aerogel disc FIRST (audit G-1: ribs and stops then stand on its floor; G-10: no nick in the bosses)
-    body = body.cut(cylinder(H["recess"][0] / 2, Z_FLOOR_TOP - H["recess"][1], Z_FLOOR_TOP + 0.5))
+    m0, m1, md = R["moat"]
+    body = body.cut(ring(m0, m1, fz1 - md, fz1 + 0.1))                                # capillary break under the cap's wall
+    body = body.cut(cylinder(R["recess"][0] / 2, Z_FLOOR_TOP - R["recess"][1], Z_FLOOR_TOP + 0.5))
+    zb = Z_FLOOR_TOP - 0.6                                                              # every feature starts inside the floor (z 37.9; in the recess it stands on its floor)
     adds = []
     bd, bh, bhole = H["bosses"]
     for x, y in P["collar_nuts"][0]:
-        adds.append(cylinder(bd / 2, zb, z0 + bh, x, y))
+        adds.append(cylinder(bd / 2, zb, zu + bh, x, y))
+    keep = cylinder(R["post_trim_r"], zb - 1, 60.0)                                   # stationary: inside r 37.4 below the board
     pr_ = P["pocket_ribs"]
-    X0 = pr_["x0"]                                                             # pocket centre x (brief 10.12: the Jauch pack)
-    r_in = U["lip"][0][1]                                                      # nothing of the base outside r 38.2 above the rim
-    keep = cylinder(r_in, zb - 1, 60.0)
+    X0 = pr_["x0"]
     for sx in (1, -1):
         for sy in (1, -1):
-            x0, x1 = sorted((X0 + sx * pr_["x"][0], X0 + sx * (pr_["x"][1] if sx < 0 else pr_["x"][1] + 3.0)))   # +x ribs run into the lip
+            x0, x1 = sorted((X0 + sx * pr_["x"][0], X0 + sx * (pr_["x"][1] if sx < 0 else pr_["x"][1] + 3.0)))
             y0, y1 = sorted((sy * pr_["y"][0], sy * pr_["y"][1]))
-            adds.append(box(x0, x1, y0, y1, zb, P["pocket"][2]).intersect(keep))   # nothing outside r 38.2 (the lip's outer face)
+            adds.append(box(x0, x1, y0, y1, zb, P["pocket"][2]).intersect(keep))
             sx0, sx1 = sorted((X0 + sx * pr_["stop_x"], X0 + sx * (pr_["stop_x"] + pr_["t"])))
             sy0, sy1 = sorted((sy * v for v in (pr_["stop_y"] if sx < 0 else pr_["stop_y_plus"])))
             adds.append(box(sx0, sx1, sy0, sy1, zb, P["pocket"][2]).intersect(keep))
-    ptop = P["head_posts"][2]
     for x, y in POSTS:
-        adds.append(cylinder(U["post_d"] / 2, zb, ptop, x, y).intersect(keep))
-    # the USB-C port's inner surround: two cheeks beside the socket and a web behind and under it, so that only black shows
-    # in the open port; the cheeks' lower front is cut away for the cover's strap and toggle bar
-    u = U["usb"]
-    cx0, cx1 = u["cheek_x"]
-    for s in (1, -1):
-        ch = box(min(s * cx0, s * cx1), max(s * cx0, s * cx1), u["cheek_y0"], 39.0, zb, u["cheek_z1"]).intersect(keep)
-        ch = ch.cut(box(-10, 10, u["cheek_y0"] + 2.8, 40.0, Z_FLOOR_TOP - 0.01, u["notch_z"]))   # notch down to the floor: the cheek's front stays clear of the lip's round
-        adds.append(ch)
-    adds.append(box(-cx1, cx1, u["cheek_y0"], u["cheek_y0"] + 1.0, zb, u["web_z1"]))   # back wall 0.16 behind the socket's rear pins (y 30.16), up to 0.05 under the board
-    # face plate round the socket's mouth (audit L-3): 1.0 thick at y 36.55-37.55 behind the cap's opening, so that only black nylon
-    # and the socket's face show in the open port; a window round the socket (0.3 clear), a slot for the cover's strap
-    (fr0, fr1), (fx, fz0, fz1), (wx, wz0), (sx, sz0, sz1) = u["face_plate"]
-    face = box(-fx, fx, fr0, fr1, fz0, fz1)                                   # flat, front y 37.55 (r 38.15 at its ends: inside the lip's radius)
-    face = cut_all(face, [box(-wx, wx, 0.0, 45.0, wz0, fz1 + 1.0), box(-sx, sx, 0.0, 45.0, sz0, sz1)])
-    adds.append(face)
+        adds.append(cylinder(R["post_d"] / 2, zb, R["post_top_z"], x, y).intersect(keep))
+    # rim wall: r 37.2-38.2, stepped in to r 36.4-37.4 where a pad passes or sits, open over the pack's end
+    t, rz0, rz1 = R["rim_wall"]
+    rw = ring(R["base_rim_r"] - t, R["base_rim_r"], zb, rz1)
+    ranges = [(pad_span(K)[0] - TURN - 1.0, pad_span(K)[1] + 1.0) for K in R["key_deg"]] + [(R["latch_pad_deg"][0] - TURN - 1.0, R["latch_pad_deg"][1] + 1.0)]
+    rw = cut_all(rw, [sec(R["base_rim_r_pad"], 39.0, zb - 0.1, rz1 + 0.1, a0, a1) for a0, a1 in ranges] + [sec(35.0, 39.0, zb - 0.1, rz1 + 0.1, *R["rim_wall_gap_deg"])])
+    adds.append(rw)
+    adds += [sec(R["base_rim_r_pad"] - t, R["base_rim_r_pad"], zb, rz1, a0, a1) for a0, a1 in ranges]
+    adds += [key_solid(K) for K in R["key_deg"]]
+    g, gcuts = guide_and_tongue()
+    adds.append(g)
+    adds.append(shroud())
     body = fuse_all(body, adds)
-    cuts = kidney(0.0, z0 - 0.1, Z_FLOOR_TOP + 0.1)
+    cuts = kidney(0.0, zu - 0.1, Z_FLOOR_TOP + 0.1)
     for x, y in P["collar_nuts"][0]:
-        cuts.append(cylinder(bhole / 2, z0 - 0.1, z0 + bh + 0.1, x, y))
-    _, _, _, phole, pdepth, (_, nh, nz0, nz1), _ = P["head_posts"]
-    bumps = []
+        cuts.append(cylinder(bhole / 2, zu - 0.1, zu + bh + 0.1, x, y))
+        cuts.append(cylinder(4.0, zu + bh, 50.0, x, y))                                 # room for the washer and the screw head (the key at 54.5 etc. stands beside it)
     for x, y in POSTS:
-        cuts.append(cylinder(phole / 2, ptop - pdepth, ptop + 0.1, x, y))
-        c, b = nut_slot(x, y, post_slot_dir(x, y), U["post_nut_af"], nz0, nz1, 6.0)
-        cuts.append(c)
-        bumps += b
+        cuts.append(F.insert_hole_cutter(M2_INSERT, x, y, z_open=R["post_top_z"] + 0.01, up=False, extra_depth=0.01))
+    rr, ra, rd = R["release_hole"]
+    cuts.append(cylinder(rd / 2, fz0 - 0.5, Z_FLOOR_TOP + 0.1, rr * cos(radians(ra)), rr * sin(radians(ra))))
+    cuts += gcuts
     body = cut_all(body, cuts)
-    body = fuse_all(body, bumps)
     return body, pr
+
+
+# ============================================================================================ M-G09 latch bolt
+def build_bolt(pushed=0.0):
+    w, h, ri, rt, z0 = R["bolt"]
+    zt = z0 + h
+    body = box(-rt - 0.5, -ri, -w / 2, w / 2, z0, zt).intersect(cylinder(rt, z0 - 1, zt + 1))
+    step = box(-R["bolt_shoulder_r"], -ri, -w / 2, w / 2, zt - 0.01, zt + 0.4)
+    tab = cq.Workplane("XZ").polyline([(-36.0, 40.45), (-36.0, 38.9), (-37.0, 38.9), (-37.55, 39.45), (-37.55, 40.45)]).close().extrude(w / 2, both=True).val()
+    b = fuse_all(body, [step, tab])
+    c = R["bolt_chamfer"]
+    ch = cq.Workplane("XZ").polyline([(-rt - 0.5, zt - c - 0.5), (-rt + c + 0.5, zt + 0.5), (-rt - 0.5, zt + 0.5)]).close().extrude(w, both=True).val()
+    b = b.cut(ch)
+    return b.translate(V(pushed, 0, 0)) if pushed else b
 
 
 # ============================================================================================ M-G02 head cap
 def cap_profile():
-    w0, w1 = U["cap_wall"]
-    zs = U["cap_skirt_z"]
-    zp0, zp1 = U["cap_plate"]
-    R, e, rb = U["cap_top_R"], U["edge_R"], U["cap_bore_r"]
-    a = radians(45.0)
+    r0, r1 = R["cap_wall_r"]
+    zc = R["cap_bottom_z"]
+    zp0, zp1 = R["cap_plate_z"]
+    hr0, hr1 = R["btn_hole_r"]
+    cr0, cz0, cr1, cz1 = L["chamfer"]
+    fr0, fz0, fr1, fz1 = L["corner_fillet"]
     pr = Profile("head cap")
-    pr.pt(rb, zp0).pt(w0, zp0)                                                 # plate underside
-    pr.pt(w0, zs + e).pt(w0 + e, zs)                                           # skirt inner face with a lead-in chamfer over the lip
-    pr.pt(w1, zs, e)                                                           # skirt edge at the shadow line, R0.3
-    pr.pt(w1, zp1 - R)
-    pr.arc((w1 - R + R * cos(a), zp1 - R + R * sin(a)), (w1 - R, zp1))         # R2.0 on the outer top edge
-    pr.pt(rb, zp1, e)                                                          # top face to the bore, R0.3
+    pr.pt(hr0, zp0).pt(fr0, fz0).pt(fr1, fz1).pt(r0, zc).pt(r1, zc, R["cap_edge_R"]).pt(cr0, cz0, 0.2).pt(cr1, cz1, 0.2).pt(hr1, zp1)
     return pr
 
 
-def boss_solid(x, y, z0, z1):
-    """Seat boss dia 7 on the board round a screw, run out to the cap's wall (no slit between boss and wall)."""
-    d = U["cap_boss"][0]
-    a = degrees(atan2(y, x))
-    r = hypot(x, y)
-    b = fuse_all(cylinder(d / 2, z0, z1, x, y), [rot(box(r, U["cap_wall"][0] + 0.3, -d / 2, d / 2, z0, z1), a)])
-    return b.intersect(cylinder(U["cap_wall"][0] + 0.2, z0 - 1, z1 + 1))
+def pocket_cut(K):
+    rp, rk = R["pad_r_in"] - 0.15, R["pocket_r"]
+    zr = R["pocket_z"][1]
+
+    def sect(phi):
+        return [(rp, z_lip(rp, phi, K)), (rk, z_lip(rk, phi, K)), (rk, zr), (rp, zr)]
+    lip_end = K + TURN - PD                                                              # the entry channel's clockwise edge
+    pk = loft_rz(sect, K - PD, lip_end)
+    chan = sec(rp, rk, R["cap_bottom_z"] - 0.1, zr, lip_end - 0.01, K + TURN + PD)
+    return pk.fuse(chan)
 
 
-def usb_opening(grow=0.0, y0=36.0, y1=42.0):
-    u = U["usb"]
-    return stadium_y(u["w"] + 2 * grow, u["h"] + 2 * grow, y0, y1, u["zc"])
+def grip_grooves():
+    """Brief 10.35 item 8: fine vertical grooves in the wall's outer face where the wall is whole (never over a pocket,
+    the bolt slot, the port or its relief)."""
+    gp = R["r35"]["grip"]
+    m = gp["margin_deg"]
+    banned = [(K - PD - m, K + TURN + PD + m) for K in R["key_deg"]]
+    sl = degrees(R["latch_slot"][0] / 2 / 38.35)
+    banned += [(R["latch_deg"] - sl - m, R["latch_deg"] + sl + m), (76.0, 113.0)]
+    out = []
+    a = 0.0
+    while a < 360.0:
+        ok = all(not (lo <= a <= hi or lo <= a + 360 <= hi or lo <= a - 360 <= hi) for lo, hi in banned)
+        if ok:
+            r1 = R["cap_wall_r"][1]
+            g = box(r1 - gp["depth"], r1 + 1.0, -gp["width"] / 2, gp["width"] / 2, gp["z"][0], gp["z"][1]).rotate(O, Z, a)
+            out.append(g)
+        a += gp["pitch_deg"]
+    return out
+
+
+def window_slot(gdeg, grow=0.0):
+    """Slot through the chamfer in a lit arc: the band between two 45 deg lines square to the chamfer (light-port A2.3)."""
+    lo, hi = 13.18 - grow, 16.0 + grow                  # z - r of the lower and the upper lip
+    pts = [(38.2, 38.2 + lo), (40.3, 40.3 + lo), (38.9 + 0.6, 38.9 + 0.6 + hi), (37.3, 37.3 + hi)]
+    h = L["win_half_deg"]
+    return rev(pts, gdeg - h, gdeg + h)
+
+
+def usb_cuts():
+    w, h, zc = L["port_open"]
+    nw, nd = L["strap_notch"]
+    aw, ah, ad = L["anchor_recess"]
+    z_lo = zc - h / 2
+    cuts = [stadium_y(w, h, 30.0, 42.0, zc),
+            box(-nw / 2, nw / 2, 30.0, 42.0, z_lo - nd, z_lo + 0.5),                       # strap notch in the opening's lower edge
+            box(-aw / 2, aw / 2, 30.0, 0.0 + 38.5 + ad, z_lo - nd - 0.45, z_lo - nd - 0.45 + ah).intersect(cylinder(38.5 + ad, 30, 60))]   # anchor recess, 1.0 of wall stays
+    ur, ua0, ua1, uz0, uz1 = R["usb_relief"]
+    cuts.append(sec(R["cap_wall_r"][0] - 0.2, ur, uz0 - 0.1, uz1, ua0, ua1))
+    return cuts
 
 
 def build_cap():
     pr = cap_profile()
     body = pr.revolve()
-    zp0, zp1 = U["cap_plate"]
-    w0 = U["cap_wall"][0]
-    bd, bh, cskd, band = U["cap_boss"]
-    zb = Z_BOARD_TOP + P["contact_gap"]
-    (pr0, pr1), ph, pz = U["arc_pocket"]
-    rib_in = pr0 - 1.0                                                         # low rib 1.0 (MJF wall) that deepens the pocket's inner wall to the arc's thickness
-    z_arc0 = U["arc"][2][0]
-    adds = [boss_solid(x, y, zb, zp0 + 0.1) for x, y in POSTS]
-    for g in GROUPS:
-        adds.append(sector(rib_in, pr0, z_arc0 + 0.05, zp0 + 0.1, g, 2 * ph))
+    zc = R["cap_bottom_z"]
+    rp = R["pad_r_in"]
+    ri = R["cap_wall_r"][0]
+    pad = [(rp, zc + 0.5), (rp + 0.5, zc), (ri + 0.1, zc), (ri + 0.1, 51.5), (ri, 51.5), (rp, R["pad_top_z"])]
+    adds = [rev(pad, *pad_span(K)) for K in R["key_deg"]]
+    lpad = [(rp, zc + 1.0), (rp + 0.9, zc + 0.1), (ri + 0.1, zc + 0.1), (ri + 0.1, 51.5), (ri, 51.5), (rp, R["latch_pad_top_z"])]
+    adds.append(rev(lpad, *R["latch_pad_deg"]))
+    # three snap lips under the plate round the button's cone
+    for a in R["btn_lip_deg"]:
+        adds.append(sector(11.6, 12.1, 53.2, R["cap_plate_z"][0] + 0.01, a, degrees(4.0 / 11.85)))
     body = fuse_all(body, adds)
-    cuts = []
-    for g in GROUPS:                                                           # pockets for the light arcs: ceiling z 53.6 (1.0 of nylon above)
-        cuts.append(sector(pr0, pr1, zp0 - 1.0, pz, g, 2 * ph))            # outer face r 38.0: 1.0 of nylon over it under the R2 top round
-    sw, sl, sr = U["slit"]
-    for a in U["slit_deg"]:                                                    # 18 light slits through the 1.0 web
-        cuts.append(arc_slot(sr, sw, a, sl, pz - 0.2, zp1 + 0.5))
-    for x, y in POSTS:                                                         # M2 countersunk from above, head 0.05 under the face
-        cuts.append(cylinder(1.2, zb - 0.5, zp1 + 0.5, x, y))
-        cuts.append(cylinder(cskd / 2, zp1 - band, zp1 + 0.5, x, y))
-        cuts.append(cq.Solid.makeCone(2.0, 1.2, 0.8, V(x, y, zp1 - band), V(0, 0, -1)))
-    body = cut_all(body, cuts, sequential=True)
-    # crush ribs on each pocket's inner wall (class R) and the key web in each pocket's counter-clockwise outer corner
-    proud, n = U["arc_crush"]
-    extra = []
-    for g in GROUPS:
-        for k in range(n):
-            a = g + (k - (n - 1) / 2.0) * 24.0 + 12.0 * 0                      # between LED windows: -24, 0, +24 deg
-            a = g + (-24.0, 0.0, 24.0)[k]
-            tri = cq.Workplane("XY").workplane(offset=z_arc0 + 0.2).polyline([(pr0 - 0.4, -0.5), (pr0 - 0.4, 0.5), (pr0 + proud, 0.0)]).close().extrude(pz - z_arc0 - 0.15).val()   # no face shared with the rib's underside
-            extra.append(rot(tri, a))
-        key = cq.Workplane("XY").workplane(offset=zp0).polyline([(pr1 + 0.3, 0.0), (pr1 - 2.0, 0.0), (pr1 + 0.3, -2.3)]).close().extrude(pz - zp0 + 0.2).val()
-        extra.append(rot(key, g + ph).intersect(cylinder(pr1 + 0.2, 50, 56)))   # key: fills the pocket's ccw outer corner (2 x 2), inside the pocket, from the plate's underside up
-    body = fuse_seq(body, extra)
-    # the USB-C port: a stadium wholly in this part, outer edge rounded
-    body = body.cut(usb_opening())
-    body = _round_port_edge(body)
+    cuts = [pocket_cut(K) for K in R["key_deg"]]
+    sw, sz0, sz1 = R["latch_slot"]
+    cuts.append(box(-40.0, -30.0, -sw / 2, sw / 2, sz0, sz1).intersect(ring(rp - 0.2, R["pocket_r"], 30, 60)))
+    cuts += [window_slot(g) for g in GROUPS]
+    cuts += grip_grooves()
+    body = cut_all(body, cuts)
+    for c in usb_cuts():                                                                 # overlapping tools: one at a time
+        body = body.cut(c)
     return body, pr
 
 
-def _round_port_edge(body):
-    """R0.5 on the opening's outer edge (fillet on the wall's outside; a 45 deg flare if OCC refuses the fillet)."""
-    u = U["usb"]
-    r1 = U["cap_wall"][1]
-    try:
-        es = []
-        for e in body.Edges():
-            bb = e.BoundingBox()
-            if bb.ymin > 38.9 and abs(bb.center.x) < u["w"] / 2 + 0.1 and u["zc"] - u["h"] / 2 - 0.1 < bb.zmin and bb.zmax < u["zc"] + u["h"] / 2 + 0.1:
-                c = e.positionAt(0.5)
-                if abs(hypot(c.x, c.y) - r1) < 0.02:
-                    es.append(e)
-        if es:
-            f = body.fillet(u["R_out"], es)
-            if f.isValid() and abs(f.Volume() - body.Volume()) < 5.0:
-                return f
-    except Exception as ex:  # noqa
-        print("port edge fillet refused (%s): flare used" % type(ex).__name__)
-    a, hh = (u["w"] - u["h"]) / 2.0, u["h"] / 2.0
-    flare = []
-    for dy, g in ((0.0, 0.5), (0.25, 0.25)):
-        flare.append(stadium_y(u["w"] + 2 * g, u["h"] + 2 * g, 40.0 - 0.5 + dy - 0.6, 42.0, u["zc"]).intersect(
-            cylinder(r1 + 1, 40, 60).cut(cylinder(r1 - 0.5 + dy, 40, 60))))
-    return cut_all(body, flare)
+# ============================================================================================ M-G03 button (TPU insert)
+def build_button():
+    return poly_profile(list(R["btn_section"]), "button").revolve()
 
 
-# ============================================================================================ M-G06 light arcs
-def build_arc_one():
-    """One light arc about 0 deg (the right LED group). Identical for the three groups: symmetric windows (the wide pair
-    at +-19.5 deg covers an LED at 18 and one at 21: D14 sits at 249 = 270 - 21)."""
-    (r0, r1), ph, (z0, z1), zwin = U["arc"]
-    body = sector(r0, r1, z0, z1, 0.0, 2 * ph)
-    cuts = []
-    r_led = P["led"][0]
-    for a, ln in U["arc_windows"]:
+# ============================================================================================ M-G06 light tray, M-G08 window segment
+def tray_group(gdeg, leds):
+    r0, r1 = L["tray_wall_r"]
+    zt = L["tray_wall_z1"]
+    z0 = 51.9 + G
+    e0, e1 = L["tray_end_wall_deg"]
+    b0, b1 = L["baffle_r"]
+    bh = L["baffle_half_len"]
+    s0, s1 = R["r35"]["floor_strips_mm"]
+    rl = L["led_r"]
+    parts = [sec(r0, r1, z0, zt, gdeg - e1, gdeg + e1)]
+    for s in (1, -1):
+        parts.append(sec(r0, b1, z0, zt, gdeg + s * e0 if s > 0 else gdeg - e1, gdeg + e1 if s > 0 else gdeg - e0))
+    for a in leds:
+        ac = gdeg + a
+        parts.append(sector(b0, b1, z0, zt, ac, 2 * degrees(bh / rl)))
         for s in (1, -1):
-            cuts.append(sector(r_led - 1.0, r_led + 1.0, z0 - 0.5, zwin, s * a, degrees(ln / r_led)))
-    # key: the counter-clockwise outer corner is cut at 45 deg (2.3): the arc cannot go into its pocket upside down
-    rp = U["arc_pocket"][0][1]
-    key = cq.Workplane("XY").workplane(offset=z0 - 0.5).polyline([(rp + 0.5, 0.5), (rp - 3.0, 0.5), (rp + 0.5, -3.0)]).close().extrude(z1 - z0 + 1.0).val()   # 0.5 clear of the cap's key
-    cuts.append(rot(key, ph))
-    body = cut_all(body, cuts)
-    fa, fl, fw, fz = U["arc_foot"]
-    feet = [sector(r_led - fw / 2 - 0.1, r_led + fw / 2 - 0.1, fz, z0 + 0.3, s * fa, degrees(fl / r_led)) for s in (1, -1)]   # ends 0.3 inside the arc's ends
-    return fuse_all(body, feet)
+            am = ac + s * degrees(0.5 * (s0 + s1) / rl)
+            parts.append(sector(r1 - 0.05, b0 + 0.05, z0, z0 + L["floor_strips"][2], am, degrees((s1 - s0) / rl)))
+    return parts
+
+
+def build_tray():
+    r0, r1 = L["tray_wall_r"]
+    z0 = 51.9 + G
+    body = ring(r0, r1, z0, L["tray_hoop_z1"])
+    adds = []
+    for g in GROUPS:
+        adds += tray_group(g, R["r35"]["front_led_deg"] if g == 270.0 else R["r35"]["white_led_deg"])
+    lt = R["lug_t"]
+    for x, y in POSTS:
+        lug = cylinder(R["lug_d"] / 2, z0, z0 + lt - G, x, y).intersect(cylinder(R["lug_trim_r"], 50, 56))
+        a = degrees(atan2(y, x))
+        arm = box(0, 40, -1.5, 1.5, z0, z0 + 0.6).rotate(O, Z, a).intersect(ring(r1 - 0.1, hypot(x, y), 50, 56))
+        adds += [lug, arm]
+    body = fuse_all(body, adds)
+    cd, _, hd = L["lug_csk"]
+    zt = z0 + lt - G
+    d_csk = F.csk_seat(M2_SCREW, 0.05)
+    cuts = []
+    for x, y in POSTS:
+        cuts.append(cylinder(hd / 2, z0 - 0.1, zt + 0.1, x, y))
+        cuts.append(cq.Solid.makeCone(d_csk / 2 + 0.3, hd / 2, d_csk / 2 + 0.3 - hd / 2, V(x, y, zt + 0.3), V(0, 0, -1)))
+    return cut_all(body, cuts)
+
+
+def build_segment(gdeg):
+    """One window segment M-G08 in its slot over the group at gdeg (even wall: the slot's real thickness, brief 10.35)."""
+    c_out = L["chamfer"][0] + L["chamfer"][1] - L["seg_under_flush"] * 2 ** 0.5     # r + z of the outer face (92.26)
+    ri = L["seg_inner_r"]
+    zr = 53.5
+    lo = 13.18 + 0.03
+    r_l = (c_out - lo) / 2.0
+    pts = [(ri, L["seg_inner_z0"] + G), (ri, zr), (c_out - zr, zr), (r_l, c_out - r_l), (L["seg_inner_z0"] + G - lo, L["seg_inner_z0"] + G)]
+    h = L["win_half_deg"] - 0.05
+    return rev(pts, gdeg - h, gdeg + h)
 
 
 # ============================================================================================ M-G07 USB cover
 def cover_parts(state="closed"):
-    """The soft cover. 'closed': as fitted (the stopper squeezed to the opening, flush with the head's side, the strap folded
-    under the socket, the toggle bar behind the wall below the opening). 'open': pulled out and hanging on its strap below
-    the port. 'print': as printed, free size (stopper 0.1 larger per side), flat, the inner face on the bed (own frame: x along
-    the opening, y up the head, z out of the head)."""
-    u = U["usb"]
-    w, h, zc, ys = u["w"], u["h"], u["zc"], u["seat_y"]
-    sw_, st, sl_ = u["strap"]
-    bw, bh_, bt = u["bar"]
-    nw, nh_, nd = u["nail"]
-    r_face = U["cap_wall"][1] - 0.1                                            # 0.1 under flush so that it never stands proud
-    g = P["contact_gap"]
-    if state == "print":
-        f = u["fit"]
-        stop = stadium_y(w + 2 * f, h + 2 * f, 0.0, 3.0, 0.0).intersect(cylinder(r_face, -20, 20).translate(V(0, -ys, 0)).rotate(O, V(1, 0, 0), 0))
-        # own frame: build in the head's frame about the port centre, then lay it on its inner face
-        stop = stadium_y(w + 2 * f, h + 2 * f, ys, 41.0, zc).intersect(cylinder(r_face, zc - 10, zc + 10))
-        stop = stop.cut(_nail(zc - h / 2 - f, r_face, nw, nh_, nd))
-        strap = box(-sw_ / 2, sw_ / 2, ys, ys + st, zc - h / 2 - f - sl_, zc - h / 2 - f + 0.6)
-        bar = box(-bw / 2, bw / 2, ys, ys + bt, zc - h / 2 - f - sl_ - bh_ / 2, zc - h / 2 - f - sl_ + bh_ / 2)
-        s = fuse_all(stop, [strap, bar])
-        return s.translate(V(0, -ys, -zc)).rotate(O, V(1, 0, 0), 90.0)         # inner face on z = 0, the head's up along +y... (x, z_head, -y) -> (x, y, z)
-    stop = stadium_y(w - 2 * g, h - 2 * g, ys + g, 41.0, zc).intersect(cylinder(r_face, zc - 10, zc + 10))
-    stop = stop.cut(_nail(zc - h / 2, r_face, nw, nh_, nd))
-    zb0 = zc - h / 2                                                           # 45.5: the opening's lower edge
+    """'closed': fitted (stopper in the opening, tongue in the strap notch, strap and anchor flange behind it); 'open': pulled
+    out and hanging on its strap under the port (pictures only); 'print': the closed shape as it lies on the bed."""
+    w, h, zc = L["port_open"]
+    nw, nd = L["strap_notch"]
+    tw, th = L["cover_tongue"]
+    sw_, st, sl_ = L["strap"]
+    aw, ah, at = L["anchor"]
+    r_in = R["cap_wall_r"][0] + G
+    r_out = R["cap_wall_r"][1] - L["seg_under_flush"]
+    c_out = L["chamfer"][0] + L["chamfer"][1] - 0.1 * 2 ** 0.5
+    env = cylinder(r_out, 40, 56).cut(cylinder(r_in, 39, 57)).intersect(cq.Solid.makeCone(c_out, c_out - 56.0, 56.0, V(0, 0, 0), Z))   # 0.1 under the wall and the chamfer
+    z_lo = zc - h / 2
+    stop = stadium_y(w - 2 * G, h - 2 * G, 30.0, 42.0, zc).intersect(env)
+    nwid, nhh, ndp = L["cover_nail"]
+    stop = stop.cut(box(-nwid / 2, nwid / 2, r_out - ndp, 42.0, zc + h / 2 - nhh, zc + h / 2 + 1.0))
+    tongue = box(-tw / 2, tw / 2, 30.0, 42.0, z_lo - th, z_lo + 0.1).intersect(env)
+    strap = box(-sw_ / 2, sw_ / 2, r_in, r_in + st, z_lo - nd - 0.2, z_lo)
+    flange = box(-aw / 2, aw / 2, r_in, r_in + at, z_lo - nd - 0.25, z_lo - nd - 0.25 + ah).intersect(cylinder(38.5 + 0.5 - G, 30, 60))
+    closed = fuse_all(stop, [tongue, strap, flange])
     if state == "closed":
-        z_hi = (zb0 + 0.15, zb0 + 0.15 + st)                                   # strap leaves the stopper's lower inner edge, runs in under the socket,
-        y_in = ys - 4.9                                                        # turns down and comes back to the bar behind the wall below the opening
-        z_lo = (zb0 - 2.6, zb0 - 2.6 + st)
-        strap = fuse_all(box(-sw_ / 2, sw_ / 2, y_in, ys + 0.4, z_hi[0], z_hi[1]),
-                         [box(-sw_ / 2, sw_ / 2, y_in, y_in + st, z_lo[0], z_hi[1]),
-                          box(-sw_ / 2, sw_ / 2, y_in, ys - 0.45 - bt + 0.3, z_lo[0], z_lo[1])])
-        yb = ys - 0.45 - bt                                                    # the bar's back face 0.45 inside the socket's mouth line: its ends clear the skirt (r 38.5)
-        bar = box(-bw / 2, bw / 2, yb, yb + bt, z_lo[0] - bh_ / 2 + st / 2, z_lo[0] + bh_ / 2 + st / 2)
-        return fuse_all(stop, [strap, bar])
-    # open: the stopper pulled out and hanging upside down on its strap outside the head, below the port; the strap runs from the
-    # toggle bar (caught behind the wall below the opening) up, out over the opening's lower edge and down the head's side
-    y_bar = ys - 0.45 - bt                                                     # as closed: the bar's ends clear the skirt (r 38.5)
-    y_out = U["cap_wall"][1] + 0.05 + st                                       # the strap's outer leg 0.05 off the head's side
-    z_end = zb0 - 2.2
-    strap = fuse_all(box(-sw_ / 2, sw_ / 2, y_bar, y_out, zb0 + 0.02, zb0 + 0.02 + st),
-                     [box(-sw_ / 2, sw_ / 2, y_bar, y_bar + st, zb0 - 1.6, zb0 + 0.02 + st),
-                      box(-sw_ / 2, sw_ / 2, y_out - st, y_out, z_end, zb0 + 0.02 + st)])
-    bar = box(-bw / 2, bw / 2, y_bar, y_bar + bt, zb0 - 1.6 - bh_, zb0 - 1.6 + 0.2)
-    sb = stop.BoundingBox()
-    hang = stop.rotate(V(0, 0, zc), V(0, 1, zc), 180.0)                        # upside down (the scallop at the top)
-    hang = hang.translate(V(0, y_out - 0.3 - sb.ymin, z_end + 0.3 - hang.BoundingBox().zmax))   # its inner face on the strap's leg, 0.3 overlap
-    return fuse_all(hang, [strap, bar])
-
-
-def _nail(z_edge, r_face, nw, nh_, nd):
-    """Fingernail scallop in the cover's lower edge: nw wide, nh_ tall, nd deep, round ends."""
-    c = box(-nw / 2 + nh_ / 2, nw / 2 - nh_ / 2, r_face - nd, r_face + 1.0, z_edge - 1.0, z_edge + nh_)
-    return fuse_all(c, [ycyl(nh_, r_face - nd, r_face + 1.0, s * (nw / 2 - nh_ / 2), z_edge) for s in (1, -1)])
+        return closed
+    if state == "print":
+        return closed.translate(V(0, 0, -zc))
+    hang = fuse_all(stop, [tongue]).rotate(V(0, 0, zc), V(1, 0, zc), 180.0).translate(V(0, 2.5, -12.5))
+    strap_o = fuse_all(box(-sw_ / 2, sw_ / 2, r_in, 40.6, z_lo - nd - 0.7, z_lo - nd - 0.2),
+                       [box(-sw_ / 2, sw_ / 2, 40.1, 40.6, z_lo - nd - 6.0, z_lo - nd - 0.2)])
+    return fuse_all(hang, [strap_o, flange])
 
 
 def usb_plug_envelope():
-    """A USB-C plug as it sits when charging: overmould 12.35 x 6.5 (the Type-C cable specification's largest recommended
-    overmould, recalled, not re-read: UNCONFIRMED) 25 long with its face 0.5 in front of the socket's mouth, and the plug's
-    metal shell 8.25 x 2.4 x 6.65 in the socket."""
-    u = U["usb"]
-    pw, ph_ = u["plug"]
-    boot = stadium_y(pw, ph_, u["seat_y"] + 0.5, u["seat_y"] + 25.5, u["zc"])
-    shell = stadium_y(8.25, 2.4, u["seat_y"] - 6.15, u["seat_y"] + 0.5, u["zc"])
+    """A USB-C plug as it sits when charging: overmould 12.35 x 6.5 (UNCONFIRMED: recalled from the Type-C cable
+    specification) 25 long with its face at the bore (y 38.5), and the plug's metal shell 8.25 x 2.4 in the socket."""
+    _, sz0, sz1, sy = L["shell"]
+    zc = 0.5 * (sz0 + sz1)
+    boot = stadium_y(12.35, 6.5, 38.5, 63.5, L["port_open"][2])
+    shell = stadium_y(8.25, 2.4, sy - 6.15, 38.5, zc)
     return boot, shell
 
 
-# ============================================================================================ M-G03 button cap, M-G05 plate
-def build_button():
-    d, t, (z0, z1), (tw, tang, tr, free), gap = P["cap"]
-    e = U["edge_R"]
-    body = Profile("button cap").pt(0.0, z0).pt(d / 2, z0).pt(d / 2, z1, e).pt(0.0, z1).revolve()
-    tabs = []
-    zf1 = U["cap_plate"][0] - free                                            # foot top 0.5 under the cap's plate
-    for a in tang:
-        leg = box(d / 2 - 1.1, d / 2 - 0.1, -tw / 2, tw / 2, zf1, z0 + 0.3)     # audit G-12: the legs stay inside r 23.6 and run 0.3 into the cap
-        foot = box(d / 2 - 0.5, tr, -tw / 2, tw / 2, zf1 - 1.0, zf1)
-        tabs.append(rot(fuse_all(leg, [foot]), a))
-    return fuse_all(body, tabs)
-
-
+# ============================================================================================ M-G05 spreader plate
 def plate_outline(z0, z1, expand=0.0):
-    """The spreader plate's outline: a disc dia 73.6 cut to a strip |y| <= 17.4 between the pocket ribs, corners R1.0 (audit G-5)."""
-    d, hw, cr = U["plate"]
+    d, hw, cr = P["up14"]["plate"]
     r = d / 2 + expand
     hw = hw + expand
     s = cylinder(r, z0, z1).intersect(box(-r - 1, r + 1, -hw, hw, z0, z1))
@@ -357,20 +442,20 @@ def plate_outline(z0, z1, expand=0.0):
         es = [e for e in s.Edges() if abs(e.BoundingBox().zlen - (z1 - z0)) < 1e-6 and e.BoundingBox().xlen < 1e-6]
         f = s.fillet(cr, es)
         if f.isValid():
-            return f
+            s = f
     except Exception:  # noqa
         pass
-    return s
+    nx, ny = R["spreader_notch"]
+    return s.cut(box(-60, -nx, -ny, ny, z0 - 1, z1 + 1))                                 # cut back at the bolt's guide (R4_head 8)
 
 
 def stop_cuts(z0, z1, sw):
-    """Openings for the two end stops: a slot for the -x stop, an open notch for the +x stop."""
     pr_ = P["pocket_ribs"]
     X0 = pr_["x0"]
     xc = X0 - (pr_["stop_x"] + pr_["t"] / 2)
-    yi = pr_["stop_y"][0] - 0.6                                               # notch bottom: 0.6 inside the stop's inner end (y 10.0)
-    out = [fuse_all(box(xc - sw / 2, xc + sw / 2, s * yi - (sw / 2 if s > 0 else -sw / 2) if False else min(s * (yi + sw / 2), s * 30.0),
-                        max(s * (yi + sw / 2), s * 30.0), z0, z1), [cylinder(sw / 2, z0, z1, xc, s * (yi + sw / 2))]) for s in (1, -1)]   # two notches open to the long edges, round bottoms (laser)
+    yi = pr_["stop_y"][0] - 0.6
+    out = [fuse_all(box(xc - sw / 2, xc + sw / 2, min(s * (yi + sw / 2), s * 30.0), max(s * (yi + sw / 2), s * 30.0), z0, z1),
+                    [cylinder(sw / 2, z0, z1, xc, s * (yi + sw / 2))]) for s in (1, -1)]
     xp = X0 + (pr_["stop_x"] + pr_["t"] / 2)
     yn = pr_["stop_y_plus"][1] + 0.6
     out.append(fuse_all(box(xp - sw / 2, 45.0, -yn + sw / 2, yn - sw / 2, z0, z1),
@@ -379,107 +464,99 @@ def stop_cuts(z0, z1, sw):
 
 
 def build_plate():
-    sw = P["plate"][2]
-    body = plate_outline(*Z_PLATE)
-    return cut_all(body, stop_cuts(Z_PLATE[0] - 0.1, Z_PLATE[1] + 0.1, sw))
+    return cut_all(plate_outline(*Z_PLATE), stop_cuts(Z_PLATE[0] - 0.1, Z_PLATE[1] + 0.1, P["plate"][2]))
 
 
+# ============================================================================================ build
 def build(Pp=None):
     parts = []
+    PA = P["rho"]["PA12"]
     base, bpr = build_base()
-    parts.append(Part("M-G01", "head-base", "Head base dia 80 (hidden inside the cap but for its 1.5 foot): floor 1.5 with the dia 54 x 0.5 recess, two kidney slots, "
-                      "4 floor bosses dia 8 with dia 5.2 holes, pocket ribs and end stops to z 44.5, 4 posts dia 8 with side-entry M2 nut slots, lip r 37.1-38.2 "
-                      "to z 39.2 inside the cap's skirt, R1.3 bottom edge, the USB-C port's inner surround (two cheeks, a web and a face plate round the socket's mouth)",
-                      "puck", "MJF", "MJF PA12, black, matte", shape=base, density=P["rho"]["PA12"], profiles=[bpr], asm_step="C1", asm_dir=(0, 0, -1),
-                      asm_with="head", owner="puck", rules=dict(wall=1.0, hole=P["head_posts"][3]),
-                      notes="Pocket 55.0 x 35.5 between ribs and stops, centred x +6.5 (class K to the Jauch pack, brief 10.12). Floor underside to post tops 13.9; "
-                            "recess depth 0.5. One body (audit G-1). Brief 10.14: the side wall is now part of the cap M-G02."))
+    parts.append(Part("M-G01", "head-base", "Head base (hidden but for its foot): floor on the collar, foot dia 80 x 2.0 (z 36.5-38.5) with capillary groove and "
+                      "release hole, rim wall 1.0 (z to 44.5, open at -33..+33 deg), four keys 8.0 wide to r 38.85 with 20 deg coned helical undersides, the bolt's "
+                      "guide with its spring tongue, four posts dia 8 with M2 insert holes 3.3 x 4.7, pack ribs and stops, the USB shroud (block, channel, "
+                      "band 0.75 with brow at z 50.95)", "puck", "MJF", "MJF PA12, black, matte", shape=base, density=PA, profiles=[bpr], asm_step="C1",
+                      asm_dir=(0, 0, -1), asm_with="head", owner="puck", qty=2, rules=dict(wall=0.75, hole=2.0),
+                      notes="Order 2 (brief 10.35 item 7: the M2 inserts sit beside 0.82 of nylon; the second is the spare). Band 0.75 under the 1.0 MJF wall: ruled 10.31 item 9."))
+    parts.append(Part("M-G09", "latch-bolt", "Latch bolt 5.0 x 9.5 (z 40.4-49.9), r 33.0 to its tip r 39.0 (out), 0.4 step on its top inside r 36.6 (the outward stop), "
+                      "1.0 x 45 top outer chamfer, release tab with a 45 deg face for the 1.3 mm hex key", "puck", "MJF", "MJF PA12, black, matte", shape=build_bolt(),
+                      density=PA, asm_step="C1", asm_dir=(0, 0, -1), asm_with="head", owner="puck", qty=2, rules=dict(wall=1.0),
+                      notes="New (R4_head 3.3; brief 10.35 item 6). Order 2 with the base. Put in from above before the board; the board keeps it in."))
     cap, cpr = build_cap()
-    parts.append(Part("M-G02", "head-cap", "Head cap: ONE printed cup, the whole visible head: top plate z 53.1-54.6 with 18 light slits 1.2 x 5.0 on r 36.33, "
-                      "wall r 38.5-40 down to z 39.0, R2.0 top edge, USB-C opening (stadium 13.4 x 7.5), 4 seat bosses dia 7 on the board with M2 countersinks, "
-                      "3 pockets r 34-38 for the light arcs (1.0 of nylon over them)", "puck", "MJF", "MJF PA12, black, matte", shape=cap, density=P["rho"]["PA12"],
-                      profiles=[cpr], asm_step="C5", asm_dir=(0, 0, -1), asm_with="head-board", owner="puck", rules=dict(wall=1.0, hole=2.4, gap=U["slit"][0]),
-                      notes="Sits ONLY on its four bosses (one load path, as the definition's ring); shadow line 0.5 to the base rim and to the button cap. "
-                            "Boss face to top face 2.70: the head's height (brief 10.14 item 6). Replaces the polycarbonate top ring."))
-    one = build_arc_one()
-    parts.append(Part("M-G06", "light-arcs", "3 light arcs (diffusers), identical: r 34.45-37.95 (3.5 wide) x 72 deg x 0.85, six LED windows 0.45 under the top, two feet, "
-                      "one keyed corner; pressed into the cap's pockets over the LED groups at 0, 180 and 270 deg", "puck", "RESIN", "translucent resin (JLC3DP SLA) or natural PETG "
-                      "(home FDM): light diffuser, hidden under the cap", shape=compound([rot(one, g) for g in GROUPS]), density=1.2, asm_step="C5",
-                      asm_dir=(0, 0, -1), asm_with="head-board", owner="puck", qty=3, rules=dict(wall=0.45),
-                      notes="0.45 thick over each LED, 0.85 between: the slit glows along its length instead of showing the LED as a point. Not glued: held by "
-                            "three crush ribs in each pocket, by the cap above and by its two feet 0.1 over the board. Keyed: one corner cut."))
-    parts.append(Part("M-G03", "button-cap", "Button cap dia 47.4 x 1.0 (z 53.4-54.4) resting on the switch, 3 tabs 2.2 wide reaching r 25.9 under the cap (0.5 free), "
-                      "R0.3 top edge", "puck", "MJF", "MJF PA12, black, matte", shape=build_button(), density=P["rho"]["PA12"], asm_step="C5", asm_dir=(0, 0, -1),
-                      asm_with="head-board", owner="puck", rules=dict(wall=1.0), notes="Centre pad 1.00-1.05: checked and filed on arrival (arch 3.1, 6.2). P-10."))
-    parts.append(Part("M-G05", "spreader-plate", "Spreader plate 0.5 (z 39.0-39.5): a strip of a dia 73.6 disc, 34.8 wide between the pocket ribs, corners R1.0, "
-                      "one end-stop slot and one open notch 2.2 wide", "puck", "SHEET", "5052 aluminium 0.5, laser cut, deburred, edges broken, bright; polyimide tape on top",
-                      shape=build_plate(), density=P["rho"]["AL"], asm_step="C2", asm_dir=(0, 0, -1), asm_with="head", owner="puck", rules=dict(wall=0.5, hole=2.2),
-                      notes="Audit G-5: no window, boss hole or post notch any more (the plate's lands beyond the ribs hung on 0.3 webs); every web 0.5 or more."))
-    ad, at = P["aerogel"]
+    parts.append(Part("M-G02", "head-cap", "Head cap: one black cup, plate 1.0 (z 53.6-54.6) with the conical button hole, 45 deg x 2.2 chamfer with three window "
+                      "slots (+-35 deg at 0, 180, 270), wall r 38.5-40.0 from z 39.0, four pads with coned helical pockets (0.8 skin), latch pad with the bolt's "
+                      "slot, USB opening 13.2 x 7.3 with strap notch and anchor recess, bore relief r 38.9 at 94-110 deg, fine vertical grip grooves", "puck", "MJF",
+                      "MJF PA12, black, matte", shape=cap, density=PA, profiles=[cpr], asm_step="C6", asm_dir=(0, 0, -1), asm_with="head-board", owner="puck",
+                      rules=dict(wall=0.55, hole=2.0, gap=0.5),
+                      notes="Turns 12 deg counter-clockwise to lock. Skin 0.8 outside the pockets and the lips 0.55 at the slot: ruled / on the JLC3DP question list."))
+    parts.append(Part("M-G03", "button", "Button: sealed black TPU 95A insert, face dia 12 at z 54.1 (0.5 under the top), stiff centre r 4.5, ring 0.45, cone seat "
+                      "in the plate's hole, centre pad bottom z 53.55 (middle of three select-fit lengths)", "puck", "FDM_TPU", "TPU 95A flexible filament, black (home FDM)",
+                      shape=build_button(), density=1.2, asm_step="C5", asm_dir=(0, 0, -1), asm_with="head-cap", owner="puck", rules=dict(wall=0.45),
+                      notes="Print 3 pad lengths (53.40 / 53.55 / 53.70) and the dia 14 face variant (R4_head 5)."))
+    parts.append(Part("M-G06", "light-tray", "Light tray: white PETG on the board, hoop r 34.5-35.3, inner walls and end walls to z 53.4, a baffle 5.0 x 0.6 before "
+                      "each of the 18 white LEDs (brief 10.35), floor strips, four countersunk lugs", "puck", "FDM_PETG", "PETG filament, white, opaque (home FDM)",
+                      shape=build_tray(), density=1.27, asm_step="C4", asm_dir=(0, 0, -1), asm_with="head-board", owner="puck", rules=dict(wall=0.4),
+                      notes="The 20 + 12 pads that carry the cap's plate (mech_tray_pads.json) are NOT drawn yet: their spokes between the board's parts are not routed (hand-over)."))
+    segs = [build_segment(g) for g in GROUPS]
+    parts.append(Part("M-G08", "window-segments", "3 window segments (identical, symmetric): white PETG bars in the chamfer's slots, outer face 0.1 under the chamfer, "
+                      "inner face r 37.8 from z 51.9 to 53.5 (0.68 to 1.81 thick square to the chamfer), +-35 deg", "puck", "FDM_PETG", "PETG filament, white, opaque (home FDM)",
+                      shape=compound(segs), density=1.27, asm_step="C5", asm_dir=(0, 0, -1), asm_with="head-cap", owner="puck", qty=3, rules=dict(wall=0.6)))
+    parts.append(Part("M-G07", "usb-cover", "USB-C cover: black TPU stopper 13.2 x 7.3 x 1.5 in the opening, 0.1 under flush, nail scallop in its top edge, tongue 4.0 x 2.3 "
+                      "that fills the strap notch, strap 4.0 x 0.5 and anchor flange 8.4 x 3.0 x 0.45 in the wall's recess (tethered)", "puck", "FDM_TPU",
+                      "TPU 95A flexible filament, black (home FDM)", shape=cover_parts("closed"), density=1.2, asm_step="C5", asm_dir=(0, -1, 0), asm_with="head-cap",
+                      owner="puck", rules=dict(wall=0.45), notes="Nothing of it inside r 38.5 (LP-12). Fitted into the cap on the bench and stays there."))
+    parts.append(Part("M-G05", "spreader-plate", "Spreader plate 0.5 (z 39.0-39.5): a strip of a dia 73.6 disc, 34.8 wide, cut back to x -30.5 for |y| < 9.0 at the bolt's guide",
+                      "puck", "SHEET", "5052 aluminium 0.5, laser cut, deburred; polyimide tape on top", shape=build_plate(), density=P["rho"]["AL"], asm_step="C2",
+                      asm_dir=(0, 0, -1), asm_with="head", owner="puck", rules=dict(wall=0.5, hole=2.2)))
+    sd, st = R["sponge"]
+    z_s = Z_FLOOR_TOP - R["recess"][1] + G
     pr_ = P["pocket_ribs"]
     X0 = pr_["x0"]
-    rib_cuts = [box(min(X0 + sx * (pr_["x"][0] - 0.5), X0 + sx * (pr_["x"][1] + 0.5)), max(X0 + sx * (pr_["x"][0] - 0.5), X0 + sx * (pr_["x"][1] + 0.5)),
-                    sy * RIB_YC - 1.0, sy * RIB_YC + 1.0, 37.0, 40.0) for sx in (1, -1) for sy in (1, -1)]
-    rib_cuts += [box(X0 - pr_["stop_x"] - pr_["t"] - 0.5, X0 - pr_["stop_x"] + 0.5, -pr_["stop_y"][1] - 0.5,
-                     pr_["stop_y"][1] + 0.5, 37.0, 40.0)]                      # the -x end stop stands in the recess: cut the disc round it
-    aer = cut_all(cylinder(ad / 2, Z_FLOOR_TOP - H["recess"][1] + P["contact_gap"], Z_FLOOR_TOP - H["recess"][1] + at - P["contact_gap"]), kidney(0.5, 37.0, 40.0) + rib_cuts)
-    parts.append(Part("BP-56", "aerogel-disc", "Aerogel disc dia 53 x 1.0 in the floor's recess, cut open over the kidney slots", "puck", "CUT", "aerogel sheet 1.0",
-                      shape=aer, density=0.2, asm_step="C2", asm_with="head", owner="puck", bought=True))
-    (sr0, _), st = P["head_sil_ring"]
-    sil = ring(sr0, U["plate"][0] / 2, Z_FLOOR_TOP + P["contact_gap"], Z_PLATE[0] - P["contact_gap"]).intersect(plate_outline(37.0, 41.0))
+    rib_cuts = [box(X0 - pr_["stop_x"] - pr_["t"] - 0.5, X0 - pr_["stop_x"] + 0.5, -pr_["stop_y"][1] - 0.5, pr_["stop_y"][1] + 0.5, 37.0, 40.0)]
+    sponge = cut_all(cylinder(sd / 2, z_s, z_s + st), kidney(0.5, 37.0, 40.0) + rib_cuts)
+    parts.append(Part("BP-56", "sponge-disc", "Closed-cell silicone sponge disc dia 53 x 0.8 in the floor's recess (replaces the aerogel disc, brief 10.16 item 1), "
+                      "cut open over the kidney slots", "puck", "CUT", "closed-cell silicone sponge 0.8 (purchase line 24)", shape=sponge, density=0.3,
+                      asm_step="C2", asm_with="head", owner="puck", bought=True))
+    (sr0, _), _ = P["head_sil_ring"]
+    sil = ring(sr0, P["up14"]["plate"][0] / 2, Z_FLOOR_TOP + G, Z_PLATE[0] - G).intersect(plate_outline(37.0, 41.0))
     sil = cut_all(sil, stop_cuts(37.0, 41.0, P["plate"][2]))
-    parts.append(Part("BP-57", "head-silicone-ring", "Silicone 0.5 under the plate's two ends on the outer floor (r 27 to the plate's edge), cut with the plate as the template",
+    parts.append(Part("BP-57", "head-silicone-ring", "Silicone 0.5 under the plate's two ends on the outer floor, cut with the plate as the template (also cut back at the guide)",
                       "puck", "CUT", "solid silicone 0.5", shape=sil, density=P["rho"]["SIL"], asm_step="C2", asm_with="head", owner="puck", bought=True))
-    pk = battery.pack("BP-52", worst=True, leads=False).rotate(V(0, 0, 0), V(0, 0, 1), 180.0).translate(V(P["pocket_ribs"]["x0"], 0, Z_PACK))   # wire end at -x, nearest E1-J2
-    parts.append(Part("BP-52", "pack", "Jauch LP103450JH+PCM+PTC, 1,920 mAh, 60 C, 54 x 34.5 x 10.5 (listed) on the plate, wire end at -x; "
-                      "its two 70 mm wires push into E1-J2", "puck", "BOUGHT", "bought",
+    pk = battery.pack("BP-52", worst=True, leads=False).rotate(O, Z, 180.0).translate(V(X0, 0, Z_PACK))
+    parts.append(Part("BP-52", "pack", "Jauch LP103450JH+PCM+PTC, 1,920 mAh, 54 x 34.5 x 10.5 (listed) on the plate, wire end at -x", "puck", "BOUGHT", "bought",
                       shape=pk, fixed_mass=35.0, asm_step="C3", asm_dir=(0, 0, -1), asm_with="head", level="envelope", owner="puck", bought=True))
-    hw = []
-    z_sp0 = H["z0"] + P["contact_gap"]
-    for x, y in P["collar_nuts"][0]:
-        hw.append(cylinder(2.5, z_sp0, z_sp0 + SPACER_H, x, y).cut(cylinder(1.6, z_sp0 - 1, z_sp0 + SPACER_H + 1, x, y)))
-    parts.append(Part("M-S02", "floor-spacer", "Head-floor spacer dia 5.0 x 2.95, bore 3.2 (x4 in the floor bosses, on the collar top): the clamp runs through steel",
-                      "puck", "CNC_STEEL", "stainless steel SUS304, no finish (as machined, deburred)", shape=compound(hw), density=P["rho"]["SS"],
-                      asm_step="C1", asm_with="head", owner="puck", qty=4, level="real", rules=dict(wall=0.9, hole=3.2),
-                      notes="Length 2.95 +-0.05 (0.05 under the 3.0 boss at nominal, flush at worst); replaces the 2.5 spacer and its shims of arch 3.6 "
-                            "(brief 10.11 item 1: turned part; one length, no shims)."))
-    zb = H["z0"] + H["bosses"][1]
-    sw_ = []
-    for x, y in P["collar_nuts"][0]:
-        sw_.append(cylinder(4.0, zb + P["contact_gap"], zb + SIL_WASHER, x, y).cut(cylinder(1.6, zb - 1, zb + 2, x, y)))
+    zu = R["z_under"]
+    hw = [cylinder(2.5, zu + G, zu + G + SPACER_H, x, y).cut(cylinder(1.6, zu - 1, zu + 5, x, y)) for x, y in P["collar_nuts"][0]]
+    parts.append(Part("M-S02", "floor-spacer", "Head-floor spacer dia 5.0 x 2.95, bore 3.2 (x4 in the floor bosses, on the collar's inserts): the clamp runs through steel",
+                      "puck", "CNC_STEEL", "stainless steel SUS304, no finish", shape=compound(hw), density=P["rho"]["SS"], asm_step="C1", asm_with="head", owner="puck",
+                      qty=4, level="real", rules=dict(wall=0.9, hole=3.2)))
+    zb = zu + H["bosses"][1]
+    sw_ = [cylinder(4.0, zb + G, zb + SIL_WASHER, x, y).cut(cylinder(1.6, zb - 1, zb + 2, x, y)) for x, y in P["collar_nuts"][0]]
     parts.append(Part("BP-57", "floor-washers", "4 silicone washers dia 8 (two 0.5 layers, 0.8 squeezed) on the floor bosses", "puck", "CUT", "silicone",
                       shape=compound(sw_), density=P["rho"]["SIL"], asm_step="C1", asm_with="head", owner="puck", bought=True, qty=4))
+    zw = zb + SIL_WASHER + G
+    tw_ = F.WASHERS[M3_WASHER][2]
     cs = []
-    zw = zb + SIL_WASHER + P["contact_gap"]
     for x, y in P["collar_nuts"][0]:
-        cs.append(M3.washer_solid(x, y, zw))
-        cs.append(M3.screw_solid("shcs", 8.0, x, y, zw + M3.washer[2] + P["contact_gap"], up=False))
-    parts.append(Part("BP-16", "collar-screws", "4 x M3 x 8 socket cap ISO 4762 with washers from inside the head into the collar nuts", "puck", "BOUGHT", "A2",
-                      shape=compound(cs), fixed_mass=4 * (M3.mass("shcs", 8.0) + 0.1), asm_step="C1", asm_with="head", owner="puck", bought=True, qty=4))
-    ts, nuts = [], []
-    z_top = U["cap_plate"][1] - SCREW_HEAD_UNDER
-    _, _, _, _, _, (_, nh, nz0, nz1), _ = P["head_posts"]
-    for x, y in POSTS:
-        ts.append(M2.screw_solid("csk", 8.0, x, y, z_top, up=False))
-        nuts.append(M2.nut_solid(x, y, nz0 + 0.15).rotate(V(x, y, 0), V(x, y, 1), post_slot_dir(x, y)))
-    parts.append(Part("BP-59", "cap-screws", "4 x M2 x 8 countersunk, BLACK, through the cap's bosses and the board into the posts' M2 nuts; heads 0.05 under the top face, "
-                      "placed in the slit rhythm at 45, 135, 225 and 315 deg", "puck", "BOUGHT", "A2 stainless steel, black (black-oxide or black-coated)",
-                      shape=compound(ts), fixed_mass=4 * M2.mass("csk", 8.0), asm_step="C5", asm_with="head-board", owner="puck", bought=True, qty=4))
-    parts.append(Part("BP-59", "post-nuts", "4 x M2 hex nuts ISO 4032 in the posts' side slots (held by two snap bumps)", "puck", "BOUGHT", "A2", shape=compound(nuts),
-                      fixed_mass=4 * 0.1, asm_step="C1", asm_with="head", owner="puck", bought=True, qty=4))
-    parts.append(Part("M-G07", "usb-cover", "USB-C cover: soft stopper flush in the cap's opening (stadium 13.4 x 7.5), fingernail scallop in its lower edge, strap 4 x 0.45 x 11 "
-                      "with a toggle bar 16 x 2 x 1.2 behind the wall under the opening (tethered: it cannot be lost)", "puck", "FDM_TPU",
-                      "TPU 95A flexible filament, black (home FDM or JLC3DP)", shape=cover_parts("closed"), density=1.2, asm_step="C6", asm_dir=(0, -1, 0),
-                      asm_with="usb-cover", owner="puck", rules=dict(wall=0.6),
-                      notes="Stays shut by its fit (printed 0.1 larger per side than the opening). Seats on the socket's mouth and the base's two cheeks. "
-                            "Fit it last; pull it out before the cap is lifted off."))
-    one_spacer = cylinder(2.5, 0.0, SPACER_H).cut(cylinder(1.6, -1.0, SPACER_H + 1.0))      # one spacer in its own frame (STEP, drawing)
+        cs.append(F.washer_solid(M3_WASHER, x, y, zw))
+        cs.append(F.solid(M3_SCREW, x, y, zw + tw_ + G, up=False))
+    parts.append(Part("BP-16", "collar-screws", F.title(M3_SCREW, 4) + " with " + F.title(M3_WASHER, 4) + ", from inside the head into the collar's M3 inserts (puck_top BP-70)",
+                      "puck", "BOUGHT", F.material(M3_SCREW), shape=compound(cs), fixed_mass=4 * (F.mass(M3_SCREW) + F.mass(M3_WASHER)), asm_step="C1",
+                      asm_with="head", owner="puck", bought=True, qty=4))
+    ins = [F.insert_solid(M2_INSERT, x, y, z_open=R["post_top_z"], up=False) for x, y in POSTS]
+    parts.append(Part("BP-71", "post-inserts", F.title(M2_INSERT, 4) + " in the base's posts, flush with the post tops (z 50.9)", "puck", "BOUGHT",
+                      "brass (McMaster-Carr %s)" % M2_INSERT, shape=compound(ins), fixed_mass=4 * F.mass(M2_INSERT), asm_step="C0", asm_dir=(0, 0, -1), asm_with="head",
+                      owner="puck", bought=True, qty=4, unconfirmed=["94459A120: OD 3.7 est., pack size UNCONFIRMED (R13)"]))
+    z_lug = 51.9 + R["lug_t"]
+    ts = [F.solid(M2_SCREW, x, y, z_lug - 0.05, up=False) for x, y in POSTS]
+    parts.append(Part("BP-59", "tray-screws", F.title(M2_SCREW, 4) + " through the tray's lugs and the board into the post inserts; heads 0.05 under the lug tops "
+                      "(hidden under the cap)", "puck", "BOUGHT", F.material(M2_SCREW), shape=compound(ts), fixed_mass=4 * F.mass(M2_SCREW), asm_step="C4",
+                      asm_with="head-board", owner="puck", bought=True, qty=4))
     cover_open = Part("M-G07", "usb-cover-open", "USB-C cover drawn open (hanging on its strap below the port): for the pictures and the plug check only", "puck",
                       "FDM_TPU", "TPU 95A flexible filament, black", shape=cover_parts("open"), density=1.2, owner="puck", variant="open", order=0)
-    z_top = U["arc"][2][1]
-    one_print = one.rotate(O, V(1, 0, 0), 180.0).translate(V(0, 0, z_top))       # one arc lying on its top face, feet up (as printed)
-    return parts, dict(part_frame={"M-S02:floor-spacer": one_spacer, "M-G06:light-arcs": one_print, "M-G07:usb-cover": cover_parts("print")},
-                       show={"usb-cover-open": cover_open}, variants={"usb-cover-open": cover_open})
+    one_spacer = cylinder(2.5, 0.0, SPACER_H).cut(cylinder(1.6, -1.0, SPACER_H + 1.0))
+    return parts, dict(part_frame={"M-S02:floor-spacer": one_spacer, "M-G07:usb-cover": cover_parts("print"), "M-G08:window-segments": segs[0]},
+                       show={"usb-cover-open": cover_open}, variants={"usb-cover-open": cover_open}, bolt_in=build_bolt(-R["bolt_travel"]))
 
 
 if __name__ == "__main__":
