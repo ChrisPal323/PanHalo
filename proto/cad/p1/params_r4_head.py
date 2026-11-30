@@ -213,7 +213,7 @@ R4 = dict(
         marker_strip=(10.0, 10.0),         # F3 (b): the strips blackened by hand: board underside 10 mm wide over the socket, board edge 10 mm (x -5 to 5)
         # ---- 3. the plate's support (10.38 item 2, F10)
         sheet=(0.4, 13.0, 34.45, 0.4),     # tray floor sheet: thickness (on the board's top face), open inside this r (under the button), out to the inner wall, window clearance round every top-face part
-        pad=(2.0, 53.40, 10.0, (14.0, 30.0)),
+        pad=(2.0, 53.40, 10.0, (14.0, 33.0)),   # pads on the sheet: dia, top z (0.2 under the plate's underside 53.6), largest spacing (10.38 item 2), r range of the candidate rings (to r 33: more pads round the crowded strip y 24-30); pads 4.0 apart or more wherever the sheet is whole
         sheet_windows=(                    # 10.38 item 2: plan boxes (x0, x1, y0, y1) and top z of every part on the board's top face that the floor sheet must clear (0.4 all round), from the board model (boards.py / board_models.py, r4 parts list) by puck_head.sheet_windows_from_board(); row LP-21 compares them with the live board
             ('C1', 13.85, 14.65, 10.07, 11.67, 52.70),
             ('C3', 11.01, 12.61, 8.11, 8.91, 52.70),
@@ -300,22 +300,23 @@ R4 = dict(
             ('U2', 8.50, 11.50, 24.00, 27.00, 52.70),
             ('U3', -11.96, -9.04, 24.65, 27.65, 52.90),
             ('U4', 5.00, 9.00, -9.00, -5.00, 52.65),
-        ),   # pads on the sheet: dia, top z (0.2 under the plate's underside 53.6), largest spacing, r range
+        ),
         # ---- 4. button (10.40 item 2 = HG-4, HG-7, F5, F6)
         btn_section=((0, 53.55), (1.5, 53.55), (1.5, 53.60), (4.5, 53.60), (4.5, 53.65), (6.0, 53.65), (6.0, 53.80), (11.0, 53.80), (11.0, 53.20), (12.0, 53.20), (11.6, 53.60), (12.4, 54.6), (11.85, 54.6), (11.5, 54.25), (6.0, 54.25), (6.0, 54.1), (0, 54.1)),   # stiff centre r 0-4.5 (0.5); flexing ring 0.45 from r 4.5 to 11.0 (HG-7: was 0.30 from 4.5 to 6.0); skirt r 11.0-11.6 down to z 53.2 with a retaining bead 0.4 proud (r 12.0) whose 45 deg upper flank snaps under the plate hole's lower edge (r 11.6, z 53.6). Its lower face is flat at z 53.2 (not a second 45 deg flank): Q4, Q5, Q7 (tops 52.9, 1.1 tall at most) and U4, C23 stand under the rim at r 11 to 12, so 53.2 is as low as it may go (0.3 over 52.9); the plate hole's cone (0.8 over 1.0) is the lead-in when it is pressed in
+        btn_relief_deg=((20.0, 50.0), (226.0, 246.0)),   # over Q7, Q5 (22-48 deg) and Q4 (229-244 deg), 1.0 nominal / 1.1 at most, the skirt ends at z 53.3 (bead 0.3 proud there), so that it clears them by 0.3 at their largest height (10.26 item 3); 0.4 proud on the other 310 deg
         btn_pull_est=(3.0, 8.0),           # est. pull to take the button out (N): bead 0.4 on r 11.8, TPU 95A, 45 deg flank
         # ---- 5. thin places (10.40 items 3 and 4)
         moat=(38.5, 39.0, 0.5),            # HG-5 / F7: capillary groove r 38.5 to 39.0, 0.5 deep: the lip outside it 1.0 wide (was 38.7-39.6: 0.40)
         key_root_r=33.5,                   # HG-9: key block runs in to r 33.5 (was 34.0), so no 0.15 slit is left beside the floor screw's clearance
         cover_flange=(8.4, 42.85, 46.0, 0.45),   # F8: anchor flange as an arc r 38.52 to 38.97 (0.45 constant), width, z from, z to (overlaps the stopper's round: no hairline)
         cover_strap_t=0.6,                 # HG-8: strap 0.6 thick, bent to the cap's radius (r 38.52 to 39.12, only inside the notch)
-        skirt_0deg=(37.2, 38.2, 39.3, -33.0, 33.0),
+        skirt_0deg=(37.2, 38.2, 39.3, -33.0, 28.5, 38.98, 33.0),   # F13: black skirt on the base where the rim wall is open over the pack's end: r from, r to; to z 39.3 (0.26 under the pack's lowest corner) from -33 to 28.5 deg; to z 38.98 from 28.5 to 33 deg, where the pad of the key at 54.5 passes over it at the cap's entry angle (to 30.1 deg; its bottom edge z 39.0): no silicone shows in the shadow line
         # ---- 6. radii and the segments' hold (10.38 item 4)
         root_R=0.5,                        # keys: R0.5 between the block's face r 37.4 and the coned underside (a 70 deg corner: the round runs 0.71 along each face); bolt guide: R0.5 in the pocket's bottom corners
         lip_relief=(38.10, 0.30),          # the cap's lip top is relieved from r 37.55 (0.30 down) to r 38.10 so that the key's root round clears it: the lip bears from r 38.10 to the key tip 38.85 (0.75 wide, 6.0 mm2 a key); the hooked overlap (key tip r 38.85 to the pad face r 37.70) stays 1.15
         pocket_R=0.2,                      # the pocket's inside corner (lip top to the pocket's back wall r 39.2): R0.2, the most the key tip's 0.35 leaves; R0.5 there would need the key's tip at r 38.4 (overlap 0.70): lead to rule
         bolt_edge_chamfer=0.3,             # bolt's bottom long edges 0.3 x 45, clear of the guide pocket's R0.5
-        seg_ribs=(0.1, 0.4, (13.9, 15.0)), # crush ribs on each end of a window segment: proud, width, at these z - r (two per end): they press on the slot's ends (0.03 gap) so a segment cannot fall out with the cap off   # F13: black skirt on the base where the rim wall is open over the pack's end: r from, r to, z to, from deg, to deg (0.26 under the pack's lowest corner)
+        seg_ribs=(0.1, 0.4, (13.9, 15.0)), # crush ribs on each end of a window segment: proud, width, at these z - r (two per end): they press on the slot's ends (0.03 gap) so a segment cannot fall out with the cap off
     ),
 )
 

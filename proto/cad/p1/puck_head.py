@@ -231,8 +231,8 @@ def build_base():
     adds.append(rw)
     adds += [sec(R["base_rim_r_pad"] - t, R["base_rim_r_pad"], zb, rz1, a0, a1) for a0, a1 in ranges]
     adds += [key_solid(K) for K in R["key_deg"]]
-    sr0, sr1, sz1, sa0, sa1 = R["fix"]["skirt_0deg"]
-    adds.append(sec(sr0, sr1, zb, sz1, sa0, sa1))                                       # F13: black skirt in the shadow line where the rim wall is open over the pack's end
+    sr0, sr1, sz1, sa0, sa1, sz2, sa2 = R["fix"]["skirt_0deg"]
+    adds += [sec(sr0, sr1, zb, sz1, sa0, sa1), sec(sr0, sr1, zb, sz2, sa1 - 0.01, sa2)]   # F13: black skirt in the shadow line where the rim wall is open over the pack's end
     g, gcuts = guide_and_tongue()
     adds.append(g)
     adds.append(shroud())
@@ -382,7 +382,10 @@ def build_cap():
 # ============================================================================================ M-G03 button (TPU insert)
 def build_button():
     """TPU insert: stiff centre, flexing ring 0.45, skirt with a retaining bead that snaps under the plate's hole (10.40 item 2)."""
-    return poly_profile(list(R["fix"]["btn_section"]), "button").revolve()
+    b = poly_profile(list(R["fix"]["btn_section"]), "button").revolve()
+    for a0, a1 in R["fix"]["btn_relief_deg"]:
+        b = b.cut(sec(10.5, 12.5, 52.0, 53.3, a0, a1))                                  # skirt ends at z 53.3 over Q4, Q5, Q7 (10.26 item 3)
+    return b
 
 
 # ============================================================================================ M-G06 light tray, M-G08 window segment
@@ -432,7 +435,7 @@ def sheet_windows_from_board(subs, r_in=None, r_out=None):
 def sheet_and_pads(z0):
     """The tray's floor (10.38 item 2): one perforated sheet 0.4 on the board inside the light ring, a window 0.4 clear
     round every part, open inside r 13 (under the button); pads dia 2.0 standing on it wherever it is whole, tops 0.2 under
-    the plate (the cap's press stop), on rings r 14 to 30, no more than about 6 mm apart. Returns (sheet, pads, centres)."""
+    the plate (the cap's press stop), on rings r 14 to 33, 4 mm apart or more wherever the sheet is whole. Returns (sheet, pads, centres)."""
     X = R["fix"]
     t, ri, ro, cl = X["sheet"]
     pd, ptop, _, (pr0, pr1) = X["pad"]
@@ -446,18 +449,15 @@ def sheet_and_pads(z0):
             return False
         return all(x + m <= a0 or x - m >= a1 or y + m <= b0 or y - m >= b1 for a0, a1, b0, b1 in keep_out)
     centres = []
-    nr = 5
-    for i in range(nr):
+    nr = 9
+    for i in range(nr):                                                                 # rings every 2.4 mm from r 14 to 33, candidates every 1 mm along each
         r = pr0 + (pr1 - pr0) * i / (nr - 1.0)
-        n = int(ceil(2 * pi * r / 6.0))
+        n = int(ceil(2 * pi * r / 1.0))
         for k in range(n):
-            a0 = 360.0 * (k + 0.5 * (i % 2)) / n
-            for da in (0.0, 0.5, -0.5, 1.0, -1.0, 1.5, -1.5, 2.0, -2.0, 2.5, -2.5):      # mm along the ring: find a whole spot nearby
-                a = radians(a0) + da / r
-                x, y = r * cos(a), r * sin(a)
-                if free(x, y):
-                    centres.append((x, y))
-                    break
+            a = 2 * pi * (k + 0.5 * (i % 2)) / n
+            x, y = r * cos(a), r * sin(a)
+            if free(x, y) and all(hypot(x - u, y - v) >= 4.0 for u, v in centres):    # pads 4.0 apart or more, wherever the sheet is whole
+                centres.append((x, y))
     pads = [cylinder(pd / 2, z0 + t - 0.01, ptop, x, y) for x, y in centres]
     return sheet, pads, centres
 

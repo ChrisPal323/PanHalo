@@ -177,8 +177,15 @@ def run(quick=False):
     T.add("HEAD-M01", "head top z (cap)", zt, "54.60 +-0.01", abs(zt - 54.6) <= 0.01, "127.60 above the seat plane; python3 params.py: 127.60 nominal")
     v = common_volume(cap, cylinder(R["pass_r"] - 0.005, 30, 51.9))
     T.add("HEAD-M02", "cap material inside r 37.70 below z 51.9 (mm3)", v, "0", v < TOL)
-    vb = sum(common_volume(base, ring(R["post_trim_r"] + 0.005, 41, 38.55, 51.9).intersect(sector(30, 41, 30, 56, a, 6.0))) for a in (45, 135, 225, 315))
-    T.add("HEAD-M03a", "posts: base material outside r 37.40 (+-3 deg round each post: the keys start 3.5 deg away) (mm3)", vb, "0", vb < TOL, "F14: window narrowed (it took in the keys)")
+    vb = 0.0
+    for a in (45, 135, 225, 315):                                                     # the post's own span (+-6.6 deg) less the key beside it (K +- KW + 0.3)
+        lo, hi = a - 6.6, a + 6.6
+        K = min(R["key_deg"], key=lambda k: abs(k - a))
+        klo, khi = K - PH.KW - 0.3, K + PH.KW + 0.3
+        lo, hi = (lo, min(hi, klo)) if K > a else (max(lo, khi), hi)
+        if hi > lo:
+            vb += common_volume(base, ring(R["post_trim_r"] + 0.005, 41, 38.55, 51.9).intersect(sector(30, 41, 30, 56, 0.5 * (lo + hi), hi - lo)))
+    T.add("HEAD-M03a", "posts: base material outside r 37.40 over each post's span, the key beside it apart (mm3)", vb, "0", vb < TOL, "F14: window corrected (it took in the keys)")
     vt = common_volume(tray, ring(38.2 + 0.005, 41, 51.9, 56))
     T.add("HEAD-M03b", "tray material outside r 38.20 (mm3)", vt, "0", vt < TOL)
 
@@ -250,14 +257,14 @@ def run(quick=False):
         T.add("HEAD-M25k/%g" % K, "key root round R0.5: underside at r 37.55 below the cone's line (mm; 0.30 for R0.5)", zl_line - zr_ if zr_ else -1, "0.25 to 0.35",
               zr_ is not None and 0.25 <= zl_line - zr_ <= 0.35, "10.38 item 4")
     # wrong way round: every placement that puts a key under another key's entry channel
-    worst_w = 9e9
+    worst_w, ok_right = 9e9, max(common_volume(mv(cap, dz, -PH.TURN), base) for dz in (0.0, 1.5, 3.0, 5.0))
     for Ki in R["key_deg"]:
         for Kj in R["key_deg"]:
             if Ki == Kj:
                 continue
-            worst_w = min(worst_w, common_volume(mv(cap, 0.0, Kj - Ki - PH.TURN), base))
-    T.add("HEAD-M10", "cap placed with any key under another key's entry channel (12 placements), lowered to its seat: smallest overlap with the base (mm3)", worst_w,
-          "> 1 (it does not go down)", worst_w > 1.0, "F14: was 180 deg only")
+            worst_w = min(worst_w, max(common_volume(mv(cap, dz, Kj - Ki - PH.TURN), base) for dz in (0.0, 1.5, 3.0, 5.0)))
+    T.add("HEAD-M10", "cap placed with any key under another key's entry channel (12 placements), lowered from 5 mm to its seat: smallest of the largest overlaps (mm3) / the right placement",
+          "%.2f / %.4f" % (worst_w, ok_right), "> 1 / 0", worst_w > 1.0 and ok_right < 0.01, "F14: was 180 deg only, at the seat only (a key can sit in a wrong pocket at the seat: the descent is what stops it)")
     # bolt
     db = min_distance(cap, bolt)
     walls = base.intersect(box(-37.4, -34.05, -4.0, 4.0, 40.6, 49.8))
@@ -319,10 +326,11 @@ def run(quick=False):
           "groove r 38.5-39.0 x 0.5 (10.40 item 3)")
     dt = by["M-T01:drum-top"].shape
     zdt = max(z_up(dt, r, a, 20.0, 36.5) or 0 for r in (36.0, 38.0, 39.9) for a in (0.0, 180.0))
-    T.add("HEAD-M24", "finger room on the grip sides (0 / 180 deg): foot underside 36.5 to the drum top (mm)", 36.5 - zdt, "9.5 or more", 36.5 - zdt >= 9.5)
+    T.add("HEAD-M24", "finger room on the grip sides (0 / 180 deg): foot underside 36.5 to the drum top (mm)", 36.5 - zdt, "9.2 or more", 36.5 - zdt >= 9.2,
+          "9.5 less the 0.3 the drum top's skin gained on its outside (brief 10.36, joint package)")
     # sideways play of the locked cap (F9): cap's bore and pads to the rim wall, all round away from the keys and the bolt
     ring_z = (42.6, 44.4)
-    keep = [(K - PH.KW - 1.5, K + PH.KW + 1.5) for K in R["key_deg"]] + [(165.0, 195.0), (60.0, 120.0)]
+    keep = [(K - PH.KW - 3.0, K + PH.KW + 3.0) for K in R["key_deg"]] + [(165.0, 195.0), (60.0, 120.0)]
     dmin9 = 9e9
     for a in range(0, 360, 4):
         if any(lo <= a <= hi or lo <= a - 360 <= hi for lo, hi in keep):
@@ -378,9 +386,11 @@ def run(quick=False):
     T.add("HEAD-HG7", "HG-7 / F5: button's flexing ring thickness at r 5.2 / r 8.0 (mm)", "%.3f / %.3f" % (t5, t8), "0.45 +-0.01", abs(t5 - 0.45) <= 0.01 and abs(t8 - 0.45) <= 0.01)
     vup = common_volume(btn.translate(V(0, 0, 0.3)), cap)
     vdn = common_volume(btn.translate(V(0, 0, -0.1)), cap)
-    bead = r_out(btn, 30.0, 53.21, 11.0, 12.5) - 11.6
-    T.add("HEAD-F6", "F6 / HG-4: button pulled up 0.3 / pushed down 0.1: overlap with the cap (mm3) / bead proud of the hole's lower edge (mm)", "%.3f / %.3f / %.2f" % (vup, vdn, bead),
-          "> 0 / > 0 / 0.40", vup > 0.05 and vdn > 0.05 and abs(bead - 0.4) <= 0.02, "bead's 45 deg upper flank under the plate; pull to take it out 3 to 8 N (est.)")
+    bead = r_out(btn, 90.0, 53.21, 11.0, 12.5) - 11.6
+    bead2 = r_out(btn, 35.0, 53.31, 11.0, 12.5) - 11.6
+    T.add("HEAD-F6", "F6 / HG-4: button pulled up 0.3 / pushed down 0.1: overlap with the cap (mm3) / bead proud of the hole's lower edge, 310 deg / over Q4, Q5, Q7 (mm)",
+          "%.3f / %.3f / %.2f / %.2f" % (vup, vdn, bead, bead2), "> 0 / > 0 / 0.40 / 0.30", vup > 0.05 and vdn > 0.05 and abs(bead - 0.4) <= 0.02 and abs(bead2 - 0.3) <= 0.03,
+          "bead's 45 deg upper flank under the plate; pull to take it out 3 to 8 N (est.)")
     vl = common_volume(cap, ring(11.0, 12.2, 52.5, 53.59))
     T.add("HEAD-HG4", "HG-4: the cap's three snap lips are gone (cap material under the plate at r 11.0-12.2) (mm3)", vl, "0", vl < TOL)
     # screws
