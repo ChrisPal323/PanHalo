@@ -87,10 +87,10 @@
    it lands on the tray's inner wall and baffles after 0.3 (foil 0.1 + 0.2): LEDs (top 53.0) keep about 0.5 - 0.3 = 0.2 mm under the press; nothing breaks
 
 == 7. LIFT 45 N (shock included) through the cap (3.7)
-   overlap 1.15, 4 keys: 11.2 N per key, lever to the skin 1.32 mm; skin bending if it alone carried it 18 MPa; with the definition's stop-wall help (peak 0.57 of it) 10.3 MPa; bearing 1.3 MPa
-   overlap 1.15, 2 keys: 22.5 N per key, lever to the skin 1.32 mm; skin bending if it alone carried it 36 MPa; with the definition's stop-wall help (peak 0.57 of it) 20.5 MPa; bearing 2.5 MPa
-   overlap 0.55, 4 keys: 11.2 N per key, lever to the skin 1.62 mm; skin bending if it alone carried it 22 MPa; with the definition's stop-wall help (peak 0.57 of it) 12.6 MPa; bearing 2.6 MPa
-   overlap 0.55, 2 keys: 22.5 N per key, lever to the skin 1.62 mm; skin bending if it alone carried it 44 MPa; with the definition's stop-wall help (peak 0.57 of it) 25.2 MPa; bearing 5.3 MPa
+   overlap 1.15, 4 keys: 11.2 N per key, lever to the skin 1.32 mm; skin bending if it alone carried it 18 MPa; with the definition's stop-wall help (peak 0.28 of it, decay 9 mm) 5.0 MPa; bearing 1.3 MPa
+   overlap 1.15, 2 keys: 22.5 N per key, lever to the skin 1.32 mm; skin bending if it alone carried it 36 MPa; with the definition's stop-wall help (peak 0.28 of it, decay 9 mm) 10.1 MPa; bearing 2.5 MPa
+   overlap 0.55, 4 keys: 11.2 N per key, lever to the skin 1.62 mm; skin bending if it alone carried it 22 MPa; with the definition's stop-wall help (peak 0.28 of it, decay 9 mm) 6.2 MPa; bearing 2.6 MPa
+   overlap 0.55, 2 keys: 22.5 N per key, lever to the skin 1.62 mm; skin bending if it alone carried it 44 MPa; with the definition's stop-wall help (peak 0.28 of it, decay 9 mm) 12.4 MPa; bearing 5.3 MPa
    limit 12 MPa (shock, 110 C). The 0.8 skin is under R1's 1.0 mm MJF wall (brief 10.15: no wall under the process minimum)
 
 == 8. HEIGHT (2): nominal 54.6 + 73.0 = 127.6

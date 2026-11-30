@@ -191,11 +191,12 @@ def evenness(prof, lim=deg2x(30.0)):
 
 LOG, RES = [], {}
 def say(s): print(s); LOG.append(s)
-cases = [("A chosen: baffles + window 1.2/0.45, LED 0.8 tall", dict()),
-         ("B the same, LED 1.1 tall", dict(led_top=53.0)),
+cases = [("A chosen: baffles + window 1.2/0.45, LED 0.8 tall", dict(n=500000)),
+         ("A2 the same, second random seed (noise check)", dict(n=500000)),
+         ("B the same, LED 1.1 tall", dict(led_top=53.0, n=400000)),
          ("C plain: no baffles, uniform 1.0 window", dict(baffles=False, graded=False)),
          ("D baffles only, uniform 1.0 window", dict(graded=False)),
-         ("E chosen + white solder mask, no tray floor", dict(white_mask=True)),
+         ("E chosen + white solder mask, no tray floor", dict(white_mask=True, n=400000)),
          ("F chosen, roof 0.2 lower (foil 0.3 thick or plate sag)", dict(roof_z=53.3)),
          ("G chosen, dull white (walls 0.75, floor 0.65, foil 0.75)", dict(refl=dict(white=0.75, floor=0.65, foil=0.75)))]
 per_led = {}

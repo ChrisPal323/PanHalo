@@ -191,7 +191,7 @@ for ov in (1.15, 0.55):
         m = F * ecc / 7.76
         sk = 6 * m / 0.8 ** 2
         say("   overlap %.2f, %d keys: %.1f N per key, lever to the skin %.2f mm; skin bending if it alone carried it %.0f MPa; with the definition's"
-            " stop-wall help (peak 0.57 of it) %.1f MPa; bearing %.1f MPa" % (ov, n_, F, ecc, sk, 0.57 * sk, F / (ov * 7.76)))
+            " stop-wall help (peak 0.28 of it, decay 9 mm) %.1f MPa; bearing %.1f MPa" % (ov, n_, F, ecc, sk, 0.28 * sk, F / (ov * 7.76)))
 say("   limit 12 MPa (shock, 110 C). The 0.8 skin is under R1's 1.0 mm MJF wall (brief 10.15: no wall under the process minimum)")
 
 # ------------------------------------------------------------------ 8. height
