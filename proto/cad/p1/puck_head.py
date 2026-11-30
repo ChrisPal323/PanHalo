@@ -342,9 +342,7 @@ def build_cap():
     adds = [rev(pad, *pad_span(K)) for K in R["key_deg"]]
     lpad = [(rp, zc + 1.0), (rp + 0.9, zc + 0.1), (ri + 0.1, zc + 0.1), (ri + 0.1, 51.5), (ri, 51.5), (rp, R["latch_pad_top_z"])]
     adds.append(rev(lpad, *R["latch_pad_deg"]))
-    # three snap lips under the plate round the button's cone
-    for a in R["btn_lip_deg"]:
-        adds.append(sector(11.6, 12.1, 53.2, R["cap_plate_z"][0] + 0.01, a, degrees(4.0 / 11.85)))
+    # (the three r3 snap lips under the plate are deleted: HG-4, 10.40 item 2; the button holds itself by its bead)
     body = fuse_all(body, adds)
     cuts = [pocket_cut(K) for K in R["key_deg"]]
     sw, sz0, sz1 = R["latch_slot"]
@@ -359,7 +357,8 @@ def build_cap():
 
 # ============================================================================================ M-G03 button (TPU insert)
 def build_button():
-    return poly_profile(list(R["btn_section"]), "button").revolve()
+    """TPU insert: stiff centre, flexing ring 0.45, skirt with a retaining bead that snaps under the plate's hole (10.40 item 2)."""
+    return poly_profile(list(R["fix"]["btn_section"]), "button").revolve()
 
 
 # ============================================================================================ M-G06 light tray, M-G08 window segment
