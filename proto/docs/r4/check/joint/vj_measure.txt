@@ -1,0 +1,109 @@
+
+== masses and validity
+M-H01    hub              solids 1 qty 1 valid True mass 36.50 g  material aluminium 6061-T6, black anodise Type II 8-15 um, NO bead bl
+G1       hub-gasket       solids 1 qty 1 valid True mass 1.95 g  material black silicone rubber sheet 1.6, 60 Shore A, 200 C (product 
+M-FW01   lower-drum       solids 1 qty 1 valid True mass 31.93 g  material MJF PA12, black, matte as printed
+M-F02    pilot-sleeve     solids 1 qty 1 valid True mass 5.82 g  material aluminium 6061-T6, black anodise Type II, NO bead blasting
+M-T01    drum-top         solids 1 qty 1 valid True mass 29.30 g  material MJF PA12, black, matte
+BP-72    ball-plungers    solids 3 qty 3 valid True mass 2.40 g  material 18-8 stainless steel
+M-F04    plunger-plugs    solids 3 qty 3 valid True mass 0.09 g  material MJF PA12, black
+M-S01    column-sleeve    solids 4 qty 4 valid True mass 1.64 g  material stainless steel SUS304, no finish (as machined, deburred)
+BP-16    column-screws    solids 4 qty 4 valid True mass 3.81 g  material 18-8 stainless steel (McMaster-Carr 91292A112)
+M-F01    inlet-guard      solids 1 qty 1 valid True mass 7.57 g  material 304 stainless 0.5, laser cut, deburred
+BP-70    column-inserts   solids 4 qty 4 valid True mass 1.72 g  title 4 x M3 x 4.3 heat-set insert for plastic, brass (McMaster-Carr 94459A1
+BP-70    collar-inserts   solids 4 qty 4 valid True mass 1.72 g  title 4 x M3 x 4.3 heat-set insert for plastic, brass (McMaster-Carr 94459A1
+
+== fits at the three blocks, pilot, capture, chimney
+block  90: lug t 3.000 (z 5.30-8.30); lug underside - track 1.600; foot t 3.000 (top z 5.300); seat gap lug-foot -0.000; lug top->beam 0.400; lug end->wall 0.500; foot end->post 0.600; boss->post 0.800; boss face->track 0.800
+           seat area (lug moved 0.05 into the foot) 52.7 mm2
+block 205: lug t 3.000 (z 5.30-8.30); lug underside - track 1.600; foot t 3.000 (top z 5.300); seat gap lug-foot -0.000; lug top->beam 0.400; lug end->wall 0.500; foot end->post 0.600; boss->post 0.800; boss face->track 0.800
+           seat area (lug moved 0.05 into the foot) 40.2 mm2
+block 330: lug t 3.000 (z 5.30-8.30); lug underside - track 1.600; foot t 3.000 (top z 5.300); seat gap lug-foot -0.000; lug top->beam 0.400; lug end->wall 0.500; foot end->post 0.600; boss->post 0.800; boss face->track 0.800
+           seat area (lug moved 0.05 into the foot) 40.2 mm2
+pilot radial clearance at z 2.4, 72 angles: min 0.0500 max 0.0500 (definition 0.05 nominal, 0.05-0.10 with tolerances)
+pilot capture: sleeve mouth inner r at z 1.92 36.770; register outer r at z 3.68 35.880; capture 0.890 (needed: lug end to wall 0.50 nominal, 0.88 worst)
+cartridge cap top z 8.25; outer r at its top 34.707, 1.5 below 35.250; sleeve bore r above the shoulder 35.800; pilot mouth r 36.770
+cartridge cap to pilot sleeve, locked: 0.550; to lower drum 1.780; to guard 1.250
+plunger bodies to hub (locked) 0.0875; balls (as modelled) common with hub 0.0000 mm3
+drum skirt r>60: lowest z all round 0.300
+
+== flow sections on the solids
+ERROR in flow sections on the solids:
+Traceback (most recent call last):
+  File "/home/user/PanHalo/proto/docs/r4/check/joint/vj_measure.py", line 31, in sect
+    fn()
+    ~~^^
+  File "/home/user/PanHalo/proto/docs/r4/check/joint/vj_measure.py", line 139, in flow
+    zlo, zhi = gl(r) + 1e-3, 10.19
+               ~~^^^
+  File "/home/user/PanHalo/proto/docs/r4/check/joint/vj_measure.py", line 136, in <lambda>
+    gl = lambda r: max(iv[1] for iv in RJ.probe_z(glass, r, 15.0))  # noqa
+                   ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: max() iterable argument is empty
+
+
+== strength sections
+loads: lifting 45 N on three feet = 15 N each; sideways 50 N at z 54.6: moment 2465 N mm about the seat plane; worst single foot 39.2 N (moment over the lever foot to the line of the two far down stops 80.3 mm, plus the preload share 8.6 N)
+block  90 lug: section at r 55.0 62.1 mm2 (b 20.7 x t 3.0), at the root r 54.0 76.4 mm2; lift shock 15.0 N: bending 1.23 MPa (Al limit 215)
+block  90 lug: section at r 55.0 62.1 mm2 (b 20.7 x t 3.0), at the root r 54.0 76.4 mm2; 50 N side 39.2 N: bending 3.23 MPa (Al limit 215)
+           post section z 4.5: 48.7 mm2 (b 20.3 x 2.4): 50 N side 39.2 N -> 8.4 MPa
+           foot root r 59.9: 72.4 mm2 (b 24.1 x 3.0); lift shock 15.0 N: bending 1.39 MPa, x1.5 root 2.08 MPa (nylon shock limit 12)
+           foot root r 59.9: 72.4 mm2 (b 24.1 x 3.0); 50 N side 39.2 N: bending 3.63 MPa, x1.5 root 5.45 MPa (nylon shock limit 12)
+           skirt wall z 6.5 over the foot: 60.5 mm2 (b 24.2 x 2.5); preload (long) 8.6 N: 1.41 MPa (limit 3)
+           skirt wall z 6.5 over the foot: 60.5 mm2 (b 24.2 x 2.5); lift shock 15.0 N: 2.45 MPa (limit 12)
+           skirt wall z 6.5 over the foot: 60.5 mm2 (b 24.2 x 2.5); 50 N side 39.2 N: 6.41 MPa (limit 12)
+           stop block contact area 3.6 mm2 (overlap 0.180 mm3 at 0.05 deg); 5 N m: one block alone 88.5 N -> 24.3 MPa; three sharing 8.1 MPa (limit 12)
+           stop block to thick wall, shear section r 58.9: 28.8 mm2 -> 5 N m one block 3.07 MPa (shear limit 7)
+block 205 lug: section at r 55.0 44.8 mm2 (b 14.9 x t 3.0), at the root r 54.0 55.2 mm2; lift shock 15.0 N: bending 1.71 MPa (Al limit 215)
+block 205 lug: section at r 55.0 44.8 mm2 (b 14.9 x t 3.0), at the root r 54.0 55.2 mm2; 50 N side 39.2 N: bending 4.47 MPa (Al limit 215)
+           post section z 4.5: 35.4 mm2 (b 14.7 x 2.4): 50 N side 39.2 N -> 11.5 MPa
+           foot root r 59.9: 53.5 mm2 (b 17.8 x 3.0); lift shock 15.0 N: bending 1.88 MPa, x1.5 root 2.82 MPa (nylon shock limit 12)
+           foot root r 59.9: 53.5 mm2 (b 17.8 x 3.0); 50 N side 39.2 N: bending 4.91 MPa, x1.5 root 7.37 MPa (nylon shock limit 12)
+           skirt wall z 6.5 over the foot: 44.7 mm2 (b 17.9 x 2.5); preload (long) 8.6 N: 1.90 MPa (limit 3)
+           skirt wall z 6.5 over the foot: 44.7 mm2 (b 17.9 x 2.5); lift shock 15.0 N: 3.32 MPa (limit 12)
+           skirt wall z 6.5 over the foot: 44.7 mm2 (b 17.9 x 2.5); 50 N side 39.2 N: 8.68 MPa (limit 12)
+           stop block contact area 3.6 mm2 (overlap 0.180 mm3 at 0.05 deg); 5 N m: one block alone 88.5 N -> 24.3 MPa; three sharing 8.1 MPa (limit 12)
+           stop block to thick wall, shear section r 58.9: 28.8 mm2 -> 5 N m one block 3.07 MPa (shear limit 7)
+block 330 lug: section at r 55.0 44.8 mm2 (b 14.9 x t 3.0), at the root r 54.0 55.2 mm2; lift shock 15.0 N: bending 1.71 MPa (Al limit 215)
+block 330 lug: section at r 55.0 44.8 mm2 (b 14.9 x t 3.0), at the root r 54.0 55.2 mm2; 50 N side 39.2 N: bending 4.47 MPa (Al limit 215)
+           post section z 4.5: 35.4 mm2 (b 14.7 x 2.4): 50 N side 39.2 N -> 11.5 MPa
+           foot root r 59.9: 53.5 mm2 (b 17.8 x 3.0); lift shock 15.0 N: bending 1.88 MPa, x1.5 root 2.82 MPa (nylon shock limit 12)
+           foot root r 59.9: 53.5 mm2 (b 17.8 x 3.0); 50 N side 39.2 N: bending 4.91 MPa, x1.5 root 7.37 MPa (nylon shock limit 12)
+           skirt wall z 6.5 over the foot: 44.7 mm2 (b 17.9 x 2.5); preload (long) 8.6 N: 1.90 MPa (limit 3)
+           skirt wall z 6.5 over the foot: 44.7 mm2 (b 17.9 x 2.5); lift shock 15.0 N: 3.32 MPa (limit 12)
+           skirt wall z 6.5 over the foot: 44.7 mm2 (b 17.9 x 2.5); 50 N side 39.2 N: 8.68 MPa (limit 12)
+           stop block contact area 3.6 mm2 (overlap 0.180 mm3 at 0.05 deg); 5 N m: one block alone 88.5 N -> 24.3 MPa; three sharing 8.1 MPa (limit 12)
+           stop block to thick wall, shear section r 58.9: 28.8 mm2 -> 5 N m one block 3.07 MPa (shear limit 7)
+plunger body inside the drum (thread engagement in nylon): z 4.50 to 12.79 = 8.29 mm
+  knock 110 N on one down stop: thread shear 2.41 MPa on pi x 3.5 x L x 0.5 = 45.6 mm2 (limit 7 shear)
+  plunger boss at z 7.0 (key block): r intervals [(44.40001675116396, 45.850029662173775), (49.349972441509884, 50.79998535921402)] -> nylon outside an M4 thread (r 2.0): ['1.20']
+
+== insert walls
+column insert at  40 deg, z 17.5: nylon round the dia 4.0 hole: min 2.20 max 2.20 (rule: boss dia 7.0 -> 1.5)
+column insert at 125 deg, z 17.5: nylon round the dia 4.0 hole: min 2.20 max 2.20 (rule: boss dia 7.0 -> 1.5)
+column insert at 225 deg, z 17.5: nylon round the dia 4.0 hole: min 2.20 max 2.20 (rule: boss dia 7.0 -> 1.5)
+column insert at 310 deg, z 17.5: nylon round the dia 4.0 hole: min 2.20 max 2.20 (rule: boss dia 7.0 -> 1.5)
+column insert at  40 deg, z 19.5: nylon round the dia 4.0 hole: min 2.20 max 2.20 (rule: boss dia 7.0 -> 1.5)
+column insert at 125 deg, z 19.5: nylon round the dia 4.0 hole: min 2.20 max 2.20 (rule: boss dia 7.0 -> 1.5)
+column insert at 225 deg, z 19.5: nylon round the dia 4.0 hole: min 2.20 max 2.20 (rule: boss dia 7.0 -> 1.5)
+column insert at 310 deg, z 19.5: nylon round the dia 4.0 hole: min 2.20 max 2.20 (rule: boss dia 7.0 -> 1.5)
+column insert at  40 deg, z 21.0: nylon round the dia 4.0 hole: min 2.20 max 2.20 (rule: boss dia 7.0 -> 1.5)
+column insert at 125 deg, z 21.0: nylon round the dia 4.0 hole: min 2.20 max 2.20 (rule: boss dia 7.0 -> 1.5)
+column insert at 225 deg, z 21.0: nylon round the dia 4.0 hole: min 2.20 max 2.20 (rule: boss dia 7.0 -> 1.5)
+column insert at 310 deg, z 21.0: nylon round the dia 4.0 hole: min 2.20 max 2.20 (rule: boss dia 7.0 -> 1.5)
+collar insert at (+16, +26.5), z 35.0: nylon round the dia 4.0 hole: min 2.25 max 6.00 (definition: 2.24 to the edge, 2.96 to the bore)
+collar insert at (+16, +26.5), z 33.0: nylon round the dia 4.0 hole: min 2.25 max 6.00 (definition: 2.24 to the edge, 2.96 to the bore)
+   along its axis: M-T01 z intervals ['25.05-26.89', '30.80-32.00'] (hole bottom z 32.0 expected, 1.2 of nylon under it)
+collar insert at (-16, +26.5), z 35.0: nylon round the dia 4.0 hole: min 2.25 max 6.00 (definition: 2.24 to the edge, 2.96 to the bore)
+collar insert at (-16, +26.5), z 33.0: nylon round the dia 4.0 hole: min 2.25 max 6.00 (definition: 2.24 to the edge, 2.96 to the bore)
+   along its axis: M-T01 z intervals ['30.80-32.00'] (hole bottom z 32.0 expected, 1.2 of nylon under it)
+collar insert at (+16, -26.5), z 35.0: nylon round the dia 4.0 hole: min 2.25 max 6.00 (definition: 2.24 to the edge, 2.96 to the bore)
+collar insert at (+16, -26.5), z 33.0: nylon round the dia 4.0 hole: min 2.25 max 6.00 (definition: 2.24 to the edge, 2.96 to the bore)
+   along its axis: M-T01 z intervals ['30.80-32.00'] (hole bottom z 32.0 expected, 1.2 of nylon under it)
+collar insert at (-16, -26.5), z 35.0: nylon round the dia 4.0 hole: min 2.25 max 6.00 (definition: 2.24 to the edge, 2.96 to the bore)
+collar insert at (-16, -26.5), z 33.0: nylon round the dia 4.0 hole: min 2.25 max 6.00 (definition: 2.24 to the edge, 2.96 to the bore)
+   along its axis: M-T01 z intervals ['25.05-26.89', '30.80-32.00'] (hole bottom z 32.0 expected, 1.2 of nylon under it)
+column at  40 deg along its axis: M-T01 z intervals ['23.50-26.60']
+column at 125 deg along its axis: M-T01 z intervals ['23.50-26.60']
+column at 225 deg along its axis: M-T01 z intervals ['23.50-26.60']
+column at 310 deg along its axis: M-T01 z intervals ['23.50-26.60']

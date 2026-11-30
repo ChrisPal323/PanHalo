@@ -34,7 +34,7 @@ Places are (r mm from the lid's axis, angle deg, z mm; z 0 = glass top at r 46).
   at all six lug ends (JP-2); slits 0.005 mm wide and slivers at the hub's tongue ends (JP-3); knife edges where the pilot
   sleeve's flats cut its rim (JP-4); the drum's three catches are 0.60 mm thick (printing rule 1.0) (JP-5); the column sleeve's
   flange 0.60 (steel rule 0.8, already for the lead) (JP-6).
-- Six minor points (cracks that the printer closes, tiny edges, sharp inside corners on the hub, stale part text, a part-number
+- Five minor points (cracks that the printer closes, tiny edges, sharp inside corners on the hub, stale part text, a part-number
   clash).
 
 ## 1. Which parts changed: the hand-over's list against the solids and `git diff`
@@ -83,7 +83,11 @@ RT: see section 5. Numbers: `check/joint_geo/out/parts.json`, `parts_run.txt`.
 
 ## 3. Holes, text, loose bodies, cut-off features
 
-- **Holes** (`out/holes.json`, concave cylinders up to dia 16 and what sits in each): HOLES_SUMMARY
+- **Holes** (`out/holes.json`, concave cylinders up to dia 16 and what sits in each): M-FW01: 3 plunger holes dia 3.5 (plunger + plug in each), 4 pockets dia 7.0, holes
+  dia 5.3 and reliefs dia 5.9 (sleeve + screw in each); M-S01: 4 bores dia 3.2 (a screw in each); M-F02, M-F04: none. M-H01:
+  only the 24 round ends (dia 3.0) of the six fresh-air windows in the well (r 38.1 / 40.5): air passes, nothing is meant to
+  sit there, unchanged from r3. The R1.0 corner at (58.1, 100/212/337 deg, z 7.7) of M-FW01 holds the lug's end when locked.
+  M-T01: M_T01_HOLES **Holes that go nowhere: 0.**
 - **Text** (`out/text.json`, `png/jg_09_lock_from_cook.png`): the engraved LOCK at 270 deg has four letter floors, left to right
   for the cook (+x) at 261.1, 267.3, 272.5, 277.7 deg; the floor with two wires (the O) is second; the L's area centre lies
   0.39 left of and 0.47 below its box centre: **upright, not turned, not mirrored**. Depth 0.48 under the crown, **1.02 left**
