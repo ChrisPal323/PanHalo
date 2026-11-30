@@ -1,3 +1,6 @@
 build 409 s; neighbours: M-D01 glass-dome, M-H01 hub, M-H02 clamp-nut, G1 hub-gasket, S7 hub-spring-ring, G2 nut-gasket, G6 centring-band, BP-50(lid) lock-screw, M-C01 cap, M-C02 nozzle-ring, S4 ring-pads, S5 basket-cord, M-K01 basket, BP-28 mesh-sleeve
 
 == 1. cartridge turned about the axis in the cap and basket (frame and grid 3 deg steps, pack 15 deg; the carbon and cloth are round)
+  largest overlap 0.0000 mm3 
+
+done 1574 s

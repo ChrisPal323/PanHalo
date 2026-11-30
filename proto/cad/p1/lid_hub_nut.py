@@ -189,34 +189,64 @@ def _tongue_span(w):
     return min(t0, -w / 2.0 - 0.0), t1          # 10 deg clockwise (11 at the 22 deg key block) to 14 deg counter-clockwise
 
 
+def _flank_round_cutter(a_flank, side, z_edge, up, R, r0, r1):
+    """Cutter that rounds the straight edge where a radial flank plane (angle a_flank) meets the horizontal plane z_edge with R,
+    from r0 to r1 along the flank (a classic fillet cutter: the corner square less the quarter disc, run straight along the flank).
+    side +1: the block lies counter-clockwise of the flank; up +1: the edge is a top edge (block below it)."""
+    s = 1.0 if up > 0 else -1.0
+    zc = z_edge - s * R
+    w = cq.Workplane("YZ").workplane(offset=r0).moveTo(-1.0, z_edge + s * 1.0).lineTo(R, z_edge + s * 1.0).lineTo(R, z_edge)\
+        .threePointArc((R - R * sin(radians(45)), zc + s * R * cos(radians(45))), (0.0, zc)).lineTo(-1.0, zc).close().wires().val()
+    c = cq.Solid.extrudeLinear(cq.Face.makeFromWires(w), V(r1 - r0, 0, 0))
+    if side < 0:
+        c = c.mirror("XZ")
+    return c.rotate(V(0, 0, 0), V(0, 0, 1), a_flank)
+
+
 def _lug(a, w):
-    """The lug r 54.0 to 58.5, z 5.3 to 8.3 (3.00 thick), as wide as its block: lower outer edge 0.6 x 45, upper outer edge R1.5,
-    the two outer upright corners R1.0 in plan. Built square, corners rounded, then the top edge and the chamfer."""
+    """The upper block: post top and lug as ONE sector r 51.6 to 58.5, z 5.3 to 8.3 (lug 3.00 thick, r 54.0 to 58.5), as wide as its
+    block [F3, F6, JP-2 of the r4 check and audit; brief 10.37 items 3 and 7]:
+      * the two outer upright corners R1.0 in plan (fillet on the square sector: clean ends on the top and bottom planes);
+      * R0.3 on the whole top contour (inner arc, both flanks' top edges, the corner arcs, the outer arc): one tangent chain;
+      * R1.5 on the lug's outer upper edge and 0.6 x 45 on its outer lower edge, both TURNED (revolved cutters), so that they no
+        longer run round the corners onto the flanks (r4 first model: the R1.5 and the chamfer ran onto the flanks and left the stop
+        face 1.5 tall, 3.6 mm2 of contact);
+      * R0.3 on both flanks' lower edges from r 55.2 (where the drum's foot top is flat) to the plan corner: the round stops square
+        at r 55.2 (inside it the lug's R1.0 root blends the underside into the post).
+    The root R1.0 under the lug is fused under it (its top 0.05 inside the block: with a sharp flank edge there no flake is left)."""
     l0, l1 = J["lug_r"]
     z0, z1 = J["lug_z"]
-    lug = _sec(l0 - 0.05, l1, z0, z1, a - w / 2, a + w / 2)
+    s0 = J["stem_r"][0]
+    blk = _sec(s0, l1, z0, z1, a - w / 2, a + w / 2)
     made = []
-    for rad, pick, what in ((J["lug_corner_R"], lambda e, bb: bb.zlen > 2.9 and abs(sqrt(e.x ** 2 + e.y ** 2) - l1) < 0.01, "corners R1.0"),
-                            (J["lug_top_R"], lambda e, bb: bb.zmin > z1 - 0.01 and sqrt(e.x ** 2 + e.y ** 2) > l1 - 1.5, "top edge R1.5"),
-                            (J["lug_edge_chamfer"], lambda e, bb: bb.zmax < z0 + 0.01 and sqrt(e.x ** 2 + e.y ** 2) > l1 - 1.5, "lower edge 0.6")):
-        es = [ed for ed in lug.Edges() if pick(ed.positionAt(0.5), ed.BoundingBox())]
-        try:
-            f = lug.chamfer(rad, None, es) if what.startswith("lower") else lug.fillet(rad, es)
-            assert f.isValid() and len(f.Solids()) == 1
-            lug = f
-            made.append(what)
-        except Exception as ex:  # noqa
-            print("hub lug %.0f: %s refused (%s, %d edges)" % (a, what, type(ex).__name__, len(es)))
-    k = J["lug_root_R"] * (1 - cos(radians(45)))
+    es = [ed for ed in blk.Edges() if ed.BoundingBox().zlen > 2.9 and abs(sqrt(ed.positionAt(0.5).x ** 2 + ed.positionAt(0.5).y ** 2) - l1) < 0.01]
+    blk = blk.fillet(J["lug_corner_R"], es)
+    made.append("plan corners R1.0")
+    tops = [ed for ed in blk.Edges() if ed.BoundingBox().zmin > z1 - 1e-6]
+    blk = blk.fillet(0.3, tops)
+    made.append("top contour R0.3")
+    R = J["lug_top_R"]
+    k = R * (1 - cos(radians(45)))
+    cut_top = Profile("lug top R1.5").pt(l1 - R, z1).pt(l1 - R, z1 + 1.0).pt(l1 + 1.0, z1 + 1.0).pt(l1 + 1.0, z1 - R).pt(l1, z1 - R)\
+        .arc((l1 - k, z1 - k), (l1 - R, z1)).revolve(w + 4.0, a - w / 2 - 2.0)
+    c = J["lug_edge_chamfer"]
+    cut_bot = Profile("lug lower chamfer").pt(l1 - c, z0 - 0.5).pt(l1 + 1.0, z0 - 0.5).pt(l1 + 1.0, z0 + c + 1.0).pt(l1 - c, z0).revolve(w + 4.0, a - w / 2 - 2.0)
+    rf0 = J["foot_r"][0] + J["foot_chamfer"]                                   # 55.2: the foot's flat top starts here
+    cut_fl = [_flank_round_cutter(a - w / 2, +1, z0, -1, 0.3, rf0, l1 + 1.0), _flank_round_cutter(a + w / 2, -1, z0, -1, 0.3, rf0, l1 + 1.0)]
+    blk = cut_all(blk, [cut_top, cut_bot] + cut_fl, sequential=True)
+    made += ["outer top edge R1.5 (turned)", "outer lower edge 0.6 x 45 (turned)", "flank lower edges R0.3 from r %.1f" % rf0]
     rr = J["lug_root_R"]
-    root = Profile("lug root").pt(l0 - 0.05, z0 - rr).pt(l0, z0 - rr).arc((l0 + k, z0 - k), (l0 + rr, z0)).pt(l0 + rr, z0 + 0.05).pt(l0 - 0.05, z0 + 0.05)
-    return lug.fuse(root.revolve(w, a - w / 2)), made
+    kr = rr * (1 - cos(radians(45)))
+    root = Profile("lug root").pt(l0 - 0.05, z0 - rr).pt(l0, z0 - rr).arc((l0 + kr, z0 - kr), (l0 + rr, z0)).pt(l0 + rr, z0 + 0.05).pt(l0 - 0.05, z0 + 0.05)
+    return blk.fuse(root.revolve(w, a - w / 2)), made
 
 
-def _cove(theta, side, r0, r1, R, ztop):
+def _cove(theta, side, r0, r1, R, ztop, rcut=None):
     """The round a dia 6 ball-nose leaves where a radial flank at angle theta meets the relieved flange top (block_foot_R),
     from r0 to r1, on the flank's side 'side' (+1 = counter-clockwise of the flank). Cut off at ztop. Built segment by segment
-    of the relief's polyline as a straight oblique extrusion of the quarter-round section (the floor is sloped along r only)."""
+    of the relief's polyline as a straight oblique extrusion of the quarter-round section (the floor is sloped along r only).
+    rcut = (r_in, r_out): its two ends are then CYLINDERS about the lid's axis (r4 corrections, JP-3: plane ends against the
+    tongue's round end left slits of 0.005 and slivers)."""
     br = J["base_ring"]
     rc = br["r"] - br["chamfer"]                                   # 53.2: the edge chamfer begins
 
@@ -233,7 +263,11 @@ def _cove(theta, side, r0, r1, R, ztop):
     c = pieces[0]
     for p_ in pieces[1:]:
         c = c.fuse(p_)
-    c = c.intersect(box(r0 - 1, r1 + 1, -R - 1, R + 1, -2.0, ztop)).intersect(cylinder(br["r"] + 0.3, -3.0, ztop + 1.0))   # trimmed to the base ring's face in build_hub
+    c = c.intersect(box(r0 - 1, r1 + 1, -R - 1, R + 1, -2.0, ztop))
+    if rcut is None:
+        c = c.intersect(cylinder(br["r"] + 0.3, -3.0, ztop + 1.0))
+    else:
+        c = c.intersect(ring(rcut[0], rcut[1], -3.0, ztop + 1.0))
     if side < 0:
         c = c.mirror("XZ")
     return c.rotate(V(0, 0, 0), V(0, 0, 1), theta)
@@ -248,19 +282,24 @@ def hub_block(a, w):
     s0, s1 = J["stem_r"]
     ztr = P["hub_top_z"]
     ta, tb = _tongue_span(w)
-    tongue = _sec(t0 - 0.5, 48.5, 1.9, ztr, a + ta, a + tb).fuse(_sec(48.5, t1 + 0.05, 0.95, ztr, a + ta, a + tb))
+    te = t1 + 0.05                                                             # the tongue's round end, 0.05 into the post
+    tongue = _sec(t0 - 0.5, 48.5, 1.9, ztr, a + ta, a + tb).fuse(_sec(48.5, te, 0.95, ztr, a + ta, a + tb))
     zf = J["base_ring"]["face_z"][1]
-    post = Profile("post").pt(s0, 0.4).pt(s1 - 0.6, zf).pt(s1, zf).pt(s1, J["lug_z"][1]).pt(s0, J["lug_z"][1]).revolve(w, a - w / 2)
-    lug, made = _lug(a, w)
+    post = Profile("post").pt(s0, 0.4).pt(s1 - 0.6, zf).pt(s1, zf).pt(s1, J["lug_z"][0] + 0.3).pt(s0, J["lug_z"][0] + 0.3).revolve(w, a - w / 2)
+    lug, made = _lug(a, w)                                                     # the upper block: post top and lug, z 5.3 to 8.3
     R = J["block_foot_R"]
     coves = []
     try:
-        coves = [_cove(a - w / 2, -1, s0, s1, R, J["lug_z"][0] - 1.0), _cove(a + w / 2, +1, s0, s1, R, J["lug_z"][0] - 1.0),
-                 _cove(a + ta, -1, J["flange_relief"][1][0], t1, R, ztr)]
+        zc = J["lug_z"][0] - 1.0 - 0.01                                       # 4.29: under the root's start (4.30), no band left [audit sliver r 53.8, z 4.295]
+        coves = [_cove(a - w / 2, -1, s0, s1, R, zc, rcut=(s0, s1)), _cove(a + w / 2, +1, s0, s1, R, zc, rcut=(s0, s1)),
+                 _cove(a + ta, -1, t0 - 0.5, te, R, ztr, rcut=(30.0, te))]   # tongue's clockwise flank: from inside the hub top (r 43.7, buried), ends on the tongue's end cylinder [JP-3, JP-9]
         made.append("feet R3.0 (post flanks, clockwise tongue flank)")
     except Exception as ex:  # noqa
         print("hub block %.0f: feet R3.0 not made (%s)" % (a, ex))
     solid = fuse_all(post, [tongue, lug] + coves)
+    # the ramp and the detent cut only the tongue: never the turned body under it (F5e: the ramps ran 0.73 over the spring groove)
+    # and never the post (JP-9: the ramp cutter took 0.1 out of the post's inner face and left sharp upright corners)
+    keep = fuse_all(_base_body(), [post, lug] + coves[:2])
     cuts = []
     d0, d1 = J["ramp_deg"]
     rtk = J["track_r"]
@@ -269,7 +308,7 @@ def hub_block(a, w):
     y2 = y1 + 4.0
     wedge = cq.Solid.extrudeLinear(cq.Wire.makePolygon([V(38.0, y0, ztr), V(38.0, y2, ztr - sl * (y2 - y0)), V(38.0, y2, ztr + 0.6), V(38.0, y0, ztr + 0.6)], close=True),
                                    [], V(16.0, 0, 0))
-    cuts.append(wedge.intersect(_sec(t0, t1 + 0.1, 0.0, ztr + 0.8, d0 - 0.5, tb + 0.6)).rotate(V(0, 0, 0), V(0, 0, 1), a))
+    cuts.append(wedge.intersect(_sec(t0 - 0.5, te + 0.1, 0.0, ztr + 0.8, d0 - 0.5, tb + 0.6)).rotate(V(0, 0, 0), V(0, 0, 1), a).cut(keep))
     dt = J["detent"]
     lh = dt["flank_len"] * cos(radians(dt["flank_deg"]))
     dp = dt["flank_len"] * sin(radians(dt["flank_deg"]))
@@ -279,8 +318,19 @@ def hub_block(a, w):
     x0, x1 = dt["r"]
     notch = cq.Solid.extrudeLinear(cq.Wire.makePolygon([V(x0, y_top, ztr), V(x0, y_bot, ztr - dp), V(x0, y_back, ztr), V(x0, y_back, ztr + 0.3), V(x0, y_top, ztr + 0.3)],
                                                        close=True), [], V(x1 - x0, 0, 0))
-    cuts.append(notch.rotate(V(0, 0, 0), V(0, 0, 1), a))
+    cuts.append(notch.rotate(V(0, 0, 0), V(0, 0, 1), a).cut(keep))
     return solid, cuts, made
+
+
+_BASE = {}
+
+
+def _base_body():
+    """The turned body of the r4 hub (sleeve, flange with the relieved top, base ring), without the blocks: what the ramp and
+    detent cutters must leave alone."""
+    if "b" not in _BASE:
+        _BASE["b"] = hub_profile_r4(P["thread"]["ext_major"][0] / 2).revolve()
+    return _BASE["b"]
 
 
 def _window_corners_r4(hub, n, t, a0, rr0, rr1):
@@ -332,8 +382,7 @@ def build_hub():
         hub = fuse_all(sl_pr.revolve(), [well.revolve()] + ribs)
         hub = _window_corners_r4(hub, n, t, a0, rr0, rr1)
         hub = fuse_all(hub, blocks)
-        trim = ring(J["base_ring"]["r"], 60.0, -3.0, J["lug_z"][0] - J["lug_root_R"] - 0.01)   # the feet's rounds end flush with the base ring's face
-        hub = cut_all(hub, cuts + [regcut, trim], sequential=True)
+        hub = cut_all(hub, cuts + [regcut], sequential=True)                 # (the feet's rounds end on the base ring's face r 54.0 by their own cylinder cut)
         nw, nd = P["notch"]
         notches = [rot(box(P["sleeve_r_in"] - 0.5, tr + 0.5, -nw / 2, nw / 2, P["sleeve_z_bot"] - 0.5, P["sleeve_z_bot"] + nd), 360.0 * i / P["notch_n"])
                    for i in range(P["notch_n"])]
