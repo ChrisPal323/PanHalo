@@ -163,6 +163,23 @@ four cap screws M2 x 8 countersunk are black** (black-oxide or black-coated A2; 
 ## Boards (released STEP files placed by their outline notes in `boards.py`)
 Head board M-E01 and fan board M-E02, not laid out again (brief 10.14 item 6).
 
+**Round r4 (brief 10.20; `board_models.py`, `board_artwork.py`; table `proto/docs/r4/R4_board_models.md`).**
+- What they are: bought assembled boards (JLCPCB, files in `proto/pcb/`; nothing in the fabrication files changes). In the model each
+  board is a named group: the board (FR-4 1.0, head black mask, fan green mask) and one body per placed part (121 head, 59 fan) in
+  its real colours, at the placement file's centre, turned so that its leads land on the footprint's pads in the KiCad board file.
+  Parts not placed in the simplified build are not drawn; their bare gold pads are (read from the released solder-mask gerbers:
+  82 openings on the head board, 87 on the fan board, plus the fan board's bare ring and hole pads), inlaid 0.035 deep so the
+  board's outside does not change. White print is not drawn (file size: lead to rule).
+- Critical sizes: head board underside z 50.90, top z 51.90; fan board 30.60 / 31.60; outlines dia 74.6 and 50 (unchanged).
+  Tallest top-face parts of the head board, largest heights: SW1 1.50 (centre), L1 1.20 (x -10.5, y 22.7), LEDs 1.10 (allowance,
+  UNCONFIRMED), SC-70 transistors 1.10, VSON Q1 / Q2 1.05, U2 / U3 1.00. The head above them must clear each by 0.2 or more.
+- How held: head board on the head base's four posts (M2 screws), fan board on the hat over its thermal pad (three M3 screws);
+  both unchanged in this package.
+- Checked: `python3 r4_checks_boards.py` (rows BRD-01 to BRD-60), STEP round trip (0 FAILED), the r4 board STEPs read back with
+  names and colours; independent check `proto/docs/r4/boards_check.md` and corrections `proto/docs/r4/HANDOVER_boards.md`.
+- Open for the head package: L1 touches the r3 cap (0.000) and SW1's frame, Q1, Q8, Q10, Q13 and the 18 LEDs are 0.0 to 0.165
+  from the r3 cap or light arcs at their largest heights (rows BRD-60).
+
 ## Wiring (paths along their routes, est.; `harness.py`, checked in `puck_checks.py` P3)
 Six-wire cable 17 mm + 62 mm lift slack of 100; supply wires + slack and strip of 140; pack wires against the pack's 70 mm.
 Unchanged by revision 4 (the head base keeps the shell's floor, slots and posts).

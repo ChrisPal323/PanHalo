@@ -283,7 +283,12 @@ def export(parts, derived, do_step=True, only=None):
                          asm_step=p.asm_step, asm_with=p.asm_with, step_file="step/" + fname(p), notes=p.notes, unconfirmed=p.unconfirmed,
                          in_assembly=p not in extra))
         if do_step and not p.pn.startswith("KO-"):
-            cq.exporters.export(cq.Workplane().add(pf.get(assembly.key(p), p.shape)), os.path.join(STEPDIR, fname(p)), exportType="STEP")
+            if getattr(p, "subs", None) and assembly.key(p) not in pf:
+                # r4 (boards_check finding 8): a part with coloured sub-shapes (the boards) is written in its colours, one named
+                # child per placed part, as in the assembly STEP
+                write_assembly_step(part_node(p, os.path.splitext(fname(p))[0]), os.path.join(STEPDIR, fname(p)))
+            else:
+                cq.exporters.export(cq.Workplane().add(pf.get(assembly.key(p), p.shape)), os.path.join(STEPDIR, fname(p)), exportType="STEP")
             stale = os.path.join(STEPDIR, fname(p).replace("_r3.step", "_r2.step"))
             if fname(p).endswith("_r3.step") and os.path.exists(stale):
                 os.remove(stale)                           # the r2 name of a part that changed in r3

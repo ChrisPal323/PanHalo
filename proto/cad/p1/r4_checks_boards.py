@@ -32,6 +32,8 @@ LIMIT_TOP = {"E1": 1.10, "E2": 4.5}      # outline notes: head board "nothing ov
 #                                           the clearance to the parts above (BRD-60), not a number.
 TOP_EXCEPT = {"E1": {"SW1": 1.50, "L1": 1.20}}
 HEAD_ABOVE = ("M-G02", "M-G03", "M-G06")  # r3 head cap, button cap, light arcs (the r4 head replaces them: same rows)
+RESTS_ON = {"E1": {"M-G01", "M-G03"},                 # head board on the head base's posts; the button cap rests on SW1
+            "E2": {"M-T02", "BP-30", "BP-16", "BP-55"}}  # fan board on the hat and its thermal pad, its screws, the J3 wire link
 CLEAR_MIN = 0.2                          # smallest clearance of a board part to the head above it, at its maximum height
 LIMIT_UNDER = {"E2": 3.4}
 EXPECTED = {"E1": 121, "E2": 59}         # pcb/SIMPLIFIED_BUILD.md section 2 (a)
@@ -251,8 +253,11 @@ def run(quick=False):
             clear.sort()
             R.add("BRD-50-%s" % b, "%s overlaps with the neighbours (puck_head, puck_fan, puck_top, harness; mated pairs in BRD-51)" % b,
                   len(hits), "0", not hits, "; ".join(hits))
-            R.add("BRD-52-%s" % b, "%s smallest clearance to a non-mated neighbour (reported; contact 0.000 fails)" % b, round(clear[0][0], 3) if clear else -1,
-                  "> 0.00", bool(clear) and clear[0][0] > 1e-4, "; ".join("%s %.3f" % (k, d) for d, k in clear[:4]))
+            touch = sorted({k.split(":")[0] for d, k in clear if d <= 1e-4})
+            wrong = [k for k in touch if k not in RESTS_ON[b]]
+            R.add("BRD-52-%s" % b, "%s contacts (clearance 0.000) only with the parts it rests on or that rest on it (%s)" % (b, ", ".join(sorted(RESTS_ON[b]))),
+                  ", ".join(touch) or "none", "no other contact", not wrong,
+                  ("OPEN: %s (see BRD-60); " % ", ".join(wrong) if wrong else "") + "smallest: " + "; ".join("%s %.3f" % (k, d) for d, k in clear[:5]))
             R.add("BRD-51-%s" % b, "%s mated plugs and wire ends: overlap with the connector bodies outside their cavities / entries" % b,
                   len(mated_rows), "0 (owner of the plug / wire: puck package, harness.py)", not mated_rows, "; ".join(mated_rows))
         # ---- free height under the head: every top-face part of the head board 0.9 tall or more, and the LEDs, at its maximum
@@ -264,7 +269,8 @@ def run(quick=False):
             if i["face"] != "top" or not (i["top"] >= 0.89 or i["fp"].startswith("LED")):
                 continue
             extra = BM.h_max(i["fp"], i["top"]) - i["top"]
-            ds = sorted((dist(sub["shape"], q.shape), q.pn) for q in above if near(sub["shape"], q.shape, 3.0))
+            ds = sorted((dist(sub["shape"], q.shape), q.pn) for q in above if near(sub["shape"], q.shape, 3.0)
+                        and not (i["ref"] == "SW1" and q.pn == "M-G03"))      # the button cap rests on SW1 by design
             if not ds:
                 continue
             d, who = ds[0]

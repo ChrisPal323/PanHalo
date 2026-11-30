@@ -537,6 +537,65 @@ def write_r4_steps(verbose=True):
     return rows
 
 
+def write_table(path=None):
+    """proto/docs/r4/R4_board_models.md: one row per placed part of both boards (python3 board_models.py table)."""
+    import boards
+    from params import P
+    import board_artwork as BA
+    path = path or os.path.normpath(os.path.join(HERE, "..", "..", "docs", "r4", "R4_board_models.md"))
+    names = {v: k for k, v in globals().items() if isinstance(v, tuple) and len(v) == 4 and k.isupper()}
+    names.update({v: "LED lens " + k for k, v in LENS.items()})
+    L = ["# r4 board models: every placed part of both boards (brief 10.20)", "",
+         "Made by `proto/cad/p1/board_models.py` (`python3 board_models.py table`; 30 Nov 2026, round r4, after the independent check",
+         "`boards_check.md`). One row per placed part of the simplified build (`proto/pcb/SIMPLIFIED_BUILD.md` section 2a; the placement",
+         "files hold exactly these). Position: the placement file `*_cpl_jlc.csv` (x, y from the board centre, mm). Turn: the quarter",
+         "turn of the placement file's rotation whose drawn leads land on the footprint's pads in the released KiCad board file",
+         "(column 'turn': degrees added to the placement file's rotation; '-' = placed by the outline note or to the released box).",
+         "Body: drawn in CadQuery from the package size in the column 'body', in true colours. 'Height' is the drawn (nominal) height",
+         "above the board face; 'max' is the package drawing's largest height where it is more (used for every clearance, BRD-60).",
+         "'Released STEP' says what the board program's STEP had for that part: 'at its place' (used only as a check of position",
+         "and height, rows BRD-20/21), or 'placeholder (envelope box)' (replaced). Sizes marked 'recalled' or '(est.)' are standard",
+         "package sizes not read from the maker's drawing here: UNCONFIRMED.", ""]
+    for p, z0, title in ((boards.head_board(), P["hb"]["z"][0], "Head board M-E01 (black mask, ENIG)"),
+                         (boards.fan_board(), P["fb"]["z"][0], "Fan board M-E02 (green mask, ENIG ring underneath)")):
+        b = "E1" if p.pn == "M-E01" else "E2"
+        infos = [sx["info"] for sx in p.subs[1:]]
+        L += ["## %s: %d placed parts" % (title, len(infos)), "",
+              "| Ref | Value | Footprint | Face | x, y (mm) | Body L x W x H (mm) | Height | Max | Turn | Colours | Released STEP | Source of the size |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        for i, sx in zip(infos, p.subs[1:]):
+            cols = []
+            for _, c in sx["pieces"]:
+                n = names.get(tuple(c), "%.2f %.2f %.2f" % c[:3])
+                if n not in cols:
+                    cols.append(n)
+            hm = h_max(i["fp"], i["top"])
+            L.append("| %s | %s | %s | %s | %.2f, %.2f | %s | %.2f | %s | %s | %s | %s | %s |" % (
+                i["ref"], i["value"], i["fp"], i["face"], i["xy"][0], i["xy"][1], i["size"], i["top"], ("%.2f" % hm) if hm > i["top"] + 1e-6 else "",
+                "-" if i.get("turn") is None else "%+.0f" % i["turn"], ", ".join(cols), i["step_state"].replace("STEP ", ""), i["source"]))
+        _, np_ = build_board(b, z0) if False else (None, sorted(set(step_parts(b)[0]) - set(read_csv(b)[0])))
+        art = BA.load_artwork(b)
+        st = art["stats"]
+        L += ["", "In the released STEP but NOT placed (not drawn): %s." % ", ".join(np_), "",
+              "Bare gold (ENIG) drawn from the released solder-mask gerbers (`board_artwork.py` -> `proto/pcb/for_cad/%s`): every mask"
+              " opening that holds no pad of a placed part, %d on the top face and %d underneath (of %d and %d openings; the rest are under"
+              " placed parts), inlaid %.3f deep. Every one of the %d KiCad pads falls on an opening (row BRD-34)." % (
+                  os.path.basename(BA.artwork_path(b)), len(art["layers"]["gold_top"]), len(art["layers"]["gold_bot"]),
+                  st["top"]["openings"], st["bot"]["openings"], GOLD_DEPTH, st["top"]["kicad_pads"] + st["bot"]["kicad_pads"]), ""]
+    L += ["## Colours (sRGB 0..1)", "", "| Use | Colour |", "|---|---|"]
+    for k, v in names.items():
+        L.append("| %s | %.2f %.2f %.2f |" % (v, k[0], k[1], k[2]))
+    L += ["", "UNCONFIRMED colours: the 1206 fuse body (white ceramic assumed), the 0402 NTC bodies (dark grey assumed), the WAGO 2060 buttons",
+          "(white like the housing; drawn a shade darker so they read).", "",
+          "**White print (silkscreen) is not drawn** (lead to rule, brief 10.20 item 1): its polygons are read from the released gerbers",
+          "and kept in the artwork files (head board 505 polygons with 9600 vertices, fan board 308 with 6300), but inlaid as solids they",
+          "made the head board's STEP alone 145 MB (measured, 30 Nov) and cost 90 s of booleans per build. The pads cost 4 s.", ""]
+    open(path, "w").write("\n".join(L))
+    return path
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["table"]:
+    print(write_table())
 if __name__ == "__main__" and sys.argv[1:] == ["step"]:
     sys.exit(0 if all(not r["problems"] and r["valid"] == r["solids"] for r in write_r4_steps()) else 1)
 if __name__ == "__main__" and not sys.argv[1:]:

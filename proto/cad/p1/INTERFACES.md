@@ -2,6 +2,23 @@
 
 **Review (28 November 2026, late; single review, corrections by the reviewer, no second check):** `review/REVIEW.md`. It changes: fan board J5 link plug and J3 wire link modelled (brief 10.13 item 1); M-T01 skin relief 0.30 over the wheel (r 26.2-40.8, flat z 25.56) and crush ribs from z 25.56; pack - wire route and the head board's fitting order (board tilted 60 deg on its back edge); carbon plug = two 67 mm pad discs, coring jig M-X04 not ordered; no M2 nut fall-back on M-FW03; ruler check on the button cap. Open before ordering: motor screw pattern (hat, hub cup), Jauch wire gauge (pack).
 
+## Round r4: circuit boards in the model (30 November 2026; brief 10.20; package "boards")
+
+The two boards are drawn part by part (`board_models.py`, `board_artwork.py`, `boards.py`); nothing of their outlines, holes,
+heights or positions changed (brief 10.20 item 3). Interfaces to the neighbouring packages, with the numbers they must design to
+(measured on the solids, `r4_checks_boards.py`; maximum heights from the package drawings, `board_models.H_MAX`):
+
+| Interface | Neighbour (owner) | Numbers | State with the r3 neighbours |
+|---|---|---|---|
+| Head board top face under the cap / light ring / button | puck_head (head package) | board top z 51.90. Largest heights above it: SW1 1.50 (centre; the button rests on its actuator, z 53.40), L1 1.20 at x -10.5, y 22.7 (box 2.5 x 2.0), 18 LEDs 1.10 (allowance, UNCONFIRMED) on r 36.10 (placement file), SC-70 transistors 1.10, VSON Q1 / Q2 1.05, U2 / U3 1.00, all others 0.90 or less. Every part above must clear each by **0.2 or more** at these heights | **OPEN:** L1 touches the r3 cap (0.000); LEDs 0.10 to the light arcs; Q10, Q13 0.10, Q1 0.15, Q8 0.165 (rows BRD-60). The r4 head must clear them (e.g. underside z 53.5 over L1, or a local pocket 0.4 deep) |
+| Head board underside over the pack | puck_head / pack | only RT2 and TH1 (0.35) within abs(y) < 21.9 | ok (0.49 to the pack) |
+| USB-C socket J4 (head's USB port and shroud, brief 10.19 item 4) | puck_head | shell 8.94 wide, 3.31 high, y 30.60 to 37.95, mouth at +y; the stakes are inside the shell's plan outline (x 4.0 to 4.4 each side, 0.3 high), so a shroud may come to 0.2 of the shell | r3 closed cover's stopper 0.03 from the shell |
+| Vertical PicoBlade J5 (head cable) | harness / BP-54 (puck package) | socket box x 6.59 to 10.79, y -34.63 to -21.97, z 46.20 to 50.90; plug cavity centred, 3.8 x 11.5, 3.0 deep from the mouth (z 46.20) | **OPEN:** the r3 plug is 0.20 off centre in x and overlaps the socket wall by 0.57 mm3 (BRD-51) |
+| WAGO J2 / J3 (head) wire entries | harness (puck package) | entries in the -x / +x face, hole dia 1.6 at 2.0 above the board face, poles split evenly over the released box | **OPEN:** the two supply-wire ends of J3 sit 0.28 / 0.49 off the entries in y and 0.55 low (BRD-51) |
+| Fan board on the hat | puck_fan / puck_top | underside z 30.60 on the hat's thermal pad; bare gold ring r 4.0 to 14.5; underside parts only on r 15.5 to 24.3, 1.60 tall at most | ok (contacts only with the hat, the pad, its screws and the J3 wire link: BRD-52) |
+| Fan board top face in the neck | puck_top | 4.5 free above the board; tallest WAGO 4.50, L1 2.80 | ok |
+| Board STEP files | integration | `proto/pcb/for_cad/P1_M-E0x_*_r4.step`, and `export.py` now writes `out/step/P1_M-E01_*`, `P1_M-E02_*` in colours (one named child per placed part) | - |
+
 ## Revision 3 (28 November 2026, evening): the simplified design of brief 10.12. Read this first; it wins over the text below.
 
 - **Boards: two.** Head board M-E01 and fan board M-E02, placed from their released STEP files by their outline notes. The Hall
