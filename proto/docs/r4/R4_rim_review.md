@@ -18,8 +18,8 @@ fixed first:
 1. **The pan silicone you would buy is clear.** You would see all twelve screw heads (and twelve white paper squares)
    through it from below. That breaks the "no visible screws" rule. Buy an opaque sheet (red or black).
 2. **That sheet gives one ring, not four.** Opening the rim later tears the ring, so buy two sheets.
-3. **The boss's root radius is 0.2 mm; the brief asks 0.5 mm for every loaded corner.** It can be 0.5 if the two walls'
-   inner top edges get a 0.6 mm chamfer at the twelve screw places (hidden inside the band).
+3. **The boss's root radius is 0.2 mm; the brief asks 0.5 mm for every loaded corner.** It can be 0.5 if the walls' top
+   edges facing the boss get a 0.6 mm chamfer at the twelve screw places (hidden inside the band).
 4. **The drawings do not locate the channel or the holes tightly enough.** With the general tolerance a boss can touch a
    wall and the ring may not drop in. Three tolerance lines on the drawings fix it.
 
@@ -54,14 +54,15 @@ definition (not mine).
   countersinks, twelve white 12 mm paper squares and twelve RTV dots, on the circle where a 12 in pan sits.
 - **Fix.** The definition states: "S1 is opaque (red or black), solid, food grade, 2.0 mm, 200 C or more". The purchase
   list's line 12 changes to an opaque sheet (the listed alternate, SOFIALXC red B0812YRSVZ, is "not stated food grade", so
-  it is not a drop-in; the purchase-list job finds one). Black hides an oily ring best; red is what r3 showed.
+  it is not a drop-in; the purchase-list job finds one). Black hides an oily ring best; the definition already calls it red.
   (The hands lens review found the same; I confirmed it from the list itself.)
 
 ### F2. MAJOR: one 500 x 500 sheet gives one S1 ring, not four; opening the rim needs a second sheet
 
 - **Evidence.** S1 is 326 mm across, its hole 249 mm (no second ring fits inside). 500 // 326 = 1 per side: **1 ring**.
   The "four rings from the 36 x 36 in sheet" in 6.3 step 6 and question 6 is r3's Zoro sheet (914 mm), which the
-  purchase list dropped (USD 247). Opening the rim tears S1 (6.3 step 2), so with one sheet there is no spare.
+  purchase list dropped (USD 247). Opening the rim tears S1 (6.3 step 2), so with one sheet there is no spare. Lead
+  note C2 ("one spare ring must be in the sheet that is bought; check the sheet size") is therefore not met.
 - **Fix.** Buy **two** sheets (or one of at least 330 x 660 mm). Section 6.3 step 6 reads "cut from the second sheet".
 
 ### F3. MAJOR: the boss root radius R0.2 does not meet brief 10.15 (R0.5 or more on every loaded corner)
@@ -102,13 +103,13 @@ definition (not mine).
 
 - **Evidence.** Brief 10.23: `fasteners.py` is the only source of fastener geometry. The definition's script draws its
   own screw (socket 1.2 deep; the module's is 1.1). Seating the module's own 92125A128 in the definition's countersink
-  by bisection on the solids gives the head top **SEAT_UNDER mm** under the face (the definition: 0.20): the countersink
+  by bisection on the solids gives the head top **0.20 mm** under the face (the definition: 0.20): the countersink
   is right. But `fasteners.csk_seat("92125A128", 0.2)` returns **6.40**, because it ignores the head's 0.2 mm
   cylindrical band that the module's own solid draws: in dia 6.4 that head sits **flush (0.00)**, and an ISO-largest
   head 0.16 proud.
 - **Fix.** Parameter block: `screw = F.solid("92125A128", ...)`; countersink dia **6.8 written as a number**, not from
-  `csk_seat()`. The lead has the owner of `fasteners.py` correct `csk_seat()` to `head_d + 2 * (u + band)`, because the
-  drum and the head will size their flat-head countersinks with it.
+  `csk_seat()`. The lead has the owner of `fasteners.py` correct `csk_seat()` to `head_d + 2 * (u + band)`, because any
+  other flat-head countersink sized with it comes out 0.2 mm too shallow.
 
 ### F6. MINOR: the head-height stack leaves out the offset between countersink and thread
 
@@ -132,8 +133,8 @@ definition (not mine).
 
 ### F8. MINOR: the ruler check cannot see a proud head
 
-- **Evidence.** The lips stand 1.0 below the recess floor's face (z -72.0 against -71.0). A ruler laid across rests on
-  the two lips, **1.20 mm** above the McMaster head's top (solids check). A head 1 mm proud passes. The recess is only
+- **Evidence.** The two lips stand 1.0 mm proud of the recess floor (z -72.0 against -71.0). A ruler laid across rests
+  on the lips, **1.20 mm** above the McMaster head's top (solids check). A head 1 mm proud passes. The recess is only
   39.1 mm wide (r 124.2 to 163.3), so a card does not fit flat either.
 - **Fix.** 6.1 and 7b: "slide a coin (20 to 25 mm) flat across each head on the recess floor: it must not catch or rock;
   then a fingernail across each head". No tool.
@@ -147,7 +148,7 @@ definition (not mine).
 
 ### F10. MINOR: turning the ring up to 30 degrees after the tube is in can roll the tube
 
-- **Evidence.** The tube has 0.9 mm of room under the ring (lid 4.1; the model's r3 nominal: TUBE_GAP mm), but the lid
+- **Evidence.** The tube has 0.9 mm of room under the ring (lid 4.1; the model's r3 nominal glass: 0.96 mm), but the lid
   definition allows it to rise and lean on the ring at up to 0.2 N/mm: 178 N all round. Sliding the ring 70 to 78 mm over
   it at r 141 then takes 12 to 25 N m (mu 0.5 to 1.0, est.) and drags or twists the tube out of its place.
 - **Fix.** In the dry fit (6.1), once the ring has stopped, draw one pencil tick across the joint on the band's outside
@@ -166,8 +167,8 @@ definition (not mine).
   leaves a 2.0 mm2 annulus straight down to the countersink, under S1. The RTV beads run at r 129, 138 and 158: the
   20 mm strip between r 138 and 158, where the heads and paper squares are, is unbonded and has no way out. Brief
   10.16 item 6: what gets dirty must be cleanable.
-- **Fix.** Step 7c: in place of the middle bead, a closed ring of RTV108 round each paper square (dia about 16, about
-  0.2 g each, 2.4 g in all, inside the 8 to 10 g); the beads at r 129 and 158 stay. Then a leak through a screw hole
+- **Fix.** Step 7c: in place of the middle bead, a closed ring of RTV108 round each paper square, 2 to 3 mm outside its
+  edges (about 0.3 g each, about 4 g in all, in place of the middle bead's 3 g); the beads at r 129 and 158 stay. Then a leak through a screw hole
   ends in its own sealed countersink.
 
 ### F13. MINOR: the definition does not answer all of lead note C1
@@ -184,7 +185,7 @@ review. The closing revision should quote these with C1.
 | Ruling | Met? | Evidence |
 |---|---|---|
 | 10.15 height 127.6 unchanged | met | Top face stays z -59.32 (definition B; no part above it) |
-| 10.15 glass dome and drawing unchanged | met | Glass clearances as r3 (2.049 to the top ring, definition B; solids check: GLASS_GAP) |
+| 10.15 glass dome and drawing unchanged | met | Glass clearances as r3 (2.049 to the top ring, definition B; solids check: 2.049 with r4) |
 | 10.15 basic hand tools, no soldering | met | 2.0 mm key, tape, paper, RTV; no new tool |
 | 10.15 R0.5 or more on loaded corners | **not met** | Boss root R0.2 MAX (F3) |
 | 10.15 no wall under the process minimum | met | Boss wall 0.90 round M3, 1.13 / 1.44 / 2.68 round the countersink; R1 6.3 says 0.8 |
@@ -245,16 +246,16 @@ All by `review/R4_rim/recompute.py` unless marked.
 
 - Channel mid circle r 148.15, width 5.30; boss to each wall 0.25 nominal.
 - Head under the seat ring's face, countersink 6.8: McMaster 0.20, ISO-largest 0.04, small head 0.45 (0.50 at 6.9).
-  Solids: the module's own screw seats SEAT_UNDER under.
+  Solids: the module's own screw seats 0.20 under, tip at z -62.80, thread overlap 11.1 mm3 (definition 10.7).
 - Metal under the head 2.45 = cone 1.70 + plain hole 0.75.
 - Boss end to pad 0.23 nominal, 0.18 to 0.48.
 - Thread engaged 4.62 nominal, 4.02 least; tip to full-thread end 0.98 nominal, 0.34 least.
 - Metal over the drill 1.70 (full diameter) and 0.95 (point).
 - Thread strip 6,860 N against 3,520 N to break the screw.
-- Masses: seat ring -4.2 g, top ring +4.0 g (analytic), screws -1.1 g; rim -1.4 g.
+- Masses: seat ring -4.2 g, top ring +4.0 g (analytic); with the definition's screws -1.1 g, rim -1.4 g.
 - Clamp gets tighter hot: about +0.35 kN at +150 K (est.; definition +0.4).
 - A 2 mm sheet over a 6.8 mm hollow under 0.015 N/mm of lid on the pan: no sag that matters (risk 8 agreed).
-- Solids check: SOLIDS_SUMMARY
+- Solids check: no lower-lid part overlaps the r4 rings or the screws (4 parts reach the rim zone: S1, S2, S3 and the glass; none overlaps; the gaskets sit at their modelled 0.03); tube to top ring 0.96, glass to top ring 2.049, both as r3; a hex key reaches all 12 heads from below with nothing in the way; a ruler across the lips stands 1.20 above a head.
 
 ---
 

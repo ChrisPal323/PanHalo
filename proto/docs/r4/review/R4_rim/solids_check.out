@@ -1,0 +1,21 @@
+fasteners.py 92125A128 seated in the r4 csk dia 6.8: head top under the seat ring's underside 0.200 mm  (definition 0.20)
+  its tip z / definition's tip z -62.80                                                    -62.80  
+  common volume with the r4 top ring (thread only, definition 10.69)                       11.06 mm3  
+  head socket depth fasteners.py vs definition's screw                                     1.1 vs 1.2 mm  
+fasteners.csk_seat('92125A128', 0.2) (do not use to size this countersink)                 6.40 mm  
+lower-lid parts whose bounding box stays clear of the rim zone (not tested further)        18 of 22  
+  S1     pan-silicone           to seat ring r4 : least distance / common volume           0.030 / 0.000  
+  S2     seat-gasket            to seat ring r4 : least distance / common volume           0.030 / 0.000  
+  S3     edge-tube              to seat ring r4 : least distance / common volume           0.030 / 0.000  
+  S1     pan-silicone           to screw        : least distance / common volume           0.230 / 0.000  
+  S3     edge-tube              to top ring r4  : least distance / common volume           0.960 / 0.000  
+  S2     seat-gasket            to screw        : least distance / common volume           1.338 / 0.000  
+  M-D01  glass-dome             to seat ring r4 : least distance / common volume           1.550 / 0.000  
+  S2     seat-gasket            to top ring r4  : least distance / common volume           1.670 / 0.000  
+  M-D01  glass-dome             to top ring r4  : least distance / common volume           2.049 / 0.000  
+  S3     edge-tube              to screw        : least distance / common volume           2.380 / 0.000  
+lower-lid parts overlapping the r4 rim (> 0.02 mm3), S1 excepted                           0  
+tube S3 to top ring: r3 / r4 (lid definition: 0.9 of room)                                 0.960 / 0.960 mm  
+glass to top ring r4                                                                       2.049 mm  
+hex key path from below to each of the 12 heads, S1 off: parts in the way                  0  
+ruler across the recess: rests on the lips at z / head top z / gap under the ruler         -72.00 / -70.80 / 1.20 mm  

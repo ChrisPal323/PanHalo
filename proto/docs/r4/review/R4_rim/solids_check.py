@@ -43,8 +43,14 @@ row("fasteners.csk_seat('92125A128', 0.2) (do not use to size this countersink)"
 screws = [F.solid("92125A128", *polar_xy(D.RS, a), z_seat, up=True) for a in D.ANG]
 skip = {"M-D02", "M-D05", "BP-17"}
 worst = []
+def near(shape):                               # bounding box reaches the rim's zone (r 120 to 170, z -75 to -57)?
+    bb = shape.BoundingBox()
+    rmax = max(abs(bb.xmin), abs(bb.xmax), abs(bb.ymin), abs(bb.ymax)) * 1.4143
+    return rmax > 118.0 and bb.zmin < -56.0 and bb.zmax > -76.0
+far = [p.pn for p in parts if p.pn not in skip and not near(p.shape)]
+row("lower-lid parts whose bounding box stays clear of the rim zone (not tested further)", "%d of %d" % (len(far), len(parts) - 3))
 for p in parts:
-    if p.pn in skip: continue
+    if p.pn in skip or p.pn in far: continue
     for nm, s in (("seat ring r4", seat4), ("top ring r4", top4), ("screw", screws[0])):
         cv = common_volume(p.shape, s); md = min_distance(p.shape, s)
         worst.append((md, p.pn, p.name, nm, cv))
