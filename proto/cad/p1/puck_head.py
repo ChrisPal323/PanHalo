@@ -380,7 +380,9 @@ def build_tray():
     for x, y in POSTS:
         cuts.append(cylinder(hd / 2, z0 - 0.1, zt + 0.1, x, y))
         cuts.append(cq.Solid.makeCone(d_csk / 2 + 0.3, hd / 2, d_csk / 2 + 0.3 - hd / 2, V(x, y, zt + 0.3), V(0, 0, -1)))
-    return cut_all(body, cuts)
+    body = cut_all(body, cuts)
+    fr0, fz0, fr1, fz1 = L["corner_fillet"]
+    return body.intersect(rev([(30.0, 50.0), (fr1 + fz1 - 0.2 * 2 ** 0.5 - 50.0, 50.0), (30.0, fr1 + fz1 - 0.2 * 2 ** 0.5 - 30.0)], 0.0, 360.0))   # 0.2 under the cap's corner fillet as it turns over the walls
 
 
 def build_segment(gdeg):
@@ -439,6 +441,7 @@ def usb_plug_envelope():
 # ============================================================================================ M-G05 spreader plate
 def plate_outline(z0, z1, expand=0.0):
     d, hw, cr = P["up14"]["plate"]
+    d = min(d, 2 * (R["base_rim_r_pad"] - R["rim_wall"][0] - 0.2))                     # r4: dia 72.4, 0.2 inside the rim wall where it steps in (r 36.4); r3 dia 73.6
     r = d / 2 + expand
     hw = hw + expand
     s = cylinder(r, z0, z1).intersect(box(-r - 1, r + 1, -hw, hw, z0, z1))

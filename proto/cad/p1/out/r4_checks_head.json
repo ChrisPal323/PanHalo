@@ -1,0 +1,402 @@
+[
+ {
+  "id": "HEAD-M01",
+  "what": "head top z (cap)",
+  "value": 54.6,
+  "limit": "54.60 +-0.01",
+  "ok": true,
+  "note": "127.60 above the seat plane"
+ },
+ {
+  "id": "HEAD-M02",
+  "what": "cap material inside r 37.70 below z 51.9 (mm3)",
+  "value": 0.0,
+  "limit": "0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M03a",
+  "what": "posts: base material outside r 37.40 (+-8 deg round each post, z 38.55-51.9) (mm3)",
+  "value": 210.2488,
+  "limit": "0",
+  "ok": false,
+  "note": "rim wall to r 38.2 and keys to r 38.85 by design"
+ },
+ {
+  "id": "HEAD-M03b",
+  "what": "tray material outside r 38.20 (mm3)",
+  "value": 0.0,
+  "limit": "0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-OV1",
+  "what": "overlap between head parts and with drum top, collar inserts, wires (mm3; screws in inserts excepted)",
+  "value": 2.1894,
+  "limit": "0",
+  "ok": false,
+  "note": "M-G01:head-base/M-G05:spreader-plate 2.189; M-G01:head-base/BP-57:head-silicone-ring 1.927; M-G01:head-base/BP-55:supply-wires 0.289; M-G02:head-cap/M-G07:usb-cover 0.038"
+ },
+ {
+  "id": "HEAD-OV2",
+  "what": "overlap of head parts with every board component (mm3)",
+  "value": 0.0,
+  "limit": "0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-OV3",
+  "what": "overlap of head parts with the bare board (screws excepted) (mm3)",
+  "value": 0.0,
+  "limit": "0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M33/54.5",
+  "what": "key underside drop root (r 37.75) to tip (r 38.83) / cone angle (deg)",
+  "value": 0.3931,
+  "limit": "0.39 +-0.03 over 1.08 mm (20 deg)",
+  "ok": true,
+  "note": "20.00 deg"
+ },
+ {
+  "id": "HEAD-M07/54.5",
+  "what": "locked: key underside to lip top at r 37.75, key centre (mm)",
+  "value": 0.0124,
+  "limit": "0.00 to 0.03",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M09k/54.5",
+  "what": "locked: cap to base round the key (smallest distance, mm)",
+  "value": 0.0199,
+  "limit": "0.00 to 0.03 (lip on key)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M08/54.5",
+  "what": "skin 0.80 outside the pocket whole (share of r 39.2-40.0 that is nylon)",
+  "value": 1.0,
+  "limit": "1.00",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M33/131",
+  "what": "key underside drop root (r 37.75) to tip (r 38.83) / cone angle (deg)",
+  "value": 0.3931,
+  "limit": "0.39 +-0.03 over 1.08 mm (20 deg)",
+  "ok": true,
+  "note": "20.00 deg"
+ },
+ {
+  "id": "HEAD-M07/131",
+  "what": "locked: key underside to lip top at r 37.75, key centre (mm)",
+  "value": 0.0124,
+  "limit": "0.00 to 0.03",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M09k/131",
+  "what": "locked: cap to base round the key (smallest distance, mm)",
+  "value": 0.0199,
+  "limit": "0.00 to 0.03 (lip on key)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M08/131",
+  "what": "skin 0.80 outside the pocket whole (share of r 39.2-40.0 that is nylon)",
+  "value": 1.0,
+  "limit": "1.00",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M33/229",
+  "what": "key underside drop root (r 37.75) to tip (r 38.83) / cone angle (deg)",
+  "value": 0.3931,
+  "limit": "0.39 +-0.03 over 1.08 mm (20 deg)",
+  "ok": true,
+  "note": "20.00 deg"
+ },
+ {
+  "id": "HEAD-M07/229",
+  "what": "locked: key underside to lip top at r 37.75, key centre (mm)",
+  "value": 0.0124,
+  "limit": "0.00 to 0.03",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M09k/229",
+  "what": "locked: cap to base round the key (smallest distance, mm)",
+  "value": 0.0199,
+  "limit": "0.00 to 0.03 (lip on key)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M08/229",
+  "what": "skin 0.80 outside the pocket whole (share of r 39.2-40.0 that is nylon)",
+  "value": 1.0,
+  "limit": "1.00",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M33/305.5",
+  "what": "key underside drop root (r 37.75) to tip (r 38.83) / cone angle (deg)",
+  "value": 0.3931,
+  "limit": "0.39 +-0.03 over 1.08 mm (20 deg)",
+  "ok": true,
+  "note": "20.00 deg"
+ },
+ {
+  "id": "HEAD-M07/305.5",
+  "what": "locked: key underside to lip top at r 37.75, key centre (mm)",
+  "value": 0.0124,
+  "limit": "0.00 to 0.03",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M09k/305.5",
+  "what": "locked: cap to base round the key (smallest distance, mm)",
+  "value": 0.0199,
+  "limit": "0.00 to 0.03 (lip on key)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M08/305.5",
+  "what": "skin 0.80 outside the pocket whole (share of r 39.2-40.0 that is nylon)",
+  "value": 1.0,
+  "limit": "1.00",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M06",
+  "what": "hooked overlap: key tip r 38.85 - pad inner face r 37.70 (on the solids: key reaches / pad starts)",
+  "value": 1.15,
+  "limit": "1.15 +-0.02",
+  "ok": true,
+  "note": "radii read from the solids' bounding sections below"
+ },
+ {
+  "id": "HEAD-M10",
+  "what": "cap turned 180 deg, lowered to its seat: overlap with the base (mm3)",
+  "value": 52.9899,
+  "limit": "> 0 (it does not go down)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M11",
+  "what": "bolt out: to the cap's slot / to its guide (smallest distance, mm)",
+  "value": "0.150 / 0.050",
+  "limit": "0.13-0.17 / 0.10-0.17",
+  "ok": false,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M12a",
+  "what": "bolt pushed in 1.6: to the cap (mm)",
+  "value": 0.3238,
+  "limit": "0.30 or more",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M12b",
+  "what": "bolt pushed in: to the pack and the board's underside parts (mm)",
+  "value": 10.9,
+  "limit": "0.30 or more",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M12c",
+  "what": "a dia 1.3 rod pushed up 2.0 above the foot's top moves the bolt in by (mm)",
+  "value": 0.0,
+  "limit": "1.6 or more",
+  "ok": false,
+  "note": "the rod's top meets the tab's flat underside (r 36.0-37.0) and lifts the bolt: the defined release cannot push it in (hand-over)"
+ },
+ {
+  "id": "HEAD-M34",
+  "what": "cap turned 0.30 deg on past home: bolt overlap > 0 while keys still 0 (mm3)",
+  "value": "0.601 / 0.000",
+  "limit": "> 0 / 0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M27",
+  "what": "shadow line: cap's bottom edge to the foot's top (mm)",
+  "value": 0.5,
+  "limit": "0.50 +-0.02",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M28",
+  "what": "foot thickness at r 39.8 / under the capillary groove (r 39.0)",
+  "value": "1.61 / 1.50",
+  "limit": "2.0 / 1.5 or more",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M24",
+  "what": "finger room on the grip sides (0 / 180 deg): foot underside 36.5 to the drum top (mm)",
+  "value": 9.6959,
+  "limit": "9.5 or more",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M13",
+  "what": "cap (plate, slots) to every top-face part (mm)",
+  "value": 0.5,
+  "limit": "0.40 or more (L1 0.50)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M16",
+  "what": "button pad to the switch's top (mm)",
+  "value": 0.15,
+  "limit": "0.15 +-0.01",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M17",
+  "what": "button to every other top-face part (mm)",
+  "value": 0.7,
+  "limit": "0.70 or more",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M18",
+  "what": "button face below the head's top (mm)",
+  "value": 0.5,
+  "limit": "0.50 +-0.01",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M19",
+  "what": "M2 screw: thread in the insert / head under the lug top z 53.2 (mm)",
+  "value": "3.75 / 0.05",
+  "limit": "3.7 +-0.1 / 0 to 0.2",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M20",
+  "what": "nylon between each M2 insert hole and the post's flat (mm)",
+  "value": 0.8189,
+  "limit": "0.80 or more",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M22",
+  "what": "M3 screw: thread in the insert / tip to the hole bottom z 32.0 (mm)",
+  "value": "3.64 / 1.36",
+  "limit": "3.6 or more / 1.0 or more",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "LP-01",
+  "what": "tray to every part on the board's top face (mm)",
+  "value": 0.3902,
+  "limit": "0.30 or more",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "LP-02a",
+  "what": "window segments to every top-face part (mm)",
+  "value": 1.2908,
+  "limit": "0.30 or more",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "LP-02b",
+  "what": "window segments to the tray's baffles and end walls (mm)",
+  "value": 0.3,
+  "limit": "0.30 or more",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "LP-03",
+  "what": "tray: one valid solid",
+  "value": 1,
+  "limit": "1",
+  "ok": true,
+  "note": "plate pads not drawn (hand-over)"
+ },
+ {
+  "id": "LP-07",
+  "what": "black chamfer below the band: chamfer's lower edge to where the slot starts, along the chamfer (mm)",
+  "value": 0.0,
+  "limit": "0.5 or more",
+  "ok": false,
+  "note": ""
+ },
+ {
+  "id": "LP-11",
+  "what": "opening to the plug body 12.35 x 6.5 seated (mm)",
+  "value": 0.4,
+  "limit": "0.35 or more",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "LP-12",
+  "what": "cover: material inside r 38.5 (mm3)",
+  "value": 0.0,
+  "limit": "0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "LP-13",
+  "what": "shroud window to the socket's shell (smallest, mm)",
+  "value": 0.05,
+  "limit": "0.05 to 0.20",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-M04",
+  "what": "sweep (17 mm down at -12 deg, then turned home in 2 deg steps): overlap with base+bolt pushed in / board / parts near the path / pack / tray (mm3)",
+  "value": "0.000 / 0.000 / 0.000 / 0.000 / 0.000",
+  "limit": "0 at every step",
+  "ok": true,
+  "note": "14 steps"
+ },
+ {
+  "id": "HEAD-M05",
+  "what": "sweep, last 2 mm and the turn: smallest distance to board / parts / tray (mm)",
+  "value": "0.400 / 0.150 / 0.064",
+  "limit": "0.40 / 0.28 / 0.20",
+  "ok": false,
+  "note": ""
+ }
+]

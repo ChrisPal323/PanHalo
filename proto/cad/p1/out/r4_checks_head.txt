@@ -1,0 +1,51 @@
+HEAD-M01  ok     head top z (cap)                                                       54.6               limit 54.60 +-0.01  [127.60 above the seat plane]
+HEAD-M02  ok     cap material inside r 37.70 below z 51.9 (mm3)                         0.0                limit 0
+HEAD-M03a FAILED posts: base material outside r 37.40 (+-8 deg round each post, z 38.55 210.2488           limit 0  [rim wall to r 38.2 and keys to r 38.85 by design]
+HEAD-M03b ok     tray material outside r 38.20 (mm3)                                    0.0                limit 0
+HEAD-OV1  FAILED overlap between head parts and with drum top, collar inserts, wires (m 2.1894             limit 0  [M-G01:head-base/M-G05:spreader-plate 2.189; M-G01:head-base/BP-57:head-silicone-ring 1.927; M-G01:head-base/BP-55:supply-wires 0.289; M-G02:head-cap/M-G07:usb-cover 0.038]
+HEAD-OV2  ok     overlap of head parts with every board component (mm3)                 0.0                limit 0
+HEAD-OV3  ok     overlap of head parts with the bare board (screws excepted) (mm3)      0.0                limit 0
+HEAD-M33/54.5 ok     key underside drop root (r 37.75) to tip (r 38.83) / cone angle (deg)  0.3931             limit 0.39 +-0.03 over 1.08 mm (20 deg)  [20.00 deg]
+HEAD-M07/54.5 ok     locked: key underside to lip top at r 37.75, key centre (mm)           0.0124             limit 0.00 to 0.03
+HEAD-M09k/54.5 ok     locked: cap to base round the key (smallest distance, mm)              0.0199             limit 0.00 to 0.03 (lip on key)
+HEAD-M08/54.5 ok     skin 0.80 outside the pocket whole (share of r 39.2-40.0 that is nylon 1.0                limit 1.00
+HEAD-M33/131 ok     key underside drop root (r 37.75) to tip (r 38.83) / cone angle (deg)  0.3931             limit 0.39 +-0.03 over 1.08 mm (20 deg)  [20.00 deg]
+HEAD-M07/131 ok     locked: key underside to lip top at r 37.75, key centre (mm)           0.0124             limit 0.00 to 0.03
+HEAD-M09k/131 ok     locked: cap to base round the key (smallest distance, mm)              0.0199             limit 0.00 to 0.03 (lip on key)
+HEAD-M08/131 ok     skin 0.80 outside the pocket whole (share of r 39.2-40.0 that is nylon 1.0                limit 1.00
+HEAD-M33/229 ok     key underside drop root (r 37.75) to tip (r 38.83) / cone angle (deg)  0.3931             limit 0.39 +-0.03 over 1.08 mm (20 deg)  [20.00 deg]
+HEAD-M07/229 ok     locked: key underside to lip top at r 37.75, key centre (mm)           0.0124             limit 0.00 to 0.03
+HEAD-M09k/229 ok     locked: cap to base round the key (smallest distance, mm)              0.0199             limit 0.00 to 0.03 (lip on key)
+HEAD-M08/229 ok     skin 0.80 outside the pocket whole (share of r 39.2-40.0 that is nylon 1.0                limit 1.00
+HEAD-M33/305.5 ok     key underside drop root (r 37.75) to tip (r 38.83) / cone angle (deg)  0.3931             limit 0.39 +-0.03 over 1.08 mm (20 deg)  [20.00 deg]
+HEAD-M07/305.5 ok     locked: key underside to lip top at r 37.75, key centre (mm)           0.0124             limit 0.00 to 0.03
+HEAD-M09k/305.5 ok     locked: cap to base round the key (smallest distance, mm)              0.0199             limit 0.00 to 0.03 (lip on key)
+HEAD-M08/305.5 ok     skin 0.80 outside the pocket whole (share of r 39.2-40.0 that is nylon 1.0                limit 1.00
+HEAD-M06  ok     hooked overlap: key tip r 38.85 - pad inner face r 37.70 (on the solid 1.15               limit 1.15 +-0.02  [radii read from the solids' bounding sections below]
+HEAD-M10  ok     cap turned 180 deg, lowered to its seat: overlap with the base (mm3)   52.9899            limit > 0 (it does not go down)
+HEAD-M11  FAILED bolt out: to the cap's slot / to its guide (smallest distance, mm)     0.150 / 0.050      limit 0.13-0.17 / 0.10-0.17
+HEAD-M12a ok     bolt pushed in 1.6: to the cap (mm)                                    0.3238             limit 0.30 or more
+HEAD-M12b ok     bolt pushed in: to the pack and the board's underside parts (mm)       10.9               limit 0.30 or more
+HEAD-M12c FAILED a dia 1.3 rod pushed up 2.0 above the foot's top moves the bolt in by  0.0                limit 1.6 or more  [the rod's top meets the tab's flat underside (r 36.0-37.0) and lifts the bolt: the defined release cannot push it in (hand-over)]
+HEAD-M34  ok     cap turned 0.30 deg on past home: bolt overlap > 0 while keys still 0  0.601 / 0.000      limit > 0 / 0
+HEAD-M27  ok     shadow line: cap's bottom edge to the foot's top (mm)                  0.5                limit 0.50 +-0.02
+HEAD-M28  ok     foot thickness at r 39.8 / under the capillary groove (r 39.0)         1.61 / 1.50        limit 2.0 / 1.5 or more
+HEAD-M24  ok     finger room on the grip sides (0 / 180 deg): foot underside 36.5 to th 9.6959             limit 9.5 or more
+HEAD-M13  ok     cap (plate, slots) to every top-face part (mm)                         0.5                limit 0.40 or more (L1 0.50)
+HEAD-M16  ok     button pad to the switch's top (mm)                                    0.15               limit 0.15 +-0.01
+HEAD-M17  ok     button to every other top-face part (mm)                               0.7                limit 0.70 or more
+HEAD-M18  ok     button face below the head's top (mm)                                  0.5                limit 0.50 +-0.01
+HEAD-M19  ok     M2 screw: thread in the insert / head under the lug top z 53.2 (mm)    3.75 / 0.05        limit 3.7 +-0.1 / 0 to 0.2
+HEAD-M20  ok     nylon between each M2 insert hole and the post's flat (mm)             0.8189             limit 0.80 or more
+HEAD-M22  ok     M3 screw: thread in the insert / tip to the hole bottom z 32.0 (mm)    3.64 / 1.36        limit 3.6 or more / 1.0 or more
+LP-01     ok     tray to every part on the board's top face (mm)                        0.3902             limit 0.30 or more
+LP-02a    ok     window segments to every top-face part (mm)                            1.2908             limit 0.30 or more
+LP-02b    ok     window segments to the tray's baffles and end walls (mm)               0.3                limit 0.30 or more
+LP-03     ok     tray: one valid solid                                                  1                  limit 1  [plate pads not drawn (hand-over)]
+LP-07     FAILED black chamfer below the band: chamfer's lower edge to where the slot s 0.0                limit 0.5 or more
+LP-11     ok     opening to the plug body 12.35 x 6.5 seated (mm)                       0.4                limit 0.35 or more
+LP-12     ok     cover: material inside r 38.5 (mm3)                                    0.0                limit 0
+LP-13     ok     shroud window to the socket's shell (smallest, mm)                     0.05               limit 0.05 to 0.20
+HEAD-M04  ok     sweep (17 mm down at -12 deg, then turned home in 2 deg steps): overla 0.000 / 0.000 / 0.000 / 0.000 / 0.000 limit 0 at every step  [14 steps]
+HEAD-M05  FAILED sweep, last 2 mm and the turn: smallest distance to board / parts / tr 0.400 / 0.150 / 0.064 limit 0.40 / 0.28 / 0.20
+r4 checks head: 50 rows, 6 FAILED

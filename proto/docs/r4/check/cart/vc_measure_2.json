@@ -1,0 +1,69 @@
+{
+ "chimney_top": [
+  [
+   33.75,
+   8.25
+  ],
+  [
+   34.673,
+   8.25
+  ],
+  [
+   35.25,
+   7.25
+  ]
+ ],
+ "height": [
+  "height: nominal 127.60, worst 133.226 (limit 133.0, margin -0.226), with 3.0-3.2 glass 132.50; button cap 127.40"
+ ],
+ "strength": {
+  "10 N push on the cup (hand, 20 C)": {
+   "F_spoke": 3.3333333333333335,
+   "stress": 6.802666816054809,
+   "at": 64.3,
+   "limit": 16.0
+  },
+  "30 N thumb on the cup (20 C)": {
+   "F_spoke": 10.0,
+   "stress": 20.40800044816442,
+   "at": 64.3,
+   "limit": 48.0
+  },
+  "cup + carbon 27 g x 3 (shock, 110 C)": {
+   "F_spoke": 0.26764014459963764,
+   "stress": 0.5462000190936195,
+   "at": 64.3,
+   "limit": 12.0
+  },
+  "cup + carbon x 1 (long term, 110 C)": {
+   "F_spoke": 0.08921338153321255,
+   "stress": 0.1820666730312065,
+   "at": 64.3,
+   "limit": 3.0
+  },
+  "pack + carbon pressure, filter due 191 Pa on the pack + 35 Pa carbon, all on the spokes (long, 110 C)": {
+   "F_spoke": 0.8702315715700378,
+   "stress": 1.7759686302608162,
+   "at": 64.3,
+   "limit": 3.0
+  },
+  "tab just under the flange (root), pull 51 N on two tabs x 3 (definition), fingernail at r 66.25": {
+   "inner": 12.677142857148633,
+   "outer": -8.305714285719944
+  },
+  "tab just under the flange (root), the same x 1 (a normal pull, 20 C)": {
+   "inner": 4.2257142857162115,
+   "outer": -2.768571428573315
+  },
+  "tab pinch": 8.228571428575894,
+  "tab at the hook's root (z -33.2), pull 51 N on two tabs x 3 (definition), fingernail at r 66.25": {
+   "inner": 10.568783068778457,
+   "outer": -6.521164021159434
+  },
+  "tab at the hook's root (z -33.2), the same x 1 (a normal pull, 20 C)": {
+   "inner": 3.522927689592819,
+   "outer": -2.173721340386478
+  }
+ },
+ "walltime": 354.4201421737671
+}

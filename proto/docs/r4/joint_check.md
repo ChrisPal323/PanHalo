@@ -152,10 +152,97 @@ location into the aluminium (the pilot) only.
 the founder's STEP will show a pale band in the inlet until integration changes it (hand-over section 5 asks for it).
 The inserts have no brass colour yet.
 
-## 3. What I verified as correct
+## 3. What I verified as correct (with the numbers)
 
-(filled in below)
+**Build and STEP.** All parts of `lid_hub_nut`, `puck_drum`, `puck_top` built from the committed files (unchanged since
+dd6f721): every part valid, one solid each or identical loose pieces (BP-72 x3, M-F04 x3, M-S01 x4, BP-16 x4, BP-70 x4 +
+x4). Round trip `python3 review/r4_tools.py roundtrip lid_hub_nut puck_drum puck_top`: 19 parts, 0 FAILED, volumes equal
+(M-T01: see the table in section 1). Masses: hub 36.50 g, lower drum 31.93, drum top 29.30, pilot sleeve 5.82, G1 1.95.
+
+**Package rows re-run** without touching its output file (`run_package_rows.py`): 87 rows, 1 FAILED (J25a), values
+identical to the modeller's, now against 45 neighbour parts (the head package has grown since).
+
+**Sections and fits, at all three blocks** (`vj_measure.txt`). Lug 3.000 thick (z 5.30-8.30); lug underside 1.600 over
+the track; foot 3.000 (top z 5.300); lug on foot 0.000 (the seat); lug top to ring beam 0.400; lug end to thick wall
+0.500; foot end to post 0.600; boss to post 0.800; boss face to track 0.800. Seat area 52.7 / 40.2 / 40.2 mm2 (rule 40).
+Pilot fit 0.0500 radial at 72 angles; capture of the two chamfers 0.890 (definition 0.88 needed). Plunger bodies 0.0875
+over the tongues; balls on the flank touch, no overlap. Pilot sleeve to the cartridge cap 0.550, to the guard 1.25.
+Skirt edge z 0.300 all round. Root radii present: lug root R1.0 (torus), lug outer top edge R1.5, plan corners R1.0,
+foot root R1.0 (`vj_radii.txt`); the R3.0 rounds at the blocks' feet are swept faces (seen in `png/vj_block330_close.png`).
+
+**Strength from the real sections** (`vj_measure.txt`; areas cut from the solids; loads: lifting 45 N on three feet = 15 N
+each; 50 N at the head's top z 54.6 = 2,465 N mm about the seat, worst single foot 39.2 N with the preload share; limits
+of 10.15: nylon 12 MPa short, 3 MPa long; aluminium 215 MPa).
+| Section | Key block (90) | Blocks 205, 330 | Limit |
+|---|---|---|---|
+| Lug at r 55 (62.1 / 44.8 mm2), 50 N case | 3.2 MPa | 4.5 MPa | 215 |
+| Post at z 4.5 (48.7 / 35.4 mm2), 50 N case | 8.4 MPa | 11.5 MPa | 215 |
+| Foot root at r 59.9 (72.4 / 53.5 mm2), x 1.5 for the root: lift / 50 N | 2.1 / 5.5 MPa | 2.8 / 7.4 MPa | 12 |
+| Skirt wall over the foot, z 6.5 (60.5 / 44.7 mm2): preload (long) / lift / 50 N | 1.4 / 2.5 / 6.4 MPa | 1.9 / 3.3 / 8.7 MPa | 3 / 12 / 12 |
+| Stop block, 5 N m on one block | 24.6 MPa (F3) | 24.6 MPa (F3) | 12 |
+| Stop block to wall, shear at 5 N m | 3.1 MPa average (F7) | 3.1 MPa | 7 |
+- Plunger thread in nylon: 8.29 mm engaged; a knock of 110 N on one down stop: 2.4 MPa shear (limit 7). Nylon outside an
+  M4 thread in the boss: 1.20.
+- Drum-top skin: 1.80 thick from r 31.5 to 35.9 (probe), R3.5 round at the neck's foot (torus face), relief 1.23 beyond
+  r 37. Independent estimate of its root stress under 50 N at the head's top (radial strips from the neck, r 28, clamped
+  at r 43 / 51 / 61): 6.5 / 9.0-9.4 / 11.6-12.0 MPa. The definition's 9.6 MPa (est.) sits inside this range; the margin
+  to 12 is thin, as the definition says (R7).
+
+**Inserts** (`vj_measure.txt`). Column inserts: nylon round the dia 4.0 hole 2.20 all round at z 17.5, 19.5, 21.0
+(column dia 8.4; rule boss dia 7.0); hole open from z 17.0 to 23.5 along the axis. Collar inserts: 2.25 at the thinnest
+(definition 2.24), 1.20 of nylon under each hole (z 30.80-32.00). Each insert is titled with McMaster-Carr 94459A130.
+
+**Flow** (`vj_flow.txt`). Cylinder sections between the floor (hub or glass) and the deck, net of every solid: smallest
+17.40 cm2 at r 43 (named 17.15), 19.30 at r 45, 25 or more from r 50, 33.4 or more across the claw ring r 57 to 60.
+Annulus entry 12.41 (sleeve outer r 37.000, the definition's formula); hub annulus 12.84 (package row J15c, -0.4 %).
+Skirt edge z 0.300 all round (shadow gap and under-skirt throat unchanged).
+
+**Movement** (`vj_sweep_part1.txt`, `vj_sweep_part2.txt`, package rows J5 to J11). The whole upper lid (22 parts: drum,
+sleeve, guard, plugs, screws, sleeves, drum top, inserts, hat, motor, wheel, ...) lowered at the entry angle from 20 mm
+onto the whole lower lid (20 parts: glass, hub, nut, gaskets, cap, nozzle ring, cartridge, basket): 0.000 mm3 at all 21
+heights. Turned 30 to 0 deg on the real path (0.4 low on the free turn, rising over the ramps): 0.000 mm3. Plunger bodies
+on that path: 0.000. Set down 10, 60, 150 or 250 deg away from the entry angle, the upper lid stands 2.64 to 3.09 mm high:
+it cannot drop in a wrong place. Off centre by 0.45 the first touch is chamfer on chamfer at the pilot (as designed).
+
+**Assembly and tools** (`vj_access.txt`). Soldering iron (tip dia 5, barrel dia 12) along each column insert's axis on
+the bare drum top: nothing of the drum top lies below z 17.0 between r 40 and 62, the barrel is free; along each collar
+insert's axis from above: free. Flat screwdriver (shaft dia 4 for 60 mm, handle dia 25) along each plunger's axis from
+above, lower drum alone, and with guard and pilot sleeve in: free. 2.5 mm key along each column screw's axis from below,
+with 14 mm of finger room: free. Lower drum (with sleeve, guard, plungers, plugs) brought onto the drum top with motor,
+hat and wheel in place, 30 mm of travel: 0.000 mm3 at every step; the same path backwards is the service step 13.4.8
+(wheel stays on the motor). Hub onto glass and G1: free (the nut's thread overlap is the modelled thread envelope, as r3).
+
+**Looks** (pictures in `check/joint/png/`, each opened and looked at; screws, inserts, plungers and sleeves drawn
+magenta in the `_diag` and inlet/seam/collar views so that any one that shows cannot be missed).
+- Inlet at a block (330), a closed arc (125), the key block (90) and an opening (60), eye 0, 8 and 20 deg: one even
+  black band under the drum's edge, the glass below; no magenta, nothing pale, no lug or foot. At 90 and 125 the posts'
+  R3.0 rounds show as two soft curves in the band at eye level (`vj_inlet_key90_00.png`): they read as part of the base.
+- From 10 and 25 deg below through the glass (`vj_inlet_below_*`): the block's post rising from the base ring; no magenta.
+- Exhaust seam at each of the four columns, from 25 and 40 deg above (`vj_seam_col*`): a plain round black column with its
+  fine V line and the stub's cone; no metal, no slot, no nut.
+- Under the head (`vj_collar_under_head_10.png`, `_-5.png`): the collar ring and its lobes, no insert or screw shows.
+- Upper lid from below (`vj_upper_below_-50.png`): four stainless screw heads sunk in their pockets and three balls, as
+  brief 10.18 item 1 and 10.28 item 4 allow for faces seen only with the upper lid off.
 
 ## 4. Verdict
 
-(filled in below)
+**Done after the listed corrections, not before.** The concept works on the solids: the lugs and feet are solid, the
+bayonet path is clear at every step, it cannot be fitted in a wrong place, the inlet shows one even black base, the seam
+shows only round black columns, the inserts sit in sound walls, the flow areas are kept and the STEP files are clean.
+But the package is not ready to order:
+
+1. **F1 (BLOCKER):** locate the drum top on the lower drum (crush ribs round the four sleeve barrels), or the rigidity
+   ruling 10.33 cannot be met whatever the plungers and the pilot do.
+2. **F2 (BLOCKER, the lead to rule):** the wheel's back plate 0.90 from the 1.8 skin.
+3. **F3, F4, F5 (MAJOR):** stop faces to about 8 mm2 each; a plug that grips; the five thin walls (catches 1.0, sleeve rim
+   0.8 or deleted with no knife edges, ramps clipped at the flange surface, and the lead's ruling on the sleeve skirt and the
+   M-S01 flange that the hand-over already raised).
+4. F6 to F11 (MINOR) at the same pass: the slivers at the lug flanks, the stop block's wall round, the weak check rows
+   (J15a, J12b, J3, J16), G1's colour at integration.
+
+After the corrections, re-run: the round trip, the package rows plus new rows for F1 (sideways and twist play of the drum
+top on the lower drum: 0.00), F3 (stop contact area 7.5 mm2 or more per block), F4 (plug interference), F5 (ray-cast wall
+map: nothing under the process minimum), and the scripts here (`check/joint/vj_*.py`).
+
+**For the lead to rule:** F2 (which of the three fixes); F5's two CNC walls already listed by the modeller (pilot skirt
+0.70, M-S01 flange 0.60); whether the definition's "1.2 over the spring groove" stands (the model and r3 have 1.04).

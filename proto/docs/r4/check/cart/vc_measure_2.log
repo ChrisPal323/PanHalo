@@ -1,0 +1,54 @@
+build 157 s
+
+== 7. r3 -> r4 boolean differences (r3 from the r3 worktree export)
+  M-C01: removed 61.689 mm3 (z 7.25..8.25, r 34.67..35.25); added 0.000 mm3 (z nan..nan, r 0.00..0.00); mass r3 76.41 g -> r4 76.25 g
+  M-K01: removed 0.000 mm3 (z nan..nan, r 0.00..0.00); added 607.332 mm3 (z -27.20..-25.20, r 74.65..75.30); mass r3 66.54 g -> r4 68.18 g
+  cap chimney top, section at 15 deg, vertices (r, z) above z 5: [(33.75, 8.25), (34.673, 8.25), (35.25, 7.25)]
+
+== 8. masses and height
+  M-C10 cartridge-frame        15.21 g
+  M-C11 cartridge-top-grid     0.74 g
+  G11 cartridge-lip            1.43 g
+  BP-05 pleat-pack             19.00 g
+  BP-06 carbon-honeycomb       14.00 g
+  BP-06 carbon-cloth-discs     7.19 g
+  M-C01 cap                    76.25 g
+  M-K01 basket                 68.18 g
+  python3 params.py exit 0; height: nominal 127.60, worst 133.226 (limit 133.0, margin -0.226), with 3.0-3.2 glass 132.50; button cap 127.40
+
+== 9. strength from cross-sections cut from M-C10 (cap frame; the 0 deg spoke on +x)
+  spoke sections (x, A mm2, depth zmin..zmax, width, I_bend mm4, Z_min mm3):
+    r 33.30  A 11.54  z -20.25..-14.47 (5.78)  w 2.00  I 32.05  Z 11.07
+    r 35.30  A 10.97  z -20.25..-14.76 (5.49)  w 2.00  I 27.50  Z 10.02
+    r 37.30  A 9.88  z -20.25..-15.31 (4.94)  w 2.00  I 20.09  Z 8.13
+    r 39.30  A 9.37  z -20.25..-15.57 (4.68)  w 2.00  I 17.14  Z 7.32
+    r 41.30  A 9.17  z -20.25..-15.66 (4.59)  w 2.00  I 16.06  Z 7.01
+    r 43.30  A 8.74  z -20.25..-15.88 (4.37)  w 2.00  I 13.92  Z 6.37
+    r 45.30  A 9.69  z -21.00..-16.15 (4.85)  w 2.00  I 18.95  Z 7.82
+    r 47.30  A 9.14  z -21.00..-16.43 (4.57)  w 2.00  I 15.90  Z 6.96
+    r 49.30  A 8.59  z -21.00..-16.70 (4.30)  w 2.00  I 13.20  Z 6.15
+    r 51.30  A 10.20  z -21.00..-16.98 (4.02)  w 2.54  I 13.73  Z 6.83
+    r 53.30  A 12.60  z -21.00..-17.25 (3.75)  w 3.37  I 14.72  Z 7.86
+    r 55.30  A 14.54  z -21.00..-17.53 (3.47)  w 4.19  I 14.58  Z 8.40
+    r 57.30  A 16.03  z -21.00..-17.80 (3.20)  w 5.02  I 13.62  Z 8.52
+    r 59.30  A 17.06  z -21.00..-18.08 (2.92)  w 5.85  I 12.10  Z 8.27
+    r 61.30  A 17.63  z -21.00..-18.35 (2.65)  w 6.68  I 10.25  Z 7.74
+    r 63.30  A 17.75  z -21.00..-18.63 (2.37)  w 7.50  I 8.27  Z 6.97
+    r 64.30  A 17.63  z -21.00..-18.77 (2.23)  w 7.92  I 7.29  Z 6.51
+  spoke, 10 N push on the cup (hand, 20 C)                                      F/spoke 3.333 N -> 6.80 MPa at r 64.3 (limit 16)  definition 8.1: 6.8 MPa; limit a third of 48 MPa
+  spoke, 30 N thumb on the cup (20 C)                                           F/spoke 10.000 N -> 20.41 MPa at r 64.3 (limit 48)  definition 20.5 MPa; breaks at 48
+  spoke, cup + carbon 27 g x 3 (shock, 110 C)                                   F/spoke 0.268 N -> 0.55 MPa at r 64.3 (limit 12)  brief 10.15 shock limit
+  spoke, cup + carbon x 1 (long term, 110 C)                                    F/spoke 0.089 N -> 0.18 MPa at r 64.3 (limit 3)  brief 10.15 long-term limit
+  spoke, pack + carbon pressure, filter due 191 Pa on the pack + 35 Pa carbon, all on the spokes (long, 110 C) F/spoke 0.870 N -> 1.78 MPa at r 64.3 (limit 3)  conservative: the potting carries part
+  (guided-fixed beam over r 33.30..64.30 with the real I(r); moment at the cup 0.571 x F x L)
+  tab just under the flange (root): A 35.00 mm2, radial extent 67.00..69.50 (centroid r 68.25), width 14.00, I 18.23 mm4
+     pull 51 N on two tabs x 3 (definition), fingernail at r 66.25  tension 2.19 + bending (e 2.00): inner face 12.68 MPa, outer face -8.31 MPa (limit 12)
+     the same x 1 (a normal pull, 20 C)                             tension 0.73 + bending (e 2.00): inner face 4.23 MPa, outer face -2.77 MPa (limit 16)
+     radial pinch 10 N x 3 at the tab's tip (arm 4.0): 8.23 MPa (definition 8.8; limit 12)
+  tab at the hook's root (z -33.2): A 37.80 mm2, radial extent 66.80..69.50 (centroid r 68.15), width 14.00, I 22.96 mm4
+     pull 51 N on two tabs x 3 (definition), fingernail at r 66.25  tension 2.02 + bending (e 1.90): inner face 10.57 MPa, outer face -6.52 MPa (limit 12)
+     the same x 1 (a normal pull, 20 C)                             tension 0.67 + bending (e 1.90): inner face 3.52 MPa, outer face -2.17 MPa (limit 16)
+  hook lip at r 66.5 (moment of its root r 67.0): A 28.00, z -35.30..-33.30, width 14.00; 26 N on one hook x 3 at 0.75 reach: 6.27 MPa (definition 6.1)
+  hook lip at r 66.5 (moment of its root r 67.0): A 28.00, z -35.30..-33.30, width 14.00; 26 N x 1 at 0.75 reach: 2.09 MPa (definition 6.1)
+
+done 354 s

@@ -132,3 +132,56 @@ build 204 s
   G11 cartridge-lip          / BP-05 pleat-pack               overlap    0.0000 mm3  distance 1.230
   G11 cartridge-lip          / S5 basket-cord                 overlap    0.0000 mm3  distance 0.933
   G11 cartridge-lip          / M-K01 basket                   overlap    0.0000 mm3  distance 2.830
+  BP-05 pleat-pack           / M-C01 cap                      overlap    0.0000 mm3  distance 0.471
+  BP-05 pleat-pack           / M-C02 nozzle-ring              overlap    0.0000 mm3  distance 2.284
+  BP-06 carbon-honeycomb     / M-C01 cap                      overlap    0.0000 mm3  distance 1.750
+  BP-06 carbon-honeycomb     / BP-06 carbon-cloth-discs       overlap    0.0000 mm3  distance 0.030
+  BP-06 carbon-cloth-discs   / M-C01 cap                      overlap    0.0000 mm3  distance 1.750
+  largest overlap 0.0000 mm3
+
+== 5. fits (cold, measured all round by smallest distance between the two faces' regions); hot 104 C and worst computed
+  ribs to the skirt bore r 70.85                                 cold  1.850  hot  1.353  worst  0.908   tol: print +0.21 on r (0.3 % of 138); bore +0.05/0 opens it
+  ring wall to the skirt bore                                    cold  2.450  hot  1.958  worst  1.516   
+  flange r 72.5 to the basket's bore r 73.65                     cold  1.016  hot  0.492  worst  0.026   bore 147.3 +0.1/0 opens it
+  tab outer face to the ledge's inner edge r 71.0                cold  1.148  hot  0.644  worst  0.196   
+  tab / hook to the basket (any face below)                      cold  0.995  hot  0.953  worst  0.633   axial: frame 4.3 below the flange vs aluminium
+  cup to the chimney bore r 33.75                                cold  0.500  hot  0.260  worst -0.154   bore dia 67.5 untoleranced on the M-C01 spec: ISO 2768-m +-0.3 -> 0.15 on r
+  ring top to the cap's inner roof (axial up stop)               cold  0.400  hot  0.330  worst -0.052   ring 9.6 high +-0.3
+  cup top to the plug stops (axial)                              cold  0.800  hot  0.541  worst  0.020   stop underside +-0.1 on the spec
+  flange top to the skirt's end face (fingernail slot, axial)    cold  2.500  hot  2.494  worst  2.089   
+  flange underside above the ledge top: 0.050 (it lies on it: frame floats 0.050 to 0.450 axially)
+  flange overlap on the ledge (ledge inner r 71.000): 1.500; at the worst print (-0.22 on r): 1.280
+  spokes to the cap's underside: smallest vertical 0.991 at r 35.6; smallest normal distance 0.965
+  lip G11 as drawn to the cap: 0.030 (drawn folded, contact gap); developed outer r 71.600 -> squeeze 0.750 on the bore r 70.850
+  lip G11 bounding box z -26.058..-22.900, r max 70.820; tip point (70.09431009501569, -26.058492191199015)
+  skirt bore at r 70.85 reaches down to z -26.932 (the bore's straight part ends before the edge round)
+
+== 6. flow sections, thin shells and slabs on the real solids (cm2)
+  r3 parts read back from the r3 worktree export: 19
+  clean plenum shell r 32.20 z -21.00..-13.75: r4 14.37 (gross 14.67)   r3 14.67  (-2.1 %)
+  clean plenum shell r 33.31 z -21.00..-13.75: r4 14.74 (gross 15.17)   r3 15.17  (-2.8 %)
+  clean plenum shell r 34.00 z -21.00..-13.75: r4 15.07 (gross 15.49)   r3 15.49  (-2.7 %)
+  clean plenum shell r 35.00 z -21.00..-13.75: r4 15.53 (gross 15.94)   r3 15.94  (-2.6 %)
+  clean plenum shell r 35.60 z -21.00..-13.86: r4 15.57 (gross 15.97)   r3 15.97  (-2.6 %)
+  clean plenum shell r 36.50 z -21.00..-14.10: r4 15.42 (gross 15.81)   r3 15.81  (-2.5 %)
+  clean plenum shell r 38.00 z -21.00..-14.50: r4 15.15 (gross 15.51)   r3 15.51  (-2.4 %)
+  clean plenum shell r 40.00 z -21.00..-14.60: r4 15.72 (gross 16.08)   r3 16.08  (-2.2 %)
+  clean plenum shell r 42.00 z -21.00..-14.71: r4 16.25 (gross 16.61)   r3 16.61  (-2.1 %)
+  clean plenum shell r 45.00 z -21.00..-15.12: r4 16.27 (gross 16.63)   r3 16.63  (-2.2 %)
+  clean plenum shell r 50.00 z -21.00..-15.81: r4 15.98 (gross 16.31)   r3 16.32  (-2.0 %)
+  clean plenum shell r 55.00 z -21.00..-16.49: r4 15.06 (gross 15.57)   r3 15.57  (-3.3 %)
+  clean plenum shell r 60.00 z -21.00..-17.18: r4 13.80 (gross 14.39)   r3 14.39  (-4.1 %)
+  clean plenum shell r 64.00 z -21.00..-17.73: r4 12.53 (gross 13.14)   r3 13.14  (-4.6 %)
+  floor grid (mid-thickness)           disc r 32.25 at z -13.25: open 27.26 of 32.67
+  top grid (mid-thickness)             disc r 32.25 at z 4.38: open 26.69 of 32.67
+  carbon face (honeycomb mid-height)   disc r 32.25 at z -4.50: open 32.67 of 32.67
+  slab z 6.5 inside the chimney (plug stops), r < 33.7: open 34.99 of 35.68
+  dirty plenum shell r 45.0 z -38.58..-31.0: r4 17.66 (gross 21.44)   r3 17.75
+  dirty plenum shell r 50.0 z -35.65..-31.0: r4 14.39 (gross 14.60)   r3 14.48
+  dirty plenum shell r 55.0 z -35.86..-31.0: r4 16.56 (gross 16.78)   r3 16.67
+  dirty plenum shell r 60.0 z -36.06..-31.0: r4 18.86 (gross 19.09)   r3 18.98
+  dirty plenum shell r 62.0 z -36.15..-31.0: r4 19.83 (gross 20.05)   r3 19.94
+  dirty plenum shell r 64.0 z -36.23..-31.0: r4 20.86 (gross 21.04)   r3 20.93
+  dirty plenum shell r 66.0 z -36.31..-31.0: r4 21.36 (gross 22.04)   r3 21.93
+
+== 7. r3 -> r4 boolean differences (r3 from the r3 worktree export)

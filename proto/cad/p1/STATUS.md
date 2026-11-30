@@ -180,3 +180,8 @@
 - lid_basket.py: hook band r 74.65-75.30, z -27.2..-25.2 (brief 10.34 item 3), +1.7 g; lid_tools.py: M-X01 home print dia 134, M-X02c for M-C10, new M-X08 lip template, M-X09 potting stand, M-X04 deleted (spanner untouched).
 - r4_checks_cart.py: 61 rows 0 FAILED (out/r4_checks_cart.txt); STEP round trip 16 parts 0 FAILED; pictures review/r4_png/cart_*.png.
 - Shared-file changes (part_style, revision, checks L12/L14/L16 and carbon face, lid_checks flow rows, order, drawings) and two points for the lead: proto/docs/r4/HANDOVER_cart.md.
+
+### 2026-11-30 r4 head model (M-head): puck_head.py at R4_head / R4_head_light_port rev B with brief 10.35 (unfinished)
+- New: M-G09 bolt, M-G08 window segments, BP-71 M2 inserts, BP-59 tray screws 92125A052; M-G01 foot/keys/guide/shroud (order 2), M-G02 coned helical pockets, slots, grip grooves; M-G03 TPU; M-G06 tray (18 baffles); M-G07 tongue cover. 16 parts valid, STEP round trip 0 FAILED.
+- Light (10.35): all 18 white, baffles 5.0 long, even window: about 1.9 to 1 right/left, 2.9 to 1 front (D14 at 249 deg) (est., docs/r4/head/light_mc_six_white.py).
+- Open: bolt release as defined does not push the bolt (HEAD-M12c), tray plate pads not drawn, radii, LP-16 ray test; shared-file changes in docs/r4/HANDOVER_head.md section 5.

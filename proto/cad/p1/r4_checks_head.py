@@ -179,7 +179,7 @@ def run(quick=False):
     T.add("LP-03", "tray: one valid solid", len(tray.Solids()), "1", len(tray.Solids()) == 1 and tray.isValid(), "plate pads not drawn (hand-over)")
     rs = None
     for k in range(0, 80):
-        r = 40.0 - 0.01 * k
+        r = 39.95 - 0.01 * k
         zz = z_up(cap, r, 0.0, 51.0, 55.0)
         if zz is None or zz < 92.4 - r - 0.02:
             rs = r
