@@ -136,8 +136,28 @@ CORR = dict(
     # beyond the post carried nothing (detent -1.5 to +0.8 deg, plunger body +-2.4 deg) and its junction with the post's round left slits
     # 0.005 to 0.04 and sharp upright corners. One R3.0 round now runs along the whole flank.
     tongue_deg=(-8.0, 14.0),
+    # F3: the stop block's face reaches in to r 54.2 (definition 54.6, the foot's inner end), so that it bears on the lug from r 54.2 to the
+    # lug's plan corner (r 57.5) over z 5.3 to 8.0: 3.3 x 2.7 = 8.9 mm2 (rule 7.5). Not further in: at 205 deg the column pocket's mouth is near.
+    web_r0=54.2,
+    # F1 (BLOCKER): the four holes for the column sleeves' barrels are printed dia 5.60 with three crush ribs to dia 4.60 (class R, made
+    # slender: 1.0 wide at the wall, 0.4 at the tip, 0.5 x 45 lead-in at the bottom). Interference on the barrel dia 5.00 0/-0.05 per side:
+    # 0.175 to 0.20 nominal; 0.025 to 0.05 with the ribs printed 0.3 large (MJF +-0.3); 0.325 to 0.35 printed 0.3 small (the tip crushes).
+    col_ribs=dict(hole_d=5.60, tip_d=4.60, n=3, base_w=1.0, tip_w=0.4, lead=0.5),
+    # F4: plug pin with three crush ribs pressed into the plunger hole's threaded top (crests dia 3.5, M4 roots dia 4.0): core dia 3.4,
+    # ribs to dia 4.2 (0.35 per side into the crests, 0.10 into the roots), 1.2 long; head dia 5.2 x 1.0; RTV108 under the head
+    plug_pin=dict(core_d=3.4, rib_d=4.2, n=3, rib_w=0.6, length=1.2),
 )
 R4.update(CORR)
+# F5a / JP-5: the drum's three catches 1.0 thick (were 0.60); JP-1: the pilot's rim needs room, so the catch legs move out 0.5
+R4["catches"] = dict(R4["catches"], z=(7.45, 8.45), leg_r=(39.8, 40.9))
+# F5b / JP-1, JP-4: pilot sleeve rim 0.8 thick (r 38.7 to 39.5; was 0.40) on a flange to r 39.5; the three flats become notches
+# 6.6 wide to r 38.0 with R1.0 inside corners and straight sides (no feather edge: the rim ends square). F5c: skirt 0.80 (tube to
+# r 37.1): annulus entry pi (42^2 - 37.1^2) = 12.18 cm2, -1.9 % of 12.41 (within 2 %)
+R4["pilot"] = dict(R4["pilot"], flange_r=(35.8, 39.5), rim=((38.7, 39.5), 10.1), tube_r=(35.8, 37.1), notch=dict(half_w=3.3, R=1.0))
+# F5d / JP-6: column sleeve flange 0.80 (was 0.60), overall 3.70 kept (barrel 2.90); the pocket floor rises to z 14.5 so the 0.40 of
+# RTV under the flange stays; the stub's dia 9.4 runs up to z 14.2 (cone to dia 8.4 at z 15.1) so that the nylon round the pocket floor
+# stays 1.0 or more (hidden under the seam's lower lip, z 15.2)
+R4["col"] = dict(R4["col"], sleeve=dict(R4["col"]["sleeve"], flange_t=0.8), pocket=(7.0, 14.5), stub_d=(9.4, 14.2, 8.4, 15.1))
 
 OVERRIDE = dict(
 )

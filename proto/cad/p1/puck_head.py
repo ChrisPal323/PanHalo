@@ -21,7 +21,7 @@ The cap is modelled LOCKED. Deviations from the definitions are listed in proto/
 """
 import os
 import sys
-from math import atan2, cos, degrees, hypot, radians, sin, tan
+from math import atan2, ceil, cos, degrees, hypot, pi, radians, sin, tan
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -155,24 +155,32 @@ def shroud():
     c = L["shell_clear"]
     cx = sw / 2 + c                                     # 4.62
     zch = sz0 - c                                       # 47.44
-    ct, cy0, cz1 = L["shroud_cheek"]
+    ct, cy0, _ = L["shroud_cheek"]
     wy0, wy1 = L["shroud_web_y"]
+    X = R["fix"]
+    cz1 = X["port_wall_top"]                            # F3: cheeks, web and fins to 0.05 under the board (was 50.5)
     zb = 38.2
     block = box(-hw, hw, y0, 40.0, zb, 50.9).intersect(cylinder(rf, zb - 1, 52))
-    cheeks = [box(s * cx if s > 0 else -cx - ct, cx + ct if s > 0 else -cx, cy0, y0 + 0.01, zb, cz1) for s in (1, -1)]
+    cheeks = [box(s * cx if s > 0 else -cx - ct, cx + ct if s > 0 else -cx, X["cheek_plus_y0"] if s > 0 else cy0, y0 + 0.01, zb, cz1) for s in (1, -1)]   # the +x cheek starts behind the supply wire's entry into J3 (F11b)
     shelf = box(-cx - ct, cx + ct, cy0, y0 + 0.01, zch - 1.0, zch)
     web = box(-cx, cx, wy0, wy1, zb, cz1)
+    fill = box(-cx, cx, wy1 - 0.01, y0 + 0.01, zb, zch - 1.0 + 0.01)                  # HG-2: solid back to the web under the shelf (no sealed hollow)
+    fx, fy0, fy1 = X["back_fins"]
+    fins = [box(s * fx if s > 0 else -cx - 0.01, cx + 0.01 if s > 0 else -fx, fy0, fy1, zch - 0.01, cz1) for s in (1, -1)]   # F3: a line in a side slit ends on them
     band = box(-hw, hw, 30.0, 40.0, 50.9 - 0.01, L["shroud_z"][1]).intersect(ring(L["band_r_in"], rf, 50.0, 54.0))
     fr0, fz0, fr1, fz1 = L["corner_fillet"]
     band = band.intersect(rev([(30.0, 40.0), (fr1 + fz1 - 0.3 * 2 ** 0.5 - 40.0, 40.0), (30.0, fr1 + fz1 - 0.3 * 2 ** 0.5 - 30.0)], 60.0, 120.0))   # 0.3 under the cap's 45 deg corner fillet (it ran into it)
-    s = fuse_all(block, cheeks + [shelf, web, band])
+    s = fuse_all(block, cheeks + [shelf, web, band, fill] + fins)
     zbr = L["brow_z0"]
     li = L["brow_leadin"]
-    chan = box(-cx, cx, wy1, 40.0, zch, zbr)                                           # channel and window round the shell, open at the back top
-    chan = chan.fuse(box(-cx, cx, wy1, L["band_r_in"] - 0.6, zch, 51.0))              # behind the band: open up to the board
-    lead = cq.Workplane("YZ").polyline([(L["band_r_in"] - 0.01, zbr - 0.01), (L["band_r_in"] + li, zbr - 0.01), (L["band_r_in"] - 0.01, zbr + li)]).close() \
-        .extrude(2 * cx).translate((-cx, 0, 0)).val()
-    return s.cut(chan).cut(lead)
+    yw = L["band_r_in"] - 0.6                                                           # 36.85: the shell's front when the board is lowered 1.2 forward is at 36.75
+    chan = box(-cx, cx, wy1, yw, zch, 51.0)                                             # behind the window: the channel, open up to the board (the shell drops in here)
+    zs = 0.5 * (sz0 + sz1)
+    win = stadium_y(sw + 2 * c, (sz1 - sz0) + 2 * c, yw - 0.01, 40.0, zs).intersect(box(-cx, cx, yw - 0.1, 40.1, zch - 0.1, zbr))   # F3: the window follows the shell's stadium 0.15 off (no open corners)
+    xl = (sw - (sz1 - sz0)) / 2 + ((((sz1 - sz0) / 2 + c) ** 2 - (zbr - zs) ** 2) ** 0.5)  # half width of the window at the brow (3.41)
+    lead = rev([(L["band_r_in"] - 0.01, zbr - 0.01), (L["band_r_in"] + li, zbr - 0.01), (L["band_r_in"] - 0.01, zbr + li)], 70.0, 110.0) \
+        .intersect(box(-xl, xl, 30.0, 40.0, zbr - 0.1, zbr + 1.0))                     # HG-3 / F4: revolved lead-in on the brow's back lower edge (no fin)
+    return cut_all(s, [chan, win, lead])
 
 
 def build_base():
@@ -376,11 +384,67 @@ def tray_group(gdeg, leds):
     return parts
 
 
+def sheet_windows_from_board(subs, r_in=None, r_out=None):
+    """10.38 item 2: the plan boxes of every part on the head board's top face that the tray's floor sheet must clear,
+    read from the board model's parts (Part.subs of M-E01). Used to write R4['fix']['sheet_windows'] and by row LP-21."""
+    X = R["fix"]
+    t, ri, ro, cl = X["sheet"]
+    r_in, r_out = r_in or ri, r_out or ro + 0.15
+    rows = []
+    for s in subs:
+        n, sh = (s["name"], s["shape"]) if isinstance(s, dict) else s
+        if " board " in n:
+            continue
+        bb = sh.BoundingBox()
+        if bb.zmin < 51.85:
+            continue
+        x0, x1, y0, y1 = bb.xmin - cl, bb.xmax + cl, bb.ymin - cl, bb.ymax + cl
+        rmin = hypot(min(max(0, x0), x1), min(max(0, y0), y1))
+        rmax = max(hypot(x, y) for x in (x0, x1) for y in (y0, y1))
+        if rmin < r_out and rmax > r_in:
+            rows.append((n.split()[0][3:], round(bb.xmin, 2), round(bb.xmax, 2), round(bb.ymin, 2), round(bb.ymax, 2), round(bb.zmax, 2)))
+    return rows
+
+
+def sheet_and_pads(z0):
+    """The tray's floor (10.38 item 2): one perforated sheet 0.4 on the board inside the light ring, a window 0.4 clear
+    round every part, open inside r 13 (under the button); pads dia 2.0 standing on it wherever it is whole, tops 0.2 under
+    the plate (the cap's press stop), on rings r 14 to 30, no more than about 6 mm apart. Returns (sheet, pads, centres)."""
+    X = R["fix"]
+    t, ri, ro, cl = X["sheet"]
+    pd, ptop, _, (pr0, pr1) = X["pad"]
+    wins = [box(x0 - cl, x1 + cl, y0 - cl, y1 + cl, z0 - 0.1, z0 + t + 0.1) for _, x0, x1, y0, y1, _ in X["sheet_windows"]]
+    holes = [cylinder(R["lug_d"] / 2 - 0.01, z0 - 0.1, z0 + t + 0.1, x, y) for x, y in POSTS]       # the lugs stand there
+    sheet = ring(ri, ro + 0.1, z0, z0 + t).cut(fuse_all(wins[0], wins[1:]))                         # windows fused first (overlapping cutters in one compound can be skipped silently)
+    keep_out = [(x0 - cl, x1 + cl, y0 - cl, y1 + cl) for _, x0, x1, y0, y1, _ in X["sheet_windows"]] + [(x - R["lug_d"] / 2 - 0.3, x + R["lug_d"] / 2 + 0.3, y - R["lug_d"] / 2 - 0.3, y + R["lug_d"] / 2 + 0.3) for x, y in POSTS]
+
+    def free(x, y, m=pd / 2 + 0.05):
+        if not (ri + m <= hypot(x, y) <= ro - m):
+            return False
+        return all(x + m <= a0 or x - m >= a1 or y + m <= b0 or y - m >= b1 for a0, a1, b0, b1 in keep_out)
+    centres = []
+    nr = 5
+    for i in range(nr):
+        r = pr0 + (pr1 - pr0) * i / (nr - 1.0)
+        n = int(ceil(2 * pi * r / 6.0))
+        for k in range(n):
+            a0 = 360.0 * (k + 0.5 * (i % 2)) / n
+            for da in (0.0, 0.5, -0.5, 1.0, -1.0, 1.5, -1.5, 2.0, -2.0, 2.5, -2.5):      # mm along the ring: find a whole spot nearby
+                a = radians(a0) + da / r
+                x, y = r * cos(a), r * sin(a)
+                if free(x, y):
+                    centres.append((x, y))
+                    break
+    pads = [cylinder(pd / 2, z0 + t - 0.01, ptop, x, y) for x, y in centres]
+    return sheet, pads, centres
+
+
 def build_tray():
     r0, r1 = L["tray_wall_r"]
     z0 = 51.9 + G
     body = ring(r0, r1, z0, L["tray_hoop_z1"])
-    adds = []
+    sheet, pads, _ = sheet_and_pads(z0)
+    adds = [sheet] + pads
     for g in GROUPS:
         adds += tray_group(g, R["r35"]["front_led_deg"] if g == 270.0 else R["r35"]["white_led_deg"])
     lt = R["lug_t"]
@@ -399,7 +463,8 @@ def build_tray():
         cuts.append(cq.Solid.makeCone(d_csk / 2 + 0.3, hd / 2, d_csk / 2 + 0.3 - hd / 2, V(x, y, zt + 0.3), V(0, 0, -1)))
     body = cut_all(body, cuts)
     fr0, fz0, fr1, fz1 = L["corner_fillet"]
-    return body.intersect(rev([(30.0, 50.0), (fr1 + fz1 - 0.2 * 2 ** 0.5 - 50.0, 50.0), (30.0, fr1 + fz1 - 0.2 * 2 ** 0.5 - 30.0)], 0.0, 360.0))   # 0.2 under the cap's corner fillet as it turns over the walls
+    cz = fr1 + fz1 - 0.2 * 2 ** 0.5
+    return body.intersect(rev([(1.0, 50.0), (cz - 50.0, 50.0), (30.0, cz - 30.0), (1.0, cz - 30.0)], 0.0, 360.0))   # 0.2 under the cap's corner fillet as it turns over the walls (the sheet and pads inside r 30 kept)
 
 
 def build_segment(gdeg):
