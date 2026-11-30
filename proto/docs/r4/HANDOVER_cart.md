@@ -179,3 +179,7 @@ the joint definition asked for (risk R9): the joint's sweep J5 should see it (it
 - Not modelled (as the definition): the clean-face potting fillet that may stand up to 1.0 proud; the three dabs under M-C11;
   the fallback pad disc.
 - The tab's outer root (section 3 item 1) and the lead-in's reading (section 3 item 4) wait for the lead.
+
+## The lead's rulings on the audit and on section 3 (30 November, 22:35 UTC)
+
+The corrections engineer follows `proto/PROTO_BRIEF.md` section **10.39**: the cap's thin neck and roof are brought to 0.8 mm by metal on the outside only (CG-1); the finger tabs' outer root is R0.5 with the tab moved 0.5 mm inward (CG-4); the lead-in stays as modelled; the frame's crescent slivers and the comb's cracks go; how to treat the independent check's findings is item 7.

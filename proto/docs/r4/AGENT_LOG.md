@@ -187,3 +187,4 @@
 - 22:20 LEAD: rulings on the joint's check and audit are in PROTO_BRIEF.md 10.37 (and 10.36); F-joint follows them; a pointer is at the end of HANDOVER_joint.md
 - 22:21 V-head independent check: started (independent check of head r4 model: cap, base, bolt, button, tray, segments, cover, spreader; puck_top collar inserts); next: build, round trip, own measurements
 - 22:23 LEAD: rulings on the head model's open points are in PROTO_BRIEF.md 10.38 (bolt release through a dia 2.0 hole in the cap's side wall; plate pads on a perforated floor sheet of the tray; front segment accepted); F-head follows them; pointer at the end of HANDOVER_head.md
+- 22:26 LEAD: rulings on the cartridge's audit and the modeller's questions are in PROTO_BRIEF.md 10.39; F-cart follows them (item 7 says how to treat the independent check's findings); pointer at the end of HANDOVER_cart.md
