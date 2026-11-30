@@ -29,8 +29,9 @@ def cartridge(keep):
     C = M.C
     frame, _ = M.build_frame()
     top = M.build_top_grid()
-    # the r3 pleat pack model (folds along one axis) cut to dia 134 and notched 9 x 3 at the three webs
-    pk = rot(keep["BP-05"].shape, -rd).intersect(cylinder(C["pack_r"], -40, 0)).cut(frame)
+    # the r3 pleat pack model (its folds run along y) turned 90 degrees so that the folds run along x, parallel to the
+    # 0-degree spoke as the definition sets them; cut to dia 134 and notched 9 x 3 at the three webs
+    pk = rot(keep["BP-05"].shape, -rd + 90.0).intersect(cylinder(C["pack_r"], -40, 0)).cut(frame)
     for a in C["spoke_ang"]:
         pk = pk.cut(rot(box(64.0, 68.0, -4.5, 4.5, -40, 0), a))
     pot = rect_profile(C["pack_r"] - C["pot_w"], C["ring_r"][0], C["pack_z"][0] - 0.3, C["pack_z"][0] + 0.2).revolve().cut(frame)

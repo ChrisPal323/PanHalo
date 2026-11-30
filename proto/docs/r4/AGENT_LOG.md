@@ -129,3 +129,4 @@
 - 20:24 V-rim independent check: FINISHED proto/docs/r4/rim_check.md (model done; package done after corrections: F1 MAJOR drawings still r3, F2 BLOCKER for the order package purchase line 12 transparent qty 1, F3 MAJOR guide still r3; MINOR F4 root R0.6 rides the stop web's 0.5 break -> 0.7, F5-F9); lead to rule F4, F8 (csk 6.8/6.9), RIM-35/36 placement
 - 20:25 F-rim corrections and documents: started; reading HANDOFF, brief 10.12+, rim_check.md, rim_geometry_audit.md, HANDOVER_rim.md
 - 20:28 closing revision head: light recomputed with the white mask (light_mc_closing.py: 10.31.8 design 3.1 to 1, 5.8 with the real translucent baffles); closure redesign under way; next: params, calc, sweep, definitions, closing file
+- 20:28 closing revision cart: R4_cartridge.md and R4_cartridge_use.md at Revision B (closed); pictures of the finished cartridge re-rendering; next: R4_cart_closing.md
