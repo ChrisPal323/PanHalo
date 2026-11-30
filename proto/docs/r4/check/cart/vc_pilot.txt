@@ -1,0 +1,26 @@
+build 104 s; sleeve bbox (1.9, 10.1)
+  offset 1.0 toward   0 deg: first contact with the cap at 3.25 above home, 0.1600 mm3, z 7.85..8.03, r 34.90..34.90: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.0 toward  45 deg: first contact with the cap at 3.25 above home, 0.1600 mm3, z 7.85..8.03, r 34.90..34.90: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.0 toward  90 deg: first contact with the cap at 3.25 above home, 0.1600 mm3, z 7.85..8.03, r 34.90..34.90: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.0 toward 135 deg: first contact with the cap at 3.25 above home, 0.1600 mm3, z 7.85..8.03, r 34.90..34.90: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.0 toward 180 deg: first contact with the cap at 3.25 above home, 0.1600 mm3, z 7.85..8.03, r 34.80..34.90: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.0 toward 225 deg: first contact with the cap at 3.25 above home, 0.1600 mm3, z 7.85..8.03, r 34.90..34.90: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.0 toward 270 deg: first contact with the cap at 3.25 above home, 0.1600 mm3, z 7.85..8.03, r 34.90..34.90: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.0 toward 315 deg: first contact with the cap at 3.25 above home, 0.1600 mm3, z 7.85..8.03, r 34.90..34.90: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.3 toward   0 deg: first contact with the cap at 5.25 above home, 0.0049 mm3, z 7.60..7.68, r 35.02..35.02: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.3 toward  45 deg: first contact with the cap at 5.25 above home, 0.0049 mm3, z 7.60..7.68, r 35.02..35.02: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.3 toward  90 deg: first contact with the cap at 5.25 above home, 0.0049 mm3, z 7.60..7.68, r 35.02..35.02: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.3 toward 135 deg: first contact with the cap at 5.25 above home, 0.0049 mm3, z 7.60..7.68, r 35.02..35.02: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.3 toward 180 deg: first contact with the cap at 5.25 above home, 0.0049 mm3, z 7.60..7.68, r 35.00..35.05: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.3 toward 225 deg: first contact with the cap at 5.25 above home, 0.0049 mm3, z 7.60..7.68, r 35.02..35.02: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.3 toward 270 deg: first contact with the cap at 5.25 above home, 0.0049 mm3, z 7.60..7.68, r 35.02..35.02: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.3 toward 315 deg: first contact with the cap at 5.25 above home, 0.0049 mm3, z 7.60..7.68, r 35.02..35.02: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.5 toward   0 deg: first contact with the cap at 5.50 above home, 0.1374 mm3, z 7.72..8.03, r 34.87..34.87: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.5 toward  45 deg: first contact with the cap at 5.50 above home, 0.1374 mm3, z 7.72..8.03, r 34.87..34.87: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.5 toward  90 deg: first contact with the cap at 5.50 above home, 0.1374 mm3, z 7.72..8.03, r 34.87..34.87: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.5 toward 135 deg: first contact with the cap at 5.50 above home, 0.1374 mm3, z 7.72..8.03, r 34.87..34.87: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.5 toward 180 deg: first contact with the cap at 5.50 above home, 0.1374 mm3, z 7.72..8.03, r 34.80..34.98: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.5 toward 225 deg: first contact with the cap at 5.50 above home, 0.1374 mm3, z 7.72..8.03, r 34.87..34.87: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.5 toward 270 deg: first contact with the cap at 5.50 above home, 0.1374 mm3, z 7.72..8.03, r 34.87..34.87: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+  offset 1.5 toward 315 deg: first contact with the cap at 5.50 above home, 0.1374 mm3, z 7.72..8.03, r 34.87..34.87: lead-in; sleeve 3 mm above home vs hub 0.000 mm3
+done 171 s

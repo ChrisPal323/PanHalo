@@ -1,0 +1,20 @@
+== 1. strip r 64.0..64.5 at each web (9 wide, z -31.0..-21.0): empty volume (not media, potting or frame)
+  web at   0.0 deg: region 45.04 mm3, filled 1.76 mm3, empty 43.28 mm3 (96 %)
+     open fraction of the strip at z -30.9, -28, -26, -24, -21.1: [0.98, 0.97, 0.97, 0.97, 0.62]
+  web at 120.0 deg: region 45.04 mm3, filled 1.83 mm3, empty 43.21 mm3 (96 %)
+     open fraction of the strip at z -30.9, -28, -26, -24, -21.1: [0.91, 0.97, 0.97, 0.97, 0.63]
+  web at 240.0 deg: region 45.04 mm3, filled 1.85 mm3, empty 43.19 mm3 (96 %)
+     open fraction of the strip at z -30.9, -28, -26, -24, -21.1: [0.9, 0.96, 0.97, 0.98, 0.64]
+
+== 2. colours from part_style.py today
+  M-C01 cap                    M-C01 cartridge cap            material aluminium 6061-T6, black anodise Type II 8-15 um, NO bead bl -> rgba (0.12, 0.12, 0.13, 1.0)
+  M-C02 nozzle-ring            M-C02 nozzle ring              material acetal copolymer POM-C (JLCCNC), black                       -> rgba (0.1, 0.1, 0.1, 1.0)
+  S4 ring-pads                 S4 nozzle ring pads (6)        material silicone tube 2 x 3                                          -> rgba (0.34, 0.34, 0.33, 1.0)
+  M-C10 cartridge-frame        M-C10 cartridge frame          material PA12 (JLC3DP MJF), natural grey, undyed                      -> rgba (0.16, 0.16, 0.17, 1.0)
+  M-C11 cartridge-top-grid     M-C11 cartridge top grid       material PA12 (JLC3DP MJF), natural grey, undyed                      -> rgba (0.16, 0.16, 0.17, 1.0)
+  G11 cartridge-lip            G11 cartridge lip              material silicone rubber sheet 0.8, translucent                       -> rgba (0.88, 0.86, 0.82, 1.0)
+  BP-05 pleat-pack             BP-05 pleat pack               material polypropylene filter media 0.45 (no glass fibre) with DOWSIL -> rgba (0.95, 0.95, 0.92, 1.0)
+  BP-06 carbon-honeycomb       BP-06 carbon honeycomb         material activated-carbon honeycomb                                   -> rgba (0.1, 0.1, 0.1, 1.0)
+  BP-06 carbon-cloth-discs     BP-06 carbon cloth discs       material 304 woven wire cloth 40 mesh                                 -> rgba (0.55, 0.56, 0.58, 1.0)
+  S5 basket-cord               S5 basket cord                 material silicone cord 70 Shore A                                     -> rgba (0.7, 0.2, 0.15, 1.0)
+done
