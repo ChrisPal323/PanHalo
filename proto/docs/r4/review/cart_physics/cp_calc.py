@@ -185,6 +185,9 @@ for lab, rb, rt, R in lip_cases():
     pr("  %-56s interf %5.2f free %.2f fold %3.0f deg | Fn definition model (70A) %4.1f N | buckled-lip model 50A/60A/70A %4.1f / %4.1f / %4.1f N | hoop at tip %.1f %% (wrinkles near %.1f %%)" % (
         lab, rt - R, L, fold, Fd, Fe[50], Fe[60], Fe[70], 100 * tip, 100 * eps_cr))
 N["lip"] = lip
+for k_ in (0.425, 1.28):
+    pr("  wrinkling of the hot lip (free 3.97): plate-strip coefficient %.3f (root %s) -> %.1f %% hoop strain" % (
+        k_, "hinged" if k_ < 1 else "clamped", 100 * k_ * pi ** 2 / (12 * (1 - NU ** 2)) * (t / 3.97) ** 2))
 pr("  trimming the lip by 0.5 / 1.0 mm (the definition's remedy for a hard pull): buckled-lip push x %.2f / x %.2f; definition's own model x %.2f / x %.2f" % (
     (2.8 / 2.3) ** 2, (2.8 / 1.8) ** 2, def_q(5.0, 2.3, 1.85)[0] / def_q(5.0, 2.8, 1.85)[0], 1.0))
 for tt in (0.8, 0.5):

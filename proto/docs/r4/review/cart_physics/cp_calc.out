@@ -32,6 +32,8 @@ C. LIP G11: 0.8 silicone, inner r 68.4 on the groove bottom, hinge at the lower 
   hot 104 C nominal, lip grows as nylon (definition)       interf  1.47 free 2.83 fold  61 deg | Fn definition model (70A) 14.5 N | buckled-lip model 50A/60A/70A 19.3 / 28.3 / 43.3 N | hoop at tip 2.0 % (wrinkles near 3.7 %)
   hot 104 C nominal, lip grows as silicone                 interf  2.62 free 3.97 fold  70 deg | Fn definition model (70A)  7.8 N | buckled-lip model 50A/60A/70A  9.7 / 14.3 / 21.9 N | hoop at tip 3.6 % (wrinkles near 1.9 %)
   hot, silicone, print large, cut large, PA12 150 ppm/K    interf  2.93 free 3.83 fold  76 deg | Fn definition model (70A)  8.9 N | buckled-lip model 50A/60A/70A 10.5 / 15.3 / 23.5 N | hoop at tip 4.0 % (wrinkles near 2.0 %)
+  wrinkling of the hot lip (free 3.97): plate-strip coefficient 0.425 (root hinged) -> 1.9 % hoop strain
+  wrinkling of the hot lip (free 3.97): plate-strip coefficient 1.280 (root clamped) -> 5.7 % hoop strain
   trimming the lip by 0.5 / 1.0 mm (the definition's remedy for a hard pull): buckled-lip push x 1.48 / x 2.42; definition's own model x 1.40 / x 1.00
   sheet 0.8 mm 60A: buckled-lip push 28.7 N all round
   sheet 0.5 mm 60A: buckled-lip push 7.0 N all round
