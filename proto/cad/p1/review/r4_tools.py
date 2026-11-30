@@ -20,6 +20,20 @@
    Look at every picture you make (open the PNG) before you report it.
 
 3. A fresh build of chosen modules:  from review.r4_tools import build;  parts, derived = build(["lid_rim", "lid_glass"])
+
+4. The round's own check rows. Each work package keeps its r4 checks in ITS OWN module r4_checks_<package>.py (cart, rim,
+   joint, head, boards) so that nobody edits a shared check file while others work:
+
+       from review.r4_tools import Rows, build
+       def run(parts=None):
+           R = Rows("rim")
+           R.add("RIM-01", "top ring boss lands on the seat ring pad (gap)", gap, "0.00 +-0.01", abs(gap) <= 0.01)
+           ...
+           return R
+       if __name__ == "__main__":
+           sys.exit(run().report())      # prints the rows, writes out/r4_checks_<package>.txt and .json, exit code 1 on a FAIL
+
+   A row is (id, what is measured, value, limit as text, ok, note). Measure on the real solids, not on the parameters.
 """
 import os
 import sys
@@ -29,6 +43,31 @@ sys.path.insert(0, HERE)
 
 WIP = os.path.join(HERE, "out", "r4_wip")
 PNG = os.path.join(HERE, "review", "r4_png")
+
+
+class Rows:
+    """The check rows of one r4 work package."""
+
+    def __init__(self, package):
+        self.package, self.rows = package, []
+
+    def add(self, rid, what, value, limit, ok, note=""):
+        self.rows.append(dict(id=rid, what=what, value=(round(value, 4) if isinstance(value, float) else value), limit=limit, ok=bool(ok), note=note))
+        return bool(ok)
+
+    def report(self, quiet=False):
+        import json
+        bad = [r for r in self.rows if not r["ok"]]
+        lines = ["%-9s %-6s %-70s %-18s limit %s%s" % (r["id"], "ok" if r["ok"] else "FAILED", r["what"][:70], r["value"], r["limit"],
+                                                      ("  [" + r["note"] + "]") if r["note"] else "") for r in self.rows]
+        lines.append("r4 checks %s: %d rows, %d FAILED" % (self.package, len(self.rows), len(bad)))
+        out = os.path.join(HERE, "out")
+        os.makedirs(out, exist_ok=True)
+        open(os.path.join(out, "r4_checks_%s.txt" % self.package), "w").write("\n".join(lines) + "\n")
+        json.dump(self.rows, open(os.path.join(out, "r4_checks_%s.json" % self.package), "w"), indent=1)
+        if not quiet:
+            print("\n".join(lines))
+        return 1 if bad else 0
 
 
 def build(modules=None):

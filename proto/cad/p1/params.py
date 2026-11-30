@@ -541,15 +541,16 @@ SUPERSEDED = {
 
 CONFLICTS = []   # (item, lower lid says, upper lid says, value taken, why) found by check_sources(); also in INTERFACES.md
 
-# ---- round r4 (brief 10.15 to 10.22): one parameter file per owner, so that engineers working at the same time never edit
+# ---- round r4 (brief 10.15 to 10.22): one parameter file per work package (cartridge = params_r4_lid, rim, joint, head), so that engineers working at the same time never edit
 # the same file. Each file gives KEY (its block in P, e.g. P["r4_lid"]), R4 (the new values), OVERRIDE (r3 keys of P whose
 # value changes in r4) and SUPERSEDED (labels of check_sources() that r4 changes on purpose, with the reason). Values that
 # are computed from P at import time ABOVE this line (module constants such as GL_CZ) do not follow an OVERRIDE: check.
 import params_r4_head  # noqa: E402
 import params_r4_joint  # noqa: E402
 import params_r4_lid  # noqa: E402
+import params_r4_rim  # noqa: E402
 
-for _m in (params_r4_lid, params_r4_joint, params_r4_head):
+for _m in (params_r4_lid, params_r4_rim, params_r4_joint, params_r4_head):
     P.update(_m.OVERRIDE)
     P[_m.KEY] = _m.R4
     SUPERSEDED.update(_m.SUPERSEDED)
