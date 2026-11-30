@@ -62,7 +62,9 @@ R4 = {
     "pack_r": 67.0,                        # pack dia 134.0 (r3: 69.0)
     "pack_z": (-31.0, -21.0),              # 10 deep; fold tips touch the spokes at z -21.0
     "pleat": (45, 3.0, 0.45),              # pleats, pitch, media thickness (product media 0.6); folds parallel to the 0 degree spoke
-    "pack_pot_w": 2.5,                     # potting ring reaches this far into the pack
+    "pack_pot_w": 2.55,                    # potting ring reaches this far into the pack (r 64.45). r4 corrections: 0.05 past the webs' arc face r 64.5
+                                           # (definition 2.5), so that the potting's edge and the web's face are not one surface (OCC booleans of the
+                                           # lid-placed pack and frame failed on it); the use file's "2.5 mm in from the wall" stays (hand-made, +-0.5)
     "pack_web_notch": (9.0, 3.0),          # three notches in the pack's edge for the webs: width, depth (r4 corrections: the notch's bottom is an arc
                                            # r 64.0, cut along M-X01's arc, so it stands 0.5 off the web's arc face everywhere)
     "pack_notch_pot": (63.5, 11.0),        # potting fills each notch: from r 63.5, 11 wide, full depth, round the web (cart_check F3: the open

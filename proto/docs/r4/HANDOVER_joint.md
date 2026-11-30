@@ -186,3 +186,44 @@ r3 rows that measured hooks, seat ribs, the sponge seal, the 9.0 sleeve, the nut
 The corrections engineer follows `proto/PROTO_BRIEF.md` section **10.37** (nine rulings on F1 to F11 and JP-1 to JP-11) and section **10.36** (where the thicker skin goes). In short: crush ribs locate the two drum halves (F1); the inside of the drum top stays as r3 over the wheel (F2); stop faces 7.5 mm2 or more (F3); plugs that grip (F4); no wall under the process rule except the two listed places (F5); hub without flakes, slits or sharp upright corners; the practice block is M-X10.
 
 Added 22:45 UTC: brief 10.37 has a new item 10 for the check's finding F12 (the column screw heads seen from below through the glass): each pocket is closed by a black printed cap M-F05, pressed in flush.
+
+## 9. Corrections after the independent check and the geometry audit (F-joint, 30 Nov / 1 Dec 2026)
+
+Sources: `joint_check.md` (F1 to F12), `joint_geometry_audit.md` (JP-1 to JP-11), brief 10.36 and 10.37. Files changed:
+`lid_hub_nut.py` (hub only), `puck_drum.py`, `puck_top.py`, `lid_tools.py` (`spanner()` only), `params_r4_joint.py` (block `CORR` and
+the updates under it), `r4_checks_joint.py` (rows `JC-*`, J12b, J15a, J24a corrected). Work scripts and pictures:
+`proto/docs/r4/check/joint_fix/`, `review/r4_png/joint_fix_*.png`. How it was checked: every module built, every part one valid solid;
+`python3 r4_checks_joint.py` (full run with the sweep and the neighbours); `python3 review/r4_tools.py roundtrip lid_hub_nut puck_drum
+puck_top` 19 parts 0 FAILED, plus M-X10 and M-X06a 0 FAILED (`out/r4_roundtrip_joint.txt`); geometry of the hub, pilot sleeve, drum and
+drum top measured with the audit's own tool (`review/geom_tools.analyse_solid`, edges, faces, rays); pictures opened and looked at.
+
+### 9.1 Finding -> what was done -> evidence
+
+| Finding | What was done | Evidence (measured on the solids) |
+|---|---|---|
+| **F1 BLOCKER** drum halves 0.15 free sideways, 0.17 deg in twist | Each of the 4 barrel holes in M-FW01 printed dia 5.60 with 3 crush ribs (class R: 1.0 wide, 0.5 proud, tips on dia 4.60, 0.5 x 45 lead-in) from the pocket floor z 14.5 to the relief under the joint face. The screw still clamps metal only (sleeve 0.40 longer than nylon + flange, J19) | JC-F1a: rib tips r 2.295; interference per side 0.180 to 0.205 nominal on the barrel 5.00 0/-0.05; with MJF +-0.3 on the diameter 0.030 to 0.355 (still grips when printed large; the rib's tip crushes when printed small). JC-F1b: every barrel held by its ribs: free play 0.00 |
+| **F2 BLOCKER** wheel 0.90 from the skin | Brief 10.36 applied: inside of M-T01 back to r3 (the 0.30 relief r 26.2-40.8, flat z 25.56, whole); the top raised 0.3 from the neck's foot (r 31.5) to r 36, out to nothing by r 38; the R3.5 foot round now rises 3.2 (it still meets the neck at z 30.35, under the collar's root round) | J25a (full run): see 9.2. JC-F2: skin 1.59 / 1.58 / 1.55 / 1.54 / 1.42 / 1.22 at r 31.5 / 33 / 35 / 36 / 37 / 38. **Stress (10.37 item 2), the check's strip model scaled by (1.80/1.54)^2: 8.9 to 16.4 MPa under 50 N at the head's top (est.), limit 12: over the limit unless the skin is held near r 43. For the lead (9.4)** |
+| **F3 MAJOR** stop contact 3.0-3.6 mm2 | Lug flanks: R0.3 on the top edges (the whole top contour R0.3), R0.3 on the lower edges from r 55.2 (where the foot's top is flat) to the plan corner; the R1.5 and the 0.6 chamfer are now turned on the outer edges only (they ran round the plan corners onto the flanks). The drum's stop block reaches in to r 54.2 (was 54.6) | JC-F3: 9.4 / 9.4 / 9.4 mm2 per block (rule 7.5); 5 N m on one block: 9.4 MPa (limit 12). J6b: the stop blocks hold |
+| **F4 MAJOR** plugs not held | M-F04 pin: core dia 3.4 x 1.2 with 3 crush ribs (1.0 wide) to dia 4.2, pressed into the plunger hole's threaded top (crests 3.5, M4 roots 4.0); RTV108 under the head at assembly | JC-F4: 0.35 per side into the crests, 0.10 into the roots; 3.03 mm3 pressed in (3 plugs); a pick takes it out |
+| **F5a / JP-5** catches 0.60 | Catches z 7.45-8.45 (1.0 thick); legs moved out to r 39.8-40.9 for the wider rim | JC-F5a 1.00; J18f/J18g: the sleeve passes the catches and hangs on them |
+| **F5b / JP-1** pilot rim 0.40 (BLOCKER by the audit's rule) | Rim r 38.7-39.5 (0.80), flange to r 39.5 | JC-F5b 0.800 |
+| **JP-4** knife edges at the flats | The three flats are notches 6.6 wide to r 38.0 with R1.0 inside corners and square sides: the rim ends square | JC-JP4: 0 knife edges, 0 edges under 0.05 on M-F02 |
+| **F5c** pilot skirt 0.70 | Tube to r 37.1: skirt 0.80 (10.37 item 5c allows it within 2 % of every fresh-air area) | JC-F5b 0.800; J15b annulus entry 12.18 cm2 (-1.9 % of 12.41); J15a 17.42 at r 43; J15c 12.84 |
+| **F5d / JP-6** M-S01 flange 0.60 | Flange 0.80, overall 3.70 (barrel 2.90); pocket floor z 14.5; the stub keeps dia 9.4 up to z 14.2 (cone to 8.4 at z 15.1) so the nylon round the pocket floor stays 1.0 or more (hidden under the seam's lower lip) | JC-F5d 0.80; J19 0.40; J22 0 (nothing in the open seam) |
+| **F5e** hub 0.73 over the spring groove at the ramp run-outs | Ramp and detent cutters cut only the tongue: never the turned body (nor the post, nor the rounds) | JC-F5e 1.04 (the r3 wall; 10.37 item 5f accepts 1.04) |
+| F5f hub 1.04 between the blocks | Accepted by 10.37 item 5f (r3 wall); the definition's "1.2" is to be read 1.04 | - |
+| F5g bellmouth 0.95 (r3) | Not changed: the bellmouth is drawn from params.py `bm` (r3, not this package's file); listed for integration (9.3) | - |
+| **F6 / JP-2** flakes 0.05-0.22 at the lug ends | Lug built as one upper block (post top + lug) with its edges made in a fixed order; the root R1.0's top is inside a sharp flank edge: nothing sticks out | JC-JP3 (no face or edge under 0.03); walls by rays: no flake |
+| **JP-3** slits 0.005-0.04, 34 slivers at the tongue ends | Tongue's clockwise flank is the post's own (16 deg blocks: -8 deg, was -10; the 2 deg carried nothing: detent -1.5 to +0.8 deg, plunger +-2.4 deg); ONE R3.0 round along each clockwise flank, its ends cylinders; tongue end ON the post's face r 51.6; rounds sunk 0.1-0.4 under the floor so they leave it at an angle | JC-JP3: shortest edge 0.034, narrowest face 0.032 (audit: 0.002 / 0.006; 45 edges and 34 faces under 0.05, now 3 and 8). Left on purpose: 6 square ends 0.3 x 0.3 of the lower flank rounds at r 55.2; 2 ends of the post's round above the ramp at r 51.6; 3 creases where a round's tail crosses the relief's kink at r 51.0 |
+| **JP-9** 16 upright sharp inside corners | As JP-3 (the ramp cutter no longer notches the post; no round ends in a plane) | JC-JP9: 0 |
+| **F7** stop block's wall corner sharp | R1.0 upright where each stop face meets the thick wall, z 6.3 up into the beam (added as an exact filler: OCC's fillet refused that 3-round corner); R1.0 under the beam kept | JC-F7 3 of 3; three edges of 0.017 where the filler meets the beam's underside (left) |
+| F8 sleeve on the chimney when set down 1.2 off centre | Nothing to change (10.37 item 9); the cook's page says "set the upper lid down level, then turn" | - |
+| F9 sleeve's rim on the nylon land | Accepted for P1 (10.37 item 6); RTV bed in the rigidity table (9.2); first-fit check for the guide: "the sleeve cannot be moved by hand after the cure" | - |
+| **F10** weak rows | J15a measures the narrow place at r 43 net of every solid; J12b measures under the stop blocks and the thick wall in the openings; J24a states where the spanner rests and fails if not on the flange; new JC rows for every correction | rows in `out/r4_checks_joint.txt` |
+| F11 G1 colour, insert colour | Integration (`part_style.py`, section 5 of this note) | - |
+| **F12 MAJOR** a column screw head seen from below through the glass | **Not changed: for the lead (9.4)** (no ruling in 10.37; the check's fix moves the screw head 1.0 up and breaks the stub's wall rule, see 9.4) | ray test of the check not re-run |
+| JP-7 MJF cracks 0.05-0.25 (lead-in, stub cone) | Not changed (minor; fused when printed) | - |
+| JP-8 tiny edges in the LOCK engraving | Not changed (r3 engraving; minor) | - |
+| **JP-10** stale titles | M-T01's title (inserts, not nuts; inside as r3), M-F02, M-S01, M-F04 titles and notes corrected; this note's section 1 is the first model's record (M-F04 head was 0.6 there: the model has 1.0) | - |
+| **JP-11** M-X08 clash | Practice block is **M-X10** (10.37 item 8): modelled in `puck_drum.practice_block()` (variant, not in the assembly): 20 x 15 x 10, 2 x M3 insert holes 4.0 x 5.0, 2 x M2 insert holes 3.3 x 4.7, plunger hole dia 3.5 through; 2.72 g; order 2 | JC-X10; round trip 0 FAILED |
+| J24 (spanner) | `lid_tools.spanner()`: inner notch steps start 15.5 deg (key) / 12.5 deg clockwise of the block centre, clear of the R3.0 rounds: the plate now lies on the relieved flange (definition 8.3) | J24a: rests at z 2.10, three seats; J24b-d pass |

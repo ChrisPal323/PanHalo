@@ -71,14 +71,20 @@ PARTS = [
       "Try: one rim screw 92125A128 (only this flat-head screw) runs by hand into each of the twelve bosses until its head touches the boss end; a gap "
       "under the head means a short thread: the part goes back. A stiff screw: run it in and out twice with a trace of grease BP-51; never force it. "
       "On the seat ring M-D02 its outside is level with the band's all round (fingernail across the joint)."], GATE_G3),
-    ("M-H01", "hub", "Hub: flange with 3 lugs, sleeve with the M87.6 x 1.5 thread, 12 lock notches", CNC, "CNC turning and milling (thread milled)",
-     "aluminium 6061-T6 bar", "black", "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-H01_hub_r2.step", "drawings/P1_M-H01_hub_r2.pdf"],
-     REMARK_AL % "black" + " Custom thread M87.6 x 1.5 external 6g, pitch diameter reduced by 0.10 before anodising (see drawing); please confirm "
-     "you can thread-mill it. Fitted pair with M-H02: the nut must run on by hand over the full thread after anodising. The six windows between the "
-     "ribs have corner radius R1.5 as modelled (cutter dia 3 or less, 10.7 deep). The spring groove under the flange is turned from below with a "
-     "face-grooving tool (drawing issue B, 29 Nov 2026).",
-     ["Look: black anodise, thread clean and unbruised, 12 notches deburred, 3 lugs; six ribs between well and sleeve with rounded corners, no "
-      "crack where a rib meets the rounded mouth.", "Try: the nut M-H02 runs on by hand over the whole thread."], GATE_G3),
+    ("M-H01", "hub", "Hub (r4): flange with 3 solid twist-lock blocks (lugs 3.0 thick, ball ramps, detent flanks), sleeve with the M87.6 x 1.5 thread, "
+     "12 lock notches, well rim turned to dia 72.50 (pilot register)", CNC, "CNC turning and 3-axis milling (thread milled; dia 6 ball-nose for the R3.0 rounds)",
+     "aluminium 6061-T6 bar dia 120 x 17", "black", "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-H01_hub_r2.step", "drawings/P1_M-H01_hub_r2.pdf"],
+     REMARK_AL % "black" + " THE STEP FILE IS THE ORDER FILE (r4): every edge and round as modelled. Custom thread M87.6 x 1.5 external 6g, pitch "
+     "diameter reduced by 0.10 before anodising (see drawing); please confirm you can thread-mill it. Fitted pair with M-H02: the nut must run on by "
+     "hand over the full thread after anodising. Critical: three lugs 3.00 +-0.05 thick, their undersides 1.60 +-0.05 above the hub top (z 3.70); "
+     "register dia 72.50 0/-0.05 concentric with the thread within 0.05; ball track r 46.3-48.9 Ra 0.8; detent flank 15 +-1 deg. The R3.0 rounds at "
+     "the blocks' feet are what a dia 6 ball-nose leaves; all other inside corners R0.5 or more; lug flank edges R0.3. The six windows between the "
+     "ribs have corner radius R1.5 (cutter dia 3 or less, 10.7 deep). The spring groove under the flange is turned from below with a face-grooving "
+     "tool. Please confirm in the quote that you can hold the lug thickness and the register.",
+     ["Look: black anodise, thread clean and unbruised, 12 notches deburred; three solid blocks (one wider: the key at 90 deg), each with a lug, "
+      "a sloping ramp and a small detent flank on its top; rounded feet; no burr on the lugs' edges.",
+      "Ruler: lugs about 3 thick, about 117 across the lug ends.",
+      "Try: the nut M-H02 runs on by hand over the whole thread; the pilot sleeve M-F02 slides over the turned well rim with no shake you can feel."], GATE_G3),
     ("M-H02", "clamp-nut", "Clamp nut: M87.6 x 1.5 internal, 3 L-slots, 3 lumps M3, 6 posts", CNC, "CNC turning, milling from below, keyseat cutter",
      "aluminium 6061-T6 bar", "black", "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-H02_clamp-nut_r2.step", "drawings/P1_M-H02_clamp-nut_r2.pdf"],
      REMARK_AL % "black" + " Custom thread M87.6 x 1.5 internal 6H plus 0.10 (see drawing). The three L-slots are modelled as the cutters leave them: "
@@ -156,96 +162,138 @@ PARTS = [
      "black", "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-FW05_clamp-ring_r2.step", "drawings/P1_M-FW05_clamp-ring_r2.pdf"],
      REMARK_AL % "black" + " Bore dia 28.4. The countersinks leave a 0.3 land to the outside edge: intended, please do not change (drawing issue B, 29 Nov 2026).",
      ["Look: three pins under the ring, three countersinks on top; flat on the table.", "Try: the pins drop into the wheel's notches."], ""),
-    ("M-S01", "column-sleeve", "Column sleeve dia 5.0 x 9.0, bore 3.2", CNC, "CNC turning", "stainless steel SUS304 (A2)", "metal",
-     "none (as machined)", 6, ["out/step/P1_M-S01_column-sleeve_r2.step", "drawings/P1_M-S01_column-sleeve_r2.pdf"], REMARK_SS,
-     ["Look: ends square and free of burrs; six pieces the same.", "Ruler: about 9 long, about 5 across.",
-      "Try: an M3 screw passes through the bore; the sleeve drops into the lower drum's column hole."], ""),
+    ("M-S01", "column-sleeve", "Column sleeve (r4, flanged): barrel dia 5.00 0/-0.05 x 2.90, flange dia 6.6 x 0.80, bore 3.2, overall 3.70 +-0.03", CNC,
+     "CNC turning", "stainless steel SUS304 (A2)", "metal",
+     "none (as machined)", 6, ["out/step/P1_M-S01_column-sleeve_r2.step", "drawings/P1_M-S01_column-sleeve_r2.pdf"], REMARK_SS +
+     " Barrel dia 5.00 0/-0.05, flange 0.80 +-0.03 thick, overall length 3.70 +-0.03, both ends square to the bore. Six ordered, four used.",
+     ["Look: a short flanged tube, ends square and free of burrs; six pieces the same.", "Ruler: about 3.7 long, about 5 across the barrel.",
+      "Try: an M3 screw passes through the bore; pressed into the lower drum's column hole it is held by the three ribs (it does not drop out)."], ""),
     ("M-S02", "floor-spacer", "Head-floor spacer dia 5.0 x 2.95, bore 3.2", CNC, "CNC turning", "stainless steel SUS304 (A2)", "metal",
      "none (as machined)", 6, ["out/step/P1_M-S02_floor-spacer_r2.step", "drawings/P1_M-S02_floor-spacer_r2.pdf"], REMARK_SS,
      ["Look: ends flat and free of burrs; six pieces the same.", "Ruler: about 3 long, about 5 across.",
       "Try: it drops into a head-floor boss and sits just below the boss top (run a fingernail across: you feel the boss edge, not the spacer)."], ""),
-    ("M-FW01", "lower-drum", "Lower drum: skirt, deck, bellmouth, hooks, seat ribs, guard recess, 3 snap hooks, 4 column stubs", JLC3DP, "MJF", "PA12", "black",
-     "as printed", 2, ["out/step/P1_M-FW01_lower-drum_r2.step"], REMARK_MJF,
-     ["Look: three hooks with their teeth whole; six guard pips; three snap hooks for the inlet sleeve free of the deck (a gap you can see); four "
-      "column holes open; the lower seam lip rounded and unbroken all round.",
-      "Ruler: about 123 across.", "Try: the column sleeves M-S01 drop into the four holes."], ""),
-    ("M-F02", "inlet-sleeve", "Inlet sleeve (fresh-air seal carrier)", JLC3DP, "MJF", "PA12", "black", "as printed", 3,
-     ["out/step/P1_M-F02_inlet-sleeve_r2.step"], REMARK_MJF, ["Look: round, flange flat, no warp.", "Try: snaps under the drum's three snap hooks."], ""),
-    ("M-T01", "drum-top", "Drum top with the neck, a clean collar ring with two lobes holding 4 nuts in closed slots, column heads, pilasters; "
-     "engraved LOCK and arrow", JLC3DP, "MJF", "PA12", "black",
-     "as printed", 2, ["out/step/P1_M-T01_drum-top_r2.step"], REMARK_MJF + " The four collar nut slots are entered from inside the neck's bore and are "
-     "closed below and outside on purpose; LOCK and the arrow are engraved 0.45 deep with 0.8 strokes: please keep them.",
-     ["Look: top skin smooth and unbroken; LOCK and the arrow engraved, reading the right way from the side opposite the USB port; the collar a clean "
-      "ring with two smooth lobes and no hole, pocket or cut-off boss seen from outside or from below; four column nut slots open; three crush ribs "
-      "in the opening.",
-      "Try: an M3 nut slides into each column slot; from inside the neck's bore an M3 nut pushes into each of the four collar slots past a small "
-      "click (two bumps) and stays there when the part is turned over. If the paint marker is to hand, fill LOCK and the arrow and wipe the face."], ""),
+    ("M-FW01", "lower-drum", "Lower drum (r4): skirt, deck, bellmouth, ring beam, 3 claws (feet 3.0, stop blocks, thick walls), 3 plunger bosses, "
+     "3 catches, guard recess, 4 column stubs with ribbed barrel holes", JLC3DP, "MJF", "PA12", "black",
+     "as printed", 2, ["out/step/P1_M-FW01_lower-drum_r2.step"], REMARK_MJF + " The three foot top faces (inside the skirt, under the claws) are "
+     "functional: no support marks, no filler, please keep them flat. Holes dia 3.5 and dia 5.6 and the pockets dia 7.0 free of powder; the small "
+     "ribs inside the dia 5.6 holes are intended (crush ribs): please do not remove or sand them.",
+     ["Look: three claws inside the skirt, each with a flat foot, a solid stop block and a thick wall; three plunger bosses with their holes open; "
+      "three small catches near the centre; four column holes with three thin ribs each; the lower seam lip rounded and unbroken all round.",
+      "Ruler: about 123 across.", "Try: a column sleeve M-S01 pressed into each hole is held by the ribs."], ""),
+    ("M-F02", "pilot-sleeve", "Pilot sleeve (r4, turned): bore dia 72.60 +0.05/0, flange with a 0.8 rim, 3 notches", CNC, "CNC turning and milling (three notches)",
+     "aluminium 6061-T6 bar", "black", "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-F02_pilot-sleeve_r2.step", "drawings/P1_M-F02_pilot-sleeve_r2.pdf"],
+     REMARK_AL % "black" + " Bore dia 72.60 +0.05/0 Ra 1.6, dimensions after anodising, concentric with the flange within 0.05; walls 0.80 "
+     "(skirt over the bore and the rim): please confirm you can hold them. Three notches 6.6 wide to r 38.0 with R1.0 inside corners. Two ordered.",
+     ["Look: a thin black ring with a flange, a low rim on the flange and three notches; bore smooth.", "Ruler: about 79 across the flange.",
+      "Try: it slides over the hub's turned well rim with no shake you can feel."], ""),
+    ("M-F04", "plunger-plugs", "Plunger plugs (r4, new): pin dia 3.4 with 3 crush ribs to dia 4.2, head dia 5.2 x 1.0", JLC3DP, "MJF", "PA12", "black",
+     "as printed", 6, ["out/step/P1_M-F04_plunger-plugs_r2.step"], REMARK_MJF + " Small parts (six pieces): the three ribs on each pin are intended.",
+     ["Look: six small black plugs, each a disc with a short ribbed pin.", "Try: one presses into a plunger hole of the lower drum and needs a pick to come out."], ""),
+    ("M-X10", "practice-block", "Practice block (r4, new): 20 x 15 x 10 with 2 M3 and 2 M2 insert holes and a plunger hole", JLC3DP, "MJF", "PA12", "black",
+     "as printed", 2, ["out/step/P1_M-X10_practice-block_r2.step"], REMARK_MJF + " Print with the drum parts; holes free of powder.",
+     ["Look: a small block with four blind holes on top and one through hole.", "Try: first M3 and M2 heat-set inserts set with the soldering iron; "
+      "one ball plunger screwed into the through hole with a flat screwdriver."], ""),
+    ("M-T01", "drum-top", "Drum top (r4) with the neck, a clean collar ring with two lobes (4 holes for M3 heat-set inserts), 4 round columns with "
+     "insert holes, pilasters; engraved LOCK, arrow and index triangle", JLC3DP, "MJF", "PA12", "black",
+     "as printed", 2, ["out/step/P1_M-T01_drum-top_r2.step"], REMARK_MJF + " Eight blind holes dia 4.0 x 5.0 (four in the column ends, four from the "
+     "collar's top) for heat-set inserts: free of powder, please do not ream. LOCK, the arrow and the small triangle are engraved 0.4-0.45 deep: "
+     "please keep them.",
+     ["Look: top skin smooth and unbroken; LOCK and the arrow engraved, reading the right way from the side opposite the USB port; a small "
+      "triangle near the edge; the collar a clean ring with two smooth lobes; four round columns underneath, each with a clean hole in its end; "
+      "three crush ribs in the opening.",
+      "Try: a heat-set insert 94459A130 sits loosely on each of the eight holes before it is set (it must not drop in). If the paint marker is "
+      "to hand, fill LOCK and the arrow and wipe the face."], ""),
     ("M-FW02", "wheel", "Fan wheel: 11 backward-curved blades with shroud", JLC3DP, "MJF", "PA12", "black", "as printed (printed on its back plate)", 2,
      ["out/step/P1_M-FW02_wheel_r2.step"], REMARK_MJF + " Print standing on its back plate. Thin blades 1.2: please do not remove or thicken.",
      ["Look: 11 blades all whole; shroud lip round and unbroken; six notches in the hub ring.", "Ruler: about 80 across."], ""),
-    ("M-G01", "head-base", "Head base: floor with kidney slots, pocket ribs and stops for the pack, 4 posts with M2 nut slots, a low lip inside the cap's "
-     "skirt, the USB-C port's inner surround; its rounded foot is the only part of it seen", JLC3DP,
-     "MJF", "PA12", "black", "as printed", 2, ["out/step/P1_M-G01_head-base_r2.step"], REMARK_MJF,
-     ["Look: two kidney slots open; four posts with their nut slots; pocket ribs and end stops whole; the lip round the edge unbroken; the bottom "
-      "outer edge rounded.", "Try: the pack lies in the pocket without forcing; an M2 nut slides into each post slot and clicks past its bumps."], ""),
-    ("M-G02", "head-cap", "Head cap: the whole visible head (top with 18 light slits, side wall, rounded top edge, USB-C opening), 4 bosses on the "
-     "board, 3 pockets for the light arcs", JLC3DP, "MJF", "PA12", "black", "as printed", 2, ["out/step/P1_M-G02_head-cap_r2.step"],
-     REMARK_MJF + " The 18 slits are 1.2 wide through a 1.0 web: please keep them open (no powder left in them). The top face and the rounded edge are "
-     "the product's face: please orient the part so that they are not the down-skin, if you can.",
-     ["Look: all 18 slits open (hold it up to a window: light through every one); the top face even, no marks; the USB-C opening a clean rounded slot; "
-      "three pockets inside the top, each with a small corner key and three ribs.",
+    ("M-G01", "head-base", "Head base (hidden but for its foot): foot dia 80 x 2.0 with a 0.5 capillary groove, rim wall, four keys with coned undersides, "
+     "the latch bolt's guide with its printed spring tongue, four posts with M2 insert holes, pack ribs and stops, the USB-C port's closed shroud", JLC3DP,
+     "MJF", "PA12", "black", "as printed", "2 (1 used, 1 spare: brief 10.35 item 7)", ["out/step/P1_M-G01_head-base_r2.step"],
+     REMARK_MJF + " The spring tongue (1.2 x 8 x 20) stands 0.6 from the guide block ON PURPOSE: please keep that slit open (no fused powder). "
+     "The band over the USB-C socket is 0.75 thick (ruled, brief 10.31 item 9); the posts leave 0.82 of nylon beside their insert holes: please "
+     "confirm you can print both. Round r4 (R4_head rev B with the corrections of 30 Nov 2026).",
+     ["Look: one piece; the spring tongue moves when pushed with a toothpick and springs back; four posts with clean holes; four keys whole; "
+      "the foot's groove even all round; the USB-C window clean, no fringe at its top edge.",
+      "Ruler: about 80 across the foot.",
+      "Try: the latch bolt M-G09 drops into its guide from above and slides freely; pushed in with a finger, it springs back out to its stop."], ""),
+    ("M-G09", "latch-bolt", "Latch bolt 5.0 wide x 9.5 high x 6.0 long with a stop lug under its inner end and a chamfered tip (the cap's hard stop)",
+     JLC3DP, "MJF", "PA12", "black", "as printed", "2 (1 used, 1 spare)", ["out/step/P1_M-G09_latch-bolt_r2.step"],
+     REMARK_MJF + " Small part (0.3 g): please keep its chamfers and the lug.",
+     ["Look: a small block with a step under one end and a chamfer on the other.",
+      "Try: it slides in the base's guide without play you can feel and without sticking (sand its two long sides on fine paper laid flat if it sticks)."], ""),
+    ("M-G02", "head-cap", "Head cap: the whole visible head: top plate with the button's conical hole, 45 deg chamfer with three window slots, side wall "
+     "with fine vertical grip grooves, four pads with coned helical pockets, the latch pad with the bolt's slot and the dia 2.0 release pinhole, "
+     "USB-C opening with strap notch and anchor recess", JLC3DP, "MJF", "PA12", "black", "as printed", 2, ["out/step/P1_M-G02_head-cap_r2.step"],
+     REMARK_MJF + " The skin outside the four pockets and the bolt's slot is 0.8 thick ON PURPOSE (brief 10.31 item 1): please confirm you can "
+     "print it. Keep the three window slots, the dia 2.0 pinhole and the grip grooves open. The top face, the chamfer and the side wall are the "
+     "product's face: please do not make them the down-skin. Round r4 (30 Nov 2026).",
+     ["Look: one piece; three window slots open (light through each); the dia 2.0 pinhole in the side wall open (a paper clip passes); the four "
+      "pockets inside the wall whole, none broken through to the outside; the grip grooves even; no button lips under the top (deleted).",
       "Ruler: about 80 across.",
-      "Try: each light arc M-G06 presses into its pocket only one way round and stays when the cap is turned over; the cap goes over the base's lip "
-      "with an even shadow line all round."], ""),
-    ("M-G06", "light-arcs", "Light arcs (diffusers under the light slits), three identical arcs 3.5 wide x 0.85 thick", JLC3DP,
-     "SLA resin (or print at home in PETG, below)", "translucent resin, e.g. JLC3DP's clear or translucent photopolymer (as used before)",
-     "translucent / natural, NOT painted", "as printed; sand the top face lightly (P400) if it comes glossy", "6 (3 used, 3 spare)",
-     ["out/step/P1_M-G06_light-arcs_r2.step"],
-     "Quantity 6 of this one arc (3 per lid). Translucent resin, matte or lightly sanded top face. Thin part: 0.45 over each of the six LED windows, "
-     "0.85 elsewhere; please keep the windows and the cut corner. Support marks on the underside only (the face with the two feet).",
-     ["Look: six shallow windows and two small feet on the underside; one corner cut at 45 deg; the top face plain.",
-      "Try: it presses into a pocket of the cap only with the cut corner at the key, and holds there (turn the cap over: it stays)."], ""),
-    ("M-G07", "usb-cover", "USB-C cover: a soft plug for the port, flush with the head's side, with a strap and a toggle bar that keep it tethered "
-     "inside the head", JLC3DP, "FDM TPU 95A (or print at home, below)", "TPU 95A flexible filament", "black", "as printed", "3 (1 used, 2 spare)",
+      "Try (with the base, bolt, board and tray fitted): the cap drops on in one position only and turns 12 deg counter-clockwise until the bolt "
+      "clicks into its slot; the 1.3 mm hex key pushed into the pinhole lets it turn back."], ""),
+    ("M-G03", "button", "Button: sealed black TPU insert, face dia 12 (0.5 under the head's top), flexing ring 0.45, skirt with a retaining bead "
+     "that snaps under the cap's hole", "home print (FDM), or JLC3DP in a flexible material if it gives an even matt face (brief 10.31 item 3)",
+     "FDM TPU 95A", "TPU 95A flexible filament", "black", "as printed, the seen face smooth", "3 (one of each pad length, R4_head 5)",
+     ["out/step/P1_M-G03_button_r2.step"],
+     "Flexible TPU 95A, black, matt. The ring is 0.45 thick and the bead 0.4 proud ON PURPOSE: please do not thicken them.",
+     ["Look: the face flat and smooth; the bead even all round under the rim.",
+      "Try: pressed into the cap's hole from above it snaps in and sits 0.5 under the top (a ruler across the top does not touch it); it takes a "
+      "deliberate pull with a fingernail to come out (est. 3 to 8 N); pressed, it clicks once."], ""),
+    ("M-G06", "light-tray", "Light tray: white PETG on the head board: hoop, chamber walls, a baffle before each of the 18 LEDs, a perforated floor "
+     "sheet 0.4 with 87 pads that stop the cap's plate, four countersunk lugs", "home print (FDM): not ordered", "FDM, any 0.4 nozzle printer",
+     "PETG, white, opaque", "white", "as printed (floor sheet on the bed, no supports)", "1 (+1 spare)", ["out/step/P1_M-G06_light-tray_r2.step"],
+     "Home print; see the printing notes below.",
+     ["Look: one piece; every window in the floor sheet open; 87 small pads standing; the baffles whole.",
+      "Try: it lies flat on the head board with nothing of the board touching it; the four M2 flat-head screws sit flush in its lugs."], ""),
+    ("M-G08", "window-segments", "Three identical window segments: white PETG bars that form the lit 45 deg chamfer in the cap's three slots, with crush "
+     "ribs on their ends", "home print (FDM): not ordered", "FDM, any 0.4 nozzle printer", "PETG, white, opaque", "white",
+     "as printed", "6 (3 used, 3 spare)", ["out/step/P1_M-G08_window-segments_r2.step"],
+     "Home print; see the printing notes below.",
+     ["Look: three bars, each with two small ribs at each end.",
+      "Try: each presses into a slot of the cap from inside, sits 0.1 under the chamfer's face and stays when the cap is turned over."], ""),
+    ("M-G07", "usb-cover", "USB-C cover: a soft plug for the port, flush with the head's side, tethered by a strap to a flange behind the cap's wall",
+     JLC3DP, "FDM TPU 95A (or print at home, below)", "TPU 95A flexible filament", "black", "as printed", "3 (1 used, 2 spare)",
      ["out/step/P1_M-G07_usb-cover_r2.step"],
-     "FDM TPU 95A, black. Print flat as the file lies: stopper, strap and bar all on the bed, the face that shows outward on top; no supports. "
-     "The strap is 0.45 thick ON PURPOSE (it lies under a USB-C plug in the opening): please print it as two or three layers, do not thicken it. "
-     "Stopper 1.95, toggle bar 1.2.",
-     ["Look: stopper, strap and bar in one piece; the small scallop at the stopper's lower edge.",
-      "Try: push the stopper into the head's USB-C opening with a thumb: it goes in flush and stays; a fingernail in the scallop pulls it out; it "
-      "hangs below the port on its strap, and a USB-C cable goes into the socket."], ""),
-    ("M-G03", "button-cap", "Button cap with 3 tabs", JLC3DP, "MJF", "PA12", "black", "as printed", 3, ["out/step/P1_M-G03_button-cap_r2.step"], REMARK_MJF,
-     ["Look: three tabs whole; flat.",
-      "Ruler [REVIEW R-8]: with the head assembled, lay the ruler's edge across the head cap's top over the button cap: the button cap must not lift "
-      "the ruler (it is meant to sit 0.2 under the head cap). If it does, scrape or sand the button cap's underside at its centre until the ruler lies flat. "
-      "This keeps the head under the 133.0 limit without calipers (a printed cap at +0.3 could otherwise reach 133.13)."], ""),
+     "FDM TPU 95A, black. Print as the file lies (closed shape, the face that shows outward on the side away from the bed); no supports. "
+     "Strap 0.6, flange 0.45 ON PURPOSE: please do not thicken them.",
+     ["Look: stopper, tongue, strap and flange in one piece; the small scallop at the stopper's top edge.",
+      "Try: pushed into the head's USB-C opening with a thumb it goes in flush and stays; a fingernail in the scallop pulls it out; it hangs below "
+      "the port on its strap and a USB-C cable goes into the socket."], ""),
     ("M-F01", "inlet-guard", "Inlet guard dia 73.3 x 0.5 with 511 holes dia 2.4", SHEET, "laser cut", "stainless 304, 0.5 mm", "metal", "deburred", 3,
      ["drawings/P1_M-F01_inlet-guard_r2.dxf", "drawings/P1_M-F01_inlet-guard_r2.pdf"], REMARK_SHEET % "",
      ["Look: every hole cut through, no slag; flat on the table.", "Ruler: about 73 across."], ""),
-    ("M-G05", "spreader-plate", "Spreader plate: a strip 34.8 wide of a dia 73.6 disc, 0.5 thick, with two end-stop notches", SHEET, "laser cut",
-     "aluminium 5052, 0.5 mm", "bright", "deburred", 2,
-     ["drawings/P1_M-G05_spreader-plate_r2.dxf", "drawings/P1_M-G05_spreader-plate_r2.pdf"], REMARK_SHEET % "",
-     ["Look: flat; three notches clean, corners rounded.", "Try: it drops between the head base's pocket ribs, the notches round the end stops."], ""),
+    ("M-G05", "spreader-plate", "Spreader plate: a strip 34.8 wide of a dia 72.4 disc, 0.5 thick, cut back to x -30.5 at the latch bolt's guide, "
+     "with two end-stop notches", SHEET, "laser cut", "aluminium 5052, 0.5 mm", "bright", "deburred", 2,
+     ["drawings/P1_M-G05_spreader-plate_r2.dxf", "drawings/P1_M-G05_spreader-plate_r2.pdf"], REMARK_SHEET % "" + " Drawing issue C (round r4, 30 Nov 2026).",
+     ["Look: flat; the notches clean, corners rounded; one end cut straight across where the bolt's guide stands.",
+      "Try: it drops between the head base's pocket ribs, the notches round the end stops, the straight end clear of the bolt's guide."], ""),
 ]
 HOME_PRINT = {   # brief 10.14 items 1 and 2: parts the founder may print on his own FDM printer (settings est.: a 0.4 nozzle printer)
-    "M-G06": ["File: `proto/cad/p1/out/step/P1_M-G06_light-arcs_r2.step` (one arc, lying on its top face: the feet point up). Print 3, plus spares.",
-              "Material: natural (uncoloured) PETG. Not PLA: the head reaches about 64 C under its rim [E-B7].",
-              "Orientation: as the file lies, the plain top face on the bed (a smooth face towards the slits). No supports (the feet and windows face up).",
-              "Settings (est.): layer 0.1 mm, first layer 0.15; 2 walls; 100 % infill, lines along the arc; nozzle 235-240 C, bed 80 C; slow (25 mm/s). "
-              "The windows are 0.4 deep: a 0.1 layer prints them.",
-              "Light (est.): natural PETG 0.85 thick scatters less than the resin: the slits glow a little brighter over each LED and dimmer between. "
-              "If the spots show, sand the top face with P400 or print a second set at 0.2 layers (more scattering).",
-              "Fit: it should press into the pocket by hand and stay when the cap is turned over; if it is loose, a dab of the same PETG (or nothing: "
-              "the board holds it from below once the cap is on, 0.1 under its feet). Do not glue."],
-    "M-G07": ["File: `proto/cad/p1/out/step/P1_M-G07_usb-cover_r2.step` (lying flat as it prints: the face that shows outward on top).",
+    "M-G06": ["File: `proto/cad/p1/out/step/P1_M-G06_light-tray_r2.step` (as it prints: the floor sheet and the lugs on the bed).",
+              "Material: white, opaque PETG (one spool, purchase line 30). Not PLA: the head reaches about 64 C under its rim [E-B7].",
+              "Orientation: as the file lies; no supports (the walls, baffles and pads stand up from the sheet).",
+              "Settings (est.): layer 0.1 mm (the sheet is 0.4: four layers); 2 walls; 100 % infill; nozzle 235-240 C, bed 80 C; slow (25 mm/s).",
+              "Light: the baffles and the evenness are tuned on the first boards with this print (brief 10.35 item 3); the graded window is the first tuning print."],
+    "M-G08": ["File: `proto/cad/p1/out/step/P1_M-G08_window-segments_r2.step` (one segment). Print 3, plus spares.",
+              "Material: white, opaque PETG (the same spool as the tray).",
+              "Orientation: lying on its long flat inner face; no supports.",
+              "Settings (est.): layer 0.1 mm; 3 walls; 100 % infill; nozzle 235-240 C, bed 80 C; 25 mm/s.",
+              "Fit: each segment presses into its slot from inside the cap; the two ribs at each end hold it (0.07 press). If it is loose, print at "
+              "100.5 % along its length; if it will not go in, scrape the ribs with a knife. Do not glue."],
+    "M-G07": ["File: `proto/cad/p1/out/step/P1_M-G07_usb-cover_r2.step` (the closed shape).",
               "Material: TPU 95A (or 85A-95A), black. A direct-drive extruder is best; a Bowden printer prints 95A slowly.",
-              "Orientation: as the file lies: stopper, strap and bar all flat on the bed, the face that shows outward on top. No supports.",
-              "Settings (est.): layer 0.15 mm (the 0.45 strap is three layers); 3 walls; 100 % infill; nozzle 225-235 C, bed 50 C; 15-20 mm/s; "
-              "retraction off or 0.5 mm; cooling 50 %.",
-              "Fit: the stopper is drawn 0.1 larger a side than the opening so that it stays shut by its own grip. If it falls out, print it at 101 % "
-              "in the bed's two directions (x and y, not the height); if it will not go in, at 99 %.",
-              "Fitting: before the head cap goes on, hold the cap upside down, lay the toggle bar inside it against the wall under the USB-C opening "
-              "and lead the strap and stopper out through the opening; then put the cap on (assembly step 34). Push the stopper in last."],
+              "Orientation: lying on its flange's flat back; no supports.",
+              "Settings (est.): layer 0.15 mm; 3 walls; 100 % infill; nozzle 225-235 C, bed 50 C; 15-20 mm/s; retraction off or 0.5 mm; cooling 50 %.",
+              "Fit: the stopper fills the opening by its own grip. If it falls out, print it at 101 % in x and y; if it will not go in, at 99 %.",
+              "Fitting: before the head cap goes on, hold the cap upside down, lay the flange in its recess inside the wall under the USB-C opening and "
+              "lead the stopper out through the opening; then put the cap on. Push the stopper in last."],
+    "M-G03": ["File: `proto/cad/p1/out/step/P1_M-G03_button_r2.step` (pad bottom z 53.55; print the 53.40 and 53.70 lengths too, R4_head 5).",
+              "Material: TPU 95A, black, matt.",
+              "Orientation: face down on a smooth bed (the seen face is the smooth one); no supports.",
+              "Settings (est.): layer 0.1 mm; 3 walls; 100 % infill; nozzle 225-235 C, bed 50 C; 15 mm/s.",
+              "Fit: press it into the cap's hole from above until the bead snaps under the plate; a film of RTV108 in the seat at final assembly seals it "
+              "(brief 10.40 item 2). Choose the pad length with which it clicks once and does not tick."],
 }
 
 TOOLS = [   # assembly aids of the lower lid (made, not bought; the brief puts no bought tools on the list)

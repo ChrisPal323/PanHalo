@@ -271,7 +271,10 @@ def c10_spoke(a):
     w, wo = C4["c10_spoke_w"]
     w0 = C4["c10_web_r"][0]
     side = c10_spoke_profile().revolve()
-    plan = cq.Workplane("XY").polyline([(20.0, -w / 2), (50.0, -w / 2), (w0, -wo / 2), (68.0, -wo / 2), (68.0, wo / 2), (w0, wo / 2),
+    # the full width 8.0 starts at r 63.9, before the R0.5 root on the web's face (r 64.0 to 64.5), so that the root's sides are the web's
+    # own flanks (r4 corrections: a taper to r 64.5 left 0.01-wide slivers beside the root, row FX-2)
+    xf = w0 - C4["c10_root_R"] - 0.3
+    plan = cq.Workplane("XY").polyline([(20.0, -w / 2), (50.0, -w / 2), (xf, -wo / 2), (68.0, -wo / 2), (68.0, wo / 2), (xf, wo / 2),
                                         (50.0, w / 2), (20.0, w / 2)]).close().extrude(40.0).translate((0, 0, -35.0)).val()
     return rot(side.intersect(plan), a)
 
@@ -464,12 +467,13 @@ def build_pack(frame):
     # the notch's bottom is an arc r 64.0 (cut along M-X01's arc): 0.5 off the web's arc face everywhere (r4 corrections, audit CG-2/3)
     notch = [rot(box(pr - nd - 1.0, pr + 1.0, -nw / 2, nw / 2, z0 - 2.0, z1 + 1.0).cut(cylinder(pr - nd, z0 - 3.0, z1 + 2.0)), a) for a in C4["c10_spoke_ang"]]
     media = cut_all(media, notch)
-    rp = pr - C4["pack_pot_w"]                             # 64.5
+    rp = pr - C4["pack_pot_w"]                             # 64.45
     r_bore = C4["c10_ring_r"][0]
     pot = rect_profile(rp, r_bore - G, z0 + G, z1 - G).revolve()
-    # r4 corrections (cart_check F3): each notch is filled with potting to its bottom and past it, round the web: from r 63.5, 11 wide
+    # r4 corrections (cart_check F3): each notch is filled with potting to its bottom and past it, round the web: from r 63.5, 11 wide.
+    # Each piece is cut by the frame BEFORE the fuse (fusing first and cutting after gave OCC a wrong result: 675 mm3 of frame kept)
     npr, npw = C4["pack_notch_pot"]
-    pot = fuse_all(pot, [rot(box(npr, r_bore - G, -npw / 2, npw / 2, z0 + G, z1 - G), a) for a in C4["c10_spoke_ang"]]).cut(frame)
+    pot = fuse_all(pot.cut(frame), [rot(box(npr, r_bore - G, -npw / 2, npw / 2, z0 + G, z1 - G), a).cut(frame) for a in C4["c10_spoke_ang"]])
     xd, wd, hd = C4["pack_beads_dirty"]
     xc, wc, hc = C4["pack_beads_clean"]
     beads = []
@@ -477,7 +481,11 @@ def build_pack(frame):
         L = sqrt(rp ** 2 - (abs(x) + w / 2) ** 2)
         beads.append(box(x - w / 2, x + w / 2, -L, L, zb0, zb1))
     seal = fuse_all(pot, beads)
-    media = media.cut(frame)
+    # the media inside the potting is the potting's (soaked): cut it there first, so that media and potting only touch when fused
+    # (fusing the overlapping bodies after the r4 corrections gave OCC a pack that overlapped the frame by 221 mm3)
+    env = fuse_all(rect_profile(rp, pr + 1.0, z0 - 2.0, z1 + 2.0).revolve(), [rot(box(npr, pr + 1.0, -npw / 2, npw / 2, z0 - 2.0, z1 + 2.0), a)
+                                                                               for a in C4["c10_spoke_ang"]])
+    media = media.cut(env).cut(frame)
     pack = fuse_all(media, [seal])
     return pack, seal, media
 
@@ -508,7 +516,8 @@ def build(Pp=None, shift=0.0):
                   notes="Chimney dia 70.50 0/-0.05; land dia 137.60 0/-0.05; skirt dia 146.0 0/-0.1; cord groove bottom dia 143.3 +-0.05; "
                         "ledge to the ears' underside +-0.05. Three plug stops 5.5 wide r 29.6-33.75 z 5.75-8.25 at 270/30/150 (they back up the "
                         "cartridge's top grid; no pockets, brief 10.12). r4 (brief 10.32 item 7): chimney top outer edge chamfer 1.0 x 30 deg to the axis "
-                        "(0.58 radial, top land r 33.75 to 34.67), the drum's pilot sleeve finds it.")]
+                        "(0.58 radial, top land r 33.75 to 34.67), the drum's pilot sleeve finds it; chimney bore dia 67.50 +0.10/0 (cart_check F5). r4 corrections "
+                        "(audit CG-1, brief 10.39 item 1): body outer face under the flat dia 143.0 (was 142.4): neck 0.82; roof 0.60 kept (confirm).")]
     variants = {}
     rings = {}
     frames = {"M-C01:cap": cap}                            # own frames (definition angles, no modelling gaps) for STEP and drawings
@@ -541,7 +550,7 @@ def build(Pp=None, shift=0.0):
     stp = "L14"
     parts.append(Part("M-C10", "cartridge-frame", "Replacement filter cartridge frame: ring r 67.2-68.4 (its top the up stop), flange dia 145.0 on the "
                       "basket's ledge, two lip ribs with the groove for G11, two potting beads, three webs and spokes (2.0 x 5.5 at the cup, 8.0 at "
-                      "the ring), cup dia 66.5 with floor grid and 0.6 chamfer, two finger tabs with hook lips", "lid", "MJF",
+                      "the ring), cup dia 66.5 with floor grid and 0.6 chamfer, two finger tabs 2.4 x 20 (arcs, R0.5 root, R0.3 edges) with hook lips", "lid", "MJF",
                       "PA12 (JLC3DP MJF), natural grey, undyed", shape=place(c10), density=P["rho"]["PA12"], asm_step=stp, asm_dir=(0, 0, 1),
                       asm_with="frame", level="real", owner="lid", order=4, rules=dict(wall=1.0, hole=0.0),
                       notes="R4_cartridge.md rev B section 2.1. Order 4 (three cartridges and one to practise on). MJF +-0.3; no closed cavity. "
@@ -557,7 +566,7 @@ def build(Pp=None, shift=0.0):
                       unconfirmed=["G11 sheet hardness (50A to 60A wanted; purchase line 10 does not say) and its drag 7 to 50 N (est.)"]))
     parts.append(Part("BP-05", "pleat-pack", "Pleat pack, potted: 45 pleats at 3.0 of glass-free polypropylene media (first build: Filtrete MPR 1900; "
                       "product: Fibertex Pleatex E-Flow), 10 deep, disc dia 134 with three notches 9 x 3, potted at the edge with DOWSIL 748 "
-                      "(r 64.5 to the ring), four pitch beads (dirty face x +-30, clean face x +-13)", "lid", "BOUGHT",
+                      "(r 64.5 to the ring; each notch filled from r 63.5, 11 wide), four pitch beads (dirty face x +-30, clean face x +-13)", "lid", "BOUGHT",
                       "polypropylene filter media 0.45 (no glass fibre) with DOWSIL 748 potting", shape=place(pack), fixed_mass=19.0,
                       asm_step=stp, asm_with="frame", level="real", owner="lid", bought=True,
                       unconfirmed=["BP-05 media thickness 0.45 and its stiffness at 110 C (R12; est.)", "BP-05 mass 19 g with 12 ml of sealant (est.)"]))

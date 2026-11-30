@@ -36,36 +36,71 @@ nominal stack is unchanged: floor 37.0-38.5, plate 39.0-39.5, pack 39.56-50.06 (
 
 ## Parts
 
-### M-FW01 lower drum (JLC3DP MJF PA12 black, as printed; order 2)
-Skirt, deck, bellmouth (throat r 26.0), seam floor with the lower lip **rounded R0.3** (L-10; was a sharp 60 deg edge), 3 bayonet
-hooks with centring teeth and detents, 3 seat ribs, guard recess r 37.0 with 6 pips, 3 snap hooks for the inlet sleeve (**leg
-1.1 thick, 0.6 clear of the land, catch 0.6 tall with a 0.4 lead-in**, G-6), 4 column stubs dia 8 with holes 5.3 for the steel
-sleeves. Held by the bayonet on the hub's lugs (30 deg clockwise) and 4 x M3 x 12 through the sleeves into the drum top. 26.5 g.
+### M-FW01 lower drum (JLC3DP MJF PA12 black, as printed; order 2) - round r4 (twist-lock package, R4_joint rev B, brief 10.28, 10.32, 10.37)
+**What it is:** the drum's lower half: skirt, deck, bellmouth (throat r 26.0), seam floor with its R0.3 lip (r3 outside, unchanged), and
+the female half of the twist-lock. **Claws (one per hub block, at 90 (key), 205, 330 deg):** an opening (lug width + 4 deg), a lead
+shelf with a 0.8 lead-in, a **foot 3.0 thick** (z 2.3-5.3) that the lug sits on (the hard seat), a **stop block** 8 deg (7.9 at r 56.5)
+from z 5.3 up into the deck whose face meets the lug's stop flank from **r 54.2** outward (contact 9.4 mm2 per block), a thick wall
+2.5 with a 45 deg lead-in, a ring beam under the deck (underside z 8.7, 0.4 over the lug tops) and a rail in each closed arc.
+Rounds: foot root R1.0, R1.0 under the beam at each stop block, **R1.0 upright where each stop face meets the thick wall** (r4
+corrections F7). **Three plunger bosses** dia 6.4 at r 47.6 (face z 4.5, 0.8 over the track) with deck pads dia 11; through hole
+dia 3.5: the ball plunger BP-72 cuts its own M4 thread. **Three rigid catches 1.0 thick** (z 7.45-8.45, legs r 39.8-40.9) hold the
+pilot sleeve. **Four column stubs** (dia 9.4 to z 14.2, cone to dia 8.4 at z 15.1, dia 8.4 to the joint face z 17.0) with pockets
+dia 7.0 from the deck's underside to z 14.5 (screw head and sleeve flange) and **barrel holes dia 5.60 with three crush ribs** (class
+R: 1.0 wide, tips on dia 4.60, 0.5 x 45 lead-in) that grip the steel sleeves' barrels: the two drum halves locate on four steel
+barrels with no play (r4 corrections F1). 32.0 g (r3 26.4).
+**Process and finish:** MJF PA12 black, as printed. The three foot tops are functional: no support marks, no filler, flat within 0.1.
+Holes dia 3.5 and 5.6 and pockets free of powder; the crush ribs are not sanded. **Critical sizes:** foot 3.0 (z 2.3-5.3), ring beam
+underside z 8.7, thick wall r 59.0, stop face from r 54.2, boss face z 4.50, rib tips dia 4.60, pocket floor to joint face 2.50
++0/-0.2. **How it is held:** on the hub by the twist-lock (30 deg clockwise; the plungers click into the detent); to the drum top by
+four M3 x 8 socket head screws 91292A112 (from below, heads 0.1 under the deck) through the flanged sleeves M-S01 into brass inserts.
+**What was checked:** `r4_checks_joint.py` (J2, J4, J5-J12, J17, J19-J22, JC-F1, JC-F3, JC-F5a, JC-F7), the sweep (lowered at 30 deg,
+turned 30 to 0 deg in 1 deg steps, 0 overlap), keying (reachable at 28-32 deg only), STEP round trip.
+
+### M-F04 plunger plugs (JLC3DP MJF PA12 black; order 6, 3 used) - new in r4
+A plug in the top of each plunger hole hides the plunger's end from the exhaust seam: pin core dia 3.4 x 1.2 with **three crush
+ribs to dia 4.2** pressed into the hole's threaded top (0.35 per side into the crests), head dia 5.2 x 1.0 on the boss top; a touch
+of RTV108 under the head once the plunger's setting is final. A pick takes it out. 5.0 from the wheel's swept circle. Checked: JC-F4.
+
+### M-X10 practice block (JLC3DP MJF PA12 black; order 2) - new in r4 (brief 10.37 item 8)
+20 x 15 x 10 with two holes dia 4.0 x 5.0 for the M3 inserts 94459A130, two dia 3.3 x 4.7 for the M2 inserts 94459A120 and one dia
+3.5 through hole for the ball plunger 85015A46: the founder's first try of the soldering iron and of the plunger's self-cut thread,
+before the real parts. Not in the assembly (`puck_drum.practice_block()`). 2.7 g.
 
 ### M-F01 inlet guard (JLCCNC laser-cut 304, 0.5; order 3)
 Disc dia 73.3 with 511 holes dia 2.4 on a 2.9 hex pitch inside r 35.5 (P-6), open area 23.1 cm2. 7.6 g. Unchanged.
 
-### M-F02 inlet sleeve (MJF PA12 black; order 3)
-Flange r 35.8-38.5 stepped to z 9.0 under the guard (P-3), tube to its foot z 5.9 with the sponge ring (r 35.5-37.0)
-on the well rim (brief 10.8). Snaps under the drum's three hooks. 1.2 g. Unchanged.
+### M-F02 pilot sleeve (JLCCNC turning, 6061-T6, black anodise Type II, NO bead blasting; order 2) - round r4 (was the printed inlet sleeve)
+**What it is:** a turned ring that locates the drum sideways on the hub (brief 10.32 item 5): its bore dia **72.60 +0.05/0** (Ra 1.6,
+after anodising) slides over the hub's register dia 72.50 0/-0.05 (0.05 to 0.10 radial, measured 0.050 on the model). Tube r 35.8-
+**37.1 (skirt 0.80)** down to z 1.9; flange r 35.8-39.5 with a **rim 0.80** (r 38.7-39.5) round the drum's land; **three notches 6.6
+wide to r 38.0 with R1.0 inside corners** (they pass the drum's catches; the sleeve is then turned 60 deg and hangs on them). Bedded
+in RTV108 on the drum's land (the bed holds it in use; the rim centres it cold at assembly). 6.7 g. **Critical sizes:** bore 72.60
++0.05/0 concentric with the flange within 0.05; walls 0.80 (CNC aluminium minimum). **Checked:** J18a-g, JC-F5b, JC-JP4 (no
+knife edge), round trip. First-fit check for the guide: after the cure the sleeve cannot be moved by hand.
 
-### M-S01 column sleeve (JLCCNC turning, SUS304, no finish; order 6, 4 used)
-Dia 5.0 x 9.00 +-0.05, bore 3.2. The column screws clamp steel only (brief 10.10 item 7, P-2). 0.83 g each. Unchanged.
+### M-S01 column sleeve (JLCCNC turning, SUS304, no finish; order 6, 4 used) - round r4
+Flanged: barrel dia **5.00 0/-0.05** x 2.90, flange dia 6.6 x **0.80 +-0.03**, bore 3.2, overall **3.70 +-0.03**, ends square,
+deburred. Its flange lies on 0.40 of RTV108 under the pocket floor (z 14.5), its barrel is gripped by the lower drum's crush ribs and
+its top bears on the insert's face at z 17.0: the column screw clamps steel on brass only, even with the nylon printed 0.3 long. 0.43 g each.
 
-### M-T01 drum top with the neck (MJF PA12 black; order 2)
-Crowned skin 1.5 (clean), **R2 at the neck's foot** (was R5: finger room, G-26), cap band and seam roof with the **upper seam lip
-rounded R0.3** (L-10), 4 column heads with M3 nut slots (floor z 18.8, end wall 1.03), column stubs embedded 0.3 in the skin all
-round (G-13), neck dia 56 x 10, 4 pilasters, key 3.0, opening dia 52.4 with 3 crush ribs. 26.7 g.
+### M-T01 drum top with the neck (MJF PA12 black; order 2) - round r4
+Crowned skin 1.5 (clean), cap band and seam roof with the upper seam lip R0.3, neck dia 56 x 10, 4 pilasters, key 3.0, opening dia
+52.4 with 3 crush ribs, the r3 0.30 relief over the fan wheel (r 26.2-40.8, flat z 25.56: **inside as r3**, brief 10.36). r4: **four
+plain round columns dia 8.4** down to the joint face z 17.0 (0.3 chamfer) with blind holes dia 4.0 x 5.0 for the M3 heat-set inserts
+BP-70 (94459A130, set flush with the column ends) and dia 3.4 on to z 23.5 for the screw's tip; **neck foot R3.5** (it rises 3.2 and
+meets the neck where r3 did); **the top raised 0.3 from the neck's foot (r 31.5) to r 36, running out to nothing by r 38** (brief
+10.36: skin 1.54-1.59 there, 1.42 at r 37); **index triangle** 3 mm, 0.4 deep at 60 deg (over the hub's key block when the upper lid
+is set down at its entry angle). Nothing above z 37.0 changes. 28.8 g. Checked: J20-J22, J25, JC-F2, round trip.
 - **Collar (L-1, G-2, brief 10.14 item 3):** one clean ring r 35.2, 1.2 thick on the grip sides (underside z 35.8), running into
   two smooth lobes front and back (bottom z 31.8, flat over |x| <= 20.5, S-blends to |x| = 27.5). R0.5 along the whole lower outer
   edge and R1.0 at the neck, each in one chain; R0.4 on the top edge. Seen from outside or from below: a ring and two lobes, no
   hole, pocket or cut-off boss.
-- **Collar nuts (BP-18, 4 x M3):** each slides in from inside the neck's bore along y into a closed slot 5.8 across flats
-  (z 33.0-35.7) and clicks past two 0.3 bumps, so it stays put before its screw is in. Least nylon round a slot: 1.20 (floor
-  1.20, roof 1.3, outside 1.2 or more). The slot mouths face into the neck's bore: covered by the head floor above and the hat
-  below once assembled. The M3 x 8 screws from the head floor engage as before (puck_checks P2).
-- **Finger room under the head (grip sides +x, -x):** 8 high or more from the head's edge (r 40) in to r 28.5 = **11.5 of the
-  12 mm deep** (the last 0.5 at the neck's face are its R2 foot and R1 root rounds); 10.2 high under the head's rim. Front and
+- **Collar inserts (r4, BP-70, 4 x M3 94459A130; R4_head.md rev B section 7, brief 10.31 item 6):** set from the collar's top (z
+  37.0) into blind holes dia 4.0 x 5.0; the lobes go down to z 30.8 so that 1.20 of nylon stays under each hole (2.25 round it). The
+  head's base is screwed into them from above. The r3 nut slots, bumps and dia 3.5 holes are deleted.
+- **Finger room under the head (grip sides +x, -x):** r4 (brief 10.28 item 5, 10.36): 8 high to r 31.5 and 5 or more to r 28.5,
+  less the 0.3 the raised top takes between r 31.5 and 36. Front and
   back the lobes come down to z 31.8 (the grip sides are where the fingers go).
 - **LOCK and arrow (L-5, G-3):** engraved 0.45 deep (1.05 of skin left), single-line letters with 0.8 strokes (the letter shapes
   of the cartridge cap's LOCK), 4.0 tall, 1.1 apart, at 270 deg on r 46: they read left to right from the cook's side with
@@ -94,71 +129,83 @@ line, the lower one starting with its own round nose 0.2 outside the shroud lip'
 (G-9: no fin, knife edge, sliver or crack). Shroud lip trimmed R 2.70 (P-8): 1.30 to the bellmouth nominal, 0.30 at the worst
 stack; eye 14.17 cm2. 9.4 g.
 
-### M-G01 head base (MJF PA12 black; order 2) (was the head shell)
-Dia 80 foot (z 37.0-38.5, **R1.3 on its bottom edge**, L-10), floor 1.5 with the dia 54 x 0.5 recess cut first so that the
-ribs, stops and bosses stand on its floor (**one body**, G-1, G-10), two kidney slots, 4 floor bosses dia 8 with the M-S02 steel
-spacers, pack pocket 55.0 x 35.5 centred x +6.5 for the Jauch pack (ribs, end stops; the +x ribs run into the lip), 4 posts
-**dia 8** with M2 nut slots (walls 1.0 or more, G-10), a lip r 37.1-38.2 to z 39.2 inside the cap's skirt (0.3 clear, 0.36 under the pack: it closes
-the shadow line to light and sight), and the USB-C port's inner surround: two cheeks beside the socket, a web under it and a 1.1 face plate round the
-socket's mouth (0.3 clear, a slot for the cover's strap), so that only black nylon and the socket's face show in the open port. 9.1 g.
+### Head, round r4 (30 November 2026; R4_head.md and R4_head_light_port.md rev B; brief 10.31, 10.35, 10.38, 10.40; package "head": `puck_head.py`, `params_r4_head.py` P["r4_head"], checks `r4_checks_head.py`)
+The head reads as one black unit with no screw, nut or slit in sight. The hidden base M-G01 is screwed to the drum top's collar; fingers
+lift on its foot. The cap M-G02 drops on in one position only and turns 12 deg counter-clockwise; four keys of the base hook into coned pockets
+of the cap (overlap 1.15) and the latch bolt M-G09 snaps into the cap's slot (the hard stop both ways). To open it (only to change the pack),
+push the 1.3 mm hex key (or an opened paper clip) into the dia 2.0 pinhole on the cook's left and turn the cap clockwise. All values measured
+on the solids (`out/r4_checks_head.txt`); "(est.)" = estimate.
 
-### M-G02 head cap (MJF PA12 black; order 2) (replaces the polycarbonate top ring)
-One printed cup, the whole visible head: top plate z 53.1-54.6 with 18 light slits, side wall r 38.5-40.0 down to z 39.0 (the
-0.5 shadow line above the base's foot), **R2.0 on the outer top edge**, R0.3 at the bore (r 24.2: 0.5 round the button cap) and
-the skirt's edge. Four seat bosses dia 7 on the board (one load path, as the ring's: P-11) with countersinks for the black M2
-screws; three pockets r 34-38 under the slits (ceiling z 53.6: 1.0 of nylon over them under the R2 round) each with three crush
-ribs and a corner key for the light arcs; the USB-C opening. 9.5 g.
+#### M-G01 head base (JLC3DP MJF PA12 black; order 2: one spare for a spoiled insert, brief 10.35 item 7)
+Foot dia 80 x 2.0 (z 36.5-38.5, R1.0 under its outer edge) with a capillary groove r 38.5-39.0 x 0.5 under the cap's wall: the lip outside it
+is 1.0 (HG-5). Floor 1.5 with the dia 54 recess for the sponge disc, two kidney slots, four floor bosses on the collar with the M-S02 spacers,
+pack ribs and stops. Rim wall 1.0 (z to 44.5, r 38.2; r 37.4 where a pad passes; open over the pack's end -33 to +33 deg, where a black skirt
+r 37.2-38.2 to z 39.3 fills the shadow line: F13). Four keys (54.5, 131, 229, 305.5 deg; not symmetric: the cap goes on one way only) to
+r 38.85, undersides a 20 deg cone on a 0.05 mm/deg helix, **R0.5 at their root**. Latch guide r 34.0-37.4, 168-192 deg: a pocket 5.3 wide
+with R0.5 bottom corners, open at the top and the back; its back face is the bolt's outward stop (3.4 thick: HG-1); its outer face cut back
+to r 36.9 where the key's tip passes when the cap is turned open (F2). Spring tongue printed with it: 1.2 x 8 x 20 free, 0.6 from the guide
+(HG-6), rooted in the rim wall, 0.4 preload on the bolt (0.17 to 0.3 N, est.). Four posts dia 8 cut to r 37.4 with M2 insert holes 3.3 x 4.7
+(0.82 of nylon at their flats: ruled 10.31 item 6). USB-C shroud: block solid back to its web (no sealed hollow: HG-2), a window that follows
+the socket's stadium shell 0.15 off all round and 0.05 under the brow, cheeks, web and two fins up to z 50.85 (F3), band 0.75 (ruled) with a
+revolved 0.3 lead-in under the brow (no fin: HG-3). 12.8 g.
 
-**Slits against the LEDs** (LED positions from `pcb/head_board/reports/board_dump.json`; puck_checks P5):
+#### M-G09 latch bolt (new; JLC3DP MJF PA12 black; order 2)
+A plain block 5.0 wide x 9.5 high (z 40.4-49.9), r 33.0 to its tip r 39.0 (0.2 short of the slot's floor), 1.0 x 45 deg chamfer on the tip's
+top edge (the cap's pad pushes it in when the cap is lowered), 0.3 x 45 on its bottom long edges, and a lug under its inner end (r 33.0-34.0,
+to z 38.6) that stops on the guide's back face. Flanks 0.15 from the guide and from the cap's slot. Put in from above before the board; the
+board keeps it in. 0.29 g.
 
-| Group | LEDs (angle) | Slits (angle) | LED centre to slit centre along / across | Light path |
-|---|---|---|---|---|
-| right | D1 330, D2 342, D3 354, D4 6, D5 18, D6 30 | the same | 0.00 / 0.23 | LED 0.8 tall, 0.40 air, 0.45 diffuser, 0.05, slit 1.0 |
-| left | D7 150, D8 162, D9 174, D10 186, D11 198, D12 210 | the same | 0.00 / 0.23 | as above |
-| front (cook) | D13 240, **D14 249**, D15 264, D16 276, D17 288, D18 300 | 240, **252**, 264, 276, 288, 300 | 0.00 / 0.23; **D14: 1.89** / 0.23 | as above; D14's window is 4.7 long |
+#### M-G02 head cap (JLC3DP MJF PA12 black; order 2)
+One cup: plate 1.0 (z 53.6-54.6) with the button's conical hole (r 11.6 to 12.4), 45 deg x 2.2 chamfer with three window slots (+-35 deg at
+0, 180, 270 deg; the back over the port stays dark), wall r 38.5-40.0 down to z 39.0 (an even 0.5 shadow line over the foot), four pads with
+coned helical pockets (skin 0.8 outside: ruled 10.31 item 1; the lip's top relieved from r 37.55 to 38.10 so that the key's root round
+clears it: bearing 0.75 x 8 = 6.0 mm2 a key; pocket corner R0.2, the most the key tip's 0.35 leaves), the latch pad with the bolt's slot
+5.3 wide and **the dia 2.0 release pinhole** at its centre (z 45.15), USB-C opening 13.2 x 7.3 with strap notch and anchor recess, fine
+vertical grip grooves 0.25 deep x 0.7 every 3 deg (z 40-51, where the wall is whole) for a greasy hand (10.35 item 8). The three snap lips
+of r3 under the plate are deleted (HG-4). 9.0 g.
 
-Every slit is 1.2 wide x 5.0 long (round ends) on r 36.33 (r 35.73-36.93); every LED (0603, tangential, at r 36.1) lies under its
-slit's full-width part (1.9 each side of the centre). D14 was moved to 249 deg on the board (DESIGN C-9) and sits at the end of
-the regular slit at 252: it lights its slit from one end (est.: a little brighter at that end). Screws at 45, 135, 225, 315 deg,
-15 deg from the end slits of each group.
+#### M-G03 button (TPU 95A black; home print, or JLC3DP flexible; 3 = one of each pad length)
+Sealed insert pressed into the cap's cone from above: face dia 12 at z 54.1 (0.5 under the top), stiff centre r 0-4.5 (0.5), flexing ring
+0.45 from r 4.5 to 11.0 (HG-7, F5), centre pad 0.15 over the switch, skirt r 11.0-11.6 with a **retaining bead 0.4 proud** whose 45 deg upper
+flank snaps under the plate hole's lower edge (F6); its lower face is flat at z 53.2 because Q4, Q5, Q7 (1.1 tall at most) stand under the
+rim; the hole's cone is the lead-in. Pull to take it out 3 to 8 N (est.); a 30 N press is carried by the cone. RTV108 film in the seat at
+final assembly. 0.30 g.
 
-### M-G06 light arcs (new; JLC3DP SLA translucent resin, or natural PETG printed at home; 3 per lid, order 6)
-Three identical diffusers, 3.5 wide (r 34.45-37.95) x 0.85 thick (z 52.70-53.55) x 72 deg, one per LED group. Six windows in
-the underside over the LEDs leave **0.45 of diffuser over each LED** (and 0.40 of air over the LED's top); 0.85 between. Two
-feet (2 x 2) stand 0.1 over the board so the arc cannot sit on an LED. One corner cut at 45 deg meets a key in the pocket: the
-arc goes in one way only. Held by three crush ribs in its pocket (0.15) before the cap goes on, then trapped between the cap
-(0.05 above) and the board (0.1 below its feet): **clamped in place, not glued.** What it does to the light (est.): a bare slit over
-an LED shows a bright point; the 0.45 resin over the LED and 0.85 beside it spread that point along the slit's 5 mm, so each slit
-reads as a glowing dash; it also closes the slits from inside, so no grease, steam or water gets to the board. Resin scatters
-more than PETG; PETG gives brighter, slightly spottier slits (the order sheet says how to soften it). 0.15 g each.
+#### M-G06 light tray (white PETG, home print; 1 + 1 spare)
+On the board's top face: hoop r 34.5-35.3, chamber walls and end walls, a 5.0 x 0.6 baffle before each of the 18 white LEDs (brief 10.35:
+evenness about 1.9 to 1 on the side segments and 2.9 to 1 on the front, est.), floor strips, four countersunk lugs for the M2 screws, and
+**a perforated floor sheet 0.4** inside the light ring (r 13.0-34.6) with a window 0.4 clear round each of the 85 parts on the board's top
+face (the list is read from the board model: row LP-21), carrying **87 pads dia 2.0** (r 14-30, no pad more than 7.9 mm from the next)
+whose tops stand 0.2 under the cap's plate: the cap's press stop (10.38 item 2). Prints flat, sheet on the bed, no supports. 0.4 from every
+board part. 2.3 g.
 
-### M-G07 USB-C cover (new; TPU 95A black, printed at home or by JLC3DP FDM; order 3)
-A soft stopper that fills the stadium opening (drawn 0.03 small a side; printed 0.1 large a side so that its own grip keeps it
-in), its face following the head's cylinder 0.1 under flush (never proud); a fingernail scallop 6 x 1 x 0.8 in its lower edge;
-a strap 4 x 0.45 x 11 from its lower inner edge to a toggle bar 16 x 2 x 1.2 that lies behind the cap's wall under the opening
-(the bar is wider than the opening: the cover cannot be lost). Open, it hangs on its strap below the port and **a plug of the
-largest overmould (12.35 x 6.5) goes into the socket with nothing in the way** (the strap lies in the 0.5 under the plug).
-Print: flat, the outer face up, no supports (settings in its order sheet). 0.25 g. Fit it last; pull it out before the cap is
-lifted off.
+#### M-G08 window segments (new; white PETG, home print; 3 used + 3 spare)
+Three identical bars in the cap's slots: the lit chamfer. Outer face 0.1 under the chamfer, inner face r 37.8 (even wall 0.68 to 1.81 square
+to the chamfer). Two crush ribs 0.1 proud at each end press on the slot's ends, so a segment stays in when the cap is off (10.38 item 4).
+0.12 g each.
 
-### M-G03 button cap (MJF PA12 black; order 3)
-Dia 47.4 x 1.0 (z 53.4-54.4) on the switch, 3 tabs 2.2 wide reaching r 25.9 under the cap (0.5 free), travel and stops unchanged;
-the tab legs inside r 23.6 (G-12); R0.3 on its top edge. 1.8 g. The ruler check of REVIEW R-8 now reads "across the head cap".
+#### M-G07 USB-C cover (TPU 95A black; JLC3DP FDM or home print; order 3)
+Stopper 13.2 x 7.3 in the opening (0.1 under flush), nail scallop in its top edge, tongue that fills the strap notch, strap 0.6 bent to the
+cap's radius (HG-8) and an anchor flange 8.4 x 0.45 (an arc, F8) in a recess behind the wall: tethered, nothing inside r 38.5. Drawn open it
+is one body hanging on its strap below the port (HG-11); a plug of the largest overmould (12.35 x 6.5) still seats. 0.16 g.
 
-### M-S02 head-floor spacer (JLCCNC turning, SUS304, no finish; order 6, 4 used)
-Dia 5.0 x 2.95 +-0.05, bore 3.2: in the floor bosses on the collar top. 0.27 g each. Unchanged.
+#### M-S02 head-floor spacer (JLCCNC turning, SUS304, no finish; order 6, 4 used)
+Dia 5.0 x 2.95 +-0.05, bore 3.2: in the floor bosses on the collar's inserts, so that the M3 clamp runs through steel. Unchanged.
 
-### M-G05 spreader plate (JLCCNC laser-cut 5052, 0.5; order 2)
-A strip 34.8 wide of a dia 73.6 disc (between the pocket ribs), corners R1.0, two notches from the long edges round the -x end
-stops and an open notch round the +x stop. No web under 0.5 (G-5: the old plate hung on 0.01-0.36 webs at its boss holes, post
-notches and rib slots). 3.2 g.
+#### M-G05 spreader plate (JLCCNC laser-cut 5052, 0.5; order 2; drawing issue C)
+A strip 34.8 wide of a dia 72.4 disc (r3: 73.6; the rim wall steps in to r 36.4 where the pads pass), corners R1.0, two end-stop notches,
+cut back to x -30.5 for |y| < 9.0 where the bolt's guide stands. 3.0 g.
+
+#### Not drawn, on purpose
+The aluminium foil strips under the plate over the light chambers (cut by hand from the tape), the 0.2 edge breaks on the black lines, the
+foil disc under the floor. The "SLIDE" arrow is deleted (10.38 item 4).
 
 ## Bought parts placed in the upper lid
 Motor FlyFishRC Flash 2004 1800KV with its 3 leads into the fan board's push-in terminal (BP-50); the Jauch LP103450JH pack
 with its two 70 mm wires into the head board's push-in terminal J2 (BP-52); one six-wire PicoBlade cable 100 mm (BP-54);
 two 22 AWG supply wires 140 mm (BP-55); sponge seal ring and pilaster pads (BP-42); guard ring, head ring and floor washers
-(BP-57); aerogel disc (BP-56); thermal pad (BP-30); M3 screws, nuts and washers (BP-16, BP-18); M2 screws and nuts (BP-59): **the
-four cap screws M2 x 8 countersunk are black** (black-oxide or black-coated A2; purchase list line for BP-59).
+(BP-57); silicone sponge disc dia 53 x 0.8 (BP-56, replaces the aerogel: brief 10.16 item 1); thermal pad (BP-30); M3 screws, nuts and washers (BP-16, BP-18); in the head, four M2 x 6 flat heads 92125A052
+through the tray and the board (BP-59) into M2 heat-set inserts 94459A120 in the base's posts (BP-71), all hidden under the cap.
 
 ## Boards (released STEP files placed by their outline notes in `boards.py`)
 Head board M-E01 and fan board M-E02, not laid out again (brief 10.14 item 6).

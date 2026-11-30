@@ -2,6 +2,35 @@
 
 **Review (28 November 2026, late; single review, corrections by the reviewer, no second check):** `review/REVIEW.md`. It changes: fan board J5 link plug and J3 wire link modelled (brief 10.13 item 1); M-T01 skin relief 0.30 over the wheel (r 26.2-40.8, flat z 25.56) and crush ribs from z 25.56; pack - wire route and the head board's fitting order (board tilted 60 deg on its back edge); carbon plug = two 67 mm pad discs, coring jig M-X04 not ordered; no M2 nut fall-back on M-FW03; ruler check on the button cap. Open before ordering: motor screw pattern (hat, hub cup), Jauch wire gauge (pack).
 
+## Round r4: twist-lock, fresh-air inlet and drum columns (30 November / 1 December 2026; brief 10.17, 10.18 item 3, 10.28, 10.32, 10.33, 10.36, 10.37; package "joint": `lid_hub_nut.py` (hub, G1), `puck_drum.py`, `puck_top.py`, `lid_tools.spanner()`)
+
+Definition `proto/docs/r4/R4_joint.md` rev B (closed) with `R4_joint_closing.md`; the collar inserts from `R4_head.md` rev B section 7
+(closed) and brief 10.31 item 6. Parameters `params_r4_joint.py` (`P["r4_joint"]`; the r3 keys are not overridden). Checks
+`r4_checks_joint.py` (`out/r4_checks_joint.txt`), hand-over `proto/docs/r4/HANDOVER_joint.md` (section 9: the corrections after
+`joint_check.md` and `joint_geometry_audit.md`). Numbers below are measured on the solids (nominal; mm, cm2).
+
+| Interface | Parts (package) | Numbers |
+|---|---|---|
+| Twist-lock seat | hub M-H01 lugs on the lower drum M-FW01 feet | lug 3.00 (z 5.3-8.3) on foot 3.00 (z 2.3-5.3): the hard seat, 52.7 / 40.2 / 40.2 mm2; lug top to ring beam 0.40; lug end to thick wall 0.50; foot end to post 0.60; turn 30 deg clockwise to lock; can be set down only at 28-32 deg from locked |
+| Stop | lug stop flank (R0.3 edges) on the drum's stop block (from r 54.2, R1.0 at the wall) | 9.4 mm2 per block; 5 N m on one block 9.4 MPa (limit 12) |
+| Detent and down-stop | ball plungers BP-72 (85015A46, data UNCONFIRMED) in the drum's bosses on the hub's tongues | body end 0.0875 over the tongue locked; ball pushed in 0.59 at rest on the 15 deg flank, 0.71 on the track; boss face 0.80 over the track; boss to post 0.80 |
+| Sideways location | hub register (well rim dia 72.50 0/-0.05) in the pilot sleeve M-F02 bore (dia 72.60 +0.05/0) | 0.05 to 0.10 radial (0.050 modelled); skirt end 1.0 over the rib tops; shoulder 0.9 over the well rim |
+| Pilot sleeve in the drum | M-F02 on the drum's land and catches | rim 0.80 round the land r 38.6 (0.10), RTV108 bed; catches 1.0 under the flange (0.05); three notches 6.6 wide pass the catches, then turned 60 deg |
+| Pilot sleeve to the cartridge cap | M-F02 over M-C01's chimney (cartridge package) | 0.55; the chimney's 1.0 x 30 deg lead-in is the cartridge's (brief 10.32 item 7) |
+| Drum halves | lower drum M-FW01 and drum top M-T01: 4 columns at r 51.2 (40, 125, 225, 310 deg) | joint face z 17.0; M3 x 8 SHCS 91292A112 (18-8) from below, head 0.1 under the deck; flanged sleeve M-S01 (flange 0.80 on 0.40 RTV under the pocket floor z 14.5, barrel 5.00 0/-0.05) into a brass insert BP-70 94459A130 flush with the column end: steel on brass only (sleeve 0.40 longer than nylon + flange); the barrels gripped by 3 crush ribs per hole (tips dia 4.60: 0.18 to 0.21 per side nominal, 0.03 to 0.36 with MJF +-0.3): no free play |
+| Drum top to the fan wheel | M-T01 over M-FW02 (puck_fan) | inside of M-T01 as r3 (0.30 relief r 26.2-40.8, flat z 25.56): see row J25a (r3 1.46 nominal) |
+| Drum top to the head | collar of M-T01 under the head's base M-G01 (head package) | collar top z 37.0; 4 x BP-70 94459A130 flush at the collar top at (+-16.0, +-26.5), holes dia 4.0 x 5.0, lobes to z 30.8 (1.20 of nylon under each hole, 2.25 round it); the head's M3 x 8 screws engage 3.64. Top raised 0.3 between r 31.5 and 36 (out by r 38) under the head: finger room 8 high to r 31.5 less 0.3 |
+| Inlet | hub, G1 (black sheet r 50.0-53.7), glass, drum skirt | nothing of hub or drum at r 54-60 below z 2.3; hub 1.42 from the glass outside r 53.7; skirt edge z 0.30 (shadow gap 19.51, under-skirt 18.47 unchanged) |
+| Fresh-air flow | hub, pilot sleeve, drum | under-deck at r 43 (its narrow place) 17.42 (named 17.15); annulus entry beside the sleeve 12.18 (-1.9 % of 12.41, brief 10.37 item 5c); hub annulus 12.84 (-0.4 %) |
+| Hub spanner | M-X06a on the hub | lies on the relieved flange at z 2.10 (three seats), bears 2.0 on the posts' flanks; turned 3 deg it binds; fits one way only |
+| Height | - | unchanged: 127.60 nominal, 132.50 at the worst with the design glass (`python3 params.py`) |
+
+**For the integration engineer (exact changes, also in HANDOVER_joint.md section 5 and 9.3):** `part_style.py`: G1 black sheet, the
+BP-70 inserts brass, M-F02 `pilot-sleeve` black aluminium, M-F04 black PA12, BP-72 steel, M-X10 black PA12; `checks.py` ALLOWED:
+(`M-S01:column-sleeve`, `M-FW01:lower-drum`) crush ribs on the barrels, (`M-F04:plunger-plugs`, `M-FW01:lower-drum`) plug ribs in the
+hole's threaded top; `revision.py` r4: M-X10 new (practice block, order 2); `order.py` / drawings: rows of this package updated by
+F-joint (see HANDOVER_joint.md 9.5).
+
 ## Round r4: cartridge (30 November 2026; brief 10.16, 10.29, 10.32 item 7, 10.34, 10.39; package "cart": `lid_cartridge.py`, `lid_basket.py`, `lid_tools.py`)
 
 Definition `proto/docs/r4/R4_cartridge.md` and `R4_cartridge_use.md` rev B; checks `r4_checks_cart.py` (`out/r4_checks_cart.txt`);

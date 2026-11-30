@@ -102,7 +102,7 @@ stem, and where a stroke's floor meets its downhill side on the sloped face). Th
 | M-D01 | Glass dome, sphere R 172, 3.0 thick, dia 281, hole 92.0 at the inner face | Pan-lid factory, tempered soda-lime | 2 | 528.0 (4.0 mm: 699) | RFQ |
 | M-D02 | Seat ring with the closed band; r4: 12 bays with pads and stop webs, 12 holes countersunk from below, no thread | JLCCNC milling, 6061-T651 plate, clear Type II | 2 | 185.1 | G3 |
 | M-D05 | Top ring, flush with the band; r4: unbroken top face, 12 stadium bosses with blind M3 underneath | JLCCNC milling, 6061-T651 plate 10, clear Type II | 2 | 68.7 | G3 |
-| M-H01 | Hub with the M87.6 x 1.5 thread | JLCCNC turning and milling, 6061-T6, black Type II | 2 | 37.0 | G3 |
+| M-H01 | Hub with the M87.6 x 1.5 thread and three solid twist-lock blocks (r4) | JLCCNC turning and milling, 6061-T6, black Type II | 2 | 36.4 | G3 |
 | M-H02 | Clamp nut with bayonet ring, lumps, posts | JLCCNC turning, milling, keyseat cutter, 6061-T6, black Type II | 2 | 46.9 | G3 |
 | M-C01 | Cartridge cap with chimney, ears, 3 plug stops | JLCCNC turning and milling, 6061-T6, black Type II | 2 | 76.4 | G3 |
 | M-C02 | Nozzle ring 2.0, acetal, bore 137.68: **the first-build ring** | JLCCNC, POM-C | 2 | 8.7 | G3 |
@@ -161,10 +161,22 @@ thread engaged (4.05 least), 0.4 to 0.6 N m with the key's long arm in the screw
 S2 1.6 squeezed to 1.55, out to the wall (the tube's floor); S2b 0.8 shim as a variant file. S3 6 x 4 tube on S2 against the wall,
 drawn as the free circle less the glass pressing into it. S2, S3 and the glass: unchanged.
 
-**M-H01 hub** (`lid_hub_nut.py`). As the skeleton built it (definition 4.3): thread blank at the major diameter, pitch-diameter
-envelope for interference, 12 notches 2.2 x 1.2, spring groove, partial R3 (reading R-1). Probed hub top z 3.70. Since 29 Nov: the six ribs run on into the
-R3 mouth, the six windows carry R1.5 corners, rib underside z -5.8 (hub annulus 12.89 cm2, -0.9 %). Drawing states
-the custom thread (major 87.57 0/-0.24, pitch 86.49 0/-0.16, root 85.76 max) and asks JLCCNC to confirm thread milling.
+**M-H01 hub** (`lid_hub_nut.py`), **round r4** (twist-lock package: R4_joint rev B 2.1, brief 10.28, 10.32, 10.37). JLCCNC turning and
+milling, 6061-T6 bar dia 120 x 17, black anodise Type II 8-15 um, NO bead blasting; order 2. What it is: the r3 sleeve through the glass
+hole with the M87.6 x 1.5 thread (fitted pair with M-H02), relief and spring grooves, well, six ribs (tops now z 0.9) and 12 lock
+notches, plus the male half of the twist-lock: **three solid blocks** at 90 (key, 22 deg), 205 and 330 deg (16 deg). Each block: a
+tongue (the hub top z 3.70 carried out to the post, with the ball ramp 9.4 deg on its counter-clockwise side and the detent flank 15
+deg x 1.5), a post r 51.6-54.0 flush with the base ring's face, and a **lug 3.00 thick** (r 54.0-58.5, z 5.3-8.3; underside 1.60
+over the track = the hard seat on the drum's feet), root R1.0, outer top edge R1.5 and outer lower edge 0.6 x 45 (both turned), plan
+corners R1.0, **R0.3 on the flank edges** (top all round; lower from r 55.2) so that the stop face bears 9.4 mm2. **One R3.0 round**
+along each clockwise flank (tongue and post are one flank) and along each post's counter-clockwise flank, as a dia 6 ball-nose leaves
+them. The top is relieved between the blocks; the base ring's edge r 54.0 has a 0.8 x 45 chamfer (no lip); the well rim is turned to
+**dia 72.50 0/-0.05** as the pilot sleeve's register. 36.4 g. **Critical sizes:** lug 3.00 +-0.05, lug underside 1.60 +-0.05 over the
+hub top, register dia 72.50 0/-0.05 concentric with the thread within 0.05, ball track r 46.3-48.9 Ra 0.8, detent flank 15 +-1 deg,
+the custom thread (major 87.57 0/-0.24, pitch 86.49 0/-0.16, root 85.76 max; thread milling to be confirmed by JLCCNC). **How it is
+held:** clamped to the glass by the nut M-H02 (unchanged). **What was checked:** `r4_checks_joint.py` (J2, J4, J9-J11, J13-J15, J24,
+JC-F3, JC-F5e, JC-JP3, JC-JP9: no upright sharp inside corner, no flake or slit; the narrowest face left is 0.032), sweep, keying, STEP
+round trip. The r4 corrections (F3, F5e, F6, JP-2, JP-3, JP-9) are listed in `proto/docs/r4/HANDOVER_joint.md` section 9.
 
 **M-H02 clamp nut.** Definition 4.4 with two corrections (L-1, L-2): spokes 3.0 wide carried on to r 48.7 and joined to the
 underside outboard of r 43.95 (under the hub's sleeve their top stays z -8.0, 1.0 from the hub); each lump's hole continues up
@@ -174,7 +186,8 @@ L-slots (entry 25/145/265, locked 45/165/285, floor -10.8, roof -9.2, dip -11.1 
 the chamfered corner; three sight notches. Since 29 Nov the L-slots are the volumes the dia 6 x 1.6 keyseat cutter and an R1.1 end mill sweep (ends R3.0, not square), the spokes end on the ring's flat top and the sight notches end round. Modelled locked, turned on 5 deg (RL-5). Checked: [L2], [L4], [L5], nut to hub 0.12
 on the pitch envelopes at every glass, thread 3.43 to 4.41 turns.
 
-**G1, S7, G2, G6, BP-50(lid).** G1 r 50 to 54 squeezed 1.5 under the flange; S7 2 x 3 tube squeezed 1.3 in the spring groove; G2
+**G1, S7, G2, G6, BP-50(lid).** G1 (r4: cut from **black** silicone sheet 1.6, 60 Shore A, 200 C, r 50.0 to **53.7**, so that no pale
+edge shows in the inlet; brief 10.32 item 4) squeezed 1.5 under the flange; S7 2 x 3 tube squeezed 1.3 in the spring groove; G2
 0.8 squeezed 0.75 between glass and nut (template D); G6 band on the collar (RL-2), 0.23 from the smallest hole at every glass;
 one M3 x 6 dog-point screw (1.5 key from below), tip 0.125 under the notch roof.
 

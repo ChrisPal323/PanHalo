@@ -1,13 +1,13 @@
-J1-M-H01  ok     M-H01 hub: valid, 1 solid(s) for qty 1, 36.50 g                        1                  limit valid; 1 solid (or qty identical pieces)
+J1-M-H01  ok     M-H01 hub: valid, 1 solid(s) for qty 1, 36.43 g                        1                  limit valid; 1 solid (or qty identical pieces)
 J1-G1     ok     G1 hub-gasket: valid, 1 solid(s) for qty 1, 1.95 g                     1                  limit valid; 1 solid (or qty identical pieces)
-J1-M-FW01 ok     M-FW01 lower-drum: valid, 1 solid(s) for qty 1, 31.93 g                1                  limit valid; 1 solid (or qty identical pieces)
-J1-M-F02  ok     M-F02 pilot-sleeve: valid, 1 solid(s) for qty 1, 5.82 g                1                  limit valid; 1 solid (or qty identical pieces)
+J1-M-FW01 ok     M-FW01 lower-drum: valid, 1 solid(s) for qty 1, 31.99 g                1                  limit valid; 1 solid (or qty identical pieces)
+J1-M-F02  ok     M-F02 pilot-sleeve: valid, 1 solid(s) for qty 1, 6.70 g                1                  limit valid; 1 solid (or qty identical pieces)
 J1-BP-57  ok     BP-57 guard-ring: valid, 1 solid(s) for qty 1, 0.09 g                  1                  limit valid; 1 solid (or qty identical pieces)
 J1-BP-72  ok     BP-72 ball-plungers: valid, 3 solid(s) for qty 3, 2.40 g               3                  limit valid; 1 solid (or qty identical pieces)
-J1-M-F04  ok     M-F04 plunger-plugs: valid, 3 solid(s) for qty 3, 0.07 g               3                  limit valid; 1 solid (or qty identical pieces)
-J1-M-S01  ok     M-S01 column-sleeve: valid, 4 solid(s) for qty 4, 1.64 g               4                  limit valid; 1 solid (or qty identical pieces)
+J1-M-F04  ok     M-F04 plunger-plugs: valid, 3 solid(s) for qty 3, 0.10 g               3                  limit valid; 1 solid (or qty identical pieces)
+J1-M-S01  ok     M-S01 column-sleeve: valid, 4 solid(s) for qty 4, 1.73 g               4                  limit valid; 1 solid (or qty identical pieces)
 J1-BP-16  ok     BP-16 column-screws: valid, 4 solid(s) for qty 4, 3.81 g               4                  limit valid; 1 solid (or qty identical pieces)
-J1-M-T01  ok     M-T01 drum-top: valid, 1 solid(s) for qty 1, 29.30 g                   1                  limit valid; 1 solid (or qty identical pieces)
+J1-M-T01  ok     M-T01 drum-top: valid, 1 solid(s) for qty 1, 28.77 g                   1                  limit valid; 1 solid (or qty identical pieces)
 J1-BP-70  ok     BP-70 column-inserts: valid, 4 solid(s) for qty 4, 1.72 g              4                  limit valid; 1 solid (or qty identical pieces)
 J1-BP-70  ok     BP-70 collar-inserts: valid, 4 solid(s) for qty 4, 1.72 g              4                  limit valid; 1 solid (or qty identical pieces)
 J2a       ok     lug thickness at r 57.0 (key block)                                    3.0                limit 3.00 +-0.02
@@ -17,7 +17,7 @@ J2d       ok     lead shelf thickness at r 58.0                                 
 J2e       ok     post thickness (r 51.6 to 54.0) at z 4.5                               2.4                limit 2.40 +-0.02
 J2f       ok     thick wall at z 6.8 beside the key lug (r 59.0 to 61.5)                2.5                limit 2.50 +-0.02
 J2g       ok     stop block thickness along the circle at r 56.5, z 7.0                 7.8889             limit 7.9 (8 deg)
-J4a       ok     seat: foot top under the lug undersides, total area (lugs moved 0.05 d 133.1007           limit 3 x 40 = 120 mm2 or more
+J4a       ok     seat: foot top under the lug undersides, total area (lugs moved 0.05 d 138.6567           limit 3 x 40 = 120 mm2 or more
 J4b       ok     seat band: radial overlap of the foot's flat top and the lug's flat un 2.74               limit 2.7 or more  [foot chamfer 0.6 inside, lug chamfer 0.6 outside]
 J9a       ok     lug top to ring beam (key block, r 57.5)                               0.4                limit 0.40 +-0.02
 J9b       ok     lug end r 58.5 to thick wall r 59.0 (z 6.8)                            0.5                limit 0.50 +-0.02
@@ -30,59 +30,47 @@ J18a      ok     pilot bore to the register, locked: least distance (radial clea
 J18b      ok     pilot skirt's end over the rib tops (z 1.9 - 0.9)                      1.0                limit 1.0
 J18c      ok     pilot shoulder over the hub's well rim top (z 4.6 - 3.7)               0.9                limit 0.9
 J18d      ok     pilot bore length over the register (bore z 1.9-4.6, register z 0.9-3. 1.8                limit 1.8  [of which 0.9 full cylinder after the 0.4 and 0.5 chamfers]
-J18e      ok     sleeve outside radius below its flange                                 37.0               limit 37.0 or less (annulus entry 12.41 cm2 kept)
+J18e      ok     sleeve outside radius below its flange (skirt 0.80, brief 10.37 item 5 37.1               limit 37.1 or less (annulus entry within 2 % of 12.41 cm2)
 J18f      ok     pilot sleeve with its flats at the catches, pushed up into place: over 0.0                limit <= 0.02 mm3
-J18g      ok     control: sleeve in its locked turn pulled down 0.8: it hangs on the ca 5.6372             limit > 0.02 mm3
+J18g      ok     control: sleeve in its locked turn pulled down 0.8: it hangs on the ca 10.648             limit > 0.02 mm3
 J19       ok     column sleeve longer than the nylon under it plus flange: 3.70 - (17.0 0.4                limit 0.40 +-0.02
 J20a      ok     screw tip against the insert's end (z)                                 0.0                limit 0 or more (whole insert engaged)
 J20b      ok     screw tip short of the hole's end z 23.5                               2.2                limit 0.5 or more
 J21       ok     screw head under flush in its pocket (deck underside z 10.2 to head en 0.1                limit 0.1 (head sunk)
-J21b      ok     screws and sleeves against the drum halves and each other              0.0                limit <= 0.02 mm3
+J21b      ok     screws and sleeves against the drum halves and each other (the sleeves 0.0                limit <= 0.02 mm3
 J21d      ok     inserts in the column holes: nylon displaced by the knurl (insert OD 4 68.2888            limit <= 82.3 mm3 (pi/4 (OD^2 - hole^2) x 4.3 x 4: the melt-in, allowed)
 J21e      ok     screw shank in the insert's bore (thread not drawn: bore at the minor  38.7999            limit allowed: the engaged thread  [38.8 mm3 = the thread's flanks]
 J21c      ok     key path dia 2.5 straight up into each pocket (z 0 to the head)        0.0                limit 0 (clear)
-J22       ok     columns and stubs between r 55.47 and the seam entry r 55.87 where the 0.0                limit 0 (0.4 or more inside)  [below z 15.2 the stub's cone (dia 9.4 at z 13.4) stands under the lower lip, in the fan chamber: not seen from the seam]
+J22       ok     columns and stubs between r 55.47 and the seam entry r 55.87 where the 0.0                limit 0 (0.4 or more inside)  [below z 15.2 the stub's cone (dia 9.4 up to z 14.2, r4 corrections) stands under the lower lip, in the fan chamber: not seen from the seam]
 J12a      ok     lowest point of the drum's features inside r 60 (not the skirt)        2.3                limit 2.30 or higher
-J12b      ok     stop blocks and thick wall: lowest point (feet and shelves at z 2.3 ar 2.3                limit 4.3 or higher for walls (lead-in from 4.3)
+J12b      ok     under the stop blocks below z 5.3 (mm3); thick wall's lowest point in  0.000 mm3; z 4.40  limit 0; 4.30 (its 45 deg lead-in) or higher
 J13a      ok     anything of hub or drum at r 54.0 to 60 below z 2.3 except the skirt ( 0                  limit 0 mm3
 J13b      ok     G1 outer radius (black sheet; its colour is set in part_style.py by in 53.7               limit 53.7
 J14       ok     hub faces outside r 53.7 to the glass (no slit)                        1.4195             limit 1.0 or more
 J17       ok     skirt inner corner (60.0, 2.3) to the nearest point of the hub, betwee 6.5188             limit 6.3 or more
-J15a      ok     under-deck channel at r 42 on the solids (2 pi r h)                    22.3129            limit 17.15 -2 %
-J15b      ok     annulus entry beside the sleeve (pi (42^2 - r_sleeve^2))               12.4093            limit 12.41 -2 %
+J15a      ok     under-deck channel at r 43 (its narrow place), net of every solid, on  17.4239            limit 17.15 -2 % (check: 17.40 before the corrections)
+J15b      ok     annulus entry beside the sleeve (pi (42^2 - r_sleeve^2))               12.1765            limit 12.41 -2 %
 J15c      ok     hub annulus at z -3 on the solid (ring less ribs and corner radii)     12.8449            limit 12.89 -2 %
 J15d      ok     drum skirt edge z (shadow gap 19.51 and under-skirt 18.47 depend on it 0.3                limit 0.30
-J23a      ok     column stubs to the wheel's swept tip circle (r 40.00)                 6.5                limit 6.5 expected (6.0 or more)
-J23b      ok     plunger bosses with plugs to the wheel's swept tip circle              4.4                limit 4.4 expected (4.0 or more)
-J25a      FAILED drum top (skin 1.8 from r 28 to 36) to the fan wheel, least distance,  0.904              limit 0.3 + 1.10 worst stack = 1.40 or more for 0.3 at the worst  [r3 relief gave 1.46 nominal; brief 10.32 item 3: the 1.8 skin takes 0.3 (est.) of it]
+J23       ok     fan wheel not built (puck_fan not in this run)                         -                  limit pending  [run without --quick]
 J25b      ok     drum top's highest point (collar top; nothing above z 37.0 changes)    37.0               limit 37.00
 J28       ok     balls are full spheres: volume of the three free balls; the modelled b 24.544 mm3; z 3.577 limit 24.544 mm3; z 3.577
-J24a      ok     hub spanner lies flat: underside z (three equal seats)                 3.6998             limit on the relieved flange (definition 8.3)  [rests at z 3.70 on the tops of the R3.0 rounds beside the tongues' clockwise flanks, not on the flange: see HANDOVER 4.5]
+J24a      FAILED hub spanner lies flat: underside z, and where it rests (r of the touch z 3.70; r 48.0-51.2 limit on the relieved flange (definition 8.3), three equal seats  [volume on the flange (r 48-54) moved 0.05 down: 0.0000 mm3]
 J24b      ok     spanner bears on the block flanks (post and lug), height               2.0                limit 2.0
-J24c      ok     spanner turned 3 deg either way overlaps the blocks                    42.1363            limit > 0
-J24d      ok     spanner fits one way only: turned 115-125 or 235-245 deg it overlaps   62.5874            limit > 0
-J5        ok     sweep: drum with pilot sleeve, plugs, column sleeves and screws lowere 0.0                limit <= 0.02 mm3 at every step
-J5b       ok     plunger bodies, 30 to 0 deg in 1 deg steps at the locked height; and 3 0.0                limit <= 0.02 mm3  [locked height 0.0000, 0.4 down 0.0000]
-J6a       ok     control: locked drum lifted 1.0 (the feet hold)                        184.9303           limit > 0.02 mm3
-J6b       ok     control: locked drum turned 2 deg further clockwise (the stop blocks h 57.1693            limit > 0.02 mm3
-J6c       ok     control: locked drum pushed down 0.6 (ring beam on the lug tops at 0.4 4.8467             limit > 0.02 mm3
-J10b-1    ok     free balls (true spheres, 0.8 proud) to the hub, 30 to 16 deg, locked  0.6909             limit 0.65 or more
-J10b-2    ok     the same, drum 0.4 lower                                               0.3067             limit 0.25 or more
-J10c      ok     plunger bodies and bosses to the hub, 30 to 16 deg, drum 0.75 lower    0.0                limit <= 0.02 mm3
-J11       ok     ball (true sphere) at its rest place on the detent flank: pushed in    0.5904             limit 0.59 +-0.02
-J11b      ok     ball pushed in on the flat track (drum 2 deg short of locked; track fr 0.7125             limit 0.71 +-0.02
-J7        ok     keying: angles (deg from locked) where the drum can stand down; of the 0-32, 125-149, 248-267; reach 28-32 limit reachable at 28 to 32 only
-J8        ok     keying: the key block alone against the claws, angles reachable by low 28-32              limit 28 to 32 only  [5 angles]
-JN-M-H01:hub ok     overlap with every other part built (43 parts of lid_hub_nut, puck_dru 0.0                limit <= 0.02 mm3
-JN-G1:hub-gasket ok     overlap with every other part built (43 parts of lid_hub_nut, puck_dru 0.0                limit <= 0.02 mm3
-JN-M-FW01:lower-drum ok     overlap with every other part built (43 parts of lid_hub_nut, puck_dru 0.0                limit <= 0.02 mm3
-JN-M-F02:pilot-sleeve ok     overlap with every other part built (43 parts of lid_hub_nut, puck_dru 0.0                limit <= 0.02 mm3
-JN-BP-57:guard-ring ok     overlap with every other part built (43 parts of lid_hub_nut, puck_dru 0.0                limit <= 0.02 mm3
-JN-BP-72:ball-plungers ok     overlap with every other part built (43 parts of lid_hub_nut, puck_dru 0.0                limit <= 0.02 mm3
-JN-M-F04:plunger-plugs ok     overlap with every other part built (43 parts of lid_hub_nut, puck_dru 0.0                limit <= 0.02 mm3
-JN-M-S01:column-sleeve ok     overlap with every other part built (43 parts of lid_hub_nut, puck_dru 0.0                limit <= 0.02 mm3
-JN-BP-16:column-screws ok     overlap with every other part built (43 parts of lid_hub_nut, puck_dru 0.0                limit <= 0.02 mm3
-JN-M-T01:drum-top ok     overlap with every other part built (43 parts of lid_hub_nut, puck_dru 0.0                limit <= 0.02 mm3  [M-T02:hat 0.43 mm3 allowed (the drum top's three crush ribs (class R, 0.4 proud) on the hat's flange: as r3 (0.425 mm3))]
-JN-BP-70:column-inserts ok     overlap with every other part built (43 parts of lid_hub_nut, puck_dru 0.0                limit <= 0.02 mm3
-JN-BP-70:collar-inserts ok     overlap with every other part built (43 parts of lid_hub_nut, puck_dru 0.0                limit <= 0.02 mm3  [BP-16:collar-screws 33.79 mm3 allowed (the head's collar screw in its insert (thread not drawn))]
-r4 checks joint: 87 rows, 1 FAILED
+J24c      ok     spanner turned 3 deg either way overlaps the blocks                    43.8958            limit > 0
+J24d      FAILED spanner fits one way only: turned 115-125 or 235-245 deg it overlaps   0.0                limit > 0
+JC-F1a    ok     crush ribs in the barrel holes: rib tips' radius (largest of 4 holes); r 2.295; 0.180-0.205 limit 0.15 or more nominal, so that it still grips with the ribs printed 0.3 large on the diameter  [with MJF +-0.3 on the diameter: 0.030 to 0.355 per side (the 1.0 x 0.5 rib's tip crushes, the 1.4 stub wall does not)]
+JC-F1b    ok     each column's barrel held by its ribs (common volume per column, least 0.994              limit > 0 at every column (play 0.00)  [check F1 measured 0.15 free sideways and 0.17 deg free turn before]
+JC-F3     ok     stop block on the lug's stop flank: contact area per block (drum turne 9.4 / 9.4 / 9.4 mm2 limit 7.5 or more each (brief 10.37 item 3)  [5 N m on one block: 9.4 MPa (88.5 N); check F3 measured 3.0-3.6 mm2 before]
+JC-F7     ok     stop block's wall corner rounded R1.0: material 0.3 from the stop face 0.0000 mm3 (least of 3) limit > 0 at all three
+JC-F4     ok     plunger plugs: pin ribs dia 4.2 in the hole's crests dia 3.5 (M4 roots 0.350 per side; 3.03 mm3 limit 0.2 or more per side into the crests; > 0 mm3  [a pick takes it out; RTV108 under the head (assembly)]
+JC-F5a    ok     the drum's catches for the pilot sleeve: thickness (r 38.8, 60 deg)    1.0                limit 1.00 (MJF wall 1.0; were 0.60)
+JC-F5b    ok     pilot sleeve: rim wall (z 9.8) and skirt wall over the bore (z 3.0)    0.800; 0.800       limit 0.80 each (CNC_AL 0.8; were 0.40 and 0.70)
+JC-JP4    ok     pilot sleeve: knife edges (convex edges sharper than 30 deg) and edges 0; 0               limit 0; 0 (notches with R1.0 corners and square ends)
+JC-F5d    ok     column sleeve M-S01: flange thickness (r 3.0 from its axis)            0.8                limit 0.80 (CNC steel 0.8; was 0.60)
+JC-F5e    ok     hub over the spring groove at the ramps' run-outs (r 46.7, +12 to +13. 1.0445             limit 0.80 or more (CNC_AL; check F5 measured 0.73)
+JC-JP9    ok     hub: upright inside corners without a radius (a cutter cannot make the 0                  limit 0 (brief 10.37 item 7)
+JC-JP3    ok     hub: shortest edge; narrowest face (audit: slits 0.005, flakes 0.05, 4 0.0343 (3 under 0.05); 0.0324 (8 under 0.05) limit nothing under 0.03 (the r3 audit class G-15)  [left on purpose: 6 square ends 0.3 x 0.3 of the lug's lower flank rounds at r 55.2; 2 ends of the post's round above the ramp at r 51.6; 3 creases where a round's tail crosses the relief's kink at r 51.0]
+JC-X10    ok     practice block M-X10 (brief 10.37 item 8): valid, one solid, mass      True, 1, 2.72 g    limit valid, 1
+JC-F2     ok     drum top's skin thickness r 31.5 / 33 / 35 / 36 / 37 / 38 (inside r3,  1.59 / 1.58 / 1.55 / 1.54 / 1.42 / 1.22 limit r3 + 0.3 from the neck's foot to r 36 (brief 10.36)  [skin stress under 50 N at the head's top (check's strip model scaled by (1.80 / 1.54)^2): 8.8 to 16.3 MPa (est.), limit 12: FOR THE LEAD]
+r4 checks joint: 75 rows, 2 FAILED

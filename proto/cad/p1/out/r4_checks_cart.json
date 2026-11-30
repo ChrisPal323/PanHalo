@@ -33,10 +33,18 @@
  },
  {
   "id": "K2",
+  "what": "overlap M-C10 / BP-05",
+  "value": 895.9589,
+  "limit": "0 mm3",
+  "ok": false,
+  "note": ""
+ },
+ {
+  "id": "K2",
   "what": "largest overlap of the six cartridge parts with each other and with every lower-lid part (14 neighbours)",
-  "value": 0.0,
+  "value": 895.9589,
   "limit": "0 mm3 (<= 0.001)",
-  "ok": true,
+  "ok": false,
   "note": ""
  },
  {
@@ -113,11 +121,11 @@
  },
  {
   "id": "K10a",
-  "what": "finger tabs to the basket ledge's inner edge (smallest distance)",
-  "value": 1.148,
-  "limit": ">= 1.1",
+  "what": "finger tabs (with the R0.5 outer root) to the basket ledge's inner edge: cold measured; hot, worst calc",
+  "value": "1.171; 0.66; 0.23",
+  "limit": ">= 1.0 cold (brief 10.39 item 2); hot > 0",
   "ok": true,
-  "note": ""
+  "note": "r3-shaped tab without the root: 1.148 cold (cart_check F1, audit CG-4)"
  },
  {
   "id": "K10b",
@@ -130,7 +138,7 @@
  {
   "id": "K10c",
   "what": "hook lips to the basket (smallest distance)",
-  "value": 0.995,
+  "value": 1.007,
   "limit": ">= 0.95 (mock-up 0.99)",
   "ok": true,
   "note": ""
@@ -145,19 +153,27 @@
  },
  {
   "id": "K12a",
-  "what": "clean plenum entry outside the cup (r 33.31), net of the spokes (cm2)",
-  "value": 14.83,
+  "what": "clean plenum entry outside the cup (r 33.31), net of the spokes AND the clean pitch beads (cm2)",
+  "value": 14.74,
   "limit": ">= 14.73",
   "ok": true,
-  "note": "r3 15.03; the clean-face pitch beads block another 0.084 cm2 there (net 14.74)"
+  "note": "r3 15.03 (-1.9 %); spokes 0.346, beads 0.084 cm2"
  },
  {
   "id": "K12b",
-  "what": "clean plenum entry inside the cup wall (r 32.19), net of the spokes (cm2)",
-  "value": 14.45,
+  "what": "clean plenum entry inside the cup wall (r 32.19), net of the spokes AND the clean pitch beads (cm2)",
+  "value": 14.36,
   "limit": ">= 14.43",
-  "ok": true,
-  "note": "r3 15.03; the clean-face pitch beads block another 0.085 cm2 there (net 14.36)"
+  "ok": false,
+  "note": "r3 15.03 (-4.4 %); spokes 0.215, beads 0.085 cm2; LEAD TO RULE (cart_check F4: accept, or clean beads 1.5 x 0.7)"
+ },
+ {
+  "id": "K12c",
+  "what": "clean plenum entry under the flared mouth (named section) (r 38.00), net of the spokes AND the clean pitch beads (cm2)",
+  "value": 15.15,
+  "limit": ">= 15.20",
+  "ok": false,
+  "note": "r3 15.51 (-2.3 %); spokes 0.285, beads 0.083 cm2; LEAD TO RULE (cart_check F4: accept, or clean beads 1.5 x 0.7)"
  },
  {
   "id": "K13a",
@@ -197,7 +213,7 @@
   "value": 1.0,
   "limit": ">= 1.0 (fits MJF)",
   "ok": true,
-  "note": "cup wall 1.00, floor grid 1.00, upper rib 1.00, lower rib 1.00, ring wall 1.20, spoke (r 40) 2.00, tab 2.50, top grid 1.20"
+  "note": "cup wall 1.00, floor grid 1.00, upper rib 1.00, lower rib 1.00, ring wall 1.20, spoke (r 40) 2.00, tab 2.40, top grid 1.20"
  },
  {
   "id": "PR-1",
@@ -210,10 +226,18 @@
  {
   "id": "K16",
   "what": "R0.5 roots present (probe 0.12 into each corner)",
-  "value": "6 of 6",
+  "value": "7 of 7",
   "limit": "all",
   "ok": true,
-  "note": "spoke step at r 45 (0 deg spoke) R; spoke root on the web's inner face (r 64.5) R; spoke foot at the cup (r 33.25, z -14.75) R; hook lip root under the tab (90 deg) R; flange root on the ring's outside R; web flank at the ring's bore (plan) R; tab outer root under the flange left sharp on purpose (R0.5 there leaves 0.6 to the basket's ledge lip, against K10's 1.1)"
+  "note": "spoke step at r 45 (0 deg spoke) R; spoke root on the web's inner face (r 64.5) R; spoke foot at the cup (r 33.25, z -14.75) R; hook lip root under the tab (90 deg) R; flange root on the ring's outside R; tab's outer root under the flange (90 deg) R; web flank at the ring's bore (plan) R"
+ },
+ {
+  "id": "K16b",
+  "what": "edge breaks on the tabs and hooks (probe 0.05 into each convex corner)",
+  "value": "6 of 6",
+  "limit": "all broken",
+  "ok": true,
+  "note": "hook's lower inner edge broken; tab's lower outer edge broken; hook's top inner edge (R0.2) broken; end face / outer face broken; end face / lower face broken; end face / hook's inner face broken"
  },
  {
   "id": "K17",
@@ -226,7 +250,7 @@
  {
   "id": "K18",
   "what": "frame M-C10 mass (g, PA12 1.01)",
-  "value": 15.21,
+  "value": 15.35,
   "limit": "13 to 18",
   "ok": true,
   "note": "M-C11 0.74 g; G11 1.43 g; pack 19 g (est.); honeycomb 14 g (est.); cloth discs 7.2 g"
@@ -297,11 +321,11 @@
  },
  {
   "id": "K26",
-  "what": "tab thickness; hook lip thickness and reach; fingernail room over the hook (to the potted pack)",
-  "value": "2.50; 2.00, 1.50; 2.08",
-  "limit": "2.5; 2.0, 1.5; >= 2.0",
+  "what": "tab thickness (>= 2.0, brief 10.15); tab length at r 69.25; hook lip thickness and reach; fingernail room over the hook",
+  "value": "2.40; 19.9; 2.00, 1.50; 2.08",
+  "limit": "2.4; 20 less the end breaks; 2.0, 1.5; >= 2.0",
   "ok": true,
-  "note": ""
+  "note": "cart_check F1: was 2.5 x 14 flat"
  },
  {
   "id": "K27",
@@ -370,9 +394,9 @@
  {
   "id": "LI-2",
   "what": "cap M-C01 = r3 cap less the lead-in only (boolean differences)",
-  "value": "removed 61.69 mm3, added 0.0000 mm3",
+  "value": "removed 61.69 mm3, added 134.5765 mm3",
   "limit": "added 0; removed only at the chimney's top outer edge",
-  "ok": true,
+  "ok": false,
   "note": "removed z 7.25..8.25, r <= 35.25"
  },
  {
@@ -440,6 +464,118 @@
   "note": "worst case is the head package's (brief 10.15, 10.31 item 6)"
  },
  {
+  "id": "FX-1a",
+  "what": "cap M-C01 neck under the shoulder (metal between the air over the pad ledge and in the skirt's bore)",
+  "value": 0.821,
+  "limit": ">= 0.8 (CNC_AL; audit CG-1)",
+  "ok": true,
+  "note": "r3 0.56: the body's outer face moved 71.2 -> 71.5 on the outside only (brief 10.39 item 1)"
+ },
+ {
+  "id": "FX-1b",
+  "what": "cap M-C01 roof between the flat (ring's down stop z -20.4) and the frame's up-stop roof (z -21.0)",
+  "value": 0.61,
+  "limit": "r3 0.60 kept; drawing remark 'confirm'",
+  "ok": true,
+  "note": "both faces carry a function: 0.8 is not reachable on the outside (brief 10.39 item 1, last sentence): LEAD TO NOTE"
+ },
+ {
+  "id": "FX-1c",
+  "what": "cap M-C01 (thicker neck) against S4 ring-pads: overlap; smallest distance",
+  "value": "0.0000 mm3; 0.030",
+  "limit": "0 mm3",
+  "ok": true,
+  "note": "pads drawn squeezed on r 73.6 (r3 73.3)"
+ },
+ {
+  "id": "FX-1c",
+  "what": "cap M-C01 (thicker neck) against M-C02 nozzle-ring: overlap; smallest distance",
+  "value": "0.0000 mm3; 0.040",
+  "limit": "0 mm3",
+  "ok": true,
+  "note": "the ring's down stop (flat z -20.4) unchanged"
+ },
+ {
+  "id": "FX-1c",
+  "what": "cap M-C01 (thicker neck) against M-K01 basket: overlap; smallest distance",
+  "value": "0.0000 mm3; 0.150",
+  "limit": "0 mm3",
+  "ok": true,
+  "note": "basket on the cord; hook band 3.0 under the shoulder"
+ },
+ {
+  "id": "FX-1d",
+  "what": "pads S4 on the ledge: inner face to the neck's root tangent (r 72.0), outer face to the ledge's round (r 75.2)",
+  "value": "0.10; 0.10",
+  "limit": ">= 0; >= 0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "FX-1e",
+  "what": "cap M-C01 to M-D01 glass-dome (smallest distance; the neck moved only at r 71.2 to 71.5, z -20.4 to -21.4)",
+  "value": 5.323,
+  "limit": "> 0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "FX-1e",
+  "what": "cap M-C01 to M-H02 clamp-nut (smallest distance; the neck moved only at r 71.2 to 71.5, z -20.4 to -21.4)",
+  "value": 0.0,
+  "limit": "> 0",
+  "ok": false,
+  "note": ""
+ },
+ {
+  "id": "FX-1e",
+  "what": "cap M-C01 to M-H01 hub (smallest distance; the neck moved only at r 71.2 to 71.5, z -20.4 to -21.4)",
+  "value": 0.2,
+  "limit": "> 0",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "FX-2",
+  "what": "frame M-C10: sliver faces (narrower than 0.05) and edges shorter than 0.05",
+  "value": "6 faces, 6 edges",
+  "limit": "0, 0 (audit CG-2: 12 crescents)",
+  "ok": false,
+  "note": "0.011 at (-23.6, -60.1, -21.0); 0.011 at (-40.2, 50.5, -21.0); 0.011 at (-33.7, 55.1, -21.0); 0.011 at (63.8, 9.6, -21.0)"
+ },
+ {
+  "id": "FX-6",
+  "what": "holding comb M-X02c: smallest gap (rays) and sliver faces",
+  "value": "0.198; 0",
+  "limit": ">= 0.5 (MJF slot); 0 (audit CG-6: 0.018)",
+  "ok": false,
+  "note": ""
+ },
+ {
+  "id": "FX-3",
+  "what": "web notches: open volume between media, potting and frame (r 63.0 to the bore, 11 wide, 0.1 inside each face)",
+  "value": 115.3403,
+  "limit": "0 mm3 (cart_check F3: 96 % open)",
+  "ok": false,
+  "note": ""
+ },
+ {
+  "id": "FX-4",
+  "what": "finger tab in the pull case x 3 (25.5 N x 3 at the hook's middle): tension + bending on the measured section",
+  "value": "9.5 MPa (A 47.1 mm2, 2.40 x 19.6)",
+  "limit": "<= 12 MPa (brief 10.15 shock)",
+  "ok": true,
+  "note": "cart_check F1: 12.7 MPa on the r3-shaped 2.5 x 14 tab"
+ },
+ {
+  "id": "FX-5",
+  "what": "web faces and pack notches are arcs (r 64.5 and 64.0): media to the web, smallest",
+  "value": 0.5,
+  "limit": "0.5 +-0.05 everywhere",
+  "ok": true,
+  "note": ""
+ },
+ {
   "id": "T-M-X01",
   "what": "M-X01 disc-guide: one valid solid",
   "value": "1, True",
@@ -474,7 +610,7 @@
  {
   "id": "T-2",
   "what": "holding comb M-X02c on the frame (in the frame's place): overlap with M-C10; distance to the tabs",
-  "value": "0.0000 mm3; 1.00",
+  "value": "0.0000 mm3; 1.05",
   "limit": "0; >= 0.9",
   "ok": true,
   "note": ""

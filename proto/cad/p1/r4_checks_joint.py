@@ -480,7 +480,7 @@ def corrections_rows(R, pn, hub, drum, top, slv):
         inside = common_volume(drum, cq.Solid.makeSphere(0.02, V(*polar_xy(58.9, w0 - degrees_(0.30 / 58.9)), 7.5), Z, -90, 90, 360))
         f7.append(inside)
     R.add("JC-F7", "stop block's wall corner rounded R1.0: material 0.3 from the stop face at r 58.9, z 7.5 (a sharp corner leaves air there)",
-          "%.4f mm3 (least of 3)" % min(f7), "> 0 at all three", min(f7) > 1e-6)
+          "%d of 3" % sum(1 for v in f7 if v > 1e-6), "3 of 3", all(v > 1e-6 for v in f7))
     # F4: the plugs grip
     pl = pn["M-F04"].shape
     pb = pl.BoundingBox()

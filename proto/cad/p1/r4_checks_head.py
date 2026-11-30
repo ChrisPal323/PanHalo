@@ -1,6 +1,9 @@
 """PanHalo P1, round r4: the head package's check rows (R4_head.md 10.3 HEAD-M.., R4_head_light_port.md C3 LP-..), measured on
-the built solids of puck_head (with boards, puck_top, harness as neighbours). Run:  python3 r4_checks_head.py  [--quick]
---quick skips the cap's sweep (HEAD-M04/M05/M29/M30). Writes out/r4_checks_head.txt and .json.
+the built solids of puck_head (with boards, puck_top, harness as neighbours), with one row for every finding of the
+independent check (head_check.md F1-F15) and the geometry audit (head_geometry_audit.md HG-1..HG-15) that the corrections
+answered (row ids HEAD-F.. and HEAD-HG..), so that they cannot come back. Run:  python3 r4_checks_head.py  [--quick]
+--quick skips the cap's sweep (HEAD-M04/M05) and runs the port's ray test on a 0.4 grid instead of 0.2.
+Writes out/r4_checks_head.txt and .json.
 """
 import os
 import sys
@@ -37,11 +40,123 @@ def z_up(shape, r, ang, z_lo, z_hi):
     return c.BoundingBox().zmax if c.Volume() > 1e-9 else None
 
 
+# ---- ray test of the open USB port (LP-16; adapted from the independent check's vh_rays.py part A): lines on a grid over the
+# opening's outer plane (y 40.6), from 25 directions into the head; the first solid met is counted
+from collections import Counter  # noqa: E402
+from OCP.IntCurvesFace import IntCurvesFace_ShapeIntersector  # noqa: E402
+from OCP.gp import gp_Dir, gp_Lin, gp_Pnt  # noqa: E402
+import math as _m  # noqa: E402
+
+
+
+def ray_prep(shapes):
+    XS = []
+    for n, s in shapes:
+        X = IntCurvesFace_ShapeIntersector(); X.Load(s.wrapped, 1e-6)
+        bb = s.BoundingBox()
+        XS.append((n, X, (bb.xmin - 0.05, bb.xmax + 0.05, bb.ymin - 0.05, bb.ymax + 0.05, bb.zmin - 0.05, bb.zmax + 0.05)))
+    return XS
+
+
+def box_hit(p, d, b):
+    tmin, tmax = 0.0, 1e9
+    for i in range(3):
+        lo, hi = b[2 * i], b[2 * i + 1]
+        if abs(d[i]) < 1e-12:
+            if p[i] < lo or p[i] > hi:
+                return False
+        else:
+            t1, t2 = (lo - p[i]) / d[i], (hi - p[i]) / d[i]
+            if t1 > t2:
+                t1, t2 = t2, t1
+            tmin, tmax = max(tmin, t1), min(tmax, t2)
+            if tmin > tmax:
+                return False
+    return True
+
+
+def first_hit(XS, p, d, tmin=1e-3):
+    best = (1e9, None)
+    ln = gp_Lin(gp_Pnt(*p), gp_Dir(*d))
+    for n, X, b in XS:
+        if not box_hit(p, d, b):
+            continue
+        X.Perform(ln, tmin, best[0])
+        if X.IsDone():
+            for i in range(1, X.NbPnt() + 1):
+                w = X.WParameter(i)
+                if tmin < w < best[0]:
+                    best = (w, n)
+    return best
+
+
+def port_rays(XS, step=0.2, els=(0, 30, -30, 60, -60), azs=(0, 30, -30, 60, -60), allowed=("cap", "base", "J4", "outside", "nothing")):
+    tot = Counter(); bad = []
+    for el in els:
+        for az in azs:
+            a, e = _m.radians(az), _m.radians(el)
+            d = (_m.sin(a) * _m.cos(e), -_m.cos(a) * _m.cos(e), -_m.sin(e))
+            nx = int(round(6.8 / step)); nz = int(round(10.2 / step))
+            for ix in range(-nx, nx + 1):
+                for iz in range(0, nz + 1):
+                    x, z = step * ix, 42.9 + step * iz
+                    q = (x, 40.6, z)
+                    p = (q[0] - 30 * d[0], q[1] - 30 * d[1], q[2] - 30 * d[2])
+                    w, n = first_hit(XS, p, d)
+                    if n is None:
+                        key = "nothing"
+                    elif w < 29.0:
+                        key = "outside"
+                    else:
+                        key = n
+                    tot[key] += 1
+                    if not (key.startswith(allowed) or "J4" in key or "drum-top" in key):
+                        hp = (p[0] + w * d[0], p[1] + w * d[1], p[2] + w * d[2])
+                        bad.append((el, az, key, tuple(round(v, 2) for v in q), tuple(round(v, 2) for v in hp)))
+    return tot, bad
+
+
+def r_out(shape, ang, z, r_lo, r_hi, w=0.02, h=0.02):
+    """Largest radius in [r_lo, r_hi] where shape has material on the ray at angle ang, height z (bisection on thin prisms)."""
+    def has(r0, r1):
+        p = box(r0, r1, -w / 2, w / 2, z - h / 2, z + h / 2).rotate(O, Z, ang)
+        return shape.intersect(p).Volume() > 1e-10
+    if not has(r_lo, r_hi):
+        return None
+    lo, hi = r_lo, r_hi
+    for _ in range(18):
+        m = 0.5 * (lo + hi)
+        if has(m, r_hi):
+            lo = m
+        else:
+            hi = m
+    return 0.5 * (lo + hi)
+
+
+def r_in(shape, ang, z, r_lo, r_hi, w=0.02, h=0.02):
+    """Smallest radius in [r_lo, r_hi] where shape has material on the ray at angle ang, height z."""
+    def has(r0, r1):
+        p = box(r0, r1, -w / 2, w / 2, z - h / 2, z + h / 2).rotate(O, Z, ang)
+        return shape.intersect(p).Volume() > 1e-10
+    if not has(r_lo, r_hi):
+        return None
+    lo, hi = r_lo, r_hi
+    for _ in range(18):
+        m = 0.5 * (lo + hi)
+        if has(r_lo, m):
+            hi = m
+        else:
+            lo = m
+    return 0.5 * (lo + hi)
+
+
 def run(quick=False):
+    import math
     T = Rows("head")
     parts, D = build(["puck_head", "boards", "puck_top", "harness"])
     by = {"%s:%s" % (p.pn, p.name): p for p in parts}
     g = lambda k: by[k].shape  # noqa: E731
+    X = R["fix"]
     cap, base, bolt, btn = g("M-G02:head-cap"), g("M-G01:head-base"), g("M-G09:latch-bolt"), g("M-G03:button")
     tray, segs, cover = g("M-G06:light-tray"), g("M-G08:window-segments"), g("M-G07:usb-cover")
     hb = by["M-E01:head-board"] if "M-E01:head-board" in by else next(p for p in parts if p.name == "head-board")
@@ -55,14 +170,15 @@ def run(quick=False):
     SW1 = next(s for n, s in comps if "SW1" in n)
     bolt_in = PH.build_bolt(R["bolt_travel"])
     turning = [cap, btn, segs, cover]
+    tongue_zone = sector(31.0, 33.6, 41.0, 50.0, 192.0, 34.0)                    # the free tongue's place beside the bolt's inner end (preload)
 
     # ---- height and envelope
     zt = cap.BoundingBox().zmax
-    T.add("HEAD-M01", "head top z (cap)", zt, "54.60 +-0.01", abs(zt - 54.6) <= 0.01, "127.60 above the seat plane")
+    T.add("HEAD-M01", "head top z (cap)", zt, "54.60 +-0.01", abs(zt - 54.6) <= 0.01, "127.60 above the seat plane; python3 params.py: 127.60 nominal")
     v = common_volume(cap, cylinder(R["pass_r"] - 0.005, 30, 51.9))
     T.add("HEAD-M02", "cap material inside r 37.70 below z 51.9 (mm3)", v, "0", v < TOL)
-    vb = sum(common_volume(base, ring(R["post_trim_r"] + 0.005, 41, 38.55, 51.9).intersect(sector(30, 41, 30, 56, a, 16.0))) for a in (45, 135, 225, 315))
-    T.add("HEAD-M03a", "posts: base material outside r 37.40 (+-8 deg round each post, z 38.55-51.9) (mm3)", vb, "0", vb < TOL, "rim wall to r 38.2 and keys to r 38.85 by design")
+    vb = sum(common_volume(base, ring(R["post_trim_r"] + 0.005, 41, 38.55, 51.9).intersect(sector(30, 41, 30, 56, a, 6.0))) for a in (45, 135, 225, 315))
+    T.add("HEAD-M03a", "posts: base material outside r 37.40 (+-3 deg round each post: the keys start 3.5 deg away) (mm3)", vb, "0", vb < TOL, "F14: window narrowed (it took in the keys)")
     vt = common_volume(tray, ring(38.2 + 0.005, 41, 51.9, 56))
     T.add("HEAD-M03b", "tray material outside r 38.20 (mm3)", vt, "0", vt < TOL)
 
@@ -70,7 +186,10 @@ def run(quick=False):
     head_keys = [k for k in by if by[k].owner == "puck" and k.split(":")[0] in ("M-G01", "M-G02", "M-G03", "M-G05", "M-G06", "M-G07", "M-G08", "M-G09", "M-S02",
                                                                               "BP-16", "BP-52", "BP-56", "BP-57", "BP-59", "BP-71")]
     neigh = [k for k in by if k.split(":")[0] in ("M-T01", "BP-70") or by[k].name in ("pack-wires", "supply-wires", "head-cable")]
-    worst, pairs = 0.0, []
+    by_design = {frozenset(("M-G01:head-base", "M-G09:latch-bolt")): (10.0, 18.0, "tongue preload 0.4 x 5.0 x 8.0"),
+                 frozenset(("M-G02:head-cap", "M-G08:window-segments")): (0.05, 0.40, "segment crush ribs 0.07 into the slot ends"),
+                 frozenset(("M-G02:head-cap", "M-G03:button")): (0.0, 0.01, "button's cone press")}
+    worst, pairs, design = 0.0, [], []
     ks = head_keys + neigh
     for i, a in enumerate(ks):
         for b in ks[i + 1:]:
@@ -78,12 +197,20 @@ def run(quick=False):
                 continue
             pa, pb = by[a].shape, by[b].shape
             v = common_volume(pa, pb)
-            ok_pair = v < 0.01 or {a.split(":")[0], b.split(":")[0]} in ({"BP-71", "M-G01"}, {"BP-59", "BP-71"}, {"BP-16", "BP-70"}, {"BP-16", "M-S02"})
-            if not ok_pair:
+            pn = {a.split(":")[0], b.split(":")[0]}
+            if pn in ({"BP-71", "M-G01"}, {"BP-59", "BP-71"}, {"BP-16", "BP-70"}, {"BP-16", "M-S02"}):
+                continue
+            bd = by_design.get(frozenset((a, b)))
+            if bd:
+                design.append("%s/%s %.3f (%s)" % (a.split(":")[0], b.split(":")[0], v, bd[2]))
+                if not (bd[0] <= v <= bd[1]):
+                    pairs.append("%s/%s %.3f outside %.2f-%.2f" % (a, b, v, bd[0], bd[1]))
+                continue
+            if v >= 0.01:
                 pairs.append("%s/%s %.3f" % (a, b, v))
                 worst = max(worst, v)
-    T.add("HEAD-OV1", "overlap between head parts and with drum top, collar inserts, wires (mm3; screws in inserts excepted)", worst, "0",
-          not pairs, "; ".join(pairs[:6]))
+    T.add("HEAD-OV1", "overlap between head parts and with drum top, collar inserts, wires (mm3; screws in inserts and the by-design presses excepted)", worst, "0",
+          not pairs, "; ".join(pairs[:6]) if pairs else "by design: " + "; ".join(design))
     worst_c, wn = 0.0, ""
     for k in head_keys:
         for n, s in comps:
@@ -93,16 +220,19 @@ def run(quick=False):
     T.add("HEAD-OV2", "overlap of head parts with every board component (mm3)", worst_c, "0", worst_c < 0.01, wn)
     vpcb = max(common_volume(by[k].shape, s) for k in head_keys if not k.startswith("BP-59") for s in pcb) if pcb else 0.0
     T.add("HEAD-OV3", "overlap of head parts with the bare board (screws excepted) (mm3)", vpcb, "0", vpcb < 0.01)
+    vw_ = common_volume(base, g("BP-55:supply-wires"))
+    T.add("HEAD-F11b", "supply wire '+' to the shroud's cheek (mm3 / smallest distance)", "%.3f / %.3f" % (vw_, min_distance(base, g("BP-55:supply-wires"))), "0 / > 0",
+          vw_ < TOL, "the +x cheek starts at y 29.1, behind the wire's entry into J3 (10.38 item 6)")
 
     # ---- closure
     for K in R["key_deg"]:
-        rk = z_down(base, 37.75, K, 44.0, 40.0)
+        rk = z_down(base, 38.15, K, 44.0, 40.0)
         rt = z_down(base, R["key_tip_r"] - 0.02, K, 44.0, 40.0)
-        lip = z_up(cap, 37.75, K, 39.5, 43.5)
-        T.add("HEAD-M33/%g" % K, "key underside drop root (r 37.75) to tip (r 38.83) / cone angle (deg)", (rk - rt) if rk and rt else -1,
-              "0.39 +-0.03 over 1.08 mm (20 deg)", rk is not None and rt is not None and abs((rk - rt) - 1.08 * PH.T20) < 0.03,
-              "%.2f deg" % degrees(__import__("math").atan((rk - rt) / 1.08)) if rk and rt else "")
-        T.add("HEAD-M07/%g" % K, "locked: key underside to lip top at r 37.75, key centre (mm)", (rk - lip) if rk and lip else -1, "0.00 to 0.03",
+        lip = z_up(cap, 38.15, K, 39.5, 43.5)
+        T.add("HEAD-M33/%g" % K, "key underside drop r 38.15 to the tip r 38.83 / cone angle (deg)", (rk - rt) if rk and rt else -1,
+              "0.25 +-0.03 over 0.68 mm (20 deg)", rk is not None and rt is not None and abs((rk - rt) - 0.68 * PH.T20) < 0.03,
+              "%.2f deg" % degrees(math.atan((rk - rt) / 0.68)) if rk and rt else "")
+        T.add("HEAD-M07/%g" % K, "locked: key underside to lip top at r 38.15 (bearing band), key centre (mm)", (rk - lip) if rk and lip else -1, "0.00 to 0.03",
               rk is not None and lip is not None and -0.005 <= rk - lip <= 0.03)
         sl = sector(37.0, 41.0, 39.0, 50.0, K, 2 * PH.KW + 1)
         d = min_distance(cap.intersect(sl), base.intersect(sl))
@@ -110,30 +240,68 @@ def run(quick=False):
         skin_ok = common_volume(cap, sector(39.2 + 0.005, 39.995, 42.5, 49.0, K + 6.0, 20.0))
         full = sector(39.2 + 0.005, 39.995, 42.5, 49.0, K + 6.0, 20.0).Volume()
         T.add("HEAD-M08/%g" % K, "skin 0.80 outside the pocket whole (share of r 39.2-40.0 that is nylon)", skin_ok / full, "1.00", skin_ok / full > 0.999)
-    T.add("HEAD-M06", "hooked overlap: key tip r 38.85 - pad inner face r 37.70 (on the solids: key reaches / pad starts)",
-          R["key_tip_r"] - R["pad_r_in"], "1.15 +-0.02", True, "radii read from the solids' bounding sections below")
-    # wrong way round: cap turned 180 deg, lowered home at the entry angle
-    vw = common_volume(mv(cap, 0.0, 180.0 - PH.TURN), base)
-    T.add("HEAD-M10", "cap turned 180 deg, lowered to its seat: overlap with the base (mm3)", vw, "> 0 (it does not go down)", vw > 1.0)
+        tip = r_out(base, K, 45.0, 37.0, 39.5)
+        pad = r_in(cap, K, 40.5, 36.0, 39.5)
+        bear0 = r_in(cap.intersect(sector(36, 41, 38.9, 43.5, K, 2.0)), K, (lip or 41.0) - 0.01, 37.0, 39.2, h=0.01)
+        T.add("HEAD-M06/%g" % K, "hooked overlap: key tip r - pad's inner face r (measured) / bearing width (key tip - start of the lip's top)", "%.3f / %.3f" % (tip - pad, tip - (bear0 or 99)),
+              "1.15 +-0.02 / 0.70 or more", abs(tip - pad - 1.15) <= 0.02 and tip - (bear0 or 99) >= 0.70, "F14: measured on the solids; bearing 0.75 x 8 = 6.0 mm2 a key with the R0.5 key root and its lip relief")
+        zl_line = z_down(base, 38.6, K, 44.0, 40.0) + PH.T20 * (38.6 - 37.55)
+        zr_ = z_down(base, 37.55, K, 44.0, 39.0)
+        T.add("HEAD-M25k/%g" % K, "key root round R0.5: underside at r 37.55 below the cone's line (mm; 0.30 for R0.5)", zl_line - zr_ if zr_ else -1, "0.25 to 0.35",
+              zr_ is not None and 0.25 <= zl_line - zr_ <= 0.35, "10.38 item 4")
+    # wrong way round: every placement that puts a key under another key's entry channel
+    worst_w = 9e9
+    for Ki in R["key_deg"]:
+        for Kj in R["key_deg"]:
+            if Ki == Kj:
+                continue
+            worst_w = min(worst_w, common_volume(mv(cap, 0.0, Kj - Ki - PH.TURN), base))
+    T.add("HEAD-M10", "cap placed with any key under another key's entry channel (12 placements), lowered to its seat: smallest overlap with the base (mm3)", worst_w,
+          "> 1 (it does not go down)", worst_w > 1.0, "F14: was 180 deg only")
     # bolt
     db = min_distance(cap, bolt)
-    dg = min_distance(base, bolt.translate(V(0.05, 0, 0)))                                   # flanks (the step on the roof is the outward stop: contact by design)
-    T.add("HEAD-M11", "bolt out: to the cap's slot / to its guide (smallest distance, mm)", "%.3f / %.3f" % (db, dg), "0.13-0.17 / 0.10-0.17", 0.1 <= db <= 0.2 and 0.08 <= dg <= 0.2)
+    walls = base.intersect(box(-37.4, -34.05, -4.0, 4.0, 40.6, 49.8))
+    dg = min_distance(walls, bolt)
+    T.add("HEAD-M11", "bolt out: to the cap's slot / to its guide's pocket walls (smallest distance, mm)", "%.3f / %.3f" % (db, dg), "0.13-0.17 / 0.13-0.17",
+          0.13 <= db <= 0.17 and 0.13 <= dg <= 0.17, "F14: measured on the pocket's walls (the lug's stop contact and the tongue's preload are rows M12f, M12h)")
     di = min_distance(cap, bolt_in)
     T.add("HEAD-M12a", "bolt pushed in 1.6: to the cap (mm)", di, "0.30 or more", di >= 0.29)
     dip = min(min_distance(bolt_in, pack), min(min_distance(bolt_in, s) for n, s in under_comps))
     T.add("HEAD-M12b", "bolt pushed in: to the pack and the board's underside parts (mm)", dip, "0.30 or more", dip >= 0.3)
-    rr, ra, rd = R["release_hole"]
-    xr = rr * cos(radians(ra))
-    moved = 0.0
-    for k in range(0, 41):
-        dlt = k * 0.05
-        rod = cylinder(0.65, 36.0, R["foot_z"][1] + 2.0, xr, 0.0)
-        if common_volume(rod, bolt.translate(V(dlt, 0, 0))) < 1e-4:
-            moved = dlt
-            break
-    T.add("HEAD-M12c", "a dia 1.3 rod pushed up 2.0 above the foot's top moves the bolt in by (mm)", moved, "1.6 or more", moved >= 1.6,
-          "the rod's top meets the tab's flat underside (r 36.0-37.0) and lifts the bolt: the defined release cannot push it in (hand-over)")
+    rod = PH.release_rod()
+    v_rc = common_volume(rod, cap)
+    v_rb = common_volume(rod, bolt_in)
+    T.add("HEAD-M12c", "F1 / 10.38 item 1: rod dia 1.5 through the cap's pinhole, tip at r 37.40 (bolt tip 0.30 inside the latch pad's face): overlap with the cap / with the pushed bolt (mm3)",
+          "%.4f / %.4f" % (v_rc, v_rb), "0 / 0 (touching)", v_rc < TOL and v_rb < TOL)
+    worst_t, dmin_t = 0.0, 9e9
+    for k in range(1, 25):
+        a = -0.5 * k
+        r_, c_ = rod.rotate(O, Z, a), cap.rotate(O, Z, a)
+        worst_t = max(worst_t, common_volume(r_, base), common_volume(c_, base.fuse(bolt_in)))
+        dmin_t = min(dmin_t, min_distance(r_, base))
+    T.add("HEAD-M12d", "F2: cap turned open 12 deg in 0.5 deg steps with the rod in place: overlap with base and pushed bolt (mm3) / rod to the base (mm)", "%.4f / %.3f" % (worst_t, dmin_t),
+          "0 / 0.30 or more", worst_t < 0.01 and dmin_t >= 0.3, "guide cut back to r 36.9 on the rod's path")
+    grooves = compound(PH.grip_grooves())
+    dph = min_distance(PH.pinhole(r0=39.9, r1=40.5), grooves)
+    zs_ = PH.R["fix"]["pinhole"][1] + 1.6
+    skin = r_out(cap, 180.0, zs_, 38.0, 40.5) - r_in(cap, 180.0, zs_, 37.0, 40.5)
+    T.add("HEAD-M12e", "pinhole: nylon round it on the outer face to the nearest grip groove / skin it passes (mm)", "%.2f / %.2f" % (dph, skin), "1.0 or more / 0.8 (ruled)",
+          dph >= 1.0 and skin >= 0.78)
+    vstop = common_volume(base.cut(tongue_zone), bolt.translate(V(-0.05, 0, 0)))
+    T.add("HEAD-M12f", "HG-1: bolt moved 0.05 outward overlaps the guide at its lug (the stop works) (mm3)", vstop, "> 0", vstop > 1e-3)
+    gw = (r_out(base, 180.0, 39.5, 33.5, 38.0) or 0) - 34.0
+    T.add("HEAD-HG1", "HG-1: the stop wall behind the bolt's lug: guide r 34.0 to its face (mm)", gw, "1.0 or more", gw >= 1.0, "was a 0.40 roof ledge")
+    tg = r_out(base, 200.0, 45.0, 31.0, 34.5)
+    gb = r_in(base, 186.0, 45.0, 33.5, 37.0)
+    T.add("HEAD-M12h", "F2: tongue as printed: outer face r (free) - the bolt's inner end r 33.0 = preload (mm)", (tg or 0) - 33.0, "0.40 +-0.02", tg is not None and abs(tg - 33.4) <= 0.02)
+    T.add("HEAD-HG6", "HG-6: slit between the free tongue and the guide's back face (mm)", (gb or 0) - (r_out(base, 186.0, 45.0, 31.0, 33.8) or 0), "0.6 or more",
+          gb is not None and gb - r_out(base, 186.0, 45.0, 31.0, 33.8) >= 0.59)
+    E60, I_ = 1000.0, 8.0 * 1.2 ** 3 / 12.0
+    k_t = 3 * E60 * I_ / 20.0 ** 3
+    T.add("HEAD-M12g", "F2: tongue's push on the bolt in its last 0.4 mm (hot, est.) / the bolt's friction (0.3 x its weight)", "%.2f N / %.4f N" % (k_t * 0.4, 0.3 * 0.29e-3 * 9.81),
+          "push > 10 x friction", k_t * 0.4 > 10 * 0.3 * 0.29e-3 * 9.81, "free length 20 (the r3 root block that cut it to 7.7 mm is gone); 1.7 N and 15 MPa (est., 23 C) when the key pushes it 2.0")
+    vfoot = common_volume(base, cylinder(1.0, 36.0, 38.6, -37.0, 0.0))
+    T.add("HEAD-HG12", "HG-12: the foot's release hole is gone (base material in the old hole dia 2.0 at r 37.0, 180 deg) (mm3)", vfoot, "full (6.3)", vfoot > 6.0)
     # bolt first, keys second (closing direction = cap turned further counter-clockwise)
     vb1 = common_volume(mv(cap, 0.0, 0.30), bolt)
     vk1 = common_volume(mv(cap, 0.0, 0.30), base)
@@ -142,20 +310,79 @@ def run(quick=False):
     zc0 = cap.BoundingBox().zmin
     zf = z_up(base, 39.8, 300.0, 36.0, 39.0)
     T.add("HEAD-M27", "shadow line: cap's bottom edge to the foot's top (mm)", zc0 - zf, "0.50 +-0.02", abs(zc0 - zf - 0.5) <= 0.02)
-    zfb = z_down(base, 39.0, 300.0, 39.0, 35.0)
-    T.add("HEAD-M28", "foot thickness at r 39.8 / under the capillary groove (r 39.0)", "%.2f / %.2f" % (zf - z_down(base, 39.8, 300.0, 39.0, 35.0), z_up(base, 39.0, 300.0, 36.0, 39.0) - zfb),
-          "2.0 / 1.5 or more", True)
+    t_in = z_up(base, 38.0, 300.0, 36.0, 39.0) - z_down(base, 38.0, 300.0, 39.0, 35.0)
+    t_gr = z_up(base, 38.75, 300.0, 36.0, 39.0) - z_down(base, 38.75, 300.0, 39.0, 35.0)
+    lip_in = r_in(base, 300.0, 38.3, 38.6, 40.1)
+    T.add("HEAD-M28", "foot thickness inside the groove (r 38.0) / under the groove (r 38.75) (mm)", "%.2f / %.2f" % (t_in, t_gr), "2.0 / 1.5", abs(t_in - 2.0) < 0.02 and abs(t_gr - 1.5) < 0.02,
+          "F14: measured (was hard-coded)")
+    T.add("HEAD-HG5", "HG-5 / F7: the foot's outer lip beside the groove (r from groove to 40.0, mm)", 40.0 - (lip_in or 40.0), "1.0 or more", lip_in is not None and 40.0 - lip_in >= 0.99,
+          "groove r 38.5-39.0 x 0.5 (10.40 item 3)")
     dt = by["M-T01:drum-top"].shape
     zdt = max(z_up(dt, r, a, 20.0, 36.5) or 0 for r in (36.0, 38.0, 39.9) for a in (0.0, 180.0))
     T.add("HEAD-M24", "finger room on the grip sides (0 / 180 deg): foot underside 36.5 to the drum top (mm)", 36.5 - zdt, "9.5 or more", 36.5 - zdt >= 9.5)
+    # sideways play of the locked cap (F9): cap's bore and pads to the rim wall, all round away from the keys and the bolt
+    ring_z = (42.6, 44.4)
+    keep = [(K - PH.KW - 1.5, K + PH.KW + 1.5) for K in R["key_deg"]] + [(165.0, 195.0), (60.0, 120.0)]
+    dmin9 = 9e9
+    for a in range(0, 360, 4):
+        if any(lo <= a <= hi or lo <= a - 360 <= hi for lo, hi in keep):
+            continue
+        sl = sector(35.5, 40.5, ring_z[0], ring_z[1], a + 2.0, 4.0)
+        cb, bb_ = cap.intersect(sl), base.intersect(sl)
+        if cb.Volume() > 1e-6 and bb_.Volume() > 1e-6:
+            dmin9 = min(dmin9, min_distance(cb, bb_))
+    T.add("HEAD-M09", "locked cap to the base's rim wall all round, away from keys, bolt and port (smallest distance, mm) = the cap's free sideways play",
+          dmin9, "0.30 (as defined; F9: lead to rule)", abs(dmin9 - 0.30) <= 0.02, "10.33 limits the head's top to 0.10 up to 13 N (written for the joint)")
+    sk = base.intersect(sector(37.0, 38.3, 38.4, 39.4, 0.0, 66.0))
+    T.add("HEAD-F13", "F13: black skirt in the shadow line at 0 deg (-33..+33): base material r 37.2-38.2, z 38.5-39.3 (mm3) / to the pack (mm)",
+          "%.1f / %.3f" % (sk.Volume(), min_distance(sk, pack)), "> 30 / 0.2 or more", sk.Volume() > 30 and min_distance(sk, pack) >= 0.2)
     # top plate, button
     dpl = min(min_distance(cap, s) for n, s in top_comps)
     T.add("HEAD-M13", "cap (plate, slots) to every top-face part (mm)", dpl, "0.40 or more (L1 0.50)", dpl >= 0.4)
+    dpt = min_distance(cap, tray)
+    T.add("HEAD-M15", "F10: cap's plate to the tray's pads (unloaded gap, mm)", dpt, "0.20 +-0.02", abs(dpt - 0.2) <= 0.02, "pads 0.2 under the plate: the cap's press stop (10.38 item 2)")
+    # plate sag over each top-face part, between the pads (est.)
+    _, _, cs = PH.sheet_and_pads(51.92)
+    Dp = 1100.0 * 1.0 ** 3 / (12 * (1 - 0.4 ** 2))                                      # PA12 at 60 C, E 1100 MPa (est.), plate 1.0
+    worst14 = (9e9, "")
+    for n, s_ in top_comps:
+        bb = s_.BoundingBox()
+        xc, yc = 0.5 * (bb.xmin + bb.xmax), 0.5 * (bb.ymin + bb.ymax)
+        rc = math.hypot(xc, yc)
+        if rc < 12.5 or rc > 34.4:
+            continue
+        ds = sorted(math.hypot(xc - u, yc - w_) for u, w_ in cs)
+        a3 = ds[2]
+        w_ss = 30.0 * a3 ** 2 / (16 * math.pi * Dp) * (3.4 / 1.4)
+        w_cl = 30.0 * a3 ** 2 / (16 * math.pi * Dp)
+        top_max = bb.zmax + (0.1 if bb.zmax > 52.85 else 0.0)
+        clear = 53.6 - 0.2 - top_max
+        margin = clear - 0.5 * (w_ss + w_cl)
+        if margin < worst14[0]:
+            worst14 = (margin, "%s: free circle r %.1f, sag %.2f-%.2f, clearance after the pads %.2f" % (n.split()[0], a3, w_cl, w_ss, clear))
+    T.add("HEAD-M14", "F10 / 10.38 item 2: 30 N on the plate between pads (point load, E 1100 MPa at 60 C, est.): smallest margin clearance - mean sag (mm)",
+          worst14[0], "0.10 or more", worst14[0] >= 0.10, worst14[1])
+    nn = [sorted(math.hypot(x - u, y - w_) for u, w_ in cs)[1] for x, y in cs]
+    T.add("LP-22", "plate pads: count / largest gap to the nearest pad (mm)", "%d / %.2f" % (len(cs), max(nn)), "> 30 / 10 or less", len(cs) > 30 and max(nn) <= 10.0)
+    live = PH.sheet_windows_from_board(subs)
+    same = sorted(live) == sorted(tuple(r) for r in X["sheet_windows"])
+    T.add("LP-21", "the floor sheet's part windows equal the live board model's top-face parts (10.38 item 2: it follows the board)", "%d / %d" % (len(live), len(X["sheet_windows"])),
+          "equal", same, "if not: python3 puck_head.py --sheet-windows and paste into params_r4_head.py")
     dsw = min_distance(btn, SW1)
     T.add("HEAD-M16", "button pad to the switch's top (mm)", dsw, "0.15 +-0.01", abs(dsw - 0.15) <= 0.011)
-    dbo = min(min_distance(btn, s) for n, s in top_comps if "SW1" not in n)
-    T.add("HEAD-M17", "button to every other top-face part (mm)", dbo, "0.70 or more", dbo >= 0.7)
+    dbo = min(min_distance(btn, s) - (0.1 if s.BoundingBox().zmax > 52.85 else 0.0) for n, s in top_comps if "SW1" not in n)
+    T.add("HEAD-M17", "button to every other top-face part, at their largest heights (+0.1 on the 1.0 parts) (mm)", dbo, "0.30 or more (10.26 item 3)", dbo >= 0.3)
     T.add("HEAD-M18", "button face below the head's top (mm)", zt - z_up(btn, 2.0, 0.0, 53.0, 55.0), "0.50 +-0.01", abs(zt - z_up(btn, 2.0, 0.0, 53.0, 55.0) - 0.5) <= 0.01)
+    t5 = z_up(btn, 5.2, 30.0, 53.0, 55.0) - z_down(btn, 5.2, 30.0, 55.0, 53.0)
+    t8 = z_up(btn, 8.0, 30.0, 53.0, 55.0) - z_down(btn, 8.0, 30.0, 55.0, 53.0)
+    T.add("HEAD-HG7", "HG-7 / F5: button's flexing ring thickness at r 5.2 / r 8.0 (mm)", "%.3f / %.3f" % (t5, t8), "0.45 +-0.01", abs(t5 - 0.45) <= 0.01 and abs(t8 - 0.45) <= 0.01)
+    vup = common_volume(btn.translate(V(0, 0, 0.3)), cap)
+    vdn = common_volume(btn.translate(V(0, 0, -0.1)), cap)
+    bead = r_out(btn, 30.0, 53.21, 11.0, 12.5) - 11.6
+    T.add("HEAD-F6", "F6 / HG-4: button pulled up 0.3 / pushed down 0.1: overlap with the cap (mm3) / bead proud of the hole's lower edge (mm)", "%.3f / %.3f / %.2f" % (vup, vdn, bead),
+          "> 0 / > 0 / 0.40", vup > 0.05 and vdn > 0.05 and abs(bead - 0.4) <= 0.02, "bead's 45 deg upper flank under the plate; pull to take it out 3 to 8 N (est.)")
+    vl = common_volume(cap, ring(11.0, 12.2, 52.5, 53.59))
+    T.add("HEAD-HG4", "HG-4: the cap's three snap lips are gone (cap material under the plate at r 11.0-12.2) (mm3)", vl, "0", vl < TOL)
     # screws
     ins2 = g("BP-71:post-inserts").BoundingBox()
     sc2 = g("BP-59:tray-screws").BoundingBox()
@@ -167,16 +394,23 @@ def run(quick=False):
     T.add("HEAD-M20", "nylon between each M2 insert hole and the post's flat (mm)", dn, "0.80 or more", dn >= 0.79)
     ci = by["BP-70:collar-inserts"].shape.BoundingBox()
     s3 = g("BP-16:collar-screws").BoundingBox()
-    T.add("HEAD-M22", "M3 screw: thread in the insert / tip to the hole bottom z 32.0 (mm)", "%.2f / %.2f" % (ci.zmax - s3.zmin, s3.zmin - 32.0), "3.6 or more / 1.0 or more",
-          ci.zmax - s3.zmin >= 3.6 and s3.zmin - 32.0 >= 1.0)
+    x3, y3 = P_collar = PH.P["collar_nuts"][0][0]
+    a3_ = degrees(math.atan2(y3, x3))
+    hb_z = z_up(dt, math.hypot(x3, y3), a3_, 24.0, s3.zmin + 0.01)
+    T.add("HEAD-M22", "M3 screw: thread in the insert / tip to the hole's floor (measured) (mm)", "%.2f / %.2f" % (ci.zmax - s3.zmin, s3.zmin - (hb_z or 0)), "3.6 or more / 1.0 or more",
+          ci.zmax - s3.zmin >= 3.6 and hb_z is not None and s3.zmin - hb_z >= 1.0, "F14: hole floor z %.2f read from the drum top" % (hb_z or 0))
     # tray, light
     dtr = min(min_distance(tray, s) for n, s in top_comps)
-    T.add("LP-01", "tray to every part on the board's top face (mm)", dtr, "0.30 or more", dtr >= 0.3)
+    T.add("LP-01", "tray (walls, baffles, floor sheet, pads) to every part on the board's top face (mm)", dtr, "0.30 or more", dtr >= 0.3)
     dsg = min(min_distance(segs, s) for n, s in top_comps)
     T.add("LP-02a", "window segments to every top-face part (mm)", dsg, "0.30 or more", dsg >= 0.3)
     dst = min_distance(segs, tray)
     T.add("LP-02b", "window segments to the tray's baffles and end walls (mm)", dst, "0.30 or more", dst >= 0.29)
-    T.add("LP-03", "tray: one valid solid", len(tray.Solids()), "1", len(tray.Solids()) == 1 and tray.isValid(), "plate pads not drawn (hand-over)")
+    T.add("LP-03", "tray: one valid solid", len(tray.Solids()), "1", len(tray.Solids()) == 1 and tray.isValid())
+    seg_ok = all(sg.isValid() for sg in segs.Solids()) and len(segs.Solids()) == 3
+    vseg = common_volume(segs, cap)
+    T.add("LP-10", "window segments: three valid solids, held by crush ribs (overlap with the slot ends, mm3)", "%d / %.3f" % (len(segs.Solids()), vseg), "3 / 0.1 to 0.4",
+          seg_ok and 0.1 <= vseg <= 0.4, "10.38 item 4: 0.07 press on each end, two ribs a end")
     rs = None
     for k in range(0, 80):
         r = 39.95 - 0.01 * k
@@ -188,38 +422,73 @@ def run(quick=False):
           rs is not None and (40.0 - rs) * 2 ** 0.5 >= 0.5)
     # port
     boot, shell = PH.usb_plug_envelope()
-    dpo = min_distance(boot.translate(V(0, 0.0, 0)), cap)
+    dpo = min_distance(boot, cap)
     T.add("LP-11", "opening to the plug body 12.35 x 6.5 seated (mm)", dpo, "0.35 or more", dpo >= 0.35)
     vc = common_volume(cover, cylinder(R["cap_wall_r"][0] - 0.005, 30, 60))
     T.add("LP-12", "cover: material inside r 38.5 (mm3)", vc, "0", vc < TOL)
-    dsh = min_distance(base, J4)
-    T.add("LP-13", "shroud window to the socket's shell (smallest, mm)", dsh, "0.05 to 0.20", 0.04 <= dsh <= 0.2)
+    win = base.intersect(box(-6.0, 6.0, 36.9, 38.3, 46.0, 52.0))
+    dab = min_distance(win.intersect(box(-6, 6, 36, 39, 50.85, 52)), J4)
+    dsd = min_distance(win.intersect(box(3.0, 6, 36, 39, 46, 50.85)).fuse(win.intersect(box(-6, -3.0, 36, 39, 46, 50.85))), J4)
+    dbl = min_distance(win.intersect(box(-2.8, 2.8, 36, 39, 46, 48.0)), J4)
+    T.add("LP-13", "F14 / F3: shroud's window to the socket's shell: above (brow) / at the rounded sides / below (mm)", "%.3f / %.3f / %.3f" % (dab, dsd, dbl), "0.05 / 0.15 / 0.15 (+-0.02)",
+          abs(dab - 0.05) <= 0.02 and abs(dsd - 0.15) <= 0.02 and abs(dbl - 0.15) <= 0.02, "window follows the shell's stadium (was a rectangle with open corners)")
+    T.add("HEAD-HG2", "HG-2: base is one solid with one shell (no sealed hollow)", "%d / %d" % (len(base.Solids()), len(base.Shells())), "1 / 1", len(base.Solids()) == 1 and len(base.Shells()) == 1)
+    vfin = common_volume(base, ring(37.0, 37.44, 50.93, 51.25).intersect(box(-3.4, 3.4, 30.0, 40.0, 50.0, 52.0)))
+    T.add("HEAD-HG3", "HG-3 / F4: base material in front of the band's back face r 37.45 under the brow's lead-in (a fin) (mm3)", vfin, "0", vfin < 1e-3, "lead-in is a revolved cut")
+    # cover
+    cov_open = D["puck_head"]["show"]["usb-cover-open"].shape
+    t_fl = [r_out(cover, 90.0 - degrees(xx / 38.7), 43.5, 38.4, 39.5) - 38.52 for xx in (3.0, 3.9)]
+    t_st = r_out(cover, 90.0, 43.2, 38.4, 39.5) - 38.52
+    T.add("HEAD-HG8", "HG-8 / F8: cover's anchor flange thickness at x 3.0 / x 3.9 (mm) / strap in the notch at x 0 (mm)", "%.2f / %.2f / %.2f" % (t_fl[0], t_fl[1], t_st),
+          "0.45 / 0.45 / 0.60 (+-0.03)", all(abs(t - 0.45) <= 0.03 for t in t_fl) and abs(t_st - 0.6) <= 0.03)
+    T.add("HEAD-HG11", "HG-11: cover, closed / drawn open: solids", "%d / %d" % (len(cover.Solids()), len(cov_open.Solids())), "1 / 1",
+          len(cover.Solids()) == 1 and len(cov_open.Solids()) == 1)
+    vco = common_volume(cover, cap)
+    T.add("HEAD-F11c", "F11c: cover to cap (overlap mm3 / smallest distance mm)", "%.4f / %.3f" % (vco, min_distance(cover, cap)), "0 / > 0", vco < TOL)
+    # the open port's ray test (LP-16, F3, 10.40 item 6)
+    nb_shapes = [(k, by[k].shape) for k in by if k.split(":")[0] in ("M-T01", "BP-70") or by[k].name in ("pack-wires", "supply-wires", "head-cable")]
+    shp = [("cap", cap), ("base", base), ("bolt", bolt), ("tray", tray), ("pack", pack), ("plate", g("M-G05:spreader-plate"))] + \
+          [(("BOARD " + n) if (" board " in n or "PCB" in n) else n, s) for n, s in subs] + nb_shapes
+    XS = ray_prep(shp)
+    tot, bad = port_rays(XS, step=0.4 if quick else 0.2)
+    ntot = sum(tot.values())
+    nparts = sum(1 for b in bad if not b[2].startswith("BOARD"))
+    nboard = sum(1 for b in bad if b[2].startswith("BOARD"))
+    inside = all(abs(b[4][0]) <= 5.0 for b in bad if b[2].startswith("BOARD"))
+    T.add("LP-16", "open port, %d lines from 25 directions (grid %.1f): lines that reach a board part other than J4, the pack, a wire / the bare board (share)" % (ntot, 0.4 if quick else 0.2),
+          "%d / %d (%.3f %%)" % (nparts, nboard, 100.0 * nboard / ntot), "0 / 0.1 % or less, all within the 10 mm marker strip", nparts == 0 and nboard <= 0.001 * ntot and inside,
+          "the board lines pass the socket's sliding gaps (0.05 over the shell, 0.15 ring) and meet its edge or underside at |x| <= 3.6: lead to rule (10.40 item 6)")
+    T.add("HEAD-F3", "F3: lines through the open port that reach the ESP32 module U1", sum(1 for b in bad if "U1" in b[2]), "0", not any("U1" in b[2] for b in bad), "was 4 (level, straight on)")
+    # masses
+    ms = {p.pn: p.mass() for p in parts if p.pn in ("M-G01", "M-G02", "M-G03", "M-G06", "M-G08", "M-G07", "M-G09")}
+    T.add("HEAD-MASS", "masses (g): base / cap / bolt / button / tray / 3 segments / cover", " / ".join("%.2f" % ms[k] for k in ("M-G01", "M-G02", "M-G09", "M-G03", "M-G06", "M-G08", "M-G07")),
+          "info", True)
     if not quick:
-        # sweep: the turning parts (cap, button, segments, cover) lowered 17 mm at 12 deg before home, then turned home; overlap volumes
-        # against the base with the bolt pushed in, the bare board, the board's parts near the cap's path (r > 34 or above z 52.5), pack, tray
-        import math
+        # sweep: the turning parts (cap, button, segments, cover) lowered 17 mm at 12 deg before home, then turned home in 1 deg steps;
+        # overlap volumes against the base with the bolt pushed in, the bare board, the board's parts near the cap's path, pack, tray
         def near(s):
             bb = s.BoundingBox()
             rmax = max(math.hypot(x, y) for x in (bb.xmin, bb.xmax) for y in (bb.ymin, bb.ymax))
             return rmax > 34.0 or bb.zmax > 52.5
-        comp_near = compound([s for n, s in comps if near(s)])
-        bsw = base.fuse(bolt_in)
+        comp_near = compound([s for n, s in comps if near(s) and "SW1" not in n])
+        bsw = base.cut(tongue_zone).fuse(bolt_in)
         mov0 = compound(turning)
-        obst = dict(base=bsw, board=compound(pcb), parts=comp_near, pack=pack, tray=tray)
+        obst = dict(base=bsw, board=compound(pcb), parts=comp_near, pack=pack, tray=tray, switch=SW1)
         ovs = {k: 0.0 for k in obst}
         dmin = {k: 9e9 for k in obst}
-        steps = [(dz, -PH.TURN) for dz in (17, 13, 9, 6, 4, 2, 1, 0.5, 0.0)] + [(0.0, -PH.TURN + a) for a in (2, 4, 6, 8, 10)]
+        steps = [(dz, -PH.TURN) for dz in (17, 13, 9, 6, 4, 2, 1, 0.5, 0.0)] + [(0.0, -PH.TURN + a) for a in range(1, 13)]
         for dz, a in steps:
             m = mv(mov0, dz, a)
             for k, o in obst.items():
                 v = common_volume(m, o)
-                ovs[k] = max(ovs[k], v)
-                if k in ("board", "parts", "tray") and dz <= 2.0:
+                ovs[k] = max(ovs[k], v if k != "switch" else 0.0)
+                if k in ("board", "parts", "tray", "switch") and dz <= 2.0:
                     dmin[k] = min(dmin[k], min_distance(m, o))
-        T.add("HEAD-M04", "sweep (17 mm down at -12 deg, then turned home in 2 deg steps): overlap with base+bolt pushed in / board / parts near the path / pack / tray (mm3)",
-              " / ".join("%.3f" % ovs[k] for k in obst), "0 at every step", all(v < 0.01 for v in ovs.values()), "%d steps" % len(steps))
-        T.add("HEAD-M05", "sweep, last 2 mm and the turn: smallest distance to board / parts / tray (mm)", " / ".join("%.3f" % dmin[k] for k in ("board", "parts", "tray")),
-              "0.40 / 0.28 / 0.20", dmin["board"] >= 0.39 and dmin["parts"] >= 0.28 and dmin["tray"] >= 0.19)
+        T.add("HEAD-M04", "sweep (17 mm down at -12 deg, then turned home in 1 deg steps): overlap with base+bolt pushed in / board / parts near the path / pack / tray (mm3)",
+              " / ".join("%.3f" % ovs[k] for k in ("base", "board", "parts", "pack", "tray")), "0 at every step", all(v < 0.01 for v in ovs.values()), "%d steps" % len(steps))
+        T.add("HEAD-M05", "sweep, last 2 mm and the turn: smallest distance to board / parts (SW1 apart) / tray / SW1 (mm)",
+              " / ".join("%.3f" % dmin[k] for k in ("board", "parts", "tray", "switch")),
+              "0.40 / 0.30 / 0.20 / 0.15", dmin["board"] >= 0.39 and dmin["parts"] >= 0.30 and dmin["tray"] >= 0.19 and dmin["switch"] >= 0.14, "F14: SW1 separate (the button's designed 0.15)")
     return T
 
 

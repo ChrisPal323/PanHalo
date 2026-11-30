@@ -4,7 +4,7 @@ export.py writes their STEP files, lid_drawings.py their DXF and PDF, lid_checks
 Source: lid definition 2.1 (M-X01 to M-X06), 4.9, 11 (tools and steps); first architecture 2.2 for M-X02 and M-X04 ("as the
 architecture"); R1 6.1 (MJF) and 6.4 (laser-cut sheet: holes >= 1 and >= t/2, bends inside R >= t, flange >= 4 t); R2 BP-23.
 
-  M-X01   filter-disc cutting guide dia 134 (r4: home FDM, three notches, two sight grooves)
+  M-X01   filter-disc cutting guide dia 134 (r4: home FDM, three notches with arc bottoms r 64.0, two sight grooves)
   M-X02   pleating press, MJF PA12: female comb (51 ridges), male comb (50 teeth) with two guide pins, holding comb for potting
           (r4: the holding comb fits the cartridge frame M-C10: ring on its flange, two bars with stencil slots at x = +-30)
   M-X03   templates A (S1), B (S2), C (G1), D (G2), E (mesh sleeve, the cone's development), 5052 1.5, two pin holes dia 3.2 each

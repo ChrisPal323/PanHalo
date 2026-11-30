@@ -688,6 +688,12 @@ def build(Pp=None):
 
 
 if __name__ == "__main__":
+    if "--sheet-windows" in sys.argv:                                                     # 10.38 item 2: regenerate R4["fix"]["sheet_windows"] from the live board model
+        import boards
+        hb = next(p for p in boards.build()[0] if p.name == "head-board")
+        for r in sheet_windows_from_board(hb.subs):
+            print("            (%r, %.2f, %.2f, %.2f, %.2f, %.2f)," % r)
+        sys.exit(0)
     ps, D = build()
     for p in ps:
         bb = p.shape.BoundingBox()
