@@ -616,10 +616,11 @@ def run(parts=None, D=None):
     zz0, zz1 = Q["pack_z"]
     npr, npw = Q["pack_notch_pot"]
     empty = 0.0
+    hz = degrees(npw / 2 / npr) - 0.05
     for a in Q["c10_spoke_ang"]:
-        zn = rot(box(npr, Q["c10_ring_r"][0] - 0.05, -npw / 2, npw / 2, zz0 + 0.1, zz1 - 0.1), a)
+        zn = Profile("zone").pt(npr + 0.05, zz0 + 0.1).pt(Q["c10_ring_r"][0] - 0.05, zz0 + 0.1).pt(Q["c10_ring_r"][0] - 0.05, zz1 - 0.1).pt(npr + 0.05, zz1 - 0.1).revolve(2 * hz, a - hz)
         empty += zn.Volume() - _cv(zn, pack) - _cv(zn, c10)
-    R.add("FX-3", "web notches: open volume between media, potting and frame (r 63.5 to the bore, 11 wide, 0.1 inside each face; 3 webs)", round(empty, 4),
+    R.add("FX-3", "web notches: open volume between media, potting and frame (the potting pads' sectors, 0.05 to 0.1 inside each face; 3 webs)", round(empty, 4),
           "0 mm3 (cart_check F3: 96 % open)", abs(empty) <= 0.05)
     # F1: the tab's stress in the definition's pull case x 3, from the measured section (51 N on two tabs, pulled at the hook's middle)
     sec_ = c10.intersect(rect_profile(66.5, 70.5, -32.25, -32.20).revolve()).intersect(box(-15, 15, 60, 75, -40, -20))

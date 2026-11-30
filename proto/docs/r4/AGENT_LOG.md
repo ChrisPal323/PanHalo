@@ -218,3 +218,4 @@
 - 23:55 F-head corrections and documents: check rows rewritten (row per finding), button relieved over Q4/Q5/Q7, 107 pads, skirt split; full check run (sweep, 0.2 ray grid) running; next: commit, hand-over, drawing M-G05, STATUS
 - 23:56 I-guides founder's guides: started; reading HANDOFF, brief 10.12+, definitions, hand-over notes; next: ASSEMBLY.md text
 - 23:56 I-model integration: started; reading HANDOFF, brief 10.12+, PROGRESS, r4 docs, LEAD_NOTES_release; waiting for F-joint, F-cart, F-head to finish before builds/exports
+- 23:59 F-cart corrections and documents: potting pads as sectors, each cut before the fuse (frame/pack overlap 0 in both placements); round trip lid_cartridge 10 parts 0 FAILED; third check run and pictures running; next: final rows, STATUS
