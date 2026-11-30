@@ -130,7 +130,7 @@ overlap cannot shrink under load. What stays thin: the 0.8 skin outside the pock
 | Floor | Inside r 35.6: z 37.0 to 38.5, on the collar (as r3). Recess dia 54 x 0.5 for the sponge |
 | **Foot** | r 35.6 to 40.0, underside z 36.5, top z 38.5 (2.0 thick); R1.0 on the lower outer edge. Its inner face at r 35.6 stands 0.4 outside the collar's edge (r 35.2) |
 | Capillary break | A groove in the foot's top face under the cap's wall: r 38.7 to 39.6, 0.5 deep, sharp edges. Water drawn into the shadow line stops at its outer edge |
-| **Rim wall** | 1.0 thick, z 38.5 to 44.5, outer face r 38.2 (0.3 inside the cap's wall); r 37.4 (0.3 inside the pads) over every arc a pad passes or sits on: from 12 degrees clockwise of each pad's locked position to its locked end, plus 1 degree each side. Merges into the keys, the posts, the bolt guide and the port shroud. It backs the cap's wall against a pinch and keeps the wire slack inside |
+| **Rim wall** | 1.0 thick, z 38.5 to 44.5, outer face r 38.2 (0.3 inside the cap's wall); r 37.4 (0.3 inside the pads) over every arc a pad passes or sits on: from 12 degrees clockwise of each pad's locked position to its locked end, plus 1 degree each side. Merges into the keys, the posts, the bolt guide and the port shroud. **Interrupted from -33 to +33 degrees**, where the pack's +x end stands (its corners reach r 37.68 at +-27.2 degrees; the sweep found the wall touching them): there the pack fills the space and no wire lies. It backs the cap's wall against a pinch and keeps the wire slack inside |
 | Four keys | At **54.5, 131.0, 229.0, 305.5 degrees**, 8.0 mm along the circle, from r 34.0 out to **r 38.85**. Engaged part: underside z **41.9** at r 37.7 at the key's stop-side edge, falling **20 degrees** toward the tip (z 41.48 at r 38.85) and following the lip's helix (0.05 mm per degree); top z **49.0**. Below the underside the block stays inside r 37.4 down to the floor. Each key merges into the floor screw boss beside it. R0.5 at every root |
 | **Bolt guide** | A block r 31.0 to 37.4, 168 to 192 degrees, z 38.5 to 50.4, merged into the floor, the foot and the rim wall. A pocket 5.3 wide through it radially (0.15 a side to the bolt), from z 40.3 up, open at the top. A front roof r 36.6 to 37.4, z 50.0 to 50.4 (the bolt's outward stop). A slot through the floor under the pocket for the bolt's release tab, joining the release hole |
 | **Release hole** | Dia 2.0 at r 37.0, 180 degrees, straight up through the foot into the guide's floor slot. Seen only from below |
@@ -160,7 +160,7 @@ overlap cannot shrink under load. What stays thin: the 0.8 skin outside the pock
 | Lip | The pad's bottom band under the pocket, r 37.7 to 40.0. Its top: a **cone falling 20 degrees outward** (0.42 lower at r 38.85 than at r 37.7), and a helix rising 0.05 mm per degree: **z 41.3 at r 37.7 at the entry, 41.9 at the stop** |
 | Key stop gap | With the bolt on its closing flank, each key's flank stands **0.3 mm** (at r 38.3) short of its stop wall (4.0 of solid pad) |
 | **Latch pad** | Wall thickened to r 37.7 from **171.5 to 197.5 degrees** (locked), z 39.0 to 50.7 with the same lead-out. A 45 degree chamfer 1.0 on its bottom inner edge (it pushes the bolt in when the cap is lowered). **Bolt slot** at 180 degrees: **5.3 wide** (0.15 a side), r 37.7 to 39.2 (0.8 skin), z 40.2 to 50.1 |
-| USB relief | The bore cut back to **r 38.9** (wall 1.1) from 99.8 to 110 degrees (locked), z 47.2 to 51.2: the arc of the wall that passes the socket's nose during the turn |
+| USB relief | The bore cut back to **r 38.9** (wall 1.1) from 99.8 to 110 degrees (locked), from the wall's bottom (z 39.0) to z 51.2: the strip of wall that passes the socket's nose while the cap is lowered and turned |
 | Radii | R0.5 where the lip's top meets the pocket floor, in every pocket corner and at the slot's flanks. 0.5 x 45 degree lead-in on every pad's bottom inner edge |
 
 Clearances for MJF (assembly fits, used a few times in the product's life): pad to board 0.4; pad to rim wall 0.3;
@@ -224,7 +224,8 @@ the collar; a hand gripping the cap's sides lifts through four coned lips under 
 
 The cup alone is soft (a 1.5 mm ring of dia 80 at 60 C changes its diameter by tens of millimetres under 30 N, est.;
 in the lit arcs the window slots also cut the plate from the wall). It does not rely on itself: from z 39.0 to 44.5 the
-wall meets the base's rim wall after 0.3 (0.6 at the worst fit); its top edge meets the tray's baffles and end walls
+wall meets the base's rim wall after 0.3 (0.6 at the worst fit), everywhere except over the pack's end (-33 to +33
+degrees), where it meets the pack's corners after 0.8; its top edge meets the tray's baffles and end walls
 through the window segments after 0.3 to 0.6 (light definition A2). Under a pinch-and-lift the cone draws any bulged
 key's lip back inward (3.6).
 
@@ -431,7 +432,7 @@ answers a review finding so that it cannot come back.
 | HEAD-M29 | Combined sweep with the light and port parts: cap with window segments, cover and strap, against the shroud, tray, board (general review 4) | 0.30 or more (pads to the shroud 0.45 or more) |
 | HEAD-M30 | Cap's bore to the USB socket's nose over the whole turn, board slid 0.2 back | 0.40 or more (physics F5) |
 | HEAD-M31 | Spreader plate and silicone ring to the bolt's guide | 0.50 or more (general review 11) |
-| HEAD-M32 | Rim wall: present on every arc where no key, post, guide or shroud stands, z 38.5 to 44.5 (hands review 3) | yes |
+| HEAD-M32 | Rim wall: present on every arc where no key, post, guide or shroud stands, z 38.5 to 44.5, except -33 to +33 degrees; to the pack 0.3 or more (hands review 3) | yes |
 | HEAD-M33 | Cone angle of key underside and lip top; key's tip lower than its root | 20 +-1 degrees; 0.42 +-0.03 |
 | HEAD-M34 | Bolt's closing flank meets the slot before any key meets its stop wall, by | 0.30 +-0.02 (at r 38.3) |
 
@@ -490,8 +491,8 @@ coloured water wiped along the shadow line does not reach the floor (hands revie
 4. **Pads near the port:** the pad of the key at 54.5 degrees ends at 75.4 degrees locked (end wall 1.7): 0.48 from the
    shroud's side face.
 5. **Foil tape** only under the plate over the light chambers, not where it rests on pads.
-6. **The USB relief** (r 38.9, 99.8 to 110 degrees, z 47.2 to 51.2) does not reach the strap notch or the anchor recess
-   (z 42.2 to 45.6).
+6. **The USB relief** (r 38.9, 99.8 to 110 degrees, z 39.0 to 51.2) lies outside x 6.5: it does not reach the strap
+   notch or the anchor recess (x -4.5 to 4.5).
 7. **Plate underside** flat at z 53.6 everywhere.
 
 ### 10.8 Questions of revision A: settled

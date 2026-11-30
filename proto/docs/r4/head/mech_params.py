@@ -19,6 +19,7 @@ R4_HEAD = dict(
     release_hole=(37.0, 180.0, 2.0),   # B: hole through the foot from below for the 1.3 or 1.5 mm hex key: r, angle, dia
     # ---- B: the base's RIM WALL: pinch backing of the cap's wall and fence for the wire slack (hands review 3)
     rim_wall=(1.0, 38.5, 44.5),  # B: thickness, z from, z to; its outer face at base_rim_r (base_rim_r_pad where a pad passes or sits)
+    rim_wall_gap_deg=(-33.0, 33.0),   # B: no rim wall over the pack's +x end (its corners reach r 37.68 at +-27.2 deg; the sweep found 0.000 to the pack): there the pack fills the space and no wire lies
     base_rim_r=38.2,             # 0.3 inside the cap's wall
     base_rim_r_pad=37.4,         # 0.3 inside the pads
     # ---- cap M-G02 (black MJF PA12): one cup
@@ -28,7 +29,7 @@ R4_HEAD = dict(
     cap_chamfer=2.2,             # 45 deg chamfer of the top outer edge (the window slots in it: light definition)
     cap_edge_R=0.3,              # edge break on the wall's bottom outer edge
     pass_r=37.7,                 # NOTHING of the cap below z 51.9 comes inside this radius (0.4 clear of the board)
-    usb_relief=(38.9, 99.8, 110.0, 47.2, 51.2),   # B: relief in the cap's bore over the arc that sweeps the socket's nose: r, from deg, to deg (locked), z from, z to (physics F5)
+    usb_relief=(38.9, 99.8, 110.0, 39.0, 51.2),   # B: relief in the cap's bore over the arc that passes the socket's nose while the cap is lowered and turned: r, from deg, to deg (locked), z from (the wall's bottom), z to (physics F5)
     # ---- closure: 4 keys on the base, 4 pads with L-pockets in the cap's wall
     turn_deg=12.0,               # cap turn from "dropped on" to "locked"
     turn_dir="counter-clockwise to lock, seen from above (the drum locks clockwise)",

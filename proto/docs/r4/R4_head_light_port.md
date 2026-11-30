@@ -484,7 +484,7 @@ and latch (mechanics). The check must be repeated on the exported r4 solids (che
 | LP-11 | Opening to the plug body 12.35 x 6.5 seated (face at y 38.5) | 0.35 or more all round |
 | LP-12 | Cover closed: nothing of M-G07 inside r 38.5; outer face and tongue under flush | 0 inside; 0.05 to 0.15 |
 | LP-13 | Shroud window to the socket's shell: sides, below / above | 0.10 to 0.20 / 0.05 to 0.10 |
-| LP-14 | Shroud to the cap's bore at every angle of the turn; socket nose to the bore (with the mechanics' relief r 38.9) | 0.30 or more; 0.40 or more |
+| LP-14 | Shroud to the cap's bore at every angle of the turn; socket nose to the bore while the cap is lowered and turned (with the mechanics' relief r 38.9 from z 39.0 to 51.2) | 0.30 or more; 0.40 or more |
 | LP-15 | Board lowered 1.2 mm forward and slid back in 0.3 steps: overlap with base (r4: posts, keys, rim wall, bolt guide), pack, wires, shroud | 0 at every step |
 | LP-16 | Ray-cast of B3 on the exported STEP solids (25 directions, 0.2 grid) | only cap, shroud, base, socket met; the board's underside through the two slits beside the shell on 0.1 % of the lines or less |
 | LP-17 | Wall left behind the anchor recess; under the strap notch | 1.0 or more |
