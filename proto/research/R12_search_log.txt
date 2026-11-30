@@ -1,0 +1,75 @@
+R12 food-safe filter: search log (30 November 2026, UTC)
+Method: web search tool (results and their summary text). The page-fetch tool could not reach any shop or maker site from this session
+(www.ahlstrom.com, www.zoro.com and a university host all failed to resolve: the session's network policy). So every product fact below is
+"seen in search-result text", not "page opened". Each line: query -> what it gave.
+
+01 Filtrete MPR 1900 filter media material polypropylene fiberglass free temperature
+   -> 3M product page (16x25x4 MPR 1900) and Ace Hardware listing 4333555 say polypropylene; one 3M Canada MPR 1900 listing says polyester;
+      no temperature limit published; no fibreglass named.
+02 Ahlstrom Trinitex synthetic filter media polyester temperature HVAC pleatable
+   -> Trinitex HVAC: 3-layer wetlaid gradient media, "mostly synthetic", "100% polyester fibers on surface ... aimed at low glass shedding"
+      (so Trinitex HVAC CONTAINS glass microfibre in its core: rejected under brief 10.16). No temperature limit. Samples: filtration@ahlstrom.com.
+03 Nordic Pure MERV 13 synthetic media "no fiberglass" polyester filter
+   -> Zoro listings: "Electrostatically Charged Synthetic Media", "synthetic poly blend", beverage-board frame; no temperature; no "no fiberglass" text.
+04 Filtrete furnace filter maximum operating temperature degrees F 3M technical data
+   -> no temperature limit published by 3M for any residential Filtrete.
+05 100% polyester pleatable filter media roll MERV 13 synthetic no fiberglass temperature rating
+   -> Camfil AP Thirteen (synthetic, MERV 13, max 70 C); Parker DP-green 13 (synthetic, MERV 13, max 225 F = 107 C, beverage-board frame,
+      ph.parker.com/us/en/0446205); AAF PREpleat M13 "100% non-woven synthetic", no temperature; McMaster rolls MERV <= 6, 175 to 250 F.
+06 Hollingsworth Vose NanoWave synthetic HVAC media polypropylene polyester temperature
+   -> NanoWave: fully synthetic polypropylene, for pocket filters (thick); no temperature.
+07 washable HEPA filter ePTFE membrane polyester vacuum cleaner washable replacement filter
+   -> Sanitaire washable HEPA = PET; Dyson Micro: PTFE membrane folded 122 times; no product with ePTFE on PET + data.
+-- session 2 (17:35 UTC): page fetch tried again: www.filtrete.com, www.3m.com, camblackburn.pages.cba.mit.edu all fail to resolve
+   (network policy). Every fact below is still "seen in search-result text".
+08 Filtrete MPR 1900 media polypropylene electrostatic fiberglass FAQ
+   -> 3M US listing 16x20x4 MPR 1900: polypropylene; 3M Canada 1 in MPR 1900: polyester; 3M FAQ: "positively and negatively charged fibers".
+      Measured data page exists: camblackburn.pages.cba.mit.edu/filter_media/materials/3M_1900MPR (not reachable).
+09 Honeywell Home MERV 13 media material "no fiberglass"
+   -> Honeywell F100F2020/U media air cleaner (bakerdist): "Polypropylene Fibers"; Filterbuy MERV 13 "synthetic", "electrostatic".
+10 electret MERV 13 IPA discharge ASHRAE 52.2 Appendix J -> Kim et al. 2009 (IPA removes charge, no change in pressure drop); FILTECH 2019:
+   IPA-discharged efficiency is close to uncharged efficiency; texairfilters.com blog on MERV 11 charge loss in service.
+11 washable HEPA ePTFE membrane polyester vacuum -> Sanitaire washable HEPA (PET); TTG Inc. TG1085 polyester spunbond + HEPA membrane laminate;
+   no retail listing names ePTFE on PET with data.
+12 nanofibre on spunbond polyester dust-collector media 135 C -> Parker BHA Protura SB Nano MERV 15, 130 C (265 F), self-supporting pleat;
+   Airlanco pleated spunbond polyester to 135 C (275 F); Camfil HemiPleat synthetic nano MERV 15 but 71 C (160 F).
+13 fully synthetic glass-free pleatable F7 F8 -> Trinitex HVAC (glass core, rejected); HIFYBER multilayer nanofibre: glass-free, no charge,
+   ePM1 85 %, "half the pressure drop of glass"; Fibertex Pleatex 80AH13NP6 non-charged H13 nanofibre.
+14 Sandler sawa* polyester thermally bonded -> Sandler polyniq PBT / PPS meltblown about 200 C; no sawasorb data.
+15 Freudenberg Viledon synthetic mechanical -> Viledon pluratexx 100 % thermally bonded polyester; jetSpin mechanical + synthetic; no sample route seen.
+16 HIFYBER datasheet -> no Pa or temperature figure; FILTECH 2026 paper: PFAS-free, "absence of fiber shedding"; info@hifyber.com.
+17 Fibertex Pleatex nanofibre ePM1 -> E-Flow datasheet: Pleatex 100S35NP0: 11 Pa at 5.33 cm/s, ePM1 55-60 % MEASURED ON FULLY DISCHARGED MEDIA,
+   0.6 mm, 900 l/m2/s at 200 Pa, DHC 63 g/m2; "Fibertex products do not contain any glass fibre"; fibertex@fibertex.com.
+18 Fibertex E-flow grades -> pleatable E-Flow 100-120 g/m2 ePM1 50 %; Ahlstrom Flow2Save F2S-PM170 (ePM1 70 %, 500 l/m2/s at 200 Pa) and
+   F2S-PM180 (ePM1 80 %, 370 l/m2/s at 200 Pa), 110 g/m2.
+19 Fibertex / polyester media temperature -> Donaldson 100 % spunbond polyester pleatable: 130 C max working; Donaldson antistatic polyester +
+   PTFE membrane "food" grade: 120 C continuous, 140 C peaks, 0.48 mm, 260 g/m2, 200 m3/m2/h at 200 Pa; Fiber Bond polyester 93 C; hydrolysis
+   warning for polyester in hot moist gas.
+20 "100% polyester" MERV 13 "no fiberglass" retail -> nothing; Filterbuy "synthetic electrostatic" only.
+21 Flow2Save composition -> Ahlstrom: fully synthetic, gradient + nanofibres, glass-free, PFAS-free, ePM1 60-80 %; enhanced version Dec 2025.
+22 spunbond polyester pleated cartridges retail -> Camfil Dura-Pleat 100 % spunbond polyester, washable; Oneida spunbond cartridges; no Amazon page seen.
+23 spunbond PET 260 g/m2 permeability -> Donaldson pleatable spunbond 270 g/m2, 0.60 mm; Camfil Dura-Pleat 260 g/m2.
+24 activated carbon fibre felt shedding -> patents: ACF not bonded to other fibres is easily damaged (sheds); ACF felt listing <= 100 C, <= 80 % RH;
+   patent US 8192537-family: carbon cloth on a splatter screen for cooking fumes.
+25 honeycomb binder -> clay binders need 900 C inert firing; polymer-bonded blocks "disintegrate at elevated temperature"; polyimide binder to 275 C.
+26 cut-to-fit carbon pad g/m2 -> GreenR3 16x48x1/8 in 104 g; Tommy At Home 16x48 110 g; Pureburg 2-pack 190 g: about 300-350 g/m2 incl. carrier (calc).
+27 Momentive RTV108 FDA NSF -> search text gives acetoxy, PDMS; no FDA / NSF statement in results (Farnell datasheet 2553892 named).
+28 DOWSIL 732 FDA NSF temperature -> acetoxy, acetic acid; TDS 95-1059-01; food-grade statement not in result text.
+29 recirculating hood carbon change interval -> Bosch, Sub-Zero/Wolf 3-4 months; Broan 3-6 months; Thermador 4-6 months;
+   Electrolux AU "every 3-4 months (or every 120 cooking hours)"; not washable.
+30 smokeless grill / downdraft filter -> Instant OdorErase "carbon fiber" 4-pack: "2 months or more based on 30 minutes of cooking, three times
+   a week"; KitchenAid downdraft: charcoal about every 150 h, grease filter cleaned every 20-30 h; ductless hood carbon about 120 h.
+31 DOWSIL 748 FDA NSF temperature -> Dow TDS: cured and washed meets 21 CFR 177.2600 (extractives caveat); Dow food brochure 2022 NSF 51 column;
+   -55 to 177 C, 204 C short; UL 105 C; element14 300 ml "no longer manufactured"; Applied 101915578, Motion 00786482.
+32 filter cartridge manufacturing cost -> no cost data; retail: replacement filters USD 10-100 (Filterbuy), Dreo about USD 22, Winix-compatible
+   2-pack about USD 26.
+33 cabin-air combination media -> MAHLE: carbon layer between two non-wovens, heat-fused, polyester fleece to 100 C; Ahlstrom SafeCabin Carbon
+   wetlaid 3-layer with granular carbon; patent US 10214079: 180-320 g/m2 carbon.
+34 sintered stainless fibre / demister -> sintered fibre felts 0.1-5 psi at their rated gas flows (patents); stainless-fibre demisting study
+   with 0.6 um paraffin aerosol; no knitted-mesh droplet data.
+35 Filtrete MPR 1900 16x25x1 4-pack price -> Slickdeals Amazon USD 57.09 / 48.53 (undated); Walmart USD 79.57-83.98; PopSci USD 60.54;
+   Staples 24592649 USD 95.79; actual size 15.69x24.69x0.78 in.
+36 activated carbon pellets / granules -> EnviroSupply 4x8 coconut 1 lb (NSF); NSF-61 coconut 1 lb USD 17.95; IPW 3 mm pellets 4 lb USD 39.99.
+37 honeycomb block 100x100x20 -> KLC International page: 100x100x100/50/20 mm, cells about 1.5 mm, pressure drop <= 250 Pa, benzene 37 %.
+38 range-hood grease pads polyester -> "non-woven recycled polyester", "flame retardant", no temperature figure; McMaster baffle grease filters.
+Searches this session: 31 (08 to 38). Page fetches: 0 succeeded.
