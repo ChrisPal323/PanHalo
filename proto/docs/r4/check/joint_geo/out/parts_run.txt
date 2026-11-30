@@ -1,0 +1,14 @@
+== parts
+  M-H01   hub              valid True solids 1 shells [1] faces 340  wall 0.051 (rule 0.80)  gap 0.005  knife 0  slivers e45/f34  sharp-in 206 (vert 16)  13 s
+  G1      hub-gasket       valid True solids 1 shells [1] faces 4  wall 1.328 (rule 0.00)  gap -  knife 0  slivers e0/f0  sharp-in 0 (vert 0)  0 s
+  M-FW01  lower-drum       valid True solids 1 shells [1] faces 202  wall 0.600 (rule 1.00)  gap 0.048  knife 0  slivers e0/f0  sharp-in 167 (vert 33)  4 s
+  M-F02   pilot-sleeve     valid True solids 1 shells [1] faces 22  wall 0.400 (rule 0.80)  gap -  knife 6  slivers e0/f0  sharp-in 6 (vert 0)  0 s
+  M-F04   plunger-plugs    valid True solids 3 shells [1] faces 15  wall 1.000 (rule 1.00)  gap -  knife 0  slivers e0/f0  sharp-in 3 (vert 0)  0 s
+  M-S01   column-sleeve    valid True solids 4 shells [1] faces 28  wall 0.600 (rule 0.80)  gap 3.200  knife 0  slivers e0/f0  sharp-in 4 (vert 0)  0 s
+  M-T01   drum-top         valid True solids 1 shells [1] faces 241  wall 1.000 (rule 1.00)  gap 0.800  knife 0  slivers e6/f0  sharp-in 165 (vert 16)  11 s
+  M-X06a  hub-spanner      valid True solids 1 shells [1] faces 82  wall 2.000 (rule 0.50)  gap 6.000  knife 0  slivers e0/f0  sharp-in 14 (vert 14)  1 s
+  BP-72   ball-plungers    3 solids, each valid True
+  BP-16   column-screws    4 solids, each valid True
+  BP-70   column-inserts   4 solids, each valid True
+  BP-70   collar-inserts   4 solids, each valid True
+== parts done in 34 s

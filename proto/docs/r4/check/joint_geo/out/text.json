@@ -1,0 +1,86 @@
+{
+ "LOCK": {
+  "n_floor_faces": 4,
+  "letters": [
+   {
+    "a": 261.07,
+    "r": 46.55,
+    "z": 26.193,
+    "depth": 0.479,
+    "wires": 1,
+    "area": 4.716
+   },
+   {
+    "a": 267.32,
+    "r": 46.01,
+    "z": 26.201,
+    "depth": 0.479,
+    "wires": 2,
+    "area": 7.674
+   },
+   {
+    "a": 272.46,
+    "r": 46.01,
+    "z": 26.201,
+    "depth": 0.479,
+    "wires": 1,
+    "area": 6.698
+   },
+   {
+    "a": 277.68,
+    "r": 46.01,
+    "z": 26.201,
+    "depth": 0.479,
+    "wires": 1,
+    "area": 7.364
+   }
+  ],
+  "arrow": [
+   {
+    "a": 268.95,
+    "r": 51.14,
+    "depth": 0.474,
+    "area": 14.165
+   }
+  ],
+  "left_to_right_angles": [
+   261.07,
+   267.32,
+   272.46,
+   277.68
+  ],
+  "O_is_second_from_left": true,
+  "L_centroid_off_right_up": [
+   -0.39,
+   -0.474
+  ],
+  "verdict": "reads LOCK left to right for the cook, upright",
+  "arrow_head_at_deg": 268.95,
+  "arrow_points": "clockwise (decreasing angle)",
+  "skin_under_floors": [
+   1.021,
+   1.021,
+   1.021,
+   1.021,
+   1.026
+  ]
+ },
+ "index": {
+  "floors": [
+   {
+    "a": 60.0,
+    "r": 55.27,
+    "depth": 0.41,
+    "area": 3.713,
+    "wires": 1
+   }
+  ],
+  "skin_under": [
+   1.09
+  ]
+ },
+ "solids": 1,
+ "shells": [
+  1
+ ]
+}

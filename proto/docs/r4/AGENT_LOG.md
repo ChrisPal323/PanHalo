@@ -164,3 +164,4 @@
 - 21:22 M-joint model: FINISHED. r4_checks_joint 87 rows, 1 FAILED (J25a skin to wheel 0.90 nominal, for the lead); round trip 0 FAILED; 13 after pictures viewed; plug head 1.0 (MJF rule); HANDOVER_joint.md; not done: order.py, drawing specs, M-X08, J16
 - 21:23 G-joint geometry audit: started; reading HANDOFF, brief 10.12+, HANDOVER_joint, r3 audit tools
 - 21:23 V-joint independent check: started (independent check of twist-lock, fresh-air inlet, drum columns r4 model); next: read brief, R4_joint, build, round trip
+- 21:29 G-joint geometry audit: script check/joint_geo/joint_geo.py; parts, text, fasteners measured (r3 and r4 built from cache); next: changed/holes/roundtrip/access, pictures, report

@@ -1,0 +1,540 @@
+{
+ "BP-16:column-screws": {
+  "pn": "91292A112",
+  "title": "4 x M3 x 8 socket head cap screw, 18-8 stainless steel (McMaster-Carr 91292A112), head sunk in the lower drum's pockets, on the sleeve flange",
+  "material": "18-8 stainless steel (McMaster-Carr 91292A112)",
+  "each": [
+   {
+    "at": {
+     "r": 51.2,
+     "ang": 40.0,
+     "z": 13.3
+    },
+    "tilt_deg": 0.0,
+    "catalogue_diff_mm3": 0.0,
+    "head_z": [
+     10.3,
+     13.3
+    ],
+    "tip_z": 21.3,
+    "off_pocket": 0.0,
+    "pocket_z": [
+     10.5,
+     14.3
+    ],
+    "off_hole53": 0.0,
+    "off_sleeve_bore": 0.0,
+    "off_insert_hole": 0.0,
+    "insert_hole_z": [
+     17.0,
+     22.0
+    ],
+    "ext_hole_z": [
+     22.0,
+     23.5
+    ],
+    "insert_z": [
+     17.0,
+     21.3
+    ],
+    "engaged_in_insert": 4.3,
+    "tip_past_insert": 0.0,
+    "common": {
+     "BP-70:column-inserts": 9.7,
+     "M-X02a:press-female": 25.096,
+     "M-X02b:press-male": 66.629
+    }
+   },
+   {
+    "at": {
+     "r": 51.2,
+     "ang": 125.0,
+     "z": 13.3
+    },
+    "tilt_deg": 0.0,
+    "catalogue_diff_mm3": 0.0,
+    "head_z": [
+     10.3,
+     13.3
+    ],
+    "tip_z": 21.3,
+    "off_pocket": 0.0,
+    "pocket_z": [
+     10.5,
+     14.3
+    ],
+    "off_hole53": 0.0,
+    "off_sleeve_bore": 0.0,
+    "off_insert_hole": 0.0,
+    "insert_hole_z": [
+     17.0,
+     22.0
+    ],
+    "ext_hole_z": [
+     22.0,
+     23.5
+    ],
+    "insert_z": [
+     17.0,
+     21.3
+    ],
+    "engaged_in_insert": 4.3,
+    "tip_past_insert": 0.0,
+    "common": {
+     "BP-70:column-inserts": 9.7,
+     "M-X02a:press-female": 28.726,
+     "M-X02b:press-male": 65.855
+    }
+   },
+   {
+    "at": {
+     "r": 51.2,
+     "ang": 225.0,
+     "z": 13.3
+    },
+    "tilt_deg": 0.0,
+    "catalogue_diff_mm3": 0.0,
+    "head_z": [
+     10.3,
+     13.3
+    ],
+    "tip_z": 21.3,
+    "off_pocket": 0.0,
+    "pocket_z": [
+     10.5,
+     14.3
+    ],
+    "off_hole53": 0.0,
+    "off_sleeve_bore": 0.0,
+    "off_insert_hole": 0.0,
+    "insert_hole_z": [
+     17.0,
+     22.0
+    ],
+    "ext_hole_z": [
+     22.0,
+     23.5
+    ],
+    "insert_z": [
+     17.0,
+     21.3
+    ],
+    "engaged_in_insert": 4.3,
+    "tip_past_insert": 0.0,
+    "common": {
+     "BP-70:column-inserts": 9.7,
+     "M-X02a:press-female": 25.013,
+     "M-X02b:press-male": 66.654
+    }
+   },
+   {
+    "at": {
+     "r": 51.2,
+     "ang": 310.0,
+     "z": 13.3
+    },
+    "tilt_deg": 0.0,
+    "catalogue_diff_mm3": 0.0,
+    "head_z": [
+     10.3,
+     13.3
+    ],
+    "tip_z": 21.3,
+    "off_pocket": 0.0,
+    "pocket_z": [
+     10.5,
+     14.3
+    ],
+    "off_hole53": 0.0,
+    "off_sleeve_bore": 0.0,
+    "off_insert_hole": 0.0,
+    "insert_hole_z": [
+     17.0,
+     22.0
+    ],
+    "ext_hole_z": [
+     22.0,
+     23.5
+    ],
+    "insert_z": [
+     17.0,
+     21.3
+    ],
+    "engaged_in_insert": 4.3,
+    "tip_past_insert": 0.0,
+    "common": {
+     "BP-70:column-inserts": 9.7,
+     "M-X02a:press-female": 24.67,
+     "M-X02b:press-male": 66.771
+    }
+   }
+  ]
+ },
+ "BP-70:column-inserts": {
+  "pn": "94459A130",
+  "title": "4 x M3 x 4.3 heat-set insert for plastic, brass (McMaster-Carr 94459A130) in the drum top's columns, set flush with the column ends (z 17.0)",
+  "material": "brass (McMaster-Carr 94459A130)",
+  "each": [
+   {
+    "at": {
+     "r": 51.2,
+     "ang": 40.0,
+     "z": 17.0
+    },
+    "catalogue_diff_mm3": 0.0,
+    "z": [
+     17.0,
+     21.3
+    ],
+    "off_hole": 0.0,
+    "hole_z": [
+     17.0,
+     22.0
+    ],
+    "hole_depth": 5.0,
+    "spare_depth": 0.7,
+    "melt_in_mm3": 17.072,
+    "common": {
+     "BP-16:column-screws": 9.7,
+     "M-X02b:press-male": 50.691
+    }
+   },
+   {
+    "at": {
+     "r": 51.2,
+     "ang": 125.0,
+     "z": 17.0
+    },
+    "catalogue_diff_mm3": 0.0,
+    "z": [
+     17.0,
+     21.3
+    ],
+    "off_hole": 0.0,
+    "hole_z": [
+     17.0,
+     22.0
+    ],
+    "hole_depth": 5.0,
+    "spare_depth": 0.7,
+    "melt_in_mm3": 17.072,
+    "common": {
+     "BP-16:column-screws": 9.7,
+     "M-X02b:press-male": 50.691
+    }
+   },
+   {
+    "at": {
+     "r": 51.2,
+     "ang": 225.0,
+     "z": 17.0
+    },
+    "catalogue_diff_mm3": 0.0,
+    "z": [
+     17.0,
+     21.3
+    ],
+    "off_hole": 0.0,
+    "hole_z": [
+     17.0,
+     22.0
+    ],
+    "hole_depth": 5.0,
+    "spare_depth": 0.7,
+    "melt_in_mm3": 17.072,
+    "common": {
+     "BP-16:column-screws": 9.7,
+     "M-X02b:press-male": 50.691
+    }
+   },
+   {
+    "at": {
+     "r": 51.2,
+     "ang": 310.0,
+     "z": 17.0
+    },
+    "catalogue_diff_mm3": 0.0,
+    "z": [
+     17.0,
+     21.3
+    ],
+    "off_hole": 0.0,
+    "hole_z": [
+     17.0,
+     22.0
+    ],
+    "hole_depth": 5.0,
+    "spare_depth": 0.7,
+    "melt_in_mm3": 17.072,
+    "common": {
+     "BP-16:column-screws": 9.7,
+     "M-X02b:press-male": 50.691
+    }
+   }
+  ]
+ },
+ "BP-70:collar-inserts": {
+  "pn": "94459A130",
+  "title": "4 x M3 x 4.3 heat-set insert for plastic, brass (McMaster-Carr 94459A130) in the collar's lobes at (+-16.0, +-26.5), flush with the collar top z 37.0, for the head's base",
+  "material": "brass (McMaster-Carr 94459A130)",
+  "each": [
+   {
+    "at": {
+     "r": 30.956,
+     "ang": 58.88,
+     "z": 37.0
+    },
+    "catalogue_diff_mm3": 0.0,
+    "z": [
+     32.7,
+     37.0
+    ],
+    "off_hole": 0.0,
+    "hole_z": [
+     32.0,
+     37.0
+    ],
+    "hole_depth": 5.0,
+    "spare_depth": 0.7,
+    "melt_in_mm3": 17.072,
+    "common": {
+     "BP-16:collar-screws": 8.168
+    }
+   },
+   {
+    "at": {
+     "r": 30.956,
+     "ang": 121.12,
+     "z": 37.0
+    },
+    "catalogue_diff_mm3": 0.0,
+    "z": [
+     32.7,
+     37.0
+    ],
+    "off_hole": 0.0,
+    "hole_z": [
+     32.0,
+     37.0
+    ],
+    "hole_depth": 5.0,
+    "spare_depth": 0.7,
+    "melt_in_mm3": 17.072,
+    "common": {
+     "BP-16:collar-screws": 8.168
+    }
+   },
+   {
+    "at": {
+     "r": 30.956,
+     "ang": 238.88,
+     "z": 37.0
+    },
+    "catalogue_diff_mm3": 0.0,
+    "z": [
+     32.7,
+     37.0
+    ],
+    "off_hole": 0.0,
+    "hole_z": [
+     32.0,
+     37.0
+    ],
+    "hole_depth": 5.0,
+    "spare_depth": 0.7,
+    "melt_in_mm3": 17.072,
+    "common": {
+     "BP-16:collar-screws": 8.168
+    }
+   },
+   {
+    "at": {
+     "r": 30.956,
+     "ang": 301.12,
+     "z": 37.0
+    },
+    "catalogue_diff_mm3": 0.0,
+    "z": [
+     32.7,
+     37.0
+    ],
+    "off_hole": 0.0,
+    "hole_z": [
+     32.0,
+     37.0
+    ],
+    "hole_depth": 5.0,
+    "spare_depth": 0.7,
+    "melt_in_mm3": 17.072,
+    "common": {
+     "BP-16:collar-screws": 8.168
+    }
+   }
+  ]
+ },
+ "head screws in collar inserts": [
+  {
+   "part": "BP-16:collar-screws",
+   "title": "4 x M3 x 8 socket head cap screw, 18-8 stainless steel (McMaster-Carr 91292A112) with 4 x ",
+   "at": {
+    "r": 30.956,
+    "ang": 58.88,
+    "z": 37.0
+   },
+   "common_mm3": 8.168,
+   "off_axis": 0.0,
+   "screw_z": [
+    33.36,
+    44.36
+   ],
+   "insert_z": [
+    32.7,
+    37.0
+   ],
+   "engaged": 3.64,
+   "tip_below_insert": -0.66,
+   "tip_to_hole_floor": 1.36,
+   "tip_in_T01_mm3": 0.0
+  },
+  {
+   "part": "BP-16:collar-screws",
+   "title": "4 x M3 x 8 socket head cap screw, 18-8 stainless steel (McMaster-Carr 91292A112) with 4 x ",
+   "at": {
+    "r": 30.956,
+    "ang": 121.12,
+    "z": 37.0
+   },
+   "common_mm3": 8.168,
+   "off_axis": 0.0,
+   "screw_z": [
+    33.36,
+    44.36
+   ],
+   "insert_z": [
+    32.7,
+    37.0
+   ],
+   "engaged": 3.64,
+   "tip_below_insert": -0.66,
+   "tip_to_hole_floor": 1.36,
+   "tip_in_T01_mm3": 0.0
+  },
+  {
+   "part": "BP-16:collar-screws",
+   "title": "4 x M3 x 8 socket head cap screw, 18-8 stainless steel (McMaster-Carr 91292A112) with 4 x ",
+   "at": {
+    "r": 30.956,
+    "ang": 238.88,
+    "z": 37.0
+   },
+   "common_mm3": 8.168,
+   "off_axis": 0.0,
+   "screw_z": [
+    33.36,
+    44.36
+   ],
+   "insert_z": [
+    32.7,
+    37.0
+   ],
+   "engaged": 3.64,
+   "tip_below_insert": -0.66,
+   "tip_to_hole_floor": 1.36,
+   "tip_in_T01_mm3": 0.0
+  },
+  {
+   "part": "BP-16:collar-screws",
+   "title": "4 x M3 x 8 socket head cap screw, 18-8 stainless steel (McMaster-Carr 91292A112) with 4 x ",
+   "at": {
+    "r": 30.956,
+    "ang": 301.12,
+    "z": 37.0
+   },
+   "common_mm3": 8.168,
+   "off_axis": 0.0,
+   "screw_z": [
+    33.36,
+    44.36
+   ],
+   "insert_z": [
+    32.7,
+    37.0
+   ],
+   "engaged": 3.64,
+   "tip_below_insert": -0.66,
+   "tip_to_hole_floor": 1.36,
+   "tip_in_T01_mm3": 0.0
+  }
+ ],
+ "BP-72:ball-plungers": {
+  "title": "3 x ball-nose spring plunger M4 x 0.7 x 9, ball dia 2.5, 18-8 stainless, slotted (McMaster-Carr 85015A46)",
+  "each": [
+   {
+    "at": {
+     "r": 47.6,
+     "ang": 90.0,
+     "z": 3.577
+    },
+    "z": [
+     3.577,
+     12.787
+    ],
+    "off_hole": 0.0,
+    "hole_z": [
+     4.5,
+     14.3
+    ],
+    "body_off_centre": 8.294278451722187e-17,
+    "common": {
+     "M-FW01:lower-drum": 24.168,
+     "M-X02a:press-female": 55.639,
+     "M-X02b:press-male": 31.265
+    }
+   },
+   {
+    "at": {
+     "r": 47.6,
+     "ang": 205.0,
+     "z": 3.577
+    },
+    "z": [
+     3.577,
+     12.787
+    ],
+    "off_hole": 0.0,
+    "hole_z": [
+     4.5,
+     14.3
+    ],
+    "body_off_centre": 0.0,
+    "common": {
+     "M-FW01:lower-drum": 24.168,
+     "M-X02a:press-female": 59.816,
+     "M-X02b:press-male": 24.769
+    }
+   },
+   {
+    "at": {
+     "r": 47.6,
+     "ang": 330.0,
+     "z": 3.577
+    },
+    "z": [
+     3.577,
+     12.787
+    ],
+    "off_hole": 0.0,
+    "hole_z": [
+     4.5,
+     14.3
+    ],
+    "body_off_centre": 0.0,
+    "common": {
+     "M-FW01:lower-drum": 24.168,
+     "M-X02a:press-female": 56.028,
+     "M-X02b:press-male": 25.712
+    }
+   }
+  ]
+ }
+}
