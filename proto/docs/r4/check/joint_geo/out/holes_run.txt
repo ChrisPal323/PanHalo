@@ -12,3 +12,27 @@ M-F02:pilot-sleeve: 0 holes
 M-F04:plunger-plugs: 0 holes
 M-S01:column-sleeve: 4 holes
    dia 3.200 at r 51.2 z 15.2, length 3.70, span 360 deg: 4 x at [40.0, 125.0, 225.0, 310.0]; occupied True ['BP-16:column-screws 14.58']
+M-T01:drum-top: 44 holes
+   dia 0.600 at r 54.7 z 26.3, length 0.42, span 120 deg: 2 x at [61.03, 58.97]; occupied False []
+   dia 0.600 at r 56.4 z 26.3, length 0.41, span 120 deg: 1 x at [60.0]; occupied False []
+   dia 0.800 at r 44.4 z 26.5, length 0.48, span 45 deg: 4 x at [266.66, 267.98, 273.34, 272.02]; occupied False []
+   dia 0.800 at r 44.4 z 26.5, length 0.48, span 180 deg: 2 x at [260.47, 276.54]; occupied False []
+   dia 0.800 at r 44.4 z 26.5, length 0.49, span 180 deg: 1 x at [279.53]; occupied False []
+   dia 0.800 at r 45.1 z 26.5, length 0.48, span 44 deg: 3 x at [265.83, 268.82, 271.18]; occupied False []
+   dia 0.800 at r 45.1 z 26.5, length 0.49, span 180 deg: 1 x at [274.17]; occupied False []
+   dia 0.800 at r 46.9 z 26.4, length 0.48, span 46 deg: 3 x at [265.83, 268.82, 271.18]; occupied False []
+   dia 0.800 at r 46.9 z 26.4, length 0.49, span 180 deg: 1 x at [274.17]; occupied False []
+   dia 0.800 at r 47.6 z 26.4, length 0.48, span 45 deg: 4 x at [266.66, 267.98, 273.34, 272.02]; occupied False []
+   dia 0.800 at r 47.6 z 26.4, length 0.48, span 91 deg: 1 x at [260.47]; occupied False []
+   dia 0.800 at r 47.6 z 26.4, length 0.48, span 180 deg: 1 x at [276.54]; occupied False []
+   dia 0.800 at r 47.6 z 26.4, length 0.49, span 180 deg: 2 x at [263.01, 279.53]; occupied False []
+   dia 0.800 at r 50.2 z 26.4, length 0.48, span 118 deg: 1 x at [265.18]; occupied False []
+   dia 0.800 at r 51.3 z 26.4, length 0.48, span 122 deg: 1 x at [262.95]; occupied False []
+   dia 0.800 at r 51.3 z 26.4, length 0.48, span 180 deg: 1 x at [277.5]; occupied False []
+   dia 0.800 at r 52.4 z 26.3, length 0.47, span 120 deg: 1 x at [265.18]; occupied False []
+   dia 3.400 at r 51.2 z 22.8, length 1.50, span 360 deg: 4 x at [225.0, 310.0, 40.0, 125.0]; occupied False []
+   dia 4.000 at r 31.0 z 34.5, length 5.00, span 360 deg: 4 x at [238.88, 301.12, 121.12, 58.88]; occupied True ['BP-70:collar-inserts 6.06', 'BP-16:collar-screws 22.32']
+   dia 4.000 at r 51.2 z 19.5, length 5.00, span 360 deg: 4 x at [225.0, 310.0, 40.0, 125.0]; occupied True ['BP-16:column-screws 26.38', 'BP-70:column-inserts 6.06']
+   dia 7.400 at r 27.5 z 32.1, length 51.01, span 142 deg: 1 x at [180.0]; occupied False []
+   dia 7.400 at r 27.5 z 32.1, length 51.01, span 142 deg: 1 x at [0.0]; occupied True ['BP-42:pilaster-pads 0.06']
+== holes done in 273 s
