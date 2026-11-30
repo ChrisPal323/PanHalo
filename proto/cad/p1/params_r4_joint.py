@@ -129,6 +129,16 @@ MODEL = dict(
 )
 R4.update(MODEL)
 
+# ---------------------------------------------------------------- r4 corrections after the independent check (joint_check.md F1-F12) and the
+# geometry audit (joint_geometry_audit.md JP-1 to JP-11), brief 10.37. Each value names the finding it answers.
+CORR = dict(
+    # JP-3, JP-9: the tongue's clockwise flank is the post's own flank (16 deg blocks: -8 deg, as the key block's -11). The 2 deg of tongue
+    # beyond the post carried nothing (detent -1.5 to +0.8 deg, plunger body +-2.4 deg) and its junction with the post's round left slits
+    # 0.005 to 0.04 and sharp upright corners. One R3.0 round now runs along the whole flank.
+    tongue_deg=(-8.0, 14.0),
+)
+R4.update(CORR)
+
 OVERRIDE = dict(
 )
 

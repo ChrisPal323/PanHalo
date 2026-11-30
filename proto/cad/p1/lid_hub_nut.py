@@ -252,12 +252,17 @@ def _cove(theta, side, r0, r1, R, ztop, rcut=None):
 
     def floor(r):
         return flange_top_r4(r) if r <= rc else flange_top_r4(rc) - (r - rc)
+    def sink(r):                                                       # r4 corrections (JP-3): the round is sunk under the floor so that it leaves the
+        r_a, r_b = J["flange_relief"][0][0], J["flange_relief"][1][0]   # floor at an angle, never in a feather: 0.4 on the hub top and its R1.0 edge
+        return 0.4 if r <= r_a else (0.1 if r >= r_b else 0.4 - 0.3 * (r - r_a) / (r_b - r_a))   # (r 44.2), 0.1 from the relief's foot (r 44.9) out
+    if rcut is not None:                                                       # run 0.2 past both ends: the ends are made by the cylinders alone
+        r0, r1 = r0 - 0.2, r1 + 0.2
     pts = sorted(set([r0, r1] + [p[0] for p in J["flange_relief"] if r0 < p[0] < r1] + ([rc] if r0 < rc < r1 else [])))
     pieces = []
     for ra, rb in zip(pts[:-1], pts[1:]):
-        za, zb = floor(ra), floor(rb)
-        w = cq.Workplane("YZ").workplane(offset=ra).moveTo(-0.02, za - 0.25).lineTo(R, za - 0.25).lineTo(R, za)\
-            .threePointArc((R - R * sin(radians(45)), za + R - R * cos(radians(45))), (0.0, za + R)).lineTo(-0.02, za + R).close().wires().val()
+        za, zb = floor(ra) - sink(ra), floor(rb) - sink(rb)
+        w = cq.Workplane("YZ").workplane(offset=ra).moveTo(0.0, za - 0.25).lineTo(R, za - 0.25).lineTo(R, za)\
+            .threePointArc((R - R * sin(radians(45)), za + R - R * cos(radians(45))), (0.0, za + R)).close().wires().val()   # its side ON the flank plane (r4: 0.02 into it left 0.003 wide faces)
         f = cq.Face.makeFromWires(w)
         pieces.append(cq.Solid.extrudeLinear(f, V(rb - ra, 0, zb - za)))
     c = pieces[0]
@@ -282,7 +287,7 @@ def hub_block(a, w):
     s0, s1 = J["stem_r"]
     ztr = P["hub_top_z"]
     ta, tb = _tongue_span(w)
-    te = t1 + 0.05                                                             # the tongue's round end, 0.05 into the post
+    te = t1                                                                    # the tongue's round end ON the post's inner face r 51.6 (r4: 0.05 into it left a 0.05 strip beside the post)
     tongue = _sec(t0 - 0.5, 48.5, 1.9, ztr, a + ta, a + tb).fuse(_sec(48.5, te, 0.95, ztr, a + ta, a + tb))
     zf = J["base_ring"]["face_z"][1]
     post = Profile("post").pt(s0, 0.4).pt(s1 - 0.6, zf).pt(s1, zf).pt(s1, J["lug_z"][0] + 0.3).pt(s0, J["lug_z"][0] + 0.3).revolve(w, a - w / 2)
@@ -291,15 +296,19 @@ def hub_block(a, w):
     coves = []
     try:
         zc = J["lug_z"][0] - 1.0 - 0.01                                       # 4.29: under the root's start (4.30), no band left [audit sliver r 53.8, z 4.295]
-        coves = [_cove(a - w / 2, -1, s0, s1, R, zc, rcut=(s0, s1)), _cove(a + w / 2, +1, s0, s1, R, zc, rcut=(s0, s1)),
-                 _cove(a + ta, -1, t0 - 0.5, te, R, ztr, rcut=(30.0, te))]   # tongue's clockwise flank: from inside the hub top (r 43.7, buried), ends on the tongue's end cylinder [JP-3, JP-9]
+        # the tongue's clockwise flank is the post's (r4 corrections: tongue_deg -8): ONE round along it from inside the hub top (r 43.7,
+        # buried) to the base ring's face r 54.0; the counter-clockwise post flank's round from the post's inner face r 51.6 [JP-3, JP-9]
+        assert abs(ta + w / 2) < 1e-6, "hub block: the tongue's clockwise flank must be the post's"
+        coves = [_cove(a + w / 2, +1, s0, s1, R, zc, rcut=(s0, s1)),
+                 _cove(a - w / 2, -1, t0 - 0.5, s0, R, ztr, rcut=(30.0, s0)),       # beside the tongue: cut at the tongue's top z 3.70
+                 _cove(a - w / 2, -1, s0, s1, R, zc, rcut=(s0, s1))]                  # beside the post
         made.append("feet R3.0 (post flanks, clockwise tongue flank)")
     except Exception as ex:  # noqa
         print("hub block %.0f: feet R3.0 not made (%s)" % (a, ex))
-    solid = fuse_all(post, [tongue, lug] + coves)
+    solid = _fuse_seq(post, [tongue, lug] + coves)
     # the ramp and the detent cut only the tongue: never the turned body under it (F5e: the ramps ran 0.73 over the spring groove)
     # and never the post (JP-9: the ramp cutter took 0.1 out of the post's inner face and left sharp upright corners)
-    keep = fuse_all(_base_body(), [post, lug] + coves[:2])
+    keep = [_base_body(), post, lug] + coves                              # cut one by one (fusing these failed)
     cuts = []
     d0, d1 = J["ramp_deg"]
     rtk = J["track_r"]
@@ -308,7 +317,8 @@ def hub_block(a, w):
     y2 = y1 + 4.0
     wedge = cq.Solid.extrudeLinear(cq.Wire.makePolygon([V(38.0, y0, ztr), V(38.0, y2, ztr - sl * (y2 - y0)), V(38.0, y2, ztr + 0.6), V(38.0, y0, ztr + 0.6)], close=True),
                                    [], V(16.0, 0, 0))
-    cuts.append(wedge.intersect(_sec(t0 - 0.5, te + 0.1, 0.0, ztr + 0.8, d0 - 0.5, tb + 0.6)).rotate(V(0, 0, 0), V(0, 0, 1), a).cut(keep))
+    cuts.append(wedge.intersect(_sec(t0 - 0.5, te + 0.1, 0.0, ztr + 0.8, d0 - 0.5, tb + 0.6)).rotate(V(0, 0, 0), V(0, 0, 1), a))
+    cuts[-1] = cut_all(cuts[-1], keep, sequential=True)
     dt = J["detent"]
     lh = dt["flank_len"] * cos(radians(dt["flank_deg"]))
     dp = dt["flank_len"] * sin(radians(dt["flank_deg"]))
@@ -318,11 +328,28 @@ def hub_block(a, w):
     x0, x1 = dt["r"]
     notch = cq.Solid.extrudeLinear(cq.Wire.makePolygon([V(x0, y_top, ztr), V(x0, y_bot, ztr - dp), V(x0, y_back, ztr), V(x0, y_back, ztr + 0.3), V(x0, y_top, ztr + 0.3)],
                                                        close=True), [], V(x1 - x0, 0, 0))
-    cuts.append(notch.rotate(V(0, 0, 0), V(0, 0, 1), a).cut(keep))
+    cuts.append(notch.rotate(V(0, 0, 0), V(0, 0, 1), a))
+    cuts[-1] = cut_all(cuts[-1], keep, sequential=True)
     return solid, cuts, made
 
 
 _BASE = {}
+
+
+def _fuse_seq(base, others):
+    """Fuse one by one and insist on one valid solid at every step (the one-shot fuse of lib.fuse_all returned a 'valid' shape with
+    no solid for the r4 hub's three blocks)."""
+    acc = base
+    for o in others:
+        r = acc.fuse(o)
+        try:
+            rc = r.clean()
+            r = rc if (rc.isValid() and len(rc.Solids()) == 1) else r
+        except Exception:  # noqa
+            pass
+        assert r.isValid() and len(r.Solids()) == 1, "hub: a fuse did not give one valid solid"
+        acc = r
+    return acc
 
 
 def _base_body():
@@ -381,12 +408,19 @@ def build_hub():
         ribs = [rot(box(rr0 - 0.2, rr1 + 0.2, -t / 2, t / 2, P["hub_rib_z0"], J["rib_top_z"]), a0 + 360.0 * i / n) for i in range(n)]
         hub = fuse_all(sl_pr.revolve(), [well.revolve()] + ribs)
         hub = _window_corners_r4(hub, n, t, a0, rr0, rr1)
-        hub = fuse_all(hub, blocks)
+        hub = _fuse_seq(hub, blocks)
         hub = cut_all(hub, cuts + [regcut], sequential=True)                 # (the feet's rounds end on the base ring's face r 54.0 by their own cylinder cut)
         nw, nd = P["notch"]
         notches = [rot(box(P["sleeve_r_in"] - 0.5, tr + 0.5, -nw / 2, nw / 2, P["sleeve_z_bot"] - 0.5, P["sleeve_z_bot"] + nd), 360.0 * i / P["notch_n"])
                    for i in range(P["notch_n"])]
         hub = cut_all(hub, notches)
+        try:                                                                   # merge faces split on one surface by the booleans (split lines read as slivers)
+            hc = hub.clean()
+            if hc.isValid() and len(hc.Solids()) == 1 and abs(hc.Volume() - hub.Volume()) < 0.01:
+                hub = hc
+            # (on this hub clean() returns an invalid solid: the raw result is kept; it has no slit, flake or upright sharp corner)
+        except Exception:  # noqa
+            pass
         assert hub.isValid() and len(hub.Solids()) == 1, "r4 hub (%s) is not one valid solid" % key
         geo[key] = (hub, [well, sl_pr])
     hub, profs = geo["order"]
