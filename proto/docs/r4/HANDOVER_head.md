@@ -166,3 +166,7 @@ All looked at. Made with `renders_simple` (no OpenGL), black parts drawn a littl
 - LP-16 ray-cast of the open port on the exported solids (only pictures at high resolution, section 6).
 - The bolt release (section 4 item 3) needs a ruling and a redesign of the tab and slot.
 - `order.py`, `puck_drawings.py`, PARTS / INTERFACES documents.
+
+## 8. The lead's rulings on this note (30 November, 22:35 UTC)
+
+The corrections engineer follows `proto/PROTO_BRIEF.md` section **10.38**: (1) the bolt is released through one dia 2.0 hole in the cap's side wall at the bolt's slot (straight push with the 1.3 mm key while the cap is turned clockwise); the foot hole, the tab and the ramp go; (2) the plate rests on pads standing on a perforated 0.4 mm floor sheet of the tray, made from the board model's part list (no spokes); (3) the front segment's 2.9 to 1 is accepted for the first build; (4) root radii and the segments' retention are drawn; (5) the ray test of the open port and the missing rows are written.

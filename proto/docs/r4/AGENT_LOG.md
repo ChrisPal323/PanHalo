@@ -185,3 +185,5 @@
 - 22:20 M-head model: FINISHED this session (package unfinished): checks 50 rows, 6 FAILED in the full run (sweep 0 overlap at every step); plate dia 72.4 and tray top clip fixed after; round trip 16 parts 0 FAILED; hand-over HANDOVER_head.md; lead: bolt release, front segment evenness, tray pads
 - 22:20 G-head geometry audit: started; reading HANDOFF, brief 10.12+, HANDOVER_head, r3 audit tools and the joint/cart geo scripts
 - 22:20 LEAD: rulings on the joint's check and audit are in PROTO_BRIEF.md 10.37 (and 10.36); F-joint follows them; a pointer is at the end of HANDOVER_joint.md
+- 22:21 V-head independent check: started (independent check of head r4 model: cap, base, bolt, button, tray, segments, cover, spreader; puck_top collar inserts); next: build, round trip, own measurements
+- 22:23 LEAD: rulings on the head model's open points are in PROTO_BRIEF.md 10.38 (bolt release through a dia 2.0 hole in the cap's side wall; plate pads on a perforated floor sheet of the tray; front segment accepted); F-head follows them; pointer at the end of HANDOVER_head.md
