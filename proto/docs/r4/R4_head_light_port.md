@@ -3,7 +3,7 @@
 30 November 2026. Starts from the lead's baseline `R4_head_baseline.md`; every change of a baseline number is marked
 **CHANGED** with its reason. Frame: lid frame of `proto/cad/p1/params.py`: r from the axis, z up, mm; angles
 counter-clockwise from +x seen from above; +y (90 degrees) is the back with the USB-C port; 270 degrees faces the cook.
-"(est.)" = estimate. "UNCONFIRMED" = nobody has confirmed it. Nothing here has been built. Scripts, their outputs and
+"(est.)" = estimate. "UNCONFIRMED" = nobody has confirmed it. Nothing here has been built. Status: finished for review (30 November 2026). Scripts, their outputs and
 pictures: `proto/docs/r4/head/light_*` and `port_*`.
 
 # Part A. The light
@@ -302,7 +302,41 @@ with 0.15 and 0.3 of clearance. Question 2 for the lead.
 
 ## B3. Ray-cast: what can be seen through the open port (`port_raycast.py`, `port_slide_check.py`)
 
-(results below)
+**Method.** The r4 shapes of this definition are built as mock-up solids (cap wall with opening and strap notch;
+shroud with block, channel, cheeks, web, band and brow) and put together with the r3 solids of everything else: the
+board with each of its 121 parts, the pack, the wires, the base without its r3 port surround, plate, spacers, screws.
+Cover out, no plug. From 25 directions (straight on, 30 and 60 degrees to each side, each of them level, 30 and 60
+degrees from above and from below) parallel lines of sight are sent through a 0.2 mm grid over the opening and the
+strap notch: 92 750 lines. For each line the first solid met is recorded. A torch beside the eye lights exactly what
+these lines meet, so the table serves for the torch too.
+
+| First thing met | Lines | Share | |
+|---|---|---|---|
+| Cap (black nylon) | 49 217 | 53.06 % | allowed |
+| Shroud (black nylon) | 25 694 | 27.70 % | allowed |
+| Socket J4 (its mouth and front) | 12 088 | 13.03 % | allowed |
+| Nothing: the line passes over the head, or only clips the opening's bite in the chamfer | 5 697 | 6.15 % | allowed |
+| **Head board, bare underside** | **54** | **0.06 %** | **not allowed by the ruling's words** |
+| Pack, wires, any part on the board, screws, base | 0 | 0 | |
+
+**Honest result.** One thing other than the cap, the shroud and the socket is met: the board's underside, by 54 lines,
+only from below (30 and 60 degrees up), through the two 0.15 mm slits beside the socket's shell. The slits are the
+clearance the ruling allows (0.2 or less); the board lies on the shell, so the board itself is their roof and no shape
+can hide it. What shows there is black solder mask: two black hairlines in a black frame. With a white solder mask
+(question 1) they would be white: then 6 mm of the board's underside each side of the socket must be blackened with a
+marker before assembly. Question 6 for the lead.
+
+**What the first runs found and what was changed** (the script is the reason for these shapes):
+- A block that began at z 44 let the strap notch show the pack, the wires, the module U1 and two collar screws: the
+  block now stands on the base's floor.
+- **Without the brow** (comparison case in `port_raycast_results.txt`): the board is met by 1 824 lines (1.97 %) and 30
+  of its parts by another 596, among them the switch, the converter U3 and LEDs. The brow is what closes the port, and
+  the brow is why the board must be slid in.
+- Slide check (`port_slide_check.py`): the board model moved 1.2, 0.9, 0.6, 0.3 and 0 mm forward overlaps the r3 base
+  and the pack by 0.000 mm3 at every step; pack 0.49 clear.
+
+Not in the mock-up: the cover (it is out), the tray and segments (far from the port), and the r4 base's new posts
+and latch (mechanics). The check must be repeated on the exported r4 solids (check LP-16).
 
 # Closing sections
 
@@ -401,7 +435,7 @@ with 0.15 and 0.3 of clearance. Question 2 for the lead.
 | LP-13 | Shroud window to the socket's shell: sides, below / above | 0.10 to 0.20 / 0 to 0.10 |
 | LP-14 | Shroud to the cap's bore at every angle of the turn; socket nose to the bore | 0.30 or more; 0.25 or more |
 | LP-15 | Board lowered 1.2 mm forward and slid back in 0.3 steps: overlap with base, pack, wires, shroud | 0 at every step |
-| LP-16 | Ray-cast of B3 on the exported STEP solids (25 directions, 0.2 grid) | only cap, cover, shroud, socket met |
+| LP-16 | Ray-cast of B3 on the exported STEP solids (25 directions, 0.2 grid) | only cap, shroud, base, socket met; the board's underside through the two slits beside the shell on 0.1 % of the lines or less |
 | LP-17 | Wall left behind the anchor recess; under the strap notch | 1.0 or more |
 
 ## C4. Changed assembly steps
@@ -439,6 +473,9 @@ with 0.15 and 0.3 of clearance. Question 2 for the lead.
 9. The socket's nose is 0.29 mm from the turning bore (M-3).
 10. The plug body's largest size 12.35 x 6.5 is recalled from the USB Type-C cable specification, not re-read.
 11. The slide of the board (1.2 mm) was checked against the r3 base only; the r4 base must keep it free (M-4).
+12. The window's wall is thinner (0.6 to 0.9) along the band's upper third in front of the white LEDs (A2.3): the
+    script does not model the band's width; the bench test shows whether the upper edge looks brighter.
+13. The port's ray-cast used mock-up solids and the r3 base: it must be repeated on the r4 model (LP-16).
 
 ## C7. Requests to the other definition (mechanics)
 
@@ -463,7 +500,7 @@ with 0.15 and 0.3 of clearance. Question 2 for the lead.
    floor, the chamber is 1.6 instead of 1.2 high, and the calculation gives 2.0 to 1 and 3.0 % of the light (case 4)
    instead of 2.5 to 1 and 2.6 %. It changes the board model's colour again and the tray (parameter: no floor between
    wall and baffles). **Recommendation: yes, if the boards are not yet ordered**; the tray with a floor stays the design
-   until the lead rules.
+   until the lead rules. One drawback: the board's underside would show white in the port's two hairline slits (question 6).
 2. **The shroud's upper band is 0.75 mm thick** (MJF recommended 1.0). **Recommendation: accept** (no load, short,
    supported along its length). The alternative is a lintel on the cap, which leaves a 0.3 mm seam above the socket
    through which the board's edge can be seen (B3, comparison case).
@@ -473,3 +510,6 @@ with 0.15 and 0.3 of clearance. Question 2 for the lead.
    test as the gate before the cap is ordered: if the test shows worse than about 3 to 1, lengthen the dips or raise the
    baffles first; the cap's slots do not change.
 5. **Higher white current for 5 s after a press (5 mA per LED).** **Recommendation: yes.**
+6. **The board's underside shows as two 0.15 mm hairlines beside the socket, from below only** (B3: 54 of 92 750
+   lines). **Recommendation: accept with the black solder mask** (black on black); it cannot be closed by shape while
+   the ruling's 0.15 to 0.2 clearance to the shell stands. With a white mask: blacken that strip by hand.

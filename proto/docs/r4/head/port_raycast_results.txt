@@ -1,0 +1,80 @@
+
+VARIANT: r4 closed shroud with brow (decided)
+lines of sight: 92750 (25 eye directions x 3710 points, grid 0.2 mm over the opening and the strap notch)
+  cap M-G02 (r4 mock-up)                                       49217   53.06 %  allowed
+  shroud of M-G01 (r4 mock-up)                                 25694   27.70 %  allowed
+  socket J4                                                    12088   13.03 %  allowed
+  sky: the line passes over or beside the head                  4885    5.27 %  allowed
+  sky: the line only clips the opening's bite in the chamfer     812    0.88 %  allowed
+  head board (bare board)                                         54    0.06 %  NOT ALLOWED
+  where 'head board (bare board)' is seen (side angle, up angle, lines): (0, -30, 36), (0, -60, 6), (30, -30, 6), (-30, -30, 6)
+
+VARIANT: open-top shroud without brow (for comparison)
+lines of sight: 92750 (25 eye directions x 3710 points, grid 0.2 mm over the opening and the strap notch)
+  cap M-G02 (r4 mock-up)                                       53451   57.63 %  allowed
+  shroud of M-G01 (r4 mock-up)                                 18756   20.22 %  allowed
+  socket J4                                                    12426   13.40 %  allowed
+  sky: the line passes over or beside the head                  4885    5.27 %  allowed
+  head board (bare board)                                       1824    1.97 %  NOT ALLOWED
+  sky: the line only clips the opening's bite in the chamfer     812    0.88 %  allowed
+  board part SW1                                                  81    0.09 %  NOT ALLOWED
+  board part U3                                                   69    0.07 %  NOT ALLOWED
+  board part U2                                                   46    0.05 %  NOT ALLOWED
+  board part Q2                                                   37    0.04 %  NOT ALLOWED
+  board part R8                                                   35    0.04 %  NOT ALLOWED
+  board part R9                                                   35    0.04 %  NOT ALLOWED
+  board part C10                                                  31    0.03 %  NOT ALLOWED
+  board part C9                                                   28    0.03 %  NOT ALLOWED
+  board part R16                                                  24    0.03 %  NOT ALLOWED
+  board part C8                                                   24    0.03 %  NOT ALLOWED
+  board part R12                                                  20    0.02 %  NOT ALLOWED
+  board part L1                                                   19    0.02 %  NOT ALLOWED
+  board part D12                                                  18    0.02 %  NOT ALLOWED
+  board part D15                                                  16    0.02 %  NOT ALLOWED
+  board part Q10                                                  16    0.02 %  NOT ALLOWED
+  board part R11                                                  12    0.01 %  NOT ALLOWED
+  board part R22                                                  12    0.01 %  NOT ALLOWED
+  board part Q8                                                   11    0.01 %  NOT ALLOWED
+  board part R37                                                   8    0.01 %  NOT ALLOWED
+  board part R32                                                   7    0.01 %  NOT ALLOWED
+  board part D1                                                    7    0.01 %  NOT ALLOWED
+  board part R1                                                    6    0.01 %  NOT ALLOWED
+  board part R17                                                   6    0.01 %  NOT ALLOWED
+  board part C1                                                    6    0.01 %  NOT ALLOWED
+  board part D6                                                    6    0.01 %  NOT ALLOWED
+  board part D7                                                    5    0.01 %  NOT ALLOWED
+  board part R28                                                   4    0.00 %  NOT ALLOWED
+  board part C14                                                   4    0.00 %  NOT ALLOWED
+  board part R27                                                   2    0.00 %  NOT ALLOWED
+  board part C12                                                   1    0.00 %  NOT ALLOWED
+  where 'head board (bare board)' is seen (side angle, up angle, lines): (0, 0, 230), (0, 30, 146), (0, -30, 180), (0, -60, 18), (30, 0, 220), (30, 30, 73), (30, -30, 148), (30, -60, 3), (-30, 0, 220), (-30, 30, 73), (-30, -30, 148), (-30, -60, 3)
+  where 'board part C10' is seen (side angle, up angle, lines): (0, 0, 7), (30, 0, 24)
+  where 'board part R32' is seen (side angle, up angle, lines): (0, 0, 7)
+  where 'board part SW1' is seen (side angle, up angle, lines): (0, 0, 81)
+  where 'board part R27' is seen (side angle, up angle, lines): (0, 0, 2)
+  where 'board part R28' is seen (side angle, up angle, lines): (0, 0, 4)
+  where 'board part R8' is seen (side angle, up angle, lines): (0, 0, 16), (30, 0, 19)
+  where 'board part R37' is seen (side angle, up angle, lines): (0, 0, 8)
+  where 'board part R9' is seen (side angle, up angle, lines): (0, 0, 16), (-30, 0, 19)
+  where 'board part R1' is seen (side angle, up angle, lines): (0, 0, 6)
+  where 'board part R11' is seen (side angle, up angle, lines): (0, 0, 12)
+  where 'board part R16' is seen (side angle, up angle, lines): (0, 0, 2), (-30, 0, 22)
+  where 'board part D15' is seen (side angle, up angle, lines): (0, 0, 16)
+  where 'board part C14' is seen (side angle, up angle, lines): (0, 0, 4)
+  where 'board part Q2' is seen (side angle, up angle, lines): (0, 0, 37)
+  where 'board part U3' is seen (side angle, up angle, lines): (30, 0, 69)
+  where 'board part L1' is seen (side angle, up angle, lines): (30, 0, 19)
+  where 'board part C9' is seen (side angle, up angle, lines): (30, 0, 28)
+  where 'board part R22' is seen (side angle, up angle, lines): (30, 0, 12)
+  where 'board part D12' is seen (side angle, up angle, lines): (30, 0, 18)
+  where 'board part R17' is seen (side angle, up angle, lines): (-30, 0, 6)
+  where 'board part C8' is seen (side angle, up angle, lines): (-30, 0, 24)
+  where 'board part U2' is seen (side angle, up angle, lines): (-30, 0, 46)
+  where 'board part R12' is seen (side angle, up angle, lines): (-30, 0, 20)
+  where 'board part C1' is seen (side angle, up angle, lines): (-30, 0, 6)
+  where 'board part Q10' is seen (side angle, up angle, lines): (-30, 0, 16)
+  where 'board part D1' is seen (side angle, up angle, lines): (-30, 0, 7)
+  where 'board part Q8' is seen (side angle, up angle, lines): (-30, 0, 11)
+  where 'board part D7' is seen (side angle, up angle, lines): (60, 0, 5)
+  where 'board part C12' is seen (side angle, up angle, lines): (60, 0, 1)
+  where 'board part D6' is seen (side angle, up angle, lines): (-60, 0, 6)
