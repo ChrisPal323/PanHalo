@@ -57,3 +57,11 @@ The founder's accounts have usage limits, and this redesign will probably take m
 5. **When you notice the session is near its end** (or every couple of hours regardless): stop starting new work, make sure the model files and scripts are in a consistent state (a half-edited module that no longer builds must be fixed or reverted), update PROGRESS.md with the precise next step, commit and push.
 6. **A session that continues this work** reads HANDOFF.md, then PROGRESS.md, then `git log --oneline -30`, checks that the model still builds (`python3 proto/cad/p1/assembly.py` or the checks named in PROGRESS.md), and carries on from the next step recorded there. It does not redo finished items.
 7. Large regenerable outputs (whole-assembly STEP files over 50 MB, raw CFD data) stay out of git (see `.gitignore`); push the zipped assembly (`proto/cad/p1/out/P1_assembly_r3_step.zip` or its successor) instead.
+
+## 6. Which model does what (the founder's wish: Fable where it matters, not everywhere)
+
+- The main session runs on the model the founder selects with `/model` (planned: Fable). Sub-agents and workflow agents **inherit that model unless their call names another one**.
+- So in every Workflow script and Agent call, choose the model per agent on purpose:
+  - **Fable (omit `model`, i.e. inherit the main session's model):** the hard design decisions and the final independent checks, where a mistake costs an order: the twist-lock and its strength, hidden fasteners and the rim, the LED chamfer light guide, the replacement filter cartridge, the final whole-package check.
+  - **Opus (`model: 'opus'`, `effort: 'xhigh'` or `'high'`):** bulk and mechanical work: web searches for purchase links, re-modelling to a decided design, exports, re-import checks, pictures, documents, order sheets, first-round reviews.
+- If the founder says to stop using Fable, set `model: 'opus'` on every agent and tell the founder that the main session itself still uses whatever `/model` is set to.
