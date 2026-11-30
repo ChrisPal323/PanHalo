@@ -51,3 +51,4 @@
 - 18:48 D-cart making and use: section 2 (materials, food-safe, lighter test) and calc script cart_use_calc.py; next section 3 making
 - 18:49 review of R4_rim: review text written (13 findings: 1 BLOCKER clear S1, 3 MAJOR); waiting for the solids check to fill three numbers (unfinished)
 - 18:50 D-cart making and use: section 3 making procedure written (cutting plan, press, potting, carbon, bands, check, times); next sections 4-5 change, life, firmware
+- 18:50 D-joint definition: key lug (26 deg) added, strength and torque script and the two sketches done; mock-up run with pictures in progress; next: write the full text

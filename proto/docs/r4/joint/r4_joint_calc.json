@@ -1,0 +1,617 @@
+{
+ "preload": {
+  "rows": [
+   [
+    "nominal",
+    0.25,
+    17.81,
+    4.91,
+    22.73,
+    27.64
+   ],
+   [
+    "likely low",
+    0.054,
+    13.26,
+    3.22,
+    16.48,
+    19.7
+   ],
+   [
+    "likely high",
+    0.446,
+    22.37,
+    6.6,
+    28.97,
+    35.57
+   ],
+   [
+    "worst low",
+    -0.28,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    "worst high",
+    0.78,
+    30.13,
+    10.2,
+    40.34,
+    50.54
+   ]
+  ],
+  "k": 7.749999999999999,
+  "c_track": 0.34999999999999964,
+  "c_pocket": 0.24999999999999964,
+  "seal_soft": 4.912524140381634,
+  "seal_medium": 9.825048280763268,
+  "likely": 0.19595917942265426,
+  "worst": 0.53
+ },
+ "torque": [
+  [
+   "nominal, soft sponge",
+   "greasy",
+   0.04,
+   0.359,
+   0.225,
+   0.433,
+   0.272,
+   20.586
+  ],
+  [
+   "nominal, soft sponge",
+   "dry_20C",
+   0.1,
+   0.695,
+   0.558,
+   0.741,
+   0.338,
+   20.586
+  ],
+  [
+   "nominal, soft sponge",
+   "dry_100C",
+   0.134,
+   0.873,
+   0.734,
+   0.905,
+   0.368,
+   20.586
+  ],
+  [
+   "nominal, medium sponge",
+   "greasy",
+   0.095,
+   0.414,
+   0.28,
+   0.487,
+   0.272,
+   25.499
+  ],
+  [
+   "nominal, medium sponge",
+   "dry_20C",
+   0.237,
+   0.831,
+   0.694,
+   0.878,
+   0.338,
+   25.499
+  ],
+  [
+   "nominal, medium sponge",
+   "dry_100C",
+   0.316,
+   1.055,
+   0.916,
+   1.087,
+   0.368,
+   25.499
+  ],
+  [
+   "likely low (ball -0.20, seal low)",
+   "greasy",
+   0.024,
+   0.269,
+   0.166,
+   0.314,
+   0.201,
+   14.463
+  ],
+  [
+   "likely low (ball -0.20, seal low)",
+   "dry_20C",
+   0.059,
+   0.516,
+   0.411,
+   0.533,
+   0.25,
+   14.463
+  ],
+  [
+   "likely low (ball -0.20, seal low)",
+   "dry_100C",
+   0.079,
+   0.647,
+   0.541,
+   0.649,
+   0.272,
+   14.463
+  ],
+  [
+   "likely high (ball +0.20, seal high, medium)",
+   "greasy",
+   0.128,
+   0.52,
+   0.355,
+   0.623,
+   0.343,
+   33.096
+  ],
+  [
+   "likely high (ball +0.20, seal high, medium)",
+   "dry_20C",
+   0.319,
+   1.051,
+   0.882,
+   1.127,
+   0.427,
+   33.096
+  ],
+  [
+   "likely high (ball +0.20, seal high, medium)",
+   "dry_100C",
+   0.426,
+   1.335,
+   1.164,
+   1.398,
+   0.464,
+   33.096
+  ],
+  [
+   "trimmed -1/4 turn, soft sponge",
+   "greasy",
+   0.04,
+   0.295,
+   0.188,
+   0.343,
+   0.21,
+   16.518
+  ],
+  [
+   "trimmed -1/4 turn, soft sponge",
+   "dry_20C",
+   0.1,
+   0.575,
+   0.465,
+   0.595,
+   0.261,
+   16.518
+  ],
+  [
+   "trimmed -1/4 turn, soft sponge",
+   "dry_100C",
+   0.134,
+   0.723,
+   0.613,
+   0.729,
+   0.284,
+   16.518
+  ],
+  [
+   "'rigid' +1/2 turn, soft sponge",
+   "greasy",
+   0.04,
+   0.488,
+   0.3,
+   0.612,
+   0.396,
+   28.724
+  ],
+  [
+   "'rigid' +1/2 turn, soft sponge",
+   "dry_20C",
+   0.1,
+   0.935,
+   0.742,
+   1.034,
+   0.493,
+   28.724
+  ],
+  [
+   "'rigid' +1/2 turn, soft sponge",
+   "dry_100C",
+   0.134,
+   1.171,
+   0.976,
+   1.257,
+   0.536,
+   28.724
+  ]
+ ],
+ "hertz_on_track": 1396.8549703175863,
+ "hertz_in_R1.25)": 936.1288320921979,
+ "tilt": {
+  "hold_Nm": 0.5589931597811142,
+  "hold_N_at_head": 13.734475670297645,
+  "lever": 83.95677610803074,
+  "M50": 2.035
+ },
+ "creep_mm": 0.07041036137655708,
+ "strength": [
+  [
+   "collar, 4 x M3 insert (R4_head)",
+   "lift",
+   "pull-out per insert (N against 200 N hot, est.)",
+   12.354,
+   200.0,
+   16.19,
+   "the head definition owns the collar"
+  ],
+  [
+   "neck wall dia 56 / 52",
+   "lift",
+   "tension",
+   0.146,
+   12.0,
+   82.39,
+   ""
+  ],
+  [
+   "neck wall",
+   "carried on edge",
+   "bending, 49 N x 90 mm",
+   1.006,
+   12.0,
+   11.93,
+   ""
+  ],
+  [
+   "neck wall at its foot (z 27)",
+   "side 50 N",
+   "bending, 50 N x 19 mm",
+   0.215,
+   12.0,
+   55.87,
+   ""
+  ],
+  [
+   "drum-top skin, ring plate",
+   "lift",
+   "bending at the neck's foot, definition (R5 foot, 1.5 skin), k 0.293",
+   6.432,
+   12.0,
+   1.87,
+   ""
+  ],
+  [
+   "drum-top skin, ring plate",
+   "side 50 N",
+   "bending at the neck's foot, definition (R5 foot, 1.5 skin), beta 1.11 (est.)",
+   8.695,
+   12.0,
+   1.38,
+   ""
+  ],
+  [
+   "drum-top skin, ring plate",
+   "lift",
+   "bending at the neck's foot, r3 model (R2 foot, 1.5 skin), k 0.356",
+   7.811,
+   12.0,
+   1.54,
+   "outside this definition: for the lead"
+  ],
+  [
+   "drum-top skin, ring plate",
+   "side 50 N",
+   "bending at the neck's foot, r3 model (R2 foot, 1.5 skin), beta 1.34 (est.)",
+   10.462,
+   12.0,
+   1.15,
+   "outside this definition: for the lead"
+  ],
+  [
+   "drum-top skin, ring plate",
+   "lift",
+   "bending at the neck's foot, r3 model with the 0.30 relief of REVIEW R-3 under the foot (skin 1.30 at r 30), k 0.356",
+   10.399,
+   12.0,
+   1.15,
+   "outside this definition: for the lead"
+  ],
+  [
+   "drum-top skin, ring plate",
+   "side 50 N",
+   "bending at the neck's foot, r3 model with the 0.30 relief of REVIEW R-3 under the foot (skin 1.30 at r 30), beta 1.34 (est.)",
+   13.929,
+   12.0,
+   0.86,
+   "outside this definition: for the lead"
+  ],
+  [
+   "cap band, ring on 4 columns",
+   "lift",
+   "bending, longest span 100 deg",
+   5.321,
+   12.0,
+   2.26,
+   ""
+  ],
+  [
+   "column, M3 insert in the drum top",
+   "lift",
+   "pull-out per insert (N against 200 N hot, est.)",
+   12.354,
+   200.0,
+   16.19,
+   "the clamp itself is steel on brass: no load on the nylon"
+  ],
+  [
+   "column, sleeve flange on the pocket floor",
+   "lift",
+   "bearing (12.2 mm2 each)",
+   1.017,
+   12.0,
+   11.8,
+   ""
+  ],
+  [
+   "column, nylon over the pocket (2.7 thick)",
+   "lift",
+   "shear round dia 7.0",
+   0.208,
+   6.959999999999999,
+   33.45,
+   ""
+  ],
+  [
+   "column stub wall dia 9.4 / 7.0",
+   "lift",
+   "tension",
+   0.4,
+   12.0,
+   30.03,
+   ""
+  ],
+  [
+   "column screw M3 (stress area 5.03 mm2)",
+   "lift",
+   "tension added to the clamp load (against 12.9 proof 970 MPa)",
+   2.456,
+   970.0,
+   394.95,
+   ""
+  ],
+  [
+   "columns, joint plane z 17",
+   "side 50 N",
+   "pull per column on the far side (N against 200 N), lever 75 mm",
+   9.603,
+   200.0,
+   20.83,
+   ""
+  ],
+  [
+   "column sleeve in its hole",
+   "side 50 N",
+   "bearing of 50 N / 4 on dia 5.0 x 2.7",
+   0.926,
+   12.0,
+   12.96,
+   ""
+  ],
+  [
+   "skirt wall above a foot (2.5 thick)",
+   "lift",
+   "tension, 20 deg of wall",
+   0.285,
+   12.0,
+   42.06,
+   ""
+  ],
+  [
+   "skirt wall above a foot",
+   "lift",
+   "bending by the foot's moment 15 N x 3.70 mm (no help from the stop web counted)",
+   2.533,
+   12.0,
+   4.74,
+   ""
+  ],
+  [
+   "foot at its root (3.0 x 20.6)",
+   "lift",
+   "bending, load 2.45 mm from the wall",
+   1.19,
+   12.0,
+   10.09,
+   ""
+  ],
+  [
+   "foot at its root",
+   "lift, R1.0 root, Kt 1.5 (est.)",
+   "peak",
+   1.784,
+   12.0,
+   6.72,
+   ""
+  ],
+  [
+   "foot",
+   "lift",
+   "shear (1.5 F / A)",
+   0.364,
+   6.959999999999999,
+   19.11,
+   ""
+  ],
+  [
+   "seat face foot / lug (53.3 mm2 each)",
+   "lift",
+   "bearing",
+   0.281,
+   12.0,
+   42.64,
+   ""
+  ],
+  [
+   "seat face foot / lug",
+   "static weight 13.5 N",
+   "bearing, long term",
+   0.084,
+   3.0,
+   35.59,
+   ""
+  ],
+  [
+   "seat face foot / lug",
+   "preload 20.6 N",
+   "bearing, permanent",
+   0.129,
+   3.0,
+   23.3,
+   ""
+  ],
+  [
+   "foot at its root",
+   "preload 20.6 N",
+   "bending, permanent",
+   0.544,
+   3.0,
+   5.51,
+   ""
+  ],
+  [
+   "skirt wall above a foot",
+   "preload 20.6 N",
+   "bending, permanent",
+   1.159,
+   3.0,
+   2.59,
+   ""
+  ],
+  [
+   "plunger boss, blind end",
+   "plunger fully compressed 10.2 N",
+   "bearing of the body's end (permanent)",
+   1.123,
+   3.0,
+   2.67,
+   ""
+  ],
+  [
+   "hub lug at its root (3.0 x 18.8, 6061)",
+   "lift",
+   "bending, load 2.55 mm from the root",
+   1.353,
+   215.0,
+   158.93,
+   ""
+  ],
+  [
+   "hub lug",
+   "lift",
+   "shear",
+   0.398,
+   124.69999999999999,
+   313.41,
+   ""
+  ],
+  [
+   "hub post (2.7 x 18.4, 6061)",
+   "lift",
+   "tension + bending, load 3.90 mm from its mid plane",
+   2.922,
+   215.0,
+   73.58,
+   ""
+  ],
+  [
+   "stop web on the lug's flank (11.7 mm2)",
+   "5 N m on ONE web",
+   "bearing",
+   7.557,
+   12.0,
+   1.59,
+   ""
+  ],
+  [
+   "stop web on the lug's flank",
+   "5 N m on three webs",
+   "bearing",
+   2.519,
+   12.0,
+   4.76,
+   ""
+  ],
+  [
+   "stop web as a rib from the wall (4.9 x 7.9)",
+   "5 N m on ONE web",
+   "bending (deck and foot not counted)",
+   6.756,
+   12.0,
+   1.78,
+   ""
+  ],
+  [
+   "stop web as a rib from the wall",
+   "0.8 N m twist, one web",
+   "bending",
+   1.081,
+   12.0,
+   11.1,
+   ""
+  ],
+  [
+   "lug end on the thick wall",
+   "side 50 N on one lug",
+   "bearing (3.0 x 10 mm projected)",
+   1.667,
+   12.0,
+   7.2,
+   ""
+  ],
+  [
+   "glass round the hole (3.0 mm, tempered)",
+   "side 50 N",
+   "plate bending, beta 2.5 M / (a t2), a 140.5 (est.; the dome is stiffer)",
+   4.696,
+   40.0,
+   8.52,
+   "40 MPa = design value for tempered soda-lime (est.)"
+  ],
+  [
+   "gasket G1 under the flange (r 50 to 54)",
+   "side 50 N",
+   "pressure change at the edge (MPa against the clamp's 0.14, est.)",
+   0.072,
+   0.14,
+   1.93,
+   "the gasket stays squeezed all round"
+  ],
+  [
+   "glass hanging from the hub and nut",
+   "lift",
+   "plate bending, 1.5 W / t2 (est.; rim 14 N at the edge, glass 16 N)",
+   4.905,
+   40.0,
+   8.15,
+   ""
+  ]
+ ],
+ "weakest_own": [
+  "drum-top skin, ring plate",
+  "side 50 N",
+  1.38
+ ],
+ "weakest_all": [
+  "drum-top skin, ring plate",
+  "side 50 N",
+  "bending at the neck's foot, r3 model with the 0.30 relief of REVIEW R-3 under the foot (skin 1.30 at r 30), beta 1.34 (est.)",
+  0.86
+ ]
+}

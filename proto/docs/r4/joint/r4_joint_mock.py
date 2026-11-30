@@ -100,10 +100,9 @@ def flange_top_r4(r):
     return zB + (zA - zB) * (r - rB) / (rA - rB)
 
 
-def hub_block(a):
+def hub_block(a, w):
     """One lug block at angle a: tongue (hub top plane to the stem), stem, lug with its root fillet and edge chamfers, the ball
     ramp and the detent pocket. Returns (solid to fuse, list of cutters)."""
-    w = R4["lug_w_deg"]
     t0, t1 = R4["tongue_r"]
     s0, s1 = R4["stem_r"]
     l0, l1 = R4["lug_r"]
@@ -111,7 +110,8 @@ def hub_block(a):
     ztr = P["hub_top_z"]
     ch = R4["lug_edge_chamfer"]
     rr = R4["lug_root_R"]
-    tongue = sec(t0 - 0.5, t1 + 0.05, 0.6, ztr, a - w / 2, a + w / 2)
+    tw = R4["tongue_w_deg"]
+    tongue = sec(t0 - 0.5, t1 + 0.05, 0.6, ztr, a - tw / 2, a + tw / 2)
     stem = sec(s0, s1, 0.0, z1, a - w / 2, a + w / 2)
     lugp = Profile("lug").pt(l0 - 0.05, z0).pt(l1 - ch, z0).pt(l1, z0 + ch).pt(l1, z1 - ch).pt(l1 - ch, z1).pt(l0 - 0.05, z1)
     lug = lugp.revolve(w, a - w / 2)
@@ -120,7 +120,8 @@ def hub_block(a):
     root = root.revolve(w, a - w / 2)
     solid = fuse_all(stem, [tongue, lug, root])
     # ramp: a plane on the tongue's counter-clockwise side, from +ramp_deg[0] (z = track) down to the edge at +ramp_deg[1]
-    d0, d1 = R4["ramp_deg"]
+    d0 = R4["ramp_deg"][0]
+    d1 = d0 + (R4["ramp_deg"][1] - R4["ramp_deg"][0])        # 7 deg long; on the key block the ramp ends 3 deg inside the edge
     rt = R4["track_r"]
     y0, y1 = rt * sin(radians(d0)), rt * sin(radians(d1 + 1.5))
     zr1 = ztr - R4["ramp_drop"] * (y1 - y0) / (rt * sin(radians(d1)) - y0)
@@ -147,8 +148,8 @@ def build_hub_r4():
     hub = LH._window_corners(hub, n, t, a0, rr0, rr1, z3)
     base = hub                                             # the revolved part with its ribs (no blocks): for the flow sections
     blocks, cuts = [], []
-    for a in R4["lug_angles"]:
-        b, c = hub_block(a)
+    for a, w in zip(R4["lug_angles"], R4["lug_w_deg"]):
+        b, c = hub_block(a, w)
         blocks.append(b)
         cuts += c
     hub = fuse_all(hub, blocks)
@@ -203,13 +204,15 @@ def drum_profile_r4():
 
 def zones():
     """Angles (drum locked) of every joint feature, per lug: opening, foot, web, travel zone, and the closed arcs between."""
-    A = R4["lug_angles"]
+    A, W = R4["lug_angles"], R4["lug_w_deg"]
+    T, sl, ww = R4["turn"], R4["open_slack"], R4["web_w_deg"]
     zs = []
     for i, a in enumerate(A):
-        nxt = A[(i + 1) % len(A)]
-        closed = (a + R4["web_deg"][1], a + ((nxt - a) % 360.0) + R4["zone"][0])     # from this web's end to the next opening
-        zs.append(dict(a=a, opening=(a + R4["opening_deg"][0], a + R4["opening_deg"][1]), foot=(a + R4["foot_deg"][0], a + R4["foot_deg"][1]),
-                       web=(a + R4["web_deg"][0], a + R4["web_deg"][1]), zone=(a + R4["zone"][0], a + R4["zone"][1]), closed=closed))
+        h = W[i] / 2.0
+        j = (i + 1) % len(A)
+        nxt_open0 = a + ((A[j] - a) % 360.0) - T - W[j] / 2.0 - sl                    # where the next lug's opening starts
+        zs.append(dict(a=a, w=W[i], opening=(a - T - h - sl, a - T + h + sl), foot=(a - T + h + sl, a + h), web=(a + h, a + h + ww),
+                       zone=(a - T - h - sl, a + h), closed=(a + h + ww, nxt_open0)))
     return zs
 
 
@@ -362,13 +365,29 @@ def keying_scan(joint, blk, res):
     out("  angles (deg, counter-clockwise from locked) at which the drum could be down: %s" % ", ".join(rng))
     res["down_angles"] = ok
     # which of these are reachable by lowering (not only by turning from the entry)?
+    DZ = (2.0, 0.3, 4.0, -0.4, 5.0, 3.0, 1.0, 6.5, 8.0, 10.0)      # the heights where something is most often in the way first
     drop = []
     for phi in ok:
-        free = all(common_volume(joint.translate(V(0, 0, dz)).rotate(O, Z, float(phi)), blk) <= 1e-6 for dz in (10.0, 8.0, 6.5, 5.0, 4.0, 3.0, 2.0, 1.0, 0.3))
-        if free:
+        if all(common_volume(joint.translate(V(0, 0, dz)).rotate(O, Z, float(phi)), blk) <= 1e-6 for dz in DZ):
             drop.append(phi)
     out("  of these, reachable by lowering the drum straight down: %s" % drop)
     res["drop_angles"] = drop
+    # each lug block alone: at which drum angles can it pass the ring of feet, webs and rails at all? (a block that cannot pass
+    # an opening can never get above a foot there, level or tilted, because rails and webs close every other way in)
+    per = []
+    for i, b in enumerate(blk.Solids()):
+        ok_i = [phi for phi in range(0, 360)
+                if all(common_volume(joint.translate(V(0, 0, dz)).rotate(O, Z, float(phi)), b) <= 1e-6 for dz in DZ)]
+        rng, st = [], None
+        for k, a in enumerate(ok_i):
+            if st is None:
+                st = a
+            if k + 1 == len(ok_i) or ok_i[k + 1] != a + 1:
+                rng.append("%d-%d" % (st, a) if a != st else "%d" % a)
+                st = None
+        per.append(rng)
+        out("  block %d alone (volume %.0f mm3) can pass the ring of feet, webs and rails at drum angles: %s" % (i + 1, b.Volume(), ", ".join(rng)))
+    res["per_block_pass"] = per
 
 
 def clearance_table(hub, blk, drum, joint, bosses, glass, res):
@@ -378,9 +397,9 @@ def clearance_table(hub, blk, drum, joint, bosses, glass, res):
     def add(name, v, req):
         rows.append((name, v, req))
         out("  %-78s %7.3f   %s" % (name, v, req))
-    zs = zones()
+    zs = zones()[1:] + zones()[:1]                          # sample: a 20 deg lug
     A0 = zs[0]["a"]
-    w = R4["lug_w_deg"]
+    w = zs[0]["w"]
     # single-feature solids at lug 1
     f0, f1 = R4["foot_r"]
     fz0, fz1 = R4["foot_z"]
@@ -405,8 +424,7 @@ def clearance_table(hub, blk, drum, joint, bosses, glass, res):
     add("foot underside to the glass at the foot's inner end (vertical)", fz0 - zg, "> 3")
     add("lip of the base ring to the glass (square to the glass)", R4["lip_gap"] * cos(math.atan(R4["base_ring_r"][1] / sqrt(P["gl_R"] ** 2 - R4["base_ring_r"][1] ** 2))), "0.65 nominal")
     add("  the same measured on the solids (hub to glass)", min_distance(hub, glass), "about 0.66")
-    op = R4["opening_deg"]
-    add("opening for a lug: width minus lug width (deg)", (op[1] - op[0]) - w, "4.0 deg = 4.0 mm at r 57")
+    add("opening for a lug: width minus lug width (deg), every lug", 2 * R4["open_slack"], "4.0 deg = 4.0 mm at r 57")
     slip, sponge, sleeve = seal_parts()
     add("slip ring inner edge to the chimney (r %.2f)" % P["chim_r"][1], R4["slip_ring"][0] - P["chim_r"][1], "0.65 nominal")
     add("slip ring on the well rim r 35.45-36.6: width of the contact band", P["well_r"][1] - R4["slip_ring"][0], "0.70 nominal")
@@ -468,9 +486,8 @@ def blockers(rev):
     if rev == "r4":
         for (r0, r1, z0, z1, a0, a1, name) in drum_features():
             S.append((r0, r1, z0, z1, a0, a1))
-        w = R4["lug_w_deg"]
-        for a in R4["lug_angles"]:
-            S.append((R4["tongue_r"][0], R4["tongue_r"][1], 0.0, P["hub_top_z"], a - w / 2, a + w / 2))
+        for a, w in zip(R4["lug_angles"], R4["lug_w_deg"]):
+            S.append((R4["tongue_r"][0], R4["tongue_r"][1], 0.0, P["hub_top_z"], a - R4["tongue_w_deg"] / 2, a + R4["tongue_w_deg"] / 2))
             S.append((R4["stem_r"][0], R4["stem_r"][1], 0.0, R4["lug_z"][1], a - w / 2, a + w / 2))
             S.append((R4["lug_r"][0], R4["lug_r"][1], R4["lug_z"][0], R4["lug_z"][1], a - w / 2, a + w / 2))
             x, y = polar_xy(R4["boss"][0], a)
