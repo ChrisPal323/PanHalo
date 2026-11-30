@@ -62,3 +62,5 @@
 - 18:58 D-head light and port: model measured (light_measure), Monte Carlo script and first results (plain chamber 15:1; baffles + graded window about 2.8:1, unfinished); next: port ray-cast, then the text
 - 18:59 D-cart making and use: closing sections 8.1 to 8.6 written; next plain words, final read-through
 - 18:59 D-cart making and use: finished R4_cartridge_use.md (plain words, 8 sections, scripts in cart_use/); next: reviews and the lead's rulings on 8.6
+- 19:01 lens review joint (founder's eye, user's hands): started; reading handoff, brief 10.12+, R4_joint.md and its scripts
+- 19:01 lens review joint (strength, physics, tolerances): started; reading HANDOFF, brief 10.15+, LEAD_NOTES A, R4_joint.md and its scripts; next own recomputation scripts
