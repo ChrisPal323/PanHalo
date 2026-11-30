@@ -66,6 +66,16 @@ Already bare before this change and still bare: all test pads, the mounting hole
 
 The value was changed in `make_schematic.py`. The same field values (Value, LCSC, MPN, maker, tier) were copied to R30 on the board. Those fields sit only on the fabrication layer, which is not part of the Gerbers.
 
+### (d) Round r4: all eighteen LEDs white (brief 10.35 item 2)
+
+| Board | Parts | Was | Now | Why |
+|---|---|---|---|---|
+| Head | D2, D8, D14 | amber, Everlight 19-217/Y5C, C72038 | white, KENTO KT-0603W, **C2290** (the part of the other twelve) | An even lit band: six white LEDs per segment at an even 7.6 mm pitch |
+| Head | D5, D11, D17 | red, KENTO KT-0603R, C2286 | white, **C2290** | The same |
+| Head | R102, R105, R108, R111, R114, R117 (their ballasts) | 68 ohm, C27592 | 33 ohm, **C23140** (the white positions' value) | The same current as a white position |
+
+Unlike R30, this change is **not** made in `make_schematic.py` and the release script is not re-run: the released files stay untouched. It is a separate parts list, `head_board/fab/P1_M-E01_head-board_bom_jlc_r4.csv`, beside the released one. Same footprints, same placement file, no new part number. Line-by-line record and checks: `head_board/R4_PARTS_LIST_CHANGE.md`. The released list stays as **the alternative with amber and red**. The switch SW1 is not changed (2.5 N grade: part number UNCONFIRMED).
+
 ## 3. Tie-offs: inputs that a removed part used to drive
 
 | Input | What drove it before | What drives it now | Level | What that level does |
@@ -159,7 +169,9 @@ Swapping one pair at a time means there are never more than two wires loose.
 
 **0. Before you pay**
 - Beep the six-wire cable (section 5).
-- Open every LCSC number of the two `fab/*_bom_jlc.csv` files on jlcpcb.com/parts. The part shown must match the MPN in `fab/*_bom_full.csv`, and it must be in stock. **None of the numbers is confirmed from here.**
+- Open every LCSC number of the two parts lists you upload (head board: `fab/P1_M-E01_head-board_bom_jlc_r4.csv`; fan board: `fab/P1_M-E02_fan-board_bom_jlc.csv`) on jlcpcb.com/parts. The part shown must match the MPN in `fab/*_bom_full.csv`, and it must be in stock. **None of the numbers is confirmed from here.**
+- Head board: **white solder mask** (black print) chosen on the order form.
+- Head board LEDs: the forward-voltage headroom check of `head_board/R4_PARTS_LIST_CHANGE.md` section 7 item 4 (UNCONFIRMED).
 - Do the datasheet checks that still apply:
   - **F3 / D3.** The capacitor C24 at the driver's AVDD (Murata GRM155R70J105KA12D) must still give at least 0.7 µF at 3.3 V. If it does not, change C24's LCSC number in `fan_board/make_schematic.py` to a 1 µF 0402 X7R part rated 10 V or more, and re-run the release. Only the parts list changes.
   - **F4 / D4.** The e-fuse TPS259621 with pin 8 (OVCSEL) left open must not clamp below 9.5 V. **If it does, stop the order.**
@@ -173,9 +185,10 @@ Swapping one pair at a time means there are never more than two wires loose.
 
 **1. Head board M-E01**
 - Upload `head_board/fab/P1_M-E01_head-board_gerbers.zip`.
-- 4 layers, 1.0 mm, FR-4 TG155, ENIG, black solder mask, vias tented, default stack-up, 1 oz outer copper, Remove mark, Confirm production file: Yes, PCB quantity 5.
+- 4 layers, 1.0 mm, FR-4 TG155, ENIG, **white solder mask, black silkscreen** (round r4, brief 10.31 item 7; was black), vias tented, default stack-up, 1 oz outer copper, Remove mark, Confirm production file: Yes, PCB quantity 5. If JLC's review cannot hold the white mask strips between fine-pitch pads, accept its default openings.
 - PCB Assembly: Standard, **both sides**, quantity 2, tooling holes added by JLC, Confirm parts placement: Yes.
-- BOM: `head_board/fab/P1_M-E01_head-board_bom_jlc.csv` (121 parts, 40 lines). CPL: `head_board/fab/P1_M-E01_head-board_cpl_jlc.csv`.
+- BOM: **`head_board/fab/P1_M-E01_head-board_bom_jlc_r4.csv`** (121 parts, 38 lines; all 18 LEDs white; a copy is in `order/JLCPCB/head_board/`). CPL: `head_board/fab/P1_M-E01_head-board_cpl_jlc.csv`.
+- The released `head_board/fab/P1_M-E01_head-board_bom_jlc.csv` (121 parts, 41 lines) is **the alternative with amber and red**. Upload one list, never both.
 
 **2. Fan board M-E02**
 - Upload `fan_board/fab/P1_M-E02_fan-board_gerbers.zip`.
@@ -218,6 +231,7 @@ The re-exported Gerber and drill files equal the released ones line for line, ex
 | Board | Placed parts | Unique parts | Extended parts |
 |---|---|---|---|
 | Head, before → after | 139 → **121** | 49 → **40** | 21 → **16** |
+| Head, r4 parts list (section 2d) | **121** | 40 → **37** (lines 41 → 38) | **16** (the three removed were basic) |
 | Fan, before → after | 81 → **59** | 38 → **32** | 19 → **16** |
 | Both | 220 → **180** | 87 → **72** | 40 → **32** |
 
@@ -250,9 +264,8 @@ The re-exported Gerber and drill files equal the released ones line for line, ex
 0x19, 0x48 and 0x49 are gone.
 
 **AW9523B ports:**
-- White LEDs: P0_0, P0_1, P0_2.
-- Amber LEDs: P0_3, P0_5, P0_7.
-- Red LEDs: P1_0, P1_2, P1_6.
+- Round r4 (all LEDs white, section 2d): each segment is three ports. Front: P0_0 (D13, D15, D16, D18), P0_3 (D14), P1_0 (D17). Right: P0_1 (D1, D3, D4, D6), P0_7 (D2), P1_6 (D5). Left: P0_2 (D7, D9, D10, D12), P0_5 (D8), P1_2 (D11). Currents and light patterns: `head_board/R4_PARTS_LIST_CHANGE.md` section 6.
+- With the released parts list (the alternative): white P0_0, P0_1, P0_2; amber P0_3, P0_5, P0_7; red P1_0, P1_2, P1_6.
 - P0_6: CHG_N input.
 - P1_3: V3SW_EN_N (low = +3V3_SW on).
 - P1_5: ILIM_HI.

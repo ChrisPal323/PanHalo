@@ -33,10 +33,14 @@ reversed pack does no harm (the board stays dead) but nothing works.
 
 The files to upload are in `fab/` (made by the release script; never edit them by hand):
 - `P1_M-E01_head-board_gerbers.zip`: the board itself (Gerbers and drill files);
-- `P1_M-E01_head-board_bom_jlc.csv`: the parts list;
-- `P1_M-E01_head-board_cpl_jlc.csv`: where each part goes.
+- **`P1_M-E01_head-board_bom_jlc_r4.csv`: the parts list to upload (round r4: all 18 LEDs white, all 18 LED resistors
+  33 ohm; 38 lines, 121 parts).** It was made by hand from the released list, line by line: `R4_PARTS_LIST_CHANGE.md`;
+- `P1_M-E01_head-board_bom_jlc.csv`: the released parts list, **the alternative with amber and red** LEDs (12 white,
+  3 amber, 3 red, 68 ohm for the coloured ones; 41 lines, 121 parts). Do not upload both;
+- `P1_M-E01_head-board_cpl_jlc.csv`: where each part goes (the same for both lists).
 
 **A. Check the parts first (about 30 minutes, on the day you order).** Open `fab/P1_M-E01_head-board_bom_full.csv`.
+With the r4 list, skip its AMBER, RED and 68 ohm lines (not used) and check C2290 and C23140 for 18 places each.
 For every line, search the LCSC number on jlcpcb.com/parts and check: it is the part named in the MPN column; its
 package matches the footprint column; there are more in stock than you need (2 boards plus spares); basic or
 extended. **None of the LCSC numbers has been opened on JLCPCB's site from here (all UNCONFIRMED).** Parts most
@@ -63,8 +67,8 @@ field changed and the files made again; never swap a part in JLCPCB's page witho
 | PCB quantity | 5 (the minimum) | 2 get parts, 3 stay bare |
 | Delivery format | Single PCB | the board is round; no panel |
 | PCB thickness | **1.0 mm** | the head's stack is built on 1.0 mm (definition 3.6) |
-| PCB colour | **Black** | under the frosted ring (definition 5.2) |
-| Silkscreen | White | - |
+| PCB colour | **White** (round r4; was black) | the board's top face is the white floor of the light chamber (brief 10.31 item 7). If JLCPCB's review cannot hold the thin white mask strips between fine-pitch pads, accept its default openings |
+| Silkscreen | **Black** (comes with white mask) | - |
 | Surface finish | **ENIG** | flat pads for the module and the 0.5 mm-pitch chips |
 | Outer copper weight | **1 oz** | the battery copper is sized for 1 oz |
 | Inner copper weight | 0.5 oz (default) | inner layers are ground and 3.3 V planes |
@@ -87,7 +91,7 @@ field changed and the files made again; never swap a part in JLCPCB's page witho
 | Confirm parts placement | **Yes** | you check every part's position and rotation before they build (section 3) |
 | Parts sourcing | Allow it for the parts in the table above if JLCPCB asks | |
 
-Then upload the BOM and CPL files and let the site match the parts. Any part it cannot match: stop and do step A
+Then upload the r4 BOM (`..._bom_jlc_r4.csv`) and the CPL file and let the site match the parts. Any part it cannot match: stop and do step A
 for it. The USB-C socket's four shell pegs are its only through-hole joints; JLCPCB solders them with the socket.
 
 **D. Cost** (estimates from JLCPCB's fee schedule as remembered, before shipping and import duty; JLCPCB's page gives
@@ -95,7 +99,7 @@ the real figure; all UNCONFIRMED):
 
 | Item | Estimate |
 |---|---|
-| 5 bare boards, 4 layers, 1.0 mm, ENIG, black | $25 to 45 |
+| 5 bare boards, 4 layers, 1.0 mm, ENIG, white mask (extra charge for white UNCONFIRMED) | $25 to 45 |
 | Standard assembly set-up, both faces, and two stencils | $55 to 70 |
 | Extended-part loading fee, 22 extended part numbers at about $3 | about $66 |
 | Parts for 2 boards (about $14 per board, est.; module, charger, converter and the WAGO terminals are most of it) plus minimum quantities | $30 to 45 |
