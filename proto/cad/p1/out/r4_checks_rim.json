@@ -120,6 +120,14 @@
   "note": ""
  },
  {
+  "id": "RIM-A1",
+  "what": "assembly step L7: the top ring lowered straight onto the band (bosses into the channel), at 7.5 / 4 / 2 / 0.5 mm above its place: largest common volume with the seat ring (one screw place; the twelve are the same solid turned)",
+  "value": 0.0,
+  "limit": "<= 0.02 mm3",
+  "ok": true,
+  "note": ""
+ },
+ {
   "id": "RIM-26",
   "what": "at the stop (0.02 before contact): the root radius does not ride on the stop web's edge: common volume",
   "value": 0.0,
@@ -329,10 +337,10 @@
  },
  {
   "id": "RIM-K4",
-  "what": "seat ring's outer wall, root, joint V, brim and breather slots (r > 151.35, outside the bays' 0.5 edge): r4 against r3",
-  "value": 0.3665,
+  "what": "seat ring's outer wall, root, joint V, brim and breather slots (r > 151.35, outside the bays' 0.5 edge; countersink mouths excepted): r4 against r3",
+  "value": 0.0,
   "limit": "<= 0.05 mm3",
-  "ok": false,
+  "ok": true,
   "note": ""
  },
  {

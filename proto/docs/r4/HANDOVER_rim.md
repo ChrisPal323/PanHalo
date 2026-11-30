@@ -36,7 +36,78 @@ Assembly steps in the Part records: seat ring L4, top ring L7 (down), screws **L
 
 ## 3. Check rows (`python3 r4_checks_rim.py`, about 6 minutes)
 
-RESULTS_TABLE
+59 rows, 2 FAILED (last run; `proto/cad/p1/out/r4_checks_rim.txt`).
+
+| Row | What is measured | Value | Limit | Result |
+|---|---|---|---|---|
+| RIM-01-M-D02 | M-D02 seat-ring: valid, one solid | True / 1 | True / 1 | ok |
+| RIM-01-M-D05 | M-D05 top-ring: valid, one solid | True / 1 | True / 1 | ok |
+| RIM-01-BP-17 | rim screws: 12 valid solids, each the bought 92125A128 (volume of each against fasteners.solid) | 12 valid / 0.000 mm3 | 12 / 0.000 | ok |
+| RIM-02 | seat ring less the channel, the 12 countersinks and the 12 old tapped holes, r4 against r3: volume / surface / centre | 0.000 mm3 / 0.000 mm2 / 0.00000 mm | 0.05 / 0.5 / 0.0001 | ok |
+| RIM-02b | the same two solids: boolean difference volume (in one and not in the other) | 0.0 | <= 0.05 mm3 | ok |
+| RIM-03 | top ring's upper face: one face, its only inner edge the bore (no hole, no mark) | 1 face / 1 inner wire | 1 / 1 | ok |
+| RIM-04 | top ring plate above z -61.32: r4 + the 12 hole ends against the r3 section revolved without holes (32.42 mm3 of hole ends) | 0.0 | +-0.5 mm3 | ok |
+| RIM-04b | the same as a boolean difference: (r4 plate + hole ends) against the plain r3 plate | -0.0 | <= 0.5 mm3 | ok |
+| RIM-05 | top ring against the seat ring: common volume (rests on the wall and web tops) | 0.0 | <= 0.02 mm3 | ok |
+| RIM-06 | boss end to the pad (solids) | 0.23 | 0.23 +-0.005 (0.18 to 0.48 with the drawing tolerances: RIM-06b) | ok |
+| RIM-06b | boss end to pad with the tolerances, least / most (wall 8.48 +-0.05, boss 7.00 0/-0.10, pad 1.25 0/-0.10) | 0.18 / 0.48 | > 0.10 / <= 0.50 | ok |
+| RIM-07 | boss to the nearest wall or stop web, boss in its place (solids) | 0.25 | >= 0.20 (0.25) | ok |
+| RIM-08 | root radius R0.5 to the bay's broken top edges (0.5 x 45), boss in its place | 0.1984 | >= 0.15 (0.20) | ok |
+| RIM-09 | top ring turned clockwise (seen from above) on the solids: travel past its place until a boss meets its stop web | 0.25 | 0.20 to 0.30 | ok |
+| RIM-09b | sweep of the closing turn, 0 to 0.20 mm in steps of 0.05 (boss with its root radius against the seat ring): largest common volume | 0.0 | <= 0.02 mm3 | ok |
+| RIM-A1 | assembly step L7: the top ring lowered straight onto the band (bosses into the channel), at 7.5 / 4 / 2 / 0.5 mm above its place: largest common volume with the seat ring (one screw place; the twelve are the same solid turned) | 0.0 | <= 0.02 mm3 | ok |
+| RIM-26 | at the stop (0.02 before contact): the root radius does not ride on the stop web's edge: common volume | 0.0 | <= 0.02 mm3 | ok |
+| RIM-10 | head top under the seat ring's underside, measured on the solid (drawn 0.02 off its cone, added back) | 0.2 | 0.20 +-0.01; never proud (0.07 to 0.26 by calculation: RIM-10b) | ok |
+| RIM-10b | bought head over the countersink's diameter and angle, head angle 88-92 deg, 0.05 off-centre: least / most under flush | 0.07 / 0.26 | > 0 / <= 0.30 | ok |
+| RIM-11 | each screw against the seat ring: largest common volume | 0.0 | <= 0.02 mm3 | ok |
+| RIM-12 | screw against the top ring: common volume (the thread: major dia 3.0 in the dia 2.5 tap drill) / outside dia 3.0 | 11.02 / 0.0000 mm3 | about 11 / <= 0.02 | ok |
+| RIM-13 | thread engaged, nominal (screw tip on the solid) / least (short screw, head high, short boss) | 4.60 / 4.05 | >= 4.5 / >= 3.6 | ok |
+| RIM-14 | screw tip to the end of the full thread, nominal / least (long screw, head deep, long boss) | 1.00 / 0.58 | >= 0.3 / >= 0.15 | ok |
+| RIM-15 | metal under the seen face: over the drill's full dia / over its point (on the solid) / over the point with a 1.95 plate | 1.70 / 0.95 / 0.90 | >= 1.5 / >= 0.9 / >= 0.85 | ok |
+| RIM-32 | arrival check 2 by calculation: tip of a rim screw run into a bare boss, nominal / long screw; full thread it needs | 6.45 / 6.74; 6.24 | 6.45 / 6.74; <= 6.5 | ok |
+| RIM-16 | metal round a countersink at dia 6.9: to the nearest pocket / the gland's floor corner / the brim's top | 1.44 / 1.13 / 2.68 | >= 0.8 each [R1 6.3] | ok |
+| RIM-17 | boss wall round the thread, least (boss 4.75, thread major 3.10, 0.025 off-centre) | 0.8 | >= 0.80 | ok |
+| RIM-23 | boss section at mid-height on the solid, net of a dia 3.10 thread (stadium 4.80 x 7.00, thread at the middle) | 21.1079 | >= 20.5 mm2 | ok |
+| RIM-24 | root radius faces R0.5 at the bosses (4 per boss, 12 bosses; the bore's R0.5 edge not counted) | 48 | 48 | ok |
+| RIM-25a | worst case: root R0.6, bosses 0.150 outward: common volume with the seat ring / root to broken edge | 0.0000 / 0.024 | <= 0.02 mm3 / > 0 | ok |
+| RIM-25b | worst case: root R0.6, bosses 0.150 inward: common volume with the seat ring / root to broken edge | 0.0000 / 0.024 | <= 0.02 mm3 / > 0 | ok |
+| RIM-27 | hard-stop land on the wall tops beside a boss: gland wall / outer wall | 0.55 / 0.41 | >= 0.35 each | ok |
+| RIM-28 | boss to wall per side with the drawing tolerances (R4_rim 5) | 0.1 | >= 0.10 | ok |
+| RIM-18-S1 | S1 against the r4 seat ring, top ring and screws: common volume | 0.0 | <= 0.02 mm3 | ok |
+| RIM-18-S2 | S2 against the r4 seat ring, top ring and screws: common volume | 0.0 | <= 0.02 mm3 | ok |
+| RIM-18-S3 | S3 against the r4 seat ring, top ring and screws: common volume | 0.0 | <= 0.02 mm3 | ok |
+| RIM-18-glass | glass against the r4 rim: common volume / least distance to the top ring (r3: 2.049) | 0.000 / 2.049 | 0 / as r3 (2.05) | ok |
+| RIM-K1-S1 | S1 r4 against r3: boolean difference volume (pan seal, glass seat, tube: same solids) | 0.0 | <= 0.05 mm3 | ok |
+| RIM-K1-S2 | S2 r4 against r3: boolean difference volume (pan seal, glass seat, tube: same solids) | 0.0 | <= 0.05 mm3 | ok |
+| RIM-K1-S3 | S3 r4 against r3: boolean difference volume (pan seal, glass seat, tube: same solids) | 0.0 | <= 0.05 mm3 | ok |
+| RIM-K2 | seat ring inside r 145.5 (web, inner lip, recess, gland wall, its inner face and height; countersink mouths and the bays' 0.5 top edge excepted): r4 against r3, boolean difference | 0.0 | <= 0.05 mm3 | ok |
+| RIM-K3 | seat ring's underside and both lips (the pan band r 123 to 164.5, less the 12 countersink mouths): r4 against r3 | 0.0 | <= 0.05 mm3 | ok |
+| RIM-K4 | seat ring's outer wall, root, joint V, brim and breather slots (r > 151.35, outside the bays' 0.5 edge; countersink mouths excepted): r4 against r3 | 0.0 | <= 0.05 mm3 | ok |
+| RIM-K5 | top ring inside r 144.65 (bore dia 278.0, its R0.5 / 0.6 edges, 2.0 plate over the glass and the tube): r4 against r3 | 0.0 | <= 0.05 mm3 | ok |
+| RIM-K6 | top ring outside r 151.35 (outside dia 304.0, the joint V, the R0.3 edge): r4 against r3 | 0.0 | <= 0.05 mm3 | ok |
+| RIM-22 | glass cases of lid_checks L1 (11): top ring to the glass, r4 against r3: largest difference / least distance | 0.0000 / 0.863 | 0.000 / >= 0.40 [lid 4.1] | ok |
+| RIM-19 | rim metal and screws, r4 less r3 (seat 189.2 -> 185.2 g, top 62.3 -> 68.7 g, screws 7.8 -> 6.7 g) | 1.2846 | <= +15 g (expected +1.3) | ok |
+| RIM-20 | 2.0 hex key and the screw's head (dia 6.0) from below along each of the 12 axes, S1 not yet fitted: common volume with any part | 0.000 / 0.000 | 0 / 0 mm3 | ok |
+| RIM-21 | looks: S1 covers every countersink mouth (share) / screws inside the band: largest r, lowest z (underside -71.0), highest z (hard stop -61.32) [pictures: review/r4_png/rim_after_*.png] | 1.0000 / 151.05, -70.82, -62.82 | 1 / <= 152.0, >= -71.0, < -61.32 | ok |
+| RIM-29/31 | tolerances and the thread note of R4_rim 7 carried in the parts' drawing notes (M-D02, M-D05); missing [the drawings themselves (lid_drawings.py) are updated at the package's last step] | 0 | 0 | ok |
+| RIM-30 | screws are fasteners.solid('92125A128') (RIM-01) and the countersink mouth on the solid is the number 6.8 (not csk_seat) | 6.800 | 6.800 | ok |
+| RIM-33 | thread strip load at the least engagement against the largest screw tension at 0.6 N m | 4.3946 | >= 3 (4.4) | ok |
+| RIM-34 | boss tension stress at the largest tension, cold / hot on gas (+0.28 kN est.) | 50 / 63 MPa | <= 92 / <= 103 | ok |
+| RIM-35 | purchase list: BP-17 is 92125A128 (1 pack) and line 12 an opaque sheet, quantity 2 [PENDING: purchase-list job (not this package's file)] | 92125A128 False, opaque False | both | **FAILED** |
+| RIM-36 | assembly guide carries the rim steps of R4_rim 6 (grip, bank card, paper strip, 7b+, tape tick, screw, rings, board, spare, drain): missing [PENDING: guide job (not this package's file): short arm, bank card, paper strip, 7b+, tape tick, 92125a128, sealant ring, 340 mm, five seconds] | 9 | 0 | **FAILED** |
+| RIM-H1 | seat plane (S1's underside) and the rim's highest point, r4 / r3 | -73.000, -59.320 / -73.000, -59.320 | equal | ok |
+| RIM-H2 | head top above the seat plane, nominal (params.height_budget; the rim adds nothing to the stack) [worst case 133.226 is r3's P-14 (printed cap, head package), not the rim] | 127.6 | <= 127.60 | ok |
+| RIM-N1 | every pair among the rim's parts and the glass (20 pairs; the screw thread in the boss excepted): largest common volume | 0.0 | <= 0.02 mm3 | ok |
+| RIM-N2 | other lower-lid parts (hub, nut, cartridge, basket: 18 parts): largest extent from the axis / common volume with the rim | 75.9 / 0.000 | < 123.0 (the rim starts at r 123.0) / 0 | ok |
+
+**Rows that fail, explained:** RIM-35 (purchase list) and RIM-36 (assembly guide) read files that belong to the purchase-list
+and guide jobs; neither carries the r4 rim yet (92125A128 and "opaque" not on the list; 9 of the 10 rim words not in the guide).
+They pass when those owners take over R4_rim 8.1 and section 6. Every row measured on the solids passes.
+
+Rows added beyond the definition's list: RIM-01-BP-17 (the twelve screws are the catalogue solid), RIM-02b / RIM-04b (the
+comparisons as boolean differences), RIM-06b, RIM-09b (sweep of the closing turn), RIM-10b, RIM-A1 (top ring lowered onto the
+band), RIM-K1 to K6 (what holds the glass, the tube gland and the pan range: boolean difference against r3 = 0), RIM-H1 / H2
+(height), RIM-N1 / N2 (every neighbour).
 
 ## 4. Where the model differs from the definition, and why
 
@@ -49,9 +120,12 @@ RESULTS_TABLE
    and `order.py` read); RIM-29/31 checks that the notes hold them all.
 4. Row 22 ("the eleven glass cases of `lid_checks.py` L1"): `lid_checks.run()` needs the hub, nut and cartridge of other
    packages, so RIM-22 runs the eleven glass cases of `lid_checks.CASES` on the rim alone: top ring to glass, r4 against r3.
-5. Nothing else differs: every number of the definition's section 8.3 that the solids give came out as the definition's
-   script found it (0.23, 0.25, 0.20, 0.25 mm travel, 0.20 under, 11.0 mm3 of thread, 4.60 / 4.05 engaged, 1.44 / 1.13 / 2.68,
-   0.55 / 0.41 lands, 185.2 / 68.7 / 6.7 g).
+5. Nothing else differs. The numbers the solids give agree with the definition's script: boss end to pad 0.23, boss to walls
+   and stop web 0.25, root to the bay edge 0.20, closing turn 0.25 mm, head 0.20 under, 11.0 mm3 of thread overlap, metal round
+   the countersink 1.44 / 1.13 / 2.68, lands 0.55 / 0.41, masses 185.2 / 68.7 / 6.7 g. Two worst-case rows differ slightly
+   because they use only the bought head's range (0.07 to 0.26 under), while the definition's script also took other ISO heads:
+   thread engaged 4.60 nominal / 4.05 least (definition 4.62 / 4.02; the nominal is 0.02 less because the screw is drawn 0.02
+   low), and screw tip to the end of the full thread 1.00 / 0.58 (definition 0.98 / 0.34). Both still pass with margin.
 
 ## 5. STEP round trip
 

@@ -13,6 +13,7 @@ RIM-07    ok     boss to the nearest wall or stop web, boss in its place (solids
 RIM-08    ok     root radius R0.5 to the bay's broken top edges (0.5 x 45), boss in its 0.1984             limit >= 0.15 (0.20)
 RIM-09    ok     top ring turned clockwise (seen from above) on the solids: travel past 0.25               limit 0.20 to 0.30
 RIM-09b   ok     sweep of the closing turn, 0 to 0.20 mm in steps of 0.05 (boss with it 0.0                limit <= 0.02 mm3
+RIM-A1    ok     assembly step L7: the top ring lowered straight onto the band (bosses  0.0                limit <= 0.02 mm3
 RIM-26    ok     at the stop (0.02 before contact): the root radius does not ride on th 0.0                limit <= 0.02 mm3
 RIM-10    ok     head top under the seat ring's underside, measured on the solid (drawn 0.2                limit 0.20 +-0.01; never proud (0.07 to 0.26 by calculation: RIM-10b)
 RIM-10b   ok     bought head over the countersink's diameter and angle, head angle 88-9 0.07 / 0.26        limit > 0 / <= 0.30
@@ -39,7 +40,7 @@ RIM-K1-S2 ok     S2 r4 against r3: boolean difference volume (pan seal, glass se
 RIM-K1-S3 ok     S3 r4 against r3: boolean difference volume (pan seal, glass seat, tub 0.0                limit <= 0.05 mm3
 RIM-K2    ok     seat ring inside r 145.5 (web, inner lip, recess, gland wall, its inne 0.0                limit <= 0.05 mm3
 RIM-K3    ok     seat ring's underside and both lips (the pan band r 123 to 164.5, less 0.0                limit <= 0.05 mm3
-RIM-K4    FAILED seat ring's outer wall, root, joint V, brim and breather slots (r > 15 0.3665             limit <= 0.05 mm3
+RIM-K4    ok     seat ring's outer wall, root, joint V, brim and breather slots (r > 15 0.0                limit <= 0.05 mm3
 RIM-K5    ok     top ring inside r 144.65 (bore dia 278.0, its R0.5 / 0.6 edges, 2.0 pl 0.0                limit <= 0.05 mm3
 RIM-K6    ok     top ring outside r 151.35 (outside dia 304.0, the joint V, the R0.3 ed 0.0                limit <= 0.05 mm3
 RIM-22    ok     glass cases of lid_checks L1 (11): top ring to the glass, r4 against r 0.0000 / 0.863     limit 0.000 / >= 0.40 [lid 4.1]
@@ -56,4 +57,4 @@ RIM-H1    ok     seat plane (S1's underside) and the rim's highest point, r4 / r
 RIM-H2    ok     head top above the seat plane, nominal (params.height_budget; the rim  127.6              limit <= 127.60  [worst case 133.226 is r3's P-14 (printed cap, head package), not the rim]
 RIM-N1    ok     every pair among the rim's parts and the glass (20 pairs; the screw th 0.0                limit <= 0.02 mm3
 RIM-N2    ok     other lower-lid parts (hub, nut, cartridge, basket: 18 parts): largest 75.9 / 0.000       limit < 123.0 (the rim starts at r 123.0) / 0
-r4 checks rim: 58 rows, 3 FAILED
+r4 checks rim: 59 rows, 2 FAILED
