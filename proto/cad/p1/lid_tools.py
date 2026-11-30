@@ -4,10 +4,13 @@ export.py writes their STEP files, lid_drawings.py their DXF and PDF, lid_checks
 Source: lid definition 2.1 (M-X01 to M-X06), 4.9, 11 (tools and steps); first architecture 2.2 for M-X02 and M-X04 ("as the
 architecture"); R1 6.1 (MJF) and 6.4 (laser-cut sheet: holes >= 1 and >= t/2, bends inside R >= t, flange >= 4 t); R2 BP-23.
 
-  M-X01   filter-disc cutting guide dia 138, 5052 1.5, laser cut
+  M-X01   filter-disc cutting guide dia 134 (r4: home FDM, three notches, two sight grooves)
   M-X02   pleating press, MJF PA12: female comb (51 ridges), male comb (50 teeth) with two guide pins, holding comb for potting
+          (r4: the holding comb fits the cartridge frame M-C10: ring on its flange, two bars with stencil slots at x = +-30)
   M-X03   templates A (S1), B (S2), C (G1), D (G2), E (mesh sleeve, the cone's development), 5052 1.5, two pin holes dia 3.2 each
-  M-X04   carbon coring jig, MJF PA12: base with the block pocket and the saw's exit hole, guide plate that steers the 70 mm saw
+  M-X04   carbon coring jig: DELETED in r4 (the honeycomb comes cut to size)
+  M-X08   lip template (r4, home FDM): ring 134.0 / 140.5 for cutting the cartridge lip G11
+  M-X09   potting stand (r4, home FDM): tube that carries the cartridge frame by its ring while the pack is potted
   M-X06a  hub spanner, 304 2.0 (above the glass, on the hub's three lugs; dia 6 hole at r 130 for the luggage scale)
   M-X06b  nut key, 304 2.0, disc dia 128 on the six posts, tongue bent 50 deg down at r 64 (one bend at JLCCNC, or in a vice)
   (M-X07 dome gauge and plug disc: removed by brief 10.12 item 4)
@@ -60,9 +63,7 @@ def templates():
     out["M-X03E"] = _sheet("M-X03E", "template-E", "Template E: the mesh sleeve's development (from the basket's cone), with a %.0f mm overlap" % P["mesh_overlap"],
                            mesh_development(), t, "aluminium 5052, 1.5 mm, laser cut, deburred",
                            notes="Cut two layers of 40-mesh with it. Development radii rho %.2f to %.2f, angle %.1f deg." % mesh_dev_numbers()[:3])
-    d, td = P["disc_guide"]
-    out["M-X01"] = _sheet("M-X01", "disc-guide", "Filter-disc cutting guide: disc dia %.0f (knife round it on the folded pack)" % d,
-                          cq.Workplane("XY").circle(d / 2), td, "aluminium 5052, 1.5 mm, laser cut, deburred")
+    # M-X01 (disc guide) is home-printed in r4: cartridge_tools() below
     return out
 
 
@@ -166,7 +167,7 @@ def build(Pp=None):
     flats["M-X06b"] = cq.Workplane("XY").add(cq.Workplane(obj=kflat).faces("<Z").val())
     flats["M-X06a"] = cq.Workplane("XY").add(cq.Workplane(obj=sp_body).faces("<Z").val())
     tools.update(press())
-    tools.update(corer())
+    tools.update(cartridge_tools())                       # r4: M-X01 (home FDM), M-X08, M-X09; M-X04 (coring jig) deleted
     # the DXF of every sheet part is the bottom face of its flat solid (a workplane's pending wires would lose all but the last shapes)
     for k, prt in tools.items():
         if prt.process != "SHEET":
@@ -204,63 +205,83 @@ def press():
     male = Part("M-X02b", "press-male", "Pleating press, male comb: %d teeth %.2f wide x %.0f tall, two holes dia %.1f on the guide pins (shown closed on the female comb)"
                 % (ng, fin, depth, X["pins"][1]), "lid", "MJF", "PA12 (JLC3DP MJF, black)", shape=mal, density=P["rho"]["PA12"], level="real",
                 owner="lid", order=0, rules=dict(wall=fin, hole=X["pins"][1]))
-    # holding comb: ring on the frame's wall top with two bars over the pack's top folds (notches 1.0 deep, as the frame's comb)
-    bw, _, by, _, nd, _ = P["comb"]
+    # holding comb (r4, R4_cartridge 10.1 M-X02c; use file 3.5 step 6, 3.6 step 4): laid on the pack's DIRTY face while the frame
+    # stands on the potting stand M-X09; its ring lies on the frame's flange face (z -31.0, lid frame), with cut-outs round the two hook
+    # tabs; two bars across the folds at x = +-30, each two rails 2.0 wide round a STENCIL SLOT 2.5 wide for the dirty-face pitch bead;
+    # the rails' faces carry a notch 1.0 deep over every dirty fold, so they hold the pitch. Modelled in the frame's place in the lid.
     import lid_cartridge as C
-    _, tops = C.pleat_x()
-    zt = P["frame_z"][1]                                  # -21.4: the frame wall's top (the comb sits on it)
-    zpk = P["pack_z"][1]                                  # -21.0: the pack's top folds
-    ring = cq.Workplane("XY").workplane(offset=zt).circle(72.5).circle(69.3).extrude(3.0).val()
-    skirt = cq.Workplane("XY").workplane(offset=zt - 3.0).circle(72.5).circle(70.4).extrude(3.0 + 0.1).val()
+    Q = P["r4_lid"]
+    X2 = Q["x02c"]
+    G = P["contact_gap"]
+    bottoms, _ = C.pleat_y()
+    zf = Q["c10_flange_z"][0]                             # -31.0: flange face = the pack's dirty face
+    r_i, r_o = X2["ring"]
+    h = X2["h"]
+    ring = cq.Workplane("XY").workplane(offset=zf - h).circle(r_o).circle(r_i).extrude(h).val()
+    xs, sw = X2["slots"]
+    rw = 2.0                                              # rail width
+    bw = sw + 2 * rw                                      # 6.5
     bars = []
-    for y in (-by, by):
-        # below the ring (in the frame's bore) the bar ends 0.3 inside the frame's wall; in the ring's height it runs 1.2 into the ring,
-        # so that bar and ring are one body over the bar's whole width
-        low = box(-80.0, 80.0, y - 1.5, y + 1.5, zpk - nd, zt).intersect(cylinder(P["frame_r"][0] - 0.3, zpk - nd - 1.0, zt + 1.0))
-        high = box(-80.0, 80.0, y - 1.5, y + 1.5, zt, zt + 3.0).intersect(cylinder(69.3 + 1.2, zt - 1.0, zt + 4.0))
-        bars.append(low.fuse(high))
-    hold = fuse_all(ring, [skirt] + bars)
-    assert hold.isValid() and len(hold.Solids()) == 1, "holding comb: bars and ring are not one body"
-    wt, wb = P["comb_notch_w"], 0.6
-    lim = sqrt((P["frame_r"][0] - 0.3) ** 2 - (by + 1.5) ** 2) - wt / 2 - 1.0      # a tooth of 1.0 (MJF wall) after the last notch
+    for x in (-xs, xs):
+        bar = box(x - bw / 2, x + bw / 2, -80.0, 80.0, zf - h, zf - G).intersect(cylinder(r_i + 1.2, zf - h - 1.0, zf + 1.0))
+        bars.append(bar.cut(box(x - sw / 2, x + sw / 2, -80.0, 80.0, zf - h - 1.0, zf + 1.0).intersect(cylinder(Q["pack_r"] - Q["pack_pot_w"], zf - h - 2.0, zf + 2.0))))
+    hold = fuse_all(ring, bars)
+    t0, t1 = Q["c10_tab_r"]
+    tl = Q["c10_tab_len"]
+    tc = X2["tab_clear"]
+    hold = cut_all(hold, [rot(box(Q["c10_hook"][0] - tc, t1 + tc, -tl / 2 - tc, tl / 2 + tc, zf - h - 1.0, zf + 1.0), a) for a in Q["c10_tab_ang"]])
+    wt, wb, nd = P["comb_notch_w"], 0.6, 1.0
     cuts = []
-    for x in tops:
-        if abs(x) > lim:
-            continue
-        for y in (-by, by):
-            pts = [(x - wb / 2, zpk), (x + wb / 2, zpk), (x + wt / 2, zpk - nd - 0.01), (x - wt / 2, zpk - nd - 0.01)]
-            cuts.append(cq.Workplane("XZ").polyline(pts).close().extrude(-4.0).translate((0, y - 2.0, 0)).val())
-    hold = cut_all(hold, cuts, sequential=False)
-    holder = Part("M-X02c", "press-holding-comb", "Holding comb: ring on the frame's wall top, centred on its outside, with two bars that hold the pack's top folds "
-                  "at 3.0 pitch while the edge is potted (modelled in the frame's place in the lid)", "lid", "MJF", "PA12 (JLC3DP MJF, black)",
+    for y in bottoms:
+        pts = [(y - wb / 2, zf - G - nd), (y + wb / 2, zf - G - nd), (y + wt / 2, zf + 0.01), (y - wt / 2, zf + 0.01)]
+        prof = cq.Workplane("YZ").polyline(pts).close().extrude(200.0).translate((-100.0, 0, 0)).val()
+        cuts.append(prof)
+    hold = hold.cut(compound(cuts).intersect(cylinder(Q["pack_r"] - Q["pack_pot_w"], zf - 5.0, zf + 1.0)))
+    hold = hold.clean() if hold.clean().isValid() else hold
+    assert hold.isValid() and len(hold.Solids()) == 1, "holding comb: not one body (%d)" % len(hold.Solids())
+    holder = Part("M-X02c", "press-holding-comb", "Holding comb (r4): ring on the cartridge frame's flange with cut-outs round the two tabs, two bars across "
+                  "the folds at x = +-30 with a stencil slot 2.5 wide each (the dirty-face pitch beads) and a notch over every dirty fold "
+                  "(modelled in the frame's place in the lid)", "lid", "MJF", "PA12 (JLC3DP MJF, black)",
                   shape=hold, density=P["rho"]["PA12"], level="real", owner="lid", order=0, rules=dict(wall=1.5, hole=0.0))
     return {"M-X02a": female, "M-X02b": male, "M-X02c": holder}
 
 
-# ============================================================================================ M-X04 carbon coring jig
-def corer():
-    Cc = P["corer"]
-    bx, byy, bz = Cc["block"]
-    so = Cc["saw_od"]
-    S = 124.0
-    hb = 8.0
-    pocket = 5.0
-    base = box(-S / 2, S / 2, -S / 2, S / 2, 0.0, hb)
-    base = cut_all(base, [box(-bx / 2 - 0.4, bx / 2 + 0.4, -byy / 2 - 0.4, byy / 2 + 0.4, hb - pocket, hb + 1.0),
-                          cylinder(so / 2 + 2.0, -1.0, hb + 1.0)] +
-                   [cylinder(4.3, hb - 4.0, hb + 1.0, sx * 56.0, sy * 56.0) for sx in (-1, 1) for sy in (-1, 1)])
-    z_top = hb - pocket + bz + 0.5                        # guide plate 0.5 over the block
-    guide = box(-S / 2, S / 2, -S / 2, S / 2, z_top, z_top + 6.0)
-    legs = [cylinder(4.0, hb - 4.0 + 0.2, z_top + 0.1, sx * 56.0, sy * 56.0) for sx in (-1, 1) for sy in (-1, 1)]
-    guide = fuse_all(guide, legs)
-    guide = cut_all(guide, [cylinder(so / 2 + 0.5, z_top - 1.0, z_top + 7.0)])
-    return {"M-X04a": Part("M-X04a", "coring-base", "Carbon coring jig, base: pocket for the 100 x 100 block (0.4 clear), exit hole dia %.0f for the saw, "
-                           "4 sockets for the guide's legs" % (so + 4.0), "lid", "MJF", "PA12 (JLC3DP MJF, black)", shape=base, density=P["rho"]["PA12"],
-                           level="real", owner="lid", order=0, rules=dict(wall=3.0, hole=8.6)),
-            "M-X04b": Part("M-X04b", "coring-guide", "Carbon coring jig, guide plate on 4 legs: bore dia %.1f steers the %.0f mm hole saw from outside "
-                           "(take the pilot drill out: it would leave a 6 mm hole through the plug)" % (so + 1.0, so), "lid", "MJF",
-                           "PA12 (JLC3DP MJF, black)", shape=guide, density=P["rho"]["PA12"], level="real", owner="lid", order=0,
-                           rules=dict(wall=3.0, hole=so + 1.0))}
+# ============================================================================================ r4 cartridge tools, home FDM
+def cartridge_tools():
+    """R4_cartridge.md 10.1 and the use file 3.1: three tools the founder prints at home in any filament (walls 1.2 or more).
+      M-X01  disc guide: disc dia 134 x 3.0 with three notches 9 x 3 at 0/120/240 deg (the knife goes round them and leaves the
+             pack's three notches for the webs: the use file's "tongues") and two sight grooves 0.6 x 0.6 at x = +-13 over the
+             clean-face beads. Drawn flat on z = 0.
+      M-X08  lip template: one ring, inside dia 134.0, outside dia 140.5, 3.0 thick (both cuts of G11 concentric). Flat on z = 0.
+      M-X09  potting stand: tube r 67.3 to 68.3, 32 tall, on a base plate dia 160 x 3; the frame stands on its ring's top face,
+             dirty face up, so that its spokes carry nothing while the pack is potted. Drawn standing on z = 0.
+    (M-X04, the carbon coring jig, is deleted: the honeycomb comes cut to size.)"""
+    Q = P["r4_lid"]
+    X1, X8, X9 = Q["x01"], Q["x08"], Q["x09"]
+    d, t = X1["d"], X1["t"]
+    nw, nd = X1["notch"]
+    g = cylinder(d / 2, 0.0, t)
+    g = cut_all(g, [rot(box(d / 2 - nd, d / 2 + 1.0, -nw / 2, nw / 2, -1.0, t + 1.0), a) for a in X1["notch_ang"]])
+    sx, sw, sd = X1["sight"]
+    g = cut_all(g, [box(x - sw / 2, x + sw / 2, -d / 2 - 1.0, d / 2 + 1.0, t - sd, t + 1.0) for x in (-sx, sx)])
+    out = {"M-X01": Part("M-X01", "disc-guide", "Filter-disc cutting guide (r4, home print): disc dia %.0f x %.0f, three notches %.0f x %.0f at 0/120/240 deg, "
+                         "two sight grooves at x = +-%.0f over the clean-face beads" % (d, t, nw, nd, sx), "lid", "FDM", "any filament (home FDM, PLA or PETG)",
+                         shape=g, density=1.24, level="real", owner="lid", order=0, rules=dict(wall=1.2, hole=0.0),
+                         notes="Lay it on the folded pack, notch at 0 deg on the 0 deg spoke's side; knife round it, blade vertical.")}
+    d0, d1 = X8["d"]
+    out["M-X08"] = Part("M-X08", "lip-template", "Lip template (home print): ring inside dia %.1f, outside dia %.1f, %.0f thick; knife round both edges "
+                        "on the 0.8 silicone sheet to cut the lip G11" % (d0, d1, X8["t"]), "lid", "FDM", "any filament (home FDM, PLA or PETG)",
+                        shape=rect_ring(d0 / 2, d1 / 2, 0.0, X8["t"]), density=1.24, level="real", owner="lid", order=0, rules=dict(wall=3.25, hole=0.0))
+    (r0, r1), hh, bd, bt = X9["r"], X9["h"], X9["base_d"], X9["base_t"]
+    st = fuse_all(cylinder(bd / 2, 0.0, bt), [rect_ring(r0, r1, bt - 0.2, bt + hh)])
+    out["M-X09"] = Part("M-X09", "potting-stand", "Potting stand (home print): tube r %.1f to %.1f, %.0f tall, on a base plate dia %.0f x %.0f; the cartridge "
+                        "frame stands on its ring's top face, dirty face up, cup and spokes free inside the tube" % (r0, r1, hh, bd, bt), "lid", "FDM",
+                        "any filament (home FDM, PLA or PETG)", shape=st, density=1.24, level="real", owner="lid", order=0, rules=dict(wall=1.0, hole=0.0))
+    return out
+
+
+def rect_ring(r0, r1, z0, z1):
+    return cylinder(r1, z0, z1).cut(cylinder(r0, z0 - 1.0, z1 + 1.0))
 
 
 if __name__ == "__main__":

@@ -8,6 +8,8 @@ inside shape of CAD V4: drum r 73.65 inside, flange top -35.65 at r 50 falling 1
 Revision 3 (lid 4.8): rim top z -22.5; detent bead on three 10 mm arcs only (90, 210, 330 deg), 0.4 high, 45 deg flanks,
 z -24.4 to -23.4; plain bore line to line with the cord; three key notches 1.3 wide x 2.0 deep through the wall at 30, 150,
 270 deg; mesh bonded at both edges with RTV108 (no retainer: M-K02 deleted).
+Revision r4 (brief 10.34 item 3): a turned hook band on the rim's outside (2.0 wide, 0.65 proud, 3.0 under the cap's shoulder)
+for a fingernail; nothing else changes (the tell-tale notch of the cartridge's revision A is not made).
 Machined: turned (lathe) and 3-axis milled slots (cutter dia 1.5, axis vertical). Clear anodise, NO bead blasting.
 """
 import os
@@ -115,6 +117,16 @@ def build(Pp=None):
     kw, kd = P["bk_key_notch"]
     notches = [rot(box(ri - 0.6, ri + t + 0.3, -kw / 2, kw / 2, P["bk_top_z"] - kd, P["bk_top_z"] + 0.3), a) for a in P["bk_keys"]]
     solid = cut_all(solid, notches)
+    # ---- r4 (brief 10.34 item 3; R4_cart_closing.md 2 item 3 b): a turned hook band on the rim's outside, 2.0 wide, 0.65 proud,
+    #      its top face 3.0 under the cap's shoulder (z -22.2): a fingernail pulls the basket off against its edge, not by friction.
+    #      Turned in the same set-up as the rim; its upper (pull) edge broken 0.1, its lower edge 0.2. The only change to M-K01.
+    hp, hw, hd, hbr = P["r4_lid"]["bk_hook_band"]
+    ro_ = ri + t
+    z_sh = P["cap_keys"][3][1]                                 # -22.2: the cap's shoulder (flange underside)
+    hz1 = z_sh - hd
+    band = Profile("hook band").pt(ro_ - 0.3, hz1 - hw).pt(ro_ + hp, hz1 - hw, hbr).pt(ro_ + hp, hz1, 0.1).pt(ro_ - 0.3, hz1).revolve()
+    solid = fuse_all(solid, [band])
+    D["hook_band"] = dict(r=(ro_, ro_ + hp), z=(hz1 - hw, hz1), shoulder_z=z_sh)
     envelope = solid
     # ---- 116 radial slots: stadium footprint (vertical cutter dia 1.5) on the inner surface
     w = P["bk_slot_w"]
@@ -129,10 +141,11 @@ def build(Pp=None):
     D["part_frame"] = {"M-K01:basket": solid}              # own frame (definition angles) for STEP and drawing
     solid, envelope = rot(solid, P["nut_rot"]), rot(envelope, P["nut_rot"])
     parts = [Part("M-K01", "basket", "Basket, machined 6061 wall 1.0: bore dia 147.3, flange, cone r 41-50 with %d radial slots 1.5 wide, dish, "
-                  "ledge, bead on 3 arcs, 3 key notches" % n, "lid", "CNC_AL", "aluminium 6061-T6, clear anodise Type II, NO bead blasting",
+                  "ledge, bead on 3 arcs, 3 key notches, turned hook band on the rim (r4)" % n, "lid", "CNC_AL", "aluminium 6061-T6, clear anodise Type II, NO bead blasting",
                   shape=solid, envelope=envelope, density=P["rho"]["AL"], profiles=[pr], asm_step="L16", asm_dir=(0, 0, 1),
                   asm_with="basket", level="real", owner="lid", rules=dict(wall=t, web=D["slots"]["web_in"], hole=w),
-                  notes="Bore 147.3 +0.1/0; slots 1.5 +-0.1; key notches 1.3 +0.1/0. Food room under the flange 0.65 less than V4 (carried open point, lid 4.8).")]
+                  notes="Bore 147.3 +0.1/0; slots 1.5 +-0.1; key notches 1.3 +0.1/0. Food room under the flange 0.65 less than V4 (carried open point, lid 4.8). "
+                        "r4 (brief 10.34 item 3): hook band dia 150.60 0/-0.1, 2.0 wide, z -25.2 to -27.2 (3.0 under the cap's shoulder), upper edge break 0.1, lower 0.2.")]
     # ---- mesh sleeve: two layers of 40 mesh on the cone's inside, bonded at both edges (RTV108 beads not drawn)
     Ai, d, n_in = c["Ai"], c["d"], c["n_in"]
     gg = P["contact_gap"]
