@@ -19,3 +19,12 @@ turn phi  2.0 dz +0.000: worst 0.0000 mm3
 turn phi  0.0 dz +0.000: worst 0.0000 mm3 
 plunger bodies on the real path (0.4 low on the free turn, rising on the ramps): worst 0.0000 mm3 at (30.0, -0.4)
 off centre 0.45 toward   0 deg, lowering at phi 30: first contact at dz +1.00: M-F02:pilot-sleeve/M-H01:hub 5.864
+off centre 0.45 toward  90 deg, lowering at phi 30: first contact at dz +1.00: M-F02:pilot-sleeve/M-H01:hub 5.864
+off centre 0.45 toward 210 deg, lowering at phi 30: first contact at dz +1.00: M-F02:pilot-sleeve/M-H01:hub 5.864
+off centre 1.20 toward   0 deg, lowering at phi 30: first contact at dz +4.00: M-F02:pilot-sleeve/M-C01:cap 3.649
+off centre 1.20 toward 150 deg, lowering at phi 30: first contact at dz +4.00: M-F02:pilot-sleeve/M-C01:cap 3.649
+set down at 10 deg past the entry angle: stands at dz 2.64 (locked height 0): high
+set down at 60 deg past the entry angle: stands at dz 3.09 (locked height 0): high
+set down at 150 deg past the entry angle: stands at dz 2.64 (locked height 0): high
+set down at 250 deg past the entry angle: stands at dz 2.64 (locked height 0): high
+done
