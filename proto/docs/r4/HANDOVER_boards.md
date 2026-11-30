@@ -17,8 +17,8 @@ What the released STEPs had (read with the XCAF reader): every placed part has a
 boxes on the fan board (J1 WAGO 2060-453, U1 MCF8316A, U2 TPS61088, U3 TPS2596, all named `*_envelope`). The colours were the
 board program's defaults (grey passives, green board). All bodies are now drawn from the package sizes in
 `proto/docs/r4/R4_board_models.md` (one row per part: package, body size, height, colours, source, state in the released STEP).
-The released bodies are only used as a check: drawn centre within 0.22 mm in plan of the released body, height within 0.10 mm
-(rows BRD-20/21). The LEDs are drawn 1.1 mm tall (R8 item 6: datasheet height UNCONFIRMED, allow 1.1; params `led` says 0.8).
+The released bodies are only used as a check: drawn centre within 0.22 mm in plan of the released body
+(rows BRD-20/21; largest height difference +0.24 mm on the head board, -0.10 mm on the fan board). The LEDs are drawn 1.1 mm tall (R8 item 6: datasheet height UNCONFIRMED, allow 1.1; params `led` says 0.8).
 
 ## Files
 
@@ -41,7 +41,7 @@ The released bodies are only used as a check: drawn centre within 0.22 mm in pla
 - BRD-10/11/12: board bodies at z 50.900 to 51.900 and 30.600 to 31.600; outline 74.60 x 74.60 and 49.84 x 50.00; holes, slots, notches kept.
 - BRD-H-*: every part's height against its face limit: head top face 2.7 (tallest SW1 1.50), fan top face 4.5 (WAGO 4.50, L1 2.80),
   fan underside 3.4 (C17/C21 1.60) and all underside parts on r 15.5 to 24.3; head underside over the pack (|y| < 21.9): RT2, TH1 0.35 (limit 0.45).
-- BRD-20/21: drawn vs released bodies: centre offset 0.22 / 0.00 mm, height difference -0.10 / -0.10 mm (limit 0.5 / 0.35).
+- BRD-20/21: drawn vs released bodies: centre offset 0.22 / 0.00 mm, height difference +0.24 / -0.10 mm (limit 0.5 / 0.35).
 - BRD-30..33: masks black / green; 7 gold pieces on the fan board; LED lenses 12 white, 3 amber, 3 red as in the BOM; no part left grey.
 - BRD-40..42: every solid valid (456 and 257); masses 14.0 / 11.1 g; z ranges inside r3.
 - BRD-50: 0 overlaps with puck_head, puck_fan, puck_top, harness as they stood at 18:40 UTC (mated plugs and wire ends excluded as in checks.py).
