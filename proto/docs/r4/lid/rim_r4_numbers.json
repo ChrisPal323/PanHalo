@@ -1,6 +1,8 @@
 {
+ "revision": "B",
  "RIM": {
   "rim_screw_r": 148.15,
+  "rim_screw_pn": "92125A128",
   "rim_screw": [
    "M3",
    8.0
@@ -19,6 +21,10 @@
    0.1,
    3.4
   ],
+  "rim_csk_ang": [
+   90.0,
+   1.0
+  ],
   "rim_pad_h": 1.25,
   "rim_pad_tol": [
    -0.1,
@@ -29,27 +35,62 @@
   "rim_boss": [
    4.8,
    7.0,
+   7.0,
    0.3,
-   0.2
+   0.5
   ],
-  "rim_boss_tol": [
+  "rim_boss_w_tol": [
+   -0.05,
+   0.0
+  ],
+  "rim_boss_h_tol": [
    -0.1,
    0.0
   ],
+  "rim_boss_R_tol": [
+   0.0,
+   0.1
+  ],
+  "rim_bay_break": 0.5,
   "rim_thread": [
    6.5,
    7.3,
-   2.5
+   2.5,
+   7.9
   ],
+  "rim_floor_min": 0.85,
+  "rim_thread_major": 3.1,
   "rim_wall_tol": 0.05,
-  "rim_screw_len_tol": 0.29
+  "rim_plate_tol": 0.05,
+  "rim_screw_len_tol": 0.29,
+  "rim_tol": {
+   "circle_r": 0.025,
+   "place": 0.025,
+   "csk_conc": 0.05,
+   "chan_r": 0.025,
+   "thread_ecc": 0.025
+  },
+  "rim_torque": [
+   0.5,
+   0.4,
+   0.6
+  ]
  },
  "numbers": {
   "boss_pad_gap": 0.23000000000000398,
-  "boss_wall_gap": 0.2499999999999986,
-  "boss_root_gap": 0.19019403540723923,
+  "boss_wall_gap": 0.24999999999989544,
+  "boss_root_gap": 0.19841908513324377,
   "stop_travel": 0.25,
-  "head_under_flush": [
+  "lands": [
+   0.5462097127504948,
+   0.4102708058461927
+  ],
+  "boss_wall_worst": 0.10000000000000579,
+  "head_under_flush_bought": [
+   0.07439593936893267,
+   0.2579233268374562
+  ],
+  "head_under_flush_any": [
    0.04000000000000625,
    0.5
   ],
@@ -61,38 +102,72 @@
   ],
   "floor": [
    1.6999999999999957,
-   0.9489242262155457
+   0.9489242262155457,
+   0.8989242262155498
   ],
-  "wall_csk_pocket": 1.4441488961650384,
+  "tap_lead": [
+   [
+    0.7999999999999998,
+    0.6999999999999998
+   ],
+   [
+    1.4000000000000004,
+    1.3000000000000003
+   ]
+  ],
+  "wall_csk_pocket": 1.4441488961650277,
   "wall_csk_gland": 1.1313708498984814,
   "wall_csk_out": 2.683281572999773,
+  "boss_wall": [
+   0.8999999999999999,
+   0.7999999999999999,
+   1.95
+  ],
   "gap_minmax": [
    0.17999999999999616,
    0.4799999999999973
   ],
+  "circle_mismatch": 0.05,
   "mass": {
    "seat_r3": 189.24658664480813,
    "top_r3": 62.32925442265645,
-   "seat_r4": 185.0169885697876,
-   "top_r4": 66.3235773959633,
+   "seat_r4": 185.16459479432166,
+   "top_r4": 68.7429788964017,
    "screws_r3": 7.794714186908427,
-   "screws_r4": 6.672404351224371,
-   "gain": -1.3575849373977462
+   "screws_r4": 6.747566565251545,
+   "gain": 1.2845850016018971
   },
   "section": {
    "I_pocket": 466.38025948792125,
    "I_web": 1059.0944009665002,
    "I_pad": 467.43716209055896,
    "I_seat_r3": 493.5765591695628,
-   "I_seat_r4": 479.0442893873475,
-   "seat_ratio": 0.9705572124278639,
+   "I_seat_r4": 479.06006657590467,
+   "seat_ratio": 0.9705891774559108,
    "I_rim": 1902.886814320346,
    "L_web_r3": 7.6373897339935155,
    "L_web_r4": 3.6373897339935146,
-   "L_pad_r4": 6.6499999999999995
+   "L_pad_r4": 7.749999999999999
   },
-  "strip_N": 6862.392890740308,
-  "hoop_MPa": 34.775036280520084,
+  "preload": [
+   308.5155858141328,
+   617.4748740047525,
+   1059.3989904967
+  ],
+  "strip_N": 4615.559638402851,
+  "strip_area": 22.2973895575017,
+  "boss_area": 20.860369711405447,
+  "boss_I": [
+   40.550142236886984,
+   87.581223971169
+  ],
+  "boss_first_yield": [
+   1084.480548195815,
+   1606.1407186739298
+  ],
+  "side_capacity_N": 18366.637147635574,
+  "hoop_MPa": 40.09894582867978,
+  "bearing_MPa": 46.81871165885981,
   "sag": 0.03158119568379538
  },
  "rows": [
@@ -111,10 +186,24 @@
    "ok": true
   },
   {
-   "what": "screw: valid, one solid",
+   "what": "screw 92125A128 (bought/fasteners.py): valid, one solid",
    "value": "True / 1",
    "unit": "",
    "limit": "True / 1",
+   "ok": true
+  },
+  {
+   "what": "seat ring written as STEP and read back: valid / solids / faces lost or gained / volume and surface difference",
+   "value": "True / 1 / 0 / -0.277 mm3, 0.001 mm2",
+   "unit": "",
+   "limit": "True / 1 / 0 / within 20 parts in a million (1.4 mm3)",
+   "ok": true
+  },
+  {
+   "what": "top ring written as STEP and read back: valid / solids / faces lost or gained / volume and surface difference",
+   "value": "True / 1 / 0 / -0.000 mm3, 0.000 mm2",
+   "unit": "",
+   "limit": "True / 1 / 0 / within 20 parts in a million (0.5 mm3)",
    "ok": true
   },
   {
@@ -181,7 +270,7 @@
    "ok": true
   },
   {
-   "what": "top ring on the seat ring: common volume (it rests on the wall and web tops)",
+   "what": "top ring on the seat ring: common volume (it rests on the wall and web tops; root radii clear of the broken edges)",
    "value": 0.0,
    "unit": "mm3",
    "limit": "<= 0.02 mm3",
@@ -195,46 +284,81 @@
    "ok": true
   },
   {
-   "what": "boss to the nearest wall or stop (boss centred on the screw axis)",
-   "value": 0.2499999999999986,
+   "what": "boss to the nearest wall or stop web (boss centred on the screw axis)",
+   "value": 0.24999999999989544,
    "unit": "mm",
    "limit": ">= 0.20",
    "ok": true
   },
   {
-   "what": "boss root radius R0.2 to the walls' top edges (they have the 0.2 break); boss and walls may be 0.10 out of place",
-   "value": 0.19019403540723923,
+   "what": "root radius R0.5 to the bay's broken top edges (0.5 x 45), boss in its nominal place",
+   "value": 0.19841908513324377,
    "unit": "mm",
    "limit": ">= 0.15",
    "ok": true
   },
   {
-   "what": "top ring turned clockwise (seen from above): travel of the boss past the screw axis until it meets the stop web",
+   "what": "worst case: root R0.6, bosses 0.150 outward of their place (0.100 left to the wall): common volume / root to the broken edge",
+   "value": "0.0000 / 0.024",
+   "unit": "",
+   "limit": "<= 0.02 mm3 / > 0: the ring still drops flat onto the walls",
+   "ok": true
+  },
+  {
+   "what": "worst case: root R0.6, bosses 0.150 inward of their place (0.100 left to the wall): common volume / root to the broken edge",
+   "value": "0.0000 / 0.024",
+   "unit": "",
+   "limit": "<= 0.02 mm3 / > 0: the ring still drops flat onto the walls",
+   "ok": true
+  },
+  {
+   "what": "top ring turned clockwise (seen from above): travel of the boss past its place until it meets the stop web",
    "value": 0.25,
    "unit": "mm",
-   "limit": "0.20 to 0.30 (hole dia 3.4 lets the screw start at 0.3)",
+   "limit": "0.20 to 0.30 (the screws pull the ring back as they seat)",
+   "ok": true
+  },
+  {
+   "what": "at the stop (0.02 before contact): the root radius does not ride on the stop web's edge: common volume",
+   "value": 0.0,
+   "unit": "mm3",
+   "limit": "<= 0.02 mm3",
    "ok": true
   },
   {
    "what": "the other way: free travel until the boss meets the back of the next stop web (holes then show no thread)",
-   "value": 70.02115860488799,
+   "value": 67.32115860488798,
    "unit": "mm",
    "limit": "info",
    "ok": null
   },
   {
-   "what": "head top under the seat ring's underside (sunk into the part), McMaster head 6.0 x 1.7",
-   "value": 0.20000000000000284,
+   "what": "hard-stop land left on the wall tops beside a boss: gland wall / outer wall",
+   "value": "0.55 / 0.41",
    "unit": "mm",
-   "limit": "0.0 to 0.6 under flush",
+   "limit": ">= 0.35 each (0.2-break lands elsewhere: 0.8 / 0.7)",
    "ok": true
   },
   {
-   "what": "head under flush over the countersink's tolerance and three head sizes (least / most)",
+   "what": "head top under the seat ring's underside (sunk into the part), McMaster head 6.0 x 1.7, everything nominal",
+   "value": 0.20000000000000284,
+   "unit": "mm",
+   "limit": "0.0 to 0.3 under flush [brief 10.23 item 5]",
+   "ok": true
+  },
+  {
+   "what": "the bought head over the countersink's diameter and angle, the head's angle (88 to 92 deg) and 0.05 off-centre: least / most under flush",
+   "value": "0.07 / 0.26",
+   "unit": "mm",
+   "limit": "> 0 (never proud) / <= 0.30",
+   "ok": true
+  },
+  {
+   "what": "for information, any ISO 10642 head, nominal angles, centred (least / most); with the angles and 0.05 off-centre the largest ISO head is 0.10 PROUD: only 92125A128 is used",
    "value": "0.04 / 0.50",
    "unit": "mm",
-   "limit": "> 0 (never proud) / <= 0.60",
-   "ok": true
+   "limit": "info",
+   "ok": null
   },
   {
    "what": "screw against the seat ring (head 0.02 off its cone): common volume",
@@ -244,43 +368,64 @@
    "ok": true
   },
   {
-   "what": "thread engaged in the boss: nominal / least (short screw, big head, short boss); lead-in 0.4 and point 0.5 not counted",
+   "what": "thread engaged in the boss: nominal / least (short screw, head high, short boss); lead-in 0.4 and point 0.5 not counted",
    "value": "4.62 / 4.02",
    "unit": "mm",
    "limit": ">= 4.5 nominal (1.5 d) / >= 3.6 least (1.2 d)",
    "ok": true
   },
   {
-   "what": "screw tip to the end of the full thread: nominal / least (long screw, small head)",
+   "what": "screw tip to the end of the full thread: nominal / least (long screw, head deep)",
    "value": "0.98 / 0.34",
    "unit": "mm",
    "limit": ">= 0.3 / >= 0.15: the screw can never bottom",
    "ok": true
   },
   {
-   "what": "tap drill: full diameter ends / point ends below the top face (the floor that keeps the top face unbroken)",
-   "value": "1.70 / 0.95",
+   "what": "118 deg tap drill: metal left under the seen face, over the full diameter / over the point (nominal) / over the point (thin plate 1.95)",
+   "value": "1.70 / 0.95 / 0.90",
    "unit": "mm",
-   "limit": ">= 1.5 / >= 0.9",
+   "limit": ">= 1.5 / >= 0.9 / >= 0.85 (the drawing's floor)",
    "ok": true
   },
   {
-   "what": "room for the tap's lead between the full thread and the drill's full diameter",
-   "value": 0.7999999999999998,
+   "what": "allowed instead: flat-bottomed hole to 7.9 from the boss end: metal left under the seen face, nominal / thin plate",
+   "value": "1.10 / 1.05",
    "unit": "mm",
-   "limit": ">= 0.75 (1.5 pitches: bottoming tap or thread mill)",
+   "limit": ">= 0.85",
+   "ok": true
+  },
+  {
+   "what": "room for the tap's lead beyond the full thread: pointed drill (nominal / short boss), flat-bottomed (nominal / short boss)",
+   "value": "0.80 / 0.70, 1.40 / 1.30",
+   "unit": "mm",
+   "limit": ">= 0.70 (1.4 pitches: bottoming tap or thread mill); >= 1.25 (2.5 pitches: a blind-hole machine tap)",
+   "ok": true
+  },
+  {
+   "what": "arrival check, bare top ring: a rim screw run in until its head touches the boss end: tip depth nominal / long screw; its full thread needs",
+   "value": "6.45 / 6.74; 6.24",
+   "unit": "mm",
+   "limit": "full thread needed <= 6.5; tip <= 7.3 (it cannot bottom in a good hole: a gap under the head means a short thread)",
    "ok": true
   },
   {
    "what": "screw against the top ring: common volume = the thread only (major dia 3.0 in the dia 2.5 tap drill)",
-   "value": 10.6912324992477,
+   "value": 11.015209241649107,
    "unit": "mm3",
-   "limit": "info: 10.6 expected",
+   "limit": "info: about 10.6 expected",
    "ok": null
   },
   {
+   "what": "the same: any of it outside the thread's cylinder dia 3.0",
+   "value": 0.0,
+   "unit": "mm3",
+   "limit": "<= 0.02 mm3",
+   "ok": true
+  },
+  {
    "what": "countersink (dia 6.9) to the nearest lightening pocket",
-   "value": 1.4441488961650384,
+   "value": 1.4441488961650277,
    "unit": "mm",
    "limit": ">= 0.8 [R1 6.3]",
    "ok": true
@@ -307,10 +452,10 @@
    "ok": true
   },
   {
-   "what": "boss wall round the thread's major dia 3.0 / round the modelled tap drill dia 2.5",
-   "value": "0.90 / 1.15",
+   "what": "boss wall round the thread: across the channel nominal / least (narrow boss, thread major 3.10, 0.025 off-centre) / along the channel",
+   "value": "0.90 / 0.80 / 1.95",
    "unit": "mm",
-   "limit": ">= 0.8 / >= 0.8",
+   "limit": ">= 0.8 [R1 6.3]",
    "ok": true
   },
   {
@@ -328,28 +473,42 @@
    "ok": true
   },
   {
-   "what": "boss to wall per side: nominal / least (boss circle +-0.05 on r, walls +-0.05 on r, boss dia 0/-0.1, place +-0.05)",
-   "value": "0.25 / 0.10",
+   "what": "boss to wall per side: nominal / least (channel face 0.025, boss circle 0.025, boss place 0.025, hole place 0.025, countersink on its hole 0.05)",
+   "value": "0.250 / 0.100",
    "unit": "mm",
-   "limit": "> 0.05",
+   "limit": ">= 0.10",
+   "ok": true
+  },
+  {
+   "what": "largest mismatch between the countersinks' circle and the threads' circle, on the radius (both dia 296.30 +-0.05)",
+   "value": 0.05,
+   "unit": "mm",
+   "limit": "<= 0.05 (it bends every boss the same way: section H)",
+   "ok": true
+  },
+  {
+   "what": "boss to its stop web once the screws have centred the ring: least / most",
+   "value": "0.175 / 0.325",
+   "unit": "mm",
+   "limit": "> 0.10 (no boss is pinched against its stop)",
    "ok": true
   },
   {
    "what": "seat ring M-D02: r3 -> r4",
-   "value": "189.2 -> 185.0",
+   "value": "189.2 -> 185.2",
    "unit": "g",
    "limit": "info",
    "ok": null
   },
   {
    "what": "top ring M-D05: r3 -> r4",
-   "value": "62.3 -> 66.3",
+   "value": "62.3 -> 68.7",
    "unit": "g",
    "limit": "info",
    "ok": null
   },
   {
-   "what": "12 screws: r3 (M3 x 10, model) -> r4 (M3 x 8, solid)",
+   "what": "12 screws: r3 (M3 x 10, model) -> r4 (M3 x 8, fasteners.py)",
    "value": "7.8 -> 6.7",
    "unit": "g",
    "limit": "info",
@@ -357,7 +516,7 @@
   },
   {
    "what": "rim metal and screws: r4 less r3",
-   "value": -1.3575849373977462,
+   "value": 1.2845850016018971,
    "unit": "g",
    "limit": "<= +15 g [task]",
    "ok": true
@@ -377,31 +536,80 @@
    "ok": true
   },
   {
-   "what": "screw tension at 0.6 N m (K 0.25, est.) / stress in the screw",
-   "value": "800 / 159",
-   "unit": "N / MPa",
-   "limit": "info: A2-70 proof 450 MPa",
+   "what": "screw tension from the torque (pitch, thread friction, cone friction): 0.4 N m dry (0.25) / 0.5 N m (0.15) / 0.6 N m greased (0.10)",
+   "value": "309 / 617 / 1059",
+   "unit": "N",
+   "limit": "info: A2-70 breaks at 3521 N, a 70 ksi screw at 2429 N",
    "ok": null
   },
   {
-   "what": "thread strip load of 6061-T651 at the least engagement (shear 207 MPa, est.) against the screw's breaking load 3,520 N",
-   "value": 6862.392890740308,
-   "unit": "N",
-   "limit": ">= 1.5 x 3,520",
+   "what": "the same against what tries to open the joint (tube 15.5 N, flat drop 49 N per screw): least tension / 49",
+   "value": 6.296236445186384,
+   "unit": "x",
+   "limit": ">= 5",
    "ok": true
   },
   {
-   "what": "hoop stress in the boss wall at 1,000 N of screw tension (thick-wall formula, est.)",
-   "value": 34.775036280520084,
+   "what": "thread strip load of the boss at the least engagement 4.02 (shear area 22.3 mm2 x 207 MPa): against the largest tension / A2-70 screw / 70 ksi screw",
+   "value": "4616 N: 4.4 x / 1.31 x / 1.90 x",
+   "unit": "",
+   "limit": ">= 3 x the largest tension; the screw breaks first (> 1.0 x)",
+   "ok": true
+  },
+  {
+   "what": "boss in tension beside the thread: net area (rev A round boss 9.8) / stress at the largest tension / on gas at 200 C with the hot tension 1339 N",
+   "value": "20.9 mm2 / 51 / 64 MPa",
+   "unit": "",
+   "limit": "<= 92 MPa cold (yield / 3) / <= 103 MPa hot",
+   "ok": true
+  },
+  {
+   "what": "peak stress at the root radius R0.5 (Kt 1.75, est.) at the largest tension",
+   "value": 88.87417907821525,
    "unit": "MPa",
-   "limit": "<= 92 MPa (a third of 276 MPa yield)",
+   "limit": "<= 138 MPa (yield / 2)",
    "ok": true
   },
   {
-   "what": "shear round the boss root in the 2.0 plate at 1,000 N",
-   "value": 33.15727981081153,
+   "what": "circle mismatch 0.05: side load on each boss / bending at its root / with the tension / peak with Kt",
+   "value": "245 N / 62 / 113 / 198 MPa",
+   "unit": "",
+   "limit": "peak <= 276 MPa (yield)",
+   "ok": true
+  },
+  {
+   "what": "boss bent sideways by its screw: first yield across the channel / along it (rev A round boss 530 N)",
+   "value": "1084 / 1606",
+   "unit": "N",
+   "limit": "info",
+   "ok": null
+  },
+  {
+   "what": "drop on the band's edge: side load the joint carries before the first boss yields (friction 0.3 x 12 screws + 12 bosses)",
+   "value": 18366.637147635574,
+   "unit": "N",
+   "limit": "info: rev A about 10,400 N; r3 about 25,000 N; after 0.25 mm of slip the bosses bear on the walls",
+   "ok": null
+  },
+  {
+   "what": "hoop stress in the boss's thin sides at the largest tension (thick-wall formula for a round boss: cautious)",
+   "value": 40.09894582867978,
+   "unit": "MPa",
+   "limit": "<= 92 MPa (yield / 3)",
+   "ok": true
+  },
+  {
+   "what": "shear round the boss root in the 2.0 plate at the largest tension",
+   "value": 27.192461792485737,
    "unit": "MPa",
    "limit": "<= 55 MPa",
+   "ok": true
+  },
+  {
+   "what": "bearing on the hard stop beside a boss (both wall-top lands and the stop web's top within 11 mm, 22.6 mm2): at the largest tension / on gas with the hot tension",
+   "value": "47 / 59",
+   "unit": "MPa",
+   "limit": "<= 92 MPa cold (yield / 3) / <= 103 MPa hot",
    "ok": true
   },
   {
@@ -410,6 +618,20 @@
    "unit": "mm",
    "limit": "<= 0.15 [lid 9 B]",
    "ok": true
+  },
+  {
+   "what": "rings of dia 326 from one sheet 500 x 500 mm",
+   "value": 1,
+   "unit": "",
+   "limit": "info: one ring for the build and one spare are needed (2 sheets of 500 x 500)",
+   "ok": null
+  },
+  {
+   "what": "rings of dia 326 from one sheet 500 x 1000 mm",
+   "value": 3,
+   "unit": "",
+   "limit": "info: one ring for the build and one spare are needed (2 sheets of 500 x 500)",
+   "ok": null
   }
  ]
 }

@@ -496,3 +496,19 @@ The definition's concept is accepted: three solid blocks on the hub with lugs 3.
 4. The screws in the drum's pockets are 18-8 stainless (McMaster 91292A112), sunk under flush, not black oxide: the upper lid is wiped and rinsed.
 5. The drum top's skin at the neck's foot is in the load path (up to 13.9 MPa under the sideways push with r3's R2 foot): the relief starts at r 33 and the foot radius becomes R3.5. Finger room on the grip sides is then 8 mm high to r 31.5 and 5 mm or more to r 28.5; this replaces the figure of 10.14 item 3.
 6. Part numbers for bought parts used by several packages: **BP-70** = M3 heat-set insert McMaster 94459A130 (everywhere), **BP-71** = M2 heat-set insert 94459A120, **BP-72** = the ball spring plunger. Every screw set keeps the BP number its joint has in the part list and is named by its McMaster number.
+
+### 10.29 Filter cartridge: the lead's rulings on `docs/r4/R4_cartridge.md` section 10.7 (30 November)
+
+The definition's concept is accepted: one "top hat" unit (ring with the pleat pack, three spokes, a cup with the carbon that goes up into the cap's chimney), one printed frame M-C10 with a small bonded grid M-C11, lifted out by two finger tabs after the basket is pulled off; the cap M-C01 unchanged; the aluminium frame M-C04, the band G7 and the wrap G8 deleted. Its closing revision (`R4_cart_closing.md`) settles the reviews' findings. Rulings on its questions, unless a review proves one wrong:
+
+1. Pleat pack dia 134 (not 138), because printed nylon grows about 0.5 mm in radius more than the aluminium skirt between 20 and 104 C: accepted (5.9 % less media, 1.5 Pa more at Medium).
+2. A bending silicone lip as the outer seal instead of a flat band: accepted; the first frame is the test.
+3. No soft seal on the cup (0.2 to 1.4 % of the air passes beside the carbon, 3.5 % at the worst): accepted.
+4. Carbon dia 64 x 15.5 mm in P1 (27 % less than the r3 plug): accepted for P1; the honeycomb request of 10.24 item 3 becomes dia 64 x 16. The 20 fan hours of 10.24 item 5 stay as the first value.
+5. Carbon face 2.9 % smaller and the plenum entry inside the cup 3.9 % smaller: accepted (neither is the smallest section of its branch).
+6. No angular key: accepted. "One way only" (10.16 item 4) is met by the shape: cup first, any angle.
+7. **"Cannot be left out unnoticed": for P1 the tell-tale is accepted** (through a notch in the basket's rim the cook sees the frame's grey band when a cartridge is in and a black hole when it is not), with a line in the guide and on the cook's page. Recorded for the product: a true interlock (a cartridge-carried feature without which the basket cannot be pushed home, on a moulded cap). Recorded for the firmware job as an idea to test, not a requirement: the fan runs measurably faster at a fixed drive without the cartridge's 44 Pa.
+8. The cup's top grid is bonded when the cartridge is made, not snapped: accepted.
+9. No comb bars; the pleat pitch is held by two sealant beads: accepted if the reviews confirm that the pleats stand under the High flow when the media is hot.
+10. Frames printed in natural (undyed) grey nylon: accepted; it also keeps dye away from the food side.
+11. Product frame in unfilled PBT: accepted as the recommendation on record.

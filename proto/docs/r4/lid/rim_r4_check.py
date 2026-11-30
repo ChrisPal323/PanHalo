@@ -534,7 +534,7 @@ def main():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    col = dict(seat="#9fb4c7", top="#c9d3dc", screw="#7a5c2e", s1="#3a3a3a", s2="#e8e2d0", tube="#e3c9a0", glass="#bfe3f0")
+    col = dict(seat="#9fb4c7", top="#c9d3dc", screw="#7a5c2e", s1="#c0392b", s2="#e8e2d0", tube="#e3c9a0", glass="#bfe3f0")
     out_png = os.path.join(HERE, "rim_r4_sections.png")
     fig, axs = plt.subplots(1, 5, figsize=(29, 5.6), gridspec_kw=dict(width_ratios=[1.25, 1.0, 1.5, 1.35, 1.15]))
     for ax, deg, ttl in ((axs[0], ANG[0], "Section through a screw (15 deg)"), (axs[1], ANG[0] + 13.0, "Section through a pocket (28 deg)")):

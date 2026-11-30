@@ -28,7 +28,7 @@ changed by this file. A reviewer checks it first, the lead rules on section 15, 
   fresh-air seal's sponge (about 5 N). The feet's top faces on the lugs' undersides are the hard seat: three places on a
   circle of r 56.5. When you lift the lid by its head, the load goes straight through these faces. There is no play to take up.
 - **Detent and stop.** Each plunger's ball runs up a short ramp on the hub's tongue and drops into a shallow pocket with a
-  click, just as the stop web meets the lug. That is the end of the 30 degree turn.
+  click, just as the stop block meets the lug. That is the end of the 30 degree turn.
 - **One way only.** The block at the back (90 degrees) is wider than the other two. Rails inside the skirt close every gap
   except three openings. The drum can only come down in the one right position.
 - **The inlet looks like a base.** The hub's flange edge becomes a continuous bevelled ring whose lip hangs down to 0.6 mm
@@ -46,8 +46,8 @@ changed by this file. A reviewer checks it first, the lead rules on section 15, 
 | Question | Decision | Reason |
 |---|---|---|
 | Where is the joint? | In the ring r 54 to 60 between the glass and the deck, behind the skirt | The only place with room: 12 to 14 mm of height. At r 42 to 47 the under-deck channel is the fresh-air path's narrow place (17.15 cm2) and must stay free |
-| Which part carries which feature? | Hub: lugs pointing outward. Drum: feet pointing inward from the skirt wall | The hub stays one turned and milled part. The drum's feet are tied into the skirt wall, a stop web and the ring beam |
-| How high? | Foot z 2.3 to 5.3, lug z 5.3 to 8.3, ring beam from z 8.7 | A first layout had the feet at z 0.5 to 3.5. The check script showed that feet there close a quarter of the section between the skirt and the hub's rim: 13.9 cm2 net. With the feet from z 2.3 (the top of the skirt's inner chamfer) the inlet section passes under them and stays 22.4 cm2 (r3: 22.7) |
+| Which part carries which feature? | Hub: lugs pointing outward. Drum: feet pointing inward from the skirt wall | The hub stays one turned and milled part. The drum's feet are tied into the skirt wall (2.5 thick there) and through it into the ring beam and the deck |
+| How high? | Foot z 2.3 to 5.3, lug z 5.3 to 8.3, ring beam from z 8.7 | A first layout had the feet at z 0.5 to 3.5. The check script showed that feet there close a quarter of the section between the skirt and the hub's rim: 13.9 cm2 net. With the feet from z 2.3 (the top of the skirt's inner chamfer) the section from the skirt's corner to the hub passes under them (section 5.2) |
 | How wide? | Lugs 16 degrees (15.8 mm), the key lug 22 degrees. A full-depth foot only under the locked lug; before it a narrow lead shelf; the stop is a block at lug level with nothing under it | A locked claw closes its arc from the hub to the skirt: the air must pass beside it. With 20 degree lugs, 28 degree feet and full-height stop webs the section at the claws was 16.4 cm2 (est.); now 18.2 cm2 (est.; r3 19.3; section 5.2) |
 | Which way is the drum seated? | **Up**, against the lugs' undersides | Lifting by the head then needs no preload at all: the load path is already closed. Pressing down on the head is taken by a spring and, after 0.4 mm, by a hard stop |
 | What is the spring? | Three bought ball-nose spring plungers (metal spring, steel ball on anodised aluminium) plus the seal's silicone sponge on a slip ring | Brief 10.17 item 2: no nylon spring. A ball slides with little friction and gives a detent that can be felt and heard. The r3 sponge rubbing on the hub is replaced by a nylon slip ring |
@@ -397,11 +397,11 @@ change in r4), and by the formula of `docs/P1_r2_checks.py` for the annulus entr
 | Hub annulus | 12.89 (model), 13.01 (definition) | 12.89 | 0 % | Untouched |
 | Seam entry | 13.77 | **13.77** | 0 % | Seam faces untouched (section 7) |
 
-### 5.2 Every section between the drum and the hub, net of blocks, feet, webs, rails and bosses
+### 5.2 Every section between the drum and the hub, net of blocks, feet, shelves, rails and bosses
 
 The V4 method (`passage_min`): from each point of the drum's wall to the nearest point of the glass or hub, revolved.
-The script then takes out, at each radius of the section, the arc that lies inside a lug, foot, web, rail, thick wall,
-post, tongue or boss (r3: hooks, lugs, seat ribs, screw heads). Checked on the solids at four sections (section 9).
+The script then takes out, at each radius of the section, the arc that lies inside a lug, foot, shelf, stop block, rail,
+thick wall, post, tongue or boss (r3: hooks, lugs, seat ribs, screw heads). Checked on the solids at four sections (section 9).
 
 | Station (point on the drum) | r3 gross | r3 net | r4 gross | r4 net | Change of net |
 |---|---|---|---|---|---|
@@ -617,8 +617,8 @@ marks, no filler"; "holes dia 3.4 and dia 5.3 and pockets dia 7.0 must be free o
 | Flow: `checks.flow_areas()` and the section scan | Section 5 |
 | Flow sections cut on the solids (0.02 mm cone shells) at four stations | OCC_BLOCK |
 
-**Why no wrong position can be locked.** A lug can get above a foot only through an opening; rails and stop webs close
-every other way. The key block passes only its own opening. So it can only ever be over its own foot, and then the
+**Why no wrong position can be locked.** A lug can get above a foot only through an opening; rails, shelves and stop
+blocks close every other way. The key block passes only its own opening. So it can only ever be over its own foot, and then the
 other two are over theirs. The angles 125 to 149 and 248 to 267, where the three lugs would fit over the wrong feet,
 cannot be reached: the key block (22 degrees) would have to pass a 20 degree opening.
 

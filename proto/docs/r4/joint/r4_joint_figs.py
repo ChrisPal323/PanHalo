@@ -98,7 +98,7 @@ def section():
     # air path
     ax.annotate("", xy=(56.5, -1.2), xytext=(63.5, -3.4), arrowprops=dict(arrowstyle="->", color="#0277bd", lw=1.6), zorder=8)
     ax.annotate("", xy=(40.5, 7.3), xytext=(44.3, 7.3), arrowprops=dict(arrowstyle="->", color="#0277bd", lw=1.6), zorder=8)
-    ax.text(62.6, -5.0, "fresh air in: under the skirt,\nthen up and inward BESIDE the blocks\n(open over 75 % of the circle)", color="#0277bd", fontsize=8, ha="center")
+    ax.text(62.6, -5.0, "fresh air in: under the skirt and under the feet,\nthen up and inward BESIDE the blocks", color="#0277bd", fontsize=8, ha="center")
     # dimensions and notes
     dim(ax, (l0 + 1.2, z0), (l0 + 1.2, z1), "lug 3.0", off=(1.6, 0))
     dim(ax, (f0 + 2.2, fz0), (f0 + 2.2, fz1), "foot 3.0", off=(0, 0))
@@ -114,7 +114,7 @@ def section():
     note(ax, (rb, 9.0), (40.2, 16.2), "M4 ball spring plunger %s\nin the boss, body end flush with the boss face" % pl["pn"])
     note(ax, (55.2, -1.3), (58.2, -6.6), "base ring: bevel (54.0, 0.27) to (%.1f, %.2f),\nlip %.1f over the glass hides the gasket's edge" % (R4["base_ring_bevel"][1][0], R4["base_ring_bevel"][1][1], R4["lip_gap"]))
     note(ax, (52.0, -0.6), (45.5, -5.6), "gasket G1 (r 50 to 54)")
-    note(ax, (57.6, 9.5), (62.6, 15.3), "ring beam r 57.3 to 60, z 8.7 to 10.2\n(down stop; in the closed arcs down to z 5.7)")
+    note(ax, (57.6, 9.5), (62.6, 15.3), "ring beam r %.1f to 60, z %.1f to 10.2\n(down stop; in the closed arcs down to z %.1f)" % (b0, bzu, R4["rail_z"]))
     note(ax, (36.45, 4.2), (30.0, 1.2), "slip ring M-F03 on the well rim (z 3.7)")
     note(ax, (36.45, 6.0), (30.0, 6.2), "sponge 3.2\nsqueezed to 2.55")
     note(ax, (36.4, 8.0), (30.0, 15.0), "inlet sleeve M-F02, foot z %.2f" % R4["sleeve_foot_z"])
