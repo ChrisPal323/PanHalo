@@ -443,7 +443,27 @@ def build(Pp=None):
                       F.material(c["screw"]["pn"]) + " (McMaster-Carr %s)" % c["screw"]["pn"], shape=compound(screws), fixed_mass=4 * F.mass(c["screw"]["pn"]),
                       asm_step="D5", asm_dir=(0, 0, 1), asm_with="drum", owner="puck", bought=True, qty=4))
     one = column_sleeve_local()
-    return parts, dict(part_frame={"M-S01:column-sleeve": one}, rounds=rnotes)
+    return parts, dict(part_frame={"M-S01:column-sleeve": one}, rounds=rnotes, variants={"M-X10": practice_block()})
+
+
+def practice_block():
+    """M-X10 practice block (brief 10.37 item 8; R4_joint hands 11): MJF PA12 black, 20 x 15 x 10, printed with the drum parts and
+    ordered twice. The founder first sets two M3 inserts (94459A130, holes dia 4.0 x 5.0) and two M2 inserts (94459A120, dia 3.3 x 4.7)
+    with the soldering iron, and screws one ball plunger (85015A46) into the dia 3.5 through hole, before touching the real parts.
+    Not part of the assembly (a variant of puck_drum, in its own frame: block from z 0 to 10, holes from the top face)."""
+    tb = J["test_block"]
+    L_, W_, H_ = tb["size"]
+    blk = box(-L_ / 2, L_ / 2, -W_ / 2, W_ / 2, 0.0, H_)
+    blk = cq.Workplane("XY").add(blk).edges("|Z").fillet(1.0).val()
+    m3, m2 = J["col"]["insert"]["pn"], "94459A120"
+    cuts = [F.insert_hole_cutter(m3, -6.0, -3.5, z_open=H_ + 0.5, up=False, extra_depth=0.5), F.insert_hole_cutter(m3, -6.0, 3.5, z_open=H_ + 0.5, up=False, extra_depth=0.5),
+            F.insert_hole_cutter(m2, 1.0, -3.5, z_open=H_ + 0.5, up=False, extra_depth=0.5), F.insert_hole_cutter(m2, 1.0, 3.5, z_open=H_ + 0.5, up=False, extra_depth=0.5),
+            cylinder(J["boss_hole"][0] / 2, -1.0, H_ + 1.0, 6.5, 0.0)]
+    blk = cut_all(blk, cuts)
+    return Part("M-X10", "practice-block", "Practice block 20 x 15 x 10: 2 holes dia 4.0 x 5.0 for M3 inserts 94459A130, 2 holes dia 3.3 x 4.7 for M2 inserts 94459A120, "
+                "1 through hole dia 3.5 for the ball plunger 85015A46 (first try of the soldering iron and of the plunger's self-cut thread)",
+                "puck", "MJF", "MJF PA12, black, matte (print with the drum parts)", shape=blk, density=P["rho"]["PA12"], owner="puck", order=2,
+                rules=dict(wall=1.0, hole=3.3), notes="Order 2. Brief 10.37 item 8 (M-X08 and M-X09 are the cartridge's tools). Not in the assembly.")
 
 
 if __name__ == "__main__":

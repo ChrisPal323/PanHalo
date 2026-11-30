@@ -252,12 +252,23 @@ def _cove(theta, side, r0, r1, R, ztop, rcut=None):
 
     def floor(r):
         return flange_top_r4(r) if r <= rc else flange_top_r4(rc) - (r - rc)
+    s0_ = J["stem_r"][0]
+    s_j = floor(s0_) + R - P["hub_top_z"]                              # 0.338: at the post's inner face r 51.6 the round's top meets the tongue's top
+                                                                       # z 3.70 exactly (no 0.01 face left where the two rounds of a flank meet)
+                                                                       # NB: no break of the extrusion at a radius where a ring cut is (slivers)
+
     def sink(r):                                                       # r4 corrections (JP-3): the round is sunk under the floor so that it leaves the
         r_a, r_b = J["flange_relief"][0][0], J["flange_relief"][1][0]   # floor at an angle, never in a feather: 0.4 on the hub top and its R1.0 edge
-        return 0.4 if r <= r_a else (0.1 if r >= r_b else 0.4 - 0.3 * (r - r_a) / (r_b - r_a))   # (r 44.2), 0.1 from the relief's foot (r 44.9) out
+        if r <= r_a:                                                   # (r 44.2), 0.1 from the relief's foot (r 44.9) to r 51.0, then to s_j at r 51.6
+            return 0.4
+        if r < r_b:
+            return 0.4 - 0.3 * (r - r_a) / (r_b - r_a)
+        if r <= s0_ - 1.2:
+            return 0.1
+        return 0.1 + (s_j - 0.1) * min(1.0, (r - (s0_ - 1.2)) / 0.6)     # 0.1 at r 50.4 to s_j at r 51.0, s_j beyond (no change at a cut)
     if rcut is not None:                                                       # run 0.2 past both ends: the ends are made by the cylinders alone
         r0, r1 = r0 - 0.2, r1 + 0.2
-    pts = sorted(set([r0, r1] + [p[0] for p in J["flange_relief"] if r0 < p[0] < r1] + ([rc] if r0 < rc < r1 else [])))
+    pts = sorted(set([r0, r1] + [p[0] for p in J["flange_relief"] if r0 < p[0] < r1] + [x for x in (rc, s0_ - 1.2, s0_ - 0.6) if r0 < x < r1]))
     pieces = []
     for ra, rb in zip(pts[:-1], pts[1:]):
         za, zb = floor(ra) - sink(ra), floor(rb) - sink(rb)
