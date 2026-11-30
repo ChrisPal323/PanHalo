@@ -1,0 +1,44 @@
+1. Pulling the cartridge out by ONE tab: does the cup wedge in the chimney (the drawer effect)?
+   mu 0.30 dry nylon on anodised Al (est.)  engaged 18.7 mm: wedges if the pull is off the axis by more than  31.2 mm; one tab is at 68.5 -> WEDGES
+   mu 0.30 dry nylon on anodised Al (est.)  engaged 10.0 mm: wedges if the pull is off the axis by more than  16.7 mm; one tab is at 68.5 -> WEDGES
+   mu 0.30 dry nylon on anodised Al (est.)  engaged  5.0 mm: wedges if the pull is off the axis by more than   8.3 mm; one tab is at 68.5 -> WEDGES
+   mu 0.15 greasy (est.)                    engaged 18.7 mm: wedges if the pull is off the axis by more than  62.3 mm; one tab is at 68.5 -> WEDGES
+   mu 0.15 greasy (est.)                    engaged 10.0 mm: wedges if the pull is off the axis by more than  33.3 mm; one tab is at 68.5 -> WEDGES
+   mu 0.15 greasy (est.)                    engaged  5.0 mm: wedges if the pull is off the axis by more than  16.7 mm; one tab is at 68.5 -> WEDGES
+   free tilt before the cup touches at both ends: 3.1 deg fully in (7.3 mm rise of one tab over the other, 137 mm apart)
+   the lip leaves the bore after about 3 mm (R4_cartridge 3): one tab lifted 3 mm = 1.3 deg tilt; the cup touches at 3.1 deg
+
+2. Spoke stress when a hand presses the middle (R4_cartridge 8.1: 12.9 MPa at the web end for 10 N on the cup)
+    10 N a light press                                       12.9 MPa at the web end  (limit 12 shock; PA12 breaks at about 48 cold, about 25 at 100 C, est.)
+    20 N a thumb push on the pack's centre (est.)            25.8 MPa at the web end  (limit 12 shock; PA12 breaks at about 48 cold, about 25 at 100 C, est.)
+    30 N a firm thumb push / a cocked cup forced (est.)      38.7 MPa at the web end  (limit 12 shock; PA12 breaks at about 48 cold, about 25 at 100 C, est.)
+    74 N the basket pushed on over a cocked cup (top of its 36-74 N)  95.5 MPa at the web end  (limit 12 shock; PA12 breaks at about 48 cold, about 25 at 100 C, est.)
+   spoke 3.0 wide at the web end instead of 5.0? (no: the web end is already 5.0; the cup end 2.0 -> 3.0: 9.8 x 2/3.0 = 6.5 MPa at 10 N)
+   spoke 4.0 wide at the web end instead of 5.0? (no: the web end is already 5.0; the cup end 2.0 -> 4.0: 9.8 x 2/4.0 = 4.9 MPa at 10 N)
+
+3. Pinching a tab with greasy fingers (tab 14 x 4.3 proud x 2.0 thick)
+   pull  4 N (two tabs,  2.0 each), skin friction 0.15: pinch force per tab   6.7 N
+   pull  4 N (two tabs,  2.0 each), skin friction 0.30: pinch force per tab   3.3 N
+   pull  4 N (two tabs,  2.0 each), skin friction 0.50: pinch force per tab   2.0 N
+   pull 12 N (two tabs,  6.0 each), skin friction 0.15: pinch force per tab  20.0 N
+   pull 12 N (two tabs,  6.0 each), skin friction 0.30: pinch force per tab  10.0 N
+   pull 12 N (two tabs,  6.0 each), skin friction 0.50: pinch force per tab   6.0 N
+   pull 24 N (two tabs, 12.0 each), skin friction 0.15: pinch force per tab  40.0 N  (one-hand fingertip pinch is about 40 to 70 N for an adult, est.)
+   pull 24 N (two tabs, 12.0 each), skin friction 0.30: pinch force per tab  20.0 N
+   pull 24 N (two tabs, 12.0 each), skin friction 0.50: pinch force per tab  12.0 N
+   fingertip pad depth needed to hold a 4.3 mm tab without the nail touching the base: about 4 to 6 mm (est.) -> the inner finger
+   rests on the pack's dirty face (r < 67.5) and the outer one on the flange; one grip ridge is all that is above the pad's centre
+
+4. Dropping it in: the cup has to find the chimney before the lip touches anything
+   cup top enters the chimney mouth (z -13.75) when the cartridge is 18.7 mm out; the lip meets the skirt's end (z -27.0) at about 3.5 mm out
+   so the cup is guided by nothing for the first 15.2 mm: it must be centred within +-0.50 mm by eye (no chamfer on the cup top or the bore mouth)
+   what the eye can use: flange dia 145.0 against the skirt's outside dia 146.0 (0.5 mm a side): the hand can centre to about +-1 mm (est.)
+
+5. Cutting the lip G11 by hand: squeeze budget (R4_cartridge 4.1: 0.95 nominal)
+   knife cut +-0.3: worst stack 0.04 mm (touches), root-sum-square 0.41 mm
+   knife cut +-0.5: worst stack -0.16 mm (NO CONTACT at the narrow side), root-sum-square 0.28 mm
+
+6. Founder's making time per batch of three (use 3.10) and the parts per cartridge
+   r3 items per cartridge: 6 (M-C04 machined frame, G7 band (2 pieces), BP-05 pack, BP-06 carbon (2 discs), G8 wrap, 3 dabs)
+   r4 items per cartridge: 8 (M-C10 printed frame, M-C11 top grid, G11 lip, BP-05 pack (3 web notches), BP-06 carbon (5 discs), 2 mesh discs, 3 dabs (grid), 2 pitch beads)
+   new tools: M-X07 lip template; changed: M-X01 disc guide 138 -> 134, M-X02c holding comb (flange side), basket notch (one milling step)

@@ -84,3 +84,5 @@
 - 19:24 closing revision joint: started, reading handoff, brief, definition and three reviews
 - 19:26 closing revision rim: R4_rim_closing.md written (every finding decided; 7 points for the lead); final script run and picture check in progress
 - 19:26 D-joint definition: finished. R4_joint.md complete (15 sections, six closing sections), scripts and pictures in proto/docs/r4/joint/; lead to rule on its section 15 (preload against torque, 50 N rock rule, un-named flow sections, plunger thread, plunger data UNCONFIRMED)
+- 19:27 review of R4_joint: started; reading handoff, brief 10.12-10.29, R4_joint.md and its scripts
+- 19:28 lens review cart (founder's eye, user's hands): mock-up pictures and hand numbers (review/cart_hands/ch_*) in progress; review text next (unfinished)
