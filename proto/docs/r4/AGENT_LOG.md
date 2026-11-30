@@ -65,3 +65,4 @@
 - 19:01 lens review joint (founder's eye, user's hands): started; reading handoff, brief 10.12+, R4_joint.md and its scripts
 - 19:01 lens review joint (strength, physics, tolerances): started; reading HANDOFF, brief 10.15+, LEAD_NOTES A, R4_joint.md and its scripts; next own recomputation scripts
 - 19:01 D-joint definition: full text written (15 sections); base ring widened so the lip hides the gasket from every eye height, ball track moved to r 48.3; final check run in progress; next: insert pictures, final numbers, parameter copy
+- 19:06 D-cart design: cart_mockup.py (frame against r3 parts, running) and cart_calc.py (seal, leak, thermal, pressure, strength) written; next the sections 2 to 9 of the file
