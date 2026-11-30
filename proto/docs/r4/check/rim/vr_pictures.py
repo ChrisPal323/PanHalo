@@ -75,6 +75,12 @@ VIEWS = [
      (148, 0, -64), 8, True),
     ("vr_11_through_glass", (A0, (100, 172, -40, 40, -80, -40)), 70, 180, "Looking down through the glass at the rim from inside the dome's edge", (142, 0, -64), 14,
      False),
+    ("vr_13_bay_plan", (A0, CLOSE, ("M-D05", "BP-17", "S1", "S2", "S3", "M-D01")), 89, -90, "Seat ring alone, straight from above at a screw place: stop web, bay, pad with the hole, step to the pocket",
+     (148, 2, -66), 9, False),
+    ("vr_14_developed", (A0, (118, 148.15, -30, 30, -80, -50), (), True), 0, 0, "Cut along the screw circle (outer half removed), seen from outside: stop web, boss, pad, screw, pocket floors",
+     (148, 0, -66), 11, False),
+    ("vr_15_bay_low", (A0, CLOSE, ("M-D05", "BP-17", "S1", "S2", "S3", "M-D01")), 25, -60, "Seat ring alone at a bay, low angle along the channel: pad, step to the pocket, floor fillets",
+     (148, 2, -67), 6, False),
     ("vr_12_below_noS1", (A0, CLOSE, ("S1",)), -60, 10, "From below with S1 removed (service view): heads 0.2 under the underside", (148, 0, -71), 12, True),
 ]
 for name, a, elev, azim, title, centre, hw, below in VIEWS:
