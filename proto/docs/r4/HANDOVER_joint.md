@@ -41,7 +41,27 @@ RESULTS_PLACEHOLDER
 
 ## 3. Pictures (`proto/cad/p1/review/r4_png/`, all opened and looked at)
 
-PICTURES_PLACEHOLDER
+Before (r3): `joint_before_hub_above`, `_upper_below`, `_inlet_00/20/45`, `_seam_col40`, `_section_lug`, `_section_column`.
+After (r4), same views and the sections:
+
+| Picture | What it shows (looked at) |
+|---|---|
+| `joint_after_inlet_00.png` | Eye level with the gap: one even dark base under the drum's edge (hub chamfer, black G1); r3 showed a pale band there. Through the seam: plain round columns |
+| `joint_after_inlet_20.png` | 20 deg: drum, glass and the nut's ring under the glass; in the seam a column with its fine V line and a black plug |
+| `joint_after_inlet_45.png` | 45 deg: glass only under the drum |
+| `joint_after_hub_above.png` | Lower lid alone from above: three solid blocks growing out of the base ring (posts flush with the ring's face, lugs 3.0) |
+| `joint_after_block_close.png` | The key block close: lug with R1.5 top edge and R1.0 corners, post, tongue with ramp and detent flank, R3.0 feet |
+| `joint_after_upper_below.png` | Upper lid alone from below: four screw heads sunk in their pockets, three plunger bosses with the balls, claws in the skirt, pilot sleeve |
+| `joint_after_seam_col40_30.png`, `_40.png` | Exhaust seam at a column, from outside at 30 and 40 deg: a smooth round nylon column with a V line at the joint and the stub's cone; no metal, no nut |
+| `joint_after_section_lug.png` | Section at the key block's centre: lug on the foot (seat), ring beam 0.4 over the lug, thick wall 0.5 beyond its end, plunger in its boss with the ball on the track; G1 black |
+| `joint_after_section_opening.png` | Section through the key block's opening (60 deg) |
+| `joint_after_section_column.png` | Column: screw head 0.1 under the deck's underside, flanged sleeve, insert flush at z 17.0, V line at the joint, relief dia 5.9 |
+| `joint_after_section_collar.png` | Collar: insert flush with the collar's top, hole bottom z 32.0, 1.2 of nylon under it (lobe to z 30.8); the head's r3 screw and spacer are drawn in it |
+| `joint_after_section_plunger.png` | Plunger body 0.0875 over the tongue, plug on top, pilot sleeve's skirt over the register |
+
+All parts are black, so the sections have little contrast between the hub and the drum; the shapes were read with the
+grey working views (`lid_hub_nut` block close-up) and the probe rows. The inserts show grey because `part_style.py` has no
+brass colour yet (5).
 
 ## 4. Where the model differs from the definition, and why
 
@@ -106,4 +126,12 @@ r3 rows that measured hooks, seat ribs, the sponge seal, the 9.0 sleeve, the nut
 
 ## 7. Not done
 
-NOTDONE_PLACEHOLDER
+- `order.py` rows and the drawing specs of `lid_drawings.py` / `puck_drawings.py` for M-H01, M-FW01, M-T01, M-F02 (now
+  JLCCNC turned aluminium, order 2), M-S01 (order 6), M-F04 (new, order 6), M-X06a; the test block M-X08 is not modelled.
+- Check J16 (section at the claws by `claw_section()`, 20.58 cm2 on the definition's mock-up) is not reproduced on the model:
+  the claws' sectors are the definition's own (`puck_drum.claw_features()` = the mock's `drum_features()`), so the figure
+  carries over, but it was not re-measured.
+- J26 / J27 are the pictures above (viewed), not automatic rows.
+- The shared-file changes of section 5 (integration engineer).
+- The full check run was made with the drum top as it stood before the collar change (the collar inserts were modelled while
+  it ran); the collar is covered by the round trip (one valid solid), the section picture and the probe in 4.

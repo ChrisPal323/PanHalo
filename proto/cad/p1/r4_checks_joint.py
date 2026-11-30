@@ -33,6 +33,14 @@ O, Z = V(0, 0, 0), V(0, 0, 1)
 TOL = P["vol_tol"]          # 0.02 mm3
 MINE = ["lid_hub_nut", "puck_drum", "puck_top"]
 NEIGHBOURS = ["lid_glass", "lid_cartridge", "puck_fan", "puck_head"]
+MINEKEYS = {("M-H01", "hub"), ("G1", "hub-gasket"), ("M-FW01", "lower-drum"), ("M-F02", "pilot-sleeve"), ("BP-72", "ball-plungers"),
+            ("M-F04", "plunger-plugs"), ("M-S01", "column-sleeve"), ("BP-16", "column-screws"), ("M-T01", "drum-top"), ("BP-70", "column-inserts"),
+            ("BP-70", "collar-inserts"), ("BP-57", "guard-ring")}
+ALLOWED = {frozenset(("M-T01:drum-top", "M-T02:hat")): "the drum top's three crush ribs (class R, 0.4 proud) on the hat's flange: as r3 (0.425 mm3)",
+           frozenset(("BP-70:column-inserts", "M-T01:drum-top")): "heat-set insert melted into its hole (knurl OD 4.7 in a 4.0 hole)",
+           frozenset(("BP-70:collar-inserts", "M-T01:drum-top")): "heat-set insert melted into its hole (knurl OD 4.7 in a 4.0 hole)",
+           frozenset(("BP-16:column-screws", "BP-70:column-inserts")): "screw in its insert (thread not drawn)",
+           frozenset(("BP-16:collar-screws", "BP-70:collar-inserts")): "the head's collar screw in its insert (thread not drawn)"}
 MOVING = ("M-FW01", "M-F02", "BP-72", "M-F04", "M-S01", "BP-16")      # moves with the lower drum
 
 
@@ -94,8 +102,7 @@ def run(quick=False, parts=None):
         pn.setdefault(p.pn, p)
     hub, drum, top, slv = pn["M-H01"].shape, pn["M-FW01"].shape, pn["M-T01"].shape, pn["M-F02"].shape
     glass, g1, nut = pn["M-D01"].shape, pn["G1"].shape, pn["M-H02"].shape
-    mine = [p for p in parts if p.owner in ("lid", "puck") and any(p.pn == q.pn for q in parts) and p.pn in
-            ("M-H01", "G1", "M-FW01", "M-F02", "BP-72", "M-F04", "M-S01", "BP-16", "M-T01", "BP-70", "BP-57")]
+    mine = [p for p in parts if (p.pn, p.name) in MINEKEYS]
 
     # ---------------------------------------------------------------- J1 every changed or new part: valid, one solid (STEP round trip: r4_tools)
     for p in mine:
@@ -263,12 +270,14 @@ def run(quick=False, parts=None):
     # ---------------------------------------------------------------- J23 J25: fan wheel and skin
     if "M-FW02" in pn:
         wheel = pn["M-FW02"].shape
-        bosses_plugs = compound([pn["M-F04"].shape] + [cylinder(3.2, 4.4, 14.4, *polar_xy(J["boss"][0], aa)) for aa in J["lug_angles"]])
-        dw = min_distance(wheel, drum)
-        R.add("J23a", "lower drum (stubs, bosses) to the fan wheel, least distance", dw, "4.0 or more expected (4.4 / 6.5 radial)", dw >= 3.0,
-              "measured in 3D, wheel at rest")
-        dp = min_distance(wheel, pn["M-F04"].shape)
-        R.add("J23b", "plugs M-F04 to the fan wheel", dp, "1.0 or more", dp >= 1.0)
+        wb = wheel.BoundingBox()
+        r_tip = max(wb.xmax, -wb.xmin, wb.ymax, -wb.ymin)
+        swept = cylinder(r_tip, wb.zmin, wb.zmax)                       # the wheel turning: its tip circle
+        stubs = compound([drum.intersect(cylinder(4.75, 10.0, 17.0, *polar_xy(c["r"], aa))) for aa in c["angles"]])
+        bosses = compound([drum.intersect(cylinder(3.25, 10.0, 14.4, *polar_xy(J["boss"][0], aa))) for aa in J["lug_angles"]] + [pn["M-F04"].shape])
+        ds, db = min_distance(stubs, swept), min_distance(bosses, swept)
+        R.add("J23a", "column stubs to the wheel's swept tip circle (r %.2f)" % r_tip, ds, "6.5 expected (6.0 or more)", ds >= 6.0)
+        R.add("J23b", "plunger bosses with plugs to the wheel's swept tip circle", db, "4.4 expected (4.0 or more)", db >= 4.0)
         dtw = min_distance(wheel, top)
         R.add("J25a", "drum top (skin 1.8 from r 28 to 36) to the fan wheel, least distance, nominal", dtw, "0.3 + 1.10 worst stack = 1.40 or more for 0.3 at the worst",
               dtw >= 1.40, "r3 relief gave 1.46 nominal; brief 10.32 item 3: the 1.8 skin takes 0.3 (est.) of it")
@@ -311,25 +320,28 @@ def run(quick=False, parts=None):
         return R
 
     # ---------------------------------------------------------------- J5 sweep in 1 degree steps; J6 controls; J10b/J10c
-    mov = compound([pn[k].shape for k in ("M-FW01", "M-F02", "M-F04", "M-S01", "BP-16")] + [plunger_bodies()])
+    mov = compound([by[k].shape for k in ("M-FW01:lower-drum", "M-F02:pilot-sleeve", "M-F04:plunger-plugs", "M-S01:column-sleeve", "BP-16:column-screws")])
     fixed = [("hub", hub), ("glass", glass), ("G1", g1), ("nut", nut)]
     if "M-C01" in pn:
         fixed.append(("cartridge cap", pn["M-C01"].shape))
     T = J["turn"]
-    worst, rows = 0.0, []
+    rows = []
     for dz in [12.0, 10.0, 8.0, 6.0, 4.0, 3.0, 2.0, 1.5, 1.0, 0.5, 0.0, -0.4]:
-        v = sum(common_volume(moved(mov, T, dz), f) for _, f in fixed)
-        rows.append(("lower at 30, dz %+.1f" % dz, v))
+        rows.append(("lower at 30, dz %+.1f" % dz, sum(common_volume(moved(mov, T, dz), f) for _, f in fixed)))
     for dz in (0.0, -0.4):
         for k in range(int(T) + 1):
             phi = T - k
-            v = sum(common_volume(moved(mov, phi, dz), f) for _, f in fixed)
-            rows.append(("turn %2.0f deg, dz %+.1f" % (phi, dz), v))
+            rows.append(("turn %2.0f deg, dz %+.1f" % (phi, dz), sum(common_volume(moved(mov, phi, dz), f) for _, f in fixed)))
     worst = max(v for _, v in rows)
     bad = [n for n, v in rows if v > TOL]
-    R.add("J5", "sweep: drum with pilot sleeve, plunger bodies, plugs, sleeves, screws lowered at 30 deg (12 heights), then 30 to 0 deg in 1 deg steps at "
+    R.add("J5", "sweep: drum with pilot sleeve, plugs, column sleeves and screws lowered at 30 deg (12 heights), then 30 to 0 deg in 1 deg steps at "
           "the locked height and pressed down 0.4, against hub, glass, G1, nut%s (%d positions)" % (", cartridge cap" if "M-C01" in pn else "", len(rows)),
           worst, "<= 0.02 mm3 at every step", worst <= TOL, ("over: " + ", ".join(bad[:6])) if bad else "")
+    pb = plunger_bodies()
+    w_hi = max(common_volume(moved(pb, float(T - k), 0.0), hub) for k in range(int(T) + 1))
+    w_lo = max(common_volume(moved(pb, float(T - k), -0.4), hub) for k in range(0, int(T) - 14))
+    R.add("J5b", "plunger bodies, 30 to 0 deg in 1 deg steps at the locked height; and 30 to 16 deg pressed down 0.4 (from 14 deg the ramps lift the drum "
+          "onto its seat, R4_joint 1.3)", max(w_hi, w_lo), "<= 0.02 mm3", max(w_hi, w_lo) <= TOL, "locked height %.4f, 0.4 down %.4f" % (w_hi, w_lo))
     jt = drum.intersect(ring(54.5, 60.01, 2.0, 8.75))
     blk = hub.intersect(ring(51.5, 58.6, 0.0, 8.4))
     c_lift = common_volume(moved(drum, 0, 1.0), hub)
@@ -358,11 +370,11 @@ def run(quick=False, parts=None):
     lo_, hi_ = 0.0, 1.0
     for _ in range(14):
         m_ = 0.5 * (lo_ + hi_)
-        if common_volume(moved(fb, 4.0, m_), hub) > 1e-7:
+        if common_volume(moved(fb, 2.0, m_), hub) > 1e-7:
             lo_ = m_
         else:
             hi_ = m_
-    R.add("J11b", "ball pushed in on the flat track (drum 4 deg short of locked)", hi_, "0.71 +-0.02", abs(hi_ - 0.713) <= 0.02)
+    R.add("J11b", "ball pushed in on the flat track (drum 2 deg short of locked; track from the detent edge to +3 deg)", hi_, "0.71 +-0.02", abs(hi_ - 0.713) <= 0.02)
 
     # ---------------------------------------------------------------- J7 J8 keying: drum lowered straight down at every angle
     jdown = moved(jt, 0, -0.4)
@@ -389,17 +401,22 @@ def run(quick=False, parts=None):
           "28 to 32 only", bool(kfree) and min(kfree) >= 28 and max(kfree) <= 32, "%d angles" % len(kfree))
 
     # ---------------------------------------------------------------- overlaps with every neighbour (locked, assembled)
-    mineshapes = [p for p in parts if p.pn in ("M-H01", "G1", "M-FW01", "M-F02", "BP-72", "M-F04", "M-S01", "BP-16", "M-T01", "BP-70", "BP-57")]
+    mineshapes = [p for p in parts if (p.pn, p.name) in MINEKEYS]
     others = [p for p in parts if p not in mineshapes and p.shape is not None and not p.pn.startswith("KO-")]
     allowed = {("BP-72", "M-H01"), ("M-H01", "BP-72")}
     for p in mineshapes:
-        worst_n, what = 0.0, ""
+        worst_n, what, allowed_ = 0.0, "", []
         for q in others:
             v = common_volume(p.test_shape(), q.test_shape())
+            key = frozenset((p.pn + ":" + p.name, q.pn + ":" + q.name))
+            if key in ALLOWED or (p.pn, q.pn) in (("BP-72", "M-H01"), ("M-H01", "BP-72")):
+                if v > TOL:
+                    allowed_.append("%s %.2f mm3 allowed (%s)" % (q.pn + ":" + q.name, v, ALLOWED.get(key, "ball touching the flank")))
+                continue
             if v > worst_n:
                 worst_n, what = v, q.pn + ":" + q.name
         R.add("JN-" + p.pn + ":" + p.name, "overlap with every other part built (%d parts of %s)" % (len(others), ", ".join(MINE + NEIGHBOURS)), worst_n,
-              "<= 0.02 mm3", worst_n <= TOL, what)
+              "<= 0.02 mm3", worst_n <= TOL, "; ".join(([what] if worst_n > TOL else []) + allowed_))
     print("  [%.0f s] all rows done" % (time.time() - t0))
     return R
 
