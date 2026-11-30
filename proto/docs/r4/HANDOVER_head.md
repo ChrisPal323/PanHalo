@@ -100,7 +100,23 @@ RESULTS_BLOCK
 
 ## 6. Pictures (`proto/cad/p1/review/r4_png/`)
 
-PICTURES_BLOCK
+All looked at. Made with `renders_simple` (no OpenGL), black parts drawn a little lighter so that their edges show.
+
+| Picture | What it shows / what I saw |
+|---|---|
+| `head_before_top/side/below/usb/section.png` | r3 head before the change (slits, four cap screws, square-cornered port) |
+| `head_after_top.png` | cook's side from above: one black unit, the recessed button in its dish (face dia 12 inside the dia 24.8 disc), the three white window segments on the chamfer (right, left, front), the black back; grip grooves in patches between the pockets. No screw, no slit on the top |
+| `head_after_top_lit.png` | the same with the segments in a warm light colour (the lit state) |
+| `head_after_side.png`, `head_after_grip.png` | the side: 0.5 shadow line over the foot, fine vertical grooves (brief 10.35 item 8). Where the view looks straight at the wall the grooves read faintly (their floors face the viewer like the wall): a renderer effect |
+| `head_after_below.png` | from below: the foot and the drum top's collar; no fastener seen. The release hole at the cook's left is hidden behind the neck in this view |
+| `head_after_usb_open_straight / 30left / 30right / 30above / 30below.png` | cover out, high resolution: only black nylon (cap, shroud band and brow, block) and the socket's mouth; no board, part or pack seen. Not a ray test (LP-16 not run) |
+| `head_after_usb_closed.png` | cover in, flush, tongue in the notch |
+| `head_after_section_button.png`, `..._button_close.png` | section y = 0: button over SW1, pack, bolt at the left |
+| `head_after_section_bolt.png` | the bolt in the cap's slot, guide, release hole in the foot |
+| `head_after_section_led.png`, `..._between.png` | through an LED (6 deg) and between two LEDs (12 deg): tray wall, baffle, window segment, the slot's lips, plate |
+| `head_after_section_key.png` | through the key at 54.5 deg: coned lip under the key, skin 0.8, foot, rim wall |
+| `head_after_section_port.png` | x = 0 through the port: shroud block, brow over the shell, cover |
+
 
 ## 7. Not done (where I stopped)
 

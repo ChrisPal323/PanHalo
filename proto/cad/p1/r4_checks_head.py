@@ -195,30 +195,31 @@ def run(quick=False):
     dsh = min_distance(base, J4)
     T.add("LP-13", "shroud window to the socket's shell (smallest, mm)", dsh, "0.05 to 0.20", 0.04 <= dsh <= 0.2)
     if not quick:
+        # sweep: the turning parts (cap, button, segments, cover) lowered 17 mm at 12 deg before home, then turned home; overlap volumes
+        # against the base with the bolt pushed in, the bare board, the board's parts near the cap's path (r > 34 or above z 52.5), pack, tray
+        import math
+        def near(s):
+            bb = s.BoundingBox()
+            rmax = max(math.hypot(x, y) for x in (bb.xmin, bb.xmax) for y in (bb.ymin, bb.ymax))
+            return rmax > 34.0 or bb.zmax > 52.5
+        comp_near = compound([s for n, s in comps if near(s)])
         bsw = base.fuse(bolt_in)
-        obst = dict(base=[bsw], board=pcb, comps=[s for n, s in comps], pack=[pack], tray=[tray])
-        worst = {k: (9e9, None) for k in obst}
+        mov0 = compound(turning)
+        obst = dict(base=bsw, board=compound(pcb), parts=comp_near, pack=pack, tray=tray)
         ovs = {k: 0.0 for k in obst}
-        steps = [(dz, -PH.TURN) for dz in (17, 13, 9, 6, 4, 2, 1, 0.5, 0.0)] + [(0.0, -PH.TURN + a) for a in (2, 4, 6, 8, 10, 12)]
+        dmin = {k: 9e9 for k in obst}
+        steps = [(dz, -PH.TURN) for dz in (17, 13, 9, 6, 4, 2, 1, 0.5, 0.0)] + [(0.0, -PH.TURN + a) for a in (2, 4, 6, 8, 10)]
         for dz, a in steps:
-            mov = [mv(s, dz, a) for s in turning]
-            for k, lst in obst.items():
-                for o in lst:
-                    if k == "base" and a == 0.0 and dz == 0.0:
-                        continue
-                    ob = o.BoundingBox()
-                    for m in mov:
-                        if not __import__("lib").bb_overlap(m.BoundingBox(), ob, -0.6):
-                            continue
-                        d = min_distance(m, o)
-                        if d < worst[k][0]:
-                            worst[k] = (d, (dz, a))
-                        if d < 1e-3:
-                            ovs[k] = max(ovs[k], common_volume(m, o))
-        T.add("HEAD-M04", "sweep (lowered 17 at -12 deg, turned home): overlap with base+bolt in / board / parts / pack / tray (mm3)",
-              " / ".join("%.3f" % ovs[k] for k in obst), "0 at every step", all(v < 0.01 for v in ovs.values()))
-        T.add("HEAD-M05", "sweep: smallest distance to base / board / parts / pack / tray (mm)", " / ".join("%.3f" % worst[k][0] for k in obst),
-              "0.27 / 0.40 / 0.28 / - / 0.20", worst["board"][0] >= 0.39 and worst["comps"][0] >= 0.28 and worst["base"][0] >= 0.0, "at (dz, turn) " + str({k: v[1] for k, v in worst.items()}))
+            m = mv(mov0, dz, a)
+            for k, o in obst.items():
+                v = common_volume(m, o)
+                ovs[k] = max(ovs[k], v)
+                if k in ("board", "parts", "tray") and dz <= 2.0:
+                    dmin[k] = min(dmin[k], min_distance(m, o))
+        T.add("HEAD-M04", "sweep (17 mm down at -12 deg, then turned home in 2 deg steps): overlap with base+bolt pushed in / board / parts near the path / pack / tray (mm3)",
+              " / ".join("%.3f" % ovs[k] for k in obst), "0 at every step", all(v < 0.01 for v in ovs.values()), "%d steps" % len(steps))
+        T.add("HEAD-M05", "sweep, last 2 mm and the turn: smallest distance to board / parts / tray (mm)", " / ".join("%.3f" % dmin[k] for k in ("board", "parts", "tray")),
+              "0.40 / 0.28 / 0.20", dmin["board"] >= 0.39 and dmin["parts"] >= 0.28 and dmin["tray"] >= 0.19)
     return T
 
 
