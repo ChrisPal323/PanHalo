@@ -4,10 +4,16 @@
     python3 r4_checks_boards.py --quick    without the neighbour overlaps
 
 Rows: BRD-01.. placed parts drawn and unplaced parts not shown; BRD-1x board bodies (outline, thickness, position, mask colour);
-BRD-H-* the height of every part against the limits of the outline notes (head board top face 2.7 mm, fan board top face
-4.5 mm, fan board underside 3.4 mm on r 15.5 to 24.3 only, head board underside over the pack 0.45 mm); BRD-2x drawn bodies
-against the bodies of the released STEP (position and height); BRD-3x colours; BRD-4x validity and mass; BRD-5x overlaps with
-the neighbour modules.
+BRD-H-* the height of every part against the limits of the outline notes (head board top face: 1.10 at most by the parts'
+maximum heights except SW1 and L1, the stated exceptions; fan board top face 4.5 mm, fan board underside 3.4 mm on r 15.5 to
+24.3 only, head board underside over the pack 0.45 mm); BRD-2x drawn bodies against the bodies of the released STEP (all six
+box faces) and against the footprints' pads (turn); BRD-3x colours and the bare-gold artwork; BRD-4x validity and mass;
+BRD-5x overlaps and smallest clearances with the neighbour modules, mated pairs per sub-part; BRD-60 clearance of every tall
+top-face part of the head board to the head parts above it, with the part's maximum height.
+
+Rows added after the independent check (proto/docs/r4/boards_check.md): BRD-12 (board face against the released one),
+BRD-20 (six faces), BRD-22 (turn by the pads), BRD-31 / BRD-34 (gold artwork), BRD-51 (mated pairs per sub-part), BRD-60
+(free height under the head; replaces the fixed 2.7 mm limit, which was the cap's top, not its underside).
 """
 import os
 import sys
@@ -21,7 +27,12 @@ import boards  # noqa: E402
 from params import P  # noqa: E402
 from review.r4_tools import Rows  # noqa: E402
 
-LIMIT_TOP = {"E1": 2.7, "E2": 4.5}       # outline notes / brief: head 2.7 above the board, neck 4.5 above the fan board
+LIMIT_TOP = {"E1": 1.10, "E2": 4.5}      # outline notes: head board "nothing over 1.1 except SW1" (L1 1.20 is a second, stated
+#                                           exception: released part); neck 4.5 above the fan board. The head's real limit is
+#                                           the clearance to the parts above (BRD-60), not a number.
+TOP_EXCEPT = {"E1": {"SW1": 1.50, "L1": 1.20}}
+HEAD_ABOVE = ("M-G02", "M-G03", "M-G06")  # r3 head cap, button cap, light arcs (the r4 head replaces them: same rows)
+CLEAR_MIN = 0.2                          # smallest clearance of a board part to the head above it, at its maximum height
 LIMIT_UNDER = {"E2": 3.4}
 EXPECTED = {"E1": 121, "E2": 59}         # pcb/SIMPLIFIED_BUILD.md section 2 (a)
 # Pairs that touch by design (checks.py ALLOWED): plugs mated in their sockets, wire ends pushed into the push-in terminals
@@ -54,13 +65,26 @@ def run(quick=False):
               abs(bb.zmin - z0) < 0.011 and abs(bb.zmax - z1) < 0.011)
         R.add("BRD-11-%s" % b, "%s board body: outline box x and y (outline note dia %.1f)" % (b, d), "%.2f x %.2f" % (bb.xlen, bb.ylen), "<= %.2f, >= %.2f" % (d + 0.02, d - 0.4),
               d - 0.4 <= bb.xlen <= d + 0.02 and d - 0.02 <= bb.ylen <= d + 0.02 and abs(bb.center.y) < 0.02)
-        hole_ok = len(body["pieces"][0][0].Faces()) > 3
-        R.add("BRD-12-%s" % b, "%s board body: holes, slots and notches kept (faces of the released outline)" % b, len(body["pieces"][0][0].Faces()), "> 3", hole_ok)
+        _, pcb = BM.step_parts(b)
+        rel = max((f for f in pcb.Faces() if f.geomType() == "PLANE" and abs(f.normalAt().z + 1.0) < 1e-6), key=lambda f: f.Area())
+        mine_a = sum(f.Area() for f in body["pieces"][0][0].Faces() if f.geomType() == "PLANE" and abs(f.normalAt().z + 1.0) < 1e-6
+                     and abs(f.Center().z - z0) < 1e-6)
+        # the drawn underside face has the gold pockets as extra inner wires; compare its outer outline and the holes by area
+        # of the face with its gold pads filled back in (the gold pieces' underside faces)
+        gold_under = sum(f.Area() for x, c in body["pieces"][1:] for f in x.Faces() if f.geomType() == "PLANE" and abs(f.normalAt().z + 1.0) < 1e-6
+                         and abs(f.Center().z - z0) < 1e-6)
+        a_rel, a_mine = rel.Area(), mine_a + gold_under
+        n_rel = len(rel.innerWires())
+        R.add("BRD-12-%s" % b, "%s board underside area (gold pads filled) = the released board's (outline, holes, slots, notches kept)" % b,
+              round(a_mine, 2), "%.2f mm2 +-0.05 %%; released face has %d holes" % (a_rel, n_rel), abs(a_mine - a_rel) <= 5e-4 * a_rel)
         # ---- heights: every part against its face's limit
         for i in infos[1:]:
             lim = LIMIT_TOP.get(b) if i["face"] == "top" else LIMIT_UNDER.get(b)
+            lim = TOP_EXCEPT.get(b, {}).get(i["ref"], lim) if i["face"] == "top" else lim
+            hm = BM.h_max(i["fp"], i["top"])
             if lim is not None:
-                R.add("BRD-H-%s-%s" % (b, i["ref"]), "%s %s %s (%s face) height above its face" % (b, i["ref"], i["fp"][:28], i["face"]), round(i["top"], 3), "<= %.2f" % lim, i["top"] <= lim + 1e-6)
+                R.add("BRD-H-%s-%s" % (b, i["ref"]), "%s %s %s (%s face) largest height above its face (drawn %.2f)" % (b, i["ref"], i["fp"][:28], i["face"], i["top"]),
+                      round(hm, 3), "<= %.2f" % lim, hm <= lim + 1e-6)
         if b == "E2":
             r0, r1 = P["fb"]["under_r"]
             bad = []
@@ -81,35 +105,95 @@ def run(quick=False):
             R.add("BRD-H-E1-pack", "E1 underside parts over the pack (|y| < %.1f): tallest" % yfree, round(worst, 3), "<= 0.45 (outline note: RT2, TH1 0.4)",
                   worst <= 0.45, " ".join("%s %.2f" % o for o in over))
         # ---- drawn bodies against the released STEP's bodies (position and height)
-        worst_xy, worst_h, bad = 0.0, 0.0, []
+        worst_f, worst_h, bad, bad_h = (0.0, ""), 0.0, [], []
+        cx, cy = BM.BOARDS[b]["centre"]
         for s in p.subs[1:]:
             i = s["info"]
             st = stp.get(i["ref"])
-            if st is None:
-                continue
+            if st is None or "envelope" in st[0] or i["step_state"] != "STEP body at its place" or i["fp"].startswith(("ESP32", "USB_C")):
+                continue      # the module and the USB-C socket are placed by the outline note's box (row BRD-24)
             sx0, sy0, sz0, sx1, sy1, sz1 = st[1]
-            cx, cy = BM.BOARDS[b]["centre"]
             bbs = s["shape"].BoundingBox()
-            dxy = hypot((bbs.xmin + bbs.xmax) / 2 - ((sx0 + sx1) / 2 - cx), (bbs.ymin + bbs.ymax) / 2 - ((sy0 + sy1) / 2 - cy))
+            # the four side faces of the drawn part's box against the released body's box (a 90 degree turn of a nearly
+            # square part moves two of them); connectors and the module are drawn to the released box or the outline note
+            d4 = max(abs(bbs.xmin - (sx0 - cx)), abs(bbs.xmax - (sx1 - cx)), abs(bbs.ymin - (sy0 - cy)), abs(bbs.ymax - (sy1 - cy)))
+            if d4 > worst_f[0]:
+                worst_f = (d4, i["ref"])
             h_step = (sz1 - 0.99) if i["face"] == "top" else (-0.09 - sz0)
             dh = i["top"] - h_step
-            if i["fp"].startswith("LED"):
-                h_step = sz1 - 0.99
-            worst_xy = max(worst_xy, dxy)
             if abs(dh) > abs(worst_h):
                 worst_h = dh
-            if dxy > 0.5 or abs(dh) > 0.35:
-                bad.append("%s dxy %.2f dh %+.2f" % (i["ref"], dxy, dh))
-        R.add("BRD-20-%s" % b, "%s drawn bodies vs released STEP bodies: largest centre offset in plan" % b, round(worst_xy, 3), "<= 0.5", worst_xy <= 0.5)
-        R.add("BRD-21-%s" % b, "%s drawn bodies vs released STEP bodies: largest height difference (drawn - STEP)" % b, round(worst_h, 3), "within +-0.35",
-              not bad, "; ".join(bad))
+            if d4 > 0.35:
+                bad.append("%s %.2f" % (i["ref"], d4))
+            if abs(dh) > 0.35:
+                bad_h.append("%s dh %+.2f" % (i["ref"], dh))
+        R.add("BRD-20-%s" % b, "%s drawn bodies vs released STEP bodies: largest offset of a side face of the box (4 faces)" % b, round(worst_f[0], 3),
+              "<= 0.35", not bad, ("worst %s; " % worst_f[1]) + "; ".join(bad))
+        R.add("BRD-21-%s" % b, "%s drawn bodies vs released STEP bodies: largest height difference (drawn - STEP; top and bottom faces)" % b, round(worst_h, 3),
+              "within +-0.35", not bad_h, "; ".join(bad_h))
+        # ---- turn: drawn leads on the footprints' pads (KiCad board file), and the lone lead of 3-lead parts
+        import board_artwork as BA
+        from math import atan2, degrees
+        kfp = BA.kicad_footprints(b)
+        worst_c, bad_c, bad_t = (0.0, ""), [], []
+        for s in p.subs[1:]:
+            i = s["info"]
+            if i.get("pad_cost") is None:
+                continue
+            pads_ = [(x, y) for _, x, y, _ in kfp[i["ref"]]["pads"]]
+            leads_ = [(c.x, c.y) for c in (x.Center() for x, col in s["pieces"] if col == BM.TIN)]
+            if pads_ and leads_:
+                miss_ = sum(min(hypot(lx - px, ly - py) for px, py in pads_) for lx, ly in leads_) / len(leads_)
+                if miss_ > worst_c[0]:
+                    worst_c = (miss_, i["ref"])
+            if i["fp"] in ("SOT-23", "SOT-323_SC-70"):
+                pads = {n: (x, y) for n, x, y, _ in kfp[i["ref"]]["pads"]}
+                m12 = ((pads["1"][0] + pads["2"][0]) / 2, (pads["1"][1] + pads["2"][1]) / 2)
+                true_dir = degrees(atan2(pads["3"][1] - m12[1], pads["3"][0] - m12[0]))
+                leads = [x.Center() for x, c in s["pieces"] if c == BM.TIN]
+                lone = max(leads, key=lambda L: min((L.x - M.x) ** 2 + (L.y - M.y) ** 2 for M in leads if M is not L))
+                pair = [L for L in leads if L is not lone]
+                drawn = degrees(atan2(lone.y - (pair[0].y + pair[1].y) / 2, lone.x - (pair[0].x + pair[1].x) / 2))
+                err = abs((drawn - true_dir + 180) % 360 - 180)
+                if err > 1.0:
+                    bad_t.append("%s %.0f" % (i["ref"], err))
+        n3 = sum(1 for s in p.subs[1:] if s["info"]["fp"] in ("SOT-23", "SOT-323_SC-70"))
+        R.add("BRD-22-%s" % b, "%s turn: drawn leads / terminations land on the footprint's pads (KiCad board file): worst part's mean miss" % b,
+              round(worst_c[0], 3), "<= 0.50 mm", worst_c[0] <= 0.50, "worst %s" % worst_c[1])
+        if b == "E1":
+            j4 = [s for s in p.subs if s["info"]["ref"] == "J4"][0]["shape"].BoundingBox()
+            dj = max(abs(j4.xmin + 4.47), abs(j4.xmax - 4.47), abs(j4.ymin - 30.60), abs(j4.ymax - 37.95))
+            R.add("BRD-24-E1", "E1 J4 USB-C: drawn box against the outline note's shell box (x -4.47..4.47, y 30.60..37.95)", round(dj, 3), "<= 0.01",
+                  dj <= 0.01, "x %.2f..%.2f y %.2f..%.2f" % (j4.xmin, j4.xmax, j4.ymin, j4.ymax))
+        R.add("BRD-23-%s" % b, "%s turn: the lone lead of each 3-lead part (%d) points at pad 3 (error in degrees)" % (b, n3), len(bad_t), "0 wrong", not bad_t, "; ".join(bad_t))
         # ---- colours
         mask = body["colour"]
         want_mask = BM.MASK_BLACK if b == "E1" else BM.MASK_GREEN
         R.add("BRD-30-%s" % b, "%s solder mask colour (brief 10.20: head black, fan green)" % b, "%.2f %.2f %.2f" % mask[:3], "%.2f %.2f %.2f" % want_mask[:3], mask == want_mask)
-        golds = [c for _, c in body["pieces"] if c == BM.GOLD]
-        R.add("BRD-31-%s" % b, "%s gold (ENIG) pads drawn where visible (fan: bare ring + 6 hole pads; head: none visible)" % b, len(golds),
-              "7" if b == "E2" else "0", len(golds) == (7 if b == "E2" else 0))
+        golds = [x for x, c in body["pieces"] if c == BM.GOLD]
+        art = BA.load_artwork(b)
+        from cadquery import Vector as Vv
+        board_solid = body["pieces"][0][0]
+        n_poly, n_gold, n_hole, lost = 0, 0, 0, []
+        for key, zc in (("gold_top", z1 - BM.GOLD_DEPTH / 2), ("gold_bot", z0 + BM.GOLD_DEPTH / 2)):
+            for pg in art["layers"][key]:
+                n_poly += 1
+                pts = pg["outer"]
+                c = Vv(sum(q[0] for q in pts) / len(pts), sum(q[1] for q in pts) / len(pts), zc)
+                cands = [g for g in golds if g.BoundingBox().xmin - 0.01 <= c.x <= g.BoundingBox().xmax + 0.01 and g.BoundingBox().ymin - 0.01 <= c.y <= g.BoundingBox().ymax + 0.01
+                         and g.BoundingBox().zmin <= zc <= g.BoundingBox().zmax]
+                if any(g.isInside(c, 1e-4) for g in cands):
+                    n_gold += 1
+                elif not board_solid.isInside(c, 1e-4):
+                    n_hole += 1          # a ring-shaped opening round a hole: its centre is the hole
+                else:
+                    lost.append("%s (%.2f, %.2f)" % (key, c.x, c.y))
+        R.add("BRD-31-%s" % b, "%s bare gold (gerber mask openings not under a placed part, %d): centre on gold, or a ring round a hole" % (b, n_poly),
+              "%d gold, %d hole rings" % (n_gold, n_hole), "0 lost", not lost and n_poly > 20, "; ".join(lost[:6]))
+        st_ = art["stats"]
+        miss = sum(st_[f]["kicad_pads"] - st_[f]["pads_on_an_opening"] for f in ("top", "bot"))
+        R.add("BRD-34-%s" % b, "%s artwork frame: KiCad pads (CAD frame) that fall on no mask opening of the gerbers" % b, miss,
+              "0 of %d" % sum(st_[f]["kicad_pads"] for f in ("top", "bot")), miss == 0, "white print not drawn: see HANDOVER_boards.md (file size)")
         if b == "E1":
             bad = []
             for s in p.subs[1:]:
@@ -129,30 +213,65 @@ def run(quick=False):
         bbp = p.shape.BoundingBox()
         R.add("BRD-42-%s" % b, "%s whole board z range (r3: head 45.31..53.40 with the unplaced J1; fan 29.00..36.10)" % b, "%.2f..%.2f" % (bbp.zmin, bbp.zmax),
               "inside r3 +-0.1", (bbp.zmin >= (45.31 if b == "E1" else 28.99) - 0.1) and bbp.zmax <= (53.41 if b == "E1" else 36.11) + 0.1)
-    # ---- overlaps with the neighbours
+    # ---- overlaps and clearances with the neighbours (as built now: r3 head, drum and harness until their r4 packages land)
     if not quick:
+        from OCP.BRepExtrema import BRepExtrema_DistShapeShape
         from review.r4_tools import build
         nb, _ = build(["puck_head", "puck_fan", "puck_top", "harness"])
+
+        def dist(a, c):
+            d = BRepExtrema_DistShapeShape(a.wrapped, c.wrapped)
+            d.Perform()
+            return d.Value()
+
+        def near(a, c, m=1.0):
+            ba, bc = a.BoundingBox(), c.BoundingBox()
+            return not (bc.xmax < ba.xmin - m or bc.xmin > ba.xmax + m or bc.ymax < ba.ymin - m or bc.ymin > ba.ymax + m or bc.zmax < ba.zmin - m or bc.zmin > ba.zmax + m)
         for b, p in parts.items():
-            hits = []
+            hits, clear, mated_rows = [], [], []
             for q in nb:
-                if q.shape is None or q.pn.startswith("KO-") or q.pn in ("M-E01", "M-E02"):
+                if q.shape is None or q.pn.startswith("KO-") or q.pn in ("M-E01", "M-E02") or not near(p.shape, q.shape):
                     continue
                 key = "%s:%s" % (q.pn, q.name)
                 if (p.pn, key) in MATED or (p.pn, q.pn) in MATED:
+                    # mated pair: overlap per sub-part (a plug may sit in its socket's cavity, a wire end in its entry hole:
+                    # those are empty in the drawn connectors, so any overlap left is a misplaced plug or wire)
+                    for sub in p.subs[1:]:
+                        if not near(sub["shape"], q.shape, 0.0):
+                            continue
+                        v = sub["shape"].intersect(q.shape).Volume()
+                        if v > 0.001:
+                            mated_rows.append("%s x %s %.3f mm3" % (sub["info"]["ref"], key, v))
                     continue
-                bq = q.shape.BoundingBox()
-                bp = p.shape.BoundingBox()
-                if bq.xmax < bp.xmin or bq.xmin > bp.xmax or bq.ymax < bp.ymin or bq.ymin > bp.ymax or bq.zmax < bp.zmin or bq.zmin > bp.zmax:
-                    continue
-                try:
-                    v = p.shape.intersect(q.shape).Volume()
-                except Exception as e:  # noqa
-                    v = -1.0
+                v = p.shape.intersect(q.shape).Volume()
                 if abs(v) > 0.001:
                     hits.append("%s %.3f mm3" % (key, v))
-            R.add("BRD-50-%s" % b, "%s overlaps with the neighbours (puck_head, puck_fan, puck_top, harness; mated plugs and wire ends excluded)" % b,
+                else:
+                    clear.append((dist(p.shape, q.shape), key))
+            clear.sort()
+            R.add("BRD-50-%s" % b, "%s overlaps with the neighbours (puck_head, puck_fan, puck_top, harness; mated pairs in BRD-51)" % b,
                   len(hits), "0", not hits, "; ".join(hits))
+            R.add("BRD-52-%s" % b, "%s smallest clearance to a non-mated neighbour (reported; contact 0.000 fails)" % b, round(clear[0][0], 3) if clear else -1,
+                  "> 0.00", bool(clear) and clear[0][0] > 1e-4, "; ".join("%s %.3f" % (k, d) for d, k in clear[:4]))
+            R.add("BRD-51-%s" % b, "%s mated plugs and wire ends: overlap with the connector bodies outside their cavities / entries" % b,
+                  len(mated_rows), "0 (owner of the plug / wire: puck package, harness.py)", not mated_rows, "; ".join(mated_rows))
+        # ---- free height under the head: every top-face part of the head board 0.9 tall or more, and the LEDs, at its maximum
+        # height, to the head parts above it (boards_check finding 2: L1 touches the r3 cap)
+        p = parts["E1"]
+        above = [q for q in nb if q.pn in HEAD_ABOVE and q.shape is not None]
+        for sub in p.subs[1:]:
+            i = sub["info"]
+            if i["face"] != "top" or not (i["top"] >= 0.89 or i["fp"].startswith("LED")):
+                continue
+            extra = BM.h_max(i["fp"], i["top"]) - i["top"]
+            ds = sorted((dist(sub["shape"], q.shape), q.pn) for q in above if near(sub["shape"], q.shape, 3.0))
+            if not ds:
+                continue
+            d, who = ds[0]
+            worst = d - extra
+            R.add("BRD-60-%s" % i["ref"], "E1 %s %s (drawn %.2f, max %.2f) clearance to the head part above (%s), at its max height" % (
+                i["ref"], i["fp"][:22], i["top"], i["top"] + extra, who), round(worst, 3), ">= %.2f" % CLEAR_MIN, worst >= CLEAR_MIN - 1e-6,
+                "OPEN: head package (r3 cap) must clear it" if worst < CLEAR_MIN - 1e-6 else "")
     return R
 
 

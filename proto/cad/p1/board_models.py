@@ -137,7 +137,9 @@ def usb4105():
     inner = stadium(w - 2 * t, h - 2 * t, -dep / 2 - 0.1, -dep / 2 + 6.3).translate(V(0, 0, t))
     shell = outer.cut(inner)
     tongue = _box(-3.35, 3.35, -dep / 2 + 0.9, -dep / 2 + 6.3, r - 0.35, r + 0.35)
-    legs = [_box(sx * 4.47 - 0.3, sx * 4.47 + 0.3, -0.6, 0.6, 0.0, 0.3) for sx in (-1, 1)]
+    # shell stakes at the board face: inside the shell's plan outline (|x| 4.0 to 4.4, under the shell's rounded lower corners,
+    # which clear them by 0.2), so the part is 8.94 wide like its shell (boards_check finding 4; stake positions UNCONFIRMED)
+    legs = [_box(sx * 4.2 - 0.2, sx * 4.2 + 0.2, -0.6, 0.6, 0.0, 0.3) for sx in (-1, 1)]
     return [(shell, CAN), (tongue, CHIP)] + [(g, CAN) for g in legs]
 
 
@@ -177,11 +179,13 @@ def picoblade(mouth, vertical=False):
         hs = _box(x0, x1, y0, y1, 0.0, h)
         if vertical:
             long_y = (y1 - y0) > (x1 - x0)
+            # the mating plug (Molex 51021, section 3.7 x 11.4 for 6 ways) enters a centred shroud: cavity = plug section
+            # + 0.05 each side, 3.0 deep (boards_check finding 5; the shroud's wall thicknesses are estimates)
             if long_y:
-                cav = _box(x0 + 0.7, x1 - 0.7, y0 + 1.6, y1 - 1.6, h - 3.0, h + 0.1)
+                cav = _box(x0 + 0.2, x1 - 0.2, y0 + 0.575, y1 - 0.575, h - 3.0, h + 0.1)
                 nails = [_box(x0 + 0.6, x1 - 0.6, y0, y0 + 0.4, 0, 1.2), _box(x0 + 0.6, x1 - 0.6, y1 - 0.4, y1, 0, 1.2)]
             else:
-                cav = _box(x0 + 1.6, x1 - 1.6, y0 + 0.7, y1 - 0.7, h - 3.0, h + 0.1)
+                cav = _box(x0 + 0.575, x1 - 0.575, y0 + 0.2, y1 - 0.2, h - 3.0, h + 0.1)
                 nails = [_box(x0, x0 + 0.4, y0 + 0.6, y1 - 0.6, 0, 1.2), _box(x1 - 0.4, x1, y0 + 0.6, y1 - 0.6, 0, 1.2)]
         else:
             cav = _box(x0 + 1.4, x1 - 1.4, y0 - 0.1, y0 + 2.5, 0.6, h - 0.6)
@@ -222,6 +226,28 @@ PKG = {
     "ESP32-C3-MINI-1": (lambda v: esp32_c3_mini(), "16.6 x 13.2 x 2.4", "Espressif ESP32-C3-MINI-1 datasheet (R8 item 7; outline note box)"),
     "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal": (lambda v: usb4105(), "8.94 x 7.35 x 3.31", "GCT USB4105 drawing (outline note box)"),
 }
+# Largest height above the board of each package by its drawing, where it is more than the drawn (nominal) height
+# (boards_check finding 7): clearances to the parts above are checked with these (r4_checks_boards BRD-60).
+H_MAX = {
+    "SOT-323_SC-70": 1.10,                      # JEDEC MO-203 A max
+    "VQFN-16_3x3_BQ24075_Vias": 1.00,          # TI RGT A max (est.)
+    "VSON-8_3.3x3.3mm_P0.65mm_NexFET": 1.05,   # TI DQG/DNH A max (est.)
+    "Texas_DRC0010J_NoVias": 1.00,             # TI DRC A max
+    "QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm": 0.80,
+    "SOT-23-8": 1.45,                          # TI DCN A max
+    "SOT-23": 1.12,                            # TO-236 A max
+    "LED_0603_1608Metric": 1.10,               # allowance: datasheet height UNCONFIRMED (R8 item 6)
+    "L_1008_2520Metric": 1.20,                 # released STEP; datasheet max UNCONFIRMED
+    "C_0603_1608Metric": 0.90,                 # EIA 0603 MLCC 0.8 +-0.1
+    "C_0805_2012Metric": 1.40,                 # 0805 10 uF class, 1.25 +0.15 (est.)
+    "C_1206_3216Metric": 1.80,                 # 1206 10 uF, 1.6 +0.2 (est.)
+}
+
+
+def h_max(fp, drawn):
+    return max(drawn, H_MAX.get(fp, drawn))
+
+
 # Connectors are drawn to the released STEP's box (outline notes): (builder, source)
 CONN = {
     "WAGO_2060-452_998-404": "WAGO 2060-452 (released STEP box 13.1 x 7.9 x 4.5)",
@@ -306,26 +332,59 @@ def _place(pieces, x, y, rot, bottom, z_top, z_bot):
     return out
 
 
+def _pad_cost(pieces, pads):
+    """How badly the drawn leads (tinned pieces) of a placed part miss the footprint's pads (plan view, STEP frame): the mean
+    distance from each lead centre to its nearest pad plus from each pad to its nearest lead (0 = every lead on a pad)."""
+    leads = [(c.x, c.y) for c in (p.Center() for p, col in pieces if col in (TIN, CAN))]
+    if not leads or not pads:
+        return 0.0
+    d1 = sum(min(((lx - px) ** 2 + (ly - py) ** 2) ** 0.5 for px, py in pads) for lx, ly in leads) / len(leads)
+    d2 = sum(min(((lx - px) ** 2 + (ly - py) ** 2) ** 0.5 for lx, ly in leads) for px, py in pads) / len(pads)
+    return d1 + d2
+
+
 def _bbox_xy(pieces):
     bb = cq.Compound.makeCompound([s for s, _ in pieces]).BoundingBox()
     return bb
 
 
+GOLD_DEPTH = 0.035      # ENIG copper drawn 0.035 deep into the board (1 oz copper), so the outside does not change
+
+
+def artwork_pads(board, z0, t=1.0):
+    """The visible bare-gold mask openings of the released gerbers (board_artwork.py -> proto/pcb/for_cad/*_r4_artwork.json):
+    pads of unplaced footprints, test points, mounting-hole pads, fiducials; pads under placed parts are not drawn.
+    Returns prisms in the CAD frame (board centre at 0, 0) reaching GOLD_DEPTH into the board from each face."""
+    import board_artwork as BA
+    art = BA.load_artwork(board)
+    if art is None:
+        return []
+    out = []
+    for key, za, zb in (("gold_top", z0 + t - GOLD_DEPTH, z0 + t + 0.01), ("gold_bot", z0 - 0.01, z0 + GOLD_DEPTH)):
+        for pg in art["layers"].get(key, []):
+            w = cq.Wire.makePolygon([V(x, y, za) for x, y in pg["outer"]], close=True)
+            hs = [cq.Wire.makePolygon([V(x, y, za) for x, y in h], close=True) for h in pg["holes"]]
+            out.append(cq.Solid.extrudeLinear(cq.Face.makeFromWires(w, hs), V(0, 0, zb - za)))
+    return out
+
+
 def board_body(board, z0, t=1.0, pads=()):
     """The board: the released STEP's board solid (dielectric only, 0.91) -> its underside face extruded to the real thickness t.
-    pads: list of solids (in the final frame) cut 0.035 into the board and filled with gold (no change of the outside)."""
+    pads: list of solids (in the final frame) cut GOLD_DEPTH into the board and filled with gold (no change of the outside);
+    all of them in one boolean (one compound tool), so that 100 pads cost about as much as one."""
     _, pcb = step_parts(board)
     faces = [f for f in pcb.Faces() if f.geomType() == "PLANE" and abs(f.normalAt().z + 1.0) < 1e-6]
     f = max(faces, key=lambda f: f.Area())
     zf = f.Center().z
     body = cq.Solid.extrudeLinear(f, V(0, 0, t)).translate(V(0, 0, z0 - zf))
-    golds = []
-    for p in pads:
-        g = body.intersect(p)
-        if g.Volume() > 1e-6:
-            body = body.cut(p)
-            golds.append(g)
-    return body, golds
+    if not pads:
+        return body, []
+    tool = cq.Compound.makeCompound(list(pads))
+    golds = [g for g in body.intersect(tool).Solids() if g.Volume() > 1e-6]
+    body = body.cut(tool)
+    sols = body.Solids()
+    assert len(sols) == 1, "board body split into %d solids" % len(sols)
+    return sols[0], golds
 
 
 def build_board(board, z0, t=1.0, gold_pads=()):
@@ -335,9 +394,12 @@ def build_board(board, z0, t=1.0, gold_pads=()):
     cx, cy = B["centre"]
     cpl, bom = read_csv(board)
     stp, _ = step_parts(board)
+    import board_artwork as BA
+    kfp = BA.kicad_footprints(board)
+    turn_note = {}
     z_top, z_bot = z0 + t, z0
     entries, rows = [], []
-    body, golds = board_body(board, z0, t, [g.translate(V(cx, cy, 0)) for g in gold_pads])
+    body, golds = board_body(board, z0, t, [g.translate(V(cx, cy, 0)) for g in list(gold_pads) + artwork_pads(board, z0, t)])
     body = body.translate(V(-cx, -cy, 0))
     golds = [g.translate(V(-cx, -cy, 0)) for g in golds]
     mask = B["mask"]
@@ -367,13 +429,18 @@ def build_board(board, z0, t=1.0, gold_pads=()):
                 # outline note: x -4.47..4.47, y 30.60..37.95, mouth at +y (local mouth at -y: turn 180)
                 pieces = _place(pieces, cx, cy + (30.60 + 37.95) / 2, 180.0, True, z_top, z_bot)
             else:
-                pieces = _place(pieces, x, y, rot, bottom, z_top, z_bot)
-                if s is not None and state == "STEP body at its place" and abs(rot % 90) < 1e-6:
-                    # pick the quarter turn that matches the released body's footprint (JLC rotations may differ by 90)
-                    bb = _bbox_xy(pieces)
-                    dx, dy = sx1 - sx0, sy1 - sy0
-                    if abs((bb.xlen - bb.ylen) * (dx - dy)) > 1e-6 and (bb.xlen - bb.ylen) * (dx - dy) < 0:
-                        pieces = _place(builder(val if fp.startswith("LED") else None), x, y, rot + 90.0, bottom, z_top, z_bot)
+                # turn: the quarter turn of the CPL rotation whose drawn leads / terminations land on the footprint's pads in the
+                # released KiCad board file (boards_check finding 3: JLC rotations differ from KiCad's by 90 or 180 degrees for
+                # several packages, and a body's aspect cannot tell +90 from -90 or 0 from 180)
+                pads = [(px + cx, py + cy) for _, px, py, _ in kfp[ref]["pads"]] if ref in kfp else []
+                best = None
+                for k in range(4):
+                    cand = _place(builder(val if fp.startswith("LED") else None), x, y, rot + 90.0 * k, bottom, z_top, z_bot)
+                    cost = _pad_cost(cand, pads)
+                    if best is None or cost < best[0] - 0.01:
+                        best = (cost, k, cand)
+                pieces = best[2]
+                turn_note[ref] = (90.0 * best[1], round(best[0], 3))
         elif fp in CONN and s is not None:
             size, src = "released STEP box", CONN[fp]
             sx0, sy0, sz0, sx1, sy1, sz1 = s[1]
@@ -395,7 +462,8 @@ def build_board(board, z0, t=1.0, gold_pads=()):
         nm = nm.replace("/", "-").replace("_", " ")
         main = pieces[0][1]
         entries.append(dict(name=nm, pieces=pieces, colour=main, ref=ref, fp=fp, value=val, source=src, size=size, step_state=state, top=top,
-                            face="bottom" if bottom else "top", xy=(x - cx, y - cy), lcsc=b.get("lcsc", "")))
+                            face="bottom" if bottom else "top", xy=(x - cx, y - cy), lcsc=b.get("lcsc", ""),
+                            turn=turn_note.get(ref, (None, None))[0], pad_cost=turn_note.get(ref, (None, None))[1]))
     not_placed = sorted(k for k in stp if k not in cpl)
     return entries, not_placed
 

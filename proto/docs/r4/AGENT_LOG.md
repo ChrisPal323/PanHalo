@@ -34,3 +34,4 @@
 - 18:26 lens review rim (hands): trimmed review under 300 lines; finished
 - 18:27 review of R4_rim: started; reading HANDOFF, brief 10.15+, R4_rim.md and its scripts, then own recomputation
 - 18:27 lens review rim (strength, physics, tolerances): scripts rim_geom_audit.py and rim_calc_audit.py run (outputs saved); writing R4_rim_review_physics.md next
+- 18:28 F-boards corrections and documents: findings 1 (gold pads from the gerbers; print not drawn, size), 3 (turn by KiCad pads), 4 (USB stakes), 5 (PicoBlade cavity), 6/7 (check rows, max heights) in the model and checks (quick 209 rows 0 failed); next full checks, round trip, STEPs, pictures
