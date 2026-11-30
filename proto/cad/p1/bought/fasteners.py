@@ -172,11 +172,20 @@ def packs(pn, qty, spare=0.25):
     return max(1, math.ceil(qty * (1 + spare) / pack))
 
 
-def csk_seat(pn, under_flush=0.0):
-    """Diameter at the face of a 90 degree countersink that lets this flat head sit under_flush below the face."""
+def head_band(pn):
+    """Height of the cylindrical band at the top of a flat head (head height less the 90 degree cone): M3 0.2, M2 0.2."""
     f = get(pn)
     assert f.kind == "flat", pn
-    return f.head_d + 2.0 * under_flush * tan(radians(45.0))
+    return max(f.head_h - (f.head_d - f.d) / 2.0, 0.0)
+
+
+def csk_seat(pn, under_flush=0.0):
+    """Diameter at the face of a 90 degree countersink that lets this flat head sit under_flush below the face.
+    The head's full diameter runs down its band, so the cone must be wide enough at the band's LOWER edge:
+    head_d + 2 x (under_flush + band). [corrected 30 Nov after the rim's closing review: the band was left out]"""
+    f = get(pn)
+    assert f.kind == "flat", pn
+    return f.head_d + 2.0 * (under_flush + head_band(pn)) * tan(radians(45.0))
 
 
 def insert_hole(pn):

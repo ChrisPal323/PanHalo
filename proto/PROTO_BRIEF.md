@@ -512,3 +512,14 @@ The definition's concept is accepted: one "top hat" unit (ring with the pleat pa
 9. No comb bars; the pleat pitch is held by two sealant beads: accepted if the reviews confirm that the pleats stand under the High flow when the media is hot.
 10. Frames printed in natural (undyed) grey nylon: accepted; it also keeps dye away from the food side.
 11. Product frame in unfilled PBT: accepted as the recommendation on record.
+
+### 10.30 Rim: the lead's rulings on the closed definition `docs/r4/R4_rim.md` revision B (30 November)
+
+The closed definition is accepted as the design to model: twelve M3 x 8 flat-head screws (McMaster 92125A128) from below through countersinks dia 6.8 in the seat ring's pads into blind threads in twelve bosses of the top ring; stop webs so that the top ring is turned until it stops; the clamp metal on metal as in r3; the pan silicone S1 bonded last, over the heads. Rulings on `R4_rim_closing.md` section 2:
+
+1. **The pan silicone S1 is opaque** (a transparent sheet would show the twelve heads from below) **and red**, as in r3 and in the model; two sheets of 350 mm or more are bought, so that one spare ring is in hand when the rim is opened. Food grade is wanted. If no opaque food-grade sheet of that size is found at a sensible price, a red high-temperature silicone sheet without a food statement is accepted for P1's pan seal (the food cooked under P1 is not eaten), and the purchase list says so in plain words.
+2. The tolerances of +-0.05 mm on the two circles stay and are asked for in the quote; if the shop refuses, the channel faces are relaxed first, not the circles.
+3. `bought/fasteners.py` `csk_seat()` is corrected (it left out the head's 0.2 mm band).
+4. The blind thread in aluminium that gets hot on gas: accepted, with a check of the clamp after the first gas cooking.
+5. The order guide tells the founder in one line what hiding the twelve heads costs on P1 (about USD 70 to 100, est.).
+6. The closing revision's three own decisions (screw at the middle of the stadium boss; a flat-bottomed hole allowed; 0.85 mm at least under the seen face) are accepted.
