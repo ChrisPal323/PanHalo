@@ -234,7 +234,51 @@ Life: 20 h of fan running (brief 10.24 item 5; est., range 10 to 40 h). (to foll
 
 ## 5. The firmware rule
 
-(to follow)
+For the firmware job (brief 10.16 item 5, 10.24 item 5). The light's pattern and the button gesture belong to the head
+definition (`R4_head.md`); this section says what the rule needs from them.
+
+**What is counted: fan running time, weighted by the speed's air flow, in "Medium hours".** Each second the fan runs
+adds 4 at Low, 5 at Medium, 7 at High (the flows 4.0 / 5.1 / 7.2 L/s rounded to whole numbers, Medium = 5). Every
+mode that runs the fan counts (bench and gas tests too). **"Change filter" is due at 360,000 units = 20 h at Medium**
+(about 25 h at Low only, 14 h at High only; calc, `cart_use_calc.py` item 6).
+
+Why weighted, not plain hours (decided):
+1. The cartridge catches what the pan gives off, and cooks choose High for the cooking that gives off most grease and
+   smell (frying, searing) and Low for simmering, which gives off mostly steam. The speed is the firmware's only clue
+   to how dirty the cooking is (no sensors, brief 10.12).
+2. At High the air passes the 20 mm of carbon in about 9 ms instead of 13 ms at Medium (calc, item 4), so smell gets
+   through a part-used carbon sooner.
+3. Plain hours would let a cook who always fries on High run a used-up cartridge about 40 % longer; Low-only users
+   change about 20 % sooner than needed, which is the safe side.
+4. It costs nothing: one table of three integers.
+
+**Storage.** The count is a 32-bit number in the head board's non-volatile memory, written at every switch-off and
+every 10 minutes of running (so a flat battery loses at most 10 minutes; about 120 writes per cartridge, harmless).
+It stops at its top value, it never wraps round to zero.
+
+**The sign.** From 360,000 units on, the light shows "change filter" **at every switch-on (for about 3 s, before the
+speed shows) and at every switch-off (about 3 s)**, never while the cook is reading the speed. What the rule needs from
+the head definition's light (it chooses the pattern):
+- clearly different from the speed display (one, two, three steady white segments) and from the battery and fault
+  signs (amber, red);
+- seen in a lit kitchen from 1 m;
+- suggestion: all three segments pulse slowly three times (1 s on, 1 s off).
+
+**Reset after a change.** Brief 10.24: a long press with the lid off the pan. The firmware cannot sense whether the lid
+is on a pan (no sensors). **Recommendation: the reset works only while USB-C power is plugged in** (the fan cannot run
+then, so a long hold can never be mistaken for the 0.6 s start or the 2 s stop of brief 10.19 item 2): hold the button
+**5 s**; the light confirms with one sweep round the segments; the count goes to zero. The guide says: "after a new
+cartridge, plug in the charger and hold the button for 5 seconds". The head definition decides (question 8.6 item 3).
+A reset without a change cannot be detected; the guide says not to.
+
+**If the cook ignores it.** The fan always runs normally: the firmware never slows or stops the fan for a due filter
+(a lid without suction pushes steam and fumes out at the rim, which is worse than a tired filter). At **720,000 units
+(40 h at Medium, twice the value)** the sign is also shown once every 10 minutes while the fan runs, as "overdue". No
+other consequence.
+
+**The value is one constant** (`FILTER_DUE_UNITS = 360000`), so that the founder's smell and weight tests (section
+4.4) can change it in one line. For the first-build cartridges with the thin pad carbon, see section 4.4 and question
+8.6 item 2.
 
 ## 6. Cleaning every part that gets dirty
 
