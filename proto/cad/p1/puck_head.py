@@ -9,11 +9,11 @@ revision B, closed; brief 10.31 and 10.35; parameters P["r4_head"] = params_r4_h
   M-G02 head cap       ONE black cup: plate with the conical button hole, the 45 deg chamfer with three window slots, the
                        wall down to z 39.0 (0.5 shadow line over the foot), four pads with coned helical pockets, the latch
                        pad with the bolt's slot, the USB opening with strap notch and anchor recess, one even ring of raised grip ribs
-  M-G03 button         sealed black TPU insert pressed into the cap's cone (face dia 12, 0.5 under the top)
-  M-G06 light tray     white PETG on the board: hoop, inner walls, end walls, a baffle before every LED (brief 10.35), lugs, the
+  M-G03 button         sealed TPU 88A insert (MJF, dyed black, brief 10.54) pressed into the cap's cone (face dia 12, 0.5 under the top)
+  M-G06 light tray     laser-sintered white nylon 12 (brief 10.54) on the board: hoop, inner walls, end walls, a baffle before every LED (brief 10.35), lugs, the
                        perforated floor sheet with the pads that stop the cap's plate (brief 10.38 item 2)
-  M-G08 window seg.    (new) three identical white PETG bars in the cap's slots: the lit chamfer
-  M-G07 USB cover      black TPU stopper with the notch-filling tongue, strap and anchor flange
+  M-G08 window seg.    (new) three identical laser-sintered white nylon 12 bars in the cap's slots: the lit chamfer
+  M-G07 USB cover      TPU 88A stopper (MJF, dyed black) with the notch-filling tongue, strap and anchor flange
   M-G05 spreader plate (cut back at the bolt's guide), BP-56 sponge disc (replaces the aerogel), BP-57 silicone, the pack,
   M-S02 spacers, the M3 screws 91292A112 with washers 93475A210 into the collar's inserts (puck_top), the M2 inserts
   94459A120 (BP-71) in the posts and the M2 flat heads 92125A052 through the tray's lugs and the board.
@@ -39,6 +39,7 @@ from puck_lib import stadium_y, ycyl  # noqa: E402
 
 O, Z = V(0, 0, 0), V(0, 0, 1)
 R = P["r4_head"]
+OUT = params_r4_head.R4["out"]                         # brief 10.54 item 2: the four small parts outsourced (SLS PA12 white, MJF TPU 88A black)
 L = params_r4_head.light()
 H = P["head"]                                          # r3 values still used: floor bosses, recess
 Z_FLOOR_TOP = 38.5
@@ -404,8 +405,11 @@ def usb_cuts():
     w, h, zc = L["port_open"]
     nw, nd = L["strap_notch"]
     aw, ah, ad = L["anchor_recess"]
+    ad = OUT["anchor_depth"]                                                             # brief 10.54 item 2: 0.7 deep, 0.8 of wall behind it
+    cw, cb, cr = OUT["counterbore"]
     z_lo = zc - h / 2
     cuts = [stadium_y(w, h, 30.0, 42.0, zc),
+            stadium_y(w + 2 * cw, h + cb, 30.0, cr, zc - cb / 2).intersect(cylinder(cr, 30, 60)),   # counterbore for the cover's bead: outer lip r 39.2-40.0 (0.8)
             box(-nw / 2, nw / 2, 30.0, 42.0, z_lo - nd, z_lo + 0.5),                       # strap notch in the opening's lower edge
             box(-aw / 2, aw / 2, 30.0, 0.0 + 38.5 + ad, z_lo - nd - 0.45, z_lo - nd - 0.45 + ah).intersect(cylinder(38.5 + ad, 30, 60))]   # anchor recess, 1.0 of wall stays
     ur, ua0, ua1, uz0, uz1 = R["usb_relief"]
@@ -440,19 +444,21 @@ def build_cap(ribs=True):
 # ============================================================================================ M-G03 button (TPU insert)
 def build_button():
     """TPU insert: stiff centre, flexing ring 0.45, skirt with a retaining bead that snaps under the plate's hole (10.40 item 2)."""
-    b = poly_profile(list(R["fix"]["btn_section"]), "button").revolve()
-    for a0, a1 in R["fix"]["btn_relief_deg"]:
-        b = b.cut(sec(10.5, 12.5, 52.0, 53.3, a0, a1))                                  # skirt ends at z 53.3 over Q4, Q5, Q7 (10.26 item 3)
+    b = poly_profile(list(OUT["btn_section"]), "button").revolve()                     # brief 10.54 item 2: TPU 88A, ring 0.8, skirt 0.8, bead 0.4 x 0.6
+    *arcs, zr = OUT["btn_relief"]
+    for a0, a1 in arcs:
+        b = b.cut(sec(10.5, 12.5, 52.0, zr, a0, a1))                                    # skirt ends at z 53.3 over Q4, Q5, Q7 (10.26 item 3)
+        b = b.cut(sec(11.6, 12.5, 52.0, 53.7, a0, a1))                                  # and no bead there (it would be 0.3, under the 0.6 rule)
     return b
 
 
 # ============================================================================================ M-G06 light tray, M-G08 window segment
 def tray_group(gdeg, leds):
     r0, r1 = L["tray_wall_r"]
-    zt = L["tray_wall_z1"]
+    zt = OUT["tray_top_z"]                                 # brief 10.54 item 2: level with the pads (0.30 under the plate)
     z0 = 51.9 + G
-    e0, e1 = L["tray_end_wall_deg"]
-    b0, b1 = L["baffle_r"]
+    e0, e1 = OUT["end_wall_deg"]                         # brief 10.54 item 2: end walls 1.35 deg = 0.81 at r 34.5 (were 1.2 deg = 0.72)
+    b0, b1 = OUT["baffle_r"]                               # brief 10.54 item 2: baffles 0.8 (r 36.8-37.6)
     bh = L["baffle_half_len"]
     s0, s1 = R["r35"]["floor_strips_mm"]
     rl = L["led_r"]
@@ -464,7 +470,7 @@ def tray_group(gdeg, leds):
         parts.append(sector(b0, b1, z0, zt, ac, 2 * degrees(bh / rl)))
         for s in (1, -1):
             am = ac + s * degrees(0.5 * (s0 + s1) / rl)
-            parts.append(sector(r1 - 0.05, b0 + 0.05, z0, z0 + L["floor_strips"][2], am, degrees((s1 - s0) / rl)))
+            parts.append(sector(r1 - 0.05, b0 + 0.05, z0, z0 + OUT["strip_t"], am, degrees((s1 - s0) / rl)))
     return parts
 
 
@@ -495,14 +501,16 @@ def sheet_and_pads(z0):
     round every part, open inside r 13 (under the button); pads dia 2.0 standing on it wherever it is whole, tops 0.2 under
     the plate (the cap's press stop), on rings r 14 to 33, 4 mm apart or more wherever the sheet is whole. Returns (sheet, pads, centres)."""
     X = R["fix"]
-    t, ri, ro, cl = X["sheet"]
-    pd, ptop, _, (pr0, pr1) = X["pad"]
+    t, ri, ro, cl = OUT["sheet"]                                                        # brief 10.54 item 2: sheet 0.8
+    pd, ptop, _, (pr0, pr1) = OUT["pad"]                                                # pad tops 0.30 under the plate
     rects = [(x0 - cl, x1 + cl, y0 - cl, y1 + cl) for _, x0, x1, y0, y1, _ in X["sheet_windows"]]
     if X.get("sheet_min_web"):
         rects = sheet_web_bridges(rects, ri, ro + 0.1, X["sheet_min_web"])                           # brief 10.48 item 3: no web under 0.8
-    wins = [box(a0, a1, b0, b1, z0 - 0.1, z0 + t + 0.1) for a0, a1, b0, b1 in rects]
-    holes = [cylinder(R["lug_d"] / 2 - 0.01, z0 - 0.1, z0 + t + 0.1, x, y) for x, y in POSTS]       # the lugs stand there
-    sheet = ring(ri, ro + 0.1, z0, z0 + t).cut(fuse_all(wins[0], wins[1:]))                         # windows fused first (overlapping cutters in one compound can be skipped silently)
+    if OUT.get("sheet_open"):
+        sheet = sheet_solid(sheet_polygon(rects, ri, ro + 0.5), z0, t)                                # brief 10.54 item 2: every web under 0.8 removed by construction; out to r 34.95, inside the hoop (no slit at its face)
+    else:
+        wins = [box(a0, a1, b0, b1, z0 - 0.1, z0 + t + 0.1) for a0, a1, b0, b1 in rects]
+        sheet = ring(ri, ro + 0.1, z0, z0 + t).cut(fuse_all(wins[0], wins[1:]))                     # windows fused first (overlapping cutters in one compound can be skipped silently)
     if X.get("sheet_min_web") and len(sheet.Solids()) > 1:
         sheet = max(sheet.Solids(), key=lambda s_: s_.Volume())                                      # a scrap cut off by the bridges is not printed
     keep_out = list(rects) + [(x - R["lug_d"] / 2 - 0.3, x + R["lug_d"] / 2 + 0.3, y - R["lug_d"] / 2 - 0.3, y + R["lug_d"] / 2 + 0.3) for x, y in POSTS]
@@ -542,6 +550,36 @@ def sheet_and_pads(z0):
     return sheet, pads, centres
 
 
+def sheet_polygon(rects, r_in, r_out, mw=None):
+    """Brief 10.54 item 2: the floor sheet in plan (shapely): the ring r_in..r_out less the part windows (with the openings and bridges of
+    sheet_web_bridges) and the lugs' holes, then OPENED by half the smallest web (shrunk and grown again by mw / 2): every web, peninsula
+    or wedge of the sheet narrower than mw is gone, and the sheet's outer corners get a round of mw / 2. Islands that do not reach the
+    hoop (r_out) are dropped (they would lie loose). Returns a shapely (Multi)Polygon."""
+    from shapely.geometry import Point, box as sbox
+    from shapely.ops import unary_union
+    mw = mw or OUT["sheet_open"]
+    ann = Point(0, 0).buffer(r_out, 64).difference(Point(0, 0).buffer(r_in, 64))
+    cut = unary_union([sbox(a0, b0, a1, b1) for a0, a1, b0, b1 in rects] + [Point(x, y).buffer(R["lug_d"] / 2 - 0.01, 64) for x, y in POSTS])
+    mat = ann.difference(cut)
+    opened = mat.buffer(-mw / 2, 4).buffer(mw / 2, 4).intersection(mat).simplify(0.01)
+    geoms = [g for g in getattr(opened, "geoms", [opened]) if g.area > 1.0 and g.exterior.distance(Point(0, 0).buffer(r_out, 64).exterior) < 0.05]
+    return unary_union(geoms)
+
+
+def sheet_solid(poly, z0, t):
+    """Extrude a shapely (Multi)Polygon from z0 by t (the floor sheet)."""
+    sols = []
+    for g in getattr(poly, "geoms", [poly]):
+        outer = cq.Wire.makePolygon([V(x, y, z0) for x, y in list(g.exterior.coords)[:-1]], close=True)
+        inner = [cq.Wire.makePolygon([V(x, y, z0) for x, y in list(h.coords)[:-1]], close=True) for h in g.interiors]
+        f = cq.Face.makeFromWires(outer, inner)
+        sols.append(cq.Solid.extrudeLinear(f, V(0, 0, t)))
+    return sols[0] if len(sols) == 1 else fuse_all(sols[0], sols[1:])
+
+
+ALL_PAIRS = True                                         # brief 10.54 item 2: a thin web between two windows of the same joined group is bridged too (the scan found 0.02 to 0.34 there)
+
+
 def sheet_web_bridges(rects, r_in, r_out, mw):
     """Brief 10.48 item 3 (final check F6): the floor sheet keeps no web under mw. A window closer than mw to the sheet's open centre
     (r_in) or its outer edge (r_out) is opened to it; then, while two windows (or joined groups of windows) that are not joined
@@ -563,6 +601,7 @@ def sheet_web_bridges(rects, r_in, r_out, mw):
 
     def gaps(a, c):
         return max(c[0] - a[1], a[0] - c[1]), max(c[2] - a[3], a[2] - c[3])
+    done, nb = set(), len(rs)                                                   # pairs already bridged; inside one group only the windows and openings (not the bridges) are paired
     while True:
         comp = list(range(len(rs)))
 
@@ -579,14 +618,17 @@ def sheet_web_bridges(rects, r_in, r_out, mw):
         found = None
         for i in range(len(rs)):
             for j in range(i + 1, len(rs)):
-                if root(i) == root(j):
-                    continue
                 gx, gy = gaps(rs[i], rs[j])
+                if gx <= 1e-6 and gy <= 1e-6:
+                    continue                                                    # they overlap or touch: one hole
+                if root(i) == root(j) and (not ALL_PAIRS or (i, j) in done or j >= nb):
+                    continue
                 if hypot(max(gx, 0.0), max(gy, 0.0)) < mw:
                     a, c = rs[i], rs[j]
                     bx = (max(a[0], c[0]), min(a[1], c[1])) if gx < 0 else (min(a[1], c[1]) - 0.02, max(a[0], c[0]) + 0.02)
                     by = (max(a[2], c[2]), min(a[3], c[3])) if gy < 0 else (min(a[3], c[3]) - 0.02, max(a[2], c[2]) + 0.02)
                     found = (bx[0], bx[1], by[0], by[1])
+                    done.add((i, j))
                     break
             if found:
                 break
@@ -598,7 +640,7 @@ def sheet_web_bridges(rects, r_in, r_out, mw):
 def build_tray():
     r0, r1 = L["tray_wall_r"]
     z0 = 51.9 + G
-    body = ring(r0, r1, z0, L["tray_hoop_z1"])
+    body = ring(r0, r1, z0, max(L["tray_hoop_z1"], z0 + OUT["sheet"][0]))               # brief 10.54 item 2: the hoop between the chambers 0.8 tall (was 0.57)
     sheet, pads, _ = sheet_and_pads(z0)
     adds = [sheet] + pads
     for g in GROUPS:
@@ -607,7 +649,7 @@ def build_tray():
     for x, y in POSTS:
         lug = cylinder(R["lug_d"] / 2, z0, z0 + lt - G, x, y).intersect(cylinder(R["lug_trim_r"], 50, 56))
         a = degrees(atan2(y, x))
-        arm = box(0, 40, -1.5, 1.5, z0, z0 + 0.6).rotate(O, Z, a).intersect(ring(r1 - 0.1, hypot(x, y), 50, 56))
+        arm = box(0, 40, -1.5, 1.5, z0, z0 + OUT["arm_t"]).rotate(O, Z, a).intersect(ring(r1 - 0.1, hypot(x, y), 50, 56))
         adds += [lug, arm]
     body = fuse_all(body, adds)
     cd, _, hd = L["lug_csk"]
@@ -619,20 +661,22 @@ def build_tray():
         cuts.append(cq.Solid.makeCone(d_csk / 2 + 0.3, hd / 2, d_csk / 2 + 0.3 - hd / 2, V(x, y, zt + 0.3), V(0, 0, -1)))
     body = cut_all(body, cuts)
     fr0, fz0, fr1, fz1 = L["corner_fillet"]
-    cz = fr1 + fz1 - 0.2 * 2 ** 0.5
-    return body.intersect(rev([(1.0, 50.0), (cz - 50.0, 50.0), (30.0, cz - 30.0), (1.0, cz - 30.0)], 0.0, 360.0))   # 0.2 under the cap's corner fillet as it turns over the walls (the sheet and pads inside r 30 kept)
+    cz = fr1 + fz1 - OUT["fillet_gap"] * 2 ** 0.5
+    return body.intersect(rev([(1.0, 50.0), (cz - 50.0, 50.0), (30.0, cz - 30.0), (1.0, cz - 30.0)], 0.0, 360.0))   # 0.30 under the cap's corner fillet as it turns over the walls (the sheet and pads inside r 30 kept)
 
 
 def build_segment(gdeg):
     """One window segment M-G08 in its slot over the group at gdeg (even wall: the slot's real thickness, brief 10.35)."""
     c_out = L["chamfer"][0] + L["chamfer"][1] - L["seg_under_flush"] * 2 ** 0.5     # r + z of the outer face (92.26)
-    ri = L["seg_inner_r"]
+    ri = OUT["seg_inner_r"]                             # brief 10.54 item 2: r 37.9 (0.30 to the 0.8 baffles)
     zr = 53.5
     lo = 13.18 + 0.03
     r_l = (c_out - lo) / 2.0
     pts = [(ri, L["seg_inner_z0"] + G), (ri, zr), (c_out - zr, zr), (r_l, c_out - r_l), (L["seg_inner_z0"] + G - lo, L["seg_inner_z0"] + G)]
-    h = L["win_half_deg"] - 0.05
+    h = L["win_half_deg"] - degrees(OUT["seg_end_gap"] / 38.5)   # brief 10.54 item 2: 0.35 a end, no end fit (held by adhesive)
     seg = rev(pts, gdeg - h, gdeg + h)
+    if OUT.get("seg_hold") == "adhesive":
+        return seg
     rp_, rw, cs = R["fix"]["seg_ribs"]                  # 10.38 item 4: crush ribs on the two ends press on the slot's ends: the segment cannot fall out
     dth = degrees(rp_ / 38.5)
     ribs = []
@@ -657,13 +701,20 @@ def cover_parts(state="closed"):
     c_out = L["chamfer"][0] + L["chamfer"][1] - 0.1 * 2 ** 0.5
     env = cylinder(r_out, 40, 56).cut(cylinder(r_in, 39, 57)).intersect(cq.Solid.makeCone(c_out, c_out - 56.0, 56.0, V(0, 0, 0), Z))   # 0.1 under the wall and the chamfer
     z_lo = zc - h / 2
-    stop = stadium_y(w - 2 * G, h - 2 * G, 30.0, 42.0, zc).intersect(env)
+    cg = OUT["cover_body_gap"]
+    stop = stadium_y(w - 2 * cg, h - 2 * cg, 30.0, 42.0, zc).intersect(env)
+    cw, cb, cr = OUT["counterbore"]
+    bg = OUT["cover_bead_gap"]
+    bead = stadium_y(w + 2 * cw - 2 * bg, h + cb - 2 * bg, 30.0, 42.0, zc - cb / 2).intersect(ring(r_in, cr - G, 30, 60))   # brief 10.54 item 2: bead behind the outer lip
+    stop = stop.fuse(bead)
     nwid, nhh, ndp = L["cover_nail"]
+    ndp = OUT["cover_nail_depth"]                                                       # brief 10.54 item 2: 0.55 deep, 0.82 of TPU behind it (was 0.8 deep: 0.57)
     stop = stop.cut(box(-nwid / 2, nwid / 2, r_out - ndp, 42.0, zc + h / 2 - nhh, zc + h / 2 + 1.0))
     tongue = box(-tw / 2, tw / 2, 30.0, 42.0, z_lo - th, z_lo + 0.1).intersect(env)
     X = R["fix"]
     fw, fz0, fz1, ft = X["cover_flange"]
-    st = X["cover_strap_t"]
+    ft = OUT["cover_flange_t"]                                                          # brief 10.54 item 2: 0.64 (0.8 cannot fit, the wall behind keeps 0.8)
+    st = OUT["cover_strap_t"]                                                           # 0.8
     arc = lambda r0, r1, hw, z0, z1: box(-hw, hw, 0.0, 45.0, z0, z1).intersect(ring(r0, r1, z0 - 1, z1 + 1))   # noqa: E731  (bent to the cap's radius)
     strap = arc(r_in, r_in + st, sw_ / 2, z_lo - nd + G, z_lo)                          # HG-8: 0.6 thick, only inside the notch (z 43.12 up)
     flange = arc(r_in, r_in + ft, fw / 2, fz0, fz1)                                     # F8: 0.45 constant (was flat: 0.23 at its ends); its top overlaps the stopper's round
@@ -750,22 +801,27 @@ def build(Pp=None):
                       "MJF PA12, black, matte", shape=cap, density=PA, profiles=[cpr], asm_step="C6", asm_dir=(0, 0, -1), asm_with="head-board", owner="puck",
                       rules=dict(wall=0.55, hole=2.0, gap=0.5),
                       notes="Turns 12 deg counter-clockwise to lock. Skin 0.8 outside the pockets and the lips 0.55 at the slot: ruled / on the printing supplier's question list."))
-    parts.append(Part("M-G03", "button", "Button: sealed black TPU 95A insert, face dia 12 at z 54.1 (0.5 under the top), stiff centre r 4.5, ring 0.45 to r 11.0, cone seat "
-                      "in the plate's hole, skirt with a retaining bead 0.4 proud under the hole, centre pad bottom z 53.55 (middle of three select-fit lengths)", "puck", "FDM_TPU", "TPU 95A flexible filament, black (home FDM)",
-                      shape=build_button(), density=1.2, asm_step="C5", asm_dir=(0, 0, -1), asm_with="head-cap", owner="puck", rules=dict(wall=0.45),
-                      notes="Print 3 pad lengths (53.40 / 53.55 / 53.70) and the dia 14 face variant (R4_head 5)."))
-    parts.append(Part("M-G06", "light-tray", "Light tray: white PETG on the board, hoop r 34.5-35.3, inner walls and end walls to z 53.4, a baffle 5.0 x 0.6 before "
-                      "each of the 18 white LEDs (brief 10.35), floor strips, four countersunk lugs, a perforated floor sheet 0.4 with pads dia 2.0 0.2 under the plate", "puck", "FDM_PETG", "PETG filament, white, opaque (home FDM)",
-                      shape=build_tray(), density=1.27, asm_step="C4", asm_dir=(0, 0, -1), asm_with="head-board", owner="puck", rules=dict(wall=0.4),
-                      notes="Floor sheet and pads: brief 10.38 item 2; its part windows are read from the board model (R4['fix']['sheet_windows'], row LP-21)."))
+    parts.append(Part("M-G03", "button", "Button: sealed TPU 88A insert, dyed black, face dia 12 at z 54.1 (0.5 under the top), centre r 6.0 0.55 thick (0.15 over the switch), "
+                      "ring 0.8 from r 6.0 to 10.8 (top 54.45), cone seat in the plate's hole, skirt 0.8 with a retaining bead 0.4 proud and 0.6 tall under the hole "
+                      "(none over Q4, Q5, Q7)", "puck", "MJF_TPU", "MJF TPU 88A (95A if offered), dyed black",
+                      shape=build_button(), density=1.2, asm_step="C5", asm_dir=(0, 0, -1), asm_with="head-cap", owner="puck", rules=dict(wall=0.55),
+                      notes="Brief 10.54 item 2: outsourced. The centre is 0.55 (face 0.5 under the top and 0.15 over the switch are both fixed): under the 0.8 rule, lead to rule."))
+    parts.append(Part("M-G06", "light-tray", "Light tray: laser-sintered nylon 12, natural white, on the board, hoop r 34.5-35.3, inner walls and end walls to z 53.3, a baffle 5.0 x 0.8 "
+                      "(r 36.8-37.6) before each of the 18 white LEDs (brief 10.35), floor strips 0.8, four countersunk lugs, a perforated floor sheet 0.8 with pads dia 2.0 0.3 under the plate",
+                      "puck", "SLS_PA12", "SLS nylon 12 (PA 2200), natural white, as sintered (no dye, no coating)",
+                      shape=build_tray(), density=0.93, asm_step="C4", asm_dir=(0, 0, -1), asm_with="head-board", owner="puck", rules=dict(wall=0.8, hole=1.5, gap=0.5),
+                      notes="Brief 10.54 item 2: outsourced. Floor sheet and pads: brief 10.38 item 2; its part windows are read from the board model (R4['fix']['sheet_windows'], row LP-21)."))
     segs = [build_segment(g) for g in GROUPS]
-    parts.append(Part("M-G08", "window-segments", "3 window segments (identical, symmetric): white PETG bars in the chamfer's slots, outer face 0.1 under the chamfer, "
-                      "inner face r 37.8 from z 51.9 to 53.5 (0.68 to 1.81 thick square to the chamfer), +-35 deg, two crush ribs 0.1 on each end", "puck", "FDM_PETG", "PETG filament, white, opaque (home FDM)",
-                      shape=compound(segs), density=1.27, asm_step="C5", asm_dir=(0, 0, -1), asm_with="head-cap", owner="puck", qty=3, rules=dict(wall=0.6)))
-    parts.append(Part("M-G07", "usb-cover", "USB-C cover: black TPU stopper 13.2 x 7.3 x 1.5 in the opening, 0.1 under flush, nail scallop in its top edge, tongue 4.0 x 2.3 "
-                      "that fills the strap notch, strap 4.0 x 0.6 and anchor flange 8.4 x 0.45 (arcs bent to the cap's radius) in the wall's recess (tethered)", "puck", "FDM_TPU",
-                      "TPU 95A flexible filament, black (home FDM)", shape=cover_parts("closed"), density=1.2, asm_step="C5", asm_dir=(0, -1, 0), asm_with="head-cap",
-                      owner="puck", rules=dict(wall=0.45), notes="Nothing of it inside r 38.5 (LP-12). Fitted into the cap on the bench and stays there."))
+    parts.append(Part("M-G08", "window-segments", "3 window segments (identical, symmetric): laser-sintered white nylon 12 bars in the chamfer's slots, outer face 0.1 under the chamfer, "
+                      "inner face r 37.9 from z 51.9 to 53.5 (0.82 wide or more), 0.35 short of each slot end, fixed with two dots of clear silicone adhesive each", "puck", "SLS_PA12",
+                      "SLS nylon 12 (PA 2200), natural white, as sintered (no dye, no coating)",
+                      shape=compound(segs), density=0.93, asm_step="C5", asm_dir=(0, 0, -1), asm_with="head-cap", owner="puck", qty=3, rules=dict(wall=0.8),
+                      notes="Brief 10.54 item 2: outsourced; crush ribs deleted (no fit can hold over +-0.3 on both parts): lead to rule the adhesive."))
+    parts.append(Part("M-G07", "usb-cover", "USB-C cover: TPU 88A stopper, dyed black, 13.1 x 7.2 x 1.4 in the 13.2 x 7.3 opening, 0.1 under flush, a bead 0.6 proud at both ends and "
+                      "the bottom that sits behind the opening's 0.8 outer lip, nail scallop in its top edge, tongue 4.0 x 2.3 that fills the strap notch, strap 4.0 x 0.8 and anchor flange "
+                      "8.4 x 0.64 (arcs bent to the cap's radius) in the wall's recess (tethered)", "puck", "MJF_TPU",
+                      "MJF TPU 88A (95A if offered), dyed black", shape=cover_parts("closed"), density=1.2, asm_step="C5", asm_dir=(0, -1, 0), asm_with="head-cap",
+                      owner="puck", rules=dict(wall=0.6), notes="Brief 10.54 item 2: outsourced. Nothing of it inside r 38.5 (LP-12). Fitted into the cap on the bench and stays there."))
     parts.append(Part("M-G05", "spreader-plate", "Spreader plate 0.5 (z 39.0-39.5): a strip of a dia 72.4 disc, 34.8 wide, cut back to x -30.5 for |y| < 9.0 at the bolt's guide",
                       "puck", "SHEET", "5052 aluminium 0.5, laser cut, deburred; polyimide tape on top", shape=build_plate(), density=P["rho"]["AL"], asm_step="C2",
                       asm_dir=(0, 0, -1), asm_with="head", owner="puck", rules=dict(wall=0.5, hole=2.2)))
@@ -816,7 +872,7 @@ def build(Pp=None):
                       "(hidden under the cap)", "puck", "BOUGHT", F.material(M2_SCREW), shape=compound(ts), fixed_mass=4 * F.mass(M2_SCREW), asm_step="C4",
                       asm_with="head-board", owner="puck", bought=True, qty=4))
     cover_open = Part("M-G07", "usb-cover-open", "USB-C cover drawn open (hanging on its strap below the port): for the pictures and the plug check only", "puck",
-                      "FDM_TPU", "TPU 95A flexible filament, black", shape=cover_parts("open"), density=1.2, owner="puck", variant="open", order=0)
+                      "MJF_TPU", "MJF TPU 88A, dyed black", shape=cover_parts("open"), density=1.2, owner="puck", variant="open", order=0)
     one_spacer = cylinder(2.5, 0.0, SPACER_H).cut(cylinder(1.6, -1.0, SPACER_H + 1.0))
     return parts, dict(part_frame={"M-S02:floor-spacer": one_spacer, "M-G07:usb-cover": cover_parts("print"), "M-G08:window-segments": segs[0]},
                        show={"usb-cover-open": cover_open}, variants={"usb-cover-open": cover_open}, bolt_in=build_bolt(R["bolt_travel"]))

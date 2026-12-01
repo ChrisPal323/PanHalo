@@ -72,6 +72,17 @@ PROCESS = {
     "FDM_TPU": Process("FDM_TPU", "home print, FDM, 0.4 mm nozzle, black TPU 95A (button M-G03, USB cover M-G07)", 0.6, 1.0, 0.2,
                        "+-0.2 (est.)", 0.2, 0.3, 0.5, (220.0, 220.0, 250.0),
                        "wall 0.6, slot 0.5, hole 1.0 (est.)", "brief 10.40 item 5; LEAD_NOTES_release 1"),
+    # brief 10.54 item 2 (1 Dec 2026): everything on the product is outsourced; the home-print keys above stay for the jigs.
+    "SLS_PA12": Process("SLS_PA12", "laser-sintered nylon 12 (PA 2200), natural white, as sintered, no dye, no coating (light tray M-G06, window segments M-G08)",
+                        0.8, 1.5, 0.3, "+-0.3 % with +-0.3 mm at the least (supplier's guidance, read in search results); drawn to +-0.25 (est.) where a fit needs it",
+                        0.3, 0.3, 0.5, (330.0, 330.0, 550.0),
+                        "brief 10.54 rule: no wall, rib, web or sheet under 0.8; holes 1.0 or more by the brief, 1.5 by the supplier's guidance; gaps 0.5 or more. "
+                        "Supplier's guidance (search results): wall 0.7 (PA 12), 0.6 if supported; smallest feature 0.5, 0.75 recommended; build envelope (est.)",
+                        "brief 10.54 item 2; proto/docs/r4/HANDOVER_small_parts.md (sources)"),
+    "MJF_TPU": Process("MJF_TPU", "Multi Jet Fusion TPU 88A (95A if offered), dyed black (button M-G03, USB cover M-G07)",
+                       0.8, 1.0, 0.3, "+-0.3 % with +-0.3 mm at the least (R15 X3-5)", 0.3, 0.3, 0.5, (356.0, 279.0, 330.0),
+                       "brief 10.54 rule: walls 0.8 or more; a small lip or bead 0.6 or more; tolerance +-0.3. Smallest feature 0.51, 1.02 recommended (R15 X3-6). "
+                       "TPU 88A tensile modulus 85 MPa (BASF Ultrasint TPU01 data sheet, typical)", "brief 10.54 item 2; R15 X3-2, X3-5, X3-6, X3-10"),
 }
 
 

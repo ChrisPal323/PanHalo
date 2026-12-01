@@ -343,6 +343,42 @@ R4["fix"]["bolt_lug_round_in"] = True
 R4["fix"]["sheet_min_web"] = 0.8
 
 
+# ---- brief 10.54 item 2 (1 December 2026, evening): the four small head parts are outsourced (no home prints on the product).
+# M-G06 tray and M-G08 segments: laser-sintered nylon 12, natural white (fits.PROCESS "SLS_PA12"); M-G03 button and M-G07 cover:
+# Multi Jet Fusion TPU 88A, dyed black (fits.PROCESS "MJF_TPU"). Rule: no wall, rib, web or sheet under 0.8 (0.6 at the least for a
+# small lip or bead); fits that allow +-0.3 on each part. Every value below replaces the one named beside it.
+R4["out"] = dict(
+    # tray M-G06
+    sheet=(0.8, 13.0, 34.45, 0.4),          # floor sheet 0.8 (was 0.4, fix["sheet"]); open inside r 13.0, out to the inner wall; 0.4 round every part
+    sheet_open=0.8,                         # the sheet in plan is "opened" by 0.8 (puck_head.sheet_polygon): no web, peninsula or wedge under 0.8 is left (the scan found 0.02 to 0.34 left by the rectangle bridges)
+    pad=(2.0, 53.30, 10.0, (14.0, 33.0)),   # pad tops 0.30 under the plate's underside 53.6 (was 0.20, fix["pad"]): the process tolerance is larger
+    tray_top_z=53.30,                       # inner wall, end walls and baffles end level with the pads (were 53.4 = 0.2 under the plate): they are never the stop
+    baffle_r=(36.8, 37.6),                  # baffles 0.8 (were 36.9-37.5 = 0.6): 0.30 to the LED bodies (r 36.5) and 0.30 to the segments (r 37.9)
+    strip_t=0.8,                            # floor strips under the baffles 0.8 thick (were 0.4)
+    end_wall_deg=(35.65, 37.0),             # chamber end walls 1.35 deg wide = 0.81 at r 34.5 (were 35.8-37.0 = 0.72 at r 34.5)
+    arm_t=0.8,                              # the lugs' arms to the hoop 0.8 thick (were 0.6)
+    fillet_gap=0.30,                        # walls cut 0.30 under the cap's inner corner round (was 0.20)
+    # segments M-G08
+    seg_inner_r=37.9,                       # inner face r 37.9 (was 37.8): 0.30 to the thicker baffles; cross-section 0.82 wide or more
+    seg_end_gap=0.35,                       # per end, along the arc at r 38.5 (was 0.03 with 0.1 crush ribs): no end fit at any print size (SLS +-0.3 and MJF +-0.3 leave 0.05 at the large end)
+    seg_hold="adhesive",                    # held by two dots of clear silicone adhesive per segment, from inside (crush ribs deleted; lead to rule: HANDOVER_small_parts.md)
+    # button M-G03 (TPU 88A): stiff centre r 0-6 0.55 (face 54.1 = 0.5 under the top; 0.15 over the switch: both fixed), ring r 6.0-10.8 0.8
+    # (top 54.45, underside 53.65), skirt r 10.8-11.6 (0.8) down to 53.0 with the bead 0.4 proud (r 12.0) and 0.6 tall at its root (53.0-53.6)
+    btn_section=((0, 53.55), (6.0, 53.55), (6.0, 53.65), (10.8, 53.65), (10.8, 53.0), (12.0, 53.0), (12.0, 53.2), (11.6, 53.6), (12.4, 54.6),
+                 (11.2, 54.6), (11.2, 54.45), (6.0, 54.45), (6.0, 54.1), (0, 54.1)),
+    btn_relief=((20.0, 50.0), (226.0, 246.0), 53.3),   # over Q7, Q5 and Q4: skirt ends at z 53.3 and NO bead there (a 0.3 bead would be under the 0.6 rule)
+    btn_E=85.0, btn_nu=0.45, btn_travel=0.25,          # TPU 88A tensile modulus (MPa, BASF Ultrasint TPU01 data sheet, typical); Poisson (est.); switch travel (mm, est., UNCONFIRMED)
+    # USB cover M-G07 (TPU 88A)
+    cover_body_gap=0.05,                    # stopper body 0.05 a side inside the 13.2 x 7.3 opening (was 0.03)
+    counterbore=(0.7, 0.7, 39.2),           # cap: the opening is widened 0.7 a side at both ends and 0.7 at the bottom (not at the top) from the bore r 38.5 out to r 39.2: the outer lip stays 0.8
+    cover_bead_gap=0.05,                    # the stopper's bead fills the counterbore less 0.05 a side; 0.64 deep (r 38.53-39.17)
+    anchor_depth=0.7,                       # anchor recess 0.7 deep (was 0.5): wall 0.8 behind it
+    cover_flange_t=0.64,                    # anchor flange 0.64 (was 0.45): 0.8 cannot fit in a 0.7 recess with 0.8 of wall behind
+    cover_strap_t=0.8,                      # strap 0.8 (was 0.6)
+    cover_nail_depth=0.55,                  # fingernail scallop in the stopper's top edge 0.55 deep (was 0.8: it left 0.57 of TPU behind it)
+)
+
+
 def light():
     """The light definition's block with the lead's 10.35 changes applied (what the model builds)."""
     L = dict(R4["light_port"])
