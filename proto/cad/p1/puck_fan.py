@@ -22,6 +22,9 @@ O, Z = V(0, 0, 0), V(0, 0, 1)
 
 from bought import motor  # noqa: E402
 from fits import M2, M3, THREAD_AL  # noqa: E402
+from bought import fasteners as FB  # noqa: E402
+
+FB_SCREW, FB_WASHER = "92095A177", "93475A210"      # fan-board screws: M3 x 5 button head, 18-8, and its washer (brief 10.45 item 2)
 from lib import Part, Profile, box, compound, cut_all, cylinder, fuse_all, polar_xy, ring, rot  # noqa: E402
 from params import P  # noqa: E402
 
@@ -275,10 +278,12 @@ def build(Pp=None):
     fs = []
     for a in ha:
         x, y = polar_xy(hr, a)
-        fs.append(M3.washer_solid(x, y, P["fb"]["z"][1] + P["contact_gap"]))
-        fs.append(M3.screw_solid("button", 5.0, x, y, P["fb"]["z"][1] + P["contact_gap"] + M3.washer[2] + P["contact_gap"], up=False))
-    parts.append(Part("BP-16", "fan-board-screws", "3 x M3 x 5 button head with washers through the fan board into the hat posts", "puck", "BOUGHT", "A2",
-                      shape=compound(fs), fixed_mass=3 * (M3.mass("button", 5.0) + 0.1), asm_step="B4", asm_with="fan", owner="puck", bought=True, qty=3))
+        # brief 10.45 item 2: exact bought parts from the catalogue (McMaster-Carr 92095A177 button head, washer 93475A210)
+        fs.append(FB.washer_solid(FB_WASHER, x, y, P["fb"]["z"][1] + P["contact_gap"]))
+        fs.append(FB.solid(FB_SCREW, x, y, P["fb"]["z"][1] + P["contact_gap"] + FB.WASHERS[FB_WASHER][2] + P["contact_gap"], up=False))
+    parts.append(Part("BP-16", "fan-board-screws", FB.title(FB_SCREW, 3) + " with " + FB.title(FB_WASHER, 3) + ", through the fan board into the hat posts", "puck", "BOUGHT",
+                      FB.material(FB_SCREW) + " (McMaster-Carr %s, washer %s)" % (FB_SCREW, FB_WASHER),
+                      shape=compound(fs), fixed_mass=3 * (FB.mass(FB_SCREW) + FB.mass(FB_WASHER)), asm_step="B4", asm_with="fan", owner="puck", bought=True, qty=3))
     rb_, zb1 = P["hat_boss"]
     sw, (sr0, sr1), sa = P["hat_lead_slot"]
     pad = cut_all(cylinder(rb_, zb1 + P["contact_gap"], P["fb"]["z"][0] - P["contact_gap"]),
