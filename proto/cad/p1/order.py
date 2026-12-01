@@ -21,6 +21,8 @@ REMARK_MJF = ("MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard fin
 REMARK_SHEET = "Laser cut to +-0.1, deburr all edges. Flat part, no countersinks, no bends%s. Material and thickness as listed."
 REMARK_SS = ("Stainless steel SUS304, no finish (as machined, clean, deburred; no plating, no blasting). Untoleranced sizes ISO "
              "2768-m; length +-0.05 as drawn. Plain bore, no thread.")
+GATE_MOTOR = ("Order only after the motors have arrived and passed the ruler check of the order guide (base holes 12 mm apart across a diagonal "
+              "pair? bell-face holes 5 mm apart? shaft stub 1.5 mm?): the hat, the hub cup and the wheel are drawn round the FlyFishRC Flash 2004.")
 GATE_G3 = "Order only after a pan-lid factory has confirmed the dome's section in writing (brief 10.9); ask for the quote before."
 
 JLC3DP, CNC, SHEET, GLASS = "JLC3DP (3D printing)", "JLCCNC machining", "JLCCNC sheet metal", "pan-lid glass factory (quote request)"
@@ -151,13 +153,13 @@ PARTS = [
      REMARK_AL % "black" + " Mask before anodising: motor seat, post tops, all threads. 3 x M3-6H BLIND: tap drill 2.5 flat-bottomed 4.2 deep, full thread "
      "3.7 deep; 0.9 of metal must stay under the hole (do not drill through the flange) (drawing issue B, 29 Nov 2026).",
      ["Look: three posts with clean threads; motor seat bare (masked); lead slot open.", "Try: the motor sits in the pocket and the four M2 x 4 screws "
-      "draw it up; an M3 x 5 runs into each post by hand."], ""),
+      "draw it up; an M3 x 5 runs into each post by hand."], GATE_MOTOR),
     ("M-FW03", "hub-cup", "Hub cup: bore 1.50 H7, flange with 3 x M2 through", CNC, "CNC turning and milling", "aluminium 6061-T6 bar dia 40", "black",
      "Type II anodise, NO bead blasting; bore and threads masked", 2, ["out/step/P1_M-FW03_hub-cup_r2.step", "drawings/P1_M-FW03_hub-cup_r2.pdf"],
      REMARK_AL % "black" + " Black so that no bright metal shows through the exhaust seam (drawing issue B, 29 Nov 2026). The recess dia 9 x 0.3 in the "
      "floor's top reaches the bore (no thin collar): the H7 length is the 0.9 of floor under it. Webs of 0.65 between the bore and the two dia 2.2 "
      "holes are intended (motor maker's screw spacing 5.0 and shaft 1.5). Mask the dia 1.50 H7 bore and the M2 threads. M2 tapping is required: if JLCCNC does not offer M2, do not order this part and tell the lead (an M2 nut does not fit under the flange: its flat meets the cup wall at r 15.0) [REVIEW R-6].",
-     ["Look: bore clean and round; six vents open.", "Try: it slides onto the motor's shaft stub and sits flat on the bell face."], ""),
+     ["Look: bore clean and round; six vents open.", "Try: it slides onto the motor's shaft stub and sits flat on the bell face."], GATE_MOTOR),
     ("M-FW05", "clamp-ring", "Wheel clamp ring with 3 solid pins and 3 countersinks", CNC, "CNC milling", "aluminium 6061-T6 plate 2 mm or bar",
      "black", "Type II anodise, NO bead blasting", 2, ["out/step/P1_M-FW05_clamp-ring_r2.step", "drawings/P1_M-FW05_clamp-ring_r2.pdf"],
      REMARK_AL % "black" + " Bore dia 28.4. The countersinks leave a 0.3 land to the outside edge: intended, please do not change (drawing issue B, 29 Nov 2026).",
@@ -189,6 +191,13 @@ PARTS = [
     ("M-F04", "plunger-plugs", "Plunger plugs (r4, new): pin dia 3.4 with 3 crush ribs to dia 4.2, head dia 5.2 x 1.0", JLC3DP, "MJF", "PA12", "black",
      "as printed", 6, ["out/step/P1_M-F04_plunger-plugs_r2.step"], REMARK_MJF + " Small parts (six pieces): the three ribs on each pin are intended.",
      ["Look: six small black plugs, each a disc with a short ribbed pin.", "Try: one presses into a plunger hole of the lower drum and needs a pick to come out."], ""),
+    ("M-F05", "screw-caps", "Screw caps (r4, new): disc dia 6.6 x 1.0 with three crush ribs to dia 7.4 and a chamfer groove for a knife tip; they close "
+     "the four column screw pockets under the lower drum's deck (brief 10.37 item 10, 10.42 item 2)", JLC3DP, "MJF", "PA12", "black", "as printed", 8,
+     ["out/step/P1_M-F05_screw-caps_r2.step"], REMARK_MJF + " Small parts (eight pieces, one file holds one cap): the three ribs on the rim are "
+     "intended (press fit): please do not remove or sand them. The flat face is the seen face (under the deck): no support marks on it.",
+     ["Look: eight small black discs, each with three thin ribs on its rim and a small groove at its edge.",
+      "Try (after the column screws are in): one presses into a column pocket of the lower drum with a thumb, sits flush with the deck's underside "
+      "(a fingernail across it feels no step) and does not fall out when the drum is turned over; a knife tip in the groove lifts it out."], ""),
     ("M-X10", "practice-block", "Practice block (r4, new): 20 x 15 x 10 with 2 M3 and 2 M2 insert holes and a plunger hole", JLC3DP, "MJF", "PA12", "black",
      "as printed", 2, ["out/step/P1_M-X10_practice-block_r2.step"], REMARK_MJF + " Print with the drum parts; holes free of powder.",
      ["Look: a small block with four blind holes on top and one through hole.", "Try: first M3 and M2 heat-set inserts set with the soldering iron; "
@@ -205,7 +214,7 @@ PARTS = [
       "to hand, fill LOCK and the arrow and wipe the face."], ""),
     ("M-FW02", "wheel", "Fan wheel: 11 backward-curved blades with shroud", JLC3DP, "MJF", "PA12", "black", "as printed (printed on its back plate)", 2,
      ["out/step/P1_M-FW02_wheel_r2.step"], REMARK_MJF + " Print standing on its back plate. Thin blades 1.2: please do not remove or thicken.",
-     ["Look: 11 blades all whole; shroud lip round and unbroken; six notches in the hub ring.", "Ruler: about 80 across."], ""),
+     ["Look: 11 blades all whole; shroud lip round and unbroken; six notches in the hub ring.", "Ruler: about 80 across."], GATE_MOTOR),
     ("M-G01", "head-base", "Head base (hidden but for its foot): foot dia 80 x 2.0 with a 0.5 capillary groove, rim wall, four keys with coned undersides, "
      "the latch bolt's guide with its printed spring tongue, four posts with M2 insert holes, pack ribs and stops, the USB-C port's closed shroud", JLC3DP,
      "MJF", "PA12", "black", "as printed", "2 (1 used, 1 spare: brief 10.35 item 7)", ["out/step/P1_M-G01_head-base_r2.step"],
@@ -312,11 +321,31 @@ TOOLS = [   # assembly aids of the lower lid (made, not bought; the brief puts n
 ]
 
 
+USED = {"M-S01": 4, "M-S02": 4, "M-C10": 3, "M-C11": 3, "M-F04": 3, "M-F05": 4, "M-X10": 0}   # pieces used in one lid where it is not 1
+USED_TXT = {"M-C10": "3 cartridges + 1 to practise on", "M-C11": "3 cartridges + 1 to practise on", "M-X10": "practice blocks: both are used up in practice"}
+
+
+def qty_text(pn, qty):
+    """Quantity cell: the number with what is used and what is spare (brief 10.21, LEAD_NOTES_release item 5)."""
+    if not isinstance(qty, int):
+        return qty
+    if pn in USED_TXT:
+        return "%d (%s)" % (qty, USED_TXT[pn])
+    u = USED.get(pn, 1)
+    return "%d (%d used, %d spare)" % (qty, u, qty - u)
+
+
 def _rev_text(pn, name):
     r = revision.rev(pn, name)
     k = "%s:%s" % (pn, name)
-    why = revision.R3_CHANGED.get(k) or revision.R3_NEW.get(k)
-    return ("**r3** (release of 29 Nov 2026: %s)" % why) if r == "r3" else "r2 (unchanged since release r2 of 28 Nov 2026: the same files)"
+    if r == "r4":
+        why = revision.R4_CHANGED.get(k) or revision.R4_NEW.get(k) or "changed in round r4"
+        new = k in revision.R4_NEW
+        return "**r4** (release of 1 Dec 2026, %s: %s)" % ("new part" if new else "changed", why)
+    if r == "r3":
+        why = revision.R3_CHANGED.get(k) or revision.R3_NEW.get(k)
+        return "r3 (unchanged in r4; changed in release r3 of 29 Nov 2026: %s): the same r3 files" % why
+    return "r2 (unchanged since release r2 of 28 Nov 2026: the same r2 files)"
 
 
 def sheet(pn, name, title, service, process, material, colour, finish, qty, files, remarks, arrival, gate):
@@ -324,9 +353,7 @@ def sheet(pn, name, title, service, process, material, colour, finish, qty, file
     L = ["# %s %s: order sheet" % (pn, name), "", title + ".", "",
          "| | |", "|---|---|", "| Revision | %s |" % _rev_text(pn, name),
          "| Service | %s |" % service, "| Process | %s |" % process, "| Material | %s |" % material, "| Colour | %s |" % colour,
-         "| Finish | %s |" % finish, "| Quantity | %s |" % (("%d (%s)" % (qty, "%d used, %d spare" % (4, qty - 4) if pn in ("M-S01", "M-S02") else
-                                                                        "1 used, %d spare" % (qty - 1) if pn != "M-C04" else "1 used, 3 spare"))
-                                                            if isinstance(qty, int) else qty),
+         "| Finish | %s |" % finish, "| Quantity | %s |" % qty_text(pn, qty),
          "| Files to upload | %s |" % ", ".join("`proto/cad/p1/%s`" % f if not f.startswith("docs/") else "`proto/%s`" % f for f in files)]
     if gate:
         L.append("| Gate | %s |" % gate)
@@ -334,7 +361,8 @@ def sheet(pn, name, title, service, process, material, colour, finish, qty, file
     L += ["- " + a for a in arrival]
     if pn in HOME_PRINT:
         L += ["", "## Or print it at home (FDM)", ""] + ["- " + revision.fix_names(a) for a in HOME_PRINT[pn]]
-    L += ["", "Source: drawing and STEP above; PART_LIST.md; brief 10.12 (simplified design); brief 10.14 (appearance)."]
+    L += ["", "Source: drawing (machined and sheet parts) and STEP above; `proto/cad/p1/PART_LIST.md`; brief 10.12 (simplified design), 10.14 "
+          "(appearance) and 10.15 to 10.45 (round r4); `proto/docs/r4/RELEASE_r4.md`. Sheet written by `proto/cad/p1/order.py` (release r4, 1 Dec 2026)."]
     return "\n".join(L) + "\n"
 
 
@@ -362,10 +390,10 @@ def main():
     for f in os.listdir(OUT):
         if f.endswith(".md"):
             os.remove(os.path.join(OUT, f))
-    idx = ["# Order sheets: one per made part (release r3, 29 Nov 2026: simplified design of brief 10.12 with the appearance corrections of brief 10.14)", "",
-           "Rev r3 = the part changed or is new in release r3 (upload the _r3 files); r2 = unchanged since release r2 (its files keep _r2).", "",
+    idx = ["# Order sheets: one per made part (release r4, 1 Dec 2026: round r4, brief 10.15 to 10.45, on the simplified design of brief 10.12)", "",
+           "Rev r4 = the part changed or is new in release r4 (upload the _r4 files); r3 / r2 = unchanged since that release (its files keep their tag).", "",
            "Each sheet gives the service, process, material, colour, finish, quantity with spares, the files to upload, the remarks to paste and",
-           "what to look at on arrival by eye and ruler only. Nothing is ordered until `python3 checks.py` ends with 0 FAILED.",
+           "what to look at on arrival by eye and ruler only. Nothing is ordered before the gates of `proto/order/ORDER_GUIDE.md` are passed.",
            "Boards (head board M-E01, fan board M-E02) are ordered from JLCPCB with the files in `proto/pcb/` (the board job's order notes).", "",
            "| Part | Name | Rev | Service | Qty | Sheet |", "|---|---|---|---|---|---|"]
     n = {}

@@ -28,15 +28,17 @@ from lib import section_rz  # noqa: E402
 from params import P  # noqa: E402
 
 OUT = os.path.join(HERE, "drawings")
-DATE = "29 Nov 2026"
-ISSUE = "drawing issue B (brief 10.14 corrections)"
+DATE = "1 Dec 2026"
+ISSUE = "drawing issue C (release r4, brief 10.15 to 10.45)"
 
 
 def _issue(pn, name):
     """Title-block text: the part's release revision (revision.py) and the drawing issue."""
     import revision
     r = revision.rev(pn, name)
-    return "release r3 (part changed), drawing issue B" if r == "r3" else "release r3 (part unchanged since r2)"
+    if r == "r4":
+        return "release r4 (part changed or new in r4), drawing issue C"
+    return "release r4 (part unchanged since %s), drawing issue %s" % (r, "B" if r == "r3" else "A")
 REMARK_AL = "Anodise only (Type II), NO bead blasting. Please do not blast: thin walls and small threads. Colour: %s. Coating 8 to 15 um."
 GENERAL = ["Units mm. Sizes without a tolerance: ISO 2768-m. Break every outside edge 0.2 to 0.3; inside corners R0.5 unless stated. Where a "
            "cutter's own radius decides a corner (deep pockets, undercut slots), that radius is in the STEP file and in the table.",
@@ -579,10 +581,13 @@ def _dname(pn, name, ext):
 
 
 def _drop_stale(path):
-    """A drawing written under its r3 name replaces the file of the same part under the r2 name."""
-    old = path.replace("_r3.", "_r2.")
-    if old != path and os.path.exists(old):
-        os.remove(old)
+    """A drawing written under its release name replaces the files of the same part under the older release names (r2, r3, r4)."""
+    for r in ("_r2.", "_r3.", "_r4."):
+        for cur in ("_r2.", "_r3.", "_r4."):
+            if cur in path:
+                old = path.replace(cur, r)
+                if old != path and os.path.exists(old):
+                    os.remove(old)
 
 
 def _step_name(p):
