@@ -1,24 +1,25 @@
 # M-T01 drum-top: order sheet
 
-Drum top with the neck, a clean collar ring with two lobes holding 4 nuts in closed slots, column heads, pilasters; engraved LOCK and arrow.
+Drum top (r4) with the neck, a clean collar ring with two lobes (4 holes for M3 heat-set inserts), 4 round columns with insert holes, pilasters; engraved LOCK, arrow and index triangle.
 
 | | |
 |---|---|
+| Revision | **r4** (release of 1 Dec 2026, changed: closed round columns with M3 inserts; skin 1.8: outside raised 0.55 from r 31.5 to 36 (brief 10.36, 10.42); neck foot R3.5; collar lobes to z 30.8 with M3 inserts; index mark) |
 | Service | JLC3DP (3D printing) |
 | Process | MJF |
 | Material | PA12 |
 | Colour | black |
 | Finish | as printed |
 | Quantity | 2 (1 used, 1 spare) |
-| Files to upload | `P1_M-T01_drum-top_r2.step` |
+| Files to upload | `P1_M-T01_drum-top_r4.step` |
 
 ## Remarks to paste
 
-> MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. The four collar nut slots are entered from inside the neck's bore and are closed below and outside on purpose; LOCK and the arrow are engraved 0.45 deep with 0.8 strokes: please keep them.
+> MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. Eight blind holes dia 4.0 x 5.0 (four in the column ends, four from the collar's top) for heat-set inserts: free of powder, please do not ream. LOCK, the arrow and the small triangle are engraved 0.4-0.45 deep: please keep them.
 
 ## On arrival (by eye and ruler only; trying parts together by hand is allowed)
 
-- Look: top skin smooth and unbroken; LOCK and the arrow engraved, reading the right way from the side opposite the USB port; the collar a clean ring with two smooth lobes and no hole, pocket or cut-off boss seen from outside or from below; four column nut slots open; three crush ribs in the opening.
-- Try: an M3 nut slides into each column slot; from inside the neck's bore an M3 nut pushes into each of the four collar slots past a small click (two bumps) and stays there when the part is turned over. If the paint marker is to hand, fill LOCK and the arrow and wipe the face.
+- Look: top skin smooth and unbroken; LOCK and the arrow engraved, reading the right way from the side opposite the USB port; a small triangle near the edge; the collar a clean ring with two smooth lobes; four round columns underneath, each with a clean hole in its end; three crush ribs in the opening.
+- Try: a heat-set insert 94459A130 sits loosely on each of the eight holes before it is set (it must not drop in). If the paint marker is to hand, fill LOCK and the arrow and wipe the face.
 
-Source: drawing and STEP above; PART_LIST.md; brief 10.12 (simplified design); brief 10.14 (appearance).
+Source: drawing (machined and sheet parts) and STEP above; `proto/cad/p1/PART_LIST.md`; brief 10.12 (simplified design), 10.14 (appearance) and 10.15 to 10.45 (round r4); `proto/docs/r4/RELEASE_r4.md`. Sheet written by `proto/cad/p1/order.py` (release r4, 1 Dec 2026).

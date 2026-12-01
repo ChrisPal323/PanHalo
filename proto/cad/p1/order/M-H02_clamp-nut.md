@@ -4,7 +4,7 @@ Clamp nut: M87.6 x 1.5 internal, 3 L-slots, 3 lumps M3, 6 posts.
 
 | | |
 |---|---|
-| Revision | **r3** (release of 29 Nov 2026: L-slots as the keyseat cutter leaves them; spokes end on the ring's flat top; round-ended sight notches) |
+| Revision | r3 (unchanged in r4; changed in release r3 of 29 Nov 2026: L-slots as the keyseat cutter leaves them; spokes end on the ring's flat top; round-ended sight notches): the same r3 files |
 | Service | JLCCNC machining |
 | Process | CNC turning, milling from below, keyseat cutter |
 | Material | aluminium 6061-T6 bar |
@@ -23,4 +23,4 @@ Clamp nut: M87.6 x 1.5 internal, 3 L-slots, 3 lumps M3, 6 posts.
 - Look: three L-slots open and deburred; six posts straight; three sight notches on the lip.
 - Try: runs onto the hub by hand; the M3 x 6 set screw runs into each lump by hand.
 
-Source: drawing and STEP above; PART_LIST.md; brief 10.12 (simplified design); brief 10.14 (appearance).
+Source: drawing (machined and sheet parts) and STEP above; `proto/cad/p1/PART_LIST.md`; brief 10.12 (simplified design), 10.14 (appearance) and 10.15 to 10.45 (round r4); `proto/docs/r4/RELEASE_r4.md`. Sheet written by `proto/cad/p1/order.py` (release r4, 1 Dec 2026).

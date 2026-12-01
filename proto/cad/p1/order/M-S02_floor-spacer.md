@@ -4,7 +4,7 @@ Head-floor spacer dia 5.0 x 2.95, bore 3.2.
 
 | | |
 |---|---|
-| Revision | r2 (unchanged since release r2 of 28 Nov 2026: the same files) |
+| Revision | r2 (unchanged since release r2 of 28 Nov 2026: the same r2 files) |
 | Service | JLCCNC machining |
 | Process | CNC turning |
 | Material | stainless steel SUS304 (A2) |
@@ -23,4 +23,4 @@ Head-floor spacer dia 5.0 x 2.95, bore 3.2.
 - Ruler: about 3 long, about 5 across.
 - Try: it drops into a head-floor boss and sits just below the boss top (run a fingernail across: you feel the boss edge, not the spacer).
 
-Source: drawing and STEP above; PART_LIST.md; brief 10.12 (simplified design); brief 10.14 (appearance).
+Source: drawing (machined and sheet parts) and STEP above; `proto/cad/p1/PART_LIST.md`; brief 10.12 (simplified design), 10.14 (appearance) and 10.15 to 10.45 (round r4); `proto/docs/r4/RELEASE_r4.md`. Sheet written by `proto/cad/p1/order.py` (release r4, 1 Dec 2026).

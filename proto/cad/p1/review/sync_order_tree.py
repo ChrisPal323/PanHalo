@@ -123,7 +123,7 @@ def part_list_made():
     """Part numbers of the made parts and assembly aids in PART_LIST.md (its two made-part tables)."""
     txt = open(os.path.join(P1, "PART_LIST.md")).read()
     sec = txt.split("## Made parts", 1)[1].split("\n## ", 1)[0]
-    return [m.group(1) for m in re.finditer(r"^\| (M-[A-Z0-9]+) \|", sec, flags=re.M)]
+    return [m.group(1) for m in re.finditer(r"^\| (M-[A-Za-z0-9]+) \|", sec, flags=re.M)]
 
 
 def check(E, want):
@@ -171,10 +171,10 @@ def check(E, want):
     step_dir = os.path.join(P1, "out", "step")
     model_pns = set()
     for fn in os.listdir(step_dir):
-        m = re.match(r"P1_(M-[A-Z0-9]+)_(.+?)_r[234]\.step$", fn)
+        m = re.match(r"P1_(M-[A-Za-z0-9]+)_(.+?)_r[234]\.step$", fn)
         if m and ("%s:%s" % (m.group(1), m.group(2).split("_")[0])) not in VARIANTS:
             model_pns.add(m.group(1))
-    for pn in sorted(model_pns - set(pl)):
+    for pn in sorted(model_pns - set(pl) - set(RELEASED)):
         problems_missing.append("%s: STEP in out/step but not in PART_LIST.md (no order row)" % pn)
     # deleted parts (revision.R4_DELETED) must have no file anywhere in the tree
     for k in revision.REPLACED_ALL:
@@ -190,6 +190,76 @@ def check(E, want):
     return lines, problems_missing, problems_stale, pl
 
 
+FOLDER_TXT = {"JLCCNC": "JLCCNC", "JLC3DP": "JLC3DP", "sheet_metal": "JLCCNC sheet", "home_print": "home print"}
+
+
+def _block(text, name, body):
+    a = "<!-- BEGIN %s" % name
+    i = text.index(a)
+    i = text.index("-->", i) + 3
+    j = text.index("<!-- END %s -->" % name.split(" (")[0], i)
+    return text[:i] + "\n" + body.rstrip("\n") + "\n" + text[j:]
+
+
+def guide(E):
+    """The three generated blocks of proto/order/ORDER_GUIDE.md: the tree table, the parts table (section 1) and the arrival lines
+    (section 6), from order.py. The prose around them is written by hand and kept."""
+    gp = os.path.join(TREE, "ORDER_GUIDE.md")
+    s = open(gp).read()
+    rows = {r[0] + ":" + r[1]: r for r in order.PARTS}
+    for t in order.TOOLS:
+        f = order.tool_fields(*t)
+        rows[f[0] + ":" + f[1]] = f
+    okey = {"JLCCNC": 0, "JLC3DP": 1, "sheet_metal": 2, "home_print": 3}
+    body = sorted(E, key=lambda e: (okey[folder_of(e[2])], e[0].startswith("M-X"), e[0]))
+    T = ["| No. | Rev | Name | Service | Process | Material | Colour | Finish | Qty | Files (in `proto/order/`) | Remarks to paste (and gate) |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    g = rows["M-D01:glass-dome"]
+    T.append("| M-D01 | %s | %s | pan-lid glass factory | %s | %s | clear | %s | %s | `glass_dome/P1_glass_dome_RFQ.md`, `glass_dome/P1_M-D01_glass_dome.pdf`, `.dxf` | released: "
+             "the quote request as it stands (already sent) |" % (revision.rev("M-D01", "glass-dome"), g[2], g[4], g[5], g[7], g[8]))
+    T.append("| M-E01 | r4 | Head board (assembled) | JLCPCB | 4 layers, ENIG, assembled both sides | FR-4 | **white mask, black print** | - | 5 bare, 2 assembled | "
+             "`JLCPCB/head_board/` (gerbers, **`_bom_jlc_r4.csv`**, CPL) | section 5 |")
+    T.append("| M-E02 | r4 | Fan board (assembled) | JLCPCB | 4 layers, ENIG, assembled both sides | FR-4 TG170 | green mask | - | 5 bare, 2 assembled | "
+             "`JLCPCB/fan_board/` (gerbers, BOM, CPL) | section 5 |")
+    arr = {k: [] for k in okey}
+    for pn, name, service, files in body:
+        r = rows[pn + ":" + name]
+        folder = folder_of(service)
+        fl = ", ".join("`%s/%s`" % (folder, n) for n in [os.path.basename(f) for f in sources(pn, name, service, files)])
+        rem = r[10] + ((" **Gate: %s**" % r[12]) if r[12] else "")
+        T.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (pn, revision.rev(pn, name), r[2].replace("|", "/"), FOLDER_TXT[folder], r[4], r[5], r[6], r[7],
+                                                                        order.qty_text(pn, r[8]), fl, rem.replace("|", "/")))
+        arr[folder].append("- **%s %s** (%s): %s" % (pn, name, revision.rev(pn, name), " ".join(r[11])))
+    A = []
+    for folder, hdr in (("JLCCNC", "**Machined (JLCCNC)**"), ("JLC3DP", "**Printed (JLC3DP)**"), ("sheet_metal", "**Sheet (JLCCNC)**"),
+                        ("home_print", "**Home prints**")):
+        A += [hdr, ""] + arr[folder] + [""]
+    n = {f: [e for e in E if folder_of(e[2]) == f] for f in okey}
+    nfiles = {f: len(os.listdir(os.path.join(TREE, f))) if os.path.isdir(os.path.join(TREE, f)) else 0 for f in okey}
+    r4 = sorted({e[0] for e in E if revision.rev(e[0], e[1]) == "r4"})
+    tree = ["| Folder | What | Files |", "|---|---|---|",
+            "| `JLCPCB/head_board/` | Gerber archive, parts lists (**r4 list `_bom_jlc_r4.csv` to upload**, all 18 LEDs white; the released `_bom_jlc.csv` with amber "
+            "and red is the alternative), placement file (CPL), full parts list | %d |" % len(os.listdir(os.path.join(TREE, "JLCPCB", "head_board"))),
+            "| `JLCPCB/fan_board/` | the same for the fan board | %d |" % len(os.listdir(os.path.join(TREE, "JLCPCB", "fan_board"))),
+            "| `JLCPCB/SIMPLIFIED_BUILD.md` | what is placed, what plugs where, the board checklist | 1 |",
+            "| `JLCCNC/` | %d machined parts: STEP + drawing PDF + order sheet each | %d |" % (len(n["JLCCNC"]), nfiles["JLCCNC"]),
+            "| `JLC3DP/` | %d printed parts: STEP + order sheet each | %d |" % (len(n["JLC3DP"]), nfiles["JLC3DP"]),
+            "| `sheet_metal/` | %d laser-cut parts: DXF + drawing PDF + STEP + order sheet each | %d |" % (len(n["sheet_metal"]), nfiles["sheet_metal"]),
+            "| `home_print/` | %d parts you print at home: STEP + order sheet (settings) each | %d |" % (len(n["home_print"]), nfiles["home_print"]),
+            "| `glass_dome/` | the dome M-D01: drawing, DXF, quote request (released, unchanged) | %d |" % len(os.listdir(os.path.join(TREE, "glass_dome"))),
+            "| `PURCHASE_LIST.md`, `purchase_list.csv` | the bought parts (written together by `make_purchase_list.py`) | - |",
+            "",
+            "Counted against `cad/p1/PART_LIST.md` by `cad/p1/review/sync_order_tree.py`: %d made parts and assembly aids in the four folders, "
+            "plus the glass dome and the two boards. Changed or new in r4 (%d part numbers, upload their `_r4` files): %s. Deleted in r4 and "
+            "gone from the tree: the filter frame M-C04, the printed inlet sleeve, the button cap, the light arcs, the coring jig M-X04a/b. "
+            "`old/` and `resin_dome/` are kept for the record and are not ordered." % (len(E), len(r4), ", ".join(r4))]
+    s = _block(s, "tree (written by cad/p1/review/sync_order_tree.py)", "\n".join(tree))
+    s = _block(s, "parts table (written by cad/p1/review/sync_order_tree.py)", "\n".join(T))
+    s = _block(s, "arrival (written by cad/p1/review/sync_order_tree.py)", "\n".join(A))
+    open(gp, "w").write(s)
+    return len(T) - 2
+
+
 def main():
     write = "--check" not in sys.argv
     E = entries()
@@ -198,6 +268,8 @@ def main():
         print("copied or updated %d files; removed %d stale files%s" % (len(copied), len(removed), (": " + ", ".join(removed)) if removed else ""))
     for m in missing_src:
         print("  SOURCE MISSING: " + m)
+    if write:
+        print("ORDER_GUIDE.md: %d rows in the parts table" % guide(E))
     lines, miss, stale, pl = check(E, want)
     print("made parts in PART_LIST.md: %d (incl. assembly aids and the released glass and boards where listed)" % len(pl))
     print("\n".join(lines))

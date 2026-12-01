@@ -4,7 +4,7 @@ Nozzle ring 2.0 mm, acetal, 12 ribs.
 
 | | |
 |---|---|
-| Revision | **r3** (release of 29 Nov 2026: rib ends on the crest radius r 75.5) |
+| Revision | r3 (unchanged in r4; changed in release r3 of 29 Nov 2026: rib ends on the crest radius r 75.5): the same r3 files |
 | Service | JLCCNC machining |
 | Process | CNC turning and milling (plastic) |
 | Material | acetal copolymer POM-C |
@@ -23,4 +23,4 @@ Nozzle ring 2.0 mm, acetal, 12 ribs.
 - Look: 12 ribs all the same, lip edge unbroken all round; read the inspection report's rib heights (2.00 +-0.05).
 - Try: it snaps over the cap's land and turns freely.
 
-Source: drawing and STEP above; PART_LIST.md; brief 10.12 (simplified design); brief 10.14 (appearance).
+Source: drawing (machined and sheet parts) and STEP above; `proto/cad/p1/PART_LIST.md`; brief 10.12 (simplified design), 10.14 (appearance) and 10.15 to 10.45 (round r4); `proto/docs/r4/RELEASE_r4.md`. Sheet written by `proto/cad/p1/order.py` (release r4, 1 Dec 2026).

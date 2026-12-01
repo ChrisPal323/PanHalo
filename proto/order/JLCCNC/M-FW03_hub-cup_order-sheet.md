@@ -4,13 +4,15 @@ Hub cup: bore 1.50 H7, flange with 3 x M2 through.
 
 | | |
 |---|---|
+| Revision | r3 (unchanged in r4; changed in release r3 of 29 Nov 2026: recess dia 9 x 0.3 reaches the bore (no 0.01 collar); black anodise): the same r3 files |
 | Service | JLCCNC machining |
 | Process | CNC turning and milling |
 | Material | aluminium 6061-T6 bar dia 40 |
 | Colour | black |
 | Finish | Type II anodise, NO bead blasting; bore and threads masked |
 | Quantity | 2 (1 used, 1 spare) |
-| Files to upload | `P1_M-FW03_hub-cup_r2.step`, `P1_M-FW03_hub-cup_r2.pdf` |
+| Files to upload | `P1_M-FW03_hub-cup_r3.step`, `P1_M-FW03_hub-cup_r3.pdf` |
+| Gate | Order only after the motors have arrived and passed the ruler check of the order guide (base holes 12 mm apart across a diagonal pair? bell-face holes 5 mm apart? shaft stub 1.5 mm?): the hat, the hub cup and the wheel are drawn round the FlyFishRC Flash 2004. |
 
 ## Remarks to paste
 
@@ -21,4 +23,4 @@ Hub cup: bore 1.50 H7, flange with 3 x M2 through.
 - Look: bore clean and round; six vents open.
 - Try: it slides onto the motor's shaft stub and sits flat on the bell face.
 
-Source: drawing and STEP above; PART_LIST.md; brief 10.12 (simplified design); brief 10.14 (appearance).
+Source: drawing (machined and sheet parts) and STEP above; `proto/cad/p1/PART_LIST.md`; brief 10.12 (simplified design), 10.14 (appearance) and 10.15 to 10.45 (round r4); `proto/docs/r4/RELEASE_r4.md`. Sheet written by `proto/cad/p1/order.py` (release r4, 1 Dec 2026).
