@@ -228,3 +228,5 @@
 - 00:07 I-guides founder's guides: all five texts committed; pictures being rendered from one build (guide/img); next: look at each picture, link, final commit
 - 00:09 I-model integration: fasteners csv generator (part_list.py --fasteners), r4 close-up pictures (renders_simple.py, 25 views), r3->r4 change finder (review/integ_r4/find_changes.py); test build of rim+fan+boards: names and colours ok; waiting for F-joint/F-cart/F-head FINISHED lines
 - 00:11 F-cart corrections and documents: FINISHED. r4_checks_cart 79 rows, 2 FAILED (K12b/K12c flow with clean beads, lead to rule); round trip 0 FAILED; hand-over table and final numbers; PARTS_LID, INTERFACES, order rows, drawings M-C01/M-K01 issue C; STATUS
+- 00:12 LEAD: cartridge package closed (brief 10.41): rows K12b/K12c carry the ruled limits 14.30 and 15.10 cm2 and pass; the cap's 0.60 roof is accepted with the shop's confirmation
+- 00:13 F-joint corrections and documents: FINISHED. r4_checks_joint full run 101 rows 0 FAILED; round trip 0 FAILED; hand-over HANDOVER_joint.md section 9; lead to rule: F2 skin stress (8.9-16.4 MPa est.), F12 column screw from below (not changed)

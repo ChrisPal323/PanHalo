@@ -293,6 +293,6 @@ for these four and looked at (one page each). `order.py` was not run (it writes 
   J25a: the nearest point to the wheel is the r3 key and crush ribs at the opening (r 26.2, z 25.50): 1.400, r3's own figure; the row now
   states it and the skin (r3 relief) separately.
 - Quick run 2 after these two changes: 75 rows, 0 FAILED. STEP round trip of `puck_drum` re-run: 8 parts, 0 FAILED.
-- Full run 2: see the last lines of `out/r4_checks_joint.txt` (written when it ends; the result is also in the AGENT_LOG line of F-joint).
+- **Full run 2 (after both fixes): 101 rows, 0 FAILED** (J5 sweep 0.0122 mm3 at worst; J25a 1.400 overall at the r3 opening, 1.460 over the skin).
 - Keying J7/J8: set down only at 28-32 deg from locked; J10/J11: plunger 0.0875, ball 0.59 / 0.71; J6a-c controls hold; JN: 0 overlap
   with every part of the package's modules and the neighbours (allowed pairs listed in the rows).
