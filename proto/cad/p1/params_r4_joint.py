@@ -175,3 +175,13 @@ R4["spanner"] = dict(R4["spanner"], inner_cw=(-15.5, -12.5, -12.5))
 # J5 after the corrections: the R1.0 under the ring beam at each stop block met the lug's top corner once the lug's flank edges became R0.3
 # (F3): with the beam 0.40 over the lug tops the round there is R0.40 (it then ends level with the lug's top)
 R4["web_beam_R"] = 0.4
+
+# ---- brief 10.42 (1 December 2026), after the corrections:
+# (1) the drum top's skin is 1.8 again: the OUTSIDE is raised 0.55 (not 0.3) from the neck's foot (r 31.5) to r 36, out to nothing by
+#     r 38; the inside stays r3 over the fan wheel (10.36). (2) joint_check F12: the column screws become the low-head 92855A309
+#     (head 5.5 x 2.0, 2.0 mm key), which leaves 1.1 mm in each pocket's mouth for a black cap M-F05, flush with the deck's underside
+R4["neck_foot"]["raise"] = 0.55
+R4["col"] = dict(R4["col"],
+                 screw=dict(bp="BP-16", pn="92855A309", size="M3 x 8 low head", head=(5.5, 2.0), key=2.0,
+                            note="McMaster-Carr 18-8 stainless low-profile socket head screw [brief 10.42 item 2]"),
+                 cap=dict(pn="M-F05", core_d=6.6, t=1.0, rib_d=7.4, rib_w=1.0, n=3, rib_z0=0.35, gap_to_head=0.1))

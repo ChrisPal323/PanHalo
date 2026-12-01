@@ -296,3 +296,12 @@ for these four and looked at (one page each). `order.py` was not run (it writes 
 - **Full run 2 (after both fixes): 101 rows, 0 FAILED** (J5 sweep 0.0122 mm3 at worst; J25a 1.400 overall at the r3 opening, 1.460 over the skin).
 - Keying J7/J8: set down only at 28-32 deg from locked; J10/J11: plunger 0.0875, ball 0.59 / 0.71; J6a-c controls hold; JN: 0 overlap
   with every part of the package's modules and the neighbours (allowed pairs listed in the rows).
+
+## 10. Two late changes made by the lead (brief 10.42, 1 December 2026)
+
+| Point | What was done | Evidence |
+|---|---|---|
+| 9.4 item 1, the drum top's skin stress | `params_r4_joint.py`: `neck_foot["raise"]` 0.3 -> **0.55** (outside only; inside as r3). Skin 1.84 / 1.83 / 1.80 / 1.79 at r 31.5 / 33 / 35 / 36, run-out to r 38 | Probe on the solid (150 deg): top z 27.40 at r 31.5, 27.35 at r 36, 26.78 at r 38; inside z 25.56. Row JC-F2 (limit 1.78). Stress 6.5 to 12 MPa (est.) |
+| 9.4 item 2 / check F12, screw heads seen from below | Column screws BP-16 -> **92855A309** low head (head z 11.30 to 13.30); new part **M-F05 screw caps** (4 fitted, order 8): disc dia 6.6 x 1.0, three crush ribs to dia 7.4, z 10.20 to 11.20 (flush with the deck's underside) | `puck_drum.cap_solid`; rows J21 (head 1.1 under flush), JC-F12a to d (flush, 0.10 to the head, core covers head and flange, ribs 0.05 to 0.35 per side over the printing tolerance, 1.65 mm3 pressed in, 0 against screws and sleeves) |
+
+For the integration engineer: `part_style.py` needs `M-F05:screw-caps` (black PA12); `checks.py` ALLOWED needs the pair `M-F05:screw-caps` / `M-FW01:lower-drum` (crush ribs, as the plugs) and the key size of the column screws is 2.0 mm; `revision.py`: M-F05 new. For the order engineer: `order.py` row M-F05 (JLC3DP MJF PA12 black, 8 pieces); purchase list: 92855A309 (pack of 50) for the columns, 91292A112 only for the head's collar.

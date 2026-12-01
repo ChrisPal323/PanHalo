@@ -28,6 +28,13 @@ packages' final hand-over notes win where they say something newer. Rulings are 
    the head from above lit and unlit, the head's left side (the dia 2.0 release pinhole), the open USB port from five
    directions, the whole lid from below through the glass (no bright screw head: 10.37 item 10).
 
+## Late changes of brief 10.41 and 10.42 (1 December; they win over older text)
+
+- The four **column screws are the low-head 92855A309** (2.0 mm key), closed by four black caps **M-F05** (order 8). `checks.py` ALLOWED: `M-F05:screw-caps` with `M-FW01:lower-drum` (crush ribs). The collar screws stay 91292A112.
+- The drum top's outside is raised 0.55 mm near the neck (skin 1.8).
+- The cartridge's two plenum rows carry the ruled limits; the cap's 0.60 roof is a listed exception with a question to the shop.
+- Assembly guide: caps M-F05 go in after the column screws (thumb); a 2.0 mm hex key is needed for the column screws (add it to the tools and to the purchase list if no key set on the list has it).
+
 ## For the order-package engineer
 
 1. Pan silicone S1: **two sheets of opaque red food-grade silicone**, not the transparent sheet now on line 12 (10.30);

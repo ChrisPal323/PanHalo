@@ -302,6 +302,19 @@ def plug_solid(x, y):
     return pin.fuse(tip).fuse(cylinder(head[0] / 2, zb1, zb1 + 1.0, x, y)).clean()
 
 
+def cap_solid(x, y):
+    """M-F05 screw cap (brief 10.42 item 2, joint_check F12): a black disc that closes a column pocket's mouth under the low-head
+    screw, flush with the deck's underside: core dia 6.6 x 1.0 with three crush ribs to dia 7.4 in the dia 7.0 pocket (0.2 per side,
+    class R), the ribs starting above the mouth's 0.3 chamfer. Pressed in with a thumb; a knife tip in the chamfer groove takes it out."""
+    cp = J["col"]["cap"]
+    z0 = P["deck_z0_outer"]
+    cap = cylinder(cp["core_d"] / 2, z0, z0 + cp["t"], x, y)
+    for k in range(cp["n"]):
+        r = box(cp["core_d"] / 2 - 0.1, cp["rib_d"] / 2, -cp["rib_w"] / 2, cp["rib_w"] / 2, z0 + cp["rib_z0"], z0 + cp["t"])
+        cap = cap.fuse(r.rotate(O, Z, 60.0 + 120.0 * k).translate(V(x, y, 0)))
+    return cap.clean()
+
+
 def plunger_solids():
     """BP-72 ball spring plungers as bought (McMaster-Carr 85015A46, data UNCONFIRMED): body M4 (dia 4.0) x 9, slotted at its top
     end; ball dia 2.5. Set: the body's lower end 0.0875 over the tongue (one eighth of a turn back from touching); the ball where
@@ -442,6 +455,13 @@ def build(Pp=None):
     parts.append(Part("BP-16", "column-screws", F.title(c["screw"]["pn"], 4) + ", head sunk in the lower drum's pockets, on the sleeve flange", "puck", "BOUGHT",
                       F.material(c["screw"]["pn"]) + " (McMaster-Carr %s)" % c["screw"]["pn"], shape=compound(screws), fixed_mass=4 * F.mass(c["screw"]["pn"]),
                       asm_step="D5", asm_dir=(0, 0, 1), asm_with="drum", owner="puck", bought=True, qty=4))
+    caps = [cap_solid(*polar_xy(c["r"], ang)) for ang in c["angles"]]
+    parts.append(Part("M-F05", "screw-caps", "4 x black cap over a column screw's head: disc dia 6.6 x 1.0 with 3 crush ribs to dia 7.4 in the dia 7.0 pocket, "
+                      "flush with the deck's underside; pressed in by thumb, taken out with a knife tip in the mouth's chamfer groove",
+                      "puck", "MJF", "MJF PA12, black", shape=compound(caps), density=P["rho"]["PA12"], asm_step="D5", asm_dir=(0, 0, 1), asm_with="drum",
+                      owner="puck", qty=4, rules=dict(wall=1.0),
+                      notes="Order 8 (four fitted, four spare). Brief 10.37 item 10 and 10.42 item 2: hides the stainless screw heads from below through the glass; "
+                            "crush ribs 1.0 wide (class R), 0.2 per side nominal in the pocket's bore"))
     one = column_sleeve_local()
     return parts, dict(part_frame={"M-S01:column-sleeve": one}, rounds=rnotes, variants={"M-X10": practice_block()})
 

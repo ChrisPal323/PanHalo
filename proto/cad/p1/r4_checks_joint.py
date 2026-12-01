@@ -34,7 +34,7 @@ TOL = P["vol_tol"]          # 0.02 mm3
 MINE = ["lid_hub_nut", "puck_drum", "puck_top"]
 NEIGHBOURS = ["lid_glass", "lid_cartridge", "puck_fan", "puck_head"]
 MINEKEYS = {("M-H01", "hub"), ("G1", "hub-gasket"), ("M-FW01", "lower-drum"), ("M-F02", "pilot-sleeve"), ("BP-72", "ball-plungers"),
-            ("M-F04", "plunger-plugs"), ("M-S01", "column-sleeve"), ("BP-16", "column-screws"), ("M-T01", "drum-top"), ("BP-70", "column-inserts"),
+            ("M-F04", "plunger-plugs"), ("M-S01", "column-sleeve"), ("M-F05", "screw-caps"), ("BP-16", "column-screws"), ("M-T01", "drum-top"), ("BP-70", "column-inserts"),
             ("BP-70", "collar-inserts"), ("BP-57", "guard-ring")}
 ALLOWED = {frozenset(("M-T01:drum-top", "M-T02:hat")): "the drum top's three crush ribs (class R, 0.4 proud) on the hat's flange: as r3 (0.425 mm3)",
            frozenset(("BP-70:column-inserts", "M-T01:drum-top")): "heat-set insert melted into its hole (knurl OD 4.7 in a 4.0 hole)",
@@ -42,8 +42,9 @@ ALLOWED = {frozenset(("M-T01:drum-top", "M-T02:hat")): "the drum top's three cru
            frozenset(("BP-16:column-screws", "BP-70:column-inserts")): "screw in its insert (thread not drawn)",
            frozenset(("BP-16:collar-screws", "BP-70:collar-inserts")): "the head's collar screw in its insert (thread not drawn)",
            frozenset(("M-S01:column-sleeve", "M-FW01:lower-drum")): "crush ribs (class R) grip the sleeve barrels: 0.175-0.20 per side nominal (F1, brief 10.37 item 1)",
-           frozenset(("M-F04:plunger-plugs", "M-FW01:lower-drum")): "plug pin's crush ribs pressed into the plunger hole's threaded top (F4, brief 10.37 item 4)"}
-MOVING = ("M-FW01", "M-F02", "BP-72", "M-F04", "M-S01", "BP-16")      # moves with the lower drum
+           frozenset(("M-F04:plunger-plugs", "M-FW01:lower-drum")): "plug pin's crush ribs pressed into the plunger hole's threaded top (F4, brief 10.37 item 4)",
+           frozenset(("M-F05:screw-caps", "M-FW01:lower-drum")): "cap's crush ribs pressed into the column pocket's bore, 0.2 per side nominal (F12, brief 10.42 item 2)"}
+MOVING = ("M-FW01", "M-F02", "BP-72", "M-F04", "M-S01", "M-F05", "BP-16")      # moves with the lower drum
 
 
 def moved(s, phi=0.0, dz=0.0):
@@ -207,7 +208,27 @@ def run(quick=False, parts=None):
     ib_ = pn["BP-70"].shape.BoundingBox()
     R.add("J20a", "screw tip against the insert's end (z)", sb_.zmax - ib_.zmax, "0 or more (whole insert engaged)", sb_.zmax - ib_.zmax >= -0.01)
     R.add("J20b", "screw tip short of the hole's end z 23.5", 23.5 - sb_.zmax, "0.5 or more", 23.5 - sb_.zmax >= 0.5)
-    R.add("J21", "screw head under flush in its pocket (deck underside z 10.2 to head end)", sb_.zmin - P["deck_z0_outer"], "0.1 (head sunk)", abs(sb_.zmin - P["deck_z0_outer"] - 0.1) <= 0.01)
+    sunk_ = 3.1 - c["screw"]["head"][1]                                           # pocket: 3.1 from the flange's face to the deck's underside
+    R.add("J21", "screw head under flush in its pocket (deck underside z 10.2 to head end; low head 92855A309, brief 10.42)", sb_.zmin - P["deck_z0_outer"],
+          "%.1f (room for the cap M-F05)" % sunk_, abs(sb_.zmin - P["deck_z0_outer"] - sunk_) <= 0.01)
+    if "M-F05" in pn:
+        cp_ = c["cap"]
+        cb_ = pn["M-F05"].shape.BoundingBox()
+        R.add("JC-F12a", "caps M-F05: lower face on the deck's underside z 10.2 (flush) / gap from the cap's top to the screw head", "%.2f / %.2f" % (cb_.zmin - P["deck_z0_outer"], sb_.zmin - cb_.zmax),
+              "0.00 / 0.05 or more", abs(cb_.zmin - P["deck_z0_outer"]) <= 0.01 and sb_.zmin - cb_.zmax >= 0.05)
+        fl_ = c["sleeve"]["flange_d"]
+        R.add("JC-F12b", "caps M-F05 cover the metal: core dia against the screw head dia %.1f and the sleeve flange dia %.1f; ring gap to the pocket bore" % (c["screw"]["head"][0], fl_),
+              "%.1f / gap %.2f" % (cp_["core_d"], (c["pocket"][0] - cp_["core_d"]) / 2), "core >= head and flange; gap 0.25 or less",
+              cp_["core_d"] >= c["screw"]["head"][0] and cp_["core_d"] >= fl_ - 1e-6 and (c["pocket"][0] - cp_["core_d"]) / 2 <= 0.25,
+              "a ray through the ring gap meets the pocket's nylon floor outside the flange, not metal; ray test of joint_check F12 to be re-run in the final check")
+        vint_ = common_volume(pn["M-F05"].shape, drum)
+        tol_ = 0.3                                                                 # MJF +-0.3 on a diameter (as row JC-F1a)
+        ipn_ = (cp_["rib_d"] - c["pocket"][0]) / 2
+        R.add("JC-F12c", "caps M-F05: crush ribs dia %.1f in the pocket dia %.1f: interference per side nominal / at the worst printing sizes; pressed-in volume (4 caps)" % (cp_["rib_d"], c["pocket"][0]),
+              "%.2f / %.2f to %.2f; %.2f mm3" % (ipn_, ipn_ - tol_ / 2, ipn_ + tol_ / 2, vint_), "0.05 or more at the worst size; volume > 0 (they grip)",
+              ipn_ - tol_ / 2 >= 0.05 - 1e-9 and vint_ > 0.05)
+        vother_ = common_volume(pn["M-F05"].shape, pn["BP-16"].shape) + common_volume(pn["M-F05"].shape, pn["M-S01"].shape)
+        R.add("JC-F12d", "caps M-F05 against the screws and sleeves", vother_, "<= 0.02 mm3", vother_ <= TOL)
     cs = common_volume(pn["BP-16"].shape, drum) + common_volume(pn["M-S01"].shape, top) + common_volume(pn["BP-16"].shape, pn["M-S01"].shape) + common_volume(pn["BP-16"].shape, top)
     R.add("J21b", "screws and sleeves against the drum halves and each other (the sleeves' barrels in the crush ribs: row JC-F1)", cs, "<= 0.02 mm3", cs <= TOL)
     ins = F.get(c["insert"]["pn"])
@@ -336,7 +357,7 @@ def run(quick=False, parts=None):
         return R
 
     # ---------------------------------------------------------------- J5 sweep in 1 degree steps; J6 controls; J10b/J10c
-    mov = compound([by[k].shape for k in ("M-FW01:lower-drum", "M-F02:pilot-sleeve", "M-F04:plunger-plugs", "M-S01:column-sleeve", "BP-16:column-screws")])
+    mov = compound([by[k].shape for k in ("M-FW01:lower-drum", "M-F02:pilot-sleeve", "M-F04:plunger-plugs", "M-S01:column-sleeve", "M-F05:screw-caps", "BP-16:column-screws")])
     fixed = [("hub", hub), ("glass", glass), ("G1", g1), ("nut", nut)]
     if "M-C01" in pn:
         fixed.append(("cartridge cap", pn["M-C01"].shape))
@@ -539,9 +560,9 @@ def corrections_rows(R, pn, hub, drum, top, slv):
         iv = [i_ for i_ in probe_z(top, r_, 150.0, 20.0, 30.0)]
         sk_.append((r_, (iv[0][1] - iv[0][0]) if iv else -1))
     tmin = min(t for r_, t in sk_ if r_ <= 36.0)
-    R.add("JC-F2", "drum top's skin thickness r 31.5 / 33 / 35 / 36 / 37 / 38 (inside r3, top raised 0.3 to r 36, out to nothing by r 38)",
-          " / ".join("%.2f" % t for _, t in sk_), "r3 + 0.3 from the neck's foot to r 36 (brief 10.36)", tmin >= 1.5,
-          "skin stress under 50 N at the head's top (check's strip model scaled by (1.80 / %.2f)^2): %.1f to %.1f MPa (est.), limit 12: FOR THE LEAD" % (
+    R.add("JC-F2", "drum top's skin thickness r 31.5 / 33 / 35 / 36 / 37 / 38 (inside r3, top raised %.2f to r 36, out to nothing by r 38)" % J["neck_foot"].get("raise", 0.3),
+          " / ".join("%.2f" % t for _, t in sk_), "1.78 or more from the neck's foot to r 36 (brief 10.36, 10.42 item 1)", tmin >= 1.78,
+          "skin stress under 50 N at the head's top (check's strip model scaled by (1.80 / %.2f)^2): %.1f to %.1f MPa (est.), limit 12; the upper figure assumes the skin held only at the outer wall" % (
               tmin, 6.5 * (1.8 / tmin) ** 2, 12.0 * (1.8 / tmin) ** 2))
 
 
