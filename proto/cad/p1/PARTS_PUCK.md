@@ -18,9 +18,9 @@ Pictures before and after: `review/after_png/puck_before_*.png` and `puck_after_
   cap screws are black, flush, and sit in the same rhythm as the slits.
 - **The USB-C port is a clean rounded slot** wholly in the cap, centred on the socket, big enough for any standard plug, with a
   soft black TPU plug (M-G07) that sits flush, is held by a strap so it cannot be lost, and comes out with a fingernail.
-- **The drum top's collar is a clean ring** with two smooth lobes front and back. The four nuts for the head screws now slide in
-  from inside the neck and are hidden; nothing is cut off, no pocket is open, nothing hangs below. LOCK and its arrow are
-  engraved and read the right way from the cook's side.
+- **The drum top's neck is one clean round neck** under the head (brief 10.54 item 3): a plain cylinder dia 70.4, the same all
+  round, with one round at its foot; the four M3 inserts for the head are set from its top and hidden under the head. LOCK and its
+  arrow are engraved and read the right way from the cook's side; the index triangle is gone (10.54 item 4).
 
 ## Height (brief 10.1, 10.10 item 5, 10.14 item 6)
 
@@ -84,24 +84,32 @@ Flanged: barrel dia **5.00 0/-0.05** x 2.90, flange dia 6.6 x **0.80 +-0.03**, b
 deburred. Its flange lies on 0.40 of RTV108 under the pocket floor (z 14.5), its barrel is gripped by the lower drum's crush ribs and
 its top bears on the insert's face at z 17.0: the column screw clamps steel on brass only, even with the nylon printed 0.3 long. 0.43 g each.
 
-### M-T01 drum top with the neck (MJF PA12 black; order 2) - round r4
-Crowned skin 1.5 (clean), cap band and seam roof with the upper seam lip R0.3, neck dia 56 x 10, 4 pilasters, key 3.0, opening dia
-52.4 with 3 crush ribs, the r3 0.30 relief over the fan wheel (r 26.2-40.8, flat z 25.56: **inside as r3**, brief 10.36). r4: **four
-plain round columns dia 8.4** down to the joint face z 17.0 (0.3 chamfer) with blind holes dia 4.0 x 5.0 for the M3 heat-set inserts
-BP-70 (94459A130, set flush with the column ends) and dia 3.4 on to z 23.5 for the screw's tip; **neck foot R3.5** (it rises 3.2 and
-meets the neck where r3 did); **the top raised 0.3 from the neck's foot (r 31.5) to r 36, running out to nothing by r 38** (brief
-10.36: skin 1.54-1.59 there, 1.42 at r 37); **index triangle** 3 mm, 0.4 deep at 60 deg (over the hub's key block when the upper lid
-is set down at its entry angle). Nothing above z 37.0 changes. 28.8 g. Checked: J20-J22, J25, JC-F2, round trip.
-- **Collar (L-1, G-2, brief 10.14 item 3):** one clean ring r 35.2, 1.2 thick on the grip sides (underside z 35.8), running into
-  two smooth lobes front and back (bottom z 31.8, flat over |x| <= 20.5, S-blends to |x| = 27.5). R0.5 along the whole lower outer
-  edge and R1.0 at the neck, each in one chain; R0.4 on the top edge. Seen from outside or from below: a ring and two lobes, no
-  hole, pocket or cut-off boss.
-- **Collar inserts (r4, BP-70, 4 x M3 94459A130; R4_head.md rev B section 7, brief 10.31 item 6):** set from the collar's top (z
-  37.0) into blind holes dia 4.0 x 5.0; the lobes go down to z 30.8 so that 1.20 of nylon stays under each hole (2.25 round it). The
-  head's base is screwed into them from above. The r3 nut slots, bumps and dia 3.5 holes are deleted.
-- **Finger room under the head (grip sides +x, -x):** r4 (brief 10.28 item 5, 10.36): 8 high to r 31.5 and 5 or more to r 28.5,
-  less the 0.3 the raised top takes between r 31.5 and 36. Front and
-  back the lobes come down to z 31.8 (the grip sides are where the fingers go).
+### M-T01 drum top with the neck (MJF PA12 black; order 2) - round r4, neck after brief 10.54
+Crowned skin 1.5 (the r3 crown, clean), cap band and seam roof with the upper seam lip R0.3, 4 pilasters, key 3.0, opening dia
+52.4 with 3 crush ribs, the r3 0.30 relief over the fan wheel (r 26.2-40.8, flat z 25.56: **inside as r3**, brief 10.36; unchanged
+by 10.54, row JK-7 0.000 mm3). r4: **four plain round columns dia 8.4** down to the joint face z 17.0 (0.3 chamfer) with blind
+holes dia 4.0 x 5.0 for the M3 heat-set inserts BP-70 (94459A130, set flush with the column ends) and dia 3.4 on to z 23.5 for the
+screw's tip. Nothing above z 37.0 changes. 29.26 g (was 29.21). Checked: J20-J22, J25, JK-1 to JK-11, round trip.
+- **The neck (brief 10.54 item 3; replaces the collar ring with two lobes of 10.14 item 3):** ONE plain round neck dia 70.4 (r
+  35.2) from the crown up to the collar's top z 37.0, the same all round: R0.4 on the top edge, ONE R3.5 foot round into the crown
+  (it reaches r 38.7, under the head's foot r 40). No lobe, no S-blend, no step and no groove (row JK-1: r 35.200 at 108 places,
+  JK-2: only the cylinder and the two rounds). Hollowed for printing: the inner tube r 26.0-28.0 as before (bore dia 52.0, the
+  wires' way), an outer wall 2.2 (r 33.0-35.2), and between them a trench **open at the top** (the head's base covers it), floor
+  z 27.6 = 2.04 over the inside surface, R1.0 floor corners. No closed cavity (one shell).
+- **Collar inserts (BP-70, 4 x M3 94459A130; R4_head.md rev B section 7, brief 10.31 item 6):** set from the collar's top (z 37.0)
+  into blind holes dia 4.0 x 5.0 at (+-16.0, +-26.5), as before. Each hole sits in a solid round block (r 4.2 about its axis) that
+  joins the inner tube and the outer wall from z 30.8 to the top: 2.2 of nylon round each hole, 1.20 under it; the trench runs on
+  under each block. R0.5 where a block meets the walls and on its lower edge. The head's base is screwed into them from above.
+- **The head's seat:** the base M-G01 rests on the collar's top face z 37.0 on the inner tube's top, the outer wall's top and the
+  four blocks, all round (814 mm2 measured); the steel spacers M-S02 stand on the inserts' faces.
+- **Finger room under the head:** the head's foot (r 40, underside z 36.5) stands 4.8 outside the neck; 9.66 high at r 38 and
+  9.74 at r 40 (row JK-10). The fingers lift on the foot's ledge and the ribbed side, the same all round.
+- **The raised skin patch of 10.42 item 1 is removed** (the neck's foot is now at r 35.2): outside the neck the top is the r3
+  crown down to the foot round; skin 1.20-1.21 from r 38.7 to r 40.8 (over the relief), 1.50 beyond. Skin stress under 50 N at
+  the head's top 0.7 / 5.9 / 11.3 MPa (est., the check's strip model, strips held at r 43 / 51 / 61), limit 12.
+- **The index triangle is deleted** (brief 10.54 item 4). As committed before it was not engraved: its cutter stayed in the part as
+  a second shell, a triangular prism 2.0 proud at 60 deg (the "triangle artifact"). The upper lid is set down at one angle only;
+  LOCK and its arrow show the turn.
 - **LOCK and arrow (L-5, G-3):** engraved 0.45 deep (1.05 of skin left), single-line letters with 0.8 strokes (the letter shapes
   of the cartridge cap's LOCK), 4.0 tall, 1.1 apart, at 270 deg on r 46: they read left to right from the cook's side with
   their tops towards the head; the arrow under the word points clockwise, the way the drum turns to lock. Fill them with a white

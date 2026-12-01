@@ -222,13 +222,14 @@ PARTS = [
      "as printed", 2, ["out/step/P1_M-X10_practice-block_r2.step"], REMARK_MJF + " Print with the drum parts; holes free of powder.",
      ["Look: a small block with four blind holes on top and one through hole.", "Try: first M3 and M2 heat-set inserts set with the soldering iron; "
       "one ball plunger screwed into the through hole with a flat screwdriver."], ""),
-    ("M-T01", "drum-top", "Drum top (r4) with the neck, a clean collar ring with two lobes (4 holes for M3 heat-set inserts), 4 round columns with "
-     "insert holes, pilasters; engraved LOCK, arrow and index triangle", PRINT3D, "MJF", "HP-PA-12", BLACK_PA12,
+    ("M-T01", "drum-top", "Drum top (r4) with one clean round neck dia 70.4 (hollow: a groove open at the top and 4 solid blocks with holes for M3 "
+     "heat-set inserts), 4 round columns with insert holes, pilasters; engraved LOCK and arrow", PRINT3D, "MJF", "HP-PA-12", BLACK_PA12,
      "as printed", 2, ["out/step/P1_M-T01_drum-top_r2.step"], REMARK_MJF + " Eight blind holes dia 4.0 x 5.0 (four in the column ends, four from the "
-     "collar's top) for heat-set inserts: free of powder, please do not ream. LOCK, the arrow and the small triangle are engraved 0.4-0.45 deep: "
-     "please keep them.",
-     ["Look: top skin smooth and unbroken; LOCK and the arrow engraved, reading the right way from the side opposite the USB port; a small "
-      "triangle near the edge; the collar a clean ring with two smooth lobes; four round columns underneath, each with a clean hole in its end; "
+     "neck's top) for heat-set inserts: free of powder, please do not ream. The groove in the neck's top (5 wide, 9.4 deep) and the "
+     "short tunnels under the four blocks are meant: please clear all powder from them. LOCK and the arrow are engraved 0.45 deep: please keep them.",
+     ["Look: top skin smooth and unbroken; LOCK and the arrow engraved, reading the right way from the side opposite the USB port; no other "
+      "mark; the neck one plain round cylinder, the same all round, with a groove in its top and four solid blocks round the four holes; "
+      "no powder left in the groove or under the blocks; four round columns underneath, each with a clean hole in its end; "
       "three crush ribs in the opening.",
       "Try: a heat-set insert 94459A130 sits loosely on each of the eight holes before it is set (it must not drop in). If the paint marker is "
       "to hand, fill LOCK and the arrow and wipe the face."], ""),

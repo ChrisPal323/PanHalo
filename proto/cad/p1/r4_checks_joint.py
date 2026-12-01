@@ -80,6 +80,25 @@ def probe_r(shape, z, ang, r0=0.0, r1=80.0, d=0.02):
     return sorted(out)
 
 
+def line_z(shape, r, ang):
+    """z of every crossing of the solid's faces by the vertical line at (r, ang), sorted (line-surface intersection; steadier than a
+    thin pin on the crown's large torus)."""
+    from OCP.BRepIntCurveSurface import BRepIntCurveSurface_Inter
+    from OCP.gp import gp_Dir, gp_Lin, gp_Pnt
+    x, y = polar_xy(r, ang)
+    it = BRepIntCurveSurface_Inter()
+    it.Init(shape.wrapped, gp_Lin(gp_Pnt(x, y, 0.0), gp_Dir(0.0, 0.0, 1.0)), 1e-7)
+    zs = []
+    while it.More():
+        zs.append(it.Pnt().Z())
+        it.Next()
+    out = []
+    for z_ in sorted(zs):
+        if not out or z_ - out[-1] > 1e-6:
+            out.append(z_)
+    return out
+
+
 def free_balls():
     """The three balls as true spheres at full travel (0.8 proud of the body's end): the free, unloaded ball."""
     pl = J["plunger"]
@@ -586,16 +605,147 @@ def corrections_rows(R, pn, hub, drum, top, slv):
     xb = PD_.practice_block()
     R.add("JC-X10", "practice block M-X10 (brief 10.37 item 8): valid, one solid, mass", "%s, %d, %.2f g" % (xb.shape.isValid(), len(xb.shape.Solids()), xb.mass()),
           "valid, 1", xb.shape.isValid() and len(xb.shape.Solids()) == 1)
-    # F2: the drum top's skin, inside as r3 (brief 10.36): thickness from the neck's foot to r 38
-    sk_ = []
-    for r_ in (31.5, 33.0, 35.0, 36.0, 37.0, 38.0):
-        iv = [i_ for i_ in probe_z(top, r_, 150.0, 20.0, 30.0)]
-        sk_.append((r_, (iv[0][1] - iv[0][0]) if iv else -1))
-    tmin = min(t for r_, t in sk_ if r_ <= 36.0)
-    R.add("JC-F2", "drum top's skin thickness r 31.5 / 33 / 35 / 36 / 37 / 38 (inside r3, top raised %.2f to r 36, out to nothing by r 38)" % J["neck_foot"].get("raise", 0.3),
-          " / ".join("%.2f" % t for _, t in sk_), "1.78 or more from the neck's foot to r 36 (brief 10.36, 10.42 item 1)", tmin >= 1.78,
-          "skin stress under 50 N at the head's top (check's strip model scaled by (1.80 / %.2f)^2): %.1f to %.1f MPa (est.), limit 12; the upper figure assumes the skin held only at the outer wall" % (
-              tmin, 6.5 * (1.8 / tmin) ** 2, 12.0 * (1.8 / tmin) ** 2))
+    # F2 / brief 10.36 / 10.42 item 1: the raised skin patch (row JC-F2) is removed by brief 10.54 item 3: the neck_rows() below replace it
+    neck_rows(R, pn, top)
+
+
+# ==================================================================================================== brief 10.54 items 3 and 4: the drum top's neck
+NECK_REF = os.path.join(HERE, "review", "neck_ref", "M-T01_inside_before_10.54.brep")   # the inside region of M-T01 as committed before 10.54
+
+
+def neck_rows(R, pn, top):
+    """brief 10.54 items 3 and 4 on the solid: ONE clean round neck r 35.2 (no lobe, no step), hollowed (trench open at the top, four
+    insert blocks), one shell, the inside as before, the triangle gone. Rows JK-1 to JK-11 (they replace the rows of the lobes, the
+    collar's thin ring, the raised skin JC-F2 and the triangle)."""
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
+    import puck_top as PT
+    nk = J["neck"]
+    rc, zct = nk["r"], nk["top_z"]
+    rb, rt = nk["tube"]
+    r_wi = rc - nk["wall_t"]
+    axes = P["collar_nuts"][0]
+    blk = [math.degrees(math.atan2(y, x)) % 360.0 for x, y in axes]
+    # JK-1: one cylinder: the outside radius at 36 angles and three heights
+    rr = []
+    for z_ in (31.0, 33.5, 36.0):
+        for k in range(36):
+            iv = [i_ for i_ in probe_r(top, z_, 5.0 + 10.0 * k, 20.0, 45.0) if i_[1] > 30.0]
+            rr.append(max(i_[1] for i_ in iv) if iv else -1.0)
+    R.add("JK-1", "neck: outside radius at 36 angles x z 31.0 / 33.5 / 36.0 (one cylinder): least; most; spread", "%.3f; %.3f; %.3f" % (min(rr), max(rr), max(rr) - min(rr)),
+          "35.20 everywhere, spread 0.00 (brief 10.54 item 3)", abs(min(rr) - rc) <= 0.005 and abs(max(rr) - rc) <= 0.005)
+    # JK-2: no face on the neck's outside but the cylinder, the top round and the foot round between z 28 and 37
+    seen = []
+    for f in top.Faces():
+        bb = f.BoundingBox()
+        rmax = max(abs(bb.xmin), abs(bb.xmax), abs(bb.ymin), abs(bb.ymax))
+        if bb.zmax <= 28.0 or bb.zmin >= zct - 1e-3 or rmax < rc - 0.3 or rmax > rc + nk["foot_R"] + 0.1:
+            continue
+        ad = BRepAdaptor_Surface(f.wrapped)
+        gt = f.geomType()
+        rad = ad.Cylinder().Radius() if gt == "CYLINDER" else ad.Torus().MinorRadius() if gt == "TORUS" else -1.0
+        seen.append("%s %.2f" % (gt.lower(), rad))
+    want = sorted(["cylinder %.2f" % rc, "torus %.2f" % nk["top_R"], "torus %.2f" % nk["foot_R"]])
+    R.add("JK-2", "neck: faces of its outside between z 28 and 37 (no step, lobe, blend or groove)", ", ".join(sorted(seen)), ", ".join(want), sorted(seen) == want)
+    # JK-3: walls and floor between the blocks (0, 90, 180, 270 deg)
+    tw, ow, fl = [], [], []
+    for a_ in (0.0, 90.0, 180.0, 270.0):
+        iv = probe_r(top, 34.0, a_, 20.0, 45.0)
+        tw += [i_[1] - i_[0] for i_ in iv if i_[0] < rt < i_[1] + 0.01]
+        ow += [i_[1] - i_[0] for i_ in iv if i_[0] - 0.01 < r_wi < i_[1]]
+        hz = [z_ for z_ in line_z(top, 0.5 * (rt + r_wi), a_) if 20.0 < z_ < 40.0]
+        fl += [hz[1] - hz[0]] if len(hz) >= 2 and abs(hz[0] - PT.SKIN_RELIEF[2]) < 1e-3 else [-1.0]
+    R.add("JK-3", "neck between the blocks: inner tube; outer wall (z 34); trench floor over the inside surface z 25.56 (r 30.5) - least of 4",
+          "%.2f; %.2f; %.2f" % (min(tw or [-1]), min(ow or [-1]), min(fl)), "2.00; 2.0 to 2.5; 2.0 or more (brief 10.54 item 3)",
+          min(tw or [-1]) >= 2.0 - 0.005 and 2.0 - 0.005 <= min(ow or [-1]) <= 2.5 and min(fl) >= 2.0 - 0.005)
+    # JK-4: trench open at the top between the blocks (no closed top ring)
+    slab = ring(rt + 0.05, r_wi - 0.05, zct - 0.1, zct - 0.05)
+    for a_ in blk:
+        slab = slab.cut(cylinder(nk["block_r"] + nk["block_R"] + 0.3, zct - 1.0, zct + 1.0, *polar_xy(math.hypot(*axes[0]), a_)))
+    solid_in = common_volume(top, slab)
+    R.add("JK-4", "trench open at the top between the blocks: nylon in a thin layer z 36.90-36.95 over the trench (mm3)", solid_in, "0 (open; the head's base covers it)", solid_in <= TOL)
+    # JK-5: nylon round and under each collar insert hole
+    ci = J["collar_inserts"]
+    hd, hdep = ci["hole"]
+    void, under = [], []
+    for x, y in axes:
+        shell_ = cylinder(hd / 2 + 2.2, zct - hdep, zct - 0.5, x, y).cut(cylinder(hd / 2, zct - hdep - 1, zct, x, y))
+        void.append(shell_.Volume() - common_volume(top, shell_))
+        hz = [z_ for z_ in line_z(top, math.hypot(x, y), math.degrees(math.atan2(y, x))) if 29.0 < z_ < zct - hdep + 0.01]
+        under.append((hz[-1] - hz[-2]) if len(hz) >= 2 and abs(hz[-1] - (zct - hdep)) < 1e-3 else -1.0)
+    R.add("JK-5", "collar insert holes dia 4.0 x 5.0: air within 2.2 round each hole (z 32.0-36.5, under the top round), most of 4; nylon under each hole, least of 4",
+          "%.3f mm3; %.2f" % (max(void), min(under)), "0 (2.2 or more all round); 1.20 or more", max(void) <= TOL and min(under) >= 1.2 - 0.005,
+          "under the R0.4 top edge round the outward wall is 1.84 at the very top (as before)")
+    # JK-6: one solid, one shell (no closed cavity)
+    R.add("JK-6", "drum top: valid; solids; shells (one shell = no closed cavity)", "%s; %d; %d" % (top.isValid(), len(top.Solids()), len(top.Shells())), "True; 1; 1",
+          top.isValid() and len(top.Solids()) == 1 and len(top.Shells()) == 1)
+    # JK-7: the inside as committed before 10.54 (the r3 relief over the wheel, columns, ribs, key, pilasters)
+    if os.path.exists(NECK_REF):
+        ref = cq.Shape.importBrep(NECK_REF)
+        reg = cylinder(70.0, 10.0, 26.0).fuse(cylinder(25.99, 25.9, 40.0))
+        now = top.intersect(reg)
+        d1, d2 = now.cut(ref).Volume(), ref.cut(now).Volume()
+        R.add("JK-7", "inside unchanged: (region z < 26.0, and the bore r < 25.99) now minus before; before minus now (mm3)", "%.3f; %.3f" % (d1, d2), "0.000; 0.000",
+              d1 <= 1e-3 and d2 <= 1e-3, "reference: review/neck_ref/M-T01_inside_before_10.54.brep (the part as committed at c74b8b3); row J25a (wheel) needs the full run")
+    else:
+        R.add("JK-7", "inside unchanged: reference file missing", "-", "0.000", False, NECK_REF)
+    # JK-8: the triangle is gone: the top at its place is the plain crown
+    (ccx, ccz), crr = PT.crown_circle()
+    dz = []
+    nh = []
+    for r_, a_ in ((55.0, 59.3), (55.0, 60.0), (55.0, 60.7), (55.5, 60.0), (56.0, 60.0), (56.5, 60.0)):
+        hz = [z_ for z_ in line_z(top, r_, a_) if 24.0 < z_ < 32.0]
+        nh.append(len(hz))
+        dz.append(abs(hz[-1] - (ccz + sqrt(crr * crr - (r_ - ccx) ** 2))) if hz else 9.0)
+    R.add("JK-8", "index triangle deleted: at its place (r 55.0-56.5, 59.3-60.7 deg) the top against the r3 crown, worst (mm); crossings of the skin per line",
+          "%.4f; %s" % (max(dz), "/".join(str(n_) for n_ in nh)), "0.000; 2 each (underside and top only)", max(dz) <= 0.002 and all(n_ == 2 for n_ in nh),
+          "as committed before 10.54 a line there crossed 4 faces: the triangle's cutter was left in the part as a second shell standing 2.0 proud, the glitch the founder saw")
+    # JK-9: the crown outside the neck is r3's (no raised patch), and the skin there
+    sk, cz = [], []
+    for r_ in (39.0, 40.0, 42.0, 45.0):
+        hz = [z_ for z_ in line_z(top, r_, 0.0) if 24.0 < z_ < 30.0]
+        sk.append(hz[-1] - hz[-2] if len(hz) >= 2 else -1.0)
+        cz.append(abs(hz[-1] - (ccz + sqrt(crr * crr - (r_ - ccx) ** 2))) if hz else 9.0)
+    t_min = min(sk[:2])
+    sb = [6.0 * m_ / t_min ** 2 for m_ in neck_strip_moments()]
+    R.add("JK-9", "skin outside the neck: top against the r3 crown, worst; thickness at r 39 / 40 / 42 / 45 (0 deg)", "%.3f; %s" % (max(cz), " / ".join("%.2f" % s for s in sk)),
+          "0.000; 1.0 or more (MJF wall)", max(cz) <= 0.002 and min(sk) >= 1.0,
+          "skin stress under 50 N at the head's top, strip model of joint_check.md with the neck's foot at r %.1f, at the foot round's end (r %.1f, skin %.2f): %s MPa for strips held at r 43 / 51 / 61 (est.), limit 12" % (
+              rc, rc + nk["foot_R"], t_min, " / ".join("%.1f" % s for s in sb)))
+    # JK-10: finger room under the head's foot (r 38 and r 40); the head's base on the solid when it is built
+    if "M-G01" in pn:
+        zf = []
+        for a_ in (0.0, 90.0, 180.0, 270.0):
+            for r_ in (38.0, 40.0 - 0.3):
+                hz = [z_ for z_ in line_z(pn["M-G01"].shape, r_, a_) if 30.0 < z_ < 45.0]
+                zf.append(hz[0] if hz else 99.0)
+        z_foot, src_ = min(zf), "the head's base solid"
+    else:
+        z_foot, src_ = P["r4_head"]["foot_z"][0] if "r4_head" in P else 36.5, "params_r4_head foot_z (head not built in this run)"
+    fr = []
+    for r_ in (38.0, 40.0):
+        hz = [max(z_ for z_ in line_z(top, r_, a_) if 24.0 < z_ < 36.0) for a_ in (0.0, 90.0, 180.0, 270.0)]   # the drum top's highest point at r_
+        fr.append(z_foot - max(hz))
+    R.add("JK-10", "finger room: the head's foot underside to the drum top at r 38 / r 40", "%.2f / %.2f" % tuple(fr), "9.2 or more (brief 10.54 item 3: 9.7)", min(fr) >= 9.2,
+          "head's foot underside z %.2f from %s" % (z_foot, src_))
+    # JK-11: the foot round ends under the head's foot
+    R.add("JK-11", "foot round R%.1f: reaches out to r (under the head's foot, r 40)" % nk["foot_R"], PT.foot_round()[0][0], "40 or less", PT.foot_round()[0][0] <= 40.0)
+
+
+def neck_strip_moments(F_=50.0, z_top=54.6):
+    """The strip model of joint_check.md (docs/r4/check/joint/vj_measure.py strip_model) with the neck's foot at r 35.2: the line
+    moment in the skin (N mm/mm) at the end of the foot round (r 38.7), for radial strips held at r 43, 51 and 61 (est.)."""
+    import puck_top as PT
+    nk = J["neck"]
+    a = nk["r"]
+    z_root = PT.foot_round()[0][1]
+    x = nk["foot_R"]
+    out = []
+    for r_hold in (43.0, 51.0, 61.0):
+        L = r_hold - a
+        rat = (12 * a * a / L ** 3 + 6 * a / L ** 2) / (6 * a / L ** 2 + 4 / L)
+        m0 = F_ * (z_top - z_root) / (math.pi * a) / (1 + rat)          # at the root r 35.2
+        out.append(abs(m0 * (1.0 - rat * x / a)))                       # the strip's moment falls linearly by the shear: at r 38.7
+    return out
 
 
 def degrees_(rad):
