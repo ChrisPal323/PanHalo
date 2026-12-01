@@ -32,7 +32,7 @@ def fl(no, pn, what, usd_pack, key, check, packs=None, buy_note=""):
     n_packs = packs if packs is not None else (int(f["packs_to_buy"]) if f["packs_to_buy"].isdigit() else 1)
     need = "%d%s" % (use, (" + " + extra.split(":")[0] + " for the practice block M-X10") if extra else "")
     buy = "%d pack%s of %s%s" % (n_packs, "s" if n_packs > 1 else "", pack, buy_note)
-    return dict(no=no, part="**McMaster-Carr %s**: %s (%s; key %s)" % (pn, what, f["where_used"], key), need=need, buy=buy,
+    return dict(no=no, part="**McMaster-Carr %s**: %s (%s; %s)" % (pn, what, f["where_used"], key), need=need, buy=buy,
                 usd=usd_pack * n_packs, est=True, main="[McMaster-Carr %s](%s), pack of %s" % (pn, mc(pn), pack),
                 conf="%s (from `cad/p1/out/fasteners_r4.csv`); price not seen (est.)" % f["confirmed"], alt="none (one supplier, brief 10.18 item 4)",
                 check=check, url=mc(pn), alt_url="", spec=f["description"])
@@ -88,14 +88,14 @@ def build():
     keep("3b")
     keep("4")
     # ------------------------------------------------------------------------------------------------ fasteners (McMaster-Carr)
-    L.append(fl("5a", "92125A128", "M3 x 8 flat head, 18-8 stainless, head 6.0 x 1.7", 10, "2.0", "Head flat, 90 deg; 8 mm overall on the ruler; runs into a top-ring boss by hand"))
-    L.append(fl("5b", "92855A309", "M3 x 8 low-profile socket head, 18-8 stainless, head 5.5 x 2.0", 12, "2.0", "Head clearly lower than line 5c's (2 mm against 3 mm)"))
-    L.append(fl("5c", "91292A112", "M3 x 8 socket head cap screw, 18-8 stainless, head 5.5 x 3.0", 10, "2.5", "8 mm under the head on the ruler"))
-    L.append(fl("5d", "92095A177", "M3 x 5 button head, 18-8 stainless (brief 10.45 item 2)", 9, "2.0", "Rounded head; 5 mm under the head"))
-    L.append(fl("5e", "93475A210", "M3 flat washer 3.2 x 7 x 0.5, 18-8 stainless", 5, "-", "7 mm across; an M3 screw passes"))
-    L.append(fl("5f", "92125A052", "M2 x 6 flat head, 18-8 stainless", 10, "1.3", "Head flat, about 4 mm across; 6 mm overall"))
-    L.append(fl("5g", "94459A130", "M3 brass heat-set insert, 4.3 mm long, for a 4.0 mm hole", 16, "tip 92160A227", "Brass, knurled; about 4.3 mm long; sits on a 4.0 hole of the practice block without dropping in"))
-    L.append(fl("5h", "94459A120", "M2 brass heat-set insert, 4.0 mm long, for a 3.3 mm hole (pack size UNCONFIRMED)", 16, "tip 92160A311", "Brass, knurled; about 4 mm long"))
+    L.append(fl("5a", "92125A128", "M3 x 8 flat head, 18-8 stainless, head 6.0 x 1.7", 10, "key 2.0", "Head flat, 90 deg; 8 mm overall on the ruler; runs into a top-ring boss by hand"))
+    L.append(fl("5b", "92855A309", "M3 x 8 low-profile socket head, 18-8 stainless, head 5.5 x 2.0", 12, "key 2.0", "Head clearly lower than line 5c's (2 mm against 3 mm)"))
+    L.append(fl("5c", "91292A112", "M3 x 8 socket head cap screw, 18-8 stainless, head 5.5 x 3.0", 10, "key 2.5", "8 mm under the head on the ruler"))
+    L.append(fl("5d", "92095A177", "M3 x 5 button head, 18-8 stainless (brief 10.45 item 2)", 9, "key 2.0", "Rounded head; 5 mm under the head"))
+    L.append(fl("5e", "93475A210", "M3 flat washer 3.2 x 7 x 0.5, 18-8 stainless", 5, "no key", "7 mm across; an M3 screw passes"))
+    L.append(fl("5f", "92125A052", "M2 x 6 flat head, 18-8 stainless", 10, "key 1.3", "Head flat, about 4 mm across; 6 mm overall"))
+    L.append(fl("5g", "94459A130", "M3 brass heat-set insert, 4.3 mm long, for a 4.0 mm hole", 16, "insert tip 92160A227", "Brass, knurled; about 4.3 mm long; sits on a 4.0 hole of the practice block without dropping in"))
+    L.append(fl("5h", "94459A120", "M2 brass heat-set insert, 4.0 mm long, for a 3.3 mm hole (pack size UNCONFIRMED)", 16, "insert tip 92160A311", "Brass, knurled; about 4 mm long"))
     f = FAST["85015A46"]
     L.append(dict(no="5i", part="**McMaster-Carr 85015A46**: ball-nose spring plunger M4 x 0.7, 9 mm long, 18-8, slotted (BP-72, twist-lock detent and down-stop; flat screwdriver)",
                   need="3", buy="3 pieces, or 1 pack if sold in packs (pack size UNCONFIRMED)", usd=24, est=True, main="[McMaster-Carr 85015A46](%s)" % mc("85015A46"),
