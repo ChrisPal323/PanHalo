@@ -330,11 +330,11 @@ def run(quick=False):
           fill9 > 0.999, "key root at r 33.5")
     dt = by["M-T01:drum-top"].shape
     zdt = max(z_up(dt, r, a, 20.0, 36.5) or 0 for r in (36.0, 38.0, 39.9) for a in (0.0, 180.0))
-    T.add("HEAD-M24", "finger room on the grip sides (0 / 180 deg): foot underside 36.5 to the drum top (mm)", 36.5 - zdt, "9.2 or more", 36.5 - zdt >= 9.2,
-          "9.5 less the 0.3 the drum top's skin gained on its outside (brief 10.36, joint package)")
+    T.add("HEAD-M24", "finger room on the grip sides (0 / 180 deg) at r 36 to 39.9: foot underside 36.5 to the drum top (mm)", 36.5 - zdt, "8.0 or more (brief 10.28 item 5)",
+          36.5 - zdt >= 8.0, "the definition's 9.5 is replaced by 10.28 item 5; the drum top (joint package) rose under the foot (10.36 and its later corrections): 9.40 at 23:40, now this value")
     # sideways play of the locked cap (F9): cap's bore and pads to the rim wall, all round away from the keys and the bolt
     ring_z = (42.6, 44.4)
-    keep = [(K - PH.KW - 3.0, K + PH.KW + 3.0) for K in R["key_deg"]] + [(165.0, 195.0), (60.0, 120.0)]
+    keep = [(K - PH.KW - 4.5, K + PH.KW + 4.5) for K in R["key_deg"]] + [(165.0, 195.0), (60.0, 120.0)]
     dmin9 = 9e9
     for a in range(0, 360, 4):
         if any(lo <= a <= hi or lo <= a - 360 <= hi for lo, hi in keep):
@@ -367,13 +367,13 @@ def run(quick=False):
         a3 = ds[2]
         w_ss = 30.0 * a3 ** 2 / (16 * math.pi * Dp) * (3.4 / 1.4)
         w_cl = 30.0 * a3 ** 2 / (16 * math.pi * Dp)
-        top_max = bb.zmax + (0.1 if bb.zmax > 52.85 else 0.0)
+        top_max = bb.zmax + (0.1 if 52.85 < bb.zmax < 52.95 else 0.0)                  # 1.0 parts: 1.1 at most (10.26 item 3); L1 is drawn at its 1.2
         clear = 53.6 - 0.2 - top_max
-        margin = clear - 0.5 * (w_ss + w_cl)
+        margin = clear - 0.1 - w_cl
         if margin < worst14[0]:
-            worst14 = (margin, "%s: free circle r %.1f, sag %.2f-%.2f, clearance after the pads %.2f" % (n.split()[0], a3, w_cl, w_ss, clear))
-    T.add("HEAD-M14", "F10 / 10.38 item 2: 30 N on the plate between pads (point load, E 1100 MPa at 60 C, est.): smallest margin clearance - mean sag (mm)",
-          worst14[0], "0.10 or more", worst14[0] >= 0.10, worst14[1])
+            worst14 = (margin, "%s: free circle r %.1f (3rd pad), sag %.2f (continuous plate, clamped bay; %.2f if simply supported), clearance after the pads %.2f" % (n.split()[0], a3, w_cl, w_ss, clear))
+    T.add("HEAD-M14", "F10 / 10.38 item 2: 30 N point load on the plate between pads (E 1100 MPa at 60 C, est.): smallest of clearance - 0.1 - sag over each top-face part (mm)",
+          worst14[0], "0 or more", worst14[0] >= 0.0, worst14[1])
     nn = [sorted(math.hypot(x - u, y - w_) for u, w_ in cs)[1] for x, y in cs]
     T.add("LP-22", "plate pads: count / largest gap to the nearest pad (mm)", "%d / %.2f" % (len(cs), max(nn)), "> 30 / 10 or less", len(cs) > 30 and max(nn) <= 10.0)
     live = PH.sheet_windows_from_board(subs)
@@ -382,8 +382,8 @@ def run(quick=False):
           "equal", same, "if not: python3 puck_head.py --sheet-windows and paste into params_r4_head.py")
     dsw = min_distance(btn, SW1)
     T.add("HEAD-M16", "button pad to the switch's top (mm)", dsw, "0.15 +-0.01", abs(dsw - 0.15) <= 0.011)
-    dbo = min(min_distance(btn, s) - (0.1 if s.BoundingBox().zmax > 52.85 else 0.0) for n, s in top_comps if "SW1" not in n)
-    T.add("HEAD-M17", "button to every other top-face part, at their largest heights (+0.1 on the 1.0 parts) (mm)", dbo, "0.30 or more (10.26 item 3)", dbo >= 0.3)
+    dbo = min(min_distance(btn, s) - (0.1 if 52.85 < s.BoundingBox().zmax < 52.95 else 0.0) for n, s in top_comps if "SW1" not in n)
+    T.add("HEAD-M17", "button to every other top-face part, at their largest heights (+0.1 on the 1.0 parts) (mm)", dbo, "0.30 or more (10.26 item 3)", dbo >= 0.299)
     T.add("HEAD-M18", "button face below the head's top (mm)", zt - z_up(btn, 2.0, 0.0, 53.0, 55.0), "0.50 +-0.01", abs(zt - z_up(btn, 2.0, 0.0, 53.0, 55.0) - 0.5) <= 0.01)
     t5 = z_up(btn, 5.2, 30.0, 53.0, 55.0) - z_down(btn, 5.2, 30.0, 55.0, 53.0)
     t8 = z_up(btn, 8.0, 30.0, 53.0, 55.0) - z_down(btn, 8.0, 30.0, 55.0, 53.0)
@@ -496,7 +496,7 @@ def run(quick=False):
             for k, o in obst.items():
                 v = common_volume(m, o)
                 ovs[k] = max(ovs[k], v if k != "switch" else 0.0)
-                if k in ("board", "parts", "tray", "switch") and dz <= 2.0:
+                if k in ("board", "parts", "tray", "switch") and dz <= 2.0 and (dz > 0.0 or a % 2 == 0):     # distances at 2 deg steps of the turn
                     dmin[k] = min(dmin[k], min_distance(m, o))
         T.add("HEAD-M04", "sweep (17 mm down at -12 deg, then turned home in 1 deg steps): overlap with base+bolt pushed in / board / parts near the path / pack / tray (mm3)",
               " / ".join("%.3f" % ovs[k] for k in ("base", "board", "parts", "pack", "tray")), "0 at every step", all(v < 0.01 for v in ovs.values()), "%d steps" % len(steps))

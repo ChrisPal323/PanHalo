@@ -201,7 +201,7 @@ all opened and looked at. Measuring scripts of this job were throw-away (scratch
 | HG-6 MAJOR: tongue slit 0.40 | Guide's back face at r 34.0 | HEAD-HG6: 0.60 |
 | HG-8 / F8: strap 0.34, flange 0.23 | Strap 0.6 and flange 0.45 as arcs bent to the cap's radius; flange top overlaps the stopper's round (no hairline) | HEAD-HG8: 0.46 / 0.46 / 0.61 |
 | HG-11 MAJOR: open cover two bodies | Strap runs out through the notch, stopper hangs upside down below the port | HEAD-HG11: 1 / 1; round trip of the open variant 0 FAILED; `head_fix_cover_open.png` |
-| F10 MAJOR (10.38 item 2): plate on nothing | Tray floor: perforated sheet 0.4 (r 13.0-34.6), 85 part windows 0.4 clear read from the board model, 107 pads dia 2.0 (r 14-33, 4 mm apart or more), tops 0.2 under the plate | HEAD-M15 0.20; LP-01 0.39; LP-21 85 = 85; LP-22 107 pads, largest gap 5.3; HEAD-M14 see 9.2; `head_fix_tray_pads.png` |
+| F10 MAJOR (10.38 item 2): plate on nothing | Tray floor: perforated sheet 0.4 (r 13.0-34.6), 85 part windows 0.4 clear read from the board model, 112 pads dia 2.0 (rings r 14-33 4 mm apart, plus one on each side of every part 0.9 tall or more), tops 0.2 under the plate | HEAD-M15 0.20; LP-01 0.39; LP-21 85 = 85; LP-22 112 pads, largest gap 5.2; HEAD-M14 +0.03 (9.2); `head_fix_tray_pads.png` |
 | 10.38 item 4: radii, segments' hold | Key root R0.5 (70 deg corner: lip top relieved from r 37.55 to 38.10); pocket corner R0.2; guide pocket R0.5 with 0.3 chamfers on the bolt; two crush ribs 0.1 on each end of each segment | HEAD-M25k 0.33 (R0.5 drawn); HEAD-M06 overlap 1.150, bearing 0.91 measured; HEAD-M07 0.012; LP-10 0.19 mm3 press; `head_fix_sec_key.png` |
 | F11b (10.38 item 6): supply wire in the cheek | The +x cheek starts at y 29.1: the wire's entry into J3 at (6.1, 28.15, 48.65) is fixed by J3, a wire of dia 1.7 cannot reach it past a cheek from y 28.0; `harness.py` unchanged | HEAD-F11b: 0 mm3, 0.104 |
 | F11c: cover touches the cap | Strap only inside the notch | HEAD-F11c: 0 / 0.020 |
@@ -222,9 +222,11 @@ all opened and looked at. Measuring scripts of this job were throw-away (scratch
    0.15 mm ring at the shell's rounded corners meet its underside beside the shell; all at abs(x) 3.6 or less (inside the 10 mm
    marker strip). Count: LP-16 (0.2 grid, full run). They pass the clearances the socket needs to slide into the window; closing
    them by shape means the shroud touching the shell. Lead: accept as hairlines under the marker, or rule a different slide.
-2. **HEAD-M14, the plate between pads under 30 N** (est., point load, E 1100 MPa at 60 C, clamped to simply supported): the worst
-   place is over the crowded strip y 24-30 (C7, U2, R12 ...), where no pad can stand; the row gives the margin. If it is short, the
-   remedy is a stiffer plate there (1.2) or the reserve aluminium disc of 10.31 item 5.
+2. **HEAD-M14, the plate between pads under 30 N** (est., point load, E 1100 MPa at 60 C): the worst place is over Q10 in the crowded
+   strip y 20-30, where no pad can stand within 7.0 mm (third pad): sag 0.27 as a clamped bay of the continuous plate (0.65 if it
+   were simply supported) against 0.40 of clearance after the pads' 0.2: 0.03 to spare over the 0.1 of 10.31 item 5. A finger
+   spreads the load, so the point load is the worst case. If the bench shows contact, the remedy is the reserve aluminium disc
+   (10.31 item 5) or a 1.2 plate.
 3. **Pocket corner R0.2, not R0.5.** The key tip leaves 0.35 to the pocket's back wall; R0.5 in that 70 deg corner runs 0.71 along
    the lip: the key's tip would have to end at r 38.4 (overlap 0.70, under the 0.8 of 10.31 item 1).
 4. **Bearing width of the keys:** 0.75 mm x 8 = 6.0 mm2 a key with the R0.5 root (lift 1.2 MPa -> 1.8 MPa, four keys, est.); the
@@ -237,11 +239,11 @@ all opened and looked at. Measuring scripts of this job were throw-away (scratch
 
 | Part | Mass (g) | Key sizes and clearances |
 |---|---|---|
-| M-G01 base (order 2) | 12.76 | foot 2.0 / 1.5 under the groove, lip 1.0; stop wall 3.4; tongue slit 0.6, preload 0.4; to J4's shell 0.05 (brow) / 0.15; to J3 0.30; finger room under the foot 9.40 |
+| M-G01 base (order 2) | 12.76 | foot 2.0 / 1.5 under the groove, lip 1.0; stop wall 3.4; tongue slit 0.6, preload 0.4; to J4's shell 0.05 (brow) / 0.15; to J3 0.30; finger room under the foot 9.15 (the drum top rose: 10.36; limit 8.0 of 10.28 item 5) |
 | M-G09 bolt (order 2) | 0.29 | flanks 0.150 to the slot, 0.136 to the guide; pushed in 1.6: 0.324 to the cap |
 | M-G02 cap | 8.97 | overlap 1.150, cone 20.0 deg, lip on key 0.012, skin 0.80; shadow line 0.50; 0.50 to the board's parts; pinhole 2.83 from the nearest groove |
 | M-G03 button | 0.30 | 0.15 over SW1; 0.30 to Q4/Q5/Q7 at 1.1; face 0.50 under the top |
-| M-G06 tray | 2.40 | 0.39 to the board's parts; pads 0.20 under the plate |
+| M-G06 tray | 2.42 | 0.39 to the board's parts; 112 pads 0.20 under the plate |
 | M-G08 segments (3) | 0.37 | 1.29 to parts, 0.30 to the tray; crush press 0.07 an end |
 | M-G07 cover | 0.16 | nothing inside r 38.5; plug body 0.40 clear |
 | M-G05 plate | 3.03 | dia 72.4, issue C drawing |
@@ -258,3 +260,12 @@ renamed "button", M-G06 renamed "light-tray"; `part_style.py` names and colours 
 (HG-13); one BP number per bought screw (HG-15: BP-59 and BP-16 also name fan screws); `params.py` the r4 head stack (F15);
 `export.py` writes the open cover variant (one body now). `order.py`, `puck_drawings.py` (M-G05 spec), `PARTS_PUCK.md` and
 `INTERFACES.md` were edited in this job (head rows only); `python3 order.py` was not run here.
+
+### 9.5 Check runs
+
+- `python3 r4_checks_head.py --quick` (00:48 UTC, final model): **84 rows, 0 FAILED** (ray grid 0.4: 22 750 lines, 0 to a part,
+  7 to the bare board = 0.031 %, all at abs(x) 3.6 or less).
+- HEAD-M24 now reads 9.15 (9.40 at 23:40): the drum top under the foot rose with the joint package's corrections (10.36); the row's
+  limit is 10.28 item 5's 8.0, which replaced the definition's 9.5.
+- Full run (with the sweep and the 0.2 grid): see `out/r4_checks_head.txt` and the line in `AGENT_LOG.md`.
+- STEP round trip `python3 review/r4_tools.py roundtrip puck_head`: 16 parts, 0 FAILED (00:48, 112-pad tray); open cover: 0 FAILED.

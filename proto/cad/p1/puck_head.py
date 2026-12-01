@@ -460,6 +460,21 @@ def sheet_and_pads(z0):
             x, y = r * cos(a), r * sin(a)
             if free(x, y) and all(hypot(x - u, y - v) >= 4.0 for u, v in centres):    # pads 4.0 apart or more, wherever the sheet is whole
                 centres.append((x, y))
+    # beside every tall part (0.9 high or more: L1, the transistors, U3) one pad on each side where the sheet is whole, so that the plate
+    # cannot sag onto it under a press (HEAD-M14)
+    for _, x0, x1, y0, y1, zt in X["sheet_windows"]:
+        if zt < 52.85:
+            continue
+        xc, yc = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            for k in range(0, 13):
+                d = 0.25 * k + pd / 2 + cl + 0.05
+                x = (x1 + d) if dx > 0 else (x0 - d) if dx < 0 else xc
+                y = (y1 + d) if dy > 0 else (y0 - d) if dy < 0 else yc
+                if free(x, y):
+                    if all(hypot(x - u, y - v) >= 2.5 for u, v in centres):
+                        centres.append((x, y))
+                    break
     pads = [cylinder(pd / 2, z0 + t - 0.01, ptop, x, y) for x, y in centres]
     return sheet, pads, centres
 

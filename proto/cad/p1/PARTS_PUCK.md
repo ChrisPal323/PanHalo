@@ -175,7 +175,7 @@ final assembly. 0.30 g.
 On the board's top face: hoop r 34.5-35.3, chamber walls and end walls, a 5.0 x 0.6 baffle before each of the 18 white LEDs (brief 10.35:
 evenness about 1.9 to 1 on the side segments and 2.9 to 1 on the front, est.), floor strips, four countersunk lugs for the M2 screws, and
 **a perforated floor sheet 0.4** inside the light ring (r 13.0-34.6) with a window 0.4 clear round each of the 85 parts on the board's top
-face (the list is read from the board model: row LP-21), carrying **107 pads dia 2.0** (r 14-33, 4 mm apart or more, none more than 5.3 mm from the next)
+face (the list is read from the board model: row LP-21), carrying **112 pads dia 2.0** (on rings r 14-33, 4 mm apart, plus one on each side of every part 0.9 mm tall or more where the sheet is whole)
 whose tops stand 0.2 under the cap's plate: the cap's press stop (10.38 item 2). Prints flat, sheet on the bed, no supports. 0.4 from every
 board part. 2.3 g.
 

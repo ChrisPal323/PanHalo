@@ -241,10 +241,10 @@ PARTS = [
       "Try: pressed into the cap's hole from above it snaps in and sits 0.5 under the top (a ruler across the top does not touch it); it takes a "
       "deliberate pull with a fingernail to come out (est. 3 to 8 N); pressed, it clicks once."], ""),
     ("M-G06", "light-tray", "Light tray: white PETG on the head board: hoop, chamber walls, a baffle before each of the 18 LEDs, a perforated floor "
-     "sheet 0.4 with 107 pads that stop the cap's plate, four countersunk lugs", "home print (FDM): not ordered", "FDM, any 0.4 nozzle printer",
+     "sheet 0.4 with 112 pads that stop the cap's plate, four countersunk lugs", "home print (FDM): not ordered", "FDM, any 0.4 nozzle printer",
      "PETG, white, opaque", "white", "as printed (floor sheet on the bed, no supports)", "1 (+1 spare)", ["out/step/P1_M-G06_light-tray_r2.step"],
      "Home print; see the printing notes below.",
-     ["Look: one piece; every window in the floor sheet open; 107 small pads standing; the baffles whole.",
+     ["Look: one piece; every window in the floor sheet open; 112 small pads standing; the baffles whole.",
       "Try: it lies flat on the head board with nothing of the board touching it; the four M2 flat-head screws sit flush in its lugs."], ""),
     ("M-G08", "window-segments", "Three identical window segments: white PETG bars that form the lit 45 deg chamfer in the cap's three slots, with crush "
      "ribs on their ends", "home print (FDM): not ordered", "FDM, any 0.4 nozzle printer", "PETG, white, opaque", "white",

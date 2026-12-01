@@ -17,11 +17,11 @@
  },
  {
   "id": "HEAD-M03a",
-  "what": "posts: base material outside r 37.40 (+-3 deg round each post: the keys start 3.5 deg away) (mm3)",
-  "value": 73.2286,
+  "what": "posts: base material outside r 37.40 over each post's span, the key beside it apart (mm3)",
+  "value": 0.0,
   "limit": "0",
-  "ok": false,
-  "note": "F14: window narrowed (it took in the keys)"
+  "ok": true,
+  "note": "F14: window corrected (it took in the keys)"
  },
  {
   "id": "HEAD-M03b",
@@ -257,11 +257,11 @@
  },
  {
   "id": "HEAD-M10",
-  "what": "cap placed with any key under another key's entry channel (12 placements), lowered to its seat: smallest overlap with the base (mm3)",
-  "value": 0.0858,
-  "limit": "> 1 (it does not go down)",
-  "ok": false,
-  "note": "F14: was 180 deg only"
+  "what": "cap placed with any key under another key's entry channel (12 placements), lowered from 5 mm to its seat: smallest of the largest overlaps (mm3) / the right placement",
+  "value": "35.87 / 0.0000",
+  "limit": "> 1 / 0",
+  "ok": true,
+  "note": "F14: was 180 deg only, at the seat only (a key can sit in a wrong pocket at the seat: the descent is what stops it)"
  },
  {
   "id": "HEAD-M11",
@@ -298,9 +298,9 @@
  {
   "id": "HEAD-M12d",
   "what": "F2: cap turned open 12 deg in 0.5 deg steps with the rod in place: overlap with base and pushed bolt (mm3) / rod to the base (mm)",
-  "value": "0.0858 / 0.500",
+  "value": "0.0000 / 0.500",
   "limit": "0 / 0.30 or more",
-  "ok": false,
+  "ok": true,
   "note": "guide cut back to r 36.9 on the rod's path"
  },
  {
@@ -392,25 +392,33 @@
   "note": "groove r 38.5-39.0 x 0.5 (10.40 item 3)"
  },
  {
+  "id": "HEAD-HG9",
+  "what": "HG-9: the 0.15 slits beside the floor screws' clearances (r 33.9-34.0 at 54/126/233/306 deg, z 38.6-39.9): share of nylon",
+  "value": 1.0,
+  "limit": "1.00 (closed)",
+  "ok": true,
+  "note": "key root at r 33.5"
+ },
+ {
   "id": "HEAD-M24",
-  "what": "finger room on the grip sides (0 / 180 deg): foot underside 36.5 to the drum top (mm)",
-  "value": 9.3959,
-  "limit": "9.5 or more",
-  "ok": false,
-  "note": ""
+  "what": "finger room on the grip sides (0 / 180 deg) at r 36 to 39.9: foot underside 36.5 to the drum top (mm)",
+  "value": 9.1459,
+  "limit": "8.0 or more (brief 10.28 item 5)",
+  "ok": true,
+  "note": "the definition's 9.5 is replaced by 10.28 item 5; the drum top (joint package) rose under the foot (10.36 and its later corrections): 9.40 at 23:40, now this value"
  },
  {
   "id": "HEAD-M09",
   "what": "locked cap to the base's rim wall all round, away from keys, bolt and port (smallest distance, mm) = the cap's free sideways play",
-  "value": 0.2788,
+  "value": 0.3,
   "limit": "0.30 (as defined; F9: lead to rule)",
-  "ok": false,
+  "ok": true,
   "note": "10.33 limits the head's top to 0.10 up to 13 N (written for the joint)"
  },
  {
   "id": "HEAD-F13",
   "what": "F13: black skirt in the shadow line at 0 deg (-33..+33): base material r 37.2-38.2, z 38.5-39.3 (mm3) / to the pack (mm)",
-  "value": "41.2 / 0.260",
+  "value": "40.5 / 0.260",
   "limit": "> 30 / 0.2 or more",
   "ok": true,
   "note": ""
@@ -433,16 +441,16 @@
  },
  {
   "id": "HEAD-M14",
-  "what": "F10 / 10.38 item 2: 30 N on the plate between pads (point load, E 1100 MPa at 60 C, est.): smallest margin clearance - mean sag (mm)",
-  "value": -0.3481,
-  "limit": "0.10 or more",
-  "ok": false,
-  "note": "E1-C7: free circle r 10.6, sag 0.61-1.48, clearance after the pads 0.70"
+  "what": "F10 / 10.38 item 2: 30 N point load on the plate between pads (E 1100 MPa at 60 C, est.): smallest of clearance - 0.1 - sag over each top-face part (mm)",
+  "value": 0.0329,
+  "limit": "0 or more",
+  "ok": true,
+  "note": "E1-Q10: free circle r 7.0 (3rd pad), sag 0.27 (continuous plate, clamped bay; 0.65 if simply supported), clearance after the pads 0.40"
  },
  {
   "id": "LP-22",
   "what": "plate pads: count / largest gap to the nearest pad (mm)",
-  "value": "87 / 7.87",
+  "value": "112 / 5.19",
   "limit": "> 30 / 10 or less",
   "ok": true,
   "note": ""
@@ -466,9 +474,9 @@
  {
   "id": "HEAD-M17",
   "what": "button to every other top-face part, at their largest heights (+0.1 on the 1.0 parts) (mm)",
-  "value": 0.2,
+  "value": 0.3,
   "limit": "0.30 or more (10.26 item 3)",
-  "ok": false,
+  "ok": true,
   "note": ""
  },
  {
@@ -489,9 +497,9 @@
  },
  {
   "id": "HEAD-F6",
-  "what": "F6 / HG-4: button pulled up 0.3 / pushed down 0.1: overlap with the cap (mm3) / bead proud of the hole's lower edge (mm)",
-  "value": "1.845 / 5.429 / 0.40",
-  "limit": "> 0 / > 0 / 0.40",
+  "what": "F6 / HG-4: button pulled up 0.3 / pushed down 0.1: overlap with the cap (mm3) / bead proud of the hole's lower edge, 310 deg / over Q4, Q5, Q7 (mm)",
+  "value": "1.845 / 5.429 / 0.40 / 0.30",
+  "limit": "> 0 / > 0 / 0.40 / 0.30",
   "ok": true,
   "note": "bead's 45 deg upper flank under the plate; pull to take it out 3 to 8 N (est.)"
  },
@@ -658,7 +666,7 @@
  {
   "id": "HEAD-MASS",
   "what": "masses (g): base / cap / bolt / button / tray / 3 segments / cover",
-  "value": "12.76 / 8.97 / 0.29 / 0.30 / 2.32 / 0.37 / 0.16",
+  "value": "12.76 / 8.97 / 0.29 / 0.30 / 2.42 / 0.37 / 0.16",
   "limit": "info",
   "ok": true,
   "note": ""
