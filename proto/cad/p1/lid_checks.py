@@ -400,8 +400,29 @@ def rim_rows(parts, derived, rep, by):
     seated = common_volume(probe, seat) / (0.5 * probe.Volume())
     vent = P["rim_vent"]
     open_frac = vent[0] * vent[1] / (2 * pi * 0.5 * (land0 + land1))
-    rep.add(c, "outer wall's top land (%.1f wide) under the top ring: share of the circumference that carries (the rest is the %d breather slots %.1f wide)" % (
-        land1 - land0, vent[0], vent[1]), seated, "", "= %.3f (1 less the slots)" % (1 - open_frac), ok=abs(seated - (1 - open_frac)) <= 0.004)
+    # r4 (full run 1 Dec, docs/r4/FULL_CHECKS_r4.md row 5; lead's ruling on that run): r3's requirement "1 less the slots" (0.962) did
+    # not know the 12 bays. Beside each boss the bay's top edges are broken 0.5 x 45 instead of 0.2, so over each bay (-1.10 to +6.65 mm
+    # from the screw's axis on r 148.15: 8.06 mm at r 151.35, plus two run-outs of about 0.5 deg) the outer wall's land is 0.40 wide
+    # instead of 0.70 [R4_rim rev B 2 and 3.1: "0.5 mm flat on the gland wall and 0.4 mm on the outer wall (elsewhere 0.8 and 0.7)";
+    # RIM-27 0.405]. Measured on the release r4 solid: 0.914 (slots 0.038, bays 0.048). HANDOVER_rim 7 had kept the row as "still valid".
+    LAND_SHARE_R4 = 0.914
+    rep.add(c, "outer wall's top land (%.1f wide) under the top ring: share of the circumference that carries (the rest: the %d breather slots %.1f wide, "
+               "%.3f, and the 12 bays' 0.5 x 45 top edges, %.3f, where the land is 0.40 wide)" % (land1 - land0, vent[0], vent[1], open_frac, 1 - open_frac - seated),
+            seated, "", "= %.3f +-0.004 (r4 figure: 1 less the slots less the bays' 0.5 edge break, R4_rim rev B 3.1; r3: %.3f)" % (LAND_SHARE_R4, 1 - open_frac),
+            ok=abs(seated - LAND_SHARE_R4) <= 0.004)
+    # the clamp on what carries (est.): the 12 screws at their largest tension (0.6 N m greased, r4_checks_rim RIM-33) on the hard-stop
+    # faces measured 0.01 to 0.03 under the plane (gland wall top, outer wall top, 12 stop webs)
+    import r4_checks_rim
+    F_max = r4_checks_rim._preload(P["r4_rim"]["torque_Nm"][2], 0.10, P["r4_rim"])
+    def stop_area(r0, r1):
+        return seat.intersect(rect_profile(r0, r1, zr - 0.03, zr - 0.01).revolve()).Volume() / 0.02
+    a_all = stop_area(120.0, 160.0)
+    a_out = stop_area(r_out - P["rim_outer_wall_t"] - 0.3, r_out + 0.5)                   # outer wall r 150.8-152.0 (the stop webs' ends at the wall within 0.3)
+    a_gl = stop_area(w0 - 0.4, w1 + 0.3)                                                   # gland wall r 144.3-145.5 (the same)
+    rep.add(c, "  clamp at the largest screw tension 12 x %.0f N on the hard stop (%.0f mm2: gland wall %.0f, outer wall %.0f, 12 stop webs %.0f): "
+               "mean pressure / outer wall land alone (upper bound) (est.)" % (F_max, a_all, a_gl, a_out, a_all - a_gl - a_out),
+            "%.1f / %.1f" % (12 * F_max / a_all, 12 * F_max / a_out), "MPa",
+            "info (est.): <= 92 (6061-T651 yield / 3); beside a boss 47 MPa (R4_rim 3.1, est.)", ok=12 * F_max / a_out <= 92.0)
     # r4: the row "share of the channel ... open: the 12 pockets and the 12 tap-drill holes" is deleted: no holes in the channel, bays over
     # pads (HANDOVER_rim 7); the bays and pads are measured by r4_checks_rim.
     ring_out = rect_profile(r_out + 0.001, r_out + 5.0, zw + P["rim_root_R"] + 0.2, zr + 1.9).revolve()
