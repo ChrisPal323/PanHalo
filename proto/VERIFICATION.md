@@ -1,53 +1,123 @@
-# P1 verification record (one page)
+# P1 verification record, release r4 (1 December 2026)
 
-28 November 2026. Simplified build, brief 10.12. Nothing has been built, quoted or measured yet.
+Release r4 = the redesign round of the founder's notes of 29 November (`HANDOFF.md` section 1), as ruled in
+`PROTO_BRIEF.md` 10.15 to 10.45. **Nothing of r4 has been built, quoted or measured.** Every check below is a check of the
+3D model, a calculation, or a search on the web. Part 1 says what was checked and how; part 2 is the list you work through
+**before you pay** for each order; part 3 says what only the real parts can prove.
 
-## What was checked, and how
+## 1. What was checked, and how
 
-| What | Kind of check | Result |
-|---|---|---|
-| Height, mass, clearances, fits, threads, walls and holes against JLC's rules, cable lengths and bends | Interference check in the 3D model (`cad/p1/checks.py`: every part pair, the wheel swept through a turn, the drum through its 30 deg lock turn, the button through its travel, key access for every screw) | 402 checks, 402 ok, 0 failed (`cad/p1/out/checks_p1.txt`). Height 127.6 mm nominal, 132.98 worst (limit 133.0). Mass 1,412 g with 3.0 mm glass |
-| The finished CAD package | Independent review, one reviewer (`cad/p1/review/REVIEW.md`) | 8 findings, all corrected (below); 6 open items |
-| The two boards | Independent review (`pcb/REVIEW.md`) and the release checks (DRC, ERC, JLC file checks) | No copper error found; head 44 pass, fan 43 pass, 0 fail. Gerber archives unchanged (SHA-256 in `pcb/SIMPLIFIED_BUILD.md`) |
-| Upper-lid design (fit; power, heat, air) | Two independent checks by calculation (`docs/review/P1_r2_check_fit.md`, `P1_r2_check_power.md`) | Corrected into the design |
-| Lower-lid design | Two independent checks (`docs/review/P1_r2_lid_check_A.md` with a small simulation of the silicone seals, `..._B.md`) | Corrected into the design (brief 10.9) |
-| Air flow, temperatures, gas hob | Simulation (CFD) and calculation (`analysis/cfd/`, `docs/P1_gas_thermal.md`) | Basis of the induction / electric-only rule |
-| Order tree | Count against `cad/p1/PART_LIST.md`; sheet-part holes and sizes against JLCCNC's rules (this job) | 36 parts, none missing a file; holes 2.4 to 3.6 mm, all within the rules |
+| What | Kind of check | Result | Where |
+|---|---|---|---|
+| Height | Model: highest point of any part, and the worst stack of tolerances (`cad/p1/checks.py` section 7) | 127.60 mm nominal; **132.80 mm worst case with the design glass** (limit 133.0, met); 133.53 mm with the most unfavourable glass (stated) | `docs/r4/RELEASE_r4.md` 1 |
+| Interference, sweeps, key access, walls, flow areas | Model checks: every part pair, the wheel's turn, the drum's lock turn, the cap's turn, the button's travel, key paths, and each package's own rows (`r4_checks_<package>.py`) | Quick run (00:33): 185 rows, 171 ok, 14 FAILED, each failure either accepted by a ruling or a finding ruled in brief 10.45. **The full run (with all sweeps) was still running when this page was written: its result is `cad/p1/out/checks_p1.txt`** | `docs/r4/RELEASE_r4.md` 2 |
+| Package checks | Rim, cartridge, twist-lock, head, boards: each checked by its own rows and by an independent engineer on the exported STEP files (`docs/r4/*_check.md`, `*_geometry_audit.md`) | Rim, cartridge, joint, boards closed; head: follow-up of brief 10.44 (crush lands, grip ring) running at release; export and checks are run once more by the lead | `docs/r4/HANDOVER_*.md` |
+| Export | Every part STEP and the assembly STEP read back; every solid valid; names and colours | 89 of 89 part STEPs ok; assembly 253 parts ok, only the glass see-through; zip 12.4 MB | `docs/r4/RELEASE_r4.md` 1 |
+| Fasteners | Count of every screw, insert, washer and plunger in the model, by McMaster-Carr number (`cad/p1/part_list.py --fasteners`) | 9 McMaster numbers + 4 sets without a number (the two stated exceptions of brief 10.23 item 4, 10.45 item 2) | `cad/p1/out/fasteners_r4.csv` |
+| Order tree | Script `cad/p1/review/sync_order_tree.py`: every made part of `cad/p1/PART_LIST.md` against the files in `order/`, stale files, made parts the model exports but the list lacks | The script's last line: "none missing, none stale" (run at the end of the order job; run it again after every export) | `order/STATUS.md` |
+| Drawings | Every machined and sheet part's drawing regenerated with the r4 title block; one page of each changed drawing opened and looked at | Done (`order/STATUS.md`). Found and fixed: the DXF of the hub spanner M-X06a held only the ring (no handle) and the nut key M-X06b's only the disc (no tongue), since r2: the drawing script now writes the whole flat outline | `cad/p1/drawings/` |
+| Purchase links | Web search for every line (1 December and R11 of 30 November). **No shop page could be opened from the machine that wrote the list** | Every line says what was seen in a search result; nothing is called confirmed that was only seen there | `order/PURCHASE_LIST.md` |
 
-## Found and corrected (most serious first)
+## 2. Check before you pay
 
-- Board review: reversed-pack protection fails with USB-C plugged in (F1): **accepted as a rule** (connect the battery only with USB unplugged, after a meter check). Speed signal on the chip's serial pin (F2): firmware rule.
-- CAD review R-1: the fan board's link plug (J5) and wire link (J3), without which the motor never runs, were missing: now modelled and in the assembly.
-- R-2: the battery's 70 mm wires could not reach the way the board was to be fitted: shorter route and a new fitting order (board tilted 60 deg). Still tight (O-2).
-- R-3: wheel 0.06 mm from the drum top at the worst stack: 0.30 mm relief added (now 0.30 mm).
-- R-4: coring jig and honeycomb carbon dropped; carbon is two 67 mm pad discs; MERV 13 media re-folded in the press.
-- R-5 to R-8: hat drawing corners, hub cup needs real M2 threads (no nut fall-back), key access checked, button cap checked with a ruler instead of calipers.
+Tick each line on the day you order. A line in **bold** stops that order if it fails.
 
-## Proven only by calculation or simulation (a real lid must confirm)
+### A. Every purchase link (before the bought parts are paid for)
 
-Air flow and fumes captured; the air-wash keeping the glass clear; every temperature (battery, boards, head, glass, seals); battery run time and current; the motor reaching speed with the printed wheel; the seals holding; the motor's screw patterns and thread depths (read from listings, not a maker's drawing); the battery's wire gauge; the driver capacitor, e-fuse and charger behaviour (datasheet checks below). Accepted limits (brief 10.11): cable wire rated 80 C (inspect after the first cook), foil tape 149 C.
+1. Open each main link of `order/PURCHASE_LIST.md`. Compare the page's title, the variant or size selected, the pack size and
+   the price with the line. If the page is dead, out of stock or different, use the alternate (also open it).
+2. **Open each McMaster-Carr page** (`https://www.mcmaster.com/<part number>/`, lines 5a to 5k and 8) and compare with the line
+   and with `cad/p1/bought/fasteners.py` (brief 10.23 item 6): thread and length; head diameter and height (M3 flat head 6.0 x
+   1.7; M3 low head 5.5 x 2.0; M3 socket head 5.5 x 3.0; M2 flat head about 4 x 1.2); key size; material 18-8 stainless; pack
+   size. Inserts: thread, length (4.3 mm M3, 4.0 mm M2) and **the hole size the page recommends (4.0 mm M3, 3.3 mm M2: the
+   printed holes are drawn to these)**. If a number does not match, stop and tell the lead; do not substitute.
+3. **Ball plunger 85015A46** (brief 10.32 item 6): read on its page the end force, the travel, the body length (9 mm drawn), the
+   thread (M4 x 0.7) and which end has the slot. **Do this before the printed parts are paid for**: the drum's plunger holes and
+   the twist torque (0.3 to 1.0 N m, est.) are designed round it. Send the numbers to the lead if they differ.
+4. Insert tips 92160A227 and 92160A311: the shank is 1/4 in (6.35 mm); your iron's tip socket must take it.
+5. Lines 6a to 6c (Accu, Aspen): the screw is countersunk 90 deg (6b, 6c), A2 stainless, the length as listed.
+6. Silicone sheets: line 12 is **red and opaque** and 500 x 500 mm (two sheets); line 11b is **black** and has **no adhesive
+   back**; line 10 is translucent; temperature 200 C or more on the page.
+7. Line 18 (Filtrete MPR 1900): the page or the box says MPR 1900 / MERV 13; no glass fibre named.
+8. Line 32 (hex keys): the size list on the page contains 1.3 mm.
 
-## Check before you pay
+### B. The motor (gate M, before the hat M-T02, hub cup M-FW03 and wheel M-FW02 are ordered)
 
-1. **Boards:** beep the six-wire cable; datasheet checks of `pcb/SIMPLIFIED_BUILD.md` section 6 (**F4/D4 e-fuse and D8 transistor pinouts stop the order if wrong**; F3/D3 may change one part number); every LCSC part number open on jlcpcb.com/parts, **matching its MPN and in stock on the day**; the **placement preview** (pin 1 of every chip, LED cathodes, no part on the left-out pads).
-2. **Glass:** a glass factory's **written confirmation of the dome section** before the six machined parts that follow the dome (M-D02, M-D05, M-H01, M-H02, M-C01, M-C02).
-3. **Motor in hand** before the hat M-T02, hub cup M-FW03 and wheel M-FW02: ruler check of the screw pattern (O-1).
-4. **JLCCNC answers "yes, we tap M2"** before the hub cup (O-5).
-5. **Battery:** read the Jauch datasheet for the wire gauge and length tolerance before buying (O-2).
-6. Bought parts: stock and the shop page on the day (`order/PURCHASE_LIST.md`; most lines are "not confirmed").
+- **FlyFishRC Flash 2004 (line 1):** two **opposite** base holes are 12 mm apart centre to centre (the hat is drawn for four
+  holes on a 12 mm circle, `cad/p1/bought/motor.py` base_pcd 12.0; neighbouring holes then read about 8.5 mm). If two
+  **neighbouring** holes read 12 mm (opposite about 17 mm), the pattern is larger: stop and tell the lead. The two bell-face
+  holes beside the shaft are about 5 mm apart.
+- **If the four-pack (line 1b) is bought, all three ruler checks of brief 10.25 must pass, or it is not used:** (a) the shaft
+  end that sticks out of the bell is 1.5 mm thick (the hub cup's bore); (b) the bell face has two threaded M2 holes 5 mm apart;
+  (c) the base has four M2 holes on a 12 mm square, read as the Flash's pattern: **opposite** holes 12 mm apart (UNCONFIRMED
+  reading of brief 10.25; the lead is asked). Then it is fitted with 1.0 mm of M2 washers (line 8) under the base and
+  M2 x 5 base screws (line 6b's alternate).
+- JLCCNC answers "yes, we tap M2" before the hub cup M-FW03 is ordered.
 
-## Not in the package yet
+### C. The boards (before JLCPCB is paid)
 
-- **The firmware for these two boards.** It is needed when the boards arrive (nothing can be powered or tested without it), not to order them. Its pins, addresses and rules are in `pcb/SIMPLIFIED_BUILD.md` section 8.
-- Any test of a real part. No shop quote.
+1. **Beep the six-wire cable Molex 0151340601** with the meter, cavity 1 to cavity 1 ... 6 to 6. If 1 beeps to 6 it is the
+   reversed kind: re-pin one plug with a needle (`pcb/SIMPLIFIED_BUILD.md` section 5); the boards stay as they are.
+2. Every LCSC number of the two uploaded parts lists open on jlcpcb.com/parts: the part matches the MPN in `*_bom_full.csv`
+   and is **in stock on the day**. Head board: the **r4 list** `P1_M-E01_head-board_bom_jlc_r4.csv` (18 x white LED C2290,
+   18 x C23140; no C72038, C2286 or C27592).
+3. Datasheet checks of `pcb/SIMPLIFIED_BUILD.md` section 6, as before: **F4/D4 e-fuse TPS259621 must not clamp below 9.5 V
+   with OVCSEL open; D8 transistor pinouts**: either one failing stops the order. F3/D3 (C24 at 3.3 V) may change one part
+   number. D1, D2, D6, D7, D12, D13 as listed. Head-board LEDs: the forward-voltage check of
+   `pcb/head_board/R4_PARTS_LIST_CHANGE.md` section 7 item 4 (UNCONFIRMED; if it fails, the firmware runs the 5 s boost lower).
+4. **White solder mask, black print** chosen on the head board's form (brief 10.31 item 7); green on the fan board.
+5. The placement preview: pin 1 of every chip, every LED's cathode, no part on the pads of left-out parts.
 
-## Verdict per order
+### D. The glass (gate G, before the six machined parts that follow the dome)
+
+- **A pan-lid glass factory's written confirmation of the dome's section** (`order/glass_dome/P1_glass_dome_RFQ.md`) before
+  M-D02, M-D05, M-H01, M-H02, M-C01 and M-C02 are ordered.
+
+### E. The light (gate L, before the head cap M-G02 is ordered)
+
+- The phone-torch bench test with the home-printed light tray and window segments (`docs/r4/R4_head_light_port.md` A6): no
+  point of light, no glow line along the band's upper edge, no light from the bridges or under the head.
+
+### F. The suppliers' answers
+
+- The questions of `order/ORDER_GUIDE.md` ("Questions to send with the quotes") answered in writing: above all the cap
+  M-C01's 0.60 mm roof (JLCCNC), the head cap's 0.80 mm skins and 0.55 mm lips (JLC3DP), M2 tapping (JLCCNC), the twelve-screw
+  circles dia 296.30 +-0.05 on both rim rings.
+
+## 3. Verified by model checks only (not built, not measured)
+
+Everything in release r4. In particular:
+
+- **The twist-lock:** its stiffness (0.10 mm or less at the head's top up to 13 N, 0.20 mm or less at 50 N, est.), the click
+  and the twist torque (0.3 to 1.0 N m) depend on the plunger's force, which is UNCONFIRMED until its page is read; the
+  first-fit checks of `docs/r4/R4_joint.md` 13.3 and 13.4 prove it on the real parts.
+- **The drum top's skin under a 50 N side push** (6.5 to 12 MPa, est.) and every other stress of brief 10.15.
+- **The heat-set inserts' hold** in their bosses (the M2 posts leave 0.82 mm of nylon: the practice block is the first check).
+- **The rim:** the blind threads in aluminium hot on gas (check the clamp after the first gas cook, brief 10.30 item 4).
+- **The light:** evenness about 1.9 to 1 on the sides and 2.9 to 1 at the front (est.); tuned on the first boards.
+- **The button's click** (about 2 to 3 N, est.) and its hold in the cap (est. 5 N to pull out).
+- **The filter cartridge:** the lip's grip (7 to 50 N of drag, est.), the media's pressure loss, the carbon's life (20 fan hours,
+  est.; under an hour of smell with the stop-gap pad), the media's softening (oven check of one pleated sample before use).
+- **Air flow, fumes captured, the air-wash, every temperature** (battery, boards, head, glass, seals): calculation and CFD of
+  earlier rounds, flow areas kept within 2 % by r4's rows. P1 with these cartridges is for **induction and electric hobs only**.
+- **Fit of the printed parts** (fits of 0.3 to 0.4 mm, crush ribs at 0.10 mm interference): the sanding remedies are in the guide.
+- **Every bought part's dimensions** were read in search results or listings, not from a part in hand or a maker's drawing.
+
+## 4. Not in the package yet
+
+- **The firmware** for the two boards (`firmware/REQUIREMENTS_r4.md` collects its rules). It is needed when the boards arrive,
+  not to order them. Nothing can be powered without it.
+- Any test of a real part; any shop quote.
+
+## 5. Verdict per order
 
 | Order | Verdict | What stands in the way |
 |---|---|---|
-| Glass dome (quote request) | **Send now** | Nothing. It is the longest lead and gates six machined parts |
-| Boards (JLCPCB) | **Ready to place after the pre-pay checks** | Cable beep, datasheet checks F4 and D8, LCSC stock, placement preview. Firmware is needed on arrival |
-| Printed parts (JLC3DP) | **Ready to place**, except the wheel M-FW02 | The wheel waits for the motor check (O-1) |
-| Sheet parts (JLCCNC) | **Ready to place** | Nothing (confirm on the form that 1.5 and 2.0 mm sheet is offered) |
-| Machined parts (JLCCNC) | **Not ready as one order.** M-C04, M-K01, M-FW05, M-G02, M-S01, M-S02 are ready now | M-T02 and M-FW03: motor check and the M2-tapping answer. M-D02, M-D05, M-H01, M-H02, M-C01, M-C02: the glass factory's written confirmation |
-| Bought parts | **Ready**, motor, battery and cables first | Battery: datasheet check O-2 |
+| Glass dome (quote request) | **Send now** (if not already sent) | Nothing. It gates six machined parts |
+| Bought parts | **Ready**: motor, battery and cables first; McMaster after list A | List A (every page opened) |
+| Boards (JLCPCB) | **Ready after list C** | Cable beep, datasheet checks F4 and D8, stock, white mask, placement preview |
+| Printed parts (JLC3DP) | **Ready after gates P and L** (except the wheel) | Plunger page read (P); light bench test (L) for the head cap; wheel waits for gate M |
+| Machined parts without a gate (JLCCNC) | **Ready**: M-K01, M-FW05, M-S01, M-S02, M-F02 | Nothing (send the questions with the quote) |
+| Sheet parts (JLCCNC) | **Ready** | Confirm on the form that 1.5 and 2.0 mm sheet is offered |
+| Hat, hub cup, wheel | After gate M (list B) | Motor in hand and its ruler checks; M2 tapping answer |
+| Rim rings, hub, nut, cap, nozzle ring | After gate G (list D) | The glass factory's written confirmation |

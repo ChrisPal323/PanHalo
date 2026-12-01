@@ -595,20 +595,43 @@ def _step_name(p):
     return revision.step_name(p.pn, p.name, p.variant)
 
 
+def full_flat(shape, wp2d=None):
+    """The whole flat outline of a sheet part for its DXF (release r4, order job): every planar face at the part's lowest z, fused
+    into one face with the seam edges removed. faces('<Z').val() kept only the FIRST of several bottom faces: the hub spanner's DXF
+    of r2 / r3 held the ring without its handle, the nut key's the disc without its tongue. The fused face's area times the
+    thickness is checked against the part's volume (0.5 %)."""
+    from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
+    bb = shape.BoundingBox()
+    fs = [f for f in shape.Faces() if f.geomType() == "PLANE" and abs(f.Center().z - bb.zmin) < 1e-4
+          and abs(f.normalAt().z) > 0.999]
+    if not fs:
+        return wp2d
+    face = fs[0] if len(fs) == 1 else fs[0].fuse(*fs[1:])
+    u = ShapeUpgrade_UnifySameDomain(face.wrapped, True, True, True)
+    u.Build()
+    faces = cq.Shape.cast(u.Shape()).Faces()
+    area = sum(f.Area() for f in faces)
+    t = bb.zlen
+    vol = shape.Volume()
+    if abs(area * t - vol) > 0.005 * vol:
+        print("  WARNING full_flat: area %.1f x thickness %.2f = %.1f, volume %.1f (a bent or stepped part?)" % (area, t, area * t, vol))
+    return cq.Workplane("XY").add(faces)
+
+
 def sheet_drawing(pn, prt, wp2d, notes):
     """Sheet part: the flat outline (DXF) and a PDF with the outline and its notes."""
     os.makedirs(OUT, exist_ok=True)
     dxf = os.path.join(OUT, _dname(pn, prt.name, "dxf"))
-    cq.exporters.export(wp2d, dxf, exportType="DXF")
-    _drop_stale(dxf)
-    fig = plt.figure(figsize=(16.54, 11.69))
-    fig.text(0.01, 0.985, "%s  %s" % (pn, prt.title), fontsize=10, weight="bold", va="top")
-    ax = fig.add_axes([0.02, 0.18, 0.62, 0.76])
     if pn == "M-X06b":                                     # the bent key: draw its flat pattern
         import lid_tools
         shape = lid_tools.nut_key(False)[0]
     else:
         shape = prt.shape
+    cq.exporters.export(full_flat(shape, wp2d), dxf, exportType="DXF")
+    _drop_stale(dxf)
+    fig = plt.figure(figsize=(16.54, 11.69))
+    fig.text(0.01, 0.985, "%s  %s" % (pn, prt.title), fontsize=10, weight="bold", va="top")
+    ax = fig.add_axes([0.02, 0.18, 0.62, 0.76])
     try:
         plot_plan(ax, shape, True, 0.5)
     except Exception:  # noqa
