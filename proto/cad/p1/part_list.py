@@ -97,7 +97,7 @@ def fasteners_csv(path=None):
     use = OrderedDict()
     none_ = []
     for r in rows:
-        if not r["in_assembly"] or not r["bought"] or not any(w in r["name"] for w in words):
+        if not r["in_assembly"] or not r["bought"] or r["process"] == "CUT" or not any(w in r["name"] for w in words):
             continue
         txt = "%s %s" % (r["title"], r["material"])
         nums = []

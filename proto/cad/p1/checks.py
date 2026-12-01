@@ -210,7 +210,11 @@ def sweeps(parts, rep):
             rep.add("2 sweeps", "step %s: %s" % (step, name), "-", "", "parts not modelled: " + ", ".join(missing), pending=True)
             continue
         m, f = shapes_of(parts, mov), shapes_of(parts, fix)
-        v, st = sweep(m, f, turn, d, steps)
+        try:
+            v, st = sweep(m, f, turn, d, steps)
+        except Exception as e:                          # noqa: BLE001
+            rep.add("2 sweeps", "step %s: %s: the sweep stopped (%s)" % (step, name, str(e)[:120]), "error", "", "runs", ok=False)
+            continue
         rep.add("2 sweeps", "step %s: %s; worst common volume (at %s mm)" % (step, name, st), v, "mm3", "= 0 (clear path)", ok=v <= VOL_TOL)
         if control:
             v0, _ = sweep(m, f, 0.0, d, [1.0])
@@ -274,7 +278,8 @@ CLEARANCES = [
     ("M-K01", "M-D01", 2.0, "basket to the glass"),
     ("M-E02", "M-G01", 0.25, "fan board's tallest parts to the head floor's foil [arch 3.5: 0.8 nominal, 0.25 worst]"),
     ("M-E01", "BP-52:pack", 0.30, "head board underside (RT2, TH1 0.4 tall) to the Jauch pack at its listed 10.5 [arch 5.2: 0.55 with the 10.0 USE pack]"),
-    ("BP-52:pack", "M-G01", 0.30, "Jauch pack to the head base's ribs, stops and lip (class K pocket, 0.5 per side; 0.25 at the end stops) [brief 10.12]"),
+    ("BP-52:pack", "M-G01", 0.25, "Jauch pack to the head base's ribs, stops and lip (class K pocket, 0.5 per side; 0.25 at the end stops and, r4, at the black skirt "
+                                  "of brief 10.40 item 11: r4_checks_head HEAD-F13 0.26) [brief 10.12, 10.40 item 11]"),
     ("BP-52:pack", "M-G02", 0.50, "Jauch pack to the head cap's wall and bosses (the head's side is the cap since brief 10.14) [brief 10.12: pack's room unchanged]"),
     # r4: the row "light arcs to the head board" is deleted (the r4 light tray's floor sheet lies ON the board by design, brief 10.38 item 2);
     # r4_checks_head (tray windows 0.4 round every part) and r4_checks_boards BRD-60 measure it.
@@ -345,6 +350,17 @@ def profile_min_wall(pr, skip=1.0, step=0.25):
     return best
 
 
+# r4: declared walls under the process rule that a ruling accepts (part number, rule key or profile name) -> ruling
+PROCESS_RULED = {
+    ("M-G01", "wall"): "brief 10.31 item 9: the USB shroud's upper band 0.75 accepted",
+    ("M-G02", "head cap"): "brief 10.31 item 1: the cap's skin down to 0.8 accepted (JLC3DP to confirm); 0.997 lies in the chamfer's corner",
+    ("M-G03", "wall"): "brief 10.40 item 2: the button's flexing ring 0.45 as defined",
+    ("M-G06", "wall"): "brief 10.38 item 2: the tray's perforated floor sheet 0.4 lying on the board",
+    ("M-G08", "wall"): "brief 10.31 item 8: window wall 0.45 in the gaps, graded to 1.2 before the LEDs",
+    ("M-G07", "wall"): "brief 10.40 items 4 and 6: the check's fix F8 (anchor flange arc 0.45, strap 0.6) made as proposed",
+}
+
+
 def process_rules(parts, rep):
     for p in parts:
         pr = PROCESS.get(p.process)
@@ -354,13 +370,17 @@ def process_rules(parts, rep):
             need = {"wall": pr.min_wall, "web": max(pr.min_wall, 0.8), "hole": pr.min_hole if v > 0 else 0.0, "gap": pr.min_gap}.get(k)
             if need is None:
                 continue
-            rep.add("5 process rules", "%s %s (%s): declared %s" % (p.pn, p.name, p.process, k), float(v), "mm", ">= %.2f" % need, ok=v >= need - 1e-6)
+            why = PROCESS_RULED.get((p.pn, k)) if v < need - 1e-6 else None
+            rep.add("5 process rules", "%s %s (%s): declared %s" % (p.pn, p.name, p.process, k), float(v), "mm",
+                    (">= %.2f; explained: %s" % (need, why)) if why else ">= %.2f" % need, ok=v >= need - 1e-6 or bool(why))
         for prof in p.profiles:
             t, at = profile_min_wall(prof)
             if t < 1e8:
                 ok = t >= pr.min_wall - 1e-3
+                why = PROCESS_RULED.get((p.pn, prof.name)) if not ok else None
                 rep.add("5 process rules", "%s %s: thinnest wall of profile '%s' (at r,z %s; 1 mm from corners not measured)" % (p.pn, p.name, prof.name, at),
-                        t, "mm", ">= %.2f (%s)" % (pr.min_wall, p.process), ok=ok, tracked=not ok and p.level != "real")
+                        t, "mm", ">= %.2f (%s)%s" % (pr.min_wall, p.process, ("; explained: " + why) if why else ""), ok=ok or bool(why),
+                        tracked=not ok and not why and p.level != "real")
         bb = p.shape.BoundingBox()
         size = sorted([bb.xlen, bb.ylen, bb.zlen], reverse=True)
         env = sorted(pr.envelope, reverse=True)
@@ -477,8 +497,11 @@ def joint_and_boards(parts, rep):
             cl = BRepClass3d_SolidClassifier(shape.wrapped, gp_Pnt(x, y, z), 1e-6)
             return cl.State() == 0                         # TopAbs_IN
         s = hub[0].shape
-        z_top = max(z / 100.0 for z in range(300, 450) if inside(s, 45.0, 0.0, z / 100.0 - 0.005))
-        rep.add(c, "hub top z from the hub model (probe at r 45)", z_top, "mm", "3.70 [brief 10.8]", ok=abs(z_top - 3.70) <= 0.011)
+        zs = [z / 100.0 for z in range(-500, 1200) if inside(s, 45.0, 0.0, z / 100.0 - 0.005)]
+        # r4: the hub's top at r 45 is no longer the r3 face at 3.70 (relieved flange and blocks, brief 10.28, 10.37); the joint's
+        # rows (r4_checks_joint) measure the seat and the lugs. Kept as information.
+        rep.add(c, "hub material top z at r 45, 0 deg, from the hub model (r3: 3.70; r4 changed on purpose, see the joint's rows)", max(zs) if zs else "none",
+                "mm", "info [brief 10.28; r4_checks_joint]")
         # r4: the row "drum lug present at 90 deg, r 51, z 3.6" probed the r3 1.2 mm lugs; the r4 blocks and 3.0 lugs (z 5.3-8.3) are
         # measured by r4_checks_joint (brief 10.28; HANDOVER_joint 5)
     rep.add(c, "guard holes over r 29-35", P["guard_fine"][2], "mm", "<= 2.5 [brief 10.8]", ok=P["guard_fine"][2] <= 2.5)
@@ -522,7 +545,12 @@ def mass(parts, rep):
            "M-FW03": "the definition's estimate from sizes; the CAD adds the spigot of P-7 (0.8 g); the whole-lid row governs [arch 8.2]",
            "M-F02": "the definition's row holds the sleeve with its sponge ring; the CAD sleeve is thinner where it steps under the guard (P-3)",
            "M-G05": "the definition's row is an estimate from sizes; the CAD plate has its kidney windows and slots cut out (1.7 g); the whole-lid row governs",
-           "M-T01": "brief 10.14: the collar's four bosses became two lobes and the neck's foot R5 an R2; the whole-lid row governs"}
+           "M-T01": "brief 10.14: the collar's four bosses became two lobes and the neck's foot R5 an R2; the whole-lid row governs",
+           # release r4: parts that round r4 changed on purpose
+           "M-FW01": "round r4: three closed claws with 3.0 feet, ring beam, stop webs, plunger bosses, pockets (brief 10.28, 10.37; HANDOVER_joint 9.2: 32.0 g)",
+           "M-G01": "round r4: base with a full-diameter foot, keys, bolt guide and shroud, a cap cup with chamfer and grip ribs, tray with floor sheet, "
+                    "segments, bolt (brief 10.31, 10.35, 10.38, 10.40); the whole-lid row governs",
+           "M-G03": "round r4: the sealed TPU button insert (0.3 g) replaces the printed button cap (brief 10.31 item 3)"}
     for p in parts:
         if p.bought or p.fixed_mass is not None or p.pn not in est:
             continue
@@ -588,7 +616,7 @@ def fastener_rows(parts, rep):
         "; ".join("%s (%s %s() line %d, %s)" % x for x in bad) or "none",
         ("; stated exceptions of brief 10.23 item 4: " + "; ".join("%s (line %d)" % (x[0], x[3]) for x in exc)) if exc else ""),
             len({x[0] for x in bad}), "parts", "= 0 [brief 10.23: bought/fasteners.py is the only source]", ok=not bad)
-    sets = [p for p in parts if p.bought and any(w in p.name for w in FASTENER_WORDS)]
+    sets = [p for p in parts if p.bought and p.process != "CUT" and any(w in p.name for w in FASTENER_WORDS)]     # not the silicone washers cut from sheet
     rows, missing = [], []
     for p in sets:
         k = assembly.key(p)
@@ -664,7 +692,11 @@ def run(quick=False, packages=True):
         import importlib
         for m in ("lid_checks", "puck_checks"):          # each half's own checks on real solids (variants, paths, tools)
             if os.path.exists(os.path.join(HERE, m + ".py")):
-                importlib.import_module(m).run(parts, derived, rep)
+                try:
+                    importlib.import_module(m).run(parts, derived, rep)
+                except Exception as e:                  # noqa: BLE001  (a crash is a FAIL row, not a lost run)
+                    import traceback
+                    rep.add("run", "%s.run() stopped: %s" % (m, traceback.format_exc().strip().splitlines()[-1][:200]), "error", "", "runs", ok=False)
     mrows, total = mass(parts, rep)
     fastener_rows(parts, rep)
     if packages and "--no-packages" not in sys.argv:
