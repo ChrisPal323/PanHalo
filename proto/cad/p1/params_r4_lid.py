@@ -115,3 +115,8 @@ SUPERSEDED = {
     "ledge": "pad ledge from r 71.5 (r3 71.2): the cap's neck under the shoulder thickened on the outside to 0.82 [audit CG-1; brief 10.39 item 1]",
     "pads": "pads S4 on r 73.6 (r3 73.3), clear of the thicker neck's root [audit CG-1; brief 10.39 item 1]",
 }
+
+# ---- brief 10.48 item 3 (final check F6, 1 December 2026): the frame's lower lip rib is 1.1 thick (was 1.0): under its R0.4 hinge
+# round the wall read 0.96 at r 68.8 (MJF rule 1.0). Its top (the lip's hinge, z -23.7), the groove and the upper rib stay; the rib's
+# underside moves 0.1 down (z -24.8)
+R4["c10_rib_lo"] = (69.0, -24.8, -23.7)

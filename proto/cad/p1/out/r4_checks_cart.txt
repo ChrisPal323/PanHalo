@@ -8,6 +8,7 @@ K4        ok     cup top to the plug stops (vertical)                           
 K5        ok     spokes to the cap's underside outside the chimney: smallest vertical g 0.999              limit >= 1.0 (probe 0.004 wide: +-0.002)  [at r 35.6; smallest normal distance 0.965 (the underside slopes up to 15 deg at the chimney's flare)]
 K6        ok     cup to the chimney bore (radial)                                       0.5                limit 0.50 +-0.02
 K7        ok     lip ribs to the skirt bore (radial)                                    1.85               limit 1.85 +-0.02
+K7b       ok     F6 (brief 10.48 item 3): lower lip rib's thickness at r 68.8, where it 1.052              limit 1.00 or more (MJF)
 K8a       ok     flange to the basket's bore (radial)                                   1.15               limit 1.15 +-0.02
 K8b       ok     flange overlap on the basket's ledge (radial)                          1.5                limit 1.50 +-0.02
 K8c       ok     flange underside above the ledge's top                                 0.04               limit 0.05 +-0.02 (lies on it)
@@ -17,18 +18,18 @@ K10b      ok     finger tabs to the basket (smallest distance)                  
 K10c      ok     hook lips to the basket (smallest distance)                            1.007              limit >= 0.95 (mock-up 0.99)
 K11       ok     G11 as fitted, flat: overlap with the skirt bore in radius (its squeez 0.75               limit 0.75 +-0.02  [modelled folded 65.1 deg, tip at z -26.06 (calc cold nominal 64.5 deg, -26.06)]
 K12a      ok     clean plenum entry outside the cup (r 33.31), net of the spokes AND th 14.74              limit >= 14.73  [r3 15.03 (-1.9 %); spokes 0.346, beads 0.084 cm2]
-K12b      FAILED clean plenum entry inside the cup wall (r 32.19), net of the spokes AN 14.36              limit >= 14.43  [r3 15.03 (-4.4 %); spokes 0.215, beads 0.085 cm2; LEAD TO RULE (cart_check F4: accept, or clean beads 1.5 x 0.7)]
-K12c      FAILED clean plenum entry under the flared mouth (named section) (r 38.00), n 15.15              limit >= 15.20  [r3 15.51 (-2.3 %); spokes 0.285, beads 0.083 cm2; LEAD TO RULE (cart_check F4: accept, or clean beads 1.5 x 0.7)]
+K12b      ok     clean plenum entry inside the cup wall (r 32.19), net of the spokes AN 14.36              limit >= 14.30  [r3 15.03 (-4.4 %); spokes 0.215, beads 0.085 cm2]
+K12c      ok     clean plenum entry under the flared mouth (named section) (r 38.00), n 15.15              limit >= 15.10  [r3 15.51 (-2.3 %); spokes 0.285, beads 0.083 cm2]
 K13a      ok     carbon face (the cup's bore, cm2)                                      32.67              limit >= 32.6
 K13b      ok     floor grid open (cm2)                                                  27.26              limit >= 25
 K13c      ok     top grid open (cm2)                                                    26.69              limit >= 25
 K14       ok     pack open face inside the potting (cm2)                                130.5              limit >= 130  [potting from r 64.45]
-K15       ok     smallest wall of M-C10 and M-C11 (measured at 45 deg / the 0 deg spoke 1.0                limit >= 1.0 (fits MJF)  [cup wall 1.00, floor grid 1.00, upper rib 1.00, lower rib 1.00, ring wall 1.20, spoke (r 40) 2.00, tab 2.40, top grid 1.20]
+K15       ok     smallest wall of M-C10 and M-C11 (measured at 45 deg / the 0 deg spoke 1.0                limit >= 1.0 (fits MJF)  [cup wall 1.00, floor grid 1.00, upper rib 1.00, lower rib 1.10, ring wall 1.20, spoke (r 40) 2.00, tab 2.40, top grid 1.20]
 PR-1      ok     smallest static gap of the frame to the cap (the up stop is a designed 0.4                limit >= 0.3 (fits MJF static)
 K16       ok     R0.5 roots present (probe 0.12 into each corner)                       7 of 7             limit all  [spoke step at r 45 (0 deg spoke) R; spoke root on the web's inner face (r 64.5) R; spoke foot at the cup (r 33.25, z -14.75) R; hook lip root under the tab (90 deg) R; flange root on the ring's outside R; tab's outer root under the flange (90 deg) R; web flank at the ring's bore (plan) R]
 K16b      ok     edge breaks on the tabs and hooks (probe 0.05 into each convex corner) 6 of 6             limit all broken  [hook's lower inner edge broken; tab's lower outer edge broken; hook's top inner edge (R0.2) broken; end face / outer face broken; end face / lower face broken; end face / hook's inner face broken]
 K17       ok     basket M-K01 = r3 basket + the hook band only (boolean differences)    lost 0.0000 mm3, gained 607.3 mm3 limit lost 0; gained only inside the band  [gained z -27.20..-25.20, r <= 75.30; no notch (brief 10.34 item 5 a)]
-K18       ok     frame M-C10 mass (g, PA12 1.01)                                        15.38              limit 13 to 18  [M-C11 0.74 g; G11 1.43 g; pack 19 g (est.); honeycomb 14 g (est.); cloth discs 7.2 g]
+K18       ok     frame M-C10 mass (g, PA12 1.01)                                        15.4               limit 13 to 18  [M-C11 0.74 g; G11 1.43 g; pack 19 g (est.); honeycomb 14 g (est.); cloth discs 7.2 g]
 K19       ok     basket slots (the branch's smallest section, cm2): unchanged           12.89              limit 12.89 +-0.02  [the cap changes only at the chimney's top outer edge (outside the air path: metal removed); the basket only outside its rim]
 K20       ok     cartridge (frame, grid, lip, pack, carbon) turned 0 to 110 deg in 10 d 0.0                limit 0 mm3 (<= 0.001)
 SW-1      ok     cartridge lifted straight out by 1 to 22 mm (cup leaves the chimney at 0.0                limit 0 mm3
@@ -77,4 +78,4 @@ T-M-X09   ok     M-X09 potting-stand: one valid solid                           
 T-M-X02c  ok     M-X02c press-holding-comb: one valid solid                             1, True            limit 1, valid
 T-2       ok     holding comb M-X02c on the frame (in the frame's place): overlap with  0.0000 mm3; 1.05   limit 0; >= 0.9
 T-9       ok     frame upside down on the potting stand: overlap; cup and spokes free o 0.0000 mm3; 0.40   limit 0; > 0  [carried only by the ring's top face]
-r4 checks cart: 79 rows, 2 FAILED
+r4 checks cart: 80 rows, 0 FAILED

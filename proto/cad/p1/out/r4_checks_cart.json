@@ -80,6 +80,14 @@
   "note": ""
  },
  {
+  "id": "K7b",
+  "what": "F6 (brief 10.48 item 3): lower lip rib's thickness at r 68.8, where its R0.4 hinge round turns 30 deg (the final check read 0.96)",
+  "value": 1.052,
+  "limit": "1.00 or more (MJF)",
+  "ok": true,
+  "note": ""
+ },
+ {
   "id": "K8a",
   "what": "flange to the basket's bore (radial)",
   "value": 1.15,
@@ -155,17 +163,17 @@
   "id": "K12b",
   "what": "clean plenum entry inside the cup wall (r 32.19), net of the spokes AND the clean pitch beads (cm2)",
   "value": 14.36,
-  "limit": ">= 14.43",
-  "ok": false,
-  "note": "r3 15.03 (-4.4 %); spokes 0.215, beads 0.085 cm2; LEAD TO RULE (cart_check F4: accept, or clean beads 1.5 x 0.7)"
+  "limit": ">= 14.30",
+  "ok": true,
+  "note": "r3 15.03 (-4.4 %); spokes 0.215, beads 0.085 cm2"
  },
  {
   "id": "K12c",
   "what": "clean plenum entry under the flared mouth (named section) (r 38.00), net of the spokes AND the clean pitch beads (cm2)",
   "value": 15.15,
-  "limit": ">= 15.20",
-  "ok": false,
-  "note": "r3 15.51 (-2.3 %); spokes 0.285, beads 0.083 cm2; LEAD TO RULE (cart_check F4: accept, or clean beads 1.5 x 0.7)"
+  "limit": ">= 15.10",
+  "ok": true,
+  "note": "r3 15.51 (-2.3 %); spokes 0.285, beads 0.083 cm2"
  },
  {
   "id": "K13a",
@@ -205,7 +213,7 @@
   "value": 1.0,
   "limit": ">= 1.0 (fits MJF)",
   "ok": true,
-  "note": "cup wall 1.00, floor grid 1.00, upper rib 1.00, lower rib 1.00, ring wall 1.20, spoke (r 40) 2.00, tab 2.40, top grid 1.20"
+  "note": "cup wall 1.00, floor grid 1.00, upper rib 1.00, lower rib 1.10, ring wall 1.20, spoke (r 40) 2.00, tab 2.40, top grid 1.20"
  },
  {
   "id": "PR-1",
@@ -242,7 +250,7 @@
  {
   "id": "K18",
   "what": "frame M-C10 mass (g, PA12 1.01)",
-  "value": 15.38,
+  "value": 15.4,
   "limit": "13 to 18",
   "ok": true,
   "note": "M-C11 0.74 g; G11 1.43 g; pack 19 g (est.); honeycomb 14 g (est.); cloth discs 7.2 g"

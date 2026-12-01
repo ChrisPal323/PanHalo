@@ -315,6 +315,10 @@ def run(parts=None, D=None):
     ribs = _probe(c10, A, 68.3, 69.6, -24.8, -21.7)
     skirt = _probe(cap, A, 70.0, 72.0, -26.5, -22.0)
     R.add("K7", "lip ribs to the skirt bore (radial)", round(skirt.xmin - ribs.xmax, 3), "1.85 +-0.02", abs(skirt.xmin - ribs.xmax - 1.85) <= 0.02)
+    rb7 = _probe(c10, A, 68.79, 68.81, -25.5, -23.0, w=0.02)
+    t7 = (rb7.zmax - rb7.zmin) if rb7 else -1.0
+    R.add("K7b", "F6 (brief 10.48 item 3): lower lip rib's thickness at r 68.8, where its R0.4 hinge round turns 30 deg (the final check read 0.96)", round(t7, 3),
+          "1.00 or more (MJF)", t7 >= 1.0)
     fl = _probe(c10, A, 69.0, 73.0, -31.0, -29.4)
     bkb = _probe(bk, A, 73.0, 74.0, -30.0, -26.0)
     ledge = _probe(bk, A, 70.5, 73.6, -31.6, -31.04)
