@@ -48,7 +48,15 @@ what is still open. Numbers are from the model's files; estimates say "(est.)"; 
 
 ### 2.1 Full run
 
-(written when the run ends)
+Started 00:39 on the model as built at 00:42 (the head before its follow-up, the fan-board screws before 10.45). Its result is in
+`proto/cad/p1/out/checks_p1.txt` / `.json` when it ends (see the last lines of this section). **The figures of record for the
+release are those of the lead's re-run** after the head's follow-up (brief 10.46: the lead re-runs `export.py` and `checks.py`
+once this job and the order job have finished), because the head, the drum (10.42) and the fan-board screws (10.45) changed after
+this export. Changes made to `checks.py` after 00:39 (rulings of 10.45: BP families as information, clamp screws under 10.23 item 4,
+the cap's 0.55 lips accepted) are in that re-run, not in this one.
+
+Brief 10.46 item 2 asks the release's full check to re-run the head's turning-on sweep and the port's ray test: they are rows
+HEAD-M04 / M05 and LP-16 of `r4_checks_head.run()` in its full form, which `python3 checks.py` calls (section 11).
 
 ## 3. Parts against r3
 
@@ -109,7 +117,9 @@ M2 x 3, 10.23 item 4), and, **not covered by a ruling**, the clamp-ring screws (
 
 ## 6. Open items
 
-1. **Head not finished** (section 0): re-export and re-check when the head's follow-up (brief 10.44) is in.
+1. **Head finished after this export** (brief 10.46, 01:32; lands set to 0.45 proud by the lead): `python3 export.py` and
+   `python3 checks.py` must be run again (the lead does it, 10.46); the zip, the read-back files and `out/fasteners_r4.csv` then
+   follow the closed head, the 10.42 drum and the 10.45 fan-board screws. Nothing in the scripts needs changing for that.
 2. Findings in `INTEGRATION_findings.md`, **ruled in brief 10.45**: I-1 BP-16 / BP-59 stay family numbers; I-2 fan-board screws
    now McMaster 92095A177 + 93475A210 (`puck_fan.py`, changed by the lead **after** this export: the zip still holds the old
    button-head model of those three screws until the re-export), clamp-ring screws under 10.23 item 4; I-3 figures of record
