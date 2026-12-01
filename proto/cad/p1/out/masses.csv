@@ -14,10 +14,10 @@ G2,nut-gasket,,lid,lid,real,CUT,"silicone rubber 204 C, FDA",4.508,1.15,5.18,CAD
 G6,centring-band,,lid,lid,real,CUT,silicone rubber 260 C (Zoro BULK-RS-S60-50),0.844,1.15,0.97,CAD volume x density,True
 BP-50(lid),lock-screw,,lid,lid,real,BOUGHT,stainless A2,0.036,,0.3,fixed (bought or estimate),True
 M-C01,cap,,lid,lid,real,CNC_AL,"aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting",28.374,2.7,76.61,CAD volume x density,True
-M-C02,nozzle-ring,,lid,lid,real,CNC_PLASTIC,"acetal copolymer POM-C (JLCCNC), black",6.168,1.41,8.7,CAD volume x density,True
+M-C02,nozzle-ring,,lid,lid,real,CNC_PLASTIC,"acetal copolymer POM-C (machined), black",6.168,1.41,8.7,CAD volume x density,True
 S4,ring-pads,,lid,lid,real,CUT,silicone tube 2 x 3,0.275,1.15,0.22,fixed (bought or estimate),True
-M-C10,cartridge-frame,,lid,lid,real,MJF,"PA12 (JLC3DP MJF), natural grey, undyed",15.249,1.01,15.4,CAD volume x density,True
-M-C11,cartridge-top-grid,,lid,lid,real,MJF,"PA12 (JLC3DP MJF), natural grey, undyed",0.733,1.01,0.74,CAD volume x density,True
+M-C10,cartridge-frame,,lid,lid,real,MJF,"PA12 (MJF), natural grey, undyed",15.249,1.01,15.4,CAD volume x density,True
+M-C11,cartridge-top-grid,,lid,lid,real,MJF,"PA12 (MJF), natural grey, undyed",0.733,1.01,0.74,CAD volume x density,True
 G11,cartridge-lip,,lid,lid,real,CUT,"silicone rubber sheet 0.8, translucent",1.247,1.15,1.43,CAD volume x density,True
 BP-05,pleat-pack,,lid,lid,real,BOUGHT,polypropylene filter media 0.45 (no glass fibre) with DOWSIL 748 potting,48.77,,19.0,fixed (bought or estimate),True
 BP-06,carbon-honeycomb,,lid,lid,real,BOUGHT,activated-carbon honeycomb,49.67,,14.0,fixed (bought or estimate),True
@@ -80,9 +80,9 @@ M-X03D,template-D,,lid,lid,real,SHEET,"aluminium 5052, 1.5 mm, laser cut, deburr
 M-X03E,template-E,,lid,lid,real,SHEET,"aluminium 5052, 1.5 mm, laser cut, deburred",4.064,2.7,10.97,CAD volume x density,False
 M-X06a,hub-spanner,,lid,lid,real,SHEET,"stainless 304, 2.0 mm, laser cut, deburred",13.995,7.93,110.98,CAD volume x density,False
 M-X06b,nut-key,,lid,lid,real,SHEET,"stainless 304, 2.0 mm, laser cut and one bend (inside R 2.0)",18.472,7.93,146.48,CAD volume x density,False
-M-X02a,press-female,,lid,lid,real,MJF,"PA12 (JLC3DP MJF, black)",264.938,1.01,267.59,CAD volume x density,False
-M-X02b,press-male,,lid,lid,real,MJF,"PA12 (JLC3DP MJF, black)",262.476,1.01,265.1,CAD volume x density,False
-M-X02c,press-holding-comb,,lid,lid,real,MJF,"PA12 (JLC3DP MJF, black)",8.758,1.01,8.85,CAD volume x density,False
+M-X02a,press-female,,lid,lid,real,MJF,"PA12 (MJF, black)",264.938,1.01,267.59,CAD volume x density,False
+M-X02b,press-male,,lid,lid,real,MJF,"PA12 (MJF, black)",262.476,1.01,265.1,CAD volume x density,False
+M-X02c,press-holding-comb,,lid,lid,real,MJF,"PA12 (MJF, black)",8.758,1.01,8.85,CAD volume x density,False
 M-X01,disc-guide,,lid,lid,real,FDM,"any filament (home FDM, PLA or PETG)",41.97,1.24,52.04,CAD volume x density,False
 M-X08,lip-template,,lid,lid,real,FDM,"any filament (home FDM, PLA or PETG)",4.204,1.24,5.21,CAD volume x density,False
 M-X09,potting-stand,,lid,lid,real,FDM,"any filament (home FDM, PLA or PETG)",73.951,1.24,91.7,CAD volume x density,False
