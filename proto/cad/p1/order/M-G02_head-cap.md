@@ -1,6 +1,6 @@
 # M-G02 head-cap: order sheet
 
-Head cap: the whole visible head: top plate with the button's conical hole, 45 deg chamfer with three window slots, side wall with fine vertical grip grooves, four pads with coned helical pockets, the latch pad with the bolt's slot and the dia 2.0 release pinhole, USB-C opening with strap notch and anchor recess.
+Head cap: the whole visible head: top plate with the button's conical hole, 45 deg chamfer with three window slots, side wall with an even ring of raised grip ribs (0.25 x 0.7 every 3 deg), four pads with coned helical pockets, the latch pad with the bolt's slot and the dia 2.0 release pinhole, USB-C opening with strap notch and anchor recess.
 
 | | |
 |---|---|
@@ -12,15 +12,16 @@ Head cap: the whole visible head: top plate with the button's conical hole, 45 d
 | Finish | as printed |
 | Quantity | 2 (1 used, 1 spare) |
 | Files to upload | `proto/cad/p1/out/step/P1_M-G02_head-cap_r4.step` |
+| Gate | Order only after the phone-torch bench test with the home-printed light tray and window segments has passed (brief 10.31 item 8; docs/r4/R4_head_light_port.md A6). |
 
 ## Remarks to paste
 
-> MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. The skin outside the four pockets and the bolt's slot is 0.8 thick ON PURPOSE (brief 10.31 item 1): please confirm you can print it. Keep the three window slots, the dia 2.0 pinhole and the grip grooves open. The top face, the chamfer and the side wall are the product's face: please do not make them the down-skin. Round r4 (30 Nov 2026).
+> MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. The skin outside the four pockets and the bolt's slot is 0.8 thick ON PURPOSE (brief 10.31 item 1): please confirm you can print it. Keep the three window slots and the dia 2.0 pinhole open and the 113 grip ribs whole. The top face, the chamfer and the side wall are the product's face: please do not make them the down-skin. Round r4 (30 Nov 2026).
 
 ## On arrival (by eye and ruler only; trying parts together by hand is allowed)
 
-- Look: one piece; three window slots open (light through each); the dia 2.0 pinhole in the side wall open (a paper clip passes); the four pockets inside the wall whole, none broken through to the outside; the grip grooves even; no button lips under the top (deleted).
-- Ruler: about 80 across.
-- Try (with the base, bolt, board and tray fitted): the cap drops on in one position only and turns 12 deg counter-clockwise until the bolt clicks into its slot; the 1.3 mm hex key pushed into the pinhole lets it turn back.
+- Look: one piece; three window slots open (light through each); the dia 2.0 pinhole in the side wall open (a paper clip passes); the four pockets inside the wall whole, none broken through to the outside; the grip ribs even all round, none broken, a plain disc round the pinhole; no button lips under the top (deleted).
+- Ruler: about 80.5 across the ribs.
+- Try (with the base, bolt, board and tray fitted): the cap drops on in one position only and turns 12 deg counter-clockwise, tightens in the last 2 deg (the crush lands) and the bolt clicks into its slot; locked, it does not rock sideways; the 1.3 mm hex key pushed into the pinhole lets it turn back.
 
 Source: drawing (machined and sheet parts) and STEP above; `proto/cad/p1/PART_LIST.md`; brief 10.12 (simplified design), 10.14 (appearance) and 10.15 to 10.45 (round r4); `proto/docs/r4/RELEASE_r4.md`. Sheet written by `proto/cad/p1/order.py` (release r4, 1 Dec 2026).

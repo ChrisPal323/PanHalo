@@ -23,6 +23,8 @@ REMARK_SS = ("Stainless steel SUS304, no finish (as machined, clean, deburred; n
              "2768-m; length +-0.05 as drawn. Plain bore, no thread.")
 GATE_MOTOR = ("Order only after the motors have arrived and passed the ruler check of the order guide (base holes 12 mm apart across a diagonal "
               "pair? bell-face holes 5 mm apart? shaft stub 1.5 mm?): the hat, the hub cup and the wheel are drawn round the FlyFishRC Flash 2004.")
+GATE_LIGHT = ("Order only after the phone-torch bench test with the home-printed light tray and window segments has passed "
+              "(brief 10.31 item 8; docs/r4/R4_head_light_port.md A6).")
 GATE_G3 = "Order only after a pan-lid factory has confirmed the dome's section in writing (brief 10.9); ask for the quote before."
 
 JLC3DP, CNC, SHEET, GLASS = "JLC3DP (3D printing)", "JLCCNC machining", "JLCCNC sheet metal", "pan-lid glass factory (quote request)"
@@ -242,7 +244,7 @@ PARTS = [
       "no button lips under the top (deleted).",
       "Ruler: about 80.5 across the ribs.",
       "Try (with the base, bolt, board and tray fitted): the cap drops on in one position only and turns 12 deg counter-clockwise, tightens "
-      "in the last 2 deg (the crush lands) and the bolt clicks into its slot; locked, it does not rock sideways; the 1.3 mm hex key pushed into the pinhole lets it turn back."], ""),
+      "in the last 2 deg (the crush lands) and the bolt clicks into its slot; locked, it does not rock sideways; the 1.3 mm hex key pushed into the pinhole lets it turn back."], GATE_LIGHT),
     ("M-G03", "button", "Button: sealed black TPU insert, face dia 12 (0.5 under the head's top), flexing ring 0.45, skirt with a retaining bead "
      "that snaps under the cap's hole", "home print (FDM), or JLC3DP in a flexible material if it gives an even matt face (brief 10.31 item 3)",
      "FDM TPU 95A", "TPU 95A flexible filament", "black", "as printed, the seen face smooth", "3 (one of each pad length, R4_head 5)",
