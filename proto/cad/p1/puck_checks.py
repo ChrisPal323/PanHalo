@@ -260,33 +260,76 @@ def head_rows(parts, rep):
     # lit 45 deg chamfer (window segments M-G08 on the light tray M-G06), the button cap by the sealed TPU button M-G03 and the cap
     # screws by the twist-lock with its bolt (brief 10.19 items 1-3, 10.31, 10.35, 10.38). r4_checks_head replaces them: HEAD-M01 (head
     # top), LP-.. (light), HEAD-M.. and HEAD-F.. / HEAD-HG.. (shadow lines, button, bolt). The USB rows below are kept (r4 shapes).
-    # USB-C opening on the head's side (+y), measured in the cap's wall at r 39.2 (behind the R0.5 round of its outer edge)
-    u = U["usb"]
-    zc_ = u["zc"]
+    usb_rows(cap, rep, c)
+    head_plug_rows(parts, cap, base, rep, c)
+
+
+def usb_rows(cap, rep, c):
+    """The plug opening in the cap's wall against the closed definition (rows 6 to 8 of the full run of 1 Dec).
+
+    r4 (full run 1 Dec, docs/r4/FULL_CHECKS_r4.md rows 6-8; lead's ruling on that run): the r3 rows measured at x = 0 in the wall at
+    r 39.2, i.e. down through the strap notch (4.4 wide, 2.5 deep, in the opening's lower edge: z 43.10) and up into the run-out of
+    the opening into the chamfer (no wall up to the probe's limit 54.0): 13.20 x 10.90, centre z 48.55; and they held r3's figures
+    (13.4 x 7.5 = plug + 0.5 a side). They now measure the plug opening itself: in the wall at r 39.3 (between the cover's anchor recess,
+    r 38.5-39.0, and the chamfer's run-out, from about r 39.5), the width at the centre height and the height at x +-2.6 (outside the
+    notch, inside the stadium's straight part), against R4_head_light_port B1: stadium 13.2 x 7.3 on z 49.25 = plug body 12.35 x 6.5
+    (recalled: UNCONFIRMED) + 0.425 / 0.40 a side; head package row LP-11: 0.40. The worst print: the process rule is +-0.3 on a
+    dimension up to 100 mm (fits.PROCESS "MJF": "+-0.3 up to 100 mm", hole_tol 0.3), i.e. 0.15 a side for a centred opening; the r3
+    row took -0.3 a side (-0.6 on the dimension), twice the rule. Lead's ruling: 0.40 a side nominal stands, more than 0 at the worst."""
+    from fits import PROCESS
+    L = P["r4_head"]["light_port"]
+    w0, h0, zc_ = L["port_open"]
+    nw, nd = L["strap_notch"]
+    R_MEAS, X_H = 39.3, 2.6
+    pw, ph = P["up14"]["usb"]["plug"]                                         # the plug body 12.35 x 6.5 (recalled: UNCONFIRMED)
+
     def solid_at(x, z):
-        yy = sqrt(39.2 ** 2 - x * x)
-        return _inside(cap, x, yy, z)
+        return _inside(cap, x, sqrt(R_MEAS ** 2 - x * x), z)
+
     def bis(f, lo, hi):                                                       # f(lo) False, f(hi) True
         for _ in range(30):
             m = 0.5 * (lo + hi)
             lo, hi = (lo, m) if f(m) else (m, hi)
         return 0.5 * (lo + hi)
-    half_w = bis(lambda x: solid_at(x, zc_), 0.0, 9.0)
-    z_lo = bis(lambda z: not solid_at(0.0, z), 43.0, zc_)
-    z_hi = bis(lambda z: solid_at(0.0, z), zc_, 54.0)
-    w, h = 2 * half_w, z_hi - z_lo
-    pw, ph = u["plug"]
-    rep.add(c, "USB-C opening in the cap (stadium) measured in the wall behind its R0.5 edge round: width x height, centre z %.2f" % (0.5 * (z_lo + z_hi)), "%.2f x %.2f" % (w, h), "mm",
-            ">= plug overmould %.2f x %.2f + 0.5 a side (USB Type-C cable spec reference overmould, recalled: UNCONFIRMED)" % (pw, ph),
-            ok=w >= pw + 1.0 - 0.02 and h >= ph + 1.0 - 0.02)
-    rep.add(c, "  the same at MJF's -0.3 a side: clearance to the plug overmould a side (width, height)", "%.2f, %.2f" % ((w - 0.6 - pw) / 2, (h - 0.6 - ph) / 2), "mm",
-            ">= 0.2", ok=(w - 0.6 - pw) / 2 >= 0.2 - 1e-6 and (h - 0.6 - ph) / 2 >= 0.2 - 1e-6)
+
+    def first_solid_up(x, z0, z1, step=0.05):
+        z = z0
+        while z < z1:
+            if solid_at(x, z + step):
+                return bis(lambda q: solid_at(x, q), z, z + step)
+            z += step
+        return None
+    x_r = bis(lambda x: solid_at(x, zc_), 0.0, 9.0)
+    x_l = bis(lambda x: solid_at(-x, zc_), 0.0, 9.0)
+    w = x_r + x_l
+    lo_hi = []
+    for x in (-X_H, X_H):
+        z_lo = bis(lambda z: not solid_at(x, z), zc_ - 6.0, zc_)
+        z_hi = first_solid_up(x, zc_, zc_ + 6.0)
+        lo_hi.append((z_lo, z_hi if z_hi is not None else float("nan")))
+    z_lo, z_hi = max(a for a, _ in lo_hi), min(b for _, b in lo_hi)
+    h, zc_m, xc_m = z_hi - z_lo, 0.5 * (z_lo + z_hi), 0.5 * (x_r - x_l)
+    rep.add(c, "USB-C plug opening in the cap (stadium, without the strap notch %.1f x %.1f below it and the run-out into the chamfer above it), in the wall at "
+               "r %.1f: width at z %.2f x height at x +-%.1f" % (nw, nd, R_MEAS, zc_, X_H), "%.2f x %.2f" % (w, h), "mm",
+            "= %.1f x %.1f +-0.02 (R4_head_light_port B1: plug body %.2f x %.2f, recalled: UNCONFIRMED, + 0.425 / 0.40 a side)" % (w0, h0, pw, ph),
+            ok=abs(w - w0) <= 0.02 and abs(h - h0) <= 0.02)
+    t_side = PROCESS["MJF"].hole_tol / 2.0                                    # +-0.3 on the dimension = 0.15 a side
+    nom = ((w - pw) / 2, (h - ph) / 2)
+    worst = (nom[0] - t_side, nom[1] - t_side)
+    rep.add(c, "  clearance to the plug body a side, width / height: nominal %.3f / %.3f; at the worst print (-0.3 on the dimension, %.2f a side; "
+               "r3's reading -0.3 a side would give %.3f / %.3f)" % (nom[0], nom[1], t_side, nom[0] - 0.3, nom[1] - 0.3), "%.3f / %.3f" % worst, "mm",
+            "> 0 at the worst print; nominal 0.40 to 0.425 [R4_head_light_port B1; LP-11 0.40; lead's ruling, full run 1 Dec]",
+            ok=min(worst) > 0.0 and 0.40 - 0.01 <= min(nom) and max(nom) <= 0.425 + 0.01)
     import json
     d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "pcb", "head_board", "reports", "board_dump.json")))
-    j4 = d["parts"]["J4"]
-    jx = j4["xy"][0]
-    rep.add(c, "opening centre against the socket J4 (board dump x %.2f; outline note z 47.6-50.9, centre 49.25): offset x / z" % jx,
-            "%.2f / %.2f" % (0.0 - jx, 0.5 * (z_lo + z_hi) - 49.25), "mm", "<= 0.1", ok=abs(jx) <= 0.1 and abs(0.5 * (z_lo + z_hi) - 49.25) <= 0.1)
+    jx = d["parts"]["J4"]["xy"][0]
+    rep.add(c, "plug opening's centre against the socket J4 (board dump x %.2f; outline note z 47.6-50.9, centre 49.25): offset x / z" % jx,
+            "%.2f / %.2f" % (xc_m - jx, zc_m - 49.25), "mm", "<= 0.1", ok=abs(xc_m - jx) <= 0.1 and abs(zc_m - 49.25) <= 0.1)
+    return dict(w=w, h=h, nominal=nom, worst=worst, centre=(xc_m, zc_m))
+
+
+def head_plug_rows(parts, cap, base, rep, c):
+    """The rest of P5 on the r4 shapes: the largest plug with the cover open, the closed cover flush."""
     import puck_head
     boot, shell = puck_head.usb_plug_envelope()
     import assembly as A_
