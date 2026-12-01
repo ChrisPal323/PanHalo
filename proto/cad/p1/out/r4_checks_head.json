@@ -44,8 +44,8 @@
   "what": "overlap between head parts and with drum top, collar inserts, wires (mm3; screws in inserts and the by-design presses excepted)",
   "value": 0.0,
   "limit": "0",
-  "ok": false,
-  "note": "M-G01:head-base/M-G02:head-cap 3.376 outside 1.80-2.60"
+  "ok": true,
+  "note": "by design: M-G01/M-G09 14.751 (tongue preload 0.4 x 5.0 x 8.0); M-G01/M-G02 3.376 (four crush lands 0.15 into the pads' faces, 10.44 item 2 and 10.46 (3.38 mm3; it was 2.17 at 0.10)); M-G02/M-G03 0.000 (button's cone press); M-G02/M-G08 0.313 (segment crush ribs 0.07 into the slot ends)"
  },
  {
   "id": "HEAD-F11b",
@@ -282,15 +282,15 @@
  {
   "id": "HEAD-F12a",
   "what": "10.44 item 3: cap one valid solid / ribs counted at z 41 / pitch min-max (deg) / gap at the USB port (deg) / proud at 3 deg / width / z from-to (mm)",
-  "value": "1 True / 113 / 3.00-3.00 / 24.0 / 0.250 / 0.700 / 40.00-51.00",
-  "limit": "1 True / 113 / 3.00 / one gap / 0.25 / 0.70 / 40.0-51.0",
+  "value": "1 True / 113 / 3.00-3.00 / 24.0 / 0.400 / 0.800 / 40.00-51.00",
+  "limit": "1 True / 113 / 3.00 / one gap / 0.40 / 0.80 / 40.0-51.0 (brief 10.48 item 4: 0.40 x 0.80)",
   "ok": true,
   "note": "one even band all round; the 7 ribs over the port's span (81-99 deg) left out"
  },
  {
   "id": "HEAD-F12b",
   "what": "10.44 item 3: cap material removed by the ring (no skin thinner) / added outside the band r 40.0-40.25, z 40-51 (nothing else moves) / added (mm3)",
-  "value": "0.0000 / 0.0000 / 217.1",
+  "value": "0.0000 / 0.0000 / 396.8",
   "limit": "0 / 0 / info",
   "ok": true,
   "note": "the grooves in patches are gone (the wall is whole r 38.5-40.0 again)"
@@ -298,10 +298,42 @@
  {
   "id": "HEAD-F12c",
   "what": "10.44 item 3: ribs to the base's foot (shadow line below, mm) / to the USB opening's edge / to the closed cover (mm)",
-  "value": "1.05 / 1.35 / 1.38",
+  "value": "1.05 / 1.30 / 1.33",
   "limit": "1.0 or more / 0.5 or more / > 0",
   "ok": true,
   "note": "the plain disc dia 4 round the pinhole: row HEAD-M12e"
+ },
+ {
+  "id": "HEAD-FF6a",
+  "what": "F6: latch bolt's stop lug, radial thickness at y 0 / 1.5 / 2.4 (z 39.5) (the final check read 0.92 at its corners)",
+  "value": "1.000 / 1.002 / 1.004",
+  "limit": "1.00 or more",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-FF6b",
+  "what": "F6: window segments' end ribs: their width across the 45 deg band (z extent at r 38.9 / sqrt 2), least of all ribs / count",
+  "value": "0.474 / 6",
+  "limit": "0.45 or more (the final check read 0.28) / 6",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-FF6c",
+  "what": "F6: tray floor sheet: windows after joining / narrowest web between two windows (mm) / sheet one solid / pads",
+  "value": "124 (85 + openings and bridges) / 0.80 / 1 / 112",
+  "limit": "- / 0.80 or more between two holes (the final check read 0.08) / 1 / HEAD-M14 decides",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "HEAD-FF6d",
+  "what": "F6: head base: material at x 4.62 to 4.64 beside the +x back fin (the 0.01 sliver of the final check) (mm3)",
+  "value": 0.0,
+  "limit": "0",
+  "ok": true,
+  "note": ""
  },
  {
   "id": "HEAD-M10",
@@ -330,7 +362,7 @@
  {
   "id": "HEAD-M12b",
   "what": "bolt pushed in: to the pack and the board's underside parts (mm)",
-  "value": 10.9,
+  "value": 10.8052,
   "limit": "0.30 or more",
   "ok": true,
   "note": ""
@@ -602,7 +634,7 @@
  {
   "id": "LP-10",
   "what": "window segments: three valid solids, held by crush ribs (overlap with the slot ends, mm3)",
-  "value": "3 / 0.190",
+  "value": "3 / 0.313",
   "limit": "3 / 0.1 to 0.4",
   "ok": true,
   "note": "10.38 item 4: 0.07 press on each end, two ribs a end"
@@ -682,7 +714,7 @@
  {
   "id": "HEAD-MASS",
   "what": "masses (g): base / cap / bolt / button / tray / 3 segments / cover",
-  "value": "12.78 / 9.32 / 0.29 / 0.30 / 2.42 / 0.37 / 0.16",
+  "value": "12.78 / 9.50 / 0.29 / 0.30 / 2.41 / 0.37 / 0.16",
   "limit": "info",
   "ok": true,
   "note": ""

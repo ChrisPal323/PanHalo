@@ -33,7 +33,7 @@ from cadquery import Vector as V  # noqa: E402
 import params_r4_head  # noqa: E402
 from bought import battery  # noqa: E402
 from bought import fasteners as F  # noqa: E402
-from lib import Part, Profile, box, compound, cut_all, cylinder, fuse_all, poly_profile, ring, sector  # noqa: E402
+from lib import Part, Profile, box, common_volume, compound, cut_all, cylinder, fuse_all, poly_profile, ring, sector  # noqa: E402
 from params import P  # noqa: E402
 from puck_lib import stadium_y, ycyl  # noqa: E402
 
@@ -209,7 +209,7 @@ def shroud():
     web = box(-cx, cx, wy0, wy1, zb, cz1)
     fill = box(-cx, cx, wy1 - 0.01, y0 + 0.01, zb, zch - 1.0 + 0.01)                  # HG-2: solid back to the web under the shelf (no sealed hollow)
     fx, fy0, fy1 = X["back_fins"]
-    fins = [box(s * fx if s > 0 else -cx - 0.01, cx + 0.01 if s > 0 else -fx, fy0, fy1, zch - 0.01, cz1) for s in (1, -1)]   # F3: a line in a side slit ends on them
+    fins = [box(s * fx if s > 0 else -cx - 0.01, cx if s > 0 else -fx, fy0, fy1, zch - 0.01, cz1) for s in (1, -1)]   # F3: a line in a side slit ends on them; +x fin flush with the web's face x 4.62 (brief 10.48 item 3: the 0.01 sliver beside the +x cheek's start is gone)
     band = box(-hw, hw, 30.0, 40.0, 50.9 - 0.01, L["shroud_z"][1]).intersect(ring(L["band_r_in"], rf, 50.0, 54.0))
     fr0, fz0, fr1, fz1 = L["corner_fillet"]
     band = band.intersect(rev([(30.0, 40.0), (fr1 + fz1 - 0.3 * 2 ** 0.5 - 40.0, 40.0), (30.0, fr1 + fz1 - 0.3 * 2 ** 0.5 - 30.0)], 60.0, 120.0))   # 0.3 under the cap's 45 deg corner fillet (it ran into it)
@@ -290,7 +290,10 @@ def build_bolt(pushed=0.0):
     body = box(-rt - 0.5, -ri, -w / 2, w / 2, z0, zt).intersect(cylinder(rt, z0 - 1, zt + 1))
     be = [e for e in body.Edges() if abs(e.BoundingBox().zmax - z0) < 1e-6 and e.BoundingBox().ylen < 1e-6 and e.BoundingBox().xlen > 1.0]
     body = body.chamfer(R["fix"]["bolt_edge_chamfer"], None, be)                     # 0.3 x 45 on its two bottom long edges: clears the pocket's R0.5 roots
-    lug = box(-lr - 0.5, -ri, -w / 2, w / 2, lz, z0 + 0.01).intersect(cylinder(lr, lz - 1, z0 + 1))
+    if R["fix"].get("bolt_lug_round_in"):                                            # brief 10.48 item 3 (final check F6): 1.0 thick all across
+        lug = box(-lr - 0.5, -ri + 0.3, -w / 2, w / 2, lz, z0).intersect(cylinder(lr, lz - 1, z0 + 1)).cut(cylinder(ri, lz - 1, z0 + 1))   # top flush with the bolt's underside (no 0.01 step)
+    else:
+        lug = box(-lr - 0.5, -ri, -w / 2, w / 2, lz, z0 + 0.01).intersect(cylinder(lr, lz - 1, z0 + 1))
     b = body.fuse(lug)
     c = R["bolt_chamfer"]
     ch = cq.Workplane("XZ").polyline([(-rt - 0.5, zt - c - 0.5), (-rt + c + 0.5, zt + 0.5), (-rt - 0.5, zt + 0.5)]).close().extrude(w, both=True).val()
@@ -494,10 +497,15 @@ def sheet_and_pads(z0):
     X = R["fix"]
     t, ri, ro, cl = X["sheet"]
     pd, ptop, _, (pr0, pr1) = X["pad"]
-    wins = [box(x0 - cl, x1 + cl, y0 - cl, y1 + cl, z0 - 0.1, z0 + t + 0.1) for _, x0, x1, y0, y1, _ in X["sheet_windows"]]
+    rects = [(x0 - cl, x1 + cl, y0 - cl, y1 + cl) for _, x0, x1, y0, y1, _ in X["sheet_windows"]]
+    if X.get("sheet_min_web"):
+        rects = sheet_web_bridges(rects, ri, ro + 0.1, X["sheet_min_web"])                           # brief 10.48 item 3: no web under 0.8
+    wins = [box(a0, a1, b0, b1, z0 - 0.1, z0 + t + 0.1) for a0, a1, b0, b1 in rects]
     holes = [cylinder(R["lug_d"] / 2 - 0.01, z0 - 0.1, z0 + t + 0.1, x, y) for x, y in POSTS]       # the lugs stand there
     sheet = ring(ri, ro + 0.1, z0, z0 + t).cut(fuse_all(wins[0], wins[1:]))                         # windows fused first (overlapping cutters in one compound can be skipped silently)
-    keep_out = [(x0 - cl, x1 + cl, y0 - cl, y1 + cl) for _, x0, x1, y0, y1, _ in X["sheet_windows"]] + [(x - R["lug_d"] / 2 - 0.3, x + R["lug_d"] / 2 + 0.3, y - R["lug_d"] / 2 - 0.3, y + R["lug_d"] / 2 + 0.3) for x, y in POSTS]
+    if X.get("sheet_min_web") and len(sheet.Solids()) > 1:
+        sheet = max(sheet.Solids(), key=lambda s_: s_.Volume())                                      # a scrap cut off by the bridges is not printed
+    keep_out = list(rects) + [(x - R["lug_d"] / 2 - 0.3, x + R["lug_d"] / 2 + 0.3, y - R["lug_d"] / 2 - 0.3, y + R["lug_d"] / 2 + 0.3) for x, y in POSTS]
 
     def free(x, y, m=pd / 2 + 0.05):
         if not (ri + m <= hypot(x, y) <= ro - m):
@@ -528,8 +536,63 @@ def sheet_and_pads(z0):
                     if all(hypot(x - u, y - v) >= 2.5 for u, v in centres):
                         centres.append((x, y))
                     break
+    if X.get("sheet_min_web"):
+        centres = [(x, y) for x, y in centres if common_volume(cylinder(pd / 2 - 0.05, z0 + 0.1, z0 + t - 0.1, x, y), sheet) > 0.9 * pi * (pd / 2 - 0.05) ** 2 * (t - 0.2)]
     pads = [cylinder(pd / 2, z0 + t - 0.01, ptop, x, y) for x, y in centres]
     return sheet, pads, centres
+
+
+def sheet_web_bridges(rects, r_in, r_out, mw):
+    """Brief 10.48 item 3 (final check F6): the floor sheet keeps no web under mw. A window closer than mw to the sheet's open centre
+    (r_in) or its outer edge (r_out) is opened to it; then, while two windows (or joined groups of windows) that are not joined
+    leave a web under mw between them, a bridge rectangle joins them (the two windows become one hole). Returns the window
+    rectangles (x0, x1, y0, y1) with the openings and bridges added."""
+    rs = list(rects)
+    for a0, a1, b0, b1 in rects:
+        cx = 0.0 if a0 <= 0.0 <= a1 else (a0 if a0 > 0 else a1)
+        cy = 0.0 if b0 <= 0.0 <= b1 else (b0 if b0 > 0 else b1)
+        rn = hypot(cx, cy)
+        if rn > 0.0 and 0.0 < rn - r_in < mw:                                   # a web to the open centre: open the window towards it
+            e = rn - r_in + 0.3
+            rs.append((min(a0, a0 - cx / rn * e), max(a1, a1 - cx / rn * e), min(b0, b0 - cy / rn * e), max(b1, b1 - cy / rn * e)))
+        fx, fy = max(((x, y) for x in (a0, a1) for y in (b0, b1)), key=lambda p: hypot(*p))
+        rx = hypot(fx, fy)
+        if 0.0 < r_out - rx < mw:                                               # a web to the outer edge: open the window outwards
+            e = r_out - rx + 0.3
+            rs.append((min(a0, a0 + fx / rx * e), max(a1, a1 + fx / rx * e), min(b0, b0 + fy / rx * e), max(b1, b1 + fy / rx * e)))
+
+    def gaps(a, c):
+        return max(c[0] - a[1], a[0] - c[1]), max(c[2] - a[3], a[2] - c[3])
+    while True:
+        comp = list(range(len(rs)))
+
+        def root(k):
+            while comp[k] != k:
+                comp[k] = comp[comp[k]]
+                k = comp[k]
+            return k
+        for i in range(len(rs)):
+            for j in range(i + 1, len(rs)):
+                gx, gy = gaps(rs[i], rs[j])
+                if gx <= 1e-6 and gy <= 1e-6:
+                    comp[root(i)] = root(j)
+        found = None
+        for i in range(len(rs)):
+            for j in range(i + 1, len(rs)):
+                if root(i) == root(j):
+                    continue
+                gx, gy = gaps(rs[i], rs[j])
+                if hypot(max(gx, 0.0), max(gy, 0.0)) < mw:
+                    a, c = rs[i], rs[j]
+                    bx = (max(a[0], c[0]), min(a[1], c[1])) if gx < 0 else (min(a[1], c[1]) - 0.02, max(a[0], c[0]) + 0.02)
+                    by = (max(a[2], c[2]), min(a[3], c[3])) if gy < 0 else (min(a[3], c[3]) - 0.02, max(a[2], c[2]) + 0.02)
+                    found = (bx[0], bx[1], by[0], by[1])
+                    break
+            if found:
+                break
+        if not found:
+            return rs
+        rs.append(found)
 
 
 def build_tray():

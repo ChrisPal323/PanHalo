@@ -329,6 +329,19 @@ OVERRIDE = dict(
 SUPERSEDED = {
 }
 
+# ---- brief 10.48 (final check, F-final corrections, 1 December 2026)
+# F7 (item 4): the grip ribs 0.40 proud and 0.80 wide (were 0.25 x 0.70); same count, pitch, height and gaps for the port and the pinhole
+R4["fix"]["grip_ring"] = (0.40, 0.80) + tuple(R4["fix"]["grip_ring"][2:])
+# F6 (item 3): the window segments' end ribs were 0.40 wide along z on a 45 deg band = 0.28 across (a feather a 0.4 nozzle cannot
+# print): 0.65 along z = 0.46 across (ruled 0.45 or more); same proud 0.1 and places
+R4["fix"]["seg_ribs"] = (0.1, 0.65, (13.9, 15.0))
+# F6 (item 3): the latch bolt's stop lug is 1.0 thick radially all across (its inner face is now the circle r 33.0, concentric with its
+# outer face r 34.0 on the guide's back face; it was a flat end, 0.92 thick at the lug's two corners)
+R4["fix"]["bolt_lug_round_in"] = True
+# F6 (item 3): the tray's floor sheet: a web between two windows (or a window and the sheet's edge) narrower than this is removed (the
+# two windows become one)
+R4["fix"]["sheet_min_web"] = 0.8
+
 
 def light():
     """The light definition's block with the lead's 10.35 changes applied (what the model builds)."""

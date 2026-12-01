@@ -237,7 +237,7 @@ def rows_f12(T, cap, base, cover):
     zr = cap.intersect(sector(r1 + 0.05, r1 + 0.2, 38.0, 53.0, 3.0, 1.0)).BoundingBox()
     T.add("HEAD-F12a", "10.44 item 3: cap one valid solid / ribs counted at z 41 / pitch min-max (deg) / gap at the USB port (deg) / proud at 3 deg / width / z from-to (mm)",
           "%d %s / %d / %.2f-%.2f / %.1f / %.3f / %.3f / %.2f-%.2f" % (len(cap.Solids()), cap.isValid(), len(angs), min(even), max(even), max(gaps), proud, wid, zr.zmin, zr.zmax),
-          "1 True / 113 / 3.00 / one gap / 0.25 / 0.70 / 40.0-51.0", len(cap.Solids()) == 1 and cap.isValid() and len(angs) == 113 and max(even) - min(even) < 0.02
+          "1 True / 113 / 3.00 / one gap / %.2f / %.2f / 40.0-51.0 (brief 10.48 item 4: 0.40 x 0.80)" % (pr, w), len(cap.Solids()) == 1 and cap.isValid() and len(angs) == 113 and max(even) - min(even) < 0.02
           and sum(1 for g in gaps if g >= 10.0) == 1 and abs(proud - pr) <= 0.01 and abs(wid - w) <= 0.01 and abs(zr.zmin - z0) <= 0.01 and abs(zr.zmax - z1) <= 0.01,
           "one even band all round; the 7 ribs over the port's span (81-99 deg) left out")
     T.add("HEAD-F12b", "10.44 item 3: cap material removed by the ring (no skin thinner) / added outside the band r 40.0-40.25, z 40-51 (nothing else moves) / added (mm3)",
@@ -248,6 +248,54 @@ def rows_f12(T, cap, base, cover):
     d_cov = min_distance(ribs, cover)
     T.add("HEAD-F12c", "10.44 item 3: ribs to the base's foot (shadow line below, mm) / to the USB opening's edge / to the closed cover (mm)", "%.2f / %.2f / %.2f" % (d_foot, d_port, d_cov),
           "1.0 or more / 0.5 or more / > 0", d_foot >= 1.0 and d_port >= 0.5 and d_cov > 0.0, "the plain disc dia 4 round the pinhole: row HEAD-M12e")
+
+
+def rows_final(T, base, bolt, segs):
+    """Brief 10.48 item 3 (final check F6): the thin places corrected. Measured on the solids, except the sheet's webs, which are
+    measured on the window list the model cuts (the same list)."""
+    import math
+    lug = [bolt.intersect(box(-36.0, -31.0, y_ - 0.01, y_ + 0.01, 39.49, 39.51)).BoundingBox().xlen for y_ in (0.0, 1.5, 2.4)]
+    T.add("HEAD-FF6a", "F6: latch bolt's stop lug, radial thickness at y 0 / 1.5 / 2.4 (z 39.5) (the final check read 0.92 at its corners)",
+          " / ".join("%.3f" % v for v in lug), "1.00 or more", min(lug) >= 0.995)
+    h = PH.L["win_half_deg"] - 0.05
+    rp_, rw, cs = R["fix"]["seg_ribs"]
+    dth = math.degrees(rp_ / 38.5)
+    zz = []
+    for gd in PH.GROUPS:
+        for r_, low in ((38.6, True), (37.9, False)):                                  # the lower rib is whole at r 38.6, the upper at r 37.9
+            sl_ = segs.intersect(sector(r_ - 0.01, r_ + 0.01, 50.0, 56.0, gd + h + 0.5 * dth, 0.2 * dth)).Solids()
+            if sl_:
+                pick = min(sl_, key=lambda q: q.BoundingBox().zmin) if low else max(sl_, key=lambda q: q.BoundingBox().zmax)
+                zz.append(pick.BoundingBox().zlen)
+    T.add("HEAD-FF6b", "F6: window segments' end ribs: their width across the 45 deg band (z extent at r 38.9 / sqrt 2), least of all ribs / count",
+          "%.3f / %d" % (min(zz) / math.sqrt(2) if zz else -1, len(zz)), "0.45 or more (the final check read 0.28) / 6", bool(zz) and min(zz) / math.sqrt(2) >= 0.45 and len(zz) == 6)
+    X = R["fix"]
+    t, ri, ro, cl = X["sheet"]
+    rects = PH.sheet_web_bridges([(x0 - cl, x1 + cl, y0 - cl, y1 + cl) for _, x0, x1, y0, y1, _ in X["sheet_windows"]], ri, ro + 0.1, X["sheet_min_web"])
+    comp = list(range(len(rects)))                                                     # holes: rectangles that overlap or touch are one hole
+
+    def root(k):
+        while comp[k] != k:
+            k = comp[k]
+        return k
+    gp = lambda a, c: (max(c[0] - a[1], a[0] - c[1]), max(c[2] - a[3], a[2] - c[3]))  # noqa: E731
+    for i in range(len(rects)):
+        for j in range(i + 1, len(rects)):
+            gx, gy = gp(rects[i], rects[j])
+            if gx <= 1e-6 and gy <= 1e-6:
+                comp[root(i)] = root(j)
+    web = 99.0
+    for i in range(len(rects)):
+        for j in range(i + 1, len(rects)):
+            if root(i) != root(j):
+                gx, gy = gp(rects[i], rects[j])
+                web = min(web, math.hypot(max(gx, 0.0), max(gy, 0.0)))
+    sheet, _, cs_ = PH.sheet_and_pads(51.92)
+    T.add("HEAD-FF6c", "F6: tray floor sheet: windows after joining / narrowest web between two windows (mm) / sheet one solid / pads",
+          "%d (85 + openings and bridges) / %.2f / %d / %d" % (len(rects), web, len(sheet.Solids()), len(cs_)), "- / 0.80 or more between two holes (the final check read 0.08) / 1 / HEAD-M14 decides",
+          web >= 0.8 and len(sheet.Solids()) == 1)
+    v_sl = common_volume(base, box(4.621, 4.64, 28.9, 29.095, 47.46, 51.0))         # above the shelf (z 47.44)
+    T.add("HEAD-FF6d", "F6: head base: material at x 4.62 to 4.64 beside the +x back fin (the 0.01 sliver of the final check) (mm3)", v_sl, "0", v_sl < 1e-6)
 
 
 def row_m14(T, top_comps):
@@ -394,6 +442,7 @@ def run(quick=False, follow_up=False):
     # brief 10.44 item 2 (F9): the four crush lands; item 3 (F12): the ring of grip ribs
     lands, base_nl = rows_f9(T, cap, base, bolt_in, turning, tongue_zone)
     rows_f12(T, cap, base, cover)
+    rows_final(T, base, bolt, segs)
     # wrong way round: every placement that puts a key under another key's entry channel
     worst_w, ok_right = 9e9, max(common_volume(mv(cap, dz, -PH.TURN), base) for dz in (0.0, 1.5, 3.0, 5.0))
     for Ki in R["key_deg"]:
