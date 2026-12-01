@@ -153,7 +153,7 @@ def section_buy():
 # Section 2: custom parts
 # ---------------------------------------------------------------------------------------------------------------------
 SHORT_PART = {   # part number -> a short plain name
-    "M-D01": "Glass dome", "M-D02": "Seat ring (rim, under the glass)", "M-D05": "Top ring (rim, over the glass)",
+    "M-D01": "Glass dome", "M-D02": "Seat ring, rim under the glass", "M-D05": "Top ring, rim over the glass",
     "M-H01": "Hub", "M-H02": "Clamp nut", "M-C01": "Cartridge cap", "M-C02": "Nozzle ring", "M-K01": "Basket",
     "M-C10": "Filter frame", "M-C11": "Filter top grid", "M-T02": "Motor hat", "M-FW03": "Fan hub cup",
     "M-FW05": "Fan clamp ring", "M-S01": "Column sleeve", "M-S02": "Floor spacer", "M-FW01": "Lower drum",
@@ -261,6 +261,7 @@ def section_custom():
     x = r15()
     tidx, tmsg = threads_index()
     warnings = [tmsg] if tmsg else []
+    linked = []
     zip_files = []           # (path in zip, file on disk)
     parts = {r[0]: r for r in order.PARTS}
     tools = {t[0]: t for t in order.TOOLS}
@@ -286,7 +287,7 @@ def section_custom():
         dxf = newest(DWG_DIR, pn, name, "dxf")
         if dxf:
             cell.append(link("dxf", dxf))
-            zip_files.append((folder + "/" + os.path.basename(dxf), dxf))
+            zip_files.append((folder + "/flat_parts_dxf/" + os.path.basename(dxf), dxf))
         return ", ".join(cell)
 
     def drawing_cell(pn, folder):
@@ -296,7 +297,8 @@ def section_custom():
         if not os.path.isfile(f):
             warnings.append("drawing %s is listed in build/threads/index.csv but not there yet" % tidx[pn]["file"])
             return "coming"
-        zip_files.append((folder + "/" + os.path.basename(f), f))
+        zip_files.append((folder + "/thread_drawings/" + os.path.basename(f), f))
+        linked.append(pn)
         return link(os.path.basename(f), f)
 
     head = ["| # | Part | Qty | How it is made | Material and finish | Part file | Thread drawing | Note |",
@@ -332,15 +334,13 @@ def section_custom():
             zip_files.append(("3_circuit_boards/" + sub + "/" + os.path.basename(f), f))
         n += 1
         counts["boards"] = counts.get("boards", 0) + 1
-        L.append("| %d | %s | 1 | Circuit-board house | assembled board, 4 layers, %s | %s, %s, %s | - | house minimum: 2 assembled |" % (
+        L.append("| %d | %s | 1 | Circuit-board house | assembled board, 4 layers, %s board | %s, %s, %s | - | house minimum: 2 assembled |" % (
             n, name_of(pn), mask, link("board files (zip)", g), link("parts list", b), link("placement", c)))
         placed.add(pn)
     # the glass dome
     L.append("| | **Glass dome (not Xometry: a pan-lid glass factory)** | | | | | | |")
     gd = os.path.join(ROOT, "proto", "order", "glass_dome")
-    pdf, dxf = os.path.join(gd, "P1_M-D01_glass-dome.pdf"), os.path.join(gd, "P1_M-D01_glass-dome.dxf")
-    if not os.path.isfile(pdf):
-        pdf, dxf = os.path.join(gd, "P1_M-D01_glass_dome.pdf"), os.path.join(gd, "P1_M-D01_glass_dome.dxf")
+    pdf, dxf = os.path.join(gd, "P1_M-D01_glass_dome.pdf"), os.path.join(gd, "P1_M-D01_glass_dome.dxf")
     for f in (pdf, dxf):
         zip_files.append(("4_glass_dome/" + os.path.basename(f), f))
     n += 1
@@ -374,8 +374,8 @@ def section_custom():
     zp = link("Download all custom part files (zip)", OUT_ZIP) if os.path.isfile(OUT_ZIP) else "[Download all custom part files (zip)](build/P1_custom_parts.zip)"
     S = ["## 2. Custom parts", "", "**%s**" % zp, "",
          "How to get the price:", "",
-         "1. Go to xometry.com, Instant Quote. Upload the files from the zip's folder `1_xometry` (the jigs are in `2_jigs`).",
-         "2. For each part, pick what its row says. Where the row has a thread drawing, attach that PDF to the part.",
+         "1. Go to xometry.com, Instant Quote. Upload the STEP files from the zip's folder `1_xometry` (jigs: `2_jigs`).",
+         "2. For each part, pick what its row says. Where the row has a thread drawing, attach that PDF (folder `thread_drawings`).",
          "3. Set Manufacturing Origin to United States (no import tariffs). Read the price.", "",
          "Qty is for one unit. The circuit boards and the glass dome are not made by Xometry: send their files to a "
          "circuit-board house and to a pan-lid glass factory.", ""]
@@ -383,7 +383,7 @@ def section_custom():
     S += ["", "### Jigs and tools (not on the product)", "", "Order them with the parts, or print the plastic ones on any 3D printer.", ""]
     S += J
     S += ["", "**Total, custom parts: from your quote: ____**"]
-    info = dict(custom=custom_rows, jigs=j, groups=counts, warnings=warnings, drawings=sum(1 for p in tidx if p in placed))
+    info = dict(custom=custom_rows, jigs=j, groups=counts, warnings=warnings, drawings=len(linked))
     return S, zip_files, info
 
 
@@ -400,7 +400,7 @@ def section_assembly():
         if line.startswith("# "):            # the file's own title is not pasted
             started = True
             continue
-        if not started:
+        if not started or (not line.strip() and L[-1] == ""):
             continue
         if line.startswith("+ "):
             n += 1
