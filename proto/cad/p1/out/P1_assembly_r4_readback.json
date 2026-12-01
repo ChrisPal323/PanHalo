@@ -1,6 +1,6 @@
 {
  "file": "P1_assembly_r4.step",
- "size_mb": 70.4,
+ "size_mb": 70.3,
  "roots": [
   "PanHalo P1 lid"
  ],
@@ -169,7 +169,7 @@
    "solids": 1,
    "volume": 1691.387,
    "pn": "G1",
-   "material": "black silicone rubber sheet 1.6, 60 Shore A, 200 C (product UNCONFIRMED, R4_joint U8)",
+   "material": "black silicone rubber sheet 1.6, 50 to 60 Shore A, 200 C (purchase line 11b; product UNCONFIRMED, R4_joint U8)",
    "ok": true
   },
   {
@@ -177,9 +177,9 @@
    "name": "S7 hub spring ring",
    "instance": "S7 hub spring ring",
    "colour": [
-    0.34,
-    0.34,
-    0.33,
+    0.88,
+    0.86,
+    0.82,
     1.0
    ],
    "solids": 1,
@@ -193,9 +193,9 @@
    "name": "G2 nut gasket, McMaster-Carr 86465K21 (1)",
    "instance": "G2 nut gasket, McMaster-Carr 86465K21 (1)",
    "colour": [
-    0.34,
-    0.34,
-    0.33,
+    0.88,
+    0.86,
+    0.82,
     1.0
    ],
    "solids": 1,
@@ -209,9 +209,9 @@
    "name": "G6 nut centring band",
    "instance": "G6 nut centring band",
    "colour": [
-    0.34,
-    0.34,
-    0.33,
+    0.88,
+    0.86,
+    0.82,
     1.0
    ],
    "solids": 1,
@@ -273,9 +273,9 @@
    "name": "S4 nozzle ring pads (6)",
    "instance": "S4 nozzle ring pads (6)",
    "colour": [
-    0.34,
-    0.34,
-    0.33,
+    0.88,
+    0.86,
+    0.82,
     1.0
    ],
    "solids": 6,
@@ -295,7 +295,7 @@
     1.0
    ],
    "solids": 1,
-   "volume": 15223.287,
+   "volume": 15249.187,
    "pn": "M-C10",
    "material": "PA12 (JLC3DP MJF), natural grey, undyed",
    "ok": true
@@ -439,7 +439,7 @@
     1.0
    ],
    "solids": 1,
-   "volume": 31670.964,
+   "volume": 31861.031,
    "pn": "M-FW01",
    "material": "MJF PA12, black, matte as printed",
    "ok": true
@@ -625,9 +625,9 @@
    "name": "BP-42 pilaster pads",
    "instance": "BP-42 pilaster pads",
    "colour": [
-    0.7,
-    0.2,
-    0.15,
+    0.1,
+    0.1,
+    0.11,
     1.0
    ],
    "solids": 4,
@@ -686,8 +686,8 @@
   },
   {
    "group": "Upper lid",
-   "name": "BP-59 motor screws",
-   "instance": "BP-59 motor screws",
+   "name": "BP-59 motor screws M2 x 4 countersunk ISO 10642 A2, not McMaster (4)",
+   "instance": "BP-59 motor screws M2 x 4 countersunk ISO 10642 A2, not McMaster (4)",
    "colour": [
     0.62,
     0.63,
@@ -718,8 +718,8 @@
   },
   {
    "group": "Upper lid",
-   "name": "BP-59 cup screws",
-   "instance": "BP-59 cup screws",
+   "name": "BP-59 bell face screws M2 x 3 countersunk ISO 10642 A2, not McMaster (2)",
+   "instance": "BP-59 bell face screws M2 x 3 countersunk ISO 10642 A2, not McMaster (2)",
    "colour": [
     0.62,
     0.63,
@@ -750,8 +750,8 @@
   },
   {
    "group": "Upper lid",
-   "name": "BP-59 clamp screws",
-   "instance": "BP-59 clamp screws",
+   "name": "BP-59 clamp screws M2 x 4 countersunk ISO 10642 A2, not McMaster (3)",
+   "instance": "BP-59 clamp screws M2 x 4 countersunk ISO 10642 A2, not McMaster (3)",
    "colour": [
     0.62,
     0.63,
@@ -823,7 +823,7 @@
     1.0
    ],
    "solids": 1,
-   "volume": 12649.289,
+   "volume": 12649.252,
    "pn": "M-G01",
    "material": "MJF PA12, black, matte",
    "ok": true
@@ -839,7 +839,7 @@
     1.0
    ],
    "solids": 1,
-   "volume": 289.557,
+   "volume": 289.836,
    "pn": "M-G09",
    "material": "MJF PA12, black, matte",
    "ok": true
@@ -855,7 +855,7 @@
     1.0
    ],
    "solids": 1,
-   "volume": 9229.227,
+   "volume": 9408.932,
    "pn": "M-G02",
    "material": "MJF PA12, black, matte",
    "ok": true
@@ -887,7 +887,7 @@
     1.0
    ],
    "solids": 1,
-   "volume": 1907.841,
+   "volume": 1898.951,
    "pn": "M-G06",
    "material": "PETG filament, white, opaque (home FDM)",
    "ok": true
@@ -903,7 +903,7 @@
     1.0
    ],
    "solids": 3,
-   "volume": 294.903,
+   "volume": 295.177,
    "pn": "M-G08",
    "material": "PETG filament, white, opaque (home FDM)",
    "ok": true
@@ -4062,5 +4062,5 @@
   }
  ],
  "problems": [],
- "read_s": 20.8
+ "read_s": 19.2
 }

@@ -95,10 +95,11 @@ STYLE = {
     "BP-52:pack": ("battery pack", PACK), "BP-52:pack-wires": ("battery wires", WIRE_RED),
     "BP-54": (None, PLUG), "BP-55": (None, WIRE_RED), "BP-30": (None, PAD), "BP-56": (None, MEDIA),
     "BP-42": (None, SIL_BLACK),                                    # closed-cell silicone sponge: purchase line 13 buys the BLACK sheet (brief 10.48, final check F8)
-    # brief 10.48 (final check F12): the three non-McMaster screw sets carry their size in the STEP name
-    "BP-59:motor-screws": ("motor base screws M2 x 4 countersunk ISO 10642 A2 (not McMaster, brief 10.23 item 4) (4)", STEEL),
-    "BP-59:cup-screws": ("bell face screws M2 x 3 countersunk ISO 10642 A2 (not McMaster, brief 10.23 item 4) (2)", STEEL),
-    "BP-59:clamp-screws": ("wheel clamp ring screws M2 x 4 countersunk ISO 10642 A2 (not McMaster, brief 10.23 item 4, 10.45 item 2) (3)", STEEL),
+    # brief 10.48 (final check F12): the three non-McMaster screw sets carry their size in the STEP name (72 characters at most;
+    # they are the exceptions of brief 10.23 item 4 and 10.45 item 2)
+    "BP-59:motor-screws": ("motor screws M2 x 4 countersunk ISO 10642 A2, not McMaster (4)", STEEL),
+    "BP-59:cup-screws": ("bell face screws M2 x 3 countersunk ISO 10642 A2, not McMaster (2)", STEEL),
+    "BP-59:clamp-screws": ("clamp screws M2 x 4 countersunk ISO 10642 A2, not McMaster (3)", STEEL),
     "BP-57": (None, SIL_CLEAR),                                    # 0.5 sheet, clear listing (purchase line 9)
     "M-E01": ("head board", PCB_WHITE), "M-E02": ("fan board", PCB_GREEN),       # r4: head board white mask [brief 10.31 item 7]
     # release r3 (integration, 29 Nov 2026): plain names of the new head parts

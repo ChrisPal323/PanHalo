@@ -1,4 +1,4 @@
-Read-back of every single-part STEP in out/step/ (OCCT STEP reader, BRepCheck_Analyzer on every solid), 2026-12-01 01:36
+Read-back of every single-part STEP in out/step/ (OCCT STEP reader, BRepCheck_Analyzer on every solid), 2026-12-01 03:46
 file                                                              solids  valid   volume model    volume read  check
 P1_M-D01_glass-dome_r2.step                                            1      1     211194.335     211194.335  ok
 P1_M-D02_seat-ring_r4.step                                             1      1      68572.175      68571.898  ok
@@ -17,7 +17,7 @@ P1_BP-50(lid)_lock-screw_r2.step                                       1      1 
 P1_M-C01_cap_r4.step                                                   1      1      28373.773      28373.773  ok
 P1_M-C02_nozzle-ring_r3.step                                           1      1       6168.377       6168.125  ok
 P1_S4_ring-pads_r2.step                                                6      6        275.040        275.040  ok
-P1_M-C10_cartridge-frame_r4.step                                       1      1      15223.296      15223.287  ok
+P1_M-C10_cartridge-frame_r4.step                                       1      1      15249.195      15249.187  ok
 P1_M-C11_cartridge-top-grid_r4.step                                    1      1        732.627        732.627  ok
 P1_G11_cartridge-lip_r4.step                                           1      1       1247.137       1247.137  ok
 P1_BP-05_pleat-pack_r4.step                                            1      1      48769.828      48769.827  ok
@@ -26,7 +26,7 @@ P1_BP-06_carbon-cloth-discs_r4.step                                    2      2 
 P1_S5_basket-cord_r2.step                                              1      1       1349.301       1349.301  ok
 P1_M-K01_basket_r4.step                                                1      1      25251.994      25251.994  ok
 P1_BP-28_mesh-sleeve_r2.step                                           1      1       2660.505       2660.505  ok
-P1_M-FW01_lower-drum_r4.step                                           1      1      31670.966      31670.964  ok
+P1_M-FW01_lower-drum_r4.step                                           1      1      31861.032      31861.031  ok
 P1_M-F01_inlet-guard_r2.step                                           1      1        954.074        954.074  ok
 P1_M-F02_pilot-sleeve_r4.step                                          1      1       2481.286       2481.286  ok
 P1_BP-57_guard-ring_r2.step                                            1      1         75.111         75.111  ok
@@ -48,14 +48,14 @@ P1_BP-59_cup-screws_r2.step                                            2      2 
 P1_M-FW05_clamp-ring_r3.step                                           1      1        526.448        526.448  ok
 P1_BP-59_clamp-screws_r2.step                                          3      3         55.920         55.920  ok
 P1_M-FW02_wheel_r3.step                                                1      1       9313.399       9313.399  ok
-P1_BP-16_fan-board-screws_r2.step                                      6      6        219.036        219.036  ok
+P1_BP-16_fan-board-screws_r4.step                                      6      6        219.036        219.036  ok
 P1_BP-30_thermal-pad_r2.step                                           1      1        195.730        195.730  ok
-P1_M-G01_head-base_r4.step                                             1      1      12649.289      12649.289  ok
-P1_M-G09_latch-bolt_r4.step                                            1      1        289.557        289.557  ok
-P1_M-G02_head-cap_r4.step                                              1      1       9229.213       9229.227  ok
+P1_M-G01_head-base_r4.step                                             1      1      12649.252      12649.252  ok
+P1_M-G09_latch-bolt_r4.step                                            1      1        289.836        289.836  ok
+P1_M-G02_head-cap_r4.step                                              1      1       9408.919       9408.932  ok
 P1_M-G03_button_r4.step                                                1      1        252.164        252.164  ok
-P1_M-G06_light-tray_r4.step                                            1      1       1907.841       1907.841  ok
-P1_M-G08_window-segments_r4.step                                       1      1         98.301         98.301  ok
+P1_M-G06_light-tray_r4.step                                            1      1       1898.951       1898.951  ok
+P1_M-G08_window-segments_r4.step                                       1      1         98.392         98.392  ok
 P1_M-G07_usb-cover_r4.step                                             1      1        129.971        129.971  ok
 P1_M-G05_spreader-plate_r4.step                                        1      1       1121.799       1121.799  ok
 P1_BP-56_sponge-disc_r4.step                                           2      2       1492.015       1492.015  ok

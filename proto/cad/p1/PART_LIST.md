@@ -27,7 +27,7 @@ Order quantities and service come from the order sheets (`order.py`, the order-p
 | M-FW05 | r3 | Wheel clamp ring with 3 solid pins and 3 countersinks | JLCCNC machining | CNC milling | aluminium 6061-T6 plate 2 mm or bar | Type II anodise, NO bead blasting | 2 | 1.4 |
 | M-S01 | **r4** | Column sleeve (r4, flanged) | JLCCNC machining | CNC turning | stainless steel SUS304 (A2) | none (as machined) | 6 | 1.7 |
 | M-S02 | r2 | Head-floor spacer dia 5.0 x 2.95, bore 3.2 | JLCCNC machining | CNC turning | stainless steel SUS304 (A2) | none (as machined) | 6 | 1.1 |
-| M-FW01 | **r4** | Lower drum (r4) | JLC3DP (3D printing) | MJF | PA12 | as printed | 2 | 32.0 |
+| M-FW01 | **r4** | Lower drum (r4) | JLC3DP (3D printing) | MJF | PA12 | as printed | 2 | 32.2 |
 | M-F02 | **r4** | Pilot sleeve (r4, turned) | JLCCNC machining | CNC turning and milling (three notches) | aluminium 6061-T6 bar | Type II anodise, NO bead blasting | 2 | 6.7 |
 | M-F04 | **r4** | Plunger plugs (r4, new) | JLC3DP (3D printing) | MJF | PA12 | as printed | 6 | 0.1 |
 | M-F05 | **r4** | Screw caps (r4, new) | JLC3DP (3D printing) | MJF | PA12 | as printed | 8 | 0.1 |
@@ -36,7 +36,7 @@ Order quantities and service come from the order sheets (`order.py`, the order-p
 | M-FW02 | r3 | Fan wheel | JLC3DP (3D printing) | MJF | PA12 | as printed (printed on its back plate) | 2 | 9.4 |
 | M-G01 | **r4** | Head base (hidden but for its foot) | JLC3DP (3D printing) | MJF | PA12 | as printed | 2 (1 used, 1 spare: brief 10.35 item 7) | 12.8 |
 | M-G09 | **r4** | Latch bolt 5.0 wide x 9.5 high x 6.0 long with a stop lug under its inner end and a chamfered tip (the cap's hard stop) | JLC3DP (3D printing) | MJF | PA12 | as printed | 2 (1 used, 1 spare) | 0.3 |
-| M-G02 | **r4** | Head cap | JLC3DP (3D printing) | MJF | PA12 | as printed | 2 | 9.3 |
+| M-G02 | **r4** | Head cap | JLC3DP (3D printing) | MJF | PA12 | as printed | 2 | 9.5 |
 | M-G03 | **r4** | Button | home print (FDM), or JLC3DP in a flexible material if it gives an even matt face (brief 10.31 item 3) | FDM TPU 95A | TPU 95A flexible filament | as printed, the seen face smooth | 3 (one of each pad length, R4_head 5) | 0.3 |
 | M-G06 | **r4** | Light tray | home print (FDM): not ordered | FDM, any 0.4 nozzle printer | PETG, white, opaque | as printed (floor sheet on the bed, no supports) | 1 (+1 spare) | 2.4 |
 | M-G08 | **r4** | Three identical window segments | home print (FDM): not ordered | FDM, any 0.4 nozzle printer | PETG, white, opaque | as printed | 6 (3 used, 3 spare) | 0.4 |
@@ -98,19 +98,19 @@ Boards (JLCPCB, assembled; ordered with the board files in `proto/pcb/`): M-E01 
 
 | McMaster | What | Used in one lid | Extra | Pack | Packs to buy | Where |
 |---|---|---|---|---|---|---|
-| 92125A128 | M3 x 8 flat head screw, 18-8 stainless steel (McMaster-Carr 92125A128) | 12 | 0 | 100 | 1 | BP-17 rim-screws (12, step L7b) |
-| 85015A46 | (not in bought/fasteners.py: see the part's title) BP-72 ball-plungers (3, step D4b) | 3 | 0 | UNCONFIRMED | 1 (pack size UNCONFIRMED) | BP-72 ball-plungers (3, step D4b) |
-| 92855A309 | M3 x 8 low-profile socket head screw, 18-8 stainless steel (McMaster-Carr 92855A309) | 4 | 0 | 50 | 1 | BP-16 column-screws (4, step D5) |
-| 94459A130 | M3 x 4.3 brass heat-set insert for plastic, hole 4.0 x 5.0 deep | 8 | 4: practice block M-X10 x 2 (2 M3 holes each) [brief 10.37 item 8] | 50 | 1 | BP-70 column-inserts (4, step D4a); BP-70 collar-inserts (4, step H0) |
-| 92095A177 | M3 x 5 button head screw, 18-8 stainless steel (McMaster-Carr 92095A177) | 3 | 0 | 100 | 1 | BP-16 fan-board-screws (3, step B4) |
-| 93475A210 | washer M3, 3.2 x 7 x 0.5 mm, 18-8 stainless steel | 7 | 0 | 100 | 1 | BP-16 fan-board-screws (3, step B4); BP-16 collar-screws (4, step C1) |
-| 91292A112 | M3 x 8 socket head cap screw, 18-8 stainless steel (McMaster-Carr 91292A112) | 4 | 0 | 100 | 1 | BP-16 collar-screws (4, step C1) |
-| 94459A120 | M2 x 4 brass heat-set insert for plastic, hole 3.3 x 4.7 deep | 4 | 4: practice block M-X10 x 2 (2 M2 holes each) [brief 10.37 item 8] | 50 | 1 | BP-71 post-inserts (4, step C0) |
-| 92125A052 | M2 x 6 flat head screw, 18-8 stainless steel (McMaster-Carr 92125A052) | 4 | 0 | 100 | 1 | BP-59 tray-screws (4, step C4) |
-| none | Lock screw: M3 x 6 dog-point set screw ISO 4028 A2 (1.5 mm key), one fitted, in the lump that faces a hub notch; dab of RTV108 | 1 | 0 |  |  | BP-50(lid) lock-screw (step L11) |
-| none | 4 x M2 x 4 countersunk into the motor base (M2 x 5 when shim washers are used) | 4 | 0 |  |  | BP-59 motor-screws (step A2) |
-| none | 2 x M2 x 3 countersunk into the bell face | 2 | 0 |  |  | BP-59 cup-screws (step A3) |
-| none | 3 x M2 x 4 countersunk through the clamp ring into the cup flange, threadlocker | 3 | 0 |  |  | BP-59 clamp-screws (step A4) |
+| 92125A128 | M3 x 8 flat head screw, 18-8 stainless steel (McMaster-Carr 92125A128) | 12 | 0 | 100 | 1 | BP-17 rim-screws (12, guide step L8 (model L7b)) |
+| 85015A46 | (not in bought/fasteners.py: see the part's title) BP-72 ball-plungers (3, guide step U12 (model D4b)) | 3 | 0 | UNCONFIRMED | 1 (pack size UNCONFIRMED) | BP-72 ball-plungers (3, guide step U12 (model D4b)) |
+| 92855A309 | M3 x 8 low-profile socket head screw, 18-8 stainless steel (McMaster-Carr 92855A309) | 4 | 0 | 50 | 1 | BP-16 column-screws (4, guide step U16 (model D5)) |
+| 94459A130 | M3 x 4.3 brass heat-set insert for plastic, hole 4.0 x 5.0 deep | 8 | 4: practice block M-X10 x 2 (2 M3 holes each) [brief 10.37 item 8] | 50 | 1 | BP-70 column-inserts (4, guide step I1 (model D4a)); BP-70 collar-inserts (4, guide step I2 (model H0)) |
+| 92095A177 | M3 x 5 button head screw, 18-8 stainless steel (McMaster-Carr 92095A177) | 3 | 0 | 100 | 1 | BP-16 fan-board-screws (3, guide step U8 (model B4)) |
+| 93475A210 | washer M3, 3.2 x 7 x 0.5 mm, 18-8 stainless steel | 7 | 0 | 100 | 1 | BP-16 fan-board-screws (3, guide step U8 (model B4)); BP-16 collar-screws (4, guide step H2 (model C1)) |
+| 91292A112 | M3 x 8 socket head cap screw, 18-8 stainless steel (McMaster-Carr 91292A112) | 4 | 0 | 100 | 1 | BP-16 collar-screws (4, guide step H2 (model C1)) |
+| 94459A120 | M2 x 4 brass heat-set insert for plastic, hole 3.3 x 4.7 deep | 4 | 4: practice block M-X10 x 2 (2 M2 holes each) [brief 10.37 item 8] | 50 | 1 | BP-71 post-inserts (4, guide step I3 (model C0)) |
+| 92125A052 | M2 x 6 flat head screw, 18-8 stainless steel (McMaster-Carr 92125A052) | 4 | 0 | 100 | 1 | BP-59 tray-screws (4, guide step H5 (model C4)) |
+| none | Lock screw: M3 x 6 dog-point set screw ISO 4028 A2 (1.5 mm key), one fitted, in the lump that faces a hub notch; dab of RTV108 | 1 | 0 |  |  | BP-50(lid) lock-screw (guide step L12 (model L11)) |
+| none | 4 x M2 x 4 countersunk into the motor base (M2 x 5 when shim washers are used) | 4 | 0 |  |  | BP-59 motor-screws (guide step U3 (model A2)) |
+| none | 2 x M2 x 3 countersunk into the bell face | 2 | 0 |  |  | BP-59 cup-screws (guide step U2 (model A3)) |
+| none | 3 x M2 x 4 countersunk through the clamp ring into the cup flange, threadlocker | 3 | 0 |  |  | BP-59 clamp-screws (guide step U1 (model A4)) |
 
 Packs to buy: the lid's quantity plus 25 % spare, at least one pack (`bought/fasteners.packs`). Rows 'none': screws without a McMaster
 number (brief 10.23 item 4 exceptions, and the two sets of finding I-2 in `proto/docs/r4/INTEGRATION_findings.md`).
