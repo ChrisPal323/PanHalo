@@ -324,6 +324,10 @@ def run(quick=False):
           "F14: measured (was hard-coded)")
     T.add("HEAD-HG5", "HG-5 / F7: the foot's outer lip beside the groove (r from groove to 40.0, mm)", 40.0 - (lip_in or 40.0), "1.0 or more", lip_in is not None and 40.0 - lip_in >= 0.99,
           "groove r 38.5-39.0 x 0.5 (10.40 item 3)")
+    fill9 = min(common_volume(base, sector(r - 0.04, r + 0.04, 38.6, 39.9, a, 0.3)) / sector(r - 0.04, r + 0.04, 38.6, 39.9, a, 0.3).Volume()
+                for a in (54.0, 126.0, 233.0, 306.0) for r in (33.85, 33.95, 34.05))
+    T.add("HEAD-HG9", "HG-9: the 0.15 slits beside the floor screws' clearances (r 33.9-34.0 at 54/126/233/306 deg, z 38.6-39.9): share of nylon", fill9, "1.00 (closed)",
+          fill9 > 0.999, "key root at r 33.5")
     dt = by["M-T01:drum-top"].shape
     zdt = max(z_up(dt, r, a, 20.0, 36.5) or 0 for r in (36.0, 38.0, 39.9) for a in (0.0, 180.0))
     T.add("HEAD-M24", "finger room on the grip sides (0 / 180 deg): foot underside 36.5 to the drum top (mm)", 36.5 - zdt, "9.2 or more", 36.5 - zdt >= 9.2,

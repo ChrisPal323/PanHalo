@@ -174,3 +174,87 @@ The corrections engineer follows `proto/PROTO_BRIEF.md` section **10.38**: (1) t
 Added 22:40 UTC: `proto/PROTO_BRIEF.md` section **10.40** rules on the geometry audit (HG-1 to HG-15) and gives the order of work: bolt and release; open USB port (no line of sight to the board); plate support; button (own retaining bead, cap lips deleted, flexing ring 0.45); thin places, the sealed hollow, the fin; radii and the segments' hold; rows; documents. Commit after each.
 
 Added 22:55 UTC: brief 10.40 items 7 to 11 rule on the independent check's F2 (guide cut back for the rod, tongue preload), F3 (shroud up to z 50.80, back fins, marker strip 10 mm), F9 (crush ribs centre the cap), F12 (one even ring of raised ribs) and F13 (black skirt at the pack end).
+
+## 9. Corrections after the independent check and the geometry audit (F-head, 30 November, 22:45 to 00:30 UTC)
+
+Sources: `head_check.md` (F1-F15), `head_geometry_audit.md` (HG-1 to HG-15), brief 10.38 and 10.40 (order of work followed: bolt,
+port, plate support, button, thin places, radii, rows, documents). All corrected values are `R4["fix"]` in `params_r4_head.py` (the
+definitions' copies above it are left as they were). Every made part is one valid solid (segments: three identical pieces). Check
+rows: `python3 r4_checks_head.py` (full run with the sweep and the 0.2 mm ray grid; results `out/r4_checks_head.txt`); one row for
+every finding, with its id in the row name, so that it cannot come back. Pictures: `proto/cad/p1/review/r4_png/head_fix_*.png`,
+all opened and looked at. Measuring scripts of this job were throw-away (scratch); the rows hold the measurements.
+
+### 9.1 Finding -> what was done -> evidence (row, measured value)
+
+| Finding | What was done | Evidence |
+|---|---|---|
+| F1 BLOCKER (10.38 item 1): the cap could not be opened | Dia 2.0 pinhole through the cap's skin at the bolt slot's centre (180 deg, z 45.15); the foot hole, the bolt's tab and ramp deleted; the bolt is a plain block with its chamfered tip | HEAD-M12c: rod dia 1.5 through the hole, tip r 37.40: 0 overlap with the cap, touches the pushed bolt (tip 0.30 inside the pad: M12a 0.324); HEAD-HG12: foot hole gone; `head_fix_release_section.png`, `head_fix_pinhole_side.png` |
+| F2 MAJOR: rod rubs the guide while turning; tongue had no preload | Guide's outer face cut back to r 36.9 over 165-181 deg, z 43.0-46.5; the stepped rim wall notched to r 36.3 over 163-168 deg (it would have been 0.5 thin); tongue drawn as printed 0.4 into the bolt's place | HEAD-M12d: cap turned open 12 deg in 0.5 deg steps with the rod in: 0 overlap, rod 0.500 from the base; HEAD-M12h: preload 0.40; HEAD-M12g: push 0.17 N hot (est.) against 0.001 N friction; `head_fix_release_turn_top.png` |
+| (found here, in neither report) the tongue was fused to the guide's r3 root block 7.7 mm from its tip: at the 2.0 mm deflection of a release it would have seen about 100 MPa (calc) | Root block deleted; the tongue is free over its 20 mm and rooted by its arm in the rim wall (as the definition's 0.3 / 1.5 N need) | HEAD-HG6 slit 0.60 all along; 1.7 N and 15 MPa at 2.0 mm, 23 C (est.) |
+| HG-1 BLOCKER: 0.40 roof ledge as the bolt's stop | Roof deleted; a lug under the bolt's inner end (r 33.0-34.0, to z 38.6) stops on the guide's back face r 34.0 | HEAD-HG1: stop wall 3.4; HEAD-M12f: bolt moved 0.05 out overlaps the guide (the stop works); HEAD-M11 flanks 0.150 / 0.136 |
+| F3 MAJOR / 10.40 item 6: lines through the open port reached U1 and the board | Window round the socket follows its stadium shell 0.15 off (was a rectangle with open corners); cheeks, web and two back fins up to z 50.85; marker strip 10 mm | HEAD-F3: 0 lines to U1 (was 4); LP-16: 0 lines to any part; lines to the bare board: see 9.2 (the sliding gaps); LP-13 0.050 / 0.150 / 0.150; slide of the board: 0 overlap; `head_fix_usb_open_*.png` (black nylon and the socket's mouth only), `head_fix_sec_port*.png` |
+| F4 / HG-3 MAJOR: 0.02-0.05 fin on the brow | Lead-in is a revolved cut (back face r 37.44) | HEAD-HG3: 0 mm3 in front of r 37.45 |
+| HG-2 MAJOR: sealed hollow 403 mm3 | Block solid back to the web | HEAD-HG2: 1 solid, 1 shell |
+| F5 / HG-7 MAJOR: 0.30 hinge band | Ring 0.45 from r 4.5 to 11.0 (underside 53.65 under the face, 53.80 beyond r 6.0) | HEAD-HG7: 0.450 / 0.450 |
+| F6 / HG-4 MAJOR: nothing holds the button; 0.5 lips touching nothing | Lips deleted; skirt r 11.0-11.6 with a bead 0.4 proud, 45 deg upper flank under the hole's lower edge (0.3 proud over Q4, Q5, Q7, where the skirt stops at z 53.3) | HEAD-HG4: 0 mm3; HEAD-F6: pulled 0.3 / pushed 0.1 both overlap the cap, bead 0.40 / 0.30; HEAD-M17: 0.30 to Q4/Q5/Q7 at 1.1; `head_fix_sec_button.png` |
+| F7 / HG-5 MAJOR: foot lip 0.40 | Groove r 38.5-39.0 x 0.5 (10.40 item 3) | HEAD-HG5: lip 1.0; HEAD-M28: 2.00 / 1.50; `head_fix_sec_foot.png` |
+| HG-6 MAJOR: tongue slit 0.40 | Guide's back face at r 34.0 | HEAD-HG6: 0.60 |
+| HG-8 / F8: strap 0.34, flange 0.23 | Strap 0.6 and flange 0.45 as arcs bent to the cap's radius; flange top overlaps the stopper's round (no hairline) | HEAD-HG8: 0.46 / 0.46 / 0.61 |
+| HG-11 MAJOR: open cover two bodies | Strap runs out through the notch, stopper hangs upside down below the port | HEAD-HG11: 1 / 1; round trip of the open variant 0 FAILED; `head_fix_cover_open.png` |
+| F10 MAJOR (10.38 item 2): plate on nothing | Tray floor: perforated sheet 0.4 (r 13.0-34.6), 85 part windows 0.4 clear read from the board model, 107 pads dia 2.0 (r 14-33, 4 mm apart or more), tops 0.2 under the plate | HEAD-M15 0.20; LP-01 0.39; LP-21 85 = 85; LP-22 107 pads, largest gap 5.3; HEAD-M14 see 9.2; `head_fix_tray_pads.png` |
+| 10.38 item 4: radii, segments' hold | Key root R0.5 (70 deg corner: lip top relieved from r 37.55 to 38.10); pocket corner R0.2; guide pocket R0.5 with 0.3 chamfers on the bolt; two crush ribs 0.1 on each end of each segment | HEAD-M25k 0.33 (R0.5 drawn); HEAD-M06 overlap 1.150, bearing 0.91 measured; HEAD-M07 0.012; LP-10 0.19 mm3 press; `head_fix_sec_key.png` |
+| F11b (10.38 item 6): supply wire in the cheek | The +x cheek starts at y 29.1: the wire's entry into J3 at (6.1, 28.15, 48.65) is fixed by J3, a wire of dia 1.7 cannot reach it past a cheek from y 28.0; `harness.py` unchanged | HEAD-F11b: 0 mm3, 0.104 |
+| F11c: cover touches the cap | Strap only inside the notch | HEAD-F11c: 0 / 0.020 |
+| F13 MINOR: silicone seen in the shadow line at 0 deg | Black skirt r 37.2-38.2 from -33 to +33 deg, to z 39.3 (z 38.98 over 28.5-33 deg, where a pad passes at the entry angle) | HEAD-F13: skirt 0.26 under the pack; `head_fix_shadow_0deg.png` |
+| HG-9 MINOR: 0.15 slits | Key root at r 33.5 | HEAD-HG9: nylon 1.00 |
+| F14 MINOR: rows measured the wrong thing | M03a, M06, M10 (descent from 5 mm, 12 placements), M11, M22 (hole floor read), M28, LP-13 (three gaps), M05 (SW1 apart) corrected; rows added for every finding | `out/r4_checks_head.txt` |
+| HEAD-M10 (new evidence) | At the seat alone a key can sit in a wrong pocket (cap turned 173.5 deg: only the skirt touched, 0.086 mm3); the lip passing the key on the way down is what stops it | HEAD-M10: smallest of the largest overlaps over the descent > 1 mm3 for all 12 wrong placements, 0 for the right one |
+| HG-14 MINOR: silicone ring missing from the part table | Row added below (9.3) | - |
+| F9 MAJOR (lead): cap's sideways play | **Not changed.** The check's ribs at 45/135/225/315 deg would stand where the pads pass (the rim wall is stepped in to r 37.4 there and the pads sweep over it for the whole 12 deg turn): they would rub the pads through the turn. Ribs could only stand where the cap's plain bore passes (about 251-280, 153-158, 199-203 deg), and would add a rubbing torque over the whole turn | HEAD-M09: free play 0.30 all round. **Lead to rule** (accept the 0.3 inside 10.33, or ribs at the plain-bore arcs with a torque estimate) |
+| F12 MINOR: grip in patches | **Not changed** (the choice is the lead's or the founder's, 10.35 item 8); an even band above the pockets (z 50.0-52.0) is possible: the wall is whole there | `head_fix_top.png`, `head_fix_pinhole_side.png` |
+| F15, F11a, HG-13, HG-15 | Shared files: integration (see 9.4) | - |
+| HG-10 MINOR: slivers under 0.05 | Not done (no time); they print as nothing | - |
+
+### 9.2 Open points for the lead (with numbers)
+
+1. **Lines to the board through the open port (10.40 item 6).** No line reaches U1 or any part. A few lines still reach the bare
+   board: level lines in the 0.05 mm gap between the shell's top and the brow meet the board's edge, and lines at 30 deg through the
+   0.15 mm ring at the shell's rounded corners meet its underside beside the shell; all at abs(x) 3.6 or less (inside the 10 mm
+   marker strip). Count: LP-16 (0.2 grid, full run). They pass the clearances the socket needs to slide into the window; closing
+   them by shape means the shroud touching the shell. Lead: accept as hairlines under the marker, or rule a different slide.
+2. **HEAD-M14, the plate between pads under 30 N** (est., point load, E 1100 MPa at 60 C, clamped to simply supported): the worst
+   place is over the crowded strip y 24-30 (C7, U2, R12 ...), where no pad can stand; the row gives the margin. If it is short, the
+   remedy is a stiffer plate there (1.2) or the reserve aluminium disc of 10.31 item 5.
+3. **Pocket corner R0.2, not R0.5.** The key tip leaves 0.35 to the pocket's back wall; R0.5 in that 70 deg corner runs 0.71 along
+   the lip: the key's tip would have to end at r 38.4 (overlap 0.70, under the 0.8 of 10.31 item 1).
+4. **Bearing width of the keys:** 0.75 mm x 8 = 6.0 mm2 a key with the R0.5 root (lift 1.2 MPa -> 1.8 MPa, four keys, est.); the
+   hooked overlap stays 1.15.
+5. **F9** (above): accept the 0.3 mm of free play, or ribs at the plain-bore arcs.
+6. **Button bead** is 0.3 proud (not 0.4) over Q4, Q5, Q7 (about 70 deg of its 360), and its lower face is flat (the hole's cone
+   is the lead-in), because those transistors stand under its rim (10.26 item 3).
+
+### 9.3 Final numbers (measured on the solids)
+
+| Part | Mass (g) | Key sizes and clearances |
+|---|---|---|
+| M-G01 base (order 2) | 12.76 | foot 2.0 / 1.5 under the groove, lip 1.0; stop wall 3.4; tongue slit 0.6, preload 0.4; to J4's shell 0.05 (brow) / 0.15; to J3 0.30; finger room under the foot 9.40 |
+| M-G09 bolt (order 2) | 0.29 | flanks 0.150 to the slot, 0.136 to the guide; pushed in 1.6: 0.324 to the cap |
+| M-G02 cap | 8.97 | overlap 1.150, cone 20.0 deg, lip on key 0.012, skin 0.80; shadow line 0.50; 0.50 to the board's parts; pinhole 2.83 from the nearest groove |
+| M-G03 button | 0.30 | 0.15 over SW1; 0.30 to Q4/Q5/Q7 at 1.1; face 0.50 under the top |
+| M-G06 tray | 2.40 | 0.39 to the board's parts; pads 0.20 under the plate |
+| M-G08 segments (3) | 0.37 | 1.29 to parts, 0.30 to the tray; crush press 0.07 an end |
+| M-G07 cover | 0.16 | nothing inside r 38.5; plug body 0.40 clear |
+| M-G05 plate | 3.03 | dia 72.4, issue C drawing |
+| BP-57 head-silicone ring | 0.27 | dia 72.4 (was 73.6) and cut back at the guide like the plate (HG-14) |
+
+Height: cap top z 54.60 = **127.60** above the seat plane (`python3 params.py`: nominal 127.60; its worst case still the r3 stack:
+F15). Flow areas: the head has no flow section (the air path does not pass through it). STEP round trip `python3
+review/r4_tools.py roundtrip puck_head`: **16 parts, 0 FAILED**; the open cover variant: 1 part, 0 FAILED.
+
+### 9.4 For the integration engineer (shared files)
+
+As section 5, plus: `revision.py` r4 entry for M-G05 = drawing issue C (dia 72.4, cut at the guide), M-G09 and M-G08 new, M-G03
+renamed "button", M-G06 renamed "light-tray"; `part_style.py` names and colours of section 5; `fits.PROCESS` FDM_PETG / FDM_TPU
+(HG-13); one BP number per bought screw (HG-15: BP-59 and BP-16 also name fan screws); `params.py` the r4 head stack (F15);
+`export.py` writes the open cover variant (one body now). `order.py`, `puck_drawings.py` (M-G05 spec), `PARTS_PUCK.md` and
+`INTERFACES.md` were edited in this job (head rows only); `python3 order.py` was not run here.
