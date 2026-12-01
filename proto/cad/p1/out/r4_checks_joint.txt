@@ -8,7 +8,7 @@ J1-M-F04  ok     M-F04 plunger-plugs: valid, 3 solid(s) for qty 3, 0.10 g       
 J1-M-S01  ok     M-S01 column-sleeve: valid, 4 solid(s) for qty 4, 1.73 g               4                  limit valid; 1 solid (or qty identical pieces)
 J1-BP-16  ok     BP-16 column-screws: valid, 4 solid(s) for qty 4, 3.16 g               4                  limit valid; 1 solid (or qty identical pieces)
 J1-M-F05  ok     M-F05 screw-caps: valid, 4 solid(s) for qty 4, 0.14 g                  4                  limit valid; 1 solid (or qty identical pieces)
-J1-M-T01  ok     M-T01 drum-top: valid, 1 solid(s) for qty 1, 29.20 g                   1                  limit valid; 1 solid (or qty identical pieces)
+J1-M-T01  ok     M-T01 drum-top: valid, 1 solid(s) for qty 1, 29.26 g                   1                  limit valid; 1 solid (or qty identical pieces)
 J1-BP-70  ok     BP-70 column-inserts: valid, 4 solid(s) for qty 4, 1.72 g              4                  limit valid; 1 solid (or qty identical pieces)
 J1-BP-70  ok     BP-70 collar-inserts: valid, 4 solid(s) for qty 4, 1.72 g              4                  limit valid; 1 solid (or qty identical pieces)
 J2a       ok     lug thickness at r 57.0 (key block)                                    3.0                limit 3.00 +-0.02
@@ -79,5 +79,15 @@ JC-F5e    ok     hub over the spring groove at the ramps' run-outs (r 46.7, +12 
 JC-JP9    ok     hub: upright inside corners without a radius (a cutter cannot make the 0                  limit 0 (brief 10.37 item 7)
 JC-JP3    ok     hub: shortest edge; narrowest face (audit: slits 0.005, flakes 0.05, 4 0.0343 (3 under 0.05); 0.0324 (8 under 0.05) limit nothing under 0.03 (the r3 audit class G-15)  [left on purpose: 6 square ends 0.3 x 0.3 of the lug's lower flank rounds at r 55.2; 2 ends of the post's round above the ramp at r 51.6; 3 creases where a round's tail crosses the relief's kink at r 51.0]
 JC-X10    ok     practice block M-X10 (brief 10.37 item 8): valid, one solid, mass      True, 1, 2.72 g    limit valid, 1
-JC-F2     ok     drum top's skin thickness r 31.5 / 33 / 35 / 36 / 37 / 38 (inside r3,  1.84 / 1.83 / 1.80 / 1.79 / 1.55 / 1.23 limit 1.78 or more from the neck's foot to r 36 (brief 10.36, 10.42 item 1)  [skin stress under 50 N at the head's top (check's strip model scaled by (1.80 / 1.79)^2): 6.5 to 12.1 MPa (est.), limit 12; the upper figure assumes the skin held only at the outer wall]
-r4 checks joint: 82 rows, 0 FAILED
+JK-1      ok     neck: outside radius at 36 angles x z 31.0 / 33.5 / 36.0 (one cylinder 35.200; 35.200; 0.000 limit 35.20 everywhere, spread 0.00 (brief 10.54 item 3)
+JK-2      ok     neck: faces of its outside between z 28 and 37 (no step, lobe, blend o cylinder 35.20, torus 0.40, torus 3.50 limit cylinder 35.20, torus 0.40, torus 3.50
+JK-3      ok     neck between the blocks: inner tube; outer wall (z 34); trench floor o 2.00; 2.20; 2.04   limit 2.00; 2.0 to 2.5; 2.0 or more (brief 10.54 item 3)
+JK-4      ok     trench open at the top between the blocks: nylon in a thin layer z 36. 0.0                limit 0 (open; the head's base covers it)
+JK-5      ok     collar insert holes dia 4.0 x 5.0: air within 2.2 round each hole (z 3 -0.000 mm3; 1.20   limit 0 (2.2 or more all round); 1.20 or more  [under the R0.4 top edge round the outward wall is 1.84 at the very top (as before)]
+JK-6      ok     drum top: valid; solids; shells (one shell = no closed cavity)         True; 1; 1         limit True; 1; 1
+JK-7      ok     inside unchanged: (region z < 26.0, and the bore r < 25.99) now minus  0.000; 0.000       limit 0.000; 0.000  [reference: review/neck_ref/M-T01_inside_before_10.54.brep (the part as committed at c74b8b3); row J25a (wheel) needs the full run]
+JK-8      ok     index triangle deleted: at its place (r 55.0-56.5, 59.3-60.7 deg) the  0.0000; 2/2/2/2/2/2 limit 0.000; 2 each (underside and top only)  [as committed before 10.54 a line there crossed 4 faces: the triangle's cutter was left in the part as a second shell standing 2.0 proud, the glitch the founder saw]
+JK-9      ok     skin outside the neck: top against the r3 crown, worst; thickness at r 0.000; 1.21 / 1.20 / 1.50 / 1.50 limit 0.000; 1.0 or more (MJF wall)  [skin stress under 50 N at the head's top, strip model of joint_check.md with the neck's foot at r 35.2, at the foot round's end (r 38.7, skin 1.20): 0.7 / 5.9 / 11.3 MPa for strips held at r 43 / 51 / 61 (est.), limit 12]
+JK-10     ok     finger room: the head's foot underside to the drum top at r 38 / r 40  9.66 / 9.74        limit 9.2 or more (brief 10.54 item 3: 9.7)  [head's foot underside z 36.50 from params_r4_head foot_z (head not built in this run)]
+JK-11     ok     foot round R3.5: reaches out to r (under the head's foot, r 40)        38.6591            limit 40 or less
+r4 checks joint: 92 rows, 0 FAILED
