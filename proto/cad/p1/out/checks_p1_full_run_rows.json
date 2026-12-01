@@ -1,0 +1,703 @@
+{
+ "groups": [
+  "sweeps",
+  "keys",
+  "land",
+  "usb",
+  "boards",
+  "interference",
+  "cables"
+ ],
+ "checks": [
+  {
+   "cat": "2 sweeps",
+   "name": "step C1: head base (with the pack, plate and floor parts) off the neck collar (collar screws out); worst common volume (at None mm)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "  control: the same move with the 4 collar screws in their inserts must collide (the screws hold the head)",
+   "value": 28.0327938728587,
+   "unit": "mm3",
+   "requirement": "> 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "step D5: lower drum off the drum top (columns unscrewed: caps and column screws out; the sleeves M-S01 come away with the drum); worst common volume (at None mm)",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0 (clear path)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "  control: the same move with the 4 column screws in their inserts must collide (the screws hold the lower drum)",
+   "value": 34.15890573236937,
+   "unit": "mm3",
+   "requirement": "> 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "2 sweeps",
+   "name": "sweep time",
+   "value": 70.07480502128601,
+   "unit": "s",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "run",
+   "name": "group sweeps",
+   "value": 70.07481932640076,
+   "unit": "s",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "3 tool access",
+   "name": "BP-59:motor-screws: straight path for a 1.3 mm key, from above, 25 mm",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "3 tool access",
+   "name": "BP-16:column-screws: straight path for a 2.0 mm key, from below, 40 mm",
+   "value": 0.0,
+   "unit": "mm3",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "3 tool access",
+   "name": "  control: with the black caps M-F05 in, no key reaches a column screw (the caps hide the heads; brief 10.37 item 10, 10.42 item 2) (blocked by M-F05:screw-caps)",
+   "value": 8.604900817998788,
+   "unit": "mm3",
+   "requirement": "> 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "run",
+   "name": "group keys",
+   "value": 25.89162540435791,
+   "unit": "s",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L7 lower lid: the rim as one band (brief 10.14 item 4)",
+   "name": "band flush: outside radius of the seat ring's band 152.000 against the top ring's 152.000 (both dia 304.00 +-0.05 on the drawings)",
+   "value": 0.0,
+   "unit": "mm",
+   "requirement": "= 0 nominal (0.05 at the worst of both tolerances; the 0.6 wide V-line hides 0.1)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L7 lower lid: the rim as one band (brief 10.14 item 4)",
+   "name": "top ring on the seat ring: common volume / least distance (it sits on the gland wall, the 12 webs and the outer wall)",
+   "value": "0.000 / 0.000",
+   "unit": "mm3/mm",
+   "requirement": "0 / 0: metal on metal",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L7 lower lid: the rim as one band (brief 10.14 item 4)",
+   "name": "outer wall's top land (0.7 wide) under the top ring: share of the circumference that carries (the rest: the 12 breather slots 3.0 wide, 0.038, and the 12 bays' 0.5 x 45 top edges, 0.049, where the land is 0.40 wide)",
+   "value": 0.9135444568257558,
+   "unit": "",
+   "requirement": "= 0.914 +-0.004 (r4 figure: 1 less the slots less the bays' 0.5 edge break, R4_rim rev B 3.1; r3: 0.962)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L7 lower lid: the rim as one band (brief 10.14 item 4)",
+   "name": "  clamp at the largest screw tension 12 x 1059 N on the hard stop (1620 mm2: gland wall 818, outer wall 670, 12 stop webs 132): mean pressure / outer wall land alone (upper bound) (est.)",
+   "value": "7.8 / 19.0",
+   "unit": "MPa",
+   "requirement": "info (est.): <= 92 (6061-T651 yield / 3); beside a boss 47 MPa (R4_rim 3.1, est.)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L7 lower lid: the rim as one band (brief 10.14 item 4)",
+   "name": "band closed from outside: share of the outer face (root to the joint) that is metal / metal of either ring beyond dia 304 above the root",
+   "value": "1.0000 / 0.0000",
+   "unit": "-/mm3",
+   "requirement": "1 / 0 (no opening, no post, no step)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L7 lower lid: the rim as one band (brief 10.14 item 4)",
+   "name": "rim metal: seat ring 185.1 g + top ring 68.7 g against 221.6 g before",
+   "value": 32.28785100806761,
+   "unit": "g",
+   "requirement": "<= +40 g [brief 10.14 item 4]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L7 lower lid: the rim as one band (brief 10.14 item 4)",
+   "name": "seat ring alone, out-of-plane bending: section I 265 -> 508 mm4 (est., pocket and web sections in series)",
+   "value": 1.9182526834767795,
+   "unit": "x",
+   "requirement": "info (est.): stiffer",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L7 lower lid: the rim as one band (brief 10.14 item 4)",
+   "name": "screwed-up rim, bending and rolling: section I 1828 -> 1903 mm4 (est.; the top ring already carried most of it)",
+   "value": 1.040744914338927,
+   "unit": "x",
+   "requirement": "info (est.)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L7 lower lid: the rim as one band (brief 10.14 item 4)",
+   "name": "screwed-up rim, twisting: open section J 63 -> closed cell 708 mm4 (est., upper bound: the cell closes through the screwed joint)",
+   "value": 11.155517057555212,
+   "unit": "x",
+   "requirement": "info (est.): up to",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L7 lower lid: the rim as one band (brief 10.14 item 4)",
+   "name": "brim: free width beyond the band 19.0 -> 12.5 mm; stiffness at its edge (est.)",
+   "value": 3.5118080000000003,
+   "unit": "x",
+   "requirement": "info (est.); still: carry the lid by its head [lid 9 C2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L7 lower lid: the rim as one band (brief 10.14 item 4)",
+   "name": "pockets: 12, 5.3 wide x 8.48 deep, ends R2.65; depth to width",
+   "value": 1.5999999999999959,
+   "unit": "",
+   "requirement": "<= 4 [R1 6.3: pockets no deeper than 4 to 6 x their width]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "L7 lower lid: the rim as one band (brief 10.14 item 4)",
+   "name": "smallest inside corner radius in the seat ring's plan (pocket ends) / floor radius",
+   "value": "2.65 / 0.50",
+   "unit": "mm",
+   "requirement": ">= 0.5 [R1 6.3]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "run",
+   "name": "group land",
+   "value": 20.85167360305786,
+   "unit": "s",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P5 head (brief 10.14 items 1-2): USB-C port (rows 6 to 8 of the full run)",
+   "name": "USB-C plug opening in the cap (stadium, without the strap notch 4.4 x 2.5 below it and the run-out into the chamfer above it), in the wall at r 39.3: width at z 49.25 x height at x +-2.6",
+   "value": "13.20 x 7.30",
+   "unit": "mm",
+   "requirement": "= 13.2 x 7.3 +-0.02 (R4_head_light_port B1: plug body 12.35 x 6.50, recalled: UNCONFIRMED, + 0.425 / 0.40 a side)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P5 head (brief 10.14 items 1-2): USB-C port (rows 6 to 8 of the full run)",
+   "name": "  clearance to the plug body a side, width / height: nominal 0.425 / 0.400; at the worst print (-0.3 on the dimension, 0.15 a side; r3's reading -0.3 a side would give 0.125 / 0.100)",
+   "value": "0.275 / 0.250",
+   "unit": "mm",
+   "requirement": "> 0 at the worst print; nominal 0.40 to 0.425 [R4_head_light_port B1; LP-11 0.40; lead's ruling, full run 1 Dec]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P5 head (brief 10.14 items 1-2): USB-C port (rows 6 to 8 of the full run)",
+   "name": "plug opening's centre against the socket J4 (board dump x 0.00; outline note z 47.6-50.9, centre 49.25): offset x / z",
+   "value": "0.00 / -0.00",
+   "unit": "mm",
+   "requirement": "<= 0.1",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "run",
+   "name": "group usb",
+   "value": 10.297707080841064,
+   "unit": "s",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "11 r4 package boards (r4_checks_boards.py, rows BRD-50 / 52 / 51)",
+   "name": "BRD-50-E1 E1 overlaps with the neighbours (puck_head, puck_fan, puck_top, harness; mated pairs in BRD-51), solid by solid [M-G08:window-segments: compound boolean 98.392 / 0.000 mm3, solid by solid 0.000 (not an overlap)]",
+   "value": 0,
+   "unit": "",
+   "requirement": "0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "11 r4 package boards (r4_checks_boards.py, rows BRD-50 / 52 / 51)",
+   "name": "BRD-52-E1 E1 contacts (clearance 0.000) only with the parts it rests on or that rest on it (BP-71, M-G01, M-G06) [smallest: BP-71:post-inserts 0.000; M-G01:head-base 0.000; M-G06:light-tray 0.030; M-G03:button 0.150; BP-59:tray-screws 0.177]",
+   "value": "BP-71, M-G01",
+   "unit": "",
+   "requirement": "no other contact",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "11 r4 package boards (r4_checks_boards.py, rows BRD-50 / 52 / 51)",
+   "name": "BRD-51-E1 E1 mated plugs and wire ends: overlap with the connector bodies outside their cavities / entries",
+   "value": 0,
+   "unit": "",
+   "requirement": "0 (owner of the plug / wire: puck package, harness.py)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "11 r4 package boards (r4_checks_boards.py, rows BRD-50 / 52 / 51)",
+   "name": "BRD-50-E2 E2 overlaps with the neighbours (puck_head, puck_fan, puck_top, harness; mated pairs in BRD-51), solid by solid",
+   "value": 0,
+   "unit": "",
+   "requirement": "0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "11 r4 package boards (r4_checks_boards.py, rows BRD-50 / 52 / 51)",
+   "name": "BRD-52-E2 E2 contacts (clearance 0.000) only with the parts it rests on or that rest on it (BP-16, BP-30, BP-55, M-T02) [smallest: BP-55:J3-wire-link 0.000; M-T02:hat 0.000; BP-16:fan-board-screws 0.030; BP-30:thermal-pad 0.030; BP-42:pilaster-pads 0.030]",
+   "value": "BP-55, M-T02",
+   "unit": "",
+   "requirement": "no other contact",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "11 r4 package boards (r4_checks_boards.py, rows BRD-50 / 52 / 51)",
+   "name": "BRD-51-E2 E2 mated plugs and wire ends: overlap with the connector bodies outside their cavities / entries",
+   "value": 0,
+   "unit": "",
+   "requirement": "0 (owner of the plug / wire: puck package, harness.py)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "run",
+   "name": "group boards",
+   "value": 357.82151794433594,
+   "unit": "s",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-D05:top-ring / BP-17:rim-screws",
+   "value": 132.18251089978963,
+   "unit": "mm3",
+   "requirement": "allowed: the 12 M3 screws thread into the top ring's blind bosses (tapped holes modelled at tap-drill size) [R4_rim 3.2; brief 10.30]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-H02:clamp-nut / BP-50(lid):lock-screw",
+   "value": 6.6381305429572794,
+   "unit": "mm3",
+   "requirement": "allowed: the lock screw threads into its lump (tapped hole modelled at tap-drill size) [lid]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-FW01:lower-drum / BP-72:ball-plungers",
+   "value": 72.50298469114963,
+   "unit": "mm3",
+   "requirement": "allowed: plungers threaded straight into the nylon (thread not drawn) [brief 10.28 item 3]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-FW01:lower-drum / M-F04:plunger-plugs",
+   "value": 3.030290374598149,
+   "unit": "mm3",
+   "requirement": "allowed: plug pin's crush ribs pressed into the plunger hole's threaded top [brief 10.37 item 4; HANDOVER_joint 9.3]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-FW01:lower-drum / M-S01:column-sleeve",
+   "value": 3.976109251536944,
+   "unit": "mm3",
+   "requirement": "allowed: crush ribs (class R) grip the sleeve barrels, 0.175-0.20 per side nominal [brief 10.37 item 1; HANDOVER_joint 9.3]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-FW01:lower-drum / M-F05:screw-caps",
+   "value": 1.6531434920559533,
+   "unit": "mm3",
+   "requirement": "allowed: black cap's three crush ribs in the dia 7.0 column pocket's mouth [brief 10.42 item 2; LEAD_NOTES_release late changes]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "BP-16:column-screws / BP-70:column-inserts",
+   "value": 38.79989956533203,
+   "unit": "mm3",
+   "requirement": "allowed: column screw in its heat-set insert (thread not drawn) [brief 10.28; HANDOVER_joint 5]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-T01:drum-top / BP-70:column-inserts",
+   "value": 68.28879951108135,
+   "unit": "mm3",
+   "requirement": "allowed: heat-set insert melted into its hole (knurl OD 4.7 in a 4.0 hole) [brief 10.23 item 1]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-T01:drum-top / BP-70:collar-inserts",
+   "value": 68.28879951108144,
+   "unit": "mm3",
+   "requirement": "allowed: heat-set insert melted into its hole (knurl OD 4.7 in a 4.0 hole) [brief 10.23 item 1, 10.31 item 6]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-T01:drum-top / M-T02:hat",
+   "value": 0.4250498044863574,
+   "unit": "mm3",
+   "requirement": "allowed: three crush ribs 0.4 proud in the skin opening grip the hat flange (class R, 0.1 squeeze) [arch 3.4]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "BP-70:collar-inserts / BP-16:collar-screws",
+   "value": 32.673787705821276,
+   "unit": "mm3",
+   "requirement": "allowed: the head's collar screw in its insert (thread not drawn) [HANDOVER_joint 5; HANDOVER_head 5]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-T02:hat / BP-16:fan-board-screws",
+   "value": 21.455114328609824,
+   "unit": "mm3",
+   "requirement": "allowed: the fan-board screws thread into the hat posts (tapped holes modelled at tap-drill size)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "BP-50:motor / BP-59:motor-screws",
+   "value": 25.76105975943631,
+   "unit": "mm3",
+   "requirement": "allowed: the M2 screws thread into the motor's base (engagement)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "BP-50:motor / BP-59:cup-screws",
+   "value": 8.897972928681826,
+   "unit": "mm3",
+   "requirement": "allowed: the bell-face screws thread into the motor's bell (engagement)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-FW03:hub-cup / BP-59:clamp-screws",
+   "value": 5.089380098815463,
+   "unit": "mm3",
+   "requirement": "allowed: the clamp screws thread into the cup flange (tapped holes modelled at tap-drill size)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-FW03:hub-cup / M-FW02:wheel",
+   "value": 0.2104169579834121,
+   "unit": "mm3",
+   "requirement": "allowed: three crush ribs of the wheel's bore on the cup's spigot (class R) [FIT-16]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-FW05:clamp-ring / M-FW02:wheel",
+   "value": 19.234069615985742,
+   "unit": "mm3",
+   "requirement": "allowed: the clamp ring squeezes the nylon hub ring 0.05 by design; its pins bear on the cup flange [FIT-26; P-7]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-G01:head-base / M-G09:latch-bolt",
+   "value": 14.751444521914742,
+   "unit": "mm3",
+   "requirement": "allowed: the spring tongue's 0.4 mm preload on the bolt (r4_checks_head HEAD-OV1: 10-18 mm3 by design) [brief 10.40 item 7]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-G01:head-base / M-G02:head-cap",
+   "value": 3.3760817235910068,
+   "unit": "mm3",
+   "requirement": "allowed: the base's four crush lands 0.15 into the cap's pads: they centre the locked cap (r4_checks_head HEAD-F9, about 3.4 mm3) [brief 10.44 item 2, 10.46]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-G01:head-base / BP-71:post-inserts",
+   "value": 26.389378290154326,
+   "unit": "mm3",
+   "requirement": "allowed: M2 heat-set insert melted into the post (knurl in a 3.3 hole) [brief 10.23 item 1; HANDOVER_head 5]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "M-G02:head-cap / M-G08:window-segments",
+   "value": 0.3125595721092399,
+   "unit": "mm3",
+   "requirement": "allowed: segment crush ribs 0.07 into the slot ends (r4_checks_head HEAD-OV1: 0.05-0.40 mm3) [brief 10.38 item 4]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "BP-71:post-inserts / BP-59:tray-screws",
+   "value": 17.535307384213127,
+   "unit": "mm3",
+   "requirement": "allowed: tray screw in its M2 insert (thread not drawn) [HANDOVER_head 5]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "1 interference",
+   "name": "pairs over 0.02 mm3 (73 parts, 329 pairs with touching boxes tested, 160 s)",
+   "value": 0,
+   "unit": "pairs",
+   "requirement": "= 0",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "run",
+   "name": "group interference",
+   "value": 160.16086411476135,
+   "unit": "s",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "head cable 6-ct (E2-J4 to E1-J5) + lift slack: path 81 mm (est.) against 100 bought",
+   "value": 18.772257530313,
+   "unit": "mm",
+   "requirement": ">= 20 spare [arch 8.2]; explained: the path now counts both plug bodies (2.5 + 3.5, est.) as the ready-made cable's length is measured over its plugs; with the head board lifted 60 mm instead of 62 for service the 20 mm rule is met",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "supply wire + (E1-J3 to E2-J2) + lift slack: path 100 mm (est.) against 140 bought",
+   "value": 40.01744215292288,
+   "unit": "mm",
+   "requirement": ">= 20 spare [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "supply wire - (E1-J3 to E2-J2) + lift slack: path 95 mm (est.) against 140 bought",
+   "value": 44.67218731138706,
+   "unit": "mm",
+   "requirement": ">= 20 spare [arch 8.2]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "Jauch pack wire + (pack to E1-J2) + strip 7: path 53 mm (est.) against 70 on the pack",
+   "value": 17.460058017730134,
+   "unit": "mm",
+   "requirement": ">= 3 spare",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "Jauch pack wire - (pack to E1-J2) + strip 7: path 59 mm (est.) against 70 on the pack",
+   "value": 11.007563435650823,
+   "unit": "mm",
+   "requirement": ">= 3 spare",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "Jauch pack wire + (pack to E1-J2) + folded strip 16: path 62 mm (est.) against 70 on the pack",
+   "value": 8.460058017730134,
+   "unit": "mm",
+   "requirement": ">= 0 spare; REVIEW R-2: no room to lift the head board on these wires; see the assembly order (wires into J2 with the board held upside down behind the head)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "Jauch pack wire - (pack to E1-J2) + folded strip 16: path 68 mm (est.) against 70 on the pack",
+   "value": 2.007563435650823,
+   "unit": "mm",
+   "requirement": ">= 0 spare; REVIEW R-2: no room to lift the head board on these wires; see the assembly order (wires into J2 with the board held upside down behind the head)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "J3 wire link (22 AWG, 30 mm) + 2 x strip 8 [REVIEW R-1]: path 28 mm (est.) against 30 cut",
+   "value": 2.0858912019762705,
+   "unit": "mm",
+   "requirement": ">= 0 spare",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "P3 puck: boards, plugs and cables",
+   "name": "the J4 plug on the fan board's top face: plug top z 35.20 to the head floor's foil z 36.90",
+   "value": 1.6999999999999957,
+   "unit": "mm",
+   "requirement": ">= 0.25 [arch 3.5]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "run",
+   "name": "group cables",
+   "value": 9.1552734375e-05,
+   "unit": "s",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "run",
+   "name": "time with the build",
+   "value": 788.3900992870331,
+   "unit": "s",
+   "requirement": "info",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  }
+ ]
+}

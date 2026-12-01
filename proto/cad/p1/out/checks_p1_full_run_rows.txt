@@ -1,0 +1,88 @@
+CHECKS (rows of the full run, re-run: sweeps keys land usb boards interference cables)  PanHalo P1 release r4  2026-12-01 07:24
+check                                                                                                                 value unit   result  requirement
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+[2 sweeps]
+step C1: head base (with the pack, plate and floor parts) off the neck collar (collar screws out); w                  0.000 mm3    ok      = 0 (clear path)
+  control: the same move with the 4 collar screws in their inserts must collide (the screws hold the                 28.033 mm3    ok      > 0
+step D5: lower drum off the drum top (columns unscrewed: caps and column screws out; the sleeves M-S                  0.000 mm3    ok      = 0 (clear path)
+  control: the same move with the 4 column screws in their inserts must collide (the screws hold the                 34.159 mm3    ok      > 0
+sweep time                                                                                                           70.075 s      ok      info
+[run]
+group sweeps                                                                                                         70.075 s      ok      info
+[3 tool access]
+BP-59:motor-screws: straight path for a 1.3 mm key, from above, 25 mm                                                 0.000 mm3    ok      = 0
+BP-16:column-screws: straight path for a 2.0 mm key, from below, 40 mm                                                0.000 mm3    ok      = 0
+  control: with the black caps M-F05 in, no key reaches a column screw (the caps hide the heads; bri                  8.605 mm3    ok      > 0
+[run]
+group keys                                                                                                           25.892 s      ok      info
+[L7 lower lid: the rim as one band (brief 10.14 item 4)]
+band flush: outside radius of the seat ring's band 152.000 against the top ring's 152.000 (both dia                   0.000 mm     ok      = 0 nominal (0.05 at the worst of both tolerances; the 0.6 wide V-line hides 0.1)
+top ring on the seat ring: common volume / least distance (it sits on the gland wall, the 12 webs an          0.000 / 0.000 mm3/mm ok      0 / 0: metal on metal
+outer wall's top land (0.7 wide) under the top ring: share of the circumference that carries (the re                  0.914        ok      = 0.914 +-0.004 (r4 figure: 1 less the slots less the bays' 0.5 edge break, R4_rim rev B 3.1; r3: 0.962)
+  clamp at the largest screw tension 12 x 1059 N on the hard stop (1620 mm2: gland wall 818, outer w             7.8 / 19.0 MPa    ok      info (est.): <= 92 (6061-T651 yield / 3); beside a boss 47 MPa (R4_rim 3.1, est.)
+band closed from outside: share of the outer face (root to the joint) that is metal / metal of eithe        1.0000 / 0.0000 -/mm3  ok      1 / 0 (no opening, no post, no step)
+rim metal: seat ring 185.1 g + top ring 68.7 g against 221.6 g before                                                32.288 g      ok      <= +40 g [brief 10.14 item 4]
+seat ring alone, out-of-plane bending: section I 265 -> 508 mm4 (est., pocket and web sections in se                  1.918 x      ok      info (est.): stiffer
+screwed-up rim, bending and rolling: section I 1828 -> 1903 mm4 (est.; the top ring already carried                   1.041 x      ok      info (est.)
+screwed-up rim, twisting: open section J 63 -> closed cell 708 mm4 (est., upper bound: the cell clos                 11.156 x      ok      info (est.): up to
+brim: free width beyond the band 19.0 -> 12.5 mm; stiffness at its edge (est.)                                        3.512 x      ok      info (est.); still: carry the lid by its head [lid 9 C2]
+pockets: 12, 5.3 wide x 8.48 deep, ends R2.65; depth to width                                                         1.600        ok      <= 4 [R1 6.3: pockets no deeper than 4 to 6 x their width]
+smallest inside corner radius in the seat ring's plan (pocket ends) / floor radius                              2.65 / 0.50 mm     ok      >= 0.5 [R1 6.3]
+[run]
+group land                                                                                                           20.852 s      ok      info
+[P5 head (brief 10.14 items 1-2): USB-C port (rows 6 to 8 of the full run)]
+USB-C plug opening in the cap (stadium, without the strap notch 4.4 x 2.5 below it and the run-out i           13.20 x 7.30 mm     ok      = 13.2 x 7.3 +-0.02 (R4_head_light_port B1: plug body 12.35 x 6.50, recalled: UNCONFIRMED, + 0.425 / 0.40 a side)
+  clearance to the plug body a side, width / height: nominal 0.425 / 0.400; at the worst print (-0.3          0.275 / 0.250 mm     ok      > 0 at the worst print; nominal 0.40 to 0.425 [R4_head_light_port B1; LP-11 0.40; lead's ruling, full run 1 Dec]
+plug opening's centre against the socket J4 (board dump x 0.00; outline note z 47.6-50.9, centre 49.           0.00 / -0.00 mm     ok      <= 0.1
+[run]
+group usb                                                                                                            10.298 s      ok      info
+[11 r4 package boards (r4_checks_boards.py, rows BRD-50 / 52 / 51)]
+BRD-50-E1 E1 overlaps with the neighbours (puck_head, puck_fan, puck_top, harness; mated pairs in BR                      0        ok      0
+BRD-52-E1 E1 contacts (clearance 0.000) only with the parts it rests on or that rest on it (BP-71, M           BP-71, M-G01        ok      no other contact
+BRD-51-E1 E1 mated plugs and wire ends: overlap with the connector bodies outside their cavities / e                      0        ok      0 (owner of the plug / wire: puck package, harness.py)
+BRD-50-E2 E2 overlaps with the neighbours (puck_head, puck_fan, puck_top, harness; mated pairs in BR                      0        ok      0
+BRD-52-E2 E2 contacts (clearance 0.000) only with the parts it rests on or that rest on it (BP-16, B           BP-55, M-T02        ok      no other contact
+BRD-51-E2 E2 mated plugs and wire ends: overlap with the connector bodies outside their cavities / e                      0        ok      0 (owner of the plug / wire: puck package, harness.py)
+[run]
+group boards                                                                                                        357.822 s      ok      info
+[1 interference]
+M-D05:top-ring / BP-17:rim-screws                                                                                   132.183 mm3    ok      allowed: the 12 M3 screws thread into the top ring's blind bosses (tapped holes modelled at tap-drill size) [R4_rim 3.2; brief 10.30]
+M-H02:clamp-nut / BP-50(lid):lock-screw                                                                               6.638 mm3    ok      allowed: the lock screw threads into its lump (tapped hole modelled at tap-drill size) [lid]
+M-FW01:lower-drum / BP-72:ball-plungers                                                                              72.503 mm3    ok      allowed: plungers threaded straight into the nylon (thread not drawn) [brief 10.28 item 3]
+M-FW01:lower-drum / M-F04:plunger-plugs                                                                               3.030 mm3    ok      allowed: plug pin's crush ribs pressed into the plunger hole's threaded top [brief 10.37 item 4; HANDOVER_joint 9.3]
+M-FW01:lower-drum / M-S01:column-sleeve                                                                               3.976 mm3    ok      allowed: crush ribs (class R) grip the sleeve barrels, 0.175-0.20 per side nominal [brief 10.37 item 1; HANDOVER_joint 9.3]
+M-FW01:lower-drum / M-F05:screw-caps                                                                                  1.653 mm3    ok      allowed: black cap's three crush ribs in the dia 7.0 column pocket's mouth [brief 10.42 item 2; LEAD_NOTES_release late changes]
+BP-16:column-screws / BP-70:column-inserts                                                                           38.800 mm3    ok      allowed: column screw in its heat-set insert (thread not drawn) [brief 10.28; HANDOVER_joint 5]
+M-T01:drum-top / BP-70:column-inserts                                                                                68.289 mm3    ok      allowed: heat-set insert melted into its hole (knurl OD 4.7 in a 4.0 hole) [brief 10.23 item 1]
+M-T01:drum-top / BP-70:collar-inserts                                                                                68.289 mm3    ok      allowed: heat-set insert melted into its hole (knurl OD 4.7 in a 4.0 hole) [brief 10.23 item 1, 10.31 item 6]
+M-T01:drum-top / M-T02:hat                                                                                            0.425 mm3    ok      allowed: three crush ribs 0.4 proud in the skin opening grip the hat flange (class R, 0.1 squeeze) [arch 3.4]
+BP-70:collar-inserts / BP-16:collar-screws                                                                           32.674 mm3    ok      allowed: the head's collar screw in its insert (thread not drawn) [HANDOVER_joint 5; HANDOVER_head 5]
+M-T02:hat / BP-16:fan-board-screws                                                                                   21.455 mm3    ok      allowed: the fan-board screws thread into the hat posts (tapped holes modelled at tap-drill size)
+BP-50:motor / BP-59:motor-screws                                                                                     25.761 mm3    ok      allowed: the M2 screws thread into the motor's base (engagement)
+BP-50:motor / BP-59:cup-screws                                                                                        8.898 mm3    ok      allowed: the bell-face screws thread into the motor's bell (engagement)
+M-FW03:hub-cup / BP-59:clamp-screws                                                                                   5.089 mm3    ok      allowed: the clamp screws thread into the cup flange (tapped holes modelled at tap-drill size)
+M-FW03:hub-cup / M-FW02:wheel                                                                                         0.210 mm3    ok      allowed: three crush ribs of the wheel's bore on the cup's spigot (class R) [FIT-16]
+M-FW05:clamp-ring / M-FW02:wheel                                                                                     19.234 mm3    ok      allowed: the clamp ring squeezes the nylon hub ring 0.05 by design; its pins bear on the cup flange [FIT-26; P-7]
+M-G01:head-base / M-G09:latch-bolt                                                                                   14.751 mm3    ok      allowed: the spring tongue's 0.4 mm preload on the bolt (r4_checks_head HEAD-OV1: 10-18 mm3 by design) [brief 10.40 item 7]
+M-G01:head-base / M-G02:head-cap                                                                                      3.376 mm3    ok      allowed: the base's four crush lands 0.15 into the cap's pads: they centre the locked cap (r4_checks_head HEAD-F9, about 3.4 mm3) [brief 10.44 item 2, 10.46]
+M-G01:head-base / BP-71:post-inserts                                                                                 26.389 mm3    ok      allowed: M2 heat-set insert melted into the post (knurl in a 3.3 hole) [brief 10.23 item 1; HANDOVER_head 5]
+M-G02:head-cap / M-G08:window-segments                                                                                0.313 mm3    ok      allowed: segment crush ribs 0.07 into the slot ends (r4_checks_head HEAD-OV1: 0.05-0.40 mm3) [brief 10.38 item 4]
+BP-71:post-inserts / BP-59:tray-screws                                                                               17.535 mm3    ok      allowed: tray screw in its M2 insert (thread not drawn) [HANDOVER_head 5]
+pairs over 0.02 mm3 (73 parts, 329 pairs with touching boxes tested, 160 s)                                               0 pairs  ok      = 0
+[run]
+group interference                                                                                                  160.161 s      ok      info
+[P3 puck: boards, plugs and cables]
+head cable 6-ct (E2-J4 to E1-J5) + lift slack: path 81 mm (est.) against 100 bought                                  18.772 mm     ok      >= 20 spare [arch 8.2]; explained: the path now counts both plug bodies (2.5 + 3.5, est.) as the ready-made cable's length is measured over its plugs; with the head board lifted 60 mm instead of 62 for service the 20 mm rule is met
+supply wire + (E1-J3 to E2-J2) + lift slack: path 100 mm (est.) against 140 bought                                   40.017 mm     ok      >= 20 spare [arch 8.2]
+supply wire - (E1-J3 to E2-J2) + lift slack: path 95 mm (est.) against 140 bought                                    44.672 mm     ok      >= 20 spare [arch 8.2]
+Jauch pack wire + (pack to E1-J2) + strip 7: path 53 mm (est.) against 70 on the pack                                17.460 mm     ok      >= 3 spare
+Jauch pack wire - (pack to E1-J2) + strip 7: path 59 mm (est.) against 70 on the pack                                11.008 mm     ok      >= 3 spare
+Jauch pack wire + (pack to E1-J2) + folded strip 16: path 62 mm (est.) against 70 on the pack                         8.460 mm     ok      >= 0 spare; REVIEW R-2: no room to lift the head board on these wires; see the assembly order (wires into J2 with the board held upside down behind the head)
+Jauch pack wire - (pack to E1-J2) + folded strip 16: path 68 mm (est.) against 70 on the pack                         2.008 mm     ok      >= 0 spare; REVIEW R-2: no room to lift the head board on these wires; see the assembly order (wires into J2 with the board held upside down behind the head)
+J3 wire link (22 AWG, 30 mm) + 2 x strip 8 [REVIEW R-1]: path 28 mm (est.) against 30 cut                             2.086 mm     ok      >= 0 spare
+the J4 plug on the fan board's top face: plug top z 35.20 to the head floor's foil z 36.90                            1.700 mm     ok      >= 0.25 [arch 3.5]
+[run]
+group cables                                                                                                          0.000 s      ok      info
+time with the build                                                                                                 788.390 s      ok      info
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+69 checks: 69 ok, 0 FAILED, 0 open (tracked), 0 pending (parts not modelled yet)
