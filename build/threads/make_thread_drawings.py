@@ -235,7 +235,7 @@ def page(pn, texts, outdir):
     fig.text(0.03, 0.04, "%s  %s    |    %s    |    Units: mm. Everything else as the STEP file.    |    %s"
              % (pn, sp["title"], sp["mat"], DATE), fontsize=9, ha="left", va="bottom")
     out = os.path.join(outdir, sp["file"])
-    fig.savefig(out, format="pdf")
+    fig.savefig(out, format="pdf", metadata={"CreationDate": None})   # same bytes on every run
     plt.close(fig)
     del shape
     return out

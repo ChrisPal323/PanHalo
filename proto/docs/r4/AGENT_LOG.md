@@ -311,3 +311,4 @@
 - 22:33 D-build the one simple file: generator build/make_build_md.py works (43 bought rows, USD 809 + 44 set aside/optional = list total 853; 32 custom rows, 14 jigs; zip 65 files); next: build/assembly_steps.md
 - 22:33 M-neck drum top: puck_top.py rebuilt to brief 10.54 items 3-4 (one round neck r 35.2, trench + 4 blocks, crown without the raised patch, triangle deleted); builds, round trip 4 parts 0 FAILED; next: check rows, measurements, pictures
 - 22:35 T-threads simple drawings: 7 pages made by build/threads/make_thread_drawings.py (5 threaded, 2 size-only), each looked at as a picture; threads.csv (facts + sources), machined_parts.csv (13 CNC parts: threads yes/no); next final check
+- 22:35 T-threads simple drawings: FINISHED; 7 pages in build/threads/ (re-run gives identical bytes), index.csv true; lead to rule on the open points of the final report
