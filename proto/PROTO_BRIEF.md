@@ -657,3 +657,12 @@ The twist-lock's corrections are done (`docs/r4/HANDOVER_joint.md` section 9): 1
 2. **The column screws and their caps (replaces the cap's sizes in 10.37 item 10).** Moving the socket heads up would have left 0.70 mm of nylon round the pockets. Instead the four column screws become the **low-head screw McMaster-Carr 92855A309** (M3 x 8, 18-8 stainless, head 5.5 x 2.0, 2.0 mm key; same thread in the insert), which leaves 1.1 mm in each pocket's mouth for a **black cap M-F05** (disc dia 6.6 x 1.0 with three crush ribs in the dia 7.0 pocket, flush with the deck's underside). Nothing else of the column changes: pocket, sleeve, crush ribs and stub stay as corrected. Four caps are fitted, eight ordered. They are pressed in by thumb and taken out with a knife tip in the chamfer groove when the drum is opened. The collar screws in the head stay 91292A112.
 3. Accepted as modelled: the R0.3 on the lug's lower flank edge stopping where the root round takes over; the eleven small faces left on the hub (0.03 mm wide: no slit, no flake); the spanner lying on the relieved flange.
 4. The rigidity of the whole chain (hand-over 9.2) is an estimate; the first-fit checks of the definition (13.3, 13.4) are what prove it on the real parts.
+
+### 10.43 Button and light: the last open rules for the firmware (1 December)
+
+The guides' engineer listed four rules that no ruling had fixed (`firmware/REQUIREMENTS_r4.md`). They are:
+
+1. After the 0.6 s hold the fan starts at **Low**. Short presses step Low, Medium, High, Low. **A short press never switches off**; Off is the 2 s hold or the 45-minute auto-off.
+2. The filter counter's reset is confirmed by all three segments on for 1 s.
+3. **Battery hot** (cell over 45 C): the right and the left segment blink in turn, once a second, until it has cooled; at 58 C the fan stops with the fault pattern as before. The battery-low pattern (front segment, two blinks every 4 s) is used only for a low battery.
+4. The guard behind the bonded pilot sleeve is wiped in place (it cannot come out without breaking the sleeve's bed); this is part of the P1 cleaning exception of 10.34 item 2.

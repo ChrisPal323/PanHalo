@@ -21,8 +21,8 @@ that the simplification of B 10.12 keeps).
 | **Button** | | | | |
 | 1 | Button | Debounce: a press counts after the switch has been closed for 30 ms; a release after 50 ms open | 30 ms / 50 ms | HD 1 |
 | 2 | Button | **From Off the fan starts only after the button is held 0.6 s.** During the hold the front segment fades up (the cook sees the press being taken). A shorter press from Off does nothing | 0.6 s | B 10.19 item 2, B 10.31 item 4, HD 2 |
-| 3 | Button | Start speed after the 0.6 s hold | Low (first value; not ruled) | proposal of this page |
-| 4 | Button | **Short presses step the speed** while running: Low, Medium, High, then Low again (first value; whether a press at High goes to Off is not ruled) | - | B 10.19 item 2, HD 2 |
+| 3 | Button | Start speed after the 0.6 s hold | **Low** (quiet start; one more press gives Medium) | B 10.43 item 1 |
+| 4 | Button | **Short presses step the speed** while running: Low, Medium, High, then Low again. **A short press never switches off**: Off is only the 2 s hold (row 5) or the auto-off (row 7) | - | B 10.19 item 2, HD 2, B 10.43 item 1 |
 | 5 | Button | **A hold of 2 s switches off** | 2 s | B 10.19 item 2, HD 2 |
 | 6 | Button | **Stuck button:** if the button is still held 5 s after the press began, the fan is off and the button is ignored until it has been open for 1 s (a utensil lying on it can run the fan for 1.4 s at most). Not applied while USB power is present | 5 s / 1 s | HD 3, HD 5 |
 | 7 | Button | **Auto-off:** the fan switches off by itself after 45 minutes without a button press | 45 min (first value) | B 10.31 item 4, HD 4 |
@@ -35,7 +35,7 @@ that the simplification of B 10.12 keeps).
 | 13 | Light | **Battery low:** the front segment blinks twice (0.2 s off, 0.2 s on, twice) every 4 s, over whatever else is lit | every 4 s | B 10.35 item 2, PL 6 (replaces HD 6's "every 10 s") |
 | 14 | Light | **Change filter:** all three segments pulse slowly (2 s per pulse, dark to 2.5 mA and back) for 10 s after switching on. **Overdue** (twice the due value): the pattern also once every 10 min while the fan runs | 10 s at switch-on | B 10.35 item 2, PL 6, CU 5 (overdue) |
 | 15 | Light | **Fault:** all three blink fast (4 times a second), nothing else lit | 4 Hz | B 10.35 item 2, PL 6 |
-| 16 | Light | Filter reset confirmed by one pattern, clearly different from the others (proposal: all three on at show level for 1 s, then off) | - | CU 5 (pattern not ruled) |
+| 16 | Light | **Filter reset confirmed:** all three segments on at show level for 1 s, then off | 1 s | CU 5, B 10.43 item 2 |
 | 17 | Light | Ports are set before the switched 3.3 V (+3V3_SW) is switched on | - | RV R4, SB 8 |
 | **Filter counter** | | | | |
 | 18 | Filter | **Counted:** each second the fan runs adds **4 at Low, 5 at Medium, 7 at High** | 4 / 5 / 7 | B 10.34 item 4 |
@@ -58,7 +58,7 @@ that the simplification of B 10.12 keeps).
 | **Battery and charging** (the protections that stay from brief 10.12: one cell thermistor RT2, the charger's own TH1 window, the driver's own over-temperature) | | | | |
 | 34 | Battery | **Battery current held at 2.0 A** (the pack plug's rating) by lowering the speed command; logged as "limited". Hardware behind it: step-up limit about 3 A peak, e-fuse about 0.92 A on the 9 V side | 2.0 A | AR 5.10, B 10.7 |
 | 35 | Battery | **Flat pack:** speeds stop at 3.10 V; the run stops at 3.00 V (Jauch pack setting); the battery-low pattern (row 13), then sleep. The pack's own protection trips at about 2.5 to 2.8 V | 3.10 / 3.00 V | AR 5.10 |
-| 36 | Battery | **Cell temperature (RT2, GPIO1):** warnings at 45 / 50 C (show the battery-low pattern, first value); Low becomes Medium at 55 C; **fan off at 58 C** (the Jauch pack is rated to 60 C), fault pattern | 45 / 50 / 55 / 58 C | AR 5.11 (`CELL_*` rows for the 60 C pack), B 10.12 item 1 |
+| 36 | Battery | **Cell temperature (RT2, GPIO1):** warnings at 45 / 50 C: **battery hot** pattern = the right and the left segment blink in turn, once a second each, for as long as the cell is over 45 C (B 10.43 item 3; the battery-low pattern is not used for heat); Low becomes Medium at 55 C; **fan off at 58 C** (the Jauch pack is rated to 60 C), fault pattern | 45 / 50 / 55 / 58 C | AR 5.11 (`CELL_*` rows for the 60 C pack), B 10.12 item 1 |
 | 37 | Battery | **No automatic restart after a heat stop:** only after a press, with the cell under 45 C | 45 C | AR 5.11 `RESTART` |
 | 38 | Charging | **No charging with the cell over 43 C or under 5 C** ("waiting to charge"; starts by itself when back in range). The charger's own window on TH1 (0 to about 50 C) stays as the hardware backstop | 5 to 43 C | AR 5.11 `CHG_MAX_C`, B 10.12 item 1 |
 | 39 | Charging | Input limit 0.5 A at start; 1.29 A only when no USB data host has appeared within 2 s. Stop at 4.10 V; an 8 h backstop | 0.5 / 1.29 A; 4.10 V; 8 h | AR 5.11 item 16 |
@@ -68,8 +68,8 @@ that the simplification of B 10.12 keeps).
 
 ## Open for the firmware job (not ruled)
 
-1. Rows 3, 4 and 16: start speed, what a short press at High does, and the reset's confirming pattern.
-2. Row 36: the battery-warning pattern at 45 / 50 C (the r2 rules used amber and red, which r4 no longer has).
+1. Rows 3, 4, 16 and 36 were ruled on 1 December (brief 10.43): start at Low; a short press never switches off; reset pattern; battery-hot pattern.
+2. (closed by brief 10.43 item 3.)
 3. The LED headroom at 5 mA in the lowest supply corner is UNCONFIRMED (`R4_PARTS_LIST_CHANGE.md` section 7 item 4): if
    it fails, the 5 s show level is run at a lower current (firmware only).
 4. The fan curve and the filter life are measured on P1; both are single constants.

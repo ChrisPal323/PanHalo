@@ -500,8 +500,8 @@ cap.*
 
 | You do | It does |
 |---|---|
-| **Hold 0.6 s** (fan off) | The front segment fades up while you hold; then the fan starts (at Low, first value) |
-| **Short press** (fan on) | Next speed: Low, Medium, High (one, two, three segments lit) |
+| **Hold 0.6 s** (fan off) | The front segment fades up while you hold; then the fan starts at Low |
+| **Short press** (fan on) | Next speed: Low, Medium, High, then Low again (one, two, three segments lit). A short press never switches off |
 | **Hold 2 s** (fan on) | Off |
 | Nothing for **45 minutes** | The fan switches itself off (so a lid started by accident in a drawer cannot empty its battery) |
 | Button held for more than 5 s (something lying on it) | Fan off; the button is ignored until it is released |
@@ -519,6 +519,7 @@ The light is a lit chamfer round the head's top edge in three segments: front, r
 | Charging (USB in) | the segments fill one after the other (front, front + right, all three), then all off, repeat |
 | Charged | all three steady and dim |
 | Battery low | the front segment blinks twice every few seconds, over whatever else is lit |
+| Battery hot (over 45 C) | the right and the left segment blink in turn, once a second: lift the lid off the pan and let it cool |
 | **Change filter** | all three pulse slowly for 10 s when you switch on |
 | Fault | all three blink fast (about four times a second), nothing else lit. Switch off, lift the lid off the pan, let it cool; if it comes back, open the head and check the plugs |
 
