@@ -6,6 +6,11 @@ himself (five lines or fewer) are listed at the end.
 
 ## Findings
 
+**Ruled by the lead in brief 10.45 (1 December):** I-1 family numbers for r4 (row now information); I-2 (a) fan-board screws are
+McMaster 92095A177 with washers 93475A210 (`puck_fan.py` changed by the lead), (b) clamp-ring screws under the exception of 10.23
+item 4; I-3 the figures of record are `checks.py` section 7 (127.60 / 132.80 / 133.53); I-5 stays, listed; I-6 the 0.55 lips
+accepted; I-4 and I-7 are steps of the release. `checks.py` follows these rulings (rows and comments name 10.45).
+
 ### I-1. Two BP numbers each name several different screws (audit HG-15; LEAD_NOTES_release item 2)
 
 Found by the new row in `checks.py` section 10 ("one BP number per different bought screw") on the built model.

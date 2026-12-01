@@ -91,14 +91,30 @@ M2 x 3, 10.23 item 4), and, **not covered by a ruling**, the clamp-ring screws (
 
 ## 5. Pictures (`proto/cad/p1/renders/`, `python3 renders_simple.py`; each opened and looked at)
 
-(list and what each shows: written when the pictures are done)
+| Picture | What it shows; what I saw |
+|---|---|
+| `P1_lid.png` | The whole lid from above the cook's side: black head with the three white chamfer segments, black drum, the cartridge cap and hub through the glass, closed rim band. No screw head seen. |
+| `P1_section.png` | Axis section: rim with its two rings and the red pan silicone, glass, hub, cartridge (cream pleats, black carbon, grey frame), basket, drum, fan, head with the pack (blue-grey) and the white board. Nothing overlaps that should not. |
+| `P1_lower_exploded.png`, `P1_upper_exploded.png` | Every part of each half pulled apart along the axis, in its colour: brass inserts in the drum top and the head base, white head board with gold pads, green fan board. The upper picture's title runs off the right edge (cosmetic). |
+| `P1_close_head_top.png`, `_head_top_lit.png` | Head from above: black cap, button face in its 0.5 dish, three white segments (right, left, front), the back over the USB port dark; lit: the three segments drawn glowing. A small black step at the cap's edge at about 60 degrees (back right) shows; it is the strap notch region of the USB cover at the shadow line (no hole, black). The grip grooves are in patches, not the even ring of raised ribs of brief 10.44 item 3: **the head's follow-up is not in this release** (section 0). |
+| `P1_close_head_left_pinhole.png` | The cook's left side: the dia 2.0 pinhole in a plain field, the grip grooves either side, the foot's shadow line. |
+| `P1_close_usb_open_1..5_*.png` | The open USB-C port from straight on, from 60 and 120 degrees at 15 degrees up, from 35 degrees above and from 20 degrees below: only the socket's metal mouth and black plastic (cap, shroud, open cover) show; no board, part or pack. From below a hairline of light shows at the right end of the mouth (the socket's slide-in gap, inside the marker strip: accepted by 10.44 item 1). |
+| `P1_close_inlet_el00 / el20 / el45.png` | The fresh-air inlet from glass level, 20 and 45 degrees: the drum's black foot over the glass, one even dark band; through the glass the hub and the cap's features (they are under the glass, not in the inlet). No gasket edge, lug or screw at or above the glass. |
+| `P1_close_hub_lock_upper_off.png`, `_lower_lid_from_above.png` | The lower lid alone: the hub's three lock blocks (one wider) on its outer ring, black, the black gasket G1. **Seen:** the blocks read as square blocks standing on the hub's ring; whether they "read as part of the hub, not as tabs" (LEAD_NOTES_release item 7) is a judgment of looks for the lead and the founder. |
+| `P1_close_rim_from_above / _low_angle / _from_below.png` | Rim: top ring's face unbroken; from the side one closed band with a fine V-line (one breather slot of the outer wall shows in it as a short dark dash: by design, 10.34 item 6); from below the opaque red pan silicone covers the twelve screw heads. No screw seen. |
+| `P1_close_seam_at_column.png` | Looking into the exhaust seam at the column at 310 degrees: only the black nylon column stub and the seam's faces. |
+| `P1_close_cartridge_in_place / _lifted_out.png` | From below with the basket off: the grey frame, cream pleats with the two pitch beads, the finger tabs; lifted 70 mm out, cup first. |
+| `P1_close_boards_cap_off / _tray_off.png`, `_fan_board.png` | Head cap off: white light tray with its pads and four tray screws on the white head board; tray off: the board with gold pads, eighteen white LEDs, switch, parts in their colours; the fan board green with gold pads and its plugs (the wires to the head are cut off with the hidden parts). |
+| `P1_close_lid_from_below.png` | The whole lid from below: red pan silicone, glass, basket; no bright screw head (the column screws' caps M-F05 are above the basket's shadow; JC-F12 rows of the joint measure the rays). |
 
 ## 6. Open items
 
 1. **Head not finished** (section 0): re-export and re-check when the head's follow-up (brief 10.44) is in.
-2. Findings for the lead in `INTEGRATION_findings.md`: I-1 BP numbers shared by different screws; I-2 two screw sets from
-   `fits.M3/M2` without McMaster numbers; I-3 `params.height_budget()` still r3; I-4 drawings and order sheets carry r3 names until
-   `lid_drawings.py`, `puck_drawings.py` and `order.py` are run (order-package job); I-5 bellmouth 0.95; I-6 head cap lips 0.55.
+2. Findings in `INTEGRATION_findings.md`, **ruled in brief 10.45**: I-1 BP-16 / BP-59 stay family numbers; I-2 fan-board screws
+   now McMaster 92095A177 + 93475A210 (`puck_fan.py`, changed by the lead **after** this export: the zip still holds the old
+   button-head model of those three screws until the re-export), clamp-ring screws under 10.23 item 4; I-3 figures of record
+   127.60 / 132.80 / 133.53; I-5 and I-6 accepted and listed; I-4 (drawings, order sheets: the order-package job) and I-7 (re-export
+   after the head) are steps of the release.
 3. RIM-35 / RIM-36 (purchase list line 12 and the assembly guide) wait for the documents step (LEAD_NOTES_release item 4).
 4. The ball plunger's data (force, travel, length) and the M2 insert's pack size are UNCONFIRMED; every McMaster number was read in
    search results, not on the shop's page (brief 10.23).

@@ -354,6 +354,7 @@ def profile_min_wall(pr, skip=1.0, step=0.25):
 PROCESS_RULED = {
     ("M-G01", "wall"): "brief 10.31 item 9: the USB shroud's upper band 0.75 accepted",
     ("M-G02", "head cap"): "brief 10.31 item 1: the cap's skin down to 0.8 accepted (JLC3DP to confirm); 0.997 lies in the chamfer's corner",
+    ("M-G02", "wall"): "brief 10.45 item 4: the band lips 0.55 above and below the lit band accepted (on the JLC3DP question list)",
     ("M-G03", "wall"): "brief 10.40 item 2: the button's flexing ring 0.45 as defined",
     ("M-G06", "wall"): "brief 10.38 item 2: the tray's perforated floor sheet 0.4 lying on the board",
     ("M-G08", "wall"): "brief 10.31 item 8: window wall 0.45 in the gaps, graded to 1.2 before the LEDs",
@@ -594,7 +595,8 @@ def _watch_fits_fasteners():
 # fastener sets that brief 10.23 item 4 lets stay without a McMaster number until it is confirmed
 FASTENER_EXCEPTIONS = {"BP-50(lid):lock-screw": "M3 x 6 dog-point set screw, ISO 4028 A2 [brief 10.23 item 4]",
                        "BP-59:motor-screws": "M2 countersunk into the motor's base, shorter than 6 mm [brief 10.23 item 4]",
-                       "BP-59:cup-screws": "M2 countersunk into the motor's bell face, shorter than 6 mm [brief 10.23 item 4]"}
+                       "BP-59:cup-screws": "M2 countersunk into the motor's bell face, shorter than 6 mm [brief 10.23 item 4]",
+                       "BP-59:clamp-screws": "M2 x 4 countersunk, the same screw as the motor-base screws, same purchase line [brief 10.45 item 2b]"}
 FASTENER_WORDS = ("screws", "inserts", "plungers", "washers", "lock-screw", "nuts")
 
 
@@ -636,9 +638,11 @@ def fastener_rows(parts, rep):
         nums = [n for n in part_style.mcmaster_numbers(p) if n not in F.WASHERS]
         ident.setdefault(p.pn, {})[nums[0] if nums else "(%s, no number)" % p.name] = p.name
     shared = {pn: v for pn, v in ident.items() if len(v) > 1}
-    rep.add(c, "one BP number per different bought screw (audit HG-15; LEAD_NOTES_release item 2): BP numbers shared by different fasteners: %s" % (
+    # brief 10.45 item 1: for r4 BP-16 (M3 machine screws) and BP-59 (M2 machine screws) stay family numbers; each set is told apart
+    # by its name and its McMaster number. The row lists the families and does not fail (renumbering is recorded for the next round).
+    rep.add(c, "BP numbers that name a family of different screws (audit HG-15; ruled family numbers for r4, brief 10.45 item 1): %s" % (
         "; ".join("%s: %s" % (pn, ", ".join("%s %s" % (nm, k) for k, nm in v.items())) for pn, v in sorted(shared.items())) or "none"),
-            len(shared), "BP numbers", "= 0", ok=not shared)
+            len(shared), "families", "info [brief 10.45 item 1]")
 
 
 R4_PACKAGES = ["cart", "rim", "joint", "head", "boards"]
