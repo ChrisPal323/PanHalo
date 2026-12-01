@@ -195,3 +195,9 @@
 - Tabs 2.4 x 20 arcs with R0.5 root and R0.3 edges (9.5 MPa x3, was 12.7); cap neck 0.56 -> 0.82 on the outside (pads S4 to r 73.6), roof 0.60 kept "confirm"; web faces arcs (no slivers); web notches potted (sector pads), notch bottoms arcs; comb notches only across whole bars.
 - r4_checks_cart.py 79 rows, 2 FAILED (K12b -4.4 %, K12c -2.3 % with the clean pitch beads: lead to rule, check F4); round trip lid_cartridge 10 + lid_basket 2 + 4 tools 0 FAILED; pictures review/r4_png/cart_fix_*.png and cart_after_* re-made.
 - Order rows (M-C10, M-C11 natural grey x4, home-print M-X01/08/09; M-C04, M-X04 deleted) and drawings M-C01 / M-K01 issue C re-made; order.py not run (after revision.py). Details: proto/docs/r4/HANDOVER_cart.md, last sections.
+
+### 2026-12-01 00:49 UTC - r4 head corrections (F-head; brief 10.38, 10.40; head_check F1-F15, head_geometry_audit HG-1..HG-15)
+- Model: cap released through a dia 2.0 pinhole (plain bolt, stop lug on a 3.4 wall, free 20 mm tongue with 0.4 preload); USB window follows the shell, block solid, no fin, fins to z 50.85 (0 lines to U1 or any part); tray floor sheet with 112 pads 0.2 under the plate; TPU button with ring 0.45 and a retaining bead; foot lip 1.0; cover strap/flange arcs, open cover one body; R0.5 key roots and guide pocket; segment crush ribs; skirt at 0 deg. Values: params_r4_head.py R4['fix'].
+- r4_checks_head.py: a row per finding; quick run 84 rows 0 FAILED; STEP round trip puck_head 16 parts 0 FAILED; pictures review/r4_png/head_fix_*.png.
+- Docs: PARTS_PUCK head section, INTERFACES 'Round r4: head', order rows M-G01/G09/G02/G03/G06/G08/G07/G05 + home-print notes, M-G05 drawing issue C; hand-over HANDOVER_head.md section 9.
+- For the lead: F9 cap play 0.30 (not changed), port hairline lines to the bare board (0.03 %, inside the marker strip), pocket corner R0.2 not R0.5, button bead 0.3 over Q4/Q5/Q7, F12 grip patches (HANDOVER_head 9.2).
