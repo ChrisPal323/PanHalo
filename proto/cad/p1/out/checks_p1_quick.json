@@ -1015,7 +1015,7 @@
    "name": "M-G02 head-cap (MJF): declared wall",
    "value": 0.55,
    "unit": "mm",
-   "requirement": ">= 1.00; explained: brief 10.45 item 4: the band lips 0.55 above and below the lit band accepted (on the JLC3DP question list)",
+   "requirement": ">= 1.00; explained: brief 10.45 item 4: the band lips 0.55 above and below the lit band accepted (on the printing supplier's question list)",
    "ok": true,
    "tracked": false,
    "pending": false
@@ -1045,7 +1045,7 @@
    "name": "M-G02 head-cap: thinnest wall of profile 'head cap' (at r,z (39.06, 53.34); 1 mm from corners not measured)",
    "value": 0.9970205614730296,
    "unit": "mm",
-   "requirement": ">= 1.00 (MJF); explained: brief 10.31 item 1: the cap's skin down to 0.8 accepted (JLC3DP to confirm); 0.997 lies in the chamfer's corner",
+   "requirement": ">= 1.00 (MJF); explained: brief 10.31 item 1: the cap's skin down to 0.8 accepted (the printing supplier to confirm); 0.997 lies in the chamfer's corner",
    "ok": true,
    "tracked": false,
    "pending": false
@@ -1843,7 +1843,7 @@
   {
    "cat": "run",
    "name": "time",
-   "value": 304.3551094532013,
+   "value": 330.99864506721497,
    "unit": "s",
    "requirement": "info",
    "ok": true,

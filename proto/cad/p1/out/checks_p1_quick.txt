@@ -1,4 +1,4 @@
-CHECKS  PanHalo P1 release r4  2026-12-01 03:38
+CHECKS  PanHalo P1 release r4  2026-12-01 07:07
 check                                                                                                                 value unit   result  requirement
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 [0 sources]
@@ -105,10 +105,10 @@ M-G01 head-base: thinnest wall of profile 'head base' (at r,z (1.0, 37.0); 1 mm 
 M-G01 head-base: size 80 x 80 x 17 in the MJF envelope 370 x 360 x 276                                                 fits        ok      fits
 M-G09 latch-bolt (MJF): declared wall                                                                                 1.000 mm     ok      >= 1.00
 M-G09 latch-bolt: size 11 x 6 x 5 in the MJF envelope 370 x 360 x 276                                                  fits        ok      fits
-M-G02 head-cap (MJF): declared wall                                                                                   0.550 mm     ok      >= 1.00; explained: brief 10.45 item 4: the band lips 0.55 above and below the lit band accepted (on the JLC3DP question list)
+M-G02 head-cap (MJF): declared wall                                                                                   0.550 mm     ok      >= 1.00; explained: brief 10.45 item 4: the band lips 0.55 above and below the lit band accepted (on the printing supplier's question list)
 M-G02 head-cap (MJF): declared hole                                                                                   2.000 mm     ok      >= 1.00
 M-G02 head-cap (MJF): declared gap                                                                                    0.500 mm     ok      >= 0.50
-M-G02 head-cap: thinnest wall of profile 'head cap' (at r,z (39.06, 53.34); 1 mm from corners not me                  0.997 mm     ok      >= 1.00 (MJF); explained: brief 10.31 item 1: the cap's skin down to 0.8 accepted (JLC3DP to confirm); 0.997 lies in the chamfer's corner
+M-G02 head-cap: thinnest wall of profile 'head cap' (at r,z (39.06, 53.34); 1 mm from corners not me                  0.997 mm     ok      >= 1.00 (MJF); explained: brief 10.31 item 1: the cap's skin down to 0.8 accepted (the printing supplier to confirm); 0.997 lies in the chamfer's corner
 M-G02 head-cap: size 81 x 80 x 16 in the MJF envelope 370 x 360 x 276                                                  fits        ok      fits
 M-G03 button (FDM_TPU): declared wall                                                                                 0.450 mm     ok      >= 0.60; explained: brief 10.40 item 2: the button's flexing ring 0.45 as defined
 M-G03 button: size 25 x 25 x 1 in the FDM_TPU envelope 250 x 220 x 220                                                 fits        ok      fits
@@ -194,6 +194,6 @@ screw, nut or washer solids still taken from fits.M3 / fits.M2 instead of bought
 fastener sets with their McMaster numbers: BP-17:rim-screws = McMaster-Carr 92125A128 x 12; BP-50(li                     13 sets   ok      every set named by its McMaster number, or a stated exception; without one: none
 BP numbers that name a family of different screws (audit HG-15; ruled family numbers for r4, brief 1                      2 families ok      info [brief 10.45 item 1]
 [run]
-time                                                                                                                304.355 s      ok      info
+time                                                                                                                330.999 s      ok      info
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 185 checks: 185 ok, 0 FAILED, 0 open (tracked), 0 pending (parts not modelled yet)
