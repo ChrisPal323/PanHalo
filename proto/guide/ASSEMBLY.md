@@ -13,10 +13,6 @@ step does not work as written, stop and write down what happened.
 
 Other guides: making the filter cartridges `FILTER_CARTRIDGE.md`; cleaning `CLEANING.md`.
 
-![Section through the lid](img/section.png)
-*The whole lid cut through its axis: rim and glass, hub and nut, cap with the cartridge and basket, drum with the fan,
-head.*
-
 ---
 
 ## Tools
@@ -414,8 +410,9 @@ finger over it. (The caps are in the r4 rulings; whether the integrated model al
 ## Part 4. The head
 
 ![The head opened: what goes in, in order](img/head_exploded.png)
-*The head's parts from the model, from the bottom: base with the latch bolt, board, light tray, window segments, button,
-cap.*
+*The head's parts from the model, pulled apart along the axis, from the bottom: the four collar screws and the floor's
+thin silicone ring (they sit inside the base), the base with its brass post inserts, latch bolt and the battery pack,
+the white board, the light tray with its pads and screws, the white window segments, the cap, the button.*
 
 | Step | Do | Fasteners, key | Check |
 |---|---|---|---|
@@ -437,8 +434,9 @@ The closed cap keeps about 0.3 mm of side play (head hand-over 9.2 item 5: the l
 front). No screw, no slit on top.*
 
 ![The head's left side: the release pinhole](img/head_left_pinhole.png)
-*The head from the cook's left: the dia 2.0 mm pinhole in the cap's side wall. Push the 1.3 mm key in here to open
-the cap.*
+*The head from the cook's left, close up (the cap is drawn light grey here so that the hole shows; the real cap is
+black): the dia 2.0 mm pinhole in the cap's side wall, between the grip grooves. Push the 1.3 mm key in here to open the
+cap.*
 
 ---
 
