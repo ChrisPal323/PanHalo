@@ -59,6 +59,11 @@ a lit white chamfer that shows the speed and the battery, USB-C charging.
 3. **Buy the bought parts:** [order/PURCHASE_LIST.md](order/PURCHASE_LIST.md), motor, battery and cables first. Send the
    two sample requests (product-grade filter media, honeycomb carbon) the same day.
 4. **Order the made parts:** [order/ORDER_GUIDE.md](order/ORDER_GUIDE.md) (boards, printed, sheet and machined parts).
+   The printed, machined and sheet parts are ordered from **PCBWay** (your instruction of 1 December; brief 10.50): only the
+   supplier changed, not the design. For each part the guide names PCBWay's process, material, colour and finish (for
+   example MJF, HP-PA-12, black dyed; Aluminum 6061-T6, Anodized Type II, Black; Laser cutting, Stainless steel 304). Those
+   words were read in search results: see them on PCBWay's form first ([VERIFICATION.md](VERIFICATION.md), list G). The
+   boards: the checked JLCPCB package or the PCBWay option ([pcb/PCBWAY_ORDER.md](pcb/PCBWAY_ORDER.md)); you choose.
 5. **Print at home:** light tray and window segments (white PETG), button and USB cover (black TPU, or ordered), the
    cartridge's tools.
 6. **Make three filter cartridges:** [guide/FILTER_CARTRIDGE.md](guide/FILTER_CARTRIDGE.md) (about 4 days, mostly
@@ -101,6 +106,8 @@ a lit white chamfer that shows the speed and the battery, USB-C charging.
 
 **UNCONFIRMED (check or test before relying on it):**
 - Every shop link and McMaster number (above).
+- PCBWay's order-form words for the made parts, and **whether PCBWay dyes MJF nylon black** (its page shows black only as
+  spray paint; the order guide, section 2, says what to do). Research: `research/R14_pcbway.md`.
 - The Amazon motor four-pack: very probably a different motor from the one the design uses. If you still have the link
   you saw, compare it with the purchase list's line 1b before buying; the three ruler checks are in the assembly guide.
 - The ball plunger 85015A46's force, travel, length and which end has its slot; hence the twist torque (est. 1.0 N m or

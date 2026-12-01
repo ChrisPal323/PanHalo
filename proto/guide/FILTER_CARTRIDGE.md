@@ -86,7 +86,7 @@ look for the name):
 | **DOWSIL 748**, 90 ml tube | 21 | 2 tubes (one stays sealed) |
 | Silicone sheet 0.8 mm, McMaster-Carr **86465K21** (the lips; four lips from one sheet) | 10 | 2 sheets |
 
-**Ordered from JLC3DP:** frames **M-C10** and top grids **M-C11**, MJF PA12 natural grey, **4 each** (three cartridges and
+**Ordered from PCBWay (3D printing):** frames **M-C10** and top grids **M-C11**, MJF HP-PA-12 natural grey (undyed, never painted), **4 each** (three cartridges and
 one practice frame); the pleating press **M-X02a** (female comb), **M-X02b** (male comb), **M-X02c** (holding comb with
 two stencil slots).
 

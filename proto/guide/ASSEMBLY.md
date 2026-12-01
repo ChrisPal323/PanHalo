@@ -93,7 +93,7 @@ after a step, something is in the wrong place.
 4. **Push-in terminals (WAGO 2060, both boards):** press the terminal's button with the 2 mm screwdriver, push the
    stripped wire in, release, tug gently: it must not move.
 5. **Home prints** (your FDM printer): light tray M-G06 and three window segments M-G08 in plain white PETG; button
-   M-G03 and USB cover M-G07 in black TPU if you print them (or from JLC3DP, see the order sheets); the cartridge's
+   M-G03 and USB cover M-G07 in black TPU if you print them (or ordered from PCBWay, see the order sheets); the cartridge's
    tools M-X01, M-X08, M-X09. Print a spare of each small part.
 6. **Start the filter cartridges now** (`FILTER_CARTRIDGE.md`): they need about 4 days of curing, mostly waiting.
 7. **The rim's arrival checks** (step L0 below) are done the day the machined parts arrive, within the shop's

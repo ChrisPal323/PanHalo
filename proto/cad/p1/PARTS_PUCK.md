@@ -36,7 +36,7 @@ nominal stack is unchanged: floor 37.0-38.5, plate 39.0-39.5, pack 39.56-50.06 (
 
 ## Parts
 
-### M-FW01 lower drum (JLC3DP MJF PA12 black, as printed; order 2) - round r4 (twist-lock package, R4_joint rev B, brief 10.28, 10.32, 10.37)
+### M-FW01 lower drum (MJF PA12 (PCBWay) black, as printed; order 2) - round r4 (twist-lock package, R4_joint rev B, brief 10.28, 10.32, 10.37)
 **What it is:** the drum's lower half: skirt, deck, bellmouth (throat r 26.0), seam floor with its R0.3 lip (r3 outside, unchanged), and
 the female half of the twist-lock. **Claws (one per hub block, at 90 (key), 205, 330 deg):** an opening (lug width + 4 deg), a lead
 shelf with a 0.8 lead-in, a **foot 3.0 thick** (z 2.3-5.3) that the lug sits on (the hard seat), a **stop block** 8 deg (7.9 at r 56.5)
@@ -57,20 +57,20 @@ four M3 x 8 socket head screws 91292A112 (from below, heads 0.1 under the deck) 
 **What was checked:** `r4_checks_joint.py` (J2, J4, J5-J12, J17, J19-J22, JC-F1, JC-F3, JC-F5a, JC-F7), the sweep (lowered at 30 deg,
 turned 30 to 0 deg in 1 deg steps, 0 overlap), keying (reachable at 28-32 deg only), STEP round trip.
 
-### M-F04 plunger plugs (JLC3DP MJF PA12 black; order 6, 3 used) - new in r4
+### M-F04 plunger plugs (MJF PA12 (PCBWay) black; order 6, 3 used) - new in r4
 A plug in the top of each plunger hole hides the plunger's end from the exhaust seam: pin core dia 3.4 x 1.2 with **three crush
 ribs to dia 4.2** pressed into the hole's threaded top (0.35 per side into the crests), head dia 5.2 x 1.0 on the boss top; a touch
 of RTV108 under the head once the plunger's setting is final. A pick takes it out. 5.0 from the wheel's swept circle. Checked: JC-F4.
 
-### M-X10 practice block (JLC3DP MJF PA12 black; order 2) - new in r4 (brief 10.37 item 8)
+### M-X10 practice block (MJF PA12 (PCBWay) black; order 2) - new in r4 (brief 10.37 item 8)
 20 x 15 x 10 with two holes dia 4.0 x 5.0 for the M3 inserts 94459A130, two dia 3.3 x 4.7 for the M2 inserts 94459A120 and one dia
 3.5 through hole for the ball plunger 85015A46: the founder's first try of the soldering iron and of the plunger's self-cut thread,
 before the real parts. Not in the assembly (`puck_drum.practice_block()`). 2.7 g.
 
-### M-F01 inlet guard (JLCCNC laser-cut 304, 0.5; order 3)
+### M-F01 inlet guard (laser-cut (PCBWay) 304, 0.5; order 3)
 Disc dia 73.3 with 511 holes dia 2.4 on a 2.9 hex pitch inside r 35.5 (P-6), open area 23.1 cm2. 7.6 g. Unchanged.
 
-### M-F02 pilot sleeve (JLCCNC turning, 6061-T6, black anodise Type II, NO bead blasting; order 2) - round r4 (was the printed inlet sleeve)
+### M-F02 pilot sleeve (CNC turning (PCBWay), 6061-T6, black anodise Type II, NO bead blasting; order 2) - round r4 (was the printed inlet sleeve)
 **What it is:** a turned ring that locates the drum sideways on the hub (brief 10.32 item 5): its bore dia **72.60 +0.05/0** (Ra 1.6,
 after anodising) slides over the hub's register dia 72.50 0/-0.05 (0.05 to 0.10 radial, measured 0.050 on the model). Tube r 35.8-
 **37.1 (skirt 0.80)** down to z 1.9; flange r 35.8-39.5 with a **rim 0.80** (r 38.7-39.5) round the drum's land; **three notches 6.6
@@ -79,7 +79,7 @@ in RTV108 on the drum's land (the bed holds it in use; the rim centres it cold a
 +0.05/0 concentric with the flange within 0.05; walls 0.80 (CNC aluminium minimum). **Checked:** J18a-g, JC-F5b, JC-JP4 (no
 knife edge), round trip. First-fit check for the guide: after the cure the sleeve cannot be moved by hand.
 
-### M-S01 column sleeve (JLCCNC turning, SUS304, no finish; order 6, 4 used) - round r4
+### M-S01 column sleeve (CNC turning (PCBWay), SUS304, no finish; order 6, 4 used) - round r4
 Flanged: barrel dia **5.00 0/-0.05** x 2.90, flange dia 6.6 x **0.80 +-0.03**, bore 3.2, overall **3.70 +-0.03**, ends square,
 deburred. Its flange lies on 0.40 of RTV108 under the pocket floor (z 14.5), its barrel is gripped by the lower drum's crush ribs and
 its top bears on the insert's face at z 17.0: the column screw clamps steel on brass only, even with the nylon printed 0.3 long. 0.43 g each.
@@ -107,18 +107,18 @@ is set down at its entry angle). Nothing above z 37.0 changes. 28.8 g. Checked: 
   their tops towards the head; the arrow under the word points clockwise, the way the drum turns to lock. Fill them with a white
   paint marker if wanted (black on black is quiet).
 
-### M-T02 hat (JLCCNC turning and milling, 6061-T6, black anodise Type II, NO bead blasting; order 2)
+### M-T02 hat (CNC turning (PCBWay) and milling, 6061-T6, black anodise Type II, NO bead blasting; order 2)
 One file: seat cut for the motor's published height 13.5 (seat z 28.30, ceiling 1.95). Flange dia 51.8 -0.05/-0.10,
 3 posts M3, **holes flat-bottomed 4.2 deep with 3.7 of full thread, 0.9 left to the flange underside** (G-7), lead slot, centre
 relief dia 7, motor countersinks dia 4.4 on dia 12. Shim room for M2 washers as before. 10.5 g.
 
-### M-FW03 hub cup (JLCCNC, 6061-T6, **black** anodise; order 2)
+### M-FW03 hub cup (CNC (PCBWay), 6061-T6, **black** anodise; order 2)
 Bore dia 1.50 H7, spigot dia 30.0 to z 23.2 (P-7), flange with 3 x M2 through, 2 countersinks from below. The dia 9 x 0.3 recess
 now reaches the bore: no 0.01 tube (G-4); the H7 length is the 0.9 of floor under it. The 0.65 webs between the bore and the two
 bell-screw holes are set by the motor (screw spacing 5.0, shaft 1.5) and stated on the drawing. Black so that nothing bright
 shows through the exhaust seam (L-11). 5.8 g.
 
-### M-FW05 wheel clamp ring (JLCCNC, 6061-T6, **black** anodise; order 2)
+### M-FW05 wheel clamp ring (CNC (PCBWay), 6061-T6, **black** anodise; order 2)
 Ring r 14.2-19.3 x 1.0 (bore dia 28.4, G-8: 0.8 inner land at the countersinks) with 3 solid pins dia 2.8 x 0.95 and 3
 countersinks for M2 x 4 (P-7). The 0.3 outer land stays (the wheel's back plate begins at r 19.5) and is stated on the drawing.
 Black (L-11). 1.4 g.
@@ -136,7 +136,7 @@ of the cap (overlap 1.15) and the latch bolt M-G09 snaps into the cap's slot (th
 push the 1.3 mm hex key (or an opened paper clip) into the dia 2.0 pinhole on the cook's left and turn the cap clockwise. All values measured
 on the solids (`out/r4_checks_head.txt`); "(est.)" = estimate.
 
-#### M-G01 head base (JLC3DP MJF PA12 black; order 2: one spare for a spoiled insert, brief 10.35 item 7)
+#### M-G01 head base (MJF PA12 (PCBWay) black; order 2: one spare for a spoiled insert, brief 10.35 item 7)
 Foot dia 80 x 2.0 (z 36.5-38.5, R1.0 under its outer edge) with a capillary groove r 38.5-39.0 x 0.5 under the cap's wall: the lip outside it
 is 1.0 (HG-5). Floor 1.5 with the dia 54 recess for the sponge disc, two kidney slots, four floor bosses on the collar with the M-S02 spacers,
 pack ribs and stops. Rim wall 1.0 (z to 44.5, r 38.2; r 37.4 where a pad passes; open over the pack's end -33 to +33 deg, where a black skirt
@@ -150,13 +150,13 @@ the socket's stadium shell 0.15 off all round and 0.05 under the brow, cheeks, w
 revolved 0.3 lead-in under the brow (no fin: HG-3). **Four crush lands** (brief 10.44 item 2) on the stepped wall behind the cap's pads, each
 1.0 x 0.40 proud (r 37.8: 0.10 into the pad's face), z 39.5-44.5, 30 deg lead-in: the pads ride on in the last 1.95 deg; side play 0.00 (HEAD-F9a-d). 12.8 g.
 
-#### M-G09 latch bolt (new; JLC3DP MJF PA12 black; order 2)
+#### M-G09 latch bolt (new; MJF PA12 (PCBWay) black; order 2)
 A plain block 5.0 wide x 9.5 high (z 40.4-49.9), r 33.0 to its tip r 39.0 (0.2 short of the slot's floor), 1.0 x 45 deg chamfer on the tip's
 top edge (the cap's pad pushes it in when the cap is lowered), 0.3 x 45 on its bottom long edges, and a lug under its inner end (r 33.0-34.0,
 to z 38.6) that stops on the guide's back face. Flanks 0.15 from the guide and from the cap's slot. Put in from above before the board; the
 board keeps it in. 0.29 g.
 
-#### M-G02 head cap (JLC3DP MJF PA12 black; order 2)
+#### M-G02 head cap (MJF PA12 (PCBWay) black; order 2)
 One cup: plate 1.0 (z 53.6-54.6) with the button's conical hole (r 11.6 to 12.4), 45 deg x 2.2 chamfer with three window slots (+-35 deg at
 0, 180, 270 deg; the back over the port stays dark), wall r 38.5-40.0 down to z 39.0 (an even 0.5 shadow line over the foot), four pads with
 coned helical pockets (skin 0.8 outside: ruled 10.31 item 1; the lip's top relieved from r 37.55 to 38.10 so that the key's root round
@@ -165,7 +165,7 @@ clears it: bearing 0.75 x 8 = 6.0 mm2 a key; pocket corner R0.2, the most the ke
 even ring of 113 **raised grip ribs** 0.25 x 0.7 every 3 deg (z 40-51; open only over the port, plain disc dia 4 round the pinhole; brief 10.44
 item 3: dia 80.5 over the ribs; the grooves in patches are gone). The three snap lips of r3 under the plate are deleted (HG-4). 9.3 g.
 
-#### M-G03 button (TPU 95A black; home print, or JLC3DP flexible; 3 = one of each pad length)
+#### M-G03 button (TPU 95A black; home print, or PCBWay FDM TPU; 3 = one of each pad length)
 Sealed insert pressed into the cap's cone from above: face dia 12 at z 54.1 (0.5 under the top), stiff centre r 0-4.5 (0.5), flexing ring
 0.45 from r 4.5 to 11.0 (HG-7, F5), centre pad 0.15 over the switch, skirt r 11.0-11.6 with a **retaining bead 0.4 proud** whose 45 deg upper
 flank snaps under the plate hole's lower edge (F6); its lower face is flat at z 53.2 because Q4, Q5, Q7 (1.1 tall at most) stand under the
@@ -185,15 +185,15 @@ Three identical bars in the cap's slots: the lit chamfer. Outer face 0.1 under t
 to the chamfer). Two crush ribs 0.1 proud at each end press on the slot's ends, so a segment stays in when the cap is off (10.38 item 4).
 0.12 g each.
 
-#### M-G07 USB-C cover (TPU 95A black; JLC3DP FDM or home print; order 3)
+#### M-G07 USB-C cover (TPU 95A black; PCBWay FDM or home print; order 3)
 Stopper 13.2 x 7.3 in the opening (0.1 under flush), nail scallop in its top edge, tongue that fills the strap notch, strap 0.6 bent to the
 cap's radius (HG-8) and an anchor flange 8.4 x 0.45 (an arc, F8) in a recess behind the wall: tethered, nothing inside r 38.5. Drawn open it
 is one body hanging on its strap below the port (HG-11); a plug of the largest overmould (12.35 x 6.5) still seats. 0.16 g.
 
-#### M-S02 head-floor spacer (JLCCNC turning, SUS304, no finish; order 6, 4 used)
+#### M-S02 head-floor spacer (CNC turning (PCBWay), SUS304, no finish; order 6, 4 used)
 Dia 5.0 x 2.95 +-0.05, bore 3.2: in the floor bosses on the collar's inserts, so that the M3 clamp runs through steel. Unchanged.
 
-#### M-G05 spreader plate (JLCCNC laser-cut 5052, 0.5; order 2; drawing issue C)
+#### M-G05 spreader plate (laser-cut (PCBWay) 5052, 0.5; order 2; drawing issue C)
 A strip 34.8 wide of a dia 72.4 disc (r3: 73.6; the rim wall steps in to r 36.4 where the pads pass), corners R1.0, two end-stop notches,
 cut back to x -30.5 for |y| < 9.0 where the bolt's guide stands. 3.0 g.
 
@@ -212,7 +212,7 @@ through the tray and the board (BP-59) into M2 heat-set inserts 94459A120 in the
 Head board M-E01 and fan board M-E02, not laid out again (brief 10.14 item 6).
 
 **Round r4 (brief 10.20; `board_models.py`, `board_artwork.py`; table `proto/docs/r4/R4_board_models.md`).**
-- What they are: bought assembled boards (JLCPCB, files in `proto/pcb/`; nothing in the fabrication files changes). In the model each
+- What they are: bought assembled boards (the JLCPCB package, or the PCBWay option of `proto/pcb/PCBWAY_ORDER.md`; files in `proto/pcb/`; nothing in the fabrication files changes). In the model each
   board is a named group: the board (FR-4 1.0, head black mask, fan green mask) and one body per placed part (121 head, 59 fan) in
   its real colours, at the placement file's centre, turned so that its leads land on the footprint's pads in the KiCad board file.
   Parts not placed in the simplified build are not drawn; their bare gold pads are (read from the released solder-mask gerbers:

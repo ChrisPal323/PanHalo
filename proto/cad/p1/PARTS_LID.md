@@ -59,7 +59,7 @@ an upper bound, because the box is closed only through the clamped joint and the
 to 12.5 mm, so its edge is about 3.5 x stiffer and its root stress 0.66 x under the same edge load. Rule unchanged: carry the lid
 by its head.
 
-**Machining (JLCCNC rules: R1 6.3, R9 section 0).** Walls 1.2 (rule 0.8); pockets 8.48 deep x 5.3 wide = 1.6 x their width (rule:
+**Machining (rules of R1 6.3 and R9 section 0, written for JLCCNC; the supplier is PCBWay since 1 Dec 2026, brief 10.50, whose rules are compared in `proto/research/R14_pcbway.md`).** Walls 1.2 (rule 0.8); pockets 8.48 deep x 5.3 wide = 1.6 x their width (rule:
 no deeper than 4 to 6 x); a dia 5 end mill (or dia 4) reaches between the walls and round the pocket ends (R2.65); pocket floor
 R0.5 (rule 0.5 minimum); no upright inside corner in the seat ring under R2.65; the tops of both walls and the 12 webs are one
 facing cut in set-up 1 (8.48 +-0.05), the recess and the R0.7 under the brim in set-up 2 from below; the band's outside, the R2.0
@@ -100,18 +100,18 @@ stem, and where a stroke's floor meets its downhill side on the sloped face). Th
 | Part | What | Process, material | Qty | Mass (g, CAD) | Gate |
 |---|---|---|---|---|---|
 | M-D01 | Glass dome, sphere R 172, 3.0 thick, dia 281, hole 92.0 at the inner face | Pan-lid factory, tempered soda-lime | 2 | 528.0 (4.0 mm: 699) | RFQ |
-| M-D02 | Seat ring with the closed band; r4: 12 bays with pads and stop webs, 12 holes countersunk from below, no thread | JLCCNC milling, 6061-T651 plate, clear Type II | 2 | 185.1 | G3 |
-| M-D05 | Top ring, flush with the band; r4: unbroken top face, 12 stadium bosses with blind M3 underneath | JLCCNC milling, 6061-T651 plate 10, clear Type II | 2 | 68.7 | G3 |
-| M-H01 | Hub with the M87.6 x 1.5 thread and three solid twist-lock blocks (r4) | JLCCNC turning and milling, 6061-T6, black Type II | 2 | 36.4 | G3 |
-| M-H02 | Clamp nut with bayonet ring, lumps, posts | JLCCNC turning, milling, keyseat cutter, 6061-T6, black Type II | 2 | 46.9 | G3 |
-| M-C01 | Cartridge cap with chimney, ears, 3 plug stops | JLCCNC turning and milling, 6061-T6, black Type II | 2 | 76.4 | G3 |
-| M-C02 | Nozzle ring 2.0, acetal, bore 137.68: **the first-build ring** | JLCCNC, POM-C | 2 | 8.7 | G3 |
-| M-C04 | Filter frame with comb | JLCCNC turning and milling, 6061-T6, clear Type II | 4 | 15.4 | G6 |
-| M-K01 | Basket with 116 slots | JLCCNC turning and milling, 6061-T6, clear Type II | 2 | 66.5 | G6 |
-| M-X01, M-X03A to E | Disc guide, five templates | JLCCNC laser cut, 5052 1.5 | 1 each | - | G3 (A to D) |
-| M-X06a, M-X06b | Hub spanner, nut key | JLCCNC laser cut (key: one bend), 304 2.0 | 1 each | - | G3 |
-| M-X02a/b/c | Pleating press (female, male, holding comb) | JLC3DP MJF PA12 | 1 each | - | G5 / none |
-| (M-X04a/b) | Carbon coring jig: NOT ordered for the first build (two 67 mm carbon-pad discs cut with scissors, brief 10.13 item 2; review R-4); STEP kept for the later honeycomb upgrade | JLC3DP MJF PA12 | 0 | - | - |
+| M-D02 | Seat ring with the closed band; r4: 12 bays with pads and stop webs, 12 holes countersunk from below, no thread | CNC milling (PCBWay), 6061-T651 plate, clear Type II | 2 | 185.1 | G3 |
+| M-D05 | Top ring, flush with the band; r4: unbroken top face, 12 stadium bosses with blind M3 underneath | CNC milling (PCBWay), 6061-T651 plate 10, clear Type II | 2 | 68.7 | G3 |
+| M-H01 | Hub with the M87.6 x 1.5 thread and three solid twist-lock blocks (r4) | CNC turning (PCBWay) and milling, 6061-T6, black Type II | 2 | 36.4 | G3 |
+| M-H02 | Clamp nut with bayonet ring, lumps, posts | CNC turning (PCBWay), milling, keyseat cutter, 6061-T6, black Type II | 2 | 46.9 | G3 |
+| M-C01 | Cartridge cap with chimney, ears, 3 plug stops | CNC turning (PCBWay) and milling, 6061-T6, black Type II | 2 | 76.4 | G3 |
+| M-C02 | Nozzle ring 2.0, acetal, bore 137.68: **the first-build ring** | CNC (PCBWay), POM-C | 2 | 8.7 | G3 |
+| M-C04 | Filter frame with comb | CNC turning (PCBWay) and milling, 6061-T6, clear Type II | 4 | 15.4 | G6 |
+| M-K01 | Basket with 116 slots | CNC turning (PCBWay) and milling, 6061-T6, clear Type II | 2 | 66.5 | G6 |
+| M-X01, M-X03A to E | Disc guide, five templates | laser cut (PCBWay), 5052 1.5 | 1 each | - | G3 (A to D) |
+| M-X06a, M-X06b | Hub spanner, nut key | laser cut (PCBWay) (key: one bend), 304 2.0 | 1 each | - | G3 |
+| M-X02a/b/c | Pleating press (female, male, holding comb) | MJF PA12 (PCBWay) | 1 each | - | G5 / none |
+| (M-X04a/b) | Carbon coring jig: NOT ordered for the first build (two 67 mm carbon-pad discs cut with scissors, brief 10.13 item 2; review R-4); STEP kept for the later honeycomb upgrade | MJF PA12 (PCBWay) | 0 | - | - |
 | Cut and bought | S1, S2, S3, S4, S5, S7, G1, G2, G6, G7, G8; BP-05, BP-06, BP-17 x 12, BP-28, BP-50(lid) | as `lid 2.2, 2.3` | | 257 in all | |
 
 **Lower lid as modelled: 1,218.1 g with 3.0 mm glass** (definition 1,202: RTV and sealant not drawn; +30 g of it is the rim's band), about 1,389 g with 4.0 mm.
@@ -129,7 +129,7 @@ Checked by `python3 r4_checks_rim.py` (63 rows, every row measured on the solids
 and `python3 review/r4_tools.py roundtrip lid_rim lid_glass` (7 parts, 0 FAILED). Drawings: issue C (`lid_drawings.py M-D02 M-D05`).
 
 **M-D02 seat ring** (`lid_rim.py`). What it is: the lower half of the rim; it carries the glass on S2 and the pan silicone S1 underneath.
-Process: JLCCNC milling from 6061-T651 plate 340 x 340 x 12, two set-ups (top: channel, bays, pads, stop webs, holes, edge breaks;
+Process: CNC milling (PCBWay) from 6061-T651 plate 340 x 340 x 12, two set-ups (top: channel, bays, pads, stop webs, holes, edge breaks;
 below: recess and countersinks, picked up on the holes). Finish: clear Type II anodise 8 to 15 um, NO bead blasting. Unchanged from r3:
 web 1.2 r 123.0 to 164.5 (z -71.0 to -69.8), lips 1.2 x 1.0, gland wall r 144.3 to 145.5 (inner face dia 288.6 +-0.1), outer wall
 r 150.8 to 152.0, both up to z -61.32 (8.48 +-0.05 above the web, one facing cut: the clamp's hard stop), band outside dia 304.00
@@ -143,7 +143,7 @@ circles are a pair (+-0.05, not negotiable). Checked: valid one solid, r3 sizes 
 the countersink 0.75 (0.60 worst, accepted), least other metal round the countersink 0.875, lands beside the bays 0.51 / 0.41 (flat),
 hex key path free, mass.
 
-**M-D05 top ring.** What it is: the upper half of the rim, the seen metal ring round the glass. Process: JLCCNC milling from 6061-T651
+**M-D05 top ring.** What it is: the upper half of the rim, the seen metal ring round the glass. Process: CNC milling (PCBWay) from 6061-T651
 plate 320 x 320 x 10, two set-ups (underside: bosses, blind holes; top). Finish as M-D02. Bore 278.0 +0.2/0 (R0.5 below, 0.6 x 45
 above), outside dia 304.00 +-0.05, plate 2.00 +-0.05, lower outer edge 0.3 x 45, upper R0.3 (as r3). **New in r4:** top face unbroken
 (Ra 1.6, no witness); 12 stadium bosses 4.80 0/-0.05 x 7.00 +-0.10 x 7.00 0/-0.10 high on dia 296.30 +-0.05, root R0.5 +0.1/0 all round,
@@ -161,7 +161,7 @@ thread engaged (4.05 least), 0.4 to 0.6 N m with the key's long arm in the screw
 S2 1.6 squeezed to 1.55, out to the wall (the tube's floor); S2b 0.8 shim as a variant file. S3 6 x 4 tube on S2 against the wall,
 drawn as the free circle less the glass pressing into it. S2, S3 and the glass: unchanged.
 
-**M-H01 hub** (`lid_hub_nut.py`), **round r4** (twist-lock package: R4_joint rev B 2.1, brief 10.28, 10.32, 10.37). JLCCNC turning and
+**M-H01 hub** (`lid_hub_nut.py`), **round r4** (twist-lock package: R4_joint rev B 2.1, brief 10.28, 10.32, 10.37). CNC turning (PCBWay) and
 milling, 6061-T6 bar dia 120 x 17, black anodise Type II 8-15 um, NO bead blasting; order 2. What it is: the r3 sleeve through the glass
 hole with the M87.6 x 1.5 thread (fitted pair with M-H02), relief and spring grooves, well, six ribs (tops now z 0.9) and 12 lock
 notches, plus the male half of the twist-lock: **three solid blocks** at 90 (key, 22 deg), 205 and 330 deg (16 deg). Each block: a
@@ -173,7 +173,7 @@ along each clockwise flank (tongue and post are one flank) and along each post's
 them. The top is relieved between the blocks; the base ring's edge r 54.0 has a 0.8 x 45 chamfer (no lip); the well rim is turned to
 **dia 72.50 0/-0.05** as the pilot sleeve's register. 36.4 g. **Critical sizes:** lug 3.00 +-0.05, lug underside 1.60 +-0.05 over the
 hub top, register dia 72.50 0/-0.05 concentric with the thread within 0.05, ball track r 46.3-48.9 Ra 0.8, detent flank 15 +-1 deg,
-the custom thread (major 87.57 0/-0.24, pitch 86.49 0/-0.16, root 85.76 max; thread milling to be confirmed by JLCCNC). **How it is
+the custom thread (major 87.57 0/-0.24, pitch 86.49 0/-0.16, root 85.76 max; thread milling to be confirmed by the machining shop, PCBWay). **How it is
 held:** clamped to the glass by the nut M-H02 (unchanged). **What was checked:** `r4_checks_joint.py` (J2, J4, J9-J11, J13-J15, J24,
 JC-F3, JC-F5e, JC-JP3, JC-JP9: no upright sharp inside corner, no flake or slit; the narrowest face left is 0.032), sweep, keying, STEP
 round trip. The r4 corrections (F3, F5e, F6, JP-2, JP-3, JP-9) are listed in `proto/docs/r4/HANDOVER_joint.md` section 9.
@@ -268,12 +268,12 @@ saw's exit, guide plate on four legs with a dia 71 bore (the saw's pilot drill c
 through the plug). All CAD choices of the tools are marked [CAD] in `lid_tools.py` and `params.py`.
 
 **Brief 10.10 in these parts.** Item 2 (as simplified by 10.12): M-C02 (acetal, bore 137.68 for 15 C) is the only ring, two ordered
-from JLCCNC; a PEEK ring is only what a later gas test would need and is not ordered. Item 3: the glass papers
+from PCBWay; a PEEK ring is only what a later gas test would need and is not ordered. Item 3: the glass papers
 (`proto/order/glass_dome/`) give 68.0 +-2.0 at the hole's upper (smallest-diameter) edge, the same dome as 68.3 at r 46. Item 10:
 [L4] rows check the chimney top against the guard floor z 9.5 at 2.8 and 3.0 glass, locked and while turning (0.55 at least, accepted).
 
 **Drawings.** Issue B (29 Nov 2026) for M-D02, M-D05, M-H01, M-H02, M-C01, M-C02, M-C04, M-K01 and the sheet aids; file names keep `_r2`. Every machined and sheet part has its PDF in `drawings/` (sheet parts also a DXF); the glass drawing is in
-`proto/order/glass_dome/`. The printed tools M-X02a/b/c and M-X04a/b are ordered from the STEP alone (JLC3DP takes no drawing).
+`proto/order/glass_dome/`. The printed tools M-X02a/b/c and M-X04a/b are ordered from the STEP alone (the printing service takes no drawing).
 Finish: aluminium as in the part list with "Anodise only (Type II), NO bead blasting ... 8 to 15 um"; rings and tools as machined / as cut.
 
 ## What was checked on the solids (`python3 lid_checks.py`, part of `python3 checks.py`)
@@ -364,6 +364,6 @@ puck's side of the joint (`checks.py` section 6).
 
 ## Not confirmed (also in `out/unconfirmed.txt`)
 
-The glass factory's section (gate G3); JLCCNC's acceptance of the keyseat cut, the M87.6 thread milling, the 1.2 web over dia 329,
+The glass factory's section (gate G3); The machining shop's (PCBWay's) acceptance of the keyseat cut, the M87.6 thread milling, the 1.2 web over dia 329,
 thread masking, inspection reports; the 2 x 3 tube (BP-44, no-name listing); the dog point's length;
 the plug's size after coring; the media's thickness for 3.0 pleats; RTV108 on anodised aluminium at 200 C.

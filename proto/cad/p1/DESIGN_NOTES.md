@@ -36,7 +36,7 @@
   drum top 26.7 g (27.5); clamp ring 1.4 g. The whole lid changes by less than 1 g on the upper side.
 - **Flow areas:** unchanged within 2 % (the seam lips' R0.3 rounds widen the seam's exit edge by a fraction of its 3.92).
 - **Counts:** made parts of the upper lid +2 (M-G06 light arcs, 3 per lid; M-G07 USB cover), the polycarbonate ring gone (one
-  JLCCNC plastic part fewer); bought: the four cap screws are black (purchase line 7b).
+  machined plastic part fewer); bought: the four cap screws are black (purchase line 7b).
 
 ## Revision 3 (brief 10.12, simplified design): what changed in the budgets
 
@@ -46,7 +46,7 @@
 - **Mass** from the model (every part drawn, CAD volume x density or the bought mass, plus 10 g of sealants and tapes, est.):
   **1,412 g with 3.0 mm glass, 1,584 g with 4.0 mm glass** (D-13 accepted about 1.42 kg). The lighter Jauch pack (35 g against
   55 g), no magnets, thermostat, sensor boards or drum cable.
-- **Counts:** made parts 23 in the lid (JLCCNC machining 14, JLC3DP 6, JLCCNC sheet 2, glass 1) and 13 assembly aids
+- **Counts:** made parts 23 in the lid (machining 14, printing 6, sheet 2, glass 1; the supplier of the made parts is PCBWay since 1 Dec 2026, brief 10.50) and 13 assembly aids
   (8 sheet, 5 printed); 2 boards; bought lines in the model 27 (of which 11 are pieces cut from bought sheet, tube or cord);
   screws M3 24 and M2 13, nuts 12, washers 7 (`PART_LIST.md`).
 - Sections 1 to 4 below are the skeleton's budgets; where they name the USE pack, the Hall board, the probe boards, magnets,
@@ -169,7 +169,7 @@ Modelled so far (CAD volume x density against the definition): glass M-D01 528.0
 ## 5. Open items found by the skeleton (details in INTERFACES.md)
 
 1. **B-0 (blocker for the fan board and the drum top):** the fan board's underside sockets cannot mate along the rim. Lead and board job.
-2. C-1 the nozzle ring's baseline material (PEEK outside shop or acetal at JLCCNC): lead.
+2. C-1 the nozzle ring's baseline material (PEEK outside shop or acetal from the machining shop): lead.
 3. C-2 bought-part numbers BP-50, BP-51 and BP-52 are used twice: purchase list.
 4. C-4 which part carries the drum's column clamp (steel sleeves or the printed joint faces that set the seam): lead.
 5. C-5 M2 countersinks: corrected on the hat (Ø4.4); the hub cup's to re-check at G1 (bore edge, nose height).
