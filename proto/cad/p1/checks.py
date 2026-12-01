@@ -124,10 +124,15 @@ class Report:
 
 
 def shapes_of(parts, refs, env=True):
+    """Shapes of the refs; a ref "not:<ref>" leaves those parts out (a part of a sub-assembly that is not there at that step)."""
+    drop = {assembly.key(p) for r in refs if r.startswith("not:") for p in assembly.find(parts, r[4:])}
     out = []
     for ref in refs:
+        if ref.startswith("not:"):
+            continue
         for p in assembly.find(parts, ref):
-            out.append(p.test_shape() if env else p.shape)
+            if assembly.key(p) not in drop:
+                out.append(p.test_shape() if env else p.shape)
     return out
 
 
@@ -197,15 +202,29 @@ SWEEPS = [
     # r4: the rows C5b (cap with its light arcs lifted off after its 4 screws) and C5 (head board with the button cap) are replaced by
     # r4_checks_head HEAD-M04 / HEAD-M05 (the cap's twist-off sweep with the bolt released through the pinhole, 0 overlap at every step):
     # the cap has no screws and turns 12 deg before it lifts (brief 10.31 item 2, 10.38 item 1).
-    ("head base (with the pack, plate and floor parts) off the neck collar", "C1", ["with:head"], ["with:drum-top", "with:fan"], 0.0, (0, 0, 1), STEPS(20, 0.5, (15, 30)), ["M-G01", "M-T01"], False),
-    ("lower drum off the drum top (columns unscrewed)", "D5", ["with:drum"], ["with:drum-top", "with:fan"], 0.0, (0, 0, -1), STEPS(30, 0.5, (20, 40)), ["M-FW01", "M-T01"], False),
+    # r4 (full run 1 Dec, FULL_CHECKS_r4.md rows 1-2): the r4 collar screws BP-16:collar-screws are tagged with the head (fitted at C1
+    # with the head base) and were moved with it while their inserts BP-70:collar-inserts stayed in the drum top: 28.033 mm3 at 0.5 mm
+    # was the screws' thread in the inserts, nothing else. At this step the screws are out [brief 10.18 item 3, 10.31 item 6;
+    # HANDOVER_head 5]. The control puts them back: the head must not come off with the screws in.
+    ("head base (with the pack, plate and floor parts) off the neck collar (collar screws out)", "C1", ["with:head", "not:BP-16:collar-screws"],
+     ["with:drum-top", "with:fan"], 0.0, (0, 0, 1), STEPS(20, 0.5, (15, 30)), ["M-G01", "M-T01"],
+     (["BP-16:collar-screws"], "the same move with the 4 collar screws in their inserts must collide (the screws hold the head)")),
+    # r4 (full run 1 Dec, row 2): 34.159 mm3 at 0.5 mm was the column screws (tagged with the drum) in their inserts BP-70:column-inserts
+    # (drum top), nothing else. "Columns unscrewed": the caps M-F05 come out first and then the screws [brief 10.42 item 2]. The sleeves
+    # M-S01 stay in the lower drum's crush ribs and come away with it (0 overlap) [brief 10.37 item 1]. Control: screws in, no removal.
+    ("lower drum off the drum top (columns unscrewed: caps and column screws out; the sleeves M-S01 come away with the drum)", "D5",
+     ["with:drum", "not:BP-16:column-screws", "not:M-F05"], ["with:drum-top", "with:fan"], 0.0, (0, 0, -1), STEPS(30, 0.5, (20, 40)), ["M-FW01", "M-T01"],
+     (["BP-16:column-screws"], "the same move with the 4 column screws in their inserts must collide (the screws hold the lower drum)")),
 ]
 
 
-def sweeps(parts, rep):
+def sweeps(parts, rep, only=None):
+    """only: a set of step names (e.g. {"C1", "D5"}) to run just those rows (review/full_run_rows.py)."""
     t0 = time.time()
     have = {p.pn for p in parts}
     for name, step, mov, fix, turn, d, steps, needs, control in SWEEPS:
+        if only and step not in only:
+            continue
         missing = [n for n in needs if n not in have]
         if missing:
             rep.add("2 sweeps", "step %s: %s" % (step, name), "-", "", "parts not modelled: " + ", ".join(missing), pending=True)
@@ -217,19 +236,29 @@ def sweeps(parts, rep):
             rep.add("2 sweeps", "step %s: %s: the sweep stopped (%s)" % (step, name, str(e)[:120]), "error", "", "runs", ok=False)
             continue
         rep.add("2 sweeps", "step %s: %s; worst common volume (at %s mm)" % (step, name, st), v, "mm3", "= 0 (clear path)", ok=v <= VOL_TOL)
-        if control:
+        if control is True:
             v0, _ = sweep(m, f, 0.0, d, [1.0])
             rep.add("2 sweeps", "  control: the same move without the turn must collide (the bayonet holds)", v0, "mm3", "> 0", ok=v0 > VOL_TOL)
+        elif control:                                    # (refs put back on the moving side, text): the same move must collide
+            back, text = control
+            v0, _ = sweep(m + shapes_of(parts, back), f, turn, d, [0.5, 1.0])
+            rep.add("2 sweeps", "  control: " + text, v0, "mm3", "> 0", ok=v0 > VOL_TOL)
     rep.add("2 sweeps", "sweep time", time.time() - t0, "s", "info")
 
 
 # ============================================================================================ 3. key access
 KEYS = [
     # (screws ref, key across flats, direction the key comes from, reach mm, refs absent at that step (fitted later))
-    ("BP-59:motor-screws", 1.3, (0, 0, 1), 25.0, ["with:head", "with:head-board", "with:cables", "M-E02", "BP-30", "BP-54", "BP-16:fan-board-screws"]),
+    # r4 (full run 1 Dec, FULL_CHECKS_r4.md row 3): the motor screws are driven at A2, long before the head; the r4 head's turning
+    # parts carry their own tag "head-cap" (button M-G03, segments M-G08, cover M-G07), which this list did not know: the key path met
+    # the button 23 mm above (z 53.65-54.25, 2.212 mm3 at each screw) [brief 10.31 item 3, 10.40 item 2]
+    ("BP-59:motor-screws", 1.3, (0, 0, 1), 25.0, ["with:head", "with:head-board", "with:head-cap", "with:cables", "M-E02", "BP-30", "BP-54",
+                                                  "BP-16:fan-board-screws"]),
     ("BP-17:rim-screws", 2.0, (0, 0, -1), 40.0, ["S1"]),     # r4: from below, before S1 is bonded (RIM-20) [brief 10.30; HANDOVER_rim 7]
+    # r4 (full run 1 Dec, row 4): the black caps M-F05 are pressed in AFTER the column screws [brief 10.42 item 2] (8.605 mm3 at each
+    # pocket, z 10.2-11.2, was the cap); KEY_CONTROLS puts them back: with the caps in, no key reaches a screw
     ("BP-16:column-screws", 2.0, (0, 0, -1), 40.0, ["M-D01", "with:rim", "with:rim-tube", "with:hub", "with:nut", "with:cartridge", "with:ring",
-                                                     "with:carbon", "with:frame", "with:basket"]),      # step D5: the upper lid is built off the lid
+                                                     "with:carbon", "with:frame", "with:basket", "M-F05"]),      # step D5: the upper lid is built off the lid
     ("BP-50(lid):lock-screw", 1.5, (0, 0, -1), 40.0, ["with:cartridge", "with:basket", "with:ring", "with:carbon", "with:frame"]),
     ("BP-16:fan-board-screws", 2.0, (0, 0, 1), 40.0, ["with:head", "with:head-board"]),
     ("BP-16:collar-screws", 2.5, (0, 0, 1), 40.0, ["with:head-board"]),
@@ -244,31 +273,45 @@ KEYS = [
 ]
 
 
-def key_access(parts, rep):
+KEY_CONTROLS = {   # screws ref -> (refs put back, text): with these parts in, the key path must be blocked
+    "BP-16:column-screws": (["M-F05"], "with the black caps M-F05 in, no key reaches a column screw (the caps hide the heads; brief 10.37 item 10, 10.42 item 2)"),
+}
+
+
+def _key_path_worst(parts, ref, key_af, d, reach, absent):
+    scr = assembly.find(parts, ref)
+    excl = set()
+    for a in absent + [ref]:
+        excl |= {assembly.key(p) for p in assembly.find(parts, a)}
+    others = [(assembly.key(p), p.test_shape()) for p in parts if assembly.key(p) not in excl]
+    worst, hit = 0.0, ""
+    for s in scr:
+        for sol in (s.shape.Solids() if hasattr(s.shape, "Solids") else [s.shape]):
+            bb = sol.BoundingBox()
+            x, y = bb.center.x, bb.center.y
+            z0 = bb.zmax if d[2] > 0 else bb.zmin - reach
+            path = cylinder(key_af * 1.155 / 2 + 0.5, z0 + (0.05 if d[2] > 0 else 0.0), z0 + reach - (0.0 if d[2] > 0 else 0.05), x, y)
+            for k, o in others:
+                v = common_volume(path, o)
+                if v > worst:
+                    worst, hit = v, k
+    return worst, hit
+
+
+def key_access(parts, rep, only=None):
     for ref, key_af, d, reach, absent in KEYS:
-        scr = assembly.find(parts, ref)
-        if not scr:
+        if only and ref not in only:
+            continue
+        if not assembly.find(parts, ref):
             rep.add("3 tool access", "%s: straight path for a %.1f mm key" % (ref, key_af), "-", "", "screws not modelled", pending=True)
             continue
-        excl = set()
-        for a in absent + [ref]:
-            excl |= {assembly.key(p) for p in assembly.find(parts, a)}
-        others = [(assembly.key(p), p.test_shape()) for p in parts if assembly.key(p) not in excl]
-        worst = 0.0
-        hit = ""
-        for s in scr:
-            for sol in (s.shape.Solids() if hasattr(s.shape, "Solids") else [s.shape]):
-                bb = sol.BoundingBox()
-                x, y = bb.center.x, bb.center.y
-                z0 = bb.zmax if d[2] > 0 else bb.zmin - reach
-                path = cylinder(key_af * 1.155 / 2 + 0.5, z0 + 0.05, z0 + reach) if False else None
-                path = cylinder(key_af * 1.155 / 2 + 0.5, z0 + (0.05 if d[2] > 0 else 0.0), z0 + reach - (0.0 if d[2] > 0 else 0.05), x, y)
-                for k, o in others:
-                    v = common_volume(path, o)
-                    if v > worst:
-                        worst, hit = v, k
+        worst, hit = _key_path_worst(parts, ref, key_af, d, reach, absent)
         rep.add("3 tool access", "%s: straight path for a %.1f mm key, %s, %.0f mm%s" % (ref, key_af, "from above" if d[2] > 0 else "from below", reach,
                 (" (blocked by %s)" % hit) if hit else ""), worst, "mm3", "= 0", ok=worst <= VOL_TOL)
+        if ref in KEY_CONTROLS:
+            back, text = KEY_CONTROLS[ref]
+            v0, hit0 = _key_path_worst(parts, ref, key_af, d, reach, [a for a in absent if a not in back])
+            rep.add("3 tool access", "  control: %s (blocked by %s)" % (text, hit0 or "nothing"), v0, "mm3", "> 0", ok=v0 > VOL_TOL)
 
 
 # ============================================================================================ 4. clearances
