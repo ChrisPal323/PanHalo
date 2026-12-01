@@ -13,6 +13,10 @@ step does not work as written, stop and write down what happened.
 
 Other guides: making the filter cartridges `FILTER_CARTRIDGE.md`; cleaning `CLEANING.md`.
 
+![Section through the lid](img/section.png)
+*The whole lid cut through its axis: rim and glass, hub and nut, cap with the cartridge and basket, drum with the fan,
+head.*
+
 ---
 
 ## Tools
@@ -116,9 +120,12 @@ after a step, something is in the wrong place.
 
 The inserts go in before anything else is fitted to these parts, because the iron needs the part bare and lying flat.
 
-![Where every insert goes](img/inserts_all.png)
-*The twelve insert holes, brass: four in the drum top's columns (seen from below), four in the drum top's collar (from
-above), four in the head base's posts. From the model (`img/inserts_all.png`).*
+![I1: the four column inserts](img/inserts_columns.png)
+*I1: the drum top upside down, seen from below: the four M3 inserts (brass) in the ends of the four round columns.*
+
+![I2 and I3: collar and post inserts](img/inserts_collar_posts.png)
+*I2 (left): the four M3 inserts in the drum top's collar round the neck. I3 (right): the four M2 inserts in the head
+base's posts. Every insert position of the lid is in these two pictures.*
 
 | Step | Part | Holes | Insert | Tip | Which way | Finished height |
 |---|---|---|---|---|---|---|
@@ -397,7 +404,7 @@ inside. Into each of the **four pockets** on the lower drum's underside:
 
 ### U17. Black caps over the column screws (brief 10.37 item 10)
 
-Press one **black cap M-F05** (about dia 7 x 1 mm, crush ribs) into each of the four pockets, **flush with the drum's
+Press one **black cap M-F05** (about dia 6 to 7 mm x 1 mm, crush ribs) into each of the four pockets, **flush with the drum's
 underside**, its small notch outward (a knife tip goes there to take it out for service). Four are fitted; four spares
 are in the order. **Check:** seen from below, nothing bright shows in the pockets; a cap does not come out when you run a
 finger over it. (The caps are in the r4 rulings; whether the integrated model already carries them is UNCONFIRMED.)
@@ -420,19 +427,18 @@ cap.*
 | H5 | Wire slack folded into the spaces beside the posts, inside the rim wall. **Lower the board 1.2 mm towards the cook onto the four posts, then slide it back until it stops** (its edge meets the USB shroud; the socket's nose comes down behind the brow, then slides into its frame). **Light tray M-G06** (white PETG) on the board. **4 x M2 x 6 flat head 92125A052** through the tray's lugs and the board into the post inserts | **1.3 key: flush, then stop** | Run a finger round the board's edge: no wire outside the rim wall |
 | H6 | **The cap, on the bench, upside down:** (a) stick three foil strips (4 x 46 mm, cut from the foil tape) under the top plate over the three light slots; (b) press the three **window segments M-G08** into their slots from inside until they stop (they go in one way only; no glue; crush ribs hold them); (c) **button M-G03**: a thin film of RTV108 in the cap's cone seat, then press the TPU button in **from above** until its retaining bead snaps under the plate's hole (brief 10.40 item 2); (d) **USB cover M-G07**: flange in through the opening, strap into its notch, tongue flush | - | Segments do not fall out when the cap is shaken; the button needs a deliberate fingernail pull to come out and sits flush all round |
 | H7 | **Cap on (brief 10.31 item 2):** hold it **12 degrees clockwise of home** (the USB opening about 8 mm to the left of the socket, seen from the back), lower it straight down over the board, then **turn it counter-clockwise until it clicks** (the bolt snaps into its pocket). No cable may be plugged in while the cap is turned | - | It turns home with a firm, easy turn and clicks; no tick when the lid is shaken; it does not turn back; **one even 0.5 mm shadow line** all round over the foot |
-| H8 | **Select fits** (R4_head 9 step H7): light tray: if the cap ticks or lifts, the next taller tray; if it will not turn home, the next lower. Button: of the three printed centre-pad lengths, the one that clicks soonest without being held down | 1.3 key, pinhole tool | As H7; the button clicks at a light press (about 3 N, est.) and comes back |
+| H8 | **If the cap ticks or will not turn home** (R4_head 9 step H7, as a remedy): the light tray as modelled has one pad height (pad tops 0.20 mm under the cap's plate). If the cap ticks or lifts, print the tray with pads 0.2 mm taller; if it will not turn home, 0.2 mm lower (ten-minute prints). Button: it should click at a light press and come back; if it is held down, sand its centre pad's underside lightly | 1.3 key, pinhole tool | As H7; the button clicks at a light press (about 3 N, est.) and comes back |
 | H9 | USB cover in: it goes in flush; a fingernail in its scallop pulls it out (it hangs on its strap) | - | Flush |
 
-Whether the corrected light tray keeps three printed heights (H8) depends on the head package's final hand-over
-(`docs/r4/HANDOVER_head.md`): UNCONFIRMED at the time of writing.
+The closed cap keeps about 0.3 mm of side play (head hand-over 9.2 item 5: the lead rules whether crush ribs are added).
 
 ![The head from above](img/head_top.png)
 *The closed head from above: one black unit, the small recessed button, the three white chamfer segments (right, left,
 front). No screw, no slit on top.*
 
 ![The head's left side: the release pinhole](img/head_left_pinhole.png)
-*The head from the cook's left: the dia 2.0 mm pinhole in the cap's side wall, in a plain disc in the ring of grip
-ribs. Push the 1.3 mm key in here to open the cap.*
+*The head from the cook's left: the dia 2.0 mm pinhole in the cap's side wall. Push the 1.3 mm key in here to open
+the cap.*
 
 ---
 
@@ -530,6 +536,9 @@ The exact timings are first values for the firmware (`firmware/REQUIREMENTS_r4.m
 
 ### Charging
 
+![USB-C cover out](img/usb_open.png)
+*The USB-C port with the cover out: only black nylon and the socket's mouth.*
+
 - Any 5 V USB-C phone charger. Pull the USB cover out by its scallop; it hangs on its strap. Push it back in flush after.
 - **The fan never runs while USB-C is plugged in.** Charging waits by itself while the battery is too hot or too cold.
 - A full charge takes about 2 to 3 hours (est.).
@@ -538,7 +547,7 @@ The exact timings are first values for the firmware (`firmware/REQUIREMENTS_r4.m
 
 1. Unplug the USB cable. Upper lid off, set on a towel.
 2. Push the short end of the **1.3 mm hex key** (or an opened paper clip) **straight into the pinhole in the cap's left
-   side wall** (the cook's left), about 2 mm deep, until you feel the bolt give.
+   side wall** (the cook's left), straight in, about 3 mm (est.), until it stops: its tip has pushed the latch bolt in.
 3. With the key still in, **turn the cap clockwise** (seen from above) about 12 degrees (8 mm at its edge); the key
    turns with the cap. Lift the cap off. The cover, the segments and the button stay in it.
 4. Four M2 screws out (1.3 key), tray off. **Slide the board 1.2 mm towards the cook, then lift it** on its cables (lifted
