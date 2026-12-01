@@ -328,8 +328,8 @@ def run(quick=False, parts=None):
         if abs(ra - 61.0) < 1e-6:
             at61 = area
     R.add("J15f", "F3: under-skirt throat on the solids (least over the taper and the bottom face, 150 deg) / at the old station (61.0, 0.3) (cm2)",
-          "%.2f at (%.2f, %.2f), d %.2f / %.2f" % (best[0], best[1], best[2], best[3], at61 if at61 else -1), "18.47 -2 %% (18.10) or more; %+.1f %% of 18.47" % (100 * (best[0] / 18.47 - 1)),
-          best[0] >= 18.47 * 0.98, "R4_joint 5.2: 18.47 sampled (18.32 on the r4 solids before F3)")
+          "%.2f at (%.2f, %.2f), d %.2f / %.2f" % (best[0], best[1], best[2], best[3], at61 if at61 else -1), "17.68 ruled (brief 10.49 item 1: accepted, -4.3 %% of r3 18.47), within 1 %%; %+.1f %% of 18.47" % (100 * (best[0] / 18.47 - 1)),
+          abs(best[0] / 17.68 - 1) <= 0.01, "R4_joint 5.2: 18.47 sampled (18.32 on the r4 solids before F3); not the smallest section of the path (annulus entry 12.18)")
 
     # ---------------------------------------------------------------- J23 J25: fan wheel and skin
     if "M-FW02" in pn:

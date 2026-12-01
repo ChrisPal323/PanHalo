@@ -182,6 +182,13 @@ def build():
                   check="Disc 64 mm across, 15.5 mm thick on the ruler; cells open (light through them); no crumbs when tapped on paper",
                   url="https://www.klcintl.com/air-purification-materials-honeycomb-activated-carbon-particles", alt_url="", spec="honeycomb carbon disc 64.0 x 15.5, mineral binder"))
     keep("20")
+    L.append(dict(no="20b", part="**Black silicone: Momentive RTV103 black, 2.8 oz (82.8 ml) tube**, acetoxy, the same family as line 20 (brief 10.49 item 2): a dot over the end of the clamp nut's lock screw at guide step L12, so that it cannot be seen through the glass, and the touch under the three plunger plugs at step U15",
+                  need="2 dots and 3 touches", buy="1", usd=9, est=False,
+                  main="[TestEquity, Momentive RTV103 2.8 oz (product 425-428-RTV103-2-8oz)](https://www.testequity.com/product/425-428-RTV103-2-8oz), about USD 8.71",
+                  conf=SRCH + "; -60 to 204 C and black from the listings; McMaster's listing of RTV103 names FDA 21 CFR 177.2600",
+                  alt="[Hisco, Momentive RTV103 black 2.8 oz (item 11885-21101)](https://www.hisco.com/Product/11885-21101), about USD 8.93",
+                  check="Tube says RTV103 and black; nozzle not dried shut",
+                  url="https://www.testequity.com/product/425-428-RTV103-2-8oz", alt_url="https://www.hisco.com/Product/11885-21101", spec="Momentive RTV103 black 2.8 oz"))
     keep("21", part="**Neutral silicone (pleat pack potting and beads, near boards and filter): DOWSIL 748 non-corrosive, 90 ml tube** (brief 10.24 item 4; about 12 ml per cartridge, est.)", buy="2", usd=36.0)
     keep("22")
     keep("23")

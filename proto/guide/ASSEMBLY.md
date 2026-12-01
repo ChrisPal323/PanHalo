@@ -33,7 +33,7 @@ alcohol, cotton buds, a mug.
 **Made aids from the order:** templates M-X03A to E, hub spanner M-X06a, nut key M-X06b, practice block M-X10 (two are
 ordered). The cartridge's tools are in `FILTER_CARTRIDGE.md`.
 
-**Consumables:** RTV108 (food-side silicone), DOWSIL 748 (near boards and filter), PTFE grease (Super Lube 21030),
+**Consumables:** RTV108 (food-side silicone), RTV103 black (the dot over the nut's lock screw, L12, and under the plunger plugs, U15), DOWSIL 748 (near boards and filter), PTFE grease (Super Lube 21030),
 Loctite 243 ("threadlocker", one drop), the white paint pen, foil tape, thermal paste, thermal pad.
 
 No step needs calipers, gauges, a bench supply, a thermometer or a scale.
@@ -267,9 +267,10 @@ G6 on its collar, G2 on the nut. Turn the lid over (into the bowl stand) and run
    pull). **Check:** the hub did not turn with the nut.
 2. **Lock:** line one sight notch of the nut up with a notch in the hub's sleeve; a dab of RTV108 on the **M3 x 6
    dog-point set screw** (Accu SSD-M3-6-A2; not a McMaster part), run it in from below with the **1.5 mm key** until it
-   touches, back off a quarter turn. **Check:** the screw's end stands about 1 mm out of its lump (known limit: it can be
-   glimpsed through the glass from the cook's left-front; brief 10.48 item 1, lead to rule); much further out means it is
-   on the sleeve's end, not in a notch.
+   touches, back off a quarter turn. **Check:** the screw's end stands about 1 mm out of its lump; much further out means
+   it is on the sleeve's end, not in a notch. **Then cover the screw's end with a dot of black silicone** (RTV103 black,
+   purchase line 20b; brief 10.49 item 2): without it the bright end can be seen through the glass from the cook's
+   left-front. Let it skin over (about 20 min) before the lid is turned.
 3. Paint a mark across hub and glass with the white paint pen (it shows if the hub ever turns).
 
 ### L13. Cartridge cap M-C01 and nozzle ring M-C02
@@ -370,7 +371,7 @@ The plungers push the upper lid up against the hub's lugs (no play) and give the
 | U12 | **Plungers into the lower drum** (3 x **85015A46**), threaded straight into the nylon (no inserts). **Slot at the back end (the usual kind):** screw each one in **from above**, ball first, until the ball's end is about level with the boss's lower face. **Slot at the ball end:** screw it in from below, back end first, to the same place. Turn steadily; if it stalls, back out a turn, then go on | 2 mm screwdriver |
 | U13 | **Set the down stops** on the finished lower lid (it must be done; Part 2), with the **lower drum alone** (sleeve and plungers in, no drum top): see below | 2 mm screwdriver |
 | U14 | Draw a marker line across each plunger's end and its boss (a line that has moved shows a plunger that has turned) | marker |
-| U15 | **Plugs M-F04:** a touch of RTV108 under each plug's head, then press the plug's ribbed pin into the top of the plunger's hole until the head sits down. It must need a pick to come out (brief 10.37 item 4) | thumb |
+| U15 | **Plugs M-F04:** a touch of the black RTV103 (purchase line 20b; brief 10.49 item 2) under each plug's head, then press the plug's ribbed pin into the top of the plunger's hole until the head sits down. It must need a pick to come out (brief 10.37 item 4) | thumb |
 
 **Setting the down stops (R4_joint 13.2):**
 1. Put the lower drum on the hub and turn it clockwise to the stop.

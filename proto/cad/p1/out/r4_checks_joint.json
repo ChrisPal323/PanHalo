@@ -483,9 +483,9 @@
   "id": "J15f",
   "what": "F3: under-skirt throat on the solids (least over the taper and the bottom face, 150 deg) / at the old station (61.0, 0.3) (cm2)",
   "value": "17.68 at (60.50, 0.30), d 4.71 / 18.47",
-  "limit": "18.47 -2 % (18.10) or more; -4.3 % of 18.47",
-  "ok": false,
-  "note": "R4_joint 5.2: 18.47 sampled (18.32 on the r4 solids before F3)"
+  "limit": "17.68 ruled (brief 10.49 item 1: accepted, -4.3 % of r3 18.47), within 1 %; -4.3 % of 18.47",
+  "ok": true,
+  "note": "R4_joint 5.2: 18.47 sampled (18.32 on the r4 solids before F3); not the smallest section of the path (annulus entry 12.18)"
  },
  {
   "id": "J23",

@@ -58,7 +58,7 @@ J15b      ok     annulus entry beside the sleeve (pi (42^2 - r_sleeve^2))       
 J15c      ok     hub annulus at z -3 on the solid (ring less ribs and corner radii)     12.8449            limit 12.89 -2 %
 J15d      ok     drum skirt edge z (shadow gap 19.51 and under-skirt 18.47 depend on it 0.3                limit 0.30
 J15e      ok     F3: foot wall (horizontal) at z 0.35, 0.45, 0.70, 1.00, 1.50, 2.00 (15 0.93 / 1.02 / 1.10 / 1.18 / 1.30 / 1.43 limit 1.00 or more from z 0.55 up (above the outer R0.25 corner round); was 0.36 at z 0.32  [inside the R0.25 corner round (z 0.30 to 0.55) the horizontal line reads less; the wall normal to the taper is 1.0 or more there]
-J15f      FAILED F3: under-skirt throat on the solids (least over the taper and the bot 17.68 at (60.50, 0.30), d 4.71 / 18.47 limit 18.47 -2 % (18.10) or more; -4.3 % of 18.47  [R4_joint 5.2: 18.47 sampled (18.32 on the r4 solids before F3)]
+J15f      ok     F3: under-skirt throat on the solids (least over the taper and the bot 17.68 at (60.50, 0.30), d 4.71 / 18.47 limit 17.68 ruled (brief 10.49 item 1: accepted, -4.3 % of r3 18.47), within 1 %; -4.3 % of 18.47  [R4_joint 5.2: 18.47 sampled (18.32 on the r4 solids before F3); not the smallest section of the path (annulus entry 12.18)]
 J23       ok     fan wheel not built (puck_fan not in this run)                         -                  limit pending  [run without --quick]
 J25b      ok     drum top's highest point (collar top; nothing above z 37.0 changes)    37.0               limit 37.00
 J28       ok     balls are full spheres: volume of the three free balls; the modelled b 24.544 mm3; z 3.577 limit 24.544 mm3; z 3.577
@@ -80,4 +80,4 @@ JC-JP9    ok     hub: upright inside corners without a radius (a cutter cannot m
 JC-JP3    ok     hub: shortest edge; narrowest face (audit: slits 0.005, flakes 0.05, 4 0.0343 (3 under 0.05); 0.0324 (8 under 0.05) limit nothing under 0.03 (the r3 audit class G-15)  [left on purpose: 6 square ends 0.3 x 0.3 of the lug's lower flank rounds at r 55.2; 2 ends of the post's round above the ramp at r 51.6; 3 creases where a round's tail crosses the relief's kink at r 51.0]
 JC-X10    ok     practice block M-X10 (brief 10.37 item 8): valid, one solid, mass      True, 1, 2.72 g    limit valid, 1
 JC-F2     ok     drum top's skin thickness r 31.5 / 33 / 35 / 36 / 37 / 38 (inside r3,  1.84 / 1.83 / 1.80 / 1.79 / 1.55 / 1.23 limit 1.78 or more from the neck's foot to r 36 (brief 10.36, 10.42 item 1)  [skin stress under 50 N at the head's top (check's strip model scaled by (1.80 / 1.79)^2): 6.5 to 12.1 MPa (est.), limit 12; the upper figure assumes the skin held only at the outer wall]
-r4 checks joint: 82 rows, 1 FAILED
+r4 checks joint: 82 rows, 0 FAILED

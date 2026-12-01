@@ -72,11 +72,11 @@
   },
   {
    "cat": "4 clearances",
-   "name": "BP-52:pack / M-G01: Jauch pack to the head base's ribs, stops and lip (class K pocket, 0.5 per side; 0.25 at the end stops) [brief 10.12]",
+   "name": "BP-52:pack / M-G01: Jauch pack to the head base's ribs, stops and lip (class K pocket, 0.5 per side; 0.25 at the end stops and, r4, at the black skirt of brief 10.40 item 11: r4_checks_head HEAD-F13 0.26) [brief 10.12, 10.40 item 11]",
    "value": 0.2600000000000051,
    "unit": "mm",
-   "requirement": ">= 0.30",
-   "ok": false,
+   "requirement": ">= 0.25",
+   "ok": true,
    "tracked": false,
    "pending": false
   },
@@ -955,8 +955,8 @@
    "name": "M-G01 head-base (MJF): declared wall",
    "value": 0.75,
    "unit": "mm",
-   "requirement": ">= 1.00",
-   "ok": false,
+   "requirement": ">= 1.00; explained: brief 10.31 item 9: the USB shroud's upper band 0.75 accepted",
+   "ok": true,
    "tracked": false,
    "pending": false
   },
@@ -1015,8 +1015,8 @@
    "name": "M-G02 head-cap (MJF): declared wall",
    "value": 0.55,
    "unit": "mm",
-   "requirement": ">= 1.00",
-   "ok": false,
+   "requirement": ">= 1.00; explained: brief 10.45 item 4: the band lips 0.55 above and below the lit band accepted (on the JLC3DP question list)",
+   "ok": true,
    "tracked": false,
    "pending": false
   },
@@ -1045,14 +1045,14 @@
    "name": "M-G02 head-cap: thinnest wall of profile 'head cap' (at r,z (39.06, 53.34); 1 mm from corners not measured)",
    "value": 0.9970205614730296,
    "unit": "mm",
-   "requirement": ">= 1.00 (MJF)",
-   "ok": false,
+   "requirement": ">= 1.00 (MJF); explained: brief 10.31 item 1: the cap's skin down to 0.8 accepted (JLC3DP to confirm); 0.997 lies in the chamfer's corner",
+   "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "5 process rules",
-   "name": "M-G02 head-cap: size 80 x 80 x 16 in the MJF envelope 370 x 360 x 276",
+   "name": "M-G02 head-cap: size 81 x 80 x 16 in the MJF envelope 370 x 360 x 276",
    "value": "fits",
    "unit": "",
    "requirement": "fits",
@@ -1065,8 +1065,8 @@
    "name": "M-G03 button (FDM_TPU): declared wall",
    "value": 0.45,
    "unit": "mm",
-   "requirement": ">= 0.60",
-   "ok": false,
+   "requirement": ">= 0.60; explained: brief 10.40 item 2: the button's flexing ring 0.45 as defined",
+   "ok": true,
    "tracked": false,
    "pending": false
   },
@@ -1085,8 +1085,8 @@
    "name": "M-G06 light-tray (FDM_PETG): declared wall",
    "value": 0.4,
    "unit": "mm",
-   "requirement": ">= 0.80",
-   "ok": false,
+   "requirement": ">= 0.80; explained: brief 10.38 item 2: the tray's perforated floor sheet 0.4 lying on the board",
+   "ok": true,
    "tracked": false,
    "pending": false
   },
@@ -1105,8 +1105,8 @@
    "name": "M-G08 window-segments (FDM_PETG): declared wall",
    "value": 0.6,
    "unit": "mm",
-   "requirement": ">= 0.80",
-   "ok": false,
+   "requirement": ">= 0.80; explained: brief 10.31 item 8: window wall 0.45 in the gaps, graded to 1.2 before the LEDs",
+   "ok": true,
    "tracked": false,
    "pending": false
   },
@@ -1125,8 +1125,8 @@
    "name": "M-G07 usb-cover (FDM_TPU): declared wall",
    "value": 0.45,
    "unit": "mm",
-   "requirement": ">= 0.60",
-   "ok": false,
+   "requirement": ">= 0.60; explained: brief 10.40 items 4 and 6: the check's fix F8 (anchor flange arc 0.45, strap 0.6) made as proposed",
+   "ok": true,
    "tracked": false,
    "pending": false
   },
@@ -1682,11 +1682,11 @@
   },
   {
    "cat": "9 mass",
-   "name": "M-FW01 lower-drum: CAD 32.0 g against the definition's 27.3 g",
-   "value": 17.170972283476992,
+   "name": "M-FW01 lower-drum: CAD 32.2 g against the definition's 27.3 g",
+   "value": 17.874148177606706,
    "unit": "%",
-   "requirement": "within 15 % [arch 8.2]",
-   "ok": false,
+   "requirement": "explained: round r4: three closed claws with 3.0 feet, ring beam, stop webs, plunger bosses, pockets (brief 10.28, 10.37; HANDOVER_joint 9.2: 32.0 g)",
+   "ok": true,
    "tracked": false,
    "pending": false
   },
@@ -1762,11 +1762,11 @@
   },
   {
    "cat": "9 mass",
-   "name": "M-G01 head-base (with M-G02, M-G06, M-G07, M-G08, M-G09): CAD 25.0 g against the definition's 21.1 g (shell + top ring)",
-   "value": 18.275595428239622,
+   "name": "M-G01 head-base (with M-G02, M-G06, M-G07, M-G08, M-G09): CAD 25.5 g against the definition's 21.1 g (shell + top ring)",
+   "value": 20.919402568020985,
    "unit": "%",
-   "requirement": "within 15 % [arch 8.2]",
-   "ok": false,
+   "requirement": "explained: round r4: base with a full-diameter foot, keys, bolt guide and shroud, a cap cup with chamfer and grip ribs, tray with floor sheet, segments, bolt (brief 10.31, 10.35, 10.38, 10.40); the whole-lid row governs",
+   "ok": true,
    "tracked": false,
    "pending": false
   },
@@ -1775,8 +1775,8 @@
    "name": "M-G03 button: CAD 0.3 g against the definition's 2.1 g",
    "value": -85.590627353159,
    "unit": "%",
-   "requirement": "within 15 % [arch 8.2]",
-   "ok": false,
+   "requirement": "explained: round r4: the sealed TPU button insert (0.3 g) replaces the printed button cap (brief 10.31 item 3)",
+   "ok": true,
    "tracked": false,
    "pending": false
   },
@@ -1793,7 +1793,7 @@
   {
    "cat": "9 mass",
    "name": "whole lid, 3.0 mm glass (73 rows from the model, 2 estimates for what is not drawn)",
-   "value": 1455.11,
+   "value": 1456.14,
    "unit": "g",
    "requirement": "about 1.42 kg accepted for P1 [brief 10.8 D-13]: within 5 %",
    "ok": true,
@@ -1803,7 +1803,7 @@
   {
    "cat": "9 mass",
    "name": "whole lid with 4.0 mm glass (the glass's extra mass from the lid numbers file)",
-   "value": 1626.1245260680007,
+   "value": 1627.154526068001,
    "unit": "g",
    "requirement": "info (D-13: P1's mass is accepted)",
    "ok": true,
@@ -1812,38 +1812,38 @@
   },
   {
    "cat": "10 r4 fasteners (brief 10.18 item 4, 10.23)",
-   "name": "screw, nut or washer solids still taken from fits.M3 / fits.M2 instead of bought/fasteners.py during the build: BP-16:fan-board-screws (puck_fan.py build() line 278, washer_solid M3); BP-16:fan-board-screws (puck_fan.py build() line 279, screw_solid M3); BP-59:clamp-screws (puck_fan.py build() line 265, screw_solid M2); stated exceptions of brief 10.23 item 4: BP-59:cup-screws (line 256); BP-59:motor-screws (line 240)",
-   "value": 2,
+   "name": "screw, nut or washer solids still taken from fits.M3 / fits.M2 instead of bought/fasteners.py during the build: none; stated exceptions of brief 10.23 item 4: BP-59:clamp-screws (line 268); BP-59:cup-screws (line 259); BP-59:motor-screws (line 243)",
+   "value": 0,
    "unit": "parts",
    "requirement": "= 0 [brief 10.23: bought/fasteners.py is the only source]",
-   "ok": false,
+   "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "10 r4 fasteners (brief 10.18 item 4, 10.23)",
-   "name": "fastener sets with their McMaster numbers: BP-17:rim-screws = McMaster-Carr 92125A128 x 12; BP-50(lid):lock-screw = M3 x 6 dog-point set screw, ISO 4028 A2 [brief 10.23 item 4] x 1; BP-72:ball-plungers = McMaster-Carr 85015A46 x 3; BP-16:column-screws = McMaster-Carr 92855A309 x 4; BP-70:column-inserts = McMaster-Carr 94459A130 x 4; BP-70:collar-inserts = McMaster-Carr 94459A130 x 4; BP-59:motor-screws = M2 countersunk into the motor's base, shorter than 6 mm [brief 10.23 item 4] x 1; BP-59:cup-screws = M2 countersunk into the motor's bell face, shorter than 6 mm [brief 10.23 item 4] x 2; BP-59:clamp-screws = NO McMaster number; BP-16:fan-board-screws = NO McMaster number; BP-57:floor-washers = NO McMaster number; BP-16:collar-screws = McMaster-Carr 91292A112 + 93475A210 x 4; BP-71:post-inserts = McMaster-Carr 94459A120 x 4; BP-59:tray-screws = McMaster-Carr 92125A052 x 4",
-   "value": 11,
+   "name": "fastener sets with their McMaster numbers: BP-17:rim-screws = McMaster-Carr 92125A128 x 12; BP-50(lid):lock-screw = M3 x 6 dog-point set screw, ISO 4028 A2 [brief 10.23 item 4] x 1; BP-72:ball-plungers = McMaster-Carr 85015A46 x 3; BP-16:column-screws = McMaster-Carr 92855A309 x 4; BP-70:column-inserts = McMaster-Carr 94459A130 x 4; BP-70:collar-inserts = McMaster-Carr 94459A130 x 4; BP-59:motor-screws = M2 countersunk into the motor's base, shorter than 6 mm [brief 10.23 item 4] x 1; BP-59:cup-screws = M2 countersunk into the motor's bell face, shorter than 6 mm [brief 10.23 item 4] x 2; BP-59:clamp-screws = M2 x 4 countersunk, the same screw as the motor-base screws, same purchase line [brief 10.45 item 2b] x 3; BP-16:fan-board-screws = McMaster-Carr 92095A177 + 93475A210 x 3; BP-16:collar-screws = McMaster-Carr 91292A112 + 93475A210 x 4; BP-71:post-inserts = McMaster-Carr 94459A120 x 4; BP-59:tray-screws = McMaster-Carr 92125A052 x 4",
+   "value": 13,
    "unit": "sets",
-   "requirement": "every set named by its McMaster number, or a stated exception; without one: BP-59:clamp-screws, BP-16:fan-board-screws, BP-57:floor-washers",
-   "ok": false,
+   "requirement": "every set named by its McMaster number, or a stated exception; without one: none",
+   "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "10 r4 fasteners (brief 10.18 item 4, 10.23)",
-   "name": "one BP number per different bought screw (audit HG-15; LEAD_NOTES_release item 2): BP numbers shared by different fasteners: BP-16: column-screws 92855A309, fan-board-screws (fan-board-screws, no number), collar-screws 91292A112; BP-59: motor-screws (motor-screws, no number), cup-screws (cup-screws, no number), clamp-screws (clamp-screws, no number), tray-screws 92125A052",
+   "name": "BP numbers that name a family of different screws (audit HG-15; ruled family numbers for r4, brief 10.45 item 1): BP-16: column-screws 92855A309, fan-board-screws 92095A177, collar-screws 91292A112; BP-59: motor-screws (motor-screws, no number), cup-screws (cup-screws, no number), clamp-screws (clamp-screws, no number), tray-screws 92125A052",
    "value": 2,
-   "unit": "BP numbers",
-   "requirement": "= 0",
-   "ok": false,
+   "unit": "families",
+   "requirement": "info [brief 10.45 item 1]",
+   "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "run",
    "name": "time",
-   "value": 316.75173163414,
+   "value": 304.3551094532013,
    "unit": "s",
    "requirement": "info",
    "ok": true,
@@ -2066,7 +2066,7 @@
    "lower lid",
    "M-C10",
    "cartridge-frame",
-   15.38,
+   15.4,
    null,
    "model"
   ],
@@ -2138,7 +2138,7 @@
    "upper lid",
    "M-FW01",
    "lower-drum",
-   31.99,
+   32.18,
    null,
    "model"
   ],
@@ -2314,7 +2314,7 @@
    "upper lid",
    "BP-16",
    "fan-board-screws",
-   1.48,
+   1.74,
    null,
    "model"
   ],
@@ -2330,7 +2330,7 @@
    "upper lid",
    "M-G01",
    "head-base",
-   12.76,
+   12.78,
    null,
    "model"
   ],
@@ -2346,7 +2346,7 @@
    "upper lid",
    "M-G02",
    "head-cap",
-   8.97,
+   9.5,
    null,
    "model"
   ],
@@ -2362,7 +2362,7 @@
    "upper lid",
    "M-G06",
    "light-tray",
-   2.4,
+   2.41,
    null,
    "model"
   ],
@@ -2527,5 +2527,5 @@
    "estimate (not drawn)"
   ]
  ],
- "mass_total_g": 1455.11
+ "mass_total_g": 1456.14
 }

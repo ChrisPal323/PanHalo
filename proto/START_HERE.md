@@ -27,9 +27,10 @@ a lit white chamfer that shows the speed and the battery, USB-C charging.
 5. **No visible bolt heads, especially the rim:** the twelve rim screws now come from below and hide under the red pan
    silicone; the head closes with a twist and a hidden latch (no screws); the drum's column screws are capped black.
    The final check traced lines from every fastener in the model: all are hidden except two known limits: (a) the end of
-   the clamp nut's small lock screw (M3 set screw) stands about 1 mm out of its lump under the glass and can be seen from
-   the cook's left-front at the height of the dome's side (no room to lengthen the lump: the lead rules; brief 10.48
-   item 1); (b) see item 8.
+   the clamp nut's small lock screw (M3 set screw) stands about 1 mm out of its lump under the glass and could be seen from
+   the cook's left-front at the height of the dome's side; there is no room to lengthen the lump, so at assembly step L12
+   you cover its end with a dot of black silicone (until then a bright 1 mm stub shows; brief 10.49 item 2); (b) see
+   item 8.
 6. **Exact bolts in the STEP:** every screw and insert in the model is the bought part, at the supplier's dimensions,
    named by its McMaster number (or, for the three non-McMaster sets of item 1, by its size and standard).
 7. **Trapped nuts at the exhaust lip:** gone. Brass heat-set inserts (McMaster 94459A130 M3, 94459A120 M2), set with a
