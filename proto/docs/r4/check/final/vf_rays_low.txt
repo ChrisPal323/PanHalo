@@ -8,3 +8,14 @@ low-angle sweep: 7380 directions
   M-F04 plunger plugs (3)                                      solid 2: 10 of 30 points visible  e.g. at (42.1, -24.7, 15.3) along (0.17, 0.98, 0.05)
   M-S01 column sleeve                                          solid 0:  0 of 30 points visible
   M-S01 column sleeve                                          solid 1:  0 of 30 points visible
+  M-S01 column sleeve                                          solid 2:  0 of 30 points visible
+  M-S01 column sleeve                                          solid 3:  0 of 30 points visible
+  BP-16 column screws, McMaster-Carr 92855A309 (4)             solid 0:  0 of 30 points visible
+  BP-16 column screws, McMaster-Carr 92855A309 (4)             solid 1:  0 of 30 points visible
+  BP-16 column screws, McMaster-Carr 92855A309 (4)             solid 2:  0 of 30 points visible
+  BP-16 column screws, McMaster-Carr 92855A309 (4)             solid 3:  0 of 30 points visible
+  BP-70 column inserts, McMaster-Carr 94459A130 (4)            solid 0:  0 of 30 points visible
+  BP-70 column inserts, McMaster-Carr 94459A130 (4)            solid 1:  0 of 30 points visible
+  BP-70 column inserts, McMaster-Carr 94459A130 (4)            solid 2:  0 of 30 points visible
+  BP-70 column inserts, McMaster-Carr 94459A130 (4)            solid 3:  0 of 30 points visible
+done
