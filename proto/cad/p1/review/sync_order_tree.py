@@ -204,8 +204,9 @@ def _block(text, name, body):
 
 
 def guide(E):
-    """The three generated blocks of proto/order/ORDER_GUIDE.md: the tree table, the parts table (section 1) and the arrival lines
-    (section 6), from order.py. The prose around them is written by hand and kept."""
+    """The generated blocks of proto/order/ORDER_GUIDE.md: the tree table, the index of every made part (section 1), one detailed
+    table per PCBWay service (sections 2 to 4) and the arrival lines (section 6), from order.py. The prose around them is written by
+    hand and kept."""
     gp = os.path.join(TREE, "ORDER_GUIDE.md")
     s = open(gp).read()
     rows = {r[0] + ":" + r[1]: r for r in order.PARTS}
@@ -214,23 +215,31 @@ def guide(E):
         rows[f[0] + ":" + f[1]] = f
     okey = {"PCBWay_CNC": 0, "PCBWay_3D_printing": 1, "PCBWay_sheet_metal": 2, "home_print": 3}
     body = sorted(E, key=lambda e: (okey[folder_of(e[2])], e[0].startswith("M-X"), e[0]))
-    T = ["| No. | Rev | Name | Service | Process | Material | Colour | Finish | Qty | Files (in `proto/order/`) | Remarks to paste (and gate) |",
-         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    # section 1: a short index of every made part; sections 2 to 4: one detailed table per PCBWay service (supplier PCBWay since
+    # 1 Dec 2026 on the founder's instruction, brief 10.50)
+    T = ["| No. | Rev | Name | Supplier, service | Qty | Gate | Details |", "|---|---|---|---|---|---|---|"]
     g = rows["M-D01:glass-dome"]
-    T.append("| M-D01 | %s | %s | pan-lid glass factory | %s | %s | clear | %s | %s | `glass_dome/P1_glass_dome_RFQ.md`, `glass_dome/P1_M-D01_glass_dome.pdf`, `.dxf` | released: "
-             "the quote request as it stands (already sent) |" % (revision.rev("M-D01", "glass-dome"), g[2], g[4], g[5], g[7], g[8]))
-    T.append("| M-E01 | r4 | Head board (assembled) | JLCPCB (checked) or PCBWay (option) | 4 layers, ENIG, assembled both sides | FR-4 | **white mask, black print** | - | 5 bare, 2 assembled | "
-             "`JLCPCB/head_board/` (gerbers, **`_bom_jlc_r4.csv`**, CPL), or the PCBWay option (`../pcb/PCBWAY_ORDER.md`) | section 5 |")
-    T.append("| M-E02 | r4 | Fan board (assembled) | JLCPCB (checked) or PCBWay (option) | 4 layers, ENIG, assembled both sides | FR-4 TG170 | green mask | - | 5 bare, 2 assembled | "
-             "`JLCPCB/fan_board/` (gerbers, BOM, CPL), or the PCBWay option (`../pcb/PCBWAY_ORDER.md`) | section 5 |")
+    T.append("| M-D01 | %s | %s | pan-lid glass factory (quote request) | %s | - (day 1: the quote request) | `glass_dome/P1_glass_dome_RFQ.md` "
+             "(released, already sent) |" % (revision.rev("M-D01", "glass-dome"), g[2], g[8]))
+    T.append("| M-E01 | r4 | Head board (assembled), **white mask, black print** | JLCPCB (checked) or PCBWay (option) | 5 bare, 2 assembled | "
+             "gate C | section 5 |")
+    T.append("| M-E02 | r4 | Fan board (assembled), green mask | JLCPCB (checked) or PCBWay (option) | 5 bare, 2 assembled | gate C | section 5 |")
+    SEC = {"PCBWay_CNC": "section 3", "PCBWay_3D_printing": "section 2", "PCBWay_sheet_metal": "section 4", "home_print": "home printing"}
+    S = {k: ["| Part | Files to upload (in `proto/order/`) | Process | Material | Colour / finish | Qty | Remarks to paste (and gate) |",
+             "|---|---|---|---|---|---|---|"] for k in okey}
     arr = {k: [] for k in okey}
     for pn, name, service, files in body:
         r = rows[pn + ":" + name]
         folder = folder_of(service)
         fl = ", ".join("`%s/%s`" % (folder, n) for n in [os.path.basename(f) for f in sources(pn, name, service, files)])
         rem = r[10] + ((" **Gate: %s**" % r[12]) if r[12] else "")
-        T.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (pn, revision.rev(pn, name), r[2].replace("|", "/"), FOLDER_TXT[folder], r[4], r[5], r[6], r[7],
-                                                                        order.qty_text(pn, r[8]), fl, rem.replace("|", "/")))
+        gate = {order.GATE_MOTOR: "gate M (motor)", order.GATE_LIGHT: "gates L and P", order.GATE_G3: "gate G (glass)"}.get(r[12], "")
+        if folder == "PCBWay_3D_printing" and not gate:
+            gate = "gate P (plunger page)"
+        T.append("| %s | %s | %s | %s | %s | %s | %s |" % (pn, revision.rev(pn, name), r[2].replace("|", "/"), FOLDER_TXT[folder],
+                                                          order.qty_text(pn, r[8]), gate or "-", SEC[folder]))
+        S[folder].append("| **%s** %s (%s) | %s | %s | %s | %s; %s | %s | %s |" % (pn, name, revision.rev(pn, name), fl, r[4], r[5], r[6], r[7],
+                                                                           order.qty_text(pn, r[8]), rem.replace("|", "/")))
         arr[folder].append("- **%s %s** (%s): %s" % (pn, name, revision.rev(pn, name), " ".join(r[11])))
     A = []
     for folder, hdr in (("PCBWay_CNC", "**Machined (PCBWay CNC machining)**"), ("PCBWay_3D_printing", "**Printed (PCBWay 3D printing)**"),
@@ -262,6 +271,8 @@ def guide(E):
     s = _block(s, "tree (written by cad/p1/review/sync_order_tree.py)", "\n".join(tree))
     s = _block(s, "parts table (written by cad/p1/review/sync_order_tree.py)", "\n".join(T))
     s = _block(s, "arrival (written by cad/p1/review/sync_order_tree.py)", "\n".join(A))
+    for folder in ("PCBWay_3D_printing", "PCBWay_CNC", "PCBWay_sheet_metal"):
+        s = _block(s, "service %s (written by cad/p1/review/sync_order_tree.py)" % folder, "\n".join(S[folder]))
     open(gp, "w").write(s)
     return len(T) - 2
 
