@@ -280,3 +280,4 @@
 - 05:23 P-mech PCBWay order package: R14_pcbway.md/.csv written (pages not openable; search results only); next: order.py mapping
 - 05:24 P-boards PCBWay boards option: PCBWAY_ORDER.md, order copies in order/PCBWay_PCB/, pcb/README.md paragraph done; next: final read-through and report
 - 05:24 P-boards PCBWay boards option: FINISHED. pcb/PCBWAY_ORDER.md, tools/pcbway/ (script + report, 0 failed rows), *_pcbway* lists and placement files, order/PCBWay_PCB/; PCBWay pages not opened (host blocked), toolkit source opened; open: lead rulings in final report
+- 05:24 P-mech PCBWay order package: order.py re-targeted to PCBWay (44 sheets), folders renamed PCBWay_CNC / PCBWay_3D_printing / PCBWay_sheet_metal (git mv), sync_order_tree none missing none stale; next: ORDER_GUIDE prose, VERIFICATION, START_HERE, module strings

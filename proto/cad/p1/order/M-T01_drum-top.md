@@ -5,21 +5,22 @@ Drum top (r4) with the neck, a clean collar ring with two lobes (4 holes for M3 
 | | |
 |---|---|
 | Revision | **r4** (release of 1 Dec 2026, changed: closed round columns with M3 inserts; skin 1.8: outside raised 0.55 from r 31.5 to 36 (brief 10.36, 10.42); neck foot R3.5; collar lobes to z 30.8 with M3 inserts; index mark) |
-| Service | JLC3DP (3D printing) |
+| Service | PCBWay 3D printing |
 | Process | MJF |
-| Material | PA12 |
-| Colour | black |
+| Material | HP-PA-12 |
+| Colour | black, dyed (not spray paint) |
 | Finish | as printed |
 | Quantity | 2 (1 used, 1 spare) |
 | Files to upload | `proto/cad/p1/out/step/P1_M-T01_drum-top_r4.step` |
+| How these words were confirmed | PCBWay's page words (MJF, HP-PA-12, FDM, TPU) read in search results, pages not opened; the order form not seen: UNCONFIRMED (proto/research/R14_pcbway.md). A dyed black for MJF was NOT seen on PCBWay's pages (only 'dark black (spray paint)'): `proto/order/ORDER_GUIDE.md` section 2 says what to do. |
 
-## Remarks to paste
+## Remarks to paste (into PCBWay's notes field; addressed to PCBWay)
 
-> MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. Eight blind holes dia 4.0 x 5.0 (four in the column ends, four from the collar's top) for heat-set inserts: free of powder, please do not ream. LOCK, the arrow and the small triangle are engraved 0.4-0.45 deep: please keep them.
+> MJF, HP-PA-12, colour black by DYEING (immersion dye; please do NOT spray-paint: the fits, ribs and slits need bare nylon), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. Eight blind holes dia 4.0 x 5.0 (four in the column ends, four from the collar's top) for heat-set inserts: free of powder, please do not ream. LOCK, the arrow and the small triangle are engraved 0.4-0.45 deep: please keep them.
 
 ## On arrival (by eye and ruler only; trying parts together by hand is allowed)
 
 - Look: top skin smooth and unbroken; LOCK and the arrow engraved, reading the right way from the side opposite the USB port; a small triangle near the edge; the collar a clean ring with two smooth lobes; four round columns underneath, each with a clean hole in its end; three crush ribs in the opening.
 - Try: a heat-set insert 94459A130 sits loosely on each of the eight holes before it is set (it must not drop in). If the paint marker is to hand, fill LOCK and the arrow and wipe the face.
 
-Source: drawing (machined and sheet parts) and STEP above; `proto/cad/p1/PART_LIST.md`; brief 10.12 (simplified design), 10.14 (appearance) and 10.15 to 10.45 (round r4); `proto/docs/r4/RELEASE_r4.md`. Sheet written by `proto/cad/p1/order.py` (release r4, 1 Dec 2026).
+Source: drawing (machined and sheet parts) and STEP above; `proto/cad/p1/PART_LIST.md`; brief 10.12 (simplified design), 10.14 (appearance) and 10.15 to 10.45 (round r4); `proto/docs/r4/RELEASE_r4.md`. Sheet written by `proto/cad/p1/order.py` (release r4, 1 Dec 2026; supplier PCBWay on the founder's instruction of 1 Dec 2026, brief 10.50: the supplier changed, the design did not; `proto/research/R14_pcbway.md`).

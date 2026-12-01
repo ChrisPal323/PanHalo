@@ -7,12 +7,14 @@ files, and check the tree against PART_LIST.md and the exported STEP files. It c
 Run it after export.py (out/step), lid_drawings.py and puck_drawings.py (drawings/), order.py (order/*.md) and part_list.py
 (PART_LIST.md). Names come from revision.py (r2 / r3 / r4 tags), the rows from order.py.
 
-Folders (proto/order/):
-  JLCCNC/       machined parts: STEP + drawing PDF + order sheet
-  JLC3DP/       printed parts (MJF; the USB-C cover in FDM TPU): STEP + order sheet
-  sheet_metal/  laser-cut parts: DXF + drawing PDF (+ STEP) + order sheet
-  home_print/   parts the founder prints at home (FDM): STEP + order sheet (not ordered from JLC)
+Folders (proto/order/; supplier PCBWay since 1 Dec 2026 on the founder's instruction, brief 10.50; the folders were JLCCNC/, JLC3DP/
+and sheet_metal/ before and were renamed with git mv):
+  PCBWay_CNC/          machined parts: STEP + drawing PDF + order sheet
+  PCBWay_3D_printing/  printed parts (MJF; the USB-C cover in FDM TPU): STEP + order sheet
+  PCBWay_sheet_metal/  laser-cut parts: DXF + drawing PDF (+ STEP) + order sheet
+  home_print/          parts the founder prints at home (FDM): STEP + order sheet (not ordered)
   glass_dome/, JLCPCB/   released; only checked for presence, never changed here.
+  PCBWay_PCB/          the boards' PCBWay option (another job's folder): only counted in the tree table, never changed here.
 
 The check prints, for every made part of PART_LIST.md (made parts and assembly aids), whether its sheet and every file it names are
 in the tree, and lists every file in the four folders that no current part names (stale). It also lists made-part STEPs in out/step/
@@ -32,7 +34,7 @@ sys.path.insert(0, P1)
 import order  # noqa: E402
 import revision  # noqa: E402
 
-FOLDERS = ("JLCCNC", "JLC3DP", "sheet_metal", "home_print")
+FOLDERS = ("PCBWay_CNC", "PCBWay_3D_printing", "PCBWay_sheet_metal", "home_print")
 RELEASED = {"M-D01": ("glass_dome", ["P1_M-D01_glass_dome.pdf", "P1_M-D01_glass_dome.dxf", "P1_glass_dome_RFQ.md"]),
             "M-E01": ("JLCPCB/head_board", ["P1_M-E01_head-board_gerbers.zip", "P1_M-E01_head-board_bom_jlc_r4.csv", "P1_M-E01_head-board_cpl_jlc.csv"]),
             "M-E02": ("JLCPCB/fan_board", ["P1_M-E02_fan-board_gerbers.zip", "P1_M-E02_fan-board_bom_jlc.csv", "P1_M-E02_fan-board_cpl_jlc.csv"])}
@@ -41,13 +43,13 @@ VARIANTS = {"M-G07:usb-cover-open"}          # a picture variant of a part, not 
 
 def folder_of(service):
     if service == order.CNC:
-        return "JLCCNC"
+        return "PCBWay_CNC"
     if service == order.SHEET:
-        return "sheet_metal"
+        return "PCBWay_sheet_metal"
     if str(service).startswith("home print"):
         return "home_print"
-    if service == order.JLC3DP:
-        return "JLC3DP"
+    if service == order.PRINT3D:
+        return "PCBWay_3D_printing"
     raise ValueError("no folder for service %r" % service)
 
 
@@ -190,7 +192,7 @@ def check(E, want):
     return lines, problems_missing, problems_stale, pl
 
 
-FOLDER_TXT = {"JLCCNC": "JLCCNC", "JLC3DP": "JLC3DP", "sheet_metal": "JLCCNC sheet", "home_print": "home print"}
+FOLDER_TXT = {"PCBWay_CNC": "PCBWay CNC machining", "PCBWay_3D_printing": "PCBWay 3D printing", "PCBWay_sheet_metal": "PCBWay sheet metal", "home_print": "home print"}
 
 
 def _block(text, name, body):
@@ -210,17 +212,17 @@ def guide(E):
     for t in order.TOOLS:
         f = order.tool_fields(*t)
         rows[f[0] + ":" + f[1]] = f
-    okey = {"JLCCNC": 0, "JLC3DP": 1, "sheet_metal": 2, "home_print": 3}
+    okey = {"PCBWay_CNC": 0, "PCBWay_3D_printing": 1, "PCBWay_sheet_metal": 2, "home_print": 3}
     body = sorted(E, key=lambda e: (okey[folder_of(e[2])], e[0].startswith("M-X"), e[0]))
     T = ["| No. | Rev | Name | Service | Process | Material | Colour | Finish | Qty | Files (in `proto/order/`) | Remarks to paste (and gate) |",
          "|---|---|---|---|---|---|---|---|---|---|---|"]
     g = rows["M-D01:glass-dome"]
     T.append("| M-D01 | %s | %s | pan-lid glass factory | %s | %s | clear | %s | %s | `glass_dome/P1_glass_dome_RFQ.md`, `glass_dome/P1_M-D01_glass_dome.pdf`, `.dxf` | released: "
              "the quote request as it stands (already sent) |" % (revision.rev("M-D01", "glass-dome"), g[2], g[4], g[5], g[7], g[8]))
-    T.append("| M-E01 | r4 | Head board (assembled) | JLCPCB | 4 layers, ENIG, assembled both sides | FR-4 | **white mask, black print** | - | 5 bare, 2 assembled | "
-             "`JLCPCB/head_board/` (gerbers, **`_bom_jlc_r4.csv`**, CPL) | section 5 |")
-    T.append("| M-E02 | r4 | Fan board (assembled) | JLCPCB | 4 layers, ENIG, assembled both sides | FR-4 TG170 | green mask | - | 5 bare, 2 assembled | "
-             "`JLCPCB/fan_board/` (gerbers, BOM, CPL) | section 5 |")
+    T.append("| M-E01 | r4 | Head board (assembled) | JLCPCB (checked) or PCBWay (option) | 4 layers, ENIG, assembled both sides | FR-4 | **white mask, black print** | - | 5 bare, 2 assembled | "
+             "`JLCPCB/head_board/` (gerbers, **`_bom_jlc_r4.csv`**, CPL), or the PCBWay option (`../pcb/PCBWAY_ORDER.md`) | section 5 |")
+    T.append("| M-E02 | r4 | Fan board (assembled) | JLCPCB (checked) or PCBWay (option) | 4 layers, ENIG, assembled both sides | FR-4 TG170 | green mask | - | 5 bare, 2 assembled | "
+             "`JLCPCB/fan_board/` (gerbers, BOM, CPL), or the PCBWay option (`../pcb/PCBWAY_ORDER.md`) | section 5 |")
     arr = {k: [] for k in okey}
     for pn, name, service, files in body:
         r = rows[pn + ":" + name]
@@ -231,7 +233,8 @@ def guide(E):
                                                                         order.qty_text(pn, r[8]), fl, rem.replace("|", "/")))
         arr[folder].append("- **%s %s** (%s): %s" % (pn, name, revision.rev(pn, name), " ".join(r[11])))
     A = []
-    for folder, hdr in (("JLCCNC", "**Machined (JLCCNC)**"), ("JLC3DP", "**Printed (JLC3DP)**"), ("sheet_metal", "**Sheet (JLCCNC)**"),
+    for folder, hdr in (("PCBWay_CNC", "**Machined (PCBWay CNC machining)**"), ("PCBWay_3D_printing", "**Printed (PCBWay 3D printing)**"),
+                        ("PCBWay_sheet_metal", "**Sheet (PCBWay sheet metal)**"),
                         ("home_print", "**Home prints**")):
         A += [hdr, ""] + arr[folder] + [""]
     n = {f: [e for e in E if folder_of(e[2]) == f] for f in okey}
@@ -241,10 +244,12 @@ def guide(E):
             "| `JLCPCB/head_board/` | Gerber archive, parts lists (**r4 list `_bom_jlc_r4.csv` to upload**, all 18 LEDs white; the released `_bom_jlc.csv` with amber "
             "and red is the alternative), placement file (CPL), full parts list | %d |" % len(os.listdir(os.path.join(TREE, "JLCPCB", "head_board"))),
             "| `JLCPCB/fan_board/` | the same for the fan board | %d |" % len(os.listdir(os.path.join(TREE, "JLCPCB", "fan_board"))),
-            "| `JLCPCB/SIMPLIFIED_BUILD.md` | what is placed, what plugs where, the board checklist | 1 |",
-            "| `JLCCNC/` | %d machined parts: STEP + drawing PDF + order sheet each | %d |" % (len(n["JLCCNC"]), nfiles["JLCCNC"]),
-            "| `JLC3DP/` | %d printed parts: STEP + order sheet each | %d |" % (len(n["JLC3DP"]), nfiles["JLC3DP"]),
-            "| `sheet_metal/` | %d laser-cut parts: DXF + drawing PDF + STEP + order sheet each | %d |" % (len(n["sheet_metal"]), nfiles["sheet_metal"]),
+            "| `JLCPCB/SIMPLIFIED_BUILD.md` | what is placed, what plugs where, the board checklist | 1 |"] + (
+            ["| `PCBWay_PCB/` | the boards' PCBWay option (written by the board job; how to order: `../pcb/PCBWAY_ORDER.md`); the JLCPCB files above stay "
+             "the checked alternative: you choose | %d |" % len(os.listdir(os.path.join(TREE, "PCBWay_PCB")))] if os.path.isdir(os.path.join(TREE, "PCBWay_PCB")) else []) + [
+            "| `PCBWay_CNC/` | %d machined parts: STEP + drawing PDF + order sheet each | %d |" % (len(n["PCBWay_CNC"]), nfiles["PCBWay_CNC"]),
+            "| `PCBWay_3D_printing/` | %d printed parts: STEP + order sheet each | %d |" % (len(n["PCBWay_3D_printing"]), nfiles["PCBWay_3D_printing"]),
+            "| `PCBWay_sheet_metal/` | %d laser-cut parts: DXF + drawing PDF + STEP + order sheet each | %d |" % (len(n["PCBWay_sheet_metal"]), nfiles["PCBWay_sheet_metal"]),
             "| `home_print/` | %d parts you print at home: STEP + order sheet (settings) each | %d |" % (len(n["home_print"]), nfiles["home_print"]),
             "| `glass_dome/` | the dome M-D01: drawing, DXF, quote request (released, unchanged) | %d |" % len(os.listdir(os.path.join(TREE, "glass_dome"))),
             "| `PURCHASE_LIST.md`, `purchase_list.csv` | the bought parts (written together by `make_purchase_list.py`) | - |",
@@ -252,7 +257,8 @@ def guide(E):
             "Counted against `cad/p1/PART_LIST.md` by `cad/p1/review/sync_order_tree.py`: %d made parts and assembly aids in the four folders, "
             "plus the glass dome and the two boards. Changed or new in r4 (%d part numbers, upload their `_r4` files): %s. Deleted in r4 and "
             "gone from the tree: the filter frame M-C04, the printed inlet sleeve, the button cap, the light arcs, the coring jig M-X04a/b. "
-            "`old/` and `resin_dome/` are kept for the record and are not ordered." % (len(E), len(r4), ", ".join(r4))]
+            "`old/` and `resin_dome/` are kept for the record and are not ordered. The made parts' folders were `JLCCNC/`, `JLC3DP/` and "
+            "`sheet_metal/` until 1 December 2026: the supplier changed to PCBWay on your instruction (brief 10.50); the files did not change." % (len(E), len(r4), ", ".join(r4))]
     s = _block(s, "tree (written by cad/p1/review/sync_order_tree.py)", "\n".join(tree))
     s = _block(s, "parts table (written by cad/p1/review/sync_order_tree.py)", "\n".join(T))
     s = _block(s, "arrival (written by cad/p1/review/sync_order_tree.py)", "\n".join(A))

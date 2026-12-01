@@ -5,7 +5,7 @@ Button: sealed black TPU insert, face dia 12 (0.5 under the head's top), flexing
 | | |
 |---|---|
 | Revision | **r4** (release of 1 Dec 2026, new part: sealed black TPU button insert with its own retaining bead (replaces the button cap)) |
-| Service | home print (FDM), or JLC3DP in a flexible material if it gives an even matt face (brief 10.31 item 3) |
+| Service | home print (FDM), or PCBWay 3D printing (FDM, TPU 95A HF, black) if it gives an even matt face (brief 10.31 item 3) |
 | Process | FDM TPU 95A |
 | Material | TPU 95A flexible filament |
 | Colour | black |
@@ -30,4 +30,4 @@ Button: sealed black TPU insert, face dia 12 (0.5 under the head's top), flexing
 - Settings (est.): layer 0.1 mm; 3 walls; 100 % infill; nozzle 225-235 C, bed 50 C; 15 mm/s.
 - Fit: press it into the cap's hole from above until the bead snaps under the plate; a film of RTV108 in the seat at final assembly seals it (brief 10.40 item 2). Choose the pad length with which it clicks once and does not tick.
 
-Source: drawing (machined and sheet parts) and STEP above; `proto/cad/p1/PART_LIST.md`; brief 10.12 (simplified design), 10.14 (appearance) and 10.15 to 10.45 (round r4); `proto/docs/r4/RELEASE_r4.md`. Sheet written by `proto/cad/p1/order.py` (release r4, 1 Dec 2026).
+Source: drawing (machined and sheet parts) and STEP above; `proto/cad/p1/PART_LIST.md`; brief 10.12 (simplified design), 10.14 (appearance) and 10.15 to 10.45 (round r4); `proto/docs/r4/RELEASE_r4.md`. Sheet written by `proto/cad/p1/order.py` (release r4, 1 Dec 2026; supplier PCBWay on the founder's instruction of 1 Dec 2026, brief 10.50: the supplier changed, the design did not; `proto/research/R14_pcbway.md`).
