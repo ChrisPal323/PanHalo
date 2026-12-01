@@ -267,5 +267,8 @@ renamed "button", M-G06 renamed "light-tray"; `part_style.py` names and colours 
   7 to the bare board = 0.031 %, all at abs(x) 3.6 or less).
 - HEAD-M24 now reads 9.15 (9.40 at 23:40): the drum top under the foot rose with the joint package's corrections (10.36); the row's
   limit is 10.28 item 5's 8.0, which replaced the definition's 9.5.
-- Full run (with the sweep and the 0.2 grid): see `out/r4_checks_head.txt` and the line in `AGENT_LOG.md`.
+- Full run `python3 r4_checks_head.py` (01:10 UTC, final model): **86 rows, 0 FAILED** (`out/r4_checks_head.txt`). Sweep of the cap,
+  button, segments and cover (17 mm down at -12 deg, then home in 1 deg steps, 21 steps): 0.000 mm3 against base with the bolt
+  pushed in, bare board, parts, pack and tray; smallest distances 0.40 board / 0.30 parts / 0.20 tray / 0.15 SW1. Open port, 0.2
+  grid: 89 700 lines, 0 to U1 or any part, 16 to the bare board (0.018 %), all at abs(x) 3.6 or less.
 - STEP round trip `python3 review/r4_tools.py roundtrip puck_head`: 16 parts, 0 FAILED (00:48, 112-pad tray); open cover: 0 FAILED.

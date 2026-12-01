@@ -79,7 +79,9 @@ HEAD-HG3  ok     HG-3 / F4: base material in front of the band's back face r 37.
 HEAD-HG8  ok     HG-8 / F8: cover's anchor flange thickness at x 3.0 / x 3.9 (mm) / str 0.46 / 0.46 / 0.61 limit 0.45 / 0.45 / 0.60 (+-0.03)
 HEAD-HG11 ok     HG-11: cover, closed / drawn open: solids                              1 / 1              limit 1 / 1
 HEAD-F11c ok     F11c: cover to cap (overlap mm3 / smallest distance mm)                0.0000 / 0.020     limit 0 / > 0
-LP-16     ok     open port, 22750 lines from 25 directions (grid 0.4): lines that reach 0 / 7 (0.031 %)    limit 0 / 0.1 % or less, all within the 10 mm marker strip  [the board lines pass the socket's sliding gaps (0.05 over the shell, 0.15 ring) and meet its edge or underside at |x| <= 3.6: lead to rule (10.40 item 6)]
+LP-16     ok     open port, 89700 lines from 25 directions (grid 0.2): lines that reach 0 / 16 (0.018 %)   limit 0 / 0.1 % or less, all within the 10 mm marker strip  [the board lines pass the socket's sliding gaps (0.05 over the shell, 0.15 ring) and meet its edge or underside at |x| <= 3.6: lead to rule (10.40 item 6)]
 HEAD-F3   ok     F3: lines through the open port that reach the ESP32 module U1         0                  limit 0  [was 4 (level, straight on)]
 HEAD-MASS ok     masses (g): base / cap / bolt / button / tray / 3 segments / cover     12.76 / 8.97 / 0.29 / 0.30 / 2.42 / 0.37 / 0.16 limit info
-r4 checks head: 84 rows, 0 FAILED
+HEAD-M04  ok     sweep (17 mm down at -12 deg, then turned home in 1 deg steps): overla 0.000 / 0.000 / 0.000 / 0.000 / 0.000 limit 0 at every step  [21 steps]
+HEAD-M05  ok     sweep, last 2 mm and the turn: smallest distance to board / parts (SW1 0.400 / 0.300 / 0.200 / 0.150 limit 0.40 / 0.30 / 0.20 / 0.15  [F14: SW1 separate (the button's designed 0.15)]
+r4 checks head: 86 rows, 0 FAILED

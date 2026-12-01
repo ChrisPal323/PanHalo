@@ -649,8 +649,8 @@
  },
  {
   "id": "LP-16",
-  "what": "open port, 22750 lines from 25 directions (grid 0.4): lines that reach a board part other than J4, the pack, a wire / the bare board (share)",
-  "value": "0 / 7 (0.031 %)",
+  "what": "open port, 89700 lines from 25 directions (grid 0.2): lines that reach a board part other than J4, the pack, a wire / the bare board (share)",
+  "value": "0 / 16 (0.018 %)",
   "limit": "0 / 0.1 % or less, all within the 10 mm marker strip",
   "ok": true,
   "note": "the board lines pass the socket's sliding gaps (0.05 over the shell, 0.15 ring) and meet its edge or underside at |x| <= 3.6: lead to rule (10.40 item 6)"
@@ -670,5 +670,21 @@
   "limit": "info",
   "ok": true,
   "note": ""
+ },
+ {
+  "id": "HEAD-M04",
+  "what": "sweep (17 mm down at -12 deg, then turned home in 1 deg steps): overlap with base+bolt pushed in / board / parts near the path / pack / tray (mm3)",
+  "value": "0.000 / 0.000 / 0.000 / 0.000 / 0.000",
+  "limit": "0 at every step",
+  "ok": true,
+  "note": "21 steps"
+ },
+ {
+  "id": "HEAD-M05",
+  "what": "sweep, last 2 mm and the turn: smallest distance to board / parts (SW1 apart) / tray / SW1 (mm)",
+  "value": "0.400 / 0.300 / 0.200 / 0.150",
+  "limit": "0.40 / 0.30 / 0.20 / 0.15",
+  "ok": true,
+  "note": "F14: SW1 separate (the button's designed 0.15)"
  }
 ]
