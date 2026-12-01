@@ -158,6 +158,14 @@ can chip where parts rub. Dye adds no thickness.
 
 ## 4. For the lead to rule
 
+**Ruled on 1 December by brief 10.51 (L-1 to L-6); where the ruling differs from the proposals below, the ruling wins:**
+L-1 step (3) is not SLS: if PCBWay does not dye MJF, the parts are ordered natural grey (home dye or another supplier for the
+black look, the founder's choice); SLS PA12 is not accepted for the head cap and base; no spray paint anywhere. L-2: natural
+grey, "no dyeing, no paint: as printed". L-3: "Type II, 8 to 12 um wanted; your standard film for the colour is accepted:
+state its thickness in the quote". L-5: +-0.2 accepted; the spreader plate's remark asks "outside diameter 72.4 +0 / -0.2".
+Added by the independent check of 1 December (`../docs/r4/PCBWAY_CHECK.md`): a PCBWay blog post says dyeing does not apply
+to HP-PA-12 (search result, page not opened), so step (c) of L-1 is the likely outcome.
+
 - **L-1, black colour of the MJF parts.** PCBWay's HP-PA-12 page shows black only as **"dark black (spray paint)"**; a
   dyed MJF black was not seen (search result). Proposal, in this order: (1) if the form offers dyeing for HP-PA-12, take it;
   (2) if not, order **natural grey** HP-PA-12 and write in the remarks "please dye black by immersion, no paint": PCBWay's

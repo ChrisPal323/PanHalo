@@ -42,11 +42,13 @@ Counted against `cad/p1/PART_LIST.md` by `cad/p1/review/sync_order_tree.py`: 43 
 **Since the r4 release (1 December 2026): the supplier.** The printed, machined and sheet parts go to PCBWay instead of JLC
 (JLC3DP, JLCCNC), on your instruction. The folders were renamed (`JLC3DP/` is now `PCBWay_3D_printing/`, `JLCCNC/` is
 `PCBWay_CNC/`, `sheet_metal/` is `PCBWay_sheet_metal/`); the files in them are the same files. The design did not change.
-Two things are different at PCBWay and are waiting for the lead's ruling (`../research/R14_pcbway.md` section 4):
-- **Black nylon:** PCBWay's MJF page shows black only as **"dark black (spray paint)"**; a dyed black was not seen. The
-  parts are designed for dyed black (paint would sit on the fits and ribs). Section 2 says exactly what to do.
-- **Anodise thickness:** PCBWay's page gives 4 to 8 um for coloured (black) anodising; the remarks ask 8 to 15 um, as before.
-  PCBWay answers it in its review; it does not stop the order.
+Things that are different at PCBWay; the lead ruled on them on 1 December (brief 10.51; research: `../research/R14_pcbway.md` section 4):
+- **Black nylon:** PCBWay's MJF page shows black only as **"dark black (spray paint)"**; a dyed black was not seen, and a
+  PCBWay blog post says dyeing does not apply to HP-PA-12 (search result, page not opened). **Never spray paint** (it
+  would sit on the fits and ribs and wear off near food). Section 2 says exactly what to do; expect to end with natural grey.
+- **Anodise thickness:** PCBWay's page gives 4 to 8 um for coloured (black) anodising and 8 to 12 um for clear. Ruling:
+  PCBWay's standard film is accepted; ask it to state the thickness in the quote (section 3 says what to paste).
+- **Sheet tolerance:** +-0.2 mm is accepted; only the spreader plate M-G05 gets one extra line (section 4).
 The boards: the JLCPCB package stays the checked one; a PCBWay option is prepared beside it (`../pcb/PCBWAY_ORDER.md`). You
 choose.
 
@@ -164,8 +166,9 @@ address 3dcnc@pcbway.com for a manual review: search result, page not opened).
 5. Hub M-H01: lugs 3.00 +-0.05; register dia 72.50 0/-0.05; can you thread-mill M87.6 x 1.5 (also the nut M-H02)?
 6. Pilot sleeve M-F02: walls 0.80; fit on the hub's register 0.05 to 0.10 mm radial: what do you hold (brief 10.32 item 2)?
 7. **Do you tap M2** (hub cup M-FW03)? If not, do not order M-FW03 and tell the lead.
-8. Do you mask threads and fits during anodising (as the drawings mark)? What anodise thickness do you give in black (we ask
-   8 to 15 um; your page says 4 to 8 um for colours)? Do you supply a dimensional report, at what price?
+8. Do you mask threads and fits during anodising (as the drawings mark)? Anodise: Type II, 8 to 12 um wanted; your standard
+   film for the colour is accepted: state its thickness in the quote (brief 10.51 L-3). Do you supply a dimensional report,
+   at what price?
 
 **PCBWay 3D printing:**
 1. **Head cap M-G02: skins of 0.80 mm outside the four pockets and the bolt's slot, two lips of 0.55 mm above and below the lit
@@ -253,14 +256,19 @@ not upload a ZIP). For each part choose:
 1. **Do not choose spray paint.** Paint sits on the crush ribs, the twist-lock faces, the 0.6 mm slit beside the head base's
    spring tongue and the grip ribs, and chips where parts rub.
 2. Choose **natural grey** and write in the notes: "Please dye black by immersion (no paint). If you cannot dye MJF, tell us
-   before production." PCBWay's engineer reviews every order before payment.
-3. If PCBWay answers that it cannot dye MJF: **stop** and send the answer to the lead. The lead's proposal (not yet ruled,
-   `../research/R14_pcbway.md` L-1) is SLS "PA12" in "Dark black (dyeing)" (the same PA12 family; PCBWay states 1 mm
-   smallest wall and +-0.25 mm under 100 mm for SLS). Until the ruling, order nothing printed but the cartridge parts.
+   before production." PCBWay's engineer reviews every order before payment; its answer decides before you pay.
+3. If PCBWay answers that it cannot dye MJF: **order the parts in natural grey, HP-PA-12, as printed** (brief 10.51 L-1).
+   They work the same in grey: the material is dark right through, so no light passes the head cap's thin places. For
+   the black look you then choose one of two ways: (a) dye the visible parts black at home in a pot of hot dye for nylon
+   (UNCONFIRMED: try it first on a practice block M-X10; the lead names the dye and the method), or (b) order only the black
+   nylon parts from a supplier that dyes MJF black as standard. **Not accepted: spray paint** (any part), and **not
+   accepted for the head cap M-G02 and head base M-G01: laser-sintered (SLS) "PA12"** (its powder is white and only the
+   surface is dyed, so the lit chamber would shine through the 0.8 mm skins).
 
-**The cartridge frame M-C10 and grid M-C11** stay natural grey and undyed (they sit in the air path over the food, brief
-10.29 item 10). If no natural grey is offered for HP-PA-12, black is accepted only if it is dyed (their order sheet says
-so), never painted; if neither is possible, stop and tell the lead (proposal L-2: SLS "PA12" natural, undyed).
+**The cartridge frame M-C10 and grid M-C11** are natural grey HP-PA-12, **"no dyeing, no paint: as printed"** (brief 10.51
+L-2; they sit in the air path over the food, brief 10.29 item 10). Never a glass-filled grade, never painted, never dyed.
+(Their order sheets' colour cell still says black is accepted if dyed: the ruling wins; do not choose black.) If no natural
+grey is offered for HP-PA-12, stop and tell the lead.
 
 **Small parts** (plugs M-F04, caps M-F05, bolt M-G09): one file holds one piece; set the quantity. The wheel M-FW02 waits
 for gate M. The head cap M-G02 waits for gate L. Everything waits for gate P.
@@ -299,7 +307,7 @@ that what you choose on the form wins over the drawing:** so choose the finish a
 | Tolerance | "standard" (ISO 2768) and "see drawing" for the tight ones; write the tightest one in the notes | page words (ISO 2768-1), search result |
 | Masking | on the drawings (threads, bores, motor seat); PCBWay asks for masking on the drawing | page words, search result |
 | Inspection report | ask for it where the remarks ask (M-C02 rib heights) | - |
-| Notes / remarks | paste the part's "Remarks to paste" and the questions above | the field's name UNCONFIRMED |
+| Notes / remarks | paste the part's "Remarks to paste" and the questions above. **Anodised parts:** the pasted text still says "Coating 8 to 15 um"; replace those words with "Type II, 8 to 12 um wanted; your standard film for the colour is accepted: state its thickness in the quote" (brief 10.51 L-3) | the field's name UNCONFIRMED |
 
 If a material is not in the list, PCBWay has a "Custom" choice that goes to its engineers. Do not accept another alloy
 (for example 6063 or 7075) without asking the lead.
@@ -332,7 +340,7 @@ are beside it if the form asks for 3D or a drawing).
 | Process | **Laser cutting**; the nut key M-X06b: **Laser cutting + Bending** (one bend 50 deg, inside radius 2.0; you have no vice) | page words, search result |
 | Material and thickness | **Stainless steel 304** 0.5 mm (M-F01), 2.0 mm (M-X06a, M-X06b); **Aluminum 5052** 0.5 mm (M-G05), 1.5 mm (templates M-X03A to E) | page words, search result; that 1.5 and 2.0 are stock thicknesses UNCONFIRMED |
 | Finish | none; **deburr** (write it in the notes if there is no deburring choice) | - |
-| Tolerance | the remarks ask +-0.1 (PCBWay's pages say +-0.1 on one page and "from +-0.2" on another) | page words, search result |
+| Tolerance | PCBWay's standard (its pages say +-0.1 on one page and "from +-0.2" on another): **+-0.2 mm is accepted** for the inlet guard and the tools (brief 10.51 L-5); the pasted remark's "+-0.1" may stay. **Spreader plate M-G05 only:** add "outside diameter 72.4 +0 / -0.2" to its notes, so that it always drops into the head base | page words, search result |
 
 <!-- BEGIN service PCBWay_sheet_metal (written by cad/p1/review/sync_order_tree.py) -->
 | Part | Files to upload (in `proto/order/`) | Process | Material | Colour / finish | Qty | Remarks to paste (and gate) |
