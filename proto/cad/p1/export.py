@@ -140,12 +140,14 @@ def verify_assembly_step(path, shown):
     name is there, no name ends in '_<number>', no instance is unnamed or numbered, and exactly the glass is see-through."""
     import re
     txt = open(path, errors="replace").read()
-    txt = re.sub(r"\s*\n\s*", "", txt) if False else txt
+    txt = re.sub(r"\r?\n(?!#)", "", txt)          # STEP wraps long lines (also inside a name): a line that does not start an entity continues the last
     products = set(re.findall(r"PRODUCT\(\s*'([^']*)'", txt))
     inst = re.findall(r"NEXT_ASSEMBLY_USAGE_OCCURRENCE\(\s*'[^']*'\s*,\s*'([^']*)'", txt)
     transparent = len(re.findall(r"SURFACE_STYLE_TRANSPARENT\(", txt))
     colours = set(re.findall(r"COLOUR_RGB\(\s*'[^']*'\s*,\s*([0-9.E+-]+)\s*,\s*([0-9.E+-]+)\s*,\s*([0-9.E+-]+)", txt))
     want = {part_style.label_of(p) for p in shown}
+    too_long = sorted(n for n in want if len(n) > 72)
+    assert not too_long, "names longer than 72 characters (a STEP writer wraps them): %s" % too_long
     missing = sorted(want - products)
     bad_names = sorted(n for n in products | set(inst) if re.search(r"_\d+$", n) or "half_" in n)
     blank = [n for n in inst if not n.strip() or n.strip().isdigit()]
@@ -232,17 +234,18 @@ def readback_part_steps(files, out_txt):
     as read is compared with the model's (0.2 %). Writes out_txt; returns the list of problems."""
     from OCP.BRepCheck import BRepCheck_Analyzer
     rows, bad = [], []
-    for f, p in files:
+    for f, p, *own in files:
+        ref = own[0] if own and own[0] is not None else p.shape     # a part written in its own frame holds one piece: compare with that piece
         try:
             w = cq.importers.importStep(f)
             sols = [so for v in w.vals() for so in (v.Solids() if hasattr(v, "Solids") else [])]
             valid = sum(1 for so in sols if BRepCheck_Analyzer(so.wrapped).IsValid())
             vol = sum(so.Volume() for so in sols)
-            vm = p.shape.Volume()
+            vm = ref.Volume()
             ok_v = abs(vol - vm) <= 2e-3 * max(vm, 1e-6) + 1e-3
             ok = bool(sols) and valid == len(sols) and ok_v
         except Exception as e:                      # noqa: BLE001
-            sols, valid, vol, vm, ok = [], 0, 0.0, p.shape.Volume(), False
+            sols, valid, vol, vm, ok = [], 0, 0.0, ref.Volume(), False
             bad.append("%s: %s" % (os.path.basename(f), e))
         rows.append((os.path.basename(f), len(sols), valid, vm, vol, ok))
         if not ok:
@@ -318,7 +321,7 @@ def export(parts, derived, do_step=True, only=None):
                 write_assembly_step(part_node(p, os.path.splitext(fname(p))[0]), os.path.join(STEPDIR, fname(p)))
             else:
                 cq.exporters.export(cq.Workplane().add(pf.get(assembly.key(p), p.shape)), os.path.join(STEPDIR, fname(p)), exportType="STEP")
-            written.append((os.path.join(STEPDIR, fname(p)), p))
+            written.append((os.path.join(STEPDIR, fname(p)), p, pf.get(assembly.key(p))))
             mine = fname(p)
             for old in ("_r2.step", "_r3.step", "_r4.step"):   # the older names of a part that changed since (r3, r4)
                 stale = os.path.join(STEPDIR, mine[:-len("_r4.step")] + old)

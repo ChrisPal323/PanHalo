@@ -74,7 +74,7 @@ STYLE = {
     "S7:hub-spring-ring": ("hub spring ring", SIL_ON_BLACK),          # 2 x 3 tube: buy the translucent one
     "G2:nut-gasket": ("nut gasket", SIL_ON_BLACK),                    # McMaster 86465K21 'translucent' (NOT the red alternate: it shows through the glass)
     "G6:centring-band": ("nut centring band", SIL_ON_BLACK),
-    "BP-50(lid):lock-screw": ("nut lock screw M3 x 6 dog point, ISO 4028 A2 (McMaster number UNCONFIRMED)", STEEL),
+    "BP-50(lid):lock-screw": ("nut lock screw M3 x 6 dog point ISO 4028 A2", STEEL),       # McMaster number UNCONFIRMED (brief 10.23 item 4)
     "M-C01:cap": ("cartridge cap", AL_BLACK),
     "M-C02:nozzle-ring": ("nozzle ring", POM_BLACK),
     "S4:ring-pads": ("nozzle ring pads (6)", SIL_ON_BLACK),
