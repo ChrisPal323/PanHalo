@@ -437,13 +437,17 @@ ride onto them only in the last 2 degrees of the turn, so it tightens at the end
 degrees, take a few strokes of a fine file off each of the four lands on the base** (brief 10.46 item 1): a land that is
 too tight can be mended, one that is too loose cannot.
 
+**How even the light is:** about 1.5 to 2.5 to 1 between the brightest and the darkest place along each side segment and
+about 3 to 1 along the front segment (est., from a light model, brief 10.48 item 6). The first print of the bench test
+(order guide, gate L) is the graded front segment; keep whichever segments look most even.
+
 ![The head from above](img/head_top.png)
 *The closed head from above: one black unit, the small recessed button, the three white chamfer segments (right, left,
 front). No screw, no slit on top.*
 
 ![The head's left side: the release pinhole](img/head_left_pinhole.png)
 *The head from the cook's left, close up (the cap is drawn light grey here so that the hole shows; the real cap is
-black): the dia 2.0 mm pinhole in the cap's side wall, between the grip grooves. Push the 1.3 mm key in here to open the
+black): the dia 2.0 mm pinhole in the cap's side wall, in a plain disc in the ring of raised grip ribs. Push the 1.3 mm key in here to open the
 cap.*
 
 ---
