@@ -136,19 +136,67 @@ Rows: HEAD-S4 (0.350 / 0.050 / 0.650 / 0.021) and LP-10 (no overlap with the cap
 The light estimate was run again on a scratch copy of `proto/docs/r4/head/light_mc_six_white.py`. The file in the repository was not
 changed. Cases:
 - W1 as ruled in 10.35;
-- W1s: baffles 0.8 (r 36.81-37.61), walls to 53.3, transmission 0.19 (est.: 0.289 scaled for 0.8 by Beer-Lambert);
+- W1s: baffles 0.8 (r 36.8-37.6 in the light model), walls to 53.3, transmission 0.19 (est.: 0.289 scaled for 0.8 by Beer-Lambert);
 - W1t: as W1s with transmission 0.29.
 
 The segments' inner face 0.11 further out was not modelled. The floor sheet lies inside the inner wall, outside the chambers, so it
-does not enter the model. Results: see section 10.
+does not enter the model.
+
+Results (100 000 rays a LED, est.; the "out" figure is the share of the LEDs' light that leaves the window):
+
+| Case | Out | Brightest / darkest | Lost in the gaps |
+|---|---|---|---|
+| W1 (as 10.35) | 6.4 % | 1.99 | 8 % |
+| W1s (0.8 baffles, T 0.19) | 5.4 % | 1.98 | 15 % |
+| W1t (0.8 baffles, T 0.29) | 6.4 % | 2.48 | 15 % |
+
+**In two sentences:** with 0.8 baffles and walls 0.1 lower, about a sixth less light leaves the window (est.), and the evenness stays
+about 2.0 to 1 if 0.8 of sintered nylon passes about 0.19 of the light. If the nylon passes as much as the old PETG did, the band
+becomes less even, about 2.5 to 1 (est.).
 
 White sintered nylon's own light figures (how much light it lets through, how much it reflects, its colour) are UNCONFIRMED. The
 bench test of brief 10.31 item 8 stays the gate.
 
-## 9. Check runs
+## 9. Check runs (this job)
 
-See section 10 for the final numbers.
+- `python3 r4_checks_head.py --follow-up` (final model): **102 rows, 1 FAILED: HEAD-M14** (section 6, lead).
+  - `--follow-up` now also runs LP-01 (0.3008), LP-02a (1.40), HEAD-OV2 (0) and HEAD-OV3 (0), because the tray and the segments
+    changed.
+  - Not run: the ray test LP-16 and HEAD-F3. The port opening is unchanged from outside. The counterbore only removes cap material
+    at r 38.5-39.2.
+  - Results: `proto/cad/p1/out/r4_checks_head.txt`.
+- **`python3 r4_checks_head.py --sweep`** is a new switch that runs only HEAD-M04 and HEAD-M05. Result: section 10.
+- `python3 review/r4_tools.py roundtrip puck_head`: **16 parts, 0 FAILED** (tray 2852.09 mm3, three segments 266.89, button
+  388.43, cover 141.19, cap 9399.46).
+- `python3 params.py`: passes. `python3 fits.py` lists SLS_PA12 and MJF_TPU.
+- **Wall scan:** `review/geom_tools.analyse_solid` on each part, 6 x 6 points a face.
+  - Near-parallel faces (row HEAD-S1): tray 0.800, segment 1.57, button outside the centre 0.800, button centre 0.550, cover 0.640
+    (flange and bead), cover in the opening 0.800.
+  - With faces up to 45 deg apart, the scan also reads the tray lugs' rim, 0.46 (section 7).
+- **Pictures** (each opened and looked at), all in `proto/cad/p1/review/r4_png/`:
+  - `small_tray_top.png`, `small_tray_below.png`, `small_tray_baffles.png`: the tray from above and below;
+  - `small_sec_led_baffle.png`: section through an LED and its baffle;
+  - `small_segment.png`: one segment alone;
+  - `small_btn_section.png`, `small_btn_section_relief.png`: the button over the switch, and over Q7;
+  - `small_cover_closed.png`, `small_cover_open.png`, `small_cover_section.png`: the cover closed, open and in section;
+  - `small_head_top.png`: the head from above.
+- **Not re-run:** the full `checks.py`, `export.py`, `order.py`, the drawings.
 
-## 10. Results (filled in at the end of the job)
+## 10. For the integration engineer (shared files) and the lead
 
-(see below)
+Shared files:
+- `checks.py` ALLOWED: the pair M-G02 / M-G08 no longer overlaps by design (the crush ribs are gone; 0 mm3).
+- Re-export the head. Then `python3 order.py` (rows edited here; `HOME_PRINT` is now empty), `part_list.py` and `PART_LIST.md`.
+- `part_style.py`: the tray and segments are white nylon, the button and cover black TPU.
+- `revision.py`: M-G03, M-G06, M-G07, M-G08 and M-G02 changed.
+- BUILD.md: custom-parts table (SLS white PA 2200 for M-G06 and M-G08; MJF TPU 88A dyed black for M-G03 and M-G07). Assembly step:
+  two dots of clear silicone per window segment, if the lead rules it.
+
+The lead must rule on:
+1. **HEAD-M14** fails by 0.067 with the pads 0.30 under the plate (section 6).
+2. **Segments:** held by adhesive (section 3).
+3. **Button:** the centre 0.55 is under the 0.8 rule; the click force is about 12 N (est.) (section 4).
+4. **Tray:** the lugs' rim is 0.46 (section 7).
+5. **Light tuning:** it is now done with supplier orders, not home prints (section 7).
+
+Sweep result (HEAD-M04 / M05): see the line added below when the run ends.
