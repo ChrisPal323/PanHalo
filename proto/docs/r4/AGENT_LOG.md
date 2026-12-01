@@ -318,3 +318,4 @@
 - 23:05 M-neck drum top: pictures review/r4_png/neck_*.png (17, looked at), r4_checks_joint --quick 92 rows 0 FAILED, HANDOVER_neck.md written
 - 23:05 M-neck drum top: FINISHED; one round neck r 35.2 (trench + 4 blocks), triangle deleted, rows JK-1..11, 15 pictures, HANDOVER_neck.md; lead to rule on skin 11.3 MPa (est.) and the open trench
 - 23:18 M-small outsourced head parts: geometry redrawn (tray sheet/baffles/strips/end walls/hoop 0.8, pads 0.3 under; segments r 37.9, no crush ribs, 0.35 end gaps; button ring 0.8; cover bead + counterbore, flange 0.64, strap 0.8); fits SLS_PA12/MJF_TPU; next rows, checks, pictures, docs
+- 23:32 M-small outsourced head parts: order rows and PARTS_PUCK paragraphs of M-G03/06/07/08 rewritten (outsourced, home-print notes removed); check run --follow-up in progress; next pictures, hand-over

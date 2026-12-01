@@ -13,7 +13,7 @@ Pictures before and after: `review/after_png/puck_before_*.png` and `puck_after_
   pack. Between the cap and the base's rounded foot runs one thin, even dark line (0.5 mm); the same 0.5 line runs round the
   button.
 - **Light comes through 18 narrow slits** in the cap's top, one over each LED, in three groups of six (right, left and front;
-  the back, where the USB port is, stays plain). Under the slits three small translucent arcs (M-G06) spread the light so that
+  the back, where the USB port is, stays plain). Under the slits three small translucent arcs (M-G08, white nylon) spread the light so that
   each slit glows along its length; they are hidden, pressed into pockets in the cap, keyed so they go in only one way. The four
   cap screws are black, flush, and sit in the same rhythm as the slits.
 - **The USB-C port is a clean rounded slot** wholly in the cap, centred on the socket, big enough for any standard plug, with a
@@ -173,30 +173,33 @@ clears it: bearing 0.75 x 8 = 6.0 mm2 a key; pocket corner R0.2, the most the ke
 even ring of 113 **raised grip ribs** 0.25 x 0.7 every 3 deg (z 40-51; open only over the port, plain disc dia 4 round the pinhole; brief 10.44
 item 3: dia 80.5 over the ribs; the grooves in patches are gone). The three snap lips of r3 under the plate are deleted (HG-4). 9.3 g.
 
-#### M-G03 button (TPU 95A black; home print, or PCBWay FDM TPU; 3 = one of each pad length)
-Sealed insert pressed into the cap's cone from above: face dia 12 at z 54.1 (0.5 under the top), stiff centre r 0-4.5 (0.5), flexing ring
-0.45 from r 4.5 to 11.0 (HG-7, F5), centre pad 0.15 over the switch, skirt r 11.0-11.6 with a **retaining bead 0.4 proud** whose 45 deg upper
-flank snaps under the plate hole's lower edge (F6); its lower face is flat at z 53.2 because Q4, Q5, Q7 (1.1 tall at most) stand under the
-rim; the hole's cone is the lead-in. Pull to take it out 3 to 8 N (est.); a 30 N press is carried by the cone. RTV108 film in the seat at
-final assembly. 0.30 g.
+#### M-G03 button (MJF TPU 88A, dyed black, ordered; brief 10.54 item 2; order 3)
+Sealed insert pressed into the cap's cone from above: face dia 12 at z 54.1 (0.5 under the top), centre r 0-6.0 **0.55** thick (its
+underside 53.55 is 0.15 over the switch: the face and the switch fix it, so it cannot be 0.8: lead to rule), **flexing ring 0.8** from r 6.0
+to 10.8 (top 54.45, underside 53.65), skirt 0.8 (r 10.8-11.6) with a **retaining bead 0.4 proud and 0.6 tall at its root** (z 53.0-53.6)
+under the plate hole's lower edge; no bead over Q4, Q5, Q7 (20-50 and 226-246 deg: it would be 0.3), the skirt ends at z 53.3 there.
+Click force about 12 N (est.: ring 26 N/mm with TPU 88A E 85 MPa, over 0.15 + 0.25 of travel, plus the switch's 1.6 N; row HEAD-S5).
+RTV108 film in the seat at final assembly. 0.47 g.
 
-#### M-G06 light tray (white PETG, home print; 1 + 1 spare)
-On the board's top face: hoop r 34.5-35.3, chamber walls and end walls, a 5.0 x 0.6 baffle before each of the 18 white LEDs (brief 10.35:
-evenness about 1.9 to 1 on the side segments and 2.9 to 1 on the front, est.), floor strips, four countersunk lugs for the M2 screws, and
-**a perforated floor sheet 0.4** inside the light ring (r 13.0-34.6) with a window 0.4 clear round each of the 85 parts on the board's top
-face (the list is read from the board model: row LP-21), carrying **112 pads dia 2.0** (on rings r 14-33, 4 mm apart, plus one on each side of every part 0.9 mm tall or more where the sheet is whole)
-whose tops stand 0.2 under the cap's plate: the cap's press stop (10.38 item 2). Prints flat, sheet on the bed, no supports. 0.4 from every
-board part. 2.3 g.
+#### M-G06 light tray (SLS nylon 12, natural white, as sintered, ordered; brief 10.54 item 2; 1 + 1 spare)
+On the board's top face: hoop r 34.5-35.3 (0.8 tall between the chambers), chamber walls and end walls (1.35 deg = 0.81 at r 34.5), a
+**5.0 x 0.8 baffle** (r 36.8-37.6: 0.30 to the LED bodies and to the segments) before each of the 18 white LEDs, floor strips 0.8, four
+countersunk lugs for the M2 screws (unchanged), and **a perforated floor sheet 0.8** inside the light ring with a window 0.4 clear round each
+of the 85 parts on the board's top face (row LP-21); the sheet in plan is opened by 0.8, so no web under 0.8 is left (row HEAD-FF6c). **112
+pads dia 2.0** whose tops stand **0.30** under the cap's plate (was 0.20; the walls and baffles end at the same z 53.30): the cap's press stop.
+Not changed, for the lead: the rim beside each countersink on the trim side (r 37.4) is about 0.46. 2.65 g.
 
-#### M-G08 window segments (new; white PETG, home print; 3 used + 3 spare)
-Three identical bars in the cap's slots: the lit chamfer. Outer face 0.1 under the chamfer, inner face r 37.8 (even wall 0.68 to 1.81 square
-to the chamfer). Two crush ribs 0.1 proud at each end press on the slot's ends, so a segment stays in when the cap is off (10.38 item 4).
-0.12 g each.
+#### M-G08 window segments (SLS nylon 12, natural white, as sintered, ordered; brief 10.54 item 2; 3 used + 3 spare)
+Three identical plain bars in the cap's slots: the lit chamfer. Outer face 0.1 under the chamfer, inner face r 37.9 (0.82 wide or more
+across). The crush ribs are deleted: no fit can hold over +-0.3 on both parts. Each bar is 0.35 short of each slot end (it never binds) and is
+fixed with two dots of clear silicone adhesive from inside, which also fill the end gaps (lead to rule; row HEAD-S4). 0.08 g each.
 
-#### M-G07 USB-C cover (TPU 95A black; PCBWay FDM or home print; order 3)
-Stopper 13.2 x 7.3 in the opening (0.1 under flush), nail scallop in its top edge, tongue that fills the strap notch, strap 0.6 bent to the
-cap's radius (HG-8) and an anchor flange 8.4 x 0.45 (an arc, F8) in a recess behind the wall: tethered, nothing inside r 38.5. Drawn open it
-is one body hanging on its strap below the port (HG-11); a plug of the largest overmould (12.35 x 6.5) still seats. 0.16 g.
+#### M-G07 USB-C cover (MJF TPU 88A, dyed black, ordered; brief 10.54 item 2; order 3)
+Stopper 0.05 a side inside the 13.2 x 7.3 opening (0.1 under flush), a **bead 0.6 proud** at both ends and along the bottom that snaps behind
+the opening's outer lip into a counterbore of the cap (r 38.5-39.2; the lip stays 0.8), nail scallop 0.55 deep in its top edge (0.82 of TPU
+behind it), tongue that fills the strap notch, **strap 0.8** and an anchor flange 8.4 x **0.64** in a recess 0.7 deep behind the wall (0.8 of
+wall behind it; 0.8 cannot fit there). With +-0.15 a side on each part: the body from 0.25 squeezed to 0.35 clear, the bead overlaps the lip
+by 0.35 or more (row HEAD-S6). Nothing inside r 38.5; drawn open it is one body. 0.17 g.
 
 #### M-S02 head-floor spacer (CNC turning (PCBWay), SUS304, no finish; order 6, 4 used)
 Dia 5.0 x 2.95 +-0.05, bore 3.2: in the floor bosses on the collar's inserts, so that the M3 clamp runs through steel. Unchanged.

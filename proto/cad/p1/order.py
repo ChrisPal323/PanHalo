@@ -264,34 +264,40 @@ PARTS = [
       "Ruler: about 80.8 across the ribs.",
       "Try (with the base, bolt, board and tray fitted): the cap drops on in one position only and turns 12 deg counter-clockwise, tightens "
       "in the last 2 deg (the crush lands) and the bolt clicks into its slot; locked, it does not rock sideways; the 1.3 mm hex key pushed into the pinhole lets it turn back."], GATE_LIGHT),
-    ("M-G03", "button", "Button: sealed black TPU insert, face dia 12 (0.5 under the head's top), flexing ring 0.45, skirt with a retaining bead "
-     "that snaps under the cap's hole", "home print (FDM), or PCBWay 3D printing (FDM, TPU 95A HF, black) if it gives an even matt face (brief 10.31 item 3)",
-     "FDM TPU 95A", "TPU 95A flexible filament", "black", "as printed, the seen face smooth", "3 (one of each pad length, R4_head 5)",
+    ("M-G03", "button", "Button: sealed TPU 88A insert, dyed black, face dia 12 (0.5 under the head's top), centre 0.55, flexing ring 0.8, skirt 0.8 with a "
+     "retaining bead 0.4 proud that snaps under the cap's hole (no bead over three transistors)", PRINT3D + " (brief 10.54: outsourced)",
+     "MJF (HP Multi Jet Fusion)", "TPU 88A (95A if offered; the model is drawn for 88A)", "black, dyed", "as printed, dyed black", "3 (1 used, 2 spare)",
      ["out/step/P1_M-G03_button_r2.step"],
-     "Flexible TPU 95A, black, matt. The ring is 0.45 thick and the bead 0.4 proud ON PURPOSE: please do not thicken them.",
-     ["Look: the face flat and smooth; the bead even all round under the rim.",
-      "Try: pressed into the cap's hole from above it snaps in and sits 0.5 under the top (a ruler across the top does not touch it); it takes a "
-      "deliberate pull with a fingernail to come out (est. 3 to 8 N); pressed, it clicks once."], ""),
-    ("M-G06", "light-tray", "Light tray: white PETG on the head board: hoop, chamber walls, a baffle before each of the 18 LEDs, a perforated floor "
-     "sheet 0.4 with 112 pads that stop the cap's plate, four countersunk lugs", "home print (FDM): not ordered", "FDM, any 0.4 nozzle printer",
-     "PETG, white, opaque", "white", "as printed (floor sheet on the bed, no supports)", "1 (+1 spare)", ["out/step/P1_M-G06_light-tray_r2.step"],
-     "Home print; see the printing notes below.",
-     ["Look: one piece; every window in the floor sheet open; 112 small pads standing; the baffles whole.",
-      "Try: it lies flat on the head board with nothing of the board touching it; the four M2 flat-head screws sit flush in its lugs."], ""),
-    ("M-G08", "window-segments", "Three identical window segments: white PETG bars that form the lit 45 deg chamfer in the cap's three slots, with crush "
-     "ribs on their ends", "home print (FDM): not ordered", "FDM, any 0.4 nozzle printer", "PETG, white, opaque", "white",
-     "as printed", "6 (3 used, 3 spare)", ["out/step/P1_M-G08_window-segments_r2.step"],
-     "Home print; see the printing notes below.",
-     ["Look: three bars, each with two small ribs at each end.",
-      "Try: each presses into a slot of the cap from inside, sits 0.1 under the chamfer's face and stays when the cap is turned over."], ""),
-    ("M-G07", "usb-cover", "USB-C cover: a soft plug for the port, flush with the head's side, tethered by a strap to a flange behind the cap's wall",
-     PRINT3D, "FDM (or print at home, below)", "TPU (95A HF grade), flexible", "black", "as printed", "3 (1 used, 2 spare)",
+     "MJF TPU 88A (95A if you have it), dyed black, matt. The centre disc is 0.55 thick ON PURPOSE (it sits 0.15 over a switch and 0.5 under the "
+     "head's top): please confirm you can print it; ring and skirt 0.8; the bead 0.4 proud: please do not remove it. Brief 10.54 item 2.",
+     ["Look: the face flat and smooth; the bead even under the rim, except over three short arcs where it is cut away.",
+      "Try: pressed into the cap's hole from above it snaps in and sits 0.5 under the top (a ruler across the top does not touch it); pressed, "
+      "it clicks once (est. 12 N: stiffer than the old 0.45 ring)."], ""),
+    ("M-G06", "light-tray", "Light tray: white nylon 12 on the head board: hoop, chamber walls, a 0.8 baffle before each of the 18 LEDs, a perforated "
+     "floor sheet 0.8 with 112 pads that stop the cap's plate, four countersunk lugs", PRINT3D + " (brief 10.54: outsourced)", "SLS (laser sintering)",
+     "Nylon 12 (PA 2200)", "natural white", "as sintered: no dye, no coating, no paint (it is the light's reflector)", "2 (1 used, 1 spare)",
+     ["out/step/P1_M-G06_light-tray_r2.step"],
+     "SLS nylon 12 (PA 2200), natural white, as sintered: please do NOT dye, coat or bead-blast it with coloured media. Walls, baffles and the floor "
+     "sheet are 0.8 thick ON PURPOSE (brief 10.54 item 2); the rim of each countersink is about 0.5 on one side (trimmed to clear the cap): please "
+     "confirm you can print it. Every window in the floor sheet must be open (no fused powder).",
+     ["Look: one piece, white all through; every window in the floor sheet open; 112 small pads standing; the 18 baffles whole.",
+      "Try: it lies flat on the head board with nothing of the board touching it; the four M2 flat-head screws sit just under flush in its lugs."], ""),
+    ("M-G08", "window-segments", "Three identical window segments: white nylon 12 bars that form the lit 45 deg chamfer in the cap's three slots",
+     PRINT3D + " (brief 10.54: outsourced)", "SLS (laser sintering)", "Nylon 12 (PA 2200)", "natural white",
+     "as sintered: no dye, no coating", "6 (3 used, 3 spare)", ["out/step/P1_M-G08_window-segments_r2.step"],
+     "SLS nylon 12 (PA 2200), natural white, as sintered: please do NOT dye or coat (light passes through them). Small parts (0.08 g each).",
+     ["Look: three plain bars, white all through, no ribs.",
+      "Try: each drops into a slot of the cap from inside, sits about 0.1 under the chamfer's face with a small gap at each end, and does not "
+      "bind anywhere. (They are fixed with two dots of clear silicone at assembly.)"], ""),
+    ("M-G07", "usb-cover", "USB-C cover: a soft plug for the port, flush with the head's side, a bead that snaps behind the opening's outer lip, tethered "
+     "by a strap to a flange behind the cap's wall", PRINT3D + " (brief 10.54: outsourced)", "MJF (HP Multi Jet Fusion)",
+     "TPU 88A (95A if offered; the model is drawn for 88A)", "black, dyed", "as printed, dyed black", "3 (1 used, 2 spare)",
      ["out/step/P1_M-G07_usb-cover_r2.step"],
-     "FDM TPU 95A, black. Print as the file lies (closed shape, the face that shows outward on the side away from the bed); no supports. "
-     "Strap 0.6, flange 0.45 ON PURPOSE: please do not thicken them.",
-     ["Look: stopper, tongue, strap and flange in one piece; the small scallop at the stopper's top edge.",
-      "Try: pushed into the head's USB-C opening with a thumb it goes in flush and stays; a fingernail in the scallop pulls it out; it hangs below "
-      "the port on its strap and a USB-C cable goes into the socket."], ""),
+     "MJF TPU 88A (95A if you have it), dyed black. Strap 0.8, flange and bead 0.64 ON PURPOSE (the cap's wall behind them stays 0.8): please do "
+     "not thicken them. Brief 10.54 item 2.",
+     ["Look: stopper, bead, tongue, strap and flange in one piece; the small scallop at the stopper's top edge.",
+      "Try: pushed into the head's USB-C opening with a thumb, the bead snaps behind the lip and the face sits flush; a fingernail in the scallop "
+      "peels it out from the top; it hangs below the port on its strap and a USB-C cable goes into the socket."], ""),
     ("M-F01", "inlet-guard", "Inlet guard dia 73.3 x 0.5 with 511 holes dia 2.4", SHEET, "Laser cutting", "Stainless steel 304, 0.5 mm", "none (bare metal)", "deburred (write it in the remarks)", 3,
      ["drawings/P1_M-F01_inlet-guard_r2.dxf", "drawings/P1_M-F01_inlet-guard_r2.pdf"], REMARK_SHEET % "",
      ["Look: every hole cut through, no slag; flat on the table.", "Ruler: about 73 across."], ""),
@@ -301,31 +307,8 @@ PARTS = [
      ["Look: flat; the notches clean, corners rounded; one end cut straight across where the bolt's guide stands.",
       "Try: it drops between the head base's pocket ribs, the notches round the end stops, the straight end clear of the bolt's guide."], ""),
 ]
-HOME_PRINT = {   # brief 10.14 items 1 and 2: parts the founder may print on his own FDM printer (settings est.: a 0.4 nozzle printer)
-    "M-G06": ["File: `proto/cad/p1/out/step/P1_M-G06_light-tray_r2.step` (as it prints: the floor sheet and the lugs on the bed).",
-              "Material: white, opaque PETG (one spool, purchase line 30). Not PLA: the head reaches about 64 C under its rim [E-B7].",
-              "Orientation: as the file lies; no supports (the walls, baffles and pads stand up from the sheet).",
-              "Settings (est.): layer 0.1 mm (the sheet is 0.4: four layers); 2 walls; 100 % infill; nozzle 235-240 C, bed 80 C; slow (25 mm/s).",
-              "Light: the baffles and the evenness are tuned on the first boards with this print (brief 10.35 item 3); the graded window is the first tuning print."],
-    "M-G08": ["File: `proto/cad/p1/out/step/P1_M-G08_window-segments_r2.step` (one segment). Print 3, plus spares.",
-              "Material: white, opaque PETG (the same spool as the tray).",
-              "Orientation: lying on its long flat inner face; no supports.",
-              "Settings (est.): layer 0.1 mm; 3 walls; 100 % infill; nozzle 235-240 C, bed 80 C; 25 mm/s.",
-              "Fit: each segment presses into its slot from inside the cap; the two ribs at each end hold it (0.07 press). If it is loose, print at "
-              "100.5 % along its length; if it will not go in, scrape the ribs with a knife. Do not glue."],
-    "M-G07": ["File: `proto/cad/p1/out/step/P1_M-G07_usb-cover_r2.step` (the closed shape).",
-              "Material: TPU 95A (or 85A-95A), black. A direct-drive extruder is best; a Bowden printer prints 95A slowly.",
-              "Orientation: lying on its flange's flat back; no supports.",
-              "Settings (est.): layer 0.15 mm; 3 walls; 100 % infill; nozzle 225-235 C, bed 50 C; 15-20 mm/s; retraction off or 0.5 mm; cooling 50 %.",
-              "Fit: the stopper fills the opening by its own grip. If it falls out, print it at 101 % in x and y; if it will not go in, at 99 %.",
-              "Fitting: before the head cap goes on, hold the cap upside down, lay the flange in its recess inside the wall under the USB-C opening and "
-              "lead the stopper out through the opening; then put the cap on. Push the stopper in last."],
-    "M-G03": ["File: `proto/cad/p1/out/step/P1_M-G03_button_r2.step` (pad bottom z 53.55; print the 53.40 and 53.70 lengths too, R4_head 5).",
-              "Material: TPU 95A, black, matt.",
-              "Orientation: face down on a smooth bed (the seen face is the smooth one); no supports.",
-              "Settings (est.): layer 0.1 mm; 3 walls; 100 % infill; nozzle 225-235 C, bed 50 C; 15 mm/s.",
-              "Fit: press it into the cap's hole from above until the bead snaps under the plate; a film of RTV108 in the seat at final assembly seals it "
-              "(brief 10.40 item 2). Choose the pad length with which it clicks once and does not tick."],
+HOME_PRINT = {   # brief 10.54 item 2: nothing on the product is printed at home any more (the light tray, the window segments, the button and the
+    # USB cover are ordered, rows above); home prints remain for the jigs only (their rows say so)
 }
 
 TOOLS = [   # assembly aids of the lower lid (made, not bought; the brief puts no bought tools on the list)
