@@ -1,16 +1,73 @@
-# P1: start here
+# P1: start here (release r4)
 
-**What P1 is:** a glass pan lid with a fume extractor on top, 127.6 mm high above the pan rim (133.0 at most) and about 1.4 kg.
-A battery fan pulls cooking fumes through a filter and carbon in the lid, while an air-wash keeps the glass clear.
-One button: Off, Low, Medium, High. A light ring shows the speed and the battery; USB-C charges it.
-Built for induction and electric hobs only; never on a high gas flame. Food cooked under this prototype is not eaten.
+**What P1 is:** a glass pan lid with a fume extractor on top, 127.6 mm high above the pan rim (133.0 at most) and about
+1.4 kg, for 10 to 12.5 in pans. A battery fan pulls cooking fumes through a washable grease mesh, a replaceable filter
+cartridge (pleated filter and carbon) and out round the drum, while an air-wash keeps the glass clear. One small button,
+a lit white chamfer that shows the speed and the battery, USB-C charging.
+**For induction and electric hobs only; never on a gas flame. Food cooked under this prototype is not eaten.**
+
+## What changed since r3: your notes, and what was done (r4)
+
+1. **Exact purchase links, McMaster numbers and quantities:** every line has an exact product page; every screw and
+   insert is one McMaster-Carr part number with pack and quantity. Links were confirmed from search results only (shop
+   pages could not be opened from here): "check before you pay" lists them.
+2. **The four-pack of motors:** it is very probably a different motor (about 1 mm shorter). The design stays on the
+   FlyFishRC Flash 2004; the four-pack is an option if three ruler checks pass (boxed note in the assembly guide).
+3. **Button:** a small (dia 12) soft black button, 0.5 mm down in a dish, sealed, cannot wobble or fall out; it needs a
+   0.6 s hold to start, so a drawer cannot switch it on; 45-minute auto-off.
+4. **LEDs like the V2 review:** a lit 45 degree chamfer in three white segments (front, right, left), no slits on top.
+   All eighteen LEDs are now white for an even glow, so the states are white patterns (no amber or red). No extra cost.
+5. **No visible bolt heads, especially the rim:** the twelve rim screws now come from below and hide under the red pan
+   silicone; the head closes with a twist and a hidden latch (no screws); the drum's column screws are capped black.
+6. **Exact bolts in the STEP:** every screw and insert in the model is the bought McMaster part, named by its number.
+7. **Trapped nuts at the exhaust lip:** gone. Brass heat-set inserts (McMaster 94459A130 M3, 94459A120 M2), set with a
+   soldering iron; the seam shows only smooth black nylon. **PCB colours:** true colours, a 3D body for every placed part;
+   the head board is ordered white (it is the light chamber's floor), the fan board green.
+8. **Twist-lock tabs that would break:** three solid 3 mm aluminium lugs on the hub and 3 mm claws in the drum, three
+   spring plungers for a click and no play, about 30 degrees to lock, fits one way only. **The air gap** is now an even,
+   deliberate dark band with nothing visible through it.
+9. **No glass fibre near food; cleanable; replacement cartridges:** glass-free filter (cut from a Filtrete furnace filter
+   for the first build), carbon closed in stainless cloth, one cartridge you lift out by hand; you make three at home.
+   Every dirty part has a cleaning method.
+10. **USB-C plug out shows the PCB:** a closed black shroud round the socket; with the cover out you see only black
+   nylon and the socket's mouth (one 10 mm marker strip on the board's underside, by hand).
 
 ## Do these in order
 
-1. **Glass dome quote:** paste [order/glass_dome/P1_glass_dome_request.txt](order/glass_dome/P1_glass_dome_request.txt) into an email with the drawing PDF and DXF from the same folder, and send it to three pan-lid factories (which ones: [P1_glass_dome_RFQ.md](order/glass_dome/P1_glass_dome_RFQ.md)) (day 1; longest lead).
-2. **Buy the bought parts:** [order/PURCHASE_LIST.md](order/PURCHASE_LIST.md), motor, battery and cables first.
-3. **Order the made parts:** [order/ORDER_GUIDE.md](order/ORDER_GUIDE.md) (boards, printed, sheet and machined parts; all files are in `order/`).
-4. **Before paying:** [VERIFICATION.md](VERIFICATION.md), section "Check before you pay".
-5. **Build it:** [guide/ASSEMBLY.md](guide/ASSEMBLY.md), then "Using it" at its end.
+1. **Glass dome quote:** paste [order/glass_dome/P1_glass_dome_request.txt](order/glass_dome/P1_glass_dome_request.txt)
+   into an email with the drawing PDF and DXF from the same folder; send it to three pan-lid factories
+   ([P1_glass_dome_RFQ.md](order/glass_dome/P1_glass_dome_RFQ.md)). Day 1: longest lead. (Unchanged since r3.)
+2. **Before paying anything:** [VERIFICATION.md](VERIFICATION.md), "Check before you pay" (McMaster pages, the ball
+   plunger 85015A46's data, the head board's white mask and its r4 parts list).
+3. **Buy the bought parts:** [order/PURCHASE_LIST.md](order/PURCHASE_LIST.md), motor, battery and cables first. Send the
+   two sample requests (product-grade filter media, honeycomb carbon) the same day.
+4. **Order the made parts:** [order/ORDER_GUIDE.md](order/ORDER_GUIDE.md) (boards, printed, sheet and machined parts).
+5. **Print at home:** light tray and window segments (white PETG), button and USB cover (black TPU, or ordered), the
+   cartridge's tools.
+6. **Make three filter cartridges:** [guide/FILTER_CARTRIDGE.md](guide/FILTER_CARTRIDGE.md) (about 4 days, mostly
+   curing: start early).
+7. **Build it:** [guide/ASSEMBLY.md](guide/ASSEMBLY.md) (inserts first; the rim is closed upside down), then "Using it".
+8. **Keep it clean:** [guide/CLEANING.md](guide/CLEANING.md).
+9. **Firmware** (to be written): [firmware/REQUIREMENTS_r4.md](firmware/REQUIREMENTS_r4.md).
 
-**Status (28 Nov 2026):** glass quote, bought parts, printed parts (not the wheel) and sheet parts can go now; boards after the pre-pay checks; the machined parts in batches, after the motor check and the glass factory's written confirmation. The firmware for the boards is not written yet; it is needed when the boards arrive.
+## Status (1 December 2026)
+
+**Finished (in the model, checked independently):** the rim, the circuit-board models and the head board's r4 parts list.
+**Being finished as this is written:** the corrections of the twist-lock, the cartridge and the head; then the whole-lid
+assembly STEP, the order package and a final independent check. The release note `docs/r4/RELEASE_r4.md` will say what
+passed.
+
+**Not done:**
+- **Nothing of r4 has been built.** Every check is a check on the 3D model.
+- **The firmware is not written**; its rules are collected.
+- The order package and purchase list are being completed for r4 (fastener lines, filter, opaque red pan silicone, black
+  gasket sheet, white PETG, 1.3 mm key, soldering iron with insert tips).
+
+**UNCONFIRMED (check or test before relying on it):**
+- Every shop link and McMaster number (read in search results; open each page once before ordering).
+- The Amazon motor four-pack (very probably a different motor).
+- The ball plunger 85015A46's force, travel and which end has its slot; hence the twist torque (estimated 1.0 N m or less).
+- How even the lit chamfer is (about 1.9 to 1 on the sides, 2.9 to 1 at the front, est.): tuned with ten-minute home
+  prints and the phone-torch bench test.
+- The filter's life (20 h of fan running, est.), the Filtrete media's heat check, the honeycomb carbon sample.
+- The model's own open points are in the packages' hand-over notes (`docs/r4/HANDOVER_*.md`).
