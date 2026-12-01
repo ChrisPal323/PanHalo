@@ -1,4 +1,28 @@
-# P1 CAD package, revision 2: design notes
+# P1 CAD package: design notes (release r4 at the top; older releases below)
+
+## Release r4 (round r4, 1 December 2026; brief 10.15 to 10.42): what changed in the budgets
+
+(Older headings below say "Revision 3 / 4": those are the steps of release r3. This section is release r4.)
+
+- **Height, nominal: 127.60 mm** (model: head cap M-G02 top z 54.60 above the seat plane z -73.0; `checks.py` section 7 measures it).
+  Nothing of round r4 rises above the head's top. The head's stack changed (R4_head section 2): foot of the base 2.0, pack 10.5 and
+  0.84 to swell, head board 1.0, tray pads 1.7 on the board, cap plate 1.0.
+- **Worst case (brief 10.15: only tolerances that add height, each at its worst):** hub +0.10, lower drum +0.30, drum top +0.30,
+  head base +0.30, head board +0.10, tray pads (tallest select-fit tray +0.2, home printing +0.1) +0.30, cap plate +0.30 = +1.70 over
+  the upper lid. With the design glass 3.0 to 3.2 mm (lower lid +3.5): **132.80 mm** (limit 133.0). With the most unfavourable
+  glass the drawing allows (lower lid +4.226): **133.53 mm**, stated as brief 10.15 asks; brief 10.31 item 6 rules that the design
+  glass counts. `params.height_budget()` still holds the r3 stack (133.226 / 132.50): finding I-3 in
+  `proto/docs/r4/INTEGRATION_findings.md`; `checks.py` uses the r4 table `HEIGHT_R4_WORST`.
+- **Mass:** see `proto/docs/r4/RELEASE_r4.md` (from `out/masses.json`, CAD volume x density, bought parts at their stated mass).
+- **Flow areas:** every row of `checks.py` section 6 against its r3 value within 2 %, or with the ruling that accepts it: carbon face
+  32.67 cm2 (r3 33.65, -2.9 %, brief 10.29 item 5); the cartridge's plenum rows K12a-c (brief 10.39 item 10, 10.41 item 1); the
+  joint's under-deck rows (brief 10.28 item 2). The packages' rows are in `checks.py` section 11.
+- **Counts:** new made parts M-C10, M-C11, G11 (cartridge), M-F02 pilot sleeve (turned aluminium), M-F04 plugs, M-F05 caps,
+  M-G08 segments, M-G09 bolt, M-X08 / M-X09 / M-X10 tools; renamed M-G03 button, M-G06 light tray; deleted M-C04, G7, G8, the carbon
+  plug, the printed inlet sleeve and its sponge ring, the nuts BP-18, the cap screws, the post nuts, the aerogel disc, the coring jig
+  M-X04 (`revision.py` R4_CHANGED / R4_NEW / R4_DELETED). New bought parts: brass inserts BP-70 (94459A130) and BP-71 (94459A120),
+  plungers BP-72 (85015A46); every screw is a McMaster number (`out/fasteners_r4.csv`), except the stated exceptions and the two sets
+  of finding I-2.
 
 ## Revision 4, upper lid (brief 10.14, appearance): what changed in the budgets
 
