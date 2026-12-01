@@ -1,8 +1,8 @@
 pn,name,file,what
-M-D05,top-ring,M-D05_top-ring_threads.pdf,12x M3x0.5 - 6H blind (6.5 full thread); screw circle dia 296.30 +-0.05
-M-H01,hub,M-H01_hub_threads.pdf,M87.6x1.5 - 6g external; register dia 72.50 0/-0.05; lugs 3.00 +-0.05 thick
-M-H02,clamp-nut,M-H02_clamp-nut_threads.pdf,M87.6x1.5 - 6H internal; 3x M3x0.5 - 6H in the lumps
-M-T02,hat,M-T02_hat_threads.pdf,3x M3x0.5 - 6H blind (3.7 full thread)
+M-D05,top-ring,M-D05_top-ring_threads.pdf,12x M3x0.5 - 6H blind (full thread 6.5 min); screw circle dia 296.30 +-0.05
+M-H01,hub,M-H01_hub_threads.pdf,M87.6x1.5 - 6g external (pitch dia 86.49 0/-0.16); register dia 72.50 0/-0.05; lugs 3.00 +-0.05 thick
+M-H02,clamp-nut,M-H02_clamp-nut_threads.pdf,M87.6x1.5 - 6H internal (pitch dia 86.73 +0.21/0); 3x M3x0.5 - 6H from below
+M-T02,hat,M-T02_hat_threads.pdf,3x M3x0.5 - 6H blind (full thread 3.7)
 M-FW03,hub-cup,M-FW03_hub-cup_threads.pdf,3x M2x0.4 - 6H through
 M-D02,seat-ring,M-D02_seat-ring_size.pdf,no threads; screw circle dia 296.30 +-0.05 (pair with M-D05)
-M-F02,pilot-sleeve,M-F02_pilot-sleeve_size.pdf,no threads; bore dia 72.60 +0.05/0
+M-F02,pilot-sleeve,M-F02_pilot-sleeve_size.pdf,no threads; bore dia 72.60 +0.05/0 after anodising
