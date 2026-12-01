@@ -1,4 +1,4 @@
-Read-back of P1_assembly_r4.step (69.3 MB) with the OCCT XCAF STEP reader, 2026-12-01 00:48
+Read-back of P1_assembly_r4.step (70.4 MB) with the OCCT XCAF STEP reader, 2026-12-01 01:36
 Root: PanHalo P1 lid. Groups: Lower lid, Upper lid, Boards and wiring, M-E02 fan board, M-E01 head board.
 Colours are sRGB 0..1 as written in the file; alpha 1.00 = opaque.
 
@@ -51,11 +51,11 @@ Upper lid          BP-59 cup screws                                     0.62 0.6
 Upper lid          M-FW05 clamp ring                                    0.12 0.12 0.13 / 1.00         1      526.4  ok
 Upper lid          BP-59 clamp screws                                   0.62 0.63 0.65 / 1.00         3       55.9  ok
 Upper lid          M-FW02 wheel                                         0.16 0.16 0.17 / 1.00         1     9313.4  ok
-Upper lid          BP-16 fan board screws                               0.62 0.63 0.65 / 1.00         6      278.0  ok
+Upper lid          BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A210 (3) 0.62 0.63 0.65 / 1.00         6      219.0  ok
 Upper lid          BP-30 thermal pad                                    0.55 0.55 0.60 / 1.00         1      195.7  ok
-Upper lid          M-G01 head base                                      0.16 0.16 0.17 / 1.00         1    12636.9  ok
+Upper lid          M-G01 head base                                      0.16 0.16 0.17 / 1.00         1    12649.3  ok
 Upper lid          M-G09 cap latch bolt                                 0.16 0.16 0.17 / 1.00         1      289.6  ok
-Upper lid          M-G02 head cap                                       0.16 0.16 0.17 / 1.00         1     8879.6  ok
+Upper lid          M-G02 head cap                                       0.16 0.16 0.17 / 1.00         1     9229.2  ok
 Upper lid          M-G03 button (black TPU insert)                      0.14 0.14 0.15 / 1.00         1      252.2  ok
 Upper lid          M-G06 light tray (white PETG)                        0.93 0.93 0.90 / 1.00         1     1907.8  ok
 Upper lid          M-G08 light window segments (3, white PETG)          0.93 0.93 0.90 / 1.00         3      294.9  ok

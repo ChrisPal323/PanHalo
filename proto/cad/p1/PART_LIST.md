@@ -36,7 +36,7 @@ Order quantities and service come from the order sheets (`order.py`, the order-p
 | M-FW02 | r3 | Fan wheel | JLC3DP (3D printing) | MJF | PA12 | as printed (printed on its back plate) | 2 | 9.4 |
 | M-G01 | **r4** | Head base (hidden but for its foot) | JLC3DP (3D printing) | MJF | PA12 | as printed | 2 (1 used, 1 spare: brief 10.35 item 7) | 12.8 |
 | M-G09 | **r4** | Latch bolt 5.0 wide x 9.5 high x 6.0 long with a stop lug under its inner end and a chamfered tip (the cap's hard stop) | JLC3DP (3D printing) | MJF | PA12 | as printed | 2 (1 used, 1 spare) | 0.3 |
-| M-G02 | **r4** | Head cap | JLC3DP (3D printing) | MJF | PA12 | as printed | 2 | 9.0 |
+| M-G02 | **r4** | Head cap | JLC3DP (3D printing) | MJF | PA12 | as printed | 2 | 9.3 |
 | M-G03 | **r4** | Button | home print (FDM), or JLC3DP in a flexible material if it gives an even matt face (brief 10.31 item 3) | FDM TPU 95A | TPU 95A flexible filament | as printed, the seen face smooth | 3 (one of each pad length, R4_head 5) | 0.3 |
 | M-G06 | **r4** | Light tray | home print (FDM): not ordered | FDM, any 0.4 nozzle printer | PETG, white, opaque | as printed (floor sheet on the bed, no supports) | 1 (+1 spare) | 2.4 |
 | M-G08 | **r4** | Three identical window segments | home print (FDM): not ordered | FDM, any 0.4 nozzle printer | PETG, white, opaque | as printed | 6 (3 used, 3 spare) | 0.4 |

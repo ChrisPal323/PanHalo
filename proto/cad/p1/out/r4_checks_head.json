@@ -44,8 +44,8 @@
   "what": "overlap between head parts and with drum top, collar inserts, wires (mm3; screws in inserts and the by-design presses excepted)",
   "value": 0.0,
   "limit": "0",
-  "ok": true,
-  "note": "by design: M-G01/M-G09 14.751 (tongue preload 0.4 x 5.0 x 8.0); M-G01/M-G02 2.167 (four crush lands 0.10 into the pads' faces, 10.44 item 2); M-G02/M-G03 0.000 (button's cone press); M-G02/M-G08 0.190 (segment crush ribs 0.07 into the slot ends)"
+  "ok": false,
+  "note": "M-G01:head-base/M-G02:head-cap 3.376 outside 1.80-2.60"
  },
  {
   "id": "HEAD-F11b",
@@ -250,7 +250,7 @@
  {
   "id": "HEAD-F9a",
   "what": "10.44 item 2: cap, button, segments, cover lowered at the entry angle (-12 deg) from 17 mm to the seat (9 steps): overlap with the four crush lands / with the rest of the base and the pushed-in bolt (mm3) / cap to the lands at the seat (mm)",
-  "value": "0.0000 / 0.0000 / 0.700",
+  "value": "0.0000 / 0.0000 / 0.650",
   "limit": "0 / 0 / > 0.1",
   "ok": true,
   "note": "lands: 4 (54.5, 131, 229, 305.5 deg keys), each under its pad's end wall when locked"
@@ -258,7 +258,7 @@
  {
   "id": "HEAD-F9b",
   "what": "10.44 item 2: turned from the entry angle to home in 0.5 deg steps (25): overlap with the lands up to -2.0 deg (max) / first step with contact (deg) / overlap with the lands at -1.5, -1, -0.5, 0 deg (mm3, 4 lands) / with everything else at any step (mm3)",
-  "value": "0.0000 / -1.5 / 0.417 1.075 1.734 2.167 / 0.0000",
+  "value": "0.0000 / -1.5 / 0.493 1.482 2.471 3.376 / 0.0000",
   "limit": "0 / -1.5 or later / designed press only / 0",
   "ok": true,
   "note": "the pads ride onto the lands only in the last 1.95 deg (lead-in 30 deg)"
@@ -266,7 +266,7 @@
  {
   "id": "HEAD-F9c",
   "what": "10.44 item 2 / F9: locked: press per land (mm3) / cap moved 0.05 sideways in 8 directions (0, 45 .. 315 deg): smallest growth of the most-pressed land (mm3) / total press range (mm3) = free side play",
-  "value": "0.542 0.542 0.542 0.542 / 0.247 / 2.14-2.23",
+  "value": "0.844 0.844 0.844 0.844 / 0.265 / 3.33-3.42",
   "limit": "> 0 each / > 0 in every direction (play 0.00)",
   "ok": true,
   "note": "free side play 0.00 at nominal sizes (was 0.30: HEAD-M09)"
@@ -274,10 +274,10 @@
  {
   "id": "HEAD-F9d",
   "what": "10.44 item 2: land top r - pad face r (measured, 4 lands) / interference per side with MJF +-0.3 on the land's diameter (as JC-F1a) / with both printed parts at their worst (mm)",
-  "value": "0.100-0.100 / -0.05 to 0.25 / -0.20 to 0.40",
-  "limit": "0.10 +-0.01 nominal (10.44 item 2); worst sizes: lead to rule",
+  "value": "0.150-0.150 / 0.00 to 0.30 / -0.15 to 0.45",
+  "limit": "0.15 +-0.01 nominal (10.44 item 2; raised from 0.10 to 0.15 by brief 10.46 so that a land still touches at the worst small print)",
   "ok": true,
-  "note": "small end: up to 0.05 (one part) / 0.20 (both) of side play is left; large end: the first fitting shaves 0.25 / 0.40 off each land (est.)"
+  "note": "small end: up to 0.00 (one part) / 0.15 (both) of side play is left; large end: the first fitting shaves 0.30 / 0.45 off each land (est.)"
  },
  {
   "id": "HEAD-F12a",
@@ -306,7 +306,7 @@
  {
   "id": "HEAD-M10",
   "what": "cap placed with any key under another key's entry channel (12 placements), lowered from 5 mm to its seat: smallest of the largest overlaps (mm3) / the right placement",
-  "value": "36.09 / 0.0000",
+  "value": "36.17 / 0.0000",
   "limit": "> 1 / 0",
   "ok": true,
   "note": "F14: was 180 deg only, at the seat only (a key can sit in a wrong pocket at the seat: the descent is what stops it)"
@@ -682,7 +682,7 @@
  {
   "id": "HEAD-MASS",
   "what": "masses (g): base / cap / bolt / button / tray / 3 segments / cover",
-  "value": "12.77 / 9.32 / 0.29 / 0.30 / 2.42 / 0.37 / 0.16",
+  "value": "12.78 / 9.32 / 0.29 / 0.30 / 2.42 / 0.37 / 0.16",
   "limit": "info",
   "ok": true,
   "note": ""

@@ -1,4 +1,4 @@
-Read-back of every single-part STEP in out/step/ (OCCT STEP reader, BRepCheck_Analyzer on every solid), 2026-12-01 00:47
+Read-back of every single-part STEP in out/step/ (OCCT STEP reader, BRepCheck_Analyzer on every solid), 2026-12-01 01:36
 file                                                              solids  valid   volume model    volume read  check
 P1_M-D01_glass-dome_r2.step                                            1      1     211194.335     211194.335  ok
 P1_M-D02_seat-ring_r4.step                                             1      1      68572.175      68571.898  ok
@@ -48,11 +48,11 @@ P1_BP-59_cup-screws_r2.step                                            2      2 
 P1_M-FW05_clamp-ring_r3.step                                           1      1        526.448        526.448  ok
 P1_BP-59_clamp-screws_r2.step                                          3      3         55.920         55.920  ok
 P1_M-FW02_wheel_r3.step                                                1      1       9313.399       9313.399  ok
-P1_BP-16_fan-board-screws_r2.step                                      6      6        278.004        278.004  ok
+P1_BP-16_fan-board-screws_r2.step                                      6      6        219.036        219.036  ok
 P1_BP-30_thermal-pad_r2.step                                           1      1        195.730        195.730  ok
-P1_M-G01_head-base_r4.step                                             1      1      12636.877      12636.877  ok
+P1_M-G01_head-base_r4.step                                             1      1      12649.289      12649.289  ok
 P1_M-G09_latch-bolt_r4.step                                            1      1        289.557        289.557  ok
-P1_M-G02_head-cap_r4.step                                              1      1       8879.552       8879.566  ok
+P1_M-G02_head-cap_r4.step                                              1      1       9229.213       9229.227  ok
 P1_M-G03_button_r4.step                                                1      1        252.164        252.164  ok
 P1_M-G06_light-tray_r4.step                                            1      1       1907.841       1907.841  ok
 P1_M-G08_window-segments_r4.step                                       1      1         98.301         98.301  ok

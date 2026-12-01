@@ -1,6 +1,6 @@
 {
  "file": "P1_assembly_r4.step",
- "size_mb": 69.3,
+ "size_mb": 70.4,
  "roots": [
   "PanHalo P1 lid"
  ],
@@ -782,8 +782,8 @@
   },
   {
    "group": "Upper lid",
-   "name": "BP-16 fan board screws",
-   "instance": "BP-16 fan board screws",
+   "name": "BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A210 (3)",
+   "instance": "BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A210 (3)",
    "colour": [
     0.62,
     0.63,
@@ -791,9 +791,9 @@
     1.0
    ],
    "solids": 6,
-   "volume": 278.004,
+   "volume": 219.036,
    "pn": "BP-16",
-   "material": "A2",
+   "material": "18-8 stainless steel (McMaster-Carr 92095A177, washer 93475A210)",
    "ok": true
   },
   {
@@ -823,7 +823,7 @@
     1.0
    ],
    "solids": 1,
-   "volume": 12636.877,
+   "volume": 12649.289,
    "pn": "M-G01",
    "material": "MJF PA12, black, matte",
    "ok": true
@@ -855,7 +855,7 @@
     1.0
    ],
    "solids": 1,
-   "volume": 8879.566,
+   "volume": 9229.227,
    "pn": "M-G02",
    "material": "MJF PA12, black, matte",
    "ok": true
@@ -4062,5 +4062,5 @@
   }
  ],
  "problems": [],
- "read_s": 21.1
+ "read_s": 20.8
 }

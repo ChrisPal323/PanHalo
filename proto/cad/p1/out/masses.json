@@ -388,7 +388,7 @@
    "half": "upper lid",
    "pn": "BP-16",
    "name": "fan-board-screws",
-   "g": 1.48,
+   "g": 1.74,
    "definition_g": null,
    "basis": "model"
   },
@@ -404,7 +404,7 @@
    "half": "upper lid",
    "pn": "M-G01",
    "name": "head-base",
-   "g": 12.76,
+   "g": 12.78,
    "definition_g": null,
    "basis": "model"
   },
@@ -420,7 +420,7 @@
    "half": "upper lid",
    "pn": "M-G02",
    "name": "head-cap",
-   "g": 8.97,
+   "g": 9.32,
    "definition_g": null,
    "basis": "model"
   },
@@ -601,8 +601,8 @@
    "basis": "estimate (not drawn)"
   }
  ],
- "total_g": 1455.13,
- "total_g_glass_4mm": 1626.144526068001,
+ "total_g": 1455.76,
+ "total_g_glass_4mm": 1626.7745260680008,
  "accepted_g": 1420.0,
  "note": "D-13: about 1.42 kg accepted for P1 with 3.0 mm glass; the 1,300 g target stays the product's"
 }

@@ -47,11 +47,11 @@ BP-59,cup-screws,,puck,puck,envelope,BOUGHT,A2,0.031,,0.24,fixed (bought or esti
 M-FW05,clamp-ring,,puck,puck,real,CNC_AL,"aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting",0.526,2.7,1.42,CAD volume x density,True
 BP-59,clamp-screws,,puck,puck,real,BOUGHT,A2,0.056,,0.42,fixed (bought or estimate),True
 M-FW02,wheel,,puck,puck,real,MJF,"MJF PA12, black; printed standing on its back plate; two pieces",9.313,1.01,9.41,CAD volume x density,True
-BP-16,fan-board-screws,,puck,puck,real,BOUGHT,A2,0.278,,1.48,fixed (bought or estimate),True
+BP-16,fan-board-screws,,puck,puck,real,BOUGHT,"18-8 stainless steel (McMaster-Carr 92095A177, washer 93475A210)",0.219,,1.74,fixed (bought or estimate),True
 BP-30,thermal-pad,,puck,puck,real,CUT,"gap pad 0.5, 3 W/mK class, 150 C",0.196,2.5,0.49,CAD volume x density,True
-M-G01,head-base,,puck,puck,real,MJF,"MJF PA12, black, matte",12.637,1.01,12.76,CAD volume x density,True
+M-G01,head-base,,puck,puck,real,MJF,"MJF PA12, black, matte",12.649,1.01,12.78,CAD volume x density,True
 M-G09,latch-bolt,,puck,puck,real,MJF,"MJF PA12, black, matte",0.29,1.01,0.29,CAD volume x density,True
-M-G02,head-cap,,puck,puck,real,MJF,"MJF PA12, black, matte",8.88,1.01,8.97,CAD volume x density,True
+M-G02,head-cap,,puck,puck,real,MJF,"MJF PA12, black, matte",9.229,1.01,9.32,CAD volume x density,True
 M-G03,button,,puck,puck,real,FDM_TPU,"TPU 95A flexible filament, black (home FDM)",0.252,1.2,0.3,CAD volume x density,True
 M-G06,light-tray,,puck,puck,real,FDM_PETG,"PETG filament, white, opaque (home FDM)",1.908,1.27,2.42,CAD volume x density,True
 M-G08,window-segments,,puck,puck,real,FDM_PETG,"PETG filament, white, opaque (home FDM)",0.295,1.27,0.37,CAD volume x density,True
