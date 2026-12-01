@@ -183,14 +183,14 @@ RTV108 film in the seat at final assembly. 0.47 g.
 
 #### M-G06 light tray (SLS nylon 12, natural white, as sintered, ordered; brief 10.54 item 2; 1 + 1 spare)
 On the board's top face: hoop r 34.5-35.3 (0.8 tall between the chambers), chamber walls and end walls (1.35 deg = 0.81 at r 34.5), a
-**5.0 x 0.8 baffle** (r 36.8-37.6: 0.30 to the LED bodies and to the segments) before each of the 18 white LEDs, floor strips 0.8, four
+**5.0 x 0.8 baffle** (r 36.81-37.61: 0.30 to the LED bodies and to the segments) before each of the 18 white LEDs, floor strips 0.8, four
 countersunk lugs for the M2 screws (unchanged), and **a perforated floor sheet 0.8** inside the light ring with a window 0.4 clear round each
 of the 85 parts on the board's top face (row LP-21); the sheet in plan is opened by 0.8, so no web under 0.8 is left (row HEAD-FF6c). **112
 pads dia 2.0** whose tops stand **0.30** under the cap's plate (was 0.20; the walls and baffles end at the same z 53.30): the cap's press stop.
 Not changed, for the lead: the rim beside each countersink on the trim side (r 37.4) is about 0.46. 2.65 g.
 
 #### M-G08 window segments (SLS nylon 12, natural white, as sintered, ordered; brief 10.54 item 2; 3 used + 3 spare)
-Three identical plain bars in the cap's slots: the lit chamfer. Outer face 0.1 under the chamfer, inner face r 37.9 (0.82 wide or more
+Three identical plain bars in the cap's slots: the lit chamfer. Outer face 0.1 under the chamfer, inner face r 37.91 (0.81 wide or more
 across). The crush ribs are deleted: no fit can hold over +-0.3 on both parts. Each bar is 0.35 short of each slot end (it never binds) and is
 fixed with two dots of clear silicone adhesive from inside, which also fill the end gaps (lead to rule; row HEAD-S4). 0.08 g each.
 

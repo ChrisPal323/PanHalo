@@ -458,7 +458,7 @@ def tray_group(gdeg, leds):
     zt = OUT["tray_top_z"]                                 # brief 10.54 item 2: level with the pads (0.30 under the plate)
     z0 = 51.9 + G
     e0, e1 = OUT["end_wall_deg"]                         # brief 10.54 item 2: end walls 1.35 deg = 0.81 at r 34.5 (were 1.2 deg = 0.72)
-    b0, b1 = OUT["baffle_r"]                               # brief 10.54 item 2: baffles 0.8 (r 36.8-37.6)
+    b0, b1 = OUT["baffle_r"]                               # brief 10.54 item 2: baffles 0.8 (r 36.81-37.61)
     bh = L["baffle_half_len"]
     s0, s1 = R["r35"]["floor_strips_mm"]
     rl = L["led_r"]
@@ -668,7 +668,7 @@ def build_tray():
 def build_segment(gdeg):
     """One window segment M-G08 in its slot over the group at gdeg (even wall: the slot's real thickness, brief 10.35)."""
     c_out = L["chamfer"][0] + L["chamfer"][1] - L["seg_under_flush"] * 2 ** 0.5     # r + z of the outer face (92.26)
-    ri = OUT["seg_inner_r"]                             # brief 10.54 item 2: r 37.9 (0.30 to the 0.8 baffles)
+    ri = OUT["seg_inner_r"]                             # brief 10.54 item 2: r 37.91 (0.30 to the 0.8 baffles)
     zr = 53.5
     lo = 13.18 + 0.03
     r_l = (c_out - lo) / 2.0
@@ -807,13 +807,13 @@ def build(Pp=None):
                       shape=build_button(), density=1.2, asm_step="C5", asm_dir=(0, 0, -1), asm_with="head-cap", owner="puck", rules=dict(wall=0.55),
                       notes="Brief 10.54 item 2: outsourced. The centre is 0.55 (face 0.5 under the top and 0.15 over the switch are both fixed): under the 0.8 rule, lead to rule."))
     parts.append(Part("M-G06", "light-tray", "Light tray: laser-sintered nylon 12, natural white, on the board, hoop r 34.5-35.3, inner walls and end walls to z 53.3, a baffle 5.0 x 0.8 "
-                      "(r 36.8-37.6) before each of the 18 white LEDs (brief 10.35), floor strips 0.8, four countersunk lugs, a perforated floor sheet 0.8 with pads dia 2.0 0.3 under the plate",
+                      "(r 36.81-37.61) before each of the 18 white LEDs (brief 10.35), floor strips 0.8, four countersunk lugs, a perforated floor sheet 0.8 with pads dia 2.0 0.3 under the plate",
                       "puck", "SLS_PA12", "SLS nylon 12 (PA 2200), natural white, as sintered (no dye, no coating)",
                       shape=build_tray(), density=0.93, asm_step="C4", asm_dir=(0, 0, -1), asm_with="head-board", owner="puck", rules=dict(wall=0.8, hole=1.5, gap=0.5),
                       notes="Brief 10.54 item 2: outsourced. Floor sheet and pads: brief 10.38 item 2; its part windows are read from the board model (R4['fix']['sheet_windows'], row LP-21)."))
     segs = [build_segment(g) for g in GROUPS]
     parts.append(Part("M-G08", "window-segments", "3 window segments (identical, symmetric): laser-sintered white nylon 12 bars in the chamfer's slots, outer face 0.1 under the chamfer, "
-                      "inner face r 37.9 from z 51.9 to 53.5 (0.82 wide or more), 0.35 short of each slot end, fixed with two dots of clear silicone adhesive each", "puck", "SLS_PA12",
+                      "inner face r 37.91 from z 51.9 to 53.5 (0.81 wide or more), 0.35 short of each slot end, fixed with two dots of clear silicone adhesive each", "puck", "SLS_PA12",
                       "SLS nylon 12 (PA 2200), natural white, as sintered (no dye, no coating)",
                       shape=compound(segs), density=0.93, asm_step="C5", asm_dir=(0, 0, -1), asm_with="head-cap", owner="puck", qty=3, rules=dict(wall=0.8),
                       notes="Brief 10.54 item 2: outsourced; crush ribs deleted (no fit can hold over +-0.3 on both parts): lead to rule the adhesive."))

@@ -1,10 +1,12 @@
-HEAD-RUN  ok     this run: --follow-up (brief 10.44): NOT run: the sweep HEAD-M04/M05,  partial            limit info
+HEAD-RUN  ok     this run: --follow-up (brief 10.44, 10.54): NOT run: the sweep HEAD-M0 partial            limit info
 HEAD-M01  ok     head top z (cap)                                                       54.6               limit 54.60 +-0.01  [127.60 above the seat plane; python3 params.py: 127.60 nominal]
 HEAD-M02  ok     cap material inside r 37.70 below z 51.9 (mm3)                         0.0                limit 0
 HEAD-M03a ok     posts: base material outside r 37.40 over each post's span, the key be 0.0                limit 0  [F14: window corrected (it took in the keys)]
 HEAD-M03b ok     tray material outside r 38.20 (mm3)                                    0.0                limit 0
-HEAD-OV1  ok     overlap between head parts and with drum top, collar inserts, wires (m 0.0                limit 0  [by design: M-G01/M-G09 14.751 (tongue preload 0.4 x 5.0 x 8.0); M-G01/M-G02 3.376 (four crush lands 0.15 into the pads' faces, 10.44 item 2 and 10.46 (3.38 mm3; it was 2.17 at 0.10)); M-G02/M-G03 0.000 (button's cone press); M-G02/M-G08 0.313 (segment crush ribs 0.07 into the slot ends)]
-HEAD-F11b ok     supply wire '+' to the shroud's cheek (mm3 / smallest distance)        0.000 / 0.104      limit 0 / > 0  [the +x cheek starts at y 29.1, behind the wire's entry into J3 (10.38 item 6)]
+HEAD-OV1  ok     overlap between head parts and with drum top, collar inserts, wires (m 0.0                limit 0  [by design: M-G01/M-G09 14.751 (tongue preload 0.4 x 5.0 x 8.0); M-G01/M-G02 3.376 (four crush lands 0.15 into the pads' faces, 10.44 item 2 and 10.46 (3.38 mm3; it was 2.17 at 0.10)); M-G02/M-G03 0.000 (button's cone press)]
+HEAD-OV2  ok     overlap of head parts with every board component (mm3)                 0.0                limit 0
+HEAD-OV3  ok     overlap of head parts with the bare board (screws excepted) (mm3)      0.0                limit 0
+HEAD-F11b ok     supply wire '+' to the shroud's cheek (mm3 / smallest distance)        0.000 / 0.319      limit 0 / > 0  [the +x cheek starts at y 29.1, behind the wire's entry into J3 (10.38 item 6)]
 HEAD-M33/54.5 ok     key underside drop r 38.15 to the tip r 38.83 / cone angle (deg)       0.2475             limit 0.25 +-0.03 over 0.68 mm (20 deg)  [20.00 deg]
 HEAD-M07/54.5 ok     locked: key underside to lip top at r 38.15 (bearing band), key centre 0.0124             limit 0.00 to 0.03
 HEAD-M09k/54.5 ok     locked: cap to base round the key (smallest distance, mm)              0.0199             limit 0.00 to 0.03 (lip on key)
@@ -35,11 +37,19 @@ HEAD-F9c  ok     10.44 item 2 / F9: locked: press per land (mm3) / cap moved 0.0
 HEAD-F9d  ok     10.44 item 2: land top r - pad face r (measured, 4 lands) / interferen 0.150-0.150 / 0.00 to 0.30 / -0.15 to 0.45 limit 0.15 +-0.01 nominal (10.44 item 2; raised from 0.10 to 0.15 by brief 10.46 so that a land still touches at the worst small print)  [small end: up to 0.00 (one part) / 0.15 (both) of side play is left; large end: the first fitting shaves 0.30 / 0.45 off each land (est.)]
 HEAD-F12a ok     10.44 item 3: cap one valid solid / ribs counted at z 41 / pitch min-m 1 True / 113 / 3.00-3.00 / 24.0 / 0.400 / 0.800 / 40.00-51.00 limit 1 True / 113 / 3.00 / one gap / 0.40 / 0.80 / 40.0-51.0 (brief 10.48 item 4: 0.40 x 0.80)  [one even band all round; the 7 ribs over the port's span (81-99 deg) left out]
 HEAD-F12b ok     10.44 item 3: cap material removed by the ring (no skin thinner) / add 0.0000 / 0.0000 / 396.8 limit 0 / 0 / info  [the grooves in patches are gone (the wall is whole r 38.5-40.0 again)]
-HEAD-F12c ok     10.44 item 3: ribs to the base's foot (shadow line below, mm) / to the 1.05 / 1.30 / 1.33 limit 1.0 or more / 0.5 or more / > 0  [the plain disc dia 4 round the pinhole: row HEAD-M12e]
+HEAD-F12c ok     10.44 item 3: ribs to the base's foot (shadow line below, mm) / to the 1.05 / 1.30 / 0.90 limit 1.0 or more / 0.5 or more / > 0  [the plain disc dia 4 round the pinhole: row HEAD-M12e]
 HEAD-FF6a ok     F6: latch bolt's stop lug, radial thickness at y 0 / 1.5 / 2.4 (z 39.5 1.000 / 1.002 / 1.004 limit 1.00 or more
-HEAD-FF6b ok     F6: window segments' end ribs: their width across the 45 deg band (z e 0.474 / 6          limit 0.45 or more (the final check read 0.28) / 6
-HEAD-FF6c ok     F6: tray floor sheet: windows after joining / narrowest web between tw 124 (85 + openings and bridges) / 0.80 / 1 / 112 limit - / 0.80 or more between two holes (the final check read 0.08) / 1 / HEAD-M14 decides
+HEAD-FF6b ok     F6 / 10.54: window segments' end ribs (were 0.47 across): deleted; fac 7 / 7 / 7          limit 7 each (no ribs: brief 10.54 item 2, the hold is HEAD-S4)
+HEAD-FF6c ok     F6 / 10.54: tray floor sheet 0.8: rectangle windows after joining / na 148 / 0.80 / 1 / 112 / 0.0080 limit - / 0.80 or more / 1 / HEAD-M14 decides / under 0.01 (no web under 0.8 left: brief 10.54 item 2)  [the sheet in plan is opened by 0.8 (puck_head.sheet_polygon): every web, peninsula or wedge narrower than 0.8 is cut away by construction]
 HEAD-FF6d ok     F6: head base: material at x 4.62 to 4.64 beside the +x back fin (the  0.0                limit 0
+HEAD-S1   ok     10.54: thinnest wall between near-parallel faces (ray scan, 6 x 6 poin 0.800 / 1.570 / 0.800 / 0.550 / 0.640 / 0.800 limit 0.80 / 0.80 / 0.80 / 0.55 (exception: face 0.5 under the top and 0.15 over the switch, lead to rule) / 0.60 (flange and bead) / 0.80  [smallest gap inside a part: tray 0.005 (wedge notches where a window's straight side meets the hoop's round face), segment 99.00, cover 99.00; not seen by this scan (faces at 45 deg): the tray lugs' rim beside the countersink on the trim side r 37.4, 0.46 (not changed: lead)]
+HEAD-S2   ok     10.54: baffles: inner / outer radius at the LED at 6 deg, z 52.9 / tra 36.810 / 37.610 / 0.301 / 0.300 limit 36.81 / 37.61 (0.8 thick) / 0.30 or more / 0.30 or more  [the LED body boxes' corners reach r 36.51; 1.1 tall (allowance)]
+HEAD-S3   ok     10.54: tray top (pads, walls, baffles) z / pads / floor sheet thicknes 53.300 / 112 / 0.800 limit 53.30 (0.30 under the plate 53.6) / HEAD-M14 decides / 0.80
+HEAD-S4   ok     10.54: segment hold: end gap a end along the arc at r 38.5 (3 segments 0.350 / 0.050 / 0.650 / 0.021 limit 0.35 / 0.0 or more (never binds) / info / 0.03 (rests on the lower lip)  [no crush fit can hold over +-0.3 on both parts (0.05 to 0.65 a end); each segment is fixed with two dots of clear silicone adhesive from inside, which also fill the end gaps: lead to rule]
+HEAD-S5   ok     10.54: button click force (est.): ring 0.8 TPU 88A, r 6.0-10.8, clampe 26.3 / 0.40 / 12.1 limit info (lead to rule)  [E 85 MPa (BASF Ultrasint TPU01 data sheet, typical, search result), Poisson 0.45 (est.), switch travel 0.25 (est., UNCONFIRMED); the old 0.45 ring in 95A gave about 2.3 N]
+HEAD-S6   ok     10.54: cover: stopper to the opening's sides (measured, mm a side) / b 0.050 / 0.650; -0.25 to 0.35 / 0.35 limit 0.05 / 0.65; squeezed 0.25 at most / 0.3 or more (holds over the whole tolerance)  [TPU 88A: the 0.6 bead squeezes through the 13.2 x 7.3 opening and sits in the cap's counterbore along both ends (tapering to 0 at the top) and the bottom, where the anchor flange also holds; no bead at the top edge (nail scallop 0.55): peeled out from the top with a fingernail (force not estimated)]
+HEAD-S7   ok     10.54: cap: outer lip in front of the counterbore at x 7.0 / wall behi 0.800 / 0.800      limit 0.80 or more / 0.80 or more  [the opening as seen from outside (13.2 x 7.3, r 39.2-40.0) and the cap's outside are unchanged]
+HEAD-S8   ok     10.54: process keys: tray / segments / button / cover                  SLS_PA12 / SLS_PA12 / MJF_TPU / MJF_TPU limit SLS_PA12 / SLS_PA12 / MJF_TPU / MJF_TPU
 HEAD-M10  ok     cap placed with any key under another key's entry channel (12 placemen 36.17 / 0.0000     limit > 1 / 0  [F14: was 180 deg only, at the seat only (a key can sit in a wrong pocket at the seat: the descent is what stops it)]
 HEAD-M11  ok     bolt out: to the cap's slot / to its guide's pocket walls (smallest di 0.150 / 0.136      limit 0.13-0.17 / 0.13-0.17  [F14: measured on the pocket's walls (the lug's stop contact and the tongue's preload are rows M12f, M12h)]
 HEAD-M12a ok     bolt pushed in 1.6: to the cap (mm)                                    0.3238             limit 0.30 or more
@@ -58,34 +68,36 @@ HEAD-M27  ok     shadow line: cap's bottom edge to the foot's top (mm)          
 HEAD-M28  ok     foot thickness inside the groove (r 38.0) / under the groove (r 38.75) 2.00 / 1.50        limit 2.0 / 1.5  [F14: measured (was hard-coded)]
 HEAD-HG5  ok     HG-5 / F7: the foot's outer lip beside the groove (r from groove to 40 1.0                limit 1.0 or more  [groove r 38.5-39.0 x 0.5 (10.40 item 3)]
 HEAD-HG9  ok     HG-9: the 0.15 slits beside the floor screws' clearances (r 33.9-34.0  1.0                limit 1.00 (closed)  [key root at r 33.5]
-HEAD-M24  ok     finger room on the grip sides (0 / 180 deg) at r 36 to 39.9: foot unde 9.1459             limit 8.0 or more (brief 10.28 item 5)  [the definition's 9.5 is replaced by 10.28 item 5; the drum top (joint package) rose under the foot (10.36 and its later corrections): 9.40 at 23:40, now this value]
+HEAD-M24  ok     finger room on the grip sides (0 / 180 deg) at r 36 to 39.9: foot unde 8.4412             limit 8.0 or more (brief 10.28 item 5)  [the definition's 9.5 is replaced by 10.28 item 5; the drum top (joint package) rose under the foot (10.36 and its later corrections): 9.40 at 23:40, now this value]
 HEAD-M09  ok     locked cap to the base's rim wall all round, away from keys, bolt, por 0.3                limit 0.30 +-0.02 (as defined)  [the free sideways play is 0.00 now: the crush lands centre the cap (10.44 item 2, row HEAD-F9c)]
 HEAD-F13  ok     F13: black skirt in the shadow line at 0 deg (-33..+33): base material 40.5 / 0.260       limit > 30 / 0.2 or more
 HEAD-M13  ok     cap (plate, slots) to every top-face part (mm)                         0.5                limit 0.40 or more (L1 0.50)
-HEAD-M15  ok     F10: cap's plate to the tray's pads (unloaded gap, mm)                 0.2                limit 0.20 +-0.02  [pads 0.2 under the plate: the cap's press stop (10.38 item 2)]
-HEAD-M14  ok     F10 / 10.38 item 2 / 10.44 item 4: 30 N point load on the plate betwee 0.033 / 0.165      limit 0 or more (sag smaller than the clearance: 10.44 item 4 changes nothing)  [worst: E1-Q10 (y 21.6): free circle r 7.0 (3rd pad), sag 0.27 (continuous plate, clamped bay; 0.65 if simply supported), clearance after the pads 0.40; strip y 24-30: E1-U3 (y 26.2): free circle r 5.0 (3rd pad), sag 0.13 (continuous plate, clamped bay; 0.33 if simply supported), clearance after the pads 0.40]
+HEAD-M15  ok     F10 / 10.54: cap's plate to the tray (pads, walls, baffles; unloaded g 0.3                limit 0.30 +-0.02 (brief 10.54 item 2; was 0.20)  [pads 0.3 under the plate: the cap's press stop (10.38 item 2); the SLS tolerance is larger]
+HEAD-M14  FAILED F10 / 10.38 item 2 / 10.44 item 4: 30 N point load on the plate betwee -0.067 / 0.065     limit 0 or more (sag smaller than the clearance: 10.44 item 4 changes nothing)  [worst: E1-Q10 (y 21.6): free circle r 7.0 (3rd pad), sag 0.27 (continuous plate, clamped bay; 0.65 if simply supported), clearance after the pads 0.30; strip y 24-30: E1-U3 (y 26.2): free circle r 5.0 (3rd pad), sag 0.13 (continuous plate, clamped bay; 0.33 if simply supported), clearance after the pads 0.30]
 LP-22     ok     plate pads: count / largest gap to the nearest pad (mm)                112 / 5.19         limit > 30 / 10 or less
 LP-21     ok     the floor sheet's part windows equal the live board model's top-face p 85 / 85            limit equal  [if not: python3 puck_head.py --sheet-windows and paste into params_r4_head.py]
 HEAD-M16  ok     button pad to the switch's top (mm)                                    0.15               limit 0.15 +-0.01
 HEAD-M17  ok     button to every other top-face part, at their largest heights (+0.1 on 0.3                limit 0.30 or more (10.26 item 3)
 HEAD-M18  ok     button face below the head's top (mm)                                  0.5                limit 0.50 +-0.01
-HEAD-HG7  ok     HG-7 / F5: button's flexing ring thickness at r 5.2 / r 8.0 (mm)       0.450 / 0.450      limit 0.45 +-0.01
-HEAD-F6   ok     F6 / HG-4: button pulled up 0.3 / pushed down 0.1: overlap with the ca 1.845 / 5.429 / 0.40 / 0.30 limit > 0 / > 0 / 0.40 / 0.30  [bead's 45 deg upper flank under the plate; pull to take it out 3 to 8 N (est.)]
+HEAD-HG7  ok     HG-7 / F5 / 10.54: button's flexing ring thickness at r 6.5 / r 9.5 (m 0.800 / 0.800      limit 0.80 +-0.01 (TPU 88A, brief 10.54 item 2; was 0.45)
+HEAD-F6   ok     F6 / HG-4 / 10.54: button pulled up 0.3 / pushed down 0.1: overlap wit 1.589 / 5.429 / 0.40 / 0.56 / 0.00 limit > 0 / > 0 / 0.40 / 0.55 or more / 0.00 (no bead there)  [bead 0.4 proud, 0.6 tall at its root (z 53.0-53.6), 0.2 at its tip; none over the three transistors (it would be 0.3, under the 0.6 rule): it holds on 290 deg]
 HEAD-HG4  ok     HG-4: the cap's three snap lips are gone (cap material under the plate 0.0                limit 0
 HEAD-M19  ok     M2 screw: thread in the insert / head under the lug top z 53.2 (mm)    3.75 / 0.05        limit 3.7 +-0.1 / 0 to 0.2
 HEAD-M20  ok     nylon between each M2 insert hole and the post's flat (mm)             0.8189             limit 0.80 or more
 HEAD-M22  ok     M3 screw: thread in the insert / tip to the hole's floor (measured) (m 3.64 / 1.36        limit 3.6 or more / 1.0 or more  [F14: hole floor z 32.00 read from the drum top]
+LP-01     ok     tray (walls, baffles, floor sheet, pads) to every part on the board's  0.3008             limit 0.30 or more
+LP-02a    ok     window segments to every top-face part (mm)                            1.4008             limit 0.30 or more
 LP-02b    ok     window segments to the tray's baffles and end walls (mm)               0.3                limit 0.30 or more
 LP-03     ok     tray: one valid solid                                                  1                  limit 1
-LP-10     ok     window segments: three valid solids, held by crush ribs (overlap with  3 / 0.313          limit 3 / 0.1 to 0.4  [10.38 item 4: 0.07 press on each end, two ribs a end]
+LP-10     ok     window segments: three valid solids / overlap with the cap (mm3)       3 / 0.0000         limit 3 / 0 (brief 10.54: no crush ribs; HEAD-S4)  [held by two dots of clear silicone adhesive each (lead to rule): HEAD-S4]
 LP-07     ok     black chamfer below the band: chamfer's lower edge to where the slot s 0.5798             limit 0.5 or more
 LP-11     ok     opening to the plug body 12.35 x 6.5 seated (mm)                       0.4                limit 0.35 or more
 LP-12     ok     cover: material inside r 38.5 (mm3)                                    0.0                limit 0
 LP-13     ok     F14 / F3: shroud's window to the socket's shell: above (brow) / at the 0.050 / 0.150 / 0.150 limit 0.05 / 0.15 / 0.15 (+-0.02)  [window follows the shell's stadium (was a rectangle with open corners)]
 HEAD-HG2  ok     HG-2: base is one solid with one shell (no sealed hollow)              1 / 1              limit 1 / 1
 HEAD-HG3  ok     HG-3 / F4: base material in front of the band's back face r 37.45 unde 0.0                limit 0  [lead-in is a revolved cut]
-HEAD-HG8  ok     HG-8 / F8: cover's anchor flange thickness at x 3.0 / x 3.9 (mm) / str 0.46 / 0.46 / 0.61 limit 0.45 / 0.45 / 0.60 (+-0.03)
+HEAD-HG8  ok     HG-8 / F8 / 10.54: cover's anchor flange thickness at x 3.0 / x 3.9 (m 0.65 / 0.65 / 0.81 limit 0.64 / 0.64 / 0.80 (+-0.03; brief 10.54: 0.8, 0.6 at the least where 0.8 cannot fit: the flange)
 HEAD-HG11 ok     HG-11: cover, closed / drawn open: solids                              1 / 1              limit 1 / 1
-HEAD-F11c ok     F11c: cover to cap (overlap mm3 / smallest distance mm)                0.0000 / 0.020     limit 0 / > 0
-HEAD-MASS ok     masses (g): base / cap / bolt / button / tray / 3 segments / cover     12.78 / 9.50 / 0.29 / 0.30 / 2.41 / 0.37 / 0.16 limit info
-r4 checks head: 90 rows, 0 FAILED
+HEAD-F11c ok     F11c: cover to cap (overlap mm3 / smallest distance mm)                0.0000 / 0.030     limit 0 / > 0
+HEAD-MASS ok     masses (g): base / cap / bolt / button / tray / 3 segments / cover     12.78 / 9.49 / 0.29 / 0.47 / 2.65 / 0.25 / 0.17 limit info
+r4 checks head: 102 rows, 1 FAILED

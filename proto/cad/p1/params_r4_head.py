@@ -353,13 +353,13 @@ R4["out"] = dict(
     sheet_open=0.8,                         # the sheet in plan is "opened" by 0.8 (puck_head.sheet_polygon): no web, peninsula or wedge under 0.8 is left (the scan found 0.02 to 0.34 left by the rectangle bridges)
     pad=(2.0, 53.30, 10.0, (14.0, 33.0)),   # pad tops 0.30 under the plate's underside 53.6 (was 0.20, fix["pad"]): the process tolerance is larger
     tray_top_z=53.30,                       # inner wall, end walls and baffles end level with the pads (were 53.4 = 0.2 under the plate): they are never the stop
-    baffle_r=(36.8, 37.6),                  # baffles 0.8 (were 36.9-37.5 = 0.6): 0.30 to the LED bodies (r 36.5) and 0.30 to the segments (r 37.9)
+    baffle_r=(36.81, 37.61),                # baffles 0.8 (were 36.9-37.5 = 0.6): 0.30 to the LED bodies (their corners reach r 36.51) and 0.30 to the segments (r 37.91)
     strip_t=0.8,                            # floor strips under the baffles 0.8 thick (were 0.4)
     end_wall_deg=(35.65, 37.0),             # chamber end walls 1.35 deg wide = 0.81 at r 34.5 (were 35.8-37.0 = 0.72 at r 34.5)
     arm_t=0.8,                              # the lugs' arms to the hoop 0.8 thick (were 0.6)
     fillet_gap=0.30,                        # walls cut 0.30 under the cap's inner corner round (was 0.20)
     # segments M-G08
-    seg_inner_r=37.9,                       # inner face r 37.9 (was 37.8): 0.30 to the thicker baffles; cross-section 0.82 wide or more
+    seg_inner_r=37.91,                      # inner face r 37.91 (was 37.8): 0.30 to the thicker baffles; cross-section 0.81 wide or more
     seg_end_gap=0.35,                       # per end, along the arc at r 38.5 (was 0.03 with 0.1 crush ribs): no end fit at any print size (SLS +-0.3 and MJF +-0.3 leave 0.05 at the large end)
     seg_hold="adhesive",                    # held by two dots of clear silicone adhesive per segment, from inside (crush ribs deleted; lead to rule: HANDOVER_small_parts.md)
     # button M-G03 (TPU 88A): stiff centre r 0-6 0.55 (face 54.1 = 0.5 under the top; 0.15 over the switch: both fixed), ring r 6.0-10.8 0.8
