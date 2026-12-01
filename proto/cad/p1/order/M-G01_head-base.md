@@ -8,7 +8,7 @@ Head base (hidden but for its foot): foot dia 80 x 2.0 with a 0.5 capillary groo
 | Service | PCBWay 3D printing |
 | Process | MJF |
 | Material | HP-PA-12 |
-| Colour | black, dyed (not spray paint) |
+| Colour | black, dyed; if dyeing is not offered: natural grey (never spray paint) |
 | Finish | as printed |
 | Quantity | 2 (1 used, 1 spare: brief 10.35 item 7) |
 | Files to upload | `proto/cad/p1/out/step/P1_M-G01_head-base_r4.step` |
@@ -16,7 +16,7 @@ Head base (hidden but for its foot): foot dia 80 x 2.0 with a 0.5 capillary groo
 
 ## Remarks to paste (into PCBWay's notes field; addressed to PCBWay)
 
-> MJF, HP-PA-12, colour black by DYEING (immersion dye; please do NOT spray-paint: the fits, ribs and slits need bare nylon), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. The spring tongue (1.2 x 8 x 20) stands 0.6 from the guide block ON PURPOSE: please keep that slit open (no fused powder). The band over the USB-C socket is 0.75 thick (ruled, brief 10.31 item 9); the posts leave 0.82 of nylon beside their insert holes: please confirm you can print both. The four small lands (1.0 x 0.40) on the inner wall behind the keys press on the cap ON PURPOSE: please print them as drawn. Round r4 (R4_head rev B with the corrections of 30 Nov and 1 Dec 2026).
+> MJF, HP-PA-12 (not SLS, not a glass-filled grade), colour black by DYEING (immersion dye). If you do not dye MJF parts: deliver them in natural grey and say so in the quote. Please do NOT spray-paint in any case: the fits, ribs and slits need bare nylon. Standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. The spring tongue (1.2 x 8 x 20) stands 0.6 from the guide block ON PURPOSE: please keep that slit open (no fused powder). The band over the USB-C socket is 0.75 thick (ruled, brief 10.31 item 9); the posts leave 0.82 of nylon beside their insert holes: please confirm you can print both. The four small lands (1.0 x 0.40) on the inner wall behind the keys press on the cap ON PURPOSE: please print them as drawn. Round r4 (R4_head rev B with the corrections of 30 Nov and 1 Dec 2026).
 
 ## On arrival (by eye and ruler only; trying parts together by hand is allowed)
 

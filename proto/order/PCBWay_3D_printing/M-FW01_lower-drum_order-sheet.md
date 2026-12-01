@@ -8,7 +8,7 @@ Lower drum (r4): skirt, deck, bellmouth, ring beam, 3 claws (feet 3.0, stop bloc
 | Service | PCBWay 3D printing |
 | Process | MJF |
 | Material | HP-PA-12 |
-| Colour | black, dyed (not spray paint) |
+| Colour | black, dyed; if dyeing is not offered: natural grey (never spray paint) |
 | Finish | as printed |
 | Quantity | 2 (1 used, 1 spare) |
 | Files to upload | `P1_M-FW01_lower-drum_r4.step` |
@@ -16,7 +16,7 @@ Lower drum (r4): skirt, deck, bellmouth, ring beam, 3 claws (feet 3.0, stop bloc
 
 ## Remarks to paste (into PCBWay's notes field; addressed to PCBWay)
 
-> MJF, HP-PA-12, colour black by DYEING (immersion dye; please do NOT spray-paint: the fits, ribs and slits need bare nylon), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. The three foot top faces (inside the skirt, under the claws) are functional: no support marks, no filler, please keep them flat. Holes dia 3.5 and dia 5.6 and the pockets dia 7.0 free of powder; the small ribs inside the dia 5.6 holes are intended (crush ribs): please do not remove or sand them.
+> MJF, HP-PA-12 (not SLS, not a glass-filled grade), colour black by DYEING (immersion dye). If you do not dye MJF parts: deliver them in natural grey and say so in the quote. Please do NOT spray-paint in any case: the fits, ribs and slits need bare nylon. Standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. The three foot top faces (inside the skirt, under the claws) are functional: no support marks, no filler, please keep them flat. Holes dia 3.5 and dia 5.6 and the pockets dia 7.0 free of powder; the small ribs inside the dia 5.6 holes are intended (crush ribs): please do not remove or sand them.
 
 ## On arrival (by eye and ruler only; trying parts together by hand is allowed)
 

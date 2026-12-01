@@ -16,7 +16,7 @@ Basket: cone with 116 slots, bead arcs, key notches, turned hook band on the rim
 
 ## Remarks to paste (into PCBWay's notes field; addressed to PCBWay)
 
-> Finish: Anodized, Type II, NO bead blasting (not 'bead blast anodized'). Please do not blast: thin walls and small threads. Colour: clear. Coating 8 to 15 um. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at tap-drill size in the STEP). The attached drawing PDF states every thread, tight tolerance and masking: please read it with the STEP. Round r4 (drawing issue C, 30 Nov 2026): a hook band on the rim's outside, dia 150.60 0/-0.1, 2.0 wide (z -25.2 to -27.2), turned in the same set-up as the rim; upper edge broken 0.1, lower edge 0.2. Nothing else changes.
+> Finish: Anodized, Type II, NO bead blasting (not 'bead blast anodized'). Please do not blast: thin walls and small threads. Colour: clear. Coating: 8 to 12 um wanted; your standard film for this colour is accepted: please state its thickness in the quote. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at tap-drill size in the STEP). The attached drawing PDF states every thread, tight tolerance and masking: please read it with the STEP. Round r4 (drawing issue C, 30 Nov 2026): a hook band on the rim's outside, dia 150.60 0/-0.1, 2.0 wide (z -25.2 to -27.2), turned in the same set-up as the rim; upper edge broken 0.1, lower edge 0.2. Nothing else changes.
 
 ## On arrival (by eye and ruler only; trying parts together by hand is allowed)
 

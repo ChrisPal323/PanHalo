@@ -741,3 +741,14 @@ PCBWay offers what the design needs: HP Multi Jet Fusion nylon ("HP-PA-12"), mac
 5. **L-5, the sheet parts' cut tolerance:** +-0.2 mm is accepted for the inlet guard and the tools. The spreader plate's remark asks "outside diameter 72.4 +0 / -0.2", so that it always drops into the head base.
 6. **L-6:** the two drawing scripts are run again by the lead after the full check run, so that the drawings' title blocks name no supplier; then the order tree is synced.
 7. The filament parts stay home prints (10.31); PCBWay's FDM TPU is the ordered option for the USB cover and the button.
+
+### 10.52 PCBWay: closing rulings after the independent check `docs/r4/PCBWAY_CHECK.md` (1 December)
+
+The change of supplier is made: 44 order sheets, the order guide, the folders `order/PCBWay_3D_printing`, `PCBWay_CNC`, `PCBWay_sheet_metal`, and a PCBWay option for the boards (`pcb/PCBWAY_ORDER.md`, `order/PCBWay_PCB/`). Only strings changed in the model's files; no number and no shape. The check compared every part's line in three places and fifteen board parts by hand. Rulings on what it left:
+
+1. The order sheets' remarks now follow 10.51 (the anodised film, the cartridge frame never dyed, the sheet tolerance, the spreader plate's diameter 72.4 +0 / -0.2, "deliver in natural grey if you do not dye MJF").
+2. **The home dye for the fallback of 10.51 item 1** is a liquid dye for synthetic fibres in its black shade (for example Rit DyeMore "Graphite"), used hot, just under the boil. It is UNCONFIRMED for these parts, and near-boiling water can change the shape of large thin nylon parts: the practice block is dyed first, then one small part; if a fit changes, the parts stay grey. The founder may equally order only the black nylon parts from a supplier that dyes MJF black as standard: the sheets' data are the same.
+3. Plain "POM" is accepted for the nozzle ring if PCBWay's form has no "POM-C".
+4. **The boards:** the PCBWay option is accepted as an option. Parts that PCBWay offers as equivalents are allowed only for resistors and capacitors of the same value, tolerance, size and voltage; never for a chip, an LED, a connector, the switch or an inductor. The fan board's print is white. The JLCPCB package stays the alternative that was checked in round r3.
+5. Open in R14's rules table (largest part for machining and sheet; the inlet guard's webs against PCBWay's hole-to-edge rule): they go to PCBWay as questions with the quote (order guide, "Questions to PCBWay"); the guard's webs and the 329 mm rings are the two places to look at in PCBWay's answer.
+6. Everything about PCBWay was read in search results; its pages could not be opened from the design machine. The first thing the founder does is open PCBWay's forms and compare the named processes, materials and finishes with the order guide (VERIFICATION, list G).

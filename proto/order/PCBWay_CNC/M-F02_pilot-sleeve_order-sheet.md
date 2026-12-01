@@ -16,7 +16,7 @@ Pilot sleeve (r4, turned): bore dia 72.60 +0.05/0, flange with a 0.8 rim, 3 notc
 
 ## Remarks to paste (into PCBWay's notes field; addressed to PCBWay)
 
-> Finish: Anodized, Type II, NO bead blasting (not 'bead blast anodized'). Please do not blast: thin walls and small threads. Colour: black. Coating 8 to 15 um. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at tap-drill size in the STEP). The attached drawing PDF states every thread, tight tolerance and masking: please read it with the STEP. Bore dia 72.60 +0.05/0 Ra 1.6, dimensions after anodising, concentric with the flange within 0.05; walls 0.80 (skirt over the bore and the rim): please confirm you can hold them. Three notches 6.6 wide to r 38.0 with R1.0 inside corners. Two ordered.
+> Finish: Anodized, Type II, NO bead blasting (not 'bead blast anodized'). Please do not blast: thin walls and small threads. Colour: black. Coating: 8 to 12 um wanted; your standard film for this colour is accepted: please state its thickness in the quote. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at tap-drill size in the STEP). The attached drawing PDF states every thread, tight tolerance and masking: please read it with the STEP. Bore dia 72.60 +0.05/0 Ra 1.6, dimensions after anodising, concentric with the flange within 0.05; walls 0.80 (skirt over the bore and the rim): please confirm you can hold them. Three notches 6.6 wide to r 38.0 with R1.0 inside corners. Two ordered.
 
 ## On arrival (by eye and ruler only; trying parts together by hand is allowed)
 

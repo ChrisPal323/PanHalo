@@ -8,7 +8,7 @@ Replacement filter cartridge frame: ring with flange, lip ribs, three webs and s
 | Service | PCBWay 3D printing |
 | Process | MJF |
 | Material | HP-PA-12 (never the glass-filled 'HP PA12 40% GF') |
-| Colour | natural grey, UNDYED, not painted (black accepted only if dyed, not painted, and no natural is offered) |
+| Colour | natural grey, UNDYED, not painted |
 | Finish | as printed |
 | Quantity | 4 (3 cartridges + 1 to practise on) |
 | Files to upload | `proto/cad/p1/out/step/P1_M-C10_cartridge-frame_r4.step` |

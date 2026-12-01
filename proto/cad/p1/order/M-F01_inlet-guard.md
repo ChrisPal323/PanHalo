@@ -16,7 +16,7 @@ Inlet guard dia 73.3 x 0.5 with 511 holes dia 2.4.
 
 ## Remarks to paste (into PCBWay's notes field; addressed to PCBWay)
 
-> Laser cut to +-0.1, deburr all edges. Flat part, no countersinks, no bends. Material and thickness as listed.
+> Laser cut to +-0.1 if you can hold it (+-0.2 is accepted), deburr all edges. Flat part, no countersinks, no bends. Material and thickness as listed.
 
 ## On arrival (by eye and ruler only; trying parts together by hand is allowed)
 

@@ -7,7 +7,7 @@ Nozzle ring 2.0 mm, acetal, 12 ribs.
 | Revision | r3 (unchanged in r4; changed in release r3 of 29 Nov 2026: rib ends on the crest radius r 75.5): the same r3 files |
 | Service | PCBWay CNC machining |
 | Process | CNC turning and milling (plastic) |
-| Material | POM-C (acetal copolymer) |
+| Material | POM-C (acetal copolymer); plain 'POM' is accepted if the form has no POM-C |
 | Colour | black (or natural) |
 | Finish | as machined (no finish) |
 | Quantity | 2 (1 used, 1 spare) |

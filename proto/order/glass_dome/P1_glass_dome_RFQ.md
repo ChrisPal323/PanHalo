@@ -12,7 +12,7 @@ Revision 4, 28 November 2026 (the lower lid's closing check). For the founder to
 - Send the same request to **three factories** on the same day (R4 names Chaozhou Shixing, Meanco Glass and a silicone-rim lid maker such as Fujian Master Xiao), through the "contact supplier" form of each storefront. Give no personal details beyond what the form needs.
 - We ask for 3.0 or 3.2 mm glass first. 4.0 mm is accepted (the lid is then about 137 g heavier than with 3.2 mm). **5 mm cannot be used.**
 - If a factory wants to use a mould it already has, **it must send the mould's section first; nothing is made before the lead engineer has checked it and you have confirmed in writing.** The text tells the factory our rule (every height within 1.5 mm of our table, the slope at the hole within 0.5 degree), so that it does not offer a mould that cannot work.
-- **Gate for the JLC order:** do not order any machined part that follows the dome's shape before a factory has confirmed the section in writing (list at the end).
+- **Gate for the made parts' order (PCBWay):** do not order any machined part that follows the dome's shape before a factory has confirmed the section in writing (list at the end).
 
 ## The text to send (identical to `P1_glass_dome_request.txt`)
 

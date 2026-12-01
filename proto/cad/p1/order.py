@@ -18,12 +18,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "order")
 
 REMARK_AL = ("Finish: Anodized, Type II, NO bead blasting (not 'bead blast anodized'). Please do not blast: thin walls and small threads. Colour: %s. "
-             "Coating 8 to 15 um. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at "
+             "Coating: 8 to 12 um wanted; your standard film for this colour is accepted: please state its thickness in the quote. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at "
              "tap-drill size in the STEP). The attached drawing PDF states every thread, tight tolerance and masking: please read it with the STEP.")
-REMARK_MJF = ("MJF, HP-PA-12, colour black by DYEING (immersion dye; please do NOT spray-paint: the fits, ribs and slits need bare nylon), "
-              "standard finish as printed (no polishing, no painting). "
+REMARK_MJF = ("MJF, HP-PA-12 (not SLS, not a glass-filled grade), colour black by DYEING (immersion dye). If you do not dye MJF parts: deliver them in natural grey "
+              "and say so in the quote. Please do NOT spray-paint in any case: the fits, ribs and slits need bare nylon. "
+              "Standard finish as printed (no polishing, no painting). "
               "Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps.")
-REMARK_SHEET = "Laser cut to +-0.1, deburr all edges. Flat part, no countersinks, no bends%s. Material and thickness as listed."
+REMARK_SHEET = "Laser cut to +-0.1 if you can hold it (+-0.2 is accepted), deburr all edges. Flat part, no countersinks, no bends%s. Material and thickness as listed."
 REMARK_SS = ("Stainless steel 304 (SUS304), no finish (as machined, clean, deburred; no plating, no blasting). Untoleranced sizes ISO "
              "2768-m; length +-0.05 as drawn. Plain bore, no thread.")
 GATE_MOTOR = ("Order only after the motors have arrived and passed the ruler check of the order guide (base holes 12 mm apart across a diagonal "
@@ -34,7 +35,7 @@ GATE_G3 = "Order only after a pan-lid factory has confirmed the dome's section i
 
 PRINT3D, CNC, SHEET, GLASS = "PCBWay 3D printing", "PCBWay CNC machining", "PCBWay sheet metal", "pan-lid glass factory (quote request)"
 FIN_AL = "Anodized, Type II, NO bead blasting (not 'bead blast anodized')"
-BLACK_PA12 = "black, dyed (not spray paint)"
+BLACK_PA12 = "black, dyed; if dyeing is not offered: natural grey (never spray paint)"
 CONFIRM = {   # how the PCBWay words of a sheet were confirmed (proto/research/R14_pcbway.md)
     PRINT3D: "PCBWay's page words (MJF, HP-PA-12, FDM, TPU) read in search results, pages not opened; the order form not seen: UNCONFIRMED "
              "(proto/research/R14_pcbway.md). A dyed black for MJF was NOT seen on PCBWay's pages (only 'dark black (spray paint)'): "
@@ -127,7 +128,7 @@ PARTS = [
       "black on black they hardly show through the glass.", "Ruler: skirt about 146 across.",
       "Look (r4): a narrow bright-edged bevel all round the chimney's top outer edge (the drum's pilot sleeve finds it).",
       "Try: the chimney slides into the hub's well; in the bare nut the ears drop into the detent and the three lines meet the nut's three notches."], GATE_G3),
-    ("M-C02", "nozzle-ring", "Nozzle ring 2.0 mm, acetal, 12 ribs", CNC, "CNC turning and milling (plastic)", "POM-C (acetal copolymer)",
+    ("M-C02", "nozzle-ring", "Nozzle ring 2.0 mm, acetal, 12 ribs", CNC, "CNC turning and milling (plastic)", "POM-C (acetal copolymer); plain 'POM' is accepted if the form has no POM-C",
      "black (or natural)", "as machined (no finish)", 2, ["out/step/P1_M-C02_nozzle-ring_r2.step", "drawings/P1_M-C02_nozzle-ring_r2.pdf"],
      "Material POM-C (acetal copolymer). Rib height above the lip crest 2.00 +-0.05 on all 12 ribs: please include it in an inspection report if "
      "you offer one. Thin section, intended: the lip's root is 1.13 mm thick (the nose tip thinner); the nose is the nozzle's exit edge: machine it as "
@@ -142,7 +143,7 @@ PARTS = [
      ["Look: 116 slots all open and even; three bead arcs; three key notches; a narrow raised band round the outside of the rim, 3 mm under its top.",
       "Ruler: about 149 across (151 over the band).", "Try: a fingernail catches under the band's upper edge."], ""),
     ("M-C10", "cartridge-frame", "Replacement filter cartridge frame: ring with flange, lip ribs, three webs and spokes, cup with floor grid, two hook tabs",
-     PRINT3D, "MJF", "HP-PA-12 (never the glass-filled 'HP PA12 40% GF')", "natural grey, UNDYED, not painted (black accepted only if dyed, not painted, and no natural is offered)", "as printed", 4,
+     PRINT3D, "MJF", "HP-PA-12 (never the glass-filled 'HP PA12 40% GF')", "natural grey, UNDYED, not painted", "as printed", 4,
      ["out/step/P1_M-C10_cartridge-frame_r2.step"],
      "MJF HP-PA-12, natural grey, NOT dyed and NOT painted (it is near food; brief 10.29 item 10); standard finish as printed (no polishing, no painting, no coating). "
      "Keep every slot and opening open as modelled (cup floor grid, notches, the 0.9 lip groove); do not add drain holes. Tolerance +-0.3 as standard "
@@ -295,7 +296,7 @@ PARTS = [
      ["Look: every hole cut through, no slag; flat on the table.", "Ruler: about 73 across."], ""),
     ("M-G05", "spreader-plate", "Spreader plate: a strip 34.8 wide of a dia 72.4 disc, 0.5 thick, cut back to x -30.5 at the latch bolt's guide, "
      "with two end-stop notches", SHEET, "Laser cutting", "Aluminum 5052, 0.5 mm", "none (bare metal)", "deburred (write it in the remarks)", 2,
-     ["drawings/P1_M-G05_spreader-plate_r2.dxf", "drawings/P1_M-G05_spreader-plate_r2.pdf"], REMARK_SHEET % "" + " Drawing issue C (round r4, 30 Nov 2026).",
+     ["drawings/P1_M-G05_spreader-plate_r2.dxf", "drawings/P1_M-G05_spreader-plate_r2.pdf"], REMARK_SHEET % "" + " Outside diameter 72.4 +0 / -0.2 (it must drop into a dia 72.8 pocket). Drawing issue C (round r4, 30 Nov 2026).",
      ["Look: flat; the notches clean, corners rounded; one end cut straight across where the bolt's guide stands.",
       "Try: it drops between the head base's pocket ribs, the notches round the end stops, the straight end clear of the bolt's guide."], ""),
 ]

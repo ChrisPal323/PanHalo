@@ -8,7 +8,7 @@ Head cap: the whole visible head: top plate with the button's conical hole, 45 d
 | Service | PCBWay 3D printing |
 | Process | MJF |
 | Material | HP-PA-12 |
-| Colour | black, dyed (not spray paint) |
+| Colour | black, dyed; if dyeing is not offered: natural grey (never spray paint) |
 | Finish | as printed |
 | Quantity | 2 (1 used, 1 spare) |
 | Files to upload | `proto/cad/p1/out/step/P1_M-G02_head-cap_r4.step` |
@@ -17,7 +17,7 @@ Head cap: the whole visible head: top plate with the button's conical hole, 45 d
 
 ## Remarks to paste (into PCBWay's notes field; addressed to PCBWay)
 
-> MJF, HP-PA-12, colour black by DYEING (immersion dye; please do NOT spray-paint: the fits, ribs and slits need bare nylon), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. The skin outside the four pockets and the bolt's slot is 0.8 thick ON PURPOSE (brief 10.31 item 1): please confirm you can print it. Keep the three window slots and the dia 2.0 pinhole open and the 113 grip ribs whole (0.40 mm proud, 0.80 wide: please confirm they come out crisp, not faint). The top face, the chamfer and the side wall are the product's face: please do not make them the down-skin. Round r4 (30 Nov 2026).
+> MJF, HP-PA-12 (not SLS, not a glass-filled grade), colour black by DYEING (immersion dye). If you do not dye MJF parts: deliver them in natural grey and say so in the quote. Please do NOT spray-paint in any case: the fits, ribs and slits need bare nylon. Standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. The skin outside the four pockets and the bolt's slot is 0.8 thick ON PURPOSE (brief 10.31 item 1): please confirm you can print it. Keep the three window slots and the dia 2.0 pinhole open and the 113 grip ribs whole (0.40 mm proud, 0.80 wide: please confirm they come out crisp, not faint). The top face, the chamfer and the side wall are the product's face: please do not make them the down-skin. Round r4 (30 Nov 2026).
 
 ## On arrival (by eye and ruler only; trying parts together by hand is allowed)
 

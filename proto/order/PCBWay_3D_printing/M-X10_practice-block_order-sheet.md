@@ -8,7 +8,7 @@ Practice block (r4, new): 20 x 15 x 10 with 2 M3 and 2 M2 insert holes and a plu
 | Service | PCBWay 3D printing |
 | Process | MJF |
 | Material | HP-PA-12 |
-| Colour | black, dyed (not spray paint) |
+| Colour | black, dyed; if dyeing is not offered: natural grey (never spray paint) |
 | Finish | as printed |
 | Quantity | 2 (practice blocks: both are used up in practice) |
 | Files to upload | `P1_M-X10_practice-block_r4.step` |
@@ -16,7 +16,7 @@ Practice block (r4, new): 20 x 15 x 10 with 2 M3 and 2 M2 insert holes and a plu
 
 ## Remarks to paste (into PCBWay's notes field; addressed to PCBWay)
 
-> MJF, HP-PA-12, colour black by DYEING (immersion dye; please do NOT spray-paint: the fits, ribs and slits need bare nylon), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. Print with the drum parts; holes free of powder.
+> MJF, HP-PA-12 (not SLS, not a glass-filled grade), colour black by DYEING (immersion dye). If you do not dye MJF parts: deliver them in natural grey and say so in the quote. Please do NOT spray-paint in any case: the fits, ribs and slits need bare nylon. Standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. Print with the drum parts; holes free of powder.
 
 ## On arrival (by eye and ruler only; trying parts together by hand is allowed)
 

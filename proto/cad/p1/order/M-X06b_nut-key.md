@@ -16,7 +16,7 @@ Nut key (one bend 50 deg) (assembly aid).
 
 ## Remarks to paste (into PCBWay's notes field; addressed to PCBWay)
 
-> Laser cut to +-0.1, deburr all edges. Flat part, no countersinks, no bends, except M-X06b: one bend of 50 deg at the disc's edge, inside radius 2.0 (please bend it: the assembly needs no vice). Material and thickness as listed.
+> Laser cut to +-0.1 if you can hold it (+-0.2 is accepted), deburr all edges. Flat part, no countersinks, no bends, except M-X06b: one bend of 50 deg at the disc's edge, inside radius 2.0 (please bend it: the assembly needs no vice). Material and thickness as listed.
 
 ## On arrival (by eye and ruler only; trying parts together by hand is allowed)
 

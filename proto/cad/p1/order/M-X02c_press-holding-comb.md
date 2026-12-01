@@ -8,7 +8,7 @@ Pleating press, holding comb for the cartridge frame M-C10 (r4: ring on the flan
 | Service | PCBWay 3D printing |
 | Process | MJF |
 | Material | HP-PA-12 |
-| Colour | black, dyed (not spray paint) |
+| Colour | black, dyed; if dyeing is not offered: natural grey (never spray paint) |
 | Finish | as printed |
 | Quantity | 1 (1 used, 0 spare) |
 | Files to upload | `proto/cad/p1/out/step/P1_M-X02c_press-holding-comb_r4.step` |
@@ -16,7 +16,7 @@ Pleating press, holding comb for the cartridge frame M-C10 (r4: ring on the flan
 
 ## Remarks to paste (into PCBWay's notes field; addressed to PCBWay)
 
-> MJF, HP-PA-12, colour black by DYEING (immersion dye; please do NOT spray-paint: the fits, ribs and slits need bare nylon), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps.
+> MJF, HP-PA-12 (not SLS, not a glass-filled grade), colour black by DYEING (immersion dye). If you do not dye MJF parts: deliver them in natural grey and say so in the quote. Please do NOT spray-paint in any case: the fits, ribs and slits need bare nylon. Standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps.
 
 ## On arrival (by eye and ruler only; trying parts together by hand is allowed)
 

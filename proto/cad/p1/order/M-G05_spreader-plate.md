@@ -16,7 +16,7 @@ Spreader plate: a strip 34.8 wide of a dia 72.4 disc, 0.5 thick, cut back to x -
 
 ## Remarks to paste (into PCBWay's notes field; addressed to PCBWay)
 
-> Laser cut to +-0.1, deburr all edges. Flat part, no countersinks, no bends. Material and thickness as listed. Drawing issue C (round r4, 30 Nov 2026).
+> Laser cut to +-0.1 if you can hold it (+-0.2 is accepted), deburr all edges. Flat part, no countersinks, no bends. Material and thickness as listed. Outside diameter 72.4 +0 / -0.2 (it must drop into a dia 72.8 pocket). Drawing issue C (round r4, 30 Nov 2026).
 
 ## On arrival (by eye and ruler only; trying parts together by hand is allowed)
 

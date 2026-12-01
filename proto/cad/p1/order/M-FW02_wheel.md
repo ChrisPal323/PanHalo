@@ -8,7 +8,7 @@ Fan wheel: 11 backward-curved blades with shroud.
 | Service | PCBWay 3D printing |
 | Process | MJF |
 | Material | HP-PA-12 |
-| Colour | black, dyed (not spray paint) |
+| Colour | black, dyed; if dyeing is not offered: natural grey (never spray paint) |
 | Finish | as printed (printed on its back plate) |
 | Quantity | 2 (1 used, 1 spare) |
 | Files to upload | `proto/cad/p1/out/step/P1_M-FW02_wheel_r3.step` |
@@ -17,7 +17,7 @@ Fan wheel: 11 backward-curved blades with shroud.
 
 ## Remarks to paste (into PCBWay's notes field; addressed to PCBWay)
 
-> MJF, HP-PA-12, colour black by DYEING (immersion dye; please do NOT spray-paint: the fits, ribs and slits need bare nylon), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. Print standing on its back plate. Thin blades 1.2: please do not remove or thicken.
+> MJF, HP-PA-12 (not SLS, not a glass-filled grade), colour black by DYEING (immersion dye). If you do not dye MJF parts: deliver them in natural grey and say so in the quote. Please do NOT spray-paint in any case: the fits, ribs and slits need bare nylon. Standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. Print standing on its back plate. Thin blades 1.2: please do not remove or thicken.
 
 ## On arrival (by eye and ruler only; trying parts together by hand is allowed)
 
