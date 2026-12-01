@@ -39,7 +39,7 @@ def _issue(pn, name):
     if r == "r4":
         return "release r4 (part changed or new in r4), drawing issue C"
     return "release r4 (part unchanged since %s), drawing issue %s" % (r, "B" if r == "r3" else "A")
-REMARK_AL = "Anodise only (Type II), NO bead blasting. Please do not blast: thin walls and small threads. Colour: %s. Coating 8 to 15 um."
+REMARK_AL = "Anodise only (Type II), NO bead blasting. Please do not blast: thin walls and small threads. Colour: %s. Coating 8 to 12 um wanted; the shop's standard film for the colour is accepted."
 GENERAL = ["Units mm. Sizes without a tolerance: ISO 2768-m. Break every outside edge 0.2 to 0.3; inside corners R0.5 unless stated. Where a "
            "cutter's own radius decides a corner (deep pockets, undercut slots), that radius is in the STEP file and in the table.",
            "The STEP file is the geometry; this drawing adds tolerances, threads, finish and inspection.",

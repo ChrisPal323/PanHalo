@@ -72,7 +72,7 @@ a lit white chamfer that shows the speed and the battery, USB-C charging.
 8. **Keep it clean:** [guide/CLEANING.md](guide/CLEANING.md).
 9. **Firmware** (to be written): [firmware/REQUIREMENTS_r4.md](firmware/REQUIREMENTS_r4.md).
 
-## Status (1 December 2026, release r4)
+## Status (1 December 2026, release r4; last export 07:34 UTC)
 
 **Finished, in the 3D model and on paper:**
 - Every part of your notes is designed, modelled, checked by an engineer who did not design it, and corrected: the rim,
@@ -86,7 +86,7 @@ a lit white chamfer that shows the speed and the battery, USB-C charging.
 - A final independent check of the release as you receive it (`docs/r4/FINAL_CHECK.md`) and its corrections
   (`docs/r4/FINAL_CORRECTIONS.md`). The release note is `docs/r4/RELEASE_r4.md`.
 
-**The model's own checks:** after the last change, the quick whole-model run passes (185 rows, none failing) and so do the packages' own rows (cartridge 80, twist-lock 82 in its quick mode, head 90 in its follow-up mode; rim and boards unchanged since their runs). The full run (interference of every pair of parts, the turning sweeps, the ray tests; about 70 minutes) was started on the final model at 04:12 UTC on 1 December; its result is in `cad/p1/out/checks_p1.txt` and at the top of `PROGRESS.md`.
+**The model's own checks:** the first complete run of every check on the finished model (1,044 rows, 110 minutes, 1 December) passed 1,033 rows: no two parts overlap anywhere, the twist-lock and the cartridge go on and come off on their paths, the air sections, the height and the wall rules hold. The 11 rows that failed were each looked into (`docs/r4/FULL_CHECKS_r4.md`): nine were check rows that did not yet know the new parts or measured the wrong place, one is the rim's designed figure, and one was real but only in the drawn wiring (two wire ends and a plug a few tenths of a millimetre out of place: corrected). Those rows were run again and pass (69 rows from a fresh build, none failing, and again no overlap between any pair of parts). The whole 110-minute run was not repeated after these corrections.
 
 **Not done:**
 - **Nothing of r4 has been built.** Every check is a check on the 3D model or a calculation.

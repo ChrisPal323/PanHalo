@@ -66,7 +66,7 @@ BP-16,collar-screws,,puck,puck,real,BOUGHT,18-8 stainless steel,0.541,,4.29,fixe
 BP-71,post-inserts,,puck,puck,real,BOUGHT,brass (McMaster-Carr 94459A120),0.13,,1.11,fixed (bought or estimate),True
 BP-59,tray-screws,,puck,puck,real,BOUGHT,18-8 stainless steel,0.095,,0.75,fixed (bought or estimate),True
 BP-54,head-cable,,board,puck,envelope,BOUGHT,"Molex 15134 class, 28 AWG",0.205,,1.2,fixed (bought or estimate),True
-BP-55,supply-wires,,board,puck,envelope,BOUGHT,22 AWG silicone wire,0.089,,1.4,fixed (bought or estimate),True
+BP-55,supply-wires,,board,puck,envelope,BOUGHT,22 AWG silicone wire,0.082,,1.4,fixed (bought or estimate),True
 BP-52,pack-wires,,puck,puck,envelope,BOUGHT,pack wires,0.11,,0.0,fixed (bought or estimate),True
 BP-55,J3-wire-link,,board,puck,envelope,BOUGHT,22 AWG silicone wire,0.027,,0.15,fixed (bought or estimate),True
 M-E02,fan-board,,board,board,real,PCB,"FR-4 TG170 1.0, 4 layers, ENIG, green mask",4.069,,11.1,fixed (bought or estimate),True

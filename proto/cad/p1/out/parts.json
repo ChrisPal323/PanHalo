@@ -1649,7 +1649,7 @@
   "process": "BOUGHT",
   "material": "22 AWG silicone wire",
   "bought": true,
-  "volume_cm3": 0.089,
+  "volume_cm3": 0.082,
   "density": null,
   "mass_g": 1.4,
   "basis": "fixed (bought or estimate)",

@@ -265,7 +265,7 @@
    "solids": 1,
    "volume": 6168.125,
    "pn": "M-C02",
-   "material": "acetal copolymer POM-C (JLCCNC), black",
+   "material": "acetal copolymer POM-C (machined), black",
    "ok": true
   },
   {
@@ -297,7 +297,7 @@
    "solids": 1,
    "volume": 15249.187,
    "pn": "M-C10",
-   "material": "PA12 (JLC3DP MJF), natural grey, undyed",
+   "material": "PA12 (MJF), natural grey, undyed",
    "ok": true
   },
   {
@@ -313,7 +313,7 @@
    "solids": 1,
    "volume": 732.627,
    "pn": "M-C11",
-   "material": "PA12 (JLC3DP MJF), natural grey, undyed",
+   "material": "PA12 (MJF), natural grey, undyed",
    "ok": true
   },
   {
@@ -1095,7 +1095,7 @@
     1.0
    ],
    "solids": 5,
-   "volume": 204.529,
+   "volume": 205.362,
    "pn": "BP-54",
    "material": "Molex 15134 class, 28 AWG",
    "ok": true
@@ -1111,7 +1111,7 @@
     1.0
    ],
    "solids": 8,
-   "volume": 89.227,
+   "volume": 81.94,
    "pn": "BP-55",
    "material": "22 AWG silicone wire",
    "ok": true
@@ -4062,5 +4062,5 @@
   }
  ],
  "problems": [],
- "read_s": 19.2
+ "read_s": 20.8
 }

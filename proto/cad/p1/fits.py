@@ -40,7 +40,7 @@ PROCESS = {
                       "ISO 2768-m untoleranced; +-0.05 routine on the drawing, +-0.02 best", 0.1, 0.2, 1.0, (950.0, 560.0, 120.0),
                       "inside corners >= R0.5; tapped holes modelled at tap-drill size and stated on a 2D drawing; M2 is below the M2.5-M6 "
                       "range the first machining shop's pages gave (R9): ask in the quote, fall-back dia 2.4 through + M2 nut (arch 9.2 U-12); threads and H7 bores "
-                      "masked before anodising; write 'Type II, 8 to 15 um, NO bead blasting' (the first machining shop blasted by default; ask)",
+                      "masked before anodising; write 'Type II, 8 to 12 um wanted (the shop's standard film is accepted), NO bead blasting' (the first machining shop blasted by default; ask)",
                       "R1 6.3; R9 1; brief 10.8 item 4; arch 2.2"),
     "CNC_PLASTIC": Process("CNC_PLASTIC", "machined plastic: polycarbonate, POM-C acetal (machining shop), PEEK (a specialist shop)",
                            1.5, 1.0, 0.1, "ISO 2768-m; +-0.05 on the drawing", 0.1, 0.2, 1.0, (950.0, 560.0, 120.0),

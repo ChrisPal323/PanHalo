@@ -5,7 +5,9 @@ Release r4 is the whole CadQuery model of prototype P1 (`proto/cad/p1`) after ro
 five packages (cartridge, rim, joint, head, boards) and exported. This page says what is in it, what was checked and how, and
 what is still open. Numbers are from the model's files; estimates say "(est.)"; facts nobody has confirmed say UNCONFIRMED.
 
-## 0. State of the release (1 December, 03:46 UTC)
+## 0. State of the release (1 December; last export 07:34 UTC)
+
+- **Added 07:40 UTC:** after the export of 03:46 two things happened. (1) The first complete run of `python3 checks.py` (110 min): 1,044 rows, 1,033 ok, 11 failed; each failed row is explained and closed in `FULL_CHECKS_r4.md` (nine stale or faulty rows, one ruled figure, one fault in the wiring model `harness.py`, corrected); the corrected rows pass from a fresh build (69 rows, 0 failed; every pair of parts: no overlap). The full run was not repeated after that. (2) The made parts' supplier changed to PCBWay (brief 10.50 to 10.52; `research/R14_pcbway.md`; `docs/r4/PCBWAY_CHECK.md`): strings only. The assembly was exported again at 07:34 (253 parts read back, 0 problems; zip 12,562,358 bytes; 1,456 g); the drawings were made again (no supplier in the title blocks; anodise note and the spreader plate's diameter as ruled in 10.51) and the order tree synced (none missing, none stale). The figures below are those of the 03:46 export; they did not change except for the zip's size and the wiring model.
 
 - Every package is finished and closed (rim, boards, cartridge 10.41, joint 10.42, head 10.46). The final independent check
   (`FINAL_CHECK.md`: 3 MAJOR, 11 MINOR) was ruled (brief 10.48, 10.49) and corrected (`FINAL_CORRECTIONS.md`): the drum's foot edge

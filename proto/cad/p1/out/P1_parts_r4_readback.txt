@@ -1,4 +1,4 @@
-Read-back of every single-part STEP in out/step/ (OCCT STEP reader, BRepCheck_Analyzer on every solid), 2026-12-01 03:46
+Read-back of every single-part STEP in out/step/ (OCCT STEP reader, BRepCheck_Analyzer on every solid), 2026-12-01 07:33
 file                                                              solids  valid   volume model    volume read  check
 P1_M-D01_glass-dome_r2.step                                            1      1     211194.335     211194.335  ok
 P1_M-D02_seat-ring_r4.step                                             1      1      68572.175      68571.898  ok
@@ -66,8 +66,8 @@ P1_BP-57_floor-washers_r2.step                                         4      4 
 P1_BP-16_collar-screws_r4.step                                         8      8        540.915        540.915  ok
 P1_BP-71_post-inserts_r4.step                                          4      4        130.339        130.339  ok
 P1_BP-59_tray-screws_r4.step                                           4      4         95.046         95.046  ok
-P1_BP-54_head-cable_r2.step                                            5      5        204.529        204.529  ok
-P1_BP-55_supply-wires_r2.step                                          8      8         89.227         89.227  ok
+P1_BP-54_head-cable_r2.step                                            5      5        205.362        205.362  ok
+P1_BP-55_supply-wires_r2.step                                          8      8         81.940         81.940  ok
 P1_BP-52_pack-wires_r2.step                                           11     11        110.307        110.307  ok
 P1_BP-55_J3-wire-link_r2.step                                          5      5         27.043         27.043  ok
 P1_M-E02_fan-board_r4.step                                           344    344       4068.831       4068.831  ok
