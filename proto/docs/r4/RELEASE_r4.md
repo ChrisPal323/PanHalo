@@ -18,6 +18,12 @@ what is still open. Numbers are from the model's files; estimates say "(est.)"; 
 
 ## 1. The numbers of the release
 
+**Re-export by the lead at 01:36** (after the head's follow-up, brief 10.46, the 10.42 drum and the 10.45 fan-board screws), with
+the scripts of this release: 89 part STEPs read back 89 ok (every solid valid); assembly STEP 70.4 MB, read back with the XCAF
+reader, 253 parts ok, only the glass see-through; zip **12.6 MB**; mass 1,456 g; 9 McMaster numbers in `out/fasteners_r4.csv`
+(`out/P1_assembly_r4_readback.txt`, `out/P1_parts_r4_readback.txt` at 01:36). The table below is the integration's own export of
+00:44 to 00:48 (head before its follow-up); its method is the same.
+
 | What | Value | How it was found |
 |---|---|---|
 | Parts in the assembly | **73** records (32 made, 41 bought), plus 16 variants and tools (spares, home-print tools, the open USB cover) | `assembly.py` build; `out/parts.json` |
@@ -54,6 +60,10 @@ release are those of the lead's re-run** after the head's follow-up (brief 10.46
 once this job and the order job have finished), because the head, the drum (10.42) and the fan-board screws (10.45) changed after
 this export. Changes made to `checks.py` after 00:39 (rulings of 10.45: BP families as information, clamp screws under 10.23 item 4,
 the cap's 0.55 lips accepted) are in that re-run, not in this one.
+
+**What happened to this run:** it was still running at 01:51 (72 minutes; the CPUs were shared with the export, the pictures and
+other jobs) when the lead's re-run on the closed model started (01:44). It was stopped unfinished, because its model was out of date
+and it would only have slowed the run of record. Its result is therefore not reported; no row of it was read.
 
 Brief 10.46 item 2 asks the release's full check to re-run the head's turning-on sweep and the port's ray test: they are rows
 HEAD-M04 / M05 and LP-16 of `r4_checks_head.run()` in its full form, which `python3 checks.py` calls (section 11).
