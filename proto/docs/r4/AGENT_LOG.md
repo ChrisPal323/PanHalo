@@ -222,3 +222,4 @@
 - 00:00 I-model integration: fits.PROCESS FDM/FDM_PETG/FDM_TPU, part_style r4 rows (fastener colour from bought/fasteners.py, McMaster number in every fastener set's name), revision.py r4 tables, export.py r4 names + single-part read-back, .gitignore; next: checks.py wiring of the r4 check modules
 - 00:00 F-head corrections and documents: documents done (PARTS_PUCK head section, INTERFACES Round r4: head, order rows M-G01/G09/G02/G03/G06/G08/G07/G05 and home-print notes, M-G05 drawing issue C, hand-over section 9); full check run running; next: results into the hand-over, STATUS
 - 00:02 I-guides founder's guides: ASSEMBLY.md text written (pictures not yet made); next: FILTER_CARTRIDGE, CLEANING, START_HERE, firmware requirements
+- 00:04 I-guides founder's guides: FILTER_CARTRIDGE.md and CLEANING.md written (pictures not yet made); next: START_HERE, firmware requirements, then pictures
