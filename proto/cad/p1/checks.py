@@ -601,9 +601,11 @@ def fastener_rows(parts, rep):
             rows.append("%s = NO McMaster number" % k)
     rep.add(c, "fastener sets with their McMaster numbers: " + "; ".join(rows), len(sets) - len(missing), "sets",
             "every set named by its McMaster number, or a stated exception; without one: %s" % (", ".join(missing) or "none"), ok=not missing)
-    ident = {}                                                         # BP number -> {what each set is: its McMaster numbers, or its name}
+    from bought import fasteners as F
+    ident = {}                                     # BP number -> {what each set is: its screw / insert number (washers ignored), or its name}
     for p in sets:
-        ident.setdefault(p.pn, {})["+".join(part_style.mcmaster_numbers(p)) or "(%s, no number)" % p.name] = p.name
+        nums = [n for n in part_style.mcmaster_numbers(p) if n not in F.WASHERS]
+        ident.setdefault(p.pn, {})[nums[0] if nums else "(%s, no number)" % p.name] = p.name
     shared = {pn: v for pn, v in ident.items() if len(v) > 1}
     rep.add(c, "one BP number per different bought screw (audit HG-15; LEAD_NOTES_release item 2): BP numbers shared by different fasteners: %s" % (
         "; ".join("%s: %s" % (pn, ", ".join("%s %s" % (nm, k) for k, nm in v.items())) for pn, v in sorted(shared.items())) or "none"),
