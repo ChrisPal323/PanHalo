@@ -182,6 +182,12 @@ address 3dcnc@pcbway.com for a manual review: search result, page not opened).
 6. Is natural (undyed) grey HP-PA-12 offered (cartridge frame M-C10, grid M-C11)? Never the glass-filled grade for these.
 7. What are your smallest hole and smallest gap in MJF (the model uses 1.0 mm and 0.5 mm)?
 
+**PCBWay sheet metal:**
+1. **Inlet guard M-F01: 511 holes, the fine ones dia 2.4 mm at 3.0 mm pitch (webs 0.6 mm), in 0.5 mm stainless steel 304:** can you laser-cut it flat, every hole through, the webs whole? Your pages name 0.5 mm from a hole to an edge (search result, page not opened): the webs are at that figure (brief 10.52 item 5).
+2. Spreader plate M-G05: outside diameter 72.4 +0 / -0.2 (it must drop into a dia 72.8 pocket).
+
+**Largest part (CNC):** the seat ring M-D02 and the top ring M-D05 are 329 mm across: confirm that they fit your machines (brief 10.52 item 5).
+
 ## 1. Every made part (index)
 
 The details of each part (files, process, material, colour, finish, remarks) are in the section of its service. Gates: C
