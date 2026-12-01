@@ -147,7 +147,8 @@ to r 36.9 where the key's tip passes when the cap is turned open (F2). Spring to
 (HG-6), rooted in the rim wall, 0.4 preload on the bolt (0.17 to 0.3 N, est.). Four posts dia 8 cut to r 37.4 with M2 insert holes 3.3 x 4.7
 (0.82 of nylon at their flats: ruled 10.31 item 6). USB-C shroud: block solid back to its web (no sealed hollow: HG-2), a window that follows
 the socket's stadium shell 0.15 off all round and 0.05 under the brow, cheeks, web and two fins up to z 50.85 (F3), band 0.75 (ruled) with a
-revolved 0.3 lead-in under the brow (no fin: HG-3). 12.8 g.
+revolved 0.3 lead-in under the brow (no fin: HG-3). **Four crush lands** (brief 10.44 item 2) on the stepped wall behind the cap's pads, each
+1.0 x 0.40 proud (r 37.8: 0.10 into the pad's face), z 39.5-44.5, 30 deg lead-in: the pads ride on in the last 1.95 deg; side play 0.00 (HEAD-F9a-d). 12.8 g.
 
 #### M-G09 latch bolt (new; JLC3DP MJF PA12 black; order 2)
 A plain block 5.0 wide x 9.5 high (z 40.4-49.9), r 33.0 to its tip r 39.0 (0.2 short of the slot's floor), 1.0 x 45 deg chamfer on the tip's
@@ -160,9 +161,9 @@ One cup: plate 1.0 (z 53.6-54.6) with the button's conical hole (r 11.6 to 12.4)
 0, 180, 270 deg; the back over the port stays dark), wall r 38.5-40.0 down to z 39.0 (an even 0.5 shadow line over the foot), four pads with
 coned helical pockets (skin 0.8 outside: ruled 10.31 item 1; the lip's top relieved from r 37.55 to 38.10 so that the key's root round
 clears it: bearing 0.75 x 8 = 6.0 mm2 a key; pocket corner R0.2, the most the key tip's 0.35 leaves), the latch pad with the bolt's slot
-5.3 wide and **the dia 2.0 release pinhole** at its centre (z 45.15), USB-C opening 13.2 x 7.3 with strap notch and anchor recess, fine
-vertical grip grooves 0.25 deep x 0.7 every 3 deg (z 40-51, where the wall is whole) for a greasy hand (10.35 item 8). The three snap lips
-of r3 under the plate are deleted (HG-4). 9.0 g.
+5.3 wide and **the dia 2.0 release pinhole** at its centre (z 45.15), USB-C opening 13.2 x 7.3 with strap notch and anchor recess, one
+even ring of 113 **raised grip ribs** 0.25 x 0.7 every 3 deg (z 40-51; open only over the port, plain disc dia 4 round the pinhole; brief 10.44
+item 3: dia 80.5 over the ribs; the grooves in patches are gone). The three snap lips of r3 under the plate are deleted (HG-4). 9.3 g.
 
 #### M-G03 button (TPU 95A black; home print, or JLC3DP flexible; 3 = one of each pad length)
 Sealed insert pressed into the cap's cone from above: face dia 12 at z 54.1 (0.5 under the top), stiff centre r 0-4.5 (0.5), flexing ring

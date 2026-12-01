@@ -272,3 +272,80 @@ renamed "button", M-G06 renamed "light-tray"; `part_style.py` names and colours 
   pushed in, bare board, parts, pack and tray; smallest distances 0.40 board / 0.30 parts / 0.20 tray / 0.15 SW1. Open port, 0.2
   grid: 89 700 lines, 0 to U1 or any part, 16 to the bare board (0.018 %), all at abs(x) 3.6 or less.
 - STEP round trip `python3 review/r4_tools.py roundtrip puck_head`: 16 parts, 0 FAILED (00:48, 112-pad tray); open cover: 0 FAILED.
+
+## 10. Follow-up: brief 10.44 items 2 to 4 (F-head-2 follow-up, 1 December, 00:55 to 01:35 UTC)
+
+Values: `params_r4_head.py` R4["fix"]["crush_land"] and ["grip_ring"]. Code: `puck_head.crush_lands()`, `puck_head.grip_ribs()`.
+Rows: `r4_checks_head.py` HEAD-F9a to F9d, HEAD-F12a to F12c, HEAD-M14 (now with the strip y 24-30). Commits 0360682 (lands), 1c0d276 (ribs, rows).
+
+### 10.1 Crush lands (10.44 item 2, check F9)
+
+Measured on the solids first: the pads' inner face r 37.700 from z 39.44 (bottom chamfer) up; the pads' leading edges (locked)
+75.44 / 151.94 / 249.94 / 326.44 deg; the stepped-in rim wall r 37.400, z up to 44.50, running about 0.8 deg past each leading edge.
+Nothing stands in the way at any of the four pads, so all four lands are drawn.
+
+- Each land: on the stepped wall behind the pad's end wall, top 1.0 wide at r 37.80 (0.40 proud, 0.10 into the pad's face), z 39.5 to
+  44.5 (5.0 high), a 30 deg lead-in on the clockwise side (where the pad comes from) that crosses r 37.70 1.95 deg (1.28 mm) inside the
+  pad's leading edge; its top ends 0.17 deg inside the leading edge. Press 0.542 mm3 a land, 2.167 mm3 in all. Base 12.77 g (+0.01).
+- HEAD-F9a: cap, button, segments and cover lowered at the entry angle from 17 mm to the seat: 0.0000 mm3 with the lands, 0.0000 with the
+  rest of the base and the pushed-in bolt; cap to the nearest land at the seat 0.700 mm.
+- HEAD-F9b: turned from -12 deg to home in 0.5 deg steps (25 steps): 0.0000 mm3 with the lands up to -2.0 deg; first contact at -1.5 deg;
+  lands' press 0.417 / 1.075 / 1.734 / 2.167 mm3 at -1.5 / -1.0 / -0.5 / 0 deg; 0.0000 with everything else at every step.
+- HEAD-F9c: locked and moved 0.05 mm sideways in 8 directions (every 45 deg): the most-pressed land grows by 0.247 mm3 or more in every
+  direction; total press 2.14 to 2.23 mm3. The free side play is 0.00 at nominal sizes (HEAD-M09 had 0.30).
+- HEAD-F9d: land top r minus pad face r, measured: 0.100 at all four. With MJF +-0.3 on the land's diameter (as JC-F1a): -0.05 to +0.25
+  per side; with both printed parts at their worst: -0.20 to +0.40.
+- Rows changed so that the lands' designed press is not counted twice: HEAD-OV1 (M-G01/M-G02 2.167 by design), HEAD-M09 (measured away
+  from the lands: 0.30), HEAD-M34, HEAD-M12d and the sweep HEAD-M04 (the base without the lands; the lands are row F9b).
+- Pictures: `head_fix2_land_top.png` (locked, cap cut at z 43.0: the land under the end wall), `head_fix2_land_top_2deg.png` (2 deg
+  before home: no contact yet).
+
+### 10.2 Grip (10.44 item 3, 10.40 item 10, check F12)
+
+The grooves in patches are gone. One even ring of 113 raised ribs on the cap's outer face: 0.25 proud, 0.7 wide, every 3 deg from 0 deg,
+z 40.0 to 51.0. The 7 ribs over the USB opening's span (81 to 99 deg) are left out; the ribs stop on a plain disc of dia 4 round the
+pinhole (180 deg, z 45.15). Cap 9.32 g (was 8.97); dia 80.5 over the ribs.
+
+- HEAD-F12a: cap 1 valid solid; 113 ribs counted at z 41; pitch 3.00 to 3.00 deg; one gap of 24 deg at the port; proud 0.250; width
+  0.700; z 40.00 to 51.00.
+- HEAD-F12b: cap material removed by the ring 0.0000 mm3 (no skin thinner); added material outside the band r 40.0-40.25, z 40-51:
+  0.0000 mm3 (nothing else moves); added 217.1 mm3.
+- HEAD-F12c: ribs to the base's foot 1.05 mm (the shadow line HEAD-M27 stays 0.50); to the USB opening's edge 1.35 mm; to the closed
+  cover 1.38 mm. HEAD-M12e: plain nylon round the pinhole 1.00 mm. HEAD-M08: skin over the four pockets whole (1.0). LP-11 0.40.
+- Pictures (all opened and looked at): `head_fix2_cook_side.png` (cook's side, level: reads as one even band), `head_fix2_top.png`
+  (from above: ribs all round, open at the port), `head_fix2_left_pinhole.png` (the cook's left), `head_fix2_pinhole_close.png` (the
+  ribs stop on the disc round the pinhole), `head_fix2_port_side.png` (the ring stops beside the opening).
+
+### 10.3 Plate between pads (10.44 item 4, HEAD-M14)
+
+When this job started, `out/r4_checks_head.txt` held the quick run; the full run (started 00:39) finished during the job with the same
+value, 0.0329 (its log only). The row's calculation was run again on the final model (30 N point load, E 1100 MPa at 60 C, est.). Worst place anywhere: over Q10 (y 21.6), sag 0.27 against 0.40 of clearance after the
+pads: margin 0.13, 0.03 after the 0.1 of 10.31 item 5. In the crowded strip y 24-30: over U3 (y 26.2), sag 0.13 against 0.40: margin
+0.27, 0.17 after the 0.1. The sag is smaller than the clearance everywhere, so nothing was changed (no 1.2 plate, no added pad).
+
+### 10.4 Check runs after these changes
+
+- `python3 r4_checks_head.py --follow-up` (01:24 to 01:29 UTC, final model): **86 rows, 0 FAILED** (`out/r4_checks_head.txt`). It
+  re-ran every row except those listed next, including the new F9a-d, F12a-c, M14 and the rows the changes can reach: OV1, M06-M09k,
+  M08, M09, M10, M11, M12a-h, M27, M34, F13, M13, M15, LP-10, LP-11, LP-12, F11c, HG2, MASS.
+- **Not re-run after the changes:** the sweep HEAD-M04/M05, the ray test LP-16 and HEAD-F3, HEAD-OV2, HEAD-OV3, LP-01, LP-02a. The
+  changes only add material: ribs outside r 40.0 and lands at r 37.4-37.8, z 39.5-44.5, on the base. The full run of the model before
+  this follow-up (started 00:39, finished during this job) had 86 rows, 0 FAILED: M04 0.000 at every step, M05 0.400 / 0.300 / 0.200 /
+  0.150, LP-16 0 lines to a part and 16 of 89 700 (0.018 %) to the bare board inside the marker strip. The sweep's turn against the
+  base and bolt is now also covered by HEAD-F9a/F9b in 0.5 deg steps; its turn against the board, parts, pack and tray is not re-run.
+- STEP round trip `python3 review/r4_tools.py roundtrip puck_head` (01:30): **16 parts, 0 FAILED** (cap 9229.21 mm3, base 12647.58 mm3).
+
+### 10.5 For the lead
+
+1. **The lands at the worst printing sizes (HEAD-F9d).** Nominal 0.10 as ruled. With MJF +-0.3 on the land's diameter the press is
+   -0.05 to +0.25 per side; with both parts at their worst -0.20 to +0.40. At the small end up to 0.05 (0.20 with both parts) of side
+   play is left; at the large end the first turn shaves up to 0.25 (0.40) off each land and the last 2 deg need more force (not
+   estimated). The joint's JC-F1a asks 0.15 nominal so that the ribs still grip at the small end. Keep 0.10, or 0.15?
+2. The head is now dia 80.5 over the grip ribs (z 40-51); dia 80 elsewhere.
+
+### 10.6 For the integration engineer (shared files)
+
+- `checks.py` ALLOWED: the pair M-G01:head-base / M-G02:head-cap now overlaps by design: the four crush lands, 2.167 mm3 (0.542 each).
+- The cap changed (ribs, 9.32 g) and the base changed (lands, 12.77 g): export, masses and pictures of the head to be run again.
+- `order.py` head rows edited here (M-G01 remark and checks: the four lands; M-G02 description, remark and checks: grip ribs, about 80.5
+  across); `python3 order.py` was not run here. PARTS_PUCK.md and INTERFACES.md: one line each.
