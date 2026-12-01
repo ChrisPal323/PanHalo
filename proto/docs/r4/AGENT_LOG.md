@@ -278,3 +278,4 @@
 - 05:18 P-boards PCBWay boards option: started (brief 10.50 item 4); reading the board packages, then PCBWay research, scripts, order sheet
 - 05:21 P-boards PCBWay boards option: script + PCBWay parts lists and placement files for both boards made and compared (0 failed rows); next: PCBWAY_ORDER.md and order copies
 - 05:23 P-mech PCBWay order package: R14_pcbway.md/.csv written (pages not openable; search results only); next: order.py mapping
+- 05:24 P-boards PCBWay boards option: PCBWAY_ORDER.md, order copies in order/PCBWay_PCB/, pcb/README.md paragraph done; next: final read-through and report
