@@ -42,7 +42,7 @@ No step needs calipers, gauges, a bench supply, a thermometer or a scale.
 - **Rim screws (2.0 mm key):** put the **long arm** of the key in the screw and turn by the **short arm** with thumb and
   forefinger. Stop when a firm push on the short arm no longer turns it (0.4 to 0.6 N m). **Never use the long arm as
   the lever**: it reaches 1.5 N m and a broken screw in a blind hole cannot be taken out at home. (R4_rim 6)
-- **Screws into brass inserts (M3, 2.5 mm key):** hold the key by its short end between thumb and one finger and turn
+- **Screws into brass inserts (M3: 2.0 mm key for the column screws, 2.5 mm for the collar screws):** hold the key by its short end between thumb and one finger and turn
   until it stops. (R4_joint 13.1)
 - **M2 flat-head screws into the light tray (1.3 mm key):** turn until the head is flush, **then stop** (about 0.05 N m).
   More crushes the printed tray. (R4_head 6)
@@ -57,7 +57,7 @@ From the packages' hand-over notes and `bought/fasteners.py`. The order job writ
 |---|---|---|---|---|
 | Rim, from below (L8) | 12 | M3 x 8 flat head, 18-8 stainless | **92125A128** (nothing else) | 2.0 |
 | Clamp-nut lock (L12) | 1 | M3 x 6 dog-point set screw, ISO 4028, A2 | **not McMaster**: Accu SSD-M3-6-A2 (brief 10.23 item 4) | 1.5 |
-| Drum columns (U16) | 4 | M3 x 8 socket head, 18-8 stainless | **91292A112** | 2.5 |
+| Drum columns (U16) | 4 | M3 x 8 **low-head** socket screw, 18-8 stainless (head 5.5 x 2.0) | **92855A309** (brief 10.42 item 2) | 2.0 |
 | Head base to collar (H2) | 4 | M3 x 8 socket head, 18-8 stainless, with flat washer | **91292A112** + washer **93475A210** | 2.5 |
 | Fan board to hat (U8) | 3 | M3 x 5 button head with flat washer | 92095A177 (M3 x 5 button) + **93475A210**; UNCONFIRMED: the model still carries this set as the r3 part | 2.0 |
 | Light tray and board to posts (H5) | 4 | M2 x 6 flat head, 18-8 stainless | **92125A052** | 1.3 |
@@ -71,7 +71,7 @@ From the packages' hand-over notes and `bought/fasteners.py`. The order job writ
 | Floor spacers (H2) | 4 | steel spacer M-S02 (made part) | - | - |
 | Practice (I0) | 2 + 2 + 1 | inserts and one plunger on the block M-X10 | from the packs above | - |
 
-**Counts in one lid:** 37 screws (12 rim flat heads, 1 set screw, 8 M3 socket heads, 3 M3 button heads, 4 M2 flat
+**Counts in one lid:** 37 screws (12 rim flat heads, 1 set screw, 4 M3 low-head and 4 M3 socket heads, 3 M3 button heads, 4 M2 flat
 heads, 9 M2 countersunk on the motor side), 7 washers, 12 inserts (8 M3, 4 M2), 3 plungers. Plus 2 + 2 inserts and one
 plunger for the practice block.
 
@@ -391,7 +391,8 @@ Lower drum (pilot sleeve cured, plungers set, plugs in) onto the drum top (upsid
 inside. Into each of the **four pockets** on the lower drum's underside:
 1. a pea of RTV108 on the pocket floor;
 2. the **flanged steel sleeve M-S01, flange towards you**: push its barrel into the hole's three crush ribs;
-3. **M3 x 8 socket head 91292A112**, **2.5 mm key** held by its short end, turned until it stops.
+3. **M3 x 8 low-head socket screw 92855A309** (not the taller 91292A112 of the head: brief 10.42 item 2), **2.0 mm key**
+   held by its short end, turned until it stops.
 
 - **Check: lay the ruler across each pocket: it must not touch the screw's head.** (A sleeve put in the wrong way round
   leaves the head 2.6 mm proud.)
@@ -400,10 +401,10 @@ inside. Into each of the **four pockets** on the lower drum's underside:
 
 ### U17. Black caps over the column screws (brief 10.37 item 10)
 
-Press one **black cap M-F05** (about dia 6 to 7 mm x 1 mm, crush ribs) into each of the four pockets, **flush with the drum's
-underside**, its small notch outward (a knife tip goes there to take it out for service). Four are fitted; four spares
-are in the order. **Check:** seen from below, nothing bright shows in the pockets; a cap does not come out when you run a
-finger over it. (The caps are in the r4 rulings; whether the integrated model already carries them is UNCONFIRMED.)
+Press one **black cap M-F05** (a disc dia 6.6 x 1.0 mm with three crush ribs) into each of the four pockets by thumb,
+**flush with the drum's underside** (brief 10.42 item 2). A knife tip in its chamfer groove takes it out when the drum is
+opened. Four are fitted; eight are ordered. **Check:** seen from below, nothing bright shows in the pockets; a cap does not come out when you run a
+finger over it. (The caps are ruled in brief 10.42; whether the integrated model already carries them was not checked here.)
 
 ---
 
@@ -461,7 +462,7 @@ cap.*
 6. Look through the fresh-air gap at eye level, all round: an even black base, nothing pale, no screw.
 7. Look at the whole lid from below through the glass, and from the side: **no screw head anywhere.**
 8. **After the first two cooks, and then twice a year:** check 3 again. A knock means the nylon has settled: open the
-   drum (the four caps out with a knife tip, four screws out), plug out, that plunger a sixteenth of a turn in, try on
+   drum (the four caps out with a knife tip, four low-head screws out with the 2.0 key), plug out, that plunger a sixteenth of a turn in, try on
    the hub as in U13, plug in with RTV108, fresh RTV108 under the sleeve flanges, screws and caps in.
 
 ### F2. First power-on (only once the firmware is flashed; the firmware is not written yet)

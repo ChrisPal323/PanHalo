@@ -67,7 +67,7 @@ to change it) and the **upper lid** (twist about 30 degrees anti-clockwise, lift
 
 1. Torch through the inlet guard at the fan wheel's eye.
 2. **If a film shows:** open the drum. Upper lid off, upside down on a towel. Take the four black caps out of the column
-   pockets with a knife tip (keep them; four spares are in the order), undo the four M3 socket screws (2.5 mm key), lift
+   pockets with a knife tip (keep them; spares are in the order), undo the four M3 low-head screws (2.0 mm key), lift
    the lower drum off (the wheel stays on the motor). **Hand wash the lower drum** (nylon, with the bonded pilot sleeve
    and the guard; the plungers are stainless) in warm soapy water, rinse, and let it dry fully (a day). Wipe the wheel
    with cotton buds and soapy water, then damp, then dry buds; never wet the motor or the fan board. Close the drum as in
