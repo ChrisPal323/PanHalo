@@ -13,7 +13,9 @@
   glass the drawing allows (lower lid +4.226): **133.53 mm**, stated as brief 10.15 asks; brief 10.31 item 6 rules that the design
   glass counts. `params.height_budget()` still holds the r3 stack (133.226 / 132.50): finding I-3 in
   `proto/docs/r4/INTEGRATION_findings.md`; `checks.py` uses the r4 table `HEIGHT_R4_WORST`.
-- **Mass:** see `proto/docs/r4/RELEASE_r4.md` (from `out/masses.json`, CAD volume x density, bought parts at their stated mass).
+- **Mass (model, `out/masses.json`):** 1,455 g with 3.0 mm glass (lower lid 1,212 g, upper lid 205 g, boards and wiring 28 g, 10 g of
+  sealants and tapes not drawn, est.); 1,626 g with 4.0 mm glass. Release r3: 1,440 g / 1,611 g. Accepted for P1: about 1.42 kg
+  within 5 % (brief 10.8 D-13): met. One replacement cartridge about 58 g (HANDOVER_cart).
 - **Flow areas:** every row of `checks.py` section 6 against its r3 value within 2 %, or with the ruling that accepts it: carbon face
   32.67 cm2 (r3 33.65, -2.9 %, brief 10.29 item 5); the cartridge's plenum rows K12a-c (brief 10.39 item 10, 10.41 item 1); the
   joint's under-deck rows (brief 10.28 item 2). The packages' rows are in `checks.py` section 11.
