@@ -641,3 +641,10 @@ These add to 10.38. The corrections engineer works in this order, with a commit 
 9. **Check F9, the locked cap's 0.3 mm of side play:** not accepted as it is. Crush ribs on the base's rim wall (three or four, 1.0 wide, 0.10 mm interference nominal, class R of `fits.py`) centre the cap; their places are chosen so that the turning-on sweep stays at 0 overlap. Row: side play of the locked cap 0.00 on the solids.
 10. **Check F12, the grip:** the grooves in five patches read as irregular. New: **one even ring of fine raised ribs all round the cap's side** (0.25 proud, 0.7 wide, every 3 degrees, z 40.0 to 51.0), interrupted only at the USB port and by a plain disc of dia 4 round the pinhole. Raised ribs thin no skin, so they can run over the pockets.
 11. **Check F13, the grey strip in the shadow line at the pack end:** a black skirt on the base (r 37.2 to 38.2, z 38.5 to 39.3, from -33 to +33 degrees) hides the silicone ring.
+
+### 10.41 Cartridge: closing of the model package (1 December)
+
+The cartridge's corrections are done (`docs/r4/HANDOVER_cart.md`): finger tabs 2.4 x 20 mm with R0.5 roots (9.5 MPa in the pull case x 3; 1.17 mm to the basket's ledge cold, 0.66 mm hot), cap neck 0.82 mm, web notches potted, slivers gone, chimney bore toleranced. Two points were left for the lead:
+
+1. The two plenum rows with the clean beads counted (14.36 cm2 inside the cup, 15.15 cm2 at r 38): accepted by 10.39 item 10; the rows K12b and K12c carry the accepted figures as their limits (`r4_checks_cart.py`).
+2. **The cap's roof stays 0.60 mm** (r 68.55 to 69.2): both its faces carry a function (the nozzle ring stops on the upper one, the cartridge's frame on the lower one), so no metal can be added. It is a turned ledge 0.65 mm wide between two thicker sections, lightly loaded (under 1 MPa, est.); the drawing and the order sheet ask the machining shop to confirm it. This is one of the listed exceptions to "no wall under the process rule".

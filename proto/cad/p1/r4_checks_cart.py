@@ -342,10 +342,12 @@ def run(parts=None, D=None):
     zt, zb = Q["c10_cup_z"][0], Q["pack_z"][1]
     # cart_check F4: the rows count the clean-face pitch beads (they cross every radius of the clean plenum). r3 values by the same
     # method (cart_check vc_measure.txt 6): 15.03 at the cup, 15.51 at r 38. Limits: r3 -2 % (brief 10.15); inside the cup the ruled
-    # -3.9 % (10.29 item 5, counted without the beads). The two that fail are for the lead (accept, or slimmer clean beads)
+    # -3.9 % (10.29 item 5, counted without the beads). RULED, brief 10.39 item 10: with the beads counted the lead accepts 14.74 outside the
+    # cup (-1.9 %), 14.37 inside the cup wall (-4.5 %) and 15.15 under the flared mouth (-2.4 %); none is the smallest section of its branch
+    # (basket slots 12.89). Limits of K12b and K12c: the accepted figures less 0.05 cm2
     zb_ = zb                                                # the beads stand on the clean face z -21.0 (up to 1.0 over it)
-    for rid, nm, r, ref, lim in (("K12a", "outside the cup", Q["c10_cup_r"][1] + 0.06, 15.03, 15.03 * 0.98), ("K12b", "inside the cup wall", Q["c10_cup_r"][0] - 0.06, 15.03, 14.43),
-                                 ("K12c", "under the flared mouth (named section)", 38.0, 15.51, 15.51 * 0.98)):
+    for rid, nm, r, ref, lim in (("K12a", "outside the cup", Q["c10_cup_r"][1] + 0.06, 15.03, 15.03 * 0.98), ("K12b", "inside the cup wall", Q["c10_cup_r"][0] - 0.06, 15.03, 14.30),
+                                 ("K12c", "under the flared mouth (named section)", 38.0, 15.51, 15.10)):
         top = zt if r < P["chim_r"][1] + 0.01 else LC.cap_under(r)
         sh = rect_profile(r - 0.05, r + 0.05, zb_, top).revolve()
         blk = c10.intersect(sh).Volume() / 0.1
