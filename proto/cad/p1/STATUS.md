@@ -190,3 +190,8 @@
 - r4_checks_joint.py: quick 75 rows 0 FAILED; full run 1 101 rows 2 FAILED (both fixed, see HANDOVER_joint 9.6); STEP round trip 19 + 2 parts 0 FAILED; pictures review/r4_png/joint_fix_*.
 - Docs: PARTS_LID/PARTS_PUCK sections, INTERFACES 'Round r4: twist-lock...', order rows (M-F02 now turned Al, M-F04, M-X10 new), drawings M-H01, M-F02, M-S01, M-X06a.
 - For the lead: F2 skin stress 8.9-16.4 MPa est. (limit 12) with 10.36's +0.3; F12 column screw seen from below not changed (options in HANDOVER_joint 9.4).
+
+### 1 Dec 2026, r4 cartridge corrections (F-cart; cart_check.md and cart_geometry_audit.md; brief 10.39)
+- Tabs 2.4 x 20 arcs with R0.5 root and R0.3 edges (9.5 MPa x3, was 12.7); cap neck 0.56 -> 0.82 on the outside (pads S4 to r 73.6), roof 0.60 kept "confirm"; web faces arcs (no slivers); web notches potted (sector pads), notch bottoms arcs; comb notches only across whole bars.
+- r4_checks_cart.py 79 rows, 2 FAILED (K12b -4.4 %, K12c -2.3 % with the clean pitch beads: lead to rule, check F4); round trip lid_cartridge 10 + lid_basket 2 + 4 tools 0 FAILED; pictures review/r4_png/cart_fix_*.png and cart_after_* re-made.
+- Order rows (M-C10, M-C11 natural grey x4, home-print M-X01/08/09; M-C04, M-X04 deleted) and drawings M-C01 / M-K01 issue C re-made; order.py not run (after revision.py). Details: proto/docs/r4/HANDOVER_cart.md, last sections.

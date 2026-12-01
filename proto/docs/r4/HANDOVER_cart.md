@@ -223,3 +223,26 @@ lid (turned 5 deg); open volume in the three notch zones about 0 (row FX-3).
 
 **Use file (not this job's file; for the definition's owner or the documents job):** R4_cartridge_use.md 3.6: "fill each of the three
 notches with sealant to its bottom and 0.5 past it, round the web, on both faces"; 3.5: M-X01's "tongues" are notches with a curved bottom.
+
+**Result of the last run (1 Dec, 00:20 UTC): `python3 r4_checks_cart.py` 79 rows, 2 FAILED = K12b and K12c, the two flow sections
+with the clean pitch beads that wait for the lead (check finding 4). Every corrected finding's row passes.**
+
+### Final numbers after the corrections (measured on the solids; rows of `out/r4_checks_cart.txt`)
+
+| What | Value |
+|---|---|
+| Masses | frame M-C10 15.38 g (was 15.21: longer tabs, arc webs); top grid 0.74 g; lip 1.43 g; pack 19 g (est.); honeycomb 14 g (est.); cloth discs 7.2 g; **one replacement cartridge about 57.8 g**. Cap M-C01 76.6 g (r3 76.4: lead-in -0.17, neck +0.36); basket M-K01 68.2 g (r3 66.5) |
+| Tabs | 2.4 x 20 arc, R0.5 outer root, R0.3 edges; pull case x 3: 9.5 MPa (limit 12); to the basket ledge's edge 1.171 cold, 0.66 hot, 0.23 worst (calc); to the basket 1.057; hooks to the basket 1.007; fingernail room over the hook 2.08 |
+| Cap | neck 0.821 (rule 0.8); roof 0.61 (r3, confirm on the drawing); chimney lead-in 0.572 radial x 1.0 axial; cap to pads, ring, basket 0 mm3 |
+| Fits (unchanged) | up stop 0.40; cup to the plug stops 0.80; cup to the bore 0.50; ribs to the skirt 1.85; flange to the basket's bore 1.15, on the ledge 1.50; lip squeeze 0.75 |
+| Flow | carbon face 32.67 cm2 (r3 33.65, ruled); plenum entry with spokes and beads: outside the cup 14.74 (-1.9 %), inside the cup 14.36 (-4.4 %, lead), at r 38 15.15 (-2.3 %, lead); pack open face 130.5 cm2 (was 130.7: the notch pads take 0.33 and the potting edge 0.05 more); basket slots 12.89 unchanged (the branch's smallest) |
+| Moving | cartridge turned 0 to 110 deg in the cap and basket 0 mm3; lifted out 1 to 22 mm 0 mm3; holding comb on the frame 0 mm3, 1.05 to the tabs |
+| STEP round trip | `lid_cartridge` 10 parts and `lid_basket` 2 parts 0 FAILED; tools M-X01, M-X02c, M-X08, M-X09 0 FAILED |
+| Height | `python3 params.py` nominal 127.60 (the cartridge is in no stack); 132.50 with the design glass; 133.226 worst is the head package's point |
+
+### For the lead
+
+1. **Check finding 4 (flow with the clean pitch beads):** inside the cup 14.36 cm2 (-4.4 % against r3 15.03; 10.29 item 5 ruled -3.9 % without the beads) and at r 38, a named section, 15.15 (-2.3 %). Neither is the smallest section of its branch (basket slots 12.89). Rows K12b and K12c fail until you rule: accept (the checker's recommendation: the beads hold the pleats, 10.29 item 9), or clean beads 1.5 wide x 0.7 high (about half the blockage; a use-file change).
+2. **Audit CG-1, the roof 0.60:** kept as r3 by 10.39 item 1's last sentence (its faces are the nozzle ring's down stop and the frame's up stop); the drawing and the order remark ask JLCCNC to confirm. The neck is 0.82.
+3. **Pads S4 moved 0.3 outward** (r 73.6) because of the thicker neck: an assembly-guide line if the guide gives their place (it does not today).
+4. **Not this job's files, for their owners:** `part_style.py` colours (check 6, section 7 above), `revision.py` r4 entries (they also rename the drawings and fix their title blocks, which still say issue B / r3), then `python3 order.py` and `python3 lid_drawings.py M-C01 M-K01`; `fits.PROCESS["FDM"]` (CG-7); `R4_cartridge.md` tables 2.2 and 8.2 (check 8); `R4_cartridge_use.md` 3.5 and 3.6 (notch potting, "notches" not "tongues").

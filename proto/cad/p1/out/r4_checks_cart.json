@@ -33,18 +33,10 @@
  },
  {
   "id": "K2",
-  "what": "overlap M-C10 / BP-05",
-  "value": 221.1144,
-  "limit": "0 mm3",
-  "ok": false,
-  "note": ""
- },
- {
-  "id": "K2",
   "what": "largest overlap of the six cartridge parts with each other and with every lower-lid part (14 neighbours)",
-  "value": 221.1144,
+  "value": 0.0,
   "limit": "0 mm3 (<= 0.001)",
-  "ok": false,
+  "ok": true,
   "note": ""
  },
  {
@@ -346,9 +338,9 @@
  {
   "id": "K29",
   "what": "pack edge notches 9 x 3 against the 8.0 webs: smallest media-to-web distance",
-  "value": 0.876,
+  "value": 0.5,
   "limit": "0.5 (+-0.05)",
-  "ok": false,
+  "ok": true,
   "note": "webs inside r 66.5; at the pack's outer corner the web's R0.5 root on the bore comes to 0.2 of the notch's edge (soft media)"
  },
  {
@@ -553,10 +545,10 @@
  },
  {
   "id": "FX-3",
-  "what": "web notches: open volume between media, potting and frame (r 63.5 to the bore, 11 wide, 0.1 inside each face; 3 webs)",
-  "value": -216.1473,
+  "what": "web notches: open volume between media, potting and frame (the potting pads' sectors, 0.05 to 0.1 inside each face; 3 webs)",
+  "value": 0.0,
   "limit": "0 mm3 (cart_check F3: 96 % open)",
-  "ok": false,
+  "ok": true,
   "note": ""
  },
  {
@@ -570,9 +562,9 @@
  {
   "id": "FX-5",
   "what": "web faces and pack notches are arcs (r 64.5 and 64.0): media to the web, smallest",
-  "value": 0.876,
+  "value": 0.5,
   "limit": "0.5 +-0.05 everywhere",
-  "ok": false,
+  "ok": true,
   "note": ""
  },
  {

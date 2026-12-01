@@ -2,8 +2,7 @@ K1-M-C10  ok     M-C10 is one valid solid                                       
 K1-M-C11  ok     M-C11 is one valid solid                                               1 solid(s), valid True limit 1, valid
 K1-rt-M-C10 ok     M-C10 STEP round trip: valid solids after read-back, volume change %   0.0001             limit valid, <= 0.2 %  [1 solid(s) read back]
 K1-rt-M-C11 ok     M-C11 STEP round trip: valid solids after read-back, volume change %   0.0                limit valid, <= 0.2 %  [1 solid(s) read back]
-K2        FAILED overlap M-C10 / BP-05                                                  221.1144           limit 0 mm3
-K2        FAILED largest overlap of the six cartridge parts with each other and with ev 221.1144           limit 0 mm3 (<= 0.001)
+K2        ok     largest overlap of the six cartridge parts with each other and with ev 0.0                limit 0 mm3 (<= 0.001)
 K3        ok     ring top to the cap's inner roof (the up stop)                         0.4                limit 0.40 +-0.02
 K4        ok     cup top to the plug stops (vertical)                                   0.8                limit 0.80 +-0.02, > K3
 K5        ok     spokes to the cap's underside outside the chimney: smallest vertical g 0.999              limit >= 1.0 (probe 0.004 wide: +-0.002)  [at r 35.6; smallest normal distance 0.965 (the underside slopes up to 15 deg at the chimney's flare)]
@@ -41,7 +40,7 @@ K25       ok     spoke sections at r 33.3 and r 64.0 (w x d, solid); stress for 
 K26       ok     tab thickness (>= 2.0, brief 10.15); tab length at r 69.25; hook lip t 2.40; 19.9; 2.00, 1.50; 2.33 limit 2.4; 20 less the end breaks; 2.0, 1.5; >= 2.0  [cart_check F1: was 2.5 x 14 flat]
 K27       ok     cup's outer top chamfer (45 deg): radial depth at the top, from the ra 0.59               limit 0.6 +-0.02
 K28       ok     clean-face pitch beads (x = +-13, top z -20.0) to the frame (spokes, f 1.751              limit >= 1.0  [calc G: 5.95 at x 13, -0.25 at x 15]
-K29       FAILED pack edge notches 9 x 3 against the 8.0 webs: smallest media-to-web di 0.876              limit 0.5 (+-0.05)  [webs inside r 66.5; at the pack's outer corner the web's R0.5 root on the bore comes to 0.2 of the notch's edge (soft media)]
+K29       ok     pack edge notches 9 x 3 against the 8.0 webs: smallest media-to-web di 0.5                limit 0.5 (+-0.05)  [webs inside r 66.5; at the pack's outer corner the web's R0.5 root on the bore comes to 0.2 of the notch's edge (soft media)]
 K30       ok     potting beads on the ring's bore: height                               0.6                limit 0.6 +-0.02, 45 deg flanks (profile)
 K31       ok     pressure (calc D): P1 honeycomb / product at Low, Medium, High (Pa)    43/39; 59/54; 93/85 limit < r3 clean 60 / 76 / 109
 K32       ok     pack: folds on the dirty face (model) and strip length                 45; 920 mm         limit 45; 920
@@ -67,9 +66,9 @@ FX-1e     ok     cap's changed neck region (r 71.2 to 72.0, z -21.4 to -20.4) to
 FX-1e     ok     cap's changed neck region (r 71.2 to 72.0, z -21.4 to -20.4) to M-H01  25.946             limit > 0
 FX-2      ok     frame M-C10: sliver faces (narrower than 0.05) and edges shorter than  0 faces, 0 edges   limit 0, 0 (audit CG-2: 12 crescents)
 FX-6      ok     holding comb M-X02c: smallest gap (rays) and sliver faces              0.789; 0           limit >= 0.5 (MJF slot); 0 (audit CG-6: 0.018)
-FX-3      FAILED web notches: open volume between media, potting and frame (r 63.5 to t -216.1473          limit 0 mm3 (cart_check F3: 96 % open)
+FX-3      ok     web notches: open volume between media, potting and frame (the potting 0.0                limit 0 mm3 (cart_check F3: 96 % open)
 FX-4      ok     finger tab in the pull case x 3 (25.5 N x 3 at the hook's middle): ten 9.5 MPa (A 47.1 mm2, 2.40 x 19.6) limit <= 12 MPa (brief 10.15 shock)  [cart_check F1: 12.7 MPa on the r3-shaped 2.5 x 14 tab]
-FX-5      FAILED web faces and pack notches are arcs (r 64.5 and 64.0): media to the we 0.876              limit 0.5 +-0.05 everywhere
+FX-5      ok     web faces and pack notches are arcs (r 64.5 and 64.0): media to the we 0.5                limit 0.5 +-0.05 everywhere
 DOC-1     ok     drawing specs: M-C01 lead-in, bore 67.50 +0.10/0, neck dia 143.0; M-K0 ok                 limit all present  [cart_check F2, F5]
 DOC-2     ok     order rows: M-C10, M-C11 (MJF natural grey, 4 each), home-print M-X01/ ok                 limit all present  [cart_check F2]
 T-M-X01   ok     M-X01 disc-guide: one valid solid                                      1, True            limit 1, valid
@@ -78,4 +77,4 @@ T-M-X09   ok     M-X09 potting-stand: one valid solid                           
 T-M-X02c  ok     M-X02c press-holding-comb: one valid solid                             1, True            limit 1, valid
 T-2       ok     holding comb M-X02c on the frame (in the frame's place): overlap with  0.0000 mm3; 1.05   limit 0; >= 0.9
 T-9       ok     frame upside down on the potting stand: overlap; cup and spokes free o 0.0000 mm3; 0.40   limit 0; > 0  [carried only by the ring's top face]
-r4 checks cart: 80 rows, 7 FAILED
+r4 checks cart: 79 rows, 2 FAILED
