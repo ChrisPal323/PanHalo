@@ -310,7 +310,7 @@ def export(parts, derived, do_step=True, only=None):
                          material=p.material, bought=p.bought, volume_cm3=round(p.shape.Volume() / 1000.0, 3), density=p.density,
                          mass_g=round(p.mass(), 2), basis="fixed (bought or estimate)" if p.fixed_mass is not None else "CAD volume x density",
                          asm_step=p.asm_step, asm_with=p.asm_with, step_file="step/" + fname(p), notes=p.notes, unconfirmed=p.unconfirmed,
-                         in_assembly=p not in extra))
+                         in_assembly=p not in extra, qty=p.qty, order=p.order))
         if do_step and not p.pn.startswith("KO-"):
             if getattr(p, "subs", None) and assembly.key(p) not in pf:
                 # r4 (boards_check finding 8): a part with coloured sub-shapes (the boards) is written in its colours, one named

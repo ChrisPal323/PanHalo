@@ -81,5 +81,75 @@ def main():
     print("PART_LIST.md: %d made, %d tools, %d bought lines, screws %s" % (len(order.PARTS), len(order.TOOLS), len(B), dict(cnt)))
 
 
+PRACTICE = {"94459A130": (4, "practice block M-X10 x 2 (2 M3 holes each) [brief 10.37 item 8]"),
+            "94459A120": (4, "practice block M-X10 x 2 (2 M2 holes each) [brief 10.37 item 8]")}
+
+
+def fasteners_csv(path=None):
+    """out/fasteners_r4.csv from the model (out/parts.json as export.py writes it) and bought/fasteners.py: one row per McMaster number
+    (screws, inserts, washers, plungers) with where it is used, how many one lid uses, the pack, the packs to buy (25 % spare, at
+    least one pack: fasteners.packs) and how the number was confirmed; then the fastener sets that have no McMaster number."""
+    import csv
+    import re
+    from bought import fasteners as F
+    rows = json.load(open(os.path.join(HERE, "out", "parts.json")))
+    words = ("screws", "inserts", "plungers", "washers", "lock-screw", "nuts")
+    use = OrderedDict()
+    none_ = []
+    for r in rows:
+        if not r["in_assembly"] or not r["bought"] or not any(w in r["name"] for w in words):
+            continue
+        txt = "%s %s" % (r["title"], r["material"])
+        nums = []
+        for n in re.findall(r"\b(\d{4,5}[A-Z]\d{2,4})\b", txt):
+            if n not in nums:
+                nums.append(n)
+        q = int(r.get("qty") or 1)
+        m = re.match(r"\s*(\d+)\s*x", r["title"])
+        if m and q == 1:
+            q = int(m.group(1))
+        if not nums:
+            none_.append((r, q))
+        for n in nums:
+            u = use.setdefault(n, dict(qty=0, where=[]))
+            u["qty"] += q
+            u["where"].append("%s %s (%d, step %s)" % (r["pn"], r["name"], q, r.get("asm_step") or "-"))
+    out = path or os.path.join(HERE, "out", "fasteners_r4.csv")
+    cols = ["mcmaster_pn", "kind", "description", "where_used", "qty_one_lid", "extra", "qty_to_buy_for", "pack_size", "packs_to_buy", "material", "confirmed"]
+    with open(out, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        for n, u in use.items():
+            ex, why = PRACTICE.get(n, (0, ""))
+            tot = u["qty"] + ex
+            if n in F.WASHERS:
+                i, o, t, mat, pack, conf = F.WASHERS[n]
+                kind, desc = "washer", "washer M%g, %g x %g x %g mm, %s" % (round(i - 0.2), i, o, t, mat)
+            else:
+                try:
+                    x = F.get(n)
+                except KeyError:
+                    x = None
+                if x is None:
+                    kind, desc, pack, mat = "other", "(not in bought/fasteners.py: see the part's title) " + u["where"][0], "UNCONFIRMED", "UNCONFIRMED"
+                    conf = "not in bought/fasteners.py; brief 10.32 item 6 / 10.33: data UNCONFIRMED, page to be read before paying"
+                else:
+                    kind = "insert" if isinstance(x, F.Insert) else "screw"
+                    desc = (F.title(n, 1)[4:]) if kind == "screw" else "M%g x %g brass heat-set insert for plastic, hole %.1f x %.1f deep" % (x.d, x.length, x.hole_d, x.hole_depth)
+                    pack, mat, conf = x.pack, x.material, x.confirmed
+            packs = F.packs(n, tot) if isinstance(pack, int) else "1 (pack size UNCONFIRMED)"
+            w.writerow([n, kind, desc, "; ".join(u["where"]), u["qty"], ("%d: %s" % (ex, why)) if ex else 0, tot, pack, packs, mat, conf])
+        for r, q in none_:
+            w.writerow(["none", "screw", r["title"], "%s %s (step %s)" % (r["pn"], r["name"], r.get("asm_step") or "-"), q, 0, q, "", "",
+                        r["material"], "NO McMaster number in the model: see INTEGRATION_findings.md (brief 10.23 item 4 names the dog-point set "
+                        "screw and the short M2 motor screws as the only exceptions)"])
+    print("fasteners: %d McMaster numbers, %d sets without a number -> %s" % (len(use), len(none_), out))
+    return use, none_
+
+
 if __name__ == "__main__":
-    main()
+    if "--fasteners" in sys.argv:
+        fasteners_csv()
+    else:
+        main()
+        fasteners_csv()

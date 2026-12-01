@@ -572,11 +572,21 @@ FASTENER_WORDS = ("screws", "inserts", "plungers", "washers", "lock-screw", "nut
 def fastener_rows(parts, rep):
     import part_style
     c = "10 r4 fasteners (brief 10.18 item 4, 10.23)"
+    import re
     calls = [x for x in FASTENER_CALLS if "r3" not in x[1]]          # the r3 reference builders (not in the assembly) are left out
-    seen = sorted(set(calls))
-    rep.add(c, "screw, nut or washer solids still taken from fits.M3 / fits.M2 instead of bought/fasteners.py during the build: %s" % (
-        "; ".join("%s %s() line %d (%s)" % x for x in seen) or "none"), len(seen), "calls", "= 0 [brief 10.23: bought/fasteners.py is the only source]",
-            ok=not seen)
+
+    def part_of(mod, line):
+        """The Part a call feeds: the first 'Part("<pn>", "<name>"' at or after the call's line in its module."""
+        src = open(os.path.join(HERE, mod)).read().splitlines()
+        m = re.search(r'Part\(\s*"([^"]+)",\s*"([^"]+)"', "\n".join(src[line - 1:line + 40]))
+        return "%s:%s" % m.groups() if m else "?"
+    seen = sorted({(part_of(x[0], x[2]),) + x for x in calls})
+    bad = [x for x in seen if x[0] not in FASTENER_EXCEPTIONS]
+    exc = [x for x in seen if x[0] in FASTENER_EXCEPTIONS]
+    rep.add(c, "screw, nut or washer solids still taken from fits.M3 / fits.M2 instead of bought/fasteners.py during the build: %s%s" % (
+        "; ".join("%s (%s %s() line %d, %s)" % x for x in bad) or "none",
+        ("; stated exceptions of brief 10.23 item 4: " + "; ".join("%s (line %d)" % (x[0], x[3]) for x in exc)) if exc else ""),
+            len({x[0] for x in bad}), "parts", "= 0 [brief 10.23: bought/fasteners.py is the only source]", ok=not bad)
     sets = [p for p in parts if p.bought and any(w in p.name for w in FASTENER_WORDS)]
     rows, missing = [], []
     for p in sets:

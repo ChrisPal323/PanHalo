@@ -226,3 +226,4 @@
 - 00:05 I-model integration: checks.py wired (r4 ALLOWED with reasons, sweeps/keys/clearances/flow/heights updated with ruling comments, fastener-source and McMaster rows, every r4_checks_<package>.run() in sections 11), lid_checks/puck_checks r3 rows replaced; not yet run (waiting for F-joint, F-cart, F-head); next: fasteners csv script, pictures script
 - 00:05 I-guides founder's guides: START_HERE.md and firmware/REQUIREMENTS_r4.md written; next: pictures from the model into guide/img
 - 00:07 I-guides founder's guides: all five texts committed; pictures being rendered from one build (guide/img); next: look at each picture, link, final commit
+- 00:09 I-model integration: fasteners csv generator (part_list.py --fasteners), r4 close-up pictures (renders_simple.py, 25 views), r3->r4 change finder (review/integ_r4/find_changes.py); test build of rim+fan+boards: names and colours ok; waiting for F-joint/F-cart/F-head FINISHED lines

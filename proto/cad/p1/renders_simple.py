@@ -8,8 +8,7 @@ renders/P1_lid.png            the whole lid, from above the cook's side
 renders/P1_section.png        section through the axis (the half y > 0, seen along +y), every part cut
 renders/P1_lower_exploded.png the lower lid pulled apart along the axis
 renders/P1_upper_exploded.png the upper lid (drum, fan group, head, boards) pulled apart along the axis
-renders/P1_close_*.png        close-ups (release r3): head from above; head from the USB side, cover closed and open; the collar
-                              from below; the rim band from a low angle
+renders/P1_close_*.png        close-ups (release r4): see closeups()
 """
 import os
 import sys
@@ -183,9 +182,9 @@ def draw(items, path, elev, azim, title, size=(12, 9), dpi=110, xlim=None, ylim=
     return path
 
 
-LOWER_DZ = {"M-D05": 30, "BP-17": 45, "S3": 15, "S2": -12, "M-D02": -25, "S1": -40, "M-H01": 40, "G1": 20, "S7": 20,
+LOWER_DZ = {"M-D05": 30, "BP-17": -33, "S3": 15, "S2": -12, "M-D02": -25, "S1": -40, "M-H01": 40, "G1": 20, "S7": 20,
             "M-H02": -45, "G2": -32, "G6": -45, "BP-50(lid)": -60, "M-C01": -95, "S4": -95, "S5": -95, "M-C02": -80,
-            "BP-06": -125, "G8": -125, "M-C04": -150, "BP-05": -150, "G7": -150, "M-K01": -185, "BP-28": -185}
+            "BP-06": -150, "M-C10": -150, "M-C11": -150, "BP-05": -150, "G11": -150, "M-K01": -185, "BP-28": -185}   # r4 cartridge
 UPPER_DZ = {"drum": 0, "wheel": 40, "fan": 70, "fan-board": 95, "drum-top": 120, "head": 150, "pack": 170, "head-board": 195, "top": 215}
 
 
@@ -198,8 +197,10 @@ def upper_dz(p):
         return UPPER_DZ["fan-board"]
     if p.pn in ("BP-52",):
         return UPPER_DZ["pack"]
-    if p.pn in ("M-G02", "M-G03", "M-G06", "M-G07") or p.name in ("top-ring-screws", "cap-screws"):
+    if p.pn in ("M-G02", "M-G03", "M-G08", "M-G07"):
         return UPPER_DZ["top"]
+    if p.pn in ("M-G06",) or p.name in ("tray-screws",):
+        return UPPER_DZ["head-board"] + 12
     if p.pn == "M-E01":
         return UPPER_DZ["head-board"]
     return UPPER_DZ.get(p.asm_with, 0)
@@ -213,7 +214,7 @@ def main(which):
     out = []
     if "lid" in which:
         out.append(draw(parts_items(parts), os.path.join(OUT, "P1_lid.png"), 28, -62,
-                        "PanHalo P1, release r3 (29 Nov 2026): the whole lid, 3.0 mm glass, dia 329 x 127.6 mm, true colours"))
+                        "PanHalo P1, release r4 (1 Dec 2026): the whole lid, 3.0 mm glass, dia 329 x 127.6 mm, true colours"))
         print("  lid %.0f s" % (time.time() - t0))
     if "section" in which:
         cut = box(-400, 400, 0.0, 400, -200, 200)
@@ -230,15 +231,15 @@ def main(which):
                         "Section through the axis (half y > 0, seen along +y): glass, rim, hub and nut, cartridge, drum, fan, head", size=(16, 8)))
         print("  section %.0f s" % (time.time() - t0))
     if "lower" in which:
-        items = [(p.shape.translate(V(0, 0, LOWER_DZ.get(p.pn, 0))), colour(p)) for p in parts if p.group == "lid"]
+        items = [(sh.translate(V(0, 0, LOWER_DZ.get(p.pn, 0))), c) for p in parts if p.group == "lid" for sh, c in part_items(p)]
         out.append(draw(items, os.path.join(OUT, "P1_lower_exploded.png"), 18, -62,
-                        "Lower lid, exploded along the axis: top ring and screws, glass dome, seat ring and gaskets, hub, nut, nozzle ring, cap, carbon, filter, basket",
+                        "Lower lid r4, exploded along the axis: top ring, glass dome, seat ring, rim screws (from below), hub, nut, nozzle ring, cap, replacement cartridge, basket",
                         size=(12, 12)))
         print("  lower %.0f s" % (time.time() - t0))
     if "upper" in which:
-        items = [(p.shape.translate(V(0, 0, upper_dz(p))), colour(p)) for p in parts if p.group != "lid"]
+        items = [(sh.translate(V(0, 0, upper_dz(p))), c) for p in parts if p.group != "lid" for sh, c in part_items(p)]
         out.append(draw(items, os.path.join(OUT, "P1_upper_exploded.png"), 15, -62,
-                        "Upper lid, exploded: lower drum with guard and sleeves, wheel, motor and hat, fan board, drum top, head base, pack, head board, head cap with light arcs and USB cover",
+                        "Upper lid r4, exploded: lower drum with plungers and sleeves, wheel, motor and hat, fan board, drum top with inserts, head base, pack, head board, light tray, cap with segments, button and USB cover",
                         size=(10, 14)))
         print("  upper %.0f s" % (time.time() - t0))
     if "closeups" in which or any(w.startswith("close_") for w in which):
@@ -248,60 +249,92 @@ def main(which):
 
 
 HIDDEN_IN_HEAD = {"M-E02", "BP-50", "BP-30", "M-FW02", "M-FW03", "M-FW05", "M-T02", "BP-52", "M-G05", "BP-56", "M-S01", "M-S02"}
+LIT = (1.55, 1.52, 1.40, 1.0)          # a lit window segment: drawn above white so that its shading saturates (it glows)
 
 
 def closeups(parts, derived, only=()):
-    """Close-ups of release r3 (brief 10.14): the head, the USB-C port closed and open, the collar from below, the rim band."""
+    """Close-ups of release r4 (task step 6; LEAD_NOTES_release item 7): head from above (unlit and lit), head's left side with the
+    release pinhole, the USB port open from five directions, the fresh-air inlet from glass level, 20 and 45 deg, the hub's lock
+    features with the upper lid off (lower lid alone from above), the rim from above and from a low angle, the exhaust seam at a
+    column, the cartridge in place and lifted out, the boards with the head cap off, and the whole lid from below through the glass."""
     from lib import box as _box
     show = {}
     for D in derived.values():
         show.update((D or {}).get("show", {}))
     up_parts = [p for p in parts if p.group != "lid"]
-    outside = [p for p in up_parts if p.pn not in HIDDEN_IN_HEAD and p.pn not in ("BP-54", "BP-55") and not (p.pn == "BP-16" and p.name != "collar-screws")]
+    low_parts = [p for p in parts if p.group == "lid"]
     BELOW = [0.3, -0.4, -0.85]
-    T = "PanHalo P1 r3, close-up: "
+    T = "PanHalo P1 r4, close-up: "
     jobs = []
+    it = parts_items
 
-    def it(ps, tol=0.02):
-        return parts_items(ps)
+    def lit(ps):
+        return [(s, LIT) if p.pn == "M-G08" else (s, c) for p in ps for s, c in part_items(p)]
 
-    xl, yl = frame(38, -90, (0, 0, 46.0), 50)
-    jobs.append(("close_1_head_from_above", lambda xl=xl, yl=yl: draw(it(outside), os.path.join(OUT, "P1_close_1_head_from_above.png"), 38, -90,
-                 T + "head from above, cook's side: black head cap with the 18 light slits (the light arcs show through them), flush black screws, button, collar",
-                 xlim=xl, ylim=yl, tol=0.02, ang=0.08)))
-    xl, yl = frame(6, 90, (0, 0, 44.0), 46, 0.5)
-    jobs.append(("close_2_usb_closed", lambda xl=xl, yl=yl: draw(it(outside), os.path.join(OUT, "P1_close_2_usb_side_cover_closed.png"), 6, 90,
-                 T + "head from the USB side (+y), cover closed: the TPU cover sits flush in the rounded opening", xlim=xl, ylim=yl, tol=0.015, ang=0.06, size=(12, 6.5))))
+    def J(name, items_f, elev, azim, centre, half_w, title, aspect=0.75, tol=0.02, ang=0.08, size=(12, 9), light_from=None):
+        def f():
+            xl, yl = frame(elev, azim, centre, half_w, aspect)
+            return draw(items_f(), os.path.join(OUT, "P1_close_%s.png" % name), elev, azim, T + title, xlim=xl, ylim=yl, tol=tol, ang=ang,
+                        size=(size[0], size[0] * aspect), light_from=light_from)
+        jobs.append(("close_" + name, f))
+
+    # ---- the head
+    J("head_top", lambda: it(up_parts), 55, -90, (0, 0, 50.0), 48, "head from above (cook's side): black cap, TPU button in its dish, the white chamfer "
+      "segments (unlit), no screw")
+    J("head_top_lit", lambda: lit(up_parts), 55, -90, (0, 0, 50.0), 48, "the same with the three window segments drawn lit (right, left, front; the back over "
+      "the USB port stays dark)")
+    J("head_left_pinhole", lambda: it(up_parts), 4, 180, (-40.0, 0, 45.0), 18, "head's left side (seen from -x): the dia 2.0 release pinhole for the 1.3 mm key "
+      "(brief 10.38), the grip ribs, the foot's shadow line", aspect=0.7, tol=0.01, ang=0.05)
     if "usb-cover-open" in show:
         op = show["usb-cover-open"]
-        board = [p for p in parts if p.pn == "M-E01"]
-        no_cover = [p for p in outside if p.pn != "M-G07"]
-        xl2, yl2 = frame(12, 72, (0, 37.0, 46.5), 20, 0.75)
-        jobs.append(("close_3_usb_open", lambda xl2=xl2, yl2=yl2: draw(it(no_cover + board) + [(op.shape, colour(op))], os.path.join(OUT, "P1_close_3_usb_side_cover_open.png"), 12, 72,
-                     T + "USB-C port, cover open: it hangs below the port on its strap; the socket sits in a black surround", xlim=xl2, ylim=yl2, tol=0.008, ang=0.05, size=(11, 8.5))))
-    top = [p for p in up_parts if p.pn == "M-T01" or (p.pn == "BP-18" and p.name == "collar-nuts")]
-    head_ext = [p for p in outside if p.pn not in ("M-T01", "M-FW01", "M-F01", "M-F02", "BP-18", "BP-16", "BP-42", "BP-57")]
-
-    def cut_above(ps, z):
-        out = []
-        for p in ps:
-            try:
-                x = p.shape.intersect(_box(-80, 80, -80, 80, z, 80))
-                if x.Volume() > 1e-6:
-                    out.append((x, colour(p)))
-            except Exception:  # noqa
-                pass
-        return out
-    xl, yl = frame(-30, -60, (0, 0, 36.0), 48)
-    jobs.append(("close_4_collar_from_below", lambda xl=xl, yl=yl: draw(it(head_ext) + cut_above(top, 29.0), os.path.join(OUT, "P1_close_4_collar_from_below.png"), -30, -60,
-                 T + "the collar from below (drum top cut away under z 29 to see it): one smooth ring with two lobes, no nut pocket shows; head underside",
-                 xlim=xl, ylim=yl, tol=0.015, ang=0.06, light_from=BELOW)))
+        no_cover = [p for p in up_parts if p.name != "usb-cover"]
+        for k, (el, az) in enumerate(((0, 90), (15, 60), (15, 120), (35, 90), (-20, 90))):
+            J("usb_open_%d_el%d_az%d" % (k + 1, el, az), lambda: it(no_cover) + [(op.shape, colour(op))], el, az, (0, 39.0, 46.5), 14,
+              "USB-C port, cover open, from elevation %d deg, azimuth %d deg: only black plastic and the socket's mouth may show (brief 10.19 item 4)" % (el, az),
+              tol=0.008, ang=0.05, light_from=BELOW if el < 0 else None)
+    # ---- fresh-air inlet (drum foot over the glass at r 61.5)
+    for el in (0, 20, 45):
+        J("inlet_el%02d" % el, lambda: it(parts), el, -90, (0, -61.5, 2.0), 26,
+          "the fresh-air inlet from %s: the drum's foot over the glass, one even dark band (brief 10.17 item 4)" % ("glass level" if el == 0 else "%d deg above it" % el),
+          aspect=0.55, tol=0.02, ang=0.06)
+    # ---- lower lid: hub lock features with the upper lid off
+    J("hub_lock_upper_off", lambda: it(low_parts), 40, -60, (0, 0, 3.0), 62, "the lower lid alone (upper lid off): the hub's three lock blocks with "
+      "their lugs read as part of the hub; black gasket G1 under the base ring", tol=0.03, ang=0.06)
+    J("lower_lid_from_above", lambda: it(low_parts), 80, -90, (0, 0, -20.0), 170, "the lower lid alone from above", tol=0.06, ang=0.1)
+    # ---- the rim
     rim = [p for p in parts if p.pn in ("M-D01", "M-D02", "M-D05", "BP-17", "S1", "S2", "S3")]
     a = np.radians(-62.0)
-    xl, yl = frame(7, -62, (152.0 * np.cos(a), 152.0 * np.sin(a), -64.0), 45, 0.55)
-    jobs.append(("close_5_rim_low", lambda xl=xl, yl=yl: draw(it(rim), os.path.join(OUT, "P1_close_5_rim_low_angle.png"), 7, -62,
-                 T + "the rim from a low angle: one closed metal band (seat ring and top ring flush, a fine V-line between them), rounded brim, red pan silicone",
-                 xlim=xl, ylim=yl, tol=0.03, ang=0.06, size=(12, 6.6))))
+    J("rim_from_above", lambda: it(rim), 55, -62, (152.0 * np.cos(a), 152.0 * np.sin(a), -60.0), 40, "the rim from above: the top ring's face unbroken, no screw "
+      "(brief 10.18 item 2)", aspect=0.6, tol=0.03, ang=0.06)
+    J("rim_low_angle", lambda: it(rim), 7, -62, (152.0 * np.cos(a), 152.0 * np.sin(a), -64.0), 45, "the rim from a low angle: one closed metal band, red pan "
+      "silicone, no screw head", aspect=0.55, tol=0.03, ang=0.06)
+    J("rim_from_below", lambda: it(rim), -50, -62, (152.0 * np.cos(a), 152.0 * np.sin(a), -70.0), 45, "the rim from below: the opaque red pan silicone covers "
+      "the twelve screw heads", aspect=0.6, tol=0.03, ang=0.06, light_from=BELOW)
+    # ---- exhaust seam at a column (columns at r 51.2, 40/125/225/310 deg; seam faces z 18.45-22.98 at 30 deg)
+    ca = np.radians(310.0)
+    J("seam_at_column", lambda: it(parts), 30, 310, (61.5 * np.cos(ca), 61.5 * np.sin(ca), 20.5), 16, "looking into the exhaust seam at the column at 310 deg, "
+      "along its 30 deg: only smooth black nylon (brief 10.18 item 3)", aspect=0.7, tol=0.01, ang=0.05)
+    # ---- cartridge in place and lifted out (from below, the basket off)
+    nob = [p for p in low_parts if p.asm_with != "basket"]
+    J("cartridge_in_place", lambda: it(nob), -45, -60, (0, 0, -10.0), 85, "from below, basket off: the replacement cartridge in place in the cap "
+      "(grey frame, cream pleats, finger tabs)", tol=0.03, ang=0.06, light_from=BELOW)
+    cart = [p for p in low_parts if p.asm_with == "frame"]
+    rest = [p for p in nob if p.asm_with != "frame"]
+    J("cartridge_lifted_out", lambda: it(rest) + [(s.translate(V(0, 0, -70.0)), c) for p in cart for s, c in part_items(p)], -30, -60, (0, 0, -45.0), 95,
+      "from below: the cartridge pulled 70 mm out of the cap by its two tabs (cup with the carbon first)", tol=0.03, ang=0.06, light_from=BELOW)
+    # ---- the boards with the head cap off
+    cap_off = [p for p in up_parts if p.pn not in ("M-G02", "M-G08", "M-G03", "M-G07")]
+    J("boards_cap_off", lambda: it(cap_off), 50, -60, (0, 0, 48.0), 46, "head cap, segments and button off: the white light tray on the white head board "
+      "(gold pads), the tray screws", tol=0.015, ang=0.06)
+    tray_off = [p for p in cap_off if p.pn not in ("M-G06", "M-G05") and p.name != "tray-screws"]
+    J("boards_tray_off", lambda: it(tray_off), 50, -60, (0, 0, 48.0), 46, "and the light tray off: the head board M-E01 (white mask, gold pads, 18 white "
+      "LEDs, USB-C socket, switch)", tol=0.015, ang=0.06)
+    fan = [p for p in up_parts if p.asm_with in ("fan",) or p.pn in ("M-E02", "BP-30", "BP-54", "BP-55", "BP-50", "M-T02")]
+    J("fan_board", lambda: it(fan), 45, -60, (0, 0, 28.0), 40, "the fan group out of the drum: the fan board M-E02 (green mask, gold pads) on the hat, "
+      "its plugs and screws", tol=0.015, ang=0.06)
+    # ---- the whole lid from below through the glass
+    J("lid_from_below", lambda: it(parts), -35, -62, (0, 0, -20.0), 175, "the whole lid from below through the glass: no bright screw head (brief 10.37 item 10)",
+      tol=0.06, ang=0.1, light_from=BELOW)
     done = []
     for name, f in jobs:
         if only and name not in only:
