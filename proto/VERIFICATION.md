@@ -73,10 +73,15 @@ Tick each line on the day you order. A line in **bold** stops that order if it f
 - **A pan-lid glass factory's written confirmation of the dome's section** (`order/glass_dome/P1_glass_dome_RFQ.md`) before
   M-D02, M-D05, M-H01, M-H02, M-C01 and M-C02 are ordered.
 
-### E. The light (gate L, before the head cap M-G02 is ordered)
+### E. The light and the button (gate L, before the head cap M-G02 is ordered)
 
 - The phone-torch bench test with the home-printed light tray and window segments (`docs/r4/R4_head_light_port.md` A6): no
-  point of light, no glow line along the band's upper edge, no light from the bridges or under the head.
+  point of light, no glow line along the band's upper edge, no light from the bridges or under the head. Print the graded
+  front segment first (the front is about 3 to 1, the sides about 1.5 to 2.5 to 1, est.; brief 10.48 item 6).
+- **The button's wobble test** (brief 10.48 item 5; `docs/r4/R4_head.md` section 5, "Wobble"): the home-printed TPU button in
+  the home-printed cap on the head board, pressed 3 mm off centre with a fingertip: it clicks; its far edge stays below the head's top; the face
+  does not feel spongy before the click. Pass / fail; if it fails, the variant with face dia 14, then the hard-button fallback
+  of that section.
 
 ### F. The suppliers' answers
 

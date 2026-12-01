@@ -74,7 +74,12 @@ Counted against `cad/p1/PART_LIST.md` by `cad/p1/review/sync_order_tree.py`: 43 
    hole stands in for one LED; look for points of light, glow lines and leaks). The head cap M-G02 is ordered only after this
    test, because its window slots and shadow lines are what the test judges (brief 10.31 item 8). Step 4 of that test puts a
    cap over the tray: before the real cap exists, use a home print of `JLC3DP/P1_M-G02_head-cap_r4.step` in black filament
-   (UNCONFIRMED that the definition means this; the lead is asked).
+   (brief 10.47 item 2). **The first print of the test is the graded front segment** (brief 10.48 item 6): the front is the
+   weakest segment (about 3 to 1, est.). **Gate L also holds the button's wobble test** (brief 10.48 item 5;
+   `../docs/r4/R4_head.md` section 5, "Wobble"): home-print the TPU button M-G03 and set it in the home-printed cap over a
+   head board once it is in hand (the boards are ordered before this gate); press 3 mm off centre with a fingertip: it must click, its far edge must stay below the head's top and the
+   face must not feel spongy before the click. If it fails, print the variant named there (face dia 14); if both fail, the
+   fallback of that section (a hard button on a three-arm flexure) is used. The cap is ordered only when both tests pass.
 4. **Gate P, the plunger page:** open the McMaster page of the ball plunger 85015A46 and read its force, travel, body length
    and which end has the slot (VERIFICATION.md, list A). Only then pay for the printed parts: the drum's plunger holes are drawn
    for it.
@@ -130,8 +135,9 @@ it (brief 10.45 item 5 lists them). The same text is in the part's remarks.
 8. Do you mask threads and fits during anodising? Do you supply a dimensional report, at what price?
 
 **JLC3DP (printing):**
-1. **Head cap M-G02: skins of 0.80 mm outside the four pockets and the bolt's slot, and two lips of 0.55 mm above and below the lit
-   band** (brief 10.31 item 1, 10.45 item 4): can you print them in MJF PA12?
+1. **Head cap M-G02: skins of 0.80 mm outside the four pockets and the bolt's slot, two lips of 0.55 mm above and below the lit
+   band, and 113 raised grip ribs 0.40 mm proud x 0.80 mm wide on the side wall** (brief 10.31 item 1, 10.45 item 4, 10.48
+   item 4): can you print them in MJF PA12, the ribs crisp and not faint?
 2. Head base M-G01: a 0.75 mm band over the USB-C socket and 0.82 mm of nylon beside the M2 insert holes (brief 10.31 items 6, 9).
 3. Lower drum M-FW01: one place of the bellmouth 0.95 mm (MJF rule 1.0; brief 10.45 item 4); keep the crush ribs in the holes.
 4. Is natural (undyed) grey PA12 offered (cartridge frame M-C10, grid M-C11)? Is a flexible material offered for the button M-G03?

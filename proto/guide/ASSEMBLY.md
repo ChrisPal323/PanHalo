@@ -17,7 +17,8 @@ Other guides: making the filter cartridges `FILTER_CARTRIDGE.md`; cleaning `CLEA
 
 ## Tools
 
-**What you have:** hex keys 1.3, 1.5, 2.0 and 2.5 mm (the 1.3 mm key is on the purchase list, brief 10.35 item 4);
+**Hex keys used: 1.3, 1.5, 2.0 and 2.5 mm.** The purchase list buys a metric hex key set with these sizes (the 1.3 mm
+key is the one most sets lack: check it is in the set you buy, brief 10.35 item 4). **What you have:**
 a 2 mm flat screwdriver (push-in terminals and the plungers); scissors; a sharp knife; a steel ruler; a multimeter;
 tweezers; a sewing needle; a permanent black marker; masking tape; a torch.
 
@@ -59,21 +60,21 @@ From the packages' hand-over notes and `bought/fasteners.py`. The order job writ
 | Clamp-nut lock (L12) | 1 | M3 x 6 dog-point set screw, ISO 4028, A2 | **not McMaster**: Accu SSD-M3-6-A2 (brief 10.23 item 4) | 1.5 |
 | Drum columns (U16) | 4 | M3 x 8 **low-head** socket screw, 18-8 stainless (head 5.5 x 2.0) | **92855A309** (brief 10.42 item 2) | 2.0 |
 | Head base to collar (H2) | 4 | M3 x 8 socket head, 18-8 stainless, with flat washer | **91292A112** + washer **93475A210** | 2.5 |
-| Fan board to hat (U8) | 3 | M3 x 5 button head with flat washer | 92095A177 (M3 x 5 button) + **93475A210**; UNCONFIRMED: the model still carries this set as the r3 part | 2.0 |
+| Fan board to hat (U8) | 3 | M3 x 5 button head, 18-8 stainless, with flat washer | **92095A177** + washer **93475A210** (brief 10.45 item 2; the model carries exactly this set) | 2.0 |
 | Light tray and board to posts (H5) | 4 | M2 x 6 flat head, 18-8 stainless | **92125A052** | 1.3 |
 | Motor base (U3) | 4 | M2 x 4 countersunk | **not McMaster**: the motor's own screws if they fit, else the r3 source (brief 10.23 item 4) | 1.3 |
 | Bell face (U2) | 2 | M2 x 3 countersunk | **not McMaster**, as above | 1.3 |
 | Wheel clamp ring (U1) | 3 | M2 x 4 countersunk | **not McMaster**, as above | 1.3 |
 | **Inserts M3** (I1, I2) | 8 | brass heat-set insert M3 x 0.5, 4.3 mm long, for a 4.0 mm hole | **94459A130** (BP-70) | tip 92160A227 |
 | **Inserts M2** (I3) | 4 | brass heat-set insert M2 x 0.4, 4.0 mm long, for a 3.3 mm hole | **94459A120** (BP-71) | tip 92160A311 |
-| Ball plungers (U10) | 3 | ball-nose spring plunger M4 x 0.7 x 9, ball dia 2.5, slotted, 18-8 | **85015A46** (BP-72), data UNCONFIRMED | 2 mm screwdriver |
+| Ball plungers (U12) | 3 | ball-nose spring plunger M4 x 0.7 x 9, ball dia 2.5, slotted, 18-8 | **85015A46** (BP-72), data UNCONFIRMED | 2 mm screwdriver |
 | Column sleeves (U16) | 4 | flanged steel sleeve M-S01 (made part) | - | - |
 | Floor spacers (H2) | 4 | steel spacer M-S02 (made part) | - | - |
-| Practice (I0) | 2 + 2 + 1 | inserts and one plunger on the block M-X10 | from the packs above | - |
+| Practice (I0) | 4 + 4 + 2 | two practice blocks M-X10 are ordered: on each, two M3 inserts, two M2 inserts and one plunger hole | from the packs above | - |
 
 **Counts in one lid:** 37 screws (12 rim flat heads, 1 set screw, 4 M3 low-head and 4 M3 socket heads, 3 M3 button heads, 4 M2 flat
-heads, 9 M2 countersunk on the motor side), 7 washers, 12 inserts (8 M3, 4 M2), 3 plungers. Plus 2 + 2 inserts and one
-plunger for the practice block.
+heads, 9 M2 countersunk on the motor side), 7 washers, 12 inserts (8 M3, 4 M2), 3 plungers. Plus 4 + 4 inserts and two
+plunger holes for the two practice blocks (a plunger tried in a block is turned out again and used in the lid).
 
 **Not one screw head may show from outside the finished lid** (brief 10.18 item 1). If you can see a screw anywhere
 after a step, something is in the wrong place.
@@ -182,7 +183,8 @@ second head base.
 
 - **S1 pan silicone** from the **first** opaque red 2 mm sheet with template M-X03A. **Only cut it now; it is bonded last
   (L9).** The second sheet is the **spare**: when the rim is ever opened, S1 is destroyed and the spare ring is cut.
-- **S2** seat gasket (1.6 sheet, M-X03B); **G1 hub gasket from the black 1.6 mm silicone sheet** (template M-X03C; then
+- **S2** seat gasket (1.6 sheet, M-X03B); **G1 hub gasket from the black 1.6 mm silicone sheet** of purchase line 11b
+  (50 to 60 Shore A: either works, the hub clamps metal on metal) (template M-X03C; then
   trim a knife's width off its outside, so it ends 0.3 mm inside the hub's flange: no pale edge may show in the air
   gap) (brief 10.32 item 4); **G2** (0.8 sheet, M-X03D); **G6** (0.8 sheet, scissors and ruler).
 - **S3** edge tube 890 mm (4 x 6 tube); **S7** 302 mm and **S4** six pieces of 8 mm (2 x 3 tube); **S5** cord 456 mm.
@@ -265,7 +267,8 @@ G6 on its collar, G2 on the nut. Turn the lid over (into the bowl stand) and run
    pull). **Check:** the hub did not turn with the nut.
 2. **Lock:** line one sight notch of the nut up with a notch in the hub's sleeve; a dab of RTV108 on the **M3 x 6
    dog-point set screw** (Accu SSD-M3-6-A2; not a McMaster part), run it in from below with the **1.5 mm key** until it
-   touches, back off a quarter turn. **Check:** the screw stands about 1 mm out of its lump; much further out means it is
+   touches, back off a quarter turn. **Check:** the screw's end stands about 1 mm out of its lump (known limit: it can be
+   glimpsed through the glass from the cook's left-front; brief 10.48 item 1, lead to rule); much further out means it is
    on the sleeve's end, not in a notch.
 3. Paint a mark across hub and glass with the white paint pen (it shows if the hub ever turns).
 
@@ -404,7 +407,7 @@ inside. Into each of the **four pockets** on the lower drum's underside:
 Press one **black cap M-F05** (a disc dia 6.6 x 1.0 mm with three crush ribs) into each of the four pockets by thumb,
 **flush with the drum's underside** (brief 10.42 item 2). A knife tip in its chamfer groove takes it out when the drum is
 opened. Four are fitted; eight are ordered. **Check:** seen from below, nothing bright shows in the pockets; a cap does not come out when you run a
-finger over it. (The caps are ruled in brief 10.42; whether the integrated model already carries them was not checked here.)
+finger over it. (The release model carries the four caps.)
 
 ---
 
@@ -428,7 +431,10 @@ the white board, the light tray with its pads and screws, the white window segme
 | H8 | **If the cap ticks or will not turn home** (R4_head 9 step H7, as a remedy): the light tray as modelled has one pad height (pad tops 0.20 mm under the cap's plate). If the cap ticks or lifts, print the tray with pads 0.2 mm taller; if it will not turn home, 0.2 mm lower (ten-minute prints). Button: it should click at a light press and come back; if it is held down, sand its centre pad's underside lightly | 1.3 key, pinhole tool | As H7; the button clicks at a light press (about 3 N, est.) and comes back |
 | H9 | USB cover in: it goes in flush; a fingernail in its scallop pulls it out (it hangs on its strap) | - | Flush |
 
-The closed cap keeps about 0.3 mm of side play (head hand-over 9.2 item 5: the lead rules whether crush ribs are added).
+**First fitting of the cap:** four small crush lands on the base centre the locked cap (no side play); the cap's four pads
+ride onto them only in the last 2 degrees of the turn, so it tightens at the end. **If the cap is stiff in its last 2
+degrees, take a few strokes of a fine file off each of the four lands on the base** (brief 10.46 item 1): a land that is
+too tight can be mended, one that is too loose cannot.
 
 ![The head from above](img/head_top.png)
 *The closed head from above: one black unit, the small recessed button, the three white chamfer segments (right, left,

@@ -234,15 +234,15 @@ PARTS = [
      ["Look: a small block with a step under one end and a chamfer on the other.",
       "Try: it slides in the base's guide without play you can feel and without sticking (sand its two long sides on fine paper laid flat if it sticks)."], ""),
     ("M-G02", "head-cap", "Head cap: the whole visible head: top plate with the button's conical hole, 45 deg chamfer with three window slots, side wall "
-     "with an even ring of raised grip ribs (0.25 x 0.7 every 3 deg), four pads with coned helical pockets, the latch pad with the bolt's slot and the dia 2.0 release pinhole, "
+     "with an even ring of raised grip ribs (0.40 proud x 0.80 wide, every 3 deg; brief 10.48 item 4), four pads with coned helical pockets, the latch pad with the bolt's slot and the dia 2.0 release pinhole, "
      "USB-C opening with strap notch and anchor recess", JLC3DP, "MJF", "PA12", "black", "as printed", 2, ["out/step/P1_M-G02_head-cap_r2.step"],
      REMARK_MJF + " The skin outside the four pockets and the bolt's slot is 0.8 thick ON PURPOSE (brief 10.31 item 1): please confirm you can "
-     "print it. Keep the three window slots and the dia 2.0 pinhole open and the 113 grip ribs whole. The top face, the chamfer and the side wall are the "
+     "print it. Keep the three window slots and the dia 2.0 pinhole open and the 113 grip ribs whole (0.40 mm proud, 0.80 wide: please confirm they come out crisp, not faint). The top face, the chamfer and the side wall are the "
      "product's face: please do not make them the down-skin. Round r4 (30 Nov 2026).",
      ["Look: one piece; three window slots open (light through each); the dia 2.0 pinhole in the side wall open (a paper clip passes); the four "
       "pockets inside the wall whole, none broken through to the outside; the grip ribs even all round, none broken, a plain disc round the pinhole; "
       "no button lips under the top (deleted).",
-      "Ruler: about 80.5 across the ribs.",
+      "Ruler: about 80.8 across the ribs.",
       "Try (with the base, bolt, board and tray fitted): the cap drops on in one position only and turns 12 deg counter-clockwise, tightens "
       "in the last 2 deg (the crush lands) and the bolt clicks into its slot; locked, it does not rock sideways; the 1.3 mm hex key pushed into the pinhole lets it turn back."], GATE_LIGHT),
     ("M-G03", "button", "Button: sealed black TPU insert, face dia 12 (0.5 under the head's top), flexing ring 0.45, skirt with a retaining bead "

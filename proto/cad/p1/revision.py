@@ -85,6 +85,7 @@ R4_CHANGED = {
     "M-G07:usb-cover": "tongue and anchor flange, strap 0.6 bent to the cap's radius",
     "M-G07:usb-cover-open": "the same cover drawn open, one body",
     "BP-16:collar-screws": "M3 screws with washers into the collar's M3 inserts (was into nuts)",
+    "BP-16:fan-board-screws": "3 x McMaster 92095A177 M3 x 5 button head 18-8 with washers 93475A210 (brief 10.45 item 2; final check F12: the file tag follows)",
     "BP-57:head-silicone-ring": "cut to the r4 base's outline",
     # ---- boards and wiring [HANDOVER_boards; brief 10.20, 10.26, 10.27, 10.31 item 7]
     "M-E01:head-board": "true-colour model, white solder mask (order option), gold pads, every placed part drawn; unplaced parts removed",

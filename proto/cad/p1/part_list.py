@@ -17,6 +17,20 @@ from bought.hardware import SCREW_JOINTS  # noqa: E402
 KIND = {"csk": "countersunk (ISO 10642)", "button": "button head (ISO 7380)", "shcs": "socket cap (ISO 4762)", "dog": "dog-point set screw (ISO 4028)"}
 
 
+
+# brief 10.48 (final check F5): the model's assembly step ids are not the guide's; every fastener row names the guide's step
+GUIDE_STEP = {"L7b": "L8", "L11": "L12", "D4a": "I1", "H0": "I2", "C0": "I3", "D4b": "U12", "D5": "U16", "B4": "U8", "C1": "H2",
+              "C4": "H5", "A2": "U3", "A3": "U2", "A4": "U1"}
+
+
+def guide_step(model_step):
+    """'guide step U12 (model D4b)' for a fastener set's assembly step id."""
+    if not model_step:
+        return "step -"
+    g = GUIDE_STEP.get(model_step)
+    return ("guide step %s (model %s)" % (g, model_step)) if g else ("model step %s" % model_step)
+
+
 def main():
     rows = json.load(open(os.path.join(HERE, "out", "parts.json")))
     mass = {}
@@ -102,7 +116,7 @@ def fasteners_csv(path=None):
         for n in nums:
             u = use.setdefault(n, dict(qty=0, where=[]))
             u["qty"] += q
-            u["where"].append("%s %s (%d, step %s)" % (r["pn"], r["name"], q, r.get("asm_step") or "-"))
+            u["where"].append("%s %s (%d, %s)" % (r["pn"], r["name"], q, guide_step(r.get("asm_step"))))
     out = path or os.path.join(HERE, "out", "fasteners_r4.csv")
     cols = ["mcmaster_pn", "kind", "description", "where_used", "qty_one_lid", "extra", "qty_to_buy_for", "pack_size", "packs_to_buy", "material", "confirmed"]
     with open(out, "w", newline="") as f:
@@ -129,7 +143,7 @@ def fasteners_csv(path=None):
             packs = F.packs(n, tot) if isinstance(pack, int) else "1 (pack size UNCONFIRMED)"
             w.writerow([n, kind, desc, "; ".join(u["where"]), u["qty"], ("%d: %s" % (ex, why)) if ex else 0, tot, pack, packs, mat, conf])
         for r, q in none_:
-            w.writerow(["none", "screw", r["title"], "%s %s (step %s)" % (r["pn"], r["name"], r.get("asm_step") or "-"), q, 0, q, "", "",
+            w.writerow(["none", "screw", r["title"], "%s %s (%s)" % (r["pn"], r["name"], guide_step(r.get("asm_step"))), q, 0, q, "", "",
                         r["material"], "NO McMaster number in the model: see INTEGRATION_findings.md (brief 10.23 item 4 names the dog-point set "
                         "screw and the short M2 motor screws as the only exceptions)"])
     print("fasteners: %d McMaster numbers, %d sets without a number -> %s" % (len(use), len(none_), out))

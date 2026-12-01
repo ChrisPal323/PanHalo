@@ -195,6 +195,9 @@ Why: every pleat ends at the ring's wall, twice. Air must not pass round the med
    **Stop-gap only, until the honeycomb is here:** **one** disc of the carbon pad, cut 0.75 mm outside a line drawn round
    M-C11 (dia 65.5), pushed down flat onto the cloth with two fingers (it stays by friction). Work over white paper; shake
    the disc over the bin first. **One disc only:** a thicker stack could choke the air.
+   **Carbon dust:** carbon (honeycomb or pad) can shed fine black dust, and the 40-mesh cloth does not hold dust. It sits
+   **after** the filter, so the air carries any dust up and out through the drum's seam, away from the food (est.; brief
+   10.48 item 5). That is why each disc is blown or shaken clean outdoors or over the bin before it goes in.
 4. The second cloth disc on top.
 5. The top grid M-C11 into the three notches of the cup's top edge; **one dab of DOWSIL 748 the size of a lentil on each of
    its three tabs**, pressed flat with a toothpick. **Nothing may stand above the cup's edge:** the ruler laid across the

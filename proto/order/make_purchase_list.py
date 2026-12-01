@@ -97,7 +97,7 @@ def build():
     L.append(fl("5g", "94459A130", "M3 brass heat-set insert, 4.3 mm long, for a 4.0 mm hole", 16, "insert tip 92160A227", "Brass, knurled; about 4.3 mm long; sits on a 4.0 hole of the practice block without dropping in"))
     L.append(fl("5h", "94459A120", "M2 brass heat-set insert, 4.0 mm long, for a 3.3 mm hole (pack size UNCONFIRMED)", 16, "insert tip 92160A311", "Brass, knurled; about 4 mm long"))
     f = FAST["85015A46"]
-    L.append(dict(no="5i", part="**McMaster-Carr 85015A46**: ball-nose spring plunger M4 x 0.7, 9 mm long, 18-8, slotted (BP-72, twist-lock detent and down-stop; flat screwdriver)",
+    L.append(dict(no="5i", part="**McMaster-Carr 85015A46**: ball-nose spring plunger M4 x 0.7, 9 mm long, 18-8, slotted (BP-72, twist-lock detent and down-stop; flat screwdriver; guide step U12). **Take the black-oxide body if the page offers the same size in it** (the ball stays bright): the plungers' ends can be glimpsed through the air gap from a few degrees below its level (brief 10.48 item 9)",
                   need="3", buy="3 pieces, or 1 pack if sold in packs (pack size UNCONFIRMED)", usd=24, est=True, main="[McMaster-Carr 85015A46](%s)" % mc("85015A46"),
                   conf="McMaster M4 plunger table row in a search result (R13); force, travel, length and the slotted end UNCONFIRMED (brief 10.32 item 6, 10.33): **read the page before the printed parts are paid for** (VERIFICATION.md)",
                   alt="none (the twist-lock's force is designed round it)", check="M4 thread, about 9 mm long, slot at one end, ball at the other springs back when pressed on the table",
@@ -155,7 +155,7 @@ def build():
     keep("16")
     keep("17", part="**Stainless wire cloth**: 304, 40 x 40 mesh, wire 0.010 in (0.25 mm), 12 x 12 in (basket sleeve, two layers; offcuts give the eight cloth discs dia 64 of three cartridges, BP-06)")
     # ---------------------------------------------------------------------------------------------------- filter and carbon
-    L.append(dict(no="18", part="**Filter media (first build, brief 10.24 item 1): 3M Filtrete MPR 1900 (MERV 13), 16 x 25 x 1 in furnace filter**; polypropylene fibres, no glass fibre (maker's statement, R12); the pleated media is cut out with scissors. Charged media: cooking oil discharges it (then about a quarter to a third of the finest smoke is caught, est.)",
+    L.append(dict(no="18", part="**Filter media (first build, brief 10.24 item 1): 3M Filtrete MPR 1900 (MERV 13), 16 x 25 x 1 in furnace filter**; 3M lists polypropylene fibres (one listing of another size says polyester; R12): no listing says \"no glass fibre\" in words, so the lighter test of `guide/FILTER_CARTRIDGE.md` 3.2 proves it on the bench before the first cartridge; the pleated media is cut out with scissors. Charged media: cooking oil discharges it (then about a quarter to a third of the finest smoke is caught, est.)",
                   need="2 filters for 3 cartridges", buy="1 four-pack", usd=96, est=False,
                   main="[Staples, Filtrete High Performance Air Filter 16 x 25 x 1, 4-pack, 1900 MPR (product 24592649)](https://www.staples.com/filtrete-high-performance-air-filter-16-x-25-x-1-4-pack-1900-mpr/product_24592649), USD 95.79 (R12)",
                   conf="search result only (R12, 30 Nov); page not opened. Single filters were seen at USD 27 to 35 in a 1 Dec search (Walmart, Target, Lowe's; titles not all shown): two singles are enough",

@@ -9,23 +9,39 @@ a lit white chamfer that shows the speed and the battery, USB-C charging.
 ## What changed since r3: your notes, and what was done (r4)
 
 1. **Exact purchase links, McMaster numbers and quantities:** every line has an exact product page; every screw and
-   insert is one McMaster-Carr part number with pack and quantity. Links were confirmed from search results only (shop
-   pages could not be opened from here): "check before you pay" lists them.
+   insert is a McMaster-Carr part number with pack and quantity, except three small sets that McMaster could not be
+   confirmed for (the nut's M3 x 6 dog-point set screw and the nine M2 countersunk screws on the motor side: brief 10.23
+   item 4; the purchase list names their source). Links were confirmed from search results only (shop pages could not be
+   opened from here): "check before you pay" lists them.
 2. **The four-pack of motors:** it is very probably a different motor (about 1 mm shorter). The design stays on the
    FlyFishRC Flash 2004; the four-pack is an option if three ruler checks pass (boxed note in the assembly guide).
-3. **Button:** a small (dia 12) soft black button, 0.5 mm down in a dish, sealed, cannot wobble or fall out; it needs a
-   0.6 s hold to start, so a drawer cannot switch it on; 45-minute auto-off.
+3. **Button:** a small (dia 12) soft black button, 0.5 mm down in a dish, sealed, no gap round it, cannot fall out; it
+   needs a 0.6 s hold to start, so a drawer cannot switch it on; 45-minute auto-off. Whether it tilts under an
+   off-centre press is **tested with a home print before the cap is ordered** (VERIFICATION, gate L): nobody has pressed
+   one yet.
 4. **LEDs like the V2 review:** a lit 45 degree chamfer in three white segments (front, right, left), no slits on top.
    All eighteen LEDs are now white for an even glow, so the states are white patterns (no amber or red). No extra cost.
+   How even: about 1.5 to 2.5 to 1 between the brightest and the darkest place on the side segments and about 3 to 1 on
+   the front segment (est., from a light model; brief 10.48 item 6). The phone-torch bench test tunes it; its first print
+   is the graded front segment.
 5. **No visible bolt heads, especially the rim:** the twelve rim screws now come from below and hide under the red pan
    silicone; the head closes with a twist and a hidden latch (no screws); the drum's column screws are capped black.
-6. **Exact bolts in the STEP:** every screw and insert in the model is the bought McMaster part, named by its number.
+   The final check traced lines from every fastener in the model: all are hidden except two known limits: (a) the end of
+   the clamp nut's small lock screw (M3 set screw) stands about 1 mm out of its lump under the glass and can be seen from
+   the cook's left-front at the height of the dome's side (no room to lengthen the lump: the lead rules; brief 10.48
+   item 1); (b) see item 8.
+6. **Exact bolts in the STEP:** every screw and insert in the model is the bought part, at the supplier's dimensions,
+   named by its McMaster number (or, for the three non-McMaster sets of item 1, by its size and standard).
 7. **Trapped nuts at the exhaust lip:** gone. Brass heat-set inserts (McMaster 94459A130 M3, 94459A120 M2), set with a
    soldering iron; the seam shows only smooth black nylon. **PCB colours:** true colours, a 3D body for every placed part;
    the head board is ordered white (it is the light chamber's floor), the fan board green.
 8. **Twist-lock tabs that would break:** three solid 3 mm aluminium lugs on the hub and 3 mm claws in the drum, three
    spring plungers for a click and no play, about 30 degrees to lock, fits one way only. **The air gap** is now an even,
-   deliberate dark band with nothing visible through it.
+   deliberate dark band; from the glass's level and above nothing shows through it. **Known limit:** with your eye a few
+   degrees below the gap (for example the lid on a counter, seen from the side), the bright steel ends of the three spring
+   plungers (about 4 mm across, 14 mm inside the drum's foot) can be glimpsed in a narrow band of directions. They must
+   stand free to click, so they cannot be capped; buy the black-oxide plunger body if the page offers the same size
+   (brief 10.48 item 9).
 9. **No glass fibre near food; cleanable; replacement cartridges:** glass-free filter (cut from a Filtrete furnace filter
    for the first build), carbon closed in stainless cloth, one cartridge you lift out by hand; you make three at home.
    Every dirty part has a cleaning method.

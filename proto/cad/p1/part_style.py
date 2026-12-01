@@ -71,13 +71,13 @@ STYLE = {
     "M-H01:hub": ("hub", AL_BLACK),
     "M-H02:clamp-nut": ("clamp nut", AL_BLACK),
     "G1:hub-gasket": ("hub gasket (black silicone sheet)", SIL_BLACK),   # r4: black 1.6 sheet, to r 53.7 [brief 10.32 item 4]
-    "S7:hub-spring-ring": ("hub spring ring", SIL_ON_BLACK),          # 2 x 3 tube: buy the translucent one
-    "G2:nut-gasket": ("nut gasket", SIL_ON_BLACK),                    # McMaster 86465K21 'translucent' (NOT the red alternate: it shows through the glass)
-    "G6:centring-band": ("nut centring band", SIL_ON_BLACK),
+    "S7:hub-spring-ring": ("hub spring ring", SIL_CLEAR),             # brief 10.48 (final check F8): translucent, as bought          # 2 x 3 tube: buy the translucent one
+    "G2:nut-gasket": ("nut gasket", SIL_CLEAR),                       # brief 10.48 (F8): translucent as bought;                    # McMaster 86465K21 'translucent' (NOT the red alternate: it shows through the glass)
+    "G6:centring-band": ("nut centring band", SIL_CLEAR),             # brief 10.48 (F8): translucent, as bought
     "BP-50(lid):lock-screw": ("nut lock screw M3 x 6 dog point ISO 4028 A2", STEEL),       # McMaster number UNCONFIRMED (brief 10.23 item 4)
     "M-C01:cap": ("cartridge cap", AL_BLACK),
     "M-C02:nozzle-ring": ("nozzle ring", POM_BLACK),
-    "S4:ring-pads": ("nozzle ring pads (6)", SIL_ON_BLACK),
+    "S4:ring-pads": ("nozzle ring pads (6)", SIL_CLEAR),              # brief 10.48 (F8): translucent, as bought
     # r4 replacement cartridge [brief 10.29, 10.34; HANDOVER_cart 7; cart_check finding 6]: frame and grid natural grey, the pack
     # cream, the lip translucent silicone, the carbon black, the closing cloth stainless. (r3 rows BP-06 carbon-plug, G8, M-C04, G7: deleted)
     "M-C10:cartridge-frame": ("cartridge frame", PA12_GREY),
@@ -94,7 +94,11 @@ STYLE = {
     "BP-50:motor": ("fan motor", MOTOR), "BP-50:motor-leads": ("motor leads", WIRE_BLACK),
     "BP-52:pack": ("battery pack", PACK), "BP-52:pack-wires": ("battery wires", WIRE_RED),
     "BP-54": (None, PLUG), "BP-55": (None, WIRE_RED), "BP-30": (None, PAD), "BP-56": (None, MEDIA),
-    "BP-42": (None, SIL_RED),                                      # closed-cell silicone sponge, red listing (purchase line 13)
+    "BP-42": (None, SIL_BLACK),                                    # closed-cell silicone sponge: purchase line 13 buys the BLACK sheet (brief 10.48, final check F8)
+    # brief 10.48 (final check F12): the three non-McMaster screw sets carry their size in the STEP name
+    "BP-59:motor-screws": ("motor base screws M2 x 4 countersunk ISO 10642 A2 (not McMaster, brief 10.23 item 4) (4)", STEEL),
+    "BP-59:cup-screws": ("bell face screws M2 x 3 countersunk ISO 10642 A2 (not McMaster, brief 10.23 item 4) (2)", STEEL),
+    "BP-59:clamp-screws": ("wheel clamp ring screws M2 x 4 countersunk ISO 10642 A2 (not McMaster, brief 10.23 item 4, 10.45 item 2) (3)", STEEL),
     "BP-57": (None, SIL_CLEAR),                                    # 0.5 sheet, clear listing (purchase line 9)
     "M-E01": ("head board", PCB_WHITE), "M-E02": ("fan board", PCB_GREEN),       # r4: head board white mask [brief 10.31 item 7]
     # release r3 (integration, 29 Nov 2026): plain names of the new head parts

@@ -717,7 +717,7 @@ def build(Pp=None):
                         "Modelled turned on %.0f deg (locked: lump %.0f on the notch at %.0f). Corrections L-1 (spokes joined to the "
                         "underside) and L-2 (lump holes on through the thread)." % (P["nut_rot"], a_nut, a_hub)),
              Part("G1", "hub-gasket", "Hub gasket G1: 1.6 BLACK silicone sheet r 50.0 to 53.7 (edge 0.3 inside the hub's base ring), template C, squeezed to 1.5 under the hub flange", "lid",
-                  "CUT", "black silicone rubber sheet 1.6, 60 Shore A, 200 C (product UNCONFIRMED, R4_joint U8)", shape=build_g1(), density=P["rho"]["SIL"], asm_step="L8", asm_with="hub",
+                  "CUT", "black silicone rubber sheet 1.6, 50 to 60 Shore A, 200 C (purchase line 11b; product UNCONFIRMED, R4_joint U8)", shape=build_g1(), density=P["rho"]["SIL"], asm_step="L8", asm_with="hub",
                   level="real", owner="lid", bought=True),
              Part("S7", "hub-spring-ring", "Spring ring S7: 2 x 3 silicone tube (BP-44), 302 mm, ends butted, in the groove under the hub flange, "
                   "squeezed 1.3", "lid", "CUT", "silicone tube 2 x 3", shape=build_s7(), density=P["rho"]["SIL"],
