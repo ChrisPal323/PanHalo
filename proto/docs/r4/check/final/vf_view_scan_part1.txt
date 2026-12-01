@@ -1,0 +1,2 @@
+BP-50(lid) nut lock screw M3 x 6 dog point ISO 4028 A2     #0 at (-21.4, -37.2, -8.9): seen from 12 of 54 views el -10 az 180: 1 lines; el -10 az 240: 2 lines; el -10 az 300: 1 lines; el 0 az 180: 12 lines; el 0 az 195: 12 lines; el 0 az 210: 12 lines; el 0 az 225: 12 lines; el 0 az 240: 12 lines
+M-S01 column sleeve                                        #0 at (39.2, 32.9, 15.2): seen from 0 of 54 views 

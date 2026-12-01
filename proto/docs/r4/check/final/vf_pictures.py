@@ -152,6 +152,8 @@ JOBS = {
     "27_head_top_full": lambda I: pic(I, "27_head_top_full", 89.9, -90, "V-final close-up: head from above (cook's side at the bottom)", centre=(0, 0, 54), half_w=46, aspect=0.95, tol=0.03, ang=0.08, keep_box=(-70, 70, -70, 70, 20, 60)),
     "28_lock_text": lambda I: pic(I, "28_lock_text", 89.9, -90, "V-final close-up: the drum top's engraving seen from above, cook's side at the bottom", centre=(0, -50, 37), half_w=16, tol=0.02, ang=0.06, keep_box=(-40, 40, -70, -20, 15, 40)),
     "29_rim_below_green": lambda I: pic(I, "29_rim_below_green", -60, -90, "V-final close-up: rim from 60 deg below, fasteners GREEN (none seen)", centre=(0, -150, -70), half_w=35, tol=0.06, ang=0.1, keep_box=(-170, 170, -170, -100, -80, -50), red_fasteners=True, below=True),
+    "30_plunger_inlet": lambda I: pic(I, "30_plunger_inlet", -8, 60, "V-final close-up: into the fresh-air inlet from 8 deg below its level, fasteners GREEN (glass not drawn)", centre=(41.2, -23.8, 4.5), half_w=14, tol=0.05, ang=0.1, red_fasteners=True, drop=("M-D01",), keep_box=(-170, 170, -170, 170, -40, 25)),
+    "31_plunger_inlet_wide": lambda I: pic(I, "31_plunger_inlet_wide", -8, 60, "V-final: the same view, wider (glass drawn), fasteners GREEN", centre=(30, 0, -5), half_w=90, tol=0.2, ang=0.2, red_fasteners=True, keep_box=(-170, 170, -170, 170, -75, 60)),
 }
 
 if __name__ == "__main__":

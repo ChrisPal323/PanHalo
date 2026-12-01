@@ -1,0 +1,4 @@
+BP-16 column screws, McMaster-Carr 92855A309 (4)           #0 at (39.2, 32.9, 16.3): seen from 0 of 36 views 
+BP-70 column inserts, McMaster-Carr 94459A130 (4)          #0 at (39.2, 32.9, 19.1): seen from 0 of 36 views 
+BP-59 motor screws                                         #0 at (4.2, 4.2, 28.2): seen from 0 of 36 views 
+BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A21 #0 at (20.3, 5.4, 31.9): seen from 0 of 36 views 
