@@ -98,9 +98,10 @@ if (flow === 'documents') {
 }
 if (flow === 'guides') return { guides: await agent(PRE + GUIDES + LEAD, { label: 'I-guides founder guides', phase: 'Documents', ...OPH }) }
 if (flow === 'order') return { order: await agent(PRE + ORDER + LEAD, { label: 'I-order order package', phase: 'Documents', ...OPH }) }
+if (flow === 'fixfinal') return { fix: await agent(PRE + FIXFINAL + LEAD, { label: 'F-final corrections', phase: 'Correct', ...OPX }) }
 if (flow === 'final') {
   const check = await agent(PRE + FINAL + LEAD, { label: 'V-final final check', phase: 'Final check', ...OPX })
   const fix = await agent(PRE + FIXFINAL + LEAD, { label: 'F-final corrections', phase: 'Correct', ...OPX })
   return { check, fix }
 }
-throw new Error('pass args.flow = integrate | documents | guides | order | final')
+throw new Error('pass args.flow = integrate | documents | guides | order | final | fixfinal')
