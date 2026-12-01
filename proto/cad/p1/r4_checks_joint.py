@@ -298,6 +298,38 @@ def run(quick=False, parts=None):
     R.add("J15c", "hub annulus at z -3 on the solid (ring less ribs and corner radii)", annulus, "12.89 -2 %", annulus >= 12.89 * 0.98)
     sk = probe_z(drum, 61.2, 13.0) or [(-1, -1)]
     R.add("J15d", "drum skirt edge z (shadow gap 19.51 and under-skirt 18.47 depend on it and the glass only)", min(iv[0] for iv in sk), "0.30", abs(min(iv[0] for iv in sk) - 0.3) <= 0.01)
+    # brief 10.48 item 2 (final check F3): the foot's edge. Horizontal wall at five heights between the blocks (150 deg), and the
+    # under-skirt throat on the solids: from points on the skirt's inner taper and bottom face, the nearest point of the glass, the hub
+    # or G1, revolved (pi (r_a + r_b) d, the V4 passage method of R4_joint 5.2); r3 / before F3 the throat station was (61.0, 0.3)
+    wl = []
+    for zz in (0.35, 0.45, 0.70, 1.00, 1.50, 2.00):
+        ivs = [iv for iv in probe_r(drum, zz, 150.0, 55.0, 70.0) if iv[1] > 61.0]
+        wl.append((zz, (ivs[-1][1] - ivs[-1][0]) if ivs else -1.0))
+    R.add("J15e", "F3: foot wall (horizontal) at z " + ", ".join("%.2f" % z_ for z_, _ in wl) + " (150 deg)", " / ".join("%.2f" % w_ for _, w_ in wl),
+          "1.00 or more from z 0.55 up (above the outer R0.25 corner round); was 0.36 at z 0.32", all(w_ >= 0.995 for z_, w_ in wl if z_ >= 0.55),
+          "inside the R0.25 corner round (z 0.30 to 0.55) the horizontal line reads less; the wall normal to the taper is 1.0 or more there")
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeVertex
+    from OCP.BRepExtrema import BRepExtrema_DistShapeShape
+    from OCP.gp import gp_Pnt
+    walls_ = compound([glass, hub, g1]).wrapped
+    rc_, zc_ = P["skirt_chamfer"]
+    best = None
+    pts_ = [(P["skirt_r_in"] + (rc_ - P["skirt_r_in"]) * k / 20.0, 2.3 + (P["drum_z0"] - 2.3) * k / 20.0) for k in range(21)]
+    pts_ += [(rc_ + 0.05 * k, P["drum_z0"]) for k in range(1, 11)]
+    at61 = None
+    for ra, za in pts_:
+        xa, ya = polar_xy(ra, 150.0)
+        ex = BRepExtrema_DistShapeShape(BRepBuilderAPI_MakeVertex(gp_Pnt(xa, ya, za)).Vertex(), walls_)
+        pb = ex.PointOnShape2(1)
+        rb = sqrt(pb.X() ** 2 + pb.Y() ** 2)
+        area = math.pi * (ra + rb) * ex.Value() / 100.0
+        if best is None or area < best[0]:
+            best = (area, ra, za, ex.Value())
+        if abs(ra - 61.0) < 1e-6:
+            at61 = area
+    R.add("J15f", "F3: under-skirt throat on the solids (least over the taper and the bottom face, 150 deg) / at the old station (61.0, 0.3) (cm2)",
+          "%.2f at (%.2f, %.2f), d %.2f / %.2f" % (best[0], best[1], best[2], best[3], at61 if at61 else -1), "18.47 -2 %% (18.10) or more; %+.1f %% of 18.47" % (100 * (best[0] / 18.47 - 1)),
+          best[0] >= 18.47 * 0.98, "R4_joint 5.2: 18.47 sampled (18.32 on the r4 solids before F3)")
 
     # ---------------------------------------------------------------- J23 J25: fan wheel and skin
     if "M-FW02" in pn:

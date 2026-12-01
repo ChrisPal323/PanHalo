@@ -185,3 +185,9 @@ R4["col"] = dict(R4["col"],
                  screw=dict(bp="BP-16", pn="92855A309", size="M3 x 8 low head", head=(5.5, 2.0), key=2.0,
                             note="McMaster-Carr 18-8 stainless low-profile socket head screw [brief 10.42 item 2]"),
                  cap=dict(pn="M-F05", core_d=6.6, t=1.0, rib_d=7.4, rib_w=1.0, n=3, rib_z0=0.35, gap_to_head=0.1))
+
+# ---- brief 10.48 item 2 (final check F3, 1 December 2026): the drum's foot edge was 0.36 thick at its bottom (an r3 shape). The
+# outside (r 61.5, its R0.25 corner) and the bottom face (z 0.30) stay; the skirt's inner taper now runs from (60.0, 2.3) to (60.5, 0.3)
+# (was to r 61.0), so that the wall is 1.0 or more down to the corner round. Rows J15e (wall) and J15f (under-skirt throat on the solids).
+OVERRIDE["skirt_chamfer"] = (60.5, 2.3)
+SUPERSEDED["skirt_chamfer (arch)"] = "brief 10.48 item 2 (final check F3): the skirt's inner taper ends at r 60.5 (was 61.0): foot wall 1.0"
