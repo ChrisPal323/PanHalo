@@ -1,0 +1,29 @@
+B. OPEN USB PORT (cover M-G07 out): first part met by parallel lines through the opening, 25 directions
+  el  +0 az  +0: {'M-G01 head base': 1649, 'M-G02 head cap': 1482, 'E1-J4 USB4105-GF-A': 697, 'E1 board white mask ENIG': 6}   <-- NOT BLACK PLASTIC / SOCKET: {'E1 board white mask ENIG': 6}
+  el  +0 az +30: {'M-G02 head cap': 1665, 'M-G01 head base': 1457, 'E1-J4 USB4105-GF-A': 709, 'E1 board white mask ENIG': 3}   <-- NOT BLACK PLASTIC / SOCKET: {'E1 board white mask ENIG': 3}
+  el  +0 az -30: {'M-G02 head cap': 1635, 'M-G01 head base': 1487, 'E1-J4 USB4105-GF-A': 709, 'E1 board white mask ENIG': 3}   <-- NOT BLACK PLASTIC / SOCKET: {'E1 board white mask ENIG': 3}
+  el  +0 az +60: {'M-G02 head cap': 2222, 'M-G01 head base': 1082, 'E1-J4 USB4105-GF-A': 530}
+  el  +0 az -60: {'M-G02 head cap': 2127, 'M-G01 head base': 1177, 'E1-J4 USB4105-GF-A': 530}
+  el +30 az  +0: {'M-G02 head cap': 1656, 'M-G01 head base': 1494, 'E1-J4 USB4105-GF-A': 684}
+  el +30 az +30: {'M-G02 head cap': 1811, 'M-G01 head base': 1331, 'E1-J4 USB4105-GF-A': 692}
+  el +30 az -30: {'M-G02 head cap': 1773, 'M-G01 head base': 1369, 'E1-J4 USB4105-GF-A': 692}
+  el +30 az +60: {'M-G02 head cap': 2513, 'M-G01 head base': 910, 'E1-J4 USB4105-GF-A': 411}
+  el +30 az -60: {'M-G02 head cap': 2404, 'M-G01 head base': 1019, 'E1-J4 USB4105-GF-A': 411}
+  el -30 az  +0: {'M-G02 head cap': 1559, 'M-G01 head base': 1346, 'E1-J4 USB4105-GF-A': 686, 'nothing': 243}
+  el -30 az +30: {'M-G02 head cap': 1629, 'M-G01 head base': 1149, 'E1-J4 USB4105-GF-A': 702, 'nothing': 353, 'E1 board white mask ENIG': 1}   <-- NOT BLACK PLASTIC / SOCKET: {'E1 board white mask ENIG': 1}
+  el -30 az -30: {'M-G02 head cap': 1608, 'M-G01 head base': 1170, 'E1-J4 USB4105-GF-A': 702, 'nothing': 353, 'E1 board white mask ENIG': 1}   <-- NOT BLACK PLASTIC / SOCKET: {'E1 board white mask ENIG': 1}
+  el -30 az +60: {'M-G02 head cap': 1867, 'nothing': 829, 'M-G01 head base': 655, 'E1-J4 USB4105-GF-A': 483}
+  el -30 az -60: {'M-G02 head cap': 1811, 'nothing': 829, 'M-G01 head base': 711, 'E1-J4 USB4105-GF-A': 483}
+  el +60 az  +0: {'M-G02 head cap': 2378, 'M-G01 head base': 1298, 'E1-J4 USB4105-GF-A': 158}
+  el +60 az +30: {'M-G02 head cap': 2608, 'M-G01 head base': 1196, 'E1-J4 USB4105-GF-A': 30}
+  el +60 az -30: {'M-G02 head cap': 2574, 'M-G01 head base': 1230, 'E1-J4 USB4105-GF-A': 30}
+  el +60 az +60: {'M-G02 head cap': 3235, 'M-G01 head base': 519, 'M-T01 drum top': 80}
+  el +60 az -60: {'M-G02 head cap': 3219, 'M-G01 head base': 535, 'M-T01 drum top': 80}
+  el -60 az  +0: {'outside of the head': 3550, 'nothing': 284}
+  el -60 az +30: {'outside of the head': 3550, 'nothing': 284}
+  el -60 az -30: {'outside of the head': 3550, 'nothing': 284}
+  el -60 az +60: {'outside of the head': 3550, 'nothing': 284}
+  el -60 az -60: {'outside of the head': 3550, 'nothing': 284}
+  ALL: {'M-G02 head cap': 41776, 'M-G01 head base': 22784, 'outside of the head': 17750, 'E1-J4 USB4105-GF-A': 9339, 'nothing': 4027, 'M-T01 drum top': 160, 'E1 board white mask ENIG': 14}
+  bare-board hits: 14, x from -3.58 to 3.58 mm (marker strip x -5.0 to 5.0), z 50.90 to 50.90
+done in 202 s

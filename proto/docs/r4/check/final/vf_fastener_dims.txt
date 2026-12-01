@@ -1,0 +1,74 @@
+BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12)    #0  dx   6.00 dy   6.00 dz   8.00  z  -70.82.. -62.82  vol   70.91
+BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12)    #1  dx   6.00 dy   6.00 dz   8.00  z  -70.82.. -62.82  vol   70.91
+BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12)    #2  dx   6.00 dy   6.00 dz   8.00  z  -70.82.. -62.82  vol   70.91
+BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12)    #3  dx   6.00 dy   6.00 dz   8.00  z  -70.82.. -62.82  vol   70.91
+BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12)    #4  dx   6.00 dy   6.00 dz   8.00  z  -70.82.. -62.82  vol   70.91
+BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12)    #5  dx   6.00 dy   6.00 dz   8.00  z  -70.82.. -62.82  vol   70.91
+BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12)    #6  dx   6.00 dy   6.00 dz   8.00  z  -70.82.. -62.82  vol   70.91
+BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12)    #7  dx   6.00 dy   6.00 dz   8.00  z  -70.82.. -62.82  vol   70.91
+BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12)    #8  dx   6.00 dy   6.00 dz   8.00  z  -70.82.. -62.82  vol   70.91
+BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12)    #9  dx   6.00 dy   6.00 dz   8.00  z  -70.82.. -62.82  vol   70.91
+BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12)    #10  dx   6.00 dy   6.00 dz   8.00  z  -70.82.. -62.82  vol   70.91
+BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12)    #11  dx   6.00 dy   6.00 dz   8.00  z  -70.82.. -62.82  vol   70.91
+BP-50(lid) nut lock screw M3 x 6 dog point ISO 4028 A2             #0  dx   3.00 dy   3.00 dz   6.00  z  -11.93..  -5.92  vol   35.54
+BP-72 ball spring plungers M4, McMaster-Carr 85015A46 (3)          #0  dx   4.00 dy   4.00 dz   9.21  z    3.58..  12.79  vol  111.35
+BP-72 ball spring plungers M4, McMaster-Carr 85015A46 (3)          #1  dx   4.00 dy   4.00 dz   9.21  z    3.58..  12.79  vol  111.35
+BP-72 ball spring plungers M4, McMaster-Carr 85015A46 (3)          #2  dx   4.00 dy   4.00 dz   9.21  z    3.58..  12.79  vol  111.35
+M-F04 plunger plugs (3)                                            #0  dx   5.20 dy   5.20 dz   2.20  z   13.10..  15.30  vol   33.28
+M-F04 plunger plugs (3)                                            #1  dx   5.20 dy   5.20 dz   2.20  z   13.10..  15.30  vol   33.28
+M-F04 plunger plugs (3)                                            #2  dx   5.20 dy   5.20 dz   2.20  z   13.10..  15.30  vol   33.28
+M-S01 column sleeve                                                #0  dx   6.60 dy   6.60 dz   3.70  z   13.30..  17.00  vol   54.55
+M-S01 column sleeve                                                #1  dx   6.60 dy   6.60 dz   3.70  z   13.30..  17.00  vol   54.55
+M-S01 column sleeve                                                #2  dx   6.60 dy   6.60 dz   3.70  z   13.30..  17.00  vol   54.55
+M-S01 column sleeve                                                #3  dx   6.60 dy   6.60 dz   3.70  z   13.30..  17.00  vol   54.55
+BP-16 column screws, McMaster-Carr 92855A309 (4)                   #0  dx   5.50 dy   5.50 dz  10.00  z   11.30..  21.30  vol   99.53
+BP-16 column screws, McMaster-Carr 92855A309 (4)                   #1  dx   5.50 dy   5.50 dz  10.00  z   11.30..  21.30  vol   99.53
+BP-16 column screws, McMaster-Carr 92855A309 (4)                   #2  dx   5.50 dy   5.50 dz  10.00  z   11.30..  21.30  vol   99.53
+BP-16 column screws, McMaster-Carr 92855A309 (4)                   #3  dx   5.50 dy   5.50 dz  10.00  z   11.30..  21.30  vol   99.53
+M-F05 column screw caps (4)                                        #0  dx   7.00 dy   6.91 dz   1.00  z   10.20..  11.20  vol   35.02
+M-F05 column screw caps (4)                                        #1  dx   7.00 dy   6.91 dz   1.00  z   10.20..  11.20  vol   35.02
+M-F05 column screw caps (4)                                        #2  dx   7.00 dy   6.91 dz   1.00  z   10.20..  11.20  vol   35.02
+M-F05 column screw caps (4)                                        #3  dx   7.00 dy   6.91 dz   1.00  z   10.20..  11.20  vol   35.02
+BP-70 column inserts, McMaster-Carr 94459A130 (4)                  #0  dx   4.70 dy   4.70 dz   4.30  z   17.00..  21.30  vol   50.69
+BP-70 column inserts, McMaster-Carr 94459A130 (4)                  #1  dx   4.70 dy   4.70 dz   4.30  z   17.00..  21.30  vol   50.69
+BP-70 column inserts, McMaster-Carr 94459A130 (4)                  #2  dx   4.70 dy   4.70 dz   4.30  z   17.00..  21.30  vol   50.69
+BP-70 column inserts, McMaster-Carr 94459A130 (4)                  #3  dx   4.70 dy   4.70 dz   4.30  z   17.00..  21.30  vol   50.69
+BP-70 collar inserts, McMaster-Carr 94459A130 (4)                  #0  dx   4.70 dy   4.70 dz   4.30  z   32.70..  37.00  vol   50.69
+BP-70 collar inserts, McMaster-Carr 94459A130 (4)                  #1  dx   4.70 dy   4.70 dz   4.30  z   32.70..  37.00  vol   50.69
+BP-70 collar inserts, McMaster-Carr 94459A130 (4)                  #2  dx   4.70 dy   4.70 dz   4.30  z   32.70..  37.00  vol   50.69
+BP-70 collar inserts, McMaster-Carr 94459A130 (4)                  #3  dx   4.70 dy   4.70 dz   4.30  z   32.70..  37.00  vol   50.69
+BP-59 motor screws                                                 #0  dx   4.00 dy   4.00 dz   4.00  z   26.25..  30.25  vol   18.64
+BP-59 motor screws                                                 #1  dx   4.00 dy   4.00 dz   4.00  z   26.25..  30.25  vol   18.64
+BP-59 motor screws                                                 #2  dx   4.00 dy   4.00 dz   4.00  z   26.25..  30.25  vol   18.64
+BP-59 motor screws                                                 #3  dx   4.00 dy   4.00 dz   4.00  z   26.25..  30.25  vol   18.64
+BP-59 cup screws                                                   #0  dx   4.00 dy   4.00 dz   3.00  z   13.20..  16.20  vol   15.50
+BP-59 cup screws                                                   #1  dx   4.00 dy   4.00 dz   3.00  z   13.20..  16.20  vol   15.50
+BP-59 clamp screws                                                 #0  dx   4.00 dy   4.00 dz   4.00  z   20.25..  24.25  vol   18.64
+BP-59 clamp screws                                                 #1  dx   4.00 dy   4.00 dz   4.00  z   20.25..  24.25  vol   18.64
+BP-59 clamp screws                                                 #2  dx   4.00 dy   4.00 dz   4.00  z   20.25..  24.25  vol   18.64
+BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A210 (3)    #0  dx   7.00 dy   7.00 dz   0.50  z   31.63..  32.13  vol   15.22
+BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A210 (3)    #1  dx   5.70 dy   5.70 dz   6.51  z   27.16..  33.67  vol   57.79
+BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A210 (3)    #2  dx   7.00 dy   7.00 dz   0.50  z   31.63..  32.13  vol   15.22
+BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A210 (3)    #3  dx   5.70 dy   5.70 dz   6.51  z   27.16..  33.67  vol   57.79
+BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A210 (3)    #4  dx   7.00 dy   7.00 dz   0.50  z   31.63..  32.13  vol   15.22
+BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A210 (3)    #5  dx   5.70 dy   5.70 dz   6.51  z   27.16..  33.67  vol   57.79
+M-S02 floor spacer                                                 #0  dx   5.00 dy   5.00 dz   2.95  z   37.03..  39.98  vol   34.20
+M-S02 floor spacer                                                 #1  dx   5.00 dy   5.00 dz   2.95  z   37.03..  39.98  vol   34.20
+M-S02 floor spacer                                                 #2  dx   5.00 dy   5.00 dz   2.95  z   37.03..  39.98  vol   34.20
+M-S02 floor spacer                                                 #3  dx   5.00 dy   5.00 dz   2.95  z   37.03..  39.98  vol   34.20
+BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)       #0  dx   7.00 dy   7.00 dz   0.50  z   40.83..  41.33  vol   15.22
+BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)       #1  dx   5.50 dy   5.50 dz  11.00  z   33.36..  44.36  vol  120.01
+BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)       #2  dx   7.00 dy   7.00 dz   0.50  z   40.83..  41.33  vol   15.22
+BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)       #3  dx   5.50 dy   5.50 dz  11.00  z   33.36..  44.36  vol  120.01
+BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)       #4  dx   7.00 dy   7.00 dz   0.50  z   40.83..  41.33  vol   15.22
+BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)       #5  dx   5.50 dy   5.50 dz  11.00  z   33.36..  44.36  vol  120.01
+BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)       #6  dx   7.00 dy   7.00 dz   0.50  z   40.83..  41.33  vol   15.22
+BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)       #7  dx   5.50 dy   5.50 dz  11.00  z   33.36..  44.36  vol  120.01
+BP-71 post inserts, McMaster-Carr 94459A120 (4)                    #0  dx   3.70 dy   3.70 dz   4.00  z   46.90..  50.90  vol   32.58
+BP-71 post inserts, McMaster-Carr 94459A120 (4)                    #1  dx   3.70 dy   3.70 dz   4.00  z   46.90..  50.90  vol   32.58
+BP-71 post inserts, McMaster-Carr 94459A120 (4)                    #2  dx   3.70 dy   3.70 dz   4.00  z   46.90..  50.90  vol   32.58
+BP-71 post inserts, McMaster-Carr 94459A120 (4)                    #3  dx   3.70 dy   3.70 dz   4.00  z   46.90..  50.90  vol   32.58
+BP-59 tray screws, McMaster-Carr 92125A052 (4)                     #0  dx   4.00 dy   4.00 dz   6.00  z   47.15..  53.15  vol   23.76
+BP-59 tray screws, McMaster-Carr 92125A052 (4)                     #1  dx   4.00 dy   4.00 dz   6.00  z   47.15..  53.15  vol   23.76
+BP-59 tray screws, McMaster-Carr 92125A052 (4)                     #2  dx   4.00 dy   4.00 dz   6.00  z   47.15..  53.15  vol   23.76
+BP-59 tray screws, McMaster-Carr 92125A052 (4)                     #3  dx   4.00 dy   4.00 dz   6.00  z   47.15..  53.15  vol   23.76

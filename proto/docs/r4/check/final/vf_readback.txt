@@ -1,0 +1,255 @@
+V-final read-back of P1_assembly_r4.step (70.4 MB) with the XCAF reader, 253 leaf parts, 32 s
+Lower lid              M-D01 glass dome                                                       col [0.8, 0.9, 0.95, 0.35]     sub 0   solids   1 invalid 0 vol    211194.3 z   -68.25..   -0.23
+Lower lid              M-D02 rim seat ring                                                    col [0.8, 0.81, 0.83, 1.0]     sub 0   solids   1 invalid 0 vol     68571.9 z   -72.00..  -61.32
+Lower lid              M-D05 rim top ring                                                     col [0.8, 0.81, 0.83, 1.0]     sub 0   solids   1 invalid 0 vol     25460.4 z   -68.32..  -59.32
+Lower lid              BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12)        col None                       sub 12  solids  12 invalid 0 vol       850.9 z   -70.82..  -62.82
+Lower lid              S1 pan silicone ring, opaque red (bonded over the rim screws)          col [0.7, 0.2, 0.15, 1.0]      sub 0   solids   1 invalid 0 vol     68503.8 z   -73.00..  -71.03
+Lower lid              S2 glass seat gasket                                                   col [0.88, 0.86, 0.82, 1.0]    sub 0   solids   1 invalid 0 vol     14397.8 z   -69.77..  -68.28
+Lower lid              S3 glass edge tube                                                     col [0.88, 0.86, 0.82, 1.0]    sub 0   solids   1 invalid 0 vol     10917.7 z   -68.22..  -62.28
+Lower lid              M-H01 hub                                                              col [0.12, 0.12, 0.13, 1.0]    sub 0   solids   1 invalid 0 vol     13493.1 z    -7.00..    8.30
+Lower lid              M-H02 clamp nut                                                        col [0.12, 0.12, 0.13, 1.0]    sub 0   solids   1 invalid 0 vol     17352.1 z   -14.79..   -0.60
+Lower lid              G1 hub gasket (black silicone sheet)                                   col [0.1, 0.1, 0.11, 1.0]      sub 0   solids   1 invalid 0 vol      1691.4 z    -2.30..    0.26
+Lower lid              S7 hub spring ring                                                     col [0.34, 0.34, 0.33, 1.0]    sub 0   solids   1 invalid 0 vol      1622.8 z    -0.88..    1.36
+Lower lid              G2 nut gasket, McMaster-Carr 86465K21 (1)                              col [0.34, 0.34, 0.33, 1.0]    sub 0   solids   1 invalid 0 vol      4507.7 z    -9.24..   -3.23
+Lower lid              G6 nut centring band                                                   col [0.34, 0.34, 0.33, 1.0]    sub 0   solids   1 invalid 0 vol       844.4 z    -3.30..    0.70
+Lower lid              BP-50(lid) nut lock screw M3 x 6 dog point ISO 4028 A2                 col [0.62, 0.63, 0.65, 1.0]    sub 0   solids   1 invalid 0 vol        35.5 z   -11.93..   -5.92
+Lower lid              M-C01 cartridge cap                                                    col [0.12, 0.12, 0.13, 1.0]    sub 0   solids   1 invalid 0 vol     28373.8 z   -27.00..    8.25
+Lower lid              M-C02 nozzle ring                                                      col [0.1, 0.1, 0.1, 1.0]       sub 0   solids   1 invalid 0 vol      6168.1 z   -19.43..  -13.11
+Lower lid              S4 nozzle ring pads (6)                                                col None                       sub 6   solids   6 invalid 0 vol       275.0 z   -21.37..  -19.46
+Lower lid              M-C10 cartridge frame                                                  col [0.6, 0.6, 0.58, 1.0]      sub 0   solids   1 invalid 0 vol     15223.3 z   -35.30..    4.95
+Lower lid              M-C11 cartridge top grid                                               col [0.6, 0.6, 0.58, 1.0]      sub 0   solids   1 invalid 0 vol       732.6 z     3.78..    4.98
+Lower lid              G11 cartridge lip seal                                                 col [0.88, 0.86, 0.82, 1.0]    sub 0   solids   1 invalid 0 vol      1247.1 z   -26.06..  -22.90
+Lower lid              BP-05 pleat pack, potted                                               col [0.93, 0.9, 0.8, 1.0]      sub 0   solids   1 invalid 0 vol     48769.8 z   -32.00..  -20.03
+Lower lid              BP-06 carbon honeycomb disc                                            col [0.1, 0.1, 0.1, 1.0]       sub 0   solids   1 invalid 0 vol     49670.3 z   -12.22..    3.22
+Lower lid              BP-06 carbon closing cloth discs (2)                                   col None                       sub 2   solids   2 invalid 0 vol      3024.0 z   -12.72..    3.72
+Lower lid              S5 basket cord                                                         col [0.7, 0.2, 0.15, 1.0]      sub 0   solids   1 invalid 0 vol      1349.3 z   -26.17..  -24.23
+Lower lid              M-K01 basket                                                           col [0.8, 0.81, 0.83, 1.0]     sub 0   solids   1 invalid 0 vol     25252.0 z   -43.00..  -22.50
+Lower lid              BP-28 flame-trap mesh                                                  col [0.55, 0.56, 0.58, 1.0]    sub 0   solids   1 invalid 0 vol      2660.5 z   -41.67..  -35.04
+Upper lid              M-FW01 lower drum                                                      col [0.16, 0.16, 0.17, 1.0]    sub 0   solids   1 invalid 0 vol     31671.0 z     0.30..   18.23
+Upper lid              M-F01 inlet guard                                                      col [0.62, 0.63, 0.65, 1.0]    sub 0   solids   1 invalid 0 vol       954.1 z     9.50..   10.00
+Upper lid              M-F02 pilot sleeve                                                     col [0.12, 0.12, 0.13, 1.0]    sub 0   solids   1 invalid 0 vol      2481.3 z     1.90..   10.10
+Upper lid              BP-57 guard ring                                                       col [0.88, 0.86, 0.82, 1.0]    sub 0   solids   1 invalid 0 vol        75.1 z     9.03..    9.47
+Upper lid              BP-72 ball spring plungers M4, McMaster-Carr 85015A46 (3)              col None                       sub 3   solids   3 invalid 0 vol       334.0 z     3.58..   12.79
+Upper lid              M-F04 plunger plugs (3)                                                col None                       sub 3   solids   3 invalid 0 vol        99.8 z    13.10..   15.30
+Upper lid              M-S01 column sleeve                                                    col None                       sub 4   solids   4 invalid 0 vol       218.2 z    13.30..   17.00
+Upper lid              BP-16 column screws, McMaster-Carr 92855A309 (4)                       col None                       sub 4   solids   4 invalid 0 vol       398.1 z    11.30..   21.30
+Upper lid              M-F05 column screw caps (4)                                            col None                       sub 4   solids   4 invalid 0 vol       140.1 z    10.20..   11.20
+Upper lid              M-T01 drum top                                                         col [0.16, 0.16, 0.17, 1.0]    sub 0   solids   1 invalid 0 vol     28912.5 z    17.00..   37.00
+Upper lid              BP-70 column inserts, McMaster-Carr 94459A130 (4)                      col None                       sub 4   solids   4 invalid 0 vol       202.8 z    17.00..   21.30
+Upper lid              BP-70 collar inserts, McMaster-Carr 94459A130 (4)                      col None                       sub 4   solids   4 invalid 0 vol       202.8 z    32.70..   37.00
+Upper lid              BP-42 pilaster pads                                                    col None                       sub 4   solids   4 invalid 0 vol        66.6 z    28.63..   30.57
+Upper lid              M-T02 hat                                                              col [0.12, 0.12, 0.13, 1.0]    sub 0   solids   1 invalid 0 vol      3876.1 z    25.50..   30.60
+Upper lid              BP-50 fan motor                                                        col None                       sub 3   solids   3 invalid 0 vol      7042.4 z    10.60..   28.30
+Upper lid              BP-50 motor leads                                                      col [0.1, 0.1, 0.1, 1.0]       sub 0   solids   1 invalid 0 vol        25.3 z    28.30..   32.60
+Upper lid              BP-59 motor screws                                                     col None                       sub 4   solids   4 invalid 0 vol        74.6 z    26.25..   30.25
+Upper lid              M-FW03 hub cup                                                         col [0.12, 0.12, 0.13, 1.0]    sub 0   solids   1 invalid 0 vol      2160.3 z    13.60..   23.20
+Upper lid              BP-59 cup screws                                                       col None                       sub 2   solids   2 invalid 0 vol        31.0 z    13.20..   16.20
+Upper lid              M-FW05 clamp ring                                                      col [0.12, 0.12, 0.13, 1.0]    sub 0   solids   1 invalid 0 vol       526.5 z    22.33..   24.25
+Upper lid              BP-59 clamp screws                                                     col None                       sub 3   solids   3 invalid 0 vol        55.9 z    20.25..   24.25
+Upper lid              M-FW02 wheel                                                           col [0.16, 0.16, 0.17, 1.0]    sub 0   solids   1 invalid 0 vol      9313.4 z    13.40..   24.10
+Upper lid              BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A210 (3)        col None                       sub 6   solids   6 invalid 0 vol       219.0 z    27.16..   33.67
+Upper lid              BP-30 thermal pad                                                      col [0.55, 0.55, 0.6, 1.0]     sub 0   solids   1 invalid 0 vol       195.7 z    30.28..   30.57
+Upper lid              M-G01 head base                                                        col [0.16, 0.16, 0.17, 1.0]    sub 0   solids   1 invalid 0 vol     12649.3 z    36.50..   53.12
+Upper lid              M-G09 cap latch bolt                                                   col [0.16, 0.16, 0.17, 1.0]    sub 0   solids   1 invalid 0 vol       289.6 z    38.60..   49.90
+Upper lid              M-G02 head cap                                                         col [0.16, 0.16, 0.17, 1.0]    sub 0   solids   1 invalid 0 vol      9229.2 z    39.00..   54.60
+Upper lid              M-G03 button (black TPU insert)                                        col [0.14, 0.14, 0.15, 1.0]    sub 0   solids   1 invalid 0 vol       252.2 z    53.20..   54.60
+Upper lid              M-G06 light tray (white PETG)                                          col [0.93, 0.93, 0.9, 1.0]     sub 0   solids   1 invalid 0 vol      1907.8 z    51.93..   53.40
+Upper lid              M-G08 light window segments (3, white PETG)                            col None                       sub 3   solids   3 invalid 0 vol       294.9 z    51.93..   53.50
+Upper lid              M-G07 USB-C cover                                                      col [0.14, 0.14, 0.15, 1.0]    sub 0   solids   1 invalid 0 vol       130.0 z    42.85..   52.87
+Upper lid              M-G05 spreader plate                                                   col [0.85, 0.86, 0.88, 1.0]    sub 0   solids   1 invalid 0 vol      1121.8 z    39.00..   39.50
+Upper lid              BP-56 head floor sponge disc (silicone)                                col None                       sub 2   solids   2 invalid 0 vol      1492.0 z    38.03..   38.83
+Upper lid              BP-57 head silicone ring                                               col None                       sub 2   solids   2 invalid 0 vol       234.7 z    38.53..   38.97
+Upper lid              BP-52 battery pack                                                     col [0.55, 0.6, 0.75, 1.0]     sub 0   solids   1 invalid 0 vol     19561.5 z    39.56..   50.06
+Upper lid              M-S02 floor spacer                                                     col None                       sub 4   solids   4 invalid 0 vol       136.8 z    37.03..   39.98
+Upper lid              BP-57 floor washers                                                    col None                       sub 4   solids   4 invalid 0 vol       130.1 z    40.03..   40.80
+Upper lid              BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)           col None                       sub 8   solids   8 invalid 0 vol       540.9 z    33.36..   44.36
+Upper lid              BP-71 post inserts, McMaster-Carr 94459A120 (4)                        col None                       sub 4   solids   4 invalid 0 vol       130.3 z    46.90..   50.90
+Upper lid              BP-59 tray screws, McMaster-Carr 92125A052 (4)                         col None                       sub 4   solids   4 invalid 0 vol        95.0 z    47.15..   53.15
+Upper lid              BP-52 battery wires                                                    col None                       sub 11  solids  11 invalid 0 vol       110.3 z    44.25..   49.00
+Boards and wiring      BP-54 head cable                                                       col None                       sub 5   solids   5 invalid 0 vol       204.5 z    34.38..   46.45
+Boards and wiring      BP-55 supply wires                                                     col None                       sub 8   solids   8 invalid 0 vol        89.2 z    33.28..   49.41
+Boards and wiring      BP-55 J3 wire link                                                     col None                       sub 5   solids   5 invalid 0 vol        27.0 z    33.00..   34.70
+Boards and wiring/M-E0 E2 board green mask ENIG                                               col None                       sub 95  solids  95 invalid 0 vol      1845.4 z    30.60..   31.60
+Boards and wiring/M-E0 E2-C1 10uF                                                             col None                       sub 3   solids   3 invalid 0 vol         8.2 z    31.60..   33.20
+Boards and wiring/M-E0 E2-C2 10uF                                                             col None                       sub 3   solids   3 invalid 0 vol         8.2 z    31.60..   33.20
+Boards and wiring/M-E0 E2-C3 100nF                                                            col None                       sub 3   solids   3 invalid 0 vol         0.2 z    31.60..   32.10
+Boards and wiring/M-E0 E2-C4 2.2uF                                                            col None                       sub 3   solids   3 invalid 0 vol         1.0 z    31.60..   32.40
+Boards and wiring/M-E0 E2-C5 100nF                                                            col None                       sub 3   solids   3 invalid 0 vol         1.0 z    31.60..   32.40
+Boards and wiring/M-E0 E2-C6 22nF                                                             col None                       sub 3   solids   3 invalid 0 vol         0.2 z    31.60..   32.10
+Boards and wiring/M-E0 E2-C7 22nF                                                             col None                       sub 3   solids   3 invalid 0 vol         0.2 z    30.10..   30.60
+Boards and wiring/M-E0 E2-C8 100pF                                                            col None                       sub 3   solids   3 invalid 0 vol         0.2 z    30.10..   30.60
+Boards and wiring/M-E0 E2-C9 10uF                                                             col None                       sub 3   solids   3 invalid 0 vol         8.2 z    31.60..   33.20
+Boards and wiring/M-E0 E2-C10 10uF                                                            col None                       sub 3   solids   3 invalid 0 vol         8.2 z    31.60..   33.20
+Boards and wiring/M-E0 E2-C11 10uF                                                            col None                       sub 3   solids   3 invalid 0 vol         8.2 z    31.60..   33.20
+Boards and wiring/M-E0 E2-C12 100nF                                                           col None                       sub 3   solids   3 invalid 0 vol         1.0 z    31.60..   32.40
+Boards and wiring/M-E0 E2-C13 100nF                                                           col None                       sub 3   solids   3 invalid 0 vol         1.0 z    29.80..   30.60
+Boards and wiring/M-E0 E2-C14 100nF                                                           col None                       sub 3   solids   3 invalid 0 vol         0.2 z    30.10..   30.60
+Boards and wiring/M-E0 E2-C15 100nF                                                           col None                       sub 3   solids   3 invalid 0 vol         0.2 z    31.60..   32.10
+Boards and wiring/M-E0 E2-C16 10uF                                                            col None                       sub 3   solids   3 invalid 0 vol         8.2 z    31.60..   33.20
+Boards and wiring/M-E0 E2-C17 10uF                                                            col None                       sub 3   solids   3 invalid 0 vol         8.2 z    29.00..   30.60
+Boards and wiring/M-E0 E2-C19 1uF                                                             col None                       sub 3   solids   3 invalid 0 vol         0.2 z    31.60..   32.10
+Boards and wiring/M-E0 E2-C20 10uF                                                            col None                       sub 3   solids   3 invalid 0 vol         8.2 z    31.60..   33.20
+Boards and wiring/M-E0 E2-C21 10uF                                                            col None                       sub 3   solids   3 invalid 0 vol         8.2 z    29.00..   30.60
+Boards and wiring/M-E0 E2-C22 47nF                                                            col None                       sub 3   solids   3 invalid 0 vol         0.2 z    31.60..   32.10
+Boards and wiring/M-E0 E2-C23 1uF                                                             col None                       sub 3   solids   3 invalid 0 vol         3.1 z    31.60..   32.85
+Boards and wiring/M-E0 E2-C24 1uF                                                             col None                       sub 3   solids   3 invalid 0 vol         0.2 z    31.60..   32.10
+Boards and wiring/M-E0 E2-C25 1uF                                                             col None                       sub 3   solids   3 invalid 0 vol         3.1 z    31.60..   32.85
+Boards and wiring/M-E0 E2-J1 WAGO 2060-453                                                    col None                       sub 4   solids   4 invalid 0 vol       679.9 z    31.60..   36.10
+Boards and wiring/M-E0 E2-J2 WAGO 2060-452                                                    col None                       sub 3   solids   3 invalid 0 vol       451.3 z    31.60..   36.10
+Boards and wiring/M-E0 E2-J3 WAGO 2060-452                                                    col None                       sub 3   solids   3 invalid 0 vol       451.3 z    31.60..   36.10
+Boards and wiring/M-E0 E2-J4 Molex PicoBlade                                                  col None                       sub 3   solids   3 invalid 0 vol       169.5 z    31.60..   35.00
+Boards and wiring/M-E0 E2-J5 Molex PicoBlade                                                  col None                       sub 3   solids   3 invalid 0 vol       154.2 z    31.60..   35.00
+Boards and wiring/M-E0 E2-L1 3.3uH                                                            col None                       sub 3   solids   3 invalid 0 vol       129.4 z    31.60..   34.40
+Boards and wiring/M-E0 E2-Q1 2N7002                                                           col None                       sub 4   solids   4 invalid 0 vol         4.1 z    29.50..   30.60
+Boards and wiring/M-E0 E2-Q2 2N7002                                                           col None                       sub 4   solids   4 invalid 0 vol         4.1 z    29.50..   30.60
+Boards and wiring/M-E0 E2-Q3 2N7002                                                           col None                       sub 4   solids   4 invalid 0 vol         4.1 z    29.50..   30.60
+Boards and wiring/M-E0 E2-R1 301k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.2 z    31.60..   31.95
+Boards and wiring/M-E0 E2-R2 90.9k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.2 z    30.25..   30.60
+Boards and wiring/M-E0 E2-R3 200k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.2 z    30.25..   30.60
+Boards and wiring/M-E0 E2-R4 30.9k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.2 z    30.25..   30.60
+Boards and wiring/M-E0 E2-R5 10k                                                              col None                       sub 3   solids   3 invalid 0 vol         0.2 z    30.25..   30.60
+Boards and wiring/M-E0 E2-R6 100k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.2 z    31.60..   31.95
+Boards and wiring/M-E0 E2-R7 1.00k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.6 z    30.15..   30.60
+Boards and wiring/M-E0 E2-R8 100k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.2 z    30.25..   30.60
+Boards and wiring/M-E0 E2-R9 22k                                                              col None                       sub 3   solids   3 invalid 0 vol         0.2 z    30.25..   30.60
+Boards and wiring/M-E0 E2-R10 100k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.2 z    30.25..   30.60
+Boards and wiring/M-E0 E2-R11 10k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.2 z    30.25..   30.60
+Boards and wiring/M-E0 E2-R12 20mR                                                            col None                       sub 3   solids   3 invalid 0 vol         2.8 z    30.05..   30.60
+Boards and wiring/M-E0 E2-R13 22                                                              col None                       sub 3   solids   3 invalid 0 vol         2.8 z    31.60..   32.15
+Boards and wiring/M-E0 E2-R14 10k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.2 z    31.60..   31.95
+Boards and wiring/M-E0 E2-R15 1k                                                              col None                       sub 3   solids   3 invalid 0 vol         0.2 z    31.60..   31.95
+Boards and wiring/M-E0 E2-R16 10k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.2 z    31.60..   31.95
+Boards and wiring/M-E0 E2-R17 10k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.2 z    31.60..   31.95
+Boards and wiring/M-E0 E2-R18 10k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.2 z    31.60..   31.95
+Boards and wiring/M-E0 E2-R19 100k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.2 z    31.60..   31.95
+Boards and wiring/M-E0 E2-R20 10k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.2 z    31.60..   31.95
+Boards and wiring/M-E0 E2-R21 4.7k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.2 z    30.25..   30.60
+Boards and wiring/M-E0 E2-R22 4.7k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.2 z    30.25..   30.60
+Boards and wiring/M-E0 E2-U1 MCF8316A1VRGFR                                                   col None                       sub 41  solids  41 invalid 0 vol        30.7 z    31.60..   32.50
+Boards and wiring/M-E0 E2-U2 TPS61088QRHLRQ1                                                  col None                       sub 21  solids  21 invalid 0 vol        13.6 z    31.60..   32.50
+Boards and wiring/M-E0 E2-U3 TPS259621DDAR                                                    col None                       sub 9   solids   9 invalid 0 vol        30.1 z    31.60..   33.20
+Boards and wiring/M-E0 E2-U4 INA219AIDCNR                                                     col None                       sub 9   solids   9 invalid 0 vol         5.3 z    29.45..   30.60
+Boards and wiring      BP-54 fan board plugs                                                  col None                       sub 6   solids   6 invalid 0 vol       333.6 z    28.90..   37.90
+Boards and wiring/M-E0 E1 board white mask ENIG                                               col None                       sub 75  solids  75 invalid 0 vol      4314.7 z    50.90..   51.90
+Boards and wiring/M-E0 E1-C1 10uF                                                             col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C3 100nF                                                            col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C4 47nF                                                             col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C6 1uF                                                              col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C7 10uF                                                             col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C8 10uF                                                             col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C9 10uF                                                             col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C10 100nF                                                           col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C11 22uF                                                            col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C12 22uF                                                            col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C13 10uF                                                            col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C14 100nF                                                           col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C15 1uF                                                             col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C16 100nF                                                           col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C18 100nF                                                           col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C20 1nF                                                             col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C21 47nF                                                            col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C22 1uF                                                             col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C23 1uF                                                             col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-C24 100nF                                                           col None                       sub 3   solids   3 invalid 0 vol         1.0 z    51.90..   52.70
+Boards and wiring/M-E0 E1-D1 WHITE                                                            col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D2 WHITE                                                            col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D3 WHITE                                                            col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D4 WHITE                                                            col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D5 WHITE                                                            col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D6 WHITE                                                            col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D7 WHITE                                                            col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D8 WHITE                                                            col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D9 WHITE                                                            col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D10 WHITE                                                           col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D11 WHITE                                                           col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D12 WHITE                                                           col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D13 WHITE                                                           col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D14 WHITE                                                           col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D15 WHITE                                                           col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D16 WHITE                                                           col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D17 WHITE                                                           col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D18 WHITE                                                           col None                       sub 4   solids   4 invalid 0 vol         1.4 z    51.90..   53.00
+Boards and wiring/M-E0 E1-D20 SMAJ22A                                                         col None                       sub 5   solids   5 invalid 0 vol        25.1 z    48.68..   50.90
+Boards and wiring/M-E0 E1-F2 5A                                                               col None                       sub 3   solids   3 invalid 0 vol         2.8 z    51.90..   52.45
+Boards and wiring/M-E0 E1-J2 WAGO 2060-452                                                    col None                       sub 3   solids   3 invalid 0 vol       451.3 z    46.40..   50.90
+Boards and wiring/M-E0 E1-J3 WAGO 2060-452                                                    col None                       sub 3   solids   3 invalid 0 vol       451.3 z    46.40..   50.90
+Boards and wiring/M-E0 E1-J4 USB4105-GF-A                                                     col None                       sub 4   solids   4 invalid 0 vol        80.7 z    47.59..   50.90
+Boards and wiring/M-E0 E1-J5 Molex PicoBlade                                                  col None                       sub 3   solids   3 invalid 0 vol       118.6 z    46.20..   50.90
+Boards and wiring/M-E0 E1-L1 2.2uH                                                            col None                       sub 3   solids   3 invalid 0 vol         6.0 z    51.90..   53.10
+Boards and wiring/M-E0 E1-Q1 CSD25402Q3A                                                      col None                       sub 9   solids   9 invalid 0 vol        10.4 z    51.90..   52.90
+Boards and wiring/M-E0 E1-Q2 CSD17581Q3AT                                                     col None                       sub 9   solids   9 invalid 0 vol        10.4 z    51.90..   52.90
+Boards and wiring/M-E0 E1-Q4 DMG1013UW-7                                                      col None                       sub 4   solids   4 invalid 0 vol         2.4 z    51.90..   52.90
+Boards and wiring/M-E0 E1-Q5 2N7002W                                                          col None                       sub 4   solids   4 invalid 0 vol         2.4 z    51.90..   52.90
+Boards and wiring/M-E0 E1-Q6 2N7002W                                                          col None                       sub 4   solids   4 invalid 0 vol         2.4 z    51.90..   52.90
+Boards and wiring/M-E0 E1-Q7 2N7002W                                                          col None                       sub 4   solids   4 invalid 0 vol         2.4 z    51.90..   52.90
+Boards and wiring/M-E0 E1-Q8 2N7002W                                                          col None                       sub 4   solids   4 invalid 0 vol         2.4 z    51.90..   52.90
+Boards and wiring/M-E0 E1-Q10 2N7002W                                                         col None                       sub 4   solids   4 invalid 0 vol         2.4 z    51.90..   52.90
+Boards and wiring/M-E0 E1-Q12 2N7002W                                                         col None                       sub 4   solids   4 invalid 0 vol         2.4 z    51.90..   52.90
+Boards and wiring/M-E0 E1-Q13 2N7002W                                                         col None                       sub 4   solids   4 invalid 0 vol         2.4 z    51.90..   52.90
+Boards and wiring/M-E0 E1-R1 10k                                                              col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R2 1M                                                               col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R3 100k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R4 100k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R5 100k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R6 10k                                                              col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R7 10k                                                              col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R8 5.1k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R9 5.1k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R10 10k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R11 22k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R12 1k                                                              col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R15 1.2k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R16 68k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R17 100k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R18 100k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R19 100k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R20 100k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R21 100k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R22 10                                                              col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R23 0                                                               col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R25 10k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R26 10k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R27 10k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R28 1k                                                              col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R30 10k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R31 4.7k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R32 4.7k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R33 1k                                                              col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R34 100k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R35 100k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R37 100k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R38 470                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R39 1k                                                              col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R40 100k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R41 10k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R43 100k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R44 4.7k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R45 4.7k                                                            col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R46 10k                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R101 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R102 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R103 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R104 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R105 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R106 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R107 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R108 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R109 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R110 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R111 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R112 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R113 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R114 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R115 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R116 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R117 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-R118 33                                                             col None                       sub 3   solids   3 invalid 0 vol         0.6 z    51.90..   52.35
+Boards and wiring/M-E0 E1-RT2 10k B3950                                                       col None                       sub 3   solids   3 invalid 0 vol         0.2 z    50.55..   50.90
+Boards and wiring/M-E0 E1-SW1 USER BUTTON                                                     col None                       sub 7   solids   7 invalid 0 vol        31.1 z    51.90..   53.40
+Boards and wiring/M-E0 E1-TH1 10k B3950                                                       col None                       sub 3   solids   3 invalid 0 vol         0.2 z    50.55..   50.90
+Boards and wiring/M-E0 E1-U1 ESP32-C3-MINI-1-H4X                                              col None                       sub 2   solids   2 invalid 0 vol       396.5 z    48.50..   50.90
+Boards and wiring/M-E0 E1-U2 BQ24075RGTR                                                      col None                       sub 17  solids  17 invalid 0 vol         6.8 z    51.90..   52.70
+Boards and wiring/M-E0 E1-U3 TPS63001DRCR                                                     col None                       sub 11  solids  11 invalid 0 vol         8.6 z    51.90..   52.90
+Boards and wiring/M-E0 E1-U4 AW9523BTQR                                                       col None                       sub 25  solids  25 invalid 0 vol        11.6 z    51.90..   52.65
+Boards and wiring/M-E0 E1-U5 USBLC6-2SC6                                                      col None                       sub 7   solids   7 invalid 0 vol         6.7 z    49.45..   50.90
+highest point of the model z 54.600, lowest z -73.000; parts with an invalid solid: 0; solids total 1050
