@@ -73,3 +73,25 @@ packages' final hand-over notes win where they say something newer. Rulings are 
 - The plunger's force and the twist torque are estimates until the plunger's page is read.
 - The firmware is not written; `proto/firmware/REQUIREMENTS_r4.md` collects its rules.
 - Nothing of r4 has been built: every check is a model check.
+
+## For the final check and the final corrections (added 01:35 UTC, 1 December)
+
+State: the integration engineer's first export was at 00:44. After it the model changed three times: the fan-board screws
+(brief 10.45 item 2), the head's follow-up (10.44: crush lands, grip ribs) and the lands' height (10.46). The lead re-ran
+`python3 export.py` at 01:35 (log line in `AGENT_LOG.md` when it finished); `RELEASE_r4.md`'s numbers are those of the first
+export until the corrections engineer updates them.
+
+Known items to correct (the lead's rulings are in brief 10.41 to 10.47):
+1. `checks.py` ALLOWED: the pair `M-G01:head-base` / `M-G02:head-cap` (the four crush lands, about 3 mm3: brief 10.44 item 2,
+   10.46). Then the full `python3 checks.py` on the final model; its result goes into `RELEASE_r4.md`.
+2. After the last export: `python3 part_list.py` (PART_LIST.md, out/fasteners_r4.csv) and
+   `python3 review/sync_order_tree.py` (the order tree's copies: none missing, none stale).
+3. `proto/guide/ASSEMBLY.md` against the purchase list and `out/fasteners_r4.csv` (found by the order-package engineer):
+   the practice row says "2 + 2 + 1" but two practice blocks M-X10 are ordered (4 + 4 inserts, 2 plunger holes); the fan-board
+   screws' row still says "UNCONFIRMED: r3 part" (they are McMaster 92095A177 with washers 93475A210); the tools list says the
+   founder has the hex keys, but the purchase list buys a set (keep the set; the guide says which sizes are used: 1.3, 1.5,
+   2.0, 2.5 mm); the gasket G1's sheet hardness must be the same in the guide and the purchase list.
+4. The head's cap: the guide's step for the first fitting gets the line of brief 10.46 item 1 (if the cap is stiff in its
+   last 2 degrees, a few strokes of a fine file off each of the four lands on the base).
+5. The pictures of the head (renders and guide) were made before the follow-up: remake the ones that show the cap's side.
+

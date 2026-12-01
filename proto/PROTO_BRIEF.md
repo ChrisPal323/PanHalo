@@ -692,3 +692,9 @@ The head's follow-up is done (`docs/r4/HANDOVER_head.md` section 10): four crush
 
 1. **The lands bite 0.15 mm, not 0.10** (0.45 mm proud): with the printing tolerance a land of 0.10 could miss its pad by 0.05 mm; at 0.15 it still touches at the worst small size. If a print comes out large the cap is stiff in its last 2 degrees at the first fitting: the founder takes a few strokes of a fine file off each land (the assembly guide says so). A land that is too loose cannot be mended; one that is too tight can.
 2. Not re-run after the follow-up, and therefore run again in the release's full check: the turning-on sweep and the ray test of the open port (the follow-up added material only on the base's rim wall and on the cap's outside).
+
+### 10.47 Order package: the lead's rulings on the order engineer's three questions (1 December)
+
+1. **The motor's base pattern** is read as the usual convention for these motors: four M2 holes on a 12 mm circle, so that opposite holes are 12 mm apart (as `bought/motor.py` has it). It stays UNCONFIRMED until a ruler is put on the motor; it is one of the three ruler checks before the hat is ordered (10.25).
+2. **The light's bench test** is done with a home print of the cap M-G02 (any dark filament), because the test gates the cap's order (10.31 item 8).
+3. **The pan silicone S1:** the purchase list's main line is the red 500 x 500 x 2 mm high-temperature sheet without a food statement, two pieces, as 10.30 item 1 allows for P1; the food-grade red sheet (FDA 21 CFR 177.2600) is listed beside it as the choice for anyone who wants it. The founder is told in START_HERE.
