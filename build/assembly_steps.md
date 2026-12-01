@@ -117,7 +117,7 @@ Start the filter cartridges first (below): they need about 4 days of waiting.
 
 ### First fitting
 
-+ Hold the upper lid by the head. Set it down on the lower lid with the word LOCK about a hand's width to the right of centre, let it drop, then turn it clockwise until LOCK faces the cook and it clicks.
++ Hold the upper lid by the head. Set it down on the lower lid with the word LOCK a little to the right of centre (about two finger-widths at the drum's edge), let it drop, then turn it clockwise until LOCK faces the cook and it clicks.
 + Check: it drops in at one place only; locked, pressing the drum's edge and pushing the head sideways gives no knock; lifted by the head and shaken, nothing moves.
 + Twist it off and on five times; if it is too stiff, a drop of grease under each of the hub's three blocks. Check: no screw head shows anywhere.
 + First power-on only once the firmware exists (it is not written yet). Then: USB cover out, a 5 V USB-C charger in: the light segments fill one after another.

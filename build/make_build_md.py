@@ -170,6 +170,9 @@ PART_NOTE = {    # a few words, only where needed
     "M-H01": "custom thread: price may come later", "M-H02": "custom thread: price may come later",
     "M-G08": "1 file = 1 segment",
 }
+SPARE_WORTH = {   # part: how many more are worth ordering (small, cheap, easily lost or spoiled); everything else: none named
+    "M-S01": 2, "M-S02": 2, "M-F04": 3, "M-F05": 4, "M-G01": 1, "M-G09": 1, "M-G08": 1, "M-G03": 1, "M-G07": 1,
+}
 JIG_NOTE = {
     "M-X03A": "cuts the red pan seal", "M-X03B": "cuts the glass seat gasket", "M-X03C": "cuts the hub gasket",
     "M-X03D": "cuts the nut gasket", "M-X03E": "cuts the basket mesh", "M-X06a": "holds the hub",
@@ -314,8 +317,13 @@ def section_custom():
             r = x[pn]
             used, spare = qty_one(pn, row[8])
             note = [PART_NOTE[pn]] if pn in PART_NOTE else []
-            if spare > 0:
-                note.append("spare: +%d" % spare + (" (to practise on)" if pn in ("M-C10", "M-C11") else ""))
+            # the lead's ruling (brief 10.55): the table is for ONE unit; a spare is named only for small, cheap or easily spoiled
+            # parts; the cartridge's frame and grid are counted for three cartridges and one for the heat test
+            if pn in ("M-C10", "M-C11"):
+                used, spare = used + spare, 0
+                note.append("3 filters + 1 for the heat test")
+            elif pn in SPARE_WORTH and spare > 0:
+                note.append("worth ordering %d more" % min(spare, SPARE_WORTH[pn]))
             n += 1
             counts[title] = counts.get(title, 0) + 1
             L.append("| %d | %s | %d | %s | %s, %s | %s | %s | %s |" % (
@@ -359,7 +367,7 @@ def section_custom():
         if r is None:
             die("%s has no row in R15_xometry_parts.csv" % pn)
         if r["xometry_service"] == "not at Xometry":
-            how, mat = "Any 3D printer (print it yourself)", "PLA or PETG, any colour"
+            how, mat = "3D printing, any process (or print it yourself)", "any rigid plastic, any colour"
         else:
             how = how_made(r)
             mat = "%s, %s" % (pick(MATERIAL, r["xometry_material"], "material", pn), pick(FINISH, r["xometry_finish"], "finish", pn))
