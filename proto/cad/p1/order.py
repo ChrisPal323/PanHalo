@@ -216,13 +216,14 @@ PARTS = [
      ["out/step/P1_M-FW02_wheel_r2.step"], REMARK_MJF + " Print standing on its back plate. Thin blades 1.2: please do not remove or thicken.",
      ["Look: 11 blades all whole; shroud lip round and unbroken; six notches in the hub ring.", "Ruler: about 80 across."], GATE_MOTOR),
     ("M-G01", "head-base", "Head base (hidden but for its foot): foot dia 80 x 2.0 with a 0.5 capillary groove, rim wall, four keys with coned undersides, "
-     "the latch bolt's guide with its printed spring tongue, four posts with M2 insert holes, pack ribs and stops, the USB-C port's closed shroud", JLC3DP,
+     "four small crush lands behind the keys, the latch bolt's guide with its printed spring tongue, four posts with M2 insert holes, pack ribs and stops, the USB-C port's closed shroud", JLC3DP,
      "MJF", "PA12", "black", "as printed", "2 (1 used, 1 spare: brief 10.35 item 7)", ["out/step/P1_M-G01_head-base_r2.step"],
      REMARK_MJF + " The spring tongue (1.2 x 8 x 20) stands 0.6 from the guide block ON PURPOSE: please keep that slit open (no fused powder). "
      "The band over the USB-C socket is 0.75 thick (ruled, brief 10.31 item 9); the posts leave 0.82 of nylon beside their insert holes: please "
-     "confirm you can print both. Round r4 (R4_head rev B with the corrections of 30 Nov 2026).",
+     "confirm you can print both. The four small lands (1.0 x 0.40) on the inner wall behind the keys press on the cap ON PURPOSE: please print "
+     "them as drawn. Round r4 (R4_head rev B with the corrections of 30 Nov and 1 Dec 2026).",
      ["Look: one piece; the spring tongue moves when pushed with a toothpick and springs back; four posts with clean holes; four keys whole; "
-      "the foot's groove even all round; the USB-C window clean, no fringe at its top edge.",
+      "the foot's groove even all round; the USB-C window clean, no fringe at its top edge; four small lands on the stepped inner wall, one after each key.",
       "Ruler: about 80 across the foot.",
       "Try: the latch bolt M-G09 drops into its guide from above and slides freely; pushed in with a finger, it springs back out to its stop."], ""),
     ("M-G09", "latch-bolt", "Latch bolt 5.0 wide x 9.5 high x 6.0 long with a stop lug under its inner end and a chamfered tip (the cap's hard stop)",
@@ -231,16 +232,17 @@ PARTS = [
      ["Look: a small block with a step under one end and a chamfer on the other.",
       "Try: it slides in the base's guide without play you can feel and without sticking (sand its two long sides on fine paper laid flat if it sticks)."], ""),
     ("M-G02", "head-cap", "Head cap: the whole visible head: top plate with the button's conical hole, 45 deg chamfer with three window slots, side wall "
-     "with fine vertical grip grooves, four pads with coned helical pockets, the latch pad with the bolt's slot and the dia 2.0 release pinhole, "
+     "with an even ring of raised grip ribs (0.25 x 0.7 every 3 deg), four pads with coned helical pockets, the latch pad with the bolt's slot and the dia 2.0 release pinhole, "
      "USB-C opening with strap notch and anchor recess", JLC3DP, "MJF", "PA12", "black", "as printed", 2, ["out/step/P1_M-G02_head-cap_r2.step"],
      REMARK_MJF + " The skin outside the four pockets and the bolt's slot is 0.8 thick ON PURPOSE (brief 10.31 item 1): please confirm you can "
-     "print it. Keep the three window slots, the dia 2.0 pinhole and the grip grooves open. The top face, the chamfer and the side wall are the "
+     "print it. Keep the three window slots and the dia 2.0 pinhole open and the 113 grip ribs whole. The top face, the chamfer and the side wall are the "
      "product's face: please do not make them the down-skin. Round r4 (30 Nov 2026).",
      ["Look: one piece; three window slots open (light through each); the dia 2.0 pinhole in the side wall open (a paper clip passes); the four "
-      "pockets inside the wall whole, none broken through to the outside; the grip grooves even; no button lips under the top (deleted).",
-      "Ruler: about 80 across.",
-      "Try (with the base, bolt, board and tray fitted): the cap drops on in one position only and turns 12 deg counter-clockwise until the bolt "
-      "clicks into its slot; the 1.3 mm hex key pushed into the pinhole lets it turn back."], ""),
+      "pockets inside the wall whole, none broken through to the outside; the grip ribs even all round, none broken, a plain disc round the pinhole; "
+      "no button lips under the top (deleted).",
+      "Ruler: about 80.5 across the ribs.",
+      "Try (with the base, bolt, board and tray fitted): the cap drops on in one position only and turns 12 deg counter-clockwise, tightens "
+      "in the last 2 deg (the crush lands) and the bolt clicks into its slot; locked, it does not rock sideways; the 1.3 mm hex key pushed into the pinhole lets it turn back."], ""),
     ("M-G03", "button", "Button: sealed black TPU insert, face dia 12 (0.5 under the head's top), flexing ring 0.45, skirt with a retaining bead "
      "that snaps under the cap's hole", "home print (FDM), or JLC3DP in a flexible material if it gives an even matt face (brief 10.31 item 3)",
      "FDM TPU 95A", "TPU 95A flexible filament", "black", "as printed, the seen face smooth", "3 (one of each pad length, R4_head 5)",
