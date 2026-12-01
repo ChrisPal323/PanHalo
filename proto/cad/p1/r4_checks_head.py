@@ -3,6 +3,8 @@ the built solids of puck_head (with boards, puck_top, harness as neighbours), wi
 independent check (head_check.md F1-F15) and the geometry audit (head_geometry_audit.md HG-1..HG-15) that the corrections
 answered (row ids HEAD-F.. and HEAD-HG..), so that they cannot come back. Run:  python3 r4_checks_head.py  [--quick]
 --quick skips the cap's sweep (HEAD-M04/M05) and runs the port's ray test on a 0.4 grid instead of 0.2.
+--follow-up (brief 10.44, F-head-2 follow-up): --quick without the ray test (LP-16, HEAD-F3), OV2, OV3, LP-01 and LP-02a (rows
+whose parts the follow-up did not change); the rows of 10.44 (HEAD-F9a-d, HEAD-F12a-c, HEAD-M14) always run.
 Writes out/r4_checks_head.txt and .json.
 """
 import os
@@ -15,7 +17,7 @@ import cadquery as cq  # noqa: E402
 from cadquery import Vector as V  # noqa: E402
 
 import puck_head as PH  # noqa: E402
-from lib import box, common_volume, compound, cylinder, min_distance, ring, sector  # noqa: E402
+from lib import box, common_volume, compound, cut_all, cylinder, min_distance, ring, sector  # noqa: E402
 from review.r4_tools import Rows, build  # noqa: E402
 
 O, Z = V(0, 0, 0), V(0, 0, 1)
@@ -150,9 +152,107 @@ def r_in(shape, ang, z, r_lo, r_hi, w=0.02, h=0.02):
     return 0.5 * (lo + hi)
 
 
-def run(quick=False):
+def land_split(base):
+    """Brief 10.44 item 2: the four crush lands as they stand on the built base, and the base without them (the lands' zones
+    outside the stepped wall hold nothing else)."""
+    zones = PH.crush_lands(zone=True)
+    return [base.intersect(z) for z in zones], cut_all(base, zones)
+
+
+def rows_f9(T, cap, base, bolt_in, turning, tongue_zone):
+    """Brief 10.44 item 2 (check F9): the crush lands on the solids. (a) lowered at the entry angle: 0; (b) turned home in 0.5 deg
+    steps: 0 until the last 2 deg, then only the lands' designed press; (c) locked and moved 0.05 sideways in 8 directions: it
+    always bites into a land (free side play 0.00); (d) interference at the worst printing sizes (as the joint's JC-F1a)."""
+    import math
+    lands, base_nl = land_split(base)
+    L = compound(lands)
+    bsw_nl = base_nl.cut(tongue_zone).fuse(bolt_in)
+    mov0 = compound(turning)
+    TURN = PH.TURN
+    va, vo = 0.0, 0.0
+    for dz in (17, 13, 9, 6, 4, 2, 1, 0.5, 0.0):
+        m = mv(mov0, dz, -TURN)
+        va, vo = max(va, common_volume(m, L)), max(vo, common_volume(m, bsw_nl))
+    dl = min_distance(mv(cap, 0.0, -TURN), L)
+    T.add("HEAD-F9a", "10.44 item 2: cap, button, segments, cover lowered at the entry angle (-12 deg) from 17 mm to the seat (9 steps): overlap with the four crush lands / "
+          "with the rest of the base and the pushed-in bolt (mm3) / cap to the lands at the seat (mm)", "%.4f / %.4f / %.3f" % (va, vo, dl), "0 / 0 / > 0.1",
+          va < TOL and vo < TOL and dl > 0.1, "lands: 4 (54.5, 131, 229, 305.5 deg keys), each under its pad's end wall when locked")
+    steps = [-TURN + 0.5 * k for k in range(int(round(2 * TURN)) + 1)]
+    vl, vo2 = [], 0.0
+    for a in steps:
+        m = mv(mov0, 0.0, a)
+        vl.append(common_volume(m, L))
+        vo2 = max(vo2, common_volume(m, bsw_nl))
+    first = next((a for a, v in zip(steps, vl) if v > TOL), 99.0)
+    before = max(v for a, v in zip(steps, vl) if a <= -2.0)
+    last = [(a, v) for a, v in zip(steps, vl) if a > -2.0]
+    T.add("HEAD-F9b", "10.44 item 2: turned from the entry angle to home in 0.5 deg steps (25): overlap with the lands up to -2.0 deg (max) / first step with contact (deg) / "
+          "overlap with the lands at %s deg (mm3, 4 lands) / with everything else at any step (mm3)" % ", ".join("%g" % a for a, v in last),
+          "%.4f / %g / %s / %.4f" % (before, first, " ".join("%.3f" % v for a, v in last), vo2), "0 / -1.5 or later / designed press only / 0",
+          before < TOL and first > -2.0 and vo2 < TOL and all(v > TOL for a, v in last), "the pads ride onto the lands only in the last 1.95 deg (lead-in 30 deg)")
+    v0 = [common_volume(cap, l) for l in lands]
+    incs, tots = [], []
+    for k in range(8):
+        ang = math.radians(45.0 * k)
+        cm = cap.translate(V(0.05 * math.cos(ang), 0.05 * math.sin(ang), 0.0))
+        vk = [common_volume(cm, l) for l in lands]
+        incs.append(max(b - a for a, b in zip(v0, vk)))
+        tots.append(sum(vk))
+    T.add("HEAD-F9c", "10.44 item 2 / F9: locked: press per land (mm3) / cap moved 0.05 sideways in 8 directions (0, 45 .. 315 deg): smallest growth of the most-pressed land (mm3) "
+          "/ total press range (mm3) = free side play", "%s / %.3f / %.2f-%.2f" % (" ".join("%.3f" % v for v in v0), min(incs), min(tots), max(tots)),
+          "> 0 each / > 0 in every direction (play 0.00)", all(v > TOL for v in v0) and min(incs) > TOL, "free side play 0.00 at nominal sizes (was 0.30: HEAD-M09)")
+    il = []
+    for K, l in zip(R["key_deg"], lands):
+        bb = l.BoundingBox()
+        mid = math.degrees(math.atan2(0.5 * (bb.ymin + bb.ymax), 0.5 * (bb.xmin + bb.xmax)))
+        le = PH.pad_span(K)[1]
+        am = le - 0.9                                                                   # on the land's top (le - 1.69 to le - 0.17)
+        il.append(r_out(base, am, 42.0, 37.0, 38.3) - r_in(cap, am, 42.0, 37.0, 38.6))
+    i_n = min(il)
+    tol_ = 0.3                                                                          # MJF +-0.3 on a diameter (as row JC-F1a)
+    T.add("HEAD-F9d", "10.44 item 2: land top r - pad face r (measured, 4 lands) / interference per side with MJF +-0.3 on the land's diameter (as JC-F1a) / "
+          "with both printed parts at their worst (mm)", "%.3f-%.3f / %.2f to %.2f / %.2f to %.2f" % (min(il), max(il), i_n - tol_ / 2, max(il) + tol_ / 2, i_n - tol_, max(il) + tol_),
+          "0.10 +-0.01 nominal (10.44 item 2); worst sizes: lead to rule", all(abs(i - 0.10) <= 0.01 for i in il),
+          "small end: up to %.2f (one part) / %.2f (both) of side play is left; large end: the first fitting shaves %.2f / %.2f off each land (est.)" % (max(0, tol_ / 2 - i_n), max(0, tol_ - i_n), i_n + tol_ / 2, i_n + tol_))
+    return lands, base_nl
+
+
+def row_m14(T, top_comps):
+    """Brief 10.38 item 2 / 10.44 item 4: 30 N point load on the plate between pads (est.); the crowded strip at the back (y 24 to 30) named."""
+    import math
+    _, _, cs = PH.sheet_and_pads(51.92)
+    Dp = 1100.0 * 1.0 ** 3 / (12 * (1 - 0.4 ** 2))                                      # PA12 at 60 C, E 1100 MPa (est.), plate 1.0
+    worst14, strip = (9e9, ""), (9e9, "")
+    for n, s_ in top_comps:
+        bb = s_.BoundingBox()
+        xc, yc = 0.5 * (bb.xmin + bb.xmax), 0.5 * (bb.ymin + bb.ymax)
+        rc = math.hypot(xc, yc)
+        if rc < 12.5 or rc > 34.4:
+            continue
+        ds = sorted(math.hypot(xc - u, yc - w_) for u, w_ in cs)
+        a3 = ds[2]
+        w_ss = 30.0 * a3 ** 2 / (16 * math.pi * Dp) * (3.4 / 1.4)
+        w_cl = 30.0 * a3 ** 2 / (16 * math.pi * Dp)
+        top_max = bb.zmax + (0.1 if 52.85 < bb.zmax < 52.95 else 0.0)                  # 1.0 parts: 1.1 at most (10.26 item 3); L1 is drawn at its 1.2
+        clear = 53.6 - 0.2 - top_max
+        margin = clear - 0.1 - w_cl
+        txt = "%s (y %.1f): free circle r %.1f (3rd pad), sag %.2f (continuous plate, clamped bay; %.2f if simply supported), clearance after the pads %.2f" % (n.split()[0], yc, a3, w_cl, w_ss, clear)
+        if margin < worst14[0]:
+            worst14 = (margin, txt)
+        if 24.0 <= yc <= 30.0 and margin < strip[0]:
+            strip = (margin, txt)
+    T.add("HEAD-M14", "F10 / 10.38 item 2 / 10.44 item 4: 30 N point load on the plate between pads (E 1100 MPa at 60 C, est.): smallest of clearance - 0.1 - sag over each top-face part, "
+          "anywhere / in the crowded strip y 24-30 (mm)", "%.3f / %.3f" % (worst14[0], strip[0]), "0 or more (sag smaller than the clearance: 10.44 item 4 changes nothing)",
+          worst14[0] >= 0.0 and strip[0] >= 0.0, "worst: %s; strip y 24-30: %s" % (worst14[1], strip[1]))
+    return cs
+
+
+def run(quick=False, follow_up=False):
     import math
     T = Rows("head")
+    if follow_up:
+        quick = True
+        T.add("HEAD-RUN", "this run: --follow-up (brief 10.44): NOT run: the sweep HEAD-M04/M05, the ray test LP-16 and HEAD-F3, HEAD-OV2, HEAD-OV3, LP-01, LP-02a", "partial", "info", True)
     parts, D = build(["puck_head", "boards", "puck_top", "harness"])
     by = {"%s:%s" % (p.pn, p.name): p for p in parts}
     g = lambda k: by[k].shape  # noqa: E731
@@ -195,7 +295,8 @@ def run(quick=False):
     neigh = [k for k in by if k.split(":")[0] in ("M-T01", "BP-70") or by[k].name in ("pack-wires", "supply-wires", "head-cable")]
     by_design = {frozenset(("M-G01:head-base", "M-G09:latch-bolt")): (10.0, 18.0, "tongue preload 0.4 x 5.0 x 8.0"),
                  frozenset(("M-G02:head-cap", "M-G08:window-segments")): (0.05, 0.40, "segment crush ribs 0.07 into the slot ends"),
-                 frozenset(("M-G02:head-cap", "M-G03:button")): (0.0, 0.01, "button's cone press")}
+                 frozenset(("M-G02:head-cap", "M-G03:button")): (0.0, 0.01, "button's cone press"),
+                 frozenset(("M-G01:head-base", "M-G02:head-cap")): (1.8, 2.6, "four crush lands 0.10 into the pads' faces, 10.44 item 2")}
     worst, pairs, design = 0.0, [], []
     ks = head_keys + neigh
     for i, a in enumerate(ks):
@@ -218,15 +319,16 @@ def run(quick=False):
                 worst = max(worst, v)
     T.add("HEAD-OV1", "overlap between head parts and with drum top, collar inserts, wires (mm3; screws in inserts and the by-design presses excepted)", worst, "0",
           not pairs, "; ".join(pairs[:6]) if pairs else "by design: " + "; ".join(design))
-    worst_c, wn = 0.0, ""
-    for k in head_keys:
-        for n, s in comps:
-            v = common_volume(by[k].shape, s)
-            if v > worst_c:
-                worst_c, wn = v, "%s/%s" % (k, n)
-    T.add("HEAD-OV2", "overlap of head parts with every board component (mm3)", worst_c, "0", worst_c < 0.01, wn)
-    vpcb = max(common_volume(by[k].shape, s) for k in head_keys if not k.startswith("BP-59") for s in pcb) if pcb else 0.0
-    T.add("HEAD-OV3", "overlap of head parts with the bare board (screws excepted) (mm3)", vpcb, "0", vpcb < 0.01)
+    if not follow_up:
+        worst_c, wn = 0.0, ""
+        for k in head_keys:
+            for n, s in comps:
+                v = common_volume(by[k].shape, s)
+                if v > worst_c:
+                    worst_c, wn = v, "%s/%s" % (k, n)
+        T.add("HEAD-OV2", "overlap of head parts with every board component (mm3)", worst_c, "0", worst_c < 0.01, wn)
+        vpcb = max(common_volume(by[k].shape, s) for k in head_keys if not k.startswith("BP-59") for s in pcb) if pcb else 0.0
+        T.add("HEAD-OV3", "overlap of head parts with the bare board (screws excepted) (mm3)", vpcb, "0", vpcb < 0.01)
     vw_ = common_volume(base, g("BP-55:supply-wires"))
     T.add("HEAD-F11b", "supply wire '+' to the shroud's cheek (mm3 / smallest distance)", "%.3f / %.3f" % (vw_, min_distance(base, g("BP-55:supply-wires"))), "0 / > 0",
           vw_ < TOL, "the +x cheek starts at y 29.1, behind the wire's entry into J3 (10.38 item 6)")
@@ -256,6 +358,8 @@ def run(quick=False):
         zr_ = z_down(base, 37.55, K, 44.0, 39.0)
         T.add("HEAD-M25k/%g" % K, "key root round R0.5: underside at r 37.55 below the cone's line (mm; 0.30 for R0.5)", zl_line - zr_ if zr_ else -1, "0.25 to 0.35",
               zr_ is not None and 0.25 <= zl_line - zr_ <= 0.35, "10.38 item 4")
+    # brief 10.44 item 2 (F9): the four crush lands
+    lands, base_nl = rows_f9(T, cap, base, bolt_in, turning, tongue_zone)
     # wrong way round: every placement that puts a key under another key's entry channel
     worst_w, ok_right = 9e9, max(common_volume(mv(cap, dz, -PH.TURN), base) for dz in (0.0, 1.5, 3.0, 5.0))
     for Ki in R["key_deg"]:
@@ -284,10 +388,10 @@ def run(quick=False):
     for k in range(1, 25):
         a = -0.5 * k
         r_, c_ = rod.rotate(O, Z, a), cap.rotate(O, Z, a)
-        worst_t = max(worst_t, common_volume(r_, base), common_volume(c_, base.fuse(bolt_in)))
+        worst_t = max(worst_t, common_volume(r_, base), common_volume(c_, base_nl.fuse(bolt_in)))     # the lands' designed press in the last 2 deg: row HEAD-F9b
         dmin_t = min(dmin_t, min_distance(r_, base))
     T.add("HEAD-M12d", "F2: cap turned open 12 deg in 0.5 deg steps with the rod in place: overlap with base and pushed bolt (mm3) / rod to the base (mm)", "%.4f / %.3f" % (worst_t, dmin_t),
-          "0 / 0.30 or more", worst_t < 0.01 and dmin_t >= 0.3, "guide cut back to r 36.9 on the rod's path")
+          "0 / 0.30 or more", worst_t < 0.01 and dmin_t >= 0.3, "guide cut back to r 36.9 on the rod's path; the crush lands' designed press is row HEAD-F9b")
     grooves = compound(PH.grip_grooves())
     dph = min_distance(PH.pinhole(r0=39.9, r1=40.5), grooves)
     zs_ = PH.R["fix"]["pinhole"][1] + 1.6
@@ -311,8 +415,8 @@ def run(quick=False):
     T.add("HEAD-HG12", "HG-12: the foot's release hole is gone (base material in the old hole dia 2.0 at r 37.0, 180 deg) (mm3)", vfoot, "full (6.3)", vfoot > 6.0)
     # bolt first, keys second (closing direction = cap turned further counter-clockwise)
     vb1 = common_volume(mv(cap, 0.0, 0.30), bolt)
-    vk1 = common_volume(mv(cap, 0.0, 0.30), base)
-    T.add("HEAD-M34", "cap turned 0.30 deg on past home: bolt overlap > 0 while keys still 0 (mm3)", "%.3f / %.3f" % (vb1, vk1), "> 0 / 0", vb1 > 0 and vk1 < TOL)
+    vk1 = common_volume(mv(cap, 0.0, 0.30), base_nl)
+    T.add("HEAD-M34", "cap turned 0.30 deg on past home: bolt overlap > 0 while keys still 0 (mm3; the crush lands apart: HEAD-F9b)", "%.3f / %.3f" % (vb1, vk1), "> 0 / 0", vb1 > 0 and vk1 < TOL)
     # shadow line and foot
     zc0 = cap.BoundingBox().zmin
     zf = z_up(base, 39.8, 300.0, 36.0, 39.0)
@@ -334,7 +438,8 @@ def run(quick=False):
           36.5 - zdt >= 8.0, "the definition's 9.5 is replaced by 10.28 item 5; the drum top (joint package) rose under the foot (10.36 and its later corrections): 9.40 at 23:40, now this value")
     # sideways play of the locked cap (F9): cap's bore and pads to the rim wall, all round away from the keys and the bolt
     ring_z = (42.6, 44.4)
-    keep = [(K - PH.KW - 4.5, K + PH.KW + 4.5) for K in R["key_deg"]] + [(165.0, 195.0), (60.0, 120.0)]
+    keep = [(K - PH.KW - 4.5, K + PH.KW + 4.5) for K in R["key_deg"]] + [(165.0, 195.0), (60.0, 120.0)] + \
+        [(PH.pad_span(K)[1] - 7.0, PH.pad_span(K)[1] + 1.0) for K in R["key_deg"]]          # every 4 deg window that holds a crush land (10.44 item 2; LE - 2.74 to LE - 0.17): row HEAD-F9c
     dmin9 = 9e9
     for a in range(0, 360, 4):
         if any(lo <= a <= hi or lo <= a - 360 <= hi for lo, hi in keep):
@@ -343,8 +448,8 @@ def run(quick=False):
         cb, bb_ = cap.intersect(sl), base.intersect(sl)
         if cb.Volume() > 1e-6 and bb_.Volume() > 1e-6:
             dmin9 = min(dmin9, min_distance(cb, bb_))
-    T.add("HEAD-M09", "locked cap to the base's rim wall all round, away from keys, bolt and port (smallest distance, mm) = the cap's free sideways play",
-          dmin9, "0.30 (as defined; F9: lead to rule)", abs(dmin9 - 0.30) <= 0.02, "10.33 limits the head's top to 0.10 up to 13 N (written for the joint)")
+    T.add("HEAD-M09", "locked cap to the base's rim wall all round, away from keys, bolt, port and the four crush lands (smallest distance, mm)",
+          dmin9, "0.30 +-0.02 (as defined)", abs(dmin9 - 0.30) <= 0.02, "the free sideways play is 0.00 now: the crush lands centre the cap (10.44 item 2, row HEAD-F9c)")
     sk = base.intersect(sector(37.0, 38.3, 38.4, 39.4, 0.0, 66.0))
     T.add("HEAD-F13", "F13: black skirt in the shadow line at 0 deg (-33..+33): base material r 37.2-38.2, z 38.5-39.3 (mm3) / to the pack (mm)",
           "%.1f / %.3f" % (sk.Volume(), min_distance(sk, pack)), "> 30 / 0.2 or more", sk.Volume() > 30 and min_distance(sk, pack) >= 0.2)
@@ -353,27 +458,8 @@ def run(quick=False):
     T.add("HEAD-M13", "cap (plate, slots) to every top-face part (mm)", dpl, "0.40 or more (L1 0.50)", dpl >= 0.4)
     dpt = min_distance(cap, tray)
     T.add("HEAD-M15", "F10: cap's plate to the tray's pads (unloaded gap, mm)", dpt, "0.20 +-0.02", abs(dpt - 0.2) <= 0.02, "pads 0.2 under the plate: the cap's press stop (10.38 item 2)")
-    # plate sag over each top-face part, between the pads (est.)
-    _, _, cs = PH.sheet_and_pads(51.92)
-    Dp = 1100.0 * 1.0 ** 3 / (12 * (1 - 0.4 ** 2))                                      # PA12 at 60 C, E 1100 MPa (est.), plate 1.0
-    worst14 = (9e9, "")
-    for n, s_ in top_comps:
-        bb = s_.BoundingBox()
-        xc, yc = 0.5 * (bb.xmin + bb.xmax), 0.5 * (bb.ymin + bb.ymax)
-        rc = math.hypot(xc, yc)
-        if rc < 12.5 or rc > 34.4:
-            continue
-        ds = sorted(math.hypot(xc - u, yc - w_) for u, w_ in cs)
-        a3 = ds[2]
-        w_ss = 30.0 * a3 ** 2 / (16 * math.pi * Dp) * (3.4 / 1.4)
-        w_cl = 30.0 * a3 ** 2 / (16 * math.pi * Dp)
-        top_max = bb.zmax + (0.1 if 52.85 < bb.zmax < 52.95 else 0.0)                  # 1.0 parts: 1.1 at most (10.26 item 3); L1 is drawn at its 1.2
-        clear = 53.6 - 0.2 - top_max
-        margin = clear - 0.1 - w_cl
-        if margin < worst14[0]:
-            worst14 = (margin, "%s: free circle r %.1f (3rd pad), sag %.2f (continuous plate, clamped bay; %.2f if simply supported), clearance after the pads %.2f" % (n.split()[0], a3, w_cl, w_ss, clear))
-    T.add("HEAD-M14", "F10 / 10.38 item 2: 30 N point load on the plate between pads (E 1100 MPa at 60 C, est.): smallest of clearance - 0.1 - sag over each top-face part (mm)",
-          worst14[0], "0 or more", worst14[0] >= 0.0, worst14[1])
+    # plate sag over each top-face part, between the pads (est.; 10.44 item 4)
+    cs = row_m14(T, top_comps)
     nn = [sorted(math.hypot(x - u, y - w_) for u, w_ in cs)[1] for x, y in cs]
     T.add("LP-22", "plate pads: count / largest gap to the nearest pad (mm)", "%d / %.2f" % (len(cs), max(nn)), "> 30 / 10 or less", len(cs) > 30 and max(nn) <= 10.0)
     live = PH.sheet_windows_from_board(subs)
@@ -414,10 +500,11 @@ def run(quick=False):
     T.add("HEAD-M22", "M3 screw: thread in the insert / tip to the hole's floor (measured) (mm)", "%.2f / %.2f" % (ci.zmax - s3.zmin, s3.zmin - (hb_z or 0)), "3.6 or more / 1.0 or more",
           ci.zmax - s3.zmin >= 3.6 and hb_z is not None and s3.zmin - hb_z >= 1.0, "F14: hole floor z %.2f read from the drum top" % (hb_z or 0))
     # tray, light
-    dtr = min(min_distance(tray, s) for n, s in top_comps)
-    T.add("LP-01", "tray (walls, baffles, floor sheet, pads) to every part on the board's top face (mm)", dtr, "0.30 or more", dtr >= 0.3)
-    dsg = min(min_distance(segs, s) for n, s in top_comps)
-    T.add("LP-02a", "window segments to every top-face part (mm)", dsg, "0.30 or more", dsg >= 0.3)
+    if not follow_up:
+        dtr = min(min_distance(tray, s) for n, s in top_comps)
+        T.add("LP-01", "tray (walls, baffles, floor sheet, pads) to every part on the board's top face (mm)", dtr, "0.30 or more", dtr >= 0.3)
+        dsg = min(min_distance(segs, s) for n, s in top_comps)
+        T.add("LP-02a", "window segments to every top-face part (mm)", dsg, "0.30 or more", dsg >= 0.3)
     dst = min_distance(segs, tray)
     T.add("LP-02b", "window segments to the tray's baffles and end walls (mm)", dst, "0.30 or more", dst >= 0.29)
     T.add("LP-03", "tray: one valid solid", len(tray.Solids()), "1", len(tray.Solids()) == 1 and tray.isValid())
@@ -460,19 +547,20 @@ def run(quick=False):
     vco = common_volume(cover, cap)
     T.add("HEAD-F11c", "F11c: cover to cap (overlap mm3 / smallest distance mm)", "%.4f / %.3f" % (vco, min_distance(cover, cap)), "0 / > 0", vco < TOL)
     # the open port's ray test (LP-16, F3, 10.40 item 6)
-    nb_shapes = [(k, by[k].shape) for k in by if k.split(":")[0] in ("M-T01", "BP-70") or by[k].name in ("pack-wires", "supply-wires", "head-cable")]
-    shp = [("cap", cap), ("base", base), ("bolt", bolt), ("tray", tray), ("pack", pack), ("plate", g("M-G05:spreader-plate"))] + \
-          [(("BOARD " + n) if (" board " in n or "PCB" in n) else n, s) for n, s in subs] + nb_shapes
-    XS = ray_prep(shp)
-    tot, bad = port_rays(XS, step=0.4 if quick else 0.2)
-    ntot = sum(tot.values())
-    nparts = sum(1 for b in bad if not b[2].startswith("BOARD"))
-    nboard = sum(1 for b in bad if b[2].startswith("BOARD"))
-    inside = all(abs(b[4][0]) <= 5.0 for b in bad if b[2].startswith("BOARD"))
-    T.add("LP-16", "open port, %d lines from 25 directions (grid %.1f): lines that reach a board part other than J4, the pack, a wire / the bare board (share)" % (ntot, 0.4 if quick else 0.2),
-          "%d / %d (%.3f %%)" % (nparts, nboard, 100.0 * nboard / ntot), "0 / 0.1 % or less, all within the 10 mm marker strip", nparts == 0 and nboard <= 0.001 * ntot and inside,
-          "the board lines pass the socket's sliding gaps (0.05 over the shell, 0.15 ring) and meet its edge or underside at |x| <= 3.6: lead to rule (10.40 item 6)")
-    T.add("HEAD-F3", "F3: lines through the open port that reach the ESP32 module U1", sum(1 for b in bad if "U1" in b[2]), "0", not any("U1" in b[2] for b in bad), "was 4 (level, straight on)")
+    if not follow_up:
+        nb_shapes = [(k, by[k].shape) for k in by if k.split(":")[0] in ("M-T01", "BP-70") or by[k].name in ("pack-wires", "supply-wires", "head-cable")]
+        shp = [("cap", cap), ("base", base), ("bolt", bolt), ("tray", tray), ("pack", pack), ("plate", g("M-G05:spreader-plate"))] + \
+              [(("BOARD " + n) if (" board " in n or "PCB" in n) else n, s) for n, s in subs] + nb_shapes
+        XS = ray_prep(shp)
+        tot, bad = port_rays(XS, step=0.4 if quick else 0.2)
+        ntot = sum(tot.values())
+        nparts = sum(1 for b in bad if not b[2].startswith("BOARD"))
+        nboard = sum(1 for b in bad if b[2].startswith("BOARD"))
+        inside = all(abs(b[4][0]) <= 5.0 for b in bad if b[2].startswith("BOARD"))
+        T.add("LP-16", "open port, %d lines from 25 directions (grid %.1f): lines that reach a board part other than J4, the pack, a wire / the bare board (share)" % (ntot, 0.4 if quick else 0.2),
+              "%d / %d (%.3f %%)" % (nparts, nboard, 100.0 * nboard / ntot), "0 / 0.1 % or less, all within the 10 mm marker strip", nparts == 0 and nboard <= 0.001 * ntot and inside,
+              "the board lines pass the socket's sliding gaps (0.05 over the shell, 0.15 ring) and meet its edge or underside at |x| <= 3.6: lead to rule (10.40 item 6)")
+        T.add("HEAD-F3", "F3: lines through the open port that reach the ESP32 module U1", sum(1 for b in bad if "U1" in b[2]), "0", not any("U1" in b[2] for b in bad), "was 4 (level, straight on)")
     # masses
     ms = {p.pn: p.mass() for p in parts if p.pn in ("M-G01", "M-G02", "M-G03", "M-G06", "M-G08", "M-G07", "M-G09")}
     T.add("HEAD-MASS", "masses (g): base / cap / bolt / button / tray / 3 segments / cover", " / ".join("%.2f" % ms[k] for k in ("M-G01", "M-G02", "M-G09", "M-G03", "M-G06", "M-G08", "M-G07")),
@@ -485,7 +573,7 @@ def run(quick=False):
             rmax = max(math.hypot(x, y) for x in (bb.xmin, bb.xmax) for y in (bb.ymin, bb.ymax))
             return rmax > 34.0 or bb.zmax > 52.5
         comp_near = compound([s for n, s in comps if near(s) and "SW1" not in n])
-        bsw = base.cut(tongue_zone).fuse(bolt_in)
+        bsw = base_nl.cut(tongue_zone).fuse(bolt_in)                                    # the crush lands' designed press (last 2 deg): row HEAD-F9b
         mov0 = compound(turning)
         obst = dict(base=bsw, board=compound(pcb), parts=comp_near, pack=pack, tray=tray, switch=SW1)
         ovs = {k: 0.0 for k in obst}
@@ -507,4 +595,4 @@ def run(quick=False):
 
 
 if __name__ == "__main__":
-    sys.exit(run(quick="--quick" in sys.argv).report())
+    sys.exit(run(quick="--quick" in sys.argv, follow_up="--follow-up" in sys.argv).report())

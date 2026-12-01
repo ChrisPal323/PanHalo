@@ -2,7 +2,7 @@
 revision B, closed; brief 10.31 and 10.35; parameters P["r4_head"] = params_r4_head.py).
 
   M-G01 head base      hidden: floor on the collar, a full-diameter FOOT (z 36.5-38.5) that the fingers lift on, a rim wall
-                       inside the cap, four keys, the bolt's guide with its spring tongue, four posts with M2 inserts, the
+                       inside the cap, four keys, four crush lands that centre the locked cap (brief 10.44 item 2), the bolt's guide with its spring tongue, four posts with M2 inserts, the
                        pack pocket's ribs and stops, the USB-C port's closed shroud (block, channel, band and brow)
   M-G09 latch bolt     (new) slides radially in the guide; its square flanks are the cap's hard stop both ways; released by
                        a 1.3 mm hex key pushed in through a dia 2.0 pinhole in the cap's side wall (brief 10.38 item 1)
@@ -159,6 +159,36 @@ def guide_and_tongue():
     return g, cuts
 
 
+def crush_lands(zone=False):
+    """Brief 10.44 item 2 (check F9): four crush lands on the stepped-in rim wall (r 37.40), one behind each of the cap's four
+    pads, under the pad's end wall when locked. Plan: the lead-in rises at 30 deg to the wall face on the clockwise side (where
+    the pad comes from) and crosses the pad face's radius r 37.70 1.95 deg clockwise of the pad's leading edge, so that the pad
+    rides on only in the last 1.95 deg of the 12 deg turn; then a top 1.0 wide at r 37.80 (0.10 into the pad's face, class R);
+    square counter-clockwise end, 0.17 deg inside the leading edge. Height: z 39.5 (the pad face's lower edge) to 44.5 (the
+    wall's top). zone=True returns, per land, the sector outside the wall that holds only the land (check rows)."""
+    w, pr, lead, a_c, z0, z1 = R["fix"]["crush_land"]
+    rw, rf = R["base_rim_r_pad"], R["pad_r_in"]                 # 37.40 wall face, 37.70 pad face
+    rt = rw + pr                                                  # 37.80
+    t30 = tan(radians(lead))
+    out = []
+    for K in R["key_deg"]:
+        le = pad_span(K)[1]                                       # the pad's leading (counter-clockwise) edge, locked
+        ac = radians(le - a_c)                                    # where the lead-in crosses r 37.70
+        a_f = ac - (rf - rw) / t30 / (0.5 * (rf + rw))            # foot of the lead-in on the wall face (0.52 mm before)
+        a_t0 = ac + (rt - rf) / t30 / (0.5 * (rt + rf))           # start of the top (0.17 mm after)
+        a_t1 = a_t0 + w / rt                                      # end of the top (1.0 mm at r 37.80)
+        if zone:
+            out.append(sec(rw + 0.002, rt + 0.3, z0 - 0.2, z1 + 0.1, degrees(a_f) - 0.3, degrees(a_t1) + 0.3))
+            continue
+        ri = rw - 0.15                                            # buried 0.15 in the wall (fuses)
+        pt = lambda r, a: (r * cos(a), r * sin(a))                # noqa: E731
+        am = 0.5 * (a_t0 + a_t1)
+        wp = (cq.Workplane("XY").workplane(offset=z0).moveTo(*pt(ri, a_f)).lineTo(*pt(rw, a_f)).lineTo(*pt(rt, a_t0))
+              .threePointArc(pt(rt, am), pt(rt, a_t1)).lineTo(*pt(ri, a_t1)).threePointArc(pt(ri, 0.5 * (a_f + a_t1)), pt(ri, a_f)).close())
+        out.append(wp.extrude(z1 - z0).val())
+    return out
+
+
 def shroud():
     """USB-C shroud (light-port B2): front block on the floor, channel for the shell, cheeks, shelf, back web, band, brow."""
     hw = L["shroud_half_w"]
@@ -235,6 +265,7 @@ def build_base():
     adds += [key_solid(K) for K in R["key_deg"]]
     sr0, sr1, sz1, sa0, sa1, sz2, sa2 = R["fix"]["skirt_0deg"]
     adds += [sec(sr0, sr1, zb, sz1, sa0, sa1), sec(sr0, sr1, zb, sz2, sa1 - 0.01, sa2)]   # F13: black skirt in the shadow line where the rim wall is open over the pack's end
+    adds += crush_lands()                                                               # 10.44 item 2 (F9): four crush lands centre the locked cap (no side play)
     g, gcuts = guide_and_tongue()
     adds.append(g)
     adds.append(shroud())
@@ -617,7 +648,7 @@ def build(Pp=None):
     base, bpr = build_base()
     parts.append(Part("M-G01", "head-base", "Head base (hidden but for its foot): floor on the collar, foot dia 80 x 2.0 (z 36.5-38.5) with a 0.5 capillary groove "
                       "(r 38.5-39.0, lip 1.0), rim wall 1.0 (z to 44.5, open at -33..+33 deg with a black skirt), four keys 8.0 wide to r 38.85 with 20 deg coned "
-                      "helical undersides and R0.5 roots, the bolt's guide (r 34.0-37.4, its back face the bolt's stop) with its 20 mm spring tongue, four posts "
+                      "helical undersides and R0.5 roots, four crush lands 1.0 x 0.40 on the stepped-in wall behind the pads (centre the locked cap), the bolt's guide (r 34.0-37.4, its back face the bolt's stop) with its 20 mm spring tongue, four posts "
                       "dia 8 with M2 insert holes 3.3 x 4.7, pack ribs and stops, the USB shroud (solid block, window round the shell, cheeks, web and fins to "
                       "z 50.85, band 0.75 with brow at z 50.95)", "puck", "MJF", "MJF PA12, black, matte", shape=base, density=PA, profiles=[bpr], asm_step="C1",
                       asm_dir=(0, 0, -1), asm_with="head", owner="puck", qty=2, rules=dict(wall=0.75, hole=2.0),

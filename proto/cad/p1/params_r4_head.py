@@ -186,7 +186,7 @@ R4 = dict(
         seg_dips=None,                     # no dips any more (no amber or red LED); the window is EVEN: the slot's real thickness 0.68 to 1.81
         seg_grade=None,                    # EVEN window chosen (three identical symmetric segments, LP-10; the front group has D14 at -21 deg, so a graded window would differ per group). Graded 1.0 / 0.6 with the 12 deg period (W5, 1.41 to 1) is the first tuning print on the real board
         evenness_est=(1.88, 2.86, 1.98, 2.61),   # light_mc_six_white.txt (est., noise +-0.4): W1 right and left groups; W6 front group (D14 at -21); W7 LEDs 1.1 tall; W8 dull white
-        grip=dict(kind="ribs", depth=0.25, width=0.7, pitch_deg=3.0, z=(40.0, 51.0), margin_deg=1.0),   # 10.35 item 8: fine vertical grooves in the wall's outer face, only where the wall is whole (never over a pocket, the bolt slot or the port)
+        grip=dict(kind="ribs", depth=0.25, width=0.7, pitch_deg=3.0, z=(40.0, 51.0), margin_deg=1.0),   # 10.35 item 8: fine vertical grooves in the wall's outer face, only where the wall is whole (never over a pocket, the bolt slot or the port). REPLACED by fix["grip_ring"] (10.44 item 3: raised ribs all round)
         bases_ordered=2,                   # 10.35 item 7 (order sheet; model shows one)
         hex_key=1.3,                       # 10.35 item 4
         bolt_part="M-G09",                 # 10.35 item 6
@@ -317,6 +317,9 @@ R4 = dict(
         pocket_R=0.2,                      # the pocket's inside corner (lip top to the pocket's back wall r 39.2): R0.2, the most the key tip's 0.35 leaves; R0.5 there would need the key's tip at r 38.4 (overlap 0.70): lead to rule
         bolt_edge_chamfer=0.3,             # bolt's bottom long edges 0.3 x 45, clear of the guide pocket's R0.5
         seg_ribs=(0.1, 0.4, (13.9, 15.0)), # crush ribs on each end of a window segment: proud, width, at these z - r (two per end): they press on the slot's ends (0.03 gap) so a segment cannot fall out with the cap off
+        # ---- 7. brief 10.44 (F-head-2 follow-up): crush lands that centre the locked cap (F9) and one even ring of grip ribs (F12)
+        crush_land=(1.0, 0.40, 30.0, 1.95, 39.5, 44.5),   # 10.44 item 2: one land on the base's stepped-in rim wall (r 37.40) behind each of the cap's four pads (measured on the solids: pad face r 37.70 from z 39.44 up; leading edges, locked, 75.44 / 151.94 / 249.94 / 326.44 deg; stepped wall to z 44.50 and to about 0.8 deg past each leading edge): top width (mm, at r 37.80), proud (to r 37.80: 0.10 into the pad's face, class R), lead-in angle to the wall face (deg, on the clockwise side, where the pad comes from), where the lead-in crosses r 37.70 (deg clockwise of the pad's leading edge: the pad rides on only in the last 1.95 deg of the 12 deg turn), z from (the pad face's lower edge), z to (the stepped wall's top)
+        grip_ring=(0.25, 0.7, 3.0, 40.0, 51.0, (80.5, 99.5), 4.0),   # 10.44 item 3 / 10.40 item 10 (F12): raised ribs on the cap's outer face r 40.0 (they replace the grooves in patches of r35["grip"]): proud, width, pitch (deg, from 0 deg), z from, z to; no rib whose width reaches the USB opening's span (x -6.6 to 6.6 at r 40 = 80.5 to 99.5 deg); plain disc of this dia round the pinhole
     ),
 )
 
