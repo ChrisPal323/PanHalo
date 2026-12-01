@@ -32,7 +32,11 @@ LIMIT_TOP = {"E1": 1.10, "E2": 4.5}      # outline notes: head board "nothing ov
 #                                           the clearance to the parts above (BRD-60), not a number.
 TOP_EXCEPT = {"E1": {"SW1": 1.50, "L1": 1.20}}
 HEAD_ABOVE = ("M-G02", "M-G03", "M-G06")  # r3 head cap, button cap, light arcs (the r4 head replaces them: same rows)
-RESTS_ON = {"E1": {"M-G01", "M-G03"},                 # head board on the head base's posts; the button cap rests on SW1
+# r4 (full run 1 Dec, docs/r4/FULL_CHECKS_r4.md row 10): this package was finished before the r4 head was modelled. The r4 head board
+# rests on the four post tops of the base M-G01 and on the M2 inserts BP-71 set flush with them, and carries the light tray M-G06,
+# whose 0.4 floor sheet lies on it [HANDOVER_head 3 and 5: "BP-71 ... flush with the post tops"; brief 10.38 item 2]. The r3 button cap
+# that rested on SW1 is gone: the r4 TPU button M-G03 stands 0.15 over SW1 [HANDOVER_head 4, HEAD-M05; brief 10.31 item 3].
+RESTS_ON = {"E1": {"M-G01", "BP-71", "M-G06"},        # head board on the posts and their flush inserts; the tray lies on it
             "E2": {"M-T02", "BP-30", "BP-16", "BP-55"}}  # fan board on the hat and its thermal pad, its screws, the J3 wire link
 CLEAR_MIN = 0.2                          # smallest clearance of a board part to the head above it, at its maximum height
 LIMIT_UNDER = {"E2": 3.4}
@@ -42,7 +46,78 @@ MATED = {("M-E02", "BP-54:fan-board-plugs"), ("M-E01", "BP-54:head-cable"), ("M-
          ("M-E02", "BP-55:supply-wires"), ("M-E02", "BP-50:motor-leads"), ("M-E02", "BP-54:head-cable")}
 
 
-def run(quick=False):
+def _near(a, c, m=1.0):
+    ba, bc = a.BoundingBox(), c.BoundingBox()
+    return not (bc.xmax < ba.xmin - m or bc.xmin > ba.xmax + m or bc.ymax < ba.ymin - m or bc.ymin > ba.ymax + m or bc.zmax < ba.zmin - m or bc.zmin > ba.zmax + m)
+
+
+def _dist(a, c):
+    from OCP.BRepExtrema import BRepExtrema_DistShapeShape
+    d = BRepExtrema_DistShapeShape(a.wrapped, c.wrapped)
+    d.Perform()
+    return d.Value()
+
+
+def _solids_overlap(pieces, shape):
+    """Common volume of a list of shapes with a neighbour, solid by solid. r4 (full run 1 Dec, docs/r4/FULL_CHECKS_r4.md row 9): a
+    board's shape is a nested compound (E1: 122 compounds, 530 solids), and the boolean of that whole compound against one solid of
+    a neighbour returned the solid whole: E1 x M-G08 98.392 mm3 = one window segment's volume, while solid by solid (and in the other
+    order, as checks.py section 1 takes it) it is 0.000; the bare board is 0.50 from the segments. So the overlaps are summed solid
+    by solid."""
+    v = 0.0
+    qs = shape.Solids()
+    for pc in pieces:
+        for s in pc.Solids():
+            for t in qs:
+                if _near(s, t, 0.0):
+                    v += s.intersect(t).Volume()
+    return v
+
+
+def neighbour_rows(R, parts, nb):
+    """BRD-50 (overlaps), BRD-52 (contacts), BRD-51 (mated pairs per sub-part) of each board against the neighbour parts nb."""
+    for b, p in parts.items():
+        hits, clear, mated_rows, faults = [], [], [], []
+        for q in nb:
+            if q.shape is None or q.pn.startswith("KO-") or q.pn in ("M-E01", "M-E02") or not _near(p.shape, q.shape):
+                continue
+            key = "%s:%s" % (q.pn, q.name)
+            if (p.pn, key) in MATED or (p.pn, q.pn) in MATED:
+                # mated pair: overlap per sub-part (a plug may sit in its socket's cavity, a wire end in its entry hole:
+                # those are empty in the drawn connectors, so any overlap left is a misplaced plug or wire)
+                for sub in p.subs[1:]:
+                    if not _near(sub["shape"], q.shape, 0.0):
+                        continue
+                    v = _solids_overlap([pc for pc, _ in sub["pieces"]], q.shape)
+                    if v > 0.001:
+                        mated_rows.append("%s x %s %.3f mm3" % (sub["info"]["ref"], key, v))
+                continue
+            # the compound boolean in both orders first (fast); any volume is then measured solid by solid (_solids_overlap)
+            v1, v2 = p.shape.intersect(q.shape).Volume(), q.shape.intersect(p.shape).Volume()
+            v = 0.0 if max(abs(v1), abs(v2)) <= 0.001 else _solids_overlap([pc for sub in p.subs for pc, _ in sub["pieces"]], q.shape)
+            if max(abs(v1), abs(v2)) > 0.001 and abs(v) <= 0.001:
+                faults.append("%s: compound boolean %.3f / %.3f mm3, solid by solid %.3f (not an overlap)" % (key, v1, v2, v))
+            if abs(v) > 0.001:
+                hits.append("%s %.3f mm3" % (key, v))
+            else:
+                clear.append((_dist(p.shape, q.shape), key))
+        clear.sort()
+        R.add("BRD-50-%s" % b, "%s overlaps with the neighbours (puck_head, puck_fan, puck_top, harness; mated pairs in BRD-51), solid by solid" % b,
+              len(hits), "0", not hits, "; ".join(hits + faults))
+        touch = sorted({k.split(":")[0] for d, k in clear if d <= 1e-4})
+        wrong = [k for k in touch if k not in RESTS_ON[b]]
+        R.add("BRD-52-%s" % b, "%s contacts (clearance 0.000) only with the parts it rests on or that rest on it (%s)" % (b, ", ".join(sorted(RESTS_ON[b]))),
+              ", ".join(touch) or "none", "no other contact", not wrong,
+              ("OPEN: %s (see BRD-60); " % ", ".join(wrong) if wrong else "") + "smallest: " + "; ".join("%s %.3f" % (k, d) for d, k in clear[:5]))
+        R.add("BRD-51-%s" % b, "%s mated plugs and wire ends: overlap with the connector bodies outside their cavities / entries" % b,
+              len(mated_rows), "0 (owner of the plug / wire: puck package, harness.py)", not mated_rows, "; ".join(mated_rows))
+
+
+NEIGHBOUR_MODULES = ["puck_head", "puck_fan", "puck_top", "harness"]
+
+
+def run(quick=False, neighbours=None):
+    """neighbours: the neighbour parts already built (review/full_run_rows.py passes the assembly's parts of NEIGHBOUR_MODULES)."""
     R = Rows("boards")
     parts = {"E1": boards.head_board(), "E2": boards.fan_board()}
     for b, p in parts.items():
@@ -219,49 +294,13 @@ def run(quick=False):
               "inside r3 +-0.1", (bbp.zmin >= (45.31 if b == "E1" else 28.99) - 0.1) and bbp.zmax <= (53.41 if b == "E1" else 36.11) + 0.1)
     # ---- overlaps and clearances with the neighbours (as built now: r3 head, drum and harness until their r4 packages land)
     if not quick:
-        from OCP.BRepExtrema import BRepExtrema_DistShapeShape
-        from review.r4_tools import build
-        nb, _ = build(["puck_head", "puck_fan", "puck_top", "harness"])
-
-        def dist(a, c):
-            d = BRepExtrema_DistShapeShape(a.wrapped, c.wrapped)
-            d.Perform()
-            return d.Value()
-
-        def near(a, c, m=1.0):
-            ba, bc = a.BoundingBox(), c.BoundingBox()
-            return not (bc.xmax < ba.xmin - m or bc.xmin > ba.xmax + m or bc.ymax < ba.ymin - m or bc.ymin > ba.ymax + m or bc.zmax < ba.zmin - m or bc.zmin > ba.zmax + m)
-        for b, p in parts.items():
-            hits, clear, mated_rows = [], [], []
-            for q in nb:
-                if q.shape is None or q.pn.startswith("KO-") or q.pn in ("M-E01", "M-E02") or not near(p.shape, q.shape):
-                    continue
-                key = "%s:%s" % (q.pn, q.name)
-                if (p.pn, key) in MATED or (p.pn, q.pn) in MATED:
-                    # mated pair: overlap per sub-part (a plug may sit in its socket's cavity, a wire end in its entry hole:
-                    # those are empty in the drawn connectors, so any overlap left is a misplaced plug or wire)
-                    for sub in p.subs[1:]:
-                        if not near(sub["shape"], q.shape, 0.0):
-                            continue
-                        v = sub["shape"].intersect(q.shape).Volume()
-                        if v > 0.001:
-                            mated_rows.append("%s x %s %.3f mm3" % (sub["info"]["ref"], key, v))
-                    continue
-                v = p.shape.intersect(q.shape).Volume()
-                if abs(v) > 0.001:
-                    hits.append("%s %.3f mm3" % (key, v))
-                else:
-                    clear.append((dist(p.shape, q.shape), key))
-            clear.sort()
-            R.add("BRD-50-%s" % b, "%s overlaps with the neighbours (puck_head, puck_fan, puck_top, harness; mated pairs in BRD-51)" % b,
-                  len(hits), "0", not hits, "; ".join(hits))
-            touch = sorted({k.split(":")[0] for d, k in clear if d <= 1e-4})
-            wrong = [k for k in touch if k not in RESTS_ON[b]]
-            R.add("BRD-52-%s" % b, "%s contacts (clearance 0.000) only with the parts it rests on or that rest on it (%s)" % (b, ", ".join(sorted(RESTS_ON[b]))),
-                  ", ".join(touch) or "none", "no other contact", not wrong,
-                  ("OPEN: %s (see BRD-60); " % ", ".join(wrong) if wrong else "") + "smallest: " + "; ".join("%s %.3f" % (k, d) for d, k in clear[:5]))
-            R.add("BRD-51-%s" % b, "%s mated plugs and wire ends: overlap with the connector bodies outside their cavities / entries" % b,
-                  len(mated_rows), "0 (owner of the plug / wire: puck package, harness.py)", not mated_rows, "; ".join(mated_rows))
+        if neighbours is None:
+            from review.r4_tools import build
+            nb, _ = build(NEIGHBOUR_MODULES)
+        else:
+            nb = neighbours
+        dist, near = _dist, _near
+        neighbour_rows(R, parts, nb)
         # ---- free height under the head: every top-face part of the head board 0.9 tall or more, and the LEDs, at its maximum
         # height, to the head parts above it (boards_check finding 2: L1 touches the r3 cap)
         p = parts["E1"]

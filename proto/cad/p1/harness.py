@@ -12,13 +12,18 @@ Source: architecture r2 3.8, 5.5; head-board outline note (E1-J2, J3, J5); fan-b
 """
 import os
 import sys
+from math import sqrt
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from bought.connectors import WIRE28, cable_path  # noqa: E402
 from lib import Part, box, compound  # noqa: E402
 
-HEAD = [(3.8, -22.4, 35.0), (3.8, -23.6, 37.0), (3.8, -23.6, 40.5), (6.0, -26.0, 42.5), (8.44, -28.3, 43.0)]   # from the J4 plug's wire tail to the J5 plug
+# r4 (full run 1 Dec, docs/r4/FULL_CHECKS_r4.md row 11): the J5 plug and the cable's end were drawn on x 8.44, 0.25 off the centre of the
+# socket's cavity (J5 body x 6.59-10.79, walls 0.2, cavity x 6.79-10.59, centre 8.69 on the board model), so the plug's side stood in the
+# socket's -x wall (0.570 mm3, r4_checks_boards BRD-51-E1). Plug and cable end are now on the cavity's centre: 0.05 clear a side.
+J5_X = 8.69
+HEAD = [(3.8, -22.4, 35.0), (3.8, -23.6, 37.0), (3.8, -23.6, 40.5), (6.0, -26.0, 42.5), (J5_X, -28.3, 43.0)]   # from the J4 plug's wire tail to the J5 plug
 SUPPLY = {"+": [(-2.1, 21.0, 33.85), (-2.1, 22.5, 35.5), (2.4, 23.0, 38.0), (2.4, 23.0, 45.5), (6.1, 28.15, 48.65)],
           "-": [(1.9, 21.0, 33.85), (1.9, 22.5, 35.5), (4.6, 22.6, 38.0), (4.6, 22.6, 46.0), (6.1, 24.15, 48.65)]}
 # pack wires leave the pack's -x end at mid-thickness (z 44.8, est.), rise over the end stop, run in the corridor y 18.5-21
@@ -35,21 +40,36 @@ LINK_J3 = [(-12.75, -3.40, 33.85), (-12.75, -0.60, 33.85), (-11.6, 1.40, 33.85),
 LINK_STRIP = 8.0
 PACK_STRIP = 7.0      # WAGO 2060 strip length 6-7 mm [datasheet]; 16 folded double for wire thinner than 24 AWG [brief 10.11 item 3]
 W22 = dict(od=1.7, R=3.0)
+J3_FACE_X = 6.1       # head board E1-J3: the face of its body with the two entries (board model)
 W24 = dict(od=1.2, R=3.0)
 LENGTHS = {}
+
+
+def _short_of_face(pts, r, face_x=J3_FACE_X, clear=0.02):
+    """r4 (full run 1 Dec, docs/r4/FULL_CHECKS_r4.md row 11): a supply wire's last run reaches J3 obliquely, so its square-cut end at
+    the entry point put 0.351 / 0.546 mm3 of insulation inside J3's body (r4_checks_boards BRD-51-E1). The drawn wire now ends where
+    its end disc is 0.02 short of the body's face (the stripped end, not drawn, goes on into the entry). Returns the points and the
+    length cut off; the length estimate keeps it (counted to the entry, as before)."""
+    a, b = pts[-2], pts[-1]
+    d = [b[i] - a[i] for i in range(3)]
+    ln = sqrt(sum(c * c for c in d))
+    u = [c / ln for c in d]
+    t = (b[0] + r * sqrt(1.0 - u[0] ** 2) - (face_x - clear)) / u[0]
+    return pts[:-1] + [tuple(b[i] - t * u[i] for i in range(3))], t
 
 
 def build(Pp=None):
     hc, lh = cable_path(HEAD, n=1, wire=dict(od=2.4, R=2.0))          # the six loose 28 AWG wires as a bundle dia 2.4 (est.)
     lh += 2.5 + 3.5                                                  # the wire tail drawn with the J4 plug, and the J5 plug's own length
-    plug5 = box(6.59, 10.29, -34.0, -22.6, 43.0, 46.45)               # J5's mated plug under the head board's vertical socket (est.)
+    plug5 = box(J5_X - 1.85, J5_X + 1.85, -34.0, -22.6, 43.0, 46.45)  # J5's mated plug (3.7 wide, est.) 0.25 up into the socket's cavity
     hc = compound([hc, plug5])
     LENGTHS["head cable 6-ct"] = lh
     sw = []
     for k, pts in SUPPLY.items():
-        s, ln = cable_path(pts, n=1, wire=W22)
+        pts_drawn, cut = _short_of_face(pts, W22["od"] / 2)
+        s, ln = cable_path(pts_drawn, n=1, wire=W22)
         sw.append(s)
-        LENGTHS["supply wire %s" % k] = ln
+        LENGTHS["supply wire %s" % k] = ln + cut
     pw = []
     for k, pts in PACK.items():
         s, ln = cable_path(pts, n=1, wire=W24)
