@@ -191,3 +191,26 @@ R4["col"] = dict(R4["col"],
 # (was to r 61.0), so that the wall is 1.0 or more down to the corner round. Rows J15e (wall) and J15f (under-skirt throat on the solids).
 OVERRIDE["skirt_chamfer"] = (60.5, 2.3)
 SUPERSEDED["skirt_chamfer (arch)"] = "brief 10.48 item 2 (final check F3): the skirt's inner taper ends at r 60.5 (was 61.0): foot wall 1.0"
+
+# ---- brief 10.54 items 3 and 4 (founder's message of 1 December, evening): the drum top's neck becomes ONE clean round neck, and the
+# engraved index triangle is deleted. The collar's top face (z 37.0), its radius (35.2), the bore (r 26.0) and the four insert positions
+# do not change, so the head does not change. The collar ring with its two lobes and S-blends (collar_solid) is gone.
+R4["neck"] = dict(
+    r=35.2,             # the visible neck: ONE plain cylinder of the collar's radius from the drum top up to the collar's top, the same all round
+    top_z=37.0,         # the collar's top face (the head's base M-G01 rests on it): as before
+    top_R=0.4,          # the collar's top outer edge round: as before
+    foot_R=3.5,         # ONE foot round where the neck meets the crown: from r 35.2 out to r 38.7, under the head's foot (r 40)
+    tube=(26.0, 28.0),  # the inner tube as before: bore r 26.0 (the wires' way), outer face r 28.0
+    wall_t=2.2,         # outer wall r 33.0 to 35.2
+    floor_z=27.6,       # trench floor: 2.04 of nylon over the inside surface z 25.56 (the r3 relief over the wheel)
+    floor_R=1.0,        # the trench floor's two corners
+    block_r=4.2,        # a solid block round each collar insert axis: 2.2 of nylon round the dia 4.0 hole
+    block_z0=30.8,      # block underside: 1.2 of nylon under the hole's floor (z 32.0); the trench runs on under the block (no section over about 4)
+    block_R=0.5,        # rounds where a block meets the walls, and on its lower edge (MJF inside corners R0.5 or more)
+)
+# brief 10.54 item 3: the raised skin patch of 10.42 item 1 (0.55 from r 31.5 to r 36, out to nothing by r 38) is removed: outside the
+# neck the drum top's top is the r3 crown down to the foot round. The inside (the r3 relief over the wheel, z 25.56) does not change.
+for _k in ("raise", "raise_out_r", "skin_t", "skin_r", "relief_from_r"):
+    R4["neck_foot"].pop(_k, None)
+# brief 10.54 item 4: the engraved index triangle (index_mark, 60 deg) is deleted; the engraved LOCK and its arrow stay as they are
+R4.pop("index_mark", None)

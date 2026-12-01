@@ -1,16 +1,19 @@
 """PanHalo P1 - puck: the drum top with the neck M-T01 (one MJF part) and what is fitted to it: (r4) the column inserts and the
 collar inserts (brass heat-set, BP-70), the four sponge pads on the pilasters.
 
-Source: architecture r2 3.2 (top skin, cap band, seam roof, column heads), 3.5 (neck, collar, pilasters, key, crush ribs).
+Source: architecture r2 3.2 (top skin, cap band, seam roof, column heads), 3.5 (neck, pilasters, key, crush ribs).
 Brief 10.12 removes the service channel, the skin hole, the cable groove, the neck's cable hole and the exhaust-probe rails.
-Brief 10.14 item 3 and the audits (looks L-1, L-5, L-10; geometry G-2, G-3, G-13, G-26):
-  * the collar is a thin clean ring under the head (r 35.2, 1.2 thick, underside z 35.8, lower edge R0.5) that runs smoothly
-    into TWO LOBES, one at the front and one at the back, 5.2 deep (bottom z 31.8), which hold the four head-floor nuts. Nothing
-    is cut off by an edge and no pocket opens to the outside or downward.
-  * r4 (R4_head.md rev B 7, brief 10.31 item 6): no nuts any more. Four M3 heat-set inserts (BP-70, 94459A130) in blind holes
-    dia 4.0 x 5.0 from the collar's top; the lobes go down to z 30.8 (1.2 of nylon under each hole).
-  * the two grip sides (+x and -x) have only the 1.2 ring: finger room under the head 8 mm high or more over 10 mm of depth.
-  * LOCK and its arrow are ENGRAVED 0.4, read from the cook's side (-y), letter tops towards the head; the arrow points clockwise.
+Brief 10.54 items 3 and 4 (founder, 1 December evening; they replace 10.14 item 3's collar with lobes and 10.42 item 1's raised skin):
+  * the neck is ONE plain cylinder r 35.2 (the collar's radius) from the crown up to the collar's top z 37.0, the same all round:
+    R0.4 on its top edge, ONE R3.5 foot round into the crown (to r 38.7, under the head's foot r 40). No lobe, no blend, no groove.
+  * hollowed for printing: the inner tube r 26.0 to 28.0 (bore = the wires' way, as before), an outer wall r 33.0 to 35.2, and
+    between them a trench open at the TOP (the head's base covers it), floor z 27.6 (2.04 over the inside surface z 25.56), R1.0
+    floor corners. A solid block r 4.2 round each of the four collar insert axes joins both walls from z 30.8 to the top (2.2 of
+    nylon round the dia 4.0 x 5.0 hole, 1.2 under it); the trench runs on under each block. R0.5 where a block meets the walls.
+  * outside the neck the top is the r3 crown down to the foot round; the inside (the r3 relief over the wheel, z 25.56) is as before.
+  * four M3 heat-set inserts (BP-70, 94459A130) in blind holes dia 4.0 x 5.0 from the collar's top, at (+-16.0, +-26.5) as before.
+  * LOCK and its arrow are ENGRAVED 0.45, read from the cook's side (-y), letter tops towards the head; the arrow points clockwise.
+    The index triangle is deleted (10.54 item 4).
 Reading P-2 (puck_drum): the column nut slot floor is z 18.8 (arch 19.2) so that the steel sleeve carries the clamp.
 """
 import os
@@ -23,7 +26,7 @@ import cadquery as cq  # noqa: E402
 from cadquery import Vector as V  # noqa: E402
 
 from fits import M3  # noqa: E402
-from lib import Part, Profile, box, compound, cut_all, cylinder, fuse_all, polar_xy, rot, sector  # noqa: E402
+from lib import Part, Profile, box, compound, cut_all, cylinder, fuse_all, polar_xy, ring, rot, sector  # noqa: E402
 from params import P, skin_under  # noqa: E402
 from bought import fasteners as F  # noqa: E402
 from puck_drum import rim_box  # noqa: E402
@@ -45,9 +48,35 @@ def top_z(r):
     return P["drum_top_z"] - r * r / (2 * RC)
 
 
+def crown_circle():
+    """The r3 crown as one circle in (r, z): through r 57.5, 45 and 30 (the same surface, on which the LOCK engraving's boolean is
+    known to work). Returns (centre, radius)."""
+    from lib import _circle_from_3
+    rs = 57.5
+    return _circle_from_3((rs, top_z(rs)), (45.0, top_z(45.0)), (30.0, top_z(30.0)))
+
+
+def foot_round():
+    """brief 10.54 item 3: the ONE round where the neck's cylinder (r 35.2) meets the r3 crown, exactly tangent to both.
+    Returns (point on the crown, a point midway on the round, point on the cylinder)."""
+    nk = J["neck"]
+    rn, fr = nk["r"], nk["foot_R"]
+    (ccx, ccz), crr = crown_circle()
+    fx = rn + fr                                                               # the round's centre stands fr outside the cylinder
+    fz = ccz + sqrt((crr + fr) ** 2 - (fx - ccx) ** 2)                         # and fr above the crown (centres crr + fr apart)
+    d = sqrt((fx - ccx) ** 2 + (fz - ccz) ** 2)
+    t1 = (ccx + crr * (fx - ccx) / d, ccz + crr * (fz - ccz) / d)              # tangent point on the crown
+    t2 = (rn, fz)                                                              # tangent point on the cylinder
+    u1, u2 = ((t1[0] - fx) / fr, (t1[1] - fz) / fr), (-1.0, 0.0)
+    um = (u1[0] + u2[0], u1[1] + u2[1])
+    lm = sqrt(um[0] ** 2 + um[1] ** 2)
+    return t1, (fx + fr * um[0] / lm, fz + fr * um[1] / lm), t2
+
+
 def top_profile(full_collar=False):
-    """The drum top's revolved section. full_collar: the collar drawn down to its underside on the grip sides (z 35.8), as the
-    part's real section there (checks' wall rule); the built part takes the lower 0.6 and the lobes from collar_solid()."""
+    """The drum top's revolved section (brief 10.54): crown, ONE foot round, the neck's cylinder r 35.2, its R0.4 top edge, the top
+    face z 37.0, the trench (open at the top, floor z 27.6, R1.0 corners), the inner tube r 26.0-28.0, the bore, the underside as r3.
+    The four solid blocks at the collar inserts are added in build_top(). (full_collar: kept for callers; no longer used.)"""
     R, Re = P["drum_r"], P["edge_R"]
     zu = P["seam_face_z"][1]
     zup = lambda r: zu - (R - r) * K30                       # noqa: E731  seam roof (passage surface)
@@ -55,11 +84,10 @@ def top_profile(full_collar=False):
     czr = top_z(rs) - Re
     x0 = rs + sqrt(Re * Re - (zu - czr) ** 2)
     a0 = atan2(zu - czr, x0 - rs)
-    am = 0.5 * (a0 + radians(90))
-    rn, rb = P["neck"][0], P["neck"][1]
-    fr = J["neck_foot"]["foot_R"]                                              # r4: R3.5 at the neck's foot [brief 10.28 item 5, 10.32 item 3] (r3: R2)
-    zf = top_z(rn + fr)
-    ro, zco, zct, (zc0, zc1) = P["collar"]
+    nk = J["neck"]
+    rc, zct, tR = nk["r"], nk["top_z"], nk["top_R"]
+    rb, rt = nk["tube"]
+    r_wi = rc - nk["wall_t"]
     r_open = P["hat_skin_hole"][0] / 2
     pr = Profile("drum top")
     pr.pt(x0, zup(x0), U["seam_lip_R"])                                        # upper seam lip, R0.3 [audit L-10] (was a sharp edge)
@@ -67,28 +95,16 @@ def top_profile(full_collar=False):
     pr.pt(rs + Re * cos(a_t), czr + Re * sin(a_t))
     am = 0.5 * (a_t + radians(90))
     pr.arc((rs + Re * cos(am), czr + Re * sin(am)), (rs, top_z(rs)))           # R4 top edge
-    # crown: the r3 arc (through r 57.5, 45 and 30: the same surface, on which the LOCK engraving's boolean is known to work),
-    # ended at the R3.5 round's start r 31.5 instead of r 30 (r4)
-    from lib import _circle_from_3
-    (ccx, ccz), crr = _circle_from_3((rs, top_z(rs)), (45.0, top_z(45.0)), (rn + 2.0, top_z(rn + 2.0)))
-    crz = lambda r: ccz + sqrt(crr * crr - (r - ccx) ** 2)                     # noqa: E731  the r3 crown circle
-    # r4 corrections (brief 10.36, joint_check F2): the inside stays exactly r3 over the fan wheel; the drum top's skin gets its extra
-    # 0.3 on the OUTSIDE: raised 0.3 from the neck's foot round (r 31.5) to r 36, running out to nothing by r 38 (under the head)
-    sk = J["neck_foot"]
-    up, r_up, r_out = sk.get("raise", 0.3), sk["skin_r"][1], sk.get("raise_out_r", 38.0)
-    zf = crz(rn + fr) + up
-    pr.arc((45.0, top_z(45.0)), (r_out, crz(r_out)))                           # r3 crown from r 57.5 to r 38
-    pr.arc((0.5 * (r_out + r_up), crz(0.5 * (r_out + r_up)) + 0.5 * up + 0.04), (r_up, crz(r_up) + up))   # run-out r 38 -> 36 (0.3 up)
-    pr.arc((0.5 * (r_up + rn + fr), crz(0.5 * (r_up + rn + fr)) + up), (rn + fr, zf))                       # raised 0.3: r 36 -> 31.5
-    a = radians(225.0)
-    bR = fr - up                                                               # the round still meets the neck where it did (z 30.35): 3.5 across,
-    pr.arc((rn + fr + fr * cos(a), zf + bR + bR * sin(a)), (rn, zf + bR))      # 3.2 up (the collar's root round sits just above it)
-    rc, z_col = U["collar_r"], zct - U["collar_t"] + (0.0 if full_collar else 0.6)   # the collar's lower 0.6 and its lobes are collar_solid() (one solid, one edge round)
-    pr.pt(rn, z_col)
-    pr.pt(rc, z_col)
-    pr.pt(rc, zct - 0.4)
-    pr.arc((rc - 0.4 + 0.4 * cos(radians(45)), zct - 0.4 + 0.4 * sin(radians(45))), (rc - 0.4, zct))   # R0.4 on the collar's top edge
-    pr.pt(rb, zct)                                                             # collar top z 37.0 to the bore
+    t1, tm, t2 = foot_round()
+    pr.arc((45.0, top_z(45.0)), t1)                                            # the r3 crown from r 57.5 down to the foot round (r 38.7): no raised patch
+    pr.arc(tm, t2)                                                             # ONE foot round R3.5 into the neck
+    pr.pt(rc, zct - tR)                                                        # the neck: one plain cylinder r 35.2, the same all round
+    pr.arc((rc - tR + tR * cos(radians(45)), zct - tR + tR * sin(radians(45))), (rc - tR, zct))   # R0.4 on the collar's top edge (as before)
+    pr.pt(r_wi, zct)                                                           # outer wall's top (2.2), part of the head's seat
+    pr.pt(r_wi, nk["floor_z"], nk["floor_R"])                                  # trench, open at the top: outer wall's inner face down to the floor
+    pr.pt(rt, nk["floor_z"], nk["floor_R"])                                    # floor z 27.6 (2.04 over the inside z 25.56), R1.0 corners
+    pr.pt(rt, zct)                                                             # the inner tube's outer face r 28.0 up to the top
+    pr.pt(rb, zct)                                                             # inner tube's top (2.0), part of the head's seat
     pr.pt(rb, P["hat_flange"][1][1])                                           # bore dia 52.0 down to z 27.0
     pr.pt(r_open, P["hat_flange"][1][1])                                       # opening dia 52.4 for the hat flange
     pr.pt(r_open, skin_under(r_open))                                          # r4 corrections (brief 10.36): the underside is r3's again
@@ -98,6 +114,50 @@ def top_profile(full_collar=False):
     pr.pt(rf, zup(rf) + P["seam_lip_t"] / cos(radians(P["seam_deg"])))
     pr.pt(rf, zup(rf))
     return pr
+
+
+def neck_blocks():
+    """brief 10.54 item 3: a solid block round each of the four collar insert axes, joining the inner tube and the outer wall: a round
+    block r 4.2 (2.2 of nylon round the dia 4.0 hole) from z 30.8 (1.2 under the hole's floor z 32.0) up to the top face z 37.0. The
+    trench runs on under each block (open at both ends: no closed cavity, powder comes out)."""
+    nk = J["neck"]
+    rb, rt = nk["tube"]
+    r_wi = nk["r"] - nk["wall_t"]
+    keep = ring(rt - 0.5, r_wi + 0.5, nk["block_z0"] - 1.0, nk["top_z"] + 1.0)   # inside the walls: never through the R0.4 top edge round
+    return [cylinder(nk["block_r"], nk["block_z0"], nk["top_z"], x, y).intersect(keep) for x, y in P["collar_nuts"][0]]
+
+
+def round_blocks(body):
+    """R0.5 where each block meets the two walls (upright edges and the underside's edges on the walls) and on the block's lower
+    edge, in one call (one corner blend at each meeting point). Returns the rounded body, or the body unchanged with a message."""
+    nk = J["neck"]
+    rb, rt = nk["tube"]
+    r_wi = nk["r"] - nk["wall_t"]
+    z0, zt, br = nk["block_z0"], nk["top_z"], nk["block_r"]
+    axes = P["collar_nuts"][0]
+
+    def near_block(p):
+        return min(sqrt((p.x - x) ** 2 + (p.y - y) ** 2) for x, y in axes) <= br + 0.05
+
+    es = []
+    for ed in body.Edges():
+        bb = ed.BoundingBox()
+        p = ed.positionAt(0.5)
+        r = sqrt(p.x * p.x + p.y * p.y)
+        if not near_block(p) or bb.zmin < z0 - 0.02 or bb.zmax > zt + 0.02:
+            continue
+        on_wall = abs(r - rt) < 0.02 or abs(r - r_wi) < 0.02
+        upright = bb.zmin < z0 + 0.02 and bb.zmax > zt - 0.02 and on_wall          # block side meets a wall, z 30.8 to 37.0
+        under = bb.zmax < z0 + 0.02 and (on_wall or rt + 0.02 < r < r_wi - 0.02)     # underside on a wall, or the block's lower edge
+        if upright or under:
+            es.append(ed)
+    try:
+        f = body.fillet(nk["block_R"], es)
+        assert f.isValid() and len(f.Solids()) == 1
+        return f, len(es)
+    except Exception as ex:  # noqa
+        print("neck block rounds R%.1f refused (%s, %d edges): left sharp" % (nk["block_R"], type(ex).__name__, len(es)))
+        return body, 0
 
 
 def build_top():
@@ -111,9 +171,6 @@ def build_top():
         col = cq.Workplane("XY").workplane(offset=c["split_z"]).center(x, y).circle(hd / 2).extrude(skin_under(c["r"] - hd / 2) + 0.3 - c["split_z"])\
             .faces("<Z").edges().chamfer(c["split_chamfer"]).val()               # 0.3 x 45 on its lower outer edge; top 0.3 into the skin
         adds.append(col.rotate(V(x, y, 0), V(x, y, 1), ang + 90.0))
-    # brief 10.14 item 3: two smooth lobes of the collar (front and back) hold the four head-floor nuts; no boss is cut off
-    xy, bd, bz0, af, depth, roof, hole = P["collar_nuts"]
-    collar = collar_solid()
     # pilasters r 24.2-26.0, z 27.0-28.6, 16 deg long
     angs, dl, (pr0, pr1), (pz0, pz1), _ = P["pilasters"]
     for a in angs:
@@ -126,21 +183,22 @@ def build_top():
     for a in (0.0, 120.0, 240.0):
         adds.append(rim_box(r_open - prd, r_open + 0.05, -rw / 2, rw / 2, max(skin_under(r_open) + 0.05, SKIN_RELIEF[2]), P["hat_flange"][1][1], a))   # [REVIEW R-3] ribs start at the relief
     body = fuse_all(body, adds)
-    bc = body.fuse(collar)                                                     # r4 corrections: lib.fuse_all's clean() returned no solid here
+    # brief 10.54 item 3: the four solid blocks at the collar inserts, then their rounds
+    bc = body.fuse(*neck_blocks())
     try:
         bcc = bc.clean()
         bc = bcc if (bcc.isValid() and len(bcc.Solids()) == 1) else bc
     except Exception:  # noqa
         pass
-    assert bc.isValid() and len(bc.Solids()) == 1, "drum top: collar fuse failed"
-    body = bc
+    assert bc.isValid() and len(bc.Solids()) == 1, "drum top: neck blocks fuse failed"
+    body, _n = round_blocks(bc)
     ins = c["insert"]
     for ang in c["angles"]:                                                    # r4: blind hole for the M3 heat-set insert, from the column's end
         x, y = polar_xy(c["r"], ang)
         cuts.append(cylinder(ins["hole_d"] / 2, c["split_z"] - 0.5, c["split_z"] + ins["hole_depth"], x, y))   # dia 4.0 x 5.0 (z 17.0 to 22.0)
         cuts.append(cylinder(3.4 / 2, c["split_z"] + ins["hole_depth"] - 0.05, 23.5, x, y))                  # then dia 3.4 to z 23.5 (screw tip room)
-    ci = J["collar_inserts"]                                                   # r4: M3 heat-set inserts in the lobes for the head's base (R4_head.md rev B 7;
-    for x, y in xy:                                                            # brief 10.31 item 6): nut slots, bumps and dia 3.5 holes deleted
+    ci = J["collar_inserts"]                                                   # r4: M3 heat-set inserts for the head's base (R4_head.md rev B 7; brief 10.31 item 6),
+    for x, y in P["collar_nuts"][0]:                                           # now in the neck's four blocks (brief 10.54 item 3)
         cuts.append(F.insert_hole_cutter(ci["pn"], x, y, z_open=ci["z_top"] + 0.5, up=False, extra_depth=0.5))   # dia 4.0 x 5.0 from the collar top z 37.0 to 32.0
     # [REVIEW R-3] relief 0.30 deep in the skin's underside over the wheel's back plate (r 26.2 to 40.8, flat at z 25.56):
     # the back plate to the skin was 1.16 nominal, 0.06 at the definition's worst stack (1.10); the founder's rule is
@@ -152,81 +210,8 @@ def build_top():
     lock = lock_cutter()
     if lock is not None:
         body = body.cut(lock)
-    mark = index_cutter()
-    if mark is not None:
-        body = body.cut(mark)
+    # brief 10.54 item 4: the engraved index triangle at 60 deg is deleted (it is not cut any more)
     return body, pr
-
-
-def index_cutter(depth=0.4):
-    """r4: engraved triangle 3 mm on the crown at 60 deg (R4_joint 8.2, index_mark): over the hub's wide key block when the drum
-    is set down at its entry position (30 deg counter-clockwise of locked). Its tip points outward and lies at r 57.0, where the
-    crown ends; depth 0.4 under the crowned skin. Curved faces split at 90 deg (STEP round trip, as lock_cutter)."""
-    try:
-        m = J["index_mark"]
-        a, sz, r = m["angle"], m["size"], m["r"]
-        h = sz * 0.8660254
-        tri = cq.Workplane("XY").workplane(offset=20.0).polyline([(r, 0.0), (r - h, -sz / 2), (r - h, sz / 2)]).close().extrude(10.0).edges("|Z").fillet(0.3).val()
-        tool = tri.rotate(O, Z, a).intersect(crown_band(depth))
-        from math import pi as _pi
-        from OCP.ShapeUpgrade import ShapeUpgrade_ShapeDivideAngle
-        d = ShapeUpgrade_ShapeDivideAngle(_pi / 2, tool.wrapped)
-        d.Perform()
-        return cq.Shape.cast(d.Result())
-    except Exception as e:  # noqa
-        print("index mark not made:", e)
-        return None
-
-
-def collar_solid():
-    """The collar's underside as ONE solid: a thin ring (underside z 35.8, 1.2 under the collar top) on the grip sides (+x, -x)
-    that runs smoothly into TWO LOBES, front (-y) and back (+y), 5.2 deep (bottom z 31.8) over |x| <= 20.5, blended up to the ring
-    by |x| = 27.5 with an S of two equal tangent arcs; the same (x, z) outline runs along y, so both lobes are one cut. A short
-    sleeve on the neck's outer face belongs to it, so that the root round under the collar is an edge of this solid. Rounds made
-    here in one chain each: R0.5 along the whole lower outer edge (ring, blends, lobes), R1.0 at the root on the neck. The solid
-    reaches 0.15 into the profile's collar above (z 36.4, where its R0.5 has ended: no ledge)."""
-    rn = P["neck"][0]
-    zct = P["collar"][2]
-    rc, zu = U["collar_r"], zct - U["collar_t"]
-    _, x1, x2, _ = U["lobe"]
-    zl = J["collar_inserts"]["lobe_bottom_z"]                                  # r4: 30.8 (r3 31.8): 1.2 of nylon under the insert's 5.0 deep hole [brief 10.31 item 6]
-    e = U["lobe_edge_R"]
-    ztop = zu + 0.75                                                           # 0.15 into the profile's collar (from z 36.4), under its R0.4 top round (from 36.6)
-    r_in = rn - 0.8
-    ringl = Profile("collar block").pt(r_in, zl - 0.01).pt(rc, zl - 0.01).pt(rc, ztop).pt(r_in, ztop).revolve(start=7.0)   # seam off the body's
-    h, run = zu - zl, x2 - x1
-    R = (run * run + h * h) / (4.0 * h)                                        # two equal tangent arcs: from the ring's underside down to the lobe's
-    c1, c2 = (x2, zu - R), (x1, zl + R)                                        # arc centres (right side); the inflection is midway
-    m = (0.5 * (c1[0] + c2[0]), 0.5 * (c1[1] + c2[1]))
-
-    def on(c, p, t=0.5):                                                       # point on the arc about c between its ends p[0] and p[1] (by angle)
-        a0, a1 = atan2(p[0][1] - c[1], p[0][0] - c[0]), atan2(p[1][1] - c[1], p[1][0] - c[0])
-        am = a0 + t * (a1 - a0)
-        return (c[0] + R * cos(am), c[1] + R * sin(am))
-    P0, P1 = (x2, zu), (x1, zl)
-    X = 60.0
-    o = Profile("collar underside").pt(-X, ztop).pt(-X, zu).pt(-x2, zu)
-    o.arc((-on(c1, (P0, m))[0], on(c1, (P0, m))[1]), (-m[0], m[1]))
-    o.arc((-on(c2, (m, P1))[0], on(c2, (m, P1))[1]), (-x1, zl))
-    o.pt(x1, zl)
-    o.arc(on(c2, (P1, m)), m)
-    o.arc(on(c1, (m, P0)), P0)
-    o.pt(X, zu).pt(X, ztop)
-    prism = o.extrude(-X, X).rotate(O, V(1, 0, 0), 90.0)                       # the (x, z) outline, run along y
-    col = ringl.intersect(prism)
-    sleeve = Profile("neck sleeve").pt(r_in, zl - 1.5).pt(rn, zl - 1.5).pt(rn, ztop).pt(r_in, ztop).revolve(start=7.0)
-    col = col.fuse(sleeve).clean()
-    out = col
-    for rad, pick in ((U["lobe_edge_R"], lambda p, bb: bb.zmax < zu + 0.01 and abs(sqrt(p.x * p.x + p.y * p.y) - rc) < 0.02),
-                      (U["collar_root_R"], lambda p, bb: bb.zmax < zu + 0.01 and bb.zmin > zl - 0.02 and abs(sqrt(p.x * p.x + p.y * p.y) - rn) < 0.02)):
-        es = [ed for ed in out.Edges() if pick(ed.positionAt(0.5), ed.BoundingBox())]
-        try:
-            f = out.fillet(rad, es)
-            assert f.isValid() and len(f.Solids()) == 1 and abs(f.Volume() - out.Volume()) < 60.0   # a root round adds about 38 mm3
-            out = f
-        except Exception as ex:  # noqa
-            print("collar round R%.1f refused (%s, %d edges): left sharp" % (rad, type(ex).__name__, len(es)))
-    return out
 
 
 def crown_band(below, above=2.0):
@@ -304,12 +289,13 @@ def lock_cutter():
 def build(Pp=None):
     parts = []
     top, pr = build_top()
-    parts.append(Part("M-T01", "drum-top", "Drum top with the neck: crowned skin 1.5 with the R4 edge, R5 at the neck's foot, cap band, seam roof, "
-                      "r4: 4 plain round columns dia 8.4 with M3 insert holes 4.0 x 5.0, top raised 0.3 from the neck's foot to r 36 (out to nothing by r 38; inside as r3), R3.5 at the neck's foot, "
-                      "index triangle at 60 deg; neck dia 56 x 10, collar ring dia 70.4 x 1.2 with two smooth lobes (front and back, to z 30.8) that hold the 4 M3 "
-                      "heat-set inserts for the head's base, 4 pilasters, key, 3 crush ribs, clean top skin with LOCK and a clockwise "
-                      "arrow engraved 0.45 (single-line letters, 0.8 strokes, 3.2 tall); 0.30 relief in the skin's underside over the wheel (r 26.2-40.8, flat z 25.56, as r3)",
-                      "puck", "MJF", "MJF PA12, black, matte", shape=top, density=P["rho"]["PA12"], profiles=[top_profile(full_collar=True)], asm_step="D5",
+    parts.append(Part("M-T01", "drum-top", "Drum top with the neck: crowned skin 1.5 (r3 crown, no raised patch) with the R4 edge, cap band, seam roof, "
+                      "r4: 4 plain round columns dia 8.4 with M3 insert holes 4.0 x 5.0; brief 10.54: ONE clean round neck dia 70.4 from the crown up to "
+                      "the collar top z 37.0 (R0.4 top edge, ONE R3.5 foot round), hollowed: inner tube dia 52 / 56, outer wall 2.2, a trench open at the top "
+                      "(floor z 27.6), four solid blocks round the 4 holes dia 4.0 x 5.0 for the M3 heat-set inserts of the head's base; 4 pilasters, key, "
+                      "3 crush ribs, clean top skin with LOCK and a clockwise arrow engraved 0.45 (single-line letters, 0.8 strokes, 3.2 tall), no index "
+                      "triangle; 0.30 relief in the skin's underside over the wheel (r 26.2-40.8, flat z 25.56, as r3)",
+                      "puck", "MJF", "MJF PA12, black, matte", shape=top, density=P["rho"]["PA12"], profiles=[top_profile()], asm_step="D5",
                       asm_dir=(0, 0, -1), asm_with="drum-top", owner="puck", rules=dict(wall=1.2, hole=3.5),
                       notes="Opening dia 52.4 with 3 crush ribs (class R) for the hat flange; key 3.0 in the hat's 3.8 notch; neck bore dia 52.0. Four holes dia 4.0 x 5.0 from the column ends: free of powder (R4_joint 8.2)."))
     c = J["col"]
@@ -320,7 +306,7 @@ def build(Pp=None):
                       owner="puck", bought=True, qty=4, unconfirmed=["94459A130: hole 4.0 from a reseller, OD 4.7 est. (R13; R4_joint U4)"]))
     ci = J["collar_inserts"]
     cins = [F.insert_solid(ci["pn"], x, y, z_open=ci["z_top"], up=False) for x, y in P["collar_nuts"][0]]   # flush with the collar's top, body down
-    parts.append(Part("BP-70", "collar-inserts", F.title(ci["pn"], 4) + " in the collar's lobes at (+-16.0, +-26.5), flush with the collar top z 37.0, for the head's base",
+    parts.append(Part("BP-70", "collar-inserts", F.title(ci["pn"], 4) + " in the neck's four blocks at (+-16.0, +-26.5), flush with the collar top z 37.0, for the head's base",
                       "puck", "BOUGHT", "brass (McMaster-Carr %s)" % ci["pn"], shape=compound(cins), fixed_mass=4 * F.mass(ci["pn"]), asm_step="H0", asm_dir=(0, 0, -1),
                       asm_with="drum-top", owner="puck", bought=True, qty=4, unconfirmed=["94459A130: hole 4.0 from a reseller, OD 4.7 est. (R13)"]))
     angs, dl, (pr0, pr1), (pz0, pz1), sheet = P["pilasters"]
