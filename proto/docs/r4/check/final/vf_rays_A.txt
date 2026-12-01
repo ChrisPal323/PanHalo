@@ -1,0 +1,99 @@
+scene: 1049 solids (glass left out as see-through), 1 s
+A. scenario 1, lid as exported (USB cover in): fasteners seen from outside (points on each solid, 160 directions, glass see-through)
+  BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12 solid  0:  0 of 40 points visible
+  BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12 solid  1:  0 of 40 points visible
+  BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12 solid  2:  0 of 40 points visible
+  BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12 solid  3:  0 of 40 points visible
+  BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12 solid  4:  0 of 40 points visible
+  BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12 solid  5:  0 of 40 points visible
+  BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12 solid  6:  0 of 40 points visible
+  BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12 solid  7:  0 of 40 points visible
+  BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12 solid  8:  0 of 40 points visible
+  BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12 solid  9:  0 of 40 points visible
+  BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12 solid 10:  0 of 40 points visible
+  BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12 solid 11:  0 of 40 points visible
+  BP-50(lid) nut lock screw M3 x 6 dog point ISO 4028 A2         solid  0:  6 of 40 points visible  e.g. at (-22.1, -37.6, -11.9) looking along (0.58, -0.81, -0.08) back to it
+  BP-72 ball spring plungers M4, McMaster-Carr 85015A46 (3)      solid  0:  0 of 40 points visible
+  BP-72 ball spring plungers M4, McMaster-Carr 85015A46 (3)      solid  1:  0 of 40 points visible
+  BP-72 ball spring plungers M4, McMaster-Carr 85015A46 (3)      solid  2:  0 of 40 points visible
+  M-S01 column sleeve                                            solid  0:  0 of 40 points visible
+  M-S01 column sleeve                                            solid  1:  0 of 40 points visible
+  M-S01 column sleeve                                            solid  2:  0 of 40 points visible
+  M-S01 column sleeve                                            solid  3:  0 of 40 points visible
+  BP-16 column screws, McMaster-Carr 92855A309 (4)               solid  0:  0 of 40 points visible
+  BP-16 column screws, McMaster-Carr 92855A309 (4)               solid  1:  0 of 40 points visible
+  BP-16 column screws, McMaster-Carr 92855A309 (4)               solid  2:  0 of 40 points visible
+  BP-16 column screws, McMaster-Carr 92855A309 (4)               solid  3:  0 of 40 points visible
+  BP-70 column inserts, McMaster-Carr 94459A130 (4)              solid  0:  0 of 40 points visible
+  BP-70 column inserts, McMaster-Carr 94459A130 (4)              solid  1:  0 of 40 points visible
+  BP-70 column inserts, McMaster-Carr 94459A130 (4)              solid  2:  0 of 40 points visible
+  BP-70 column inserts, McMaster-Carr 94459A130 (4)              solid  3:  0 of 40 points visible
+  BP-70 collar inserts, McMaster-Carr 94459A130 (4)              solid  0:  0 of 40 points visible
+  BP-70 collar inserts, McMaster-Carr 94459A130 (4)              solid  1:  0 of 40 points visible
+  BP-70 collar inserts, McMaster-Carr 94459A130 (4)              solid  2:  0 of 40 points visible
+  BP-70 collar inserts, McMaster-Carr 94459A130 (4)              solid  3:  0 of 40 points visible
+  BP-59 motor screws                                             solid  0:  0 of 40 points visible
+  BP-59 motor screws                                             solid  1:  0 of 40 points visible
+  BP-59 motor screws                                             solid  2:  0 of 40 points visible
+  BP-59 motor screws                                             solid  3:  0 of 40 points visible
+  BP-59 cup screws                                               solid  0:  0 of 40 points visible
+  BP-59 cup screws                                               solid  1:  0 of 40 points visible
+  BP-59 clamp screws                                             solid  0:  0 of 40 points visible
+  BP-59 clamp screws                                             solid  1:  0 of 40 points visible
+  BP-59 clamp screws                                             solid  2:  0 of 40 points visible
+  BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A210 (3 solid  0:  0 of 40 points visible
+  BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A210 (3 solid  1:  0 of 40 points visible
+  BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A210 (3 solid  2:  0 of 40 points visible
+  BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A210 (3 solid  3:  0 of 40 points visible
+  BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A210 (3 solid  4:  0 of 40 points visible
+  BP-16 fan board screws, McMaster-Carr 92095A177 + 93475A210 (3 solid  5:  0 of 40 points visible
+  M-S02 floor spacer                                             solid  0:  0 of 40 points visible
+  M-S02 floor spacer                                             solid  1:  0 of 40 points visible
+  M-S02 floor spacer                                             solid  2:  0 of 40 points visible
+  M-S02 floor spacer                                             solid  3:  0 of 40 points visible
+  BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)   solid  0:  0 of 40 points visible
+  BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)   solid  1:  0 of 40 points visible
+  BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)   solid  2:  0 of 40 points visible
+  BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)   solid  3:  0 of 40 points visible
+  BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)   solid  4:  0 of 40 points visible
+  BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)   solid  5:  0 of 40 points visible
+  BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)   solid  6:  0 of 40 points visible
+  BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)   solid  7:  0 of 40 points visible
+  BP-71 post inserts, McMaster-Carr 94459A120 (4)                solid  0:  0 of 40 points visible
+  BP-71 post inserts, McMaster-Carr 94459A120 (4)                solid  1:  0 of 40 points visible
+  BP-71 post inserts, McMaster-Carr 94459A120 (4)                solid  2:  0 of 40 points visible
+  BP-71 post inserts, McMaster-Carr 94459A120 (4)                solid  3:  0 of 40 points visible
+  BP-59 tray screws, McMaster-Carr 92125A052 (4)                 solid  0:  0 of 40 points visible
+  BP-59 tray screws, McMaster-Carr 92125A052 (4)                 solid  1:  0 of 40 points visible
+  BP-59 tray screws, McMaster-Carr 92125A052 (4)                 solid  2:  0 of 40 points visible
+  BP-59 tray screws, McMaster-Carr 92125A052 (4)                 solid  3:  0 of 40 points visible
+  TOTAL visible points (scenario 1, lid as exported (USB cover in)): 6
+  (120 s)
+A. scenario 2, USB cover out: fasteners seen from outside (points on each solid, 160 directions, glass see-through)
+  BP-70 collar inserts, McMaster-Carr 94459A130 (4)              solid  0:  0 of 40 points visible
+  BP-70 collar inserts, McMaster-Carr 94459A130 (4)              solid  1:  0 of 40 points visible
+  BP-70 collar inserts, McMaster-Carr 94459A130 (4)              solid  2:  0 of 40 points visible
+  BP-70 collar inserts, McMaster-Carr 94459A130 (4)              solid  3:  0 of 40 points visible
+  M-G09 cap latch bolt                                           solid  0:  3 of 40 points visible  e.g. at (-39.0, 0.7, 46.1) looking along (-0.62, -0.69, -0.37) back to it
+  M-S02 floor spacer                                             solid  0:  0 of 40 points visible
+  M-S02 floor spacer                                             solid  1:  0 of 40 points visible
+  M-S02 floor spacer                                             solid  2:  0 of 40 points visible
+  M-S02 floor spacer                                             solid  3:  0 of 40 points visible
+  BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)   solid  0:  0 of 40 points visible
+  BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)   solid  1:  0 of 40 points visible
+  BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)   solid  2:  0 of 40 points visible
+  BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)   solid  3:  0 of 40 points visible
+  BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)   solid  4:  0 of 40 points visible
+  BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)   solid  5:  0 of 40 points visible
+  BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)   solid  6:  0 of 40 points visible
+  BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)   solid  7:  0 of 40 points visible
+  BP-71 post inserts, McMaster-Carr 94459A120 (4)                solid  0:  0 of 40 points visible
+  BP-71 post inserts, McMaster-Carr 94459A120 (4)                solid  1:  0 of 40 points visible
+  BP-71 post inserts, McMaster-Carr 94459A120 (4)                solid  2:  0 of 40 points visible
+  BP-71 post inserts, McMaster-Carr 94459A120 (4)                solid  3:  0 of 40 points visible
+  BP-59 tray screws, McMaster-Carr 92125A052 (4)                 solid  0:  0 of 40 points visible
+  BP-59 tray screws, McMaster-Carr 92125A052 (4)                 solid  1:  0 of 40 points visible
+  BP-59 tray screws, McMaster-Carr 92125A052 (4)                 solid  2:  0 of 40 points visible
+  BP-59 tray screws, McMaster-Carr 92125A052 (4)                 solid  3:  0 of 40 points visible
+  TOTAL visible points (scenario 2, USB cover out): 3
+done in 160 s

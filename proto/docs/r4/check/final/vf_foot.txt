@@ -1,0 +1,15 @@
+M-FW01 at 180 deg
+z 0.32: crossings at r 61.348, 60.990 -> outer wall 0.358
+z 0.36: crossings at r 61.412, 60.970 -> outer wall 0.442
+z 0.40: crossings at r 61.450, 60.950 -> outer wall 0.500
+z 0.45: crossings at r 61.479, 60.925 -> outer wall 0.554
+z 0.50: crossings at r 61.495, 60.900 -> outer wall 0.595
+z 0.55: crossings at r 61.500, 61.500, 60.875 -> outer wall 0.000
+z 0.60: crossings at r 61.500, 60.850 -> outer wall 0.650
+z 0.70: crossings at r 61.500, 60.800 -> outer wall 0.700
+z 0.80: crossings at r 61.500, 60.750 -> outer wall 0.750
+z 1.00: crossings at r 61.500, 60.650 -> outer wall 0.850
+z 1.20: crossings at r 61.500, 60.550 -> outer wall 0.950
+z 1.50: crossings at r 61.500, 60.400 -> outer wall 1.100
+z 2.00: crossings at r 61.500, 60.150 -> outer wall 1.350
+z 3.00: crossings at r 61.500, 60.000 -> outer wall 1.500

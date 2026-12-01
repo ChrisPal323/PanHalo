@@ -88,6 +88,7 @@ def read_items(step):
 
 
 LOWER = ("M-D0", "BP-17", "S1 ", "S2 ", "S3 ", "S4 ", "S5 ", "S7 ", "M-H0", "G1 ", "G2 ", "G6 ", "BP-50(lid)", "M-C0", "M-C1", "G11", "BP-05", "BP-06", "M-K01", "BP-28")
+HIGHLIGHT = (0.0, 0.95, 0.0, 1.0)   # bright green: no part of the lid has this colour (S1, S5 and BP-42 are red)
 FAST = ("BP-17", "BP-50(lid)", "BP-72", "M-S01", "BP-16", "BP-70", "BP-59", "BP-71", "M-S02")
 
 
@@ -102,14 +103,14 @@ def view(items, red_fasteners=False, drop=(), keep_box=None):
             if bb.xmax < x0 or bb.xmin > x1 or bb.ymax < y0 or bb.ymin > y1 or bb.zmax < z0 or bb.zmin > z1:
                 continue
         if red_fasteners and nm.startswith(FAST):
-            c = (1.0, 0.0, 0.0, 1.0)
+            c = HIGHLIGHT
         if nm.startswith("M-D01"):
             c = (0.75, 0.88, 0.95, 0.22)
         its.append((s, R._shade(c)))
     return its
 
 
-def pic(items, name, elev, azim, title, centre=None, half_w=None, aspect=0.75, tol=0.1, ang=0.15, below=False, **kw):
+def pic(items, name, elev, azim, title, centre=None, half_w=None, aspect=0.75, tol=0.1, ang=0.15, below=False, size=(12, 9), **kw):
     path = os.path.join(PNG, name + ".png")
     k = {}
     if centre is not None:
@@ -117,38 +118,40 @@ def pic(items, name, elev, azim, title, centre=None, half_w=None, aspect=0.75, t
     if below:
         k["light_from"] = [0.3, -0.4, -0.85]
     t = time.time()
-    R.draw(view(items, **kw), path, elev, azim, title, tol=tol, ang=ang, **k)
+    R.draw(view(items, **kw), path, elev, azim, title, tol=tol, ang=ang, size=size, **k)
     print("%-34s %4.0f s" % (name, time.time() - t), flush=True)
 
 
 JOBS = {
-    "01_above": lambda I: pic(I, "01_above", 89.9, -90, "V-final: whole lid from above (cook's side at the bottom)"),
-    "02_cook_side": lambda I: pic(I, "02_cook_side", 8, -90, "V-final: from the cook's side, 8 deg up"),
-    "03_usb_side": lambda I: pic(I, "03_usb_side", 8, 90, "V-final: from the USB side, 8 deg up (cover in)"),
-    "04_low_0": lambda I: pic(I, "04_low_0", 2, 0, "V-final: low angle (2 deg) from +x (cook's right)"),
-    "05_low_135": lambda I: pic(I, "05_low_135", 2, 135, "V-final: low angle (2 deg) from azim 135"),
-    "06_low_180": lambda I: pic(I, "06_low_180", 2, 180, "V-final: low angle (2 deg) from the cook's left"),
-    "07_low_m45": lambda I: pic(I, "07_low_m45", 2, -45, "V-final: low angle (2 deg) from azim -45"),
-    "08_below": lambda I: pic(I, "08_below", -89.9, -90, "V-final: from straight below (glass see-through)", below=True),
-    "09_below_red": lambda I: pic(I, "09_below_red", -89.9, -90, "V-final: from below, every fastener drawn RED (red = visible)", below=True, red_fasteners=True),
-    "10_below45_red": lambda I: pic(I, "10_below45_red", -40, -60, "V-final: from 40 deg below, fasteners RED", below=True, red_fasteners=True),
-    "11_above_red": lambda I: pic(I, "11_above_red", 60, -120, "V-final: from 60 deg above, fasteners RED", red_fasteners=True),
+    "01_above": lambda I: pic(I, "01_above", 89.9, -90, "V-final: whole lid from above (cook's side at the bottom)", tol=0.35, ang=0.35, size=(10, 7.5)),
+    "02_cook_side": lambda I: pic(I, "02_cook_side", 8, -90, "V-final: from the cook's side, 8 deg up", tol=0.35, ang=0.35, size=(10, 7.5)),
+    "03_usb_side": lambda I: pic(I, "03_usb_side", 8, 90, "V-final: from the USB side, 8 deg up (cover in)", tol=0.35, ang=0.35, size=(10, 7.5)),
+    "04_low_0": lambda I: pic(I, "04_low_0", 2, 0, "V-final: low angle (2 deg) from +x (cook's right)", tol=0.35, ang=0.35, size=(10, 7.5)),
+    "05_low_135": lambda I: pic(I, "05_low_135", 2, 135, "V-final: low angle (2 deg) from azim 135", tol=0.35, ang=0.35, size=(10, 7.5)),
+    "06_low_180": lambda I: pic(I, "06_low_180", 2, 180, "V-final: low angle (2 deg) from the cook's left", tol=0.35, ang=0.35, size=(10, 7.5)),
+    "07_low_m45": lambda I: pic(I, "07_low_m45", 2, -45, "V-final: low angle (2 deg) from azim -45", tol=0.35, ang=0.35, size=(10, 7.5)),
+    "08_below": lambda I: pic(I, "08_below", -89.9, -90, "V-final: from straight below (glass see-through)", below=True, tol=0.35, ang=0.35, size=(10, 7.5)),
+    "09_below_red": lambda I: pic(I, "09_below_red", -89.9, -90, "V-final: from below, every fastener drawn GREEN (green = visible)", below=True, red_fasteners=True, tol=0.35, ang=0.35, size=(10, 7.5)),
+    "10_below45_red": lambda I: pic(I, "10_below45_red", -40, -60, "V-final: from 40 deg below, fasteners GREEN", below=True, red_fasteners=True, tol=0.35, ang=0.35, size=(10, 7.5)),
+    "11_above_red": lambda I: pic(I, "11_above_red", 60, -120, "V-final: from 60 deg above, fasteners GREEN", red_fasteners=True, tol=0.35, ang=0.35, size=(10, 7.5)),
     "12_head_top": lambda I: pic(I, "12_head_top", 89.9, -90, "V-final close-up: head from above", centre=(0, 0, 54), half_w=46, tol=0.03, ang=0.08, keep_box=(-70, 70, -70, 70, 20, 60)),
     "13_head_left": lambda I: pic(I, "13_head_left", 4, 180, "V-final close-up: head from the cook's left (pinhole, grip ribs)", centre=(-40, 0, 45), half_w=30, tol=0.02, ang=0.06, keep_box=(-70, 70, -70, 70, 20, 60)),
-    "14_head_front": lambda I: pic(I, "14_head_front", 15, -90, "V-final close-up: head from the cook's side, 15 deg up (button, lit chamfer)", centre=(0, -40, 46), half_w=45, tol=0.03, ang=0.08, keep_box=(-70, 70, -70, 70, 20, 60)),
+    "14_head_front": lambda I: pic(I, "14_head_front", 15, -90, "V-final close-up: head from the cook's side, 15 deg up (button, lit chamfer)", centre=(0, -40, 46), half_w=45, tol=0.03, ang=0.08, keep_box=(-70, 70, -70, 70, -1, 60)),
     "15_usb_open": lambda I: pic(I, "15_usb_open", 5, 90, "V-final close-up: USB port with the cover OUT, straight on", centre=(0, 40, 48), half_w=11, tol=0.01, ang=0.05, drop=("M-G07",), keep_box=(-30, 30, 0, 60, 30, 60)),
     "16_usb_open_side": lambda I: pic(I, "16_usb_open_side", 25, 50, "V-final close-up: USB port with the cover OUT, from 40 deg right, 25 deg up", centre=(0, 40, 48), half_w=11, tol=0.01, ang=0.05, drop=("M-G07",), keep_box=(-30, 30, 0, 60, 30, 60)),
     "17_usb_closed": lambda I: pic(I, "17_usb_closed", 5, 90, "V-final close-up: USB port with the cover IN", centre=(0, 40, 48), half_w=14, tol=0.02, ang=0.05, keep_box=(-30, 30, 0, 60, 30, 60)),
     "18_inlet_glass": lambda I: pic(I, "18_inlet_glass", 1, -90, "V-final close-up: fresh-air inlet from glass level (1 deg up)", centre=(0, -60, 5), half_w=30, tol=0.03, ang=0.08, keep_box=(-150, 150, -150, 150, -20, 40)),
-    "19_inlet_20": lambda I: pic(I, "19_inlet_20", 20, -60, "V-final close-up: fresh-air inlet from 20 deg up", centre=(30, -52, 5), half_w=30, tol=0.03, ang=0.08, keep_box=(-150, 150, -150, 150, -20, 40)),
-    "20_rim_low": lambda I: pic(I, "20_rim_low", 3, -90, "V-final close-up: rim band, 3 deg up", centre=(0, -155, -66), half_w=30, tol=0.03, ang=0.08, keep_box=(-170, 170, -170, -100, -80, -50)),
-    "21_rim_below": lambda I: pic(I, "21_rim_below", -60, -90, "V-final close-up: rim from 60 deg below, fasteners RED", centre=(0, -150, -70), half_w=35, tol=0.03, ang=0.08, keep_box=(-170, 170, -170, -100, -80, -50), red_fasteners=True, below=True),
-    "22_seam": lambda I: pic(I, "22_seam", 8, -50, "V-final close-up: exhaust seam round the drum, 8 deg up, fasteners RED", centre=(39, -47, 22), half_w=22, tol=0.03, ang=0.08, keep_box=(-80, 80, -80, 80, -5, 45), red_fasteners=True),
-    "23_lower_alone": lambda I: pic(I, "23_lower_alone", 40, -60, "V-final: lower lid alone (upper lid off), fasteners RED", drop=("M-FW", "M-F0", "M-T0", "M-G", "BP-16", "BP-70", "BP-72", "M-S0", "BP-42", "BP-50 ", "BP-59", "BP-30", "BP-56", "BP-57", "BP-52", "BP-71", "BP-54", "BP-55", "E1", "E2"), red_fasteners=True, centre=(0, 0, -5), half_w=80),
-    "24_upper_below_red": lambda I: pic(I, "24_upper_below_red", -70, -90, "V-final: upper lid alone from below, fasteners RED (only seen when twisted off)", drop=LOWER, red_fasteners=True, below=True, centre=(0, 0, 10), half_w=70),
-    "25_lockscrew": lambda I: pic(I, "25_lockscrew", -5, -54, "V-final close-up: the clamp nut's lock screw seen through the glass (fasteners RED)", centre=(-22, -37, -10), half_w=18, tol=0.02, ang=0.06, red_fasteners=True, keep_box=(-160, 160, -160, 160, -75, 10)),
-    "26_lockscrew_wide": lambda I: pic(I, "26_lockscrew_wide", -5, -54, "V-final: the same direction, whole lid (fasteners RED; glass see-through)", red_fasteners=True, below=True),
+    "19_inlet_20": lambda I: pic(I, "19_inlet_20", 20, -60, "V-final close-up: fresh-air inlet from 20 deg up (glass not drawn)", centre=(30, -52, 5), half_w=30, tol=0.06, ang=0.1, keep_box=(-90, 120, -150, 40, -20, 40), drop=("M-D01",)),
+    "20_rim_low": lambda I: pic(I, "20_rim_low", 3, -90, "V-final close-up: rim band, 3 deg up", centre=(0, -155, -66), half_w=30, tol=0.06, ang=0.1, keep_box=(-170, 170, -170, -100, -80, -50)),
+    "21_rim_below": lambda I: pic(I, "21_rim_below", -60, -90, "V-final close-up: rim from 60 deg below, fasteners GREEN", centre=(0, -150, -70), half_w=35, tol=0.06, ang=0.1, keep_box=(-170, 170, -170, -100, -80, -50), red_fasteners=True, below=True),
+    "22_seam": lambda I: pic(I, "22_seam", 8, -50, "V-final close-up: exhaust seam round the drum, 8 deg up, fasteners GREEN", centre=(39, -47, 22), half_w=22, tol=0.05, ang=0.1, keep_box=(0, 80, -80, 0, 5, 40), red_fasteners=True),
+    "23_lower_alone": lambda I: pic(I, "23_lower_alone", 40, -60, "V-final: lower lid alone (upper lid off), fasteners GREEN", drop=("M-FW", "M-F0", "M-T0", "M-G", "BP-16", "BP-70", "BP-72", "M-S0", "BP-42", "BP-50 ", "BP-59", "BP-30", "BP-56", "BP-57", "BP-52", "BP-71", "BP-54", "BP-55", "E1", "E2"), red_fasteners=True, centre=(0, 0, -5), half_w=80),
+    "24_upper_below_red": lambda I: pic(I, "24_upper_below_red", -70, -90, "V-final: upper lid alone from below, fasteners GREEN (only seen when twisted off)", drop=LOWER, red_fasteners=True, below=True, centre=(0, 0, 10), half_w=70),
+    "25_lockscrew": lambda I: pic(I, "25_lockscrew", -5, -54, "V-final close-up: the clamp nut's lock screw (GREEN) as seen through the glass from the side (glass not drawn)", centre=(-22, -37, -10), half_w=18, tol=0.05, ang=0.1, red_fasteners=True, drop=("M-D01",), keep_box=(-80, 80, -90, 40, -45, 12)),
+    "26_lockscrew_wide": lambda I: pic(I, "26_lockscrew_wide", -5, -54, "V-final: the same direction, whole lid (fasteners GREEN; glass see-through)", red_fasteners=True, below=True, tol=0.35, ang=0.35, size=(10, 7.5)),
     "27_head_top_full": lambda I: pic(I, "27_head_top_full", 89.9, -90, "V-final close-up: head from above (cook's side at the bottom)", centre=(0, 0, 54), half_w=46, aspect=0.95, tol=0.03, ang=0.08, keep_box=(-70, 70, -70, 70, 20, 60)),
+    "28_lock_text": lambda I: pic(I, "28_lock_text", 89.9, -90, "V-final close-up: the drum top's engraving seen from above, cook's side at the bottom", centre=(0, -50, 37), half_w=16, tol=0.02, ang=0.06, keep_box=(-40, 40, -70, -20, 15, 40)),
+    "29_rim_below_green": lambda I: pic(I, "29_rim_below_green", -60, -90, "V-final close-up: rim from 60 deg below, fasteners GREEN (none seen)", centre=(0, -150, -70), half_w=35, tol=0.06, ang=0.1, keep_box=(-170, 170, -170, -100, -80, -50), red_fasteners=True, below=True),
 }
 
 if __name__ == "__main__":

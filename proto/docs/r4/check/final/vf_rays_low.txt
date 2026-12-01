@@ -1,0 +1,10 @@
+low-angle sweep: 7380 directions
+  BP-50(lid) nut lock screw M3 x 6 dog point ISO 4028 A2       solid 0: 11 of 30 points visible  e.g. at (-22.1, -37.6, -11.9) along (-0.74, -0.66, -0.14)
+  BP-72 ball spring plungers M4, McMaster-Carr 85015A46 (3)    solid 0:  0 of 30 points visible
+  BP-72 ball spring plungers M4, McMaster-Carr 85015A46 (3)    solid 1:  0 of 30 points visible
+  BP-72 ball spring plungers M4, McMaster-Carr 85015A46 (3)    solid 2:  0 of 30 points visible
+  M-F04 plunger plugs (3)                                      solid 0: 12 of 30 points visible  e.g. at (-0.9, 48.0, 15.3) along (-0.94, -0.34, 0.05)
+  M-F04 plunger plugs (3)                                      solid 1: 10 of 30 points visible  e.g. at (-42.3, -21.0, 15.3) along (0.10, 0.99, 0.05)
+  M-F04 plunger plugs (3)                                      solid 2: 10 of 30 points visible  e.g. at (42.1, -24.7, 15.3) along (0.17, 0.98, 0.05)
+  M-S01 column sleeve                                          solid 0:  0 of 30 points visible
+  M-S01 column sleeve                                          solid 1:  0 of 30 points visible
