@@ -120,7 +120,7 @@ def clamp_rows(parts, rep):
     if cl:
         z_tip = min(b.zmin for b in cl)
         (fr0, fr1), (fz0, fz1) = P["cup"]["flange"]
-        rep.add(c, "clamp screws M2 x 4: through the cup flange (tapped through 1.5); tip below its underside", fz0 - z_tip, "mm", ">= 0 (full flange engaged; M2 is a JLCCNC quote question)",
+        rep.add(c, "clamp screws M2 x 4: through the cup flange (tapped through 1.5); tip below its underside", fz0 - z_tip, "mm", ">= 0 (full flange engaged; M2 is a quote question to the machining shop)",
                 ok=fz0 - z_tip >= 0)
     tr = tip("BP-59:tray-screws")                       # r4: the cap screws and post nuts are gone (brief 10.19 item 1); the tray screws go into
     ins = assembly.find(parts, "BP-71:post-inserts")    # the M2 inserts BP-71 (HANDOVER_head 5)

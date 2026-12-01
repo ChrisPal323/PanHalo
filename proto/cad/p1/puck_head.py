@@ -749,7 +749,7 @@ def build(Pp=None):
                       "0.25 x 0.7 every 3 deg (z 40-51, open at the port, plain disc dia 4 round the pinhole)", "puck", "MJF",
                       "MJF PA12, black, matte", shape=cap, density=PA, profiles=[cpr], asm_step="C6", asm_dir=(0, 0, -1), asm_with="head-board", owner="puck",
                       rules=dict(wall=0.55, hole=2.0, gap=0.5),
-                      notes="Turns 12 deg counter-clockwise to lock. Skin 0.8 outside the pockets and the lips 0.55 at the slot: ruled / on the JLC3DP question list."))
+                      notes="Turns 12 deg counter-clockwise to lock. Skin 0.8 outside the pockets and the lips 0.55 at the slot: ruled / on the printing supplier's question list."))
     parts.append(Part("M-G03", "button", "Button: sealed black TPU 95A insert, face dia 12 at z 54.1 (0.5 under the top), stiff centre r 4.5, ring 0.45 to r 11.0, cone seat "
                       "in the plate's hole, skirt with a retaining bead 0.4 proud under the hole, centre pad bottom z 53.55 (middle of three select-fit lengths)", "puck", "FDM_TPU", "TPU 95A flexible filament, black (home FDM)",
                       shape=build_button(), density=1.2, asm_step="C5", asm_dir=(0, 0, -1), asm_with="head-cap", owner="puck", rules=dict(wall=0.45),

@@ -532,7 +532,7 @@ def build(Pp=None, shift=0.0):
     rings["acetal"] = (body, z_crest)
     frames["M-C02:nozzle-ring"] = body
     parts.append(Part("M-C02", "nozzle-ring", "Nozzle ring 2.0 mm, acetal POM-C, bore dia 137.68 (sized for 15 C): the only ring; 12 ribs 1.5 wide on the glass",
-                      "lid", "CNC_PLASTIC", "acetal copolymer POM-C (JLCCNC), black", shape=place(body.translate(V(0, 0, -G))), density=P["rho"]["POM"],
+                      "lid", "CNC_PLASTIC", "acetal copolymer POM-C (machined), black", shape=place(body.translate(V(0, 0, -G))), density=P["rho"]["POM"],
                       profiles=[], asm_step="L13", asm_dir=(0, 0, 1), asm_with="ring", level="real", owner="lid", order=1,
                       rules=dict(wall=1.5, hole=0.0),
                       notes="Rib height above the lip crest %.2f +-0.05 on all 12 ribs (inspection report); bore %.2f +0.05/0; bead inside %.2f, 0.3 tall; "
@@ -558,13 +558,13 @@ def build(Pp=None, shift=0.0):
     parts.append(Part("M-C10", "cartridge-frame", "Replacement filter cartridge frame: ring r 67.2-68.4 (its top the up stop), flange dia 145.0 on the "
                       "basket's ledge, two lip ribs with the groove for G11, two potting beads, three webs and spokes (2.0 x 5.5 at the cup, 8.0 at "
                       "the ring), cup dia 66.5 with floor grid and 0.6 chamfer, two finger tabs 2.4 x 20 (arcs, R0.5 root, R0.3 edges) with hook lips", "lid", "MJF",
-                      "PA12 (JLC3DP MJF), natural grey, undyed", shape=place(c10), density=P["rho"]["PA12"], asm_step=stp, asm_dir=(0, 0, 1),
+                      "PA12 (MJF), natural grey, undyed", shape=place(c10), density=P["rho"]["PA12"], asm_step=stp, asm_dir=(0, 0, 1),
                       asm_with="frame", level="real", owner="lid", order=4, rules=dict(wall=1.0, hole=0.0),
                       notes="R4_cartridge.md rev B section 2.1. Order 4 (three cartridges and one to practise on). MJF +-0.3; no closed cavity. "
                             "Natural grey (undyed); black accepted if the order form offers only black (brief 10.29 item 10)."))
     parts.append(Part("M-C11", "cartridge-top-grid", "Cartridge top grid: dia 64.0 x 1.2, rings, hub, three bars, three tabs into the cup's notches; bonded "
                       "with three dabs of DOWSIL 748 when the cartridge is made; the template for the two cloth discs", "lid", "MJF",
-                      "PA12 (JLC3DP MJF), natural grey, undyed", shape=place(c11), density=P["rho"]["PA12"], asm_step=stp, asm_dir=(0, 0, 1),
+                      "PA12 (MJF), natural grey, undyed", shape=place(c11), density=P["rho"]["PA12"], asm_step=stp, asm_dir=(0, 0, 1),
                       asm_with="frame", level="real", owner="lid", order=4, rules=dict(wall=1.2, hole=0.0)))
     parts.append(Part("G11", "cartridge-lip", "Cartridge lip seal G11: ring cut from the 0.8 silicone sheet (line 10) round template M-X08, inside dia "
                       "134.0, outside dia 140.5, stretched 2.1 %% into the frame's groove; drawn folded in the skirt's bore (%.0f deg)" % fold_deg,

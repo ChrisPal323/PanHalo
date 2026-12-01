@@ -1,7 +1,7 @@
 """PanHalo P1 - fit allowances and design rules by process, and the fastener library (M3 and M2, A2 stainless).
 
-Sources: proto/research/R1_jlc_processes.md section 6 (rules by process); R9 sections 1-3 and brief 10.8 item 4 (what JLCCNC
-really does and needs on a drawing); architecture r2 section 2.2 (fit classes S M L R C K N X); lid definition 2.1 and 4.
+Sources: proto/research/R1_jlc_processes.md section 6 (rules by process); R9 sections 1-3 and brief 10.8 item 4 (what a machining shop
+really does and needs on a drawing; the supplier is named in the order sheets only, brief 10.50); architecture r2 section 2.2 (fit classes S M L R C K N X); lid definition 2.1 and 4.
 Standard screw sizes are ISO values (A2 stainless); "(est.)" = chosen here.
 
 Use:
@@ -31,34 +31,34 @@ class Process:
 
 
 PROCESS = {
-    "MJF": Process("MJF", "JLC3DP MJF PA12 (black PA12S-HP, or PA12-HP dyed)", 1.0, 1.0, 0.3,
+    "MJF": Process("MJF", "MJF PA12 (black, dyed; printing supplier)", 1.0, 1.0, 0.3,
                    "+-0.3 up to 100 mm, +-0.3 % above; flats over 100 mm may bow 0.3-0.8", 0.3, 0.6, 0.5, (370.0, 276.0, 360.0),
                    "walls 1.5-2.0 on housings; M3 clearance 3.5, M2 2.4; captive nut pocket AF + 0.3, depth nut + 0.3 (class N); no threads "
                    "under M8; snap strain <= 3 %; no closed cavities (escape holes >= 2.5, use 4); steel spacers under screws loaded hot; "
                    "machined parts in printed holes: 0.3 per side + 3 crush ribs (class R)", "R1 6.1; arch 2.2"),
-    "CNC_AL": Process("CNC_AL", "JLCCNC machining, aluminium 6061-T6 / T651, Type II anodise 8-15 um, NO bead blasting", 0.8, 1.0, 0.05,
+    "CNC_AL": Process("CNC_AL", "CNC machining (machining shop), aluminium 6061-T6 / T651, Type II anodise 8-15 um, NO bead blasting", 0.8, 1.0, 0.05,
                       "ISO 2768-m untoleranced; +-0.05 routine on the drawing, +-0.02 best", 0.1, 0.2, 1.0, (950.0, 560.0, 120.0),
                       "inside corners >= R0.5; tapped holes modelled at tap-drill size and stated on a 2D drawing; M2 is below the M2.5-M6 "
-                      "range JLCCNC recalls: ask in the quote, fall-back dia 2.4 through + M2 nut (arch 9.2 U-12); threads and H7 bores "
-                      "masked before anodising; write 'Type II, 8 to 15 um, NO bead blasting' (JLCCNC blasts by default)",
+                      "range the first machining shop's pages gave (R9): ask in the quote, fall-back dia 2.4 through + M2 nut (arch 9.2 U-12); threads and H7 bores "
+                      "masked before anodising; write 'Type II, 8 to 15 um, NO bead blasting' (the first machining shop blasted by default; ask)",
                       "R1 6.3; R9 1; brief 10.8 item 4; arch 2.2"),
-    "CNC_PLASTIC": Process("CNC_PLASTIC", "machined plastic: polycarbonate (JLCCNC), POM-C acetal (JLCCNC), PEEK (outside shop, not JLC)",
+    "CNC_PLASTIC": Process("CNC_PLASTIC", "machined plastic: polycarbonate, POM-C acetal (machining shop), PEEK (a specialist shop)",
                            1.5, 1.0, 0.1, "ISO 2768-m; +-0.05 on the drawing", 0.1, 0.2, 1.0, (950.0, 560.0, 120.0),
                            "inside corners >= R0.5; growth per 100 mm per 50 K: POM 0.55, PC 0.35, PEEK about 0.24 (est.); no PEEK and no "
-                           "PTFE at JLCCNC; PC crazes with alcohol under stress", "R1 6.3; R9 1; brief 10.8 item 4, 10.9"),
-    "CNC_STEEL": Process("CNC_STEEL", "JLCCNC turning, stainless steel SUS304, no finish (as machined, deburred)", 0.8, 1.0, 0.05,
+                           "PTFE at the first machining shop (R9); PC crazes with alcohol under stress", "R1 6.3; R9 1; brief 10.8 item 4, 10.9"),
+    "CNC_STEEL": Process("CNC_STEEL", "CNC turning (machining shop), stainless steel SUS304, no finish (as machined, deburred)", 0.8, 1.0, 0.05,
                          "ISO 2768-m untoleranced; +-0.05 on the drawing", 0.1, 0.2, 1.0, (950.0, 560.0, 120.0),
                          "small turned sleeves; length toleranced on the drawing; break sharp edges", "brief 10.11 item 1"),
-    "SHEET": Process("SHEET", "JLCCNC laser-cut sheet, 5052 or 304, 0.5-6.0 mm", 0.5, 1.0, 0.1, "cut +-0.1; bends +-0.3", 0.2, 0.3, 1.0,
+    "SHEET": Process("SHEET", "laser-cut sheet (sheet-metal shop), 5052 or 304, 0.5-6.0 mm", 0.5, 1.0, 0.1, "cut +-0.1; bends +-0.3", 0.2, 0.3, 1.0,
                      (800.0, 800.0, 6.0), "holes >= 1 mm and >= half the thickness; no countersink relied on; flat or one simple bend",
                      "R1 6.4; R9 2"),
-    "PCB": Process("PCB", "JLCPCB FR-4, 1.0 mm (head and fan boards) or 0.8 mm (sensor boards)", 0.0, 0.3, 0.1,
+    "PCB": Process("PCB", "FR-4 boards, 1.0 mm (head and fan boards) or 0.8 mm (sensor boards)", 0.0, 0.3, 0.1,
                    "outline +-0.2 (recalled); thickness +-10 %", 0.2, 0.3, 0.0, (0.0, 0.0, 0.0), "boards are envelopes until pcb/for_cad/ holds the STEP",
                    "arch 5; pcb/TOOLING.md"),
     "GLASS": Process("GLASS", "tempered soda-lime glass from a pan-lid factory", 2.8, 0.0, 0.5, "lid 3 drawing", 0.0, 0.0, 0.0, (0.0, 0.0, 0.0),
                      "", "lid 3; R4"),
     "BOUGHT": Process("BOUGHT", "bought part", 0.0, 0.0, 0.0, "datasheet; worst case modelled", 0.0, 0.0, 0.0, (0.0, 0.0, 0.0), "", "R2, R6-R9"),
-    "CUT": Process("CUT", "cut by hand from bought sheet, tube or cord with a JLC template", 0.0, 3.5, 0.5, "+-0.5 (knife, punch)", 0.0, 0.0,
+    "CUT": Process("CUT", "cut by hand from bought sheet, tube or cord with a made template", 0.0, 3.5, 0.5, "+-0.5 (knife, punch)", 0.0, 0.0,
                    0.0, (0.0, 0.0, 0.0), "measure every sheet before cutting", "lid 2.2; arch 2.4"),
     # release r4 (integration, 1 Dec 2026): the home-printing processes that parts already name (brief 10.39 item 6, 10.40 item 5;
     # audits CG-7, HG-13). All numbers (est.) for a 0.4 mm nozzle on the founder's printer; bed 220 x 220 x 250 (est.).
@@ -116,7 +116,7 @@ class Thread:
 
 THREAD_AL = {
     "M3": Thread("M3", 0.5, 2.5, 4.5, "M3-6H; state on the 2D drawing; to gauge after coating"),
-    "M2": Thread("M2", 0.4, 1.6, 3.0, "M2-6H; below JLCCNC's recalled M2.5-M6 range: ask (arch 9.2 U-12)"),
+    "M2": Thread("M2", 0.4, 1.6, 3.0, "M2-6H; below the M2.5-M6 range the first machining shop's pages gave (R9): ask the machining shop (arch 9.2 U-12)"),
     "M87.6x1.5": Thread("M87.6x1.5", 1.5, 86.0, 4.0, "custom: see params thread (lid 4.3, 4.4); thread milling, please confirm"),
 }
 

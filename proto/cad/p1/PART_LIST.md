@@ -10,56 +10,56 @@ Order quantities and service come from the order sheets (`order.py`, the order-p
 | No. | Rev | Name | Service | Process | Material | Finish | Qty to order | Mass in the lid (g) |
 |---|---|---|---|---|---|---|---|---|
 | M-D01 | r2 | Glass dome dia 281, 3.0 mm tempered, centre hole 92.0 | pan-lid glass factory (quote request) | factory mould, tempered | soda-lime glass, tempered | edge ground, flat within 0.5 | per the quote request (samples first) | 528.0 |
-| M-D02 | **r4** | Seat ring | JLCCNC machining | CNC milling, two set-ups | aluminium 6061-T651 plate 340 x 340 x 12 | Type II anodise, NO bead blasting | 2 | 185.1 |
-| M-D05 | **r4** | Rim top ring | JLCCNC machining | CNC milling | aluminium 6061-T651 plate 320 x 320 x 10 | Type II anodise, NO bead blasting | 2 | 68.7 |
-| M-H01 | **r4** | Hub (r4) | JLCCNC machining | CNC turning and 3-axis milling (thread milled; dia 6 ball-nose for the R3.0 rounds) | aluminium 6061-T6 bar dia 120 x 17 | Type II anodise, NO bead blasting | 2 | 36.4 |
-| M-H02 | r3 | Clamp nut | JLCCNC machining | CNC turning, milling from below, keyseat cutter | aluminium 6061-T6 bar | Type II anodise, NO bead blasting | 2 | 46.9 |
-| M-C01 | **r4** | Cartridge cap with chimney (1.0 x 30 deg lead-in on its top outer edge), 3 ears, 3 plug stops, cord groove, 3 keys, engraved marks and LOCK | JLCCNC machining | CNC turning and milling, four set-ups | aluminium 6061-T6 bar dia 155 x 40 (or plate) | Type II anodise, NO bead blasting | 2 | 76.6 |
-| M-C02 | r3 | Nozzle ring 2.0 mm, acetal, 12 ribs | JLCCNC machining | CNC turning and milling (plastic) | acetal copolymer POM-C | as machined | 2 | 8.7 |
-| M-K01 | **r4** | Basket | JLCCNC machining | CNC turning, slots milled from above | aluminium 6061-T6 | Type II anodise, NO bead blasting | 2 | 68.2 |
-| M-C10 | **r4** | Replacement filter cartridge frame | JLC3DP (3D printing) | MJF | PA12 (PA12-HP or PA12S-HP) | as printed | 4 | 15.4 |
-| M-C11 | **r4** | Cartridge top grid dia 64.0 x 1.2 | JLC3DP (3D printing) | MJF | PA12 (PA12-HP or PA12S-HP) | as printed | 4 | 0.7 |
+| M-D02 | **r4** | Seat ring | PCBWay CNC machining | CNC milling, two set-ups | Aluminum 6061-T651 (stock: plate 340 x 340 x 12) | Anodized, Type II, NO bead blasting (not 'bead blast anodized') | 2 | 185.1 |
+| M-D05 | **r4** | Rim top ring | PCBWay CNC machining | CNC milling | Aluminum 6061-T651 (stock: plate 320 x 320 x 10) | Anodized, Type II, NO bead blasting (not 'bead blast anodized') | 2 | 68.7 |
+| M-H01 | **r4** | Hub (r4) | PCBWay CNC machining | CNC turning and 3-axis milling (thread milled; dia 6 ball-nose for the R3.0 rounds) | Aluminum 6061-T6 (stock: bar dia 120 x 17) | Anodized, Type II, NO bead blasting (not 'bead blast anodized') | 2 | 36.4 |
+| M-H02 | r3 | Clamp nut | PCBWay CNC machining | CNC turning, milling from below, keyseat cutter | Aluminum 6061-T6 (stock: bar) | Anodized, Type II, NO bead blasting (not 'bead blast anodized') | 2 | 46.9 |
+| M-C01 | **r4** | Cartridge cap with chimney (1.0 x 30 deg lead-in on its top outer edge), 3 ears, 3 plug stops, cord groove, 3 keys, engraved marks and LOCK | PCBWay CNC machining | CNC turning and milling, four set-ups | Aluminum 6061-T6 (stock: bar dia 155 x 40, or plate) | Anodized, Type II, NO bead blasting (not 'bead blast anodized') | 2 | 76.6 |
+| M-C02 | r3 | Nozzle ring 2.0 mm, acetal, 12 ribs | PCBWay CNC machining | CNC turning and milling (plastic) | POM-C (acetal copolymer) | as machined (no finish) | 2 | 8.7 |
+| M-K01 | **r4** | Basket | PCBWay CNC machining | CNC turning, slots milled from above | Aluminum 6061-T6 | Anodized, Type II, NO bead blasting (not 'bead blast anodized') | 2 | 68.2 |
+| M-C10 | **r4** | Replacement filter cartridge frame | PCBWay 3D printing | MJF | HP-PA-12 (never the glass-filled 'HP PA12 40% GF') | as printed | 4 | 15.4 |
+| M-C11 | **r4** | Cartridge top grid dia 64.0 x 1.2 | PCBWay 3D printing | MJF | HP-PA-12 (never the glass-filled 'HP PA12 40% GF') | as printed | 4 | 0.7 |
 | M-X01 | **r4** | Filter-disc cutting guide (assembly aid) | home print (FDM): not ordered | FDM, any 0.4 nozzle printer | PLA or PETG | as printed | 1 | 52.0 |
 | M-X08 | **r4** | Lip template (assembly aid) | home print (FDM): not ordered | FDM, any 0.4 nozzle printer | PLA or PETG | as printed | 1 | 5.2 |
 | M-X09 | **r4** | Potting stand (assembly aid) | home print (FDM): not ordered | FDM, any 0.4 nozzle printer | PLA or PETG | as printed | 1 | 91.7 |
-| M-T02 | r3 | Hat | JLCCNC machining | CNC turning and milling | aluminium 6061-T6 bar dia 55 | Type II anodise, NO bead blasting; seat, post tops and threads masked | 2 | 10.5 |
-| M-FW03 | r3 | Hub cup | JLCCNC machining | CNC turning and milling | aluminium 6061-T6 bar dia 40 | Type II anodise, NO bead blasting; bore and threads masked | 2 | 5.8 |
-| M-FW05 | r3 | Wheel clamp ring with 3 solid pins and 3 countersinks | JLCCNC machining | CNC milling | aluminium 6061-T6 plate 2 mm or bar | Type II anodise, NO bead blasting | 2 | 1.4 |
-| M-S01 | **r4** | Column sleeve (r4, flanged) | JLCCNC machining | CNC turning | stainless steel SUS304 (A2) | none (as machined) | 6 | 1.7 |
-| M-S02 | r2 | Head-floor spacer dia 5.0 x 2.95, bore 3.2 | JLCCNC machining | CNC turning | stainless steel SUS304 (A2) | none (as machined) | 6 | 1.1 |
-| M-FW01 | **r4** | Lower drum (r4) | JLC3DP (3D printing) | MJF | PA12 | as printed | 2 | 32.2 |
-| M-F02 | **r4** | Pilot sleeve (r4, turned) | JLCCNC machining | CNC turning and milling (three notches) | aluminium 6061-T6 bar | Type II anodise, NO bead blasting | 2 | 6.7 |
-| M-F04 | **r4** | Plunger plugs (r4, new) | JLC3DP (3D printing) | MJF | PA12 | as printed | 6 | 0.1 |
-| M-F05 | **r4** | Screw caps (r4, new) | JLC3DP (3D printing) | MJF | PA12 | as printed | 8 | 0.1 |
-| M-X10 | **r4** | Practice block (r4, new) | JLC3DP (3D printing) | MJF | PA12 | as printed | 2 | 2.7 |
-| M-T01 | **r4** | Drum top (r4) with the neck, a clean collar ring with two lobes (4 holes for M3 heat-set inserts), 4 round columns with insert holes, pilasters; engraved LOCK, arrow and index triangle | JLC3DP (3D printing) | MJF | PA12 | as printed | 2 | 29.2 |
-| M-FW02 | r3 | Fan wheel | JLC3DP (3D printing) | MJF | PA12 | as printed (printed on its back plate) | 2 | 9.4 |
-| M-G01 | **r4** | Head base (hidden but for its foot) | JLC3DP (3D printing) | MJF | PA12 | as printed | 2 (1 used, 1 spare: brief 10.35 item 7) | 12.8 |
-| M-G09 | **r4** | Latch bolt 5.0 wide x 9.5 high x 6.0 long with a stop lug under its inner end and a chamfered tip (the cap's hard stop) | JLC3DP (3D printing) | MJF | PA12 | as printed | 2 (1 used, 1 spare) | 0.3 |
-| M-G02 | **r4** | Head cap | JLC3DP (3D printing) | MJF | PA12 | as printed | 2 | 9.5 |
-| M-G03 | **r4** | Button | home print (FDM), or JLC3DP in a flexible material if it gives an even matt face (brief 10.31 item 3) | FDM TPU 95A | TPU 95A flexible filament | as printed, the seen face smooth | 3 (one of each pad length, R4_head 5) | 0.3 |
+| M-T02 | r3 | Hat | PCBWay CNC machining | CNC turning and milling | Aluminum 6061-T6 (stock: bar dia 55) | Anodized, Type II, NO bead blasting (not 'bead blast anodized'); seat, post tops and threads masked (drawing) | 2 | 10.5 |
+| M-FW03 | r3 | Hub cup | PCBWay CNC machining | CNC turning and milling | Aluminum 6061-T6 (stock: bar dia 40) | Anodized, Type II, NO bead blasting (not 'bead blast anodized'); bore and threads masked (drawing) | 2 | 5.8 |
+| M-FW05 | r3 | Wheel clamp ring with 3 solid pins and 3 countersinks | PCBWay CNC machining | CNC milling | Aluminum 6061-T6 (stock: plate 2 mm or bar) | Anodized, Type II, NO bead blasting (not 'bead blast anodized') | 2 | 1.4 |
+| M-S01 | **r4** | Column sleeve (r4, flanged) | PCBWay CNC machining | CNC turning | Stainless steel 304 (SUS304, A2) | none (as machined) | 6 | 1.7 |
+| M-S02 | r2 | Head-floor spacer dia 5.0 x 2.95, bore 3.2 | PCBWay CNC machining | CNC turning | Stainless steel 304 (SUS304, A2) | none (as machined) | 6 | 1.1 |
+| M-FW01 | **r4** | Lower drum (r4) | PCBWay 3D printing | MJF | HP-PA-12 | as printed | 2 | 32.2 |
+| M-F02 | **r4** | Pilot sleeve (r4, turned) | PCBWay CNC machining | CNC turning and milling (three notches) | Aluminum 6061-T6 (stock: bar) | Anodized, Type II, NO bead blasting (not 'bead blast anodized') | 2 | 6.7 |
+| M-F04 | **r4** | Plunger plugs (r4, new) | PCBWay 3D printing | MJF | HP-PA-12 | as printed | 6 | 0.1 |
+| M-F05 | **r4** | Screw caps (r4, new) | PCBWay 3D printing | MJF | HP-PA-12 | as printed | 8 | 0.1 |
+| M-X10 | **r4** | Practice block (r4, new) | PCBWay 3D printing | MJF | HP-PA-12 | as printed | 2 | 2.7 |
+| M-T01 | **r4** | Drum top (r4) with the neck, a clean collar ring with two lobes (4 holes for M3 heat-set inserts), 4 round columns with insert holes, pilasters; engraved LOCK, arrow and index triangle | PCBWay 3D printing | MJF | HP-PA-12 | as printed | 2 | 29.2 |
+| M-FW02 | r3 | Fan wheel | PCBWay 3D printing | MJF | HP-PA-12 | as printed (printed on its back plate) | 2 | 9.4 |
+| M-G01 | **r4** | Head base (hidden but for its foot) | PCBWay 3D printing | MJF | HP-PA-12 | as printed | 2 (1 used, 1 spare: brief 10.35 item 7) | 12.8 |
+| M-G09 | **r4** | Latch bolt 5.0 wide x 9.5 high x 6.0 long with a stop lug under its inner end and a chamfered tip (the cap's hard stop) | PCBWay 3D printing | MJF | HP-PA-12 | as printed | 2 (1 used, 1 spare) | 0.3 |
+| M-G02 | **r4** | Head cap | PCBWay 3D printing | MJF | HP-PA-12 | as printed | 2 | 9.5 |
+| M-G03 | **r4** | Button | home print (FDM), or PCBWay 3D printing (FDM, TPU 95A HF, black) if it gives an even matt face (brief 10.31 item 3) | FDM TPU 95A | TPU 95A flexible filament | as printed, the seen face smooth | 3 (one of each pad length, R4_head 5) | 0.3 |
 | M-G06 | **r4** | Light tray | home print (FDM): not ordered | FDM, any 0.4 nozzle printer | PETG, white, opaque | as printed (floor sheet on the bed, no supports) | 1 (+1 spare) | 2.4 |
 | M-G08 | **r4** | Three identical window segments | home print (FDM): not ordered | FDM, any 0.4 nozzle printer | PETG, white, opaque | as printed | 6 (3 used, 3 spare) | 0.4 |
-| M-G07 | **r4** | USB-C cover | JLC3DP (3D printing) | FDM TPU 95A (or print at home, below) | TPU 95A flexible filament | as printed | 3 (1 used, 2 spare) | 0.2 |
-| M-F01 | r2 | Inlet guard dia 73.3 x 0.5 with 511 holes dia 2.4 | JLCCNC sheet metal | laser cut | stainless 304, 0.5 mm | deburred | 3 | 7.6 |
-| M-G05 | **r4** | Spreader plate | JLCCNC sheet metal | laser cut | aluminium 5052, 0.5 mm | deburred | 2 | 3.0 |
+| M-G07 | **r4** | USB-C cover | PCBWay 3D printing | FDM (or print at home, below) | TPU (95A HF grade), flexible | as printed | 3 (1 used, 2 spare) | 0.2 |
+| M-F01 | r2 | Inlet guard dia 73.3 x 0.5 with 511 holes dia 2.4 | PCBWay sheet metal | Laser cutting | Stainless steel 304, 0.5 mm | deburred (write it in the remarks) | 3 | 7.6 |
+| M-G05 | **r4** | Spreader plate | PCBWay sheet metal | Laser cutting | Aluminum 5052, 0.5 mm | deburred (write it in the remarks) | 2 | 3.0 |
 
 Assembly aids (made, not in the lid; one each):
 
 | No. | Rev | Name | Service | Material | Qty | Mass (g) |
 |---|---|---|---|---|---|---|
-| M-X03A | r2 | Template A (pan silicone S1) | JLCCNC sheet metal | aluminium 5052, 1.5 mm | 1 | 140.8 |
-| M-X03B | r2 | Template B (seat gasket S2 and its shim ring) | JLCCNC sheet metal | aluminium 5052, 1.5 mm | 1 | 39.1 |
-| M-X03C | r3 | Template C (hub gasket G1), a plain ring without pin holes | JLCCNC sheet metal | aluminium 5052, 1.5 mm | 1 | 5.3 |
-| M-X03D | r2 | Template D (nut gasket G2) | JLCCNC sheet metal | aluminium 5052, 1.5 mm | 1 | 21.6 |
-| M-X03E | r2 | Template E (mesh sleeve development) | JLCCNC sheet metal | aluminium 5052, 1.5 mm | 1 | 11.0 |
-| M-X06a | **r4** | Hub spanner | JLCCNC sheet metal | stainless 304, 2.0 mm | 1 | 111.0 |
-| M-X06b | r2 | Nut key (one bend 50 deg) | JLCCNC sheet metal | stainless 304, 2.0 mm | 1 | 146.5 |
-| M-X02a | r2 | Pleating press, female comb | JLC3DP (3D printing) | PA12 | 1 | 267.6 |
-| M-X02b | r2 | Pleating press, male comb | JLC3DP (3D printing) | PA12 | 1 | 265.1 |
-| M-X02c | **r4** | Pleating press, holding comb for the cartridge frame M-C10 (r4: ring on the flange, cut-outs round the two tabs, two stencil slots) | JLC3DP (3D printing) | PA12 | 1 | 8.8 |
+| M-X03A | r2 | Template A (pan silicone S1) | PCBWay sheet metal | Aluminum 5052, 1.5 mm | 1 | 140.8 |
+| M-X03B | r2 | Template B (seat gasket S2 and its shim ring) | PCBWay sheet metal | Aluminum 5052, 1.5 mm | 1 | 39.1 |
+| M-X03C | r3 | Template C (hub gasket G1), a plain ring without pin holes | PCBWay sheet metal | Aluminum 5052, 1.5 mm | 1 | 5.3 |
+| M-X03D | r2 | Template D (nut gasket G2) | PCBWay sheet metal | Aluminum 5052, 1.5 mm | 1 | 21.6 |
+| M-X03E | r2 | Template E (mesh sleeve development) | PCBWay sheet metal | Aluminum 5052, 1.5 mm | 1 | 11.0 |
+| M-X06a | **r4** | Hub spanner | PCBWay sheet metal | Stainless steel 304, 2.0 mm | 1 | 111.0 |
+| M-X06b | r2 | Nut key (one bend 50 deg) | PCBWay sheet metal | Stainless steel 304, 2.0 mm | 1 | 146.5 |
+| M-X02a | r2 | Pleating press, female comb | PCBWay 3D printing | HP-PA-12 | 1 | 267.6 |
+| M-X02b | r2 | Pleating press, male comb | PCBWay 3D printing | HP-PA-12 | 1 | 265.1 |
+| M-X02c | **r4** | Pleating press, holding comb for the cartridge frame M-C10 (r4: ring on the flange, cut-outs round the two tabs, two stencil slots) | PCBWay 3D printing | HP-PA-12 | 1 | 8.8 |
 
-Boards (JLCPCB, assembled; ordered with the board files in `proto/pcb/`): M-E01 head board (1 used), M-E02 fan board (1 used); parts of removed functions are left unplaced (brief 10.12).
+Boards (assembled; the JLCPCB package in `proto/order/JLCPCB/` or the PCBWay option of `proto/pcb/PCBWAY_ORDER.md`): M-E01 head board (1 used), M-E02 fan board (1 used); parts of removed functions are left unplaced (brief 10.12).
 
 ## Bought parts the model contains
 

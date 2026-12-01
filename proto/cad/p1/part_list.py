@@ -53,7 +53,7 @@ def main():
     for pn, name, title, service, material, qty, kind in order.TOOLS:
         r = revision.rev(pn, name)
         L.append("| %s | %s | %s | %s | %s | %d | %.1f |" % (pn, "**r4**" if r == "r4" else r, title, service, material, qty, mass.get(pn, 0.0)))
-    L += ["", "Boards (JLCPCB, assembled; ordered with the board files in `proto/pcb/`): M-E01 head board (1 used), M-E02 fan board (1 used); "
+    L += ["", "Boards (assembled; the JLCPCB package in `proto/order/JLCPCB/` or the PCBWay option of `proto/pcb/PCBWAY_ORDER.md`): M-E01 head board (1 used), M-E02 fan board (1 used); "
           "parts of removed functions are left unplaced (brief 10.12).", ""]
     # bought parts in the model
     B = OrderedDict()

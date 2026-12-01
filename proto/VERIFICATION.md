@@ -16,6 +16,7 @@ Release r4 = the redesign round of the founder's notes of 29 November (`HANDOFF.
 | Fasteners | Count of every screw, insert, washer and plunger in the model, by McMaster-Carr number (`cad/p1/part_list.py --fasteners`) | 9 McMaster numbers + 4 sets without a number (the two stated exceptions of brief 10.23 item 4, 10.45 item 2) | `cad/p1/out/fasteners_r4.csv` |
 | Order tree | Script `cad/p1/review/sync_order_tree.py`: every made part of `cad/p1/PART_LIST.md` against the files in `order/`, stale files, made parts the model exports but the list lacks | The script's last line: "none missing, none stale" (run at the end of the order job; run it again after every export) | `order/STATUS.md` |
 | Drawings | Every machined and sheet part's drawing regenerated with the r4 title block; one page of each changed drawing opened and looked at | Done (`order/STATUS.md`). Found and fixed: the DXF of the hub spanner M-X06a held only the ring (no handle) and the nut key M-X06b's only the disc (no tongue), since r2: the drawing script now writes the whole flat outline | `cad/p1/drawings/` |
+| Supplier of the made parts changed to PCBWay (1 December, brief 10.50) | Web search of PCBWay's services (19 searches; **no PCBWay page could be opened**); order sheets re-written by `cad/p1/order.py`; order tree re-synced | Order tree: "none missing, none stale". No part, file or number of the design changed. PCBWay's form words UNCONFIRMED (list G) | `research/R14_pcbway.md` |
 | Purchase links | Web search for every line (1 December and R11 of 30 November). **No shop page could be opened from the machine that wrote the list** | Every line says what was seen in a search result; nothing is called confirmed that was only seen there | `order/PURCHASE_LIST.md` |
 
 ## 2. Check before you pay
@@ -52,13 +53,13 @@ Tick each line on the day you order. A line in **bold** stops that order if it f
   (c) the base has four M2 holes on a 12 mm square, read as the Flash's pattern: **opposite** holes 12 mm apart (UNCONFIRMED
   reading of brief 10.25; the lead is asked). Then it is fitted with 1.0 mm of M2 washers (line 8) under the base and
   M2 x 5 base screws (line 6b's alternate).
-- JLCCNC answers "yes, we tap M2" before the hub cup M-FW03 is ordered.
+- PCBWay answers "yes, we tap M2" before the hub cup M-FW03 is ordered (the supplier was JLCCNC until 1 December; the question is the same).
 
-### C. The boards (before JLCPCB is paid)
+### C. The boards (before the board supplier is paid: JLCPCB, or the PCBWay option of `pcb/PCBWAY_ORDER.md`)
 
 1. **Beep the six-wire cable Molex 0151340601** with the meter, cavity 1 to cavity 1 ... 6 to 6. If 1 beeps to 6 it is the
    reversed kind: re-pin one plug with a needle (`pcb/SIMPLIFIED_BUILD.md` section 5); the boards stay as they are.
-2. Every LCSC number of the two uploaded parts lists open on jlcpcb.com/parts: the part matches the MPN in `*_bom_full.csv`
+2. (JLCPCB package; for the PCBWay option, the parts-list checks of `pcb/PCBWAY_ORDER.md` instead.) Every LCSC number of the two uploaded parts lists open on jlcpcb.com/parts: the part matches the MPN in `*_bom_full.csv`
    and is **in stock on the day**. Head board: the **r4 list** `P1_M-E01_head-board_bom_jlc_r4.csv` (18 x white LED C2290,
    18 x C23140; no C72038, C2286 or C27592).
 3. Datasheet checks of `pcb/SIMPLIFIED_BUILD.md` section 6, as before: **F4/D4 e-fuse TPS259621 must not clamp below 9.5 V
@@ -85,9 +86,39 @@ Tick each line on the day you order. A line in **bold** stops that order if it f
 
 ### F. The suppliers' answers
 
-- The questions of `order/ORDER_GUIDE.md` ("Questions to send with the quotes") answered in writing: above all the cap
-  M-C01's 0.60 mm roof (JLCCNC), the head cap's 0.80 mm skins and 0.55 mm lips (JLC3DP), M2 tapping (JLCCNC), the twelve-screw
-  circles dia 296.30 +-0.05 on both rim rings.
+- The questions of `order/ORDER_GUIDE.md` ("Questions to PCBWay") answered in writing: above all the cap M-C01's 0.60 mm
+  roof, the head cap's 0.80 mm skins, 0.55 mm lips and grip ribs, M2 tapping, the twelve-screw circles dia 296.30 +-0.05 on
+  both rim rings, and **whether PCBWay dyes MJF nylon black** (not paint).
+
+### G. PCBWay: check before you pay (the made parts)
+
+The made parts are ordered from PCBWay since 1 December 2026 (your instruction; brief 10.50). PCBWay's pages and order form
+could **not** be opened from the design machine: every PCBWay word in the order sheets was read in a search result
+(`research/R14_pcbway.md`, with the source addresses). So:
+
+1. **Open PCBWay's order form for each service and see that each named choice is offered**, in these words or nearly:
+   - 3D printing: process **MJF**, material **HP-PA-12**; colour **black by dyeing** (if only "spray paint" is offered for
+     black: `order/ORDER_GUIDE.md` section 2 says what to do; never choose paint); **natural grey** for M-C10 and M-C11;
+     FDM **TPU** black for M-G07. **Never a glass-filled nylon** (for example "HP PA12 40% GF").
+   - CNC machining: **Aluminum 6061-T6**, **Aluminum 6061-T651** (the two rim rings), **Stainless steel 304**, **POM-C**;
+     finish **Anodized, Type II**, colour **Black** or **Clear**, and **not** "bead blast anodized".
+   - Sheet metal: **Laser cutting** (and **Bending** for M-X06b); **Aluminum 5052** 0.5 and 1.5 mm, **Stainless steel 304**
+     0.5 and 2.0 mm.
+   If a choice is missing, write it in the part's notes and let PCBWay's engineer answer; do not pick another material or
+   alloy without asking the lead.
+2. **The form wins over the drawing** (PCBWay says so): before you submit, check the finish, colour and threads on the
+   form of every machined part against its order sheet. Attach every drawing PDF.
+3. **Read the engineer's comments on the quote** before you pay. PCBWay reviews each upload by hand and then gives the
+   official price. Each comment is either an answer to one of the questions (write it down beside the question) or a request.
+4. **If PCBWay asks to change a wall, a hole, a tolerance or a colour:** do **not** accept a change on the quote and do not
+   edit a file yourself. Copy the request word for word, with the part number, and send it to the lead; the lead answers which
+   change is allowed (brief 10.50 item 2: no geometry is changed without a ruling). Walls that are known to be thin and
+   accepted are listed in the order guide's questions; for those you may answer "yes, as drawn, we accept the risk" if PCBWay
+   only warns and still quotes.
+5. **Price:** no PCBWay price was seen from here; the claim that it is cheaper is yours. Compare the quote with JLC's if you
+   want to check it.
+
+The questions to PCBWay are in `order/ORDER_GUIDE.md` ("Questions to PCBWay").
 
 ## 3. Verified by model checks only (not built, not measured)
 
@@ -120,9 +151,9 @@ Everything in release r4. In particular:
 |---|---|---|
 | Glass dome (quote request) | **Send now** (if not already sent) | Nothing. It gates six machined parts |
 | Bought parts | **Ready**: motor, battery and cables first; McMaster after list A | List A (every page opened) |
-| Boards (JLCPCB) | **Ready after list C** | Cable beep, datasheet checks F4 and D8, stock, white mask, placement preview |
-| Printed parts (JLC3DP) | **Ready after gates P and L** (except the wheel) | Plunger page read (P); light bench test (L) for the head cap; wheel waits for gate M |
-| Machined parts without a gate (JLCCNC) | **Ready**: M-K01, M-FW05, M-S01, M-S02, M-F02 | Nothing (send the questions with the quote) |
-| Sheet parts (JLCCNC) | **Ready** | Confirm on the form that 1.5 and 2.0 mm sheet is offered |
+| Boards (JLCPCB, or the PCBWay option) | **Ready after list C** | Cable beep, datasheet checks F4 and D8, stock, white mask, placement preview |
+| Printed parts (PCBWay 3D printing) | **Ready after gates P and L** (except the wheel), and list G | Plunger page read (P); light bench test (L) for the head cap; wheel waits for gate M; **PCBWay's answer on dyed black** (list G) |
+| Machined parts without a gate (PCBWay CNC machining) | **Ready after list G**: M-K01, M-FW05, M-S01, M-S02, M-F02 | The form's choices (list G); send the questions with the quote |
+| Sheet parts (PCBWay sheet metal) | **Ready after list G** | Confirm on the form that 1.5 and 2.0 mm sheet is offered |
 | Hat, hub cup, wheel | After gate M (list B) | Motor in hand and its ruler checks; M2 tapping answer |
 | Rim rings, hub, nut, cap, nozzle ring | After gate G (list D) | The glass factory's written confirmation |

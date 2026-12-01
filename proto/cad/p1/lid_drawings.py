@@ -3,8 +3,8 @@
     python3 lid_drawings.py            every drawing into drawings/ (and DXF of the sheet parts)
     python3 lid_drawings.py M-H02      one part
 
-A JLCCNC drawing must state every thread in full (tapped holes are modelled at tap-drill size), the tolerances that are tighter
-than ISO 2768-m, the finish and the remark "NO bead blasting" [brief 10.8 item 4; R9 1, 7; lid 2.1]. JLCCNC programs from the STEP
+A drawing for the machining shop must state every thread in full (tapped holes are modelled at tap-drill size), the tolerances that are tighter
+than ISO 2768-m, the finish and the remark "NO bead blasting" [brief 10.8 item 4; R9 1, 7; lid 2.1]. The machining shop programs from the STEP
 file; the drawing carries what the STEP cannot: tolerances, threads, finish, inspection. Each drawing has: a section through the
 part (cut where its local features are), a plan view (hidden lines removed), the critical dimensions drawn on the section with
 letters that point to the table, the table of toleranced features, the notes and the title block.
@@ -309,7 +309,7 @@ def specs():
                              (("p", None, "Plan view from above, zoom at the screw at 15 deg: bay, pad, hole, stop web with its 0.7 break"),
                               (sx - 11, sx + 11), (sy - 9, sy + 9))],
                       plan=True, qty=2, colour="clear", gate=True, widths=[1.0, 1.0, 1.0, 1.0],
-                      material="aluminium 6061-T651 plate 340 x 340 x 12", process="JLCCNC CNC milling, two set-ups (top; underside and recess from below)",
+                      material="aluminium 6061-T651 plate 340 x 340 x 12", process="CNC milling, two set-ups (top; underside and recess from below)",
                       dims=[("v", (152.0, -69.8), (152.0, -61.32), 3.0, "8.48 +-0.05 (A)"),
                             ("v", (146.2, -69.8), (146.2, -68.55), -3.2, "1.25 (L)"),
                             ("h", (144.75, -71.0), (151.55, -71.0), -1.0, "dia 6.8 +0.1/0 (D)"),
@@ -351,7 +351,7 @@ def specs():
                              (("p", None, "Plan view from below, zoom at the boss at 15 deg: root R0.5 all round, end chamfer, lead-in"),
                               (sx - 7, sx + 7), (sy - 6, sy + 6))],
                       plan=True, plan_top=False, qty=2, colour="clear", gate=True, widths=[1.0, 1.0, 1.0, 1.0],
-                      material="aluminium 6061-T651 plate 320 x 320 x 10 (not laser-cut sheet)", process="JLCCNC CNC milling, two set-ups (underside; top)",
+                      material="aluminium 6061-T651 plate 320 x 320 x 10 (not laser-cut sheet)", process="CNC milling, two set-ups (underside; top)",
                       dims=[("v", (152.0, -61.32), (152.0, -59.32), 1.6, "2.00 +-0.05 (F)"),
                             ("v", (150.55, -68.32), (150.55, -61.32), 2.2, "7.00 0/-0.10 (C)"),
                             ("h", (145.75, -68.32), (150.55, -68.32), -0.6, "4.80 0/-0.05 (C)"),
@@ -376,7 +376,7 @@ def specs():
         "M-H01": dict(views=[(240.0, (30, 60), (-9, 9.5)), (90.0, (30, 60), (-9, 9.5)), (30.0, (30, 60), (-9, 9.5)),
                              (("z", -2.0, "Cut at z -2 seen from above: annulus windows, corners R%.1f" % P["hub_window_R"]), (22, 46), (8, 32))],
                       plan=True, qty=2, colour="black", gate=True,
-                      material="aluminium 6061-T6 bar", process="JLCCNC turning and milling (thread milled)",
+                      material="aluminium 6061-T6 bar", process="CNC turning and milling (thread milled)",
                       dims=[("v", (35.45, -7.0), (35.45, 3.7), -2.5, "10.7"), ("h", (36.25, 3.7), (44.2, 3.7), 1.6, "top flat r 36.25 to 44.2")],
                       balloons=[("A", (43.8, -3.0), 0, (26, -8)), ("B", (45.5, 3.7), 0, (30, 14)), ("C", (35.45, -2.0), 0, (-22, 10)), ("D", (43.0, -6.4), 0, (20, -14)),
                                 ("E", (51.5, 3.6), 1), ("F", (48.0, 1.6), 0, (22, -24)),
@@ -401,7 +401,7 @@ def specs():
                              (("z", -10.0, "Cut at z -10.0 seen from above (nut's own frame): L-slot 25 to 45 deg"), (19, 39), (9, 31)),
                              (("z", -10.95, "Cut at z -10.95: the dip at 45 deg"), (19, 39), (9, 31))],
                       plan=True, plan_top=False, qty=2,
-                      colour="black", gate=True, material="aluminium 6061-T6 bar", process="JLCCNC turning, milling from below, one keyseat cutter",
+                      colour="black", gate=True, material="aluminium 6061-T6 bar", process="CNC turning, milling from below, one keyseat cutter",
                       dims=[],
                       balloons=[("A", (43.4, -3.5)), ("B", (37.0, -10.0), 1), ("C", (42.9, -9.5)), ("D", (58.0, -12.5)), ("E", (50.0, -5.6)), ("F", (62.0, -9.6)),
                                 ("B", (36.2 * _c(_r(35.0)), 36.2 * _s(_r(35.0))), 3, (24, 18)), ("B", (36.2 * _c(_r(45.0)), 36.2 * _s(_r(45.0))), 4, (24, 18)),
@@ -426,7 +426,7 @@ def specs():
         "M-C01": dict(views=[(45.0, (28, 78), (-29, 10)), (30.0, (28, 78), (-29, 10)),
                              (("p", None, "Plan at the engraving (seen from above): 180 deg line, LOCK, arrow"), (-70.5, -51.5), (-36.0, 4.0))],
                       plan=True, qty=2, colour="black", gate=True,
-                      material="aluminium 6061-T6 bar dia 155 x 40 (or plate)", process="JLCCNC turning and milling, four set-ups",
+                      material="aluminium 6061-T6 bar dia 155 x 40 (or plate)", process="CNC turning and milling, four set-ups",
                       dims=[("h", (33.75, 8.25), (35.25, 8.25), 1.2, "1.5")], widths=[1.15, 1.15, 0.9],
                       balloons=[("A", (35.25, 2.0)), ("B", (36.0, -10.5)), ("C", (32.1, 6.6), 1), ("D", (68.8, -18.5)), ("E", (73.0, -26.5), 0, (20, -16)), ("F", (71.9, -25.2), 0, (-26, -14)),
                                 ("G", (74.0, -23.2), 1), ("H", (65.0, -16.6)), ("H", (-62.5, -18.0), 2, (-30, 10))],
@@ -450,7 +450,7 @@ def specs():
                                   "an arrow after it on the same radius, pointing counter-clockwise" % (txt[2], P["cap_engrave"][0], txt[1], txt[4], txt[3]),
                              "-", "the cutter's centre-lines are in the STEP file (every stroke is one cutter width); engrave before anodising")]),
         "M-C02": dict(views=[(45.0, (66, 78), (-20.5, -12.5)), (60.0, (66, 78), (-20.5, -12.5))], plan=True, qty=2, colour=None, gate=True,
-                      material="acetal copolymer POM-C, black (or natural)", process="JLCCNC CNC turning and milling (plastic)",
+                      material="acetal copolymer POM-C, black (or natural)", process="CNC turning and milling (plastic)",
                       dims=[("v", (75.5, -16.54), (75.5, -14.54), 1.6, "2.00 +-0.05 (A)")],
                       balloons=[("A", (75.6, -15.5)), ("B", (68.84, -18.3)), ("C", (68.65, -19.25)), ("D", (73.0, -19.4))],
                       rows=[("A", "Rib height above the lip crest, all 12 ribs (1.5 wide at 15 + 30k deg, r 72.5 to 75.5: the outer end stands upright on the crest's own "
@@ -461,7 +461,7 @@ def specs():
                             ("D", "Bottom flat to the rib tips", "-", "+-0.1")]),
         "M-K01": dict(views=[(90.0, (0, 78), (-45, -17)), (90.0, (66, 77), (-39, -20.5)), (30.0, (66, 77), (-39, -20.5))], widths=[1.5, 0.75, 0.75],
                       plan=True, qty=2, colour="clear", gate=False,
-                      material="aluminium 6061-T6", process="JLCCNC CNC turning, 116 slots milled from above",
+                      material="aluminium 6061-T6", process="CNC turning, 116 slots milled from above",
                       dims=[("h", (73.65, -22.5), (74.65, -22.5), 0.8, "1.0", 1)],
                       balloons=[("A", (73.65, -28.0), 0, (-30, 10)), ("B", (45.0, -40.0)), ("A", (73.65, -28.0), 1, (-34, 6)), ("C", (73.4, -23.9), 1, (-34, 4)),
                                 ("E", (72.3, -33.5), 1, (-26, -22)), ("D", (74.2, -24.0), 2, (-34, 16)), ("E", (72.3, -33.5), 2, (-26, -22)),
@@ -640,7 +640,7 @@ def sheet_drawing(pn, prt, wp2d, notes):
     ax.set_title("Flat outline, %.1f x %.1f (DXF: %s)" % (bb.xlen, bb.ylen, os.path.basename(dxf)), fontsize=7)
     na = fig.add_axes([0.66, 0.30, 0.33, 0.64])
     notes_box(na, ["Units mm. Laser cut to +-0.1 [R9 2]; deburr all edges.", "Material and thickness: " + prt.material + "."] + notes, wrap=100)
-    title_block(fig, pn, prt.name, prt.material, "deburred", SHEET_QTY.get(pn, 1), "JLCCNC sheet metal: laser cut" + (", one bend" if "bend" in prt.material else ""), prt.mass())
+    title_block(fig, pn, prt.name, prt.material, "deburred", SHEET_QTY.get(pn, 1), "sheet metal: laser cut" + (", one bend" if "bend" in prt.material else ""), prt.mass())
     path = os.path.join(OUT, _dname(pn, prt.name, "pdf"))
     fig.savefig(path)
     plt.close(fig)
@@ -661,7 +661,7 @@ SHEET_NOTES = {
                "(15.5 at the key) clockwise to 15 deg counter-clockwise of each block, to r 51.8); it lies on the hub's relieved flange and fits one way only; "
                "handle hole dia 6 at r 130 (a cord loop to hang it up)."],
     "M-X06b": ["Nut key. Flat pattern shown: the tongue (20 x 60 from the disc edge) is bent 50 deg DOWN along the disc edge (r 64), inside radius 2.0, +-0.3 deg "
-               "[JLCCNC one bend], or by the customer in a vice. Six holes dia 3.6 on r 58 at 0 + 60k deg; centre opening dia 78."],
+               "[one bend by the sheet-metal shop], or by the customer in a vice. Six holes dia 3.6 on r 58 at 0 + 60k deg; centre opening dia 78."],
 }
 
 

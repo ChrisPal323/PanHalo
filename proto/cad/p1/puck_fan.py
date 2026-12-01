@@ -78,7 +78,7 @@ def build_hat(offset=0.0):
 
 # ============================================================================================ hub cup, clamp ring, wheels
 # Readings (INTERFACES "Conflicts found"):
-#  P-7  clamp: the definition's bosses dia 2.8 round an M2 clearance hole leave a 0.3 wall (JLCCNC rule 0.8) and the hub
+#  P-7  clamp: the definition's bosses dia 2.8 round an M2 clearance hole leave a 0.3 wall (machining rule 0.8) and the hub
 #       ring's dia 3.0 holes at r 17 leave a 0.2 printed web at its bore (MJF rule 1.0). Built instead: three SOLID pins
 #       dia 2.8 x 0.95 on the clamp ring at 60/180/300 deg, three M2 x 4 countersunk screws at 0/120/240 deg; the hub ring
 #       has six U-notches open to its bore (3.0 wide for the pins, 2.4 for the screws), so no thin web. Metal-to-metal

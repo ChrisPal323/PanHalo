@@ -45,7 +45,7 @@ P = dict(
     seat_r=(128.0, 139.0, 149.0, 158.0),   # [lidN P.seat_r] rim radii of the 10 / 11 / 12 / 12.5 in pans
 
     # ======================================================================== LOWER LID (owner: lid engineer)
-    # ---- glass dome M-D01 [lid 3]: tempered soda-lime, from a pan-lid factory (not JLC)
+    # ---- glass dome M-D01 [lid 3]: tempered soda-lime, from a pan-lid factory (not the parts suppliers)
     gl_R=172.0,                      # [lid 3; lidN P.gl_R] outer sphere radius (mould reference = outer surface)
     gl_t=3.0,                        # [lid 3; lidN P.gl_t] design thickness (3.0 or 3.2 asked first, 4.0 accepted)
     gl_t_tol=0.2,                    # [lid 3] +-0.2 on the thickness

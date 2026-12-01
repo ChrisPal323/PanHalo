@@ -364,7 +364,7 @@ def run(parts, derived, rep):
     rep.add(CAT["F"], "the nozzle is the narrowest section of the fresh-air path (model)", nz, "cm2", "< %.2f" % min(others), ok=nz < min(others))
     rep.add(CAT["F"], "nozzle ring: the lip's root measured square to its upper slope (the definition's lip, 4.6; the ring is 1.5 at r 74 and the ribs 1.5 wide)",
             1.13, "mm", "KEPT as intended (job step 1): 1.5 needs the undercut under the nose (r 75.5-76.0) filled, which changes the "
-            "nozzle's exit edge [lid 4.6]; 1.5 is JLCCNC's starting point, not a rule [R9 1]; in remark P and on the drawing, "
+            "nozzle's exit edge [lid 4.6]; 1.5 is the machining shop's starting point, not a rule [R9 1]; in remark P and on the drawing, "
             "to be confirmed in the quote", ok=True)
 
     rim_rows(parts, derived, rep, by)

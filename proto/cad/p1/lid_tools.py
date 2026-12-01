@@ -1,4 +1,4 @@
-"""PanHalo P1 - lower lid: the tools of the JLC order (they are not in the lid, so build() returns them as variants:
+"""PanHalo P1 - lower lid: the tools of the parts order (they are not in the lid, so build() returns them as variants:
 export.py writes their STEP files, lid_drawings.py their DXF and PDF, lid_checks.py places each one at its fastener).
 
 Source: lid definition 2.1 (M-X01 to M-X06), 4.9, 11 (tools and steps); first architecture 2.2 for M-X02 and M-X04 ("as the
@@ -12,7 +12,7 @@ architecture"); R1 6.1 (MJF) and 6.4 (laser-cut sheet: holes >= 1 and >= t/2, be
   M-X08   lip template (r4, home FDM): ring 134.0 / 140.5 for cutting the cartridge lip G11
   M-X09   potting stand (r4, home FDM): tube that carries the cartridge frame by its ring while the pack is potted
   M-X06a  hub spanner, 304 2.0 (above the glass, on the hub's three lugs; dia 6 hole at r 130 for the luggage scale)
-  M-X06b  nut key, 304 2.0, disc dia 128 on the six posts, tongue bent 50 deg down at r 64 (one bend at JLCCNC, or in a vice)
+  M-X06b  nut key, 304 2.0, disc dia 128 on the six posts, tongue bent 50 deg down at r 64 (one bend by the sheet-metal shop, or in a vice)
   (M-X07 dome gauge and plug disc: removed by brief 10.12 item 4)
 Every tool is modelled flat on z = 0 (sheet parts) or standing on z = 0 (printed parts) in its own frame.
 CAD choices where the definition gives only the function are marked [CAD] and listed in PARTS_LID.md.
@@ -203,7 +203,7 @@ def press():
     pins = [cylinder(X["pins"][0] / 2, base - 0.1, base + depth + base + 4.0, x, 0.0) for x in (-pin_x, pin_x)]
     fem = fuse_all(fem, ridges + pins)
     female = Part("M-X02a", "press-female", "Pleating press, female comb: %d ridges %.2f wide x %.0f tall at %.1f pitch, %.0f long, two guide pins dia %.0f"
-                  % (ng + 1, fin, depth, pitch, width, X["pins"][0]), "lid", "MJF", "PA12 (JLC3DP MJF, black)", shape=fem, density=P["rho"]["PA12"],
+                  % (ng + 1, fin, depth, pitch, width, X["pins"][0]), "lid", "MJF", "PA12 (MJF, black)", shape=fem, density=P["rho"]["PA12"],
                   level="real", owner="lid", order=0, rules=dict(wall=fin, hole=X["pins"][1]))
     # male comb: plate and 50 teeth at x = -73.5 + 3k, teeth hanging down; the plate lies 0.45 over the ridge tips when closed
     z_plate = base + depth + tm                           # in the closed position
@@ -213,7 +213,7 @@ def press():
     mal = fuse_all(mal, teeth)
     mal = cut_all(mal, [cylinder(X["pins"][1] / 2, z_plate - 1.0, z_plate + base + 1.0, x, 0.0) for x in (-pin_x, pin_x)])
     male = Part("M-X02b", "press-male", "Pleating press, male comb: %d teeth %.2f wide x %.0f tall, two holes dia %.1f on the guide pins (shown closed on the female comb)"
-                % (ng, fin, depth, X["pins"][1]), "lid", "MJF", "PA12 (JLC3DP MJF, black)", shape=mal, density=P["rho"]["PA12"], level="real",
+                % (ng, fin, depth, X["pins"][1]), "lid", "MJF", "PA12 (MJF, black)", shape=mal, density=P["rho"]["PA12"], level="real",
                 owner="lid", order=0, rules=dict(wall=fin, hole=X["pins"][1]))
     # holding comb (r4, R4_cartridge 10.1 M-X02c; use file 3.5 step 6, 3.6 step 4): laid on the pack's DIRTY face while the frame
     # stands on the potting stand M-X09; its ring lies on the frame's flange face (z -31.0, lid frame), with cut-outs round the two hook
@@ -263,7 +263,7 @@ def press():
     assert hold.isValid() and len(hold.Solids()) == 1, "holding comb: not one body (%d)" % len(hold.Solids())
     holder = Part("M-X02c", "press-holding-comb", "Holding comb (r4): ring on the cartridge frame's flange with cut-outs round the two tabs, two bars across "
                   "the folds at x = +-30 with a stencil slot 2.5 wide each (the dirty-face pitch beads) and a notch over every dirty fold "
-                  "(modelled in the frame's place in the lid)", "lid", "MJF", "PA12 (JLC3DP MJF, black)",
+                  "(modelled in the frame's place in the lid)", "lid", "MJF", "PA12 (MJF, black)",
                   shape=hold, density=P["rho"]["PA12"], level="real", owner="lid", order=0, rules=dict(wall=1.5, hole=0.0))
     return {"M-X02a": female, "M-X02b": male, "M-X02c": holder}
 

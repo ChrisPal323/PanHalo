@@ -1,4 +1,4 @@
-"""PanHalo P1 - drawings of the upper lid's machined and sheet parts (JLCCNC), with the lower lid's drawing helpers
+"""PanHalo P1 - drawings of the upper lid's machined and sheet parts (for the machining and sheet-metal shops), with the lower lid's drawing helpers
 (lid_drawings.py): one PDF per machined part (hat, hub cup, clamp ring, column sleeve, floor spacer); a PDF and a DXF per
 sheet part (inlet guard, spreader plate). Drawing issue B (29 Nov 2026, brief 10.14 and the audits): hat holes (G-7), hub cup
 recess and black anodise (G-4, L-11), clamp ring bore and black anodise (G-8, L-11), spreader plate as a strip (G-5). The
@@ -27,7 +27,7 @@ G1 = ""   # no measuring gates (brief 10.12 item 5): the hat is cut for the moto
 def hat_spec(o):
     zs = P["z_bell"] + P["motor_H"] + o
     return dict(views=[(0.0, (0, 28), (24.5, 31.5)), (15.0, (0, 28), (24.5, 31.5))], plan=True, qty=2, colour="black", gate=False,
-                material="aluminium 6061-T6 bar dia 55", process="JLCCNC turning and milling",
+                material="aluminium 6061-T6 bar dia 55", process="CNC turning and milling",
                 dims=[("h", (0.0, 25.5), (25.9, 25.5), -0.6, "dia 51.8 -0.05/-0.10 (A)"), ("v", (13.0, 25.5), (13.0, zs), 0.0, ""),
                       ("v", (14.5, zs), (14.5, 30.25), 1.0, "ceiling %.2f" % (30.25 - zs))],
                 balloons=[("A", (25.9, 26.2)), ("B", (13.8, zs)), ("C", (15.0, 30.25)), ("D", (21.0, 30.6))],
@@ -44,7 +44,7 @@ def hat_spec(o):
 
 def cup_spec():
     return dict(views=[(0.0, (0, 20), (13.0, 24.0)), (30.0, (0, 20), (13.0, 24.0))], plan=True, qty=2, colour="black", gate=False,
-                material="aluminium 6061-T6 bar dia 40", process="JLCCNC turning and milling",
+                material="aluminium 6061-T6 bar dia 40", process="CNC turning and milling",
                 dims=[("v", (15.0, 13.6), (15.0, 23.2), 2.0, "9.6"), ("h", (0.0, 23.2), (15.0, 23.2), 0.6, "spigot dia 30.0 (A)")],
                 balloons=[("A", (15.0, 22.8)), ("B", (0.75, 14.2)), ("C", (19.0, 21.5)), ("D", (17.0, 20.8))],
                 rows=[("A", "Spigot (top 0.9 of the wall above the flange)", "dia 30.0", "-0.02 / -0.05"),
@@ -58,7 +58,7 @@ def cup_spec():
 
 def clamp_spec():
     return dict(views=[(60.0, (13, 21), (21.8, 24.6)), (0.0, (13, 21), (21.8, 24.6))], plan=True, qty=2, colour="black", gate=False,
-                material="aluminium 6061-T6 plate 2 mm or bar", process="JLCCNC milling",
+                material="aluminium 6061-T6 plate 2 mm or bar", process="CNC milling",
                 dims=[("v", (19.3, 23.25), (19.3, 24.25), 0.6, "1.00 +-0.03 (A)"), ("v", (17.0, 22.30), (17.0, 23.25), -1.6, "0.95 +-0.02 (B)")],
                 balloons=[("A", (19.3, 23.8)), ("B", (17.0, 22.5)), ("C", (17.0, 24.25))],
                 rows=[("A", "Ring r 14.2-19.3 (bore dia 28.4, OD dia 38.6)", "1.00", "+-0.03"),
@@ -69,7 +69,7 @@ def clamp_spec():
 
 def ring_spec():
     return dict(views=[(45.0, (22, 41), (51.5, 55.0)), (0.0, (22, 41), (51.5, 55.0))], plan=True, qty=2, colour=None, gate=False,
-                material="clear polycarbonate plate 3 mm (NOT acrylic)", process="JLCCNC CNC machining of plastic",
+                material="clear polycarbonate plate 3 mm (NOT acrylic)", process="CNC machining of plastic",
                 dims=[("v", (40.0, 53.1), (40.0, 54.6), 0.8, "1.5 +-0.05 (A)"), ("v", (34.93, 51.9), (34.93, 53.1), -2.5, "1.2 +-0.05 (B)")],
                 balloons=[("A", (39.0, 53.8)), ("B", (34.93, 52.4)), ("C", (34.93, 54.6))],
                 rows=[("A", "Ring r 24.3-40.0 (ID 48.6 +-0.1, OD 80.0 +-0.1), 0.8 x 45 chamfer on the outer top edge", "1.5", "+-0.05"),
@@ -80,7 +80,7 @@ def ring_spec():
 
 def turned_spec(pn, L, tol_txt):
     return dict(views=[(0.0, (0, 4.0), (-0.8, L + 0.8))], plan=True, qty=6, colour=None, gate=False,
-                material="stainless steel SUS304 (A2) round bar dia 6", process="JLCCNC CNC turning",
+                material="stainless steel SUS304 (A2) round bar dia 6", process="CNC turning",
                 dims=[("v", (2.5, 0.0), (2.5, L), 0.8, "%.2f +-0.05 (A)" % L), ("h", (0.0, L), (2.5, L), 0.4, "dia 5.0 (B)")],
                 balloons=[("A", (2.5, L / 2)), ("B", (2.5, L)), ("C", (1.6, L / 2))],
                 rows=[("A", "Length, both end faces flat and square to the bore", "%.2f" % L, "+-0.05 " + tol_txt),
@@ -93,7 +93,7 @@ def turned_spec(pn, L, tol_txt):
 def flanged_sleeve_spec():
     """M-S01 r4 (R4_joint 7.1, brief 10.37 items 1 and 5d)."""
     return dict(views=[(0.0, (0, 4.2), (-0.6, 4.3))], plan=True, qty=6, colour=None, gate=False,
-                material="stainless steel SUS304 (A2) round bar dia 7", process="JLCCNC CNC turning",
+                material="stainless steel SUS304 (A2) round bar dia 7", process="CNC turning",
                 dims=[("v", (2.5, 0.0), (2.5, 3.7), 1.2, "3.70 +-0.03 (A)"), ("h", (0.0, 3.7), (2.5, 3.7), 0.4, "dia 5.00 (B)")],
                 balloons=[("A", (2.5, 1.9)), ("B", (2.5, 3.0)), ("C", (1.6, 2.0)), ("D", (3.3, 0.4))],
                 rows=[("A", "Overall length, both end faces flat and square to the bore", "3.70", "+-0.03 (the screw clamps steel on brass through it)"),
@@ -107,7 +107,7 @@ def flanged_sleeve_spec():
 def pilot_sleeve_spec():
     """M-F02 r4 pilot sleeve (R4_joint 2.3, brief 10.32 items 2 and 5, 10.37 item 5b and 5c). Sections at 60 deg (full) and 0 deg (a notch)."""
     return dict(views=[(60.0, (34.5, 40.5), (1.0, 10.8)), (0.0, (34.5, 40.5), (1.0, 10.8))], plan=True, qty=2, colour="black", gate=False,
-                material="aluminium 6061-T6 bar", process="JLCCNC turning and milling (three notches)",
+                material="aluminium 6061-T6 bar", process="CNC turning and milling (three notches)",
                 dims=[],
                 balloons=[("A", (36.3, 3.2)), ("B", (39.5, 9.0)), ("C", (39.1, 9.8)), ("D", (37.1, 5.0)), ("E", (38.0, 9.0), 1)],
                 rows=[("A", "Pilot bore (slides over the hub's register dia 72.50), z 1.9 to 4.6, 0.5 x 45 at its mouth", "dia 72.60",

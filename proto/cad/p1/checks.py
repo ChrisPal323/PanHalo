@@ -354,8 +354,8 @@ def profile_min_wall(pr, skip=1.0, step=0.25):
 # r4: declared walls under the process rule that a ruling accepts (part number, rule key or profile name) -> ruling
 PROCESS_RULED = {
     ("M-G01", "wall"): "brief 10.31 item 9: the USB shroud's upper band 0.75 accepted",
-    ("M-G02", "head cap"): "brief 10.31 item 1: the cap's skin down to 0.8 accepted (JLC3DP to confirm); 0.997 lies in the chamfer's corner",
-    ("M-G02", "wall"): "brief 10.45 item 4: the band lips 0.55 above and below the lit band accepted (on the JLC3DP question list)",
+    ("M-G02", "head cap"): "brief 10.31 item 1: the cap's skin down to 0.8 accepted (the printing supplier to confirm); 0.997 lies in the chamfer's corner",
+    ("M-G02", "wall"): "brief 10.45 item 4: the band lips 0.55 above and below the lit band accepted (on the printing supplier's question list)",
     ("M-G03", "wall"): "brief 10.40 item 2: the button's flexing ring 0.45 as defined",
     ("M-G06", "wall"): "brief 10.38 item 2: the tray's perforated floor sheet 0.4 lying on the board",
     ("M-G08", "wall"): "brief 10.31 item 8: window wall 0.45 in the gaps, graded to 1.2 before the LEDs",
