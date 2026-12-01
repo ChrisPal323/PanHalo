@@ -198,7 +198,7 @@ def build():
     keep("27")
     keep("28")
     # --------------------------------------------------------------------------------------------------------- home printing
-    keep("29", part="**TPU 95A filament, black, 1.75 mm, 1 kg**: the button M-G03 (home print is the first way, brief 10.31 item 3) and the USB-C cover M-G07 if you print it (or order both from JLC3DP: their order sheets)",
+    keep("29", part="**TPU 95A filament, black, 1.75 mm, 1 kg**: the button M-G03 (home print is the first way, brief 10.31 item 3) and the USB-C cover M-G07 if you print it (or order both from PCBWay 3D printing, FDM TPU: their order sheets)",
          need="about 0.01 kg")
     L.append(dict(no="30", part="**PETG filament, plain WHITE (opaque), 1.75 mm, 1 kg**: the light tray M-G06 and the three window segments M-G08, home prints (brief 10.31 item 8). Not PLA (the head reaches about 64 C)",
                   need="about 0.01 kg", buy="1 spool", usd=19, est=False,
@@ -227,7 +227,7 @@ def build():
 HEAD = """# P1 purchase list: one lid (release r4, 1 December 2026)
 
 Follows brief 10.21, 10.23 to 10.25 and the r4 design (release r4: `../docs/r4/RELEASE_r4.md`). Only what you buy for one lid and
-three filter cartridges. Not on this list: everything JLC makes (boards, printed and machined parts, the turned steel sleeves and
+three filter cartridges. Not on this list: everything that is ordered made (the boards from JLCPCB or PCBWay; the printed, machined and sheet parts from PCBWay, brief 10.50; the turned steel sleeves and
 spacers, the practice block M-X10) and the glass dome (`glass_dome/`). Charger: **any 5 V USB-C phone charger and USB-C cable** you
 already have. This file and `purchase_list.csv` are written together by `make_purchase_list.py`; the screw counts come from the model
 (`../cad/p1/out/fasteners_r4.csv`). Evidence: `../research/R11_purchase_links.md` (links), `R12_food_safe_filter.md` (filter, carbon),
