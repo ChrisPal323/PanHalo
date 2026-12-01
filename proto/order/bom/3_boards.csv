@@ -2,9 +2,6 @@ Section,Item,Head board M-E01,Fan board M-E02,Notes and source
 1 What to order,Boards in total (bare PCB quantity on the form),5,5,proto/pcb/PCBWAY_ORDER.md 2(a); the same on JLCPCB's form
 1 What to order,"Of these, assembled (PCB assembly quantity)",2,2,"released sheet: 2 assembled + 3 bare. Smallest order: a PCBWay help page says 1 piece (2020), its capabilities page says ""as low as 5"" (S7, S6, search results only). If 2 is refused, take the smallest it accepts"
 1 What to order,"Of these, left bare",=C2-C3,=D2-D3,formula: total minus assembled
-1 What to order,Size,"74.6 x 74.6 mm (round, dia 74.6)",49.84 x 50.00 mm (round with notches),"*/reports/fab_report.md, Gerber outline"
-1 What to order,Number of unique parts,37,32,"the parts lists (different maker's part numbers, DNP lines not counted)"
-1 What to order,Number of SMD parts,121,59,the parts lists
 1 What to order,Order one route only,JLCPCB (checked package) OR PCBWay (option),the same,never order the same board from both (order guide section 5)
 1 What to order,Xometry,not for the boards,not for the boards,Xometry does not make assembled boards (lead's note; not checked on Xometry's pages here: UNCONFIRMED). Order the boards from JLCPCB or PCBWay.
 2 Board settings (bare board),Board type,Single pieces,Single pieces,released sheet: no panel (SIMPLIFIED_BUILD.md 6)
@@ -40,12 +37,12 @@ Section,Item,Head board M-E01,Fan board M-E02,Notes and source
 4 JLCPCB route (the checked package),Form step 4,"BOM: head_board/fab/P1_M-E01_head-board_bom_jlc_r4.csv (121 parts, 38 lines; all 18 LEDs white; a copy is in order/JLCPCB/head_board/). CPL: head_board/fab/P1_M-E01_head-board_cpl_jlc.csv.","BOM: fan_board/fab/P1_M-E02_fan-board_bom_jlc.csv (59 parts, 32 lines). CPL: fan_board/fab/P1_M-E02_fan-board_cpl_jlc.csv.",proto/order/JLCPCB/SIMPLIFIED_BUILD.md section 6 (paths there are under proto/pcb/; copies in proto/order/JLCPCB/)
 4 JLCPCB route (the checked package),Form step 5,"The released head_board/fab/P1_M-E01_head-board_bom_jlc.csv (121 parts, 41 lines) is the alternative with amber and red. Upload one list, never both.",,proto/order/JLCPCB/SIMPLIFIED_BUILD.md section 6 (paths there are under proto/pcb/; copies in proto/order/JLCPCB/)
 5 PCBWay route (the option),Remarks to paste,see proto/pcb/PCBWAY_ORDER.md section 2 (board and assembly remarks),the same,"equivalent parts only for resistors and capacitors of the same value, size, tolerance and voltage (brief 10.52 item 4)"
-6 Files: JLCPCB route,Gerber archive (upload),P1_M-E01_head-board_gerbers.zip,P1_M-E02_fan-board_gerbers.zip,folder proto/order/JLCPCB/{head_board | fan_board}/
-6 Files: JLCPCB route,"parts list, r4: all 18 LEDs white (upload this one for the head board)",P1_M-E01_head-board_bom_jlc_r4.csv,-,folder proto/order/JLCPCB/{head_board | fan_board}/
-6 Files: JLCPCB route,parts list as released (head: the alternative with amber and red; fan: upload this one),P1_M-E01_head-board_bom_jlc.csv,P1_M-E02_fan-board_bom_jlc.csv,folder proto/order/JLCPCB/{head_board | fan_board}/
-6 Files: JLCPCB route,placement file (upload),P1_M-E01_head-board_cpl_jlc.csv,P1_M-E02_fan-board_cpl_jlc.csv,folder proto/order/JLCPCB/{head_board | fan_board}/
-6 Files: JLCPCB route,full parts list with makers' part numbers (to check the LCSC numbers; not uploaded),P1_M-E01_head-board_bom_full.csv,P1_M-E02_fan-board_bom_full.csv,folder proto/order/JLCPCB/{head_board | fan_board}/
-7 Files: PCBWay route,Gerber archive (upload),P1_M-E01_head-board_gerbers.zip,P1_M-E02_fan-board_gerbers.zip,folder proto/order/PCBWay_PCB/{head_board | fan_board}/
-7 Files: PCBWay route,"parts list for PCBWay, r4 (upload)",P1_M-E01_head-board_bom_pcbway_r4.csv,-,folder proto/order/PCBWay_PCB/{head_board | fan_board}/
-7 Files: PCBWay route,parts list for PCBWay (upload),-,P1_M-E02_fan-board_bom_pcbway.csv,folder proto/order/PCBWay_PCB/{head_board | fan_board}/
-7 Files: PCBWay route,placement file for PCBWay (upload),P1_M-E01_head-board_pos_pcbway.csv,P1_M-E02_fan-board_pos_pcbway.csv,folder proto/order/PCBWay_PCB/{head_board | fan_board}/
+6 Files: JLCPCB route,Gerber archive (upload),P1_M-E01_head-board_gerbers.zip,P1_M-E02_fan-board_gerbers.zip,folder proto/order/JLCPCB/head_board/ and proto/order/JLCPCB/fan_board/
+6 Files: JLCPCB route,"parts list, r4: all 18 LEDs white (upload this one for the head board)",P1_M-E01_head-board_bom_jlc_r4.csv,-,folder proto/order/JLCPCB/head_board/ and proto/order/JLCPCB/fan_board/
+6 Files: JLCPCB route,parts list as released (head: the alternative with amber and red; fan: upload this one),P1_M-E01_head-board_bom_jlc.csv,P1_M-E02_fan-board_bom_jlc.csv,folder proto/order/JLCPCB/head_board/ and proto/order/JLCPCB/fan_board/
+6 Files: JLCPCB route,placement file (upload),P1_M-E01_head-board_cpl_jlc.csv,P1_M-E02_fan-board_cpl_jlc.csv,folder proto/order/JLCPCB/head_board/ and proto/order/JLCPCB/fan_board/
+6 Files: JLCPCB route,full parts list with makers' part numbers (to check the LCSC numbers; not uploaded),P1_M-E01_head-board_bom_full.csv,P1_M-E02_fan-board_bom_full.csv,folder proto/order/JLCPCB/head_board/ and proto/order/JLCPCB/fan_board/
+7 Files: PCBWay route,Gerber archive (upload),P1_M-E01_head-board_gerbers.zip,P1_M-E02_fan-board_gerbers.zip,folder proto/order/PCBWay_PCB/head_board/ and proto/order/PCBWay_PCB/fan_board/
+7 Files: PCBWay route,"parts list for PCBWay, r4 (upload)",P1_M-E01_head-board_bom_pcbway_r4.csv,-,folder proto/order/PCBWay_PCB/head_board/ and proto/order/PCBWay_PCB/fan_board/
+7 Files: PCBWay route,parts list for PCBWay (upload),-,P1_M-E02_fan-board_bom_pcbway.csv,folder proto/order/PCBWay_PCB/head_board/ and proto/order/PCBWay_PCB/fan_board/
+7 Files: PCBWay route,placement file for PCBWay (upload),P1_M-E01_head-board_pos_pcbway.csv,P1_M-E02_fan-board_pos_pcbway.csv,folder proto/order/PCBWay_PCB/head_board/ and proto/order/PCBWay_PCB/fan_board/

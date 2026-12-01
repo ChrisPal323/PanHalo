@@ -139,10 +139,15 @@ def short_item(no, bold, part):
         s = s.split(": ", 1)[1]
     s = s.replace("**", "")
     if len(s) > 80:
-        s = s.split(" (")[0]
+        s = re.sub(r"\s*\([^()]*\)", "", s)
     if len(s) > 80:
         s = s[:77].rsplit(" ", 1)[0] + " ..."
     return s
+
+
+def num(v):
+    f = float(v)
+    return int(f) if f == int(f) else f
 
 
 def bought_rows():
@@ -161,7 +166,7 @@ def bought_rows():
             spec = "McMaster-Carr %s: %s. Pack size: %s. Where used (model): %s" % (m.group(1), f["description"], f["pack_size"], f["where_used"])
         spec += ".\nWhat to match: " + r["part"]
         rows.append(dict(line=r["no"], group=groups.get(r["no"], "UNGROUPED"), item=short_item(r["no"], bold.get(r["no"], r["part"]), r["part"]),
-                         spec=spec, supplier=supplier(r["exact_url"]), used=r["needed"], buy=r["buy"], usd=float(r["usd_line_est"]),
+                         spec=spec, supplier=supplier(r["exact_url"]), used=r["needed"], buy=r["buy"], usd=num(r["usd_line_est"]),
                          req="option" if r["optional"] == "yes" else "required", url=r["exact_url"],
                          conf=r["confirmed_how"] + ("" if r["price_is_estimate"] == "no" else " Price: estimate."),
                          alt=r["alternate"], alt_url=r["alt_url"], check=r["check_on_arrival"]))
@@ -178,6 +183,7 @@ GATES = {"gate G (glass)": "Gate G: after a pan-lid glass factory has confirmed 
          "gate P (plunger page)": "Gate P: after you have read the McMaster page of the ball plunger 85015A46 (order guide, step 4)",
          "gates L and P": "Gates L and P: after the light bench test and the button wobble test with home prints, and after reading the "
                           "plunger page 85015A46 (order guide, steps 3 and 4)",
+         "- (day 1: the quote request)": "Day 1: send the quote request (order guide, step 1); the factory's samples come first",
          "-": "no gate: can be ordered now (order guide, step 6)"}
 
 
@@ -296,7 +302,7 @@ def qty_split(pn, qty):
 
 BOILER = [order.REMARK_AL % "black", order.REMARK_AL % "clear", order.REMARK_MJF, order.REMARK_SS]
 CRIT = re.compile(r"\+-|\+0|0/-|/0\b|H7|6H|6g|\bM\d|thread|[Mm]ask|ON PURPOSE|intended|PAIR|confirm|not negotiable|THE STEP FILE|"
-                  r"NO THREADS|TOP FACE|keep|do not|never|NOT|flat within|Ra \d", re.S)
+                  r"NO THREADS|TOP FACE|keep|do not|never|NOT|flat within|Ra \d|[Bb]end", re.S)
 
 
 def critical(pn, service, material, remark, qty_txt):
@@ -317,11 +323,25 @@ def critical(pn, service, material, remark, qty_txt):
             head.append("MJF PA12, natural grey, NEVER dyed, painted or glass-filled.")
         else:
             head.append("MJF PA12 (not SLS, not glass-filled); black by dyeing or natural grey; NEVER spray paint; keep every hole, slot and slit open.")
+    elif service == order.PRINT3D:
+        head.append("FDM, TPU 95A (flexible), black, as printed; no supports.")
     elif service == order.SHEET:
         head.append("Laser cut, +-0.1 wanted (+-0.2 accepted), deburr all edges.")
     if qty_txt and not isinstance(qty_txt, int) and not re.match(r"^\d", str(qty_txt)):
         head.append("Quantity: %s." % qty_txt)
     return " ".join(head + keep)
+
+
+def short_what(title):
+    """'What it is (short)': the title up to its first colon; a long one without its brackets, cut at a comma or 'with'."""
+    s = title.split(":")[0]
+    if len(s) > 45:
+        s = re.sub(r"\s*\([^)]*\)", "", s)
+        seg = s.split(",")
+        s = seg[0] if len(seg[0]) >= 20 or len(seg) == 1 else seg[0] + "," + seg[1]
+        if len(s) > 45 and " with " in s:
+            s = s.split(" with ")[0]
+    return s
 
 
 def neutral(remark):
@@ -363,9 +383,7 @@ def made_rows():
             continue
         used, spare, oq = qty_split(pn, qty)
         fol, up, sheet = order_files(pn)
-        what = title.split(":")[0]
-        if len(what) > 45:
-            what = re.sub(r"\s*\([^)]*\)", "", what).split(",")[0]
+        what = short_what(title)
         if pn in tools and "assembly aid" not in what:
             what += " (assembly aid)"
         m = mass.get(pn)
@@ -382,7 +400,9 @@ def made_rows():
             xcells = [XOM_MISSING] * 6
         gl = gates.get(pn, "")
         gate_txt = GATES.get(gl, gl)
-        if gate:
+        if gate and gl != "gates L and P":
+            gate_txt = gl[0].upper() + gl[1:] + ": " + gate   # the guide's gate name with order.py's own sentence
+        elif gate:
             gate_txt += ". " + gate
         pcbway = "%s: %s; %s; colour: %s; finish: %s" % (service, process, material, colour, finish) if service != order.GLASS else \
             "not a PCBWay part: a pan-lid glass factory, by the quote request (see Files)"
@@ -426,9 +446,6 @@ def board_rows():
     rows.append([S, "Boards in total (bare PCB quantity on the form)", num(qb[1]), num(qb[2]), "proto/pcb/PCBWAY_ORDER.md 2(a); the same on JLCPCB's form"])
     rows.append([S, "Of these, assembled (PCB assembly quantity)", num(qa[1]), num(qa[2]), strip_md(qa[3])])
     rows.append([S, "Of these, left bare", "=C2-C3", "=D2-D3", "formula: total minus assembled"])
-    for k in ("Size", "Number of unique parts", "Number of SMD parts"):
-        r = get(bare + asm, k)
-        rows.append([S, k, strip_md(r[1]), strip_md(r[2]), strip_md(r[3])])
     rows.append([S, "Order one route only", "JLCPCB (checked package) OR PCBWay (option)", "the same", "never order the same board from both (order guide section 5)"])
     rows.append([S, "Xometry", "not for the boards", "not for the boards", "Xometry does not make assembled boards (lead's note; not checked on Xometry's pages here: UNCONFIRMED). Order the boards from JLCPCB or PCBWay."])
     for r in bare:
@@ -461,12 +478,13 @@ def board_rows():
         order_k = ["gerbers.zip", "bom_jlc_r4.csv", "bom_jlc.csv", "cpl_jlc.csv", "bom_full.csv", "bom_pcbway_r4.csv", "bom_pcbway.csv", "pos_pcbway.csv"]
         for k in sorted(kinds, key=lambda k: (order_k.index(k) if k in order_k else 99, k)):
             v = kinds[k]
-            rows.append([route, desc.get(k, k), v.get("head", "-"), v.get("fan", "-"), "folder proto/order/%s/%s/" % (base, "{head_board | fan_board}")])
+            rows.append([route, desc.get(k, k), v.get("head", "-"), v.get("fan", "-"), "folder proto/order/%s/head_board/ and proto/order/%s/fan_board/" % (base, base)])
     return rows
 
 
 # ============================================================================================================ home prints
 def home_rows():
+    xo, _ = read_r15()
     rows = []
     for r in order.PARTS:
         pn, name, title, service, process, material, colour, finish, qty, files, remark, arrival, gate = r
@@ -474,21 +492,19 @@ def home_rows():
             continue
         fol, up, sheet = order_files(pn)
         notes = " ".join(revision.fix_names(a).replace("`", "") for a in order.HOME_PRINT.get(pn, [])) or remark
-        if pn in order.HOME_PRINT and pn not in ("M-G06", "M-G08"):
-            mat = [a for a in order.HOME_PRINT[pn] if a.startswith("Material:")]
-            material = mat[0][len("Material: "):] if mat else material
+        x = xo.get(pn)
+        xtxt = "" if not x else " Xometry research (R15): not at Xometry." if x.get("xometry_service", "").startswith("not at") else (" Xometry: %s." % "; ".join(v for v in (x.get("xometry_service"), x.get("xometry_process"), x.get("xometry_material"),
+                                                          x.get("xometry_finish")) if v and v != "-"))
         if service == order.PRINT3D:
-            sup = "Yes: ordered by default (tab 2, %s); printing it at home is the alternative." % service
+            sup = "Yes: ordered from a supplier by default (tab 2: Xometry, or PCBWay as the alternative); printing it at home is the alternative."
         elif "or PCBWay" in service:
-            sup = "Yes, as an option: %s" % service.split(", or ", 1)[1]
+            sup = "Yes, as an option: %s.%s" % (service.split(", or ", 1)[1], xtxt)
         elif pn in ("M-G06", "M-G08"):
             sup = "Not planned: the light bench test (gate L) tunes these prints on your own printer (order guide, step 3)."
         else:
-            sup = "Not planned: any FDM print service could print it from the same STEP (not quoted)."
+            sup = "Not planned: any FDM print service could print it from the same STEP (not quoted)." + xtxt
         used, spare, oq = qty_split(pn, qty)
-        what = title.split(":")[0]
-        if len(what) > 45:
-            what = re.sub(r"\s*\([^)]*\)", "", what).split(",")[0]
+        what = short_what(title)
         rows.append(dict(pn=pn, name=name.replace("-", " "), what=what, material=material, colour=colour, qty=oq, qty_txt=order.qty_text(pn, qty),
                          notes=notes, file=("%s (folder proto/order/%s/)%s" % (", ".join(up), fol, ("; order sheet " + sheet) if sheet else "")) if fol else "",
                          sup=sup))
