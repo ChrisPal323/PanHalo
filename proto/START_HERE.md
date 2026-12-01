@@ -67,24 +67,48 @@ a lit white chamfer that shows the speed and the battery, USB-C charging.
 8. **Keep it clean:** [guide/CLEANING.md](guide/CLEANING.md).
 9. **Firmware** (to be written): [firmware/REQUIREMENTS_r4.md](firmware/REQUIREMENTS_r4.md).
 
-## Status (1 December 2026)
+## Status (1 December 2026, release r4)
 
-**Finished (in the model, checked independently):** the rim, the circuit-board models and the head board's r4 parts list.
-**Being finished as this is written:** the corrections of the twist-lock, the cartridge and the head; then the whole-lid
-assembly STEP, the order package and a final independent check. The release note `docs/r4/RELEASE_r4.md` will say what
-passed.
+**Finished, in the 3D model and on paper:**
+- Every part of your notes is designed, modelled, checked by an engineer who did not design it, and corrected: the rim,
+  the twist-lock and air gap, the filter cartridge, the head (button, lit chamfer, USB port, closure), the circuit-board
+  models. The lead's rulings are `PROTO_BRIEF.md` sections 10.15 to 10.49.
+- The whole-lid assembly: `cad/p1/out/P1_assembly_r4_step.zip` (unzips to one STEP file of 70 MB). It was read back after
+  export: 253 named parts, every solid valid, true colours, only the glass see-through; 127.60 mm high (132.80 mm at
+  the worst with the design glass; limit 133.0); 1,456 g.
+- The order package (`order/`), the purchase list (49 lines, about USD 850 est. without the options), the assembly guide,
+  the cartridge guide, the cleaning guide, the rules for the firmware.
+- A final independent check of the release as you receive it (`docs/r4/FINAL_CHECK.md`) and its corrections
+  (`docs/r4/FINAL_CORRECTIONS.md`). The release note is `docs/r4/RELEASE_r4.md`.
+
+**The model's own checks:** after the last change, the quick whole-model run passes (185 rows, none failing) and so do the packages' own rows (cartridge 80, twist-lock 82 in its quick mode, head 90 in its follow-up mode; rim and boards unchanged since their runs). The full run (interference of every pair of parts, the turning sweeps, the ray tests; about 70 minutes) was started on the final model at 04:12 UTC on 1 December; its result is in `cad/p1/out/checks_p1.txt` and at the top of `PROGRESS.md`.
 
 **Not done:**
-- **Nothing of r4 has been built.** Every check is a check on the 3D model.
-- **The firmware is not written**; its rules are collected.
-- The order package and purchase list are being completed for r4 (fastener lines, filter, opaque red pan silicone, black
-  gasket sheet, white PETG, 1.3 mm key, soldering iron with insert tips).
+- **Nothing of r4 has been built.** Every check is a check on the 3D model or a calculation.
+- **The firmware is not written**; its rules are collected in `firmware/REQUIREMENTS_r4.md`.
+- **No shop page was opened** from the design machine (its network does not allow it): every link and McMaster number
+  was read in search results. Open each page once before you pay; `VERIFICATION.md` has the list.
+
+**Known limits of this release (so that you see them before you find them):**
+- The three spring plungers can be glimpsed from a few degrees below the air gap (item 8 above).
+- The nut's lock screw shows as a bright 1 mm stub until you put the black silicone dot on it (item 5 above).
+- Four thin places are accepted with a question to the supplier: the cartridge cap's 0.60 mm ledge, the head cap's
+  0.8 mm pocket skins and 0.55 mm lines beside the lit band, and one 0.95 mm place on the fan's inlet (`ORDER_GUIDE.md`).
+- The thicker foot edge of the drum (1.0 mm, it was 0.36 mm) takes 4.3 % of one fresh-air section; it is not the
+  smallest section of that path (brief 10.49).
+- The pan silicone on the list is a red high-temperature sheet without a food statement; a food-grade red sheet is
+  listed beside it if you prefer it (brief 10.30, 10.47).
 
 **UNCONFIRMED (check or test before relying on it):**
-- Every shop link and McMaster number (read in search results; open each page once before ordering).
-- The Amazon motor four-pack (very probably a different motor).
-- The ball plunger 85015A46's force, travel and which end has its slot; hence the twist torque (estimated 1.0 N m or less).
-- How even the lit chamfer is (about 1.9 to 1 on the sides, 2.9 to 1 at the front, est.): tuned with ten-minute home
-  prints and the phone-torch bench test.
+- Every shop link and McMaster number (above).
+- The Amazon motor four-pack: very probably a different motor from the one the design uses. If you still have the link
+  you saw, compare it with the purchase list's line 1b before buying; the three ruler checks are in the assembly guide.
+- The ball plunger 85015A46's force, travel, length and which end has its slot; hence the twist torque (est. 1.0 N m or
+  less) and the "no play" setting. Read its page first.
+- How even the lit chamfer is (item 4 above): tuned with ten-minute home prints and the phone-torch bench test, before
+  the head cap is ordered.
+- The button's feel and tilt (item 3 above): tested with a home print before the cap is ordered.
 - The filter's life (20 h of fan running, est.), the Filtrete media's heat check, the honeycomb carbon sample.
-- The model's own open points are in the packages' hand-over notes (`docs/r4/HANDOVER_*.md`).
+- The stiffness of the upper lid on the lower lid (0.20 mm or less at the head's top under a 50 N side push, est.): the
+  first-fit checks of the assembly guide prove it on the real parts.
+- The model's remaining open points are in the packages' hand-over notes (`docs/r4/HANDOVER_*.md`).
