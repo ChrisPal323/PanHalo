@@ -65,7 +65,15 @@
  },
  {
   "id": "J1-BP-16",
-  "what": "BP-16 column-screws: valid, 4 solid(s) for qty 4, 3.81 g",
+  "what": "BP-16 column-screws: valid, 4 solid(s) for qty 4, 3.16 g",
+  "value": 4,
+  "limit": "valid; 1 solid (or qty identical pieces)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "J1-M-F05",
+  "what": "M-F05 screw-caps: valid, 4 solid(s) for qty 4, 0.14 g",
   "value": 4,
   "limit": "valid; 1 solid (or qty identical pieces)",
   "ok": true,
@@ -73,7 +81,7 @@
  },
  {
   "id": "J1-M-T01",
-  "what": "M-T01 drum-top: valid, 1 solid(s) for qty 1, 28.77 g",
+  "what": "M-T01 drum-top: valid, 1 solid(s) for qty 1, 29.20 g",
   "value": 1,
   "limit": "valid; 1 solid (or qty identical pieces)",
   "ok": true,
@@ -305,9 +313,41 @@
  },
  {
   "id": "J21",
-  "what": "screw head under flush in its pocket (deck underside z 10.2 to head end)",
-  "value": 0.1,
-  "limit": "0.1 (head sunk)",
+  "what": "screw head under flush in its pocket (deck underside z 10.2 to head end; low head 92855A309, brief 10.42)",
+  "value": 1.1,
+  "limit": "1.1 (room for the cap M-F05)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "JC-F12a",
+  "what": "caps M-F05: lower face on the deck's underside z 10.2 (flush) / gap from the cap's top to the screw head",
+  "value": "0.00 / 0.10",
+  "limit": "0.00 / 0.05 or more",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "JC-F12b",
+  "what": "caps M-F05 cover the metal: core dia against the screw head dia 5.5 and the sleeve flange dia 6.6; ring gap to the pocket bore",
+  "value": "6.6 / gap 0.20",
+  "limit": "core >= head and flange; gap 0.25 or less",
+  "ok": true,
+  "note": "a ray through the ring gap meets the pocket's nylon floor outside the flange, not metal; ray test of joint_check F12 to be re-run in the final check"
+ },
+ {
+  "id": "JC-F12c",
+  "what": "caps M-F05: crush ribs dia 7.4 in the pocket dia 7.0: interference per side nominal / at the worst printing sizes; pressed-in volume (4 caps)",
+  "value": "0.20 / 0.05 to 0.35; 1.65 mm3",
+  "limit": "0.05 or more at the worst size; volume > 0 (they grip)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "JC-F12d",
+  "what": "caps M-F05 against the screws and sleeves",
+  "value": 0.0,
+  "limit": "<= 0.02 mm3",
   "ok": true,
   "note": ""
  },
@@ -593,10 +633,10 @@
  },
  {
   "id": "JC-F2",
-  "what": "drum top's skin thickness r 31.5 / 33 / 35 / 36 / 37 / 38 (inside r3, top raised 0.3 to r 36, out to nothing by r 38)",
-  "value": "1.59 / 1.58 / 1.55 / 1.54 / 1.42 / 1.22",
-  "limit": "r3 + 0.3 from the neck's foot to r 36 (brief 10.36)",
+  "what": "drum top's skin thickness r 31.5 / 33 / 35 / 36 / 37 / 38 (inside r3, top raised 0.55 to r 36, out to nothing by r 38)",
+  "value": "1.84 / 1.83 / 1.80 / 1.79 / 1.55 / 1.23",
+  "limit": "1.78 or more from the neck's foot to r 36 (brief 10.36, 10.42 item 1)",
   "ok": true,
-  "note": "skin stress under 50 N at the head's top (check's strip model scaled by (1.80 / 1.54)^2): 8.8 to 16.3 MPa (est.), limit 12: FOR THE LEAD"
+  "note": "skin stress under 50 N at the head's top (check's strip model scaled by (1.80 / 1.79)^2): 6.5 to 12.1 MPa (est.), limit 12; the upper figure assumes the skin held only at the outer wall"
  }
 ]

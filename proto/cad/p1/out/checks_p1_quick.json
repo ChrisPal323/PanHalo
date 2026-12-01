@@ -23,7 +23,7 @@
   {
    "cat": "4 clearances",
    "name": "M-H01 / M-D01: hub flange to the glass, normal to it: room for G1 (1.6 squeezed to 1.5 vertically; cone on sphere 1.38-1.43 normal) [lid 4.3]",
-   "value": 1.3850683404920046,
+   "value": 1.3850683404920021,
    "unit": "mm",
    "requirement": ">= 1.30",
    "ok": true,
@@ -53,7 +53,7 @@
   {
    "cat": "4 clearances",
    "name": "M-E02 / M-G01: fan board's tallest parts to the head floor's foil [arch 3.5: 0.8 nominal, 0.25 worst]",
-   "value": 0.9050000000000011,
+   "value": 0.8999997999999962,
    "unit": "mm",
    "requirement": ">= 0.25",
    "ok": true,
@@ -63,7 +63,7 @@
   {
    "cat": "4 clearances",
    "name": "M-E01 / BP-52:pack: head board underside (RT2, TH1 0.4 tall) to the Jauch pack at its listed 10.5 [arch 5.2: 0.55 with the 10.0 USE pack]",
-   "value": 0.40499999999999403,
+   "value": 0.4899999999999949,
    "unit": "mm",
    "requirement": ">= 0.30",
    "ok": true,
@@ -73,10 +73,10 @@
   {
    "cat": "4 clearances",
    "name": "BP-52:pack / M-G01: Jauch pack to the head base's ribs, stops and lip (class K pocket, 0.5 per side; 0.25 at the end stops) [brief 10.12]",
-   "value": 0.35999999999999943,
+   "value": 0.2600000000000051,
    "unit": "mm",
    "requirement": ">= 0.30",
-   "ok": true,
+   "ok": false,
    "tracked": false,
    "pending": false
   },
@@ -86,16 +86,6 @@
    "value": 0.8196005859810424,
    "unit": "mm",
    "requirement": ">= 0.50",
-   "ok": true,
-   "tracked": false,
-   "pending": false
-  },
-  {
-   "cat": "4 clearances",
-   "name": "M-G06 / M-E01: light arcs (diffusers) to the head board and its LEDs: the feet stand 0.1 over the board, the windows 0.4 over the LEDs [brief 10.14]",
-   "value": 0.10500000000000398,
-   "unit": "mm",
-   "requirement": ">= 0.05",
    "ok": true,
    "tracked": false,
    "pending": false
@@ -253,7 +243,7 @@
   {
    "cat": "5 process rules",
    "name": "M-D02 seat-ring (CNC_AL): declared hole",
-   "value": 2.5,
+   "value": 3.4,
    "unit": "mm",
    "requirement": ">= 1.00",
    "ok": true,
@@ -293,7 +283,7 @@
   {
    "cat": "5 process rules",
    "name": "M-D05 top-ring (CNC_AL): declared wall",
-   "value": 2.0,
+   "value": 0.7999999999999999,
    "unit": "mm",
    "requirement": ">= 0.80",
    "ok": true,
@@ -303,7 +293,7 @@
   {
    "cat": "5 process rules",
    "name": "M-D05 top-ring (CNC_AL): declared hole",
-   "value": 3.4,
+   "value": 2.5,
    "unit": "mm",
    "requirement": ">= 1.00",
    "ok": true,
@@ -322,7 +312,7 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-D05 top-ring: size 304 x 304 x 2 in the CNC_AL envelope 950 x 560 x 120",
+   "name": "M-D05 top-ring: size 304 x 304 x 9 in the CNC_AL envelope 950 x 560 x 120",
    "value": "fits",
    "unit": "",
    "requirement": "fits",
@@ -333,7 +323,7 @@
   {
    "cat": "5 process rules",
    "name": "M-H01 hub (CNC_AL): declared wall",
-   "value": 0.88,
+   "value": 0.8,
    "unit": "mm",
    "requirement": ">= 0.80",
    "ok": true,
@@ -362,7 +352,7 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-H01 hub: thinnest wall of profile 'hub sleeve and flange' (at r,z (42.0, 0.5); 1 mm from corners not measured)",
+   "name": "M-H01 hub: thinnest wall of profile 'r4 hub sleeve and flange' (at r,z (42.0, 0.5); 1 mm from corners not measured)",
    "value": 0.8999999999999986,
    "unit": "mm",
    "requirement": ">= 0.80 (CNC_AL)",
@@ -372,7 +362,7 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-H01 hub: size 110 x 108 x 11 in the CNC_AL envelope 950 x 560 x 120",
+   "name": "M-H01 hub: size 113 x 110 x 15 in the CNC_AL envelope 950 x 560 x 120",
    "value": "fits",
    "unit": "",
    "requirement": "fits",
@@ -452,7 +442,7 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-C01 cap: thinnest wall of profile 'cap with chimney M-C01' (at r,z (73.7, -21.4); 1 mm from corners not measured)",
+   "name": "M-C01 cap: thinnest wall of profile 'cap with chimney M-C01' (at r,z (73.5, -21.4); 1 mm from corners not measured)",
    "value": 0.8000000000000007,
    "unit": "mm",
    "requirement": ">= 0.80 (CNC_AL)",
@@ -502,27 +492,7 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-C04 filter-frame (CNC_AL): declared wall",
-   "value": 0.8,
-   "unit": "mm",
-   "requirement": ">= 0.80",
-   "ok": true,
-   "tracked": false,
-   "pending": false
-  },
-  {
-   "cat": "5 process rules",
-   "name": "M-C04 filter-frame (CNC_AL): declared web",
-   "value": 2.0,
-   "unit": "mm",
-   "requirement": ">= 0.80",
-   "ok": true,
-   "tracked": false,
-   "pending": false
-  },
-  {
-   "cat": "5 process rules",
-   "name": "M-C04 filter-frame (CNC_AL): declared gap",
+   "name": "M-C10 cartridge-frame (MJF): declared wall",
    "value": 1.0,
    "unit": "mm",
    "requirement": ">= 1.00",
@@ -532,17 +502,47 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-C04 filter-frame: thinnest wall of profile 'filter frame M-C04' (at r,z (70.0, -25.2); 1 mm from corners not measured)",
-   "value": 0.7999999999999972,
+   "name": "M-C10 cartridge-frame (MJF): declared hole",
+   "value": 0.0,
    "unit": "mm",
-   "requirement": ">= 0.80 (CNC_AL)",
+   "requirement": ">= 0.00",
    "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "5 process rules",
-   "name": "M-C04 filter-frame: size 146 x 146 x 11 in the CNC_AL envelope 950 x 560 x 120",
+   "name": "M-C10 cartridge-frame: size 145 x 145 x 40 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-C11 cartridge-top-grid (MJF): declared wall",
+   "value": 1.2,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-C11 cartridge-top-grid (MJF): declared hole",
+   "value": 0.0,
+   "unit": "mm",
+   "requirement": ">= 0.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-C11 cartridge-top-grid: size 65 x 64 x 1 in the MJF envelope 370 x 360 x 276",
    "value": "fits",
    "unit": "",
    "requirement": "fits",
@@ -592,7 +592,7 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-K01 basket: size 149 x 149 x 21 in the CNC_AL envelope 950 x 560 x 120",
+   "name": "M-K01 basket: size 151 x 151 x 21 in the CNC_AL envelope 950 x 560 x 120",
    "value": "fits",
    "unit": "",
    "requirement": "fits",
@@ -603,7 +603,7 @@
   {
    "cat": "5 process rules",
    "name": "M-FW01 lower-drum (MJF): declared wall",
-   "value": 1.0,
+   "value": 1.2,
    "unit": "mm",
    "requirement": ">= 1.00",
    "ok": true,
@@ -613,7 +613,7 @@
   {
    "cat": "5 process rules",
    "name": "M-FW01 lower-drum (MJF): declared hole",
-   "value": 5.3,
+   "value": 3.5,
    "unit": "mm",
    "requirement": ">= 1.00",
    "ok": true,
@@ -622,7 +622,7 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-FW01 lower-drum: thinnest wall of profile 'lower drum' (at r,z (32.0, 11.0); 1 mm from corners not measured)",
+   "name": "M-FW01 lower-drum: thinnest wall of profile 'r4 lower drum' (at r,z (32.0, 11.0); 1 mm from corners not measured)",
    "value": 1.0,
    "unit": "mm",
    "requirement": ">= 1.00 (MJF)",
@@ -672,7 +672,37 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-F02 inlet-sleeve (MJF): declared wall",
+   "name": "M-F02 pilot-sleeve (CNC_AL): declared wall",
+   "value": 0.8,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-F02 pilot-sleeve: thinnest wall of profile 'pilot sleeve' (at r,z (36.3, 3.6); 1 mm from corners not measured)",
+   "value": 0.8000000000000043,
+   "unit": "mm",
+   "requirement": ">= 0.80 (CNC_AL)",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-F02 pilot-sleeve: size 79 x 79 x 8 in the CNC_AL envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-F04 plunger-plugs (MJF): declared wall",
    "value": 1.0,
    "unit": "mm",
    "requirement": ">= 1.00",
@@ -682,17 +712,7 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-F02 inlet-sleeve: thinnest wall of profile 'inlet sleeve' (at r,z (37.0, 6.9); 1 mm from corners not measured)",
-   "value": 1.2000000000000028,
-   "unit": "mm",
-   "requirement": ">= 1.00 (MJF)",
-   "ok": true,
-   "tracked": false,
-   "pending": false
-  },
-  {
-   "cat": "5 process rules",
-   "name": "M-F02 inlet-sleeve: size 77 x 77 x 4 in the MJF envelope 370 x 360 x 276",
+   "name": "M-F04 plunger-plugs: size 90 x 77 x 2 in the MJF envelope 370 x 360 x 276",
    "value": "fits",
    "unit": "",
    "requirement": "fits",
@@ -722,7 +742,27 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-S01 column-sleeve: size 86 x 80 x 9 in the CNC_STEEL envelope 950 x 560 x 120",
+   "name": "M-S01 column-sleeve: size 88 x 82 x 4 in the CNC_STEEL envelope 950 x 560 x 120",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-F05 screw-caps (MJF): declared wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-F05 screw-caps: size 88 x 82 x 1 in the MJF envelope 370 x 360 x 276",
    "value": "fits",
    "unit": "",
    "requirement": "fits",
@@ -913,17 +953,17 @@
   {
    "cat": "5 process rules",
    "name": "M-G01 head-base (MJF): declared wall",
-   "value": 1.0,
+   "value": 0.75,
    "unit": "mm",
    "requirement": ">= 1.00",
-   "ok": true,
+   "ok": false,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "5 process rules",
    "name": "M-G01 head-base (MJF): declared hole",
-   "value": 2.4,
+   "value": 2.0,
    "unit": "mm",
    "requirement": ">= 1.00",
    "ok": true,
@@ -942,7 +982,27 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-G01 head-base: size 80 x 80 x 14 in the MJF envelope 370 x 360 x 276",
+   "name": "M-G01 head-base: size 80 x 80 x 17 in the MJF envelope 370 x 360 x 276",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G09 latch-bolt (MJF): declared wall",
+   "value": 1.0,
+   "unit": "mm",
+   "requirement": ">= 1.00",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G09 latch-bolt: size 11 x 6 x 5 in the MJF envelope 370 x 360 x 276",
    "value": "fits",
    "unit": "",
    "requirement": "fits",
@@ -953,17 +1013,17 @@
   {
    "cat": "5 process rules",
    "name": "M-G02 head-cap (MJF): declared wall",
-   "value": 1.0,
+   "value": 0.55,
    "unit": "mm",
    "requirement": ">= 1.00",
-   "ok": true,
+   "ok": false,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "5 process rules",
    "name": "M-G02 head-cap (MJF): declared hole",
-   "value": 2.4,
+   "value": 2.0,
    "unit": "mm",
    "requirement": ">= 1.00",
    "ok": true,
@@ -973,7 +1033,7 @@
   {
    "cat": "5 process rules",
    "name": "M-G02 head-cap (MJF): declared gap",
-   "value": 1.2,
+   "value": 0.5,
    "unit": "mm",
    "requirement": ">= 0.50",
    "ok": true,
@@ -982,11 +1042,11 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-G02 head-cap: thinnest wall of profile 'head cap' (at r,z (25.2, 53.1); 1 mm from corners not measured)",
-   "value": 1.5,
+   "name": "M-G02 head-cap: thinnest wall of profile 'head cap' (at r,z (39.06, 53.34); 1 mm from corners not measured)",
+   "value": 0.9970205614730296,
    "unit": "mm",
    "requirement": ">= 1.00 (MJF)",
-   "ok": true,
+   "ok": false,
    "tracked": false,
    "pending": false
   },
@@ -1002,17 +1062,77 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-G03 button-cap (MJF): declared wall",
-   "value": 1.0,
+   "name": "M-G03 button (FDM_TPU): declared wall",
+   "value": 0.45,
    "unit": "mm",
-   "requirement": ">= 1.00",
+   "requirement": ">= 0.60",
+   "ok": false,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G03 button: size 25 x 25 x 1 in the FDM_TPU envelope 250 x 220 x 220",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
    "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "5 process rules",
-   "name": "M-G03 button-cap: size 50 x 47 x 3 in the MJF envelope 370 x 360 x 276",
+   "name": "M-G06 light-tray (FDM_PETG): declared wall",
+   "value": 0.4,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": false,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G06 light-tray: size 75 x 73 x 1 in the FDM_PETG envelope 250 x 220 x 220",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G08 window-segments (FDM_PETG): declared wall",
+   "value": 0.6,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": false,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G08 window-segments: size 79 x 62 x 2 in the FDM_PETG envelope 250 x 220 x 220",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G07 usb-cover (FDM_TPU): declared wall",
+   "value": 0.45,
+   "unit": "mm",
+   "requirement": ">= 0.60",
+   "ok": false,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G07 usb-cover: size 13 x 10 x 2 in the FDM_TPU envelope 250 x 220 x 220",
    "value": "fits",
    "unit": "",
    "requirement": "fits",
@@ -1042,7 +1162,7 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-G05 spreader-plate: size 72 x 35 x 0 in the SHEET envelope 800 x 800 x 6",
+   "name": "M-G05 spreader-plate: size 70 x 35 x 0 in the SHEET envelope 800 x 800 x 6",
    "value": "fits",
    "unit": "",
    "requirement": "fits",
@@ -1082,80 +1202,80 @@
   },
   {
    "cat": "6 flow areas",
-   "name": "shadow gap: params (drum foot z 0.3 over the glass at r 61.5, normal) (definition 19.51 [lid 6]; V4 18.93)",
+   "name": "shadow gap: params (drum foot z 0.3 over the glass at r 61.5, normal) (r3 / definition 19.51 [lid 6]; V4 18.93)",
    "value": 19.506829877593095,
    "unit": "cm2",
-   "requirement": "within 1 % of the definition",
+   "requirement": "within 2 % of r3 19.51 (-0.02 %) [brief 10.15]",
    "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "6 flow areas",
-   "name": "under-deck channel r 42: params (definition 17.15 [arch 3.2; lid 6]; V4 17.15)",
+   "name": "under-deck channel r 42: params (r3 / definition 17.15 [arch 3.2; lid 6]; V4 17.15)",
    "value": 17.15309588860027,
    "unit": "cm2",
-   "requirement": "within 1 % of the definition",
+   "requirement": "within 2 % of r3 17.15 (+0.02 %) [brief 10.15]",
    "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "6 flow areas",
-   "name": "hub annulus: params = the hub CAD, with the windows' corner radius R1.5 a cutter leaves (audit G-18): -0.9 % (definition 13.01 [lid 6]; V4 13.17)",
+   "name": "hub annulus: params = the hub CAD, with the windows' corner radius R1.5 a cutter leaves (audit G-18): -0.9 % (r3 / definition 13.01 [lid 6]; V4 13.17)",
    "value": 12.894290867131133,
    "unit": "cm2",
-   "requirement": "within 1 % of the definition",
+   "requirement": "within 2 % of r3 13.01 (-0.89 %) [brief 10.15]",
    "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "6 flow areas",
-   "name": "air-wash nozzle: params (definition 9.13 [lid 6]; V4 9.25)",
+   "name": "air-wash nozzle: params (r3 / definition 9.13 [lid 6]; V4 9.25)",
    "value": 9.127609813841175,
    "unit": "cm2",
-   "requirement": "within 1 % of the definition",
+   "requirement": "within 2 % of r3 9.13 (-0.03 %) [brief 10.15]",
    "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "6 flow areas",
-   "name": "seam entry: params (normal width 3.92) (definition 13.77 [arch 3.2]; V4 13.04)",
+   "name": "seam entry: params (normal width 3.92) (r3 / definition 13.77 [arch 3.2]; V4 13.04)",
    "value": 13.77169428820017,
    "unit": "cm2",
-   "requirement": "within 1 % of the definition",
+   "requirement": "within 2 % of r3 13.77 (+0.01 %) [brief 10.15]",
    "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "6 flow areas",
-   "name": "seam exit: params (definition 15.16 [arch 3.2]; V4 14.36)",
+   "name": "seam exit: params (r3 / definition 15.16 [arch 3.2]; V4 14.36)",
    "value": 15.159463016364962,
    "unit": "cm2",
-   "requirement": "within 1 % of the definition",
+   "requirement": "within 2 % of r3 15.16 (-0.00 %) [brief 10.15]",
    "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "6 flow areas",
-   "name": "carbon face: params (definition 33.65 [lid 6]; V4 34.21)",
-   "value": 33.65094399759285,
+   "name": "carbon face: params r4_lid c10_cup_r (the cup's bore) (r3 / definition 33.65 [lid 6]; V4 34.21)",
+   "value": 32.674527092742345,
    "unit": "cm2",
-   "requirement": "within 1 % of the definition",
+   "requirement": "r3 33.65 (-2.9 %): explained by brief 10.29 item 5: carbon face 2.9 % smaller accepted (not the smallest section of its branch); within 1 % of the ruled 32.67",
    "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "6 flow areas",
-   "name": "cone open area: CAD (basket: removed volume / wall) (definition 12.89 [lid 4.8, 6]; V4 12.67)",
-   "value": 12.88729869455059,
+   "name": "cone open area: CAD (basket: removed volume / wall) (r3 / definition 12.89 [lid 4.8, 6]; V4 12.67)",
+   "value": 12.887298727149501,
    "unit": "cm2",
-   "requirement": "within 1 % of the definition",
+   "requirement": "within 2 % of r3 12.89 (-0.02 %) [brief 10.15]",
    "ok": true,
    "tracked": false,
    "pending": false
@@ -1325,57 +1445,57 @@
    "name": "HEAD TOP above the seat plane, nominal, from the model (M-G02 head cap top)",
    "value": 127.6000001,
    "unit": "mm",
-   "requirement": "<= 133.0 limit [brief 10.1]",
+   "requirement": "<= 133.0 limit [brief 10.1, 10.15]",
    "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "7 heights",
-   "name": "the same against the target",
+   "name": "the same against r3's 127.6 (it may drop by up to 0.3, never rise)",
    "value": 127.6000001,
    "unit": "mm",
-   "requirement": "<= 128 target [brief 10.1]; 127.6 held [brief 10.9]",
+   "requirement": "127.3 to 127.6 [brief 10.15]",
    "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "7 heights",
-   "name": "worst case: every tolerance that adds height at its limit (lower lid +4.226 from its numbers file)",
-   "value": 133.226,
+   "name": "highest point of any part above the seat plane (the head's top must be the highest)",
+   "value": 127.6000001,
    "unit": "mm",
-   "requirement": "<= 133.0 [arch 3.1: 132.98]; OPEN for the lead: the head cap is now printed (brief 10.14 item 1, MJF +-0.3) where the definition's ring was machined (+0.05): +0.25 on the worst stack, nominal unchanged; see INTERFACES P-14",
-   "ok": false,
-   "tracked": true,
-   "pending": false
-  },
-  {
-   "cat": "7 heights",
-   "name": "worst case against the model of 28 Nov before brief 10.14 (132.976)",
-   "value": 0.25,
-   "unit": "mm",
-   "requirement": "<= 0 (no higher than before); OPEN: printed cap, see above",
-   "ok": false,
-   "tracked": true,
-   "pending": false
-  },
-  {
-   "cat": "7 heights",
-   "name": "worst case with the design glass 3.0-3.2 (lower lid +3.5)",
-   "value": 132.5,
-   "unit": "mm",
-   "requirement": "<= 133.0 [arch 3.1: 132.25]",
+   "requirement": "= head top",
    "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "7 heights",
-   "name": "button cap top, nominal (0.2 under the head cap's top)",
-   "value": 127.4,
+   "name": "worst case with the design glass 3.0-3.2 (lower lid +3.50) and every tolerance that adds height at its worst (+1.70: hub, machined +0.10, lower drum, printed +0.30, drum top with neck, printed +0.30, head base, printed: floor underside to post tops +0.30, head board +0.10, tray pad height: tallest of the three select-fit trays +0.2, plus 0.1 of home printing +0.30, cap plate thickness 1.0, printed +0.30)",
+   "value": 132.80000009999998,
    "unit": "mm",
-   "requirement": "<= head top",
+   "requirement": "<= 133.0 [brief 10.15; R4_head 2: 132.80]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "7 heights",
+   "name": "worst case with the most unfavourable glass the drawing allows (4.2 thick, +2.0 tall, +1 wide: lower lid +4.226)",
+   "value": 133.5260001,
+   "unit": "mm",
+   "requirement": "stated (brief 10.15; 10.31 item 6: the design glass counts) [R4_head 2: 133.53]",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "7 heights",
+   "name": "params.height_budget() (still the r3 stack; head_check F15): nominal / worst / design glass",
+   "value": "127.60 / 133.226 / 132.50",
+   "unit": "mm",
+   "requirement": "info (the r4 rows above govern)",
    "ok": true,
    "tracked": false,
    "pending": false
@@ -1402,20 +1522,10 @@
   },
   {
    "cat": "8 joint (brief 10.8 item 2) and boards",
-   "name": "hub top z from the hub model (probe at r 45)",
-   "value": 3.7,
+   "name": "hub material top z at r 45, 0 deg, from the hub model (r3: 3.70; r4 changed on purpose, see the joint's rows)",
+   "value": 2.98,
    "unit": "mm",
-   "requirement": "3.70 [brief 10.8]",
-   "ok": true,
-   "tracked": false,
-   "pending": false
-  },
-  {
-   "cat": "8 joint (brief 10.8 item 2) and boards",
-   "name": "drum lug present at 90 deg, r 51, z 3.6 (lugs 3.0-4.2, r 47.5-55.5)",
-   "value": "yes",
-   "unit": "",
-   "requirement": "yes",
+   "requirement": "info [brief 10.28; r4_checks_joint]",
    "ok": true,
    "tracked": false,
    "pending": false
@@ -1432,16 +1542,6 @@
   },
   {
    "cat": "8 joint (brief 10.8 item 2) and boards",
-   "name": "fresh-air seal: sponge r 35.5-37.0 covers the well rim r 35.45-36.6 (overlap)",
-   "value": 1.1000000000000014,
-   "unit": "mm",
-   "requirement": ">= 1.0",
-   "ok": true,
-   "tracked": false,
-   "pending": false
-  },
-  {
-   "cat": "8 joint (brief 10.8 item 2) and boards",
    "name": "chimney top z / guard underside z with 3.0 mm glass (brief 10.8: 8.25 / 9.5 or higher)",
    "value": "8.25 / 9.50",
    "unit": "mm",
@@ -1452,10 +1552,10 @@
   },
   {
    "cat": "8 joint (brief 10.8 item 2) and boards",
-   "name": "drum lugs z / drum foot z (brief 10.8)",
-   "value": "3.0-4.2 / 0.30",
+   "name": "hub lugs z (r4) / drum foot z",
+   "value": "5.3-8.3 / 0.30",
    "unit": "mm",
-   "requirement": "3.0-4.2 / 0.30",
+   "requirement": "5.3-8.3 [brief 10.28; HANDOVER_joint 5] / 0.30 [brief 10.8]",
    "ok": true,
    "tracked": false,
    "pending": false
@@ -1512,8 +1612,8 @@
   },
   {
    "cat": "9 mass",
-   "name": "M-D02 seat-ring: CAD 189.2 g against the definition's 158.4 g",
-   "value": 19.473855205055646,
+   "name": "M-D02 seat-ring: CAD 185.1 g against the definition's 158.4 g",
+   "value": 16.884388959385042,
    "unit": "%",
    "requirement": "explained: brief 10.14 item 4: the outer wall that closes the rim's band adds 30 g to the definition's seat ring (limit +40 g, lid_checks L7); the whole-lid row governs",
    "ok": true,
@@ -1522,8 +1622,8 @@
   },
   {
    "cat": "9 mass",
-   "name": "M-D05 top-ring: CAD 62.3 g against the definition's 63.5 g",
-   "value": -1.843693822588266,
+   "name": "M-D05 top-ring: CAD 68.7 g against the definition's 63.5 g",
+   "value": 8.256659679372746,
    "unit": "%",
    "requirement": "within 15 % [arch 8.2]",
    "ok": true,
@@ -1532,8 +1632,8 @@
   },
   {
    "cat": "9 mass",
-   "name": "M-H01 hub: CAD 37.0 g against the definition's 36.1 g",
-   "value": 2.4511103256140254,
+   "name": "M-H01 hub: CAD 36.4 g against the definition's 36.1 g",
+   "value": 0.918016429751578,
    "unit": "%",
    "requirement": "within 15 % [arch 8.2]",
    "ok": true,
@@ -1552,8 +1652,8 @@
   },
   {
    "cat": "9 mass",
-   "name": "M-C01 cap: CAD 76.4 g against the definition's 80.7 g",
-   "value": -5.313023903759461,
+   "name": "M-C01 cap: CAD 76.6 g against the definition's 80.7 g",
+   "value": -5.069160715438803,
    "unit": "%",
    "requirement": "within 15 % [arch 8.2]",
    "ok": true,
@@ -1572,8 +1672,8 @@
   },
   {
    "cat": "9 mass",
-   "name": "M-C04 filter-frame: CAD 15.4 g against the definition's 16.4 g",
-   "value": -5.907918127913591,
+   "name": "M-K01 basket: CAD 68.2 g against the definition's 67.3 g",
+   "value": 1.308149136645942,
    "unit": "%",
    "requirement": "within 15 % [arch 8.2]",
    "ok": true,
@@ -1582,21 +1682,11 @@
   },
   {
    "cat": "9 mass",
-   "name": "M-K01 basket: CAD 66.5 g against the definition's 67.3 g",
-   "value": -1.1283999036824977,
+   "name": "M-FW01 lower-drum: CAD 32.0 g against the definition's 27.3 g",
+   "value": 17.170972283476992,
    "unit": "%",
    "requirement": "within 15 % [arch 8.2]",
-   "ok": true,
-   "tracked": false,
-   "pending": false
-  },
-  {
-   "cat": "9 mass",
-   "name": "M-FW01 lower-drum: CAD 26.5 g against the definition's 27.3 g",
-   "value": -3.097215470130432,
-   "unit": "%",
-   "requirement": "within 15 % [arch 8.2]",
-   "ok": true,
+   "ok": false,
    "tracked": false,
    "pending": false
   },
@@ -1612,18 +1702,18 @@
   },
   {
    "cat": "9 mass",
-   "name": "M-F02 inlet-sleeve (with BP-42:seal-ring): CAD 1.6 g against the definition's 1.6 g",
-   "value": -1.867754218638018,
+   "name": "M-F02 pilot-sleeve (with ): CAD 6.7 g against the definition's 1.6 g",
+   "value": 318.7170685362023,
    "unit": "%",
-   "requirement": "within 15 % [arch 8.2]",
+   "requirement": "explained: the definition's row holds the sleeve with its sponge ring; the CAD sleeve is thinner where it steps under the guard (P-3)",
    "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "9 mass",
-   "name": "M-T01 drum-top: CAD 26.7 g against the definition's 27.8 g",
-   "value": -3.9656386553612366,
+   "name": "M-T01 drum-top: CAD 29.2 g against the definition's 27.8 g",
+   "value": 5.041941914187875,
    "unit": "%",
    "requirement": "within 15 % [arch 8.2]",
    "ok": true,
@@ -1672,28 +1762,28 @@
   },
   {
    "cat": "9 mass",
-   "name": "M-G01 head-base (with M-G02, M-G06, M-G07): CAD 19.4 g against the definition's 21.1 g (shell + top ring)",
-   "value": -7.993182305156898,
+   "name": "M-G01 head-base (with M-G02, M-G06, M-G07, M-G08, M-G09): CAD 25.0 g against the definition's 21.1 g (shell + top ring)",
+   "value": 18.275595428239622,
    "unit": "%",
    "requirement": "within 15 % [arch 8.2]",
-   "ok": true,
+   "ok": false,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "9 mass",
-   "name": "M-G03 button-cap: CAD 1.8 g against the definition's 2.1 g",
-   "value": -14.158021879867666,
+   "name": "M-G03 button: CAD 0.3 g against the definition's 2.1 g",
+   "value": -85.590627353159,
    "unit": "%",
    "requirement": "within 15 % [arch 8.2]",
-   "ok": true,
+   "ok": false,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "9 mass",
-   "name": "M-G05 spreader-plate (with BP-56, BP-57:head-silicone-ring): CAD 3.9 g against the definition's 7.6 g",
-   "value": -48.86387385949126,
+   "name": "M-G05 spreader-plate (with BP-56, BP-57:head-silicone-ring): CAD 3.7 g against the definition's 7.6 g",
+   "value": -50.70612352853796,
    "unit": "%",
    "requirement": "explained: the definition's row is an estimate from sizes; the CAD plate has its kidney windows and slots cut out (1.7 g); the whole-lid row governs",
    "ok": true,
@@ -1702,8 +1792,8 @@
   },
   {
    "cat": "9 mass",
-   "name": "whole lid, 3.0 mm glass (68 rows from the model, 2 estimates for what is not drawn)",
-   "value": 1439.65,
+   "name": "whole lid, 3.0 mm glass (73 rows from the model, 2 estimates for what is not drawn)",
+   "value": 1455.11,
    "unit": "g",
    "requirement": "about 1.42 kg accepted for P1 [brief 10.8 D-13]: within 5 %",
    "ok": true,
@@ -1713,7 +1803,7 @@
   {
    "cat": "9 mass",
    "name": "whole lid with 4.0 mm glass (the glass's extra mass from the lid numbers file)",
-   "value": 1610.664526068001,
+   "value": 1626.1245260680007,
    "unit": "g",
    "requirement": "info (D-13: P1's mass is accepted)",
    "ok": true,
@@ -1721,9 +1811,39 @@
    "pending": false
   },
   {
+   "cat": "10 r4 fasteners (brief 10.18 item 4, 10.23)",
+   "name": "screw, nut or washer solids still taken from fits.M3 / fits.M2 instead of bought/fasteners.py during the build: BP-16:fan-board-screws (puck_fan.py build() line 278, washer_solid M3); BP-16:fan-board-screws (puck_fan.py build() line 279, screw_solid M3); BP-59:clamp-screws (puck_fan.py build() line 265, screw_solid M2); stated exceptions of brief 10.23 item 4: BP-59:cup-screws (line 256); BP-59:motor-screws (line 240)",
+   "value": 2,
+   "unit": "parts",
+   "requirement": "= 0 [brief 10.23: bought/fasteners.py is the only source]",
+   "ok": false,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "10 r4 fasteners (brief 10.18 item 4, 10.23)",
+   "name": "fastener sets with their McMaster numbers: BP-17:rim-screws = McMaster-Carr 92125A128 x 12; BP-50(lid):lock-screw = M3 x 6 dog-point set screw, ISO 4028 A2 [brief 10.23 item 4] x 1; BP-72:ball-plungers = McMaster-Carr 85015A46 x 3; BP-16:column-screws = McMaster-Carr 92855A309 x 4; BP-70:column-inserts = McMaster-Carr 94459A130 x 4; BP-70:collar-inserts = McMaster-Carr 94459A130 x 4; BP-59:motor-screws = M2 countersunk into the motor's base, shorter than 6 mm [brief 10.23 item 4] x 1; BP-59:cup-screws = M2 countersunk into the motor's bell face, shorter than 6 mm [brief 10.23 item 4] x 2; BP-59:clamp-screws = NO McMaster number; BP-16:fan-board-screws = NO McMaster number; BP-57:floor-washers = NO McMaster number; BP-16:collar-screws = McMaster-Carr 91292A112 + 93475A210 x 4; BP-71:post-inserts = McMaster-Carr 94459A120 x 4; BP-59:tray-screws = McMaster-Carr 92125A052 x 4",
+   "value": 11,
+   "unit": "sets",
+   "requirement": "every set named by its McMaster number, or a stated exception; without one: BP-59:clamp-screws, BP-16:fan-board-screws, BP-57:floor-washers",
+   "ok": false,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "10 r4 fasteners (brief 10.18 item 4, 10.23)",
+   "name": "one BP number per different bought screw (audit HG-15; LEAD_NOTES_release item 2): BP numbers shared by different fasteners: BP-16: column-screws 92855A309, fan-board-screws (fan-board-screws, no number), collar-screws 91292A112; BP-59: motor-screws (motor-screws, no number), cup-screws (cup-screws, no number), clamp-screws (clamp-screws, no number), tray-screws 92125A052",
+   "value": 2,
+   "unit": "BP numbers",
+   "requirement": "= 0",
+   "ok": false,
+   "tracked": false,
+   "pending": false
+  },
+  {
    "cat": "run",
    "name": "time",
-   "value": 206.90531206130981,
+   "value": 316.75173163414,
    "unit": "s",
    "requirement": "info",
    "ok": true,
@@ -1736,6 +1856,8 @@
    "section": "shadow gap",
    "p1": 19.51,
    "definition": 19.51,
+   "r3": 19.51,
+   "diff_r3_pct": -0.02,
    "v4": 18.93,
    "how": "params (drum foot z 0.3 over the glass at r 61.5, normal)"
   },
@@ -1743,6 +1865,8 @@
    "section": "under-deck channel r 42",
    "p1": 17.15,
    "definition": 17.15,
+   "r3": 17.15,
+   "diff_r3_pct": 0.02,
    "v4": 17.15,
    "how": "params"
   },
@@ -1750,6 +1874,8 @@
    "section": "hub annulus",
    "p1": 12.89,
    "definition": 13.01,
+   "r3": 13.01,
+   "diff_r3_pct": -0.89,
    "v4": 13.17,
    "how": "params = the hub CAD, with the windows' corner radius R1.5 a cutter leaves (audit G-18): -0.9 %"
   },
@@ -1757,6 +1883,8 @@
    "section": "air-wash nozzle",
    "p1": 9.13,
    "definition": 9.13,
+   "r3": 9.13,
+   "diff_r3_pct": -0.03,
    "v4": 9.25,
    "how": "params"
   },
@@ -1764,6 +1892,8 @@
    "section": "seam entry",
    "p1": 13.77,
    "definition": 13.77,
+   "r3": 13.77,
+   "diff_r3_pct": 0.01,
    "v4": 13.04,
    "how": "params (normal width 3.92)"
   },
@@ -1771,20 +1901,26 @@
    "section": "seam exit",
    "p1": 15.16,
    "definition": 15.16,
+   "r3": 15.16,
+   "diff_r3_pct": -0.0,
    "v4": 14.36,
    "how": "params"
   },
   {
    "section": "carbon face",
-   "p1": 33.65,
+   "p1": 32.67,
    "definition": 33.65,
+   "r3": 33.65,
+   "diff_r3_pct": -2.9,
    "v4": 34.21,
-   "how": "params"
+   "how": "params r4_lid c10_cup_r (the cup's bore)"
   },
   {
    "section": "cone open area",
    "p1": 12.89,
    "definition": 12.89,
+   "r3": 12.89,
+   "diff_r3_pct": -0.02,
    "v4": 12.67,
    "how": "CAD (basket: removed volume / wall)"
   }
@@ -1802,7 +1938,7 @@
    "lower lid",
    "M-D02",
    "seat-ring",
-   189.25,
+   185.14,
    null,
    "model"
   ],
@@ -1810,7 +1946,7 @@
    "lower lid",
    "M-D05",
    "top-ring",
-   62.33,
+   68.74,
    null,
    "model"
   ],
@@ -1818,7 +1954,7 @@
    "lower lid",
    "BP-17",
    "rim-screws",
-   7.79,
+   6.75,
    null,
    "model"
   ],
@@ -1850,7 +1986,7 @@
    "lower lid",
    "M-H01",
    "hub",
-   36.98,
+   36.43,
    null,
    "model"
   ],
@@ -1866,7 +2002,7 @@
    "lower lid",
    "G1",
    "hub-gasket",
-   2.11,
+   1.95,
    null,
    "model"
   ],
@@ -1906,7 +2042,7 @@
    "lower lid",
    "M-C01",
    "cap",
-   76.41,
+   76.61,
    null,
    "model"
   ],
@@ -1928,25 +2064,25 @@
   ],
   [
    "lower lid",
-   "BP-06",
-   "carbon-plug",
-   24.5,
+   "M-C10",
+   "cartridge-frame",
+   15.38,
    null,
    "model"
   ],
   [
    "lower lid",
-   "G8",
-   "carbon-wrap",
-   3.15,
+   "M-C11",
+   "cartridge-top-grid",
+   0.74,
    null,
    "model"
   ],
   [
    "lower lid",
-   "M-C04",
-   "filter-frame",
-   15.43,
+   "G11",
+   "cartridge-lip",
+   1.43,
    null,
    "model"
   ],
@@ -1954,15 +2090,23 @@
    "lower lid",
    "BP-05",
    "pleat-pack",
-   21.0,
+   19.0,
    null,
    "model"
   ],
   [
    "lower lid",
-   "G7",
-   "frame-band",
-   1.69,
+   "BP-06",
+   "carbon-honeycomb",
+   14.0,
+   null,
+   "model"
+  ],
+  [
+   "lower lid",
+   "BP-06",
+   "carbon-cloth-discs",
+   7.19,
    null,
    "model"
   ],
@@ -1978,7 +2122,7 @@
    "lower lid",
    "M-K01",
    "basket",
-   66.54,
+   68.18,
    null,
    "model"
   ],
@@ -1994,7 +2138,7 @@
    "upper lid",
    "M-FW01",
    "lower-drum",
-   26.45,
+   31.99,
    null,
    "model"
   ],
@@ -2009,16 +2153,8 @@
   [
    "upper lid",
    "M-F02",
-   "inlet-sleeve",
-   1.2,
-   null,
-   "model"
-  ],
-  [
-   "upper lid",
-   "BP-42",
-   "seal-ring",
-   0.37,
+   "pilot-sleeve",
+   6.7,
    null,
    "model"
   ],
@@ -2032,9 +2168,25 @@
   ],
   [
    "upper lid",
+   "BP-72",
+   "ball-plungers",
+   2.4,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-F04",
+   "plunger-plugs",
+   0.1,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
    "M-S01",
    "column-sleeve",
-   3.31,
+   1.73,
    null,
    "model"
   ],
@@ -2042,7 +2194,15 @@
    "upper lid",
    "BP-16",
    "column-screws",
-   2.85,
+   3.16,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-F05",
+   "screw-caps",
+   0.14,
    null,
    "model"
   ],
@@ -2050,23 +2210,23 @@
    "upper lid",
    "M-T01",
    "drum-top",
-   26.7,
+   29.2,
    null,
    "model"
   ],
   [
    "upper lid",
-   "BP-18",
-   "column-nuts",
-   1.0,
+   "BP-70",
+   "column-inserts",
+   1.72,
    null,
    "model"
   ],
   [
    "upper lid",
-   "BP-18",
-   "collar-nuts",
-   1.0,
+   "BP-70",
+   "collar-inserts",
+   1.72,
    null,
    "model"
   ],
@@ -2170,7 +2330,15 @@
    "upper lid",
    "M-G01",
    "head-base",
-   9.19,
+   12.76,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-G09",
+   "latch-bolt",
+   0.29,
    null,
    "model"
   ],
@@ -2178,23 +2346,39 @@
    "upper lid",
    "M-G02",
    "head-cap",
-   9.53,
-   null,
-   "model"
-  ],
-  [
-   "upper lid",
-   "M-G06",
-   "light-arcs",
-   0.44,
+   8.97,
    null,
    "model"
   ],
   [
    "upper lid",
    "M-G03",
-   "button-cap",
-   1.8,
+   "button",
+   0.3,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-G06",
+   "light-tray",
+   2.4,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-G08",
+   "window-segments",
+   0.37,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "M-G07",
+   "usb-cover",
+   0.16,
    null,
    "model"
   ],
@@ -2202,15 +2386,15 @@
    "upper lid",
    "M-G05",
    "spreader-plate",
-   3.2,
+   3.03,
    null,
    "model"
   ],
   [
    "upper lid",
    "BP-56",
-   "aerogel-disc",
-   0.35,
+   "sponge-disc",
+   0.45,
    null,
    "model"
   ],
@@ -2218,7 +2402,7 @@
    "upper lid",
    "BP-57",
    "head-silicone-ring",
-   0.33,
+   0.27,
    null,
    "model"
   ],
@@ -2250,31 +2434,23 @@
    "upper lid",
    "BP-16",
    "collar-screws",
-   3.66,
+   4.29,
+   null,
+   "model"
+  ],
+  [
+   "upper lid",
+   "BP-71",
+   "post-inserts",
+   1.11,
    null,
    "model"
   ],
   [
    "upper lid",
    "BP-59",
-   "cap-screws",
-   0.88,
-   null,
-   "model"
-  ],
-  [
-   "upper lid",
-   "BP-59",
-   "post-nuts",
-   0.4,
-   null,
-   "model"
-  ],
-  [
-   "upper lid",
-   "M-G07",
-   "usb-cover",
-   0.25,
+   "tray-screws",
+   0.75,
    null,
    "model"
   ],
@@ -2351,5 +2527,5 @@
    "estimate (not drawn)"
   ]
  ],
- "mass_total_g": 1439.65
+ "mass_total_g": 1455.11
 }

@@ -1,81 +1,169 @@
-# P1 order guide (simplified build, brief 10.12)
+# P1 order guide (release r4, 1 December 2026)
 
-28 November 2026. Everything you upload is in `proto/order/`, one folder per order. Each part also has its order sheet beside its files (`*_order-sheet.md`) with the same text.
-**[unconfirmed]** = a field or option that the research (R1, R9) could not confirm on JLC's site: look for it on the form; if it is not there, write it in the remarks or ask by message.
+This page tells you what to order where, in which order, and what to check before you pay. Everything you upload is in
+`proto/order/`, one folder per supplier; every made part has its order sheet beside its files (`*_order-sheet.md`) with the
+same text as its row below. The bought parts are in `PURCHASE_LIST.md`. The checks before paying are in `../VERIFICATION.md`.
+**[unconfirmed]** = a field or option on JLC's forms that the research (R1, R9) could not confirm: look for it on the form; if it
+is not there, write it in the remarks or ask by message. (est.) = estimate. UNCONFIRMED = nobody has confirmed it.
+
+**Nothing of r4 has been built.** Every number here comes from the model and its checks (`../docs/r4/RELEASE_r4.md`), not
+from parts in hand. That is why the gates below exist: each one tests the cheapest thing first, before the expensive order.
 
 ## What is in the tree
 
-| Folder | What | Count |
-|---|---|---|
-| `JLCPCB/head_board/` | Gerber archive, JLC parts lists (BOM: **r4 list `_bom_jlc_r4.csv` to upload**, all 18 LEDs white; the released `_bom_jlc.csv` with amber and red is the alternative), placement file (CPL), full parts list for the MPN check | 5 files |
-| `JLCPCB/fan_board/` | the same for the fan board | 4 files |
-| `JLCPCB/SIMPLIFIED_BUILD.md` | what is placed, what plugs where, the board checklist | 1 |
-| `JLCCNC/` | 13 machined parts: STEP + drawing PDF + order sheet each | 39 files |
-| `JLC3DP/` | 12 printed parts: STEP + order sheet each (M-G06 and M-G07 can also be printed at home: see their sheets) | 24 files |
-| `sheet_metal/` | 10 laser-cut parts: DXF + drawing PDF + STEP + order sheet each | 40 files |
-| `glass_dome/` | the dome M-D01: drawing, DXF, quote request | 4 files |
-| `PURCHASE_LIST.md` | the bought parts (27 lines) | - |
+<!-- BEGIN tree (written by cad/p1/review/sync_order_tree.py) -->
+<!-- END tree -->
 
-Counted against `cad/p1/PART_LIST.md`: 25 made parts of the lid + 11 assembly aids + 2 boards = 38 (brief 10.14: the polycarbonate top ring became the printed head cap; the light arcs M-G06 and the USB-C cover M-G07 are new). **Every one has its files in the tree; none is missing.** Board archives are the released ones (SHA-256 equal to `SIMPLIFIED_BUILD.md` section 7). Not ordered and not copied: M-X04a/b coring jig (dropped by the review), the Hall and probe boards.
+## What changed since r3, in plain words
 
-## Order of actions
+- **No screw head shows anywhere.** The twelve rim screws now come from below (McMaster-Carr 92125A128) into blind threads in
+  the top ring, under the red pan silicone. The head has no screws on top: its cap twists on and is held by a small sliding
+  bolt that you push back with the 1.3 mm hex key through a pinhole in the cap's left side. The four drum screws sit under
+  four small black caps (M-F05, new part).
+- **No nuts in printed parts.** Every thread in nylon is a brass heat-set insert, pressed in with a soldering iron (see
+  "Heat-set inserts" below). The screw kits and nuts are gone from the purchase list; every screw is one McMaster-Carr part
+  number, with two stated exceptions (purchase lines 6a to 6c).
+- **A stiffer twist-lock.** The hub (M-H01) has three solid blocks with 3 mm lugs; the drum (M-FW01) has three closed claws;
+  three ball spring plungers (McMaster-Carr 85015A46) give the click; a new turned aluminium pilot sleeve (M-F02) centres the
+  drum. The printed inlet sleeve is gone.
+- **Glass-free filter in a replaceable cartridge.** The aluminium filter frame M-C04 is gone. A printed frame M-C10 with a
+  top grid M-C11 holds the pleated media (cut from a Filtrete MPR 1900 furnace filter: polypropylene, no glass fibre) and a
+  honeycomb carbon disc. You make three cartridges (`../guide/FILTER_CARTRIDGE.md`). The basket M-K01 has a hook band for
+  your fingernail; the cap M-C01 has a lead-in on its chimney.
+- **The light is a lit chamfer.** The old light arcs are gone. A white light tray M-G06 and three white window segments M-G08
+  (home prints in white PETG) form the lit edge; all eighteen LEDs on the head board are white (new parts list, no new board).
+  **The head board is ordered with white solder mask.**
+- **The button** M-G03 is a soft black TPU insert (home print, or JLC3DP if a flexible material is offered). **The USB-C
+  cover** M-G07 is reshaped. The head base M-G01 and cap M-G02 are new designs; two head bases are ordered (one spare).
+- **New small parts:** plunger plugs M-F04, screw caps M-F05, latch bolt M-G09, practice block M-X10 (for practising the
+  inserts), lip template M-X08 and potting stand M-X09 (home prints for the cartridge). The disc guide M-X01 is now a home
+  print. The carbon coring jig M-X04a/b is gone (the honeycomb comes cut).
+- **What hiding the twelve rim heads costs on P1** (brief 10.30 item 5): about USD 70 to 100 (est.) more on the two rim rings
+  (threads in bosses, countersinks from below, the tighter pair of screw circles).
+- **Re-order only r4 parts.** Column "Rev" says which files changed: r4 files end in `_r4`. If you ordered anything of r3, it
+  is not usable for the r4 parts.
 
-1. **Day 1:** send the dome quote request (`glass_dome/P1_glass_dome_RFQ.md`). Buy purchase lines 1 (motor), 2 (battery), 3 and 3b (cables).
-2. **When the cables arrive:** beep the six-wire cable (pin order). Then do the board checks below and order the boards.
-3. **Now, no gate:** the printed parts except the wheel, and the sheet parts. The machined parts without a gate (M-C04, M-K01, M-FW05, M-S01, M-S02).
-4. **When the motor arrives:** ruler check O-1 (below), then M-T02 hat, M-FW03 hub cup, M-FW02 wheel.
-5. **When a glass factory confirms the dome section in writing:** M-D02, M-D05, M-H01, M-H02, M-C01, M-C02.
+## Order of actions and the gates
 
-Spares are already in the quantities (2 of most parts, 1 of the assembly aids).
+1. **Day 1 (no gate):**
+   - Send the glass dome quote request (`glass_dome/P1_glass_dome_RFQ.md`), if not already sent.
+   - Buy purchase lines **1** (two Flash 2004 motors; or line **1b**, the four-pack, only if you accept its checks), **2**
+     (battery), **3** and **3b** (cables).
+   - Send the two sample requests: **18b** (product-grade filter media) and **19b** (honeycomb carbon discs dia 64.0 x 15.5).
+   - Open every McMaster-Carr page of the purchase list (lines 5a to 5k, 8) and compare it with the line (VERIFICATION.md,
+     list A); then order them in one McMaster-Carr order, with the Accu / Aspen lines 6a to 6c. Buy the rest of the purchase
+     list (silicone, filter, carbon pad, sealants, filament, the hex key set and the iron if you need them).
+2. **Gate C, the cable (when lines 3 and 3b arrive):** beep the six-wire cable with the meter (VERIFICATION.md, list C). Then do
+   the board checks of section 5 and order the two boards. The head board: **white solder mask**, black print, the **r4 parts
+   list** `JLCPCB/head_board/P1_M-E01_head-board_bom_jlc_r4.csv`.
+3. **Gate L, the light (a day after the PETG arrives):** print the light tray M-G06 and the three window segments M-G08 at home
+   and do the phone-torch bench test of `../docs/r4/R4_head_light_port.md` section A6 (a foil-covered phone torch with a 1.5 mm
+   hole stands in for one LED; look for points of light, glow lines and leaks). The head cap M-G02 is ordered only after this
+   test, because its window slots and shadow lines are what the test judges (brief 10.31 item 8). Step 4 of that test puts a
+   cap over the tray: before the real cap exists, use a home print of `JLC3DP/P1_M-G02_head-cap_r4.step` in black filament
+   (UNCONFIRMED that the definition means this; the lead is asked).
+4. **Gate P, the plunger page:** open the McMaster page of the ball plunger 85015A46 and read its force, travel, body length
+   and which end has the slot (VERIFICATION.md, list A). Only then pay for the printed parts: the drum's plunger holes are drawn
+   for it.
+5. **Printed parts (JLC3DP), after gates L and P:** every part in `JLC3DP/` except the wheel M-FW02 (gate M). Section 2.
+6. **Machined and sheet parts without a gate, now:** basket M-K01, clamp ring M-FW05, column sleeves M-S01, floor spacers M-S02,
+   pilot sleeve M-F02, and every sheet part. Sections 3 and 4.
+7. **Gate M, the motor (when the motors arrive):** ruler checks (VERIFICATION.md, list B). Flash 2004: two **opposite** base
+   holes 12 mm apart centre to centre (a square pattern of 12 mm sides: stop and tell the lead); the two bell-face holes about
+   5 mm apart. Four-pack (line 1b): all three checks of brief 10.25. Then order the hat M-T02, the hub cup M-FW03 and the wheel
+   M-FW02.
+8. **Gate G, the glass (when a glass factory confirms the dome's section in writing):** seat ring M-D02, top ring M-D05, hub
+   M-H01, clamp nut M-H02, cap M-C01, nozzle ring M-C02. These are the expensive parts that the dome's shape decides.
+
+Spares are in the quantities (2 of most parts; see each row). Nothing is ordered twice by mistake if you upload only the files
+named in the rows.
+
+## Heat-set inserts and the soldering iron
+
+Threads in the printed nylon parts are small brass inserts (McMaster-Carr 94459A130 for M3, 94459A120 for M2) that you press
+into a printed hole with a hot soldering iron: the brass melts the nylon round its knurl and locks in when it cools. This is the
+one tool added in r4 (brief 10.18 item 3). You need a plain 40 W iron whose tip socket takes a 1/4 in (6.35 mm) shank and the
+two McMaster-Carr insert tips **92160A227 (M3)** and **92160A311 (M2)** (purchase lines 5j, 5k). If you have no iron: line 31
+(an iron), or its alternate (an iron kit with its own insert tips; then you do not buy 5j and 5k). Practise first on the two
+practice blocks M-X10 (ordered with the printed parts; four extra inserts of each size are counted in the packs). The guide's
+steps I0 to I3 say how (`../guide/ASSEMBLY.md`). No soldering of wires anywhere.
+
+## Home printing (your FDM printer)
+
+| Part | Material | Purchase line | Notes |
+|---|---|---|---|
+| Light tray M-G06 (1 + 1 spare) | plain white PETG, opaque | 30 | not PLA (the head reaches about 64 C); floor sheet on the bed, no supports; its order sheet has the settings |
+| Window segments M-G08 (3 + 3 spare) | plain white PETG | 30 | lying on the long flat inner face; ten-minute prints: the evenness is tuned with them (brief 10.35 item 3) |
+| Button M-G03 (3: one of each pad length) | black TPU 95A | 29 | home print is the first way; JLC3DP only if it offers a flexible material with an even matt face (brief 10.31 item 3) |
+| USB-C cover M-G07 (3) | black TPU 95A | 29 | or order it from JLC3DP in FDM TPU 95A (its row) |
+| Disc guide M-X01, lip template M-X08, potting stand M-X09 | any filament (PLA or PETG) | 29 or 30 | the cartridge's tools (`../guide/FILTER_CARTRIDGE.md`) |
+| **Not at home:** cartridge frame M-C10 and top grid M-C11 | MJF PA12 natural grey, from JLC3DP | - | PLA and PETG soften below 80 C, ABS and ASA at about 95 to 100 C; the cartridge sees about 104 C (R4_cartridge 7) |
+
+The STEP files of the home prints are in `home_print/`, each with its order sheet (settings, orientation, fit).
+
+## Questions to send with the quotes (answers in writing)
+
+Each is a wall or a tolerance under the process rule or at its edge that a ruling accepted on condition that the shop confirms
+it (brief 10.45 item 5 lists them). The same text is in the part's remarks.
+
+**JLCCNC (machining):**
+1. **Cap M-C01: the roof over the cartridge is 0.60 mm** (a turned ledge 0.65 wide, r 68.55 to 69.2): can you turn it? (brief 10.41)
+2. Seat ring M-D02: web 1.2 over dia 329; two walls 1.2 x 8.48 high with twelve pockets 5.3 wide: can you hold them?
+3. Top ring M-D05: least wall 0.80 round each blind M3 thread; thread milled or bottoming tap (no taper or plug taps).
+4. Seat ring and top ring: both screw circles dia 296.30 +-0.05 (a pair; if not held, measure both and send the values).
+5. Hub M-H01: lugs 3.00 +-0.05; register dia 72.50 0/-0.05; can you thread-mill M87.6 x 1.5 (also the nut M-H02)?
+6. Pilot sleeve M-F02: walls 0.80; fit on the hub's register 0.05 to 0.10 mm radial: what do you hold (brief 10.32 item 2)?
+7. Do you tap M2 (hub cup M-FW03)? If not, do not order M-FW03 and tell the lead.
+8. Do you mask threads and fits during anodising? Do you supply a dimensional report, at what price?
+
+**JLC3DP (printing):**
+1. **Head cap M-G02: skins of 0.80 mm outside the four pockets and the bolt's slot, and two lips of 0.55 mm above and below the lit
+   band** (brief 10.31 item 1, 10.45 item 4): can you print them in MJF PA12?
+2. Head base M-G01: a 0.75 mm band over the USB-C socket and 0.82 mm of nylon beside the M2 insert holes (brief 10.31 items 6, 9).
+3. Lower drum M-FW01: one place of the bellmouth 0.95 mm (MJF rule 1.0; brief 10.45 item 4); keep the crush ribs in the holes.
+4. Is natural (undyed) grey PA12 offered (cartridge frame M-C10, grid M-C11)? Is a flexible material offered for the button M-G03?
 
 ## 1. Every made part
 
-| No. | Name | Service | Process | Material | Colour | Finish | Qty | Files (in `proto/order/`) | Remarks to paste |
-|---|---|---|---|---|---|---|---|---|---|
-| M-E01 | Head board, assembled | JLCPCB | 4-layer PCB + assembly, both sides | FR-4 TG155, 1.0 mm | **white mask, black print** (round r4, brief 10.31 item 7) | ENIG | 5 bare, 2 assembled | `JLCPCB/head_board/` (zip, **bom_jlc_r4**, cpl_jlc) | none needed; answer JLC's engineer emails quickly |
-| M-E02 | Fan board, assembled | JLCPCB | 4-layer PCB + assembly, both sides | FR-4 TG170 (or highest), 1.0 mm | any | ENIG | 5 bare, 2 assembled | `JLCPCB/fan_board/` (zip, bom_jlc, cpl_jlc) | none needed |
-| M-D01 | Glass dome dia 281, 3.0 or 3.2 mm tempered, hole 92.0 | pan-lid glass factory | factory mould, tempered | soda-lime glass | clear | edge ground | 5 samples | `glass_dome/` (PDF, DXF, request text) | the request text in `P1_glass_dome_request.txt` |
-| M-C01 | Cartridge cap with chimney, 3 ears, 3 plug stops, cord groove, 3 keys, engraved marks and LOCK | JLCCNC | CNC turning and milling, four set-ups | aluminium 6061-T6 bar dia 155 x 40 (or plate) | black | Type II anodise, NO bead blasting | 2 | `JLCCNC/P1_M-C01_cap_r2.step`, `JLCCNC/P1_M-C01_cap_r2.pdf` | Anodise only (Type II), NO bead blasting. Please do not blast: thin walls and small threads. Colour: black. Coating 8 to 15 um. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at tap-drill size in the STEP). **Gate: dome confirmed first.** |
-| M-C02 | Nozzle ring 2.0 mm, acetal, 12 ribs | JLCCNC | CNC turning and milling (plastic) | acetal copolymer POM-C | black (or natural) | as machined | 2 | `JLCCNC/P1_M-C02_nozzle-ring_r2.step`, `JLCCNC/P1_M-C02_nozzle-ring_r2.pdf` | Material POM-C (acetal copolymer). Rib height above the lip crest 2.00 +-0.05 on all 12 ribs: please include it in an inspection report if you offer one. Thin section, intended: the lip's root is 1.13 mm thick (the nose tip thinner); the nose is the nozzle's exit edge: machine it as drawn, do not thicken it, confirm you can hold it. Untoleranced sizes ISO 2768-m. **Gate: dome confirmed first.** |
-| M-C04 | Filter frame with comb bars | JLCCNC | CNC turning and milling | aluminium 6061-T6 | clear | Type II anodise, NO bead blasting | 4 | `JLCCNC/P1_M-C04_filter-frame_r2.step`, `JLCCNC/P1_M-C04_filter-frame_r2.pdf` | Anodise only (Type II), NO bead blasting. Please do not blast: thin walls and small threads. Colour: clear. Coating 8 to 15 um. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at tap-drill size in the STEP). |
-| M-D02 | Seat ring: web 1.2, gland wall, 12 x M3 tapped through | JLCCNC | CNC milling, two set-ups | aluminium 6061-T651 plate 340 x 340 x 12 | clear | Type II anodise, NO bead blasting | 2 | `JLCCNC/P1_M-D02_seat-ring_r2.step`, `JLCCNC/P1_M-D02_seat-ring_r2.pdf` | Anodise only (Type II), NO bead blasting. Please do not blast: thin walls and small threads. Colour: clear. Coating 8 to 15 um. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at tap-drill size in the STEP). 12 x M3-6H tapped THRU: please mask or chase after anodising. Web 1.2 over dia 329: please confirm before machining. Underside flat within 0.3 when pressed down (ISO 10579-NR). **Gate: dome confirmed first.** |
-| M-D05 | Top ring: bore dia 278.0, 12 countersinks | JLCCNC | CNC milling | aluminium 6061-T651 plate | clear | Type II anodise, NO bead blasting | 2 | `JLCCNC/P1_M-D05_top-ring_r2.step`, `JLCCNC/P1_M-D05_top-ring_r2.pdf` | Anodise only (Type II), NO bead blasting. Please do not blast: thin walls and small threads. Colour: clear. Coating 8 to 15 um. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at tap-drill size in the STEP). **Gate: dome confirmed first.** |
-| M-FW03 | Hub cup: bore 1.50 H7, flange with 3 x M2 through | JLCCNC | CNC turning and milling | aluminium 6061-T6 bar dia 40 | black | Type II anodise, NO bead blasting; bore and threads masked | 2 | `JLCCNC/P1_M-FW03_hub-cup_r2.step`, `JLCCNC/P1_M-FW03_hub-cup_r2.pdf` | Anodise only (Type II), NO bead blasting. Please do not blast: thin walls and small threads. Colour: black. Coating 8 to 15 um. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at tap-drill size in the STEP). Black so that no bright metal shows through the exhaust seam (drawing issue B, 29 Nov 2026). The recess dia 9 x 0.3 in the floor's top reaches the bore (no thin collar): the H7 length is the 0.9 of floor under it. Webs of 0.65 between the bore and the two dia 2.2 holes are intended (motor maker's screw spacing 5.0 and shaft 1.5). Mask the dia 1.50 H7 bore and the M2 threads. M2 tapping is required: if JLCCNC does not offer M2, do not order this part and tell the lead (an M2 nut does not fit under the flange: its flat meets the cup wall at r 15.0) [REVIEW R-6]. **Gate: O-1, and JLCCNC says yes to M2 tapping (O-5).** |
-| M-FW05 | Wheel clamp ring with 3 solid pins and 3 countersinks | JLCCNC | CNC milling | aluminium 6061-T6 plate 2 mm or bar | black | Type II anodise, NO bead blasting | 2 | `JLCCNC/P1_M-FW05_clamp-ring_r2.step`, `JLCCNC/P1_M-FW05_clamp-ring_r2.pdf` | Anodise only (Type II), NO bead blasting. Please do not blast: thin walls and small threads. Colour: black. Coating 8 to 15 um. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at tap-drill size in the STEP). Bore dia 28.4. The countersinks leave a 0.3 land to the outside edge: intended, please do not change (drawing issue B, 29 Nov 2026). |
-| M-H01 | Hub: flange with 3 lugs, sleeve with the M87.6 x 1.5 thread, 12 lock notches | JLCCNC | CNC turning and milling (thread milled) | aluminium 6061-T6 bar | black | Type II anodise, NO bead blasting | 2 | `JLCCNC/P1_M-H01_hub_r2.step`, `JLCCNC/P1_M-H01_hub_r2.pdf` | Anodise only (Type II), NO bead blasting. Please do not blast: thin walls and small threads. Colour: black. Coating 8 to 15 um. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at tap-drill size in the STEP). Custom thread M87.6 x 1.5 external 6g, pitch diameter reduced by 0.10 before anodising (see drawing); please confirm you can thread-mill it. Fitted pair with M-H02: the nut must run on by hand over the full thread after anodising. **Gate: dome confirmed first.** |
-| M-H02 | Clamp nut: M87.6 x 1.5 internal, 3 L-slots, 3 lumps M3, 6 posts | JLCCNC | CNC turning, milling from below, keyseat cutter | aluminium 6061-T6 bar | black | Type II anodise, NO bead blasting | 2 | `JLCCNC/P1_M-H02_clamp-nut_r2.step`, `JLCCNC/P1_M-H02_clamp-nut_r2.pdf` | Anodise only (Type II), NO bead blasting. Please do not blast: thin walls and small threads. Colour: black. Coating 8 to 15 um. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at tap-drill size in the STEP). Custom thread M87.6 x 1.5 internal 6H plus 0.10 (see drawing). The three L-slots are cut with a dia 6 x 1.6 keyseat cutter through the entry legs: please confirm. 3 x M3-6H in the lumps from below, to the depth drawn. **Gate: dome confirmed first.** |
-| M-K01 | Basket: cone with 116 slots, bead arcs, key notches | JLCCNC | CNC turning, slots milled from above | aluminium 6061-T6 | clear | Type II anodise, NO bead blasting | 2 | `JLCCNC/P1_M-K01_basket_r2.step`, `JLCCNC/P1_M-K01_basket_r2.pdf` | Anodise only (Type II), NO bead blasting. Please do not blast: thin walls and small threads. Colour: clear. Coating 8 to 15 um. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at tap-drill size in the STEP). |
-| M-S01 | Column sleeve dia 5.0 x 9.0, bore 3.2 | JLCCNC | CNC turning | stainless steel SUS304 (A2) | metal | none (as machined) | 6 | `JLCCNC/P1_M-S01_column-sleeve_r2.step`, `JLCCNC/P1_M-S01_column-sleeve_r2.pdf` | Stainless steel SUS304, no finish (as machined, clean, deburred; no plating, no blasting). Untoleranced sizes ISO 2768-m; length +-0.05 as drawn. Plain bore, no thread. |
-| M-S02 | Head-floor spacer dia 5.0 x 2.95, bore 3.2 | JLCCNC | CNC turning | stainless steel SUS304 (A2) | metal | none (as machined) | 6 | `JLCCNC/P1_M-S02_floor-spacer_r2.step`, `JLCCNC/P1_M-S02_floor-spacer_r2.pdf` | Stainless steel SUS304, no finish (as machined, clean, deburred; no plating, no blasting). Untoleranced sizes ISO 2768-m; length +-0.05 as drawn. Plain bore, no thread. |
-| M-T02 | Hat: motor pocket, 3 posts M3 blind, lead slot (one file, published motor height) | JLCCNC | CNC turning and milling | aluminium 6061-T6 bar dia 55 | black | Type II anodise, NO bead blasting; seat, post tops and threads masked | 2 | `JLCCNC/P1_M-T02_hat_r2.step`, `JLCCNC/P1_M-T02_hat_r2.pdf` | Anodise only (Type II), NO bead blasting. Please do not blast: thin walls and small threads. Colour: black. Coating 8 to 15 um. Untoleranced sizes ISO 2768-m; every thread is stated on the 2D drawing (tapped holes are modelled at tap-drill size in the STEP). Mask before anodising: motor seat, post tops, all threads. 3 x M3-6H BLIND: tap drill 2.5 flat-bottomed 4.2 deep, full thread 3.7 deep; 0.9 of metal must stay under the hole (do not drill through the flange) (drawing issue B, 29 Nov 2026). **Gate: motor in hand, ruler check O-1.** |
-| M-F02 | Inlet sleeve (fresh-air seal carrier) | JLC3DP | MJF | PA12 | black | as printed | 3 | `JLC3DP/P1_M-F02_inlet-sleeve_r2.step` | MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. |
-| M-FW01 | Lower drum: skirt, deck, bellmouth, hooks, seat ribs, guard recess, 3 snap hooks, 4 column stubs | JLC3DP | MJF | PA12 | black | as printed | 2 | `JLC3DP/P1_M-FW01_lower-drum_r2.step` | MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. |
-| M-FW02 | Fan wheel: 11 backward-curved blades with shroud | JLC3DP | MJF | PA12 | black | as printed (printed on its back plate) | 2 | `JLC3DP/P1_M-FW02_wheel_r2.step` | MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. Print standing on its back plate. Thin blades 1.2: please do not remove or thicken. **Gate: order with M-FW03 (O-1).** |
-| M-G01 | Head base: floor with kidney slots, pocket ribs and stops for the pack, 4 posts with M2 nut slots, a low lip inside the cap's skirt, the USB-C port's inner surround; its rounded foot is the only part of it seen | JLC3DP | MJF | PA12 | black | as printed | 2 | `JLC3DP/P1_M-G01_head-base_r2.step` | MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. |
-| M-G02 | Head cap: the whole visible head (top with 18 light slits, side wall, rounded top edge, USB-C opening), 4 bosses on the board, 3 pockets for the light arcs | JLC3DP | MJF | PA12 | black | as printed | 2 | `JLC3DP/P1_M-G02_head-cap_r2.step` | MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. The 18 slits are 1.2 wide through a 1.0 web: please keep them open (no powder left in them). The top face and the rounded edge are the product's face: please orient the part so that they are not the down-skin, if you can. |
-| M-G03 | Button cap with 3 tabs | JLC3DP | MJF | PA12 | black | as printed | 3 | `JLC3DP/P1_M-G03_button-cap_r2.step` | MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. |
-| M-G06 | Light arcs (diffusers under the light slits), three identical arcs 3.5 wide x 0.85 thick | JLC3DP | SLA resin (or print at home in PETG, below) | translucent resin, e.g. JLC3DP's clear or translucent photopolymer (as used before) | translucent / natural, NOT painted | as printed; sand the top face lightly (P400) if it comes glossy | 6 (3 used, 3 spare) | `JLC3DP/P1_M-G06_light-arcs_r2.step` | Quantity 6 of this one arc (3 per lid). Translucent resin, matte or lightly sanded top face. Thin part: 0.45 over each of the six LED windows, 0.85 elsewhere; please keep the windows and the cut corner. Support marks on the underside only (the face with the two feet). |
-| M-G07 | USB-C cover: a soft plug for the port, flush with the head's side, with a strap and a toggle bar that keep it tethered inside the head | JLC3DP | FDM TPU 95A (or print at home, below) | TPU 95A flexible filament | black | as printed | 3 (1 used, 2 spare) | `JLC3DP/P1_M-G07_usb-cover_r2.step` | FDM TPU 95A, black. Print flat as the file lies: stopper, strap and bar all on the bed, the face that shows outward on top; no supports. The strap is 0.45 thick ON PURPOSE (it lies under a USB-C plug in the opening): please print it as two or three layers, do not thicken it. Stopper 1.95, toggle bar 1.2. |
-| M-G06 | Light arcs (diffusers under the light slits), three identical arcs 3.5 wide x 0.85 thick | JLC3DP | SLA resin (or print at home in PETG, below) | translucent resin, e.g. JLC3DP's clear or translucent photopolymer (as used before) | translucent / natural, NOT painted | as printed; sand the top face lightly (P400) if it comes glossy | 6 (3 used, 3 spare) | `JLC3DP/P1_M-G06_light-arcs_r2.step` | Quantity 6 of this one arc (3 per lid). Translucent resin, matte or lightly sanded top face. Thin part: 0.45 over each of the six LED windows, 0.85 elsewhere; please keep the windows and the cut corner. Support marks on the underside only (the face with the two feet). |
-| M-G07 | USB-C cover: a soft plug for the port, flush with the head's side, with a strap and a toggle bar that keep it tethered inside the head | JLC3DP | FDM TPU 95A (or print at home, below) | TPU 95A flexible filament | black | as printed | 3 (1 used, 2 spare) | `JLC3DP/P1_M-G07_usb-cover_r2.step` | FDM TPU 95A, black. Print flat as the file lies: stopper, strap and bar all on the bed, the face that shows outward on top; no supports. The strap is 0.45 thick ON PURPOSE (it lies under a USB-C plug in the opening): please print it as two or three layers, do not thicken it. Stopper 1.95, toggle bar 1.2. |
-| M-T01 | Drum top with the neck, a clean collar ring with two lobes holding 4 nuts in closed slots, column heads, pilasters; engraved LOCK and arrow | JLC3DP | MJF | PA12 | black | as printed | 2 | `JLC3DP/P1_M-T01_drum-top_r2.step` | MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. The four collar nut slots are entered from inside the neck's bore and are closed below and outside on purpose; LOCK and the arrow are engraved 0.45 deep with 0.8 strokes: please keep them. |
-| M-X02a | Pleating press, female comb (assembly aid) | JLC3DP | MJF | PA12 | black | as printed | 1 | `JLC3DP/P1_M-X02a_press-female_r2.step` | MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. |
-| M-X02b | Pleating press, male comb (assembly aid) | JLC3DP | MJF | PA12 | black | as printed | 1 | `JLC3DP/P1_M-X02b_press-male_r2.step` | MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. |
-| M-X02c | Pleating press, holding comb (assembly aid) | JLC3DP | MJF | PA12 | black | as printed | 1 | `JLC3DP/P1_M-X02c_press-holding-comb_r2.step` | MJF PA12 (PA12-HP or PA12S-HP), colour black (dyed), standard finish as printed (no polishing, no painting). Keep every hole and slot open as modelled; do not add drain holes; do not fill small gaps. |
-| M-F01 | Inlet guard dia 73.3 x 0.5 with 511 holes dia 2.4 | JLCCNC sheet | laser cut | stainless 304, 0.5 mm | metal | deburred | 3 | `sheet_metal/P1_M-F01_inlet-guard_r2.dxf`, `sheet_metal/P1_M-F01_inlet-guard_r2.pdf`, `sheet_metal/P1_M-F01_inlet-guard_r2.step` | Laser cut to +-0.1, deburr all edges. Flat part, no countersinks, no bends. Material and thickness as listed. |
-| M-G05 | Spreader plate: a strip 34.8 wide of a dia 73.6 disc, 0.5 thick, with two end-stop notches | JLCCNC sheet | laser cut | aluminium 5052, 0.5 mm | bright | deburred | 2 | `sheet_metal/P1_M-G05_spreader-plate_r2.dxf`, `sheet_metal/P1_M-G05_spreader-plate_r2.pdf` | Laser cut to +-0.1, deburr all edges. Flat part, no countersinks, no bends. Material and thickness as listed. |
-| M-X01 | Filter-disc cutting guide dia 138 (assembly aid) | JLCCNC sheet | laser cut | aluminium 5052, 1.5 mm | metal | deburred | 1 | `sheet_metal/P1_M-X01_disc-guide_r2.dxf`, `sheet_metal/P1_M-X01_disc-guide_r2.pdf`, `sheet_metal/P1_M-X01_disc-guide_r2.step` | Laser cut to +-0.1, deburr all edges. Flat part, no countersinks, no bends. Material and thickness as listed. |
-| M-X03A | Template A (pan silicone S1) (assembly aid) | JLCCNC sheet | laser cut | aluminium 5052, 1.5 mm | metal | deburred | 1 | `sheet_metal/P1_M-X03A_template-A_r2.dxf`, `sheet_metal/P1_M-X03A_template-A_r2.pdf`, `sheet_metal/P1_M-X03A_template-A_r2.step` | Laser cut to +-0.1, deburr all edges. Flat part, no countersinks, no bends. Material and thickness as listed. |
-| M-X03B | Template B (seat gasket S2 and its shim ring) (assembly aid) | JLCCNC sheet | laser cut | aluminium 5052, 1.5 mm | metal | deburred | 1 | `sheet_metal/P1_M-X03B_template-B_r2.dxf`, `sheet_metal/P1_M-X03B_template-B_r2.pdf`, `sheet_metal/P1_M-X03B_template-B_r2.step` | Laser cut to +-0.1, deburr all edges. Flat part, no countersinks, no bends. Material and thickness as listed. |
-| M-X03C | Template C (hub gasket G1) (assembly aid) | JLCCNC sheet | laser cut | aluminium 5052, 1.5 mm | metal | deburred | 1 | `sheet_metal/P1_M-X03C_template-C_r2.dxf`, `sheet_metal/P1_M-X03C_template-C_r2.pdf`, `sheet_metal/P1_M-X03C_template-C_r2.step` | Laser cut to +-0.1, deburr all edges. Flat part, no countersinks, no bends. Material and thickness as listed. |
-| M-X03D | Template D (nut gasket G2) (assembly aid) | JLCCNC sheet | laser cut | aluminium 5052, 1.5 mm | metal | deburred | 1 | `sheet_metal/P1_M-X03D_template-D_r2.dxf`, `sheet_metal/P1_M-X03D_template-D_r2.pdf`, `sheet_metal/P1_M-X03D_template-D_r2.step` | Laser cut to +-0.1, deburr all edges. Flat part, no countersinks, no bends. Material and thickness as listed. |
-| M-X03E | Template E (mesh sleeve development) (assembly aid) | JLCCNC sheet | laser cut | aluminium 5052, 1.5 mm | metal | deburred | 1 | `sheet_metal/P1_M-X03E_template-E_r2.dxf`, `sheet_metal/P1_M-X03E_template-E_r2.pdf`, `sheet_metal/P1_M-X03E_template-E_r2.step` | Laser cut to +-0.1, deburr all edges. Flat part, no countersinks, no bends. Material and thickness as listed. |
-| M-X06a | Hub spanner (assembly aid) | JLCCNC sheet | laser cut | stainless 304, 2.0 mm | metal | deburred | 1 | `sheet_metal/P1_M-X06a_hub-spanner_r2.dxf`, `sheet_metal/P1_M-X06a_hub-spanner_r2.pdf`, `sheet_metal/P1_M-X06a_hub-spanner_r2.step` | Laser cut to +-0.1, deburr all edges. Flat part, no countersinks, no bends. Material and thickness as listed. |
-| M-X06b | Nut key (one bend 50 deg) (assembly aid) | JLCCNC sheet | laser cut, one bend | stainless 304, 2.0 mm | metal | deburred | 1 | `sheet_metal/P1_M-X06b_nut-key_r2.dxf`, `sheet_metal/P1_M-X06b_nut-key_r2.pdf`, `sheet_metal/P1_M-X06b_nut-key_r2.step` | Laser cut to +-0.1, deburr all edges. Flat part, no countersinks, no bends, except M-X06b: one bend of 50 deg at the disc's edge, inside radius 2.0 (please bend it; we have no vice). Material and thickness as listed. |
+<!-- BEGIN parts table (written by cad/p1/review/sync_order_tree.py) -->
+<!-- END parts table -->
 
-Made parts by service: JLCPCB 2 boards (2 assembled of each); JLCCNC machining 13 parts, 36 pieces; JLC3DP 12 parts, 28 pieces; JLCCNC sheet 10 parts, 13 pieces; glass factory 1 part, 5 samples.
+## 2. Printed parts (JLC3DP)
 
-## 2. Boards (JLCPCB): the checklist of `SIMPLIFIED_BUILD.md` section 6
+1. jlc3dp.com, 3D printing quote; upload the STEP files from `JLC3DP/`.
+2. Every part except M-G07: technology **MJF**; material **PA12-HP** (or PA12S-HP, offered in black [R1 1.2, web]); colour
+   **black** (dyed) [unconfirmed]; finish standard, as printed; quantity from the table. **Exception: the cartridge frame M-C10
+   and its grid M-C11 in natural (undyed) grey**, not dyed: they sit in the air path over the food (brief 10.29 item 10).
+3. **M-G07 USB-C cover:** technology **FDM**, **TPU 95A** black, quantity 3 (or print it at home). The button M-G03 is a home
+   print (folder `home_print/`) unless JLC3DP offers a flexible material.
+4. Paste each part's remarks into the remarks field [unconfirmed that the field exists; if not, send them by message after
+   ordering]. Small parts (plugs M-F04, caps M-F05, bolt M-G09): one file holds one piece; set the quantity.
+5. The wheel M-FW02 waits for gate M. The head cap M-G02 waits for gate L. Everything waits for gate P.
+
+## 3. Machined parts (JLCCNC)
+
+1. jlccnc.com, CNC machining quote; upload each part's STEP from `JLCCNC/` and its drawing PDF as the 2D drawing [R9: a 2D
+   drawing is required for threads and tolerances; **the upload button was not seen: unconfirmed**]. The drawings carry the
+   r4 title block (release r4, drawing issue C for the changed parts).
+2. Material: aluminium 6061 (all metal parts except M-S01, M-S02), stainless SUS304 (M-S01, M-S02), POM (M-C02) [R9 1]. Write
+   "POM-C (acetal copolymer)" in the remarks.
+3. Threads: tick the threads option for every part whose drawing lists a thread: M-D05 (12 blind M3), M-H01 and M-H02 (M87.6 x
+   1.5), M-H02 (3 x M3), M-T02 (3 x M3), M-FW03 (M2). **M-D02 has no threads in r4.**
+4. Finish: anodising Type II, colour from the table. **Anodising adds bead blasting by default (mesh 120): the remarks say NO
+   bead blasting** [R9 0.2]. M-S01, M-S02, M-C02: no finish.
+5. Tolerance: untoleranced = ISO 2768-m; the tight ones are on the drawings and in the remarks.
+6. Paste the remarks, and send the questions above.
+
+## 4. Sheet parts (JLCCNC sheet metal)
+
+1. jlccnc.com, sheet metal quote; upload the DXF from `sheet_metal/` (the STEP is there if the form asks for 3D).
+2. Material and thickness from the table: aluminium 5052 0.5 mm (M-G05), 1.5 mm (templates M-X03A to E); stainless 304 0.5 mm
+   (M-F01), 2.0 mm (M-X06a, M-X06b). That 1.5 and 2.0 are offered steps is **unconfirmed** [R1 8 item 14].
+3. Laser cut, +-0.1; deburring [unconfirmed option: write it in the remarks]. M-X06b nut key has one 50 deg bend: ask JLCCNC to
+   bend it (you have no vice).
+4. Paste the remarks.
+
+## 5. Boards (JLCPCB): the checklist of `SIMPLIFIED_BUILD.md` section 6
 
 **Before you pay (each one stops the order if it fails):**
 1. Beep the six-wire cable Molex 0151340601 with the meter, cavity 1 to cavity 1 ... 6 to 6. If 1 beeps to 6 it is the reversed kind: re-pin plug B with a needle (`SIMPLIFIED_BUILD.md` section 5). The boards stay as they are.
@@ -104,76 +192,12 @@ Fees seen in R1 (re-check): Standard two-sided set-up about USD 51; about USD 3 
 
 **On arrival:** count 2 assembled + 3 bare of each; by eye, no part on the bare pads listed above; LEDs and U1 as in the preview; nothing cracked. Do not power the boards before the firmware exists (see `VERIFICATION.md`).
 
-## 3. Printed parts (JLC3DP)
-
-1. jlc3dp.com, 3D printing quote; upload the 12 STEP files from `JLC3DP/`.
-2. For each part except M-G06 and M-G07: technology **MJF**; material **PA12-HP** (or PA12S-HP, offered in black [R1 1.2, web]); colour **black** (dyed PA12-HP black [unconfirmed]); finish standard / as printed; quantity from the table.
-3. Paste the part's remarks into the remarks or notes field [unconfirmed that the field exists; if not, send them by message after ordering].
-4. Parts fit the MJF build of 370 x 276 x 360 mm [R1, web]; the pleating-press combs M-X02a/b are the largest.
-5. **M-G06 light arcs:** technology **SLA**, a translucent or clear resin (the one used before), quantity 6, no paint; or print them at home in natural PETG (its sheet). **M-G07 USB-C cover:** technology **FDM**, **TPU 95A** black, quantity 3; or print it at home in TPU (its sheet) [JLC3DP's FDM TPU listing: R1 1.2, web].
-The wheel M-FW02 waits for the motor check (O-1).
-
-## 4. Machined parts (JLCCNC)
-
-1. jlccnc.com, CNC machining quote; upload each part's STEP from `JLCCNC/`, and its drawing PDF as the 2D drawing [R9: a 2D drawing is required for threads and tolerances; **the upload button was not seen: unconfirmed**].
-2. Material: aluminium 6061 (all metal parts except M-S01/M-S02), stainless SUS304 (M-S01, M-S02), POM (M-C02) [all on JLCCNC's list, R9 1]. Write "POM-C (acetal copolymer)" in the remarks; the grade is not shown on the site [R9].
-3. Threads: tick the threads option [R9] for every part with a tapped hole (M-D02, M-D05, M-H01, M-H02, M-C01, M-T02, M-FW03 and any other whose drawing lists a thread).
-4. Finish: anodising, Type II, colour from the table [R9, web]. **Anodising adds bead blasting by default (mesh 120): the remarks say NO bead blasting** [R9 0.2, web]. M-S01, M-S02, M-C02: no finish.
-5. Tolerance: untoleranced = ISO 2768-m (JLCCNC default [R9, web]); the tight ones are on the drawings.
-6. Paste the remarks. Send these questions with the quote, answers in writing: (a) **Do you tap M2?** (hub cup; if no, do not order M-FW03, tell the lead) [unconfirmed, O-5]; (b) Can you thread-mill M87.6 x 1.5 (hub and nut) [by quote, R9]? (c) Do you mask threads and fits during anodising [not found, R9]? (d) Do you supply a dimensional report, at what price [not confirmed as an option]?
-
-**Ruler check O-1 before the hat, hub cup and wheel** (motor in hand): two **opposite** base holes 12 mm apart centre to centre = as drawn; two **neighbouring** holes 12 mm apart = a square pattern: stop and tell the lead. Bell face: the two holes beside the shaft about 5 mm apart.
-
-## 5. Sheet parts (JLCCNC sheet metal)
-
-1. jlccnc.com, sheet metal quote; upload the DXF from `sheet_metal/` (STEP also there if the form asks for 3D) [which file type the form wants: unconfirmed].
-2. Material and thickness from the table: aluminium 5052 0.5 mm (M-G05), 1.5 mm (M-X01, M-X03A-E); stainless 304 0.5 mm (M-F01), 2.0 mm (M-X06a/b). The range 0.5 to 6.0 mm is confirmed; that 1.5 and 2.0 are offered steps is **unconfirmed** [R1 8 item 14].
-3. Process: laser cut, ±0.1 [R9, web]. Deburring [unconfirmed option: write it in the remarks]. M-X06b nut key has one 50 deg bend: ask JLCCNC to bend it (bends ±0.3 are offered [R9]); you have no vice.
-4. Paste the remarks. Holes checked here: smallest 2.4 mm in 0.5 sheet, 3.2 mm in 1.5 sheet, 3.6 mm in 2.0 sheet: all at least 1 mm and half the thickness (JLCCNC's rule). Largest part (template A, about 340 mm) is under the 800 mm limit.
-
 ## 6. When the parts arrive (eye, ruler, and trying parts together by hand)
 
-General: count the pieces; the anodised parts must be satin, **not grey and blasted**; nothing bent or cracked; threads clean. Then per part:
+General: count the pieces; anodised parts satin, **not grey and blasted**; nothing bent or cracked; threads clean. Then per part:
 
-**Machined (JLCCNC)**
-- **M-C01 cap**: Look: three ears and three keys present; three engraved lines and LOCK readable. Ruler: skirt about 146 across. Try: the chimney slides into the hub's well; in the bare nut the ears drop into the detent and the three lines meet the nut's three notches.
-- **M-C02 nozzle-ring**: Look: 12 ribs all the same, lip edge unbroken all round; read the inspection report's rib heights (2.00 +-0.05). Try: it snaps over the cap's land and turns freely.
-- **M-C04 filter-frame**: Look: two comb bars with their notches; flange flat (lay it on the table: it does not rock). Try: slides into the cap's skirt by hand.
-- **M-D02 seat-ring**: Look: bright satin anodise, not grey-blasted; web not bent or dished. Ruler: outside about 329 across. Try: an M3 x 10 countersunk screw from the kit runs into every one of the 12 holes by hand.
-- **M-D05 top-ring**: Look: flat, no blasting; 12 countersinks clean. Ruler: bore about 278, outside about 304. Try: an M3 countersunk head sits about flush in a countersink (lay the ruler across: it rocks on the head only slightly or not at all).
-- **M-FW03 hub-cup**: Look: bore clean and round; six vents open. Try: it slides onto the motor's shaft stub and sits flat on the bell face.
-- **M-FW05 clamp-ring**: Look: three pins under the ring, three countersinks on top; flat on the table. Try: the pins drop into the wheel's notches.
-- **M-H01 hub**: Look: black anodise, thread clean and unbruised, 12 notches deburred, 3 lugs. Try: the nut M-H02 runs on by hand over the whole thread.
-- **M-H02 clamp-nut**: Look: three L-slots open and deburred; six posts straight; three sight notches on the lip. Try: runs onto the hub by hand; the M3 x 6 set screw runs into each lump by hand.
-- **M-K01 basket**: Look: 116 slots all open and even; three bead arcs; three key notches. Ruler: about 149 across.
-- **M-S01 column-sleeve**: Look: ends square and free of burrs; six pieces the same. Ruler: about 9 long, about 5 across. Try: an M3 screw passes through the bore; the sleeve drops into the lower drum's column hole.
-- **M-S02 floor-spacer**: Look: ends flat and free of burrs; six pieces the same. Ruler: about 3 long, about 5 across. Try: it drops into a head-floor boss and sits just below the boss top (run a fingernail across: you feel the boss edge, not the spacer).
-- **M-T02 hat**: Look: three posts with clean threads; motor seat bare (masked); lead slot open. Try: the motor sits in the pocket and the four M2 x 4 screws draw it up; an M3 x 5 runs into each post by hand.
-**Printed (JLC3DP)**
-- **M-F02 inlet-sleeve**: Look: round, flange flat, no warp. Try: snaps under the drum's three snap hooks.
-- **M-FW01 lower-drum**: Look: three hooks with their teeth whole; six guard pips; three snap hooks for the inlet sleeve free of the deck (a gap you can see); four column holes open; the lower seam lip rounded and unbroken all round. Ruler: about 123 across. Try: the column sleeves M-S01 drop into the four holes.
-- **M-FW02 wheel**: Look: 11 blades all whole; shroud lip round and unbroken; six notches in the hub ring. Ruler: about 80 across.
-- **M-G01 head-base**: Look: two kidney slots open; four posts with their nut slots; pocket ribs and end stops whole; the lip round the edge unbroken; the bottom outer edge rounded. Try: the pack lies in the pocket without forcing; an M2 nut slides into each post slot and clicks past its bumps.
-- **M-G02 head-cap**: Look: all 18 slits open (hold it up to a window: light through every one); the top face even, no marks; the USB-C opening a clean rounded slot; three pockets inside the top, each with a small corner key and three ribs. Ruler: about 80 across. Try: each light arc M-G06 presses into its pocket only one way round and stays when the cap is turned over; the cap goes over the base's lip with an even shadow line all round.
-- **M-G03 button-cap**: Look: three tabs whole; flat. Ruler [REVIEW R-8]: with the head assembled, lay the ruler's edge across the head cap's top over the button cap: the button cap must not lift the ruler (it is meant to sit 0.2 under the head cap). If it does, scrape or sand the button cap's underside at its centre until the ruler lies flat. This keeps the head under the 133.0 limit without calipers (a printed cap at +0.3 could otherwise reach 133.13).
-- **M-G06 light-arcs**: Look: six shallow windows and two small feet on the underside; one corner cut at 45 deg; the top face plain. Try: it presses into a pocket of the cap only with the cut corner at the key, and holds there (turn the cap over: it stays).
-- **M-G07 usb-cover**: Look: stopper, strap and bar in one piece; the small scallop at the stopper's lower edge. Try: push the stopper into the head's USB-C opening with a thumb: it goes in flush and stays; a fingernail in the scallop pulls it out; it hangs below the port on its strap, and a USB-C cable goes into the socket.
-- **M-G06 light-arcs**: Look: six shallow windows and two small feet on the underside; one corner cut at 45 deg; the top face plain. Try: it presses into a pocket of the cap only with the cut corner at the key, and holds there (turn the cap over: it stays).
-- **M-G07 usb-cover**: Look: stopper, strap and bar in one piece; the small scallop at the stopper's lower edge. Try: push the stopper into the head's USB-C opening with a thumb: it goes in flush and stays; a fingernail in the scallop pulls it out; it hangs below the port on its strap, and a USB-C cable goes into the socket.
-- **M-T01 drum-top**: Look: top skin smooth and unbroken; LOCK and the arrow engraved, reading the right way from the side opposite the USB port; the collar a clean ring with two smooth lobes and no hole, pocket or cut-off boss seen from outside or from below; four column nut slots open; three crush ribs in the opening. Try: an M3 nut slides into each column slot; from inside the neck's bore an M3 nut pushes into each of the four collar slots past a small click (two bumps) and stays there when the part is turned over. If the paint marker is to hand, fill LOCK and the arrow and wipe the face.
-- **M-X02a press-female**: Look: every tooth, ridge or pin whole; no warp along the long edges (lay it on the table).
-- **M-X02b press-male**: Look: every tooth, ridge or pin whole; no warp along the long edges (lay it on the table).
-- **M-X02c press-holding-comb**: Look: every tooth, ridge or pin whole; no warp along the long edges (lay it on the table).
-**Sheet (JLCCNC)**
-- **M-F01 inlet-guard**: Look: every hole cut through, no slag; flat on the table. Ruler: about 73 across.
-- **M-G05 spreader-plate**: Look: flat; three notches clean, corners rounded. Try: it drops between the head base's pocket ribs, the notches round the end stops.
-- **M-X01 disc-guide**: Look: edges deburred, flat, pin holes cut through. Ruler: the overall size matches the drawing's outline within about 1 mm.
-- **M-X03A template-A**: Look: edges deburred, flat, pin holes cut through. Ruler: the overall size matches the drawing's outline within about 1 mm.
-- **M-X03B template-B**: Look: edges deburred, flat, pin holes cut through. Ruler: the overall size matches the drawing's outline within about 1 mm.
-- **M-X03C template-C**: Look: edges deburred, flat, pin holes cut through. Ruler: the overall size matches the drawing's outline within about 1 mm.
-- **M-X03D template-D**: Look: edges deburred, flat, pin holes cut through. Ruler: the overall size matches the drawing's outline within about 1 mm.
-- **M-X03E template-E**: Look: edges deburred, flat, pin holes cut through. Ruler: the overall size matches the drawing's outline within about 1 mm.
-- **M-X06a hub-spanner**: Look: edges deburred, flat, pin holes cut through. Ruler: the overall size matches the drawing's outline within about 1 mm.
-- **M-X06b nut-key**: Look: edges deburred, flat, pin holes cut through. Ruler: the overall size matches the drawing's outline within about 1 mm.
+<!-- BEGIN arrival (written by cad/p1/review/sync_order_tree.py) -->
+<!-- END arrival -->
 
-**Glass dome:** follow the on-arrival list in `glass_dome/P1_glass_dome_RFQ.md` (a 92.0 mm plug must pass the hole; no chips at the hole or edge).
+**Glass dome:** follow the on-arrival list in `glass_dome/P1_glass_dome_RFQ.md`.
+**Bought parts:** the last column of `PURCHASE_LIST.md`.

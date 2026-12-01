@@ -6,8 +6,9 @@ J1-BP-57  ok     BP-57 guard-ring: valid, 1 solid(s) for qty 1, 0.09 g          
 J1-BP-72  ok     BP-72 ball-plungers: valid, 3 solid(s) for qty 3, 2.40 g               3                  limit valid; 1 solid (or qty identical pieces)
 J1-M-F04  ok     M-F04 plunger-plugs: valid, 3 solid(s) for qty 3, 0.10 g               3                  limit valid; 1 solid (or qty identical pieces)
 J1-M-S01  ok     M-S01 column-sleeve: valid, 4 solid(s) for qty 4, 1.73 g               4                  limit valid; 1 solid (or qty identical pieces)
-J1-BP-16  ok     BP-16 column-screws: valid, 4 solid(s) for qty 4, 3.81 g               4                  limit valid; 1 solid (or qty identical pieces)
-J1-M-T01  ok     M-T01 drum-top: valid, 1 solid(s) for qty 1, 28.77 g                   1                  limit valid; 1 solid (or qty identical pieces)
+J1-BP-16  ok     BP-16 column-screws: valid, 4 solid(s) for qty 4, 3.16 g               4                  limit valid; 1 solid (or qty identical pieces)
+J1-M-F05  ok     M-F05 screw-caps: valid, 4 solid(s) for qty 4, 0.14 g                  4                  limit valid; 1 solid (or qty identical pieces)
+J1-M-T01  ok     M-T01 drum-top: valid, 1 solid(s) for qty 1, 29.20 g                   1                  limit valid; 1 solid (or qty identical pieces)
 J1-BP-70  ok     BP-70 column-inserts: valid, 4 solid(s) for qty 4, 1.72 g              4                  limit valid; 1 solid (or qty identical pieces)
 J1-BP-70  ok     BP-70 collar-inserts: valid, 4 solid(s) for qty 4, 1.72 g              4                  limit valid; 1 solid (or qty identical pieces)
 J2a       ok     lug thickness at r 57.0 (key block)                                    3.0                limit 3.00 +-0.02
@@ -36,7 +37,11 @@ J18g      ok     control: sleeve in its locked turn pulled down 0.8: it hangs on
 J19       ok     column sleeve longer than the nylon under it plus flange: 3.70 - (17.0 0.4                limit 0.40 +-0.02
 J20a      ok     screw tip against the insert's end (z)                                 0.0                limit 0 or more (whole insert engaged)
 J20b      ok     screw tip short of the hole's end z 23.5                               2.2                limit 0.5 or more
-J21       ok     screw head under flush in its pocket (deck underside z 10.2 to head en 0.1                limit 0.1 (head sunk)
+J21       ok     screw head under flush in its pocket (deck underside z 10.2 to head en 1.1                limit 1.1 (room for the cap M-F05)
+JC-F12a   ok     caps M-F05: lower face on the deck's underside z 10.2 (flush) / gap fr 0.00 / 0.10        limit 0.00 / 0.05 or more
+JC-F12b   ok     caps M-F05 cover the metal: core dia against the screw head dia 5.5 an 6.6 / gap 0.20     limit core >= head and flange; gap 0.25 or less  [a ray through the ring gap meets the pocket's nylon floor outside the flange, not metal; ray test of joint_check F12 to be re-run in the final check]
+JC-F12c   ok     caps M-F05: crush ribs dia 7.4 in the pocket dia 7.0: interference per 0.20 / 0.05 to 0.35; 1.65 mm3 limit 0.05 or more at the worst size; volume > 0 (they grip)
+JC-F12d   ok     caps M-F05 against the screws and sleeves                              0.0                limit <= 0.02 mm3
 J21b      ok     screws and sleeves against the drum halves and each other (the sleeves 0.0                limit <= 0.02 mm3
 J21d      ok     inserts in the column holes: nylon displaced by the knurl (insert OD 4 68.2888            limit <= 82.3 mm3 (pi/4 (OD^2 - hole^2) x 4.3 x 4: the melt-in, allowed)
 J21e      ok     screw shank in the insert's bore (thread not drawn: bore at the minor  38.7999            limit allowed: the engaged thread  [38.8 mm3 = the thread's flanks]
@@ -72,5 +77,5 @@ JC-F5e    ok     hub over the spring groove at the ramps' run-outs (r 46.7, +12 
 JC-JP9    ok     hub: upright inside corners without a radius (a cutter cannot make the 0                  limit 0 (brief 10.37 item 7)
 JC-JP3    ok     hub: shortest edge; narrowest face (audit: slits 0.005, flakes 0.05, 4 0.0343 (3 under 0.05); 0.0324 (8 under 0.05) limit nothing under 0.03 (the r3 audit class G-15)  [left on purpose: 6 square ends 0.3 x 0.3 of the lug's lower flank rounds at r 55.2; 2 ends of the post's round above the ramp at r 51.6; 3 creases where a round's tail crosses the relief's kink at r 51.0]
 JC-X10    ok     practice block M-X10 (brief 10.37 item 8): valid, one solid, mass      True, 1, 2.72 g    limit valid, 1
-JC-F2     ok     drum top's skin thickness r 31.5 / 33 / 35 / 36 / 37 / 38 (inside r3,  1.59 / 1.58 / 1.55 / 1.54 / 1.42 / 1.22 limit r3 + 0.3 from the neck's foot to r 36 (brief 10.36)  [skin stress under 50 N at the head's top (check's strip model scaled by (1.80 / 1.54)^2): 8.8 to 16.3 MPa (est.), limit 12: FOR THE LEAD]
-r4 checks joint: 75 rows, 0 FAILED
+JC-F2     ok     drum top's skin thickness r 31.5 / 33 / 35 / 36 / 37 / 38 (inside r3,  1.84 / 1.83 / 1.80 / 1.79 / 1.55 / 1.23 limit 1.78 or more from the neck's foot to r 36 (brief 10.36, 10.42 item 1)  [skin stress under 50 N at the head's top (check's strip model scaled by (1.80 / 1.79)^2): 6.5 to 12.1 MPa (est.), limit 12; the upper figure assumes the skin held only at the outer wall]
+r4 checks joint: 80 rows, 0 FAILED
