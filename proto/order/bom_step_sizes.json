@@ -1,0 +1,534 @@
+{
+ "P1_M-C01_cap_r4.step": {
+  "largest": [
+   151.0,
+   151.0,
+   35.25
+  ],
+  "sha1": "653adf7d93992bb20ce0c75ffa54218c4fbd80d3",
+  "solids": 1,
+  "whole": [
+   151.0,
+   151.0,
+   35.25
+  ]
+ },
+ "P1_M-C02_nozzle-ring_r3.step": {
+  "largest": [
+   151.88,
+   151.88,
+   6.32
+  ],
+  "sha1": "ca2d5461c670c286b2c6ddcc11744dbfb5366302",
+  "solids": 1,
+  "whole": [
+   151.88,
+   151.88,
+   6.32
+  ]
+ },
+ "P1_M-C10_cartridge-frame_r4.step": {
+  "largest": [
+   145.0,
+   145.0,
+   40.25
+  ],
+  "sha1": "0b4e0574f7a4fea0332b01b8283c7f91443c9f95",
+  "solids": 1,
+  "whole": [
+   145.0,
+   145.0,
+   40.25
+  ]
+ },
+ "P1_M-C11_cartridge-top-grid_r4.step": {
+  "largest": [
+   65.0,
+   64.0,
+   1.2
+  ],
+  "sha1": "8c4cc5c38ee799c989d45a5eb4ba1ec9fc4c4657",
+  "solids": 1,
+  "whole": [
+   65.0,
+   64.0,
+   1.2
+  ]
+ },
+ "P1_M-D01_glass-dome_r2.step": {
+  "largest": [
+   281.0,
+   281.0,
+   68.02
+  ],
+  "sha1": "f6858ffbf9104bf2b570451a2e319a4d4654016b",
+  "solids": 1,
+  "whole": [
+   281.0,
+   281.0,
+   68.02
+  ]
+ },
+ "P1_M-D02_seat-ring_r4.step": {
+  "largest": [
+   329.0,
+   329.0,
+   10.68
+  ],
+  "sha1": "6ee29e84bb56317d3b0cf6bb48b314b67c7fde39",
+  "solids": 1,
+  "whole": [
+   329.0,
+   329.0,
+   10.68
+  ]
+ },
+ "P1_M-D05_top-ring_r4.step": {
+  "largest": [
+   304.0,
+   304.0,
+   9.0
+  ],
+  "sha1": "d6a2c1970ddc1800320d56d7c56648119bd3c7ca",
+  "solids": 1,
+  "whole": [
+   304.0,
+   304.0,
+   9.0
+  ]
+ },
+ "P1_M-F01_inlet-guard_r2.step": {
+  "largest": [
+   73.3,
+   73.3,
+   0.5
+  ],
+  "sha1": "c69b8944fd630fc7876f2d7f5042c91f28b92e7b",
+  "solids": 1,
+  "whole": [
+   73.3,
+   73.3,
+   0.5
+  ]
+ },
+ "P1_M-F02_pilot-sleeve_r4.step": {
+  "largest": [
+   78.86,
+   79.0,
+   8.2
+  ],
+  "sha1": "7eefed0cabcc40b92d89cfa6d1938f1afbd4231d",
+  "solids": 1,
+  "whole": [
+   78.86,
+   79.0,
+   8.2
+  ]
+ },
+ "P1_M-F04_plunger-plugs_r4.step": {
+  "largest": [
+   5.2,
+   5.2,
+   2.2
+  ],
+  "sha1": "c091e93dcf4a33d6705ff841d97ceb811bfd72a3",
+  "solids": 3,
+  "whole": [
+   89.56,
+   76.6,
+   2.2
+  ]
+ },
+ "P1_M-F05_screw-caps_r4.step": {
+  "largest": [
+   7.0,
+   6.91,
+   1.0
+  ],
+  "sha1": "10b7fa0d6aee8af8f00aa25e772a2d4ae7ecc7fa",
+  "solids": 4,
+  "whole": [
+   82.43,
+   88.07,
+   1.0
+  ]
+ },
+ "P1_M-FW01_lower-drum_r4.step": {
+  "largest": [
+   123.0,
+   123.0,
+   17.93
+  ],
+  "sha1": "156bf16c5ac33c854e9c3e1c6ff1ddd2a259e79b",
+  "solids": 1,
+  "whole": [
+   123.0,
+   123.0,
+   17.93
+  ]
+ },
+ "P1_M-FW02_wheel_r3.step": {
+  "largest": [
+   80.0,
+   80.0,
+   10.7
+  ],
+  "sha1": "d7c5567db391969a3a5eb4b2d572a7b7ebe4b17d",
+  "solids": 1,
+  "whole": [
+   80.0,
+   80.0,
+   10.7
+  ]
+ },
+ "P1_M-FW03_hub-cup_r3.step": {
+  "largest": [
+   38.0,
+   38.0,
+   9.6
+  ],
+  "sha1": "62023164d628ce05463adbf47908f8e3323b74b7",
+  "solids": 1,
+  "whole": [
+   38.0,
+   38.0,
+   9.6
+  ]
+ },
+ "P1_M-FW05_clamp-ring_r3.step": {
+  "largest": [
+   38.6,
+   38.6,
+   1.92
+  ],
+  "sha1": "3d871525730c44c0e05c22d30098589a423a18cf",
+  "solids": 1,
+  "whole": [
+   38.6,
+   38.6,
+   1.92
+  ]
+ },
+ "P1_M-G01_head-base_r4.step": {
+  "largest": [
+   80.0,
+   80.0,
+   16.62
+  ],
+  "sha1": "a91ab18bf754b39c08ec6c62af6c69822834d0fe",
+  "solids": 1,
+  "whole": [
+   80.0,
+   80.0,
+   16.62
+  ]
+ },
+ "P1_M-G02_head-cap_r4.step": {
+  "largest": [
+   80.8,
+   80.4,
+   15.6
+  ],
+  "sha1": "d91b079aa4cd19ce3476cc80c9ae89ad781c18d1",
+  "solids": 1,
+  "whole": [
+   80.8,
+   80.4,
+   15.6
+  ]
+ },
+ "P1_M-G05_spreader-plate_r4.step": {
+  "largest": [
+   69.97,
+   34.8,
+   0.5
+  ],
+  "sha1": "1e1e552f75d196730924287c7afb8ec73059540f",
+  "solids": 1,
+  "whole": [
+   69.97,
+   34.8,
+   0.5
+  ]
+ },
+ "P1_M-G07_usb-cover_r4.step": {
+  "largest": [
+   13.14,
+   1.93,
+   10.02
+  ],
+  "sha1": "264b65ecc2e5c3b53ed229247ff4f8f216d5298a",
+  "solids": 1,
+  "whole": [
+   13.14,
+   1.93,
+   10.02
+  ]
+ },
+ "P1_M-G09_latch-bolt_r4.step": {
+  "largest": [
+   6.09,
+   5.0,
+   11.3
+  ],
+  "sha1": "a0273aef1c86d3de960985a3fde749161726fcae",
+  "solids": 1,
+  "whole": [
+   6.09,
+   5.0,
+   11.3
+  ]
+ },
+ "P1_M-H01_hub_r4.step": {
+  "largest": [
+   109.69,
+   112.5,
+   15.3
+  ],
+  "sha1": "53ba6c9c8d0ba3641cfa097117f918bbcba014da",
+  "solids": 1,
+  "whole": [
+   109.69,
+   112.5,
+   15.3
+  ]
+ },
+ "P1_M-H02_clamp-nut_r3.step": {
+  "largest": [
+   123.99,
+   124.0,
+   14.19
+  ],
+  "sha1": "6ad334431fadcd488974b679072d5d164ada812f",
+  "solids": 1,
+  "whole": [
+   123.99,
+   124.0,
+   14.19
+  ]
+ },
+ "P1_M-K01_basket_r4.step": {
+  "largest": [
+   150.6,
+   150.6,
+   20.5
+  ],
+  "sha1": "3b5b598b45b814a24267ec09754f6377268e9d56",
+  "solids": 1,
+  "whole": [
+   150.6,
+   150.6,
+   20.5
+  ]
+ },
+ "P1_M-S01_column-sleeve_r4.step": {
+  "largest": [
+   6.6,
+   6.6,
+   3.7
+  ],
+  "sha1": "af76acf3564a7fba73d7acf6b4f658e520ef7e5b",
+  "solids": 1,
+  "whole": [
+   6.6,
+   6.6,
+   3.7
+  ]
+ },
+ "P1_M-S02_floor-spacer_r2.step": {
+  "largest": [
+   5.0,
+   5.0,
+   2.95
+  ],
+  "sha1": "2882669f9ab3697a643dfc0b95ef0895be9b01ee",
+  "solids": 1,
+  "whole": [
+   5.0,
+   5.0,
+   2.95
+  ]
+ },
+ "P1_M-T01_drum-top_r4.step": {
+  "largest": [
+   122.87,
+   122.87,
+   20.0
+  ],
+  "sha1": "3a2490a1ee3a8618ee5470ec950c8f5fd0fdaae3",
+  "solids": 1,
+  "whole": [
+   122.87,
+   122.87,
+   20.0
+  ]
+ },
+ "P1_M-T02_hat_r3.step": {
+  "largest": [
+   51.73,
+   51.8,
+   5.1
+  ],
+  "sha1": "9041e591717b5dd310c296a9bbda416d2ce43eed",
+  "solids": 1,
+  "whole": [
+   51.73,
+   51.8,
+   5.1
+  ]
+ },
+ "P1_M-X02a_press-female_r2.step": {
+  "largest": [
+   170.0,
+   170.0,
+   26.0
+  ],
+  "sha1": "9a8fc4b6865e15b39bb26091a2d87dd5dec50ee1",
+  "solids": 1,
+  "whole": [
+   170.0,
+   170.0,
+   26.0
+  ]
+ },
+ "P1_M-X02b_press-male_r2.step": {
+  "largest": [
+   170.0,
+   170.0,
+   16.0
+  ],
+  "sha1": "9ccbba3fb5c1c5d455024b5300a9f744cf75c816",
+  "solids": 1,
+  "whole": [
+   170.0,
+   170.0,
+   16.0
+  ]
+ },
+ "P1_M-X02c_press-holding-comb_r4.step": {
+  "largest": [
+   145.0,
+   145.0,
+   3.0
+  ],
+  "sha1": "1a7600c4c295772b24191f17b66475b474cb29f9",
+  "solids": 1,
+  "whole": [
+   145.0,
+   145.0,
+   3.0
+  ]
+ },
+ "P1_M-X03A_template-A_r2.step": {
+  "largest": [
+   326.0,
+   326.0,
+   1.5
+  ],
+  "sha1": "fd92278936f7f20805ccebf023532f5ddf36ece4",
+  "solids": 1,
+  "whole": [
+   326.0,
+   326.0,
+   1.5
+  ]
+ },
+ "P1_M-X03B_template-B_r2.step": {
+  "largest": [
+   288.2,
+   288.2,
+   1.5
+  ],
+  "sha1": "1f0de053f5ae46d8975f4c730870ec559788d2f2",
+  "solids": 1,
+  "whole": [
+   288.2,
+   288.2,
+   1.5
+  ]
+ },
+ "P1_M-X03C_template-C_r3.step": {
+  "largest": [
+   108.0,
+   108.0,
+   1.5
+  ],
+  "sha1": "ef61488928b49b507da89efc1cd010847db163c1",
+  "solids": 1,
+  "whole": [
+   108.0,
+   108.0,
+   1.5
+  ]
+ },
+ "P1_M-X03D_template-D_r2.step": {
+  "largest": [
+   124.0,
+   124.0,
+   1.5
+  ],
+  "sha1": "088c89f65936aec384fb5c3cb654cbc9e97acd3e",
+  "solids": 1,
+  "whole": [
+   124.0,
+   124.0,
+   1.5
+  ]
+ },
+ "P1_M-X03E_template-E_r2.step": {
+  "largest": [
+   111.68,
+   123.0,
+   1.5
+  ],
+  "sha1": "11cb49c6f47cf94968c0acde907cc0f23e4aa3e0",
+  "solids": 1,
+  "whole": [
+   111.68,
+   123.0,
+   1.5
+  ]
+ },
+ "P1_M-X06a_hub-spanner_r4.step": {
+  "largest": [
+   128.0,
+   213.87,
+   2.0
+  ],
+  "sha1": "691577ea0539eacf51d3416efaecbfca13f019f4",
+  "solids": 1,
+  "whole": [
+   128.0,
+   213.87,
+   2.0
+  ]
+ },
+ "P1_M-X06b_nut-key_r2.step": {
+  "largest": [
+   159.08,
+   128.0,
+   46.75
+  ],
+  "sha1": "40ccca5ab45d6d121997540b91f9c88a59c976fb",
+  "solids": 1,
+  "whole": [
+   159.08,
+   128.0,
+   46.75
+  ]
+ },
+ "P1_M-X10_practice-block_r4.step": {
+  "largest": [
+   20.0,
+   15.0,
+   10.0
+  ],
+  "sha1": "1296aed2debf8a9fb938cf72f105052b2951162b",
+  "solids": 1,
+  "whole": [
+   20.0,
+   15.0,
+   10.0
+  ]
+ }
+}

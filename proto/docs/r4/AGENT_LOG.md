@@ -300,3 +300,4 @@
 - 22:02 S-bom spreadsheet builder: started (BOM workbook for Google Sheets); next read sources
 - 22:02 X-research Xometry: started; reading brief 10.41/10.45/10.48/10.50-10.52, order.py, fits.py, R14, ORDER_GUIDE; next web research
 - 22:10 X-research Xometry: R15_xometry_parts.csv written early (44 rows = order.py PARTS + TOOLS, same order; all from search results, xometry.com could not be opened from this machine); next R15_xometry.csv, R15_xometry.md, XOMETRY_ROUTE.md
+- 22:10 S-bom spreadsheet builder: first build of proto/order/P1_r4_BOM.xlsx (49 bought lines, 38 made, 50 board rows, 7 home prints; Xometry file not there yet); next: review cells, README, verification
