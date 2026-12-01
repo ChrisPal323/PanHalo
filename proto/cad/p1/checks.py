@@ -74,6 +74,7 @@ ALLOWED = {
     frozenset(("BP-72:ball-plungers", "M-FW01:lower-drum")): "plungers threaded straight into the nylon (thread not drawn) [brief 10.28 item 3]",
     frozenset(("M-S01:column-sleeve", "M-FW01:lower-drum")): "crush ribs (class R) grip the sleeve barrels, 0.175-0.20 per side nominal [brief 10.37 item 1; HANDOVER_joint 9.3]",
     frozenset(("M-F04:plunger-plugs", "M-FW01:lower-drum")): "plug pin's crush ribs pressed into the plunger hole's threaded top [brief 10.37 item 4; HANDOVER_joint 9.3]",
+    frozenset(("M-F05:screw-caps", "M-FW01:lower-drum")): "black cap's three crush ribs in the dia 7.0 column pocket's mouth [brief 10.42 item 2; LEAD_NOTES_release late changes]",
     frozenset(("BP-71:post-inserts", "M-G01:head-base")): "M2 heat-set insert melted into the post (knurl in a 3.3 hole) [brief 10.23 item 1; HANDOVER_head 5]",
     frozenset(("BP-59:tray-screws", "BP-71:post-inserts")): "tray screw in its M2 insert (thread not drawn) [HANDOVER_head 5]",
     frozenset(("M-G01:head-base", "M-G09:latch-bolt")): "the spring tongue's 0.4 mm preload on the bolt (r4_checks_head HEAD-OV1: 10-18 mm3 by design) [brief 10.40 item 7]",

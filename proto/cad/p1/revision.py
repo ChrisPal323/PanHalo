@@ -75,9 +75,9 @@ R4_CHANGED = {
     "M-X02c:press-holding-comb": "comb notches only across whole bars; for the r4 pack",
     # ---- upper lid: drum and columns [HANDOVER_joint]
     "M-FW01:lower-drum": "three closed claws with 3.0 feet, stop webs, ring beam; plunger holes; crush ribs on the sleeve holes; deeper column pockets",
-    "M-T01:drum-top": "closed round columns with M3 inserts; skin +0.3 outside r 31.5-36 (brief 10.36); neck foot R3.5; collar lobes to z 30.8 with M3 inserts; index mark",
+    "M-T01:drum-top": "closed round columns with M3 inserts; skin 1.8: outside raised 0.55 from r 31.5 to 36 (brief 10.36, 10.42); neck foot R3.5; collar lobes to z 30.8 with M3 inserts; index mark",
     "M-S01:column-sleeve": "flanged 3.70 long, flange 0.8 (was plain 5 x 9)",
-    "BP-16:column-screws": "4 x McMaster 91292A112 M3 x 8 socket head 18-8 into inserts (was M3 x 12 button into nuts)",
+    "BP-16:column-screws": "4 x McMaster 92855A309 M3 x 8 low socket head 18-8 into inserts, under black caps M-F05 (brief 10.42; was M3 x 12 button into nuts)",
     # ---- upper lid: head [HANDOVER_head 5; brief 10.31, 10.35, 10.38, 10.40]
     "M-G01:head-base": "foot of full diameter, four keys, bolt guide, USB shroud to z 50.80 with back fins, crush ribs, black skirt; ordered 2",
     "M-G02:head-cap": "one cup with lit 45 deg chamfer slots for the window segments, pinhole dia 2.0 for the release, grip ribs, USB stadium",
@@ -100,7 +100,7 @@ R4_NEW = {
     "M-X09:potting-stand": "home-printed stand for potting the cartridge",
     "M-F02:pilot-sleeve": "turned aluminium pilot sleeve on the hub's well rim (replaces the printed inlet sleeve)",
     "M-F04:plunger-plugs": "three plugs with crush ribs over the plungers",
-    "M-F05:screw-caps": "black printed caps over the column screw pockets (brief 10.37 item 10)",
+    "M-F05:screw-caps": "black MJF caps dia 6.6 x 1.0 with crush ribs in the column pockets' mouths, 4 fitted, 8 ordered (brief 10.37 item 10, 10.42)",
     "BP-70:column-inserts": "4 x McMaster 94459A130 M3 heat-set inserts in the drum top's columns",
     "BP-70:collar-inserts": "4 x McMaster 94459A130 M3 heat-set inserts in the collar's lobes",
     "BP-71:post-inserts": "4 x McMaster 94459A120 M2 heat-set inserts in the head base's posts",

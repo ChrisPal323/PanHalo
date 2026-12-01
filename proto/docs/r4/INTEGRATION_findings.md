@@ -12,8 +12,8 @@ Found by the new row in `checks.py` section 10 ("one BP number per different bou
 
 | BP number | Sets in the model | What each one is |
 |---|---|---|
-| BP-16 | column-screws | McMaster 91292A112, M3 x 8 socket head, 18-8 (4) |
-| BP-16 | collar-screws | McMaster 91292A112 (the same screw as the column screws) with washer 93475A210 (4): no conflict |
+| BP-16 | column-screws | McMaster 92855A309, M3 x 8 low socket head, 18-8 (4) (brief 10.42 item 2) |
+| BP-16 | collar-screws | McMaster 91292A112, M3 x 8 socket head, with washer 93475A210 (4): a different screw since brief 10.42 |
 | BP-16 | fan-board-screws | M3 x 5 button head + washer, from `fits.M3` (no McMaster number: see I-2) (3) |
 | BP-59 | motor-screws | M2 x 4 countersunk (4), stated exception of brief 10.23 item 4 |
 | BP-59 | cup-screws | M2 x 3 countersunk (2), stated exception of brief 10.23 item 4 |
@@ -22,8 +22,8 @@ Found by the new row in `checks.py` section 10 ("one BP number per different bou
 
 Renaming a part number is more than one line per part: the number is used in `checks.py` ALLOWED and KEYS, in the r4 check
 modules, in `order.py`, `part_list.py`, the drawings and the guides. **Not changed.** Proposal for the lead: keep BP-16 for the
-column and collar screws (both 91292A112) and BP-59 for the motor screws; give the others new numbers from BP-73 upward
-(fan-board screws BP-73, cup screws BP-74, clamp screws BP-75, tray screws BP-76), in one pass by the order-package engineer with the
+column screws (92855A309) and BP-59 for the motor screws; give the others new numbers from BP-73 upward
+(collar screws BP-73, fan-board screws BP-74, cup screws BP-75, clamp screws BP-76, tray screws BP-77), in one pass by the order-package engineer with the
 modules' owners. Until then every fastener set is named in the STEP by its McMaster number (part_style.py), so the founder
 can tell them apart.
 
