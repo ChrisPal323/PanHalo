@@ -259,3 +259,4 @@
 - 01:44 V-final final check: started; reading HANDOFF, brief 10.12+, LEAD_NOTES_release; next: read back the STEP zip
 - 01:51 I-model integration: my full checks run (started 00:39 on the 00:42 build, 72 min) stopped unfinished: the model changed after it (10.42, 10.45, 10.46) and the lead's re-run of checks.py on the closed model (started 01:44) is the record (10.46); it would only have competed for the CPU
 - 01:51 I-model integration: FINISHED. Release r4 scripts, export (integration 00:48; lead's re-export 01:36), read-back, zip, fasteners_r4.csv, PART_LIST, 32 pictures, RELEASE_r4.md, INTEGRATION_findings.md (I-1..I-7, ruled 10.45); full checks of record = the lead's run started 01:44
+- 01:53 V-final final check: STEP read back (253 parts, 1050 solids, 0 invalid, top z 54.600 = 127.60 mm), open-port ray test done (14 bare-board hits, all inside the marker strip), fastener ray test and pictures running; unfinished
