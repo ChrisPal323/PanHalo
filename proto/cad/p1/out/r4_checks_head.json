@@ -1,5 +1,13 @@
 [
  {
+  "id": "HEAD-RUN",
+  "what": "this run: --follow-up (brief 10.44): NOT run: the sweep HEAD-M04/M05, the ray test LP-16 and HEAD-F3, HEAD-OV2, HEAD-OV3, LP-01, LP-02a",
+  "value": "partial",
+  "limit": "info",
+  "ok": true,
+  "note": ""
+ },
+ {
   "id": "HEAD-M01",
   "what": "head top z (cap)",
   "value": 54.6,
@@ -37,23 +45,7 @@
   "value": 0.0,
   "limit": "0",
   "ok": true,
-  "note": "by design: M-G01/M-G09 14.751 (tongue preload 0.4 x 5.0 x 8.0); M-G02/M-G03 0.000 (button's cone press); M-G02/M-G08 0.190 (segment crush ribs 0.07 into the slot ends)"
- },
- {
-  "id": "HEAD-OV2",
-  "what": "overlap of head parts with every board component (mm3)",
-  "value": 0.0,
-  "limit": "0",
-  "ok": true,
-  "note": ""
- },
- {
-  "id": "HEAD-OV3",
-  "what": "overlap of head parts with the bare board (screws excepted) (mm3)",
-  "value": 0.0,
-  "limit": "0",
-  "ok": true,
-  "note": ""
+  "note": "by design: M-G01/M-G09 14.751 (tongue preload 0.4 x 5.0 x 8.0); M-G01/M-G02 2.167 (four crush lands 0.10 into the pads' faces, 10.44 item 2); M-G02/M-G03 0.000 (button's cone press); M-G02/M-G08 0.190 (segment crush ribs 0.07 into the slot ends)"
  },
  {
   "id": "HEAD-F11b",
@@ -256,9 +248,65 @@
   "note": "10.38 item 4"
  },
  {
+  "id": "HEAD-F9a",
+  "what": "10.44 item 2: cap, button, segments, cover lowered at the entry angle (-12 deg) from 17 mm to the seat (9 steps): overlap with the four crush lands / with the rest of the base and the pushed-in bolt (mm3) / cap to the lands at the seat (mm)",
+  "value": "0.0000 / 0.0000 / 0.700",
+  "limit": "0 / 0 / > 0.1",
+  "ok": true,
+  "note": "lands: 4 (54.5, 131, 229, 305.5 deg keys), each under its pad's end wall when locked"
+ },
+ {
+  "id": "HEAD-F9b",
+  "what": "10.44 item 2: turned from the entry angle to home in 0.5 deg steps (25): overlap with the lands up to -2.0 deg (max) / first step with contact (deg) / overlap with the lands at -1.5, -1, -0.5, 0 deg (mm3, 4 lands) / with everything else at any step (mm3)",
+  "value": "0.0000 / -1.5 / 0.417 1.075 1.734 2.167 / 0.0000",
+  "limit": "0 / -1.5 or later / designed press only / 0",
+  "ok": true,
+  "note": "the pads ride onto the lands only in the last 1.95 deg (lead-in 30 deg)"
+ },
+ {
+  "id": "HEAD-F9c",
+  "what": "10.44 item 2 / F9: locked: press per land (mm3) / cap moved 0.05 sideways in 8 directions (0, 45 .. 315 deg): smallest growth of the most-pressed land (mm3) / total press range (mm3) = free side play",
+  "value": "0.542 0.542 0.542 0.542 / 0.247 / 2.14-2.23",
+  "limit": "> 0 each / > 0 in every direction (play 0.00)",
+  "ok": true,
+  "note": "free side play 0.00 at nominal sizes (was 0.30: HEAD-M09)"
+ },
+ {
+  "id": "HEAD-F9d",
+  "what": "10.44 item 2: land top r - pad face r (measured, 4 lands) / interference per side with MJF +-0.3 on the land's diameter (as JC-F1a) / with both printed parts at their worst (mm)",
+  "value": "0.100-0.100 / -0.05 to 0.25 / -0.20 to 0.40",
+  "limit": "0.10 +-0.01 nominal (10.44 item 2); worst sizes: lead to rule",
+  "ok": true,
+  "note": "small end: up to 0.05 (one part) / 0.20 (both) of side play is left; large end: the first fitting shaves 0.25 / 0.40 off each land (est.)"
+ },
+ {
+  "id": "HEAD-F12a",
+  "what": "10.44 item 3: cap one valid solid / ribs counted at z 41 / pitch min-max (deg) / gap at the USB port (deg) / proud at 3 deg / width / z from-to (mm)",
+  "value": "1 True / 113 / 3.00-3.00 / 24.0 / 0.250 / 0.700 / 40.00-51.00",
+  "limit": "1 True / 113 / 3.00 / one gap / 0.25 / 0.70 / 40.0-51.0",
+  "ok": true,
+  "note": "one even band all round; the 7 ribs over the port's span (81-99 deg) left out"
+ },
+ {
+  "id": "HEAD-F12b",
+  "what": "10.44 item 3: cap material removed by the ring (no skin thinner) / added outside the band r 40.0-40.25, z 40-51 (nothing else moves) / added (mm3)",
+  "value": "0.0000 / 0.0000 / 217.1",
+  "limit": "0 / 0 / info",
+  "ok": true,
+  "note": "the grooves in patches are gone (the wall is whole r 38.5-40.0 again)"
+ },
+ {
+  "id": "HEAD-F12c",
+  "what": "10.44 item 3: ribs to the base's foot (shadow line below, mm) / to the USB opening's edge / to the closed cover (mm)",
+  "value": "1.05 / 1.35 / 1.38",
+  "limit": "1.0 or more / 0.5 or more / > 0",
+  "ok": true,
+  "note": "the plain disc dia 4 round the pinhole: row HEAD-M12e"
+ },
+ {
   "id": "HEAD-M10",
   "what": "cap placed with any key under another key's entry channel (12 placements), lowered from 5 mm to its seat: smallest of the largest overlaps (mm3) / the right placement",
-  "value": "35.87 / 0.0000",
+  "value": "36.09 / 0.0000",
   "limit": "> 1 / 0",
   "ok": true,
   "note": "F14: was 180 deg only, at the seat only (a key can sit in a wrong pocket at the seat: the descent is what stops it)"
@@ -301,12 +349,12 @@
   "value": "0.0000 / 0.500",
   "limit": "0 / 0.30 or more",
   "ok": true,
-  "note": "guide cut back to r 36.9 on the rod's path"
+  "note": "guide cut back to r 36.9 on the rod's path; the crush lands' designed press is row HEAD-F9b"
  },
  {
   "id": "HEAD-M12e",
-  "what": "pinhole: nylon round it on the outer face to the nearest grip groove / skin it passes (mm)",
-  "value": "2.83 / 0.80",
+  "what": "pinhole: plain nylon round it on the outer face to the nearest grip rib (disc dia 4, 10.44 item 3) / skin it passes (mm)",
+  "value": "1.00 / 0.80",
   "limit": "1.0 or more / 0.8 (ruled)",
   "ok": true,
   "note": ""
@@ -361,7 +409,7 @@
  },
  {
   "id": "HEAD-M34",
-  "what": "cap turned 0.30 deg on past home: bolt overlap > 0 while keys still 0 (mm3)",
+  "what": "cap turned 0.30 deg on past home: bolt overlap > 0 while keys still 0 (mm3; the crush lands apart: HEAD-F9b)",
   "value": "0.583 / 0.000",
   "limit": "> 0 / 0",
   "ok": true,
@@ -409,11 +457,11 @@
  },
  {
   "id": "HEAD-M09",
-  "what": "locked cap to the base's rim wall all round, away from keys, bolt and port (smallest distance, mm) = the cap's free sideways play",
+  "what": "locked cap to the base's rim wall all round, away from keys, bolt, port and the four crush lands (smallest distance, mm)",
   "value": 0.3,
-  "limit": "0.30 (as defined; F9: lead to rule)",
+  "limit": "0.30 +-0.02 (as defined)",
   "ok": true,
-  "note": "10.33 limits the head's top to 0.10 up to 13 N (written for the joint)"
+  "note": "the free sideways play is 0.00 now: the crush lands centre the cap (10.44 item 2, row HEAD-F9c)"
  },
  {
   "id": "HEAD-F13",
@@ -441,11 +489,11 @@
  },
  {
   "id": "HEAD-M14",
-  "what": "F10 / 10.38 item 2: 30 N point load on the plate between pads (E 1100 MPa at 60 C, est.): smallest of clearance - 0.1 - sag over each top-face part (mm)",
-  "value": 0.0329,
-  "limit": "0 or more",
+  "what": "F10 / 10.38 item 2 / 10.44 item 4: 30 N point load on the plate between pads (E 1100 MPa at 60 C, est.): smallest of clearance - 0.1 - sag over each top-face part, anywhere / in the crowded strip y 24-30 (mm)",
+  "value": "0.033 / 0.165",
+  "limit": "0 or more (sag smaller than the clearance: 10.44 item 4 changes nothing)",
   "ok": true,
-  "note": "E1-Q10: free circle r 7.0 (3rd pad), sag 0.27 (continuous plate, clamped bay; 0.65 if simply supported), clearance after the pads 0.40"
+  "note": "worst: E1-Q10 (y 21.6): free circle r 7.0 (3rd pad), sag 0.27 (continuous plate, clamped bay; 0.65 if simply supported), clearance after the pads 0.40; strip y 24-30: E1-U3 (y 26.2): free circle r 5.0 (3rd pad), sag 0.13 (continuous plate, clamped bay; 0.33 if simply supported), clearance after the pads 0.40"
  },
  {
   "id": "LP-22",
@@ -534,22 +582,6 @@
   "limit": "3.6 or more / 1.0 or more",
   "ok": true,
   "note": "F14: hole floor z 32.00 read from the drum top"
- },
- {
-  "id": "LP-01",
-  "what": "tray (walls, baffles, floor sheet, pads) to every part on the board's top face (mm)",
-  "value": 0.3902,
-  "limit": "0.30 or more",
-  "ok": true,
-  "note": ""
- },
- {
-  "id": "LP-02a",
-  "what": "window segments to every top-face part (mm)",
-  "value": 1.2908,
-  "limit": "0.30 or more",
-  "ok": true,
-  "note": ""
  },
  {
   "id": "LP-02b",
@@ -648,43 +680,11 @@
   "note": ""
  },
  {
-  "id": "LP-16",
-  "what": "open port, 89700 lines from 25 directions (grid 0.2): lines that reach a board part other than J4, the pack, a wire / the bare board (share)",
-  "value": "0 / 16 (0.018 %)",
-  "limit": "0 / 0.1 % or less, all within the 10 mm marker strip",
-  "ok": true,
-  "note": "the board lines pass the socket's sliding gaps (0.05 over the shell, 0.15 ring) and meet its edge or underside at |x| <= 3.6: lead to rule (10.40 item 6)"
- },
- {
-  "id": "HEAD-F3",
-  "what": "F3: lines through the open port that reach the ESP32 module U1",
-  "value": 0,
-  "limit": "0",
-  "ok": true,
-  "note": "was 4 (level, straight on)"
- },
- {
   "id": "HEAD-MASS",
   "what": "masses (g): base / cap / bolt / button / tray / 3 segments / cover",
-  "value": "12.76 / 8.97 / 0.29 / 0.30 / 2.42 / 0.37 / 0.16",
+  "value": "12.77 / 9.32 / 0.29 / 0.30 / 2.42 / 0.37 / 0.16",
   "limit": "info",
   "ok": true,
   "note": ""
- },
- {
-  "id": "HEAD-M04",
-  "what": "sweep (17 mm down at -12 deg, then turned home in 1 deg steps): overlap with base+bolt pushed in / board / parts near the path / pack / tray (mm3)",
-  "value": "0.000 / 0.000 / 0.000 / 0.000 / 0.000",
-  "limit": "0 at every step",
-  "ok": true,
-  "note": "21 steps"
- },
- {
-  "id": "HEAD-M05",
-  "what": "sweep, last 2 mm and the turn: smallest distance to board / parts (SW1 apart) / tray / SW1 (mm)",
-  "value": "0.400 / 0.300 / 0.200 / 0.150",
-  "limit": "0.40 / 0.30 / 0.20 / 0.15",
-  "ok": true,
-  "note": "F14: SW1 separate (the button's designed 0.15)"
  }
 ]

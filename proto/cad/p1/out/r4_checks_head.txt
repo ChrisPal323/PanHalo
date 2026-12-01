@@ -1,10 +1,9 @@
+HEAD-RUN  ok     this run: --follow-up (brief 10.44): NOT run: the sweep HEAD-M04/M05,  partial            limit info
 HEAD-M01  ok     head top z (cap)                                                       54.6               limit 54.60 +-0.01  [127.60 above the seat plane; python3 params.py: 127.60 nominal]
 HEAD-M02  ok     cap material inside r 37.70 below z 51.9 (mm3)                         0.0                limit 0
 HEAD-M03a ok     posts: base material outside r 37.40 over each post's span, the key be 0.0                limit 0  [F14: window corrected (it took in the keys)]
 HEAD-M03b ok     tray material outside r 38.20 (mm3)                                    0.0                limit 0
-HEAD-OV1  ok     overlap between head parts and with drum top, collar inserts, wires (m 0.0                limit 0  [by design: M-G01/M-G09 14.751 (tongue preload 0.4 x 5.0 x 8.0); M-G02/M-G03 0.000 (button's cone press); M-G02/M-G08 0.190 (segment crush ribs 0.07 into the slot ends)]
-HEAD-OV2  ok     overlap of head parts with every board component (mm3)                 0.0                limit 0
-HEAD-OV3  ok     overlap of head parts with the bare board (screws excepted) (mm3)      0.0                limit 0
+HEAD-OV1  ok     overlap between head parts and with drum top, collar inserts, wires (m 0.0                limit 0  [by design: M-G01/M-G09 14.751 (tongue preload 0.4 x 5.0 x 8.0); M-G01/M-G02 2.167 (four crush lands 0.10 into the pads' faces, 10.44 item 2); M-G02/M-G03 0.000 (button's cone press); M-G02/M-G08 0.190 (segment crush ribs 0.07 into the slot ends)]
 HEAD-F11b ok     supply wire '+' to the shroud's cheek (mm3 / smallest distance)        0.000 / 0.104      limit 0 / > 0  [the +x cheek starts at y 29.1, behind the wire's entry into J3 (10.38 item 6)]
 HEAD-M33/54.5 ok     key underside drop r 38.15 to the tip r 38.83 / cone angle (deg)       0.2475             limit 0.25 +-0.03 over 0.68 mm (20 deg)  [20.00 deg]
 HEAD-M07/54.5 ok     locked: key underside to lip top at r 38.15 (bearing band), key centre 0.0124             limit 0.00 to 0.03
@@ -30,13 +29,20 @@ HEAD-M09k/305.5 ok     locked: cap to base round the key (smallest distance, mm)
 HEAD-M08/305.5 ok     skin 0.80 outside the pocket whole (share of r 39.2-40.0 that is nylon 1.0                limit 1.00
 HEAD-M06/305.5 ok     hooked overlap: key tip r - pad's inner face r (measured) / bearing wi 1.150 / 0.912      limit 1.15 +-0.02 / 0.70 or more  [F14: measured on the solids; bearing 0.75 x 8 = 6.0 mm2 a key with the R0.5 key root and its lip relief]
 HEAD-M25k/305.5 ok     key root round R0.5: underside at r 37.55 below the cone's line (mm; 0 0.3298             limit 0.25 to 0.35  [10.38 item 4]
-HEAD-M10  ok     cap placed with any key under another key's entry channel (12 placemen 35.87 / 0.0000     limit > 1 / 0  [F14: was 180 deg only, at the seat only (a key can sit in a wrong pocket at the seat: the descent is what stops it)]
+HEAD-F9a  ok     10.44 item 2: cap, button, segments, cover lowered at the entry angle  0.0000 / 0.0000 / 0.700 limit 0 / 0 / > 0.1  [lands: 4 (54.5, 131, 229, 305.5 deg keys), each under its pad's end wall when locked]
+HEAD-F9b  ok     10.44 item 2: turned from the entry angle to home in 0.5 deg steps (25 0.0000 / -1.5 / 0.417 1.075 1.734 2.167 / 0.0000 limit 0 / -1.5 or later / designed press only / 0  [the pads ride onto the lands only in the last 1.95 deg (lead-in 30 deg)]
+HEAD-F9c  ok     10.44 item 2 / F9: locked: press per land (mm3) / cap moved 0.05 sidew 0.542 0.542 0.542 0.542 / 0.247 / 2.14-2.23 limit > 0 each / > 0 in every direction (play 0.00)  [free side play 0.00 at nominal sizes (was 0.30: HEAD-M09)]
+HEAD-F9d  ok     10.44 item 2: land top r - pad face r (measured, 4 lands) / interferen 0.100-0.100 / -0.05 to 0.25 / -0.20 to 0.40 limit 0.10 +-0.01 nominal (10.44 item 2); worst sizes: lead to rule  [small end: up to 0.05 (one part) / 0.20 (both) of side play is left; large end: the first fitting shaves 0.25 / 0.40 off each land (est.)]
+HEAD-F12a ok     10.44 item 3: cap one valid solid / ribs counted at z 41 / pitch min-m 1 True / 113 / 3.00-3.00 / 24.0 / 0.250 / 0.700 / 40.00-51.00 limit 1 True / 113 / 3.00 / one gap / 0.25 / 0.70 / 40.0-51.0  [one even band all round; the 7 ribs over the port's span (81-99 deg) left out]
+HEAD-F12b ok     10.44 item 3: cap material removed by the ring (no skin thinner) / add 0.0000 / 0.0000 / 217.1 limit 0 / 0 / info  [the grooves in patches are gone (the wall is whole r 38.5-40.0 again)]
+HEAD-F12c ok     10.44 item 3: ribs to the base's foot (shadow line below, mm) / to the 1.05 / 1.35 / 1.38 limit 1.0 or more / 0.5 or more / > 0  [the plain disc dia 4 round the pinhole: row HEAD-M12e]
+HEAD-M10  ok     cap placed with any key under another key's entry channel (12 placemen 36.09 / 0.0000     limit > 1 / 0  [F14: was 180 deg only, at the seat only (a key can sit in a wrong pocket at the seat: the descent is what stops it)]
 HEAD-M11  ok     bolt out: to the cap's slot / to its guide's pocket walls (smallest di 0.150 / 0.136      limit 0.13-0.17 / 0.13-0.17  [F14: measured on the pocket's walls (the lug's stop contact and the tongue's preload are rows M12f, M12h)]
 HEAD-M12a ok     bolt pushed in 1.6: to the cap (mm)                                    0.3238             limit 0.30 or more
 HEAD-M12b ok     bolt pushed in: to the pack and the board's underside parts (mm)       10.9               limit 0.30 or more
 HEAD-M12c ok     F1 / 10.38 item 1: rod dia 1.5 through the cap's pinhole, tip at r 37. 0.0000 / 0.0000    limit 0 / 0 (touching)
-HEAD-M12d ok     F2: cap turned open 12 deg in 0.5 deg steps with the rod in place: ove 0.0000 / 0.500     limit 0 / 0.30 or more  [guide cut back to r 36.9 on the rod's path]
-HEAD-M12e ok     pinhole: nylon round it on the outer face to the nearest grip groove / 2.83 / 0.80        limit 1.0 or more / 0.8 (ruled)
+HEAD-M12d ok     F2: cap turned open 12 deg in 0.5 deg steps with the rod in place: ove 0.0000 / 0.500     limit 0 / 0.30 or more  [guide cut back to r 36.9 on the rod's path; the crush lands' designed press is row HEAD-F9b]
+HEAD-M12e ok     pinhole: plain nylon round it on the outer face to the nearest grip ri 1.00 / 0.80        limit 1.0 or more / 0.8 (ruled)
 HEAD-M12f ok     HG-1: bolt moved 0.05 outward overlaps the guide at its lug (the stop  0.4265             limit > 0
 HEAD-HG1  ok     HG-1: the stop wall behind the bolt's lug: guide r 34.0 to its face (m 3.4                limit 1.0 or more  [was a 0.40 roof ledge]
 HEAD-M12h ok     F2: tongue as printed: outer face r (free) - the bolt's inner end r 33 0.4                limit 0.40 +-0.02
@@ -49,11 +55,11 @@ HEAD-M28  ok     foot thickness inside the groove (r 38.0) / under the groove (r
 HEAD-HG5  ok     HG-5 / F7: the foot's outer lip beside the groove (r from groove to 40 1.0                limit 1.0 or more  [groove r 38.5-39.0 x 0.5 (10.40 item 3)]
 HEAD-HG9  ok     HG-9: the 0.15 slits beside the floor screws' clearances (r 33.9-34.0  1.0                limit 1.00 (closed)  [key root at r 33.5]
 HEAD-M24  ok     finger room on the grip sides (0 / 180 deg) at r 36 to 39.9: foot unde 9.1459             limit 8.0 or more (brief 10.28 item 5)  [the definition's 9.5 is replaced by 10.28 item 5; the drum top (joint package) rose under the foot (10.36 and its later corrections): 9.40 at 23:40, now this value]
-HEAD-M09  ok     locked cap to the base's rim wall all round, away from keys, bolt and  0.3                limit 0.30 (as defined; F9: lead to rule)  [10.33 limits the head's top to 0.10 up to 13 N (written for the joint)]
+HEAD-M09  ok     locked cap to the base's rim wall all round, away from keys, bolt, por 0.3                limit 0.30 +-0.02 (as defined)  [the free sideways play is 0.00 now: the crush lands centre the cap (10.44 item 2, row HEAD-F9c)]
 HEAD-F13  ok     F13: black skirt in the shadow line at 0 deg (-33..+33): base material 40.5 / 0.260       limit > 30 / 0.2 or more
 HEAD-M13  ok     cap (plate, slots) to every top-face part (mm)                         0.5                limit 0.40 or more (L1 0.50)
 HEAD-M15  ok     F10: cap's plate to the tray's pads (unloaded gap, mm)                 0.2                limit 0.20 +-0.02  [pads 0.2 under the plate: the cap's press stop (10.38 item 2)]
-HEAD-M14  ok     F10 / 10.38 item 2: 30 N point load on the plate between pads (E 1100  0.0329             limit 0 or more  [E1-Q10: free circle r 7.0 (3rd pad), sag 0.27 (continuous plate, clamped bay; 0.65 if simply supported), clearance after the pads 0.40]
+HEAD-M14  ok     F10 / 10.38 item 2 / 10.44 item 4: 30 N point load on the plate betwee 0.033 / 0.165      limit 0 or more (sag smaller than the clearance: 10.44 item 4 changes nothing)  [worst: E1-Q10 (y 21.6): free circle r 7.0 (3rd pad), sag 0.27 (continuous plate, clamped bay; 0.65 if simply supported), clearance after the pads 0.40; strip y 24-30: E1-U3 (y 26.2): free circle r 5.0 (3rd pad), sag 0.13 (continuous plate, clamped bay; 0.33 if simply supported), clearance after the pads 0.40]
 LP-22     ok     plate pads: count / largest gap to the nearest pad (mm)                112 / 5.19         limit > 30 / 10 or less
 LP-21     ok     the floor sheet's part windows equal the live board model's top-face p 85 / 85            limit equal  [if not: python3 puck_head.py --sheet-windows and paste into params_r4_head.py]
 HEAD-M16  ok     button pad to the switch's top (mm)                                    0.15               limit 0.15 +-0.01
@@ -65,8 +71,6 @@ HEAD-HG4  ok     HG-4: the cap's three snap lips are gone (cap material under th
 HEAD-M19  ok     M2 screw: thread in the insert / head under the lug top z 53.2 (mm)    3.75 / 0.05        limit 3.7 +-0.1 / 0 to 0.2
 HEAD-M20  ok     nylon between each M2 insert hole and the post's flat (mm)             0.8189             limit 0.80 or more
 HEAD-M22  ok     M3 screw: thread in the insert / tip to the hole's floor (measured) (m 3.64 / 1.36        limit 3.6 or more / 1.0 or more  [F14: hole floor z 32.00 read from the drum top]
-LP-01     ok     tray (walls, baffles, floor sheet, pads) to every part on the board's  0.3902             limit 0.30 or more
-LP-02a    ok     window segments to every top-face part (mm)                            1.2908             limit 0.30 or more
 LP-02b    ok     window segments to the tray's baffles and end walls (mm)               0.3                limit 0.30 or more
 LP-03     ok     tray: one valid solid                                                  1                  limit 1
 LP-10     ok     window segments: three valid solids, held by crush ribs (overlap with  3 / 0.190          limit 3 / 0.1 to 0.4  [10.38 item 4: 0.07 press on each end, two ribs a end]
@@ -79,9 +83,5 @@ HEAD-HG3  ok     HG-3 / F4: base material in front of the band's back face r 37.
 HEAD-HG8  ok     HG-8 / F8: cover's anchor flange thickness at x 3.0 / x 3.9 (mm) / str 0.46 / 0.46 / 0.61 limit 0.45 / 0.45 / 0.60 (+-0.03)
 HEAD-HG11 ok     HG-11: cover, closed / drawn open: solids                              1 / 1              limit 1 / 1
 HEAD-F11c ok     F11c: cover to cap (overlap mm3 / smallest distance mm)                0.0000 / 0.020     limit 0 / > 0
-LP-16     ok     open port, 89700 lines from 25 directions (grid 0.2): lines that reach 0 / 16 (0.018 %)   limit 0 / 0.1 % or less, all within the 10 mm marker strip  [the board lines pass the socket's sliding gaps (0.05 over the shell, 0.15 ring) and meet its edge or underside at |x| <= 3.6: lead to rule (10.40 item 6)]
-HEAD-F3   ok     F3: lines through the open port that reach the ESP32 module U1         0                  limit 0  [was 4 (level, straight on)]
-HEAD-MASS ok     masses (g): base / cap / bolt / button / tray / 3 segments / cover     12.76 / 8.97 / 0.29 / 0.30 / 2.42 / 0.37 / 0.16 limit info
-HEAD-M04  ok     sweep (17 mm down at -12 deg, then turned home in 1 deg steps): overla 0.000 / 0.000 / 0.000 / 0.000 / 0.000 limit 0 at every step  [21 steps]
-HEAD-M05  ok     sweep, last 2 mm and the turn: smallest distance to board / parts (SW1 0.400 / 0.300 / 0.200 / 0.150 limit 0.40 / 0.30 / 0.20 / 0.15  [F14: SW1 separate (the button's designed 0.15)]
+HEAD-MASS ok     masses (g): base / cap / bolt / button / tray / 3 segments / cover     12.77 / 9.32 / 0.29 / 0.30 / 2.42 / 0.37 / 0.16 limit info
 r4 checks head: 86 rows, 0 FAILED

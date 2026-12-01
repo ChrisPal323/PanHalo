@@ -8,7 +8,7 @@ revision B, closed; brief 10.31 and 10.35; parameters P["r4_head"] = params_r4_h
                        a 1.3 mm hex key pushed in through a dia 2.0 pinhole in the cap's side wall (brief 10.38 item 1)
   M-G02 head cap       ONE black cup: plate with the conical button hole, the 45 deg chamfer with three window slots, the
                        wall down to z 39.0 (0.5 shadow line over the foot), four pads with coned helical pockets, the latch
-                       pad with the bolt's slot, the USB opening with strap notch and anchor recess, fine vertical grip grooves
+                       pad with the bolt's slot, the USB opening with strap notch and anchor recess, one even ring of raised grip ribs
   M-G03 button         sealed black TPU insert pressed into the cap's cone (face dia 12, 0.5 under the top)
   M-G06 light tray     white PETG on the board: hoop, inner walls, end walls, a baffle before every LED (brief 10.35), lugs, the
                        perforated floor sheet with the pads that stop the cap's plate (brief 10.38 item 2)
@@ -332,9 +332,30 @@ def pocket_cut(K):
     return pk.fuse(chan)
 
 
+def grip_ribs():
+    """Brief 10.44 item 3 / 10.40 item 10 (check F12): one even ring of fine raised ribs on the cap's outer face, 0.25 proud,
+    0.7 wide, every 3 deg from 0 deg, z 40.0 to 51.0, interrupted only at the USB opening (no rib whose width reaches its span)
+    and by a plain disc of dia 4 round the pinhole. Raised ribs thin no skin, so they run over the pockets. Returns the ribs,
+    each 0.1 buried in the wall (they fuse), the disc already cut out."""
+    pr, w, pitch, z0, z1, (g0, g1), dd = R["fix"]["grip_ring"]
+    r1 = R["cap_wall_r"][1]
+    hw = degrees(w / 2.0 / r1)
+    disc = pinhole(d=dd, r0=r1 - 0.5, r1=r1 + 1.0)
+    out = []
+    for i in range(int(round(360.0 / pitch))):
+        a = i * pitch
+        if a + hw > g0 and a - hw < g1:
+            continue                                                                    # the USB opening
+        rb = box(r1 - 0.1, r1 + pr, -w / 2.0, w / 2.0, z0, z1).rotate(O, Z, a)
+        if abs(a - R["fix"]["pinhole"][0]) < 10.0:
+            rb = rb.cut(disc)                                                           # the plain disc round the pinhole
+        out.append(rb)
+    return out
+
+
 def grip_grooves():
-    """Brief 10.35 item 8: fine vertical grooves in the wall's outer face where the wall is whole (never over a pocket,
-    the bolt slot, the port or its relief)."""
+    """(Superseded by grip_ribs, brief 10.44 item 3; not built.) Brief 10.35 item 8: fine vertical grooves in the wall's outer
+    face where the wall is whole (never over a pocket, the bolt slot, the port or its relief)."""
     gp = R["r35"]["grip"]
     m = gp["margin_deg"]
     banned = [(K - PD - m, K + TURN + PD + m) for K in R["key_deg"]]
@@ -389,7 +410,7 @@ def usb_cuts():
     return cuts
 
 
-def build_cap():
+def build_cap(ribs=True):
     pr = cap_profile()
     body = pr.revolve()
     zc = R["cap_bottom_z"]
@@ -399,13 +420,14 @@ def build_cap():
     adds = [rev(pad, *pad_span(K)) for K in R["key_deg"]]
     lpad = [(rp, zc + 1.0), (rp + 0.9, zc + 0.1), (ri + 0.1, zc + 0.1), (ri + 0.1, 51.5), (ri, 51.5), (rp, R["latch_pad_top_z"])]
     adds.append(rev(lpad, *R["latch_pad_deg"]))
+    if ribs:
+        adds += grip_ribs()                                                             # 10.44 item 3: the even ring of raised grip ribs (the grooves in patches are gone)
     # (the three r3 snap lips under the plate are deleted: HG-4, 10.40 item 2; the button holds itself by its bead)
     body = fuse_all(body, adds)
     cuts = [pocket_cut(K) for K in R["key_deg"]]
     sw, sz0, sz1 = R["latch_slot"]
     cuts.append(box(-40.0, -30.0, -sw / 2, sw / 2, sz0, sz1).intersect(ring(rp - 0.2, R["pocket_r"], 30, 60)))
     cuts += [window_slot(g) for g in GROUPS]
-    cuts += grip_grooves()
     body = cut_all(body, cuts)
     for c in usb_cuts() + [pinhole()]:                                                   # overlapping tools: one at a time (the pinhole of 10.38 item 1 overlaps the bolt's slot)
         body = body.cut(c)
@@ -660,7 +682,8 @@ def build(Pp=None):
     cap, cpr = build_cap()
     parts.append(Part("M-G02", "head-cap", "Head cap: one black cup, plate 1.0 (z 53.6-54.6) with the conical button hole, 45 deg x 2.2 chamfer with three window "
                       "slots (+-35 deg at 0, 180, 270), wall r 38.5-40.0 from z 39.0, four pads with coned helical pockets (0.8 skin), latch pad with the bolt's "
-                      "slot and the dia 2.0 release pinhole, USB opening 13.2 x 7.3 with strap notch and anchor recess, bore relief r 38.9 at 94-110 deg, fine vertical grip grooves", "puck", "MJF",
+                      "slot and the dia 2.0 release pinhole, USB opening 13.2 x 7.3 with strap notch and anchor recess, bore relief r 38.9 at 94-110 deg, an even ring of grip ribs "
+                      "0.25 x 0.7 every 3 deg (z 40-51, open at the port, plain disc dia 4 round the pinhole)", "puck", "MJF",
                       "MJF PA12, black, matte", shape=cap, density=PA, profiles=[cpr], asm_step="C6", asm_dir=(0, 0, -1), asm_with="head-board", owner="puck",
                       rules=dict(wall=0.55, hole=2.0, gap=0.5),
                       notes="Turns 12 deg counter-clockwise to lock. Skin 0.8 outside the pockets and the lips 0.55 at the slot: ruled / on the JLC3DP question list."))

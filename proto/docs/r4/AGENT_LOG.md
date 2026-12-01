@@ -251,3 +251,4 @@
 - 01:19 I-model integration: all 32 pictures made and looked at (r3 close-ups removed); full checks still running; next: RELEASE_r4 pictures section, check result
 - 01:20 F-head-2 follow-up: step 1 done: four crush lands on M-G01 (1.0 x 0.40, lead-in 30 deg, contact in the last 1.95 deg); rows HEAD-F9a-d pass (side play 0.00, 0.542 mm3 a land); next: grip ribs
 - 01:20 I-model integration: brief 10.45 rulings applied in checks.py (BP families as information, clamp screws under 10.23 item 4, cap lips 0.55 accepted); RELEASE_r4 pictures section; full checks still running
+- 01:29 F-head-2 follow-up: steps 2-4 done: even ring of grip ribs (113 x 0.25 x 0.7, every 3 deg, z 40-51, open at the port, disc dia 4 at the pinhole); HEAD-M14 margin 0.03 (sag 0.27 < clearance 0.40: nothing changed); --follow-up run 86 rows 0 FAILED; round trip 16 parts 0 FAILED; next: hand-over section 10, PARTS_PUCK, INTERFACES, STATUS

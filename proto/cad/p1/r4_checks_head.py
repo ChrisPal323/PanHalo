@@ -217,6 +217,38 @@ def rows_f9(T, cap, base, bolt_in, turning, tongue_zone):
     return lands, base_nl
 
 
+def rows_f12(T, cap, base, cover):
+    """Brief 10.44 item 3 / 10.40 item 10 (check F12): one even ring of raised grip ribs; nothing else of the cap moves."""
+    import math
+    plain, _ = PH.build_cap(ribs=False)
+    r1 = R["cap_wall_r"][1]
+    pr, w, pitch, z0, z1, (g0, g1), dd = X12 = R["fix"]["grip_ring"]
+    band = ring(r1 - 0.001, r1 + pr + 0.01, z0 - 0.001, z1 + 0.001)
+    added, removed = cap.cut(plain), plain.cut(cap)
+    v_add, v_rem = added.Volume(), removed.Volume()
+    v_out = v_add - common_volume(added, band)
+    cut41 = cap.intersect(ring(r1 + 0.05, r1 + 0.2, 40.95, 41.05))
+    angs = sorted(math.degrees(math.atan2(0.5 * (b.BoundingBox().ymin + b.BoundingBox().ymax), 0.5 * (b.BoundingBox().xmin + b.BoundingBox().xmax))) % 360.0 for b in cut41.Solids())
+    gaps = [(b - a) for a, b in zip(angs, angs[1:])] + [angs[0] + 360.0 - angs[-1]]
+    even = [g for g in gaps if g < 10.0]
+    proud = r_out(cap, 3.0, 45.0, 39.5, 41.0) - r1
+    wid = cap.intersect(ring(r1 + 0.05, r1 + 0.2, 44.9, 45.1)).intersect(sector(39.0, 41.0, 44.0, 46.0, 3.0, 2.0)).rotate(O, Z, -3.0).BoundingBox().ylen
+    zr = cap.intersect(sector(r1 + 0.05, r1 + 0.2, 38.0, 53.0, 3.0, 1.0)).BoundingBox()
+    T.add("HEAD-F12a", "10.44 item 3: cap one valid solid / ribs counted at z 41 / pitch min-max (deg) / gap at the USB port (deg) / proud at 3 deg / width / z from-to (mm)",
+          "%d %s / %d / %.2f-%.2f / %.1f / %.3f / %.3f / %.2f-%.2f" % (len(cap.Solids()), cap.isValid(), len(angs), min(even), max(even), max(gaps), proud, wid, zr.zmin, zr.zmax),
+          "1 True / 113 / 3.00 / one gap / 0.25 / 0.70 / 40.0-51.0", len(cap.Solids()) == 1 and cap.isValid() and len(angs) == 113 and max(even) - min(even) < 0.02
+          and sum(1 for g in gaps if g >= 10.0) == 1 and abs(proud - pr) <= 0.01 and abs(wid - w) <= 0.01 and abs(zr.zmin - z0) <= 0.01 and abs(zr.zmax - z1) <= 0.01,
+          "one even band all round; the 7 ribs over the port's span (81-99 deg) left out")
+    T.add("HEAD-F12b", "10.44 item 3: cap material removed by the ring (no skin thinner) / added outside the band r 40.0-40.25, z 40-51 (nothing else moves) / added (mm3)",
+          "%.4f / %.4f / %.1f" % (v_rem, v_out, v_add), "0 / 0 / info", v_rem < TOL and v_out < TOL, "the grooves in patches are gone (the wall is whole r 38.5-40.0 again)")
+    ribs = compound(PH.grip_ribs())
+    d_foot = min_distance(ribs, base)
+    d_port = min_distance(ribs, PH.usb_cuts()[0])
+    d_cov = min_distance(ribs, cover)
+    T.add("HEAD-F12c", "10.44 item 3: ribs to the base's foot (shadow line below, mm) / to the USB opening's edge / to the closed cover (mm)", "%.2f / %.2f / %.2f" % (d_foot, d_port, d_cov),
+          "1.0 or more / 0.5 or more / > 0", d_foot >= 1.0 and d_port >= 0.5 and d_cov > 0.0, "the plain disc dia 4 round the pinhole: row HEAD-M12e")
+
+
 def row_m14(T, top_comps):
     """Brief 10.38 item 2 / 10.44 item 4: 30 N point load on the plate between pads (est.); the crowded strip at the back (y 24 to 30) named."""
     import math
@@ -358,8 +390,9 @@ def run(quick=False, follow_up=False):
         zr_ = z_down(base, 37.55, K, 44.0, 39.0)
         T.add("HEAD-M25k/%g" % K, "key root round R0.5: underside at r 37.55 below the cone's line (mm; 0.30 for R0.5)", zl_line - zr_ if zr_ else -1, "0.25 to 0.35",
               zr_ is not None and 0.25 <= zl_line - zr_ <= 0.35, "10.38 item 4")
-    # brief 10.44 item 2 (F9): the four crush lands
+    # brief 10.44 item 2 (F9): the four crush lands; item 3 (F12): the ring of grip ribs
     lands, base_nl = rows_f9(T, cap, base, bolt_in, turning, tongue_zone)
+    rows_f12(T, cap, base, cover)
     # wrong way round: every placement that puts a key under another key's entry channel
     worst_w, ok_right = 9e9, max(common_volume(mv(cap, dz, -PH.TURN), base) for dz in (0.0, 1.5, 3.0, 5.0))
     for Ki in R["key_deg"]:
@@ -392,12 +425,12 @@ def run(quick=False, follow_up=False):
         dmin_t = min(dmin_t, min_distance(r_, base))
     T.add("HEAD-M12d", "F2: cap turned open 12 deg in 0.5 deg steps with the rod in place: overlap with base and pushed bolt (mm3) / rod to the base (mm)", "%.4f / %.3f" % (worst_t, dmin_t),
           "0 / 0.30 or more", worst_t < 0.01 and dmin_t >= 0.3, "guide cut back to r 36.9 on the rod's path; the crush lands' designed press is row HEAD-F9b")
-    grooves = compound(PH.grip_grooves())
-    dph = min_distance(PH.pinhole(r0=39.9, r1=40.5), grooves)
+    ribs_ = compound(PH.grip_ribs())
+    dph = min_distance(PH.pinhole(r0=39.9, r1=40.5), ribs_)
     zs_ = PH.R["fix"]["pinhole"][1] + 1.6
     skin = r_out(cap, 180.0, zs_, 38.0, 40.5) - r_in(cap, 180.0, zs_, 37.0, 40.5)
-    T.add("HEAD-M12e", "pinhole: nylon round it on the outer face to the nearest grip groove / skin it passes (mm)", "%.2f / %.2f" % (dph, skin), "1.0 or more / 0.8 (ruled)",
-          dph >= 1.0 and skin >= 0.78)
+    T.add("HEAD-M12e", "pinhole: plain nylon round it on the outer face to the nearest grip rib (disc dia 4, 10.44 item 3) / skin it passes (mm)", "%.2f / %.2f" % (dph, skin), "1.0 or more / 0.8 (ruled)",
+          dph >= 0.995 and skin >= 0.78)
     vstop = common_volume(base.cut(tongue_zone), bolt.translate(V(-0.05, 0, 0)))
     T.add("HEAD-M12f", "HG-1: bolt moved 0.05 outward overlaps the guide at its lug (the stop works) (mm3)", vstop, "> 0", vstop > 1e-3)
     gw = (r_out(base, 180.0, 39.5, 33.5, 38.0) or 0) - 34.0
