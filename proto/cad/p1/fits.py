@@ -60,6 +60,18 @@ PROCESS = {
     "BOUGHT": Process("BOUGHT", "bought part", 0.0, 0.0, 0.0, "datasheet; worst case modelled", 0.0, 0.0, 0.0, (0.0, 0.0, 0.0), "", "R2, R6-R9"),
     "CUT": Process("CUT", "cut by hand from bought sheet, tube or cord with a JLC template", 0.0, 3.5, 0.5, "+-0.5 (knife, punch)", 0.0, 0.0,
                    0.0, (0.0, 0.0, 0.0), "measure every sheet before cutting", "lid 2.2; arch 2.4"),
+    # release r4 (integration, 1 Dec 2026): the home-printing processes that parts already name (brief 10.39 item 6, 10.40 item 5;
+    # audits CG-7, HG-13). All numbers (est.) for a 0.4 mm nozzle on the founder's printer; bed 220 x 220 x 250 (est.).
+    "FDM": Process("FDM", "home print, FDM, 0.4 mm nozzle, PLA or PETG (tools and templates)", 0.8, 1.0, 0.2,
+                   "+-0.2 (est.)", 0.2, 0.3, 0.5, (220.0, 220.0, 250.0),
+                   "tools only (M-X01, M-X08, M-X09): wall 0.8, slot 0.5, hole 1.0 (est.)", "brief 10.39 item 6; LEAD_NOTES_release 1"),
+    "FDM_PETG": Process("FDM_PETG", "home print, FDM, 0.4 mm nozzle, white PETG (light tray M-G06, window segments M-G08)", 0.8, 1.0, 0.2,
+                        "+-0.2 (est.)", 0.2, 0.3, 0.5, (220.0, 220.0, 250.0),
+                        "wall 0.8, slot 0.5, hole 1.0 (est.); the 0.4 floor sheet of the tray is one layer pair on the bed (brief 10.38 item 2)",
+                        "brief 10.40 item 5; LEAD_NOTES_release 1"),
+    "FDM_TPU": Process("FDM_TPU", "home print, FDM, 0.4 mm nozzle, black TPU 95A (button M-G03, USB cover M-G07)", 0.6, 1.0, 0.2,
+                       "+-0.2 (est.)", 0.2, 0.3, 0.5, (220.0, 220.0, 250.0),
+                       "wall 0.6, slot 0.5, hole 1.0 (est.)", "brief 10.40 item 5; LEAD_NOTES_release 1"),
 }
 
 

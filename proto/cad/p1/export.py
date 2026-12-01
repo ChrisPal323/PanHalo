@@ -1,24 +1,24 @@
-"""PanHalo P1 (release r3, 29 Nov 2026) - exports: one STEP per part, the assembly STEP (and its zip and read-back listing),
+"""PanHalo P1 (release r4, 1 Dec 2026; r3 29 Nov 2026) - exports: one STEP per part, the assembly STEP (and its zip and read-back listing),
 masses, the part list, the bought-part report, the list of unconfirmed facts and the parameter table.
 
     python3 export.py              everything into out/ (and PARAMS_P1.md next to params.py)
     python3 export.py --no-step    tables only
     python3 export.py --only lid   only the lower lid's modules: their part STEP files, their rows of parts.json and masses.csv,
-                                   and out/P1_lower_lid_r3.step (the lower lid alone); nothing of the upper lid is built or touched
-    python3 export.py --only puck  the same for the upper lid and the boards (out/P1_upper_lid_r3.step)
+                                   and out/P1_lower_lid_r4.step (the lower lid alone); nothing of the upper lid is built or touched
+    python3 export.py --only puck  the same for the upper lid and the boards (out/P1_upper_lid_r4.step)
 
 Files (out/):
   step/P1_<pn>_<name>_<rev>.step      each part in the assembled position (CAD frame: z = 0 at the glass top at r 46), turned
                                       parts in their own frame; <rev> = r3 for a part changed or new in release r3, r2 for a part
                                       unchanged since release r2 (revision.py). The stale _r2 file of a changed part is removed.
-  P1_assembly_r3.step                 the whole lid (brief 10.14): every part with a plain unique name ('M-T01 drum top') and its
+  P1_assembly_r4.step                 the whole lid (brief 10.14): every part with a plain unique name ('M-T01 drum top') and its
                                       true colour from part_style.py; groups 'Lower lid', 'Upper lid', 'Boards and wiring', each
                                       with a named instance; only the glass dome is see-through. After writing, the file is read
                                       back twice: as text (names, instance names, one see-through style) and with the XCAF reader a
                                       CAD viewer uses (step_readback.py): every part's name, colour and volume as read must match
-                                      the model. The listing is out/P1_assembly_r3_readback.txt (and .json).
-  P1_assembly_r3_step.zip             the same file zipped (about 1/5 of the size), for e-mail and upload
-  P1_lower_lid_r3.step, P1_upper_lid_r3.step   each half alone, the same names and colours
+                                      the model. The listing is out/P1_assembly_r4_readback.txt (and .json).
+  P1_assembly_r4_step.zip             the same file zipped (about 1/5 of the size), for e-mail and upload
+  P1_lower_lid_r4.step, P1_upper_lid_r4.step   each half alone, the same names and colours
   masses.json / masses.csv            part, half, owner, level, process, material, volume, density, mass, basis
   parts.json                          the part list with level (real / skeleton / envelope), step, owner, notes
   bought_report.txt, unconfirmed.txt  the bought models' dimensions and every UNCONFIRMED fact the CAD uses
@@ -42,8 +42,8 @@ import revision  # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 STEPDIR = os.path.join(OUT, "step")
-ASSEMBLY_STEP = "P1_assembly_r3.step"      # r3 = after the appearance corrections of brief 10.14 (r2 had colours by half and indexed names)
-HALF_STEP = {"lid": "P1_lower_lid_r3.step", "puck": "P1_upper_lid_r3.step"}
+ASSEMBLY_STEP = "P1_assembly_r4.step"      # r4 = round r4 (brief 10.15 to 10.40); r3 = the appearance corrections of brief 10.14
+HALF_STEP = {"lid": "P1_lower_lid_r4.step", "puck": "P1_upper_lid_r4.step"}
 ONLY = {"lid": ["lid_glass", "lid_rim", "lid_hub_nut", "lid_cartridge", "lid_basket", "lid_tools"],
         "puck": ["puck_drum", "puck_top", "puck_fan", "puck_head", "harness", "boards"]}
 
@@ -227,6 +227,35 @@ def readback_assembly_step(path, shown):
     return rows
 
 
+def readback_part_steps(files, out_txt):
+    """r4 (task step 4): read every single-part STEP back (OCCT STEP reader) and assert that every solid in it is valid; the volume
+    as read is compared with the model's (0.2 %). Writes out_txt; returns the list of problems."""
+    from OCP.BRepCheck import BRepCheck_Analyzer
+    rows, bad = [], []
+    for f, p in files:
+        try:
+            w = cq.importers.importStep(f)
+            sols = [so for v in w.vals() for so in (v.Solids() if hasattr(v, "Solids") else [])]
+            valid = sum(1 for so in sols if BRepCheck_Analyzer(so.wrapped).IsValid())
+            vol = sum(so.Volume() for so in sols)
+            vm = p.shape.Volume()
+            ok_v = abs(vol - vm) <= 2e-3 * max(vm, 1e-6) + 1e-3
+            ok = bool(sols) and valid == len(sols) and ok_v
+        except Exception as e:                      # noqa: BLE001
+            sols, valid, vol, vm, ok = [], 0, 0.0, p.shape.Volume(), False
+            bad.append("%s: %s" % (os.path.basename(f), e))
+        rows.append((os.path.basename(f), len(sols), valid, vm, vol, ok))
+        if not ok:
+            bad.append("%s: %d solids, %d valid, volume %.3f read / %.3f model" % (os.path.basename(f), len(sols), valid, vol, vm))
+    L = ["Read-back of every single-part STEP in out/step/ (OCCT STEP reader, BRepCheck_Analyzer on every solid), %s" % time.strftime("%Y-%m-%d %H:%M"),
+         "%-64s %7s %6s %14s %14s  %s" % ("file", "solids", "valid", "volume model", "volume read", "check")]
+    L += ["%-64s %7d %6d %14.3f %14.3f  %s" % (r[0], r[1], r[2], r[3], r[4], "ok" if r[5] else "FAIL") for r in rows]
+    L += ["", "%d files read; %d ok; problems: %d" % (len(rows), sum(1 for r in rows if r[5]), len(bad))] + ["  " + x for x in bad]
+    open(out_txt, "w").write("\n".join(L) + "\n")
+    print("  single-part STEP read-back: %d files, %d ok, %d problems -> %s" % (len(rows), sum(1 for r in rows if r[5]), len(bad), os.path.basename(out_txt)))
+    return bad
+
+
 def zip_step(path):
     import zipfile
     z = os.path.splitext(path)[0] + "_step.zip"
@@ -275,7 +304,7 @@ def export(parts, derived, do_step=True, only=None):
     pf = {}
     for m, D in derived.items():
         pf.update((D or {}).get("part_frame", {}))          # parts turned into their assembled place: the STEP file is in the part's own frame
-    rows = []
+    rows, written = [], []
     for p in parts + extra:
         rows.append(dict(pn=p.pn, name=p.name, variant=p.variant, title=p.title, half=p.group, owner=p.owner, level=p.level, process=p.process,
                          material=p.material, bought=p.bought, volume_cm3=round(p.shape.Volume() / 1000.0, 3), density=p.density,
@@ -289,16 +318,23 @@ def export(parts, derived, do_step=True, only=None):
                 write_assembly_step(part_node(p, os.path.splitext(fname(p))[0]), os.path.join(STEPDIR, fname(p)))
             else:
                 cq.exporters.export(cq.Workplane().add(pf.get(assembly.key(p), p.shape)), os.path.join(STEPDIR, fname(p)), exportType="STEP")
-            stale = os.path.join(STEPDIR, fname(p).replace("_r3.step", "_r2.step"))
-            if fname(p).endswith("_r3.step") and os.path.exists(stale):
-                os.remove(stale)                           # the r2 name of a part that changed in r3
+            written.append((os.path.join(STEPDIR, fname(p)), p))
+            mine = fname(p)
+            for old in ("_r2.step", "_r3.step", "_r4.step"):   # the older names of a part that changed since (r3, r4)
+                stale = os.path.join(STEPDIR, mine[:-len("_r4.step")] + old)
+                if not mine.endswith(old) and os.path.exists(stale):
+                    os.remove(stale)
     if do_step:
-        for k in revision.REPLACED:                        # files of parts that r3 no longer has
+        for k in revision.REPLACED_ALL:                    # files of parts that r3 or r4 no longer has (revision.R4_DELETED)
             pn, nm = k.split(":")
-            for v in ("_r2", "_r3"):
-                f = os.path.join(STEPDIR, "P1_%s_%s%s.step" % (pn, nm, v))
-                if os.path.exists(f):
-                    os.remove(f)
+            for v in ("_r2", "_r3", "_r4"):
+                for f in [os.path.join(STEPDIR, "P1_%s_%s%s.step" % (pn, nm, v))] + \
+                         [os.path.join(STEPDIR, g) for g in os.listdir(STEPDIR) if g.startswith("P1_%s_%s_" % (pn, nm)) and g.endswith(v + ".step")]:
+                    if os.path.exists(f):
+                        os.remove(f)
+                        print("  removed the file of a deleted part: %s" % os.path.basename(f))
+        if "--no-part-readback" not in sys.argv:
+            readback_part_steps(written, os.path.join(OUT, "P1_parts_r4_readback.txt"))
         jobs = [(("lid", "puck", "board"), ASSEMBLY_STEP), (("lid",), HALF_STEP["lid"]), (("puck", "board"), HALF_STEP["puck"])] if only is None else \
             [((("lid",) if only == "lid" else ("puck", "board")), HALF_STEP[only])]
         for groups, fn in jobs:

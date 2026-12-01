@@ -219,3 +219,4 @@
 - 23:56 I-guides founder's guides: started; reading HANDOFF, brief 10.12+, definitions, hand-over notes; next: ASSEMBLY.md text
 - 23:56 I-model integration: started; reading HANDOFF, brief 10.12+, PROGRESS, r4 docs, LEAD_NOTES_release; waiting for F-joint, F-cart, F-head to finish before builds/exports
 - 23:59 F-cart corrections and documents: potting pads as sectors, each cut before the fuse (frame/pack overlap 0 in both placements); round trip lid_cartridge 10 parts 0 FAILED; third check run and pictures running; next: final rows, STATUS
+- 00:00 I-model integration: fits.PROCESS FDM/FDM_PETG/FDM_TPU, part_style r4 rows (fastener colour from bought/fasteners.py, McMaster number in every fastener set's name), revision.py r4 tables, export.py r4 names + single-part read-back, .gitignore; next: checks.py wiring of the r4 check modules
