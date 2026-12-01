@@ -1,0 +1,4066 @@
+{
+ "file": "P1_assembly_r4.step",
+ "size_mb": 69.3,
+ "roots": [
+  "PanHalo P1 lid"
+ ],
+ "groups": [
+  "Lower lid",
+  "Upper lid",
+  "Boards and wiring",
+  "M-E02 fan board",
+  "M-E01 head board"
+ ],
+ "parts": [
+  {
+   "group": "Lower lid",
+   "name": "M-D01 glass dome",
+   "instance": "M-D01 glass dome",
+   "colour": [
+    0.8,
+    0.9,
+    0.95,
+    0.35
+   ],
+   "solids": 1,
+   "volume": 211194.335,
+   "pn": "M-D01",
+   "material": "tempered soda-lime glass",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-D02 rim seat ring",
+   "instance": "M-D02 rim seat ring",
+   "colour": [
+    0.8,
+    0.81,
+    0.83,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 68571.898,
+   "pn": "M-D02",
+   "material": "aluminium 6061-T651 plate, clear anodise Type II 8-15 um, NO bead blasting",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-D05 rim top ring",
+   "instance": "M-D05 rim top ring",
+   "colour": [
+    0.8,
+    0.81,
+    0.83,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 25460.363,
+   "pn": "M-D05",
+   "material": "aluminium 6061-T651 plate, clear anodise Type II 8-15 um, NO bead blasting",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12)",
+   "instance": "BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12)",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 12,
+   "volume": 850.891,
+   "pn": "BP-17",
+   "material": "18-8 stainless steel (McMaster-Carr 92125A128)",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "S1 pan silicone ring, opaque red (bonded over the rim screws)",
+   "instance": "S1 pan silicone ring, opaque red (bonded over the rim screws)",
+   "colour": [
+    0.7,
+    0.2,
+    0.15,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 68503.802,
+   "pn": "S1",
+   "material": "silicone rubber sheet 2.0, opaque red, 200 C or more, food grade wanted (brief 10.30 item 1; two sheets of 350 x 350 or more, the second is the spare ring)",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "S2 glass seat gasket",
+   "instance": "S2 glass seat gasket",
+   "colour": [
+    0.88,
+    0.86,
+    0.82,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 14397.784,
+   "pn": "S2",
+   "material": "silicone rubber 232 C, FDA (Zoro BULK-RS-S60CLRFDA-9)",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "S3 glass edge tube",
+   "instance": "S3 glass edge tube",
+   "colour": [
+    0.88,
+    0.86,
+    0.82,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 10917.721,
+   "pn": "S3",
+   "material": "silicone tube 70 Shore A, 216 C, FDA (Zoro ZUSA-HT-3667)",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-H01 hub",
+   "instance": "M-H01 hub",
+   "colour": [
+    0.12,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 13493.107,
+   "pn": "M-H01",
+   "material": "aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-H02 clamp nut",
+   "instance": "M-H02 clamp nut",
+   "colour": [
+    0.12,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 17352.1,
+   "pn": "M-H02",
+   "material": "aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "G1 hub gasket (black silicone sheet)",
+   "instance": "G1 hub gasket (black silicone sheet)",
+   "colour": [
+    0.1,
+    0.1,
+    0.11,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 1691.387,
+   "pn": "G1",
+   "material": "black silicone rubber sheet 1.6, 60 Shore A, 200 C (product UNCONFIRMED, R4_joint U8)",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "S7 hub spring ring",
+   "instance": "S7 hub spring ring",
+   "colour": [
+    0.34,
+    0.34,
+    0.33,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 1622.764,
+   "pn": "S7",
+   "material": "silicone tube 2 x 3",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "G2 nut gasket, McMaster-Carr 86465K21 (1)",
+   "instance": "G2 nut gasket, McMaster-Carr 86465K21 (1)",
+   "colour": [
+    0.34,
+    0.34,
+    0.33,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 4507.739,
+   "pn": "G2",
+   "material": "silicone rubber 204 C, FDA",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "G6 nut centring band",
+   "instance": "G6 nut centring band",
+   "colour": [
+    0.34,
+    0.34,
+    0.33,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 844.36,
+   "pn": "G6",
+   "material": "silicone rubber 260 C (Zoro BULK-RS-S60-50)",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "BP-50(lid) nut lock screw M3 x 6 dog point ISO 4028 A2",
+   "instance": "BP-50(lid) nut lock screw M3 x 6 dog point ISO 4028 A2",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 35.539,
+   "pn": "BP-50(lid)",
+   "material": "stainless A2",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-C01 cartridge cap",
+   "instance": "M-C01 cartridge cap",
+   "colour": [
+    0.12,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 28373.773,
+   "pn": "M-C01",
+   "material": "aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-C02 nozzle ring",
+   "instance": "M-C02 nozzle ring",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 6168.125,
+   "pn": "M-C02",
+   "material": "acetal copolymer POM-C (JLCCNC), black",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "S4 nozzle ring pads (6)",
+   "instance": "S4 nozzle ring pads (6)",
+   "colour": [
+    0.34,
+    0.34,
+    0.33,
+    1.0
+   ],
+   "solids": 6,
+   "volume": 275.04,
+   "pn": "S4",
+   "material": "silicone tube 2 x 3",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-C10 cartridge frame",
+   "instance": "M-C10 cartridge frame",
+   "colour": [
+    0.6,
+    0.6,
+    0.58,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 15223.287,
+   "pn": "M-C10",
+   "material": "PA12 (JLC3DP MJF), natural grey, undyed",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-C11 cartridge top grid",
+   "instance": "M-C11 cartridge top grid",
+   "colour": [
+    0.6,
+    0.6,
+    0.58,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 732.627,
+   "pn": "M-C11",
+   "material": "PA12 (JLC3DP MJF), natural grey, undyed",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "G11 cartridge lip seal",
+   "instance": "G11 cartridge lip seal",
+   "colour": [
+    0.88,
+    0.86,
+    0.82,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 1247.137,
+   "pn": "G11",
+   "material": "silicone rubber sheet 0.8, translucent",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "BP-05 pleat pack, potted",
+   "instance": "BP-05 pleat pack, potted",
+   "colour": [
+    0.93,
+    0.9,
+    0.8,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 48769.827,
+   "pn": "BP-05",
+   "material": "polypropylene filter media 0.45 (no glass fibre) with DOWSIL 748 potting",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "BP-06 carbon honeycomb disc",
+   "instance": "BP-06 carbon honeycomb disc",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 49670.339,
+   "pn": "BP-06",
+   "material": "activated-carbon honeycomb",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "BP-06 carbon closing cloth discs (2)",
+   "instance": "BP-06 carbon closing cloth discs (2)",
+   "colour": [
+    0.55,
+    0.56,
+    0.58,
+    1.0
+   ],
+   "solids": 2,
+   "volume": 3023.971,
+   "pn": "BP-06",
+   "material": "304 woven wire cloth 40 mesh",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "S5 basket cord",
+   "instance": "S5 basket cord",
+   "colour": [
+    0.7,
+    0.2,
+    0.15,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 1349.301,
+   "pn": "S5",
+   "material": "silicone cord 70 Shore A",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "M-K01 basket",
+   "instance": "M-K01 basket",
+   "colour": [
+    0.8,
+    0.81,
+    0.83,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 25251.994,
+   "pn": "M-K01",
+   "material": "aluminium 6061-T6, clear anodise Type II, NO bead blasting",
+   "ok": true
+  },
+  {
+   "group": "Lower lid",
+   "name": "BP-28 flame-trap mesh",
+   "instance": "BP-28 flame-trap mesh",
+   "colour": [
+    0.55,
+    0.56,
+    0.58,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 2660.505,
+   "pn": "BP-28",
+   "material": "304 woven wire cloth 40 mesh",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-FW01 lower drum",
+   "instance": "M-FW01 lower drum",
+   "colour": [
+    0.16,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 31670.964,
+   "pn": "M-FW01",
+   "material": "MJF PA12, black, matte as printed",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-F01 inlet guard",
+   "instance": "M-F01 inlet guard",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 954.074,
+   "pn": "M-F01",
+   "material": "304 stainless 0.5, laser cut, deburred",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-F02 pilot sleeve",
+   "instance": "M-F02 pilot sleeve",
+   "colour": [
+    0.12,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 2481.286,
+   "pn": "M-F02",
+   "material": "aluminium 6061-T6, black anodise Type II, NO bead blasting",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-57 guard ring",
+   "instance": "BP-57 guard ring",
+   "colour": [
+    0.88,
+    0.86,
+    0.82,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 75.111,
+   "pn": "BP-57",
+   "material": "solid silicone 0.5",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-72 ball spring plungers M4, McMaster-Carr 85015A46 (3)",
+   "instance": "BP-72 ball spring plungers M4, McMaster-Carr 85015A46 (3)",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 334.044,
+   "pn": "BP-72",
+   "material": "18-8 stainless steel",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-F04 plunger plugs (3)",
+   "instance": "M-F04 plunger plugs (3)",
+   "colour": [
+    0.16,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 99.838,
+   "pn": "M-F04",
+   "material": "MJF PA12, black",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-S01 column sleeve",
+   "instance": "M-S01 column sleeve",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 218.215,
+   "pn": "M-S01",
+   "material": "stainless steel SUS304, no finish (as machined, deburred)",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-16 column screws, McMaster-Carr 92855A309 (4)",
+   "instance": "BP-16 column screws, McMaster-Carr 92855A309 (4)",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 398.135,
+   "pn": "BP-16",
+   "material": "18-8 stainless steel (McMaster-Carr 92855A309)",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-F05 column screw caps (4)",
+   "instance": "M-F05 column screw caps (4)",
+   "colour": [
+    0.16,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 140.067,
+   "pn": "M-F05",
+   "material": "MJF PA12, black",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-T01 drum top",
+   "instance": "M-T01 drum top",
+   "colour": [
+    0.16,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 28912.491,
+   "pn": "M-T01",
+   "material": "MJF PA12, black, matte",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-70 column inserts, McMaster-Carr 94459A130 (4)",
+   "instance": "BP-70 column inserts, McMaster-Carr 94459A130 (4)",
+   "colour": [
+    0.78,
+    0.62,
+    0.3,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 202.763,
+   "pn": "BP-70",
+   "material": "brass (McMaster-Carr 94459A130)",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-70 collar inserts, McMaster-Carr 94459A130 (4)",
+   "instance": "BP-70 collar inserts, McMaster-Carr 94459A130 (4)",
+   "colour": [
+    0.78,
+    0.62,
+    0.3,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 202.763,
+   "pn": "BP-70",
+   "material": "brass (McMaster-Carr 94459A130)",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-42 pilaster pads",
+   "instance": "BP-42 pilaster pads",
+   "colour": [
+    0.7,
+    0.2,
+    0.15,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 66.63,
+   "pn": "BP-42",
+   "material": "closed-cell silicone sponge 3.2",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-T02 hat",
+   "instance": "M-T02 hat",
+   "colour": [
+    0.12,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 3876.106,
+   "pn": "M-T02",
+   "material": "aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting; seat, post tops and threads masked",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-50 fan motor",
+   "instance": "BP-50 fan motor",
+   "colour": [
+    0.15,
+    0.15,
+    0.16,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 7042.354,
+   "pn": "BP-50",
+   "material": "bought",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-50 motor leads",
+   "instance": "BP-50 motor leads",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 25.284,
+   "pn": "BP-50",
+   "material": "bought",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-59 motor screws",
+   "instance": "BP-59 motor screws",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 74.56,
+   "pn": "BP-59",
+   "material": "A2",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-FW03 hub cup",
+   "instance": "M-FW03 hub cup",
+   "colour": [
+    0.12,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 2160.287,
+   "pn": "M-FW03",
+   "material": "aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting; bore and threads masked",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-59 cup screws",
+   "instance": "BP-59 cup screws",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 2,
+   "volume": 30.997,
+   "pn": "BP-59",
+   "material": "A2",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-FW05 clamp ring",
+   "instance": "M-FW05 clamp ring",
+   "colour": [
+    0.12,
+    0.12,
+    0.13,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 526.448,
+   "pn": "M-FW05",
+   "material": "aluminium 6061-T6, black anodise Type II 8-15 um, NO bead blasting",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-59 clamp screws",
+   "instance": "BP-59 clamp screws",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 55.92,
+   "pn": "BP-59",
+   "material": "A2",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-FW02 wheel",
+   "instance": "M-FW02 wheel",
+   "colour": [
+    0.16,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 9313.399,
+   "pn": "M-FW02",
+   "material": "MJF PA12, black; printed standing on its back plate; two pieces",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-16 fan board screws",
+   "instance": "BP-16 fan board screws",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 6,
+   "volume": 278.004,
+   "pn": "BP-16",
+   "material": "A2",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-30 thermal pad",
+   "instance": "BP-30 thermal pad",
+   "colour": [
+    0.55,
+    0.55,
+    0.6,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 195.73,
+   "pn": "BP-30",
+   "material": "gap pad 0.5, 3 W/mK class, 150 C",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-G01 head base",
+   "instance": "M-G01 head base",
+   "colour": [
+    0.16,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 12636.877,
+   "pn": "M-G01",
+   "material": "MJF PA12, black, matte",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-G09 cap latch bolt",
+   "instance": "M-G09 cap latch bolt",
+   "colour": [
+    0.16,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 289.557,
+   "pn": "M-G09",
+   "material": "MJF PA12, black, matte",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-G02 head cap",
+   "instance": "M-G02 head cap",
+   "colour": [
+    0.16,
+    0.16,
+    0.17,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 8879.566,
+   "pn": "M-G02",
+   "material": "MJF PA12, black, matte",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-G03 button (black TPU insert)",
+   "instance": "M-G03 button (black TPU insert)",
+   "colour": [
+    0.14,
+    0.14,
+    0.15,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 252.164,
+   "pn": "M-G03",
+   "material": "TPU 95A flexible filament, black (home FDM)",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-G06 light tray (white PETG)",
+   "instance": "M-G06 light tray (white PETG)",
+   "colour": [
+    0.93,
+    0.93,
+    0.9,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 1907.841,
+   "pn": "M-G06",
+   "material": "PETG filament, white, opaque (home FDM)",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-G08 light window segments (3, white PETG)",
+   "instance": "M-G08 light window segments (3, white PETG)",
+   "colour": [
+    0.93,
+    0.93,
+    0.9,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 294.903,
+   "pn": "M-G08",
+   "material": "PETG filament, white, opaque (home FDM)",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-G07 USB-C cover",
+   "instance": "M-G07 USB-C cover",
+   "colour": [
+    0.14,
+    0.14,
+    0.15,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 129.971,
+   "pn": "M-G07",
+   "material": "TPU 95A flexible filament, black (home FDM)",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-G05 spreader plate",
+   "instance": "M-G05 spreader plate",
+   "colour": [
+    0.85,
+    0.86,
+    0.88,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 1121.799,
+   "pn": "M-G05",
+   "material": "5052 aluminium 0.5, laser cut, deburred; polyimide tape on top",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-56 head floor sponge disc (silicone)",
+   "instance": "BP-56 head floor sponge disc (silicone)",
+   "colour": [
+    0.45,
+    0.45,
+    0.45,
+    1.0
+   ],
+   "solids": 2,
+   "volume": 1492.015,
+   "pn": "BP-56",
+   "material": "closed-cell silicone sponge 0.8 (purchase line 24)",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-57 head silicone ring",
+   "instance": "BP-57 head silicone ring",
+   "colour": [
+    0.88,
+    0.86,
+    0.82,
+    1.0
+   ],
+   "solids": 2,
+   "volume": 234.671,
+   "pn": "BP-57",
+   "material": "solid silicone 0.5",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-52 battery pack",
+   "instance": "BP-52 battery pack",
+   "colour": [
+    0.55,
+    0.6,
+    0.75,
+    1.0
+   ],
+   "solids": 1,
+   "volume": 19561.5,
+   "pn": "BP-52",
+   "material": "bought",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "M-S02 floor spacer",
+   "instance": "M-S02 floor spacer",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 136.791,
+   "pn": "M-S02",
+   "material": "stainless steel SUS304, no finish",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-57 floor washers",
+   "instance": "BP-57 floor washers",
+   "colour": [
+    0.88,
+    0.86,
+    0.82,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 130.047,
+   "pn": "BP-57",
+   "material": "silicone",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)",
+   "instance": "BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4)",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 8,
+   "volume": 540.915,
+   "pn": "BP-16",
+   "material": "18-8 stainless steel",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-71 post inserts, McMaster-Carr 94459A120 (4)",
+   "instance": "BP-71 post inserts, McMaster-Carr 94459A120 (4)",
+   "colour": [
+    0.78,
+    0.62,
+    0.3,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 130.339,
+   "pn": "BP-71",
+   "material": "brass (McMaster-Carr 94459A120)",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-59 tray screws, McMaster-Carr 92125A052 (4)",
+   "instance": "BP-59 tray screws, McMaster-Carr 92125A052 (4)",
+   "colour": [
+    0.62,
+    0.63,
+    0.65,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 95.046,
+   "pn": "BP-59",
+   "material": "18-8 stainless steel",
+   "ok": true
+  },
+  {
+   "group": "Upper lid",
+   "name": "BP-52 battery wires",
+   "instance": "BP-52 battery wires",
+   "colour": [
+    0.8,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 11,
+   "volume": 110.307,
+   "pn": "BP-52",
+   "material": "pack wires",
+   "ok": true
+  },
+  {
+   "group": "Boards and wiring",
+   "name": "BP-54 head cable",
+   "instance": "BP-54 head cable",
+   "colour": [
+    0.92,
+    0.92,
+    0.88,
+    1.0
+   ],
+   "solids": 5,
+   "volume": 204.529,
+   "pn": "BP-54",
+   "material": "Molex 15134 class, 28 AWG",
+   "ok": true
+  },
+  {
+   "group": "Boards and wiring",
+   "name": "BP-55 supply wires",
+   "instance": "BP-55 supply wires",
+   "colour": [
+    0.8,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 8,
+   "volume": 89.227,
+   "pn": "BP-55",
+   "material": "22 AWG silicone wire",
+   "ok": true
+  },
+  {
+   "group": "Boards and wiring",
+   "name": "BP-55 J3 wire link",
+   "instance": "BP-55 J3 wire link",
+   "colour": [
+    0.8,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 5,
+   "volume": 27.043,
+   "pn": "BP-55",
+   "material": "22 AWG silicone wire",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2 board green mask ENIG",
+   "instance": "E2 board green mask ENIG",
+   "colour": [
+    0.09,
+    0.4,
+    0.19,
+    1.0
+   ],
+   "solids": 95,
+   "volume": 1845.357,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C1 10uF",
+   "instance": "E2-C1 10uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 8.192,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C2 10uF",
+   "instance": "E2-C2 10uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 8.192,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C3 100nF",
+   "instance": "E2-C3 100nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.25,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C4 2.2uF",
+   "instance": "E2-C4 2.2uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C5 100nF",
+   "instance": "E2-C5 100nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C6 22nF",
+   "instance": "E2-C6 22nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.25,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C7 22nF",
+   "instance": "E2-C7 22nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.25,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C8 100pF",
+   "instance": "E2-C8 100pF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.25,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C9 10uF",
+   "instance": "E2-C9 10uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 8.192,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C10 10uF",
+   "instance": "E2-C10 10uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 8.192,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C11 10uF",
+   "instance": "E2-C11 10uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 8.192,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C12 100nF",
+   "instance": "E2-C12 100nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C13 100nF",
+   "instance": "E2-C13 100nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C14 100nF",
+   "instance": "E2-C14 100nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.25,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C15 100nF",
+   "instance": "E2-C15 100nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.25,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C16 10uF",
+   "instance": "E2-C16 10uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 8.192,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C17 10uF",
+   "instance": "E2-C17 10uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 8.192,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C19 1uF",
+   "instance": "E2-C19 1uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.25,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C20 10uF",
+   "instance": "E2-C20 10uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 8.192,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C21 10uF",
+   "instance": "E2-C21 10uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 8.192,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C22 47nF",
+   "instance": "E2-C22 47nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.25,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C23 1uF",
+   "instance": "E2-C23 1uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 3.125,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C24 1uF",
+   "instance": "E2-C24 1uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.25,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-C25 1uF",
+   "instance": "E2-C25 1uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 3.125,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-J1 WAGO 2060-453",
+   "instance": "E2-J1 WAGO 2060-453",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 679.917,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-J2 WAGO 2060-452",
+   "instance": "E2-J2 WAGO 2060-452",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 451.313,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-J3 WAGO 2060-452",
+   "instance": "E2-J3 WAGO 2060-452",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 451.313,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-J4 Molex PicoBlade",
+   "instance": "E2-J4 Molex PicoBlade",
+   "colour": [
+    0.93,
+    0.89,
+    0.78,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 169.477,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-J5 Molex PicoBlade",
+   "instance": "E2-J5 Molex PicoBlade",
+   "colour": [
+    0.93,
+    0.89,
+    0.78,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 154.252,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-L1 3.3uH",
+   "instance": "E2-L1 3.3uH",
+   "colour": [
+    0.28,
+    0.28,
+    0.3,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 129.36,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-Q1 2N7002",
+   "instance": "E2-Q1 2N7002",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 4.058,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-Q2 2N7002",
+   "instance": "E2-Q2 2N7002",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 4.058,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-Q3 2N7002",
+   "instance": "E2-Q3 2N7002",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 4.058,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R1 301k",
+   "instance": "E2-R1 301k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R2 90.9k",
+   "instance": "E2-R2 90.9k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R3 200k",
+   "instance": "E2-R3 200k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R4 30.9k",
+   "instance": "E2-R4 30.9k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R5 10k",
+   "instance": "E2-R5 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R6 100k",
+   "instance": "E2-R6 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R7 1.00k",
+   "instance": "E2-R7 1.00k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R8 100k",
+   "instance": "E2-R8 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R9 22k",
+   "instance": "E2-R9 22k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R10 100k",
+   "instance": "E2-R10 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R11 10k",
+   "instance": "E2-R11 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R12 20mR",
+   "instance": "E2-R12 20mR",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 2.816,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R13 22",
+   "instance": "E2-R13 22",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 2.816,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R14 10k",
+   "instance": "E2-R14 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R15 1k",
+   "instance": "E2-R15 1k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R16 10k",
+   "instance": "E2-R16 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R17 10k",
+   "instance": "E2-R17 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R18 10k",
+   "instance": "E2-R18 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R19 100k",
+   "instance": "E2-R19 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R20 10k",
+   "instance": "E2-R20 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R21 4.7k",
+   "instance": "E2-R21 4.7k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-R22 4.7k",
+   "instance": "E2-R22 4.7k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-U1 MCF8316A1VRGFR",
+   "instance": "E2-U1 MCF8316A1VRGFR",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 41,
+   "volume": 30.722,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-U2 TPS61088QRHLRQ1",
+   "instance": "E2-U2 TPS61088QRHLRQ1",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 21,
+   "volume": 13.645,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-U3 TPS259621DDAR",
+   "instance": "E2-U3 TPS259621DDAR",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 9,
+   "volume": 30.125,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "M-E02 fan board",
+   "name": "E2-U4 INA219AIDCNR",
+   "instance": "E2-U4 INA219AIDCNR",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 9,
+   "volume": 5.32,
+   "pn": "M-E02",
+   "material": "FR-4 TG170 1.0, 4 layers, ENIG, green mask",
+   "ok": true
+  },
+  {
+   "group": "Boards and wiring",
+   "name": "BP-54 fan board plugs",
+   "instance": "BP-54 fan board plugs",
+   "colour": [
+    0.92,
+    0.92,
+    0.88,
+    1.0
+   ],
+   "solids": 6,
+   "volume": 333.548,
+   "pn": "BP-54",
+   "material": "Molex 51021 housings on 28 AWG",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1 board white mask ENIG",
+   "instance": "E1 board white mask ENIG",
+   "colour": [
+    0.93,
+    0.91,
+    0.86,
+    1.0
+   ],
+   "solids": 75,
+   "volume": 4314.687,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C1 10uF",
+   "instance": "E1-C1 10uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C3 100nF",
+   "instance": "E1-C3 100nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C4 47nF",
+   "instance": "E1-C4 47nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C6 1uF",
+   "instance": "E1-C6 1uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C7 10uF",
+   "instance": "E1-C7 10uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C8 10uF",
+   "instance": "E1-C8 10uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C9 10uF",
+   "instance": "E1-C9 10uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C10 100nF",
+   "instance": "E1-C10 100nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C11 22uF",
+   "instance": "E1-C11 22uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C12 22uF",
+   "instance": "E1-C12 22uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C13 10uF",
+   "instance": "E1-C13 10uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C14 100nF",
+   "instance": "E1-C14 100nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C15 1uF",
+   "instance": "E1-C15 1uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C16 100nF",
+   "instance": "E1-C16 100nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C18 100nF",
+   "instance": "E1-C18 100nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C20 1nF",
+   "instance": "E1-C20 1nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C21 47nF",
+   "instance": "E1-C21 47nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C22 1uF",
+   "instance": "E1-C22 1uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C23 1uF",
+   "instance": "E1-C23 1uF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-C24 100nF",
+   "instance": "E1-C24 100nF",
+   "colour": [
+    0.74,
+    0.6,
+    0.4,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 1.024,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D1 WHITE",
+   "instance": "E1-D1 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D2 WHITE",
+   "instance": "E1-D2 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D3 WHITE",
+   "instance": "E1-D3 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D4 WHITE",
+   "instance": "E1-D4 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D5 WHITE",
+   "instance": "E1-D5 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D6 WHITE",
+   "instance": "E1-D6 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D7 WHITE",
+   "instance": "E1-D7 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D8 WHITE",
+   "instance": "E1-D8 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D9 WHITE",
+   "instance": "E1-D9 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D10 WHITE",
+   "instance": "E1-D10 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D11 WHITE",
+   "instance": "E1-D11 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D12 WHITE",
+   "instance": "E1-D12 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D13 WHITE",
+   "instance": "E1-D13 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D14 WHITE",
+   "instance": "E1-D14 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D15 WHITE",
+   "instance": "E1-D15 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D16 WHITE",
+   "instance": "E1-D16 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D17 WHITE",
+   "instance": "E1-D17 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D18 WHITE",
+   "instance": "E1-D18 WHITE",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 1.408,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-D20 SMAJ22A",
+   "instance": "E1-D20 SMAJ22A",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 5,
+   "volume": 25.118,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-F2 5A",
+   "instance": "E1-F2 5A",
+   "colour": [
+    0.9,
+    0.89,
+    0.85,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 2.816,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-J2 WAGO 2060-452",
+   "instance": "E1-J2 WAGO 2060-452",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 451.313,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-J3 WAGO 2060-452",
+   "instance": "E1-J3 WAGO 2060-452",
+   "colour": [
+    0.96,
+    0.96,
+    0.94,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 451.313,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-J4 USB4105-GF-A",
+   "instance": "E1-J4 USB4105-GF-A",
+   "colour": [
+    0.82,
+    0.83,
+    0.85,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 80.714,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-J5 Molex PicoBlade",
+   "instance": "E1-J5 Molex PicoBlade",
+   "colour": [
+    0.93,
+    0.89,
+    0.78,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 118.611,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-L1 2.2uH",
+   "instance": "E1-L1 2.2uH",
+   "colour": [
+    0.28,
+    0.28,
+    0.3,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 6.0,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-Q1 CSD25402Q3A",
+   "instance": "E1-Q1 CSD25402Q3A",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 9,
+   "volume": 10.388,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-Q2 CSD17581Q3AT",
+   "instance": "E1-Q2 CSD17581Q3AT",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 9,
+   "volume": 10.388,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-Q4 DMG1013UW-7",
+   "instance": "E1-Q4 DMG1013UW-7",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 2.432,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-Q5 2N7002W",
+   "instance": "E1-Q5 2N7002W",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 2.432,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-Q6 2N7002W",
+   "instance": "E1-Q6 2N7002W",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 2.432,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-Q7 2N7002W",
+   "instance": "E1-Q7 2N7002W",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 2.432,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-Q8 2N7002W",
+   "instance": "E1-Q8 2N7002W",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 2.432,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-Q10 2N7002W",
+   "instance": "E1-Q10 2N7002W",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 2.432,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-Q12 2N7002W",
+   "instance": "E1-Q12 2N7002W",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 2.432,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-Q13 2N7002W",
+   "instance": "E1-Q13 2N7002W",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 4,
+   "volume": 2.432,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R1 10k",
+   "instance": "E1-R1 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R2 1M",
+   "instance": "E1-R2 1M",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R3 100k",
+   "instance": "E1-R3 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R4 100k",
+   "instance": "E1-R4 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R5 100k",
+   "instance": "E1-R5 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R6 10k",
+   "instance": "E1-R6 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R7 10k",
+   "instance": "E1-R7 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R8 5.1k",
+   "instance": "E1-R8 5.1k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R9 5.1k",
+   "instance": "E1-R9 5.1k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R10 10k",
+   "instance": "E1-R10 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R11 22k",
+   "instance": "E1-R11 22k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R12 1k",
+   "instance": "E1-R12 1k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R15 1.2k",
+   "instance": "E1-R15 1.2k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R16 68k",
+   "instance": "E1-R16 68k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R17 100k",
+   "instance": "E1-R17 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R18 100k",
+   "instance": "E1-R18 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R19 100k",
+   "instance": "E1-R19 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R20 100k",
+   "instance": "E1-R20 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R21 100k",
+   "instance": "E1-R21 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R22 10",
+   "instance": "E1-R22 10",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R23 0",
+   "instance": "E1-R23 0",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R25 10k",
+   "instance": "E1-R25 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R26 10k",
+   "instance": "E1-R26 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R27 10k",
+   "instance": "E1-R27 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R28 1k",
+   "instance": "E1-R28 1k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R30 10k",
+   "instance": "E1-R30 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R31 4.7k",
+   "instance": "E1-R31 4.7k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R32 4.7k",
+   "instance": "E1-R32 4.7k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R33 1k",
+   "instance": "E1-R33 1k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R34 100k",
+   "instance": "E1-R34 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R35 100k",
+   "instance": "E1-R35 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R37 100k",
+   "instance": "E1-R37 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R38 470",
+   "instance": "E1-R38 470",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R39 1k",
+   "instance": "E1-R39 1k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R40 100k",
+   "instance": "E1-R40 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R41 10k",
+   "instance": "E1-R41 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R43 100k",
+   "instance": "E1-R43 100k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R44 4.7k",
+   "instance": "E1-R44 4.7k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R45 4.7k",
+   "instance": "E1-R45 4.7k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R46 10k",
+   "instance": "E1-R46 10k",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R101 33",
+   "instance": "E1-R101 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R102 33",
+   "instance": "E1-R102 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R103 33",
+   "instance": "E1-R103 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R104 33",
+   "instance": "E1-R104 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R105 33",
+   "instance": "E1-R105 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R106 33",
+   "instance": "E1-R106 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R107 33",
+   "instance": "E1-R107 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R108 33",
+   "instance": "E1-R108 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R109 33",
+   "instance": "E1-R109 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R110 33",
+   "instance": "E1-R110 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R111 33",
+   "instance": "E1-R111 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R112 33",
+   "instance": "E1-R112 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R113 33",
+   "instance": "E1-R113 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R114 33",
+   "instance": "E1-R114 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R115 33",
+   "instance": "E1-R115 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R116 33",
+   "instance": "E1-R116 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R117 33",
+   "instance": "E1-R117 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-R118 33",
+   "instance": "E1-R118 33",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.576,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-RT2 10k B3950",
+   "instance": "E1-RT2 10k B3950",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-SW1 USER BUTTON",
+   "instance": "E1-SW1 USER BUTTON",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 7,
+   "volume": 31.134,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-TH1 10k B3950",
+   "instance": "E1-TH1 10k B3950",
+   "colour": [
+    0.1,
+    0.1,
+    0.1,
+    1.0
+   ],
+   "solids": 3,
+   "volume": 0.175,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-U1 ESP32-C3-MINI-1-H4X",
+   "instance": "E1-U1 ESP32-C3-MINI-1-H4X",
+   "colour": [
+    0.09,
+    0.09,
+    0.1,
+    1.0
+   ],
+   "solids": 2,
+   "volume": 396.48,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-U2 BQ24075RGTR",
+   "instance": "E1-U2 BQ24075RGTR",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 17,
+   "volume": 6.853,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-U3 TPS63001DRCR",
+   "instance": "E1-U3 TPS63001DRCR",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 11,
+   "volume": 8.546,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-U4 AW9523BTQR",
+   "instance": "E1-U4 AW9523BTQR",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 25,
+   "volume": 11.573,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  },
+  {
+   "group": "M-E01 head board",
+   "name": "E1-U5 USBLC6-2SC6",
+   "instance": "E1-U5 USBLC6-2SC6",
+   "colour": [
+    0.11,
+    0.11,
+    0.12,
+    1.0
+   ],
+   "solids": 7,
+   "volume": 6.712,
+   "pn": "M-E01",
+   "material": "FR-4 TG155 1.0, 4 layers, ENIG, white mask",
+   "ok": true
+  }
+ ],
+ "problems": [],
+ "read_s": 21.1
+}

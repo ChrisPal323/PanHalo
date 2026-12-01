@@ -1,0 +1,260 @@
+Read-back of P1_assembly_r4.step (69.3 MB) with the OCCT XCAF STEP reader, 2026-12-01 00:48
+Root: PanHalo P1 lid. Groups: Lower lid, Upper lid, Boards and wiring, M-E02 fan board, M-E01 head board.
+Colours are sRGB 0..1 as written in the file; alpha 1.00 = opaque.
+
+group              part name (instance = product)                       colour r g b / alpha     solids volume mm3  check
+Lower lid          M-D01 glass dome                                     0.80 0.90 0.95 / 0.35         1   211194.3  ok
+Lower lid          M-D02 rim seat ring                                  0.80 0.81 0.83 / 1.00         1    68571.9  ok
+Lower lid          M-D05 rim top ring                                   0.80 0.81 0.83 / 1.00         1    25460.4  ok
+Lower lid          BP-17 rim screws M3 x 8 flat head, McMaster-Carr 92125A128 (12) 0.62 0.63 0.65 / 1.00        12      850.9  ok
+Lower lid          S1 pan silicone ring, opaque red (bonded over the rim screws) 0.70 0.20 0.15 / 1.00         1    68503.8  ok
+Lower lid          S2 glass seat gasket                                 0.88 0.86 0.82 / 1.00         1    14397.8  ok
+Lower lid          S3 glass edge tube                                   0.88 0.86 0.82 / 1.00         1    10917.7  ok
+Lower lid          M-H01 hub                                            0.12 0.12 0.13 / 1.00         1    13493.1  ok
+Lower lid          M-H02 clamp nut                                      0.12 0.12 0.13 / 1.00         1    17352.1  ok
+Lower lid          G1 hub gasket (black silicone sheet)                 0.10 0.10 0.11 / 1.00         1     1691.4  ok
+Lower lid          S7 hub spring ring                                   0.34 0.34 0.33 / 1.00         1     1622.8  ok
+Lower lid          G2 nut gasket, McMaster-Carr 86465K21 (1)            0.34 0.34 0.33 / 1.00         1     4507.7  ok
+Lower lid          G6 nut centring band                                 0.34 0.34 0.33 / 1.00         1      844.4  ok
+Lower lid          BP-50(lid) nut lock screw M3 x 6 dog point ISO 4028 A2 0.62 0.63 0.65 / 1.00         1       35.5  ok
+Lower lid          M-C01 cartridge cap                                  0.12 0.12 0.13 / 1.00         1    28373.8  ok
+Lower lid          M-C02 nozzle ring                                    0.10 0.10 0.10 / 1.00         1     6168.1  ok
+Lower lid          S4 nozzle ring pads (6)                              0.34 0.34 0.33 / 1.00         6      275.0  ok
+Lower lid          M-C10 cartridge frame                                0.60 0.60 0.58 / 1.00         1    15223.3  ok
+Lower lid          M-C11 cartridge top grid                             0.60 0.60 0.58 / 1.00         1      732.6  ok
+Lower lid          G11 cartridge lip seal                               0.88 0.86 0.82 / 1.00         1     1247.1  ok
+Lower lid          BP-05 pleat pack, potted                             0.93 0.90 0.80 / 1.00         1    48769.8  ok
+Lower lid          BP-06 carbon honeycomb disc                          0.10 0.10 0.10 / 1.00         1    49670.3  ok
+Lower lid          BP-06 carbon closing cloth discs (2)                 0.55 0.56 0.58 / 1.00         2     3024.0  ok
+Lower lid          S5 basket cord                                       0.70 0.20 0.15 / 1.00         1     1349.3  ok
+Lower lid          M-K01 basket                                         0.80 0.81 0.83 / 1.00         1    25252.0  ok
+Lower lid          BP-28 flame-trap mesh                                0.55 0.56 0.58 / 1.00         1     2660.5  ok
+Upper lid          M-FW01 lower drum                                    0.16 0.16 0.17 / 1.00         1    31671.0  ok
+Upper lid          M-F01 inlet guard                                    0.62 0.63 0.65 / 1.00         1      954.1  ok
+Upper lid          M-F02 pilot sleeve                                   0.12 0.12 0.13 / 1.00         1     2481.3  ok
+Upper lid          BP-57 guard ring                                     0.88 0.86 0.82 / 1.00         1       75.1  ok
+Upper lid          BP-72 ball spring plungers M4, McMaster-Carr 85015A46 (3) 0.62 0.63 0.65 / 1.00         3      334.0  ok
+Upper lid          M-F04 plunger plugs (3)                              0.16 0.16 0.17 / 1.00         3       99.8  ok
+Upper lid          M-S01 column sleeve                                  0.62 0.63 0.65 / 1.00         4      218.2  ok
+Upper lid          BP-16 column screws, McMaster-Carr 92855A309 (4)     0.62 0.63 0.65 / 1.00         4      398.1  ok
+Upper lid          M-F05 column screw caps (4)                          0.16 0.16 0.17 / 1.00         4      140.1  ok
+Upper lid          M-T01 drum top                                       0.16 0.16 0.17 / 1.00         1    28912.5  ok
+Upper lid          BP-70 column inserts, McMaster-Carr 94459A130 (4)    0.78 0.62 0.30 / 1.00         4      202.8  ok
+Upper lid          BP-70 collar inserts, McMaster-Carr 94459A130 (4)    0.78 0.62 0.30 / 1.00         4      202.8  ok
+Upper lid          BP-42 pilaster pads                                  0.70 0.20 0.15 / 1.00         4       66.6  ok
+Upper lid          M-T02 hat                                            0.12 0.12 0.13 / 1.00         1     3876.1  ok
+Upper lid          BP-50 fan motor                                      0.15 0.15 0.16 / 1.00         3     7042.4  ok
+Upper lid          BP-50 motor leads                                    0.10 0.10 0.10 / 1.00         1       25.3  ok
+Upper lid          BP-59 motor screws                                   0.62 0.63 0.65 / 1.00         4       74.6  ok
+Upper lid          M-FW03 hub cup                                       0.12 0.12 0.13 / 1.00         1     2160.3  ok
+Upper lid          BP-59 cup screws                                     0.62 0.63 0.65 / 1.00         2       31.0  ok
+Upper lid          M-FW05 clamp ring                                    0.12 0.12 0.13 / 1.00         1      526.4  ok
+Upper lid          BP-59 clamp screws                                   0.62 0.63 0.65 / 1.00         3       55.9  ok
+Upper lid          M-FW02 wheel                                         0.16 0.16 0.17 / 1.00         1     9313.4  ok
+Upper lid          BP-16 fan board screws                               0.62 0.63 0.65 / 1.00         6      278.0  ok
+Upper lid          BP-30 thermal pad                                    0.55 0.55 0.60 / 1.00         1      195.7  ok
+Upper lid          M-G01 head base                                      0.16 0.16 0.17 / 1.00         1    12636.9  ok
+Upper lid          M-G09 cap latch bolt                                 0.16 0.16 0.17 / 1.00         1      289.6  ok
+Upper lid          M-G02 head cap                                       0.16 0.16 0.17 / 1.00         1     8879.6  ok
+Upper lid          M-G03 button (black TPU insert)                      0.14 0.14 0.15 / 1.00         1      252.2  ok
+Upper lid          M-G06 light tray (white PETG)                        0.93 0.93 0.90 / 1.00         1     1907.8  ok
+Upper lid          M-G08 light window segments (3, white PETG)          0.93 0.93 0.90 / 1.00         3      294.9  ok
+Upper lid          M-G07 USB-C cover                                    0.14 0.14 0.15 / 1.00         1      130.0  ok
+Upper lid          M-G05 spreader plate                                 0.85 0.86 0.88 / 1.00         1     1121.8  ok
+Upper lid          BP-56 head floor sponge disc (silicone)              0.45 0.45 0.45 / 1.00         2     1492.0  ok
+Upper lid          BP-57 head silicone ring                             0.88 0.86 0.82 / 1.00         2      234.7  ok
+Upper lid          BP-52 battery pack                                   0.55 0.60 0.75 / 1.00         1    19561.5  ok
+Upper lid          M-S02 floor spacer                                   0.62 0.63 0.65 / 1.00         4      136.8  ok
+Upper lid          BP-57 floor washers                                  0.88 0.86 0.82 / 1.00         4      130.0  ok
+Upper lid          BP-16 collar screws, McMaster-Carr 91292A112 + 93475A210 (4) 0.62 0.63 0.65 / 1.00         8      540.9  ok
+Upper lid          BP-71 post inserts, McMaster-Carr 94459A120 (4)      0.78 0.62 0.30 / 1.00         4      130.3  ok
+Upper lid          BP-59 tray screws, McMaster-Carr 92125A052 (4)       0.62 0.63 0.65 / 1.00         4       95.0  ok
+Upper lid          BP-52 battery wires                                  0.80 0.10 0.10 / 1.00        11      110.3  ok
+Boards and wiring  BP-54 head cable                                     0.92 0.92 0.88 / 1.00         5      204.5  ok
+Boards and wiring  BP-55 supply wires                                   0.80 0.10 0.10 / 1.00         8       89.2  ok
+Boards and wiring  BP-55 J3 wire link                                   0.80 0.10 0.10 / 1.00         5       27.0  ok
+M-E02 fan board    E2 board green mask ENIG                             0.09 0.40 0.19 / 1.00        95     1845.4  ok
+M-E02 fan board    E2-C1 10uF                                           0.74 0.60 0.40 / 1.00         3        8.2  ok
+M-E02 fan board    E2-C2 10uF                                           0.74 0.60 0.40 / 1.00         3        8.2  ok
+M-E02 fan board    E2-C3 100nF                                          0.74 0.60 0.40 / 1.00         3        0.2  ok
+M-E02 fan board    E2-C4 2.2uF                                          0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E02 fan board    E2-C5 100nF                                          0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E02 fan board    E2-C6 22nF                                           0.74 0.60 0.40 / 1.00         3        0.2  ok
+M-E02 fan board    E2-C7 22nF                                           0.74 0.60 0.40 / 1.00         3        0.2  ok
+M-E02 fan board    E2-C8 100pF                                          0.74 0.60 0.40 / 1.00         3        0.2  ok
+M-E02 fan board    E2-C9 10uF                                           0.74 0.60 0.40 / 1.00         3        8.2  ok
+M-E02 fan board    E2-C10 10uF                                          0.74 0.60 0.40 / 1.00         3        8.2  ok
+M-E02 fan board    E2-C11 10uF                                          0.74 0.60 0.40 / 1.00         3        8.2  ok
+M-E02 fan board    E2-C12 100nF                                         0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E02 fan board    E2-C13 100nF                                         0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E02 fan board    E2-C14 100nF                                         0.74 0.60 0.40 / 1.00         3        0.2  ok
+M-E02 fan board    E2-C15 100nF                                         0.74 0.60 0.40 / 1.00         3        0.2  ok
+M-E02 fan board    E2-C16 10uF                                          0.74 0.60 0.40 / 1.00         3        8.2  ok
+M-E02 fan board    E2-C17 10uF                                          0.74 0.60 0.40 / 1.00         3        8.2  ok
+M-E02 fan board    E2-C19 1uF                                           0.74 0.60 0.40 / 1.00         3        0.2  ok
+M-E02 fan board    E2-C20 10uF                                          0.74 0.60 0.40 / 1.00         3        8.2  ok
+M-E02 fan board    E2-C21 10uF                                          0.74 0.60 0.40 / 1.00         3        8.2  ok
+M-E02 fan board    E2-C22 47nF                                          0.74 0.60 0.40 / 1.00         3        0.2  ok
+M-E02 fan board    E2-C23 1uF                                           0.74 0.60 0.40 / 1.00         3        3.1  ok
+M-E02 fan board    E2-C24 1uF                                           0.74 0.60 0.40 / 1.00         3        0.2  ok
+M-E02 fan board    E2-C25 1uF                                           0.74 0.60 0.40 / 1.00         3        3.1  ok
+M-E02 fan board    E2-J1 WAGO 2060-453                                  0.96 0.96 0.94 / 1.00         4      679.9  ok
+M-E02 fan board    E2-J2 WAGO 2060-452                                  0.96 0.96 0.94 / 1.00         3      451.3  ok
+M-E02 fan board    E2-J3 WAGO 2060-452                                  0.96 0.96 0.94 / 1.00         3      451.3  ok
+M-E02 fan board    E2-J4 Molex PicoBlade                                0.93 0.89 0.78 / 1.00         3      169.5  ok
+M-E02 fan board    E2-J5 Molex PicoBlade                                0.93 0.89 0.78 / 1.00         3      154.3  ok
+M-E02 fan board    E2-L1 3.3uH                                          0.28 0.28 0.30 / 1.00         3      129.4  ok
+M-E02 fan board    E2-Q1 2N7002                                         0.11 0.11 0.12 / 1.00         4        4.1  ok
+M-E02 fan board    E2-Q2 2N7002                                         0.11 0.11 0.12 / 1.00         4        4.1  ok
+M-E02 fan board    E2-Q3 2N7002                                         0.11 0.11 0.12 / 1.00         4        4.1  ok
+M-E02 fan board    E2-R1 301k                                           0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R2 90.9k                                          0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R3 200k                                           0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R4 30.9k                                          0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R5 10k                                            0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R6 100k                                           0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R7 1.00k                                          0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E02 fan board    E2-R8 100k                                           0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R9 22k                                            0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R10 100k                                          0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R11 10k                                           0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R12 20mR                                          0.10 0.10 0.10 / 1.00         3        2.8  ok
+M-E02 fan board    E2-R13 22                                            0.10 0.10 0.10 / 1.00         3        2.8  ok
+M-E02 fan board    E2-R14 10k                                           0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R15 1k                                            0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R16 10k                                           0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R17 10k                                           0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R18 10k                                           0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R19 100k                                          0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R20 10k                                           0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R21 4.7k                                          0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-R22 4.7k                                          0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E02 fan board    E2-U1 MCF8316A1VRGFR                                 0.11 0.11 0.12 / 1.00        41       30.7  ok
+M-E02 fan board    E2-U2 TPS61088QRHLRQ1                                0.11 0.11 0.12 / 1.00        21       13.6  ok
+M-E02 fan board    E2-U3 TPS259621DDAR                                  0.11 0.11 0.12 / 1.00         9       30.1  ok
+M-E02 fan board    E2-U4 INA219AIDCNR                                   0.11 0.11 0.12 / 1.00         9        5.3  ok
+Boards and wiring  BP-54 fan board plugs                                0.92 0.92 0.88 / 1.00         6      333.5  ok
+M-E01 head board   E1 board white mask ENIG                             0.93 0.91 0.86 / 1.00        75     4314.7  ok
+M-E01 head board   E1-C1 10uF                                           0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C3 100nF                                          0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C4 47nF                                           0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C6 1uF                                            0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C7 10uF                                           0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C8 10uF                                           0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C9 10uF                                           0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C10 100nF                                         0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C11 22uF                                          0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C12 22uF                                          0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C13 10uF                                          0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C14 100nF                                         0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C15 1uF                                           0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C16 100nF                                         0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C18 100nF                                         0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C20 1nF                                           0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C21 47nF                                          0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C22 1uF                                           0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C23 1uF                                           0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-C24 100nF                                         0.74 0.60 0.40 / 1.00         3        1.0  ok
+M-E01 head board   E1-D1 WHITE                                          0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D2 WHITE                                          0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D3 WHITE                                          0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D4 WHITE                                          0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D5 WHITE                                          0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D6 WHITE                                          0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D7 WHITE                                          0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D8 WHITE                                          0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D9 WHITE                                          0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D10 WHITE                                         0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D11 WHITE                                         0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D12 WHITE                                         0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D13 WHITE                                         0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D14 WHITE                                         0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D15 WHITE                                         0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D16 WHITE                                         0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D17 WHITE                                         0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D18 WHITE                                         0.96 0.96 0.94 / 1.00         4        1.4  ok
+M-E01 head board   E1-D20 SMAJ22A                                       0.11 0.11 0.12 / 1.00         5       25.1  ok
+M-E01 head board   E1-F2 5A                                             0.90 0.89 0.85 / 1.00         3        2.8  ok
+M-E01 head board   E1-J2 WAGO 2060-452                                  0.96 0.96 0.94 / 1.00         3      451.3  ok
+M-E01 head board   E1-J3 WAGO 2060-452                                  0.96 0.96 0.94 / 1.00         3      451.3  ok
+M-E01 head board   E1-J4 USB4105-GF-A                                   0.82 0.83 0.85 / 1.00         4       80.7  ok
+M-E01 head board   E1-J5 Molex PicoBlade                                0.93 0.89 0.78 / 1.00         3      118.6  ok
+M-E01 head board   E1-L1 2.2uH                                          0.28 0.28 0.30 / 1.00         3        6.0  ok
+M-E01 head board   E1-Q1 CSD25402Q3A                                    0.11 0.11 0.12 / 1.00         9       10.4  ok
+M-E01 head board   E1-Q2 CSD17581Q3AT                                   0.11 0.11 0.12 / 1.00         9       10.4  ok
+M-E01 head board   E1-Q4 DMG1013UW-7                                    0.11 0.11 0.12 / 1.00         4        2.4  ok
+M-E01 head board   E1-Q5 2N7002W                                        0.11 0.11 0.12 / 1.00         4        2.4  ok
+M-E01 head board   E1-Q6 2N7002W                                        0.11 0.11 0.12 / 1.00         4        2.4  ok
+M-E01 head board   E1-Q7 2N7002W                                        0.11 0.11 0.12 / 1.00         4        2.4  ok
+M-E01 head board   E1-Q8 2N7002W                                        0.11 0.11 0.12 / 1.00         4        2.4  ok
+M-E01 head board   E1-Q10 2N7002W                                       0.11 0.11 0.12 / 1.00         4        2.4  ok
+M-E01 head board   E1-Q12 2N7002W                                       0.11 0.11 0.12 / 1.00         4        2.4  ok
+M-E01 head board   E1-Q13 2N7002W                                       0.11 0.11 0.12 / 1.00         4        2.4  ok
+M-E01 head board   E1-R1 10k                                            0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R2 1M                                             0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R3 100k                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R4 100k                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R5 100k                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R6 10k                                            0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R7 10k                                            0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R8 5.1k                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R9 5.1k                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R10 10k                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R11 22k                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R12 1k                                            0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R15 1.2k                                          0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R16 68k                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R17 100k                                          0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R18 100k                                          0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R19 100k                                          0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R20 100k                                          0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R21 100k                                          0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R22 10                                            0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R23 0                                             0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R25 10k                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R26 10k                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R27 10k                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R28 1k                                            0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R30 10k                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R31 4.7k                                          0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R32 4.7k                                          0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R33 1k                                            0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R34 100k                                          0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R35 100k                                          0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R37 100k                                          0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R38 470                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R39 1k                                            0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R40 100k                                          0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R41 10k                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R43 100k                                          0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R44 4.7k                                          0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R45 4.7k                                          0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R46 10k                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R101 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R102 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R103 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R104 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R105 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R106 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R107 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R108 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R109 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R110 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R111 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R112 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R113 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R114 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R115 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R116 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R117 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-R118 33                                           0.10 0.10 0.10 / 1.00         3        0.6  ok
+M-E01 head board   E1-RT2 10k B3950                                     0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E01 head board   E1-SW1 USER BUTTON                                   0.11 0.11 0.12 / 1.00         7       31.1  ok
+M-E01 head board   E1-TH1 10k B3950                                     0.10 0.10 0.10 / 1.00         3        0.2  ok
+M-E01 head board   E1-U1 ESP32-C3-MINI-1-H4X                            0.09 0.09 0.10 / 1.00         2      396.5  ok
+M-E01 head board   E1-U2 BQ24075RGTR                                    0.11 0.11 0.12 / 1.00        17        6.9  ok
+M-E01 head board   E1-U3 TPS63001DRCR                                   0.11 0.11 0.12 / 1.00        11        8.5  ok
+M-E01 head board   E1-U4 AW9523BTQR                                     0.11 0.11 0.12 / 1.00        25       11.6  ok
+M-E01 head board   E1-U5 USBLC6-2SC6                                    0.11 0.11 0.12 / 1.00         7        6.7  ok
+
+253 parts read; 253 with a matching name, colour, group and volume; see-through: M-D01 glass dome; problems: 0

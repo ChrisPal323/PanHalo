@@ -12,7 +12,7 @@
    "half": "lower lid",
    "pn": "M-D02",
    "name": "seat-ring",
-   "g": 189.25,
+   "g": 185.14,
    "definition_g": null,
    "basis": "model"
   },
@@ -20,7 +20,7 @@
    "half": "lower lid",
    "pn": "M-D05",
    "name": "top-ring",
-   "g": 62.33,
+   "g": 68.74,
    "definition_g": null,
    "basis": "model"
   },
@@ -28,7 +28,7 @@
    "half": "lower lid",
    "pn": "BP-17",
    "name": "rim-screws",
-   "g": 7.79,
+   "g": 6.75,
    "definition_g": null,
    "basis": "model"
   },
@@ -60,7 +60,7 @@
    "half": "lower lid",
    "pn": "M-H01",
    "name": "hub",
-   "g": 36.98,
+   "g": 36.43,
    "definition_g": null,
    "basis": "model"
   },
@@ -76,7 +76,7 @@
    "half": "lower lid",
    "pn": "G1",
    "name": "hub-gasket",
-   "g": 2.11,
+   "g": 1.95,
    "definition_g": null,
    "basis": "model"
   },
@@ -116,7 +116,7 @@
    "half": "lower lid",
    "pn": "M-C01",
    "name": "cap",
-   "g": 76.41,
+   "g": 76.61,
    "definition_g": null,
    "basis": "model"
   },
@@ -138,25 +138,25 @@
   },
   {
    "half": "lower lid",
-   "pn": "BP-06",
-   "name": "carbon-plug",
-   "g": 24.5,
+   "pn": "M-C10",
+   "name": "cartridge-frame",
+   "g": 15.38,
    "definition_g": null,
    "basis": "model"
   },
   {
    "half": "lower lid",
-   "pn": "G8",
-   "name": "carbon-wrap",
-   "g": 3.15,
+   "pn": "M-C11",
+   "name": "cartridge-top-grid",
+   "g": 0.74,
    "definition_g": null,
    "basis": "model"
   },
   {
    "half": "lower lid",
-   "pn": "M-C04",
-   "name": "filter-frame",
-   "g": 15.43,
+   "pn": "G11",
+   "name": "cartridge-lip",
+   "g": 1.43,
    "definition_g": null,
    "basis": "model"
   },
@@ -164,15 +164,23 @@
    "half": "lower lid",
    "pn": "BP-05",
    "name": "pleat-pack",
-   "g": 21.0,
+   "g": 19.0,
    "definition_g": null,
    "basis": "model"
   },
   {
    "half": "lower lid",
-   "pn": "G7",
-   "name": "frame-band",
-   "g": 1.69,
+   "pn": "BP-06",
+   "name": "carbon-honeycomb",
+   "g": 14.0,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "lower lid",
+   "pn": "BP-06",
+   "name": "carbon-cloth-discs",
+   "g": 7.19,
    "definition_g": null,
    "basis": "model"
   },
@@ -188,7 +196,7 @@
    "half": "lower lid",
    "pn": "M-K01",
    "name": "basket",
-   "g": 66.54,
+   "g": 68.18,
    "definition_g": null,
    "basis": "model"
   },
@@ -204,7 +212,7 @@
    "half": "upper lid",
    "pn": "M-FW01",
    "name": "lower-drum",
-   "g": 26.45,
+   "g": 31.99,
    "definition_g": null,
    "basis": "model"
   },
@@ -219,16 +227,8 @@
   {
    "half": "upper lid",
    "pn": "M-F02",
-   "name": "inlet-sleeve",
-   "g": 1.2,
-   "definition_g": null,
-   "basis": "model"
-  },
-  {
-   "half": "upper lid",
-   "pn": "BP-42",
-   "name": "seal-ring",
-   "g": 0.37,
+   "name": "pilot-sleeve",
+   "g": 6.7,
    "definition_g": null,
    "basis": "model"
   },
@@ -242,9 +242,25 @@
   },
   {
    "half": "upper lid",
+   "pn": "BP-72",
+   "name": "ball-plungers",
+   "g": 2.4,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-F04",
+   "name": "plunger-plugs",
+   "g": 0.1,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
    "pn": "M-S01",
    "name": "column-sleeve",
-   "g": 3.31,
+   "g": 1.73,
    "definition_g": null,
    "basis": "model"
   },
@@ -252,7 +268,15 @@
    "half": "upper lid",
    "pn": "BP-16",
    "name": "column-screws",
-   "g": 2.85,
+   "g": 3.16,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-F05",
+   "name": "screw-caps",
+   "g": 0.14,
    "definition_g": null,
    "basis": "model"
   },
@@ -260,23 +284,23 @@
    "half": "upper lid",
    "pn": "M-T01",
    "name": "drum-top",
-   "g": 26.7,
+   "g": 29.2,
    "definition_g": null,
    "basis": "model"
   },
   {
    "half": "upper lid",
-   "pn": "BP-18",
-   "name": "column-nuts",
-   "g": 1.0,
+   "pn": "BP-70",
+   "name": "column-inserts",
+   "g": 1.72,
    "definition_g": null,
    "basis": "model"
   },
   {
    "half": "upper lid",
-   "pn": "BP-18",
-   "name": "collar-nuts",
-   "g": 1.0,
+   "pn": "BP-70",
+   "name": "collar-inserts",
+   "g": 1.72,
    "definition_g": null,
    "basis": "model"
   },
@@ -380,7 +404,15 @@
    "half": "upper lid",
    "pn": "M-G01",
    "name": "head-base",
-   "g": 9.19,
+   "g": 12.76,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-G09",
+   "name": "latch-bolt",
+   "g": 0.29,
    "definition_g": null,
    "basis": "model"
   },
@@ -388,23 +420,39 @@
    "half": "upper lid",
    "pn": "M-G02",
    "name": "head-cap",
-   "g": 9.53,
-   "definition_g": null,
-   "basis": "model"
-  },
-  {
-   "half": "upper lid",
-   "pn": "M-G06",
-   "name": "light-arcs",
-   "g": 0.44,
+   "g": 8.97,
    "definition_g": null,
    "basis": "model"
   },
   {
    "half": "upper lid",
    "pn": "M-G03",
-   "name": "button-cap",
-   "g": 1.8,
+   "name": "button",
+   "g": 0.3,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-G06",
+   "name": "light-tray",
+   "g": 2.42,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-G08",
+   "name": "window-segments",
+   "g": 0.37,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "M-G07",
+   "name": "usb-cover",
+   "g": 0.16,
    "definition_g": null,
    "basis": "model"
   },
@@ -412,15 +460,15 @@
    "half": "upper lid",
    "pn": "M-G05",
    "name": "spreader-plate",
-   "g": 3.2,
+   "g": 3.03,
    "definition_g": null,
    "basis": "model"
   },
   {
    "half": "upper lid",
    "pn": "BP-56",
-   "name": "aerogel-disc",
-   "g": 0.35,
+   "name": "sponge-disc",
+   "g": 0.45,
    "definition_g": null,
    "basis": "model"
   },
@@ -428,7 +476,7 @@
    "half": "upper lid",
    "pn": "BP-57",
    "name": "head-silicone-ring",
-   "g": 0.33,
+   "g": 0.27,
    "definition_g": null,
    "basis": "model"
   },
@@ -460,31 +508,23 @@
    "half": "upper lid",
    "pn": "BP-16",
    "name": "collar-screws",
-   "g": 3.66,
+   "g": 4.29,
+   "definition_g": null,
+   "basis": "model"
+  },
+  {
+   "half": "upper lid",
+   "pn": "BP-71",
+   "name": "post-inserts",
+   "g": 1.11,
    "definition_g": null,
    "basis": "model"
   },
   {
    "half": "upper lid",
    "pn": "BP-59",
-   "name": "cap-screws",
-   "g": 0.88,
-   "definition_g": null,
-   "basis": "model"
-  },
-  {
-   "half": "upper lid",
-   "pn": "BP-59",
-   "name": "post-nuts",
-   "g": 0.4,
-   "definition_g": null,
-   "basis": "model"
-  },
-  {
-   "half": "upper lid",
-   "pn": "M-G07",
-   "name": "usb-cover",
-   "g": 0.25,
+   "name": "tray-screws",
+   "g": 0.75,
    "definition_g": null,
    "basis": "model"
   },
@@ -561,8 +601,8 @@
    "basis": "estimate (not drawn)"
   }
  ],
- "total_g": 1439.65,
- "total_g_glass_4mm": 1610.664526068001,
+ "total_g": 1455.13,
+ "total_g_glass_4mm": 1626.144526068001,
  "accepted_g": 1420.0,
  "note": "D-13: about 1.42 kg accepted for P1 with 3.0 mm glass; the 1,300 g target stays the product's"
 }

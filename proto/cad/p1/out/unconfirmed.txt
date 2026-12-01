@@ -28,8 +28,13 @@ UNCONFIRMED facts the CAD uses (the worst case is modelled)
 - BP-55 22 AWG silicone wire: OD = 1.7 (-; est.) [arch 3.5 note]
 - S7 hub-spring-ring: BP-44 2 x 3 tube: no-name listing, hardness and tolerance UNCONFIRMED (measure OD 3.0 +-0.15)
 - BP-50(lid) lock-screw: BP-50(lid) dog length 1.5-1.75 and dia 1.75-2.0 from a listing not opened: measure the dog (longer than 1.2)
-- BP-06 carbon-plug: BP-06 pad thickness 'about 10 mm' (two discs make 19 to 21 when stacked, est.; the plug stops and the cord hold it)
-- BP-05 pleat-pack: BP-05 media thickness 0.45 and its stiffness for 3.0 mm pleats (R5; est.)
+- G11 cartridge-lip: G11 sheet hardness (50A to 60A wanted; purchase line 10 does not say) and its drag 7 to 50 N (est.)
+- BP-05 pleat-pack: BP-05 media thickness 0.45 and its stiffness at 110 C (R12; est.)
+- BP-05 pleat-pack: BP-05 mass 19 g with 12 ml of sealant (est.)
+- BP-06 carbon-honeycomb: BP-06 honeycomb sample: maker, binder, size 64.0 x 15.5 cut by the maker, 10.8 to 18 g
+- BP-72 ball-plungers: 85015A46: thread, length, ball, travel 0.8, forces 4.0 / 10.2 N and the slot's end read from a search snippet (R4_joint U1, U2); not in bought/fasteners.py (not a screw, washer or insert); mass 0.8 g each est.
+- BP-70 column-inserts: 94459A130: hole 4.0 from a reseller, OD 4.7 est. (R13; R4_joint U4)
+- BP-70 collar-inserts: 94459A130: hole 4.0 from a reseller, OD 4.7 est. (R13)
 - M-T02 hat: motor bolt circle 12.0 and its angle
 - M-T02 hat: lead exit at 0 deg
 - M-T02 hat: motor H 13.5
@@ -37,6 +42,7 @@ UNCONFIRMED facts the CAD uses (the worst case is modelled)
 - M-FW03 hub-cup: bell-face screw spacing 5.0
 - M-FW03 hub-cup: bell face raised centre (recess dia 9 x 0.3)
 - M-FW03 hub-cup: shaft stub dia 1.50
+- BP-71 post-inserts: 94459A120: OD 3.7 est., pack size UNCONFIRMED (R13)
 - BP-54 head-cable: ready-made cable pin order (brief 10.11 item 5: meter check before use)
 - BP-52 pack-wires: pack wire gauge (brief 10.11 item 3)
 - BP-52 pack-wires: lead exit position on the pack end (est.)
