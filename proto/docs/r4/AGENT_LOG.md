@@ -308,3 +308,4 @@
 - 22:26 T-threads simple drawings: build/threads/index.csv written (7 planned pages: 5 threaded, 2 size-only); next thread data file and script
 - 22:27 M-neck drum top: started; read brief 10.54, README, STATUS, puck_top.py, params_r4_joint.py, r4_checks_joint.py; next: before pictures and a saved copy of M-T01 as committed
 - 22:28 D-build the one simple file: R15_xometry_parts.csv rows M-G03, M-G06, M-G07, M-G08 corrected to brief 10.54 item 2 (SLS PA 2200 white; MJF TPU 95A/88A dyed black); next: generator
+- 22:33 D-build the one simple file: generator build/make_build_md.py works (43 bought rows, USD 809 + 44 set aside/optional = list total 853; 32 custom rows, 14 jigs; zip 65 files); next: build/assembly_steps.md
