@@ -60,6 +60,18 @@ runs `python3 lid_drawings.py`, `python3 puck_drawings.py`, `python3 order.py` a
 
 R3 geometry from `params.py` `bm`. Not changed (not the integration engineer's file; HANDOVER_joint 9.3 leaves it to the lead).
 
+### I-6. Head cap M-G02: declared wall 0.55 mm (the lips at the bolt's slot) under the MJF rule of 1.0 mm
+
+`puck_head.py` declares `rules=dict(wall=0.55)` for the cap; its note says "the lips 0.55 at the slot: ruled / on the JLC3DP
+question list". Brief 10.31 item 1 accepts the 0.8 skin outside the pockets; no ruling names the 0.55 lips. The row in `checks.py`
+section 5 stays FAILED until the lead rules (accept with the question to JLC3DP, or thicken). The other thin walls of the head's
+printed parts are written in the rows with the ruling that accepts each (`checks.PROCESS_RULED`).
+
+### I-7. Head package not finished at release time
+
+See `RELEASE_r4.md` section 0: the release holds the head as it was at 00:44; brief 10.44 (crush lands, grip ribs, plate) is not
+in it. Re-run `python3 export.py` and `python3 checks.py` when the head job writes its FINISHED line.
+
 ## Plain mistakes corrected by the integration engineer (five lines or fewer each)
 
 - (none yet)
