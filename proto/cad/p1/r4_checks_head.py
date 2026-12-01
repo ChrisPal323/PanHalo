@@ -212,7 +212,8 @@ def rows_f9(T, cap, base, bolt_in, turning, tongue_zone):
     tol_ = 0.3                                                                          # MJF +-0.3 on a diameter (as row JC-F1a)
     T.add("HEAD-F9d", "10.44 item 2: land top r - pad face r (measured, 4 lands) / interference per side with MJF +-0.3 on the land's diameter (as JC-F1a) / "
           "with both printed parts at their worst (mm)", "%.3f-%.3f / %.2f to %.2f / %.2f to %.2f" % (min(il), max(il), i_n - tol_ / 2, max(il) + tol_ / 2, i_n - tol_, max(il) + tol_),
-          "0.10 +-0.01 nominal (10.44 item 2); worst sizes: lead to rule", all(abs(i - 0.10) <= 0.01 for i in il),
+          "%.2f +-0.01 nominal (10.44 item 2; raised from 0.10 to 0.15 by brief 10.46 so that a land still touches at the worst small print)" % (R["fix"]["crush_land"][1] - 0.30),
+          all(abs(i - (R["fix"]["crush_land"][1] - 0.30)) <= 0.01 for i in il),
           "small end: up to %.2f (one part) / %.2f (both) of side play is left; large end: the first fitting shaves %.2f / %.2f off each land (est.)" % (max(0, tol_ / 2 - i_n), max(0, tol_ - i_n), i_n + tol_ / 2, i_n + tol_))
     return lands, base_nl
 
