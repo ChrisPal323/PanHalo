@@ -334,7 +334,7 @@ def section_custom():
             zip_files.append(("3_circuit_boards/" + sub + "/" + os.path.basename(f), f))
         n += 1
         counts["boards"] = counts.get("boards", 0) + 1
-        L.append("| %d | %s | 1 | Circuit-board house | assembled board, 4 layers, %s board | %s, %s, %s | - | house minimum: 2 assembled |" % (
+        L.append("| %d | %s | 1 | Circuit-board house | assembled board, 4 layers, %s colour | %s, %s, %s | - | house minimum: 2 assembled |" % (
             n, name_of(pn), mask, link("board files (zip)", g), link("parts list", b), link("placement", c)))
         placed.add(pn)
     # the glass dome
