@@ -302,3 +302,7 @@
 - 22:10 X-research Xometry: R15_xometry_parts.csv written early (44 rows = order.py PARTS + TOOLS, same order; all from search results, xometry.com could not be opened from this machine); next R15_xometry.csv, R15_xometry.md, XOMETRY_ROUTE.md
 - 22:10 S-bom spreadsheet builder: first build of proto/order/P1_r4_BOM.xlsx (49 bought lines, 38 made, 50 board rows, 7 home prints; Xometry file not there yet); next: review cells, README, verification
 - 22:12 S-bom spreadsheet builder: builder reads R15 (44 rows), cell texts tidied, re-run gives identical bytes; next: README, checks, recalc
+- 22:24 M-small outsourced head parts: started; reading brief 10.54, handover head sections 9-10, F6; next tray and segments
+- 22:25 T-threads simple drawings: started; reading brief 10.54, drawing specs, order.py; next build/threads/index.csv
+- 22:25 D-build the one simple file: started; reading brief 10.54, purchase list, order.py, R15; next: generator build/make_build_md.py
+- 22:26 T-threads simple drawings: build/threads/index.csv written (7 planned pages: 5 threaded, 2 size-only); next thread data file and script
