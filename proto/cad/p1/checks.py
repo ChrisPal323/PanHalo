@@ -1,7 +1,12 @@
 """PanHalo P1 (revision 2 design) - the CAD checks (brief 4.3; architecture 8.2; lid definition 4, 6, 10).
 
     python3 checks.py              every check; writes out/checks_p1.txt and out/checks_p1.json
-    python3 checks.py --quick      no interference and no sweeps
+    python3 checks.py --quick      no interference and no sweeps; the r4 packages' rows in their quick form
+    python3 checks.py --no-packages  without the r4 packages' own rows (sections 11)
+
+Release r4 (integration, 1 Dec 2026): rows that round r4 changes on purpose are updated or removed, each with a comment naming the
+ruling; section 10 checks the fastener sources and lists every fastener set with its McMaster number; section 11 holds the rows of
+every package's r4_checks_<package>.run() (cart, rim, joint, head, boards).
 
 What is checked (each table below is where the two engineers ADD rows for their parts):
   1. interference between every pair of parts (common volume over 0.02 mm3 fails); ALLOWED lists the overlaps by design
@@ -46,10 +51,9 @@ ALLOWED = {
     frozenset(("BP-50:motor", "BP-59:cup-screws")): "the bell-face screws thread into the motor's bell (engagement)",
     frozenset(("M-FW03:hub-cup", "BP-59:clamp-screws")): "the clamp screws thread into the cup flange (tapped holes modelled at tap-drill size)",
     frozenset(("M-T02:hat", "BP-16:fan-board-screws")): "the fan-board screws thread into the hat posts (tapped holes modelled at tap-drill size)",
-    frozenset(("BP-16:column-screws", "BP-18:column-nuts")): "screw in its nut (engagement)",
-    frozenset(("BP-16:collar-screws", "BP-18:collar-nuts")): "screw in its nut (engagement)",
-    frozenset(("BP-59:cap-screws", "BP-59:post-nuts")): "screw in its nut (engagement)",
-    frozenset(("M-G02:head-cap", "M-G06:light-arcs")): "three crush ribs in each pocket of the cap hold its light arc (class R, 0.15 squeeze; the arc is drawn in the pocket's middle) [brief 10.14]",
+    # r4 (integration): the r3 pairs column-screws / column-nuts, collar-screws / collar-nuts, cap-screws / post-nuts and head-cap /
+    # light-arcs are gone with their parts (brief 10.18 item 3: inserts, no nuts; 10.19 item 1: no cap screws; 10.31 item 8: tray and
+    # window segments replace the arcs). The r4 pairs are at the end of this table.
     frozenset(("M-E02:fan-board", "BP-54:fan-board-plugs")): "mated plugs against their headers (the released STEP's headers reach a little beyond the mouth line)",
     frozenset(("BP-50:motor-leads", "M-E02:fan-board")): "the motor leads pass the fan board's slot (envelopes touch at the slot edge)",
     frozenset(("BP-50:motor", "BP-59:motor-screws")): "the M2 screws thread into the motor's base (engagement)",
@@ -58,8 +62,24 @@ ALLOWED = {
     frozenset(("BP-55:supply-wires", "M-E01:head-board")): "the stripped wire ends pushed into the push-in terminal J3 (by design) [harness]",
     frozenset(("BP-52:pack-wires", "M-E01:head-board")): "the stripped wire ends pushed into the push-in terminal J2 (by design) [harness]",
     frozenset(("BP-55:supply-wires", "M-E02:fan-board")): "the stripped wire ends pushed into the push-in terminal E2-J2 (by design) [harness]",
-    frozenset(("BP-17:rim-screws", "M-D02:seat-ring")): "the 12 M3 screws thread into the seat ring (tapped holes modelled at tap-drill size) [lid]",
+    # r4: the rim screws no longer touch the seat ring (RIM-11: 0.000 mm3); they thread into the top ring's bosses [brief 10.30; HANDOVER_rim 7]
+    frozenset(("BP-17:rim-screws", "M-D05:top-ring")): "the 12 M3 screws thread into the top ring's blind bosses (tapped holes modelled at tap-drill size) [R4_rim 3.2; brief 10.30]",
     frozenset(("BP-50(lid):lock-screw", "M-H02:clamp-nut")): "the lock screw threads into its lump (tapped hole modelled at tap-drill size) [lid]",
+    # ---- release r4 (integration, 1 Dec 2026): designed contacts of the round's packages, each with its reason and source
+    frozenset(("BP-16:column-screws", "BP-70:column-inserts")): "column screw in its heat-set insert (thread not drawn) [brief 10.28; HANDOVER_joint 5]",
+    frozenset(("BP-70:column-inserts", "M-T01:drum-top")): "heat-set insert melted into its hole (knurl OD 4.7 in a 4.0 hole) [brief 10.23 item 1]",
+    frozenset(("BP-70:collar-inserts", "M-T01:drum-top")): "heat-set insert melted into its hole (knurl OD 4.7 in a 4.0 hole) [brief 10.23 item 1, 10.31 item 6]",
+    frozenset(("BP-16:collar-screws", "BP-70:collar-inserts")): "the head's collar screw in its insert (thread not drawn) [HANDOVER_joint 5; HANDOVER_head 5]",
+    frozenset(("BP-72:ball-plungers", "M-H01:hub")): "plunger ball on the hub's detent flank (touch, preload) [brief 10.28; HANDOVER_joint 5]",
+    frozenset(("BP-72:ball-plungers", "M-FW01:lower-drum")): "plungers threaded straight into the nylon (thread not drawn) [brief 10.28 item 3]",
+    frozenset(("M-S01:column-sleeve", "M-FW01:lower-drum")): "crush ribs (class R) grip the sleeve barrels, 0.175-0.20 per side nominal [brief 10.37 item 1; HANDOVER_joint 9.3]",
+    frozenset(("M-F04:plunger-plugs", "M-FW01:lower-drum")): "plug pin's crush ribs pressed into the plunger hole's threaded top [brief 10.37 item 4; HANDOVER_joint 9.3]",
+    frozenset(("BP-71:post-inserts", "M-G01:head-base")): "M2 heat-set insert melted into the post (knurl in a 3.3 hole) [brief 10.23 item 1; HANDOVER_head 5]",
+    frozenset(("BP-59:tray-screws", "BP-71:post-inserts")): "tray screw in its M2 insert (thread not drawn) [HANDOVER_head 5]",
+    frozenset(("M-G01:head-base", "M-G09:latch-bolt")): "the spring tongue's 0.4 mm preload on the bolt (r4_checks_head HEAD-OV1: 10-18 mm3 by design) [brief 10.40 item 7]",
+    frozenset(("M-G02:head-cap", "M-G08:window-segments")): "segment crush ribs 0.07 into the slot ends (r4_checks_head HEAD-OV1: 0.05-0.40 mm3) [brief 10.38 item 4]",
+    frozenset(("M-G02:head-cap", "M-G03:button")): "the TPU button's cone pressed in its seat (r4_checks_head HEAD-OV1: 0-0.01 mm3) [brief 10.40 item 2]",
+    frozenset(("BP-54:head-cable", "M-E02:fan-board")): "the six-wire cable's J4 plug mated in the fan board's header [r4_checks_boards MATED; brief 10.26 item 5]",
 }
 
 # V4 flow areas (cad/out_v4/checks.txt), cm2
@@ -79,7 +99,7 @@ class Report:
         return ok
 
     def text(self):
-        L = ["CHECKS  PanHalo P1 (revision 2 design)  %s" % time.strftime("%Y-%m-%d %H:%M"),
+        L = ["CHECKS  PanHalo P1 release r4  %s" % time.strftime("%Y-%m-%d %H:%M"),
              "%-100s %22s %-6s %-7s %s" % ("check", "value", "unit", "result", "requirement"), "-" * 170]
         cat = None
         for r in self.rows:
@@ -157,12 +177,11 @@ SWEEPS = [
     ("hub lifts up out of the glass hole (nut and G2 off)", "L8", ["with:hub"], ["M-D01", "with:rim", "with:rim-tube"], 0.0, (0, 0, 1), STEPS(20, 0.5, (15, 30)), ["M-H01", "M-D01"], False),
     ("nut with G2 and G6 down off the hub (lock screw out; thread envelopes)", "L9", ["M-H02", "G2", "G6"], ["M-H01", "M-D01", "G1", "S7"], 0.0, (0, 0, -1),
      STEPS(30, 0.5, (20, 40)), ["M-H02"], False),
-    ("carbon plug with its wrap down out of the chimney", "L12", ["with:carbon"], ["M-C01", "S4"], 0.0, (0, 0, -1),
-     STEPS(30, 0.5, (25, 40)), ["BP-06", "M-C01"], False),
-    ("frame with the pack and band down out of the cap's skirt (basket off)", "L14", ["with:frame"], ["M-C01", "with:carbon", "S5"], 0.0, (0, 0, -1),
-     STEPS(30, 0.5, (20, 40)), ["M-C04", "M-C01"], False),
+    # r4: the row "carbon plug with its wrap down out of the chimney" (L12) is deleted: no plug (brief 10.29, 10.34 item 5; HANDOVER_cart 7)
+    ("replacement cartridge (frame, pack, lip, carbon) down out of the cap (basket off; the lip G11 slides on the bore)", "L14", ["with:frame"], ["M-C01", "S5"],
+     0.0, (0, 0, -1), STEPS(30, 0.5, (20, 40)), ["M-C10", "M-C01"], False),
     ("basket pulled down off the cartridge (the cord S5, which the bead arcs squeeze 0.4 by design, is left out)", "L16", ["with:basket"],
-     ["M-D01", "with:hub", "with:nut", "M-C01", "S4", "with:carbon", "with:frame", "with:ring"],
+     ["M-D01", "with:hub", "with:nut", "M-C01", "S4", "with:frame", "with:ring"],
      0.0, (0, 0, -1), STEPS(20, 0.5, (15, 30, 60)), ["M-K01"], False),
     ("cartridge: turn 20 deg to unlock, then down out of the nut (the full path with the lift is in L4)", "L17",
      ["with:cartridge", "with:carbon", "with:frame", "with:ring", "with:basket"], ["with:hub", "with:nut", "M-D01"],
@@ -173,9 +192,9 @@ SWEEPS = [
      ["M-T02", "BP-50:motor", "BP-50:motor-leads", "BP-59:motor-screws", "M-FW03", "BP-59:cup-screws", "M-FW05", "BP-59:clamp-screws", "M-FW02"],
      ["with:drum-top"],                                                      # step A2 is done on the drum top alone, off the lid
      0.0, (0, 0, -1), [2.0 + 0.5 * i for i in range(27)] + [30.0], ["M-T02"], False),   # from 2.0: the first 1.5 is the flange's crush-rib press fit (section 1, allowed)
-    ("head cap with its light arcs lifts off the board and the head base (4 screws out, USB cover pulled out first)", "C5b", ["M-G02", "M-G06", "BP-59:cap-screws"],
-     ["with:head", "with:drum-top", "M-E01", "M-G03"], 0.0, (0, 0, 1), STEPS(40, 0.5, (30, 40)), ["M-G02"], False),
-    ("head board with the button cap lifts off the head base (cap off)", "C5", ["M-E01", "M-G03"], ["with:head", "with:drum-top"], 0.0, (0, 0, 1), STEPS(20, 0.5, (15, 30)), ["M-E01"], False),
+    # r4: the rows C5b (cap with its light arcs lifted off after its 4 screws) and C5 (head board with the button cap) are replaced by
+    # r4_checks_head HEAD-M04 / HEAD-M05 (the cap's twist-off sweep with the bolt released through the pinhole, 0 overlap at every step):
+    # the cap has no screws and turns 12 deg before it lifts (brief 10.31 item 2, 10.38 item 1).
     ("head base (with the pack, plate and floor parts) off the neck collar", "C1", ["with:head"], ["with:drum-top", "with:fan"], 0.0, (0, 0, 1), STEPS(20, 0.5, (15, 30)), ["M-G01", "M-T01"], False),
     ("lower drum off the drum top (columns unscrewed)", "D5", ["with:drum"], ["with:drum-top", "with:fan"], 0.0, (0, 0, -1), STEPS(30, 0.5, (20, 40)), ["M-FW01", "M-T01"], False),
 ]
@@ -202,13 +221,14 @@ def sweeps(parts, rep):
 KEYS = [
     # (screws ref, key across flats, direction the key comes from, reach mm, refs absent at that step (fitted later))
     ("BP-59:motor-screws", 1.3, (0, 0, 1), 25.0, ["with:head", "with:head-board", "with:cables", "M-E02", "BP-30", "BP-54", "BP-16:fan-board-screws"]),
-    ("BP-17:rim-screws", 2.0, (0, 0, 1), 40.0, []),
+    ("BP-17:rim-screws", 2.0, (0, 0, -1), 40.0, ["S1"]),     # r4: from below, before S1 is bonded (RIM-20) [brief 10.30; HANDOVER_rim 7]
     ("BP-16:column-screws", 2.0, (0, 0, -1), 40.0, ["M-D01", "with:rim", "with:rim-tube", "with:hub", "with:nut", "with:cartridge", "with:ring",
                                                      "with:carbon", "with:frame", "with:basket"]),      # step D5: the upper lid is built off the lid
     ("BP-50(lid):lock-screw", 1.5, (0, 0, -1), 40.0, ["with:cartridge", "with:basket", "with:ring", "with:carbon", "with:frame"]),
     ("BP-16:fan-board-screws", 2.0, (0, 0, 1), 40.0, ["with:head", "with:head-board"]),
     ("BP-16:collar-screws", 2.5, (0, 0, 1), 40.0, ["with:head-board"]),
-    ("BP-59:cap-screws", 1.3, (0, 0, 1), 40.0, []),
+    # r4: BP-59 cap-screws deleted (no cap screws, brief 10.19 item 1); the tray screws go in from above with the cap, segments and button off
+    ("BP-59:tray-screws", 1.3, (0, 0, 1), 40.0, ["M-G02", "M-G08", "M-G03", "M-G07"]),
     # [REVIEW R-7] the wheel's own screws: clamp screws from above with the cup off the motor (A4, the hat and motor not yet on);
     # the bell-face screws from below through the wheel's eye (A3/A2, lower drum and guard not yet on)
     ("BP-59:clamp-screws", 1.3, (0, 0, 1), 25.0, ["M-T02", "BP-50:motor", "BP-50:motor-leads", "BP-59:motor-screws", "M-T01", "with:drum-top", "with:drum",
@@ -255,7 +275,8 @@ CLEARANCES = [
     ("M-E01", "BP-52:pack", 0.30, "head board underside (RT2, TH1 0.4 tall) to the Jauch pack at its listed 10.5 [arch 5.2: 0.55 with the 10.0 USE pack]"),
     ("BP-52:pack", "M-G01", 0.30, "Jauch pack to the head base's ribs, stops and lip (class K pocket, 0.5 per side; 0.25 at the end stops) [brief 10.12]"),
     ("BP-52:pack", "M-G02", 0.50, "Jauch pack to the head cap's wall and bosses (the head's side is the cap since brief 10.14) [brief 10.12: pack's room unchanged]"),
-    ("M-G06", "M-E01", 0.05, "light arcs (diffusers) to the head board and its LEDs: the feet stand 0.1 over the board, the windows 0.4 over the LEDs [brief 10.14]"),
+    # r4: the row "light arcs to the head board" is deleted (the r4 light tray's floor sheet lies ON the board by design, brief 10.38 item 2);
+    # r4_checks_head (tray windows 0.4 round every part) and r4_checks_boards BRD-60 measure it.
     ("BP-55:supply-wires", "BP-52:pack-wires", 0.20, "supply wires and pack wires where both enter the head board's terminals J3 and J2 (they do not cross)"),
     ("M-FW02", "M-FW01", 0.50, "wheel shroud lip to the bellmouth, true least distance [arch 3.4: 1.05 nominal, 0.05 worst]"),
     ("M-FW02", "M-T01", 0.50, "wheel back plate to the skin at r 40 [arch 3.4: 1.16 nominal; 0.5 feeler at assembly]"),
@@ -368,17 +389,27 @@ def flow_areas(parts, derived, rep):
         ("air-wash nozzle", (2 * pi * (P["nozzle_r"] - 0.5) - P["ring_ribs"][0] * P["ring_ribs"][1]) * P["nozzle_gap"] / 100, "params", 9.13, "lid 6"),
         ("seam entry", 2 * pi * P["seam_floor_r"] * w_seam / 100, "params (normal width %.2f)" % w_seam, 13.77, "arch 3.2"),
         ("seam exit", 2 * pi * R * w_seam / 100, "params", 15.16, "arch 3.2"),
-        ("carbon face", (pi * P["honey"][0] ** 2 - 3 * (P["honey"][0] - P["mag_boss"][1]) * P["mag_boss"][2]) / 100, "params", 33.65, "lid 6"),
+        # r4: the carbon face is the bore of the cartridge's cup (the r3 plug and its stops are gone) [HANDOVER_cart 7]
+        ("carbon face", pi * P["r4_lid"]["c10_cup_r"][0] ** 2 / 100, "params r4_lid c10_cup_r (the cup's bore)", 33.65, "lid 6"),
     ]
+    # r4 (brief 10.15): every flow row against its r3 value (the definition's value that the r3 rows held within 1 %): within 2 %, or a
+    # written ruling that accepts the change
+    RULED = {"carbon face": (32.67, "brief 10.29 item 5: carbon face 2.9 % smaller accepted (not the smallest section of its branch)")}
     bk = derived.get("lid_basket", {})
     if "open_cad_mm2" in bk:
         defs.append(("cone open area", bk["open_cad_mm2"] / 100, "CAD (basket: removed volume / wall)", 12.89, "lid 4.8, 6"))
     for name, val, how, ref, src in defs:
         v4 = V4.get(name)
-        ok = abs(val / ref - 1) <= 0.01
-        rows.append(dict(section=name, p1=round(val, 2), definition=ref, v4=v4, how=how))
-        rep.add("6 flow areas", "%s: %s (definition %.2f [%s]; V4 %s)" % (name, how, ref, src, "%.2f" % v4 if v4 else "-"), val, "cm2",
-                "within 1 % of the definition", ok=ok)
+        d3 = 100 * (val / ref - 1)
+        ruled = RULED.get(name)
+        if ruled:
+            ok = abs(val / ruled[0] - 1) <= 0.01
+            req = "r3 %.2f (%+.1f %%): explained by %s; within 1 %% of the ruled %.2f" % (ref, d3, ruled[1], ruled[0])
+        else:
+            ok = abs(d3) <= 2.0
+            req = "within 2 %% of r3 %.2f (%+.2f %%) [brief 10.15]" % (ref, d3)
+        rows.append(dict(section=name, p1=round(val, 2), definition=ref, r3=ref, diff_r3_pct=round(d3, 2), v4=v4, how=how))
+        rep.add("6 flow areas", "%s: %s (r3 / definition %.2f [%s]; V4 %s)" % (name, how, ref, src, "%.2f" % v4 if v4 else "-"), val, "cm2", req, ok=ok)
     rep.add("6 flow areas", "seam entry (the smallest clean-air section)", rows[4]["p1"], "cm2", ">= 13.0 [arch 3.2]", ok=rows[4]["p1"] >= 13.0)
     for row in lidN["flow.table"]:
         rep.add("6 flow areas", "lower lid (its numbers file): %s; V4 %.2f, diff %+.1f %%" % (row[0], row[1], row[3]), row[2], "cm2", "info (lid 6)")
@@ -386,34 +417,51 @@ def flow_areas(parts, derived, rep):
 
 
 # ============================================================================================ 7. heights
+# r4 worst-case stack by the method of architecture 3.1 (only tolerances that add height, each at its worst), as R4_head.md section 2
+# writes it for round r4 (accepted in brief 10.31 item 6; the select-fit tray pads replace r3's printed cap bosses). params.height_budget()
+# is still the r3 stack (head_check F15: finding for the params owner); this table is the r4 one.
+HEIGHT_R4_WORST = [
+    ("hub, machined", 0.10), ("lower drum, printed", 0.30), ("drum top with neck, printed", 0.30),
+    ("head base, printed: floor underside to post tops", 0.30), ("head board", 0.10),
+    ("tray pad height: tallest of the three select-fit trays +0.2, plus 0.1 of home printing", 0.30), ("cap plate thickness 1.0, printed", 0.30)]
+LOWER_LID_DESIGN_GLASS, LOWER_LID_WORST_GLASS = 3.5, 4.226      # R4_head 2 / lid numbers file: 3.0-3.2 glass / the most unfavourable glass
+
+
 def heights(parts, rep):
+    """Brief 10.15: head top 127.6 nominal (or up to 0.3 lower), never above 133.0; the worst case with the design glass (3.0 to 3.2)
+    and every printed tolerance at its worst must be 133.0 or less; the worst case with the most unfavourable glass is stated."""
     hb = params.height_budget()
-    ring = assembly.find(parts, "M-G02")
-    if ring:
-        top = max(p.shape.BoundingBox().zmax for p in ring)
+    cap = assembly.find(parts, "M-G02")
+    if cap:
+        top = max(p.shape.BoundingBox().zmax for p in cap)
         src = "model (M-G02 head cap top)"
     else:
         top = params.head_top()
-        src = "params (head not modelled yet)"
+        src = "params (head not modelled)"
     h = top - P["seat_z"]
-    rep.add("7 heights", "HEAD TOP above the seat plane, nominal, from the %s" % src, h, "mm", "<= 133.0 limit [brief 10.1]", ok=h <= P["limit_height"] + 1e-6)
-    rep.add("7 heights", "the same against the target", h, "mm", "<= 128 target [brief 10.1]; 127.6 held [brief 10.9]", ok=h <= P["target_height"] + 1e-6)
-    cap_printed = any("head cap" in n and "printed" in n for n, _ in hb["worst"])
-    rep.add("7 heights", "worst case: every tolerance that adds height at its limit (lower lid +%.3f from its numbers file)" % hb["worst"][0][1],
-            hb["worst_total"], "mm", "<= 133.0 [arch 3.1: 132.98]" + ("; OPEN for the lead: the head cap is now printed (brief 10.14 item 1, MJF +-0.3) "
-            "where the definition's ring was machined (+0.05): +0.25 on the worst stack, nominal unchanged; see INTERFACES P-14" if cap_printed else ""),
-            ok=hb["worst_total"] <= P["limit_height"] + 1e-6, tracked=cap_printed)
-    rep.add("7 heights", "worst case against the model of 28 Nov before brief 10.14 (132.976)", hb["worst_total"] - 132.976, "mm",
-            "<= 0 (no higher than before)" + ("; OPEN: printed cap, see above" if cap_printed else ""), ok=hb["worst_total"] <= 132.976 + 1e-6, tracked=cap_printed)
-    rep.add("7 heights", "worst case with the design glass 3.0-3.2 (lower lid +3.5)", hb["design_glass_worst"], "mm", "<= 133.0 [arch 3.1: 132.25]",
-            ok=hb["design_glass_worst"] <= P["limit_height"])
-    rep.add("7 heights", "button cap top, nominal (0.2 under the head cap's top)", hb["cap_top"], "mm", "<= head top", ok=hb["cap_top"] <= h + 1e-6)
+    rep.add("7 heights", "HEAD TOP above the seat plane, nominal, from the %s" % src, h, "mm", "<= 133.0 limit [brief 10.1, 10.15]", ok=h <= P["limit_height"] + 1e-6)
+    rep.add("7 heights", "the same against r3's 127.6 (it may drop by up to 0.3, never rise)", h, "mm", "127.3 to 127.6 [brief 10.15]",
+            ok=127.3 - 1e-6 <= h <= 127.6 + 1e-6)
+    tall = max(p.shape.BoundingBox().zmax for p in parts if p.group != "context") - P["seat_z"]
+    rep.add("7 heights", "highest point of any part above the seat plane (the head's top must be the highest)", tall, "mm", "= head top", ok=tall <= h + 1e-6)
+    add = sum(v for _, v in HEIGHT_R4_WORST)
+    wd, ww = h + LOWER_LID_DESIGN_GLASS + add, h + LOWER_LID_WORST_GLASS + add
+    rep.add("7 heights", "worst case with the design glass 3.0-3.2 (lower lid +%.2f) and every tolerance that adds height at its worst (+%.2f: %s)" % (
+        LOWER_LID_DESIGN_GLASS, add, ", ".join("%s +%.2f" % r for r in HEIGHT_R4_WORST)), wd, "mm", "<= 133.0 [brief 10.15; R4_head 2: 132.80]",
+            ok=wd <= P["limit_height"] + 1e-6)
+    rep.add("7 heights", "worst case with the most unfavourable glass the drawing allows (4.2 thick, +2.0 tall, +1 wide: lower lid +%.3f)" % LOWER_LID_WORST_GLASS,
+            ww, "mm", "stated (brief 10.15; 10.31 item 6: the design glass counts) [R4_head 2: 133.53]")
+    rep.add("7 heights", "params.height_budget() (still the r3 stack; head_check F15): nominal / worst / design glass",
+            "%.2f / %.3f / %.2f" % (hb["nominal"], hb["worst_total"], hb["design_glass_worst"]), "mm", "info (the r4 rows above govern)")
+    # r4: the r3 rows "button cap top 0.2 under the head cap's top" and "worst case against the model of 28 Nov (132.976)" are deleted: the
+    # button is a TPU insert in a 0.5 dish (brief 10.31 item 3; r4_checks_head) and P-14 is ruled by brief 10.15.
     hat = assembly.find(parts, "M-T02")
     if hat:
         zmax = max(p.shape.BoundingBox().zmax for p in hat)
         rep.add("7 heights", "hat post tops (fan board underside) from the model", zmax, "mm", "= 30.60 [arch 3.4]", ok=abs(zmax - 30.6) < 1e-6)
     c_ = P["hat_boss"][1] - (P["z_bell"] + P["motor_H"])
     rep.add("7 heights", "the one hat file (seat for the published motor height %.1f): ceiling" % P["motor_H"], c_, "mm", ">= 1.5 [arch 3.4]", ok=c_ >= 1.5 - 1e-9)
+    return dict(nominal=h, worst_design_glass=wd, worst_unfavourable_glass=ww, top_z=top)
 
 
 # ============================================================================================ 8. joint and boards
@@ -430,15 +478,16 @@ def joint_and_boards(parts, rep):
         s = hub[0].shape
         z_top = max(z / 100.0 for z in range(300, 450) if inside(s, 45.0, 0.0, z / 100.0 - 0.005))
         rep.add(c, "hub top z from the hub model (probe at r 45)", z_top, "mm", "3.70 [brief 10.8]", ok=abs(z_top - 3.70) <= 0.011)
-        lug = inside(s, 51.0 * cos(radians(90)), 51.0, 3.6)
-        rep.add(c, "drum lug present at 90 deg, r 51, z 3.6 (lugs 3.0-4.2, r 47.5-55.5)", "yes" if lug else "no", "", "yes", ok=lug)
+        # r4: the row "drum lug present at 90 deg, r 51, z 3.6" probed the r3 1.2 mm lugs; the r4 blocks and 3.0 lugs (z 5.3-8.3) are
+        # measured by r4_checks_joint (brief 10.28; HANDOVER_joint 5)
     rep.add(c, "guard holes over r 29-35", P["guard_fine"][2], "mm", "<= 2.5 [brief 10.8]", ok=P["guard_fine"][2] <= 2.5)
-    rep.add(c, "fresh-air seal: sponge r 35.5-37.0 covers the well rim r 35.45-36.6 (overlap)", min(P["seal_r"][1], P["well_r"][1]) - max(P["seal_r"][0], P["well_r"][0]),
-            "mm", ">= 1.0", ok=min(P["seal_r"][1], P["well_r"][1]) - max(P["seal_r"][0], P["well_r"][0]) >= 1.0)
+    # r4: the row "fresh-air seal: sponge r 35.5-37.0 covers the well rim" is replaced by r4_checks_joint J18a (pilot sleeve fit 0.05-0.10
+    # radial): the sponge ring BP-42 is deleted with the printed inlet sleeve (brief 10.32 item 5; HANDOVER_joint 5)
     rep.add(c, "chimney top z / guard underside z with 3.0 mm glass (brief 10.8: 8.25 / 9.5 or higher)", "%.2f / %.2f" % (P["chim_z"][1], P["guard_z"][0]), "mm",
             "8.25 / >= 9.5", ok=abs(P["chim_z"][1] - 8.25) < 1e-6 and P["guard_z"][0] >= 9.5)
-    rep.add(c, "drum lugs z / drum foot z (brief 10.8)", "%.1f-%.1f / %.2f" % (P["lug_z"][0], P["lug_z"][1], P["drum_z0"]), "mm", "3.0-4.2 / 0.30",
-            ok=tuple(P["lug_z"]) == (3.0, 4.2) and abs(P["drum_z0"] - 0.30) < 1e-6)
+    rep.add(c, "hub lugs z (r4) / drum foot z", "%.1f-%.1f / %.2f" % (P["r4_joint"]["lug_z"][0], P["r4_joint"]["lug_z"][1], P["drum_z0"]), "mm",
+            "5.3-8.3 [brief 10.28; HANDOVER_joint 5] / 0.30 [brief 10.8]",
+            ok=tuple(P["r4_joint"]["lug_z"]) == (5.3, 8.3) and abs(P["drum_z0"] - 0.30) < 1e-6)
     rep.add(c, "magnets and Hall element: removed by brief 10.12 (the cartridge shows 'locked' by its three sight marks; L-3 ring of pockets gone)",
             "removed", "", "no magnet, pocket or sensor seat in the model", ok=not assembly.find(parts, "BP-11") and not assembly.find(parts, "M-E03"))
     from bought import connectors as C
@@ -463,8 +512,9 @@ def mass(parts, rep):
     est = {pn: g for pn, _, g in params.MASS_UPPER}
     est.update({pn: g for pn, _, g in params.load_lid_numbers()["NUM"]["mass.table"]})
     est["M-D01"] = params.load_lid_numbers()["NUM"]["glass.mass_t3.0"]
-    GROUP = {"M-F02": ["M-F02", "BP-42:seal-ring"], "M-G05": ["M-G05", "BP-56", "BP-57:head-silicone-ring"],   # the definition's row holds these together
-             "M-G01": ["M-G01", "M-G02", "M-G06", "M-G07"]}   # brief 10.14: head base + head cap + light arcs + USB cover replace shell + ring
+    GROUP = {"M-F02": ["M-F02"],                                       # r4: no BP-42 seal ring (HANDOVER_joint 5)
+             "M-G05": ["M-G05", "BP-56", "BP-57:head-silicone-ring"],   # the definition's row holds these together
+             "M-G01": ["M-G01", "M-G02", "M-G06", "M-G07", "M-G08", "M-G09"]}   # head base + cap + tray + cover + segments + bolt replace shell + ring
     est["M-G01"] = est.get("M-G01", 0.0) + est.pop("M-G02", 0.0)                 # ... so they are weighed against shell + ring together
     WHY = {"M-D02": "brief 10.14 item 4: the outer wall that closes the rim's band adds 30 g to the definition's seat ring (limit +40 g, lid_checks L7); "
                     "the whole-lid row governs",
@@ -490,8 +540,100 @@ def mass(parts, rep):
     return rows, total
 
 
-def run(quick=False):
+# ============================================================================================ 10. round r4: fasteners and the packages' own rows
+FASTENER_CALLS = []          # (module, function, line, kind) of every screw, nut or washer solid taken from fits.M3 / fits.M2 during the build
+
+
+def _watch_fits_fasteners():
+    """Record every call of fits.ScrewFamily.screw_solid / nut_solid / washer_solid made while the model is built (brief 10.18 item 4,
+    10.23: the model takes all fastener geometry from bought/fasteners.py)."""
+    import inspect
+    import fits
+    for meth in ("screw_solid", "nut_solid", "washer_solid"):
+        orig = getattr(fits.ScrewFamily, meth)
+        if getattr(orig, "_watched", False):
+            continue
+
+        def wrapped(self, *a, _orig=orig, _m=meth, **k):
+            fr = inspect.stack()[1]
+            FASTENER_CALLS.append((os.path.basename(fr.filename), fr.function, fr.lineno, "%s M%g" % (_m, self.d)))
+            return _orig(self, *a, **k)
+        wrapped._watched = True
+        setattr(fits.ScrewFamily, meth, wrapped)
+
+
+# fastener sets that brief 10.23 item 4 lets stay without a McMaster number until it is confirmed
+FASTENER_EXCEPTIONS = {"BP-50(lid):lock-screw": "M3 x 6 dog-point set screw, ISO 4028 A2 [brief 10.23 item 4]",
+                       "BP-59:motor-screws": "M2 countersunk into the motor's base, shorter than 6 mm [brief 10.23 item 4]",
+                       "BP-59:cup-screws": "M2 countersunk into the motor's bell face, shorter than 6 mm [brief 10.23 item 4]"}
+FASTENER_WORDS = ("screws", "inserts", "plungers", "washers", "lock-screw", "nuts")
+
+
+def fastener_rows(parts, rep):
+    import part_style
+    c = "10 r4 fasteners (brief 10.18 item 4, 10.23)"
+    calls = [x for x in FASTENER_CALLS if "r3" not in x[1]]          # the r3 reference builders (not in the assembly) are left out
+    seen = sorted(set(calls))
+    rep.add(c, "screw, nut or washer solids still taken from fits.M3 / fits.M2 instead of bought/fasteners.py during the build: %s" % (
+        "; ".join("%s %s() line %d (%s)" % x for x in seen) or "none"), len(seen), "calls", "= 0 [brief 10.23: bought/fasteners.py is the only source]",
+            ok=not seen)
+    sets = [p for p in parts if p.bought and any(w in p.name for w in FASTENER_WORDS)]
+    rows, missing = [], []
+    for p in sets:
+        k = assembly.key(p)
+        nums = part_style.mcmaster_numbers(p)
+        if nums:
+            rows.append("%s = McMaster-Carr %s x %d" % (k, " + ".join(nums), p.qty))
+        elif k in FASTENER_EXCEPTIONS:
+            rows.append("%s = %s x %d" % (k, FASTENER_EXCEPTIONS[k], p.qty))
+        else:
+            missing.append(k)
+            rows.append("%s = NO McMaster number" % k)
+    rep.add(c, "fastener sets with their McMaster numbers: " + "; ".join(rows), len(sets) - len(missing), "sets",
+            "every set named by its McMaster number, or a stated exception; without one: %s" % (", ".join(missing) or "none"), ok=not missing)
+    ident = {}                                                         # BP number -> {what each set is: its McMaster numbers, or its name}
+    for p in sets:
+        ident.setdefault(p.pn, {})["+".join(part_style.mcmaster_numbers(p)) or "(%s, no number)" % p.name] = p.name
+    shared = {pn: v for pn, v in ident.items() if len(v) > 1}
+    rep.add(c, "one BP number per different bought screw (audit HG-15; LEAD_NOTES_release item 2): BP numbers shared by different fasteners: %s" % (
+        "; ".join("%s: %s" % (pn, ", ".join("%s %s" % (nm, k) for k, nm in v.items())) for pn, v in sorted(shared.items())) or "none"),
+            len(shared), "BP numbers", "= 0", ok=not shared)
+
+
+R4_PACKAGES = ["cart", "rim", "joint", "head", "boards"]
+R4_TRACKED = {"RIM-35": "OPEN: waits for the purchase list (documents step; LEAD_NOTES_release item 4); must pass in the final run",
+              "RIM-36": "OPEN: waits for the assembly guide (documents step; LEAD_NOTES_release item 4); must pass in the final run"}
+
+
+def r4_package_rows(rep, quick=False):
+    """Brief 10.15 and the release step: each package's own check rows (r4_checks_<package>.run()) in this report."""
+    import importlib
+    import inspect
+    out = {}
+    for pkg in R4_PACKAGES:
+        c = "11 r4 package %s (r4_checks_%s.py%s)" % (pkg, pkg, ", quick" if quick else "")
+        t0 = time.time()
+        try:
+            m = importlib.import_module("r4_checks_%s" % pkg)
+            sig = inspect.signature(m.run)
+            R = m.run(quick=quick) if "quick" in sig.parameters else m.run()
+        except Exception as e:                                   # noqa: BLE001
+            rep.add(c, "r4_checks_%s.run() did not finish: %s" % (pkg, str(e)[:150]), "error", "", "runs", ok=False)
+            continue
+        n_bad = 0
+        for r in R.rows:
+            why = R4_TRACKED.get(r["id"])
+            rep.add(c, "%s %s%s" % (r["id"], r["what"], (" [" + r["note"] + "]") if r.get("note") else ""), r["value"], "",
+                    str(r["limit"]) + ((" ; " + why) if why and not r["ok"] else ""), ok=r["ok"], tracked=bool(why) and not r["ok"])
+            n_bad += 0 if r["ok"] else 1
+        rep.add(c, "package rows: %d, failed %d (%.0f s)" % (len(R.rows), n_bad, time.time() - t0), len(R.rows) - n_bad, "rows ok", "info")
+        out[pkg] = (len(R.rows), n_bad)
+    return out
+
+
+def run(quick=False, packages=True):
     t0 = time.time()
+    _watch_fits_fasteners()
     parts, derived, pending = assembly.build()
     rep = Report()
     rep.add("0 sources", "params agree with the lid numbers file and the architecture's check script", params.check_sources(), "values", "all agree")
@@ -511,6 +653,9 @@ def run(quick=False):
             if os.path.exists(os.path.join(HERE, m + ".py")):
                 importlib.import_module(m).run(parts, derived, rep)
     mrows, total = mass(parts, rep)
+    fastener_rows(parts, rep)
+    if packages and "--no-packages" not in sys.argv:
+        r4_package_rows(rep, quick=quick)
     rep.add("run", "time", time.time() - t0, "s", "info")
     return parts, rep, fl, mrows, total
 

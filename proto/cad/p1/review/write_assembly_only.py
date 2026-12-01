@@ -1,4 +1,4 @@
-"""Write only the whole-lid assembly STEP (out/P1_assembly_r3.step) from the current modules, with export.py's own functions
+"""Write only the whole-lid assembly STEP (out/P1_assembly_r4.step) from the current modules, with export.py's own functions
 (true colours, plain unique names, groups, read-back check), without rewriting any part file or table.
 
     python3 review/write_assembly_only.py

@@ -312,16 +312,15 @@ def run(parts, derived, rep):
             hi = mid
     z_sp = hi
     sps = sp.translate(V(0, 0, z_sp))
-    eng = min(z_sp + P["spanner"]["t"], P["lug_z"][1]) - max(z_sp, P["lug_z"][0])
-    lugs = compound([__import__("lib").sector(P["lug_r"][0], P["lug_r"][1], P["lug_z"][0], P["lug_z"][1], a, P["lug_w_deg"]) for a in P["lug_angles"]])
-    d_lug = min_distance(sps, lugs)
-    rep.add(CAT["T"], "hub spanner M-X06a resting on the hub (underside z %.2f): height over which it bears on the lugs' flanks" % z_sp, eng, "mm",
-            ">= 1.0", ok=eng >= 1.0)
-    rep.add(CAT["T"], "hub spanner: notches to the lugs (0.5 deg a side, r 56.5 over 55.5)", d_lug, "mm", ">= 0.3", ok=d_lug >= 0.3 or eng <= 0)
+    # r4 (integration): the r3 rows "height over which it bears on the lugs' flanks" and "notches to the lugs" measured the r3 lugs
+    # (P["lug_z"] 3.0-4.2). Round r4 changes the hub on purpose (brief 10.28, 10.37 item 7): the spanner rests on the relieved flange
+    # and bears on the blocks' flanks; rows J24 / J24b of r4_checks_joint measure it (HANDOVER_joint 5, 9.4 item 5).
+    rep.add(CAT["T"], "hub spanner M-X06a resting on the hub: underside z (r4: on the relieved flange; bearing height is row J24b of the joint)", z_sp, "mm",
+            "info [brief 10.37; HANDOVER_joint 9.4 item 5]")
     d_sg = min_distance(sps, g3)
     rep.add(CAT["T"], "hub spanner to the glass", d_sg, "mm", ">= 2.0", ok=d_sg >= 2.0)
     turn_v = common_volume(rot(sps, 3.0), hub)
-    rep.add(CAT["T"], "control: the spanner turned 3 deg on the hub bears on the lugs", turn_v, "mm3", "> 0", ok=turn_v > P["vol_tol"])
+    rep.add(CAT["T"], "control: the spanner turned 3 deg on the hub bears on the blocks", turn_v, "mm3", "> 0", ok=turn_v > P["vol_tol"])
 
     # -------------------------------------------------------------------------------------- F: flow areas measured on the model
     def shell_area(r, z0, z1, solids, th=0.02):
@@ -351,10 +350,9 @@ def run(parts, derived, rep):
     r_nz = P["ring_profile"][2][0] - 0.01                      # just inside the crest, where the 12 ribs end (audit G-17: on the crest's radius)
     A = shell_area(r_nz, -16.7, -13.5, [ring, g3]) - (2 * pi * r_nz - P["ring_ribs"][0] * P["ring_ribs"][1]) * G / 100.0
     rows.append(("air-wash nozzle", A, 9.13, "shell just inside the crest (r %.2f), net of the 12 ribs, as the definition counts it" % r_nz))
-    A = slab_area(6.5, 0.0, P["honey"][0], [cap])
-    rows.append(("carbon face", A, 33.65, "slab through the three plug stops over the plug (r 33)"))
-    A = shell_area(P["honey"][0] + 0.03, P["pack_z"][1], P["honey"][1], [cap] + [p.shape for p in parts if p.pn in ("BP-05", "M-C04", "G8")])
-    rows.append(("clean plenum entry", A, 15.03, "shell r 33 from the pack's top to the plug's bottom"))
+    # r4 (integration): the rows "carbon face" (slab over the r3 plug) and "clean plenum entry" (shell r 33 with M-C04 and G8) are
+    # replaced by r4_checks_cart K13a (cup bore 32.67, r3 33.65: -2.9 %, brief 10.29 item 5) and K12a / K12b (with the clean-face
+    # beads: -1.9 % / -4.5 %, brief 10.39 item 10): the r3 carbon plug, its wrap G8 and the frame M-C04 are deleted (HANDOVER_cart 7).
     for nm_, a, dref, how in rows:
         v4 = V4c.get(nm_)
         tol_ = {"slot upstream of the lip r 74": 0.05, "air-wash nozzle": 0.06}.get(nm_, 0.03)
@@ -383,34 +381,10 @@ def rim_rows(parts, derived, rep, by):
     r_out, w0, w1 = P["top_r"][1], P["wall_r"][0], P["wall_r"][1]
     zr, zw = P["wall_top_z"], P["web_top_z"]
     big = 400.0
-    # ---- unchanged, solid against solid
-    bdir = os.path.join(HERE, "review", "after_png", "before_brep")
-    if os.path.exists(os.path.join(bdir, "M-D02.brep")):
-        old_seat = cq.Shape.importBrep(os.path.join(bdir, "M-D02.brep"))
-        old_top = cq.Shape.importBrep(os.path.join(bdir, "M-D05.brep"))
-
-        def differs(a, b, region):
-            a_, b_ = a.intersect(region), b.intersect(region)
-            return abs(a_.Volume() - b_.Volume()), a_.cut(b_).Volume() + b_.cut(a_).Volume()
-        gland = cylinder(w1 - 0.6, -80.0, -50.0)                               # everything inside r 144.9: web, inner lip, gland wall's inner half
-        dv, sym = differs(seat, old_seat, gland)
-        rep.add(c, "UNCHANGED: seat ring inside r %.1f (glass seat on the web, gland wall's inner face dia 288.6 and its height, inner lip): volume that "
-                "differs from the seat ring before the restyle" % (w1 - 0.6), sym, "mm3", "= 0 (solid against solid)", ok=sym <= 1e-3 and dv <= 1e-3)
-        under = rect_profile(0.0, P["ring_r"][1] - P["lip_w"], -80.0, P["seat_z"] + P["s1_t"]).revolve()   # z <= -71.0, r <= 163.3
-        dv, sym = differs(seat, old_seat, under)
-        rep.add(c, "UNCHANGED: seat ring below z -71.0 inside r 163.3 (the recess for S1 and the inner lip): volume that differs", sym, "mm3", "= 0",
-                ok=sym <= 1e-3 and dv <= 1e-3)
-        inner = cylinder(r_out - 1.0, -80.0, -50.0)
-        dv, sym = differs(top, old_top, inner)
-        rep.add(c, "UNCHANGED: top ring inside r %.1f (bore 278.0 and its edges, thickness, 12 holes and countersinks): volume that differs" % (r_out - 1.0),
-                sym, "mm3", "= 0", ok=sym <= 1e-3 and dv <= 1e-3)
-        post = cylinder(P["boss_d"] / 2, zw + 0.3, zr - P["rim_pocket_break"] - 0.05, *_pxy(P["boss_r"], P["boss_angle0"]))   # up to the top edge break (the old boss had one too)
-        hole = cylinder(THREAD_AL["M3"].tap_drill / 2, zw - 2.0, zr + 1.0, *_pxy(P["boss_r"], P["boss_angle0"]))
-        missing = post.cut(hole).cut(seat).Volume()
-        rep.add(c, "the old boss dia %.1f at a screw lies wholly inside the new web (metal round the M3 thread as before): boss volume outside the seat ring"
-                % P["boss_d"], missing, "mm3", "= 0", ok=missing <= 1e-3)
-    else:
-        rep.add(c, "seat ring and top ring against the parts before the restyle", "-", "", "review/after_png/before_brep/ not found", pending=True)
+    # r4 (integration): the four rows "UNCHANGED: seat ring inside r 144.9", "UNCHANGED: seat ring below z -71.0", "UNCHANGED: top ring
+    # inside r 151.0 ... 12 holes and countersinks" and "the old boss dia 6.5 ... inside the new web" are deleted: round r4 moves the
+    # twelve screws below on purpose (brief 10.18 item 2, 10.30). r4_checks_rim RIM-02, RIM-K2 .. RIM-K6, RIM-03, RIM-04, RIM-07, RIM-16,
+    # RIM-17 compare the r3 and r4 solids with the countersinks and bays taken out (HANDOVER_rim 7).
     # ---- the band: flush, closed, same hard stop
     slab = rect_profile(0.0, big, zr - 3.0, zr - 0.5).revolve()
     r_band = seat.intersect(slab).BoundingBox().xmax
@@ -428,31 +402,17 @@ def rim_rows(parts, derived, rep, by):
     open_frac = vent[0] * vent[1] / (2 * pi * 0.5 * (land0 + land1))
     rep.add(c, "outer wall's top land (%.1f wide) under the top ring: share of the circumference that carries (the rest is the %d breather slots %.1f wide)" % (
         land1 - land0, vent[0], vent[1]), seated, "", "= %.3f (1 less the slots)" % (1 - open_frac), ok=abs(seated - (1 - open_frac)) <= 0.004)
-    chan = rect_profile(w1, r_out - P["rim_outer_wall_t"], zw + 1.0, zr - 1.0).revolve()
-    gap_open = 1.0 - common_volume(chan, seat) / chan.Volume()
-    holes_frac = P["boss_n"] * pi * (THREAD_AL["M3"].tap_drill / 2) ** 2 / (pi * ((r_out - P["rim_outer_wall_t"]) ** 2 - w1 ** 2))
-    rep.add(c, "share of the channel between the two walls that is open: the 12 pockets (%.3f by their lengths) and the 12 tap-drill holes; the rest is the "
-            "12 webs" % R["pocket_fraction"], gap_open, "", "= %.3f" % (R["pocket_fraction"] + holes_frac), ok=abs(gap_open - R["pocket_fraction"] - holes_frac) < 0.003)
+    # r4: the row "share of the channel ... open: the 12 pockets and the 12 tap-drill holes" is deleted: no holes in the channel, bays over
+    # pads (HANDOVER_rim 7); the bays and pads are measured by r4_checks_rim.
     ring_out = rect_profile(r_out + 0.001, r_out + 5.0, zw + P["rim_root_R"] + 0.2, zr + 1.9).revolve()
     hole_out = common_volume(ring_out, seat) + common_volume(ring_out, top)
     shell = rect_profile(r_out - 0.05, r_out, zw + P["rim_root_R"] + 0.2, zr - P["rim_joint_break"] - 0.05).revolve()
     closed = common_volume(shell, seat) / shell.Volume()
     rep.add(c, "band closed from outside: share of the outer face (root to the joint) that is metal / metal of either ring beyond dia 304 above the root",
             "%.4f / %.4f" % (closed, hole_out), "-/mm3", "1 / 0 (no opening, no post, no step)", ok=closed > 0.9999 and hole_out <= 1e-3)
-    # ---- screws
-    hd, hh, _ = M3.csk_head
-    proud = lid_rim.screw_head_top() - lid_rim.Z_TOP
-    L = P["rim_screw"][1]
-    tip = lid_rim.screw_head_top() - L
-    tip_worst = lid_rim.Z_TOP - 0.5 - (L + 0.29)             # head 0.5 under flush, screw at +0.29 long [lid 4.1: reach 8.4 at most]
-    s1_top = P["seat_z"] + P["s1_t"]
-    rep.add(c, "rim screw head against the ring's top face with the largest real head dia %.2f (flush within 0.1 proud to 0.5 under)" % hd, proud, "mm",
-            "-0.5 to +0.1 [brief 10.9]", ok=-0.5 - 1e-9 <= proud <= 0.1 + 0.011)
-    rep.add(c, "rim screw cannot bottom: tip to the bonded S1 under the tapped-through hole, nominal / worst (head 0.5 under, screw +0.29)",
-            "%.2f / %.2f" % (tip - s1_top, tip_worst - s1_top), "mm", ">= 0.5 at the worst", ok=tip_worst - s1_top >= 0.5)
-    eng = min(zr, lid_rim.screw_head_top()) - max(tip, s1_top)
-    rep.add(c, "rim screw: thread in the web (from the hard stop down to the tip)", eng, "mm", ">= %.1f (1.5 d in 6061)" % THREAD_AL["M3"].min_engage,
-            ok=eng >= THREAD_AL["M3"].min_engage)
+    # r4: the rows "rim screw head against the ring's top face", "rim screw cannot bottom" and "rim screw: thread in the web" are replaced
+    # by r4_checks_rim RIM-10 (head 0.20 under the seat ring's underside), RIM-14 (tip to the end of the full thread 1.00 / 0.58) and
+    # RIM-13 (thread engaged 4.60 / 4.05): the screws now come from below into the top ring's bosses (brief 10.30; HANDOVER_rim 7).
     # ---- mass and stiffness
     rep.add(c, "rim metal: seat ring %.1f g + top ring %.1f g against %.1f g before" % (R["seat_ring_g"], R["top_ring_g"], R["rim_metal_before_g"]), R["gain_g"], "g",
             "<= +40 g [brief 10.14 item 4]", ok=R["gain_g"] <= R["gain_limit_g"])

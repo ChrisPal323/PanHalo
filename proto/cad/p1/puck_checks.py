@@ -99,29 +99,16 @@ def wheel_rows(parts, derived, rep):
 
 def clamp_rows(parts, rep):
     c = "P2 puck: clamps and threads"
-    import puck_drum as d
-    span = P["deck_z0_outer"], d.NUT_SLOT_FLOOR
-    printed = span[1] - span[0]
-    rep.add(c, "column clamp [brief 10.10 item 7]: sleeve %.1f against the printed span head-to-nut %.2f (+0.3 print = %.2f)" % (d.SLEEVE[2], printed, printed + 0.3),
-            d.SLEEVE[2] - (printed + 0.3), "mm", "> 0: the screw clamps steel only", ok=d.SLEEVE[2] - (printed + 0.3) > 0)
-    rep.add(c, "  printed joint faces at z 17.0: play while the lid hangs from its head (sleeve - printed span, -0.3 / nominal / +0.3 print)",
-            "%.2f / %.2f / %.2f" % (d.SLEEVE[2] - printed + 0.3, d.SLEEVE[2] - printed, d.SLEEVE[2] - printed - 0.3), "mm", "info: the seam is gauged sitting (6.2)")
-    # thread engagements (screw tip against the threaded length)
+    import puck_drum as d  # noqa: F401
+    # r4 (integration): the rows "column clamp: sleeve 9.0 against the printed span head-to-nut", "printed joint faces at z 17.0",
+    # "column screws M3 x 12: tip past the nut" and "collar screws M3 x 8: engaged in the collar nut" measured the r3 nuts and the
+    # plain 9.0 sleeve. Round r4 replaces the nuts by heat-set inserts on purpose (brief 10.18 item 3, 10.28, 10.37 item 1): rows J19 to
+    # J21 and JC-F1 of r4_checks_joint (flanged sleeve, screw in the insert, crush ribs) and HEAD-M21 / M22 and J1 (collar inserts)
+    # replace them (HANDOVER_joint 5, 9.3).
+
     def tip(ref, down=True):
         s = assembly.find(parts, ref)
         return [sol.BoundingBox() for p in s for sol in p.shape.Solids()]
-    col = tip("BP-16:column-screws")
-    if col:
-        z_tip = max(b.zmax for b in col)
-        rep.add(c, "column screws M3 x 12: tip z %.2f past the nut's top z %.2f (full nut 2.4)" % (z_tip, d.SLEEVE_Z[1] + 2.4), z_tip - (d.SLEEVE_Z[1] + 2.4), "mm",
-                ">= 0.3; <= 2.5 to the blind end z 24.5", ok=0.3 <= z_tip - (d.SLEEVE_Z[1] + 2.4) <= 24.5 - (d.SLEEVE_Z[1] + 2.4))
-    cs = tip("BP-16:collar-screws")
-    if cs:
-        z_tip = min(b.zmin for b in cs)
-        nb = assembly.find(parts, "BP-18:collar-nuts")[0].shape.BoundingBox()
-        eng = nb.zmax - z_tip
-        rep.add(c, "collar screws M3 x 8: engaged length in the collar nut (nut z %.2f-%.2f)" % (nb.zmin, nb.zmax), eng, "mm", ">= 1.5 (3 threads); tip inside the pocket",
-                ok=eng >= 1.5 and z_tip >= P["collar_nuts"][2])
     fb = tip("BP-16:fan-board-screws")
     if fb:
         z_tip = min(b.zmin for b in fb)
@@ -135,12 +122,14 @@ def clamp_rows(parts, rep):
         (fr0, fr1), (fz0, fz1) = P["cup"]["flange"]
         rep.add(c, "clamp screws M2 x 4: through the cup flange (tapped through 1.5); tip below its underside", fz0 - z_tip, "mm", ">= 0 (full flange engaged; M2 is a JLCCNC quote question)",
                 ok=fz0 - z_tip >= 0)
-    tr = tip("BP-59:cap-screws")
-    if tr:
+    tr = tip("BP-59:tray-screws")                       # r4: the cap screws and post nuts are gone (brief 10.19 item 1); the tray screws go into
+    ins = assembly.find(parts, "BP-71:post-inserts")    # the M2 inserts BP-71 (HANDOVER_head 5)
+    if tr and ins:
         z_tip = min(b.zmin for b in tr)
-        nb = assembly.find(parts, "BP-59:post-nuts")[0].shape.BoundingBox()
-        rep.add(c, "cap screws M2 x 8 (black): tip below the post nut's underside (full nut)", nb.zmin - z_tip, "mm", ">= 0.3; hole 9 deep to z 41.9",
-                ok=nb.zmin - z_tip >= 0.3 and z_tip >= P["head_posts"][2] - P["head_posts"][4])
+        ib = ins[0].shape.BoundingBox()
+        eng = ib.zmax - max(z_tip, ib.zmin)
+        rep.add(c, "tray screws M2 (McMaster 92125A052): length in the post insert (insert z %.2f-%.2f; tip z %.2f) [HANDOVER_head 5: 3.75]" % (ib.zmin, ib.zmax, z_tip),
+                eng, "mm", ">= 2.0 (5 threads); tip short of the hole's end", ok=eng >= 2.0)
 
 
 def cable_rows(parts, rep):
@@ -266,52 +255,11 @@ def head_rows(parts, rep):
     base = _one(parts, "M-G01")
     arcs = _one(parts, "M-G06")
     btn = _one(parts, "M-G03")
-    sw, sl, sr = U["slit"]
-    worst = 0.0
-    for ref, a, r in led_table():
-        k = min(U["slit_deg"], key=lambda s_: abs(((a - s_ + 180.0) % 360.0) - 180.0))
-        da = ((a - k + 180.0) % 360.0) - 180.0
-        t = radians(da) * r                                                  # along the circle, LED centre to slit centre
-        dr = r - sr
-        straight = sl / 2 - sw / 2                                           # half length of the slit's full-width part
-        x, y = r * cos(radians(a)), r * sin(radians(a))
-        open_above = not _inside(cap, x, y, 54.3) and not _inside(cap, x, y, 53.8)
-        window = not _inside(arcs, x, y, 52.95) and _inside(arcs, x, y, 53.35)
-        ok = abs(t) <= straight + 1e-6 and abs(dr) <= sw / 2 and open_above and window
-        worst = max(worst, abs(t))
-        rep.add(c, "LED %s at %.1f deg r %.2f: slit at %.0f deg, along the slit %.2f, across %.2f; slit open above it, 0.45 diffuser over it, window under it"
-                % (ref, a, r, k % 360.0, t, dr, ), "%s/%s" % ("open" if open_above else "SHUT", "window" if window else "NO WINDOW"), "",
-                "|along| <= %.2f (straight part), |across| <= %.2f" % (straight, sw / 2), ok=ok)
-    rep.add(c, "slits: %d, %.1f wide x %.1f long on r %.2f, 12 deg pitch in three groups of six (0, 180, 270 deg), 4 cap screws at 45/135/225/315 deg"
-            % (len(U["slit_deg"]), sw, sl, sr), worst, "mm", "worst LED offset along its slit (info)")
-    # shadow lines: the cap's skirt above the base's rim, the cap's bore round the button cap
-    gaps = []
-    for a in (0.0, 45.0, 135.0, 180.0, 225.0, 270.0, 315.0):
-        x, y = 39.3 * cos(radians(a)), 39.3 * sin(radians(a))
-        zb = max(b for a_, b in _ray_segments(base, x, y, 30.0, 45.0))
-        zc = min(a_ for a_, b in _ray_segments(cap, x, y, 30.0, 45.0))
-        gaps.append(zc - zb)
-    rep.add(c, "shadow line cap skirt / head base at r 39.3, 7 angles: least / most", "%.3f / %.3f" % (min(gaps), max(gaps)), "mm",
-            "0.3-0.5, even [brief 10.14]", ok=0.3 - 1e-6 <= min(gaps) and max(gaps) <= 0.5 + 0.006 and max(gaps) - min(gaps) < 0.011)
-    rb = []
-    for a in (0.0, 60.0, 120.0, 180.0, 240.0, 300.0):
-        cs, sn = cos(radians(a)), sin(radians(a))
-        lo, hi = 23.0, 26.0
-        for _ in range(30):                                                   # bisection on the cap's bore
-            m = 0.5 * (lo + hi)
-            lo, hi = (lo, m) if _inside(cap, m * cs, m * sn, 54.0) else (m, hi)
-        r_cap = hi
-        lo, hi = 20.0, 25.0
-        for _ in range(30):                                                   # and on the button cap's rim
-            m = 0.5 * (lo + hi)
-            lo, hi = (m, hi) if _inside(btn, m * cs, m * sn, 54.0) else (lo, m)
-        r_btn = lo
-        rb.append(r_cap - r_btn)
-    rep.add(c, "shadow line cap bore / button cap at z 54.0, 6 angles: least / most", "%.3f / %.3f" % (min(rb), max(rb)), "mm",
-            "the same width as the skirt's line", ok=abs(min(rb) - min(gaps)) < 0.02 and max(rb) - min(rb) < 0.011)
-    top = cap.BoundingBox().zmax
-    rep.add(c, "head top (cap) z / button cap top z", "%.2f / %.2f" % (top, btn.BoundingBox().zmax), "mm", "54.60 / 0.2 under [brief 10.14 item 6]",
-            ok=abs(top - 54.6) < 1e-6 and abs(top - btn.BoundingBox().zmax - 0.2) < 1e-6)
+    # r4 (integration): the r3 rows of this section on the 18 light slits in the cap's top, the diffuser arcs' windows, the four cap
+    # screws, the shadow line round the r3 button cap and "head top / button cap top" are deleted: round r4 replaces the slits by the
+    # lit 45 deg chamfer (window segments M-G08 on the light tray M-G06), the button cap by the sealed TPU button M-G03 and the cap
+    # screws by the twist-lock with its bolt (brief 10.19 items 1-3, 10.31, 10.35, 10.38). r4_checks_head replaces them: HEAD-M01 (head
+    # top), LP-.. (light), HEAD-M.. and HEAD-F.. / HEAD-HG.. (shadow lines, button, bolt). The USB rows below are kept (r4 shapes).
     # USB-C opening on the head's side (+y), measured in the cap's wall at r 39.2 (behind the R0.5 round of its outer edge)
     u = U["usb"]
     zc_ = u["zc"]
@@ -364,47 +312,37 @@ def collar_rows(parts, rep):
     head = compound([_one(parts, "M-G01"), _one(parts, "M-G02")])
     from params import skin_under  # noqa
     import puck_top
+    # r4 (integration): finger room by brief 10.28 item 5 (8 mm high to r 31.5, 5 mm or more to r 28.5; this replaces 10.14 item 3's
+    # 12 x 8) and 10.36 (+0.3 on the drum top's outside from the neck's foot to r 36, out by r 38: "takes 0.3 mm of finger room").
     for a in (0.0, 180.0):
         cs, sn = cos(radians(a)), sin(radians(a))
-        depth8 = None
-        hmin_r40 = None
+        prof = []
         for k in range(0, 121):                                               # r 40.0 down to 28.0 in 0.1
             r = 40.0 - 0.1 * k
             x, y = r * cs, r * sn
             segs = sorted(_ray_segments(top, x, y, 20.0, 45.0) + _ray_segments(head, x, y, 20.0, 45.0))
-            z_sk = max(b for a_, b in segs if b < 33.0)                       # the skin (or the neck's foot round) under the head
-            z_up = min([a_ for a_, b in segs if a_ > z_sk + 1e-6] or [99.0])
-            hgt = z_up - z_sk
-            if k == 0:
-                hmin_r40 = hgt
-            if hgt < 8.0 - 1e-6:
+            lo_ = [b for a_, b in segs if b < 33.0]
+            if not lo_:
                 break
-            depth8 = 40.0 - r
-        rep.add(c, "finger room under the head on the grip side at %.0f deg: depth from the head's edge (r 40) over which it is 8 high or more (%.1f high at r 40)" % (a, hmin_r40),
-                depth8, "mm", ">= 11.5 (12 to the neck's face; the last 0.4 are its R2 foot and R1 root rounds) [brief 10.14 item 3]", ok=depth8 is not None and depth8 >= 11.5 - 1e-6)
-    # collar nuts: closed below, walled outside, held by the bumps
-    xy = P["collar_nuts"][0]
-    naf, nz0, nz1, nbump = U["nut_slot"]
-    from lib import box as _box, cylinder as _cyl
-    from puck_lib import nut_slot
-    cutters = [nut_slot(x, y, -90.0 if y > 0 else 90.0, naf, nz0, nz1, 9.5, nbump)[0] for x, y in xy]
-    outside = _cyl(45.0, 28.5, 36.95).cut(top).cut(_cyl(P["neck"][1], 20.0, 40.0))
-    for cu in cutters:                                                        # the slots themselves are not 'outside'
-        outside = outside.cut(cu)
-    for x, y in xy:                                                           # nor the screw holes up through the roof (under the head floor)
-        outside = outside.cut(_cyl(P["collar_nuts"][6] / 2 + 0.01, 30.0, 40.0, x, y))
-    walls, floors = [], []
-    for x, y in xy:
-        cut, bumps = nut_slot(x, y, -90.0 if y > 0 else 90.0, naf, nz0, nz1, 9.5, nbump)
-        cav = cut.intersect(_cyl(45.0, 20.0, 40.0).cut(_cyl(P["neck"][0], 19.0, 41.0)))   # the slot outside the neck's outer face
-        walls.append(min_distance(cav, outside))
-        segs = _ray_segments(top, x, y, 25.0, 40.0)
-        floors.append(min([b - a_ for a_, b in segs if a_ < nz0 - 0.01 and b <= nz0 + 0.01 and b > 30.0] or [0.0]))
-    rep.add(c, "collar nut slots (4): least nylon between a slot and the air outside the collar (below and round; above is the head floor, the screw hole goes up into it)", min(walls), "mm",
-            ">= 1.2 [brief 10.14 item 3]", ok=min(walls) >= 1.2 - 1e-6)
-    rep.add(c, "collar nut slots: closed floor under each nut (least)", min(floors), "mm", ">= 1.2 (no pocket open downward)", ok=min(floors) >= 1.2 - 1e-6)
-    rep.add(c, "collar nut slots: entry from the neck's bore only (hidden by the head floor above and the hat below once assembled); two 0.3 snap bumps behind each nut",
-            "%d slots" % len(xy), "", "the nut cannot fall out before its screw is in", ok=True)
+            z_sk = max(lo_)                                                   # the skin (or the neck's foot round) under the head
+            z_up = min([a_ for a_, b in segs if a_ > z_sk + 1e-6] or [99.0])
+            prof.append((r, z_up - z_sk))
+
+        def depth(h_need):
+            d_ = None
+            for r, h in prof:
+                if h < h_need - 1e-6:
+                    break
+                d_ = 40.0 - r
+            return d_
+        d77, d5 = depth(8.0 - 0.3), depth(5.0)
+        rep.add(c, "finger room under the head on the grip side at %.0f deg: depth from the head's edge (r 40) over which it is 7.7 high or more (%.1f high at r 40)"
+                % (a, prof[0][1] if prof else 0.0), d77, "mm", ">= 8.5 (to r 31.5) [brief 10.28 item 5: 8 high; 10.36: less 0.3]",
+                ok=d77 is not None and d77 >= 8.5 - 0.05)
+        rep.add(c, "finger room at %.0f deg: depth over which it is 5 high or more" % a, d5, "mm", ">= 11.5 (to r 28.5) [brief 10.28 item 5]",
+                ok=d5 is not None and d5 >= 11.5 - 0.05)
+    # r4 (integration): the three rows on the collar's nut slots are deleted: the nuts are replaced by M3 heat-set inserts in the collar's
+    # lobes (brief 10.18 item 3, 10.31 item 6); r4_checks_joint J1 and r4_checks_head HEAD-M21 / M22 measure them (HANDOVER_joint 5).
     # LOCK: reads left to right from the cook's side (-y) with the letter tops towards the head (+y)
     paths, _, _, _ = puck_top.lock_layout()
     L_stem = paths[0][0]
@@ -428,7 +366,7 @@ def run(parts, derived, rep):
     clamp_rows(parts, rep)
     cable_rows(parts, rep)
     sweep_rows(parts, rep)
-    if assembly.find(parts, "M-G02") and assembly.find(parts, "M-G06"):
+    if assembly.find(parts, "M-G02") and assembly.find(parts, "M-G07"):
         head_rows(parts, rep)
     if assembly.find(parts, "M-T01") and assembly.find(parts, "M-G01"):
         collar_rows(parts, rep)
