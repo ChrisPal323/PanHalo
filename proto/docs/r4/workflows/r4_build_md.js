@@ -1,0 +1,74 @@
+export const meta = {
+  name: 'r4-build-md',
+  description: 'P1 r4: very simple thread drawings for the machined parts, and the ONE simple BUILD.md for the founder (parts to buy, custom parts with download links, assembly steps, cost totals)',
+  phases: [
+    { title: 'Build', detail: 'thread drawings; BUILD.md generator, tables and assembly steps', model: 'opus' },
+  ],
+}
+
+const PRE = `You are an engineer on a hardware project: prototype P1 of a glass pan lid with a battery fume extractor on top (its design, release r4, is finished; nothing is built yet). The repository is /home/user/PanHalo (git, branch main; on GitHub at https://github.com/ChrisPal323/PanHalo). Other engineers work in the same working tree at the same time on other files (two are changing the CAD model's drum top and small head parts right now: do not build the CAD model and do not touch proto/cad/p1/*.py).
+
+THE FOUNDER'S MESSAGE (1 December, evening), word for word, is the job:
+"I need you to do the following make a SIMPLE md. The ones you have are convoluted and make you click all around. do this from now on too to make it simplier. I asked for you to make one md file that start with - parts to buy, with simple link and price, Then under that is antoehr table that says custom parts to buy with each part having a quick link that downloads that part. If the part has threads and is CNC, it needs a very simple drawing of that part, all that should be on the drawing is standard arrows and what the threads should be, this should also be a link to download in that section of the chart. Everything that is on the panhalo should be outsourced. assmebly jigs etc that are stuff should be noted on the chart. Then after that should be assembly with step by step for assembly. OVerall this md file should result in making 1 full unit along with cost totals. YOu should be able to upload the file to xometry and see what the price is."
+The lead engineer's rulings on it: proto/PROTO_BRIEF.md section 10.54 (read it in full first; binding). SIMPLE is the requirement: plain words, short lines, no jargon, no cross-references that send the founder to another document, no long caveats in table cells.
+
+RULES
+- Never write AI model names or AI tool names into project files. Never put the founder's name, e-mail address or the product's name into a web search or any request to an outside service.
+- Never claim a check you did not run. Mark estimates "(est.)".
+- Memory is short on this machine: no CAD model builds; reading one STEP file at a time with CadQuery is fine. Leave no background job running when you finish.
+- Save early and often: commit after each finished piece and at least every 20 minutes ("git add <your files>", never "git add -A"; "git commit -m ..."; "git push origin main"; if index.lock exists wait and retry; never rebase, reset, stash, amend or switch branch; if the push is refused, leave it).
+- Append one line to proto/docs/r4/AGENT_LOG.md when you start, at each commit and when you finish:  echo "- $(date -u +%H:%M) <your job name>: <what is done, what is next>" >> proto/docs/r4/AGENT_LOG.md  ; include that file in your commits. Your last line must contain "<your job name>: FINISHED".
+- Your final message is read by the lead engineer: 150 to 300 words, facts only: what you delivered (paths), counts, what is unfinished or unconfirmed, what the lead must rule on.
+
+SHARED BETWEEN THE TWO JOBS: the folder build/ at the repository's top. The drawings job owns build/threads/ and writes build/threads/index.csv EARLY (within its first 15 minutes, with the planned file names, then keeps it true): UTF-8, header "pn,name,file,what", one row per drawing: part number (e.g. M-H01), part name, the PDF's file name inside build/threads/ (e.g. M-H01_hub_threads.pdf), and a few words on what it calls out (e.g. "M87.6 x 1.5 external thread; register dia 72.50"). The BUILD.md job reads that file when its generator runs.
+
+`
+
+const THREADS = `YOUR JOB (name: T-threads simple drawings): make the very simple drawings the founder asked for: one page for each MACHINED part that has threads, showing only the part's outline, plain leader arrows and what each thread is. By brief 10.54 item 5, a part that would not work without one tolerance gets that number called out the same simple way (the hub's register diameter, the pilot sleeve's bore, the two rim rings' screw circle, the lugs' thickness): find the exact figures in the existing drawing specs. Nothing else on the page: no tolerance tables, no notes blocks, no section hatching beyond what is needed to see a thread.
+
+Yours: build/threads/ (the PDFs, index.csv, the script make_thread_drawings.py and a small data file with the threads you found). Nothing else.
+
+Find the threads (do not guess; write down where each came from): proto/cad/p1/lid_drawings.py and puck_drawings.py (the specs of the existing detailed drawings name every thread, its size, class, depth and count), proto/cad/p1/order.py (remarks), proto/cad/p1/params.py and params_r4_*.py (positions, pitch circles), the existing PDFs in proto/cad/p1/drawings/ (pdftotext shows their thread notes), and the STEP files in proto/cad/p1/out/step/ (tapped holes are modelled at tap-drill size: M3 as dia 2.5, M2 as dia 1.6; the big hub and nut thread M87.6 x 1.5 is modelled as a plain cylinder). Expect at least: top ring M-D05 (twelve blind M3 threads), hub M-H01 (M87.6 x 1.5 external), clamp nut M-H02 (M87.6 x 1.5 internal and the M3 lock-screw holes), hat M-T02, hub cup M-FW03 (M2). Go through EVERY machined part of order.py (process CNC) and say for each: threads yes or no. Parts without threads get no drawing, except the tolerance-only pages of brief 10.54 item 5 (pilot sleeve M-F02, seat ring M-D02 if its screw circle is the paired dimension).
+
+The page (PDF, landscape, one page per part; made by a script so that it can be made again): 
+ - one or two views of the part (the outline from its STEP file: read the file with CadQuery, project the visible edges with the hidden-line tools the existing drawing scripts use (read how lid_drawings.py makes its views and reuse its functions if you can import them without building the model; otherwise project the STEP's edges yourself), drawn thin and black; choose the view in which the threaded features are seen (looking along the thread's axis for holes; a side view for the big thread);
+ - for each thread ONE leader arrow from clear space to the feature and a short text, in the usual drawing wording, e.g. "12x M3x0.5 - 6H, 6.5 deep (blind)", "M87.6x1.5 - 6g external", "3x M3x0.5 - 6H through"; for equal holes one arrow to one of them with the count;
+ - for the tolerance-only callouts the same arrow style: e.g. "dia 72.50 0/-0.05";
+ - a plain title line at the bottom: part number and name, material and finish in a few words, "Units: mm. Everything else as the STEP file.", the page's date. No frame full of fields.
+Check each page by turning it into a picture (pdftoppm -png -r 80) and LOOKING at it: the arrow tips touch the right features, texts do not overlap the part or each other, the view is recognisable. Write build/threads/index.csv (format above) early and keep it true.
+Aim for about 45 minutes. In your final message list each drawing with its callouts and the source of each thread fact.`
+
+const BUILD = `YOUR JOB (name: D-build the one simple file): write BUILD.md at the top of the repository: the ONE file the founder uses, by brief 10.54 item 1. A script writes it (tables from the repository's own data; the assembly steps from one hand-written text file), so that it can be made again whenever the data change.
+
+Yours: BUILD.md (repository top), build/make_build_md.py (the generator), build/assembly_steps.md (the step text the generator pastes in), build/P1_custom_parts.zip (every custom part's STEP file and thread drawing in one download), build/README.md (five lines: what the folder is), and proto/research/R15_xometry_parts.csv (keep it true: see below). Not yours: build/threads/ (the drawings job), everything under proto/cad/p1, the older guides (leave them; BUILD.md does not link to them).
+
+The file, in this order (keep each part SHORT; a reader should never need another document):
+
+# P1: build one unit
+Three or four plain lines: what this page is; nothing has been built yet; the links and prices were read in search results, so open each page before paying; custom part prices come from the supplier's quote (upload the files).
+
+## 1. Parts to buy
+One table, one row per bought part of proto/order/purchase_list.csv that is needed for ONE unit (required lines; the list's "optional" lines go into a second short table "Optional" under it): # | Part (a short plain name: write a name of a few words for each line, do not paste the list's long specification) | Buy (the quantity or pack as the list says) | Link (ONE link: the supplier's name as the link text, the list's exact_url as the address) | Price USD (the list's estimate, a number). Under the table one line: "Total, parts to buy: USD <sum> (estimates)". The sum must be computed by the script and must equal the purchase list's own total for the required lines (proto/order/PURCHASE_LIST.md states it).
+
+## 2. Custom parts
+First: one link "Download all custom part files (zip)" to build/P1_custom_parts.zip, and three plain lines on getting the price: upload the STEP files to Xometry's instant quote (xometry.com), pick for each part what its row says, attach the thread drawing where the row has one, set the manufacturing origin to the United States (the founder's reason: no import tariffs), read the price. (Facts about Xometry: proto/research/R15_xometry.csv; they were read in search results.)
+Then ONE table for everything that is ON the product and is made to order: # | Part | Qty (for one unit) | How it is made (process at Xometry, a few words) | Material and finish (a few words) | Part file (a link that downloads it: the STEP file's path under proto/cad/p1/out/step/ as a relative link; link text = the short file name) | Thread drawing (a link to its PDF in build/threads/ if build/threads/index.csv has the part; "-" otherwise) | Note (a few words only when needed: where it goes, a spare worth ordering). Group the rows: machined parts, 3D-printed parts, sheet-metal parts, then the two circuit boards (not Xometry: a circuit-board house; link the Gerber zip, the parts list and the placement file from proto/order/JLCPCB/ and say "assembled board, 4 layers" in a few words) and the glass dome (not Xometry: a pan-lid glass factory; link its drawing PDF and DXF from proto/order/glass_dome/).
+Then a second small table "Jigs and tools (not on the product)" with the same columns: every assembly aid of proto/cad/p1/order.py (templates, spanner, nut key, pleating press, disc guide, lip template, potting stand, practice block), each marked JIG, with its file link and how to get it made (same supplier, or printed on any 3D printer).
+Under the tables one line: "Total, custom parts: from your quote: ____".
+Data: the parts, quantities and file names from proto/cad/p1/order.py (PARTS and the tools; quantity for ONE unit = the number used: where a row says "2 (1 used, 1 spare)" the table shows 1 and the note says "spare: +1"), the real file names from proto/cad/p1/out/step/ (take the newest revision of each part), the process, material and finish at Xometry from proto/research/R15_xometry_parts.csv (columns pn, xometry_service, xometry_process, xometry_material, xometry_finish, xometry_options, xometry_notes, how_confirmed: shorten them to a few words for the table). By brief 10.54 item 2 four parts are no longer home prints and R15's rows for them must say: light tray M-G06 and window segments M-G08: 3D Printing, selective laser sintering, Nylon 12 (PA 2200) natural white, standard finish, no dye; button M-G03 and USB cover M-G07: 3D Printing, HP Multi Jet Fusion, TPU (95A if offered, else 88A), dyed black: correct those four rows in R15_xometry_parts.csv (and nothing else in it, unless a row is plainly wrong: say which).
+
+## 3. Assembly
+Step by step, numbered through, in the order that works: write build/assembly_steps.md by condensing proto/guide/ASSEMBLY.md and proto/guide/FILTER_CARTRIDGE.md (the making of one filter cartridge) into SIMPLE steps: each step one or two short sentences: what to take (plain name and part number), what to do, with which tool, and one check where a check matters. Start with a short "Tools" list. Keep the order and the facts of the guide (heat-set inserts first; the rim closed upside down; the plungers set once; the caps after the column screws; the head opened with the 1.3 mm key in the pinhole; first power-on only when firmware exists). Changes since the guide was written that you must carry: by brief 10.54 nothing on the product is printed at home any more (the tray, window segments, button and USB cover arrive as ordered parts); the drum top's index triangle is gone: set the upper lid down with the word LOCK about a hand's width to the right of centre, let it drop, then turn it clockwise until LOCK faces the cook and it clicks; by brief 10.49 the nut's lock screw gets a dot of black silicone. No more than about 90 steps in all; group them under plain headings (inserts, lower lid, filter cartridge, upper lid, head, first fitting, using it). No links to other documents.
+
+## 4. Cost for one unit
+A small table: parts to buy (the script's sum, est.) | custom parts at Xometry (from your quote: blank) | two circuit boards, assembled (from the board house's quote: blank) | glass dome (from the glass factory's quote: blank) | total (blank). One line: prices of bought parts are estimates read in search results.
+
+The generator: python3 build/make_build_md.py writes BUILD.md and the zip; it reads the CSVs and order.py's rows at run time (parse order.py or import it: it needs no CAD build; check); it fails loudly if a linked file does not exist, if a part of order.py is in neither table, or if the bought parts' sum does not equal the purchase list's total. Run it twice (same output). Then read BUILD.md from top to bottom as the founder will: is anything convoluted, a cell longer than about fifteen words, a term not plain? Fix it. Count: bought rows, custom rows, jig rows, steps; put the counts and the total into your final message. If build/threads/index.csv is not there yet when you finish, the drawing column shows "-" and your final message says so (the generator is run again later).
+Aim for about 60 minutes: generator and tables 25, assembly steps 30, reading it through 5.`
+
+phase('Build')
+const [threads, build] = await parallel([
+  () => agent(PRE + THREADS, { label: 'T-threads simple drawings', phase: 'Build', model: 'opus', effort: 'high' }),
+  () => agent(PRE + BUILD, { label: 'D-build the one simple file', phase: 'Build', model: 'opus', effort: 'xhigh' }),
+])
+return { threads, build }
