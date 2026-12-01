@@ -329,7 +329,7 @@ def run(quick=False, follow_up=False):
     by_design = {frozenset(("M-G01:head-base", "M-G09:latch-bolt")): (10.0, 18.0, "tongue preload 0.4 x 5.0 x 8.0"),
                  frozenset(("M-G02:head-cap", "M-G08:window-segments")): (0.05, 0.40, "segment crush ribs 0.07 into the slot ends"),
                  frozenset(("M-G02:head-cap", "M-G03:button")): (0.0, 0.01, "button's cone press"),
-                 frozenset(("M-G01:head-base", "M-G02:head-cap")): (1.8, 2.6, "four crush lands 0.10 into the pads' faces, 10.44 item 2")}
+                 frozenset(("M-G01:head-base", "M-G02:head-cap")): (2.9, 3.9, "four crush lands 0.15 into the pads' faces, 10.44 item 2 and 10.46 (3.38 mm3; it was 2.17 at 0.10)")}
     worst, pairs, design = 0.0, [], []
     ks = head_keys + neigh
     for i, a in enumerate(ks):

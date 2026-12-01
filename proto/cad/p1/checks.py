@@ -78,6 +78,7 @@ ALLOWED = {
     frozenset(("BP-71:post-inserts", "M-G01:head-base")): "M2 heat-set insert melted into the post (knurl in a 3.3 hole) [brief 10.23 item 1; HANDOVER_head 5]",
     frozenset(("BP-59:tray-screws", "BP-71:post-inserts")): "tray screw in its M2 insert (thread not drawn) [HANDOVER_head 5]",
     frozenset(("M-G01:head-base", "M-G09:latch-bolt")): "the spring tongue's 0.4 mm preload on the bolt (r4_checks_head HEAD-OV1: 10-18 mm3 by design) [brief 10.40 item 7]",
+    frozenset(("M-G01:head-base", "M-G02:head-cap")): "the base's four crush lands 0.15 into the cap's pads: they centre the locked cap (r4_checks_head HEAD-F9, about 3.4 mm3) [brief 10.44 item 2, 10.46]",
     frozenset(("M-G02:head-cap", "M-G08:window-segments")): "segment crush ribs 0.07 into the slot ends (r4_checks_head HEAD-OV1: 0.05-0.40 mm3) [brief 10.38 item 4]",
     frozenset(("M-G02:head-cap", "M-G03:button")): "the TPU button's cone pressed in its seat (r4_checks_head HEAD-OV1: 0-0.01 mm3) [brief 10.40 item 2]",
     frozenset(("BP-54:head-cable", "M-E02:fan-board")): "the six-wire cable's J4 plug mated in the fan board's header [r4_checks_boards MATED; brief 10.26 item 5]",
