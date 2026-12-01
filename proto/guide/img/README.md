@@ -19,5 +19,5 @@ Each picture was opened and looked at before it was linked.
 | `head_left_pinhole.png` | ASSEMBLY H9, "Opening the head" | the cap's left side with the release pinhole |
 | `usb_open.png` | ASSEMBLY "Charging" | the USB-C port with the cover out |
 | `lid_finished.png` | ASSEMBLY F2 | the finished lid |
-| `cart_in_place.png`, `cart_lifted.png`, `cart_exploded.png` | FILTER_CARTRIDGE 1 | the cartridge in place, lifted out, taken apart |
+| `cartridge_in_lid.png`, `cart_lifted.png`, `cart_exploded.png` | FILTER_CARTRIDGE 1 | the cartridge in place, lifted out, taken apart |
 | `cart_tools.png` | FILTER_CARTRIDGE 3.1 | the cartridge's tools |

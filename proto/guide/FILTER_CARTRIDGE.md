@@ -29,8 +29,8 @@ can drop onto the food: the air flows up and away, the filter is sealed at its e
 whole cartridge sits behind the basket's mesh. (What we may say: "made only of materials allowed in food contact; no
 glass fibre". Not: "food-grade filter", "FDA approved".)
 
-![The cartridge in place](img/cart_in_place.png)
-*In place: the lower lid upside down with the basket off. The grey frame with the cream filter, its two hook tabs.*
+![The cartridge in place](img/cartridge_in_lid.png)
+*In place: the lower lid upside down with the basket off. The grey frame with the cream filter and its two hook tabs (the short raised bars on the grey flange).*
 
 ![The cartridge lifted out](img/cart_lifted.png)
 *Lifted out, seen from its clean side: the three spokes and the cup that goes up into the cap's chimney.*
