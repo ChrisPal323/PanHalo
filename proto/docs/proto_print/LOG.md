@@ -148,3 +148,4 @@
 - 22:04 P-tools follow-up: FINISHED
 - 22:08 P-cart follow-up 2: frame (4 bed ears dia 16, brim 5, spoke fins r 64.05; FRM-07 834 mm2, FRM-08) and cap (ear feet at print z 14.6; CAP-E01, E02) done, printcheck and supcheck ok, rows 0 FAILED; basket text; next: full package run with the slicer
 - 22:12 P-head follow-up: button disc 0.8 inside r 11.0 (rim kept), texts of rulings 72/74/75/76, full run with slicer 9 parts 0 FAILED, 34 rows 0 FAILED; hand-over section 9
+- 22:12 P-head follow-up: FINISHED
