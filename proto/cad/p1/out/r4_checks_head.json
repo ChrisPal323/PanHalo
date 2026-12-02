@@ -1,13 +1,5 @@
 [
  {
-  "id": "HEAD-RUN",
-  "what": "this run: --follow-up (brief 10.44, 10.54): NOT run: the sweep HEAD-M04/M05 (python3 r4_checks_head.py --sweep), the ray test LP-16 and HEAD-F3",
-  "value": "partial",
-  "limit": "info",
-  "ok": true,
-  "note": ""
- },
- {
   "id": "HEAD-M01",
   "what": "head top z (cap)",
   "value": 54.6,
@@ -354,18 +346,18 @@
  {
   "id": "HEAD-S1",
   "what": "10.54 / 10.56: thinnest wall between near-parallel faces (ray scan, 6 x 6 points a face): tray / one segment / button outside the centre (r > 3.9) / button centre (r 0-3.9) / cover / cover in the opening (r > 39.2) (mm)",
-  "value": "0.800 / 1.570 / 0.600 / 0.550 / 0.640 / 0.800",
-  "limit": "0.80 / 0.80 / 0.60 (membrane: brief 10.56 item 1, 0.6 at the least; 0.8 cannot clear Q2 pressed, row HEAD-S9) / 0.55 (accepted, brief 10.56 item 4) / 0.60 (flange and bead) / 0.80",
+  "value": "0.700 / 1.570 / 0.600 / 0.550 / 0.640 / 0.800",
+  "limit": "0.70 (the 18 baffles: brief 10.58 item 1; every other tray wall 0.80, row HEAD-S2) / 0.80 / 0.60 (membrane: brief 10.56 item 1, 0.6 at the least; 0.8 cannot clear Q2 pressed, row HEAD-S9) / 0.55 (accepted, brief 10.56 item 4) / 0.60 (flange and bead) / 0.80",
   "ok": true,
   "note": "smallest gap inside a part: tray 0.005 (wedge notches where a window's straight side meets the hoop's round face), segment 99.00, cover 99.00; not seen by this scan (faces at 45 deg): the tray lugs' rim beside the countersink on the trim side r 37.4, 0.46 (not changed: lead)"
  },
  {
   "id": "HEAD-S2",
-  "what": "10.54: baffles: inner / outer radius at the LED at 6 deg, z 52.9 / tray to the 18 LED bodies / segments to the tray (mm)",
-  "value": "36.810 / 37.610 / 0.301 / 0.300",
-  "limit": "36.81 / 37.61 (0.8 thick) / 0.30 or more / 0.30 or more",
+  "what": "10.58 item 1: baffles: inner / outer radius at the LED at 6 deg, z 52.9 / tray to the 18 LED bodies / segments to the tray / thinnest tray wall inside r 36.5 (mm)",
+  "value": "36.700 / 37.400 / 0.191 / 0.510 / 0.800",
+  "limit": "36.70 / 37.40 (0.70 thick) / 0.19 or more / 0.30 or more / 0.80",
   "ok": true,
-  "note": "the LED body boxes' corners reach r 36.51; 1.1 tall (allowance)"
+  "note": "the LED bodies' faces stand at r 36.50, their boxes' corners reach r 36.51; 1.1 tall (allowance). The outer face r 37.40 is 0.30 inside the cap's pads (r 37.70) as they slide down: row HEAD-M05"
  },
  {
   "id": "HEAD-S3",
@@ -666,10 +658,10 @@
  {
   "id": "HEAD-F6",
   "what": "F6 / HG-4 / 10.54: button pulled up 0.3 / pushed down 0.1: overlap with the cap (mm3) / bead proud of the hole's lower edge (90 deg) / its height at r 11.65 (root) / over Q4, Q5, Q7 (mm)",
-  "value": "1.589 / 5.429 / 0.40 / 0.56 / 0.00",
+  "value": "1.460 / 5.429 / 0.40 / 0.56 / 0.00",
   "limit": "> 0 / > 0 / 0.40 / 0.55 or more / 0.00 (no bead there)",
   "ok": true,
-  "note": "bead 0.4 proud, 0.6 tall at its root (z 53.0-53.6), 0.2 at its tip; none over the three transistors (it would be 0.3, under the 0.6 rule): it holds on 290 deg"
+  "note": "bead 0.4 proud, 0.6 tall at its root (z 53.0-53.6), 0.2 at its tip; none over the three transistors at home or in the turn (it would be 0.3, under the 0.6 rule): it holds on 285 deg (brief 10.58 item 2)"
  },
  {
   "id": "HEAD-HG4",
@@ -705,9 +697,9 @@
  },
  {
   "id": "LP-01",
-  "what": "tray (walls, baffles, floor sheet, pads) to every part on the board's top face (mm)",
-  "value": 0.3008,
-  "limit": "0.30 or more",
+  "what": "tray (walls, baffles, floor sheet, pads) to every part on the board's top face but the LEDs / to the 18 white LEDs (mm)",
+  "value": "0.390 / 0.191",
+  "limit": "0.30 or more / 0.19 or more (brief 10.58 item 1: baffles r 36.70-37.40)",
   "ok": true,
   "note": ""
  },
@@ -722,7 +714,7 @@
  {
   "id": "LP-02b",
   "what": "window segments to the tray's baffles and end walls (mm)",
-  "value": 0.3,
+  "value": 0.51,
   "limit": "0.30 or more",
   "ok": true,
   "note": ""
@@ -816,9 +808,25 @@
   "note": ""
  },
  {
+  "id": "LP-16",
+  "what": "open port, 22750 lines from 25 directions (grid 0.4): lines that reach a board part other than J4, the pack, a wire / the bare board (share)",
+  "value": "0 / 7 (0.031 %)",
+  "limit": "0 / 0.1 % or less, all within the 10 mm marker strip",
+  "ok": true,
+  "note": "the board lines pass the socket's sliding gaps (0.05 over the shell, 0.15 ring) and meet its edge or underside at |x| <= 3.6: lead to rule (10.40 item 6)"
+ },
+ {
+  "id": "HEAD-F3",
+  "what": "F3: lines through the open port that reach the ESP32 module U1",
+  "value": 0,
+  "limit": "0",
+  "ok": true,
+  "note": "was 4 (level, straight on)"
+ },
+ {
   "id": "HEAD-MASS",
   "what": "masses (g): base / cap / bolt / button / tray / 3 segments / cover",
-  "value": "12.78 / 9.49 / 0.29 / 0.42 / 2.65 / 0.25 / 0.17",
+  "value": "12.78 / 9.49 / 0.29 / 0.41 / 2.64 / 0.25 / 0.17",
   "limit": "info",
   "ok": true,
   "note": ""
