@@ -688,7 +688,7 @@ def checks(by):
     root = zr[0][0] if zr else -1.0
     zt = probe_z(wheel_only, 14.5, a0, 10.0, 30.0)
     free = zt[1][0] if len(zt) > 1 else -1.0
-    sl = wheel_only.intersect(ring(13.9, 15.1, 18.9, 19.1)).intersect(sector(0.0, 20.0, 0.0, 40.0, a0, 30.0))
+    sl = wheel_only.intersect(ring(13.9, 15.1, 18.9, 19.1)).intersect(sector(0.0, 20.0, 0.0, 40.0, a0, 2 * math.degrees(math.asin((TONGUE_W / 2 + SLIT / 2) / 14.45))))   # between the slits' middles
     b_m = sl.Volume() / 0.2 / t_m if t_m > 0 else -1.0
     zc = 0.5 * (BUMP_Z[0] + BUMP_Z[1])
     L_m = root - zc
@@ -724,6 +724,18 @@ def checks(by):
     arc_w = arc - len(TONGUE_ANGS) * b_m * t_m / (P["cup"]["r_out"] - P["cup"]["r_in"])     # less the tongues (they do not carry torque)
     R.add("T-M10", "cup wall left between the slits at z 19 (wall r 14.0 to 15.0, tongues not counted): length at r %.1f / share of the circumference" % rm,
           "%.1f mm / %.0f %%" % (arc_w, 100.0 * arc_w / (2 * math.pi * rm)), "stated; 70 % or more", arc_w / (2 * math.pi * rm) >= 0.70)
+    # ruling 65: the cup web pulls straight out of the cup's mouth past the bumps (print position; the web is rebuilt here)
+    pbw, opw = place(wheel_only, [("x", 180)], centre=False)
+    tzw = opw[-1][3]
+    web = cup_web(tzw)
+    seat_p = tzw - P["cup"]["floor"][1]
+    inb = pbw.intersect(cylinder(P["cup"]["r_in"] - 0.001, -1.0, seat_p - 0.01)).Volume()
+    bpr = box(BUMP_R, P["cup"]["r_in"] + 0.05, -BUMP_W / 2, BUMP_W / 2, -5.0, 20.0).intersect(ring(BUMP_R, P["cup"]["r_in"] + 0.05, -5.0, 20.0))
+    prisms = [bpr.rotate(O, Z, -a) for a in TONGUE_ANGS]                  # the bumps' plan outline, full height (print mirrors y)
+    dw = min(min_distance(w_, q_) for w_ in web for q_ in prisms)
+    bv = sum(b_.intersect(cylinder(P["cup"]["r_in"] - 0.001, 0.0, 30.0)).Volume() for b_ in bset)     # the bumps inside the bore (each runs 0.05 into its tongue)
+    R.add("T-M11", "cup web (%d piece, %.0f mm3): part material inside the bore between mouth and seat / the bumps' volume; web to the bumps' outline extended over the whole height (straight pull-out path)" % (len(web), sum(w_.Volume() for w_ in web)),
+          "%.2f / %.2f mm3; %.2f" % (inb, bv, dw), "equal (nothing else in the way); 0.30 or more", abs(inb - bv) < 0.05 and dw >= 0.29)
     t_stall = 0.10                                                         # Nm (est.: Kt 0.0053 Nm/A for 1800 KV x about 20 A at stall)
     tau_c = t_stall / (rm / 1000.0) / (arc_w * 1.0e-6) / 1e6
     R.add("T-S10", "slit cup: shear across the layers in the wall left between the slits at the motor's stall torque 0.10 Nm (est.)", tau_c, "8 MPa (across layers)", tau_c <= 8.0, "MPa")

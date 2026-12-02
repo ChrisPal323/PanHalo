@@ -114,3 +114,5 @@
 - 18:55 P-cart follow-up: started; reading rulings 61-64, hand-over, pkg_cart.py
 - 19:00 P-cart follow-up: top grid M-C11 with three crush ribs (ruling 61): printcheck ok, GRD-01..04 0 FAILED (overlap 0.234 mm3 = ribs only; push-in 28 N est.); --only now takes a list and --keep keeps the other parts' rows; next: basket root R0.5
 - 19:16 P-cart follow-up: basket M-K01 with R0.5 root reliefs: printcheck ok (ledge 0.60, bridge 3.45); rows were cut by my 900 s timeout; final run of M-K01,M-C11 with the slicer (--keep) and --checksonly started
+- 19:22 P-top follow-up: wheel tongues modelled (printcheck ok, rows tried); running the wheel with the slicer (--merge), then --checksonly
+- 19:40 P-top follow-up: FINISHED (wheel: six bell ribs replaced by three spring tongues, ruling 66; wheel run with the slicer ok, package 4 parts 0 FAILED, 50 rows 0 FAILED; hand-over lines 3 and 6, motor overlap 0.82 mm3 declared)
