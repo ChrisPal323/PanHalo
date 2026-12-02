@@ -1,0 +1,101 @@
+[
+ {
+  "file": "07_M-C01_cartridge-cap.stl",
+  "faults": [
+   "the slicer would add 5248 mm of support filament (z 0.2 to 15.6, x -78 to 80, y -80 to 80 from the part's centre)"
+  ],
+  "time": "9h 39m 53s",
+  "minutes": 580,
+  "filament_g": 98.43,
+  "overhang_mm": 1295.0,
+  "bridge_mm": 2042.4,
+  "bridge_line_max": 8.1,
+  "bridge_line_at": [
+   -33.4,
+   24.7,
+   12.6
+  ],
+  "slicer_support_mm": 5247.7,
+  "support_where": {
+   "z": [
+    0.2,
+    15.6
+   ],
+   "x": [
+    -77.6,
+    80.0
+   ],
+   "y": [
+    -80.0,
+    80.0
+   ]
+  },
+  "ok": false
+ },
+ {
+  "file": "10_M-C10_filter-frame.stl",
+  "faults": [
+   "the slicer would add 20344 mm of support filament (z 0.2 to 21.4, x -78 to 66, y -59 to 78 from the part's centre)"
+  ],
+  "time": "4h 8m 25s",
+  "minutes": 248,
+  "filament_g": 38.34,
+  "overhang_mm": 338.7,
+  "bridge_mm": 186.6,
+  "bridge_line_max": 11.4,
+  "bridge_line_at": [
+   70.2,
+   8.5,
+   4.6
+  ],
+  "slicer_support_mm": 20343.7,
+  "support_where": {
+   "z": [
+    0.2,
+    21.4
+   ],
+   "x": [
+    -77.6,
+    66.2
+   ],
+   "y": [
+    -58.7,
+    77.6
+   ]
+  },
+  "ok": false
+ },
+ {
+  "file": "12_M-FW01_lower-drum.stl",
+  "faults": [
+   "the slicer would add 7564 mm of support filament (z 0.2 to 13.4, x -48 to 59, y -44 to 59 from the part's centre)"
+  ],
+  "time": "7h 56m 26s",
+  "minutes": 476,
+  "filament_g": 79.4,
+  "overhang_mm": 232.8,
+  "bridge_mm": 1148.1,
+  "bridge_line_max": 14.7,
+  "bridge_line_at": [
+   5.2,
+   41.8,
+   10.2
+  ],
+  "slicer_support_mm": 7563.6,
+  "support_where": {
+   "z": [
+    0.2,
+    13.4
+   ],
+   "x": [
+    -48.2,
+    58.9
+   ],
+   "y": [
+    -43.6,
+    59.2
+   ]
+  },
+  "ok": false
+ }
+]

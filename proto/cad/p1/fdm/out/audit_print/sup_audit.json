@@ -1,0 +1,3007 @@
+[
+ {
+  "file": "01_M-D01_dome-test-slice.stl",
+  "bodies": 2,
+  "part_first_mm2": 351.0,
+  "part_size": [
+   107.2,
+   90.2,
+   70.0
+  ],
+  "part_zmin": 0.0,
+  "part_vol_cm3": 21.26,
+  "sups": [
+   {
+    "i": 0,
+    "foot_z": 0.0,
+    "top_z": 65.6,
+    "height": 65.6,
+    "vol_cm3": 7.919,
+    "first_mm2": 413.4,
+    "first_narrow": 39.59,
+    "min_area_layer": 8.43,
+    "centre": [
+     -30.6,
+     -25.0
+    ],
+    "plan_gap_min": 0.549,
+    "gap_at": [
+     54.0,
+     -26.38,
+     -23.61
+    ],
+    "contact_0gap_mm2": 0.03,
+    "contact_1gap_mm2": 180.5,
+    "contact_2gap_mm2": 125.27,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   }
+  ],
+  "part_first_layer_index": 0
+ },
+ {
+  "file": "05_M-H01_hub.stl",
+  "bodies": 4,
+  "part_first_mm2": 484.9,
+  "part_size": [
+   109.7,
+   112.5,
+   15.4
+  ],
+  "part_zmin": 0.0,
+  "part_vol_cm3": 13.3,
+  "sups": [
+   {
+    "i": 0,
+    "foot_z": 0.0,
+    "top_z": 12.2,
+    "height": 12.2,
+    "vol_cm3": 3.748,
+    "first_mm2": 1594.7,
+    "first_narrow": 43.53,
+    "min_area_layer": 15.49,
+    "centre": [
+     0.8,
+     40.7
+    ],
+    "plan_gap_min": 0.462,
+    "gap_at": [
+     12.0,
+     9.78,
+     53.42
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 93.3,
+    "contact_2gap_mm2": 255.1,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 1,
+    "foot_z": 0.0,
+    "top_z": 12.2,
+    "height": 12.2,
+    "vol_cm3": 3.648,
+    "first_mm2": 1594.7,
+    "first_narrow": 43.53,
+    "min_area_layer": 12.65,
+    "centre": [
+     37.7,
+     -23.5
+    ],
+    "plan_gap_min": 0.463,
+    "gap_at": [
+     12.0,
+     47.37,
+     -36.21
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 90.5,
+    "contact_2gap_mm2": 255.09,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 2,
+    "foot_z": 0.0,
+    "top_z": 12.2,
+    "height": 12.2,
+    "vol_cm3": 3.647,
+    "first_mm2": 1594.7,
+    "first_narrow": 43.36,
+    "min_area_layer": 11.9,
+    "centre": [
+     -36.2,
+     -23.2
+    ],
+    "plan_gap_min": 0.463,
+    "gap_at": [
+     12.0,
+     -47.22,
+     -31.75
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 89.8,
+    "contact_2gap_mm2": 255.11,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   }
+  ],
+  "part_first_layer_index": 0
+ },
+ {
+  "file": "06_M-H02_clamp-nut.stl",
+  "bodies": 7,
+  "part_first_mm2": 639.5,
+  "part_size": [
+   124.0,
+   124.0,
+   11.4
+  ],
+  "part_zmin": 0.0,
+  "part_vol_cm3": 16.53,
+  "sups": [
+   {
+    "i": 0,
+    "foot_z": 0.0,
+    "top_z": 4.8,
+    "height": 4.8,
+    "vol_cm3": 1.877,
+    "first_mm2": 1070.2,
+    "first_narrow": 30.01,
+    "min_area_layer": 10.13,
+    "centre": [
+     45.9,
+     -19.4
+    ],
+    "plan_gap_min": 0.296,
+    "gap_at": [
+     0.6,
+     60.24,
+     -24.95
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 447.4,
+    "contact_2gap_mm2": 1.98,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 1,
+    "foot_z": 0.0,
+    "top_z": 4.8,
+    "height": 4.8,
+    "vol_cm3": 1.877,
+    "first_mm2": 1070.2,
+    "first_narrow": 30.01,
+    "min_area_layer": 10.13,
+    "centre": [
+     2.5,
+     -49.7
+    ],
+    "plan_gap_min": 0.296,
+    "gap_at": [
+     1.8,
+     2.84,
+     -65.14
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 447.9,
+    "contact_2gap_mm2": 1.57,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 2,
+    "foot_z": 0.0,
+    "top_z": 4.8,
+    "height": 4.8,
+    "vol_cm3": 1.877,
+    "first_mm2": 1070.2,
+    "first_narrow": 30.01,
+    "min_area_layer": 9.78,
+    "centre": [
+     -44.4,
+     -22.6
+    ],
+    "plan_gap_min": 0.296,
+    "gap_at": [
+     2.4,
+     -57.83,
+     -30.11
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 446.6,
+    "contact_2gap_mm2": 2.01,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 3,
+    "foot_z": 0.0,
+    "top_z": 4.8,
+    "height": 4.8,
+    "vol_cm3": 1.877,
+    "first_mm2": 1070.2,
+    "first_narrow": 30.01,
+    "min_area_layer": 9.64,
+    "centre": [
+     -39.6,
+     30.2
+    ],
+    "plan_gap_min": 0.296,
+    "gap_at": [
+     0.6,
+     -51.73,
+     39.69
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 447.5,
+    "contact_2gap_mm2": 1.72,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 4,
+    "foot_z": 0.0,
+    "top_z": 4.8,
+    "height": 4.8,
+    "vol_cm3": 1.436,
+    "first_mm2": 815.6,
+    "first_narrow": 27.44,
+    "min_area_layer": 7.44,
+    "centre": [
+     41.5,
+     29.5
+    ],
+    "plan_gap_min": 0.295,
+    "gap_at": [
+     2.2,
+     53.41,
+     37.4
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 340.2,
+    "contact_2gap_mm2": 1.34,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 5,
+    "foot_z": 0.0,
+    "top_z": 4.8,
+    "height": 4.8,
+    "vol_cm3": 1.436,
+    "first_mm2": 815.6,
+    "first_narrow": 27.44,
+    "min_area_layer": 7.31,
+    "centre": [
+     5.0,
+     50.7
+    ],
+    "plan_gap_min": 0.296,
+    "gap_at": [
+     1.0,
+     8.04,
+     54.23
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 339.1,
+    "contact_2gap_mm2": 1.6,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   }
+  ],
+  "part_first_layer_index": 0
+ },
+ {
+  "file": "07_M-C01_cartridge-cap.stl",
+  "bodies": 19,
+  "part_first_mm2": 924.2,
+  "part_size": [
+   151.0,
+   151.0,
+   35.2
+  ],
+  "part_zmin": 0.0,
+  "part_vol_cm3": 26.65,
+  "sups": [
+   {
+    "i": 0,
+    "foot_z": 0.0,
+    "top_z": 13.0,
+    "height": 13.0,
+    "vol_cm3": 4.386,
+    "first_mm2": 991.4,
+    "first_narrow": 35.06,
+    "min_area_layer": 8.83,
+    "centre": [
+     4.5,
+     -52.0
+    ],
+    "plan_gap_min": 0.281,
+    "gap_at": [
+     0.2,
+     4.7,
+     -50.18
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 320.0,
+    "contact_2gap_mm2": 55.21,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 1,
+    "foot_z": 0.0,
+    "top_z": 13.0,
+    "height": 13.0,
+    "vol_cm3": 4.386,
+    "first_mm2": 991.4,
+    "first_narrow": 35.06,
+    "min_area_layer": 8.83,
+    "centre": [
+     -4.5,
+     52.0
+    ],
+    "plan_gap_min": 0.281,
+    "gap_at": [
+     0.2,
+     -4.7,
+     50.18
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 320.0,
+    "contact_2gap_mm2": 55.21,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 2,
+    "foot_z": 0.0,
+    "top_z": 13.0,
+    "height": 13.0,
+    "vol_cm3": 4.386,
+    "first_mm2": 991.5,
+    "first_narrow": 35.06,
+    "min_area_layer": 8.83,
+    "centre": [
+     52.0,
+     4.5
+    ],
+    "plan_gap_min": 0.278,
+    "gap_at": [
+     0.2,
+     51.9,
+     5.82
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 319.9,
+    "contact_2gap_mm2": 54.84,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 3,
+    "foot_z": 0.0,
+    "top_z": 13.0,
+    "height": 13.0,
+    "vol_cm3": 4.385,
+    "first_mm2": 991.4,
+    "first_narrow": 35.06,
+    "min_area_layer": 8.83,
+    "centre": [
+     -52.0,
+     -4.5
+    ],
+    "plan_gap_min": 0.278,
+    "gap_at": [
+     0.2,
+     -51.83,
+     -6.24
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 319.4,
+    "contact_2gap_mm2": 55.35,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 4,
+    "foot_z": 0.0,
+    "top_z": 13.0,
+    "height": 13.0,
+    "vol_cm3": 4.385,
+    "first_mm2": 991.4,
+    "first_narrow": 35.06,
+    "min_area_layer": 8.83,
+    "centre": [
+     -47.3,
+     22.0
+    ],
+    "plan_gap_min": 0.281,
+    "gap_at": [
+     0.2,
+     -48.73,
+     26.77
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 319.3,
+    "contact_2gap_mm2": 55.21,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 5,
+    "foot_z": 0.0,
+    "top_z": 13.0,
+    "height": 13.0,
+    "vol_cm3": 4.385,
+    "first_mm2": 991.4,
+    "first_narrow": 35.06,
+    "min_area_layer": 8.83,
+    "centre": [
+     47.3,
+     -22.0
+    ],
+    "plan_gap_min": 0.281,
+    "gap_at": [
+     0.2,
+     48.73,
+     -26.77
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 319.2,
+    "contact_2gap_mm2": 55.2,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 6,
+    "foot_z": 0.0,
+    "top_z": 13.0,
+    "height": 13.0,
+    "vol_cm3": 4.385,
+    "first_mm2": 991.4,
+    "first_narrow": 35.06,
+    "min_area_layer": 8.83,
+    "centre": [
+     42.7,
+     29.9
+    ],
+    "plan_gap_min": 0.281,
+    "gap_at": [
+     0.2,
+     45.09,
+     32.66
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 319.2,
+    "contact_2gap_mm2": 55.21,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 7,
+    "foot_z": 0.0,
+    "top_z": 13.0,
+    "height": 13.0,
+    "vol_cm3": 4.385,
+    "first_mm2": 991.4,
+    "first_narrow": 35.06,
+    "min_area_layer": 8.83,
+    "centre": [
+     -42.7,
+     -29.9
+    ],
+    "plan_gap_min": 0.281,
+    "gap_at": [
+     0.2,
+     -45.09,
+     -32.66
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 319.3,
+    "contact_2gap_mm2": 55.21,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 8,
+    "foot_z": 0.0,
+    "top_z": 13.0,
+    "height": 13.0,
+    "vol_cm3": 4.385,
+    "first_mm2": 991.4,
+    "first_narrow": 35.06,
+    "min_area_layer": 8.83,
+    "centre": [
+     -22.0,
+     -47.3
+    ],
+    "plan_gap_min": 0.278,
+    "gap_at": [
+     0.2,
+     -22.21,
+     -43.81
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 318.8,
+    "contact_2gap_mm2": 55.11,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 9,
+    "foot_z": 0.0,
+    "top_z": 13.0,
+    "height": 13.0,
+    "vol_cm3": 4.385,
+    "first_mm2": 991.4,
+    "first_narrow": 35.06,
+    "min_area_layer": 8.83,
+    "centre": [
+     22.0,
+     47.3
+    ],
+    "plan_gap_min": 0.278,
+    "gap_at": [
+     0.2,
+     22.21,
+     43.81
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 318.6,
+    "contact_2gap_mm2": 55.37,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 10,
+    "foot_z": 0.0,
+    "top_z": 13.0,
+    "height": 13.0,
+    "vol_cm3": 4.385,
+    "first_mm2": 991.4,
+    "first_narrow": 35.06,
+    "min_area_layer": 8.83,
+    "centre": [
+     -29.9,
+     42.7
+    ],
+    "plan_gap_min": 0.278,
+    "gap_at": [
+     0.2,
+     -30.05,
+     38.69
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 318.8,
+    "contact_2gap_mm2": 55.1,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 11,
+    "foot_z": 0.0,
+    "top_z": 13.0,
+    "height": 13.0,
+    "vol_cm3": 4.385,
+    "first_mm2": 991.4,
+    "first_narrow": 35.06,
+    "min_area_layer": 8.83,
+    "centre": [
+     29.9,
+     -42.7
+    ],
+    "plan_gap_min": 0.278,
+    "gap_at": [
+     0.2,
+     30.05,
+     -38.69
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 318.6,
+    "contact_2gap_mm2": 55.34,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 12,
+    "foot_z": 0.0,
+    "top_z": 4.6,
+    "height": 4.6,
+    "vol_cm3": 0.741,
+    "first_mm2": 244.4,
+    "first_narrow": 40.5,
+    "min_area_layer": 64.73,
+    "centre": [
+     -61.5,
+     -5.6
+    ],
+    "plan_gap_min": 0.299,
+    "gap_at": [
+     1.6,
+     -57.87,
+     46.35
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 64.7,
+    "contact_2gap_mm2": 0.03,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 13,
+    "foot_z": 0.0,
+    "top_z": 4.6,
+    "height": 4.6,
+    "vol_cm3": 0.74,
+    "first_mm2": 244.4,
+    "first_narrow": 40.5,
+    "min_area_layer": 63.98,
+    "centre": [
+     25.9,
+     56.0
+    ],
+    "plan_gap_min": 0.299,
+    "gap_at": [
+     1.4,
+     45.16,
+     58.81
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 64.0,
+    "contact_2gap_mm2": 0.01,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 14,
+    "foot_z": 0.0,
+    "top_z": 4.6,
+    "height": 4.6,
+    "vol_cm3": 0.74,
+    "first_mm2": 244.4,
+    "first_narrow": 40.5,
+    "min_area_layer": 63.98,
+    "centre": [
+     35.6,
+     -50.5
+    ],
+    "plan_gap_min": 0.299,
+    "gap_at": [
+     1.6,
+     -22.24,
+     -70.72
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 64.0,
+    "contact_2gap_mm2": 0.01,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 15,
+    "foot_z": 14.4,
+    "top_z": 15.6,
+    "height": 1.2,
+    "vol_cm3": 0.007,
+    "first_mm2": 14.5,
+    "first_narrow": 3.65,
+    "min_area_layer": 1.75,
+    "centre": [
+     23.4,
+     27.9
+    ],
+    "plan_gap_min": 0.503,
+    "gap_at": [
+     14.4,
+     23.17,
+     28.23
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 1.7,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 14.5,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 16,
+    "foot_z": 14.4,
+    "top_z": 15.6,
+    "height": 1.2,
+    "vol_cm3": 0.007,
+    "first_mm2": 14.5,
+    "first_narrow": 3.65,
+    "min_area_layer": 1.75,
+    "centre": [
+     -35.9,
+     6.3
+    ],
+    "plan_gap_min": 0.503,
+    "gap_at": [
+     14.4,
+     -36.59,
+     6.59
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 1.7,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 14.5,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 17,
+    "foot_z": 14.4,
+    "top_z": 15.6,
+    "height": 1.2,
+    "vol_cm3": 0.007,
+    "first_mm2": 14.5,
+    "first_narrow": 3.65,
+    "min_area_layer": 1.75,
+    "centre": [
+     12.5,
+     -34.3
+    ],
+    "plan_gap_min": 0.503,
+    "gap_at": [
+     14.4,
+     11.34,
+     -34.68
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 1.7,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 14.5,
+    "foot_on_part_1gap_mm2": 0.0
+   }
+  ],
+  "part_first_layer_index": 0
+ },
+ {
+  "file": "09_M-K01_basket.stl",
+  "bodies": 13,
+  "part_first_mm2": 5833.5,
+  "part_size": [
+   150.6,
+   150.6,
+   20.5
+  ],
+  "part_zmin": 0.0,
+  "part_vol_cm3": 30.11,
+  "sups": [
+   {
+    "i": 0,
+    "foot_z": 0.0,
+    "top_z": 6.2,
+    "height": 6.2,
+    "vol_cm3": 2.115,
+    "first_mm2": 808.3,
+    "first_narrow": 30.14,
+    "min_area_layer": 6.13,
+    "centre": [
+     5.4,
+     -61.8
+    ],
+    "plan_gap_min": 0.595,
+    "gap_at": [
+     6.0,
+     -7.41,
+     -49.38
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 144.7,
+    "contact_2gap_mm2": 8.85,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 1,
+    "foot_z": 0.0,
+    "top_z": 6.2,
+    "height": 6.2,
+    "vol_cm3": 2.115,
+    "first_mm2": 808.3,
+    "first_narrow": 30.14,
+    "min_area_layer": 6.13,
+    "centre": [
+     -5.4,
+     61.8
+    ],
+    "plan_gap_min": 0.595,
+    "gap_at": [
+     6.0,
+     7.41,
+     49.38
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 144.7,
+    "contact_2gap_mm2": 8.85,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 2,
+    "foot_z": 0.0,
+    "top_z": 6.2,
+    "height": 6.2,
+    "vol_cm3": 2.115,
+    "first_mm2": 808.3,
+    "first_narrow": 30.14,
+    "min_area_layer": 6.13,
+    "centre": [
+     -56.3,
+     26.2
+    ],
+    "plan_gap_min": 0.595,
+    "gap_at": [
+     6.0,
+     -39.13,
+     31.05
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 145.4,
+    "contact_2gap_mm2": 8.18,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 3,
+    "foot_z": 0.0,
+    "top_z": 6.2,
+    "height": 6.2,
+    "vol_cm3": 2.115,
+    "first_mm2": 808.3,
+    "first_narrow": 30.14,
+    "min_area_layer": 6.13,
+    "centre": [
+     -50.8,
+     -35.6
+    ],
+    "plan_gap_min": 0.595,
+    "gap_at": [
+     6.0,
+     -33.14,
+     -37.37
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 145.4,
+    "contact_2gap_mm2": 8.18,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 4,
+    "foot_z": 0.0,
+    "top_z": 6.2,
+    "height": 6.2,
+    "vol_cm3": 2.115,
+    "first_mm2": 808.3,
+    "first_narrow": 30.14,
+    "min_area_layer": 5.38,
+    "centre": [
+     26.2,
+     56.3
+    ],
+    "plan_gap_min": 0.598,
+    "gap_at": [
+     6.0,
+     21.11,
+     45.27
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 144.5,
+    "contact_2gap_mm2": 8.3,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 5,
+    "foot_z": 0.0,
+    "top_z": 6.2,
+    "height": 6.2,
+    "vol_cm3": 2.115,
+    "first_mm2": 808.3,
+    "first_narrow": 30.14,
+    "min_area_layer": 5.38,
+    "centre": [
+     35.6,
+     -50.8
+    ],
+    "plan_gap_min": 0.598,
+    "gap_at": [
+     6.0,
+     19.98,
+     -45.78
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 144.5,
+    "contact_2gap_mm2": 8.3,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 6,
+    "foot_z": 0.0,
+    "top_z": 6.2,
+    "height": 6.2,
+    "vol_cm3": 2.115,
+    "first_mm2": 808.3,
+    "first_narrow": 30.14,
+    "min_area_layer": 5.38,
+    "centre": [
+     -26.2,
+     -56.3
+    ],
+    "plan_gap_min": 0.598,
+    "gap_at": [
+     6.0,
+     -21.11,
+     -45.27
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 144.9,
+    "contact_2gap_mm2": 7.83,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 7,
+    "foot_z": 0.0,
+    "top_z": 6.2,
+    "height": 6.2,
+    "vol_cm3": 2.115,
+    "first_mm2": 808.3,
+    "first_narrow": 30.14,
+    "min_area_layer": 5.38,
+    "centre": [
+     -35.6,
+     50.8
+    ],
+    "plan_gap_min": 0.598,
+    "gap_at": [
+     6.0,
+     -19.98,
+     45.78
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 144.9,
+    "contact_2gap_mm2": 7.83,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 8,
+    "foot_z": 0.0,
+    "top_z": 6.2,
+    "height": 6.2,
+    "vol_cm3": 2.115,
+    "first_mm2": 808.3,
+    "first_narrow": 30.14,
+    "min_area_layer": 6.13,
+    "centre": [
+     56.3,
+     -26.2
+    ],
+    "plan_gap_min": 0.595,
+    "gap_at": [
+     6.0,
+     39.13,
+     -31.05
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 144.6,
+    "contact_2gap_mm2": 8.16,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 9,
+    "foot_z": 0.0,
+    "top_z": 6.2,
+    "height": 6.2,
+    "vol_cm3": 2.115,
+    "first_mm2": 808.3,
+    "first_narrow": 30.14,
+    "min_area_layer": 6.13,
+    "centre": [
+     50.8,
+     35.6
+    ],
+    "plan_gap_min": 0.595,
+    "gap_at": [
+     6.0,
+     33.34,
+     37.18
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 144.6,
+    "contact_2gap_mm2": 8.16,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 10,
+    "foot_z": 0.0,
+    "top_z": 6.2,
+    "height": 6.2,
+    "vol_cm3": 2.115,
+    "first_mm2": 808.3,
+    "first_narrow": 30.14,
+    "min_area_layer": 5.38,
+    "centre": [
+     -61.8,
+     -5.4
+    ],
+    "plan_gap_min": 0.598,
+    "gap_at": [
+     6.0,
+     -47.16,
+     -16.46
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 143.1,
+    "contact_2gap_mm2": 8.92,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 11,
+    "foot_z": 0.0,
+    "top_z": 6.2,
+    "height": 6.2,
+    "vol_cm3": 2.115,
+    "first_mm2": 808.2,
+    "first_narrow": 30.14,
+    "min_area_layer": 5.38,
+    "centre": [
+     61.8,
+     5.4
+    ],
+    "plan_gap_min": 0.598,
+    "gap_at": [
+     6.0,
+     47.16,
+     16.46
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 143.6,
+    "contact_2gap_mm2": 8.43,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   }
+  ],
+  "part_first_layer_index": 0
+ },
+ {
+  "file": "10_M-C10_filter-frame.stl",
+  "bodies": 19,
+  "part_first_mm2": 151.6,
+  "part_size": [
+   145.0,
+   145.0,
+   40.3
+  ],
+  "part_zmin": 0.0,
+  "part_vol_cm3": 15.25,
+  "sups": [
+   {
+    "i": 0,
+    "foot_z": 0.0,
+    "top_z": 21.4,
+    "height": 21.4,
+    "vol_cm3": 2.95,
+    "first_mm2": 1142.2,
+    "first_narrow": 33.07,
+    "min_area_layer": 51.26,
+    "centre": [
+     -1.9,
+     17.8
+    ],
+    "plan_gap_min": 0.35,
+    "gap_at": [
+     19.6,
+     1.15,
+     1.89
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 51.3,
+    "contact_2gap_mm2": 0.02,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 1,
+    "foot_z": 0.0,
+    "top_z": 21.4,
+    "height": 21.4,
+    "vol_cm3": 2.95,
+    "first_mm2": 1142.2,
+    "first_narrow": 33.07,
+    "min_area_layer": 51.27,
+    "centre": [
+     -14.5,
+     -10.6
+    ],
+    "plan_gap_min": 0.35,
+    "gap_at": [
+     18.0,
+     -8.87,
+     -31.51
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 51.3,
+    "contact_2gap_mm2": 0.01,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 2,
+    "foot_z": 0.0,
+    "top_z": 21.4,
+    "height": 21.4,
+    "vol_cm3": 2.949,
+    "first_mm2": 1142.2,
+    "first_narrow": 33.07,
+    "min_area_layer": 51.16,
+    "centre": [
+     16.4,
+     -7.3
+    ],
+    "plan_gap_min": 0.35,
+    "gap_at": [
+     18.2,
+     1.34,
+     -1.77
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 51.2,
+    "contact_2gap_mm2": 0.02,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 3,
+    "foot_z": 0.0,
+    "top_z": 15.0,
+    "height": 15.0,
+    "vol_cm3": 0.832,
+    "first_mm2": 112.9,
+    "first_narrow": 8.0,
+    "min_area_layer": 5.0,
+    "centre": [
+     -30.5,
+     43.6
+    ],
+    "plan_gap_min": 0.146,
+    "gap_at": [
+     14.0,
+     -35.58,
+     46.72
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 32.0,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 4,
+    "foot_z": 0.0,
+    "top_z": 15.0,
+    "height": 15.0,
+    "vol_cm3": 0.832,
+    "first_mm2": 112.9,
+    "first_narrow": 8.0,
+    "min_area_layer": 5.0,
+    "centre": [
+     -22.5,
+     -48.2
+    ],
+    "plan_gap_min": 0.146,
+    "gap_at": [
+     14.0,
+     -26.86,
+     -52.09
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 32.0,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 5,
+    "foot_z": 0.0,
+    "top_z": 15.0,
+    "height": 15.0,
+    "vol_cm3": 0.832,
+    "first_mm2": 112.9,
+    "first_narrow": 8.0,
+    "min_area_layer": 5.0,
+    "centre": [
+     53.0,
+     4.6
+    ],
+    "plan_gap_min": 0.146,
+    "gap_at": [
+     14.0,
+     38.91,
+     3.86
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 32.0,
+    "contact_2gap_mm2": 0.01,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 6,
+    "foot_z": 0.0,
+    "top_z": 4.2,
+    "height": 4.2,
+    "vol_cm3": 0.472,
+    "first_mm2": 214.4,
+    "first_narrow": 12.12,
+    "min_area_layer": 42.99,
+    "centre": [
+     68.8,
+     6.0
+    ],
+    "plan_gap_min": null,
+    "gap_at": null,
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 43.0,
+    "contact_2gap_mm2": 0.05,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 7,
+    "foot_z": 0.0,
+    "top_z": 4.2,
+    "height": 4.2,
+    "vol_cm3": 0.472,
+    "first_mm2": 214.5,
+    "first_narrow": 12.12,
+    "min_area_layer": 42.31,
+    "centre": [
+     -29.2,
+     -62.6
+    ],
+    "plan_gap_min": null,
+    "gap_at": null,
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 42.3,
+    "contact_2gap_mm2": 0.03,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 8,
+    "foot_z": 0.0,
+    "top_z": 4.2,
+    "height": 4.2,
+    "vol_cm3": 0.472,
+    "first_mm2": 214.5,
+    "first_narrow": 12.12,
+    "min_area_layer": 42.31,
+    "centre": [
+     -39.6,
+     56.5
+    ],
+    "plan_gap_min": null,
+    "gap_at": null,
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 42.3,
+    "contact_2gap_mm2": 0.03,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 9,
+    "foot_z": 0.0,
+    "top_z": 4.2,
+    "height": 4.2,
+    "vol_cm3": 0.429,
+    "first_mm2": 190.9,
+    "first_narrow": 11.3,
+    "min_area_layer": 39.58,
+    "centre": [
+     29.3,
+     62.9
+    ],
+    "plan_gap_min": null,
+    "gap_at": null,
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 39.6,
+    "contact_2gap_mm2": 0.04,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 10,
+    "foot_z": 0.0,
+    "top_z": 4.2,
+    "height": 4.2,
+    "vol_cm3": 0.429,
+    "first_mm2": 190.9,
+    "first_narrow": 11.3,
+    "min_area_layer": 39.58,
+    "centre": [
+     39.8,
+     -56.8
+    ],
+    "plan_gap_min": null,
+    "gap_at": null,
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 39.6,
+    "contact_2gap_mm2": 0.04,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 11,
+    "foot_z": 0.0,
+    "top_z": 4.2,
+    "height": 4.2,
+    "vol_cm3": 0.429,
+    "first_mm2": 190.9,
+    "first_narrow": 11.3,
+    "min_area_layer": 39.57,
+    "centre": [
+     -62.9,
+     29.3
+    ],
+    "plan_gap_min": null,
+    "gap_at": null,
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 39.6,
+    "contact_2gap_mm2": 0.04,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 12,
+    "foot_z": 0.0,
+    "top_z": 4.2,
+    "height": 4.2,
+    "vol_cm3": 0.429,
+    "first_mm2": 190.9,
+    "first_narrow": 11.3,
+    "min_area_layer": 39.57,
+    "centre": [
+     -56.8,
+     -39.8
+    ],
+    "plan_gap_min": null,
+    "gap_at": null,
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 39.6,
+    "contact_2gap_mm2": 0.04,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 13,
+    "foot_z": 0.0,
+    "top_z": 4.2,
+    "height": 4.2,
+    "vol_cm3": 0.429,
+    "first_mm2": 190.9,
+    "first_narrow": 11.3,
+    "min_area_layer": 39.57,
+    "centre": [
+     62.9,
+     -29.3
+    ],
+    "plan_gap_min": null,
+    "gap_at": null,
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 39.6,
+    "contact_2gap_mm2": 0.04,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 14,
+    "foot_z": 0.0,
+    "top_z": 4.2,
+    "height": 4.2,
+    "vol_cm3": 0.429,
+    "first_mm2": 190.9,
+    "first_narrow": 11.3,
+    "min_area_layer": 39.57,
+    "centre": [
+     56.8,
+     39.8
+    ],
+    "plan_gap_min": null,
+    "gap_at": null,
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 39.6,
+    "contact_2gap_mm2": 0.04,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 15,
+    "foot_z": 0.0,
+    "top_z": 4.2,
+    "height": 4.2,
+    "vol_cm3": 0.428,
+    "first_mm2": 190.9,
+    "first_narrow": 11.3,
+    "min_area_layer": 38.68,
+    "centre": [
+     -69.1,
+     -6.0
+    ],
+    "plan_gap_min": null,
+    "gap_at": null,
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 38.7,
+    "contact_2gap_mm2": 0.03,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 16,
+    "foot_z": 0.0,
+    "top_z": 4.2,
+    "height": 4.2,
+    "vol_cm3": 0.281,
+    "first_mm2": 121.5,
+    "first_narrow": 11.3,
+    "min_area_layer": 25.35,
+    "centre": [
+     6.1,
+     -69.7
+    ],
+    "plan_gap_min": 0.756,
+    "gap_at": [
+     4.0,
+     -10.43,
+     -68.04
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 25.3,
+    "contact_2gap_mm2": 0.02,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 17,
+    "foot_z": 0.0,
+    "top_z": 4.2,
+    "height": 4.2,
+    "vol_cm3": 0.281,
+    "first_mm2": 121.5,
+    "first_narrow": 11.3,
+    "min_area_layer": 25.35,
+    "centre": [
+     -6.1,
+     69.7
+    ],
+    "plan_gap_min": 0.756,
+    "gap_at": [
+     4.0,
+     10.68,
+     66.79
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 25.3,
+    "contact_2gap_mm2": 0.02,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   }
+  ],
+  "part_first_layer_index": 0
+ },
+ {
+  "file": "12_M-FW01_lower-drum.stl",
+  "bodies": 16,
+  "part_first_mm2": 373.4,
+  "part_size": [
+   123.0,
+   123.0,
+   17.9
+  ],
+  "part_zmin": -0.0,
+  "part_vol_cm3": 36.39,
+  "sups": [
+   {
+    "i": 0,
+    "foot_z": 0.0,
+    "top_z": 12.8,
+    "height": 12.8,
+    "vol_cm3": 3.434,
+    "first_mm2": 399.9,
+    "first_narrow": 39.28,
+    "min_area_layer": 11.59,
+    "centre": [
+     -25.5,
+     -36.3
+    ],
+    "plan_gap_min": 0.146,
+    "gap_at": [
+     9.6,
+     -11.26,
+     -41.49
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 207.8,
+    "contact_2gap_mm2": 2.2,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 1,
+    "foot_z": 0.0,
+    "top_z": 12.8,
+    "height": 12.8,
+    "vol_cm3": 3.107,
+    "first_mm2": 352.1,
+    "first_narrow": 35.39,
+    "min_area_layer": 12.59,
+    "centre": [
+     24.2,
+     -37.8
+    ],
+    "plan_gap_min": 0.296,
+    "gap_at": [
+     10.8,
+     34.76,
+     -39.22
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 175.4,
+    "contact_2gap_mm2": 2.06,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 2,
+    "foot_z": 0.0,
+    "top_z": 12.8,
+    "height": 12.8,
+    "vol_cm3": 3.093,
+    "first_mm2": 350.7,
+    "first_narrow": 35.39,
+    "min_area_layer": 12.59,
+    "centre": [
+     37.6,
+     24.5
+    ],
+    "plan_gap_min": 0.296,
+    "gap_at": [
+     10.6,
+     37.33,
+     32.91
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 176.9,
+    "contact_2gap_mm2": 1.96,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 3,
+    "foot_z": 0.0,
+    "top_z": 12.8,
+    "height": 12.8,
+    "vol_cm3": 2.6,
+    "first_mm2": 301.6,
+    "first_narrow": 31.23,
+    "min_area_layer": 12.37,
+    "centre": [
+     -23.0,
+     38.5
+    ],
+    "plan_gap_min": 0.297,
+    "gap_at": [
+     11.2,
+     -31.3,
+     41.93
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 152.7,
+    "contact_2gap_mm2": 1.77,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 4,
+    "foot_z": 0.0,
+    "top_z": 10.4,
+    "height": 10.4,
+    "vol_cm3": 2.435,
+    "first_mm2": 281.6,
+    "first_narrow": 31.23,
+    "min_area_layer": 31.36,
+    "centre": [
+     -44.8,
+     0.3
+    ],
+    "plan_gap_min": 0.338,
+    "gap_at": [
+     9.4,
+     -48.63,
+     3.19
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 145.3,
+    "contact_2gap_mm2": 0.84,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 5,
+    "foot_z": 0.0,
+    "top_z": 10.4,
+    "height": 10.4,
+    "vol_cm3": 2.391,
+    "first_mm2": 278.2,
+    "first_narrow": 31.23,
+    "min_area_layer": 31.37,
+    "centre": [
+     -38.7,
+     22.3
+    ],
+    "plan_gap_min": 0.338,
+    "gap_at": [
+     9.4,
+     -47.32,
+     16.06
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 143.9,
+    "contact_2gap_mm2": 0.8,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 6,
+    "foot_z": 0.0,
+    "top_z": 10.4,
+    "height": 10.4,
+    "vol_cm3": 2.39,
+    "first_mm2": 278.2,
+    "first_narrow": 31.23,
+    "min_area_layer": 31.36,
+    "centre": [
+     0.0,
+     -44.7
+    ],
+    "plan_gap_min": 0.338,
+    "gap_at": [
+     9.6,
+     9.71,
+     -38.17
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 144.9,
+    "contact_2gap_mm2": 0.8,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 7,
+    "foot_z": 0.0,
+    "top_z": 10.4,
+    "height": 10.4,
+    "vol_cm3": 2.376,
+    "first_mm2": 278.2,
+    "first_narrow": 31.23,
+    "min_area_layer": 31.37,
+    "centre": [
+     44.6,
+     0.1
+    ],
+    "plan_gap_min": 0.317,
+    "gap_at": [
+     8.6,
+     36.75,
+     -10.05
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 146.0,
+    "contact_2gap_mm2": 0.81,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 8,
+    "foot_z": 0.0,
+    "top_z": 10.4,
+    "height": 10.4,
+    "vol_cm3": 2.129,
+    "first_mm2": 239.3,
+    "first_narrow": 26.83,
+    "min_area_layer": 28.73,
+    "centre": [
+     21.0,
+     40.0
+    ],
+    "plan_gap_min": 0.338,
+    "gap_at": [
+     9.4,
+     13.59,
+     50.49
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 122.1,
+    "contact_2gap_mm2": 0.81,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 9,
+    "foot_z": 0.0,
+    "top_z": 10.4,
+    "height": 10.4,
+    "vol_cm3": 1.994,
+    "first_mm2": 292.6,
+    "first_narrow": 31.23,
+    "min_area_layer": 31.37,
+    "centre": [
+     0.2,
+     42.6
+    ],
+    "plan_gap_min": 0.33,
+    "gap_at": [
+     2.0,
+     -0.0,
+     37.39
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 141.8,
+    "contact_2gap_mm2": 4.41,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 10,
+    "foot_z": 0.0,
+    "top_z": 10.4,
+    "height": 10.4,
+    "vol_cm3": 1.703,
+    "first_mm2": 251.0,
+    "first_narrow": 26.83,
+    "min_area_layer": 28.73,
+    "centre": [
+     37.8,
+     -19.7
+    ],
+    "plan_gap_min": 0.301,
+    "gap_at": [
+     4.8,
+     45.59,
+     -21.34
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 125.7,
+    "contact_2gap_mm2": 3.78,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 11,
+    "foot_z": 0.0,
+    "top_z": 10.4,
+    "height": 10.4,
+    "vol_cm3": 1.338,
+    "first_mm2": 200.3,
+    "first_narrow": 22.22,
+    "min_area_layer": 23.07,
+    "centre": [
+     -38.7,
+     -18.0
+    ],
+    "plan_gap_min": 0.3,
+    "gap_at": [
+     5.0,
+     -30.91,
+     -19.06
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 100.8,
+    "contact_2gap_mm2": 3.03,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 12,
+    "foot_z": 5.2,
+    "top_z": 9.8,
+    "height": 4.6,
+    "vol_cm3": 0.136,
+    "first_mm2": 44.4,
+    "first_narrow": 3.13,
+    "min_area_layer": 16.01,
+    "centre": [
+     -1.3,
+     56.5
+    ],
+    "plan_gap_min": 0.353,
+    "gap_at": [
+     5.4,
+     -1.33,
+     56.2
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 16.0,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 44.4
+   },
+   {
+    "i": 13,
+    "foot_z": 5.2,
+    "top_z": 9.8,
+    "height": 4.6,
+    "vol_cm3": 0.094,
+    "first_mm2": 30.1,
+    "first_narrow": 2.74,
+    "min_area_layer": 12.68,
+    "centre": [
+     49.7,
+     -27.2
+    ],
+    "plan_gap_min": 0.353,
+    "gap_at": [
+     5.4,
+     49.59,
+     -27.48
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 12.7,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 30.1
+   },
+   {
+    "i": 14,
+    "foot_z": 5.2,
+    "top_z": 9.8,
+    "height": 4.6,
+    "vol_cm3": 0.094,
+    "first_mm2": 30.1,
+    "first_narrow": 2.74,
+    "min_area_layer": 12.68,
+    "centre": [
+     -50.8,
+     -25.1
+    ],
+    "plan_gap_min": 0.353,
+    "gap_at": [
+     5.2,
+     -51.06,
+     -24.63
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 12.7,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 30.1
+   }
+  ],
+  "part_first_layer_index": 0
+ },
+ {
+  "file": "18_M-T01_drum-top.stl",
+  "bodies": 21,
+  "part_first_mm2": 125.4,
+  "part_size": [
+   122.9,
+   122.8,
+   20.0
+  ],
+  "part_zmin": 0.0,
+  "part_vol_cm3": 32.34,
+  "sups": [
+   {
+    "i": 0,
+    "foot_z": 0.0,
+    "top_z": 8.4,
+    "height": 8.4,
+    "vol_cm3": 3.011,
+    "first_mm2": 461.9,
+    "first_narrow": 30.89,
+    "min_area_layer": 64.74,
+    "centre": [
+     -41.9,
+     11.0
+    ],
+    "plan_gap_min": 0.276,
+    "gap_at": [
+     3.0,
+     -39.11,
+     13.88
+    ],
+    "contact_0gap_mm2": 0.78,
+    "contact_1gap_mm2": 326.3,
+    "contact_2gap_mm2": 8.23,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 1,
+    "foot_z": 0.0,
+    "top_z": 8.4,
+    "height": 8.4,
+    "vol_cm3": 3.011,
+    "first_mm2": 461.9,
+    "first_narrow": 30.89,
+    "min_area_layer": 64.74,
+    "centre": [
+     11.0,
+     -41.9
+    ],
+    "plan_gap_min": 0.276,
+    "gap_at": [
+     3.0,
+     19.0,
+     -55.52
+    ],
+    "contact_0gap_mm2": 0.78,
+    "contact_1gap_mm2": 326.4,
+    "contact_2gap_mm2": 8.25,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 2,
+    "foot_z": 0.0,
+    "top_z": 8.4,
+    "height": 8.4,
+    "vol_cm3": 3.005,
+    "first_mm2": 461.2,
+    "first_narrow": 30.89,
+    "min_area_layer": 64.43,
+    "centre": [
+     -41.9,
+     -11.0
+    ],
+    "plan_gap_min": 0.276,
+    "gap_at": [
+     3.0,
+     -39.24,
+     -14.05
+    ],
+    "contact_0gap_mm2": 0.78,
+    "contact_1gap_mm2": 325.6,
+    "contact_2gap_mm2": 8.24,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 3,
+    "foot_z": 0.0,
+    "top_z": 8.4,
+    "height": 8.4,
+    "vol_cm3": 3.005,
+    "first_mm2": 461.2,
+    "first_narrow": 30.89,
+    "min_area_layer": 64.43,
+    "centre": [
+     -11.0,
+     -41.9
+    ],
+    "plan_gap_min": 0.276,
+    "gap_at": [
+     3.0,
+     -19.0,
+     -55.52
+    ],
+    "contact_0gap_mm2": 0.82,
+    "contact_1gap_mm2": 325.8,
+    "contact_2gap_mm2": 8.08,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 4,
+    "foot_z": 0.0,
+    "top_z": 8.4,
+    "height": 8.4,
+    "vol_cm3": 3.003,
+    "first_mm2": 460.3,
+    "first_narrow": 30.89,
+    "min_area_layer": 63.99,
+    "centre": [
+     11.2,
+     42.0
+    ],
+    "plan_gap_min": 0.276,
+    "gap_at": [
+     3.0,
+     11.28,
+     39.24
+    ],
+    "contact_0gap_mm2": 0.78,
+    "contact_1gap_mm2": 324.3,
+    "contact_2gap_mm2": 8.16,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 5,
+    "foot_z": 0.0,
+    "top_z": 8.4,
+    "height": 8.4,
+    "vol_cm3": 3.003,
+    "first_mm2": 460.3,
+    "first_narrow": 30.89,
+    "min_area_layer": 63.99,
+    "centre": [
+     42.0,
+     11.2
+    ],
+    "plan_gap_min": 0.278,
+    "gap_at": [
+     3.6,
+     39.11,
+     13.88
+    ],
+    "contact_0gap_mm2": 0.84,
+    "contact_1gap_mm2": 324.3,
+    "contact_2gap_mm2": 8.01,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 6,
+    "foot_z": 0.0,
+    "top_z": 8.4,
+    "height": 8.4,
+    "vol_cm3": 2.996,
+    "first_mm2": 459.6,
+    "first_narrow": 30.89,
+    "min_area_layer": 63.76,
+    "centre": [
+     42.0,
+     -11.2
+    ],
+    "plan_gap_min": 0.278,
+    "gap_at": [
+     3.8,
+     39.24,
+     -14.05
+    ],
+    "contact_0gap_mm2": 0.88,
+    "contact_1gap_mm2": 323.9,
+    "contact_2gap_mm2": 7.98,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 7,
+    "foot_z": 0.0,
+    "top_z": 8.4,
+    "height": 8.4,
+    "vol_cm3": 2.989,
+    "first_mm2": 439.3,
+    "first_narrow": 30.89,
+    "min_area_layer": 63.76,
+    "centre": [
+     -11.2,
+     42.0
+    ],
+    "plan_gap_min": 0.276,
+    "gap_at": [
+     2.8,
+     -11.28,
+     39.24
+    ],
+    "contact_0gap_mm2": 0.83,
+    "contact_1gap_mm2": 324.7,
+    "contact_2gap_mm2": 7.99,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 8,
+    "foot_z": 0.0,
+    "top_z": 8.4,
+    "height": 8.4,
+    "vol_cm3": 2.755,
+    "first_mm2": 335.7,
+    "first_narrow": 30.89,
+    "min_area_layer": 62.03,
+    "centre": [
+     30.1,
+     30.6
+    ],
+    "plan_gap_min": 0.276,
+    "gap_at": [
+     3.0,
+     42.75,
+     40.65
+    ],
+    "contact_0gap_mm2": 0.78,
+    "contact_1gap_mm2": 318.2,
+    "contact_2gap_mm2": 8.14,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 9,
+    "foot_z": 0.0,
+    "top_z": 8.4,
+    "height": 8.4,
+    "vol_cm3": 2.751,
+    "first_mm2": 335.4,
+    "first_narrow": 30.89,
+    "min_area_layer": 62.1,
+    "centre": [
+     30.5,
+     -30.0
+    ],
+    "plan_gap_min": 0.277,
+    "gap_at": [
+     3.4,
+     43.0,
+     -40.9
+    ],
+    "contact_0gap_mm2": 0.8,
+    "contact_1gap_mm2": 319.6,
+    "contact_2gap_mm2": 8.11,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 10,
+    "foot_z": 0.0,
+    "top_z": 8.4,
+    "height": 8.4,
+    "vol_cm3": 2.747,
+    "first_mm2": 335.5,
+    "first_narrow": 30.89,
+    "min_area_layer": 61.08,
+    "centre": [
+     -30.2,
+     -30.2
+    ],
+    "plan_gap_min": 0.275,
+    "gap_at": [
+     3.0,
+     -42.75,
+     -40.65
+    ],
+    "contact_0gap_mm2": 0.82,
+    "contact_1gap_mm2": 317.3,
+    "contact_2gap_mm2": 7.95,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 11,
+    "foot_z": 0.0,
+    "top_z": 8.4,
+    "height": 8.4,
+    "vol_cm3": 2.746,
+    "first_mm2": 355.9,
+    "first_narrow": 30.89,
+    "min_area_layer": 62.1,
+    "centre": [
+     -30.9,
+     29.7
+    ],
+    "plan_gap_min": 0.276,
+    "gap_at": [
+     3.0,
+     -42.75,
+     40.65
+    ],
+    "contact_0gap_mm2": 0.82,
+    "contact_1gap_mm2": 314.5,
+    "contact_2gap_mm2": 7.98,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 12,
+    "foot_z": 0.0,
+    "top_z": 9.8,
+    "height": 9.8,
+    "vol_cm3": 0.089,
+    "first_mm2": 42.2,
+    "first_narrow": 6.89,
+    "min_area_layer": 4.54,
+    "centre": [
+     -23.3,
+     7.1
+    ],
+    "plan_gap_min": 0.302,
+    "gap_at": [
+     9.6,
+     -24.34,
+     7.44
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 4.5,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 13,
+    "foot_z": 0.0,
+    "top_z": 9.8,
+    "height": 9.8,
+    "vol_cm3": 0.089,
+    "first_mm2": 42.2,
+    "first_narrow": 6.89,
+    "min_area_layer": 4.54,
+    "centre": [
+     20.2,
+     13.6
+    ],
+    "plan_gap_min": 0.302,
+    "gap_at": [
+     9.2,
+     21.1,
+     14.23
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 4.5,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 14,
+    "foot_z": 0.0,
+    "top_z": 9.8,
+    "height": 9.8,
+    "vol_cm3": 0.089,
+    "first_mm2": 42.2,
+    "first_narrow": 6.89,
+    "min_area_layer": 4.54,
+    "centre": [
+     -21.2,
+     -11.9
+    ],
+    "plan_gap_min": 0.302,
+    "gap_at": [
+     8.8,
+     -21.93,
+     -12.24
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 4.5,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 15,
+    "foot_z": 0.0,
+    "top_z": 9.8,
+    "height": 9.8,
+    "vol_cm3": 0.089,
+    "first_mm2": 42.2,
+    "first_narrow": 6.89,
+    "min_area_layer": 4.54,
+    "centre": [
+     23.9,
+     -4.9
+    ],
+    "plan_gap_min": 0.302,
+    "gap_at": [
+     9.2,
+     24.92,
+     -5.15
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 4.5,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 16,
+    "foot_z": 0.0,
+    "top_z": 0.2,
+    "height": 0.2,
+    "vol_cm3": 0.03,
+    "first_mm2": 150.0,
+    "first_narrow": 16.0,
+    "min_area_layer": 149.98,
+    "centre": [
+     39.2,
+     32.9
+    ],
+    "plan_gap_min": 0.027,
+    "gap_at": [
+     0.0,
+     33.21,
+     33.01
+    ],
+    "contact_0gap_mm2": 4.4,
+    "contact_1gap_mm2": 0.0,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 17,
+    "foot_z": 0.0,
+    "top_z": 0.2,
+    "height": 0.2,
+    "vol_cm3": 0.03,
+    "first_mm2": 150.0,
+    "first_narrow": 16.0,
+    "min_area_layer": 149.98,
+    "centre": [
+     -29.4,
+     41.9
+    ],
+    "plan_gap_min": 0.027,
+    "gap_at": [
+     0.0,
+     -35.38,
+     41.84
+    ],
+    "contact_0gap_mm2": 4.39,
+    "contact_1gap_mm2": 0.0,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 18,
+    "foot_z": 0.0,
+    "top_z": 0.2,
+    "height": 0.2,
+    "vol_cm3": 0.03,
+    "first_mm2": 150.0,
+    "first_narrow": 16.0,
+    "min_area_layer": 149.98,
+    "centre": [
+     -36.2,
+     -36.2
+    ],
+    "plan_gap_min": 0.027,
+    "gap_at": [
+     0.0,
+     -30.19,
+     -36.1
+    ],
+    "contact_0gap_mm2": 4.39,
+    "contact_1gap_mm2": 0.0,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 19,
+    "foot_z": 0.0,
+    "top_z": 0.2,
+    "height": 0.2,
+    "vol_cm3": 0.03,
+    "first_mm2": 150.0,
+    "first_narrow": 16.0,
+    "min_area_layer": 149.98,
+    "centre": [
+     32.9,
+     -39.2
+    ],
+    "plan_gap_min": 0.027,
+    "gap_at": [
+     0.0,
+     26.9,
+     -39.32
+    ],
+    "contact_0gap_mm2": 4.4,
+    "contact_1gap_mm2": 0.0,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   }
+  ],
+  "part_first_layer_index": 0
+ },
+ {
+  "file": "19_M-T02_hat.stl",
+  "bodies": 2,
+  "part_first_mm2": 1413.3,
+  "part_size": [
+   51.7,
+   51.8,
+   5.0
+  ],
+  "part_zmin": 0.0,
+  "part_vol_cm3": 3.82,
+  "sups": [
+   {
+    "i": 0,
+    "foot_z": 0.0,
+    "top_z": 6.4,
+    "height": 6.4,
+    "vol_cm3": 0.879,
+    "first_mm2": 394.8,
+    "first_narrow": 26.95,
+    "min_area_layer": 32.12,
+    "centre": [
+     0.1,
+     -0.0
+    ],
+    "plan_gap_min": 0.293,
+    "gap_at": [
+     2.2,
+     0.55,
+     -0.39
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 122.7,
+    "contact_2gap_mm2": 0.02,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   }
+  ],
+  "part_first_layer_index": 0
+ },
+ {
+  "file": "20_M-FW02_fan-wheel.stl",
+  "bodies": 2,
+  "part_first_mm2": 4400.3,
+  "part_size": [
+   80.0,
+   80.0,
+   10.6
+  ],
+  "part_zmin": -0.0,
+  "part_vol_cm3": 9.84,
+  "sups": [
+   {
+    "i": 0,
+    "foot_z": 0.0,
+    "top_z": 9.4,
+    "height": 9.4,
+    "vol_cm3": 2.752,
+    "first_mm2": 318.9,
+    "first_narrow": 27.35,
+    "min_area_layer": 31.95,
+    "centre": [
+     0.1,
+     0.0
+    ],
+    "plan_gap_min": 0.294,
+    "gap_at": [
+     7.6,
+     3.72,
+     0.04
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 176.3,
+    "contact_2gap_mm2": 0.04,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   }
+  ],
+  "part_first_layer_index": 0
+ },
+ {
+  "file": "23_M-G01_head-base.stl",
+  "bodies": 6,
+  "part_first_mm2": 4661.4,
+  "part_size": [
+   80.0,
+   80.0,
+   16.1
+  ],
+  "part_zmin": 0.0,
+  "part_vol_cm3": 12.31,
+  "sups": [
+   {
+    "i": 0,
+    "foot_z": 10.4,
+    "top_z": 14.0,
+    "height": 3.6,
+    "vol_cm3": 0.014,
+    "first_mm2": 9.4,
+    "first_narrow": 2.0,
+    "min_area_layer": 1.25,
+    "centre": [
+     -0.0,
+     37.6
+    ],
+    "plan_gap_min": 1.046,
+    "gap_at": [
+     10.4,
+     0.0,
+     37.45
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 1.2,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 7.8
+   },
+   {
+    "i": 1,
+    "foot_z": 1.6,
+    "top_z": 4.6,
+    "height": 3.0,
+    "vol_cm3": 0.012,
+    "first_mm2": 13.1,
+    "first_narrow": 1.73,
+    "min_area_layer": 0.15,
+    "centre": [
+     22.2,
+     -31.3
+    ],
+    "plan_gap_min": 0.341,
+    "gap_at": [
+     1.6,
+     23.06,
+     -30.8
+    ],
+    "contact_0gap_mm2": 0.01,
+    "contact_1gap_mm2": 1.2,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 8.7
+   },
+   {
+    "i": 2,
+    "foot_z": 1.6,
+    "top_z": 4.6,
+    "height": 3.0,
+    "vol_cm3": 0.012,
+    "first_mm2": 13.1,
+    "first_narrow": 1.73,
+    "min_area_layer": 0.15,
+    "centre": [
+     -25.3,
+     -28.9
+    ],
+    "plan_gap_min": 0.34,
+    "gap_at": [
+     1.6,
+     -25.93,
+     -28.44
+    ],
+    "contact_0gap_mm2": 0.01,
+    "contact_1gap_mm2": 1.2,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 8.7
+   },
+   {
+    "i": 3,
+    "foot_z": 1.6,
+    "top_z": 4.6,
+    "height": 3.0,
+    "vol_cm3": 0.012,
+    "first_mm2": 13.1,
+    "first_narrow": 1.73,
+    "min_area_layer": 0.15,
+    "centre": [
+     -25.1,
+     29.1
+    ],
+    "plan_gap_min": 0.34,
+    "gap_at": [
+     1.6,
+     -25.77,
+     28.58
+    ],
+    "contact_0gap_mm2": 0.01,
+    "contact_1gap_mm2": 1.2,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 8.7
+   },
+   {
+    "i": 4,
+    "foot_z": 1.6,
+    "top_z": 4.6,
+    "height": 3.0,
+    "vol_cm3": 0.012,
+    "first_mm2": 13.1,
+    "first_narrow": 1.73,
+    "min_area_layer": 0.15,
+    "centre": [
+     22.4,
+     31.2
+    ],
+    "plan_gap_min": 0.343,
+    "gap_at": [
+     1.6,
+     23.06,
+     30.8
+    ],
+    "contact_0gap_mm2": 0.01,
+    "contact_1gap_mm2": 1.2,
+    "contact_2gap_mm2": 0.0,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 8.7
+   }
+  ],
+  "part_first_layer_index": 0
+ },
+ {
+  "file": "28_M-G02_head-cap.stl",
+  "bodies": 9,
+  "part_first_mm2": 4080.9,
+  "part_size": [
+   80.8,
+   80.4,
+   15.6
+  ],
+  "part_zmin": 0.0,
+  "part_vol_cm3": 9.36,
+  "sups": [
+   {
+    "i": 0,
+    "foot_z": 0.0,
+    "top_z": 2.6,
+    "height": 2.6,
+    "vol_cm3": 0.082,
+    "first_mm2": 112.9,
+    "first_narrow": 10.75,
+    "min_area_layer": 2.71,
+    "centre": [
+     37.2,
+     -0.2
+    ],
+    "plan_gap_min": 0.189,
+    "gap_at": [
+     1.8,
+     32.01,
+     -21.94
+    ],
+    "contact_0gap_mm2": 0.32,
+    "contact_1gap_mm2": 10.8,
+    "contact_2gap_mm2": 0.41,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 1,
+    "foot_z": 0.0,
+    "top_z": 2.6,
+    "height": 2.6,
+    "vol_cm3": 0.082,
+    "first_mm2": 112.9,
+    "first_narrow": 10.75,
+    "min_area_layer": 2.71,
+    "centre": [
+     -37.2,
+     -0.2
+    ],
+    "plan_gap_min": 0.188,
+    "gap_at": [
+     1.8,
+     -32.01,
+     -21.94
+    ],
+    "contact_0gap_mm2": 0.34,
+    "contact_1gap_mm2": 10.8,
+    "contact_2gap_mm2": 0.41,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 2,
+    "foot_z": 0.0,
+    "top_z": 2.6,
+    "height": 2.6,
+    "vol_cm3": 0.082,
+    "first_mm2": 112.9,
+    "first_narrow": 10.75,
+    "min_area_layer": 2.71,
+    "centre": [
+     0.0,
+     37.0
+    ],
+    "plan_gap_min": 0.188,
+    "gap_at": [
+     1.8,
+     -19.22,
+     33.39
+    ],
+    "contact_0gap_mm2": 0.34,
+    "contact_1gap_mm2": 10.7,
+    "contact_2gap_mm2": 0.43,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 3,
+    "foot_z": 0.0,
+    "top_z": 10.0,
+    "height": 10.0,
+    "vol_cm3": 0.062,
+    "first_mm2": 16.5,
+    "first_narrow": 2.3,
+    "min_area_layer": 2.75,
+    "centre": [
+     -0.0,
+     -41.1
+    ],
+    "plan_gap_min": 0.3,
+    "gap_at": [
+     6.8,
+     -1.55,
+     -41.0
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 2.6,
+    "contact_2gap_mm2": 0.15,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 4,
+    "foot_z": 5.2,
+    "top_z": 13.6,
+    "height": 8.4,
+    "vol_cm3": 0.028,
+    "first_mm2": 12.2,
+    "first_narrow": 1.95,
+    "min_area_layer": 0.0,
+    "centre": [
+     -24.9,
+     -29.1
+    ],
+    "plan_gap_min": 0.288,
+    "gap_at": [
+     10.8,
+     -27.4,
+     -26.89
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 1.2,
+    "contact_2gap_mm2": 0.53,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 8.2
+   },
+   {
+    "i": 5,
+    "foot_z": 5.2,
+    "top_z": 13.6,
+    "height": 8.4,
+    "vol_cm3": 0.028,
+    "first_mm2": 12.2,
+    "first_narrow": 1.95,
+    "min_area_layer": 0.0,
+    "centre": [
+     22.3,
+     -31.1
+    ],
+    "plan_gap_min": 0.288,
+    "gap_at": [
+     10.8,
+     25.13,
+     -29.04
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 1.2,
+    "contact_2gap_mm2": 0.53,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 8.2
+   },
+   {
+    "i": 6,
+    "foot_z": 5.2,
+    "top_z": 13.6,
+    "height": 8.4,
+    "vol_cm3": 0.028,
+    "first_mm2": 12.2,
+    "first_narrow": 1.95,
+    "min_area_layer": 0.0,
+    "centre": [
+     -25.2,
+     28.4
+    ],
+    "plan_gap_min": 0.288,
+    "gap_at": [
+     10.8,
+     -27.77,
+     26.1
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 1.2,
+    "contact_2gap_mm2": 0.53,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 8.2
+   },
+   {
+    "i": 7,
+    "foot_z": 5.2,
+    "top_z": 13.6,
+    "height": 8.4,
+    "vol_cm3": 0.028,
+    "first_mm2": 12.2,
+    "first_narrow": 1.95,
+    "min_area_layer": 0.0,
+    "centre": [
+     22.0,
+     31.0
+    ],
+    "plan_gap_min": 0.288,
+    "gap_at": [
+     10.8,
+     24.71,
+     29.0
+    ],
+    "contact_0gap_mm2": 0.0,
+    "contact_1gap_mm2": 1.2,
+    "contact_2gap_mm2": 0.53,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 8.2
+   }
+  ],
+  "part_first_layer_index": 0
+ },
+ {
+  "file": "04_M-D01_dome.stl",
+  "bodies": 7,
+  "part_first_mm2": 4212.6,
+  "part_size": [
+   288.2,
+   288.1,
+   70.0
+  ],
+  "part_zmin": 0.0,
+  "part_vol_cm3": 254.93,
+  "sups": [
+   {
+    "i": 0,
+    "foot_z": 0.0,
+    "top_z": 65.6,
+    "height": 65.6,
+    "vol_cm3": 15.615,
+    "first_mm2": 808.1,
+    "first_narrow": 46.27,
+    "min_area_layer": 16.86,
+    "centre": [
+     53.3,
+     -30.7
+    ],
+    "plan_gap_min": 0.543,
+    "gap_at": [
+     54.0,
+     61.08,
+     -29.6
+    ],
+    "contact_0gap_mm2": 0.36,
+    "contact_1gap_mm2": 365.9,
+    "contact_2gap_mm2": 243.63,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 1,
+    "foot_z": 0.0,
+    "top_z": 65.6,
+    "height": 65.6,
+    "vol_cm3": 15.615,
+    "first_mm2": 808.1,
+    "first_narrow": 46.27,
+    "min_area_layer": 16.86,
+    "centre": [
+     -53.3,
+     30.7
+    ],
+    "plan_gap_min": 0.543,
+    "gap_at": [
+     54.0,
+     -61.03,
+     29.7
+    ],
+    "contact_0gap_mm2": 0.36,
+    "contact_1gap_mm2": 366.7,
+    "contact_2gap_mm2": 242.8,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 2,
+    "foot_z": 0.0,
+    "top_z": 65.6,
+    "height": 65.6,
+    "vol_cm3": 15.615,
+    "first_mm2": 808.1,
+    "first_narrow": 46.27,
+    "min_area_layer": 16.86,
+    "centre": [
+     53.3,
+     30.7
+    ],
+    "plan_gap_min": 0.543,
+    "gap_at": [
+     54.0,
+     61.08,
+     29.6
+    ],
+    "contact_0gap_mm2": 0.36,
+    "contact_1gap_mm2": 365.9,
+    "contact_2gap_mm2": 243.63,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 3,
+    "foot_z": 0.0,
+    "top_z": 65.6,
+    "height": 65.6,
+    "vol_cm3": 15.615,
+    "first_mm2": 808.1,
+    "first_narrow": 46.27,
+    "min_area_layer": 16.86,
+    "centre": [
+     -53.3,
+     -30.7
+    ],
+    "plan_gap_min": 0.543,
+    "gap_at": [
+     54.0,
+     -61.08,
+     -29.6
+    ],
+    "contact_0gap_mm2": 0.36,
+    "contact_1gap_mm2": 366.7,
+    "contact_2gap_mm2": 242.79,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 4,
+    "foot_z": 0.0,
+    "top_z": 65.6,
+    "height": 65.6,
+    "vol_cm3": 15.615,
+    "first_mm2": 808.1,
+    "first_narrow": 46.27,
+    "min_area_layer": 16.86,
+    "centre": [
+     -0.0,
+     61.5
+    ],
+    "plan_gap_min": 0.543,
+    "gap_at": [
+     54.0,
+     21.96,
+     57.09
+    ],
+    "contact_0gap_mm2": 0.36,
+    "contact_1gap_mm2": 366.7,
+    "contact_2gap_mm2": 242.8,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   },
+   {
+    "i": 5,
+    "foot_z": 0.0,
+    "top_z": 65.6,
+    "height": 65.6,
+    "vol_cm3": 15.615,
+    "first_mm2": 808.1,
+    "first_narrow": 46.27,
+    "min_area_layer": 16.86,
+    "centre": [
+     -0.0,
+     -61.5
+    ],
+    "plan_gap_min": 0.543,
+    "gap_at": [
+     54.0,
+     -24.65,
+     -63.21
+    ],
+    "contact_0gap_mm2": 0.36,
+    "contact_1gap_mm2": 366.7,
+    "contact_2gap_mm2": 242.8,
+    "foot_on_part_0gap_mm2": 0.0,
+    "foot_on_part_1gap_mm2": 0.0
+   }
+  ],
+  "part_first_layer_index": 0
+ }
+]
