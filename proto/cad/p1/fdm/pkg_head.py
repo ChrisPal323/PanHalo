@@ -5,6 +5,8 @@ M-G06 light tray, M-G07 USB cover, M-G08 window segments, M-G09 latch bolt; M-S0
     python3 fdm/pkg_head.py --only M-G05,M-G09    only these parts
     python3 fdm/pkg_head.py --fast                slicer off (while iterating)
     python3 fdm/pkg_head.py --no-checks           skip the check rows (fits, sweep, strain)
+    python3 fdm/pkg_head.py --only M-G02 --keep   these parts (slicer on); the other parts' table rows and report lines of the last
+                                                  run are kept (their STL and BREP files are not touched); check rows need a full run
 
 Built from the r4 builders of puck_head.py (r4 parameters overridden in this process only, see OVERRIDES) and then cut, added
 or replaced here. Frame: the r4 lid frame (z up, angles counter-clockwise from +x, +y = USB side). Hand-over:
@@ -308,7 +310,7 @@ def part_base():
     return FdmPart("M-G01", "head-base", 1, body, pb, ops, supports=sups, replaces=["M-G01", "M-S02"],
                    differs="Foot underside raised 0.5 to z 37.0 (flush with the floor: one flat bed face; 0.5 more finger room); floor spacers absorbed (solid bosses with "
                            "dia 3.5 passes, 0.8 higher in place of the silicone washers); the spring tongue redrawn 25 long x 12.5 tall x 0.9 standing in a slit through the floor, 0.35 into the bolt as printed "
-                           "(bends in the layers' plane); crush lands 0.05 into the pads (r4 0.15).",
+                           "(bends in the layers' plane); centring lands 0.02 short of the cap's pads (a gap, no interference: ruling 26; r4 0.15 into them).",
                    remove="Pull the four small fin combs out from under the four keys by their tabs (outward, pliers) and the comb out of the USB window (outward), then clean the faces they stood on.",
                    fasteners=[("91292A112", 4, "M3 x 8 through the bosses into the neck's inserts, with 93475A210 washers"),
                               ("94459A120", 4, "M2 heat-set inserts in the posts")],
@@ -372,16 +374,23 @@ def pocket_supports():
     return out
 
 
+SLOT_OFF = 0.32           # ruling 85: the slot combs' tops 0.32 under the lower lip along its 45 deg face (0.30 in plan + 0.02 for the facets)
+
+
 def slot_supports():
     """One comb per window slot. As printed (top face down) the slot's lower lip (z - r = 13.18, the window segment's seat) is a
     45 deg face, but it meets the outer chamfer in a ridge 23.5 mm long that starts in mid-air at print z 1.81, r 39.61 (printcheck
     without these combs: ledge 23.52 mm at print z 1.8 in all three slots). The comb stands on the BED outside the cap: radial fins
     0.5 thick at 1.5 pitch (a functional face: 1.5 pitch), r 38.55 (0.35 off the upper lip's edge r 38.20) to 40.8, from the bed to
     one layer (0.2 in z) under the lower lip; 0.30 clear of the slot's ends; toothed tops: teeth r 38.55-38.85 and 39.30-39.70 (the
-    ridge), 0.8 under the lip between them; tied by a strip on the bed with a tab. Assembled frame (bed = z 54.6)."""
+    ridge), 0.8 under the lip between them; tied by a strip on the bed with a tab. Assembled frame (bed = z 54.6).
+    Ruling 85 (A-print-4): the comb's top follows the 45 deg lip SLOT_OFF (0.32) under it, not 0.2: in every layer the comb then keeps
+    0.30 or more in plan from the lip and its chamfer (0.2 gave 0.188 and about 0.33 mm2 of lip directly on each comb, because a 45 deg
+    face 0.2 over a support touches it layer by layer); the ridge's first layer (print z 1.8) still lies over the outer tooth with
+    one empty layer under it."""
     out = []
     zt = R["cap_plate_z"][1]
-    lo = 13.18 + SUP["gap"]
+    lo = 13.18 + SLOT_OFF
     h = L["win_half_deg"]
     for g in PH.GROUPS:
         a0, a1 = g - h + degrees(0.55 / 38.55), g + h - degrees(0.55 / 38.55)     # fin's side face 0.30 off the slot's end at r 38.55
@@ -881,19 +890,62 @@ def append_rows(name="head"):
     return bad
 
 
+ORDER = ["M-G05", "M-G09", "M-G08", "M-G06", "M-G07", "M-G03", "M-G03b", "M-G01", "M-G02"]
+
+
+def keep_others(old_rows, old_lines, only):
+    """--keep with --only: run_package rewrote head_parts.json and head_report.txt for the parts run; put back the table rows and
+    printcheck / slicer lines of the other parts from the last run, in ORDER (as the cart and top packages do)."""
+    import json
+    jf = os.path.join(FOUT, "head_parts.json")
+    new = {r_["pn"]: r_ for r_ in json.load(open(jf))}
+    old = {r_["pn"]: r_ for r_ in old_rows}
+    rows = [new[pn] if pn in only else old[pn] for pn in ORDER if pn in new or pn in old]
+    json.dump(rows, open(jf, "w"), indent=1)
+    rep = os.path.join(FOUT, "head_report.txt")
+    newl = open(rep).read().split("\n")
+    blocks = {}
+    for src in (old_lines, newl):
+        cur = None
+        for ln in src:
+            pn = ln.split("_")[0] if ln and not ln.startswith(" ") else None
+            if pn in ORDER:
+                cur = pn if (src is newl or pn not in only) else None
+                if cur:
+                    blocks[cur] = [ln]
+            elif cur and ln.startswith("    "):
+                blocks[cur].append(ln)
+            else:
+                cur = None
+    out = []
+    for pn in ORDER:
+        out += blocks.get(pn, [])
+    bad = sum(1 for r_ in rows if not r_["ok"])
+    out.append("package head: %d parts, %d FAILED (%s run now; the others' lines and table rows kept from the last run)" % (len(rows), bad, ",".join(only)))
+    open(rep, "w").write("\n".join(out) + "\n")
+    print("\n".join(out))
+    return 1 if bad else 0
+
+
 def main(argv):
     only = None
     if "--only" in argv:
         only = argv[argv.index("--only") + 1].split(",")
     fast = "--fast" in argv
-    order = ["M-G05", "M-G09", "M-G08", "M-G06", "M-G07", "M-G03", "M-G03b", "M-G01", "M-G02"]
+    keep = "--keep" in argv and only is not None
+    if keep:
+        import json
+        old_rows = json.load(open(os.path.join(FOUT, "head_parts.json")))
+        old_lines = open(os.path.join(FOUT, "head_report.txt")).read().split("\n")
     parts = []
-    for pn in order:
+    for pn in ORDER:
         if pn in BUILDERS and (only is None or pn in only):
             t = time.time()
             parts.append(BUILDERS[pn]())
             print("built %s in %.0f s" % (pn, time.time() - t), flush=True)
     rc = run_package("head", parts, slicer=not fast)
+    if keep:
+        rc = keep_others(old_rows, old_lines, only)
     for p in parts:                                                   # parts with designed supports: a second picture from below
         if p.supports:
             try:

@@ -151,3 +151,4 @@
 - 22:12 P-head follow-up: FINISHED
 - 22:13 P-head follow-up 2: start; reading ruling 85, A-print-4, hand-over
 - 22:14 P-drum follow-up: lower drum: the 225 deg column's outer pocket ring r 4.1-4.6 (sector 8, 215-255 deg) was 0.146 from the stop block's corner (r 54.2, 221 deg); gap 166.5-178.0 deg about the column cut through it: supcheck ok, piece 0 now 0.296; next: texts (rulings 74, 77), --keep run with slicer, check rows
+- 22:19 P-head follow-up 2: cap's window-slot combs 0.32 under the lip (ruling 85): supcheck cap and base ok, printcheck ok (slicer off); option --keep added; next: base text, runs with the slicer, hand-over

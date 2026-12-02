@@ -407,7 +407,7 @@
   ],
   "volume_cm3": 9.35,
   "supports": 8,
-  "support_cm3": 0.42,
+  "support_cm3": 0.41,
   "replaces": [
    "M-G02"
   ],
@@ -418,16 +418,16 @@
   "notes": "Print on a smooth or textured sheet: the bed face is the seen top.",
   "ok": true,
   "faults": [],
-  "minutes": 74,
-  "filament_g": 11.93,
-  "slicer_support_mm": 1672.8,
-  "bridge_line_max": 0.0,
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
   "on_bed_mm2": 4435.9,
   "worst_bridge": 0.83,
   "worst_ledge": 0.6,
-  "on_gap_mm2": 54.8,
-  "thin_mm2": 128.22,
-  "fused_mm2": 71.42,
+  "on_gap_mm2": 56.9,
+  "thin_mm2": 124.38,
+  "fused_mm2": 49.78,
   "bodies": 9
  }
 ]
