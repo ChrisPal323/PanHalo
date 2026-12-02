@@ -24,3 +24,4 @@
 - 06:48 P-head model: FINISHED: 8 STL, package report 0 FAILED with slicer, 20 check rows 0 FAILED (fdm/out/head_report.txt), hand-over HANDOVER_head.md; open: supports standing on the part (base keys and brow, cap pockets) for the lead
 - 06:48 P-head check: started, reading definition and hand-over
 - 06:51 P-rim check: check written (0 BLOCKER, 7 MAJOR, 4 MINOR) in CHECK_rim.md; committing
+- 06:52 P-rim check: FINISHED
