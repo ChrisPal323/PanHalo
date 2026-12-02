@@ -177,6 +177,7 @@ def wheel_body():
     core = cq.Solid.extrudeLinear(bl_lo, [], V(0, 0, 5.0)).intersect(ring(w["lip_r"][0] + 0.05, w["lip_r"][1] + 0.5, w["lip_z"][1] - 0.2, 17.6))
     adds += [core.rotate(O, Z, i * 360.0 / w["blades"] + 5.0) for i in range(w["blades"])]
     adds += gussets()
+    adds.append(ring(w["lip_r"][0] + 0.3, w["r"], w["lip_z"][1] - 0.3, w["tip_shroud_z"][1]))   # shroud's inner face flat at z 14.6 (r4 a 0.2 cone)
     body = fuse_all(body, adds)
     cuts = [box(-50, 50, -50, 50, WHEEL_BED, 30.0)]                                             # back plate top at the bed face z 24.0
     cuts.append(cylinder(c["r_in"], c["floor"][1] - 0.01, WHEEL_BED + 1.0))                     # the cup's inside to the top
@@ -186,7 +187,7 @@ def wheel_body():
     return body
 
 
-GUSSET = (2.0, 4)       # reach at the shroud, steps of 0.5 x 0.5 (45 deg)
+GUSSET = (2.0, 0)       # (not used: a full web carries each shroud bay; the gussets alone left the bay's rim edges free)
 
 
 def gussets():
@@ -211,6 +212,31 @@ def gussets():
     return out
 
 
+def bay_webs(tz):
+    """A web in each of the eleven bays between the blades, under the shroud (in print the shroud is the ceiling and each bay's rim
+    is a free edge): it stands on the back plate's inner face with one empty layer (ruling 14) on a foot strip, fins 0.5 at 2.5,
+    toothed tops one layer under the shroud; it keeps 0.3 from the blades."""
+    import puck_fan
+    from shapely.geometry import Polygon
+    w = P["wheel"]
+    plate = tz - w["back_z"][0]                  # back plate's inner face in print (0.9)
+    roof = tz - w["tip_shroud_z"][1]             # shroud's inner face in print (9.4, flat)
+    z0, z1 = plate + LAYER, roof - LAYER
+    q = Polygon(puck_fan._blade_outline(w["beta"][1])).buffer(0.3, join_style=1).simplify(0.02)
+    pts = list(q.exterior.coords)[:-1]
+    out = []
+    for i in range(w["blades"]):
+        a = i * 360.0 / w["blades"] + 5.0
+        wire = cq.Wire.makePolygon([V(x, y, -1) for x, y in pts], close=True)
+        bl = cq.Solid.extrudeLinear(wire, [], V(0, 0, 30)).rotate(O, Z, a)
+        out.append(bl.mirror("XZ"))              # the print turn (x 180) mirrors y
+    env = cut_all(ring(w["lip_r"][0] + 0.3, w["r"] - 0.3, z0, z1), out)
+    web = grid_web(env.translate(V(0, 0, -z0)), 2.5, 2.5, (-42, 42), (-42, 42), ang=7.0).translate(V(0, 0, z0))
+    foot = env.intersect(box(-50, 50, -50, 50, z0, z0 + 0.6))
+    sols = solids_of(web.fuse(foot))
+    return sols
+
+
 def part_wheel():
     override_done()
     body = wheel_body()
@@ -224,6 +250,7 @@ def part_wheel():
     bar = box(-9.0, 9.0, -0.6, 0.6, 0.0, 3.0).intersect(env)
     web = web.fuse(bar)
     sups = solids_of(web)
+    sups += bay_webs(tz)
     return FdmPart("M-FW02", "fan-wheel", 1, body, pb, ops, supports=sups, replaces=["M-FW02", "M-FW03", "M-FW05"],
                    differs="One printed piece: wheel, hub and cup (the r4 cup M-FW03 and clamp ring M-FW05 are absorbed: M2 threads in a 1.5 flange "
                            "and a pressed dia 1.5 bore are not sound in PLA). Back plate 0.9 (top z 24.0); 45 deg gussets 2.0 at the shroud, "
@@ -256,8 +283,109 @@ def main(argv):
     return rc
 
 
+# ================================================================================================ M-T01 drum top
+TOP_BED = J["col"]["split_z"]            # 17.0: the column ends are the bed face
+RIB_N, RIB_W = 3, 0.8
+SECTORS = 12
+
+
+def top_body():
+    import puck_top
+    from bought import fasteners as F  # noqa: F401
+    body, _ = puck_top.build_top()
+    r_open = P["hat_skin_hole"][0] / 2                                   # 26.2
+    rf, (zf0, zf1) = P["hat_flange"]                                     # 25.9, 25.5..27.0
+    cuts, adds = [], []
+    # the r4 ribs and key in the opening are replaced (PLA crush ribs, key with a 45 deg underside)
+    cuts.append(ring(r_open - 1.2, r_open + 0.01, zf0 - 1.0, zf1 - 0.01))
+    body = cut_all(body, cuts)
+    cuts = []
+    zr0 = 25.56                                                          # relief face = the opening's lower edge
+    tip = rf - CRUSH                                                     # rib tip r 25.75: 0.15 into the hat flange
+    lead = (r_open - tip) / tan(radians(30.0))                           # 30 deg lead-in from below
+    for a in (0.0, 120.0, 240.0):
+        w = cq.Wire.makePolygon([V(r_open + 0.05, 0, zr0), V(r_open + 0.05, 0, zf1), V(tip, 0, zf1), V(tip, 0, zr0 + lead), V(r_open - 0.01, 0, zr0)], close=True)
+        rib = cq.Solid.extrudeLinear(w, [], V(0, RIB_W, 0)).translate(V(0, -RIB_W / 2, 0)).rotate(O, Z, a)
+        adds.append(rib)
+    kw, kp, ka = P["hat_key"]                                            # key 3.0 wide, 1.0 proud, at 180 deg; 45 deg underside
+    w = cq.Wire.makePolygon([V(r_open + 0.05, 0, zr0), V(r_open + 0.05, 0, zf1), V(r_open - kp, 0, zf1), V(r_open - kp, 0, zr0 + kp)], close=True)
+    adds.append(cq.Solid.extrudeLinear(w, [], V(0, kw, 0)).translate(V(0, -kw / 2, 0)).rotate(O, Z, ka))
+    # pilasters raised to 0.2 under the fan board (hard stop where the sponge pads were)
+    angs, dl, (pr0, pr1), (pz0, pz1), _ = P["pilasters"]
+    for a in angs:
+        adds.append(sector(pr0, pr1 + 0.05, pz1 - 0.05, PIL_TOP, a, dl))
+    # the hollow over the seam lip (r 55.87 to 59.0) filled: no closed pocket to support
+    rfl = P["seam_floor_r"]
+    fill = Profile("fill").pt(rfl, 21.3).pt(59.05, 23.25).pt(59.05, 25.2).pt(rfl, 25.2).revolve()
+    adds.append(fill)
+    body = fuse_all(body, adds)
+    # M3 inserts: dia 4.1 x 5.8 with a 0.5 x 45 lead-in, in the four column ends and the neck's four blocks
+    c = J["col"]
+    for ang in c["angles"]:
+        x, y = polar_xy(c["r"], ang)
+        cuts.append(cylinder(INS_D / 2, TOP_BED - 0.5, TOP_BED + INS_DEPTH, x, y))
+        cuts.append(cq.Solid.makeCone(INS_D / 2 + 0.5 + 0.5, INS_D / 2, 1.0, V(x, y, TOP_BED - 0.5), Z))
+    zt = J["neck"]["top_z"]
+    for x, y in P["collar_nuts"][0]:
+        cuts.append(cylinder(INS_D / 2, zt - INS_DEPTH, zt + 0.5, x, y))
+        cuts.append(cq.Solid.makeCone(INS_D / 2, INS_D / 2 + 1.0, 1.0, V(x, y, zt - 0.5), Z))
+    return cut_all(body, cuts)
+
+
+def top_under(r):
+    """Underside of the drum top in print coordinates (z - 17.0) at radius r (between the opening and the lip)."""
+    R, K30 = P["drum_r"], tan(radians(P["seam_deg"]))
+    zu = P["seam_face_z"][1]
+    rfl = P["seam_floor_r"]
+    if r < 40.8:
+        z = 25.56
+    elif r < rfl:
+        z = skin_under(r)
+    else:
+        z = zu - (R - r) * K30
+    return z - TOP_BED
+
+
 def part_top():
-    raise NotImplementedError
+    override_done()
+    body = top_body()
+    pb, ops = place(body, [], centre=False)
+    c = J["col"]
+    r_in, r_out = P["hat_skin_hole"][0] / 2 + 0.3, 61.2
+    env = stair_env(top_under, r_in, r_out)
+    keep = [cylinder(c["head_d"] / 2 + 0.3, -1, 30, *polar_xy(c["r"], a)) for a in c["angles"]]
+    env = cut_all(env, keep)
+    web = grid_web(env, 2.5, 2.5, (-62, 62), (-62, 62), ang=15.0)
+    sups = []
+    for k in range(SECTORS):
+        a0 = 360.0 / SECTORS * k
+        reg = sector(0, 70, -1, 30, a0 + 15.0, 360.0 / SECTORS - 2 * math.degrees(0.2 / 30.0))   # gap 0.4 at r 30 between pieces
+        piece = web.intersect(reg)
+        edges = []
+        for s_ in (-1, 1):                                               # an edge fin along each cut, 0.45 inside it, so the cut is no corridor
+            aa = a0 + 15.0 + s_ * (180.0 / SECTORS)
+            e = box(r_in - 1, r_out + 1, -0.25, 0.25, -0.01, 30).translate(V(0, -s_ * 0.6, 0)).rotate(O, Z, aa)
+            edges.append(e.intersect(env).intersect(reg))
+        grip = box(30.0, 45.0, -0.6, 0.6, 0.0, 3.0).rotate(O, Z, a0 + 15.0).intersect(env)
+        pc = fuse_all(piece, [x for x in edges if x.Volume() > 0.01] + [grip])
+        sups += solids_of(pc)
+    # pilasters: a small comb under each (their undersides are the hat's stop: fins 1.5 pitch)
+    angs, dl, (pr0, pr1), (pz0, pz1), _ = P["pilasters"]
+    for a in angs:
+        envp = sector(pr0, P["hat_skin_hole"][0] / 2 - 0.3, 0.0, pz0 - TOP_BED - 0.2, a, dl)
+        cmb = grid_web(envp, 1.5, 1.5, (-30, 30), (-30, 30), ang=a)
+        foot = sector(pr0 - 5.0, P["hat_skin_hole"][0] / 2 - 0.3, 0.0, 0.6, a, dl)
+        sups += solids_of(fuse_all(cmb, [foot]))
+    return FdmPart("M-T01", "drum-top", 1, body, pb, ops, supports=sups, replaces=["M-T01", "BP-42"],
+                   differs="PLA, printed right way up on its four column ends (the crown, neck and LOCK are top layers). The hollow over the seam "
+                           "lip (r 55.9-59.0) is filled; M3 insert holes dia 4.1 x 5.8 with lead-ins; neck blocks reach down to z 30.0; three PLA "
+                           "crush ribs (0.15) and a key with a 45 deg underside in the opening; pilasters raised to z 30.3 as the hard stop where "
+                           "the sponge pads were (pads left out).",
+                   remove="Lift the part off the bed, turn it over, and lift each of the twelve web sectors out by its grip bar (flat pliers); "
+                          "then the four small combs under the pilasters.",
+                   fasteners=[("BP-70 94459A130 M3 heat-set insert (BUILD.md 5g)", 8, "4 in the column ends, 4 in the neck top, flush")],
+                   notes="Held on the bed by the four column ends (small: clean bed, glue stick); the web stands on the bed beside them. "
+                         "Set the eight inserts with the soldering iron, flush, after the web is out.")
 
 
 def checks(parts):

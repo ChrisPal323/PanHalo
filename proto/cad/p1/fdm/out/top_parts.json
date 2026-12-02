@@ -1,57 +1,60 @@
 [
  {
-  "pn": "M-T02",
-  "name": "hat",
+  "pn": "M-FW02",
+  "name": "fan-wheel",
   "qty": 1,
-  "stl": "fdm/out/stl/M-T02_hat.stl",
-  "brep": "fdm/out/brep/M-T02_hat.brep",
+  "stl": "fdm/out/stl/M-FW02_fan-wheel.stl",
+  "brep": "fdm/out/brep/M-FW02_fan-wheel.brep",
   "ops": [
+   [
+    "x",
+    180
+   ],
    [
     "t",
     0.0,
     0.0,
-    -25.5
+    24.000000000000004
    ]
   ],
   "size": [
-   51.7,
-   51.8,
-   5.0
+   80.2,
+   80.2,
+   10.7
   ],
-  "volume_cm3": 3.82,
+  "volume_cm3": 12.83,
   "supports": 1,
-  "support_cm3": 0.88,
+  "support_cm3": 2.42,
   "replaces": [
-   "M-T02"
+   "M-FW02",
+   "M-FW03",
+   "M-FW05"
   ],
-  "differs": "PLA, flange down on the bed; motor screw passes dia 2.5, the fan board's three M3 x 5 cut their thread in dia 2.7 holes through the posts; post tops 30.5 (r4 30.6, on the 0.2 grid); no thermal pad (the board's copper is 0.25 over the boss).",
-  "remove": "Push the web out of the motor pocket by pressing the round tab in the centre hole from the top.",
+  "differs": "One printed piece: wheel, hub and cup (the r4 cup M-FW03 and clamp ring M-FW05 are absorbed: M2 threads in a 1.5 flange and a pressed dia 1.5 bore are not sound in PLA). Back plate 0.9 (top z 24.0); 45 deg gussets 2.0 at the shroud, blades run in to the lip; bore dia 2.1, the two countersunk M2 screws centre it.",
+  "remove": "Pull the small web out of the cup by its middle bar with flat pliers.",
   "settings": {},
   "fasteners": [
    [
-    "BP-59 M2 x 4 countersunk (BUILD.md)",
-    4,
-    "motor to the hat, heads flush in the countersinks"
-   ],
-   [
-    "BP-16 92095A177 M3 x 5 + washer 93475A210",
-    3,
-    "fan board onto the posts: they cut their thread in dia 2.7"
+    "BP-59 M2 x 3 countersunk (BUILD.md)",
+    2,
+    "through the cup floor into the motor's bell face"
    ]
   ],
-  "notes": "PLA softens at 55 C: ten minutes at the highest fan speed at most, then let the motor cool. Fan board screws: until the head sits, then one eighth of a turn; motor screws: until the head sits, then stop.",
-  "ok": true,
-  "faults": [],
+  "notes": "Spins at several thousand rpm: print with the standard settings, check it runs true before the lid is closed; ten minutes at the highest speed at most (PLA near the motor).",
+  "ok": false,
+  "faults": [
+   "printcheck: 63 ledge place(s) over the limit (z 7.40 to 9.60); worst mm 4.88 at z 9.40, x 39.2, y 7.8"
+  ],
   "minutes": null,
   "filament_g": null,
   "slicer_support_mm": null,
   "bridge_line_max": null,
-  "on_bed_mm2": 1808.1,
-  "worst_bridge": 1.54,
-  "worst_ledge": 0.3,
-  "on_gap_mm2": 274.7,
-  "thin_mm2": 10.3,
-  "fused_mm2": 37.99,
+  "on_bed_mm2": 4686.9,
+  "worst_bridge": 2.49,
+  "worst_ledge": 4.88,
+  "on_gap_mm2": 267.1,
+  "thin_mm2": 26.91,
+  "fused_mm2": 126.34,
   "bodies": 2
  }
 ]
