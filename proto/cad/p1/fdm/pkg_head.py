@@ -56,6 +56,8 @@ _ov(L, "tray_wall_r", (34.40, 35.30), "tray hoop r 34.50 -> 34.40 (0.90 wall)")
 _ov(L, "shell_clear", 0.30, "USB shroud: channel and window 0.30 round the socket's shell (r4 0.15)")
 _ov(L, "brow_z0", 51.19, "USB shroud brow 50.95 -> 51.19 (0.29 over the socket's shell, was 0.05)")
 _ov(L, "brow_leadin", 0.05, "brow lead-in 0.3 -> 0.05 (the 0.30 gap is the lead-in; the bevel left a one-sided ledge)")
+_ov(R, "btn_hole_r", (11.6, 11.6), "button hole: straight r 11.6 (the cone of the TPU button gone), 45 deg seat chamfer under it")
+_ov(R, "latch_slot", (5.3, 38.9, 50.1), "cap's bolt slot open at its bottom (floor 40.2 -> through): the floor would print as a one-sided ledge; the slot's flanks are the stop")
 _ov(PH.H, "bosses", (8.0, 3.8, RULES["hole_M3_clear"]), "floor bosses (8.0, 3.0, hole 5.2) -> (8.0, 3.8, hole 3.5): M-S02 spacers and silicone washers absorbed")
 
 ROWS = []          # (id, what, value, limit, ok)
@@ -249,7 +251,120 @@ def part_base():
                    notes="Heat-set the four M2 inserts flush in the posts before anything else. Put the bolt in from above (pushing the tongue back) before the board.")
 
 
-BUILDERS = {"M-G05": part_plate, "M-G09": part_bolt, "M-G08": part_segments, "M-G06": part_tray, "M-G01": part_base}
+# =========================================================================================== M-G02 head cap
+BTN_SEAT = 65.9          # r + z of the 45 deg seat under the button hole: from (11.6, 54.3) to (12.3, 53.6)
+USB = dict(w=13.2, h=7.3, zc=L["port_open"][2])
+
+
+def usb_cuts_fdm():
+    """The cap's USB opening for the rigid plug: the plain 13.2 x 7.3 stadium through the wall and the r4 bore relief (no strap notch,
+    no anchor recess, no counterbore: there is no TPU cover)."""
+    from puck_lib import stadium_y
+    cuts = [stadium_y(USB["w"], USB["h"], 30.0, 42.0, USB["zc"])]
+    ur, ua0, ua1, uz0, uz1 = R["usb_relief"]
+    cuts.append(PH.sec(R["cap_wall_r"][0] - 0.2, ur, uz0 - 0.1, uz1, ua0, ua1))
+    return cuts
+
+
+def pocket_supports():
+    """One support in each of the four pockets (as printed, top face down, the 20 deg coned lip hangs over the pocket): radial fins
+    0.5 thick at 1.5 pitch standing on the pocket's roof (z 49.5, not a contact face: 0.5 over the key) to 0.2 off the lip's face,
+    r 37.60 to 38.90 (0.30 off the pocket's back wall), 0.30 clear of the closed end, tied by a strip on the roof that sticks 0.5 out
+    of the pocket's open side (the grip). Assembled frame."""
+    out = []
+    zr = R["pocket_z"][1]
+    rb = R["pocket_r"] - 0.30
+    for K in R["key_deg"]:
+        a0 = K - PH.PD + degrees(0.30 / 38.5)
+        a1 = K + PH.TURN - PH.PD - degrees(0.30 / 38.5)
+        n = max(2, int((a1 - a0) / degrees(1.5 / 38.2)) + 1)
+        fins = [box(37.60, rb, -0.25, 0.25, 38.0, zr).rotate(O, Z, a0 + 0.4 + (a1 - a0 - 0.8) * i / (n - 1.0)) for i in range(n)]
+        strip = PH.sec(37.10, rb, zr - 0.4, zr, a0, a1)
+        s = fuse_all(strip, fins)
+        below = PH.loft_rz(lambda a, K=K: [(37.0, 30.0), (45.0, 30.0), (45.0, PH.z_lip(45.0, a, K) + 0.2), (37.0, PH.z_lip(37.0, a, K) + 0.2)], a0 - 2.0, a1 + 2.0, n=9)
+        s = s.cut(below)
+        if len(s.Solids()) > 1:
+            s = fuse_all(s.Solids()[0], s.Solids()[1:])
+        out.append(s)
+    return out
+
+
+def slot_supports():
+    """One comb per window slot, standing on the bed OUTSIDE the cap (as printed the slot's lower lip hangs over the slot): radial fins
+    0.5 thick at 1.5 pitch (the lower lip carries the window segment), r 38.55 (0.35 off the upper lip's edge) to 40.8, from the bed to
+    0.2 off the lower lip's face, 0.30 clear of the slot's ends, tied by a strip on the bed with a tab. Assembled frame (bed = z 54.6)."""
+    out = []
+    zt = R["cap_plate_z"][1]
+    lo = 13.18 + 0.2
+    h = L["win_half_deg"]
+    for g in PH.GROUPS:
+        a0, a1 = g - h + degrees(0.30 / 39.0), g + h - degrees(0.30 / 39.0)
+        n = int((a1 - a0) / degrees(1.5 / 39.0)) + 1
+        fins = [box(38.55, 40.8, -0.25, 0.25, 50.0, zt).rotate(O, Z, a0 + (a1 - a0) * i / (n - 1.0)) for i in range(n)]
+        band = PH.rev([(38.0, 38.0 + lo), (41.0, 41.0 + lo), (41.0, zt), (38.0, zt)], a0 - 0.5, a1 + 0.5)
+        strip = PH.sec(38.55, 40.8, zt - 0.4, zt, a0, a1)
+        tab = PH.sec(40.7, 42.5, zt - 0.4, zt, g - 2.0, g + 2.0)
+        s = fuse_all(strip, fins + [tab]).intersect(fuse_all(band, [tab]))
+        if len(s.Solids()) > 1:
+            s = fuse_all(s.Solids()[0], s.Solids()[1:])
+        out.append(s)
+    return out
+
+
+def usb_support():
+    """A comb in the USB opening (as printed, top face down, the opening's lower edge is its roof): fins 0.5 thick at 1.5 pitch across
+    the opening, each standing on the bed outside the cap (y 40.7-41.7) and reaching in at 45 deg to 0.2 under the edge, 0.3 off the
+    round ends, tied by a strip on the bed with a tab. Assembled frame (bed = z 54.6)."""
+    from puck_lib import stadium_y
+    w, hh, zc = USB["w"], USB["h"], USB["zc"]
+    zt = R["cap_plate_z"][1]
+    rr = (hh - 0.4) / 2.0
+    xc = (w - 0.6) / 2.0 - rr
+    region = stadium_y(w - 0.6, hh - 0.4, 30.0, 40.75, zc).fuse(box(-xc - rr, xc + rr, 40.6, 42.0, 30.0, zt))
+    fins = []
+    x = -(xc + rr) + 0.35
+    while x <= xc + rr - 0.35 + 1e-6:
+        dx = max(0.0, abs(x) - xc) + 0.25
+        zl = zc - sqrt(max(rr * rr - dx * dx, 0.0)) if dx < rr else zc
+        pts = [(38.6, zl - 1.0), (41.7, zl - 1.0), (41.7, zt), (40.7, zt), (40.7, zl + 2.9), (38.6, zl + 0.8)]
+        f = cq.Workplane("YZ").polyline(pts).close().extrude(0.5).val().translate(V(x - 0.25, 0, 0))
+        fins.append(f.intersect(region))
+        x += 1.5
+    strip = box(-(xc + rr) + 0.1, xc + rr - 0.1, 40.7, 41.7, zt - 0.4, zt)
+    tab = box(-1.5, 1.5, 41.6, 43.0, zt - 0.4, zt)
+    s = fuse_all(strip, fins + [tab])
+    if len(s.Solids()) > 1:
+        s = fuse_all(s.Solids()[0], s.Solids()[1:])
+    return s
+
+
+def build_cap_fdm():
+    keep = PH.usb_cuts
+    PH.usb_cuts = usb_cuts_fdm
+    try:
+        cap, _ = PH.build_cap()
+    finally:
+        PH.usb_cuts = keep
+    zp0 = R["cap_plate_z"][0]
+    seat = cq.Solid.makeCone(BTN_SEAT - zp0 + 0.01, BTN_SEAT - 54.3, 54.3 - zp0 + 0.01, V(0, 0, zp0 - 0.01), Z)
+    return cap.cut(seat)
+
+
+def part_cap():
+    body = build_cap_fdm()
+    sup_asm = pocket_supports() + slot_supports() + [usb_support()]
+    sup_asm = [x.cut(body) for x in sup_asm]
+    pb, ops = place(body, [("x", 180)])
+    from fdm.tools import apply_ops
+    sups = [apply_ops(s, ops) for s in sup_asm]
+    return FdmPart("M-G02", "head-cap", 1, body, pb, ops, supports=sups, replaces=["M-G02"],
+                   differs="Black PLA, printed top face down; the button hole is straight r 11.6 with a 45 deg seat under it for the rigid button; the USB opening is the "
+                           "plain 13.2 x 7.3 stadium (no strap notch, anchor recess or counterbore: rigid plug); the bolt slot's floor 0.3 lower (it prints as a bridge).",
+                   remove="Pull the four fin combs out of the four pockets by their strips (inward, flat pliers), the three combs out of the window slots and the one out of the USB opening by their tabs (outward); do not scrape the lip faces.",
+                   notes="Print on a smooth or textured sheet: the bed face is the seen top.")
+
+
+BUILDERS = {"M-G05": part_plate, "M-G09": part_bolt, "M-G08": part_segments, "M-G06": part_tray, "M-G01": part_base, "M-G02": part_cap}
 
 
 # =========================================================================================== check rows
