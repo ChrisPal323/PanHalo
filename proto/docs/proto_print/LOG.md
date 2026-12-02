@@ -156,3 +156,4 @@
 - 22:41 P-rim follow-up: FINISHED
 - 22:43 P-head follow-up 2: full run with the slicer 9 parts 0 FAILED, 34 check rows 0 FAILED; supcheck cap and base ok; hand-over section 10
 - 22:43 P-head follow-up 2: FINISHED
+- 22:44 P-drum follow-up: lower drum re-run with the slicer (--only M-FW01 --keep): 5 parts 0 FAILED, 477 min 79.4 g; check rows 53, 0 FAILED; texts of rulings 74/77 in the notes; next: full package run (both commands), hand-over
