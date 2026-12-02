@@ -1,10 +1,9 @@
 M-F05_screw-caps             ok      x4    7.0 x   6.7 x   1.4    0.03 cm3  supports 0 (0.00 cm3)  bed    29 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.7  fused   0.4  print 0 min, 0.03 g, slicer support wish 0 mm, longest bridge line 0.0 mm
 M-F04_plunger-plugs          ok      x3    5.2 x   5.2 x   2.2    0.03 cm3  supports 0 (0.00 cm3)  bed    21 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.1  print 1 min, 0.04 g, slicer support wish 0 mm, longest bridge line 0.0 mm
-M-F01_inlet-guard            ok      x1   72.8 x  72.8 x   1.7    1.17 cm3  supports 0 (0.00 cm3)  bed  1878 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   7.7  print 16 min, 1.55 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+M-F01_inlet-guard            ok      x1   72.8 x  72.8 x   1.7    1.17 cm3  supports 0 (0.00 cm3)  bed  1878 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   7.8  print 16 min, 1.55 g, slicer support wish 0 mm, longest bridge line 0.0 mm
 M-F02_pilot-sleeve           ok      x1   79.5 x  79.5 x   8.2    3.66 cm3  supports 0 (0.00 cm3)  bed   140 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.2  print 20 min, 4.57 g, slicer support wish 0 mm, longest bridge line 0.0 mm
-M-FW01_lower-drum            FAILED  x1  123.0 x 123.0 x  18.0   36.41 cm3  supports 15 (28.34 cm3)  bed  3783 mm2  bridge  4.6  ledge 0.75  on-gap  4214 mm2  thin 109.1  fused 667.1  print 458 min, 77.84 g, slicer support wish 7321.8 mm, longest bridge line 14.7 mm
-    FAULT: printcheck: 1 ledge place(s) over the limit (z 13.00 to 13.00); worst mm 0.75 at z 13.00, x 34.7, y -37.5
-package drum: 5 parts, 1 FAILED
+M-FW01_lower-drum            ok      x1  123.0 x 123.0 x  18.0   36.41 cm3  supports 15 (29.32 cm3)  bed  3877 mm2  bridge  4.6  ledge 0.60  on-gap  4290 mm2  thin 109.3  fused 1022.1  print 476 min, 79.4 g, slicer support wish 7563.6 mm, longest bridge line 14.7 mm
+package drum: 5 parts, 0 FAILED
 
 own check rows (package drum, measured on the solids; r4 hub = master)
 D-COL1     ok     column pocket radius at z 10.8 (measured, 40 deg column)                                     3.500          limit 3.50

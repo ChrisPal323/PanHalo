@@ -1,6 +1,6 @@
 # Hand-over: package "drum" (printed test version)
 
-Module: `proto/cad/p1/fdm/pkg_drum.py`. Two commands (ruling 38; the web's 15 pieces and the slicer take about 45 min):
+Module: `proto/cad/p1/fdm/pkg_drum.py`. Two commands (ruling 38; command 1 took 10 min with the lead's faster printcheck of 11:35, before that up to 50 min):
 `bash -c "ulimit -v 4500000; timeout 4500 python3 fdm/pkg_drum.py --nochecks"` (parts, files, pictures, printcheck, slicer), then
 `bash -c "ulimit -v 4500000; timeout 900 python3 fdm/pkg_drum.py --checksonly"` (the own check rows "D-...", appended to
 `fdm/out/drum_report.txt`). While iterating: `--only M-XXX`, `--fast` (no slicer).
@@ -122,7 +122,20 @@ not cool).
    by pushing on its flange edge through the inlet (not on the guard).
 
 ## Results of the last run (`python3 fdm/pkg_drum.py`, slicer on)
-RESULTS_TABLE
+Run on 2 December, 11:34 (command 1, slicer on): **package drum: 5 parts, 0 FAILED**; command 2: **own check rows: 53 rows, 0 FAILED**
+(both in `fdm/out/drum_report.txt`).
+
+| Part | Size as printed | PLA | Support | Print (slicer) | printcheck / slicer |
+|---|---|---|---|---|---|
+| M-FW01 lower drum | 123.0 x 123.0 x 18.0 | 36.4 cm3 | 29.3 cm3 in 15 pieces (12 sectors 1.3 to 3.4 cm3, 3 foot pieces 0.09 to 0.14 cm3) | 476 min, 79.4 g with the web | worst bridge 4.6, worst ledge 0.60, on-gap 4290 mm2; longest bridge line 14.7 (limit 15) |
+| M-F02 pilot sleeve | 79.5 x 79.5 x 8.2 | 3.7 cm3 | none (brim 5) | 20 min, 4.6 g | ok; slicer support wish 0 |
+| M-F01 inlet guard | 72.8 x 72.8 x 1.7 | 1.2 cm3 | none | 16 min, 1.6 g | ok; slicer support wish 0 |
+| M-F04 plug (x3) | 5.2 x 5.2 x 2.2 | 0.03 cm3 | none | 1 min | ok |
+| M-F05 cap (x4) | 7.0 x 6.7 x 1.4 | 0.03 cm3 | none | under 1 min | ok |
+
+Pictures looked at: `fdm/out/png/M-FW01_lower-drum.png`, `M-FW01_lower-drum_below.png` (the 12 sectors with their tabs, the pocket
+and boss rings), `M-F01_inlet-guard.png`, `M-F02_pilot-sleeve.png`, `M-F05_screw-caps.png`. The foot pieces are hidden in the lug
+channels in the picture from below (not drawn separately).
 
 ## Not checked / open for the lead
 1. **Air beside and above the sleeve (ruling 30, C-drum-6): for the lead to rule.** The guard is within 5 % (98.8 %). For the space

@@ -1,7 +1,7 @@
 """Printed test version of P1, package "drum": M-FW01 lower drum, M-F02 pilot sleeve, M-F01 inlet guard, M-F04 plunger plugs,
 M-F05 screw caps; M-S01 column sleeves are absorbed into the lower drum's columns (solid PLA, dia 3.5 screw passes).
 
-    python3 fdm/pkg_drum.py --nochecks        (1) the parts, files, printcheck and slicer: about 45 min
+    python3 fdm/pkg_drum.py --nochecks        (1) the parts, files, printcheck and slicer: about 10 min
     python3 fdm/pkg_drum.py --checksonly      (2) the own check rows, appended to fdm/out/drum_report.txt: about 5 min (ruling 38)
     python3 fdm/pkg_drum.py [--only M-F05,M-F01] [--fast] [--nochecks]
 
@@ -450,9 +450,6 @@ def drum_support(pb, only_upper=False):
         zt = first(smp).reshape(len(rs), 9).min(axis=1)
         for r_, z in zip(rs, zt):
             h = fl(z) if z < 50 else -1.0
-            cx_, cy_ = polar_xy(r_ + 0.6, ang)
-            if min(math.hypot(cx_ - x_, cy_ - y_) for x_, y_ in col_xy()) < 4.0:
-                continue                             # not through a column pocket: its own rings carry the screw-head seat
             if h >= 0.4:
                 fins[k].append(t_bar(r_, min(r_ + 1.2, r1), 0.0, h, ang))
     # ---- tabs in the open centre
@@ -464,7 +461,8 @@ def drum_support(pb, only_upper=False):
         h = min(TAB[2], fl(zt) if zt < 50 else TAB[2])
         fins[k].append(box(TAB[0], RING_R[0], -TAB[1] / 2, TAB[1] / 2, 0.0, h).rotate(O, Z, ang))
     # ---- local rings under each boss and in each column pocket, tied by a bar (they join their sector)
-    loc = [(polar_xy(J["boss"][0], a), a, [(2.25, 2.95)]) for a in J["lug_angles"]]       # boss face r 1.8-3.2: 0.25 over the ring + [(xy, a, [(1.9, 2.4), (2.7, 3.2), (4.1, 4.6)]) for xy, a in zip(col_xy(), J["col"]["angles"])]
+    loc = [(polar_xy(J["boss"][0], a), a, [(2.25, 2.95)]) for a in J["lug_angles"]]       # boss face r 1.8-3.2: 0.25 over the ring
+    loc += [(xy, a, [(1.9, 2.4), (2.7, 3.2), (4.1, 4.6)]) for xy, a in zip(col_xy(), J["col"]["angles"])]
     for (cx, cy), ang, rings in ([] if only_upper else loc):
         k = sector_of(ang)
         for (a_, b_) in rings:
