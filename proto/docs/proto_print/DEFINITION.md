@@ -28,7 +28,11 @@ bodies in the same file. Identical pieces: one file, the quantity is in the tabl
 **2.3 What may be printed without support (measured by `fdm/printcheck.py` on the STL, layer by layer):**
 - faces up to 45 degrees from the vertical (the checker allows one layer height + 0.05 of overhang a layer, about 51 degrees);
 - a single unsupported step (ledge) of 0.6 mm or less in one layer;
-- bridges of 10 mm free span or less, flat, held at both ends, **never a functional face** (a bridge's underside sags up to 0.3);
+- bridges of 10 mm free span or less, flat, held at both ends, **never a functional face** (a bridge's underside sags up to 0.3).
+  **No ring-shaped bridge:** a slicer lays all bridge lines of one region in one direction, so a ceiling between two round walls is
+  bridged ALONG the ring in places. A bridged region is bounded so that its short span is the only way across (sectors of 20 degrees
+  or less between radial walls), or it is carried on fins. `fdm/slicecheck.py` measures the bridge lines the slicer really draws:
+  no line may have more than 15 mm of air under it;
 - holes with a horizontal axis up to dia 6 round; larger ones get a 45 degree roof (teardrop);
 - no wall under 0.9 (two lines) in the part; no pin under dia 3; no gap under 0.3 in plan between faces that must stay apart;
 - a 0.4 x 45 degree chamfer on the bed-face edge of every fit, bore and thread start (the first layer squashes outward);
@@ -40,8 +44,11 @@ neighbour). Where a face still hangs: a designed support, a separate body in the
 - stands on the bed wherever possible (never fused to the part);
 - ends **0.2 below** the face it carries (one empty layer, on the layer grid) and keeps **0.3 or more** in plan from every wall it
   passes;
-- carries the face on fins 0.5 thick (one line) at 2.5 pitch or closer, tied together so that the support is ONE piece per region
-  with a tab to grip, and comes off by hand or with flat pliers without touching a functional face;
+- carries the face on fins 0.5 thick (one line) at 2.5 pitch or closer, with **toothed tops** (teeth 1.0 long, 1.5 apart: 40 % of the
+  fin's length touches) so that it lets go;
+- comes off **in pieces a hand can pull**: each piece has its own tab and no more than about 1,000 mm2 of face over it (a large web is
+  cut into sectors); by hand or with flat pliers, without touching a functional face. Where it cannot stand on the bed it stands on a
+  hidden, non-functional face of the part with the same 0.2 gap under its foot strip (ruling 14);
 - is drawn orange in the part's picture and has one plain sentence in `remove` ("pull the web out of the dome by its tab").
 Functional faces (seats, sliding faces, ball tracks, sealing lands, faces a fit is measured from) are top faces, upright walls or the
 bed face. If one must lie on a support, the support's fins are 1.5 pitch or closer there and the hand-over says so.

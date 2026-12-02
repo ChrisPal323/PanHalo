@@ -172,10 +172,10 @@ def run_package(name, parts, slicer=True, pictures=True):
         sc = slicecheck.check(stl, layer=float(p.settings.get("layer", RULES["layer"])), infill=int(p.settings.get("infill", RULES["infill"])), quiet=True) if slicer else {}
         faults += ["printcheck: " + f for f in pc["faults"]]
         if sc and not sc.get("ok", True):
-            if p.supports and all("support" in f for f in sc["faults"]):
-                pass                     # with designed supports the slicer's wish for supports is information only
-            else:
-                faults += ["slicecheck: " + f for f in sc["faults"]]
+            for f in sc["faults"]:
+                if p.supports and f.startswith("the slicer would add"):
+                    continue             # with designed supports the slicer's wish for supports is information only
+                faults.append("slicecheck: " + f)
         ok = not faults
         bad += 0 if ok else 1
         bb = p.print_body.BoundingBox()
@@ -183,14 +183,14 @@ def run_package(name, parts, slicer=True, pictures=True):
                          size=[round(bb.xlen, 1), round(bb.ylen, 1), round(bb.zlen, 1)], volume_cm3=round(p.body.Volume() / 1000.0, 2),
                          supports=len(p.supports), support_cm3=round(sum(s.Volume() for s in p.supports) / 1000.0, 2), replaces=p.replaces, differs=p.differs,
                          remove=p.remove, settings=p.settings, fasteners=[list(x) for x in p.fasteners], notes=p.notes, ok=ok, faults=faults,
-                         minutes=sc.get("minutes"), filament_g=sc.get("filament_g"), slicer_support_mm=sc.get("slicer_support_mm"),
+                         minutes=sc.get("minutes"), filament_g=sc.get("filament_g"), slicer_support_mm=sc.get("slicer_support_mm"), bridge_line_max=sc.get("bridge_line_max"),
                          on_bed_mm2=pc.get("first_layer_mm2"), worst_bridge=pc.get("worst_bridge"), worst_ledge=pc.get("worst_ledge"),
                          on_gap_mm2=pc.get("on_gap_mm2"), thin_mm2=pc.get("thin_mm2"), fused_mm2=pc.get("fused_mm2"), bodies=pc.get("bodies")))
         lines.append("%-28s %s  x%d  %5.1f x %5.1f x %5.1f  %6.2f cm3  supports %d (%.2f cm3)  bed %5.0f mm2  bridge %4.1f  ledge %4.2f  on-gap %5.0f mm2  thin %5.1f  fused %5.1f  "
-                     "print %s min, %s g, slicer support wish %s mm"
+                     "print %s min, %s g, slicer support wish %s mm, longest bridge line %s mm"
                      % (p.key, "ok    " if ok else "FAILED", p.qty, bb.xlen, bb.ylen, bb.zlen, p.body.Volume() / 1000.0, len(p.supports), sum(s.Volume() for s in p.supports) / 1000.0,
                         pc.get("first_layer_mm2", 0), pc.get("worst_bridge", 0), pc.get("worst_ledge", 0), pc.get("on_gap_mm2", 0), pc.get("thin_mm2", 0), pc.get("fused_mm2", 0),
-                        sc.get("minutes"), sc.get("filament_g"), sc.get("slicer_support_mm")))
+                        sc.get("minutes"), sc.get("filament_g"), sc.get("slicer_support_mm"), sc.get("bridge_line_max")))
         for f in faults:
             lines.append("    FAULT: " + f)
     os.makedirs(OUT, exist_ok=True)
