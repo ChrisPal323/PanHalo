@@ -1,0 +1,6 @@
+85485636a7d559ba7cae3cfb6595f305  stl/M-X06a_hub-spanner.stl
+649565ca2730b5255c27dacd3e3451f1  stl/M-X06b_nut-key.stl
+149a816f4f43a55871e466367074dc1b  stl/M-X10_practice-block.stl
+ccf13270b45731b150a610cd8c814297  stl/M-X20a_fit-test-bolt.stl
+2bbaf3bfd7eac9a98f8cbb457861561f  stl/M-X20b_fit-test-ring.stl
+2d3c9f4f00e347dd317443bb15c9f8b4  stl/M-X20c_fit-test-plate.stl

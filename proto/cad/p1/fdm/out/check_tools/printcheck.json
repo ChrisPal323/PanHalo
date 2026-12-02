@@ -1,0 +1,176 @@
+[
+ {
+  "file": "M-X06a_hub-spanner.stl",
+  "layer": 0.2,
+  "faults": [],
+  "notes": [],
+  "rows": [],
+  "triangles": 3518,
+  "bodies": 1,
+  "volume_cm3": 43.379,
+  "size": [
+   131.99,
+   215.86,
+   5.6
+  ],
+  "zmin": 0.0,
+  "centre_xy": [
+   0.0,
+   -0.01
+  ],
+  "layers": 28,
+  "first_layer_mm2": 7631.1,
+  "worst_slope": 0.0,
+  "thin_mm2": 0.0,
+  "fused_mm2": 1.18,
+  "on_gap_mm2": 0.0,
+  "worst_ledge": 0.0,
+  "worst_bridge": 0.0,
+  "ok": true
+ },
+ {
+  "file": "M-X06b_nut-key.stl",
+  "layer": 0.2,
+  "faults": [],
+  "notes": [],
+  "rows": [],
+  "triangles": 6850,
+  "bodies": 1,
+  "volume_cm3": 34.741,
+  "size": [
+   135.2,
+   163.8,
+   49.56
+  ],
+  "zmin": 0.0,
+  "centre_xy": [
+   0.0,
+   -0.01
+  ],
+  "layers": 248,
+  "first_layer_mm2": 3685.8,
+  "worst_slope": 0.0,
+  "thin_mm2": 3.04,
+  "fused_mm2": 0.13,
+  "on_gap_mm2": 0.0,
+  "worst_ledge": 0.0,
+  "worst_bridge": 0.0,
+  "ok": true
+ },
+ {
+  "file": "M-X10_practice-block.stl",
+  "layer": 0.2,
+  "faults": [],
+  "notes": [],
+  "rows": [],
+  "triangles": 9104,
+  "bodies": 1,
+  "volume_cm3": 7.566,
+  "size": [
+   40.0,
+   20.0,
+   10.0
+  ],
+  "zmin": 0.0,
+  "centre_xy": [
+   0.0,
+   0.0
+  ],
+  "layers": 50,
+  "first_layer_mm2": 771.3,
+  "worst_slope": 0.0,
+  "thin_mm2": 0.0,
+  "fused_mm2": 0.03,
+  "on_gap_mm2": 0.0,
+  "worst_ledge": 0.0,
+  "worst_bridge": 0.0,
+  "ok": true
+ },
+ {
+  "file": "M-X20a_fit-test-bolt.stl",
+  "layer": 0.2,
+  "faults": [],
+  "notes": [],
+  "rows": [],
+  "triangles": 284186,
+  "bodies": 1,
+  "volume_cm3": 7.662,
+  "size": [
+   43.26,
+   38.0,
+   17.4
+  ],
+  "zmin": 0.0,
+  "centre_xy": [
+   0.0,
+   0.0
+  ],
+  "layers": 87,
+  "first_layer_mm2": 1032.9,
+  "worst_slope": 0.0,
+  "thin_mm2": 0.0,
+  "fused_mm2": 0.0,
+  "on_gap_mm2": 0.0,
+  "worst_ledge": 0.0,
+  "worst_bridge": 0.0,
+  "ok": true
+ },
+ {
+  "file": "M-X20b_fit-test-ring.stl",
+  "layer": 0.2,
+  "faults": [],
+  "notes": [],
+  "rows": [],
+  "triangles": 138044,
+  "bodies": 1,
+  "volume_cm3": 3.466,
+  "size": [
+   50.5,
+   39.0,
+   6.4
+  ],
+  "zmin": 0.0,
+  "centre_xy": [
+   0.0,
+   0.0
+  ],
+  "layers": 32,
+  "first_layer_mm2": 574.5,
+  "worst_slope": 0.0,
+  "thin_mm2": 0.01,
+  "fused_mm2": 1.41,
+  "on_gap_mm2": 0.0,
+  "worst_ledge": 0.0,
+  "worst_bridge": 0.0,
+  "ok": true
+ },
+ {
+  "file": "M-X20c_fit-test-plate.stl",
+  "layer": 0.2,
+  "faults": [],
+  "notes": [],
+  "rows": [],
+  "triangles": 11154,
+  "bodies": 1,
+  "volume_cm3": 5.701,
+  "size": [
+   54.7,
+   43.7,
+   8.0
+  ],
+  "zmin": -0.0,
+  "centre_xy": [
+   0.0,
+   0.0
+  ],
+  "layers": 40,
+  "first_layer_mm2": 1541.8,
+  "worst_slope": 0.0,
+  "thin_mm2": 0.0,
+  "fused_mm2": 0.6,
+  "on_gap_mm2": 0.0,
+  "worst_ledge": 0.0,
+  "worst_bridge": 0.0,
+  "ok": true
+ }
+]

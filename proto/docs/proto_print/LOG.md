@@ -62,3 +62,5 @@
 - 12:19 P-tools model: M-X20 fit test (bolt, ring, plate: FIT-01..13 ok) and M-X06a spanner (SPN rows ok) modelled, printcheck ok slicer off; next: M-X06b nut key, then full run with slicer
 - 12:20 P-tools model: M-X06b nut key modelled (KEY rows ok, printcheck ok slicer off); next: full run with the slicer, hand-over
 - 12:33 P-tools model: FINISHED. Full run with slicer: 6 parts 0 FAILED, 52 check rows 0 FAILED; hand-over written; open: fit test prints ~1.5 h not 30 min
+- 12:34 P-tools check: started; reading definition, lead notes, hand-over; next: rerun pkg_tools
+- 12:40 P-tools check: rerun reproduces 6 parts 0 FAILED, 52 rows 0 FAILED, STL byte-identical; next: printcheck json, own fits

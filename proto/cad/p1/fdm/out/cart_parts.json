@@ -1,0 +1,48 @@
+[
+ {
+  "pn": "M-C01",
+  "name": "cartridge-cap",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-C01_cartridge-cap.stl",
+  "brep": "fdm/out/brep/M-C01_cartridge-cap.brep",
+  "ops": [
+   [
+    "t",
+    0.0,
+    0.0,
+    27.0000001
+   ]
+  ],
+  "size": [
+   151.0,
+   151.0,
+   35.3
+  ],
+  "volume_cm3": 30.43,
+  "supports": 15,
+  "support_cm3": 54.9,
+  "replaces": [
+   "M-C01",
+   "S4",
+   "S5"
+  ],
+  "differs": "Ears 7.0 wide for the printed nut's slots (hubnut hand-over), chimney r 35.30 in the nut's bore; the cord groove and the three keys are replaced by a skirt band r 73.35 with three L-slots that hold the basket's lugs (no cord in PLA); six rigid rests on the pad ledge replace the pads S4; the plug stops have 45 deg undersides so that they print.",
+  "remove": "Lift the cap off the bed, then pull the twelve inner pieces down out of it by their tabs (reach them through the chimney) and the three outer pieces off the shoulder by theirs; scrape any whisker off with a flat blade.",
+  "settings": {},
+  "fasteners": [],
+  "notes": "Printed skirt end down; supports are the orange pieces. The cap's ears are its strongest grip: lift the cap by its body, never by the chimney's top.",
+  "ok": true,
+  "faults": [],
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
+  "on_bed_mm2": 13606.5,
+  "worst_bridge": 1.05,
+  "worst_ledge": 0.6,
+  "on_gap_mm2": 7420.5,
+  "thin_mm2": 0.75,
+  "fused_mm2": 2935.94,
+  "bodies": 16
+ }
+]

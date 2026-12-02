@@ -7,7 +7,7 @@ P-top model, 2 December 2026. Module `proto/cad/p1/fdm/pkg_top.py`. Commands:
     python3 fdm/pkg_top.py --checksonly             the check rows only
 
 The r4 builders are called after a few r4 parameters are overridden in this process only (`override_r4`): hat post tops 30.5,
-motor screw passes dia 2.5, fan board z 30.5 to 31.5, neck block underside z 30.0. The lower drum was designed to as its hand-over
+motor screw passes dia 2.5, fan board z 30.5 to 31.5, neck blocks down to the trench floor. The lower drum was designed to as its hand-over
 says ("For the top package"); nothing of the joint face changes.
 
 STATUS AT HAND-OVER: see "Results" and "Not checked / open for the lead" at the end. Parts not proven are marked there.
@@ -33,7 +33,7 @@ STATUS AT HAND-OVER: see "Results" and "Not checked / open for the lead" at the 
 ### M-T01 drum top
 | | |
 |---|---|
-| Differs from r4, why | PLA. Printed right way up on its column ends: crown, neck and LOCK are top layers. The hollow over the seam lip (r 55.9 to 59.0) is filled, so no support is trapped there. M3 insert holes dia 4.1 x 5.8 with 0.5 x 45 lead-ins in the four column ends (z 17.0 to 22.8) and the neck's four blocks (z 37.0 to 31.2); the blocks reach down to z 30.0 (r4 30.8) to keep 1.2 under the hole. Three PLA crush ribs and a key with a 45 deg underside replace r4's ribs and key in the opening. Pilasters raised to z 30.3: the hard stop 0.2 under the fan board where the four sponge pads were (pads BP-42 left out). Neck top z 37.0, r 35.2, holes at (+-16.0, +-26.5), trench and wire way as r4. |
+| Differs from r4, why | PLA. Printed right way up on its column ends: crown, neck and LOCK are top layers. The hollow over the seam lip (r 55.9 to 59.0) is filled, so no support is trapped there. M3 insert holes dia 4.1 x 5.8 with 0.5 x 45 lead-ins in the four column ends (z 17.0 to 22.8) and the neck's four blocks (z 37.0 to 31.2); the four blocks are solid down to the trench floor z 27.6 (r4: they bridge the trench from z 30.8; in FDM that bridge has free ends). Three PLA crush ribs and a key with a 45 deg underside replace r4's ribs and key in the opening. Pilasters raised to z 30.3: the hard stop 0.2 under the fan board where the four sponge pads were (pads BP-42 left out). Neck top z 37.0, r 35.2, holes at (+-16.0, +-26.5), trench and wire way as r4. |
 | Print position | Right way up, column ends z 17.0 on the bed. What holds it on the bed: the four column ends only (4 x 42 mm2 est.); the part rests on its web (not bonded) once the skin starts. Clean bed and glue stick. |
 | Designed support | A web of fins 0.5 at 2.5 x 2.5, toothed tops one layer under the skin, following the seam roof's 30 deg slope in 0.2 steps, cut into twelve 30 deg sectors with an edge fin along each cut and a grip bar 1.2 x 3 on the bed in each. Four small combs under the pilasters (their undersides are the hat's stop: 1.5 pitch). Removal: lift the part off the bed, turn it over, lift each sector out by its grip bar with flat pliers, then the four combs. |
 | Fits | Neck top as r4 (the head package's master face). Column ends z 17.0 on the lower drum's stubs as the drum hand-over says; insert holes 4.1 x 5.8 as the drum hand-over expects. |

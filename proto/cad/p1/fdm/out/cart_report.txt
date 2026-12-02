@@ -1,0 +1,18 @@
+M-C01_cartridge-cap          ok      x1  151.0 x 151.0 x  35.3   30.43 cm3  supports 15 (54.90 cm3)  bed 13606 mm2  bridge  1.1  ledge 0.60  on-gap  7420 mm2  thin   0.8  fused 2935.9  print None min, None g, slicer support wish None mm, longest bridge line None mm
+package cart: 1 parts, 0 FAILED
+
+check rows of package cart (id, what is measured, value, limit, ok)
+BAY-01   ears on the printed nut: up the leg (13 x 0.2), 20 deg in 1 deg steps, drop (5 x 0.1): worst overlap (mm3), 39 steps          0.000  0                        ok
+BAY-02   ears riding (1 deg steps): nearest nut face to flanks, tip and top (the ear's lowest 0.3 left out: it slides on the floor)          0.192  >= 0.29 (free 0.30)      FAILED
+BAY-03   ears seated in the dips: nearest nut face to flanks, tip and top                                          0.192  >= 0.29                  FAILED
+BAY-04   whole cap locked against the printed nut: overlap (mm3)                                                   0.000  0                        ok
+BAY-05   chimney r 35.30 to the nut's ring bore r 35.50 (locating)                                                 0.200  0.20 (0.17..0.25)        ok
+EAR-01   ear 7.0 x 1.2 bent at the chimney by 10 N (20 N pull on two ears), lever 0.50 to the bearing's middle (MPa, in the layers)          3.064  <= 20                    ok
+EAR-02   ear root shear by 10 N over 7.0 x 1.2 (MPa; acts on the layer planes too)                                 1.225  <= 8 (across layers)     ok
+EAR-03   ear bearing on the dip floor 7.0 x 0.60 (MPa)                                                             2.451  <= 20                    ok
+EAR-04   chimney wall 1.5 pulled along its axis by 20 N (across the layers, MPa)                                   0.062  <= 8                     ok
+CAP-H01  cap (locked) against the printed M-H01_hub: overlap (mm3) / nearest (mm)                           0.000 / 0.20  0 / info                 ok
+CAP-D01  cap (locked) against the printed M-D01_dome: overlap (mm3) / nearest (mm)                          0.000 / 4.77  0 / info                 ok
+CAP-F02  cap (locked) against the printed M-F02_pilot-sleeve: overlap (mm3) / nearest (mm)                  0.000 / 0.55  0 / info                 ok
+CAP-FW01 cap (locked) against the printed M-FW01_lower-drum: overlap (mm3) / nearest (mm)                   0.000 / 2.64  0 / info                 ok
+check rows: 2 FAILED

@@ -34,7 +34,7 @@ CRUSH = RULES["crush"]
 # ------------------------------------------------------------------------------------------------ values of this package (assembled frame)
 POST_TOP = 30.5        # hat post tops = fan board underside (r4 30.6): on the 0.2 grid from the hat's bed face z 25.5
 PIL_TOP = 30.3         # pilasters raised from 28.6 to 0.2 under the fan board: the hard stop where the sponge pads were
-BLOCK_Z0 = 30.0        # neck blocks' underside (r4 30.8): 1.2 of PLA under the deeper insert hole (floor z 31.2)
+BLOCK_Z0 = 27.4        # neck blocks reach down into the trench floor (r4 30.8 over the trench): no bridge with free ends, and 3.8 under the hole
 WHEEL_BED = 24.0       # wheel's bed face = back plate top (r4 24.1; plate 0.9): bell seat z 14.8 is then 9.2 over the bed
 RECESS_Z = 14.4        # cup floor recess for the bell's raised centre (r4 14.5): 0.4 deep, on the grid
 BORE_D = 2.1           # cup bore (r4 1.50 H7): the shaft stub 1.5 + 0.3 a side; the two countersunk M2 screws centre the wheel
@@ -81,7 +81,7 @@ def stair_env(under, r0, r1, dr=0.05, win=0.3):
     return pr.revolve()
 
 
-def grid_web(env, sx, sy, xr, yr, band=0.6, fin=0.5, tooth=1.0, ang=0.0):
+def grid_web(env, sx, sy, xr, yr, band=0.6, fin=0.5, tooth=1.0, ang=0.0, plain=None):
     """Fins 0.5 thick: x-fins (parallel to x) every sy, y-fins every sx, inside env; toothed tops: in the top band (0.6) each fin
     keeps 1.0 at the crossings and is cut back between them. ang turns the grid about z."""
     x0, x1 = xr
@@ -101,6 +101,8 @@ def grid_web(env, sx, sy, xr, yr, band=0.6, fin=0.5, tooth=1.0, ang=0.0):
     B = fuse_all(bars[0], bars[1:])
     if ang:
         F, B = F.rotate(O, Z, ang), B.rotate(O, Z, ang)
+    if plain is not None:              # no teeth here (under a sloped face the 0.2 stair already touches along one line a fin)
+        B = B.cut(plain)
     low = env.intersect(env.translate(V(0, 0, -band)))
     keep = low.fuse(env.cut(B))
     return F.intersect(keep)
@@ -361,7 +363,7 @@ def part_top():
         reg = sector(0, 70, -1, 30, a0 + 15.0, 360.0 / SECTORS - 2 * math.degrees(0.2 / 30.0))   # gap 0.4 at r 30 between pieces
         envk = env.intersect(reg)
         bb = envk.BoundingBox()
-        piece = grid_web(envk, 2.5, 2.5, (bb.xmin - 1.3, bb.xmax + 1.3), (bb.ymin - 1.3, bb.ymax + 1.3))
+        piece = grid_web(envk, 2.5, 2.5, (bb.xmin - 1.3, bb.xmax + 1.3), (bb.ymin - 1.3, bb.ymax + 1.3), plain=ring(P["seam_floor_r"] - 0.3, 70.0, -2.0, 40.0))
         edges = []
         for s_ in (-1, 1):                                               # an edge fin along each cut, just inside it, so the cut is no corridor
             aa = a0 + 15.0 + s_ * (180.0 / SECTORS)
@@ -379,7 +381,7 @@ def part_top():
         sups += solids_of(fuse_all(cmb, [foot]))
     return FdmPart("M-T01", "drum-top", 1, body, pb, ops, supports=sups, replaces=["M-T01", "BP-42"],
                    differs="PLA, printed right way up on its four column ends (the crown, neck and LOCK are top layers). The hollow over the seam "
-                           "lip (r 55.9-59.0) is filled; M3 insert holes dia 4.1 x 5.8 with lead-ins; neck blocks reach down to z 30.0; three PLA "
+                           "lip (r 55.9-59.0) is filled; M3 insert holes dia 4.1 x 5.8 with lead-ins; neck blocks solid to the trench floor; three PLA "
                            "crush ribs (0.15) and a key with a 45 deg underside in the opening; pilasters raised to z 30.3 as the hard stop where "
                            "the sponge pads were (pads left out).",
                    remove="Lift the part off the bed, turn it over, and lift each of the twelve web sectors out by its grip bar (flat pliers); "
@@ -477,8 +479,8 @@ def checks(parts):
     nr = probe_r(top, 36.0, 60.0, 30.0, 40.0)
     R.add("T-N02", "neck outer radius at z 36.0", nr[-1][1] if nr else -1, "35.20", bool(nr) and abs(nr[-1][1] - 35.2) < 0.02)
     hz = probe_z(top, sqrt(16.0 ** 2 + 26.5 ** 2) + 1.2, math.degrees(math.atan2(26.5, 16.0)), 25.0, 40.0)
-    hz = [iv for iv in hz if iv[0] > 28.5]
-    R.add("T-N03", "neck insert hole: block material under the hole floor (z 31.2), 1.2 off the hole axis: block underside z", hz[0][0] if hz else -1, "30.00 (1.2 under the floor)", bool(hz) and abs(hz[0][0] - BLOCK_Z0) < 0.05)
+    hz = [iv for iv in hz if iv[1] > 30.0]
+    R.add("T-N03", "neck insert hole: block material under the hole floor (z 31.2), 1.2 off the hole axis: block underside z", hz[0][0] if hz else -1, "27.60 or lower (solid to the trench floor)", bool(hz) and hz[0][0] <= 27.61)
     ins = probe_r_xy(top, 16.0, 26.5, 34.0)
     R.add("T-N04", "neck insert hole radius at z 34 (rule dia 4.1)", ins, "2.05", abs(ins - 2.05) < 0.02)
     c = J["col"]

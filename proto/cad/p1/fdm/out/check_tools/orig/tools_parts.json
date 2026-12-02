@@ -1,0 +1,311 @@
+[
+ {
+  "pn": "M-X10",
+  "name": "practice-block",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-X10_practice-block.stl",
+  "brep": "fdm/out/brep/M-X10_practice-block.brep",
+  "ops": [
+   [
+    "t",
+    -0.0,
+    -0.0,
+    -0.0
+   ]
+  ],
+  "size": [
+   40.0,
+   20.0,
+   10.0
+  ],
+  "volume_cm3": 7.57,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [
+   "M-X10"
+  ],
+  "differs": "PLA instead of MJF nylon; 40 x 20 x 10 (r4 20 x 15 x 10) to hold the printed version's holes: two M3 and two M2 insert holes of definition 2.6 (dia 4.1 x 5.8, dia 3.3 x 4.0, 0.5 x 45 lead-in), one M3 (dia 2.7) and one M2 (dia 1.75) self-cut hole and one dia 3.6 hole for the M4 ball plunger, all through 10.",
+  "remove": "",
+  "settings": {},
+  "fasteners": [
+   [
+    "94459A130 (BUILD 5g)",
+    2,
+    "M3 inserts, practice"
+   ],
+   [
+    "94459A120 (BUILD 5h)",
+    2,
+    "M2 inserts, practice"
+   ],
+   [
+    "91292A112 (BUILD 5c)",
+    1,
+    "M3 x 8 cuts its thread in the dia 2.7 hole, practice"
+   ],
+   [
+    "92125A052 (BUILD 5f)",
+    1,
+    "M2 x 6 cuts its thread in the dia 1.75 hole, practice"
+   ],
+   [
+    "85015A46 (BUILD 5i)",
+    1,
+    "ball plunger cuts its thread in the dia 3.6 hole, then out again"
+   ]
+  ],
+  "notes": "Holes seen from the top, the long side towards you: back row (left to right) M3 insert, M3 insert, M2 insert, M2 insert; front row: M3 self-cut (dia 2.7), M2 self-cut (dia 1.75), ball plunger (dia 3.6).",
+  "ok": true,
+  "faults": [],
+  "minutes": 35,
+  "filament_g": 5.85,
+  "slicer_support_mm": 0,
+  "bridge_line_max": 0.0,
+  "on_bed_mm2": 771.3,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 0.0,
+  "fused_mm2": 0.03,
+  "bodies": 1
+ },
+ {
+  "pn": "M-X20a",
+  "name": "fit-test-bolt",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-X20a_fit-test-bolt.stl",
+  "brep": "fdm/out/brep/M-X20a_fit-test-bolt.brep",
+  "ops": [
+   [
+    "t",
+    -0.0,
+    3.552713678800501e-15,
+    -0.0
+   ]
+  ],
+  "size": [
+   43.3,
+   38.0,
+   17.4
+  ],
+  "volume_cm3": 7.66,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [],
+  "differs": "New test piece (no r4 part): a hollow bolt with 2.8 turns of the printed hub thread's profile at major dia 30 (pitch 3.0, depth 1.0, 45 deg flanks, flats 0.5, 0.8 lead-in at the top) on a hexagon flange, with a dia 20.0 pin on top for the plate's two holes.",
+  "remove": "",
+  "settings": {},
+  "fasteners": [],
+  "notes": "Print M-X20a, b and c first, on one plate, before any other part (about 30 min, est.).",
+  "ok": true,
+  "faults": [],
+  "minutes": 32,
+  "filament_g": 7.13,
+  "slicer_support_mm": 0,
+  "bridge_line_max": 0.0,
+  "on_bed_mm2": 1032.9,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 0.0,
+  "fused_mm2": 0.0,
+  "bodies": 1
+ },
+ {
+  "pn": "M-X20b",
+  "name": "fit-test-ring",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-X20b_fit-test-ring.stl",
+  "brep": "fdm/out/brep/M-X20b_fit-test-ring.brep",
+  "ops": [
+   [
+    "t",
+    -5.749999949999999,
+    -0.0,
+    -3.1999998999999977
+   ]
+  ],
+  "size": [
+   50.5,
+   39.0,
+   6.4
+  ],
+  "volume_cm3": 3.47,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [],
+  "differs": "New test piece: a ring with 2.13 turns of the printed nut thread (the bolt's thread moved 0.50 out in radius, root cut flat 0.35 over the bolt's crest, 0.8 countersinks at both faces) and a lug 3.0 thick like the hub's lugs.",
+  "remove": "",
+  "settings": {},
+  "fasteners": [],
+  "notes": "",
+  "ok": true,
+  "faults": [],
+  "minutes": 17,
+  "filament_g": 3.7,
+  "slicer_support_mm": 0,
+  "bridge_line_max": 0.0,
+  "on_bed_mm2": 574.5,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 0.01,
+  "fused_mm2": 1.41,
+  "bodies": 1
+ },
+ {
+  "pn": "M-X20c",
+  "name": "fit-test-plate",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-X20c_fit-test-plate.stl",
+  "brep": "fdm/out/brep/M-X20c_fit-test-plate.brep",
+  "ops": [
+   [
+    "t",
+    -13.350000000000001,
+    6.85,
+    -0.0
+   ]
+  ],
+  "size": [
+   54.7,
+   43.7,
+   8.0
+  ],
+  "volume_cm3": 5.7,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [],
+  "differs": "New test piece: plate with a dia 20.4 hole (locating class) and a dia 20.6 hole (free class) for the bolt's pin, one M3 and one M2 insert hole, one M3 and one M2 self-cut hole, and a slot 3.6 wide for the ring's 3.0 lug (free class).",
+  "remove": "",
+  "settings": {},
+  "fasteners": [
+   [
+    "94459A130 (BUILD 5g)",
+    1,
+    "M3 insert, test"
+   ],
+   [
+    "94459A120 (BUILD 5h)",
+    1,
+    "M2 insert, test"
+   ],
+   [
+    "91292A112 (BUILD 5c)",
+    1,
+    "M3 x 8 into the dia 2.7 hole, test"
+   ],
+   [
+    "92125A052 (BUILD 5f)",
+    1,
+    "M2 x 6 into the dia 1.75 hole, test"
+   ]
+  ],
+  "notes": "",
+  "ok": true,
+  "faults": [],
+  "minutes": 40,
+  "filament_g": 7.04,
+  "slicer_support_mm": 0,
+  "bridge_line_max": 0.0,
+  "on_bed_mm2": 1541.8,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 0.0,
+  "fused_mm2": 0.6,
+  "bodies": 1
+ },
+ {
+  "pn": "M-X06a",
+  "name": "hub-spanner",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-X06a_hub-spanner.stl",
+  "brep": "fdm/out/brep/M-X06a_hub-spanner.brep",
+  "ops": [
+   [
+    "t",
+    -0.0,
+    41.93456523375272,
+    -1.9848632812499822
+   ]
+  ],
+  "size": [
+   132.0,
+   215.9,
+   5.6
+  ],
+  "volume_cm3": 43.41,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [
+   "M-X06a"
+  ],
+  "differs": "PLA 5.6 thick instead of 2.0 stainless (PLA is about 1/10 as strong and 1/60 as stiff); body ring r 66 (r4 64) so that the ring beside each notch is 6.7 wide; notches, opening and handle as r4 (it fits the printed hub: the notches already clear the posts thickened to r 51.1); outer notch steps 0.4 deg wider and inner steps out to r 52.05 so that every face keeps 0.2 or more from the printed hub's blocks (r4 0.16 and 0.19 at two places); R5 where the handle meets the ring; 0.4 x 45 on the bed edges of the opening and notches.",
+  "remove": "",
+  "settings": {},
+  "fasteners": [],
+  "notes": "Lies on the hub from above, the wide notch on the wide block at 90 deg; it fits one way only.",
+  "ok": true,
+  "faults": [],
+  "minutes": 138,
+  "filament_g": 33.06,
+  "slicer_support_mm": 0,
+  "bridge_line_max": 0.0,
+  "on_bed_mm2": 7631.1,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 0.0,
+  "fused_mm2": 1.18,
+  "bodies": 1
+ },
+ {
+  "pn": "M-X06b",
+  "name": "nut-key",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-X06b_nut-key.stl",
+  "brep": "fdm/out/brep/M-X06b_nut-key.brep",
+  "ops": [
+   [
+    "x",
+    180.0
+   ],
+   [
+    "t",
+    -0.0,
+    14.308153450667916,
+    -10.399999999999917
+   ]
+  ],
+  "size": [
+   135.4,
+   163.9,
+   49.6
+  ],
+  "volume_cm3": 34.78,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [
+   "M-X06b"
+  ],
+  "differs": "PLA 5.6 thick instead of 2.0 stainless with one bend: a ring r 51.0 to 62.0 on the printed nut's six dia 5.0 posts (holes dia 5.4, r4 3.6 on dia 3.0 posts), top face 0.3 or more under the nut's roof, 1.6 of each post engaged; the tongue 24 wide (r4 20) x 60, 50 deg down as r4, but printed solid in one piece (no bend).",
+  "remove": "",
+  "settings": {},
+  "fasteners": [],
+  "notes": "Printed upside down (ring face on the bed, tongue rising at 50 deg). Push it up onto the six posts from below; the tongue points away from the dome.",
+  "ok": true,
+  "faults": [],
+  "minutes": 137,
+  "filament_g": 30.04,
+  "slicer_support_mm": 0,
+  "bridge_line_max": 0.0,
+  "on_bed_mm2": 3685.8,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 3.04,
+  "fused_mm2": 0.13,
+  "bodies": 1
+ }
+]

@@ -1,3 +1,4 @@
-M-FW02_fan-wheel             FAILED  x1   80.2 x  80.2 x  10.7   12.83 cm3  supports 1 (2.42 cm3)  bed  4687 mm2  bridge  2.5  ledge 4.88  on-gap   267 mm2  thin  26.9  fused 126.3  print None min, None g, slicer support wish None mm, longest bridge line None mm
-    FAULT: printcheck: 63 ledge place(s) over the limit (z 7.40 to 9.60); worst mm 4.88 at z 9.40, x 39.2, y 7.8
+M-T01_drum-top               FAILED  x1  122.9 x 122.9 x  20.0   32.05 cm3  supports 16 (25.26 cm3)  bed  3985 mm2  bridge  4.3  ledge 2.19  on-gap  2699 mm2  thin 508.7  fused 1054.0  print None min, None g, slicer support wish None mm, longest bridge line None mm
+    FAULT: printcheck: 60 ledge place(s) over the limit (z 2.80 to 13.00); worst mm 2.19 at z 13.00, x 12.2, y 27.9
+    FAULT: printcheck: 1061 slope place(s) over the limit (z 3.20 to 5.80); worst deg from vertical 70.00 at z 3.20, x 56.7, y 2.6
 package top: 1 parts, 1 FAILED

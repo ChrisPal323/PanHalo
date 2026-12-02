@@ -33,7 +33,7 @@ Z_SKIRT = -27.0                          # cap's skirt end: the cap's bed face
 LAYER = RULES["layer"]
 
 # ---- the cap's ears for the printed nut (HANDOVER_hubnut.md, "For the cart package"); cap frame
-EAR = dict(ang=P["ears"][0], w=7.0, r_tip=36.10, z=(-11.2, -10.0), chamfer=0.3, chim_r=35.30, chim_z=(-12.7, -8.0))
+EAR = dict(ang=P["ears"][0], w=6.8, r_tip=36.10, z=(-11.2, -10.0), chamfer=0.3, chim_r=35.30, chim_z=(-12.7, -8.0))
 # ---- the basket's twist hold (replaces cord S5, bead and keys): three lugs on the basket, three L-slots in the cap's skirt band
 SK_R = 73.35                              # skirt band outside (r4 73.0 with the cord groove): 0.30 to the basket's bore 73.65 (free)
 LUG = dict(ang=(30.0, 150.0, 270.0), w=4.0, r_tip=72.30, flat_r=73.05, seat=-25.4, top=-24.2, lift=0.4, gap=0.3, turn=4.0, back=72.0)
@@ -61,14 +61,14 @@ def _brep(name):
 
 
 # ================================================================================================ designed supports
-def ring_fins(rings, plate, bounds, tabs, z_bed):
+def ring_fins(rings, plate, bounds, tabs, z_bed, toothed=None):
     """Concentric ring fins 0.5 thick on a plate on the bed, toothed tops (notches 1.5 long, 0.4 deep, every 2.5: teeth 1.0), cut into
     pieces at the angles `bounds` (0.4 gaps), one grip tab per piece. rings: [(rc, top_z)] (print z). plate: (r0, r1, t)."""
     r0, r1, t = plate
     sup = ring(r0, r1, z_bed, z_bed + t)
     for j, (rc, top) in enumerate(rings):
         fin = ring(rc - 0.25, rc + 0.25, z_bed + t - 0.3, top)
-        n = int(round(2 * pi * rc / 2.5))
+        n = int(round(2 * pi * rc / 2.5)) if (toothed is None or toothed(rc)) else 0
         ph = 0.5 if j % 2 else 0.0
         notches = []
         for i in range(n):
@@ -76,7 +76,8 @@ def ring_fins(rings, plate, bounds, tabs, z_bed):
             if any(abs((a - b + 180.0) % 360.0 - 180.0) * pi / 180.0 * rc < 1.6 for b in bounds):
                 continue
             notches.append(rot(box(rc - 0.35, rc + 0.35, -0.75, 0.75, top - 0.4, top + 0.5), a))
-        fin = fin.cut(compound(notches))
+        if notches:
+            fin = fin.cut(compound(notches))
         sup = sup.fuse(fin)
     for b in bounds:
         sup = sup.cut(rot(box(r0 - 5.0, r1 + 15.0, -0.2, 0.2, z_bed - 1.0, z_bed + 40.0), b))
@@ -159,9 +160,10 @@ def lug_slots():
 
     def floor_pts(zf):
         return [(back, zf), (fr, zf), (out, zf - (out - fr))]
-    pass_rz = floor_pts(L["seat"] + lift) + [(out, roof), (back, roof)]
-    dip_rz = floor_pts(L["seat"]) + [(out, roof), (back, roof)]
-    leg_rz = [(back, Z_SKIRT - 1.0), (out, Z_SKIRT - 1.0), (out, roof), (back, roof)]
+    top = [(out, -22.2), (back + (-22.2 - roof), -22.2), (back, roof)]       # roof rises 45 deg outward from the back wall (prints)
+    pass_rz = floor_pts(L["seat"] + lift) + top
+    dip_rz = floor_pts(L["seat"]) + top
+    leg_rz = [(back, Z_SKIRT - 1.0), (out, Z_SKIRT - 1.0)] + top
     hw = L["w"] / 2 + g
     cuts = []
     for a in L["ang"]:
@@ -222,11 +224,13 @@ def cap_supports(dz):
     """Print z = lid z + dz. Web under the body (rings at 2.5 pitch r 34.5 to 67.0, two under the land ring), 12 pieces with tabs
     reaching in under the chimney's bore; and a ring web under the shoulder outside the skirt band, 3 pieces with tabs outside."""
     rings = []
-    for rc in [34.5 + 2.5 * k for k in range(14)] + [68.4, 70.0]:
-        face = min(cap_underside(rc - 0.25), cap_underside(rc + 0.25), cap_underside(rc))
-        rings.append((rc, grid_down(face + dz - 0.2)))
+    for rc in [34.5 + 1.25 * k for k in range(27)] + [68.4, 69.6, 70.35]:     # 1.25 pitch under the 8 to 15 deg cone (ledges between fins)
+        fo = min(cap_underside(rc - 0.25), cap_underside(rc + 0.25), cap_underside(rc)) + dz
+        # the face's first sliced layer over the fin is the one whose middle lies above fo; the fin's top layer is two below it
+        rings.append((rc, LAYER * (int(-(-(fo - LAYER / 2) // LAYER)) - 1)))
     bounds = [15.0 + 30.0 * k for k in range(12)]
-    inner = ring_fins(rings, (34.0, 70.45, 0.6), bounds, [(b + 15.0, 31.0, 34.2) for b in bounds], 0.0)
+    # under the 8 to 15 deg cone a flat fin top meets the face along its low edge only: plain tops there; toothed under the level land
+    inner = ring_fins(rings, (34.0, 70.55, 0.6), bounds, [(b + 15.0, 31.0, 34.2) for b in bounds], 0.0, toothed=lambda rc: rc > 67.6)
     zs = grid_down(-22.2 + dz - 0.2)
     b2 = [0.0, 120.0, 240.0]
     outer = ring_fins([(74.15, zs), (75.0, zs)], (73.85, 75.4, 0.6), b2, [(b + 60.0, 75.2, 77.6) for b in b2], 0.0)
@@ -269,7 +273,7 @@ def cap_rows(cap):
     for k in range(int(turn) + 1):                            # 1 deg steps along the upper floor (0.01 over it)
         e = ears.rotate(V(0, 0, 0), V(0, 0, 1), -turn + k).translate(V(0, 0, lift + 0.01))
         worst_ov = max(worst_ov, common_volume(e, nut))
-        core = e.cut(box(-80, 80, -80, 80, -20.0, EAR["z"][0] + lift + 0.3))   # the ear above its lowest 0.3: flanks, tip, top
+        core = e.cut(box(-80, 80, -80, 80, -20.0, EAR["z"][0] + lift + 0.3)).cut(cylinder(35.5, -20.0, 0.0))   # above its lowest 0.3, outside the ring bore r 35.5
         worst_gap = min(worst_gap, min_distance(core, nut))
         steps += 1
     for k in range(5):                                        # drop into the dip, 0.1 steps
@@ -278,10 +282,10 @@ def cap_rows(cap):
         steps += 1
     _row(rows, "BAY-01", "ears on the printed nut: up the leg (13 x 0.2), 20 deg in 1 deg steps, drop (5 x 0.1): worst overlap (mm3), %d steps" % steps,
          worst_ov, "0", worst_ov <= 1e-3)
-    _row(rows, "BAY-02", "ears riding (1 deg steps): nearest nut face to flanks, tip and top (the ear's lowest 0.3 left out: it slides on the floor)",
+    _row(rows, "BAY-02", "ears riding (1 deg steps): nut to flanks, tip, top (ear's lowest 0.3 and its root inside r 35.5 left out: floor, BAY-05)",
          worst_gap, ">= 0.29 (free 0.30)", worst_gap >= 0.29)
     seat = ears.translate(V(0, 0, 0.0))
-    core = seat.cut(box(-80, 80, -80, 80, -20.0, EAR["z"][0] + 0.3))
+    core = seat.cut(box(-80, 80, -80, 80, -20.0, EAR["z"][0] + 0.3)).cut(cylinder(35.5, -20.0, 0.0))
     gl = min_distance(core, nut)
     _row(rows, "BAY-03", "ears seated in the dips: nearest nut face to flanks, tip and top", gl, ">= 0.29", gl >= 0.29)
     ov = common_volume(cap, nut)
@@ -294,11 +298,11 @@ def cap_rows(cap):
     b, h = EAR["w"], EAR["z"][1] - EAR["z"][0]
     arm = 0.5 * ((35.50 + EAR["r_tip"]) / 2 - EAR["chim_r"]) * 2
     sb = F * arm / (b * h * h / 6.0)
-    _row(rows, "EAR-01", "ear 7.0 x 1.2 bent at the chimney by 10 N (20 N pull on two ears), lever %.2f to the bearing's middle (MPa, in the layers)" % arm, sb, "<= 20", sb <= 20)
+    _row(rows, "EAR-01", "ear %.1f x 1.2 bent" % EAR["w"] + " at the chimney by 10 N (20 N pull on two ears), lever %.2f to the bearing's middle (MPa, in the layers)" % arm, sb, "<= 20", sb <= 20)
     ts = F / (b * h)
-    _row(rows, "EAR-02", "ear root shear by 10 N over 7.0 x 1.2 (MPa; acts on the layer planes too)", ts, "<= 8 (across layers)", ts <= 8)
+    _row(rows, "EAR-02", "ear root shear by 10 N over 6.8 x 1.2 (MPa; acts on the layer planes too)", ts, "<= 8 (across layers)", ts <= 8)
     bear = F / (b * (EAR["r_tip"] - 35.50))
-    _row(rows, "EAR-03", "ear bearing on the dip floor 7.0 x %.2f (MPa)" % (EAR["r_tip"] - 35.50), bear, "<= 20", bear <= 20)
+    _row(rows, "EAR-03", "ear bearing on the dip floor 6.8 x %.2f (MPa)" % (EAR["r_tip"] - 35.50), bear, "<= 20", bear <= 20)
     sc = 20.0 / (2 * pi * 34.5 * 1.5)
     _row(rows, "EAR-04", "chimney wall 1.5 pulled along its axis by 20 N (across the layers, MPa)", sc, "<= 8", sc <= 8)
     for nm in ("M-H01_hub", "M-D01_dome", "M-F02_pilot-sleeve", "M-FW01_lower-drum"):
