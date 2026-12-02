@@ -1,2 +1,53 @@
 M-K01_basket                 ok      x1  150.6 x 150.6 x  20.6   30.12 cm3  supports 12 (25.39 cm3)  bed 15533 mm2  bridge  3.5  ledge 0.60  on-gap  4663 mm2  thin 137.7  fused  82.8  print 364 min, 66.51 g, slicer support wish 6690.3 mm, longest bridge line 11.8 mm
-package cart: 1 parts, 0 FAILED
+M-C10_filter-frame           ok      x1  145.0 x 145.0 x  40.4   15.27 cm3  supports 18 (16.33 cm3)  bed  6127 mm2  bridge  3.1  ledge 0.60  on-gap  1853 mm2  thin 455.5  fused 1076.0  print 248 min, 38.34 g, slicer support wish 20343.7 mm, longest bridge line 11.4 mm
+M-C11_top-grid               ok      x1   65.1 x  64.0 x   1.2    0.73 cm3  supports 0 (0.00 cm3)  bed   610 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.6  print 5 min, 0.89 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+M-C02_nozzle-ring            ok      x1  151.9 x 151.9 x   5.6    5.83 cm3  supports 0 (0.00 cm3)  bed  2766 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin 143.5  fused   0.9  print 36 min, 7.39 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+M-C01_cartridge-cap          ok      x1  151.0 x 151.0 x  35.3   26.67 cm3  supports 18 (54.89 cm3)  bed 13554 mm2  bridge  1.1  ledge 0.60  on-gap  7403 mm2  thin   0.7  fused  14.3  print 580 min, 98.43 g, slicer support wish 5247.7 mm, longest bridge line 8.1 mm
+package cart: 5 parts, 0 FAILED
+
+check rows of package cart, on the BREPs of the last run (id, what is measured, value, limit, ok)
+BAY-01   ears on the printed nut: up the leg (13 x 0.2), 20 deg in 1 deg steps, drop (5 x 0.1): worst overlap (mm3), 39 steps          0.000  0                        ok
+BAY-02   ears riding (1 deg steps): nut to flanks, tip, top (ear's lowest 0.3 and its root inside r 35.5 left out: floor, BAY-05)          0.300  >= 0.29 (free 0.30)      ok
+BAY-03   ears seated in the dips: nearest nut face to flanks, tip and top                                          0.300  >= 0.29                  ok
+BAY-04   whole cap locked against the printed nut: overlap (mm3)                                                   0.000  0                        ok
+BAY-05   chimney r 34.75 to the printed nut's ring bore r 34.95 (ruling 49; nut BREP of 15:32), above the ears (locating)          0.200  0.20 (0.17..0.25)        ok
+EAR-01   ear 6.8 x 1.2 bent at the chimney by 10 N (20 N pull on two ears), lever 0.78 to the bearing's middle (MPa, in the layers)          4.749  <= 20                    ok
+EAR-02   ear root shear by 10 N over 6.8 x 1.2 (MPa; acts on the layer planes too)                                 1.225  <= 8 (across layers)     ok
+EAR-03   ear bearing on the dip floor at the worst sizes (0.65 x 6.8, see EAR-07) (MPa)                            2.262  <= 20                    ok
+EAR-05   one ear on the dip floor of a nut with ring bore r 34.95, ear 0.00 inward: radial overlap (mm) / area (mm2)    1.15 / 7.84  >= 0.50 overlap          ok
+EAR-06   one ear on the dip floor of a nut with ring bore r 34.95, ear 0.20 inward: radial overlap (mm) / area (mm2)    0.95 / 6.47  >= 0.50 overlap          ok
+EAR-07   one ear on the dip floor of a nut with ring bore r 34.95, ear 0.50 inward: radial overlap (mm) / area (mm2)    0.65 / 4.43  >= 0.50 overlap          ok
+EAR-04   chimney wall 1.5 pulled along its axis by 20 N (across the layers, MPa)                                   0.062  <= 8                     ok
+CAP-H01  cap (locked) against the printed M-H01_hub: overlap (mm3) / nearest (mm)                           0.000 / 0.70  0 / info                 ok
+CAP-D01  cap (locked) against the printed M-D01_dome: overlap (mm3) / nearest (mm)                          0.000 / 4.77  0 / info                 ok
+CAP-F02  cap (locked) against the printed M-F02_pilot-sleeve: overlap (mm3) / nearest (mm)                  0.000 / 1.05  0 / info                 ok
+CAP-FW01 cap (locked) against the printed M-FW01_lower-drum: overlap (mm3) / nearest (mm)                   0.000 / 2.65  0 / info                 ok
+RNG-01   nozzle ring on the cap (on its rests): overlap (mm3)                                                      0.000  0                        ok
+RNG-02   ring bore to the cap's land r 68.80 (z -17.9 to -17.1)                                                    0.300  0.30 (free)              ok
+RNG-03   ring underside on the six rests (z -19.43): distance / overlap with the ring 0.05 lower (mm3)     0.000 / 4.800  0 / > 0 (it bears)       ok
+RNG-04   ring (rib tops) to the printed dome M-D01                                                                 0.700  >= 0.29 (0.30)           ok
+AIR-01   nozzle: ring crest (between ribs) to the printed dome; r4: the crest to the glass's inner sphere 1.816          1.816  r4 +- 5 % (1.73..1.91)   ok
+RNG-05   ring against the printed dome: overlap (mm3)                                                              0.000  0                        ok
+RNG-06   ring riding with the cap (lift 0.40 nominal / 0.55 = +0.15 fat; turned 0, 10, 20 deg) against the dome: overlap (mm3)          0.000  0                        ok
+RNG-07   ring riding 0.40 (nominal): nearest to the dome                                                           0.339  >= 0.29                  ok
+BSK-01   basket without its arms pushed straight on (6.0 to +0.28, 0.25 steps): worst overlap with the cap (mm3), 26 steps          0.000  0                        ok
+BSK-02   basket hanging on its nubs (on the groove's lower flank): whole basket against the cap, overlap (mm3)          0.000  0                        ok
+BSK-03   nubs to the groove's lower flank (hanging: they rest on it)                                               0.028  0.00..0.05               ok
+BSK-04   rim top to the cap's shoulder (the up stop when pushed on)                                                0.300  0.30 (0.25..0.35)        ok
+BSK-05   keys 1.5 in the basket's notches 2.1: nearest (flanks and notch bottom)                                   0.300  >= 0.29 (free)           ok
+BSK-06   arm strain while the nub rides over the skirt: deflection 0.42 (measured nub tip r 72.58), 3 t d / 2 L2 with L 10.6         0.56 %  <= 0.80 %                ok
+BSK-07   push-on / pull-off force, three arms, 45 deg flanks, friction 0.20: 3 x 1.58 N x tan(45 deg + atan 0.20) (N, est.)          7.111  3..10                    ok
+BSK-08   push-on / pull-off force, three arms, 45 deg flanks, friction 0.35: 3 x 1.58 N x tan(45 deg + atan 0.35) (N, est.)          9.845  3..10                    ok
+AIR-02   basket slots: open area on the cone (cm2) against r4 12.89 cm2 (ruling 11)                               12.877  12.24..13.53             ok
+BSK-D01  basket (hanging) against the printed M-D01_dome: overlap (mm3) / nearest (mm)                      0.000 / 7.18  0 / info                 ok
+BSK-H02  basket (hanging) against the printed M-H02_clamp-nut: overlap (mm3) / nearest (mm)                0.000 / 17.08  0 / info                 ok
+BSK-H01  basket (hanging) against the printed M-H01_hub: overlap (mm3) / nearest (mm)                      0.000 / 29.16  0 / info                 ok
+BSK-C02  basket (hanging) against the printed M-C02_nozzle-ring: overlap (mm3) / nearest (mm)               0.000 / 3.07  0 / info                 ok
+FRM-01   frame (on the basket's ledge) against the cap: overlap (mm3)                                              0.000  0                        ok
+FRM-02   frame's ring top to the cap's roof, basket hanging (pushed on, it rises 0.30)                             0.950  >= 0.60 (0.30 + 0.30)    ok
+FRM-03   cup and spokes' feet to the cap (chimney bore, plug stops)                                                0.500  >= 0.29                  ok
+FRM-04   frame against the printed basket: overlap (mm3)                                                           0.000  0                        ok
+FRM-05   frame's flange over the basket's ledge (r4 0.05: it lies on it)                                           0.050  0.03..0.10               ok
+FRM-06   finger tabs' ends to the basket's flange                                                                  0.346  >= 0.3                   ok
+GRD-01   top grid in the printed frame's cup: overlap (mm3) / tabs to the notches' flanks (measured)       0.000 / 0.300  0 / >= 0.29 (free)       ok
+check rows: 0 FAILED

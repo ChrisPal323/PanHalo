@@ -575,8 +575,8 @@ def cap_rows(cap):
     _row(rows, "BAY-04", "whole cap locked against the printed nut: overlap (mm3)", ov, "0", ov <= 1e-3)
     band = ring(EAR["chim_r"] - 0.5, EAR["chim_r"] + 0.05, -9.8, -8.6).intersect(cap)      # above the ears, in the nut's ring bore zone
     dch = min_distance(band, nut)
-    _row(rows, "BAY-05", "chimney r 34.75 to the printed nut's ring bore as built today (r 35.50); with ruling 49's bore r 34.95: 0.20 (locating)",
-         dch, "0.75 (0.72..0.78)", 0.72 <= dch <= 0.78)
+    _row(rows, "BAY-05", "chimney r 34.75 to the printed nut's ring bore r 34.95 (ruling 49; nut BREP of 15:32), above the ears (locating)",
+         dch, "0.20 (0.17..0.25)", 0.17 <= dch <= 0.25)
     # PLA: 20 N pull on the cap, carried by two of the three ears (est.: one ear may be 0.15 high)
     F = 20.0 / 2
     b, h = EAR["w"], EAR["z"][1] - EAR["z"][0]
@@ -788,7 +788,8 @@ if __name__ == "__main__":
         class _B:
             def __init__(self, pn, name):
                 self.pn, self.body = pn, _brep(pn + "_" + name)
-        parts = [_B("M-C11", "top-grid"), _B("M-C02", "nozzle-ring"), _B("M-C01", "cartridge-cap")]
+        parts = [_B("M-C11", "top-grid"), _B("M-C02", "nozzle-ring"), _B("M-C01", "cartridge-cap"), _B("M-C10", "filter-frame"), _B("M-K01", "basket")]
+        parts[-1].open_mm2 = basket_body()[1]              # the slots' open area is measured on the model, not on the BREP
         rows = check_rows(parts, None)
         bad = sum(1 for r_ in rows if r_.endswith("FAILED"))
         txt = "\ncheck rows of package cart, on the BREPs of the last run (id, what is measured, value, limit, ok)\n" + "\n".join(rows) + "\ncheck rows: %d FAILED\n" % bad
