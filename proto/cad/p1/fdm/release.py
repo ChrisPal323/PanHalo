@@ -132,7 +132,7 @@ def main():
         table.append(dict(r, number=tag, file="build_proto/stl/" + name, printcheck_ok=pc["ok"], bytes=os.path.getsize(dst),
                           plain=PLAIN.get(key) or PLAIN.get(r["pn"]) or r["name"].replace("-", " ").capitalize(),
                           alternative=ALTERNATIVE.get(key), proof=PROOF.get(key) or PROOF.get(r["pn"]),
-                          tool=r["pn"].startswith("M-X"), hint=hint(r), supports_n=len(r.get("supports") or [])))
+                          tool=r["pn"].startswith("M-X"), hint=hint(r), supports_n=(r.get("supports") if isinstance(r.get("supports"), int) else len(r.get("supports") or []))))
         print("  %-56s %6.1f MB  %s" % (name, os.path.getsize(dst) / 1e6, "ok" if pc["ok"] else "FAILS printcheck"))
     zpath = os.path.join(DST, "P1_proto_stl.zip")
     with zipfile.ZipFile(zpath + ".tmp", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
