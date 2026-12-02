@@ -1,4 +1,4 @@
-# Printed test version, package "head": hand-over (P-head model 2 December 2026; corrected after CHECK_head.md, P-head correct)
+# Printed test version, package "head": hand-over (P-head model 2 December 2026; corrected after CHECK_head.md, P-head correct; follow-up of ruling 76, section 9)
 
 Module: `proto/cad/p1/fdm/pkg_head.py` (`python3 fdm/pkg_head.py [--only M-G01,M-G02] [--fast] [--no-checks]`).
 Report: `proto/cad/p1/fdm/out/head_report.txt` (printcheck and slicecheck per STL, then my check rows HD-..).
@@ -30,9 +30,9 @@ under a 45 degree face).
 ### M-G09 latch bolt and the spring tongue (on the base)
 | | |
 |---|---|
-| Differs, why | Bolt 4.7 wide (r4 5.0): 0.30 a side in the guide pocket and the cap's slot (5.3). Tongue: 0.9 thick (r 32.3-33.2) x 12.5 tall (z 37.0-49.5) x 25 long round the axis (r4 1.2 x 8 x 20, hanging from z 41.5, which cannot print), standing on the bed in a slit through the floor (r 29.5-33.7); R0.8 in both inside corners at its root (ruling 25), root block 2.0 deg long (219.2-221.2 deg; it joins the post at 225 deg, 2.4 or more from its insert hole's axis); bed edges chamfered 0.3 x 45 inside and 0.5 x 45 outside (and 0.4 x 45 on the slit's bed edges), so that its bottom is the line r 32.6-32.7 at z 37.0 and its outer chamfer passes 0.21 square to the neck's trench edge (r 33.0, z 37.0). It bends in the plane of the layers. Preload 0.2 into the bolt as printed (r4 0.4). A free arm: it is carried by its root alone (ruling 25). |
+| Differs, why | Bolt 4.7 wide (r4 5.0): 0.30 a side in the guide pocket and the cap's slot (5.3). Tongue: 0.9 thick (r 32.45-33.35; ruling 76: moved 0.15 outward from r 32.3-33.2) x 12.5 tall (z 37.0-49.5) x 25 long round the axis (r4 1.2 x 8 x 20, hanging from z 41.5, which cannot print), standing on the bed in a slit through the floor (r 29.5-33.7); R0.8 in both inside corners at its root (ruling 25), root block 2.0 deg long (219.2-221.2 deg; it joins the post at 225 deg, 2.4 or more from its insert hole's axis); bed edges chamfered 0.15 x 45 inside and 0.65 x 45 outside (and 0.4 x 45 on the slit's bed edges), so that its bottom is the line r 32.6-32.7 at z 37.0 (as before) and its outer chamfer passes 0.21 square to the neck's trench edge (r 33.0, z 37.0). It bends in the plane of the layers. Preload 0.35 into the bolt's flat inner face as printed (measured, HD-L00; r4 0.4; was 0.2). Its top outer edge has a 0.6 x 45 chamfer: the bolt, put in from above, lands on it with its lowest inner edge (HD-F19) and pushes the tongue back. A free arm: it is carried by its root alone (ruling 25). |
 | Print position | Bolt on its side (profile, lug and 1.0 chamfer in the bed plane): no support. |
-| Strain, force | See HD-L01 to HD-L03 (lever to the bolt's root-side edge, less half the fillet; strain with the tongue printed 0.15 thicker against ruling 25's 0.8 %). Force on the bolt at rest is small (est., HD-L02): the bolt must slide freely in its pocket; if it does not spring out, see assembly line 6. |
+| Strain, force | See HD-L01 to HD-L03 (lever to the bolt's root-side edge, less half the fillet; strain with the tongue printed 0.15 thicker against ruling 25's 0.8 %). Section, length and preload measured on the solid (HD-L00); force at rest about 0.22 N (HD-L02, est.); the bolt must slide freely in its pocket; if it does not spring out, see assembly line 6. |
 | Bolt fits (measured) | In the cap's slot (locked): HD-F04 (side 0.30, tip 0.20 short of the slot's back = end of travel, 0.20 over its top). Pushed in fully at the entry angle: HD-M04. |
 
 ### M-G02 head cap
@@ -46,7 +46,7 @@ under a 45 degree face).
 ### M-G03 button (rigid, floating) and M-G03b button keeper (new, ruling 24)
 | | |
 |---|---|
-| Differs, why | Button: rigid PLA frustum (r4: sealed TPU membrane insert): top flush r 11.3 (0.30 in the hole r 11.6), 45 deg cone to r 11.9 at its flat underside z 54.0 (0.3 under the hole's edge: it cannot come out upward); a nub dia 3.0 to z 53.6, 0.20 over the switch's plunger (z 53.4) with the button on its seat. Keeper: a ring r 11.6-14.3, z 53.1-54.0, pressed into the cap's recess by four crush ribs (0.8 wide, 0.15 into the recess wall over its lower 0.2; 45 deg lead-in from 0.15 proud at the top, because the recess is only 0.4 deep); its lip r 11.6-12.2 lies under the button's rim r 11.9 (0.3 overlap); the lip's stop face is a 45 deg cone (z 53.2 at r 11.6, 53.5 at r 11.9), its underside z 53.0. In use the button stands on the plunger with its rim 0.3 over the lip (0.21 square to the cone); pressed until the switch bottoms (0.45, est.) it is still 0.05 over it; with the cap off it falls onto the lip and stays in the cap. Over the transistors Q4, Q5, Q7 (top z 52.9) the keeper has only its ring inside the recess (bottom z 53.6) along the r4 relief arcs 20-62.5 and 226-258.5 deg (home and the whole 12 deg turn); elsewhere its underside is z 53.1. The lip covers 285 deg. Not sealed. |
+| Differs, why | Button: rigid PLA frustum (r4: sealed TPU membrane insert): top flush r 11.3 (0.30 in the hole r 11.6), 45 deg cone to r 11.9 at its rim's flat underside z 54.0 (0.3 under the hole's edge: it cannot come out upward); the disc 0.8 thick (four layers, underside z 53.8) inside r 11.0, 45 deg up to the rim band r 11.2-11.9 that stays at z 54.0 (ruling 76); a nub dia 3.0 to z 53.6, 0.20 over the switch's plunger (z 53.4) with the button on its seat. Keeper: a ring r 11.6-14.3, z 53.1-54.0, pressed into the cap's recess by four crush ribs (0.8 wide, 0.15 into the recess wall over its lower 0.2; 45 deg lead-in from 0.15 proud at the top, because the recess is only 0.4 deep); its lip r 11.6-12.2 lies under the button's rim r 11.9 (0.3 overlap); the lip's stop face is a 45 deg cone (z 53.2 at r 11.6, 53.5 at r 11.9), its underside z 53.0. In use the button stands on the plunger with its rim 0.3 over the lip (0.21 square to the cone); pressed until the switch bottoms (0.45, est.) it is still 0.05 over it; with the cap off it falls onto the lip and stays in the cap. Over the transistors Q4, Q5, Q7 (top z 52.9) the keeper has only its ring inside the recess (bottom z 53.6) along the r4 relief arcs 20-62.5 and 226-258.5 deg (home and the whole 12 deg turn); elsewhere its underside is z 53.1. The lip covers 285 deg. Not sealed. |
 | Print position | Button top face down (24 x 24 x 1.0; its top edge is the 45 deg cone: no extra chamfer needed). Keeper upside down, the recess face on the bed (29 x 29 x 1.0; the lip's cone is 45 deg: a flat lip hung 0.6 and the slicer wanted 41 mm of support). No support. |
 | Fits (measured) | HD-F07, F08, F09, F15, F16, F17. |
 
@@ -78,19 +78,21 @@ under a 45 degree face).
 | Fits (measured) | HD-F12. The seat they sit on (the slot's lower lip) is printed over the slot combs: up to 0.3 of sag (rule 2.3). |
 
 ## 2. Interfaces I changed
-1. Head base to the drum top's neck (top is master, nothing of the neck changed): the base's underside is flat at z 37.0 everywhere (foot raised 0.5); nothing of the base goes below z 37.0. The spring tongue is a free arm (ruling 25): it needs nothing under it. At z 37.0 its bottom is only the line r 32.6-32.7 (175.4 to 219.2 deg); at r 33.0 its outer chamfer is 0.3 over z 37.0 (0.21 square to the face); with the bolt pushed in, its free end moves up to 1.8 inward. Checked against the r4 drum top in HD-F18 (0.2 or more needed).
+1. Head base to the drum top's neck (top is master, nothing of the neck changed): the base's underside is flat at z 37.0 everywhere (foot raised 0.5); nothing of the base goes below z 37.0. The spring tongue is a free arm (ruling 25): it needs nothing under it. At z 37.0 its bottom is only the line r 32.6-32.7 (175.4 to 219.0 deg; the same line as before ruling 76); at r 33.0 its outer chamfer is 0.3 over z 37.0 (0.21 square to the face); with the bolt pushed in, it moves up to 1.95 inward at the bolt (0.35 preload + 1.6 travel). Checked against the r4 drum top in HD-F18 (0.2 or more needed).
 2. No other interface changed: screws, inserts, posts, board, pack as r4. The cap's new recess and keeper are inside the head (cap, button, board).
 
 ## 3. Assembly: what the founder does differently from BUILD.md
 1. Take the designed supports off every head part before anything else (see each part's `remove`). Then put the cap on the base dry once and turn it: any rub is a stub to file off.
 2. Heat-set the four M2 inserts (94459A120) flush into the base's posts.
-3. There are no floor spacers, no silicone washers, no sponge disc, no silicone under the plate: the M3 x 8 screws with their washers go straight through the base's bosses into the neck's inserts. Turn each until the head sits on its washer, then stop. Check these screws again the next day; if one has gone slack, one eighth of a turn (rulings 15, 31).
+3. There are no floor spacers, no silicone washers, no sponge disc, no silicone under the plate: the M3 x 8 screws with their washers go straight through the base's bosses into the neck's inserts. Turn each in until the head sits and the screw stops turning easily, then stop. The next day: if one has gone slack, turn it until its head sits again, then stop (ruling 74).
 4. Lay the printed plate on the floor (1.0 thick, no silicone under it).
 5. Check that the spring tongue moves freely in its slit (press it with a finger); if its first layer stuck to the floor, free it with a knife.
-6. Put the bolt into its guide from above, pushing the spring tongue back with it. Push the bolt in with a finger: it must spring back out by itself.
+6. Put the bolt into its guide from above: its lower edge lands on the tongue's top chamfer and pushes the tongue back. Push the bolt in with a finger: it must spring back out by itself.
+6a. The pack lies loose in its pocket; lay a small folded piece of paper towel on top of it before the board goes on, so that it cannot rattle. Never clamp or squeeze the pack (ruling 72).
+6b. The board's four M2 x 6 into the base's inserts: turn each in until the head sits and the screw stops turning easily, then stop; the next day, if one has gone slack, until its head sits again, then stop (ruling 74).
 7. Press the three window segments into the cap's slots from inside, ends first (crush ribs: no glue).
-8. Put the button into the cap's hole from inside (cone up), then press the keeper M-G03b into the recess round it until it sits flat. The button must rattle freely and must not fall out when the cap is turned over.
-9. Push the USB plug into the cap's opening from outside; pull it out by its tab to charge.
+8. Put the button into the cap's hole from inside (cone up), then press the keeper M-G03b into the recess round it until it sits flat. The button must rattle freely and must not fall out when the cap is turned over. In use, press the button in its middle (ruling 76).
+9. Push the USB plug into the cap's opening from outside. Charge with the head's cap off, so that the charger's heat can get out (the real unit has a metal plate for that); unplug when it is full (ruling 75).
 10. If the cap is stiff in the last bit of its turn, a few strokes of a fine file on each of the four small lands of the base (ruling 26).
 11. The tray M-G06 and the window segments M-G08 in white or natural PLA, or the lit band does not show (ruling 18).
 
@@ -103,36 +105,40 @@ Final run (slicer on): 9 parts, 0 FAILED; longest free bridge line the slicer dr
 | M-G06 tray | 75 x 73 x 1.4 | 23 min, 3.6 g | none |
 | M-G05 plate | 70 x 35 x 1.0 | 11 min, 2.7 g | none |
 | M-G09 bolt | 6 x 11 x 4.7 | 3 min, 0.3 g | none |
-| M-G03 button | 24 x 24 x 1.0 | 2 min, 0.3 g | none |
+| M-G03 button | 24 x 24 x 1.0 | 2 min, 0.4 g | none |
 | M-G03b keeper (new) | 29 x 29 x 1.0 | 1 min, 0.2 g | none |
 | M-G07 plug | 14 x 7 x 2.2 | 1 min, 0.1 g | none |
 | M-G08 segment (x3) | 9 x 46 x 1.6 | 1 min, 0.1 g each | none |
 
 ## 5. Final run and key numbers
-`bash -c "ulimit -v 4500000; timeout 2400 python3 fdm/pkg_head.py"` (slicer on), 2 December: 9 parts, 0 FAILED; 31 check rows, 0 FAILED.
-Tongue: strain 0.07 % at rest, 0.63 % pushed, 0.735 % pushed and 0.15 thicker (HD-L01, limit 0.8 %); force 0.13 N at rest, 1.21 N pushed
-(HD-L02, est.); 0.79 to the slit (HD-L03); 0.212 / 0.936 / 1.661 to the r4 neck at rest / free end in 1.0 / 1.8 (HD-F18). Supports
+`bash -c "ulimit -v 4500000; timeout 2400 python3 fdm/pkg_head.py"` (slicer on), 2 December 22:11 UTC (follow-up): 9 parts, 0 FAILED; 34 check rows, 0 FAILED (about 15 min).
+Tongue, measured on the solid (HD-L00): 0.900 thick, 12.50 tall, section 10.85 mm2, I 0.726 mm4, mean r 32.90, root 218.99 deg, free end 175.45 deg,
+preload 0.350. Strain 0.123 % at rest, 0.683 % pushed (1.95), 0.797 % pushed and 0.15 thicker (HD-L01, limit 0.80 %); 0.858 % if the 0.15 is all
+on its bolt side (preload 0.50, information). Force 0.22 N at rest, 1.25 N pushed; 0.36 / 1.98 N 0.15 thicker; 0.51 / 2.14 N bolt side fat
+(HD-L02, est.); 0.77 to the slit (HD-L03); 0.350 to the rest of the base, bolt's lowest inner edge 0.116 outside the top chamfer's edge (HD-F19);
+0.212 / 0.913 / 1.711 to the r4 neck at rest / in 1.0 / 1.95 (HD-F18). Supports
 (HD-S-G01 / G02): 0.00 mm2 welded either way, contact 4.7 / 28.8 mm2 over one empty layer, smallest distance 0.155 / 0.141. Lands 0.020
 gap at all four, 0 overlap on the whole path (HD-F06, HD-M03). Tray: 0.301 to the LEDs, 0.290 to the nearest other board part (not
 located; the row asks > 0) (HD-F14). Keeper: ribs 0.134 mm3 into the recess, 0.35 to the board parts, 0.37 to the tray (HD-F16);
-button rim 0.212 over the lip at rest, 0.035 pressed 0.45, caught when dropped (HD-F17). Cap path with button, keeper, segments,
+button rim 0.212 over the lip on the plunger, 0.035 pressed 0.45 (rim band alone 0.035), caught when dropped (HD-F17); nub 0.200 over
+the plunger (HD-F08); pressed 0.45: 0.450 to the board parts, 0.350 to the switch body (HD-F09); disc 0.8: 14.1 MPa in A-pla-7's case (HD-L08, est.). Cap path with button, keeper, segments,
 plug: 0 overlap at every step; smallest distances base 0.200, board 0.400, parts 0.350, pack 0.820, tray 0.300 (HD-M01, HD-M02).
-Plug: body 0.200, ribs 0.132 mm3 (HD-F10). HD-F02's limit text still says "0.4 preload": the preload is now 0.2 (the row measures
-an overlap > 0, 9.03 mm3).
-Pictures looked at: M-G01 (and from below), M-G02 (and from below), M-G03b, M-G07.
+Plug: body 0.200, ribs 0.132 mm3 (HD-F10). Tongue into the bolt as printed (its preload, declared to the whole-lid check): 16.02 mm3
+(HD-F02; was 9.03 mm3 at 0.2 preload).
+Pictures looked at: M-G01 (and from below), M-G02 (and from below), M-G03b, M-G07; in the follow-up M-G01 (and a close-up of the tongue) and M-G03.
 
 ## 6. Not checked / open for the lead
 1. The slicer's own support wish on base and cap (parts with designed supports: information only) was not looked at place by place.
 2. PLA creep under the M3 clamp (ruling 15's next-day check covers it).
 3. The plug's hold (ribs over 0.7 mm) and the keeper's hold (ribs over 0.2 mm) are light (est.); the keeper only has to hold a 0.26 g button.
-4. The tongue's force at rest is small (HD-L02, est., straight beam): whether the bolt springs out reliably in PLA is not proven; assembly line 6 tests it.
-5. Switch travel 0.25 (est., UNCONFIRMED): the keeper's lip clears the pressed button by 0.05 only.
-6. The whole-lid fit (integrate.py) is not run by me. The tongue overlaps the bolt by its 0.2 preload as printed (HD-F02): integrate.py must expect it.
+4. The tongue's force at rest is 0.22 N (HD-L02, est., straight beam; r4 0.3): whether the bolt springs out reliably in PLA is not proven; assembly line 6 tests it.
+5. Switch travel 0.25 (est., UNCONFIRMED): the keeper's lip clears the pressed button by 0.035 only (HD-F17).
+6. The whole-lid fit (integrate.py) is not run by me. The tongue overlaps the bolt by its 0.35 preload as printed, 16.02 mm3 (HD-F02; was 9.03): integrate.py must expect it.
 7. The tongue was checked against the r4 drum top only (HD-F18), not the printed drum top (top package not delivered).
 
 ## 7. For the top package (drum top M-T01: its neck top z 37.0 is the master face)
 1. The head base sits on the neck top with one flat underside at z 37.0 everywhere.
-2. The latch's spring tongue (175.4 to 219.2 deg, r 32.3 to 33.2, up to 1.8 inward at its free end) is a free arm: keep everything of the neck at or below z 37.0 between r 29.5 and 33.7 from 170 to 222 deg. The r4 trench there (r 28.0-33.0) may stay; nothing needs to rest under the tongue (ruling 17 is withdrawn by ruling 25).
+2. The latch's spring tongue (175.4 to 219.0 deg, r 32.45 to 33.35, up to 1.95 inward at its free end) is a free arm: keep everything of the neck at or below z 37.0 between r 29.5 and 33.7 from 170 to 222 deg. The r4 trench there (r 28.0-33.0) may stay; nothing needs to rest under the tongue (ruling 17 is withdrawn by ruling 25).
 3. The four M3 x 8 screws (91292A112) with washers 93475A210 go through the base's bosses (top z 40.8, passes dia 3.5) into the neck's M3 inserts: the same screw head height and thread engagement as r4 (3.64).
 
 ## 8. Findings of CHECK_head.md and rulings 23 to 28: what was done
@@ -159,3 +165,13 @@ Pictures looked at: M-G01 (and from below), M-G02 (and from below), M-G03b, M-G0
 Work plan, per part:
 - M-G01 base, tongue. Print position as before (underside on the bed). Nothing new hangs: the tongue's bed chamfers are 45 deg, the new 0.6 x 45 chamfer is on its top edge (a top face). Change: the tongue moved 0.15 outward (r 32.45-33.35, still 0.9 thick) for 0.35 preload into the bolt. Functional faces: the tongue's outer face (bears on the bolt), its top chamfer (cams the bolt in), the slit's walls.
 - M-G03 button. Print position as before (top face down). Nothing hangs: the new underside is the print's top face. Change: the disc 0.8 thick (z 53.8-54.6) inside r 11.0; the rim band r 11.2-11.9 stays at z 54.0. Functional faces: the top (pressed), the 45 deg cone (seats in the cap), the nub (on the switch), the rim's underside (over the keeper's lip).
+
+Changes (one line each):
+1. Tongue (M-G01): moved 0.15 outward, r 32.45-33.35 (0.9 thick, 25 long, 12.5 tall as before): preload into the bolt 0.35 (was 0.2), measured (HD-L00).
+2. Tongue: bed chamfers 0.15 inside / 0.65 outside (were 0.3 / 0.5): its bottom stays the line r 32.6-32.7, 0.212 to the neck's trench edge (HD-F18).
+3. Tongue: new 0.6 x 45 chamfer on its top outer edge: the bolt, put in from above, lands on it and pushes the tongue back (HD-F19, 0.116 margin).
+4. Tongue rows from the section measured on the solid: 0.22 N at rest, 1.25 N pushed; strain 0.683 % pushed, 0.797 % pushed at +0.15 (limit 0.80); HD-F18 now at 1.95 inward.
+5. Whole-lid check: the declared tongue-into-bolt overlap is now 16.02 mm3 (was 9.03 mm3).
+6. Button (M-G03): disc 0.8 thick (four layers, underside z 53.8, was 54.0) inside r 11.0, 45 deg up to the rim band r 11.2-11.9 kept at z 54.0. Why not the rim too: with the rim 0.2 lower it keeps only 0.1 in z over the keeper's lip with the nub on the plunger, and would meet the lip 0.1 into the 0.25 (est.) of travel to the click. Now: nub 0.200 over the plunger (HD-F08), rim 0.212 over the lip (HD-F17, limit 0.10), 0.035 left at full travel; 14.1 MPa in A-pla-7's case (HD-L08, est., was about 25). Part 0.42 g (was 0.32).
+7. Texts: tightening rule of ruling 74 for the four M3 x 8 and the four M2 x 6 (base notes, assembly lines 3 and 6b; no "one eighth" left in this package); "press the button in its middle" (button notes, line 8); battery line of ruling 72 (base notes, line 6a); charging with the cap off, ruling 75 (plug notes, line 9).
+8. Not done here (not in this job): ruling 85 (the cap's window-slot comb teeth 0.30 from the lower lip's chamfer); the base's `differs` still says "crush lands 0.05 into the pads (r4 0.15)", while the lands have a 0.02 gap (ruling 26).

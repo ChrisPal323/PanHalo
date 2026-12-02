@@ -307,12 +307,15 @@ def part_base():
     a_free, a_root = tongue_angles()
     return FdmPart("M-G01", "head-base", 1, body, pb, ops, supports=sups, replaces=["M-G01", "M-S02"],
                    differs="Foot underside raised 0.5 to z 37.0 (flush with the floor: one flat bed face; 0.5 more finger room); floor spacers absorbed (solid bosses with "
-                           "dia 3.5 passes, 0.8 higher in place of the silicone washers); the spring tongue redrawn 24 long x 12.5 tall standing in a slit through the floor "
+                           "dia 3.5 passes, 0.8 higher in place of the silicone washers); the spring tongue redrawn 25 long x 12.5 tall x 0.9 standing in a slit through the floor, 0.35 into the bolt as printed "
                            "(bends in the layers' plane); crush lands 0.05 into the pads (r4 0.15).",
                    remove="Pull the four small fin combs out from under the four keys by their tabs (outward, pliers) and the comb out of the USB window (outward), then clean the faces they stood on.",
                    fasteners=[("91292A112", 4, "M3 x 8 through the bosses into the neck's inserts, with 93475A210 washers"),
                               ("94459A120", 4, "M2 heat-set inserts in the posts")],
-                   notes="Heat-set the four M2 inserts flush in the posts before anything else. Put the bolt in from above (pushing the tongue back) before the board.")
+                   notes="Heat-set the four M2 inserts flush in the posts before anything else. The four M3 x 8 into the neck's inserts and the four M2 x 6 of the board: "
+                         "turn each in until the head sits and the screw stops turning easily, then stop; the next day, if one has gone slack, until its head sits again, then stop. "
+                         "Put the bolt in from above (it pushes the tongue back on the tongue's top chamfer) before the board. The pack lies loose in its pocket; lay a small "
+                         "folded piece of paper towel on top of it before the board goes on, so that it cannot rattle. Never clamp or squeeze the pack.")
 
 
 # =========================================================================================== M-G02 head cap
@@ -462,16 +465,20 @@ def part_cap():
 
 
 # =========================================================================================== M-G03 button
-BTN = dict(r_top=11.3, z_top=54.6, z_under=54.0, nub_r=1.5, z_nub=53.6)
+BTN = dict(r_top=11.3, z_top=54.6, z_under=53.8, z_rim=54.0, r_step=11.0, nub_r=1.5, z_nub=53.6)
+# ruling 76 (A-pla-7): the disc 0.8 thick (four layers) by moving its underside down 0.2 to z 53.8, inside r 11.0 (45 deg to r 11.2);
+# the rim band r 11.2-11.9 keeps its underside z 54.0, so that the rim keeps 0.3 in z over the keeper's lip with the nub on the plunger
+# (a rim 0.2 lower would keep 0.1 only and meet the lip 0.1 into the 0.25 (est.) of travel to the switch's click)
 KEEP = dict(r_in=11.6, r_lip=12.2, r_out=14.3, z0=53.1, z_lip=53.5, z1=54.0, recess_r=14.5, rib_w=0.8, rib_h=0.35, ribs=4)   # ruling 24: button keeper M-G03b
 
 
 def build_button_fdm():
     """Rigid floating button: a frustum on the cap's 45 deg seat (r + z = 65.9), top flush r 11.3 (0.30 in the hole r 11.6), widening to
-    r 12.1 at its flat underside z 53.8 (0.5 under the plate's edge: it cannot come out upward), a nub dia 3.0 to z 53.6 that rests 0.2
-    over the switch's plunger (z 53.4). Fitted from inside before the cap goes on."""
-    zt, zu = BTN["z_top"], BTN["z_under"]
-    pts = [(0.0, zu), (BTN_SEAT - zu, zu), (BTN["r_top"], zt), (0.0, zt)]          # rim r 11.9 at z 54.0 (0.3 under the hole's edge r 11.6)
+    r 11.9 at its rim's flat underside z 54.0 (0.3 under the hole's edge: it cannot come out upward); the disc 0.8 thick (underside
+    z 53.8) inside r 11.0, 45 deg up to the rim band at r 11.2 (ruling 76); a nub dia 3.0 to z 53.6 that rests 0.2 over the switch's
+    plunger (z 53.4). Fitted from inside before the cap goes on."""
+    zt, zu, zr, rs = BTN["z_top"], BTN["z_under"], BTN["z_rim"], BTN["r_step"]
+    pts = [(0.0, zu), (rs, zu), (rs + (zr - zu), zr), (BTN_SEAT - zr, zr), (BTN["r_top"], zt), (0.0, zt)]   # rim r 11.9 at z 54.0 (0.3 under the hole's edge r 11.6)
     b = PH.rev(pts, 0.0, 360.0)
     return b.fuse(cylinder(BTN["nub_r"], BTN["z_nub"], zu + 0.01))
 
@@ -517,7 +524,8 @@ def part_button():
     pb, ops = place(body, [("x", 180)])
     return FdmPart("M-G03", "button", 1, body, pb, ops, replaces=["M-G03"],
                    differs="Rigid PLA button (r4: sealed TPU membrane): a 45 deg frustum that seats under the plate's hole and floats on the switch; top flush with "
-                           "the plate (r4 0.5 under); not sealed.", notes="Print in black PLA, top face down. Put it into the cap's hole from inside (cone up) and press the keeper M-G03b in under it.")
+                           "the plate (r4 0.5 under); not sealed; the disc 0.8 thick inside r 11.0 (four layers, ruling 76).",
+                   notes="Print in black PLA, top face down. Put it into the cap's hole from inside (cone up) and press the keeper M-G03b in under it. Press the button in its middle.")
 
 
 # =========================================================================================== M-G07 USB cover (rigid plug)
@@ -557,7 +565,8 @@ def part_plug():
     return FdmPart("M-G07", "usb-plug", 1, body, pb, ops, replaces=["M-G07"],
                    differs="Rigid PLA plug held by three crush ribs, with a fingernail tab (r4: tethered TPU stopper with strap and anchor): PLA cannot make the soft "
                            "stopper or the strap; it is not tethered and not sealed.",
-                   notes="Print in black PLA standing on its inner face. Push it into the cap's USB opening from outside; pull it out by the tab.")
+                   notes="Print in black PLA standing on its inner face. Push it into the cap's USB opening from outside; pull it out by the tab. Charge with the head's cap off, "
+                         "so that the charger's heat can get out (the real unit has a metal plate for that); unplug when it is full.")
 
 
 BUILDERS = {"M-G03": part_button, "M-G07": part_plug, "M-G05": part_plate, "M-G09": part_bolt, "M-G08": part_segments, "M-G06": part_tray, "M-G01": part_base, "M-G02": part_cap, "M-G03b": part_keeper}
@@ -733,8 +742,8 @@ def checks(parts):
     mt = [q for q in r4build(["puck_top"])[0] if q.pn == "M-T01"][0].shape
     a_free, a_root = tongue_angles()
     free_end = arm.intersect(PH.sec(30.0, 34.0, 36.0, 50.0, a_free - 0.5, a_free + 12.0))      # the free third, moved in as the bolt pushes it (est.: translated)
-    dts = [min_distance(arm, mt)] + [min_distance(free_end.translate(V(dx, 0, 0)), mt) for dx in (1.0, 1.8)]
-    row("HD-F18", "spring tongue over the r4 drum top's neck (ruling 25: a free arm, 0.2 or more over whatever is under it): at rest / free end moved in 1.0 / 1.8 (mm)",
+    dts = [min_distance(arm, mt)] + [min_distance(free_end.translate(V(dx, 0, 0)), mt) for dx in (1.0, 0.35 + R["bolt_travel"])]
+    row("HD-F18", "spring tongue over the r4 drum top's neck (ruling 25: a free arm, 0.2 or more over whatever is under it): at rest / free end moved in 1.0 / 1.95 (preload 0.35 + travel 1.6) (mm)",
         " / ".join("%.3f" % d for d in dts), ">= 0.20", min(dts) >= 0.199)
     tz = arm.BoundingBox()
     tongue_zone = PH.sec(TONGUE["r0"] - 0.01, TONGUE["r1"] + 0.01, TONGUE["z0"] - 0.1, TONGUE["z1"] + 0.1, *tongue_angles())
@@ -810,8 +819,14 @@ def checks(parts):
     d_rest = min_distance(btn_low, keeper)
     d_bot = min_distance(btn.translate(V(0, 0, -0.45)), keeper)
     v_lift = common_volume(btn.translate(V(0, 0, -0.75)), keeper)
-    row("HD-F17", "button and keeper: on the plunger, rim to the lip / pressed 0.45 (switch bottoms, est.) / dropped 0.75 (no board: it is caught) (mm / mm / mm3 > 0)",
-        "%.3f / %.3f / %.3f" % (d_rest, d_bot, v_lift), ">= 0.20 (0.3 in z, 45 deg) / >= 0 / > 0 (captive)", d_rest >= 0.199 and d_bot >= 0.0 and v_lift > 0.01)
+    d_click = min_distance(btn.translate(V(0, 0, -0.45)).intersect(ring(11.15, 13.0, 50.0, 56.0)), keeper)
+    row("HD-F17", "button and keeper: on the plunger, rim to the lip / pressed 0.45 (0.25 past the plunger: the switch's click and its bottom, est.), whole button / its rim band only / "
+        "dropped 0.75 (no board: it is caught) (mm / mm / mm / mm3 > 0)",
+        "%.3f / %.3f / %.3f / %.3f" % (d_rest, d_bot, d_click, v_lift), ">= 0.10 (ruling 76) / >= 0 / >= 0 / > 0 (captive)", d_rest >= 0.099 and d_bot >= 0.0 and v_lift > 0.01)
+    t_disc = BTN["z_top"] - BTN["z_under"]
+    s_btn = 0.33 * 10.0 * 8.0 / (17.6 * t_disc ** 2 / 6.0)
+    row("HD-L08", "button disc %.1f thick: 10 N pressed at r 8 with the near rim on the keeper's lip (A-pla-7's case: moment 0.33 x 10 x 8 on the chord 17.6 at r 8) (MPa, est.)" % t_disc,
+        "%.1f" % s_btn, "<= %.0f (in the layers)" % RULES["stress_in_plane"], s_btn <= RULES["stress_in_plane"])
     vt = common_volume(tray, base)
     row("HD-F13", "tray: overlap with the base (posts) / gap tray to the cap locked (mm3 / mm)", "%.3f / %.3f" % (vt, min_distance(tray, cap)), "0 / >= 0.30",
         vt < 0.01 and min_distance(tray, cap) >= 0.299)

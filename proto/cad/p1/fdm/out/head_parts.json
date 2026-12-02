@@ -9,7 +9,7 @@
    [
     "t",
     0.079751610400141,
-    1.7763568394002505e-14,
+    3.552713678800501e-15,
     -38.5
    ]
   ],
@@ -180,7 +180,7 @@
   "worst_bridge": 0.0,
   "worst_ledge": 0.0,
   "on_gap_mm2": 0.0,
-  "thin_mm2": 0.02,
+  "thin_mm2": 0.01,
   "fused_mm2": 3.84,
   "bodies": 1
  },
@@ -217,7 +217,7 @@
   "remove": "",
   "settings": {},
   "fasteners": [],
-  "notes": "Print in black PLA standing on its inner face. Push it into the cap's USB opening from outside; pull it out by the tab.",
+  "notes": "Print in black PLA standing on its inner face. Push it into the cap's USB opening from outside; pull it out by the tab. Charge with the head's cap off, so that the charger's heat can get out (the real unit has a metal plate for that); unplug when it is full.",
   "ok": true,
   "faults": [],
   "minutes": 1,
@@ -255,21 +255,21 @@
    23.8,
    1.0
   ],
-  "volume_cm3": 0.26,
+  "volume_cm3": 0.33,
   "supports": 0,
   "support_cm3": 0.0,
   "replaces": [
    "M-G03"
   ],
-  "differs": "Rigid PLA button (r4: sealed TPU membrane): a 45 deg frustum that seats under the plate's hole and floats on the switch; top flush with the plate (r4 0.5 under); not sealed.",
+  "differs": "Rigid PLA button (r4: sealed TPU membrane): a 45 deg frustum that seats under the plate's hole and floats on the switch; top flush with the plate (r4 0.5 under); not sealed; the disc 0.8 thick inside r 11.0 (four layers, ruling 76).",
   "remove": "",
   "settings": {},
   "fasteners": [],
-  "notes": "Print in black PLA, top face down. Put it into the cap's hole from inside (cone up) and press the keeper M-G03b in under it.",
+  "notes": "Print in black PLA, top face down. Put it into the cap's hole from inside (cone up) and press the keeper M-G03b in under it. Press the button in its middle.",
   "ok": true,
   "faults": [],
   "minutes": 2,
-  "filament_g": 0.32,
+  "filament_g": 0.42,
   "slicer_support_mm": 0,
   "bridge_line_max": 0.0,
   "on_bed_mm2": 408.1,
@@ -337,7 +337,7 @@
     "t",
     -5.000000058430487e-08,
     -0.0,
-    -36.999999899999985
+    -36.99999989999996
    ]
   ],
   "size": [
@@ -352,7 +352,7 @@
    "M-G01",
    "M-S02"
   ],
-  "differs": "Foot underside raised 0.5 to z 37.0 (flush with the floor: one flat bed face; 0.5 more finger room); floor spacers absorbed (solid bosses with dia 3.5 passes, 0.8 higher in place of the silicone washers); the spring tongue redrawn 24 long x 12.5 tall standing in a slit through the floor (bends in the layers' plane); crush lands 0.05 into the pads (r4 0.15).",
+  "differs": "Foot underside raised 0.5 to z 37.0 (flush with the floor: one flat bed face; 0.5 more finger room); floor spacers absorbed (solid bosses with dia 3.5 passes, 0.8 higher in place of the silicone washers); the spring tongue redrawn 25 long x 12.5 tall x 0.9 standing in a slit through the floor, 0.35 into the bolt as printed (bends in the layers' plane); crush lands 0.05 into the pads (r4 0.15).",
   "remove": "Pull the four small fin combs out from under the four keys by their tabs (outward, pliers) and the comb out of the USB window (outward), then clean the faces they stood on.",
   "settings": {},
   "fasteners": [
@@ -367,19 +367,19 @@
     "M2 heat-set inserts in the posts"
    ]
   ],
-  "notes": "Heat-set the four M2 inserts flush in the posts before anything else. Put the bolt in from above (pushing the tongue back) before the board.",
+  "notes": "Heat-set the four M2 inserts flush in the posts before anything else. The four M3 x 8 into the neck's inserts and the four M2 x 6 of the board: turn each in until the head sits and the screw stops turning easily, then stop; the next day, if one has gone slack, until its head sits again, then stop. Put the bolt in from above (it pushes the tongue back on the tongue's top chamfer) before the board. The pack lies loose in its pocket; lay a small folded piece of paper towel on top of it before the board goes on, so that it cannot rattle. Never clamp or squeeze the pack.",
   "ok": true,
   "faults": [],
   "minutes": 97,
-  "filament_g": 15.14,
+  "filament_g": 15.13,
   "slicer_support_mm": 532.0,
   "bridge_line_max": 0.0,
-  "on_bed_mm2": 4661.4,
-  "worst_bridge": 0.52,
-  "worst_ledge": 0.37,
-  "on_gap_mm2": 71.7,
-  "thin_mm2": 57.74,
-  "fused_mm2": 11.76,
+  "on_bed_mm2": 4661.9,
+  "worst_bridge": 0.8,
+  "worst_ledge": 0.6,
+  "on_gap_mm2": 71.6,
+  "thin_mm2": 57.43,
+  "fused_mm2": 11.79,
   "bodies": 6
  },
  {
@@ -422,12 +422,12 @@
   "filament_g": 11.93,
   "slicer_support_mm": 1672.8,
   "bridge_line_max": 0.0,
-  "on_bed_mm2": 4436.0,
-  "worst_bridge": 0.94,
-  "worst_ledge": 0.57,
+  "on_bed_mm2": 4435.9,
+  "worst_bridge": 0.83,
+  "worst_ledge": 0.6,
   "on_gap_mm2": 54.8,
-  "thin_mm2": 128.37,
-  "fused_mm2": 71.38,
+  "thin_mm2": 128.22,
+  "fused_mm2": 71.42,
   "bodies": 9
  }
 ]

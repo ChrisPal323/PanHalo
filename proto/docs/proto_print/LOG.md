@@ -147,3 +147,4 @@
 - 22:04 P-tools follow-up: ruling 78 done: M-X20c crush-rib hole (3 ribs, 0.454 mm3, 27 N est.), rows FIT-15..19, texts per ruling 74; full run 6 parts 0 FAILED, 77 rows 0 FAILED; fit test 1 h 11 min on one plate; next: finish
 - 22:04 P-tools follow-up: FINISHED
 - 22:08 P-cart follow-up 2: frame (4 bed ears dia 16, brim 5, spoke fins r 64.05; FRM-07 834 mm2, FRM-08) and cap (ear feet at print z 14.6; CAP-E01, E02) done, printcheck and supcheck ok, rows 0 FAILED; basket text; next: full package run with the slicer
+- 22:12 P-head follow-up: button disc 0.8 inside r 11.0 (rim kept), texts of rulings 72/74/75/76, full run with slicer 9 parts 0 FAILED, 34 rows 0 FAILED; hand-over section 9
