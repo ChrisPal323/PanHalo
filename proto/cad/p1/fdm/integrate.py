@@ -72,8 +72,8 @@ def main():
                 "; ".join("%s by %s" % (pn, " and ".join(ks)) for pn, ks in twice.items()) or "none"))
     faults += len(missing) + len(twice)
     for k, s, r in printed:
-        if not s.isValid() or len(s.Solids()) != 1:
-            L.append("   FAULT: %s is not one valid solid (%d solids)" % (k, len(s.Solids())))
+        if not s.isValid() or len(s.Solids()) != r["qty"]:
+            L.append("   FAULT: %s: %d valid solid(s) expected (its quantity), %d found" % (k, r["qty"], len(s.Solids())))
             faults += 1
     # ---- B
     L.append("B  printed against printed (overlap over 0.02 mm3):")

@@ -11,7 +11,8 @@ A package module (fdm/pkg_<name>.py) builds a list of FdmPart and calls run_pack
 
 run_package writes, for every part:
     fdm/out/stl/<pn>_<name>.stl     the print file: the part in print position together with its designed supports
-    fdm/out/brep/<pn>_<name>.brep   the part alone in the ASSEMBLED position (for the whole-lid fit check)
+    fdm/out/brep/<pn>_<name>.brep   the part alone in the ASSEMBLED position (for the whole-lid fit check); for a part of
+                                    several identical pieces: all of them in their places (FdmPart.asm)
     fdm/out/png/<pn>_<name>.png     picture of the print position (part grey, designed supports orange): look at it
 and for the package:
     fdm/out/<name>_parts.json       the table the lead's integration and BUILD_PROTO.md read
@@ -74,6 +75,8 @@ class FdmPart:
     settings: dict = field(default_factory=dict)   # only what differs from the standard settings: layer, infill, walls, brim (mm)
     fasteners: list = field(default_factory=list)  # [(McMaster or buy-line number, quantity, where)] used with this part
     notes: str = ""             # anything the assembly text must say (inserts, order, care)
+    asm: object = None          # only for a part of several identical pieces (qty > 1): ALL pieces in their assembled places
+                                # (a compound of qty solids); `body` is then one of them, in its own assembled place
 
     @property
     def key(self):
@@ -112,7 +115,7 @@ def export(p, tol=0.01, ang=0.1):
         os.makedirs(os.path.join(OUT, d), exist_ok=True)
     stl = os.path.join(OUT, "stl", p.key + ".stl")
     print_shape(p).exportStl(stl, tol, ang)
-    p.body.exportBrep(os.path.join(OUT, "brep", p.key + ".brep"))
+    (p.asm if p.asm is not None else p.body).exportBrep(os.path.join(OUT, "brep", p.key + ".brep"))    # what the whole-lid check loads
     return stl
 
 
@@ -134,6 +137,13 @@ def self_check(p):
     nb = len(p.body.Solids())
     if nb != 1:
         f.append("the part is %d solids (must be one)" % nb)
+    if p.qty > 1:
+        if p.asm is None:
+            f.append("qty %d but no 'asm' (all pieces in their assembled places, for the whole-lid check)" % p.qty)
+        elif len(p.asm.Solids()) != p.qty:
+            f.append("'asm' holds %d solids, qty is %d" % (len(p.asm.Solids()), p.qty))
+        elif min((s_.Center() - p.body.Center()).Length for s_ in p.asm.Solids()) > 0.05:
+            f.append("'body' is not one of the pieces of 'asm' (it must sit in its own assembled place, not on the axis)")
     back = apply_ops(p.body, p.ops)
     if abs(back.Volume() - p.print_body.Volume()) > 1e-3 * max(1.0, p.body.Volume()) or (back.Center() - p.print_body.Center()).Length > 0.01:
         f.append("print_body is not body moved by ops")
