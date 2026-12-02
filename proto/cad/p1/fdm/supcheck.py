@@ -9,8 +9,8 @@ Per support piece, layer by layer (0.2, cut at the layer's mid-plane as printche
   plan gap     smallest distance to the part in any layer both have material in            fault under PLAN_MIN
   on the part  area of the part lying directly on the piece's top (no empty layer)          fault over DIRECT_MAX
   foot on part area of the piece's foot lying directly on the part (no empty layer)         fault over DIRECT_MAX
-  thin walls   the piece consists of separate walls under THIN_W wide, tied by nothing,
-               over more than THIN_TALL of height (a 0.5 fin taller than 40 mm must be tied) fault
+  thin walls   a wall of the piece under THIN_W wide (one line) that rises more than THIN_TALL with
+               nothing tying it to another wall (a 0.5 fin taller than 40 mm must be tied)   fault
 Part: its own area on the bed, with every piece that touches it in the first layer (bed ears) counted in:
   bed hold     under HOLD_MIN with no brim asked, for a part taller than HOLD_TALL          fault
 """
@@ -22,6 +22,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import trimesh  # noqa: E402
 from shapely.geometry import Polygon  # noqa: E402
+from shapely.ops import nearest_points  # noqa: E402
 
 try:
     from fdm.printcheck import layers_of
@@ -81,7 +82,8 @@ def check(path, brim=0.0):
                 if not near.is_empty:
                     d = ps.distance(near)
                     if d < gap:
-                        gap, at = d, (round(k * H, 1),) + tuple(round(v, 1) for v in ps.representative_point().coords[0])
+                        q = nearest_points(ps, near)[0]
+                        gap, at = d, (round(k * H, 1), round(q.x, 1), round(q.y, 1))
             top = ps.difference(PS[k + 1]) if not PS[k + 1].is_empty else ps
             if top.area > 1e-4 and not PP[k + 1].is_empty:
                 direct += top.intersection(PP[k + 1]).area
@@ -89,15 +91,24 @@ def check(path, brim=0.0):
                 bot = ps.difference(PS[k - 1]) if not PS[k - 1].is_empty else ps
                 if bot.area > 1e-4 and not PP[k - 1].is_empty:
                     foot += bot.intersection(PP[k - 1]).area
-        # separate thin walls with no tie: from 1 mm over the foot, how far up does every layer stay "two or more walls, all thin"
-        k1 = kf + int(round(1.0 / H))
-        untied = 0.0
+        # single-line walls with no tie: the walls are the thin separate bodies of the layer 1 mm over the foot; in a layer above,
+        # a wall is tied when the material over it also reaches another wall or is no longer one line wide
+        k1 = min(kf + int(round(1.0 / H)), kt)
+        walls = [g for g in _comps(PS[k1]) if _width(g) < THIN_W]
+        zone = [g.buffer(0.3) for g in walls]
+        run = [0.0] * len(walls)
+        best = [0.0] * len(walls)
         for k in range(k1, kt + 1):
-            c = _comps(PS[k])
-            if len(c) >= 2 and all(_width(g) < THIN_W for g in c):
-                untied += H
-            else:
-                break
+            cs = _comps(PS[k])
+            for j, zj in enumerate(zone):
+                over = [c for c in cs if c.intersects(zj)]
+                if not over:
+                    run[j] = 0.0                                # the wall has ended
+                    continue
+                tied = any(_width(c) >= THIN_W or any(c.intersects(zo) for jo, zo in enumerate(zone) if jo != j) for c in over)
+                run[j] = 0.0 if tied else run[j] + H
+                best[j] = max(best[j], run[j])
+        untied = max(best) if best else 0.0
         row = dict(i=i, foot_z=round(kf * H, 1), top_z=round((kt + 1) * H, 1), plan_gap=round(gap, 3) if gap < 1e8 else None, gap_at=at,
                    part_on_it_mm2=round(direct, 2), foot_on_part_mm2=round(foot, 2), untied_thin_mm=round(untied, 1))
         rows.append(row)
@@ -108,7 +119,7 @@ def check(path, brim=0.0):
         if foot > DIRECT_MAX:
             faults.append("%.1f mm2 of support %d's foot lies directly on the part (no empty layer)" % (foot, i))
         if untied > THIN_TALL:
-            faults.append("support %d: single-line walls stand untied for %.0f mm (more than %.0f): tie them" % (i, untied, THIN_TALL))
+            faults.append("support %d: a single-line wall stands untied for %.0f mm (more than %.0f): tie it to its neighbour" % (i, untied, THIN_TALL))
     size = part.bounds[1] - part.bounds[0]
     if hold < HOLD_MIN and float(size[2]) > HOLD_TALL and not brim:
         faults.append("the part holds the bed on %.0f mm2 only (it is %.0f mm tall, no brim asked): bed ears or a brim" % (hold, float(size[2])))

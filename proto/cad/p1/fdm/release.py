@@ -6,7 +6,7 @@ build_proto/make_build_proto_md.py turns into BUILD_PROTO.md.
 
 Writes: build_proto/stl/NN_<part number>_<name>[_xQ].stl, build_proto/P1_proto_stl.zip, build_proto/print_table.json.
 Fails loudly: a package row that is not ok, a missing STL, a part of the ORDER list that no package delivered, a file that
-fails printcheck now, two parts with one number.
+fails printcheck or supcheck (the designed supports body by body) now, two parts with one number.
 """
 import json
 import os
@@ -84,7 +84,7 @@ def die(msg):
 
 
 def main():
-    from fdm import printcheck
+    from fdm import printcheck, supcheck
     rows = []
     for f in sorted(os.listdir(OUT)):
         if f.endswith("_parts.json") and not f.startswith("selftest"):
@@ -129,11 +129,14 @@ def main():
         pc = printcheck.check(dst, h=float((r.get("settings") or {}).get("layer", 0.2)), quiet=True)
         if not pc["ok"] and "--force" not in sys.argv:
             die("%s fails printcheck: %s" % (name, "; ".join(pc["faults"])))
-        table.append(dict(r, number=tag, file="build_proto/stl/" + name, printcheck_ok=pc["ok"], bytes=os.path.getsize(dst),
+        sc = supcheck.check(dst, brim=float((r.get("settings") or {}).get("brim") or 0))     # the designed supports body by body (A-print-8)
+        if not sc["ok"] and "--force" not in sys.argv:
+            die("%s fails supcheck: %s" % (name, "; ".join(sc["faults"])))
+        table.append(dict(r, number=tag, file="build_proto/stl/" + name, printcheck_ok=pc["ok"], supcheck_ok=sc["ok"], bed_hold_mm2=sc["bed_hold_mm2"], bytes=os.path.getsize(dst),
                           plain=PLAIN.get(key) or PLAIN.get(r["pn"]) or r["name"].replace("-", " ").capitalize(),
                           alternative=ALTERNATIVE.get(key), proof=PROOF.get(key) or PROOF.get(r["pn"]),
                           tool=r["pn"].startswith("M-X"), hint=hint(r), supports_n=(r.get("supports") if isinstance(r.get("supports"), int) else len(r.get("supports") or []))))
-        print("  %-56s %6.1f MB  %s" % (name, os.path.getsize(dst) / 1e6, "ok" if pc["ok"] else "FAILS printcheck"))
+        print("  %-56s %6.1f MB  %s" % (name, os.path.getsize(dst) / 1e6, "ok" if pc["ok"] and sc["ok"] else "FAILS " + ("printcheck" if not pc["ok"] else "supcheck")))
     zpath = os.path.join(DST, "P1_proto_stl.zip")
     with zipfile.ZipFile(zpath + ".tmp", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for t in table:
