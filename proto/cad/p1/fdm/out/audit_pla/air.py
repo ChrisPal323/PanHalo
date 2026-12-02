@@ -111,10 +111,18 @@ def main(which):
     g = [gap_z_at(S, 61.5 * math.cos(math.radians(a)), 61.5 * math.sin(math.radians(a)), -15, 6, -0.5) for a in range(0, 360, 30)]
     print("S1 inlet r 61.5: gap min %.3f max %.3f -> area at the min gap 2 pi r g = %.0f mm2" % (min(g), max(g), 2 * math.pi * 61.5 * min(g)))
     # S2 under the deck at r 43 and 42 (vertical cylinder) between floor (hub/glass) and deck underside
-    S = [s for s in (glass, get("M-FW01"), get("M-H01"), get("M-F02"), get("M-F01")) if s is not None]
-    for R in (42.0, 43.0, 45.0):
+    from lib import ring as _ring
+    def crop(L, r0, r1, z0, z1):
+        reg = _ring(r0, r1, z0, z1); out = []
+        for s in L:
+            if s is None: continue
+            c = s.intersect(reg)
+            if c.Volume() > 1e-6: out.append(c)
+        return out
+    S = crop((glass, get("M-FW01"), get("M-H01"), get("M-F02"), get("M-F01")), 41.5, 43.5, -10, 14)
+    for R in (42.0, 43.0):
         tot = 0.0; mn = 99
-        n = 120
+        n = 36
         for i in range(n):
             a = math.radians(360.0 * i / n)
             gz = gap_z_at(S, R * math.cos(a), R * math.sin(a), -10, 14, 9.0)
@@ -122,11 +130,11 @@ def main(which):
         print("S2 under deck r %.1f (gap containing z 9.0): area %.0f mm2, smallest height %.3f" % (R, tot, mn))
         sys.stdout.flush()
     # S3 ring beside the sleeve and S4 hub annulus: plan sections, free radial length between r 36 and 43 that holds r 39.5
-    S = [s for s in (glass, get("M-FW01"), get("M-H01"), get("M-F02"), get("M-F01"), get("M-H02"), get("M-C01")) if s is not None]
-    for z in (-3.0, 0.0, 2.0, 3.0, 4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 8.0):
-        tot = 0.0; n = 72; lo_r = []; hi_r = []
+    S = crop((glass, get("M-FW01"), get("M-H01"), get("M-F02"), get("M-F01"), get("M-H02"), get("M-C01")), 30, 47, -4, 9)
+    for z in (-3.0, 2.0, 4.0, 5.0, 6.0, 7.0, 8.0):
+        tot = 0.0; n = 24; lo_r = []; hi_r = []
         for i in range(n):
-            deg = 360.0 * i / n + 2.5
+            deg = 360.0 * i / n + 7.5
             iv = intervals_r(S, deg, z, 30.0, 47.0)
             # free interval containing r 39.5 (or the widest free interval between 35 and 43)
             pts = [30.0]
@@ -158,7 +166,7 @@ def main(which):
     except Exception as ex:
         print("S5 failed", ex)
     # S5b seam opening: vertical gap at r 61.0, 61.4 between lower drum and drum top
-    S = [s for s in (get("M-FW01"), get("M-T01")) if s is not None]
+    S = crop((get("M-FW01"), get("M-T01")), 57, 62, 10, 30)
     for R in (58.0, 60.0, 61.0):
         gg = [gap_z_at(S, R * math.cos(math.radians(a)), R * math.sin(math.radians(a)), 10, 30, 20.5) for a in range(5, 360, 20)]
         print("S5b seam vertical gap at r %.1f (holding z 20.5): min %.3f max %.3f" % (R, min(gg), max(gg)))
@@ -174,11 +182,11 @@ def main(which):
         iv = intervals_r([sh], 7.0, z, 0.0, 50.0)
         print("S6 shroud/wheel material along r at z %.1f: %s" % (z, [(round(a, 2), round(b, 2)) for a, b in iv][:6]))
     # S7 chimney and grid: plan open area inside r 34 at several z
-    S = [s for s in (get("M-C01"), get("M-C10"), get("M-C11")) if s is not None]
-    for z in (-12.0, -8.0, -4.0, 0.0, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0):
-        tot = 0.0; n = 90
+    S = crop((get("M-C01"), get("M-C10"), get("M-C11")), 0, 34.5, -13, 9)
+    for z in (-8.0, 0.0, 3.0, 4.0, 5.0, 8.0):
+        tot = 0.0; n = 36
         for i in range(n):
-            deg = 360.0 * i / n + 1.0
+            deg = 360.0 * i / n + 3.0
             iv = intervals_r(S, deg, z, 0.0, 34.0)
             f = 34.0 ** 2 * math.pi / n
             for a, b in iv:
