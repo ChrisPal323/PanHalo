@@ -1,0 +1,3 @@
+dome material first printed over the web: right on it (0 empty layers, FUSED) 70 mm2; over one empty layer 2044 mm2; over two empty layers 430 mm2
+layers with fused contact (z, mm2, r of centroid): [(54.8, 36.5, 76.16, 76.15), (55.4, 22.5, 74.89, 74.91), (56.0, 9.1, 73.61, 73.68), (62.8, 2.4, 54.9, 54.92)] ... 4 layers
+layers where dome and web stand side by side closer than 0.3 in plan (z, gap): [(53.2, 0.042)] ... [(53.2, 0.042)] 1 layers

@@ -1,0 +1,11 @@
+M-D01_dome.stl: thin in 1 layers, total 136.8 mm2; fused in 3 layers, total 180.8 mm2
+   thin  z  69.90 area  136.78 centroid x     0.0 y     0.0 r    0.0
+   thin z range 69.90..69.90
+   fused z   4.90 area  147.69 centroid x    -0.0 y    -0.0 r    0.0
+   fused z  53.30 area   20.96 centroid x     0.0 y     0.0 r    0.0
+   fused z   4.70 area   12.14 centroid x    -0.0 y    -0.0 r    0.0
+   fused z range 4.70..53.30
+M-D02_seat-ring.stl: thin in 1 layers, total 55.5 mm2; fused in 0 layers, total 0.0 mm2
+   thin  z  11.50 area   55.55 centroid x    -0.0 y     0.0 r    0.0
+   thin z range 11.50..11.50
+M-D05_top-ring.stl: thin in 0 layers, total 0.0 mm2; fused in 0 layers, total 0.0 mm2

@@ -100,7 +100,7 @@ def thread_ring(major_d, pitch, depth, flat, z0, z1, internal=False, radial_gap=
     return body.cut(thread_cutter(major_d, pitch, depth, flat, z0, z1, g, lead_in))
 
 
-def thread_cutter(major_d, pitch, depth, flat, z0, z1, radial_gap, lead_in=True, cs=0.4):
+def thread_cutter(major_d, pitch, depth, flat, z0, z1, radial_gap, lead_in=True, cs=0.4, pieces=False, cs0=None):
     """What an internal thread removes: the external thread core moved radial_gap outward, run one pitch past both ends, with the
     45 deg countersinks from (root + gap + cs) at the faces z0 and z1."""
     rM = major_d / 2.0 + radial_gap
@@ -108,10 +108,11 @@ def thread_cutter(major_d, pitch, depth, flat, z0, z1, radial_gap, lead_in=True,
     c = thread_core(rM, pitch, depth, flat, z0 - pitch, z1 + pitch, r_root - 3.0)
     if lead_in:
         R = rM + cs                                       # countersink radius at the face (major of the nut = rM)
-        cones = [_rev([(0, z0 - 1.0), (R + 1.0, z0 - 1.0), (R, z0), (R - (R - r_root + 0.5), z0 + (R - r_root + 0.5)), (0, z0 + (R - r_root + 0.5))]),
+        R0 = rM + (cs if cs0 is None else cs0)            # at z0 (the nut's underside: 0.7 so that the cone crosses the roof cleanly)
+        cones = [_rev([(0, z0 - 1.0), (R0 + 1.0, z0 - 1.0), (R0, z0), (R0 - (R0 - r_root + 0.5), z0 + (R0 - r_root + 0.5)), (0, z0 + (R0 - r_root + 0.5))]),
                  _rev([(0, z1 + 1.0), (R + 1.0, z1 + 1.0), (R, z1), (R - (R - r_root + 0.5), z1 - (R - r_root + 0.5)), (0, z1 - (R - r_root + 0.5))])]
-        c = fuse_all(c, cones)
-    return c
+        return [c] + cones if pieces else fuse_all(c, cones)
+    return [c] if pieces else c
 
 
 # ================================================================================================ M-H01 hub
@@ -120,6 +121,7 @@ import lid_hub_nut as L  # noqa: E402
 HUB = dict(
     z_bot=P["sleeve_z_bot"],          # -7.0: sleeve end = bed face
     z_thr_top=0.5,                    # the r4 thread's top (relief groove 0.5..1.5 filled by a 45 deg cone)
+    notch_r0=40.8,                    # the 12 notches run in to r 40.8 (r4 to the bore 42.0): the lock dog sits at r 41.1..43.1
     r_in=41.85,                       # sleeve bore in the thread zone (r4 42.0): wall 0.95 under the thread's root 42.8 (2.3: 0.9 min)
     fill=[(42.3, -0.5), (42.8, -0.5), (45.4, 2.1), (42.3, 2.1)],   # 45 deg cone from the root at z -0.5 into the flange (fills the r4 relief groove;
                                                                      # the thread's top 1.0 is partial: the nut never reaches above z -0.6)
@@ -148,7 +150,7 @@ def build_hub():
     hub = fuse_all(hub, [core, _rev(HUB["fill"]), ring(HUB["r_in"], 42.3, z1 - 0.01, 1.6)])
     nw, nd = P["notch"]
     n, t, a0, (rr0, rr1), _ = P["hub_rib"]
-    r_n = HUB["r_in"] - 0.6                                                    # notch inner end r 41.25
+    r_n = HUB["notch_r0"]                                                      # notch inner end r 40.8 (the dog at r 42.1: 41.1..43.1)
     legs = [rot(box(rr0 - 0.2, r_n + 0.01, -t / 2, t / 2, z0, P["hub_rib_z0"] + 0.05), a0 + 360.0 * i / n) for i in range(n)]
     hub = fuse_all(hub, legs)                                                  # ribs run down to the bed (r4 underside z -5.8 hung over the notches)
     gable = cq.Workplane("YZ").polyline([(-nw / 2, z0 + nd - 0.01), (nw / 2, z0 + nd - 0.01), (0.0, z0 + nd + nw / 2)]).close().extrude(44.5 - r_n).val().translate(V(r_n, 0, 0))
@@ -217,8 +219,11 @@ ROT = P["nut_rot"]                     # 5 deg: the nut as assembled (locked) in
 NUT = dict(
     z_bed=-12.0,                       # bayonet ring's underside = bed face; the posts, spokes and lumps now end here too
     thr=(-7.0, -0.6),                  # nut thread zone as r4 (roof flat to the collar top)
+    cs0=0.7,                           # bottom countersink: r 44.85 at z -7.0 (0.4 left a 0.2 flat ring tangent to the roof edge r 44.75: open mesh)
     post_d=5.0, post_r=P["nut_posts"][2], post_a=[P["nut_posts"][3] + 60.0 * i + ROT for i in range(6)],
-    spoke_a=[a + ROT for a in P["nut_spokes"][0]], lump_d=P["nut_lumps"][0], lump_r=P["nut_lumps"][1], lock_hole=(2.7, -4.4),
+    spoke_a=[a + ROT for a in P["nut_spokes"][0]], lump_d=P["nut_lumps"][0], lump_r=42.1, lock_hole=(2.7, -8.0),
+    # lock screw axis r 42.1 (r4 42.9): its dog (dia 2.0, r 41.1..43.1) then passes inside the nut's thread crest r 43.15 and the hole
+    # ends in the lump's top face z -8.0 (r4: drilled on through the nut's thread to z -4.4, which left a hanging roof in print)
     slot_r=(34.8, 36.5),               # slot cutters from inside the ring bore (r 35.5) to the slot bottom r 36.5 (back wall 0.9)
     floor=P["bay_slot"]["floor"], dip=P["bay_slot"]["dip"], roof_bot=-9.5, ramp_deg=P["detent_ramp_deg"],
     entry=[a + ROT for a in P["bay_slot"]["entry"]], locked=[a + ROT for a in P["bay_slot"]["locked"]],
@@ -260,11 +265,14 @@ def build_nut():
     nut, _ = L.build_nut()                                                   # r4 nut, turned on nut_rot (assembled)
     zb = NUT["z_bed"]
     adds = [L.bay_profile().revolve()]                                       # the ring whole again (r4 L-slots refilled)
+    for a in NUT["spoke_a"]:                                                 # the r4 lump holes (dia 2.5 at r 42.9 up to z -4.4) filled again
+        adds.append(cylinder(1.3, -11.5, -4.3, *polar_xy(P["nut_lumps"][1], a)))
     for a in NUT["spoke_a"]:
         pts = [(36.3, zb), (45.9, zb), (50.4, -7.5), (45.3, -6.6), (45.3, -8.0), (36.3, -8.0)]
         adds.append(L._local_prism(pts, -1.5, 1.5, a))
-        x, y = polar_xy(NUT["lump_r"], a)
-        adds.append(cylinder(NUT["lump_d"] / 2, zb, -8.0, x, y))
+        for rl in (NUT["lump_r"], P["nut_lumps"][1]):                        # the lump from the bed: about the screw axis and about the r4 lump
+            x, y = polar_xy(rl, a)
+            adds.append(cylinder(NUT["lump_d"] / 2, zb, -8.0, x, y))
     for a in NUT["post_a"]:
         x, y = polar_xy(NUT["post_r"], a)
         adds.append(cylinder(NUT["post_d"] / 2, zb, L.nut_roof(NUT["post_r"] - NUT["post_d"] / 2) + 0.6, x, y))
@@ -274,11 +282,14 @@ def build_nut():
     cuts = [("below the bed face", box(-70, 70, -70, 70, zb - 5.0, zb))]
     for k in range(3):
         cuts += [("slot %d" % k, c) for c in slot_cutters(k)]
-    cuts.append(("thread", thread_cutter(MAJOR_D, TH["pitch"], TH["depth"], TH["flat"], NUT["thr"][0], NUT["thr"][1], TH["radial_gap"])))
+    cuts.append(("r4 bore", cylinder(MAJOR_D / 2 + TH["radial_gap"] - TH["depth"] - 0.05, NUT["thr"][0] - 0.6, NUT["thr"][1] + 1.0)))   # r 43.1: the r4 bore 42.99 gone first (it left open faces)
+    cuts += [("thread %d" % i, c) for i, c in enumerate(thread_cutter(MAJOR_D, TH["pitch"], TH["depth"], TH["flat"], NUT["thr"][0], NUT["thr"][1],
+                                                                      TH["radial_gap"], pieces=True, cs0=NUT["cs0"]))]
     d = NUT["lock_hole"][0]
     for a in NUT["spoke_a"]:
         x, y = polar_xy(NUT["lump_r"], a)
-        cuts.append(("lock hole", _rev([(0.0, zb - 1.0), (d / 2 + 1.4, zb - 1.0), (d / 2, zb + 0.4), (d / 2, NUT["lock_hole"][1]), (0.0, NUT["lock_hole"][1])])
+        zt = NUT["lock_hole"][1] + 0.5                                       # through the lump: out at its top face z -8.0
+        cuts.append(("lock hole", _rev([(0.0, zb - 1.0), (d / 2 + 1.4, zb - 1.0), (d / 2, zb + 0.4), (d / 2, zt), (0.0, zt)])
                      .translate(V(x, y, 0))))                                  # dia 2.7 with 0.4 x 45 at the bed edge
     for a in NUT["post_a"]:
         x, y = polar_xy(NUT["post_r"], a)
@@ -296,29 +307,32 @@ def build_nut():
 
 
 def nut_underside(r):
-    cs = MAJOR_D / 2 + TH["radial_gap"] + 0.4                                 # bottom countersink edge r 44.55 at z -7.0
-    if r < cs:
-        return NUT["thr"][0] + (cs - r)
-    return L.nut_roof(min(r, 62.0))
+    cs = MAJOR_D / 2 + TH["radial_gap"] + NUT["cs0"]                         # bottom countersink edge r 44.85 at z -7.0
+    return max(NUT["thr"][0] + (cs - r), L.nut_roof(min(r, 62.0)))
 
 
 def nut_supports():
     """Designed support under the nut's roof (lid frame): three pieces (one per sector between the spokes), each a base plate
-    r 45.1..62.3 on the bed with rings 0.5 thick at 2.0 pitch up to 0.2 under the roof, 0.3 clear in plan of spokes, lumps and
+    r 45.1..62.3 on the bed with rings 0.5 thick at 1.23 pitch up to 0.2 under the roof, 0.3 clear in plan of spokes, lumps and
     posts, and a grip tab outside the lip. Lift the nut straight up off them."""
     zb = NUT["z_bed"]
     pcs = [ring(45.1, 62.3, zb, zb + 0.6)]
-    for k in range(9):
-        rc = 45.6 + 2.0 * k
+    for k in range(14):                                                      # pitch 1.23: the 10 deg roof grows 1.13 a layer
+        rc = 45.6 + 1.23 * k
         f, _ = _ring_fin(rc, 0.5, nut_underside, zb)
         pcs.append(f)
+    for a in NUT["post_a"]:                                                  # a tube round each post closes the gap its clearance cuts in the rings
+        x, y = polar_xy(NUT["post_r"], a)
+        top = min(nut_underside(NUT["post_r"] + dr) for dr in (-3.3, -2.8, 2.8, 3.3)) - 0.2
+        pcs.append(ring(NUT["post_d"] / 2 + 0.3, NUT["post_d"] / 2 + 0.8, zb, top).translate(V(x, y, 0)))
     sup = pcs[0]
     for q in pcs[1:]:
         sup = sup.fuse(q)
     clear = []
     for a in NUT["spoke_a"]:
         clear.append(rot(box(30.0, 51.0, -1.8, 1.8, zb - 1, 0.0), a))
-        clear.append(cylinder(NUT["lump_d"] / 2 + 0.3, zb - 1, 0.0, *polar_xy(NUT["lump_r"], a)))
+        for rl in (NUT["lump_r"], P["nut_lumps"][1]):
+            clear.append(cylinder(NUT["lump_d"] / 2 + 0.3, zb - 1, 0.0, *polar_xy(rl, a)))
     for a in NUT["post_a"]:
         clear.append(cylinder(NUT["post_d"] / 2 + 0.3, zb - 1, 0.0, *polar_xy(NUT["post_r"], a)))
     sup = cut_all(sup, clear, sequential=True)

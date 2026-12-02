@@ -492,9 +492,11 @@ def checks(parts):
     upper = box(-45, -25, -10, 10, 40.6, 60)
     dg = min_distance(bolt.translate(V(0.8, 0, 0)), base_nt.intersect(upper))
     row("HD-F03", "bolt (4.7) in the guide pocket (5.3), halfway in: smallest gap to the pocket's walls above its floor (mm)", "%.3f" % dg, "0.30 (free)", dg >= 0.299)
-    dc = min_distance(bolt, cap.intersect(box(-45, -25, -10, 10, 40.6, 49.7)))
+    dc = min_distance(bolt, cap.intersect(box(-38.95, -25, -10, 10, 40.6, 49.7)))
+    de = min_distance(bolt, cap.intersect(box(-45, -38.95, -10, 10, 40.6, 49.7)))
     dz_ = min_distance(bolt, cap.intersect(box(-45, -25, -10, 10, 49.7, 60)))
-    row("HD-F04", "bolt out (locked) in the cap's slot (5.3): side gap / gap over its top (mm)", "%.3f / %.3f" % (dc, dz_), "0.30 (free) / 0.20 (z step)", dc >= 0.299 and dz_ >= 0.199)
+    row("HD-F04", "bolt out (locked) in the cap's slot (5.3): side gap / tip to the slot's back (end of travel) / gap over its top (mm)", "%.3f / %.3f / %.3f" % (dc, de, dz_),
+        "0.30 (free) / 0.20 / 0.20 (z step)", dc >= 0.299 and de >= 0.199 and dz_ >= 0.199)
     row("HD-F05", "plate on the floor: overlap with the base / gap to the pack (mm3 / mm)", "%.3f / %.3f" % (common_volume(plate, base), min_distance(plate, pack)),
         "0 / 0.06 (r4 seat)", common_volume(plate, base) < 0.01)
     lands, _ = RC.land_split(base)
@@ -595,6 +597,15 @@ def main(argv):
             parts.append(BUILDERS[pn]())
             print("built %s in %.0f s" % (pn, time.time() - t), flush=True)
     rc = run_package("head", parts, slicer=not fast)
+    for p in parts:                                                   # parts with designed supports: a second picture from below
+        if p.supports:
+            try:
+                import renders_simple as RS
+                its = [(p.print_body, (0.62, 0.64, 0.66, 1.0))] + [(x, (0.95, 0.55, 0.10, 1.0)) for x in p.supports]
+                RS.draw(its, os.path.join(FOUT, "png", p.key + "_below.png"), -35, -55, "%s %s as printed, seen from below; orange = designed support" % (p.pn, p.name),
+                        tol=0.03, ang=0.1)
+            except Exception as e:  # noqa
+                print("picture from below of %s failed: %s" % (p.key, e))
     if "--no-checks" not in argv:
         checks(parts)
         rc = max(rc, 1 if append_rows() else 0)

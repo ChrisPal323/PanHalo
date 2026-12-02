@@ -1,45 +1,53 @@
 [
  {
-  "pn": "M-H01",
-  "name": "hub",
+  "pn": "M-H02",
+  "name": "clamp-nut",
   "qty": 1,
-  "stl": "fdm/out/stl/M-H01_hub.stl",
-  "brep": "fdm/out/brep/M-H01_hub.brep",
+  "stl": "fdm/out/stl/M-H02_clamp-nut.stl",
+  "brep": "fdm/out/brep/M-H02_clamp-nut.brep",
   "ops": [
    [
     "t",
-    0.8434177156457103,
-    -2.25,
-    7.000000100000004
+    -3.552713678800501e-15,
+    -0.0,
+    12.000000100000001
    ]
   ],
   "size": [
-   109.7,
-   112.5,
-   15.3
+   124.1,
+   124.1,
+   11.4
   ],
-  "volume_cm3": 13.26,
+  "volume_cm3": 16.57,
   "supports": 1,
-  "support_cm3": 11.0,
+  "support_cm3": 9.19,
   "replaces": [
-   "M-H01"
+   "M-H02"
   ],
-  "differs": "Printed in PLA. The M87.6 x 1.5 thread is replaced by the printed thread of definition 2.6 (pitch 3.0, depth 1.0, major 87.6, 45 deg lead-in at the sleeve end); the relief groove above the thread is filled by a 45 deg cone; the sleeve bore in the thread zone is r 41.85 (r4 42.0) so that the wall under the thread root is 0.95; 0.4 chamfer on the well bore's bed edge. Twist-lock blocks, lugs, tongues, register dia 72.50 and the flange faces as r4.",
-  "remove": "Take the hub and its orange support off the bed together, hold the support by its tab and lift the hub straight up out of it; scrape any whisker off the lug undersides with a flat blade.",
+  "differs": "Printed in PLA. Printed thread of definition 2.6 (the hub's moved 0.35 out, 45 deg countersinks); the bayonet slots redrawn for 7.0 mm PLA ears (r4 2.0) with 45 deg roofs, seat heights, 20 deg turn and 0.3 dip as r4; key posts dia 5.0 (r4 3.0) ending at the bayonet ring's underside z -12.0 (r4 tips -14.79) so that the nut prints on one plane; spokes and lumps run down to that plane; lock holes dia 2.7 for the set screw to cut its thread.",
+  "remove": "Take the nut and its three orange support pieces off the bed together, then lift the nut straight up off them (pull each piece out by its tab if one stays in).",
   "settings": {},
-  "fasteners": [],
-  "notes": "Lug undersides and the flange's clamp face print on fine support (fins 1.35 to 1.4 pitch): check that they are flat, take whiskers off with a flat blade, never sand the lug tops or the ball track.",
-  "ok": true,
-  "faults": [],
+  "fasteners": [
+   [
+    "BP-50(lid) M3 x 6 dog-point set screw",
+    1,
+    "in the lump that faces a hub notch"
+   ]
+  ],
+  "notes": "The M3 dog-point set screw cuts its own thread in the dia 2.7 lump hole: turn it in from below with the 1.5 key.",
+  "ok": false,
+  "faults": [
+   "printcheck: 3 ledge place(s) over the limit (z 7.60 to 7.60); worst mm 0.80 at z 7.60, x 42.5, y 7.5"
+  ],
   "minutes": null,
   "filament_g": null,
   "slicer_support_mm": null,
-  "on_bed_mm2": 5343.4,
-  "worst_bridge": 0.42,
-  "worst_ledge": 0.44,
-  "on_gap_mm2": 917.6,
-  "thin_mm2": 34.35,
-  "fused_mm2": 5.58,
+  "on_bed_mm2": 6173.0,
+  "worst_bridge": 0.69,
+  "worst_ledge": 0.8,
+  "on_gap_mm2": 3116.4,
+  "thin_mm2": 4.31,
+  "fused_mm2": 22.42,
   "bodies": 2
  }
 ]

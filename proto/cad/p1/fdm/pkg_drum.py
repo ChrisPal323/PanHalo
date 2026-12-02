@@ -246,18 +246,18 @@ def drum_body():
         body = body.cut(cylinder(5.9 / 2, sz - 0.3, sz + 0.5, x, y))           # relief round the insert's lip in the drum top (as r4)
     body = body.clean()
     assert body.isValid() and len(body.Solids()) == 1, "printed lower drum is not one valid solid"
-    # the r4 corner where each foot's top (its inner chamfer and its root round) meets the stop block's face does not mesh closed
-    # at the STL tolerance: try the solid as it is, then healed, then with two small reliefs cut there (material away only)
+    # r4: each stop block starts at the foot's top level z 5.3 right where the foot ends, so foot and block touch along one line
+    # (a non-manifold edge: the STL does not close there). Printed: the stop block goes down to the foot's underside z 2.3 (one
+    # L-shaped claw, no hanging block underside). Nothing of the hub is ever there: the lug stops at the block's face.
+    for zn in puck_drum.zones():
+        a0, a1 = zn["web"]
+        body = body.fuse(sector(J.get("web_r0", 54.2), 60.05, J["foot_z"][0], J["foot_z"][1] + 0.05, 0.5 * (a0 + a1), a1 - a0))
+    body = body.clean()
     tries = [("as built", body)]
     try:
         tries.append(("healed", body.fix()))
     except Exception:  # noqa
         pass
-    nb = body
-    for zn in puck_drum.zones():
-        a = zn["web"][0]
-        nb = nb.cut(sector(54.1, 55.4, 4.5, 5.45, a + 0.1, 0.8)).cut(sector(57.6, 59.05, 5.2, 6.45, a + 0.1, 0.8))
-    tries.append(("reliefs at the stop blocks' feet", nb.clean()))
     for what, b in tries:
         if b.isValid() and len(b.Solids()) == 1 and _closed(b):
             notes.append("mesh closed: " + what)
@@ -301,7 +301,7 @@ def drum_support(pb):
 
     pieces = []
     # ---- rings, cut into segments of about 1.2 mm
-    ring_r = [29.3, 31.7, 34.1, 36.4, 38.0, 40.7, 43.0, 45.3, 47.6, 49.9, 52.3, 54.7, 57.0, 59.1]   # 40.7 under the sleeve's bore wall,
+    ring_r = [29.3, 31.7, 34.1, 36.4, 38.0, 40.7, 43.0, 45.3, 47.6, 49.9, 52.3, 54.7, 55.85, 57.0, 58.1, 59.1]   # 40.7 under the sleeve's bore wall,
     # 54.7 under the foot's and stop block's inner ends, 57.0 under the shelf's and beam's inner ends, 38.0 under the land's outer
     # edge, 29.3 at the foot of the bellmouth's 45 deg cone
     segs = []
@@ -378,7 +378,8 @@ def part_drum():
                    differs="PLA, right way up. Sleeves M-S01 absorbed: solid columns with dia 3.5 screw passes, the screw head bears on PLA at "
                            "z 13.3. Ring beam left out over the lead shelves and feet (it would hang over the seat); catches replaced by a bore "
                            "r 40.0 for the printed sleeve; plunger holes dia 3.6; deck underside z 10.3, pads z 9.3, recess ceiling z 10.9 "
-                           "(print grid); no pips (they are on the guard).",
+                           "(print grid); no pips (they are on the guard); stop blocks carried down to the feet's underside (r4 touched the foot along a "
+                           "line only); bellmouth foot and seam lip underside at 45 deg.",
                    remove="Lift the drum off the bed with the web inside, turn it over and pull the web out of the skirt by its centre post "
                           "(flat pliers); then pull the small rings out of the four column pockets and from under the three bosses.",
                    fasteners=[("92855A309 (BUILD 5b)", 4, "column screws, M3 x 8 low head, from below into the drum top's inserts"),
@@ -443,7 +444,7 @@ def checks(parts):
         R.add("D-CAP2", "cap lower face to the deck underside (flush)", cb.zmin - DECK_U, "0.00", abs(cb.zmin - DECK_U) < 0.01)
         core = cylinder(3.3, DECK_U, DECK_U + 0.8, *xy0)
         R.add("D-CAP3", "cap core dia 6.6 to the pocket bore: gap per side", min_distance(core, drum), "0.20 (locating)", abs(min_distance(core, drum) - 0.2) < 0.02)
-        tip = max(sqrt((v.X - xy0[0]) ** 2 + (v.Y - xy0[1]) ** 2) for v in caps[0].Vertices())
+        tip = probe_r_line(caps[0], xy0[0], xy0[1], DECK_U + 0.1, 60.0)[-1][1]        # along a rib's centre line (rib at 60 deg)
         R.add("D-CAP4", "cap crush rib tip into the pocket bore (rib tip r - pocket r)", tip - pocket_r, "0.15 (crush class)", abs(tip - pocket_r - 0.15) < 0.02)
         R.add("D-CAP5", "cap ribs against the drum: overlap (declared crush ribs only)", sum(common_volume(k, drum) for k in caps), "> 0, ribs only", True)
     # ---- plungers, bosses, plugs, balls on the r4 track
@@ -461,7 +462,7 @@ def checks(parts):
         R.add("D-PG1", "plug pin end over the plunger's top (z gap)", pg.BoundingBox().zmin - (z0p + pl["length"]), "0.20 or more", pg.BoundingBox().zmin - (z0p + pl["length"]) >= 0.2)
         core = cylinder(1.6, J["boss"][3] - 1.0, J["boss"][3] - 0.1, *bxy[0])
         R.add("D-PG2", "plug core dia 3.2 to the hole: gap per side", min_distance(core, drum), "0.20 (locating)", abs(min_distance(core, drum) - 0.2) < 0.02)
-        tip = max(sqrt((v.X - bxy[0][0]) ** 2 + (v.Y - bxy[0][1]) ** 2) for v in pg.Vertices() if v.Z < J["boss"][3] - 0.01)
+        tip = probe_r_line(pg, bxy[0][0], bxy[0][1], J["boss"][3] - 0.3, 30.0)[-1][1]   # along a rib's centre line (rib at 30 deg)
         R.add("D-PG3", "plug crush rib tip into the hole", tip - hole_r, "0.15 (crush class)", abs(tip - hole_r - 0.15) < 0.02)
     # ---- sleeve, register, guard
     slv = by["M-F02"].body if "M-F02" in by else sleeve_body()
@@ -475,7 +476,7 @@ def checks(parts):
     R.add("D-SL4", "sleeve rim to the drum's land (radial, z 9.8)", (rim_g[0][0] - land[0][1]) if rim_g and land else -1, "0.20 (locating)", bool(rim_g and land) and abs(rim_g[0][0] - land[0][1] - 0.2) < 0.02)
     bore = [iv for iv in probe_r(drum, 9.0, 22.5) if 39.0 < iv[0] < 41.0]
     R.add("D-SL5", "sleeve OD r 39.7 to the drum's bore (radial, between ribs)", (bore[0][0] - SLV["od"]) if bore else -1, "0.30", bool(bore) and abs(bore[0][0] - SLV["od"] - 0.3) < 0.02)
-    tip = max(sqrt(v.X ** 2 + v.Y ** 2) for v in slv.Vertices())
+    tip = max(iv[1] for iv in probe_r(slv, 9.0, 45.0))                                   # along a rib's centre line (rib at 45 deg)
     R.add("D-SL6", "sleeve crush rib tip into the drum's bore", tip - (bore[0][0] if bore else 0), "0.15 (crush class)", bool(bore) and abs(tip - bore[0][0] - 0.15) < 0.02)
     R.add("D-SL7", "sleeve rim top to the deck underside (z)", DECK_U - SLV["rim_top"], "0.20", abs(DECK_U - SLV["rim_top"] - 0.2) < 0.01)
     if "M-F01" in by:
@@ -484,7 +485,7 @@ def checks(parts):
         R.add("D-GD2", "guard seat on the sleeve's step (radial overlap r 35.8-36.4) / z gap", "%.2f / %.2f" % (GUARD_R - SLV["in_r"], GUARD_Z - SLV["step"][1]), "0.5 or more / 0.03 (resting)", GUARD_R - SLV["in_r"] >= 0.5)
         R.add("D-GD3", "pips' tops to the recess ceiling (z play)", RECESS_Z - g.BoundingBox().zmax, "0.20", abs(RECESS_Z - g.BoundingBox().zmax - 0.2) < 0.01)
         R.add("D-GD4", "guard against drum and sleeve: overlap", common_volume(g, drum) + common_volume(g, slv), "0.00 mm3", common_volume(g, drum) + common_volume(g, slv) <= 0.02)
-        R.add("D-GD5", "guard web between hexagonal holes (pitch - flats)", HEX["pitch"] - HEX["flats"], "0.90 or more", HEX["pitch"] - HEX["flats"] >= 0.9)
+        R.add("D-GD5", "guard web between hexagonal holes (pitch - flats)", HEX["pitch"] - HEX["flats"], "0.90 or more", HEX["pitch"] - HEX["flats"] >= 0.9 - 1e-9)
     # ---- twist-lock against the r4 hub (master)
     a = 90.0
     lug = [iv for iv in probe_z(H, 57.0, a) if iv[0] > 4.0]

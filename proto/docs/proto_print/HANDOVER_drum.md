@@ -68,5 +68,25 @@ Flush with the deck underside z 10.3, 0.2 under the screw head. Printed visible 
 3. Step 58 instead: push the printed pilot sleeve, flange first, straight up into the drum's bore until its flange stops on the land (four crush ribs: firm push, no turning, no silicone, no waiting overnight). Step 59's first check (sleeve cannot be moved by hand) is done at once.
 4. Step 59: the ball plungers are screwed straight into the printed bosses (holes dia 3.6) as in BUILD.md; turn slowly, PLA cuts cleanly but warms if driven fast.
 5. Step 63 instead: press each printed plug into the top of its plunger hole with no silicone.
-6. Step 64 instead: no column sleeves (M-S01 is part of the printed drum) and no silicone: in each of the four pockets an M3 x 8 low-head screw (#5b), 2.0 mm key, turned until the head sits, then no more than a quarter turn (the head bears on PLA).
+6. Step 64 instead: no column sleeves (M-S01 is part of the printed drum) and no silicone: in each of the four pockets an M3 x 8 low-head screw (#5b), 2.0 mm key, turned until the head sits, then one eighth of a turn more and no further (the head bears on PLA).
 7. Then press a printed cap (M-F05) into each pocket's mouth by thumb, flush with the deck.
+
+## Results of the last run (`python3 fdm/pkg_drum.py`, slicer on)
+| Part | Size as printed | PLA | Support | Print (slicer) | printcheck |
+|---|---|---|---|---|---|
+| M-FW01 lower drum | 123.0 x 123.0 x 18.0 | 36.6 cm3 | 23.5 cm3, one piece | 462 min, 71 g with the web | ok: worst bridge 6.7, worst ledge 0.43, on-gap 4611 mm2 |
+| M-F02 pilot sleeve | 79.5 x 79.5 x 8.2 | 3.7 cm3 | none (brim 5) | 20 min, 4.6 g | ok |
+| M-F01 inlet guard | 72.8 x 72.8 x 1.7 | 1.5 cm3 | none | 18 min, 2.0 g | ok |
+| M-F04 plug (x3) | 5.2 x 5.2 x 2.2 | 0.03 cm3 | none | 1 min | ok |
+| M-F05 cap (x4) | 7.0 x 6.7 x 0.8 | 0.03 cm3 | none | under 1 min | ok |
+Check rows D-... (46) are appended to `fdm/out/drum_report.txt` by the same run.
+
+## Not checked / open for the lead
+1. The inlet guard's open area is 1681 mm2 (337 holes, webs 0.9) against r4's 2312 (-27 %); with the sleeve's wall at r 37.4 the inlet annulus is -6 % (est.). Air flow is not checked. If the smoke test is to say something about flow, the lead may rule larger holes (e.g. 3.0 across flats, which a 2.5 ball passes) for the test.
+2. Not measured against neighbours other than the r4 hub: the nut, glass, cartridge cap and chimney (cart), the drum top, fan wheel and hat (top). The bore ring wall (r 40.0-41.4, z 8.1-10.3), the sleeve's cone (r 37.4-39.7, z 5.9-8.2), the 45 deg fill under the seam lip (r 55.9-60, z 11.5-15.9) and the bellmouth cone (r 27.5-29.0) are new material: integration must run them against the cart's cap and chimney and the top's wheel (wheel r 40 is far from the lip fill, est.).
+3. The deck underside over each foot and lead shelf is a bridge from the web's fin at r 52.3 to the thick wall r 59 (6.5 to 6.7 mm, the worst bridge); it sags up to 0.3 (est.) and stays 2.0 - 0.3 = 1.7 over the lug tops.
+4. Without the beam over the shelves and feet, the drum's down-stop while turning is the plunger balls and the boss faces (0.8 over the track), not the beam (0.4); at entry the beam over the opening still lands on the lug tops (D-TL3). The ball/ramp lift was not re-simulated (same hub, same boss axis and face as r4; D-BL1 0.59 / 0.71 as r4).
+5. PLA strength rows use estimated loads (lower lid 1.2 kg (est.), 2.5 g; clamp 150 N; 1 Nm by hand). Creep of PLA under the four screw heads over weeks is not checked: the assembly text says head seated plus one eighth of a turn.
+6. The support web's removal by hand is designed (one piece, pulled down by the centre post) but not tried; the four pocket ring pairs and three boss rings are separate small pieces tied to the web by bars 3 mm high, they may stay in the pockets and need pliers.
+7. Print time of the drum 7.7 h (slicer). No proof slice like the dome's was made; the lead may want one (a 60 deg slice of the drum with its web, about 1.5 h, est.).
+8. The seam lip's top (the exhaust floor) and the outside are r4; the seam lip's underside is filled (r4 30 deg overhang): the chamber corner under the lip becomes solid PLA (about 0.5 cm3 of air volume less, est.).
