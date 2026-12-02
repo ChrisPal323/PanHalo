@@ -3,7 +3,8 @@
 Module `proto/cad/p1/fdm/pkg_cart.py`. Commands (from `proto/cad/p1`):
 `bash -c "ulimit -v 4500000; timeout 2400 python3 fdm/pkg_cart.py"` (all five parts, slicer on, check rows appended to
 `fdm/out/cart_report.txt`); `--fast` (slicer off); `--only M-K01 --fast` (one part and its rows); `--nochecks` (no rows);
-`--checksonly` (rows on the BREPs of the last run).
+`--checksonly` (rows on the BREPs of the last run); `--only M-K01,M-C11 --keep` runs the listed parts only and keeps the
+other parts' files, table rows and report lines from the last run (follow-up of 2 December).
 
 Last run (slicer on): **5 parts, 0 FAILED**; check rows (`--checksonly` after one row limit was corrected): see "Runs" at the end.
 **State: all five parts modelled** (M-K01 basket and M-C10 frame new in this job; rulings 47
@@ -13,10 +14,10 @@ to 52 carried out).
 
 | | |
 |---|---|
-| What differs and why | Cone 45 deg: outer line (43.0, -43.0) to (50.0, -36.0) (r4 (41, -43) to (50, -36) = 52 deg from the vertical does not print); dish and flange heights as r4. 106 keystone slots with webs 0.9 of constant width (r4 116 x 1.5, webs 0.8): open area on the cone 12.88 cm2 measured (r4 12.89; AIR-02). Ruling 48: the cord S5 and the bead are gone; three spring arms (90 / 210 / 330 deg, the r4 bead places) 13.0 long along the rim, 1.0 thick, cut free by a 45 deg slit under them (normal gap 0.3) and a 0.5 slit at the free end; each carries a nub (4.0 wide, tip r 72.55, 45 deg flanks both ways) that clicks into the cap's V groove. Key notches 2.1 wide (cap's keys 1.5: 0.30 a side), bottom z -26.3 (r4 1.3 x 2.0; the printed keys reach lower). Hook band taken off over the arms. Ledge "solid" (r4 builder option, no undercut lip), top z -31.6 (r4 -31.05): the frame sits 0.55 lower. Rim top -22.5 as r4. |
+| What differs and why | Cone 45 deg: outer line (43.0, -43.0) to (50.0, -36.0) (r4 (41, -43) to (50, -36) = 52 deg from the vertical does not print); dish and flange heights as r4. 106 keystone slots with webs 0.9 of constant width (r4 116 x 1.5, webs 0.8): open area on the cone 12.88 cm2 measured (r4 12.89; AIR-02). Ruling 48: the cord S5 and the bead are gone; three spring arms (90 / 210 / 330 deg, the r4 bead places) 13.0 long along the rim, 1.0 thick, cut free by a 45 deg slit under them (normal gap 0.3) and a 0.5 slit at the free end; each carries a nub (4.0 wide, tip r 72.55, 45 deg flanks both ways) that clicks into the cap's V groove. Ruling 62: the slit's end at each arm's root is rounded R0.5 at both corners: a hole dia 1.0 through the wall along the slit's 45 deg plane, centred on the slit's old square end (the arm keeps its length; the hole's roof prints at 45 deg as the slit does). Key notches 2.1 wide (cap's keys 1.5: 0.30 a side), bottom z -26.3 (r4 1.3 x 2.0; the printed keys reach lower). Hook band taken off over the arms. Ledge "solid" (r4 builder option, no undercut lip), top z -31.6 (r4 -31.05): the frame sits 0.55 lower. Rim top -22.5 as r4. |
 | Print position | Dish down (z -43.0 on the bed), 150.6 x 150.6 x 20.6. The flange's underside (5.4 to 6.4 over the bed) is the only face that needs support; nubs, arm undersides (45 deg slit), hook band (0.65 step), notch bottoms print without. |
 | Designed supports | Ring fins 0.5 at r 49.95 and at 1.25 pitch r 51.0 to 72.25, plus 73.4 and 74.35, toothed tops one empty layer under the flange, on a 0.6 plate (r 49.5 to 74.5); the fin at 49.95 stops the slicer bridging the corner at the cone along the ring (it drew 21 mm lines without it; now 11.8 longest); 12 pieces of 30 deg, each with a tab outside the wall (r 74.3 to 78.0). Pull each piece out sideways by its tab. 25.4 cm3. Print 364 min, 66.5 g with supports. |
-| Fits | Pushed on straight: basket without its arms from 6.0 below to +0.28 in 0.25 steps: overlap 0 (BSK-01); hanging on the nubs: whole basket against the cap 0 mm3 (BSK-02), nubs on the groove's lower flank (BSK-03), rim 0.30 under the cap's shoulder (BSK-04: the up stop), keys in the notches (BSK-05). Snap: nub deflection 0.45, arm strain and force BSK-06 to 08. |
+| Fits | Pushed on straight: basket without its arms from 6.0 below to +0.28 in 0.25 steps: overlap 0 (BSK-01); hanging on the nubs: whole basket against the cap 0 mm3 (BSK-02), nubs on the groove's lower flank (BSK-03), rim 0.30 under the cap's shoulder (BSK-04: the up stop), keys in the notches (BSK-05). Snap: nub deflection 0.45, arm strain and force BSK-06 to 08. Root relief R0.5 present and clean (BSK-09). Strain at the root with R0.5 (BSK-10, est.): eps = Kt x 3 t d / (2 L^2), t 1.0, L 10.6, Kt 1.5 (est.; Peterson's stepped flat bar in bending at r/d = 0.5 / 5.4 gives 1.7, the arm bends out of the wall's plane, which concentrates less): FILL_STRAIN. |
 
 ## M-C10 filter frame (new)
 
@@ -31,9 +32,9 @@ to 52 carried out).
 
 | | |
 |---|---|
-| What differs and why | r4 shape in PLA; not bonded: it lies loose in the cup's three notches; 0.55 lower than r4 with the frame. |
-| Print position | Flat, as in the lid. No support. Print 5 min, 0.9 g. |
-| Fits | In the printed frame's cup: overlap 0 and tabs to the notches' flanks measured (GRD-01, was a hard-coded pass). |
+| What differs and why | r4 shape in PLA; not bonded. Ruling 61: a light press fit in the cup's three notches (notch 5.6, tab 5.0). One crush rib on the counter-clockwise flank of each tab, all three on the same side: 0.8 wide (r 32.2 to 33.0), 0.75 off the flank, so tab + rib = notch + 0.15. The ribs turn the grid 0.52 deg clockwise until each tab's plain flank bears on its notch (GRD-03: 0.001) and each rib is 0.15 into the other flank. (A rib only 0.15 into a flank of a centred tab would leave 0.15 free on the plain flank: the grid would turn and nothing would crush.) 30 deg lead-in on the rib's lower end, the end that enters first: 0.15 clear of the flank at the bottom, full size from 0.52 up (0.68 of the 1.2 thickness). The assembled BREP is the grid pressed in: overlap with the frame 0.234 mm3, all of it in the three ribs (0.078 each; GRD-01, 02). 0.55 lower than r4 with the frame. |
+| Print position | Flat, as in the lid, rib lead-ins on the bed. No support. Print FILL_GRID. |
+| Fits | Press: overlap = the three ribs only (GRD-01, 02); plain flanks bear (GRD-03). Push-in force (est., GRD-04): F = 2 mu p A, mu 0.3, A = rib overlap / 0.15 = 1.56 mm2 for the three ribs, p 30 MPa: about 28 N (14 N at p 15, the printed beads' crests; 56 N at p 60, PLA's compressive yield). The pull-out on the first removal is of the same order, less after the ribs have set. |
 
 ## M-C02 nozzle ring
 
@@ -62,6 +63,9 @@ to 52 carried out).
   to your pilot sleeve is 0.50 wider than the r4 faces you designed to (CAP-F02 states it).
 - Rim: nozzle ring rib tops 0.70 under the dome's inside at home, 0.30 with the cap riding; nothing of the cart touches the dome.
 - Nothing of the cart changes the basket's or frame's neighbours outside the cart.
+- Whole-lid check (follow-up of 2 December): the top grid M-C11 and the filter frame M-C10 now overlap ON PURPOSE: 0.234 mm3 in
+  all, 0.078 mm3 in each of the grid's three crush ribs (0.15 into the cup's notch flanks; GRD-01, 02). Any other overlap of
+  the two is a fault. The grid's BREP is turned 0.52 deg clockwise against r4 (pressed in, plain flanks bearing).
 
 ## Interfaces I changed
 
@@ -74,7 +78,9 @@ to 52 carried out).
 
 ## Assembly: what the founder does differently from BUILD.md
 
-1. No pads, no cord, no glue, no pack, no carbon: the frame drops into the basket empty; lay the top grid into the cup's three notches.
+1. Press the top grid into the cup's three notches (a firm press with a thumb; the small ribs on the tabs crush a little the
+   first time). To take it out: a fingernail, or the tip of the flat blade, under its outer ring through an opening, lift.
+   No pads, no cord, no glue, no pack, no carbon: the frame drops into the basket empty.
 2. Take the orange pieces off as each part's `remove` says (cap: twelve inside, three on the shoulder, three small ones under the
    ears with flat pliers; basket: twelve under the flange; frame: twelve round the ring, three under the spokes, three under the cup).
 3. Basket: run a flat blade once through the slit under each of the three arms; each arm must spring out by finger pressure.
@@ -90,11 +96,11 @@ to 52 carried out).
 1. The nut's ring bore r 34.95 arrived in the nut BREP at 15:32, during this job; the final rows ran against it. The cap is
    located by the chimney in that bore at 0.20: the hubnut package must keep the bore at r 34.95 from z -12.0 to -8.3.
 2. Basket arm force 7.1 N (friction 0.2) to 9.8 N (0.35) in all, est. from a cantilever 10.6 long, 1.0 x 5.4; the hook band
-   is taken off over the arms but the arm's root end (the slit's end) is square, no R0.5 (est. strain there not computed).
+   is taken off over the arms. The slit's end at the arm's root is now R0.5 (ruling 62; strain at the root BSK-10, est.).
    The slit under each arm prints with a 0.42 air gap at 45 deg (one empty layer each side): it may need one pass with a blade.
 3. The cap's skirt wall at the V groove's bottom is 0.80 (r 70.85 to 71.65, r4's numbers): under the 0.9 rule, unchanged.
 4. Basket and frame lie 0.55 lower than r4 (ledge -31.6): the frame's top grid and the plug stops are then 1.85 to 3.05 apart
-   (r4 0.80); no carbon in the test, so nothing to hold down.
+   (r4 0.80); the grid is now pressed into the cup's notches by three crush ribs (ruling 61), so it cannot lift.
 5. The nozzle crest stays as r4 (ruling 50): its top layer is a sliver 0.30 wide at print z 2.6 to 2.8, so the printed crest may
    end 0.1 to 0.3 lower and the nozzle gap be 5 to 14 % wider than AIR-01's 1.816 (est., C-cart-10 not changed).
 6. Frame supports B (oblique flank fins) have plain tops; cup and ring supports toothed. Removal of every piece not tried (no print).

@@ -86,6 +86,12 @@ def main():
     for k, why in sorted(LEFT_OUT.items()):
         L.append("   left out of the printed lid: %s (%s)" % (k, why))
     faults = 0
+    only = None                                           # --only M-FW02,M-C11: only the pairs that one of these part numbers is in (after a follow-up on a few parts)
+    if "--only" in sys.argv:
+        only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
+        L.append("   ONLY the pairs with: " + ", ".join(sorted(only)) + " (a partial run after a follow-up; the full run is integrate_report.txt)")
+    def wanted(*keys):
+        return only is None or any(k.split(":")[0] in only for k in keys)
     # ---- A
     stands = {}
     for k, s, r in printed:
@@ -115,7 +121,7 @@ def main():
     for i in range(len(printed)):
         for j in range(i + 1, len(printed)):
             (ka, sa, ra), (kb, sb, rb) = printed[i], printed[j]
-            if not boxes_near(sa, sb, 0.2):
+            if not wanted(ka, kb) or not boxes_near(sa, sb, 0.2):
                 continue
             pairs_b += 1
             v = common_volume(sa, sb)
@@ -138,7 +144,7 @@ def main():
     pairs_c = 0
     for ka, sa, ra in printed:
         for kb, sb, pb in bought:
-            if ra["package"] == "r4" or not boxes_near(sa, sb, 0.2):
+            if ra["package"] == "r4" or not wanted(ka) or not boxes_near(sa, sb, 0.2):
                 continue
             pairs_c += 1
             v = common_volume(sa, sb)
@@ -166,7 +172,7 @@ def main():
     for d, ka, kb in sorted(near):
         L.append("   %-30s x %-30s %6.3f mm" % (ka, kb, d))
     L.append("RESULT: %d fault(s); %.0f s" % (faults, time.time() - t0))
-    open(os.path.join(OUT, "integrate_report.txt"), "w").write("\n".join(L) + "\n")
+    open(os.path.join(OUT, "integrate_report.txt" if only is None else "integrate_report_only.txt"), "w").write("\n".join(L) + "\n")
     print("\n".join(L))
     return 1 if faults else 0
 

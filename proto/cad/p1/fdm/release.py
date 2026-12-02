@@ -50,6 +50,34 @@ PLAIN = {   # plain names (as BUILD.md's, plus the parts that only the printed v
 }
 
 
+HINT = {    # short print hints for the table of BUILD_PROTO.md (the package's long notes go into the assembly text); brim, infill and walls come from the part's settings
+    "M-X20a": "print the three fit test pieces together, before anything else", "M-X20b": "with 00a", "M-X20c": "with 00a",
+    "M-D01:dome-test-slice": "print it before the dome", "M-D01:dome": "the longest print; clean bed",
+    "M-D02": "clean bed; let it cool on the bed", "M-D02:seat-ring_for-320-bed": "clean bed; let it cool on the bed",
+    "M-H01": "10 C hotter than your usual PLA setting",
+    "M-F05": "print the 4 caps, the 3 plugs and the pilot sleeve on one plate", "M-F04": "with the caps", "M-F02": "with the caps",
+    "M-G08": "white or natural PLA; the three on one plate; brim 3 mm", "M-G06": "white or natural PLA",
+    "M-G02": "the bed face is the seen top: use your best sheet", "M-T01": "clean bed, glue stick",
+}
+
+
+def hint(r):
+    s = r.get("settings") or {}
+    bits = []
+    if s.get("brim"):
+        bits.append("brim %s mm" % s["brim"])
+    if s.get("infill") and int(s["infill"]) != 25:
+        bits.append("infill %s %%" % s["infill"])
+    if s.get("walls") and int(s["walls"]) != 3:
+        bits.append("%s walls" % s["walls"])
+    if s.get("layer") and float(s["layer"]) != 0.2:
+        bits.append("layer %s mm" % s["layer"])
+    h = HINT.get("%s:%s" % (r["pn"], r["name"])) or HINT.get(r["pn"])
+    if h:
+        bits.append(h)
+    return "; ".join(bits)
+
+
 def die(msg):
     print("RELEASE STOPPED: " + msg)
     sys.exit(1)
@@ -104,7 +132,7 @@ def main():
         table.append(dict(r, number=tag, file="build_proto/stl/" + name, printcheck_ok=pc["ok"], bytes=os.path.getsize(dst),
                           plain=PLAIN.get(key) or PLAIN.get(r["pn"]) or r["name"].replace("-", " ").capitalize(),
                           alternative=ALTERNATIVE.get(key), proof=PROOF.get(key) or PROOF.get(r["pn"]),
-                          tool=r["pn"].startswith("M-X")))
+                          tool=r["pn"].startswith("M-X"), hint=hint(r), supports_n=len(r.get("supports") or [])))
         print("  %-56s %6.1f MB  %s" % (name, os.path.getsize(dst) / 1e6, "ok" if pc["ok"] else "FAILS printcheck"))
     zpath = os.path.join(DST, "P1_proto_stl.zip")
     with zipfile.ZipFile(zpath + ".tmp", "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:

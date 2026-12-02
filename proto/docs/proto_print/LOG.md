@@ -113,3 +113,4 @@
 - 18:55 P-top follow-up: started, reading rulings 65-68 and hand-over
 - 18:55 P-cart follow-up: started; reading rulings 61-64, hand-over, pkg_cart.py
 - 19:00 P-cart follow-up: top grid M-C11 with three crush ribs (ruling 61): printcheck ok, GRD-01..04 0 FAILED (overlap 0.234 mm3 = ribs only; push-in 28 N est.); --only now takes a list and --keep keeps the other parts' rows; next: basket root R0.5
+- 19:16 P-cart follow-up: basket M-K01 with R0.5 root reliefs: printcheck ok (ledge 0.60, bridge 3.45); rows were cut by my 900 s timeout; final run of M-K01,M-C11 with the slicer (--keep) and --checksonly started

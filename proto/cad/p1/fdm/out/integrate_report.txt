@@ -1,5 +1,6 @@
-Whole printed lid: 2026-12-02 17:44 UTC
-A  printed parts: 28 files from 6 packages; r4 made parts in the lid: 30; missing: none; stood for twice: M-FW02 by M-FW02b:fan-shroud and M-FW02:fan-wheel
+Whole printed lid: 2026-12-02 18:50 UTC
+   left out of the printed lid: BP-59:clamp-screws (the printed wheel is one piece with its hub cup and clamp ring: no clamp screws (HANDOVER_top))
+A  printed parts: 28 files from 6 packages; r4 made parts in the lid: 30; missing: none; stood for twice: none
 B  printed against printed (overlap over 0.02 mm3):
    M-F05:screw-caps                     x M-FW01:lower-drum                        1.537 mm3  declared: crush ribs of the four caps in their pockets (HANDOVER_drum)
    M-F04:plunger-plugs                  x M-FW01:lower-drum                        0.876 mm3  declared: crush ribs of the three plugs in the plunger holes (HANDOVER_drum)
@@ -8,8 +9,8 @@ B  printed against printed (overlap over 0.02 mm3):
    M-G08:window-segment                 x M-G02:head-cap                           0.872 mm3  declared: crush ribs of the three segments in their slots (HANDOVER_head)
    M-G07:usb-plug                       x M-G02:head-cap                           0.132 mm3  declared: the plug's three crush ribs in the opening (HANDOVER_head)
    M-G03b:button-keeper                 x M-G02:head-cap                           0.134 mm3  declared: the keeper's crush ribs in the cap (HANDOVER_head)
-   M-T02:hat                            x M-T01:drum-top                           0.284 mm3  FAULT
-   M-FW02b:fan-shroud                   x M-FW02:fan-wheel                         1.517 mm3  FAULT
+   M-T02:hat                            x M-T01:drum-top                           0.284 mm3  declared: the hat's three crush ribs in the drum top's seat (HANDOVER_top)
+   M-FW02b:fan-shroud                   x M-FW02:fan-wheel                         1.517 mm3  declared: three crush ribs in each of the eleven tenon slots (ruling 53, HANDOVER_top)
    67 pairs with touching boxes tested, 9 overlap
 C  printed against bought (every overlap; fasteners in their plain holes are expected):
    M-FW01:lower-drum              x BP-72:ball-plungers               55.918 mm3 (17 % of the bought part)  fastener in its hole
@@ -17,11 +18,10 @@ C  printed against bought (every overlap; fasteners in their plain holes are exp
    M-H02:clamp-nut                x BP-50(lid):lock-screw             11.432 mm3 (32 % of the bought part)  fastener in its hole
    M-D05:top-ring                 x BP-17:rim-screws                  54.992 mm3 (6 % of the bought part)  fastener in its hole
    M-T02:hat                      x BP-16:fan-board-screws            12.747 mm3 (6 % of the bought part)  fastener in its hole
-   M-FW02:fan-wheel               x BP-50:motor                        3.716 mm3 (0 % of the bought part)  FAULT
-   M-FW02:fan-wheel               x BP-59:clamp-screws                32.311 mm3 (58 % of the bought part)  fastener in its hole
+   M-FW02:fan-wheel               x BP-50:motor                        3.716 mm3 (0 % of the bought part)  declared: the cup's six crush ribs 0.10 on the side of the motor's bell (ruling 59)
    M-T01:drum-top                 x BP-70:column-inserts              51.598 mm3 (25 % of the bought part)  fastener in its hole
    M-T01:drum-top                 x BP-70:collar-inserts              51.598 mm3 (25 % of the bought part)  fastener in its hole
-   82 pairs tested
+   80 pairs tested
 D  near misses (0.005 to 0.15 mm apart, not touching): 8
    M-G01:head-base                x M-G02:head-cap                  0.020 mm
    M-K01:basket                   x M-C01:cartridge-cap             0.028 mm
@@ -31,4 +31,4 @@ D  near misses (0.005 to 0.15 mm apart, not touching): 8
    M-K01:basket                   x M-C10:filter-frame              0.050 mm
    M-G05:spreader-plate           x BP-52:pack                      0.060 mm
    M-T02:hat                      x M-E02:fan-board                 0.100 mm
-RESULT: 4 fault(s); 1913 s
+RESULT: 0 fault(s); 1884 s

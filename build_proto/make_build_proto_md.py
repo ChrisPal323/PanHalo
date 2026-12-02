@@ -91,7 +91,10 @@ def main():
     md.append("| - | PLA filament, any colour (black looks like the real unit) | %d spool%s of 1 kg (the parts need about %.1f kg) | any | %d |"
               % (spools, "" if spools == 1 else "s", grams / 1000.0, pla_usd))
     total += pla_usd
-    md.append("| - | Head circuit board and fan circuit board, assembled | 2 of each (the smallest order) | [board files](build/P1_custom_parts.zip): folder `3_circuit_boards`, sent to JLCPCB (jlcpcb.com) | from the JLCPCB quote: ____ |")
+    md.append("| - | A little white or natural PLA for the two light parts (5 g; in black the light ring does not show) | a sample or a leftover | any | 0 |")
+    J = "proto/order/JLCPCB/"
+    md.append("| - | Head circuit board, assembled (M-E01) | 2 (the smallest order) | JLCPCB: [board files](%shead_board/P1_M-E01_head-board_gerbers.zip), [parts list](%shead_board/P1_M-E01_head-board_bom_jlc_r4.csv), [placement](%shead_board/P1_M-E01_head-board_cpl_jlc.csv) | their quote: ____ |" % (J, J, J))
+    md.append("| - | Fan circuit board, assembled (M-E02) | 2 (the smallest order) | JLCPCB: [board files](%sfan_board/P1_M-E02_fan-board_gerbers.zip), [parts list](%sfan_board/P1_M-E02_fan-board_bom_jlc.csv), [placement](%sfan_board/P1_M-E02_fan-board_cpl_jlc.csv) | their quote: ____ |" % (J, J, J))
     md += ["", "**Total without the boards: about USD %d (estimates)**" % total, "", "### Optional", "",
            "| # | Part | Buy | Link | Price USD |", "|---|---|---|---|---|"]
     for no, note in BUY_OPTIONAL.items():
@@ -101,32 +104,25 @@ def main():
     mins = sum((p.get("minutes") or 0) * p["qty"] for p in parts if not p.get("alternative"))
     md += ["", "## 2. Print these parts", "",
            "**[Download all STL files (zip)](build_proto/P1_proto_stl.zip)**", "",
-           "Every file lies in its print position and already carries the supports it needs (drawn in). Slicer settings for all files:", "",
+           "Every file lies in its print position and already carries the supports it needs (they are drawn into the file). Slicer settings for all files:", "",
            "- PLA, nozzle 0.4 mm, layer 0.2 mm, 3 walls, 5 top and 5 bottom layers, infill 25 %, wall generator Arachne (the default).",
            "- **Supports: OFF.** No raft. No brim unless the row says so. Do not turn, scale or mirror a file.",
-           "- Print one of each file, and as many as the Qty column says.", "",
+           "- Print each file once. Where Qty says more, print that many copies of it.", "",
            text("fit_test.md"), "",
-           "| # | Part | Qty | File | Hours each | PLA g each | After printing |", "|---|---|---|---|---|---|---|"]
+           "| # | Part | Qty | File | Hours each | PLA g each | Special setting | Supports to pull off |", "|---|---|---|---|---|---|---|---|"]
     for p in parts:
         f = p["file"]
         if not os.path.isfile(os.path.join(ROOT, f)):
             die("missing " + f)
-        after = (p.get("remove") or "").strip() or "-"
         lead = [x for x in (p.get("proof"), p.get("alternative")) if x]
+        special = "; ".join(x for x in ("; ".join(lead), p.get("hint") or "") if x) or "-"
         if lead:
-            after = ("**" + "; ".join(lead).capitalize() + ".** " + ("" if after == "-" else after)).strip()
-        s = p.get("settings") or {}
-        extra = []
-        if s.get("brim"):
-            extra.append("brim %s mm" % s["brim"])
-        if s.get("layer") and float(s["layer"]) != 0.2:
-            extra.append("layer %s mm" % s["layer"])
-        if s.get("infill") and int(s["infill"]) != 25:
-            extra.append("infill %s %%" % s["infill"])
-        if extra:
-            after = ("**" + ", ".join(extra) + ".** " + ("" if after == "-" else after)).strip()
-        md.append("| %s | %s (%s) | %d | [%s](%s) | %s | %.0f | %s |" % (p["number"], p.get("plain") or p["name"].replace("-", " ").capitalize(), p["pn"], p["qty"],
-                                                                   os.path.basename(f), f, hours(p.get("minutes")), p.get("filament_g") or 0, after))
+            special = "**" + special + "**"
+        n_sup = int(p.get("supports_n") or 0)
+        sup = ("%d piece%s" % (n_sup, "" if n_sup == 1 else "s")) if n_sup else "-"
+        g = p.get("filament_g") or 0
+        md.append("| %s | %s (%s) | %d | [%s](%s) | %s | %s | %s | %s |" % (p["number"], p.get("plain") or p["name"].replace("-", " ").capitalize(), p["pn"], p["qty"],
+                                                                      os.path.basename(f), f, hours(p.get("minutes")), ("%.0f" % g) if g >= 1 else "under 1", special, sup))
     md += ["", "**All parts for one lid: about %.0f hours of printing and %.1f kg of PLA (est. by the slicer PrusaSlicer; your printer may differ).**" % (mins / 60.0, grams / 1000.0)]
     # ---------------------------------------------------------------- 3 assembly
     steps, n = [], 0

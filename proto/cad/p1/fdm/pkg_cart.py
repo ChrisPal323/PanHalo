@@ -108,7 +108,7 @@ def ring_fins(rings, plate, bounds, tabs, z_bed, toothed=None):
 # notches (r4 1.3 wide, 2.0 deep) are 2.1 wide (0.30 a side on the 1.5 keys) and 3.8 deep (the keys reach lower). Rim top -22.5 as r4.
 BK = dict(cone=((43.0, -43.0), (50.0, -36.0)), ledge_z=-31.6, n_slots=106, web=0.9, notch_z=-26.3)
 NUB["r_tip"] = 72.55
-ARM.update(L=13.0, nub_from_end=2.4)
+ARM.update(L=13.0, nub_from_end=2.4, root_R=0.5)
 
 
 def _basket_r4(cone=None, style="solid"):
@@ -184,7 +184,20 @@ def arm_cuts(a):
     cuts.append(_prism([(ri - 0.3, zo - 0.5), (ro + 1.0, zo - 0.5), (ro + 1.0, P["bk_top_z"] + 1.0), (ri - 0.3, P["bk_top_z"] + 1.0)], a1,
                        -ARM["end_slit"] / 2, ARM["end_slit"] / 2))
     cuts.append(sector(ro - 0.05, ro + 1.0, -27.6, -24.8, (a0 + a1) / 2, a1 - a0 + 1.5))   # 0.05 off the arm with it (no sliver)
+    cuts.append(root_relief(a0))
     return cuts
+
+
+def root_relief(a0):
+    """Ruling 62: the slit's end at the arm's root rounded R0.5 at both corners: a hole dia 1.0 through the wall along the slit's
+    45 deg plane (its axis in the slit's mid-plane, square to the arm), centred on the slit's old square end (the arm keeps its
+    length to the root). In print its roof is a 45 deg face, as the slit's."""
+    ri, ro, zo = P["bk_r_in"], P["bk_r_in"] + P["bk_t"], ARM["z_out"]
+    v = ARM["gap"] * sqrt(2.0)
+    rm = (ri + ro) / 2
+    zm = zo + ro - rm - v / 2                                  # the slit's mid-plane at the wall's middle radius
+    c = cq.Solid.makeCylinder(ARM["root_R"], 4.0, V(rm - 2.0 / sqrt(2.0), 0, zm + 2.0 / sqrt(2.0)), V(1, 0, -1))
+    return rot(c, a0)
 
 
 def basket_body():
@@ -826,6 +839,17 @@ def basket_rows(bp, cap, frame):
         F = 3 * Fr * tan(radians(45.0) + atan_(mu))
         _row(rows, id_, "push-on / pull-off force, three arms, 45 deg flanks, friction %.2f: 3 x %.2f N x tan(45 deg + atan %.2f) (N, est.)" % (mu, Fr, mu),
              F, "3..10", 3.0 <= F <= 10.0 or id_ == "BSK-08")
+    # ruling 62: R0.5 at the slit's end at each arm's root (hole dia 1.0 along the slit); strain at the root, pushed on and at rest
+    relief = compound([rot(root_relief(arm_angles(a)[0]), NUT_ROT) for a in NUB["ang"]])
+    left = common_volume(relief, bk)
+    hole = relief.intersect(ring(P["bk_r_in"], P["bk_r_in"] + P["bk_t"], -40.0, -20.0)).Volume()
+    _row(rows, "BSK-09", "R0.5 at each arm root's slit end: basket material left inside the three relief holes (mm3) / hole volume in the wall",
+         "%.3f / %.2f" % (left, hole), "0 / > 0", left <= 1e-3 and hole > 0.5)
+    Kt = 1.5                                             # est.: stepped flat bar in bending, r/d = 0.5 / 5.4 (Peterson 1.7); plate bending lower
+    eps_rest_n = eps * (W_ARM(bk, frame) / 3.0) / Fr           # at rest the nub lies on the 45 deg lower flank: radial force = weight / 3 (no friction)
+    _row(rows, "BSK-10", "strain at the arm's root with R0.5 = Kt x 3 t d / 2 L2, Kt %.1f (est., 1.3..1.7): pushed on (d %.2f) / at rest (radial %.2f N "
+         "per arm from %.2f N of basket, frame and grid: d %.3f) (%%)" % (Kt, delta, W_ARM(bk, frame) / 3.0, W_ARM(bk, frame), delta * (W_ARM(bk, frame) / 3.0) / Fr),
+         "%.2f / %.3f" % (100 * Kt * eps, 100 * Kt * eps_rest_n), "<= 1.0 in use / <= 0.3 held", Kt * eps <= 0.010 and Kt * eps_rest_n <= 0.003)
     o = bp.open_mm2
     _row(rows, "AIR-02", "basket slots: open area on the cone (cm2) against r4 12.89 cm2 (ruling 11)", o / 100.0, "12.24..13.53", 1224.0 <= o <= 1353.0)
     for nm in ("M-D01_dome", "M-H02_clamp-nut", "M-H01_hub", "M-C02_nozzle-ring"):
@@ -836,6 +860,14 @@ def basket_rows(bp, cap, frame):
         v, d = common_volume(bk, o_), min_distance(bk, o_)
         _row(rows, "BSK-" + nm.split("_")[0][2:], "basket (hanging) against the printed %s: overlap (mm3) / nearest (mm)" % nm, "%.3f / %.2f" % (v, d), "0 / info", v <= 1e-3)
     return rows
+
+
+def W_ARM(bk, frame):
+    """Weight (N) that hangs on the three arms: basket, frame and grid as solid PLA (1.24 g/cm3; printed at 25 % infill they are
+    lighter: an upper value)."""
+    g = _brep("M-C11_top-grid")
+    v = bk.Volume() + (frame.Volume() if frame is not None else 0.0) + (g.Volume() if g is not None else 0.0)
+    return v / 1000.0 * 1.24 * 9.81 / 1000.0
 
 
 def atan_(x):
