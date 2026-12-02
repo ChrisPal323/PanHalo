@@ -64,3 +64,6 @@
 - 12:33 P-tools model: FINISHED. Full run with slicer: 6 parts 0 FAILED, 52 check rows 0 FAILED; hand-over written; open: fit test prints ~1.5 h not 30 min
 - 12:34 P-tools check: started; reading definition, lead notes, hand-over; next: rerun pkg_tools
 - 12:40 P-tools check: rerun reproduces 6 parts 0 FAILED, 52 rows 0 FAILED, STL byte-identical; next: printcheck json, own fits
+- 12:57 P-tools check: printcheck json, spanner/key fits, thread path nominal (60 steps, 0 overlap) done; next: thread with fat bolt, fit-test sizes, pictures, check file
+- 13:07 P-tools check: CHECK_tools.md written (5 MAJOR, 5 MINOR, 0 BLOCKER); scripts and logs in fdm/out/check_tools
+- 13:07 P-tools check: FINISHED
