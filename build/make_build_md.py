@@ -332,7 +332,7 @@ def section_custom():
                 drawing_cell(pn, "1_xometry"), "; ".join(note) or "-"))
             placed.add(pn)
     # the two circuit boards
-    L.append("| | **Circuit boards (not Xometry: a circuit-board house)** | | | | | | |")
+    L.append("| | **Circuit boards (not Xometry: JLCPCB, whose part numbers the files use)** | | | | | | |")
     jl = os.path.join(ROOT, "proto", "order", "JLCPCB")
     for pn, name, sub, bom, mask in (("M-E01", "head-board", "head_board", "_bom_jlc_r4.csv", "white"),
                                      ("M-E02", "fan-board", "fan_board", "_bom_jlc.csv", "green")):
@@ -342,7 +342,7 @@ def section_custom():
             zip_files.append(("3_circuit_boards/" + sub + "/" + os.path.basename(f), f))
         n += 1
         counts["boards"] = counts.get("boards", 0) + 1
-        L.append("| %d | %s | 1 | Circuit-board house | assembled board, 4 layers, %s colour | %s, %s, %s | - | house minimum: 2 assembled |" % (
+        L.append("| %d | %s | 1 | JLCPCB: board made and assembled | 4 layers, %s colour | %s, %s, %s | - | smallest order: 2 assembled |" % (
             n, name_of(pn), mask, link("board files (zip)", g), link("parts list", b), link("placement", c)))
         placed.add(pn)
     # the glass dome
@@ -372,7 +372,7 @@ def section_custom():
             how = how_made(r)
             mat = "%s, %s" % (pick(MATERIAL, r["xometry_material"], "material", pn), pick(FINISH, r["xometry_finish"], "finish", pn))
         j += 1
-        J.append("| J%d | %s | %d | %s | %s | %s | - | **JIG**: %s |" % (j, name_of(pn), qty, how, mat, files_cell(pn, name, "2_jigs"),
+        J.append("| Jig %d | %s | %d | %s | %s | %s | - | **JIG**: %s |" % (j, name_of(pn), qty, how, mat, files_cell(pn, name, "2_jigs"),
                                                                        JIG_NOTE.get(pn, "assembly aid")))
         placed.add(pn)
     missing = [pn for pn in list(parts) + list(tools) if pn not in placed]
@@ -383,10 +383,10 @@ def section_custom():
     S = ["## 2. Custom parts", "", "**%s**" % zp, "",
          "How to get the price:", "",
          "1. Go to xometry.com, Instant Quote. Upload the STEP files from the zip's folder `1_xometry` (jigs: `2_jigs`).",
-         "2. For each part, pick what its row says. Where the row has a thread drawing, attach that PDF (folder `thread_drawings`).",
+         "2. For each part, pick what its row says. Where the row has a drawing, attach that PDF (folder `thread_drawings`) and answer yes to threads (if it shows threads) and to tight tolerances.",
          "3. Set Manufacturing Origin to United States (no import tariffs). Read the price.", "",
-         "Qty is for one unit. The circuit boards and the glass dome are not made by Xometry: send their files to a "
-         "circuit-board house and to a pan-lid glass factory.", ""]
+         "Qty is for one unit. The circuit boards and the glass dome are not made by Xometry: send their files to "
+         "JLCPCB (jlcpcb.com) and to a pan-lid glass factory.", ""]
     S += L
     S += ["", "### Jigs and tools (not on the product)", "", "Order them with the parts, or print the plastic ones on any 3D printer.", ""]
     S += J
@@ -457,7 +457,7 @@ def main():
             "| What | USD |", "|---|---|",
             "| Parts to buy | %d (est.) |" % s_buy,
             "| Custom parts at Xometry | from your quote: ____ |",
-            "| Two circuit boards, assembled | from the board house's quote: ____ |",
+            "| Two circuit boards, assembled | from the JLCPCB quote: ____ |",
             "| Glass dome | from the glass factory's quote: ____ |",
             "| **Total for one unit** | **____** |", "",
             "Prices of bought parts are estimates read in search results."]

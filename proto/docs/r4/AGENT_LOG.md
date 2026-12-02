@@ -325,3 +325,4 @@
 - 00:13 V-doc check of BUILD.md: started; reading brief 10.54-10.56, BUILD.md, generator
 - 00:14 F-small button and sweep: started; reading brief 10.56 and HANDOVER_small_parts.md section 4; next: wider button ring, HEAD-S5, HEAD-M14 limit
 - 00:16 V-doc check of BUILD.md: BUILD.md was stale (step 75 still 'no glue'): generator re-run, zip unchanged; links/zip/purchase checks done (116 links, 0 missing); next: fixes in steps text and generator
+- 00:17 V-doc check of BUILD.md: fixes in assembly_steps.md and make_build_md.py (jigs 'Jig n' vs board sockets J1-J5; practice plunger returned; house items; battery packing; four-pack motor note; boards name JLCPCB; Xometry threads/tolerances answer); generator run twice, same output; next: BUILD_CHECK.md
