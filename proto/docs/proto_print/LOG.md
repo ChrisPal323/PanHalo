@@ -67,3 +67,5 @@
 - 12:57 P-tools check: printcheck json, spanner/key fits, thread path nominal (60 steps, 0 overlap) done; next: thread with fat bolt, fit-test sizes, pictures, check file
 - 13:07 P-tools check: CHECK_tools.md written (5 MAJOR, 5 MINOR, 0 BLOCKER); scripts and logs in fdm/out/check_tools
 - 13:07 P-tools check: FINISHED
+- 13:07 P-tools correct: start, reading check file and lead notes
+- 13:10 P-cart model: M-C01 cap with designed supports done; slicer run 3 parts 0 FAILED, 20 check rows 0 FAILED (--checksonly on that run's BREPs); hand-over written; M-K01 basket and M-C10 frame not done

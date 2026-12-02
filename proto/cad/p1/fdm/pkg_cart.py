@@ -331,11 +331,13 @@ def ring_rows(ringb, cap):
     else:
         dd = min_distance(ringb, dome)
         _row(rows, "RNG-04", "ring (rib tops) to the printed dome M-D01", dd, ">= 0.29 (0.30)", dd >= 0.29)
-        crest = rot(ring(75.0, 75.6, -16.8, -16.4), NUT_ROT).intersect(ringb)
+        # crest only, half way between two ribs (ribs at 15 + 30k deg); r4's value: the same crest point to the glass's inner sphere R 169
+        crest = sector(75.0, 75.6, -16.8, -16.4, NUT_ROT, 4.0).intersect(ringb)
         dc = min_distance(crest, dome)
-        r4c = 2.0
-        _row(rows, "AIR-01", "nozzle: ring crest to the printed dome (r4: crest 2.0 under the glass)", dc, "2.0 +- 5 %% (%.2f..%.2f)" % (0.95 * r4c, 1.05 * r4c),
-             0.95 * r4c <= dc <= 1.05 * r4c)
+        zc = -16.54 - G
+        r4c = (P["gl_R"] - P["gl_t"]) - sqrt(75.5 ** 2 + (zc - GL_CZ) ** 2)
+        _row(rows, "AIR-01", "nozzle: ring crest (between ribs) to the printed dome; r4: the crest to the glass's inner sphere %.3f" % r4c, dc,
+             "r4 +- 5 %% (%.2f..%.2f)" % (0.95 * r4c, 1.05 * r4c), 0.95 * r4c <= dc <= 1.05 * r4c)
         v = common_volume(cap, dome)
         _row(rows, "RNG-05", "ring against the printed dome: overlap (mm3)", common_volume(ringb, dome), "0", common_volume(ringb, dome) <= 1e-3)
     return rows
@@ -369,6 +371,20 @@ def check_rows(parts, only):
 if __name__ == "__main__":
     args = sys.argv[1:]
     only = args[args.index("--only") + 1] if "--only" in args else None
+    if "--checksonly" in args:                              # rows on the last run's BREPs
+        class _B:
+            def __init__(self, pn, name):
+                self.pn, self.body = pn, _brep(pn + "_" + name)
+        parts = [_B("M-C11", "top-grid"), _B("M-C02", "nozzle-ring"), _B("M-C01", "cartridge-cap")]
+        rows = check_rows(parts, None)
+        bad = sum(1 for r_ in rows if r_.endswith("FAILED"))
+        txt = "\ncheck rows of package cart, on the BREPs of the last run (id, what is measured, value, limit, ok)\n" + "\n".join(rows) + "\ncheck rows: %d FAILED\n" % bad
+        rep = os.path.join(OUT, "cart_report.txt")
+        old = open(rep).read() if os.path.exists(rep) else ""
+        old = old.split("\ncheck rows of package cart")[0]                # the rows replace those of the last run; its printcheck lines stay
+        open(rep, "w").write(old + txt)
+        print(txt)
+        sys.exit(1 if bad else 0)
     parts = build_parts(only)
     rc = run_package("cart", parts, slicer="--fast" not in args)
     if "--nochecks" not in args:
