@@ -1,3 +1,2 @@
-M-H02_clamp-nut              FAILED  x1  124.1 x 124.1 x  11.4   16.57 cm3  supports 1 (9.19 cm3)  bed  6173 mm2  bridge  0.7  ledge 0.80  on-gap  3116 mm2  thin   4.3  fused  22.4  print None min, None g, slicer support wish None mm
-    FAULT: printcheck: 3 ledge place(s) over the limit (z 7.60 to 7.60); worst mm 0.80 at z 7.60, x 42.5, y 7.5
-package hubnut: 1 parts, 1 FAILED
+M-H02_clamp-nut              ok      x1  124.1 x 124.1 x  11.4   16.69 cm3  supports 1 (9.19 cm3)  bed  6180 mm2  bridge  0.7  ledge 0.32  on-gap  3116 mm2  thin   4.3  fused  22.5  print None min, None g, slicer support wish None mm
+package hubnut: 1 parts, 0 FAILED

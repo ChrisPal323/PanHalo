@@ -18,3 +18,4 @@
 - 06:01 P-hubnut model: M-H01 hub modelled (printed thread, supports, ribs to the bed, gable notches), printcheck 0 FAILED (slicer off); next: nut M-H02
 - 06:10 P-drum model: lower drum support web and reshaping iterated (ledges 86 -> 5, slope 0); full run with slicer and check rows started
 - 06:18 P-head model: check rows added (fits, cap path, tongue strain); fixes: plate cut at the tongue, slit wider, bolt edge chamfer 0.5; final run with slicer running
+- 06:38 P-hubnut model: M-H02 nut modelled (printed thread, 7.0 mm bayonet, posts dia 5 to the bed face, lock axis r 42.1, roof support), printcheck 0 FAILED (slicer off); next: full run with slicer and check rows, hand-over

@@ -18,7 +18,7 @@
    124.1,
    11.4
   ],
-  "volume_cm3": 16.57,
+  "volume_cm3": 16.69,
   "supports": 1,
   "support_cm3": 9.19,
   "replaces": [
@@ -35,19 +35,17 @@
    ]
   ],
   "notes": "The M3 dog-point set screw cuts its own thread in the dia 2.7 lump hole: turn it in from below with the 1.5 key.",
-  "ok": false,
-  "faults": [
-   "printcheck: 3 ledge place(s) over the limit (z 7.60 to 7.60); worst mm 0.80 at z 7.60, x 42.5, y 7.5"
-  ],
+  "ok": true,
+  "faults": [],
   "minutes": null,
   "filament_g": null,
   "slicer_support_mm": null,
-  "on_bed_mm2": 6173.0,
+  "on_bed_mm2": 6180.1,
   "worst_bridge": 0.69,
-  "worst_ledge": 0.8,
+  "worst_ledge": 0.32,
   "on_gap_mm2": 3116.4,
-  "thin_mm2": 4.31,
-  "fused_mm2": 22.42,
+  "thin_mm2": 4.29,
+  "fused_mm2": 22.47,
   "bodies": 2
  }
 ]
