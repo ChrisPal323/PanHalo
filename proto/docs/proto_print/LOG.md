@@ -13,3 +13,4 @@
 - 05:38 P-head model: M-G01 base (spacers absorbed, tongue on the bed, key and brow supports) printcheck ok (slicer off); next: cap M-G02
 - 05:43 P-head model: M-G02 cap (top face down; supports in pockets, window slots, USB opening; bolt slot open below) printcheck ok (slicer off); next: button, USB plug
 - 05:45 P-head model: M-G03 rigid button, M-G07 rigid USB plug printcheck ok (slicer off); next: check rows (fits, cap sweep, tongue strain), hand-over
+- 05:55 P-rim model: dome (web 87.7 cm3, 1656 min), seat ring (+318), top ring; run with slicer 4 parts 0 FAILED, 28 check rows 1 FAILED (boss wall 1.20, open for lead); hand-over written. P-rim model: FINISHED
