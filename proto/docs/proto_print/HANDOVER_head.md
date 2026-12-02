@@ -1,6 +1,7 @@
-# Printed test version, package "head": hand-over (P-head model 2 December 2026; corrected after CHECK_head.md, P-head correct; follow-up of ruling 76, section 9)
+# Printed test version, package "head": hand-over (P-head model 2 December 2026; corrected after CHECK_head.md, P-head correct; follow-up of ruling 76, section 9; follow-up 2 of 2 December, ruling 85, section 10)
 
-Module: `proto/cad/p1/fdm/pkg_head.py` (`python3 fdm/pkg_head.py [--only M-G01,M-G02] [--fast] [--no-checks]`).
+Module: `proto/cad/p1/fdm/pkg_head.py` (`python3 fdm/pkg_head.py [--only M-G01,M-G02] [--keep] [--fast] [--no-checks]`; `--keep` with `--only`
+re-runs only those parts and keeps the other parts' table rows and report lines of the last run; the check rows need a full run).
 Report: `proto/cad/p1/fdm/out/head_report.txt` (printcheck and slicecheck per STL, then my check rows HD-..).
 STL, BREP, pictures: `fdm/out/stl|brep|png/M-G0x_*.{stl,brep,png}`; parts with designed supports also `*_below.png`. The r4 model
 is not edited: the module changes r4 parameters in its own process only (list `OVERRIDES` at the top of the module) and swaps three
@@ -9,7 +10,8 @@ r4 helpers while it builds (the bolt guide without the r4 tongue, the USB shroud
 All parts PLA. Black: base, cap, button, keeper, plug, bolt, plate. White or natural: tray, window segments (ruling 18).
 
 Designed supports (rulings 14, 20, 21), the same on every comb: fins 0.5 thick at 1.5 pitch (1.2 under the brow); the fin top one
-layer (0.2 in z) under the face it carries, following the face where it slopes; toothed tops (see each part: the fins here are
+layer (0.2 in z) under the face it carries, following the face where it slopes (the cap's window-slot combs: 0.32 under the 45 deg
+lip, so that they keep 0.30 in plan from it, ruling 85); toothed tops (see each part: the fins here are
 0.95 to 1.3 long, too short for 1.0 teeth 1.5 apart, so each fin has two short teeth at its ends and stops 0.8 under the face
 between them: one tooth in the middle left the key's tip a 0.68 ledge and the pocket lip's entry a 0.70 ledge); a comb that
 cannot stand on the bed stands on a hidden face with one empty layer under its foot strip (1.5 wide or more), and that hidden face
@@ -40,7 +42,7 @@ under a 45 degree face).
 |---|---|
 | Differs, why | Printed top face down (the seen top is the bed face). Button hole straight r 11.6 with a 0.2 x 45 chamfer on its seen edge and a 45 deg seat under it (r + z = 65.9); a recess r 14.5, z 53.6-54.0 in the plate's underside for the button keeper M-G03b (the plate keeps 0.6 over it). USB opening the plain 13.2 x 7.3 stadium (no TPU cover). The bolt slot is open at its bottom (its floor would print as a one-sided ledge; its flanks are the stop). Pocket roofs cut 0.1 higher (z 49.6, print 5.0) under the four pocket combs. Wall behind the pockets 0.80 (accepted, ruling 27). Pads, pockets (20 deg cone, 12 deg turn), latch pad, pinhole, grip ribs, window slots: as r4. |
 | Print position | Rotated 180 deg about x, plate top on the bed (81 x 80 x 15.6). |
-| Designed supports | 4 pocket combs: fins r 37.60-38.90, teeth r 37.60-38.00 and 38.50-38.90, standing on the pocket roof (a hidden face 0.6 over the key's top) with one empty layer under the foot strip (z 49.4-49.0 = print 5.2-5.6, r 37.10-38.90, 0.30 short of the uncut roof at both ends); the lip faces are carried at 1.5 pitch. 3 window-slot combs on the bed outside the cap (needed: without them the lower lip's ridge with the chamfer starts in mid-air, printcheck ledge 23.52 mm at print z 1.8 in each slot), fins r 38.55-40.8, 0.30 off the slot ends, teeth r 38.55-38.85 and 39.30-39.70 (the ridge); the lower lip is the segment's seat: carried at 1.5 pitch. 1 USB comb on the bed outside the cap: fin region 0.30 in plan off the opening's round ends and 0.2 under its lower flat (print z 9.0, on the grid), the fins end 0.8 under the flat on y 39.0-39.5. Off: pocket combs by the strip's inner edge with flat pliers (inward); slot and USB combs by their tabs, outward. Smallest distance support to part: pockets 0.187, slots 0.141, USB 0.171 (HD-S-G02). |
+| Designed supports | 4 pocket combs: fins r 37.60-38.90, teeth r 37.60-38.00 and 38.50-38.90, standing on the pocket roof (a hidden face 0.6 over the key's top) with one empty layer under the foot strip (z 49.4-49.0 = print 5.2-5.6, r 37.10-38.90, 0.30 short of the uncut roof at both ends); the lip faces are carried at 1.5 pitch. 3 window-slot combs on the bed outside the cap (needed: without them the lower lip's ridge with the chamfer starts in mid-air, printcheck ledge 23.52 mm at print z 1.8 in each slot), fins r 38.55-40.8, 0.30 off the slot ends, teeth r 38.55-38.85 and 39.30-39.70 (the ridge), their tops 0.32 under the 45 deg lip (ruling 85: 0.300 in plan from the lip and its chamfer in every layer, no lip directly on a comb; supcheck ok); the lower lip is the segment's seat: carried at 1.5 pitch. 1 USB comb on the bed outside the cap: fin region 0.30 in plan off the opening's round ends and 0.2 under its lower flat (print z 9.0, on the grid), the fins end 0.8 under the flat on y 39.0-39.5. Off: pocket combs by the strip's inner edge with flat pliers (inward); slot and USB combs by their tabs, outward. Smallest distance support to part: pockets 0.187, slots over 0.171 (0.300 in plan, supcheck), USB 0.171 (HD-S-G02). |
 | Fits (measured) | Path HD-M01 / HD-M02 (cap with button, keeper, segments and plug lowered 17 mm at -12 deg in 9 steps, turned home in 12 steps of 1 deg): see rows. Centring lands never overlap (HD-M03). Tray to the cap locked HD-F13. |
 
 ### M-G03 button (rigid, floating) and M-G03b button keeper (new, ruling 24)
@@ -101,7 +103,7 @@ Final run (slicer on): 9 parts, 0 FAILED; longest free bridge line the slicer dr
 | Part | Size (mm) | Time, filament | Supports |
 |---|---|---|---|
 | M-G01 base | 80 x 80 x 16.1 | 97 min, 15.1 g | 5 designed (0.06 cm3); slicer's own support wish 532 mm (information only) |
-| M-G02 cap | 81 x 80 x 15.6 | 74 min, 11.9 g | 8 designed (0.42 cm3); slicer's wish 1673 mm (information only) |
+| M-G02 cap | 81 x 80 x 15.6 | 74 min, 11.9 g | 8 designed (0.41 cm3); slicer's wish 1669 mm (information only) |
 | M-G06 tray | 75 x 73 x 1.4 | 23 min, 3.6 g | none |
 | M-G05 plate | 70 x 35 x 1.0 | 11 min, 2.7 g | none |
 | M-G09 bolt | 6 x 11 x 4.7 | 3 min, 0.3 g | none |
@@ -111,13 +113,15 @@ Final run (slicer on): 9 parts, 0 FAILED; longest free bridge line the slicer dr
 | M-G08 segment (x3) | 9 x 46 x 1.6 | 1 min, 0.1 g each | none |
 
 ## 5. Final run and key numbers
-`bash -c "ulimit -v 4500000; timeout 2400 python3 fdm/pkg_head.py"` (slicer on), 2 December 22:11 UTC (follow-up): 9 parts, 0 FAILED; 34 check rows, 0 FAILED (about 15 min).
+`bash -c "ulimit -v 4500000; timeout 2400 python3 fdm/pkg_head.py"` (slicer on), 2 December 22:43 UTC (follow-up 2): 9 parts, 0 FAILED; 34 check rows, 0 FAILED (about 20 min, check rows 993 s).
+Supports body by body: `bash -c "ulimit -v 4500000; timeout 900 python3 fdm/supcheck.py fdm/out/stl/M-G02_head-cap.stl fdm/out/stl/M-G01_head-base.stl"`: both ok.
 Tongue, measured on the solid (HD-L00): 0.900 thick, 12.50 tall, section 10.85 mm2, I 0.726 mm4, mean r 32.90, root 218.99 deg, free end 175.45 deg,
 preload 0.350. Strain 0.123 % at rest, 0.683 % pushed (1.95), 0.797 % pushed and 0.15 thicker (HD-L01, limit 0.80 %); 0.858 % if the 0.15 is all
 on its bolt side (preload 0.50, information). Force 0.22 N at rest, 1.25 N pushed; 0.36 / 1.98 N 0.15 thicker; 0.51 / 2.14 N bolt side fat
 (HD-L02, est.); 0.77 to the slit (HD-L03); 0.350 to the rest of the base, bolt's lowest inner edge 0.116 outside the top chamfer's edge (HD-F19);
 0.212 / 0.913 / 1.711 to the r4 neck at rest / in 1.0 / 1.95 (HD-F18). Supports
-(HD-S-G01 / G02): 0.00 mm2 welded either way, contact 4.7 / 28.8 mm2 over one empty layer, smallest distance 0.155 / 0.141. Lands 0.020
+(HD-S-G01 / G02): 0.00 mm2 welded either way, contact 4.7 / 12.4 mm2 over one empty layer, smallest distance 0.155 / 0.171 (supcheck: in plan base 0.340 or more, cap
+0.300 slot and USB combs, 0.288 pocket combs; 0.00 / 0.01 mm2 of part directly on a piece, no foot directly on the part). Lands 0.020
 gap at all four, 0 overlap on the whole path (HD-F06, HD-M03). Tray: 0.301 to the LEDs, 0.290 to the nearest other board part (not
 located; the row asks > 0) (HD-F14). Keeper: ribs 0.134 mm3 into the recess, 0.35 to the board parts, 0.37 to the tray (HD-F16);
 button rim 0.212 over the lip on the plunger, 0.035 pressed 0.45 (rim band alone 0.035), caught when dropped (HD-F17); nub 0.200 over
@@ -125,7 +129,7 @@ the plunger (HD-F08); pressed 0.45: 0.450 to the board parts, 0.350 to the switc
 plug: 0 overlap at every step; smallest distances base 0.200, board 0.400, parts 0.350, pack 0.820, tray 0.300 (HD-M01, HD-M02).
 Plug: body 0.200, ribs 0.132 mm3 (HD-F10). Tongue into the bolt as printed (its preload, declared to the whole-lid check): 16.02 mm3
 (HD-F02; was 9.03 mm3 at 0.2 preload).
-Pictures looked at: M-G01 (and from below), M-G02 (and from below), M-G03b, M-G07; in the follow-up M-G01 (and a close-up of the tongue) and M-G03.
+Pictures looked at: M-G01 (and from below), M-G02 (and from below), M-G03b, M-G07; in the follow-up M-G01 (and a close-up of the tongue) and M-G03; in follow-up 2 M-G02 and M-G02 from below.
 
 ## 6. Not checked / open for the lead
 1. The slicer's own support wish on base and cap (parts with designed supports: information only) was not looked at place by place.
@@ -174,4 +178,18 @@ Changes (one line each):
 5. Whole-lid check: the declared tongue-into-bolt overlap is now 16.02 mm3 (was 9.03 mm3).
 6. Button (M-G03): disc 0.8 thick (four layers, underside z 53.8, was 54.0) inside r 11.0, 45 deg up to the rim band r 11.2-11.9 kept at z 54.0. Why not the rim too: with the rim 0.2 lower it keeps only 0.1 in z over the keeper's lip with the nub on the plunger, and would meet the lip 0.1 into the 0.25 (est.) of travel to the click. Now: nub 0.200 over the plunger (HD-F08), rim 0.212 over the lip (HD-F17, limit 0.10), 0.035 left at full travel; 14.1 MPa in A-pla-7's case (HD-L08, est., was about 25). Part 0.42 g (was 0.32).
 7. Texts: tightening rule of ruling 74 for the four M3 x 8 and the four M2 x 6 (base notes, assembly lines 3 and 6b; no "one eighth" left in this package); "press the button in its middle" (button notes, line 8); battery line of ruling 72 (base notes, line 6a); charging with the cap off, ruling 75 (plug notes, line 9).
-8. Not done here (not in this job): ruling 85 (the cap's window-slot comb teeth 0.30 from the lower lip's chamfer); the base's `differs` still says "crush lands 0.05 into the pads (r4 0.15)", while the lands have a 0.02 gap (ruling 26).
+8. Not done here (done in follow-up 2, section 10): ruling 85 (the cap's window-slot comb teeth 0.30 from the lower lip's chamfer); the base's `differs` still says "crush lands 0.05 into the pads (r4 0.15)", while the lands have a 0.02 gap (ruling 26).
+
+## 10. Follow-up of 2 December (ruling 85, finding A-print-4; texts)
+Work plan: M-G02 cap, print position as before (top face down). What hangs: the lower lip of each window slot (the segment's seat, a
+45 deg face) starts as a ridge in mid-air at print z 1.81 (r 39.61). Change: only the three window-slot combs; the lip stays as r4.
+Functional faces: the lower lip (carried, 1.5 pitch as before), the slot ends.
+1. Cap M-G02, window-slot combs: the comb's top follows the 45 deg lower lip 0.32 under it (was 0.20; `SLOT_OFF`); fins, teeth (r 38.55-38.85,
+   39.30-39.70), pitch 1.5, strip and tab as before. Measured with `fdm/supcheck.py`: 0.300 in plan to the part in every layer (was 0.188
+   at print z 1.8 and 2.4), 0.00 mm2 of lip directly on a comb (was 0.32 to 0.34 per comb). The ridge's first layer (print z 1.8) lies
+   on every fin over one empty layer (1.39 mm2 a comb) and over two empty layers for the rest of the fin (1.51 mm2): a 45 deg face 0.3 off
+   a support cannot have one empty layer everywhere. printcheck unchanged: ledge 0.60 bracket, bridge 0.8, no new fault.
+2. Base M-G01 `differs`: "centring lands 0.02 short of the cap's pads (a gap, no interference: ruling 26)" in place of "0.05 into the pads".
+3. The tongue with all 0.15 of print fat on its bolt side (preload 0.50, strain 0.858 % pushed, over ruling 25's 0.80) is accepted by the lead (brief of follow-up 2, not yet a numbered ruling); HD-L01 shows it as information.
+4. `pkg_head.py --only ... --keep`: re-runs only the named parts with the slicer and keeps the other parts' table rows and report lines.
+5. Pocket combs (unchanged): 0.288 in plan by supcheck (limit 0.25 there; rule 2.4 asks 0.30): not changed in this job.

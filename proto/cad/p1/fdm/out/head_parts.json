@@ -352,7 +352,7 @@
    "M-G01",
    "M-S02"
   ],
-  "differs": "Foot underside raised 0.5 to z 37.0 (flush with the floor: one flat bed face; 0.5 more finger room); floor spacers absorbed (solid bosses with dia 3.5 passes, 0.8 higher in place of the silicone washers); the spring tongue redrawn 25 long x 12.5 tall x 0.9 standing in a slit through the floor, 0.35 into the bolt as printed (bends in the layers' plane); crush lands 0.05 into the pads (r4 0.15).",
+  "differs": "Foot underside raised 0.5 to z 37.0 (flush with the floor: one flat bed face; 0.5 more finger room); floor spacers absorbed (solid bosses with dia 3.5 passes, 0.8 higher in place of the silicone washers); the spring tongue redrawn 25 long x 12.5 tall x 0.9 standing in a slit through the floor, 0.35 into the bolt as printed (bends in the layers' plane); centring lands 0.02 short of the cap's pads (a gap, no interference: ruling 26; r4 0.15 into them).",
   "remove": "Pull the four small fin combs out from under the four keys by their tabs (outward, pliers) and the comb out of the USB window (outward), then clean the faces they stood on.",
   "settings": {},
   "fasteners": [
@@ -418,10 +418,10 @@
   "notes": "Print on a smooth or textured sheet: the bed face is the seen top.",
   "ok": true,
   "faults": [],
-  "minutes": null,
-  "filament_g": null,
-  "slicer_support_mm": null,
-  "bridge_line_max": null,
+  "minutes": 74,
+  "filament_g": 11.92,
+  "slicer_support_mm": 1669.1,
+  "bridge_line_max": 0.0,
   "on_bed_mm2": 4435.9,
   "worst_bridge": 0.83,
   "worst_ledge": 0.6,

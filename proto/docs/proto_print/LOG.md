@@ -154,3 +154,5 @@
 - 22:19 P-head follow-up 2: cap's window-slot combs 0.32 under the lip (ruling 85): supcheck cap and base ok, printcheck ok (slicer off); option --keep added; next: base text, runs with the slicer, hand-over
 - 22:41 P-rim follow-up: dome tied as the slice (ribs at z 15/30/45, web 98.35 cm3); dome+slice run with slicer --keep: 5 parts 0 FAILED, 38 rows 0 FAILED; supcheck ok on both; dome 1928 min 410 g, slice 177 min 34 g; hand-over updated
 - 22:41 P-rim follow-up: FINISHED
+- 22:43 P-head follow-up 2: full run with the slicer 9 parts 0 FAILED, 34 check rows 0 FAILED; supcheck cap and base ok; hand-over section 10
+- 22:43 P-head follow-up 2: FINISHED
