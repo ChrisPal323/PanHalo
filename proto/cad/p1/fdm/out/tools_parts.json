@@ -1,0 +1,72 @@
+[
+ {
+  "pn": "M-X10",
+  "name": "practice-block",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-X10_practice-block.stl",
+  "brep": "fdm/out/brep/M-X10_practice-block.brep",
+  "ops": [
+   [
+    "t",
+    -0.0,
+    -0.0,
+    -0.0
+   ]
+  ],
+  "size": [
+   40.0,
+   20.0,
+   10.0
+  ],
+  "volume_cm3": 7.57,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [
+   "M-X10"
+  ],
+  "differs": "PLA instead of MJF nylon; 40 x 20 x 10 (r4 20 x 15 x 10) to hold the printed version's holes: two M3 and two M2 insert holes of definition 2.6 (dia 4.1 x 5.8, dia 3.3 x 4.0, 0.5 x 45 lead-in), one M3 (dia 2.7) and one M2 (dia 1.75) self-cut hole and one dia 3.6 hole for the M4 ball plunger, all through 10.",
+  "remove": "",
+  "settings": {},
+  "fasteners": [
+   [
+    "94459A130 (BUILD 5g)",
+    2,
+    "M3 inserts, practice"
+   ],
+   [
+    "94459A120 (BUILD 5h)",
+    2,
+    "M2 inserts, practice"
+   ],
+   [
+    "91292A112 (BUILD 5c)",
+    1,
+    "M3 x 8 cuts its thread in the dia 2.7 hole, practice"
+   ],
+   [
+    "92125A052 (BUILD 5f)",
+    1,
+    "M2 x 6 cuts its thread in the dia 1.75 hole, practice"
+   ],
+   [
+    "85015A46 (BUILD 5i)",
+    1,
+    "ball plunger cuts its thread in the dia 3.6 hole, then out again"
+   ]
+  ],
+  "notes": "Holes seen from the top, the long side towards you: back row (left to right) M3 insert, M3 insert, M2 insert, M2 insert; front row: M3 self-cut (dia 2.7), M2 self-cut (dia 1.75), ball plunger (dia 3.6).",
+  "ok": true,
+  "faults": [],
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
+  "on_bed_mm2": 771.3,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 0.0,
+  "fused_mm2": 0.03,
+  "bodies": 1
+ }
+]

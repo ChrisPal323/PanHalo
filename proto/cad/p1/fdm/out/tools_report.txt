@@ -1,0 +1,26 @@
+M-X10_practice-block         ok      x1   40.0 x  20.0 x  10.0    7.57 cm3  supports 0 (0.00 cm3)  bed   771 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.0  print None min, None g, slicer support wish None mm, longest bridge line None mm
+package tools: 1 parts, 0 FAILED
+
+check rows of package tools (id, what is measured, value, limit, ok)
+BLK-01d  M3 insert hole at (-14.0, 4.5): diameter measured at mid-depth (definition 2.6: 4.10)                       4.100  4.10 +-0.02                  ok
+BLK-01h  M3 insert hole at (-14.0, 4.5): depth from the top face (blind)                                             5.800  5.8                          ok
+BLK-01w  M3 insert hole at (-14.0, 4.5): thinnest wall round it in plan                                              3.450  >= 1.60                      ok
+BLK-01d  M3 insert hole at (-5.0, 4.5): diameter measured at mid-depth (definition 2.6: 4.10)                        4.100  4.10 +-0.02                  ok
+BLK-01h  M3 insert hole at (-5.0, 4.5): depth from the top face (blind)                                              5.800  5.8                          ok
+BLK-01w  M3 insert hole at (-5.0, 4.5): thinnest wall round it in plan                                               3.450  >= 1.60                      ok
+BLK-02d  M2 insert hole at (4.0, 4.5): diameter measured at mid-depth (definition 2.6: 3.30)                         3.300  3.30 +-0.02                  ok
+BLK-02h  M2 insert hole at (4.0, 4.5): depth from the top face (blind)                                               4.000  4.0                          ok
+BLK-02w  M2 insert hole at (4.0, 4.5): thinnest wall round it in plan                                                3.850  >= 1.60                      ok
+BLK-02d  M2 insert hole at (12.5, 4.5): diameter measured at mid-depth (definition 2.6: 3.30)                        3.300  3.30 +-0.02                  ok
+BLK-02h  M2 insert hole at (12.5, 4.5): depth from the top face (blind)                                              4.000  4.0                          ok
+BLK-02w  M2 insert hole at (12.5, 4.5): thinnest wall round it in plan                                               3.850  >= 1.60                      ok
+BLK-03d  M3 self-cut hole at (-12.0, -4.5): diameter measured at mid-depth (definition 2.6: 2.70)                    2.700  2.70 +-0.02                  ok
+BLK-03h  M3 self-cut hole at (-12.0, -4.5): depth from the top face (through)                                       10.000  >= 6.0                       ok
+BLK-03w  M3 self-cut hole at (-12.0, -4.5): thinnest wall round it in plan                                           4.150  >= 1.35                      ok
+BLK-04d  M2 self-cut hole at (-2.0, -4.5): diameter measured at mid-depth (definition 2.6: 1.75)                     1.750  1.75 +-0.02                  ok
+BLK-04h  M2 self-cut hole at (-2.0, -4.5): depth from the top face (through)                                        10.000  >= 5.0                       ok
+BLK-04w  M2 self-cut hole at (-2.0, -4.5): thinnest wall round it in plan                                            4.625  >= 1.35                      ok
+BLK-05d  M4 plunger hole at (9.0, -4.5): diameter measured at mid-depth (definition 2.6: 3.60)                       3.600  3.60 +-0.02                  ok
+BLK-05h  M4 plunger hole at (9.0, -4.5): depth from the top face (through)                                          10.000  >= 9.0                       ok
+BLK-05w  M4 plunger hole at (9.0, -4.5): thinnest wall round it in plan                                              3.700  >= 1.35                      ok
+check rows: 0 FAILED
