@@ -20,3 +20,4 @@
 - 06:18 P-head model: check rows added (fits, cap path, tongue strain); fixes: plate cut at the tongue, slit wider, bolt edge chamfer 0.5; final run with slicer running
 - 06:38 P-hubnut model: M-H02 nut modelled (printed thread, 7.0 mm bayonet, posts dia 5 to the bed face, lock axis r 42.1, roof support), printcheck 0 FAILED (slicer off); next: full run with slicer and check rows, hand-over
 - 06:43 P-drum model: FINISHED. 5 parts (M-FW01 with M-S01 absorbed, M-F02, M-F01, M-F04, M-F05), package run with slicer 0 FAILED, 46 own check rows 0 FAILED; hand-over written
+- 06:43 P-drum check: started; reading binding files, rerunning pkg_drum from clean

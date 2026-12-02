@@ -419,7 +419,7 @@ def check_rows(hub, nut, info):
     n_steps, worst_v, worst_g = 0, 0.0, 99.0
     for k in range(3):
         ai, al = NUT["entry"][k], NUT["locked"][k]
-        path = [(ai, zz) for zz in (-14.0, -13.0, -12.2, -11.6, -11.0)] + [(ai + (al - ai) * i / 10.0, lift + 0.01) for i in range(11)] + [(al, 0.01)]
+        path = [(ai, zz) for zz in (-3.0, -2.0, -1.2, -0.6, 0.0, lift + 0.01)] + [(ai + (al - ai) * i / 10.0, lift + 0.01) for i in range(11)] + [(al, 0.01)]
         for a, dz in path:
             e = rot(ear.translate(V(0, 0, dz)), a)
             v = common_volume(e, nut)

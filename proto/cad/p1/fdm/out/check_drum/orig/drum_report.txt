@@ -1,0 +1,55 @@
+M-F05_screw-caps             ok      x4    7.0 x   6.7 x   0.8    0.03 cm3  supports 0 (0.00 cm3)  bed    35 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.0  print 0 min, 0.04 g, slicer support wish 0 mm
+M-F04_plunger-plugs          ok      x3    5.2 x   5.2 x   2.2    0.03 cm3  supports 0 (0.00 cm3)  bed    21 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.1  print 1 min, 0.04 g, slicer support wish 0 mm
+M-F01_inlet-guard            ok      x1   72.8 x  72.8 x   1.7    1.53 cm3  supports 0 (0.00 cm3)  bed  2480 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   5.2  print 18 min, 2.02 g, slicer support wish 0 mm
+M-F02_pilot-sleeve           ok      x1   79.5 x  79.5 x   8.2    3.69 cm3  supports 0 (0.00 cm3)  bed   140 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.2  print 20 min, 4.62 g, slicer support wish 0 mm
+M-FW01_lower-drum            ok      x1  123.0 x 123.0 x  18.0   36.61 cm3  supports 1 (23.49 cm3)  bed  3236 mm2  bridge  6.7  ledge 0.43  on-gap  4611 mm2  thin 101.4  fused 628.0  print 462 min, 71.07 g, slicer support wish 11202.1 mm
+package drum: 5 parts, 0 FAILED
+
+own check rows (package drum, measured on the solids; r4 hub = master)
+D-COL1     ok     column pocket radius at z 10.8 (measured, 40 deg column)                                     3.500          limit 3.50
+D-COL2     ok     screw pass radius at z 15.0 (M3 pass dia 3.5)                                                1.750          limit 1.75
+D-COL3     ok     screw head seat (pocket roof) z at r 2.6 from the axis                                       13.300         limit 13.30 (print 13.0, on the grid)
+D-COL4     ok     screw M3 x 8 low head 92855A309: thread in the drum top's insert (insert z 17.0-21.3, tip z) 4.300          limit 4.3 (whole insert)  [tip z 21.30]
+D-COL5     ok     screws against the printed drum: overlap                                                     0.000          limit 0.00 mm3
+D-COL6     ok     screw to the drum: least distance (head on its seat, shank in the pass)                      0.000          limit 0.00 (seated)
+D-CAP1     ok     cap top to the screw head (z gap)                                                            0.200          limit 0.20 or more (z class)
+D-CAP2     ok     cap lower face to the deck underside (flush)                                                 0.000          limit 0.00
+D-CAP3     ok     cap core dia 6.6 to the pocket bore: gap per side                                            0.200          limit 0.20 (locating)
+D-CAP4     ok     cap crush rib tip into the pocket bore (rib tip r - pocket r)                                0.150          limit 0.15 (crush class)
+D-CAP5     ok     cap ribs against the drum: overlap (declared crush ribs only)                                0.119          limit > 0, ribs only
+D-PL1      ok     plunger hole dia (M4 self-cut, rule 3.6)                                                     3.600          limit 3.60
+D-PL2      ok     boss wall round the hole at z 6.0 (three lines 1.35)                                         1.400          limit 1.35 or more
+D-PL3      ok     plunger thread engaged in the boss (boss z 4.5 to the plunger's top z 12.79)                 8.287          limit 6.0 or more
+D-PG1      ok     plug pin end over the plunger's top (z gap)                                                  0.313          limit 0.20 or more
+D-PG2      ok     plug core dia 3.2 to the hole: gap per side                                                  0.200          limit 0.20 (locating)
+D-PG3      ok     plug crush rib tip into the hole                                                             0.150          limit 0.15 (crush class)
+D-SL1      ok     pilot bore to the hub's register dia 72.50 (and the rest of the hub): least distance         0.250          limit 0.25 (free, pilot)
+D-SL2      ok     sleeve to the hub: overlap                                                                   0.000          limit 0.00 mm3
+D-SL3      ok     sleeve without ribs to the drum: least distance (flange on the land = the stop)              0.010          limit 0.00 (stop) 
+D-SL4      ok     sleeve rim to the drum's land (radial, z 9.8)                                                0.200          limit 0.20 (locating)
+D-SL5      ok     sleeve OD r 39.7 to the drum's bore (radial, between ribs)                                   0.300          limit 0.30
+D-SL6      ok     sleeve crush rib tip into the drum's bore                                                    0.150          limit 0.15 (crush class)
+D-SL7      ok     sleeve rim top to the deck underside (z)                                                     0.200          limit 0.20
+D-GD1      ok     guard edge r 36.4 to the sleeve's step wall r 36.6                                           0.200          limit 0.20 (locating)
+D-GD2      ok     guard seat on the sleeve's step (radial overlap r 35.8-36.4) / z gap                         0.60 / 0.03    limit 0.5 or more / 0.03 (resting)
+D-GD3      ok     pips' tops to the recess ceiling (z play)                                                    0.200          limit 0.20
+D-GD4      ok     guard against drum and sleeve: overlap                                                       0.000          limit 0.00 mm3
+D-GD5      ok     guard web between hexagonal holes (pitch - flats)                                            0.900          limit 0.90 or more
+D-TL1      ok     foot top under the key lug (seat): foot top z / lug underside z                              5.30 / 5.30    limit equal (the seat)
+D-TL2      ok     lug top to the drum above it, locked (beam left out over the foot: deck underside)           2.000          limit 0.30 or more (free)
+D-TL3      ok     beam over the opening: its underside over the lug top at entry (30 deg)                      0.400          limit 0.40 (landing face, r4)
+D-TL4      ok     lug end r 58.5 to the thick wall (z 6.8)                                                     0.500          limit 0.30 or more (free)
+D-TL5      ok     foot inner end to the post face (z 3.8)                                                      0.600          limit 0.30 or more (free)
+D-TL6      ok     plunger boss to the post's inner face r 51.6 (z 6.0)                                         0.800          limit 0.30 or more (free)
+D-TL7      ok     boss face to the track (r 50.2)                                                              0.800          limit 0.30 or more (free)
+D-TL8      ok     sweep: drum, sleeve, plugs, caps, screws lowered at 30 deg (12 heights), then 30 to 0 deg in 1 deg steps at the locked height and 0.4 lower, against the r4 hub (74 positions): worst overlap 0.000          limit 0.00 (<= 0.02 mm3)
+D-TL9      ok     smallest distance drum to hub while turning 30 to 1 deg with the drum 0.2 under its locked height (the middle of its float) 0.200          limit 0.20 or more (half the 0.4 float); side gaps D-TL4..7  [phi 19]
+D-TL10     ok     controls: locked drum lifted 1.0 / turned 2 deg further clockwise: overlap (the feet and the stop blocks hold) 188.5 / 71.2   limit > 0.02 both
+D-TL11     ok     keying: angles (2 deg steps) at which the claws can be lowered onto the hub to the landing height [28, 30, 32]   limit 28 to 32 only
+D-BL1      ok     ball (travel 0.8) pushed in, locked at rest on the detent flank / on the flat track 2 deg short 0.59 / 0.71    limit < 0.8 (travel), as r4 0.59 / 0.71  [plunger set as BUILD.md 60-61: same boss axis, same boss face z 4.5]
+D-ST1      ok     foot bending: 30 N per foot (est.: lower lid 1.2 kg (est.) lifted by the head, 2.5 g), lever 2.6, foot 16.7 x 3.0, in the layers 3.114          limit 20 MPa (in plane)
+D-ST2      ok     screw head on PLA: 150 N clamp (est., screwed snug) on the annulus dia 5.5 / 3.5             10.610         limit 20 MPa (compression; creep: snug only)
+D-ST3      ok     column: shear-out of the PLA over the head (150 N on dia 5.5 x 3.7)                          2.346          limit 8 MPa (across layers)
+D-ST4      ok     stop block on the lug: 1 Nm hand torque (est.) over 3 blocks at r 56 -> N per block on 8.9 mm2 0.669          limit 20 MPa  [6.0 N]
+D-ST5      ok     plunger thread in PLA: spring 10.2 N on 6 mm of self-cut thread                              0.301          limit 8 MPa
+own check rows: 46 rows, 0 FAILED

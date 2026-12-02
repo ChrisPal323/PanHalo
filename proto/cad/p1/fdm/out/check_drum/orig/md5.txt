@@ -1,0 +1,5 @@
+d4dd56319b241df155b4fdf7118bd6f4  out/stl/M-F01_inlet-guard.stl
+739dabd9417abb8620530dac2ca71959  out/stl/M-F02_pilot-sleeve.stl
+0e0717f4a4f7327e0f3252621f7b14eb  out/stl/M-F04_plunger-plugs.stl
+d0dc086a635cc66e1a25bcfda543b439  out/stl/M-F05_screw-caps.stl
+6291c75de8b95e6ccf62ddeb591a30b5  out/stl/M-FW01_lower-drum.stl
