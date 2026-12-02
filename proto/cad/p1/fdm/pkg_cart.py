@@ -426,8 +426,8 @@ def grid_part():
                    differs="Printed flat in PLA as r4's shape; not bonded (no sealant in the test): instead one crush rib 0.8 wide on one flank "
                            "of each of its three tabs presses it into the cup's notches (0.15 crush; ruling 61), so that the fan's air does "
                            "not lift it; 0.55 lower than r4 with the frame.",
-                   notes="Press it into the cup's three notches with a finger (the ribs crush a little the first time; no glue). To take it "
-                         "out, hook a fingernail under its outer ring through one of the openings and lift.")
+                   notes="Press the grid into the cup at each of its three tabs in turn, with a thumb (the ribs crush a little the first "
+                         "time; no glue); a knife tip under its rim takes it out.")
 
 
 # ================================================================================================ M-C02 nozzle ring
@@ -731,6 +731,11 @@ def keep_others(old_rows, old_lines, only):
         out += blocks.get(pn, [])
     bad = sum(1 for r_ in rows if not r_["ok"])
     out.append("package cart: %d parts, %d FAILED (%s run now; the others' lines and table rows kept from the last run)" % (len(rows), bad, only))
+    if "--keeprows" in sys.argv:                            # only texts changed: the last check rows still hold; keep their block
+        blk = "\n".join(old_lines).split("\ncheck rows of package cart")
+        if len(blk) > 1:
+            out.append("check rows of package cart" + blk[1].rstrip("\n").replace("on the BREPs of the last run", "on the BREPs of the last run, kept "
+                       "by --keeprows (geometry unchanged)", 1))
     open(rep, "w").write("\n".join(out) + "\n")
     print("\n".join(out))
     return 1 if bad else 0
