@@ -40,7 +40,19 @@ DECLARED = {                                             # (printed key, printed
     ("M-F04:plunger-plugs", "M-FW01:lower-drum"): "crush ribs of the three plugs in the plunger holes (HANDOVER_drum)",
     ("M-F02:pilot-sleeve", "M-FW01:lower-drum"): "the sleeve's four crush ribs in the drum's bore (HANDOVER_drum)",
 }
+DECLARED.update({
+    ("M-T02:hat", "M-T01:drum-top"): "the hat's three crush ribs in the drum top's seat (HANDOVER_top)",
+    ("M-FW02b:fan-shroud", "M-FW02:fan-wheel"): "three crush ribs in each of the eleven tenon slots (ruling 53, HANDOVER_top)",
+})
 DECLARED_MAX = 3.0                                       # mm3: a declared crush overlap larger than this is a fault all the same
+DECLARED_BOUGHT = {                                      # (printed key, bought key) -> (why, largest overlap in mm3)
+    ("M-FW02:fan-wheel", "BP-50:motor"): ("the cup's six crush ribs 0.10 on the side of the motor's bell (ruling 59)", 4.0),
+}
+LEFT_OUT = {                                             # bought parts of r4 that the printed lid does not use
+    "BP-59:clamp-screws": "the printed wheel is one piece with its hub cup and clamp ring: no clamp screws (HANDOVER_top)",
+}
+PIECES = {"M-FW02": {"M-FW02:fan-wheel", "M-FW02b:fan-shroud"}}   # one r4 part printed as pieces that are joined (ruling 53)
+FASTENER_SHARE_MAX = 0.40                                # a screw, insert or plunger with more of its volume than this inside plastic has no hole there
 NOT_IN_THE_LID = ("test-slice", "for-320-bed", "fit-test", "practice-block", "hub-spanner", "nut-key")   # proof pieces, alternatives and tools
 
 
@@ -70,7 +82,9 @@ def main():
     parts, D, _ = assembly.build(verbose=False)
     made = sorted({p.pn for p in parts if p.pn.startswith("M-") and p.process not in ("PCB",) and not p.bought})
     bought = [("%s:%s" % (p.pn, p.name), p.shape, p) for p in parts
-              if (p.process == "BOUGHT" and p.pn not in FILTER_PN) or p.process == "PCB"]
+              if ((p.process == "BOUGHT" and p.pn not in FILTER_PN) or p.process == "PCB") and ("%s:%s" % (p.pn, p.name)) not in LEFT_OUT]
+    for k, why in sorted(LEFT_OUT.items()):
+        L.append("   left out of the printed lid: %s (%s)" % (k, why))
     faults = 0
     # ---- A
     stands = {}
@@ -86,7 +100,7 @@ def main():
         printed = printed + standin
         L.append("   r4 stand-ins for parts not printed yet: " + ", ".join(sorted({k.split(":")[0] for k, _, _ in standin})))
         missing = []
-    twice = {pn: ks for pn, ks in stands.items() if len(ks) > 1 and pn.startswith("M-")}
+    twice = {pn: ks for pn, ks in stands.items() if len(ks) > 1 and pn.startswith("M-") and set(ks) != PIECES.get(pn)}
     L.append("A  printed parts: %d files from %d packages; r4 made parts in the lid: %d; missing: %s; stood for twice: %s"
              % (len(printed), len({r["package"] for _, _, r in printed}), len([m for m in made if not m.startswith("M-X")]), ", ".join(missing) or "none",
                 "; ".join("%s by %s" % (pn, " and ".join(ks)) for pn, ks in twice.items()) or "none"))
@@ -131,8 +145,17 @@ def main():
             if v > 0.02:
                 fast = any(w in kb for w in FASTENER)
                 share = v / max(sb.Volume(), 1e-9)
-                L.append("   %-30s x %-30s %9.3f mm3 (%.0f %% of the bought part)  %s" % (ka, kb, v, 100 * share, "fastener in its hole" if fast else "FAULT"))
-                faults += 0 if fast else 1
+                dec = DECLARED_BOUGHT.get((ka, kb))
+                if dec and v <= dec[1]:
+                    verdict = "declared: " + dec[0]
+                elif fast and share <= FASTENER_SHARE_MAX:
+                    verdict = "fastener in its hole"
+                elif fast:
+                    verdict = "FAULT (a fastener with no hole: more than %.0f %% of it is inside plastic)" % (100 * FASTENER_SHARE_MAX)
+                else:
+                    verdict = "FAULT"
+                L.append("   %-30s x %-30s %9.3f mm3 (%.0f %% of the bought part)  %s" % (ka, kb, v, 100 * share, verdict))
+                faults += 1 if verdict.startswith("FAULT") else 0
             else:
                 d = min_distance(sa, sb)
                 if 0.005 < d < 0.15 and not any(w in kb for w in FASTENER):
