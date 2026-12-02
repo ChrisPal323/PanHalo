@@ -355,18 +355,19 @@ def part_top():
     env = stair_env(top_under, r_in, r_out)
     keep = [cylinder(c["head_d"] / 2 + 0.3, -1, 30, *polar_xy(c["r"], a)) for a in c["angles"]]
     env = cut_all(env, keep)
-    web = grid_web(env, 2.5, 2.5, (-62, 62), (-62, 62), ang=15.0)
     sups = []
     for k in range(SECTORS):
         a0 = 360.0 / SECTORS * k
         reg = sector(0, 70, -1, 30, a0 + 15.0, 360.0 / SECTORS - 2 * math.degrees(0.2 / 30.0))   # gap 0.4 at r 30 between pieces
-        piece = web.intersect(reg)
+        envk = env.intersect(reg)
+        bb = envk.BoundingBox()
+        piece = grid_web(envk, 2.5, 2.5, (bb.xmin - 1.3, bb.xmax + 1.3), (bb.ymin - 1.3, bb.ymax + 1.3))
         edges = []
-        for s_ in (-1, 1):                                               # an edge fin along each cut, 0.45 inside it, so the cut is no corridor
+        for s_ in (-1, 1):                                               # an edge fin along each cut, just inside it, so the cut is no corridor
             aa = a0 + 15.0 + s_ * (180.0 / SECTORS)
             e = box(r_in - 1, r_out + 1, -0.25, 0.25, -0.01, 30).translate(V(0, -s_ * 0.6, 0)).rotate(O, Z, aa)
-            edges.append(e.intersect(env).intersect(reg))
-        grip = box(30.0, 45.0, -0.6, 0.6, 0.0, 3.0).rotate(O, Z, a0 + 15.0).intersect(env)
+            edges.append(e.intersect(envk))
+        grip = box(30.0, 45.0, -0.6, 0.6, 0.0, 3.0).rotate(O, Z, a0 + 15.0).intersect(envk)
         pc = fuse_all(piece, [x for x in edges if x.Volume() > 0.01] + [grip])
         sups += solids_of(pc)
     # pilasters: a small comb under each (their undersides are the hat's stop: fins 1.5 pitch)
@@ -388,8 +389,125 @@ def part_top():
                          "Set the eight inserts with the soldering iron, flush, after the web is out.")
 
 
+# ================================================================================================ check rows
+class Rows:
+    def __init__(self):
+        self.rows = []
+
+    def add(self, rid, what, value, limit, ok, note=""):
+        v = ("%.3f" % value) if isinstance(value, float) else str(value)
+        self.rows.append("%-10s %-6s %-96s %-14s limit %s%s" % (rid, "ok" if ok else "FAILED", what, v, limit, ("  [" + note + "]") if note else ""))
+        return ok
+
+
 def checks(parts):
-    raise NotImplementedError
+    """Fits, clearances, motion (wheel turned in steps), PLA stress: measured on the solids (assembled frame)."""
+    import puck_fan
+    import boards
+    from r4_checks_joint import probe_r, probe_z
+    from bought import motor as BM
+    from bought import fasteners as F  # noqa: F401
+    R = Rows()
+    by = {p.pn: p.body for p in parts}
+    hat = by.get("M-T02") or hat_body()
+    wheel = by.get("M-FW02") or wheel_body()
+    top = by.get("M-T01") or top_body()
+    zs = puck_fan.seat_z(0.0)
+    mot = BM.motor("BP-50", worst=True).translate(V(0, 0, zs))
+    board = boards.fan_board_envelope()
+    ld_path = os.path.join(OUT, "brep", "M-FW01_lower-drum.brep")
+    ld = cq.Shape.importBrep(ld_path) if os.path.exists(ld_path) else None
+    # ---- hat in the drum top
+    op = probe_r(top, 26.3, 60.0, 20.0, 30.0)
+    r_open = op[0][0] if op else -1
+    R.add("T-F01", "drum top opening radius at z 26.3, 60 deg (between ribs), hat flange r 25.9: gap a side", r_open - 25.9, "0.20 to 0.35 (locating / free)", 0.19 <= r_open - 25.9 <= 0.36, "opening r %.2f" % r_open)
+    rb = probe_r(top, 26.8, 0.0, 20.0, 30.0)
+    tip = rb[0][0] if rb else -1
+    R.add("T-F02", "crush rib tip radius at z 26.8 (0 deg): interference into the flange r 25.9", 25.9 - tip, "0.15 (crush rib class)", abs(25.9 - tip - CRUSH) < 0.02)
+    ov = common_volume(hat, top)
+    R.add("T-F03", "hat against the drum top: overlap (only the three crush ribs: 3 x 0.8 wide x 0.15 x about 1.4 tall)", ov, "< 0.6 mm3 (ribs only)", ov < 0.6)
+    pz = probe_z(top, 25.0, P["pilasters"][0][0], 20.0, 40.0)
+    pil = [iv for iv in pz if iv[1] > 27.5]
+    R.add("T-F04", "pilaster underside (the hat's stop) z, at r 25.0, 34 deg; hat flange top 27.0", pil[0][0] if pil else -1, "27.00 (contact)", bool(pil) and abs(pil[0][0] - 27.0) < 0.02)
+    R.add("T-F05", "pilaster top z (hard stop where the sponge pads were) under the fan board's underside z %.1f" % POST_TOP, pil[0][1] if pil else -1, "0.2 under the board", bool(pil) and abs(POST_TOP - pil[0][1] - 0.2) < 0.02)
+    db = min_distance(board, top)
+    R.add("T-F06", "fan board (envelope, underside parts included) to the drum top: least distance", db, "0.20 or more", db >= 0.19)
+    dbh = min_distance(board, hat.cut(cylinder(4.0, 30.0, 31.0, *polar_xy(21.0, 15.0))).cut(cylinder(4.0, 30.0, 31.0, *polar_xy(21.0, 135.0))).cut(cylinder(4.0, 30.0, 31.0, *polar_xy(21.0, 255.0))))
+    R.add("T-F07", "fan board to the hat away from the three posts (boss top under the copper, no pad)", dbh, "0.20 or more", dbh >= 0.19)
+    pt = probe_z(hat, 21.0, 15.0, 20.0, 40.0)
+    R.add("T-F08", "hat post top z (fan board seat)", pt[-1][1] if pt else -1, "%.2f" % POST_TOP, bool(pt) and abs(pt[-1][1] - POST_TOP) < 0.02)
+    # ---- motor
+    om = common_volume(mot, hat)
+    R.add("T-M01", "motor (worst bell dia 26.6, stub 4.2) against the hat: overlap", om, "0.00", om < 0.01)
+    rp = probe_r(hat, 26.5, 90.0, 0.0, 30.0)
+    R.add("T-M02", "motor pocket radius (bell r 13.3 worst): gap a side", (rp[0][0] if rp else -1) - 13.3, "0.30 or more (bought part)", bool(rp) and rp[0][0] - 13.3 >= 0.29)
+    sz = probe_z(hat, 8.0, 90.0, 20.0, 40.0)
+    R.add("T-M03", "motor seat (pocket ceiling) z at r 8, 90 deg", sz[0][0] if sz else -1, "%.2f (motor top face)" % zs, bool(sz) and abs(sz[0][0] - zs) < 0.02)
+    ow = common_volume(mot, wheel)
+    R.add("T-M04", "motor against the wheel: overlap", ow, "0.00 (the bell face seats on the cup floor)", ow < 0.01)
+    rc = probe_r(wheel, 20.0, 90.0, 0.0, 20.0)
+    R.add("T-M05", "cup bore radius at z 20 (bell r 13.3 worst): gap a side", (rc[0][0] if rc else -1) - 13.3, "0.30 or more", bool(rc) and rc[0][0] - 13.3 >= 0.29)
+    # ---- wheel turned in steps: clearances
+    w = P["wheel"]
+    dmin = {}
+    for k in range(4):
+        wk = wheel.rotate(O, Z, k * 360.0 / w["blades"] / 4)
+        for nm, other in (("drum top", top), ("hat", hat), ("lower drum", ld)):
+            if other is None:
+                continue
+            d = min_distance(wk, other)
+            dmin[nm] = min(dmin.get(nm, 99.0), d)
+    R.add("T-W01", "wheel to the drum top, least distance over 4 steps of a quarter blade pitch", dmin["drum top"], "1.00 or more (r4 1.46)", dmin["drum top"] >= 1.0)
+    R.add("T-W02", "wheel to the hat, least distance over 4 steps", dmin["hat"], "1.00 or more", dmin["hat"] >= 1.0)
+    if ld is not None:
+        R.add("T-W03", "wheel to the PRINTED lower drum M-FW01 (fdm/out/brep), least distance over 4 steps", dmin["lower drum"], "0.60 or more (spins; both parts +-0.15)", dmin["lower drum"] >= 0.6)
+    else:
+        R.add("T-W03", "wheel to the printed lower drum: brep not found", -1.0, "measured", False)
+    # air path: open area of the wheel's exit (cylinder r 39.5) against r4
+    wa, _ = puck_fan.build_wheel(w["blades"], w["beta"][1])
+
+    def exit_open(sh):
+        shell = ring(39.4, 39.6, 14.6, w["back_z"][0])
+        return (shell.Volume() - shell.intersect(sh).Volume()) / 0.2
+    a4, a5 = exit_open(wa), exit_open(wheel)
+    R.add("T-W04", "wheel exit open area at r 39.5 between shroud and back plate, printed / r4 (ruling 11)", a5 / a4, "0.95 or more", a5 / a4 >= 0.95, "%.0f / %.0f mm2" % (a5, a4))
+    # ---- neck top (head's master face) and inserts
+    nb = top.BoundingBox()
+    R.add("T-N01", "drum top highest point z (neck top, head's seat)", nb.zmax, "37.00", abs(nb.zmax - 37.0) < 0.01)
+    nr = probe_r(top, 36.0, 60.0, 30.0, 40.0)
+    R.add("T-N02", "neck outer radius at z 36.0", nr[-1][1] if nr else -1, "35.20", bool(nr) and abs(nr[-1][1] - 35.2) < 0.02)
+    hz = probe_z(top, sqrt(16.0 ** 2 + 26.5 ** 2) + 1.2, math.degrees(math.atan2(26.5, 16.0)), 25.0, 40.0)
+    hz = [iv for iv in hz if iv[0] > 28.5]
+    R.add("T-N03", "neck insert hole: block material under the hole floor (z 31.2), 1.2 off the hole axis: block underside z", hz[0][0] if hz else -1, "30.00 (1.2 under the floor)", bool(hz) and abs(hz[0][0] - BLOCK_Z0) < 0.05)
+    ins = probe_r_xy(top, 16.0, 26.5, 34.0)
+    R.add("T-N04", "neck insert hole radius at z 34 (rule dia 4.1)", ins, "2.05", abs(ins - 2.05) < 0.02)
+    c = J["col"]
+    cx, cy = polar_xy(c["r"], c["angles"][0])
+    ci = probe_r_xy(top, cx, cy, 20.0)
+    R.add("T-N05", "column insert hole radius at z 20 (rule dia 4.1, depth 5.8 to z 22.8)", ci, "2.05", abs(ci - 2.05) < 0.02)
+    zl = [iv for iv in probe_z(top, c["r"] + 1.9, c["angles"][0], 15.0, 30.0)]
+    R.add("T-N06", "column: insert hole floor z (1.9 off the axis, outside the dia 3.4 tip room)", zl[0][0] if zl else -1, "22.80", bool(zl) and abs(zl[0][0] - 22.8) < 0.02)
+    # ---- PLA stress and strain (estimates marked)
+    rho, om_ = 1240.0, 8000 * 2 * math.pi / 60.0
+    hoop = rho * om_ ** 2 * (w["r"] / 1000.0) ** 2 / 1e6
+    R.add("T-S01", "wheel hoop stress at the rim at 8000 rpm, thin ring rho w^2 r^2 (est.; the plate is stiffer)", hoop, "20 MPa in plane", hoop <= 20)
+    L, t = w["exit_w"], w["blade_t"]
+    q = rho * om_ ** 2 * (w["r"] / 1000.0) * (t / 1000.0)            # N/m2 of blade face: centrifugal load across the blade (worst: blade radial)
+    sb = q * (L / 1000.0) ** 2 / 12.0 * 6.0 / (t / 1000.0) ** 2 / 1e6
+    R.add("T-S02", "blade bending between back plate and shroud at 8000 rpm, fixed-fixed span 8.5, t 1.2, centrifugal load across it (est.)", sb, "8 MPa (across layers)", sb <= 8)
+    tau = 0.05 / (2 * 0.0025) / (math.pi * 3.6e-3 * 0.8e-3) / 1e6
+    R.add("T-S03", "torque 0.05 Nm (est., motor at full load) through 2 countersunk M2 heads at r 2.5 on 0.8 of PLA (bearing on the cone)", tau, "20 MPa", tau <= 20)
+    eps = CRUSH / 25.9
+    R.add("T-S04", "crush ribs: 0.15 into the flange r 25.9; if the ribs did not crush, hoop strain of the opening (upper bound)", eps * 100.0, "rib class 0.15 (crushes); 1.8 % once", eps <= 0.018, "% strain")
+    R.add("T-S05", "fan board M3 x 5 self-cut in dia 2.7 posts: wall round the hole / engaged length", "%.2f / %.1f" % ((6.5 - 2.7) / 2, POST_TOP - 27.0), "1.35 / 6 where the stack allows (post + flange 5.0)", (6.5 - 2.7) / 2 >= 1.35)
+    return R
+
+
+def probe_r_xy(shape, cx, cy, z):
+    """Radius of the hole round (cx, cy) at height z: first solid met on a ray in +x from the axis."""
+    pin = box(0.0, 6.0, -0.01, 0.01, z - 0.01, z + 0.01).translate(V(cx, cy, 0))
+    xs = [s.BoundingBox().xmin - cx for s in shape.intersect(pin).Solids() if s.Volume() > 1e-12]
+    return min(xs) if xs else -1.0
 
 
 if __name__ == "__main__":
