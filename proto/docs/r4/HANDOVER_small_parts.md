@@ -200,3 +200,7 @@ The lead must rule on:
 5. **Light tuning:** it is now done with supplier orders, not home prints (section 7).
 
 Sweep result (HEAD-M04 / M05): see the line added below when the run ends.
+
+## The lead's rulings on this note (brief 10.56, added 23:58 UTC)
+
+`proto/PROTO_BRIEF.md` section **10.56**: (1) the button's click force of about 12 N is NOT accepted: the flexing zone is made wider (membrane 0.8, 0.6 at the least) until the estimate is 2.5 to 4 N; the engineer who checks and exports makes this one change before the export; (2) segments: two dots of clear silicone each: accepted; (3) HEAD-M14: accepted at nominal sizes, pads stay 0.30 under, the row's limit becomes 0 or more; (4) button centre 0.55 and tray lug rim 0.46: accepted with a question to the supplier; (5) light tuning by a second order.
