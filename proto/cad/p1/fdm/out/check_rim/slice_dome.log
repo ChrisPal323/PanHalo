@@ -1,0 +1,15 @@
+slice rc 0 extrusions
+
+Consider enabling supports.
+89 => Calculating overhanging perimeters
+88 => Generating skirt and brim
+90 => Exporting G-code to /home/user/PanHalo/proto/cad/p1/fdm/out/check_rim/dome_plain.gcode
+Slicing result exported to /home/user/PanHalo/proto/cad/p1/fdm/out/check_rim/dome_plain.gcode
+
+z 52.00 bridge moves 504, longest 18.5 mm (angle to radial 89 deg, r 76.9); moves more than 60 deg off radial: 488, their longest 18.5
+z 53.20 bridge moves 1010, longest 55.9 mm (angle to radial 90 deg, r 69.4); moves more than 60 deg off radial: 456, their longest 55.9
+z 53.40 bridge moves 1120, longest 34.1 mm (angle to radial 90 deg, r 79.4); moves more than 60 deg off radial: 502, their longest 34.1
+z 56.60 bridge moves 914, longest 52.9 mm (angle to radial 90 deg, r 61.9); moves more than 60 deg off radial: 418, their longest 52.9
+z 59.00 bridge moves 796, longest 49.8 mm (angle to radial 90 deg, r 54.4); moves more than 60 deg off radial: 360, their longest 49.8
+z 61.60 bridge moves 698, longest 46.4 mm (angle to radial 90 deg, r 46.9); moves more than 60 deg off radial: 316, their longest 46.4
+z 67.80 bridge moves 622, longest 26.2 mm (angle to radial 89 deg, r 49.6); moves more than 60 deg off radial: 150, their longest 26.2
