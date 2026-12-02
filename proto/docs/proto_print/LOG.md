@@ -10,3 +10,4 @@
 - 05:36 P-drum model: print position chosen (right way up), module written; testing caps first
 - 05:36 P-drum model: caps M-F05, plugs M-F04, guard M-F01 modelled, printcheck ok, pictures looked at; next pilot sleeve and lower drum
 - 05:37 P-drum model: pilot sleeve M-F02 kept as a printed part (crush-rib push fit, no catches, no glue), printcheck ok; next lower drum
+- 05:38 P-head model: M-G01 base (spacers absorbed, tongue on the bed, key and brow supports) printcheck ok (slicer off); next: cap M-G02
