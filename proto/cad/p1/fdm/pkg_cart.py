@@ -377,12 +377,44 @@ def frame_part():
 
 
 # ================================================================================================ M-C11 top grid
+# Ruling 61: a light press fit in the cup's three notches (notch 5.6 wide, tab 5.0: 0.30 a side). One crush rib on the
+# counter-clockwise flank of each tab (all three on the same side), 0.8 wide (r 32.2 to 33.0), standing 0.75 off the flank, so that
+# tab + rib = notch + 0.15: the grid turns clockwise until each tab's plain flank bears on its notch and each rib is 0.15 into the
+# other flank. (Ribs that stood only 0.15 into a flank with the tab centred would leave 0.15 on the plain flank: the grid would
+# just turn and nothing would crush.) 30 deg lead-in on the rib's lower end (the end that enters first; it is also the bed face):
+# 0.15 clear of the flank at the bottom, full size from 0.52 up (0.68 of full rib in the 1.2 grid).
+GRID = dict(rib_r=(32.2, 33.0), rib_h=0.75, rib_entry=0.45, tab_w=C4["c11_tab"][0], notch_w=C4["c10_top_notch"][0], r_bear=32.6)
+GRID["lead"] = (GRID["rib_h"] - GRID["rib_entry"]) / tan(radians(30.0))
+# the grid's turn (clockwise) that closes the plain flank's gap 0.30 at r 32.6, less 0.005 (no face-on-face contact in the model)
+GRID["turn"] = -((GRID["notch_w"] - GRID["tab_w"]) / 2 - 0.005) / GRID["r_bear"] * 180.0 / pi
+
+
+def grid_ribs():
+    """The three crush ribs (lid frame, before the grid's turn)."""
+    z0, z1 = C4["c11_z"][0] + G + FR_DZ, C4["c11_z"][1] + G + FR_DZ
+    y0 = GRID["tab_w"] / 2
+    pr = [(y0 - 0.02, z0), (y0 + GRID["rib_entry"], z0), (y0 + GRID["rib_h"], z0 + GRID["lead"]), (y0 + GRID["rib_h"], z1), (y0 - 0.02, z1)]
+    r0, r1 = GRID["rib_r"]
+    rib = cq.Workplane("YZ").workplane(offset=r0).polyline(pr).close().extrude(r1 - r0).val()
+    return [rot(rib, a + NUT_ROT) for a in C4["c11_tab"][2]]
+
+
+def grid_body():
+    g = rot(LC.build_c11(), NUT_ROT).translate(V(0, 0, FR_DZ))        # r4 geometry, in the frame's cup (the frame sits 0.55 lower)
+    g = fuse_all(g, grid_ribs())
+    assert g.isValid() and len(g.Solids()) == 1
+    return g.rotate(V(0, 0, 0), V(0, 0, 1), GRID["turn"])               # pressed in: turned until the plain flanks bear
+
+
 def grid_part():
-    body = rot(LC.build_c11(), NUT_ROT).translate(V(0, 0, FR_DZ))   # r4 geometry, in the frame's cup (the frame sits 0.55 lower)
+    body = grid_body()
     pb, ops = place(body, [])
     return FdmPart("M-C11", "top-grid", 1, body, pb, ops, replaces=["M-C11"],
-                   differs="Printed flat in PLA as r4's shape; not bonded (no sealant in the test): it lies loose in the cup's three notches, 0.55 lower than r4 with the frame.",
-                   notes="Lay it into the cup's three notches (no glue).")
+                   differs="Printed flat in PLA as r4's shape; not bonded (no sealant in the test): instead one crush rib 0.8 wide on one flank "
+                           "of each of its three tabs presses it into the cup's notches (0.15 crush; ruling 61), so that the fan's air does "
+                           "not lift it; 0.55 lower than r4 with the frame.",
+                   notes="Press it into the cup's three notches with a finger (the ribs crush a little the first time; no glue). To take it "
+                         "out, hook a fingernail under its outer ring through one of the openings and lift.")
 
 
 # ================================================================================================ M-C02 nozzle ring
@@ -645,19 +677,50 @@ def ring_rows(ringb, cap):
 
 
 # ================================================================================================ main
+ORDER = ("M-K01", "M-C10", "M-C11", "M-C02", "M-C01")
+
+
 def build_parts(only=None):
-    parts = []
-    if only in (None, "M-K01"):
-        parts.append(basket_part())
-    if only in (None, "M-C10"):
-        parts.append(frame_part())
-    if only in (None, "M-C11"):
-        parts.append(grid_part())
-    if only in (None, "M-C02"):
-        parts.append(ring_part())
-    if only in (None, "M-C01"):
-        parts.append(cap_part())
-    return parts
+    """only: None (all five) or part numbers separated by commas ("M-K01,M-C11")."""
+    sel = ORDER if only is None else tuple(only.split(","))
+    make = {"M-K01": basket_part, "M-C10": frame_part, "M-C11": grid_part, "M-C02": ring_part, "M-C01": cap_part}
+    return [make[pn]() for pn in ORDER if pn in sel]
+
+
+def keep_others(old_rows, old_lines, only):
+    """--keep with --only: the package table and report are rewritten by run_package for the parts run; put back the rows and
+    printcheck / slicer lines of the other parts from the last run (their STL and BREP files are not touched), in ORDER."""
+    import json
+    sel = only.split(",")
+    jf = os.path.join(OUT, "cart_parts.json")
+    new = {r_["pn"]: r_ for r_ in json.load(open(jf))}
+    old = {r_["pn"]: r_ for r_ in old_rows}
+    rows = [new[pn] if pn in sel else old[pn] for pn in ORDER if pn in new or pn in old]
+    json.dump(rows, open(jf, "w"), indent=1)
+    rep = os.path.join(OUT, "cart_report.txt")
+    newl = open(rep).read().split("\n")
+    blocks = {}
+    for src in (old_lines, newl):
+        cur = None
+        for ln in src:
+            if ln[:5] in ORDER and not ln.startswith(" "):
+                cur = ln.split("_")[0]
+                if src is newl or cur not in sel:
+                    blocks[cur] = [ln]
+                else:
+                    cur = None
+            elif cur and ln.startswith("    "):
+                blocks[cur].append(ln)
+            else:
+                cur = None
+    out = []
+    for pn in ORDER:
+        out += blocks.get(pn, [])
+    bad = sum(1 for r_ in rows if not r_["ok"])
+    out.append("package cart: %d parts, %d FAILED (%s run now; the others' lines and table rows kept from the last run)" % (len(rows), bad, only))
+    open(rep, "w").write("\n".join(out) + "\n")
+    print("\n".join(out))
+    return 1 if bad else 0
 
 
 def check_rows(parts, only):
@@ -677,12 +740,33 @@ def check_rows(parts, only):
     if "M-C10" in byp and cap is not None:
         rows += frame_rows(frame, cap, basket)
     if "M-C11" in byp and frame is not None:
-        grid = byp["M-C11"].body
-        v = common_volume(grid, frame)
-        notch = frame.intersect(cylinder(34.0, 3.0, 6.0).cut(cylinder(31.5, 3.0, 6.0)))
-        tabs = grid.intersect(cylinder(34.0, 3.0, 6.0).cut(cylinder(32.1, 3.0, 6.0)))
-        d = min_distance(tabs, notch.cut(box(-80, 80, -80, 80, -20.0, 4.95 - 1.2 + FR_DZ + 0.1)))
-        _row(rows, "GRD-01", "top grid in the printed frame's cup: overlap (mm3) / tabs to the notches' flanks (measured)", "%.3f / %.3f" % (v, d), "0 / >= 0.29 (free)", v <= 1e-3 and d >= 0.29)
+        rows += grid_rows(byp["M-C11"].body, frame)
+    return rows
+
+
+def grid_rows(grid, frame):
+    """Ruling 61: the grid pressed into the cup's notches; overlap with the frame = the three ribs only."""
+    rows = []
+    ribs = compound([r_.rotate(V(0, 0, 0), V(0, 0, 1), GRID["turn"]) for r_ in grid_ribs()])
+    v = common_volume(grid, frame)
+    vr = common_volume(ribs, frame)
+    rest = grid.cut(ribs)
+    vo = common_volume(rest, frame)
+    _row(rows, "GRD-01", "top grid pressed into the frame's cup: overlap with the frame (mm3) / of that in the three ribs / grid without ribs",
+         "%.3f / %.3f / %.3f" % (v, vr, vo), "= ribs only, 0 elsewhere", vo <= 1e-3 and abs(v - vr) <= 1e-3 and v > 0.05)
+    each = [common_volume(r_.rotate(V(0, 0, 0), V(0, 0, 1), GRID["turn"]), frame) for r_ in grid_ribs()]
+    _row(rows, "GRD-02", "each rib into its notch's flank: overlap per rib (mm3); crush depth 0.15 = tab 5.0 + rib 0.75 - notch 5.6",
+         " / ".join("%.3f" % e for e in each), "all > 0.05", min(each) > 0.05)
+    dp = min_distance(rest, frame)
+    _row(rows, "GRD-03", "plain flank of each tab on its notch's other flank (the grid turned %.2f deg by the ribs): nearest" % GRID["turn"],
+         dp, "0.00..0.02 (bears)", dp <= 0.02)
+    # push-in force (est.): each rib's crown crushes; contact area A = rib's overlap / 0.15; normal force p A per rib, reacted on
+    # the tab's plain flank: friction on both flanks, F = 2 mu sum(p A)
+    A = vr / 0.15
+    mu = 0.3
+    F = {p: 2 * mu * p * A for p in (15.0, 30.0, 60.0)}
+    _row(rows, "GRD-04", "push-in force (est.) F = 2 mu p A, mu 0.3, A = rib overlap / 0.15 = %.2f mm2 (3 ribs); p 30 MPa (15..60: bead crests "
+         "to PLA's compressive yield) (N)" % A, "%.0f (%.0f..%.0f)" % (F[30.0], F[15.0], F[60.0]), "<= 60 at p 60 (a thumb)", F[60.0] <= 60.0)
     return rows
 
 
@@ -808,7 +892,14 @@ if __name__ == "__main__":
                 R.draw(its, os.path.join(OUT, "png", p.key + "_below.png"), -35, -55, "%s %s from below; orange = designed support" % (p.pn, p.name),
                        tol=0.05, ang=0.2)
         sys.exit(0)
+    keep = "--keep" in args and only is not None
+    if keep:
+        import json
+        old_rows = json.load(open(os.path.join(OUT, "cart_parts.json")))
+        old_lines = open(os.path.join(OUT, "cart_report.txt")).read().split("\n")
     rc = run_package("cart", parts, slicer="--fast" not in args)
+    if keep:
+        rc = keep_others(old_rows, old_lines, only)
     if "--nochecks" not in args:
         rows = check_rows(parts, only)
         bad = sum(1 for r_ in rows if r_.endswith("FAILED"))

@@ -110,3 +110,6 @@
 - 18:06 P-top correct: package with the slicer 4 parts 0 FAILED (drum top 656 min, longest bridge line 9.1); check rows 42, 1 FAILED (T-F09: the r4 pilaster's top corner 0.25 to the board's parts): corner trimmed to r 24.5 from z 28.4; rerunning the package and the rows
 - 18:50 P-top correct: final run with the slicer 4 parts 0 FAILED (hat 36 min, shroud 16, wheel 104, drum top 657); check rows 42, 0 FAILED; pictures from below looked at; hand-over with the finding table
 - 18:50 P-top correct: FINISHED
+- 18:55 P-top follow-up: started, reading rulings 65-68 and hand-over
+- 18:55 P-cart follow-up: started; reading rulings 61-64, hand-over, pkg_cart.py
+- 19:00 P-cart follow-up: top grid M-C11 with three crush ribs (ruling 61): printcheck ok, GRD-01..04 0 FAILED (overlap 0.234 mm3 = ribs only; push-in 28 N est.); --only now takes a list and --keep keeps the other parts' rows; next: basket root R0.5
