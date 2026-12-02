@@ -31,3 +31,6 @@
 - 07:30 P-head correct: start, reading DEFINITION, LEAD_NOTES, CHECK_head
 - 07:35 P-rim correct: top ring and seat ring corrected (bay end 0.70 before the axis: stop coaxial 0.00; hole dia 2.8, wall 1.15; floor 1.0 past the tip), checks 0 FAILED; dome web being rebuilt (gable sheets, grid tops, 6 pieces, toothed tops), test slice added; next: dome run
 - 07:45 P-drum check: CHECK_drum.md written (1 BLOCKER, 7 MAJOR, 6 MINOR); scripts and logs in fdm/out/check_drum. P-drum check: FINISHED
+- 07:46 P-drum correct: started; reading CHECK_drum.md, LEAD_NOTES.md; next: caps, plugs BREP, guard, sleeve, then the drum web
+- 07:57 P-rim correct: dome web reworked (gable sheets, grid tops, 6 pieces, notched tops, test slice); fast run showed slope at r 77.4 from notches in the outer bay (now plain) and 0.29 plan gap (margin added); next: full run with the slicer
+- 08:04 P-head correct: supports to rulings 14/20/21 (gap feet, toothed tops, grid), slot combs kept (needed: 23.5 mm ridge), tray baffles 0.59 off the LEDs, tongue 0.9 x 25 R0.8, keeper M-G03b, lands 0.02 gap, plug ribs moved; slicer-off run 9 parts 0 FAILED; next: full run with slicer, hand-over

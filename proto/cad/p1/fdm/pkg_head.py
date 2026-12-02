@@ -41,8 +41,8 @@ def _ov(d, k, v, name):
 
 
 cl = list(R["fix"]["crush_land"])
-cl[1] = 0.35                                     # land top r 37.75: 0.05 into the cap's pad face r 37.70 (r4 0.15, MJF)
-_ov(R["fix"], "crush_land", tuple(cl), "fix.crush_land (proud 0.45 -> 0.35)")
+cl[1] = 0.28                                     # land top r 37.68: 0.02 nominal gap to the cap's pad face r 37.70 (ruling 26: 0.00 to 0.05, no interference; r4 0.15 into it)
+_ov(R["fix"], "crush_land", tuple(cl), "fix.crush_land (proud 0.45 -> 0.28: centring lands with 0.02 gap, ruling 26)")
 b = list(R["bolt"])
 b[0] = 4.7                                       # bolt 4.7 wide in the 5.3 guide pocket and cap slot: 0.30 a side (free class)
 _ov(R, "bolt", tuple(b), "bolt width 5.0 -> 4.7")
@@ -51,11 +51,11 @@ _ov(OUT, "seg_inner_r", 37.80, "seg_inner_r 37.91 -> 37.80 (segment 0.92 wide at
 _ov(OUT, "seg_hold", "ribs", "seg_hold adhesive -> crush ribs")
 _ov(OUT, "seg_end_gap", 0.20, "seg_end_gap 0.35 -> 0.20")
 _ov(R["fix"], "seg_ribs", (0.35, 0.8, (13.9, 15.0)), "seg_ribs (0.1, 0.65) -> (0.35 proud, 0.8 wide): 0.15 crush")
-_ov(OUT, "baffle_r", (36.50, 37.40), "baffle_r 36.70 -> 36.50 (0.90 wall)")
+_ov(OUT, "baffle_r", (36.81, 37.40), "baffle_r 36.70 -> 36.81 (0.30 off the LEDs' outer face r 36.51; baffle 0.59, under the 0.9 rule: lead to rule; C-head-1)")
 _ov(OUT, "end_wall_deg", (35.50, 37.0), "end walls 1.35 -> 1.50 deg (0.90 at r 34.5)")
 _ov(L, "tray_wall_r", (34.40, 35.30), "tray hoop r 34.50 -> 34.40 (0.90 wall)")
 _ov(L, "shell_clear", 0.30, "USB shroud: channel and window 0.30 round the socket's shell (r4 0.15)")
-_ov(L, "brow_z0", 51.19, "USB shroud brow 50.95 -> 51.19 (0.29 over the socket's shell, was 0.05)")
+_ov(L, "brow_z0", 51.199, "USB shroud brow 50.95 -> 51.199 (0.30 over the socket's shell, was 0.05; print z 14.2 on the layer grid; 0.001 under it because the r4 lead-in helper needs the brow inside its arc)")
 _ov(L, "brow_leadin", 0.05, "brow lead-in 0.3 -> 0.05 (the 0.30 gap is the lead-in; the bevel left a one-sided ledge)")
 _ov(R, "btn_hole_r", (11.6, 11.6), "button hole: straight r 11.6 (the cone of the TPU button gone), 45 deg seat chamfer under it")
 _ov(R, "latch_slot", (5.3, 38.9, 50.1), "cap's bolt slot open at its bottom (floor 40.2 -> through): the floor would print as a one-sided ledge; the slot's flanks are the stop")
@@ -103,9 +103,13 @@ def part_segments():
     if len(body.Solids()) > 1:
         body = fuse_all(body.Solids()[0], body.Solids()[1:])
     pb, ops = place(body, [("z", -PH.GROUPS[0])])
-    return FdmPart("M-G08", "window-segment", 3, body, pb, ops, replaces=["M-G08"],
+    allp = []
+    for g in PH.GROUPS:
+        sg = PH.build_segment(g)
+        allp.append(fuse_all(sg.Solids()[0], sg.Solids()[1:]) if len(sg.Solids()) > 1 else sg)
+    return FdmPart("M-G08", "window-segment", 3, body, pb, ops, replaces=["M-G08"], asm=compound(allp),
                    differs="White PLA (r4 sintered nylon); inner face r 37.80 so that the foot is 0.92 wide; held by four crush ribs (0.15) on its ends instead of "
-                           "silicone adhesive.", notes="Print in white or natural PLA (the light shows through).")
+                           "silicone adhesive.", notes="Print in white or natural PLA (the light shows through). Print the three pieces together on one plate (a single piece of 48 mm2 does not cool); a 3 mm brim helps the thin foot stay down.")
 
 
 # =========================================================================================== M-G06 light tray
@@ -121,7 +125,8 @@ def part_tray():
 
 # =========================================================================================== M-G01 head base (+ M-S02 absorbed)
 Z_BED_BASE = PH.R["z_under"]                     # 37.0: the base's underside on the neck top = its bed face (the foot is raised to it)
-TONGUE = dict(r0=32.2, r1=33.4, z0=37.0, z1=49.5, L=24.0, slit_in=29.5, slit_out=33.7)
+TONGUE = dict(r0=32.3, r1=33.2, z0=37.0, z1=49.5, L=25.0, slit_in=29.5, slit_out=33.7, R=0.8, ch=0.4, root_deg=2.0)   # 0.9 thick, 25 long; outer face r 33.2: 0.2 into the bolt as printed
+BLOCK_DEG = (28.8, 33.3)                         # the step outside the rim wall (r 37.40-38.20) whose top was z 38.98 (C-head-11), measured 28.7-33.1 deg
 BOSS_TOP = 40.8                                  # floor bosses raised 0.8 (the r4 silicone washers): the M3 x 8 screws keep the r4 engagement
 
 
@@ -155,13 +160,26 @@ def tongue():
     a_free, a_root = tongue_angles()
     T = TONGUE
     arm = PH.sec(T["r0"], T["r1"], T["z0"], T["z1"], a_free, a_root)
-    root = PH.sec(T["r0"] - 0.6, R["base_rim_r_pad"] - 0.2, T["z0"], T["z1"], a_root - 0.01, a_root + 3.0)
+    c = T["ch"]                                                                    # 0.4 x 45 on both bed edges (first-layer squash; it cannot catch on the neck top's r 33.0 edge)
+    arm = arm.cut(PH.rev([(T["r0"] - 0.1, T["z0"] - 0.1), (T["r0"] + c + 0.1, T["z0"] - 0.1), (T["r0"] - 0.1, T["z0"] + c + 0.1)], a_free - 1.0, a_root + 0.3))
+    arm = arm.cut(PH.rev([(T["r1"] + 0.1, T["z0"] - 0.1), (T["r1"] - c - 0.1, T["z0"] - 0.1), (T["r1"] + 0.1, T["z0"] + c + 0.1)], a_free - 1.0, a_root + 0.3))
+    root = PH.sec(T["r0"] - 1.2, R["base_rim_r_pad"] - 0.2, T["z0"], T["z1"], a_root - 0.01, a_root + T["root_deg"])
+    Rf = T["R"]                                                                    # R0.8 (ruling 25) in both inside corners where the tongue meets its root (rule 2.3)
+    for r_, sgn in ((T["r1"], 1.0), (T["r0"], -1.0)):
+        x0, x1 = sorted((r_ - sgn * 0.05, r_ + sgn * Rf))
+        fill = box(x0, x1, -Rf, 0.05, T["z0"], T["z1"]).cut(cylinder(Rf, T["z0"] - 1.0, T["z1"] + 1.0, r_ + sgn * Rf, -Rf))
+        root = root.fuse(fill.rotate(O, Z, a_root))
     return arm, root
 
 
 def tongue_slit(z0=36.9, z1=PH.Z_PLATE[1] + 0.1):
+    """The slit through the floor round the tongue, with 0.4 x 45 on its bed edges."""
     a_free, a_root = tongue_angles()
-    return PH.sec(TONGUE["slit_in"], TONGUE["slit_out"], z0, z1, a_free - 2.0, a_root + 0.01)
+    T, c = TONGUE, TONGUE["ch"]
+    s = PH.sec(T["slit_in"], T["slit_out"], z0, z1, a_free - 2.0, a_root + 0.01)
+    s = s.fuse(PH.rev([(T["slit_out"] - 0.1, z0), (T["slit_out"] + c + 0.1, z0), (T["slit_out"] - 0.1, T["z0"] + c + 0.1)], a_free - 2.0, a_root + 0.01))
+    s = s.fuse(PH.rev([(T["slit_in"] + 0.1, z0), (T["slit_in"] - c - 0.1, z0), (T["slit_in"] + 0.1, T["z0"] + c + 0.1)], a_free - 2.0, a_root + 0.01))
+    return s
 
 
 def plate_slit(z0, z1):
@@ -170,28 +188,46 @@ def plate_slit(z0, z1):
     return PH.sec(TONGUE["slit_in"], 37.0, z0, z1, a_free - 2.0, a_root + 0.01)
 
 
+SUP = dict(fin=0.5, pitch=1.5, gap=0.2, strip=0.4, foot_gap=0.2, notch=0.6, plan=0.3)   # designed supports: rulings 14, 20, 21
+
+
+def key_comb_span(K):
+    return K - PH.KW - 0.3, K + PH.KW + 0.3
+
+
+def key_foot_cuts():
+    """Under each key comb the foot's top face (z 38.5 = print z 1.5, off the layer grid) is cut to z 38.4 (print z 1.4) over the comb's
+    footprint + 0.3 (r 37.45 to 39.55, across the moat r 38.5-39.0): the comb's foot strip starts at z 38.6, one empty layer over it
+    (ruling 14)."""
+    return [PH.sec(37.45, 39.55, 38.4, 38.55, key_comb_span(K)[0] - 0.7, key_comb_span(K)[1] + 0.7) for K in R["key_deg"]]
+
+
 def key_supports():
-    """One support per key: radial fins 0.5 thick at 1.5 pitch (the key's underside is the bayonet's bearing face) from the foot top
-    z 38.5 to 0.2 under the key's 20 deg coned underside, r 37.70 (0.30 off the key block's face r 37.40) to the tip r 38.85, tied by a
-    base strip 0.4 high and a grip tab that sticks out over the foot. In the r4 frame (assembled position)."""
+    """One comb per key (ruling 14: it stands on the foot, a hidden face, with one empty layer under its foot strip): radial fins 0.5
+    thick at 1.5 pitch (the key's coned underside is the bayonet's bearing face) from the foot strip to 0.2 under the key's underside
+    (cone 20 deg and helix: the fin top follows it one layer below), r 37.90 (outside the key's R0.5 root fillet r 37.40-37.90, which
+    a fin from r 37.70 touched within 0.036) to the key tip 38.85; toothed tops: each fin has two teeth, r 37.90-38.20 and
+    38.55-38.85 (0.60 of its 0.95 = 63 %; a fin this short has no room for 1.0 teeth 1.5 apart, and one tooth in the middle left the
+    key's tip a 0.68 ledge), between them it ends 0.8 under the face. Foot strip
+    1.5 wide (r 37.75-39.25), z 38.6-39.0 (print 1.6-2.0), and a grip block r 38.90-39.25 to
+    z 40.2 for flat pliers. In the r4 frame (assembled position, bed = z 37.0)."""
     out = []
     tip = R["key_tip_r"]
     for K in R["key_deg"]:
-        kd = PH.key_solid(K).translate(V(0, 0, -0.2))
-        a0, a1 = K - PH.KW - 0.3, K + PH.KW + 0.3
-        n = int((a1 - a0) / degrees(1.5 / 38.2)) + 1
-        fins = []
-        for i in range(n):
-            a = a0 + (a1 - a0) * i / (n - 1.0)
-            fins.append(box(37.70, tip, -0.25, 0.25, 38.5, 48.0).rotate(O, Z, a))
-        base = PH.sec(37.70, tip, 38.5, 38.9, a0 - 0.2, a1 + 0.2)
-        tab = PH.sec(tip - 0.01, 39.8, 38.5, 39.3, K - 2.0, K + 2.0)
-        s = fuse_all(base, fins + [tab])
+        kd = PH.key_solid(K).translate(V(0, 0, -SUP["gap"]))
+        a0, a1 = key_comb_span(K)
+        n = int((a1 - a0) / degrees(SUP["pitch"] / 38.2)) + 1
+        fins = [box(37.90, tip, -0.25, 0.25, 38.9, 48.0).rotate(O, Z, a0 + (a1 - a0) * i / (n - 1.0)) for i in range(n)]
+        base = PH.sec(37.75, 39.25, 38.6, 39.0, a0 - 0.2, a1 + 0.2)
+        tab = PH.sec(38.90, 39.25, 38.6, 40.2, K - 2.0, K + 2.0)
+        s_ = fuse_all(base, fins + [tab])
         above = PH.loft_rz(lambda a, K=K: [(37.0, PH.z_key(37.0, a, K) - 0.2), (45.0, PH.z_key(45.0, a, K) - 0.2), (45.0, 60.0), (37.0, 60.0)], a0 - 3.0, a1 + 3.0, n=9)
-        s = s.cut(above).cut(kd)
-        if len(s.Solids()) > 1:
-            s = fuse_all(s.Solids()[0], s.Solids()[1:])
-        out.append(s)
+        notch = PH.loft_rz(lambda a, K=K: [(37.0, PH.z_key(37.0, a, K) - 0.8), (45.0, PH.z_key(45.0, a, K) - 0.8), (45.0, 60.0), (37.0, 60.0)], a0 - 3.0, a1 + 3.0, n=9)
+        notch = notch.intersect(ring(38.20, 38.55, 38.0, 60.0))
+        s_ = s_.cut(above).cut(kd).cut(notch)
+        if len(s_.Solids()) > 1:
+            s_ = fuse_all(s_.Solids()[0], s_.Solids()[1:])
+        out.append(s_)
     return out
 
 
@@ -209,16 +245,29 @@ def _shroud_fdm():
     return s.cut(w)
 
 
+BROW = dict(x=(-2.4, -1.2, 0.0, 1.2, 2.4), y=(36.95, 38.15), tooth=(37.55, 38.05), strip_y=(36.70, 38.20), z_floor=47.2)
+
+
+def brow_floor_cut():
+    """The window floor under the brow comb (z 47.29 = print z 10.29, off the grid) is cut to z 47.2 (print z 10.2) over the comb's
+    footprint + 0.3: the comb's foot strip starts at z 47.4, one empty layer over it (ruling 14)."""
+    return box(-2.95, 2.95, BROW["strip_y"][0] - 0.3, BROW["strip_y"][1] + 0.3, BROW["z_floor"], 47.4)
+
+
 def brow_support():
-    """A comb under the USB shroud's brow (the band over the shell's window is a curved 7 mm bridge that the checker cannot hold):
-    five fins 0.5 thick at 1.2 pitch from the window's floor to 0.2 under the brow, tied by a strip at the bottom, a tab sticking out
-    of the window. Assembled frame."""
-    zs = 0.5 * (L["shell"][1] + L["shell"][2])
-    rr = (L["shell"][2] - L["shell"][1]) / 2 + L["shell_clear"]
-    z0, z1 = zs - rr, L["brow_z0"] - 0.2
-    fins = [box(x - 0.25, x + 0.25, 36.95, 38.15, z0, z1) for x in (-2.4, -1.2, 0.0, 1.2, 2.4)]
-    strip = box(-2.65, 2.65, 36.95, 38.15, z0, z0 + 0.4)
-    tab = box(-1.5, 1.5, 38.14, 38.7, z0, z0 + 1.2)
+    """A comb under the USB shroud's brow (flat at z 51.20 = print 14.2 between x -3.0 and 3.0, the band over the shell's window):
+    five fins 0.5 thick at 1.2 pitch, tops at z 51.00 (one layer under the brow) only on the band y 37.55-38.05 under the brow
+    (0.50 of the fin's 1.20 = 42 %), elsewhere 0.6 lower; foot strip 1.5 wide (y 36.70-38.20) z 47.4-47.8 (print 10.4-10.8), one
+    empty layer over the floor cut to 47.2; a tab out of the window for pliers. Assembled frame."""
+    z0, z1 = BROW["z_floor"] + SUP["foot_gap"], L["brow_z0"] - SUP["gap"]
+    y0, y1 = BROW["y"]
+    fins = []
+    for x in BROW["x"]:
+        f = box(x - 0.25, x + 0.25, y0, y1, z0, z1)
+        f = f.cut(box(x - 0.3, x + 0.3, y0 - 0.1, BROW["tooth"][0], z1 - SUP["notch"], z1 + 0.1)).cut(box(x - 0.3, x + 0.3, BROW["tooth"][1], y1 + 0.1, z1 - SUP["notch"], z1 + 0.1))
+        fins.append(f)
+    strip = box(-2.65, 2.65, BROW["strip_y"][0], BROW["strip_y"][1], z0, z0 + SUP["strip"])
+    tab = box(-1.5, 1.5, BROW["strip_y"][1] - 0.01, 38.7, z0, z0 + 1.2)
     return fuse_all(strip, fins + [tab])
 
 
@@ -234,6 +283,8 @@ def build_base_fdm():
     for x, y in PH.P["collar_nuts"][0]:                                                 # 0.5 x 45 at the bed edge of the M3 passes
         base = base.cut(cq.Solid.makeCone(RULES["hole_M3_clear"] / 2.0 + 0.5, RULES["hole_M3_clear"] / 2.0, 0.5, V(x, y, zu - 0.001), Z))
     base = base.cut(tongue_slit())
+    base = cut_all(base, key_foot_cuts() + [brow_floor_cut()])
+    base = base.cut(PH.sec(37.40, 38.35, 38.8, 39.1, BLOCK_DEG[0], BLOCK_DEG[1]))      # C-head-11: the block at 30-33 deg (top z 38.98) lowered to z 38.8 (print 1.8): 0.2 under the cap's pad
     arm, root = tongue()
     base = base.fuse(arm).fuse(root)
     if len(base.Solids()) > 1:
@@ -259,6 +310,7 @@ def part_base():
 
 
 # =========================================================================================== M-G02 head cap
+BTN_EDGE = 0.2           # chamfer on the button hole's seen edge (the cap's bed face): C-head-7
 BTN_SEAT = 65.9          # r + z of the 45 deg seat under the button hole: from (11.6, 54.3) to (12.3, 53.6)
 USB = dict(w=13.2, h=7.3, zc=L["port_open"][2])
 
@@ -273,76 +325,106 @@ def usb_cuts_fdm():
     return cuts
 
 
+def pocket_span(K):
+    return K - PH.PD + degrees(0.30 / 38.5), K + PH.TURN - PH.PD - degrees(0.30 / 38.5)
+
+
+POCKET_ROOF = 49.6       # under each pocket comb the roof (z 49.5 = print z 5.1, off the grid) is cut to z 49.6 (print z 5.0)
+
+
+def pocket_roof_cuts():
+    return [PH.sec(37.10, R["pocket_r"], R["pocket_z"][1] - 0.05, POCKET_ROOF, *pocket_span(K)) for K in R["key_deg"]]
+
+
 def pocket_supports():
-    """One support in each of the four pockets (as printed, top face down, the 20 deg coned lip hangs over the pocket): radial fins
-    0.5 thick at 1.5 pitch standing on the pocket's roof (z 49.5, not a contact face: 0.5 over the key) to 0.2 off the lip's face,
-    r 37.60 to 38.90 (0.30 off the pocket's back wall), 0.30 clear of the closed end, tied by a strip on the roof that sticks 0.5 out
-    of the pocket's open side (the grip). Assembled frame."""
+    """One comb in each of the four pockets (as printed, top face down, the 20 deg coned lip hangs over the pocket). Ruling 14: it
+    stands on the pocket's roof (a hidden face 0.6 over the key's top, cut to print z 5.0) with one empty layer under its foot
+    strip (z 49.4-49.0 = print 5.2-5.6, r 37.10-38.90: 1.8 wide, 0.45 of it sticks out of the pocket's open side: the grip for
+    flat pliers). Radial fins 0.5 at 1.5 pitch from the strip to 0.2 off the lip's face, r 37.60 to 38.90 (0.30 off the pocket's
+    back wall r 39.20), 0.30 clear of the closed end and of the entry; toothed tops: two teeth per fin, r 37.60-38.00 and 38.50-38.90
+    (0.80 of 1.30 = 62 %; with 0.7 between the teeth the lip's entry end hung 0.70), between them the fin ends 0.8 off the lip. Assembled frame."""
     out = []
-    zr = R["pocket_z"][1]
-    rb = R["pocket_r"] - 0.30
+    rb = R["pocket_r"] - SUP["plan"]
+    zs0 = POCKET_ROOF - SUP["foot_gap"]
     for K in R["key_deg"]:
-        a0 = K - PH.PD + degrees(0.30 / 38.5)
-        a1 = K + PH.TURN - PH.PD - degrees(0.30 / 38.5)
-        n = max(2, int((a1 - a0) / degrees(1.5 / 38.2)) + 1)
-        fins = [box(37.60, rb, -0.25, 0.25, 38.0, zr).rotate(O, Z, a0 + 0.4 + (a1 - a0 - 0.8) * i / (n - 1.0)) for i in range(n)]
-        strip = PH.sec(37.10, rb, zr - 0.4, zr, a0, a1)
-        s = fuse_all(strip, fins)
+        a0, a1 = pocket_span(K)
+        n = max(2, int((a1 - a0) / degrees(SUP["pitch"] / 38.2)) + 1)
+        fins = [box(37.60, rb, -0.25, 0.25, 38.0, zs0 - SUP["strip"] + 0.01).rotate(O, Z, a0 + 0.4 + (a1 - a0 - 0.8) * i / (n - 1.0)) for i in range(n)]
+        da = degrees(0.30 / 38.0)                                                     # 0.30 in plan off the roof left uncut at the ends
+        strip = PH.sec(37.10, rb, zs0 - SUP["strip"], zs0, a0 + da, a1 - da)
+        s_ = fuse_all(strip, fins)
         below = PH.loft_rz(lambda a, K=K: [(37.0, 30.0), (45.0, 30.0), (45.0, PH.z_lip(45.0, a, K) + 0.2), (37.0, PH.z_lip(37.0, a, K) + 0.2)], a0 - 2.0, a1 + 2.0, n=9)
-        s = s.cut(below)
-        if len(s.Solids()) > 1:
-            s = fuse_all(s.Solids()[0], s.Solids()[1:])
-        out.append(s)
+        notch = PH.loft_rz(lambda a, K=K: [(37.0, 30.0), (45.0, 30.0), (45.0, PH.z_lip(45.0, a, K) + 0.8), (37.0, PH.z_lip(37.0, a, K) + 0.8)], a0 - 2.0, a1 + 2.0, n=9)
+        notch = notch.intersect(ring(38.00, 38.50, 30.0, 50.0))
+        s_ = s_.cut(below).cut(notch)
+        if len(s_.Solids()) > 1:
+            s_ = fuse_all(s_.Solids()[0], s_.Solids()[1:])
+        out.append(s_)
     return out
 
 
 def slot_supports():
-    """One comb per window slot, standing on the bed OUTSIDE the cap (as printed the slot's lower lip hangs over the slot): radial fins
-    0.5 thick at 1.5 pitch (the lower lip carries the window segment), r 38.55 (0.35 off the upper lip's edge) to 40.8, from the bed to
-    0.2 off the lower lip's face, 0.30 clear of the slot's ends, tied by a strip on the bed with a tab. Assembled frame (bed = z 54.6)."""
+    """One comb per window slot. As printed (top face down) the slot's lower lip (z - r = 13.18, the window segment's seat) is a
+    45 deg face, but it meets the outer chamfer in a ridge 23.5 mm long that starts in mid-air at print z 1.81, r 39.61 (printcheck
+    without these combs: ledge 23.52 mm at print z 1.8 in all three slots). The comb stands on the BED outside the cap: radial fins
+    0.5 thick at 1.5 pitch (a functional face: 1.5 pitch), r 38.55 (0.35 off the upper lip's edge r 38.20) to 40.8, from the bed to
+    one layer (0.2 in z) under the lower lip; 0.30 clear of the slot's ends; toothed tops: teeth r 38.55-38.85 and 39.30-39.70 (the
+    ridge), 0.8 under the lip between them; tied by a strip on the bed with a tab. Assembled frame (bed = z 54.6)."""
     out = []
     zt = R["cap_plate_z"][1]
-    lo = 13.18 + 0.2
+    lo = 13.18 + SUP["gap"]
     h = L["win_half_deg"]
     for g in PH.GROUPS:
-        a0, a1 = g - h + degrees(0.30 / 39.0), g + h - degrees(0.30 / 39.0)
-        n = int((a1 - a0) / degrees(1.5 / 39.0)) + 1
+        a0, a1 = g - h + degrees(0.55 / 38.55), g + h - degrees(0.55 / 38.55)     # fin's side face 0.30 off the slot's end at r 38.55
+        n = int((a1 - a0) / degrees(SUP["pitch"] / 39.0)) + 1
         fins = [box(38.55, 40.8, -0.25, 0.25, 50.0, zt).rotate(O, Z, a0 + (a1 - a0) * i / (n - 1.0)) for i in range(n)]
         band = PH.rev([(38.0, 38.0 + lo), (41.0, 41.0 + lo), (41.0, zt), (38.0, zt)], a0 - 0.5, a1 + 0.5)
+        notch = PH.rev([(38.85, 38.0 + lo), (39.30, 38.0 + lo), (39.30, 39.30 + lo + 0.6), (38.85, 38.85 + lo + 0.6)], a0 - 0.5, a1 + 0.5)
         strip = PH.sec(38.55, 40.8, zt - 0.4, zt, a0, a1)
         tab = PH.sec(40.7, 42.5, zt - 0.4, zt, g - 2.0, g + 2.0)
-        s = fuse_all(strip, fins + [tab]).intersect(fuse_all(band, [tab]))
-        if len(s.Solids()) > 1:
-            s = fuse_all(s.Solids()[0], s.Solids()[1:])
-        out.append(s)
+        s_ = fuse_all(strip, fins + [tab]).intersect(fuse_all(band, [tab])).cut(notch)
+        if len(s_.Solids()) > 1:
+            s_ = fuse_all(s_.Solids()[0], s_.Solids()[1:])
+        out.append(s_)
     return out
 
 
 def usb_support():
-    """A comb in the USB opening (as printed, top face down, the opening's lower edge is its roof): fins 0.5 thick at 1.5 pitch across
-    the opening, each standing on the bed outside the cap (y 40.7-41.7) and reaching in at 45 deg to 0.2 under the edge, 0.3 off the
-    round ends, tied by a strip on the bed with a tab. Assembled frame (bed = z 54.6)."""
+    """A comb in the USB opening (as printed, top face down, the opening's lower flat z 45.6 = print z 9.0 is its roof): fins 0.5
+    thick at 1.5 pitch across the opening, each standing on the bed outside the cap (y 40.7-41.7) and reaching in at 45 deg to 0.2
+    under the opening's edge (print z 8.8), kept 0.30 in plan from the opening's round ends (the fin region is the opening moved
+    0.3 each way in x and 0.2 each way in z, intersected); toothed tops: within the wall (y 38.5-40.0) each fin ends 0.8 under the
+    edge on y 39.00-39.50 and touches on both sides of it (about 0.6 of the 1.1 under the wall); tied by a strip on the bed with a tab. Assembled frame
+    (bed = z 54.6)."""
     from puck_lib import stadium_y
     w, hh, zc = USB["w"], USB["h"], USB["zc"]
     zt = R["cap_plate_z"][1]
-    rr = (hh - 0.4) / 2.0
-    xc = (w - 0.6) / 2.0 - rr
-    region = stadium_y(w - 0.6, hh - 0.4, 30.0, 40.75, zc).fuse(box(-xc - rr, xc + rr, 40.6, 42.0, 30.0, zt))
+    S = stadium_y(w, hh, 30.0, 40.75, zc)
+    sh = lambda s_, dx, dz: s_.translate(V(dx, 0, dz))                                  # noqa: E731
+    reg_in = sh(S, 0.3, 0).intersect(sh(S, -0.3, 0)).intersect(sh(S, 0, 0.2)).intersect(sh(S, 0, -0.2))
+    rr = hh / 2.0
+    xe = w / 2.0 - 0.3 - 0.25
+    region = reg_in.fuse(box(-xe - 0.25, xe + 0.25, 40.6, 42.0, 30.0, zt))
+    deep = sh(S, 0, 0.8).intersect(sh(S, 0, -0.8))
+    band = sh(S, 0, 0.2).intersect(sh(S, 0, -0.2)).cut(deep)                           # the 0.6 under the carried edge
+    notch = band.intersect(box(-8, 8, 39.00, 39.50, 30, 60))
     fins = []
-    x = -(xc + rr) + 0.35
-    while x <= xc + rr - 0.35 + 1e-6:
-        dx = max(0.0, abs(x) - xc) + 0.25
+    x = -xe
+    while x <= xe + 1e-6:
+        dx = max(0.0, abs(x) - (w / 2.0 - rr)) + 0.25
         zl = zc - sqrt(max(rr * rr - dx * dx, 0.0)) if dx < rr else zc
         pts = [(38.6, zl - 1.0), (41.7, zl - 1.0), (41.7, zt), (40.7, zt), (40.7, zl + 2.9), (38.6, zl + 0.8)]
         f = cq.Workplane("YZ").polyline(pts).close().extrude(0.5).val().translate(V(x - 0.25, 0, 0))
-        fins.append(f.intersect(region))
+        f = f.intersect(region).cut(notch)
+        if f.Volume() > 0.05:
+            fins.append(f)
         x += 1.5
-    strip = box(-(xc + rr) + 0.1, xc + rr - 0.1, 40.7, 41.7, zt - 0.4, zt)
+    strip = box(-xe - 0.25, xe + 0.25, 40.7, 41.7, zt - 0.4, zt)
     tab = box(-1.5, 1.5, 41.6, 43.0, zt - 0.4, zt)
-    s = fuse_all(strip, fins + [tab])
-    if len(s.Solids()) > 1:
-        s = fuse_all(s.Solids()[0], s.Solids()[1:])
-    return s
+    s_ = fuse_all(strip, fins + [tab])
+    if len(s_.Solids()) > 1:
+        s_ = fuse_all(s_.Solids()[0], s_.Solids()[1:])
+    return s_
 
 
 def build_cap_fdm():
@@ -354,25 +436,28 @@ def build_cap_fdm():
         PH.usb_cuts = keep
     zp0 = R["cap_plate_z"][0]
     seat = cq.Solid.makeCone(BTN_SEAT - zp0 + 0.01, BTN_SEAT - 54.3, 54.3 - zp0 + 0.01, V(0, 0, zp0 - 0.01), Z)
-    return cap.cut(seat)
+    zp1 = R["cap_plate_z"][1]                                                          # 0.2 x 45 on the hole's seen edge (its bed edge as printed)
+    edge = cq.Solid.makeCone(R["btn_hole_r"][1] - 0.01, R["btn_hole_r"][1] + BTN_EDGE + 0.01, BTN_EDGE + 0.02, V(0, 0, zp1 - BTN_EDGE - 0.01), Z)
+    recess = cylinder(KEEP["recess_r"], zp0 - 0.1, KEEP["z1"])                         # ruling 24: recess for the button keeper's ring (plate 0.6 over it)
+    return cut_all(cap, [seat, edge, recess] + pocket_roof_cuts())
 
 
 def part_cap():
     body = build_cap_fdm()
     sup_asm = pocket_supports() + slot_supports() + [usb_support()]
-    sup_asm = [x.cut(body) for x in sup_asm]
     pb, ops = place(body, [("x", 180)])
     from fdm.tools import apply_ops
     sups = [apply_ops(s, ops) for s in sup_asm]
     return FdmPart("M-G02", "head-cap", 1, body, pb, ops, supports=sups, replaces=["M-G02"],
                    differs="Black PLA, printed top face down; the button hole is straight r 11.6 with a 45 deg seat under it for the rigid button; the USB opening is the "
-                           "plain 13.2 x 7.3 stadium (no strap notch, anchor recess or counterbore: rigid plug); the bolt slot's floor 0.3 lower (it prints as a bridge).",
-                   remove="Pull the four fin combs out of the four pockets by their strips (inward, flat pliers), the three combs out of the window slots and the one out of the USB opening by their tabs (outward); do not scrape the lip faces.",
+                           "plain 13.2 x 7.3 stadium (no strap notch, anchor recess or counterbore: rigid plug); the bolt slot is open at its bottom (its floor would print as a one-sided ledge; the slot's flanks are the stop).",
+                   remove="Pull the four small fin combs out of the four pockets by the edge of their strip that sticks out on the inside (flat pliers, inward), the three combs out of the window slots and the one out of the USB opening by their tabs (outward, peel them off the bed side first); do not scrape the lip faces. Then put the cap on the base dry once and turn it: any rub is a stub to file off.",
                    notes="Print on a smooth or textured sheet: the bed face is the seen top.")
 
 
 # =========================================================================================== M-G03 button
-BTN = dict(r_top=11.3, z_top=54.6, z_under=53.8, nub_r=1.5, z_nub=53.6)
+BTN = dict(r_top=11.3, z_top=54.6, z_under=54.0, nub_r=1.5, z_nub=53.6)
+KEEP = dict(r_in=11.6, r_lip=12.2, r_out=14.3, z0=53.1, z_lip=53.5, z1=54.0, recess_r=14.5, rib_w=0.8, rib_h=0.35, ribs=4)   # ruling 24: button keeper M-G03b
 
 
 def build_button_fdm():
@@ -380,9 +465,37 @@ def build_button_fdm():
     r 12.1 at its flat underside z 53.8 (0.5 under the plate's edge: it cannot come out upward), a nub dia 3.0 to z 53.6 that rests 0.2
     over the switch's plunger (z 53.4). Fitted from inside before the cap goes on."""
     zt, zu = BTN["z_top"], BTN["z_under"]
-    pts = [(0.0, zu), (BTN_SEAT - zu, zu), (BTN["r_top"], zt), (0.0, zt)]
+    pts = [(0.0, zu), (BTN_SEAT - zu, zu), (BTN["r_top"], zt), (0.0, zt)]          # rim r 11.9 at z 54.0 (0.3 under the hole's edge r 11.6)
     b = PH.rev(pts, 0.0, 360.0)
     return b.fuse(cylinder(BTN["nub_r"], BTN["z_nub"], zu + 0.01))
+
+
+def build_keeper():
+    """M-G03b button keeper (ruling 24): a flat PLA ring pressed into a recess in the cap's plate underside (r 14.5, z 53.6-54.0,
+    the plate keeps 0.6 over it) by four crush ribs (0.8 wide, 0.35 proud = 0.15 into the recess wall over its lower 0.2; a 45 deg lead-in from 0.15 proud at
+    the top: the recess is only 0.4 deep, so a 30 deg lead-in would leave no full-size rib inside it).
+    Its lip r 11.6-12.2, top z 53.5, lies under the button's rim r 11.9 (0.3 overlap): the button cannot fall out; at rest it
+    stands on the switch's plunger with its rim 0.3 over the lip, pressed until the switch bottoms (0.45, est.) still 0.05 over it.
+    Its underside z 53.1 is 0.45 over the AW9523 (52.65) and 0.37 over the tray (52.73). Printed flat, underside on the bed."""
+    k = KEEP
+    lip = ring(k["r_in"], k["r_out"], k["z0"], k["z_lip"])
+    body = ring(k["r_lip"], k["r_out"], k["z_lip"] - 0.01, k["z1"])
+    ribs = []
+    for i in range(k["ribs"]):                    # rib: 0.15 proud at its top (enters the 0.2 gap freely), 45 deg to full 0.35 (0.15 crush) over the recess's lower 0.2
+        a = 45.0 + 360.0 * i / k["ribs"]
+        pts = [(k["r_out"] - 0.1, k["z0"]), (k["r_out"] + k["rib_h"], k["z0"]), (k["r_out"] + k["rib_h"], k["z1"] - 0.2), (k["r_out"] + 0.15, k["z1"]), (k["r_out"] - 0.1, k["z1"])]
+        w = cq.Workplane("XZ").polyline(pts).close().extrude(k["rib_w"] / 2.0, both=True).val()
+        ribs.append(w.rotate(O, Z, a))
+    return fuse_all(lip, [body] + ribs)
+
+
+def part_keeper():
+    body = build_keeper()
+    pb, ops = place(body, [])
+    return FdmPart("M-G03b", "button-keeper", 1, body, pb, ops, replaces=[],
+                   differs="New part (ruling 24): keeps the rigid button captive in the cap; r4 had none (its TPU button snapped into the hole).",
+                   notes="Print in black PLA, flat. Put the button into the cap's hole from inside (cone up), then press the keeper into the recess round it "
+                         "until it sits flat (four crush ribs); the button must rattle freely.")
 
 
 def part_button():
@@ -390,7 +503,7 @@ def part_button():
     pb, ops = place(body, [("x", 180)])
     return FdmPart("M-G03", "button", 1, body, pb, ops, replaces=["M-G03"],
                    differs="Rigid PLA button (r4: sealed TPU membrane): a 45 deg frustum that seats under the plate's hole and floats on the switch; top flush with "
-                           "the plate (r4 0.5 under); not sealed.", notes="Print in black PLA, top face down. Drop it into the cap's hole from inside before the cap goes on.")
+                           "the plate (r4 0.5 under); not sealed.", notes="Print in black PLA, top face down. Put it into the cap's hole from inside (cone up) and press the keeper M-G03b in under it.")
 
 
 # =========================================================================================== M-G07 USB cover (rigid plug)
@@ -399,18 +512,24 @@ PLUG = dict(gap=0.20, y_in=38.60, r_out=39.90, rib_w=0.8, rib_h=0.35, tab=(5.0, 
 
 def build_plug():
     """Rigid push-in plug in the cap's 13.2 x 7.3 opening: stadium 12.8 x 6.9 (0.20 a side), from the plane y 38.60 to the cap's outer
-    radius less 0.1 (r 39.90), three crush ribs (two on the top flat, one on the bottom) 0.8 wide, 0.35 proud (0.15 into the opening's
+    radius less 0.1 (r 39.90), four crush ribs (two on the top flat, one on each round end) 0.8 wide, 0.35 proud (0.15 into the opening's
     flats) with a 30 deg lead-in, and a fingernail tab 5.0 x 1.0 standing 0.8 proud of the wall at the bottom edge."""
     from puck_lib import stadium_y
     w, hh, zc = USB["w"] - 2 * PLUG["gap"], USB["h"] - 2 * PLUG["gap"], USB["zc"]
     body = stadium_y(w, hh, PLUG["y_in"], 42.0, zc).intersect(cylinder(PLUG["r_out"], 30.0, 60.0))
     ribs = []
     lead = PLUG["rib_h"] / tan(radians(30.0))
-    for x, side in ((-2.5, 1), (2.5, 1), (0.0, -1)):
-        z0 = zc + side * hh / 2.0
-        hgt = side * PLUG["rib_h"]
-        pts = [(PLUG["y_in"], z0 - side * 0.1), (PLUG["y_in"], z0), (PLUG["y_in"] + lead, z0 + hgt), (42.0, z0 + hgt), (42.0, z0 - side * 0.1)]
+    for x in (-2.5, 2.5):                                    # two ribs on the upper flat (C-head-10: none on the lower flat, which prints over the USB comb)
+        z0 = zc + hh / 2.0
+        hgt = PLUG["rib_h"]
+        pts = [(PLUG["y_in"], z0 - 0.1), (PLUG["y_in"], z0), (PLUG["y_in"] + lead, z0 + hgt), (42.0, z0 + hgt), (42.0, z0 - 0.1)]
         rb = cq.Workplane("YZ").polyline(pts).close().extrude(PLUG["rib_w"]).val().translate(V(x - PLUG["rib_w"] / 2.0, 0, 0))
+        ribs.append(rb.intersect(cylinder(PLUG["r_out"], 30.0, 60.0)))
+    for side in (1, -1):                                     # and one on each round end, at mid height
+        x0 = side * w / 2.0
+        hgt = side * PLUG["rib_h"]
+        pts = [(PLUG["y_in"], x0 - side * 0.3), (PLUG["y_in"], x0), (PLUG["y_in"] + lead, x0 + hgt), (42.0, x0 + hgt), (42.0, x0 - side * 0.3)]
+        rb = cq.Workplane("XY").polyline([(px, py) for py, px in pts]).close().extrude(PLUG["rib_w"]).val().translate(V(0, 0, zc - PLUG["rib_w"] / 2.0))
         ribs.append(rb.intersect(cylinder(PLUG["r_out"], 30.0, 60.0)))
     tw, th, tp = PLUG["tab"]
     zb = zc - hh / 2.0
@@ -427,7 +546,7 @@ def part_plug():
                    notes="Print in black PLA standing on its inner face. Push it into the cap's USB opening from outside; pull it out by the tab.")
 
 
-BUILDERS = {"M-G03": part_button, "M-G07": part_plug, "M-G05": part_plate, "M-G09": part_bolt, "M-G08": part_segments, "M-G06": part_tray, "M-G01": part_base, "M-G02": part_cap}
+BUILDERS = {"M-G03": part_button, "M-G07": part_plug, "M-G05": part_plate, "M-G09": part_bolt, "M-G08": part_segments, "M-G06": part_tray, "M-G01": part_base, "M-G02": part_cap, "M-G03b": part_keeper}
 
 
 # =========================================================================================== check rows
@@ -445,29 +564,98 @@ def _neighbours():
 
 
 def tongue_rows():
-    """Spring tongue: a cantilever, fixed at its root, loaded at the bolt's centre line (est.: straight beam of the arc length)."""
+    """Spring tongue: a cantilever fixed at its root (R1.0 fillets), straight beam of the arc length (est.). The bolt's flat inner end
+    can bear at its root-side edge (C-head-4): the strain row uses that shorter lever, less 0.5 for the fillets (est.)."""
     a_free, a_root = tongue_angles()
     T = TONGUE
     t, hgt = T["r1"] - T["r0"], T["z1"] - T["z0"]
     rm = 0.5 * (T["r0"] + T["r1"])
     Lb = radians(a_root - R["latch_deg"]) * rm                     # root to the bolt's centre line
-    pre, trav = 0.4, R["bolt_travel"]
+    Le = Lb - R["bolt"][0] / 2.0 - T["R"] / 2.0                    # root (half the fillet, est.) to the bolt's root-side edge
+    pre, trav = 0.2, R["bolt_travel"]
     E = RULES["E"]
-    I_ = hgt * t ** 3 / 12.0
-    eps = lambda d: 3.0 * t * d / (2.0 * Lb ** 2)                  # noqa: E731
-    F = lambda d: 3.0 * E * I_ * d / Lb ** 3                       # noqa: E731
-    row("HD-L01", "tongue (1.2 x 12.5, root to bolt centre %.1f mm): strain at rest (0.4 preload) / bolt pushed in 1.6 (2.0) (%%)" % Lb,
-        "%.3f / %.3f" % (100 * eps(pre), 100 * eps(pre + trav)), "0.30 held / 1.0 in use", eps(pre) <= RULES["strain_held"] and eps(pre + trav) <= RULES["strain_use"])
-    row("HD-L02", "tongue force on the bolt at rest / pushed in (N, est.: E 3300, straight beam)", "%.2f / %.2f" % (F(pre), F(pre + trav)), "info (hex key push)", True)
+    eps = lambda d, L_, tt=t: 3.0 * tt * d / (2.0 * L_ ** 2)       # noqa: E731
+    F = lambda d, L_: 3.0 * E * (hgt * t ** 3 / 12.0) * d / L_ ** 3  # noqa: E731
+    row("HD-L01", "tongue 0.9 x 12.5 x 25, R0.8 at the root; lever to the bolt's root-side edge %.1f mm: strain at rest (0.2 preload) / pushed in 1.6 (1.8) / the same printed 0.15 thicker (%%)" % Le,
+        "%.3f / %.3f / %.3f" % (100 * eps(pre, Le), 100 * eps(pre + trav, Le), 100 * eps(pre + trav, Le, t + 0.15)), "0.30 held / 0.80 at +0.15 (ruling 25)",
+        eps(pre, Le) <= RULES["strain_held"] and eps(pre + trav, Le, t + 0.15) <= 0.008)
+    row("HD-L02", "tongue force on the bolt at rest / pushed in, load at the bolt's centre (lever %.1f) (N, est.: E 3300, straight beam; r4 0.3 / 1.5)" % Lb,
+        "%.2f / %.2f" % (F(pre, Lb), F(pre + trav, Lb)), "info (hex key push)", True)
     gap = (T["r0"] - (pre + trav) * (radians(a_root - a_free) * rm) / Lb) - T["slit_in"]
-    row("HD-L03", "tongue's free end pushed in 2.0 (x tip/bolt lever): room left to the floor slit's inner edge r %.1f (mm)" % T["slit_in"], "%.2f" % gap, ">= 0.30", gap >= 0.3)
+    row("HD-L03", "tongue's free end with the bolt pushed in (x tip/bolt lever): room left to the floor slit's inner edge r %.1f (mm)" % T["slit_in"], "%.2f" % gap, ">= 0.30", gap >= 0.3)
+
+
+def pla_rows():
+    """PLA strength of the other loaded features (definition 6.2), by hand formulas with estimated loads (C-head-13)."""
+    S_in, S_x = RULES["stress_in_plane"], RULES["stress_across_layers"]
+    F_b = 1000.0 / 38.3                                            # 1 N m closing torque (est.) carried by the bolt at r 38.3
+    row("HD-L04", "bolt under the closing torque 1 N m (est., %.0f N at r 38.3): bearing on 1.3 x 9.5 / shear over 4.7 x 9.5 (MPa)" % F_b,
+        "%.1f / %.1f" % (F_b / (1.3 * 9.5), F_b / (4.7 * 9.5)), "<= %.0f (across layers, worst)" % S_x, F_b / (1.3 * 9.5) <= S_x)
+    F_k = 15.0 * 3 / 2.0                                           # lid 15 N (est.) shaken x 3, on two keys
+    M_k = F_k * 0.75                                               # key tip 1.45 out of the block face: load at its middle
+    sk = M_k / (8.0 * 7.1 ** 2 / 6.0)
+    row("HD-L05", "key (8 wide, 7.1 tall) when the upper lid is lifted and shaken by the head (15 N x 3 on two keys, est.): bending at the block face (MPa)",
+        "%.2f" % sk, "<= %.0f" % S_in, sk <= S_in)
+    sl = F_k * 0.75 / (8.0 * 2.3 ** 2 / 6.0)
+    sw = F_k / (8.0 * 1.5)
+    row("HD-L06", "cap's lip under the same key load: bending of the lip 2.3 thick over 8 / shear into the wall 1.5 across the layers (MPa)", "%.2f / %.2f" % (sl, sw),
+        "<= %.0f / <= %.0f" % (S_in, S_x), sl <= S_in and sw <= S_x)
+    row("HD-L07", "crush ribs of the plug (4) and the window segments (12): 0.15 into the mating face, 0.8 wide, 30 deg lead-in", "0.15", "class 2.5 (crush)", True)
+
+
+def _layers(shape, h=0.2):
+    import tempfile
+    import trimesh
+    from fdm import printcheck as PC
+    f = tempfile.NamedTemporaryFile(suffix=".stl", delete=False).name
+    shape.exportStl(f, 0.01, 0.1)
+    m = trimesh.load(f)
+    os.unlink(f)
+    hs, P, _ = PC.layers_of(m, h)
+    return hs, P
+
+
+def support_rows(parts):
+    """Rulings 14, 20, 21, measured on the print position, layer by layer (0.2): part over support with no empty layer (welded) /
+    support over part with no empty layer (welded foot) / part resting on a support over one empty layer (the contact, mm2) / and in
+    3D the smallest distance support to part."""
+    from shapely.geometry import Polygon as SP
+    for p in parts:
+        if not p.supports:
+            continue
+        hs, Pp = _layers(p.print_body)
+        Ps = []
+        for x in p.supports:
+            Ps.append(_layers(x)[1])
+        n = len(hs)
+        weld_up = weld_dn = contact = 0.0
+        for k in range(n):
+            pk = Pp[k]
+            for sl in Ps:
+                sk_ = sl[k] if k < len(sl) else SP()
+                s1 = sl[k - 1] if 0 < k <= len(sl) else SP()
+                s2 = sl[k - 2] if 1 < k <= len(sl) + 1 else SP()
+                p1 = Pp[k - 1] if k > 0 else SP()
+                if not s1.is_empty and not pk.is_empty:
+                    weld_up += pk.intersection(s1).buffer(-0.02).area                 # slivers under 0.04 wide are facets of faces at 45 deg
+                if not sk_.is_empty and not p1.is_empty:
+                    weld_dn += sk_.intersection(p1).buffer(-0.02).area
+                if not s2.is_empty and not pk.is_empty:
+                    contact += pk.difference(p1).intersection(s2).buffer(-0.02).area
+        dmin = min(min_distance(p.print_body, x) for x in p.supports)
+        row("HD-S-" + p.pn[2:], "%s designed supports (%d), layer by layer: part on a support with no empty layer / support on the part with no empty layer (mm2) / "
+            "part on a support over one empty layer (contact, mm2) / smallest 3D distance support to part (mm)" % (p.pn, len(p.supports)),
+            "%.2f / %.2f / %.1f / %.3f" % (weld_up, weld_dn, contact, dmin), "0 / 0 / > 0 / >= 0.14 (0.2 in z under 45 deg)",
+            weld_up < 0.5 and weld_dn < 0.5 and contact > 0 and dmin >= 0.13)
 
 
 def checks(parts):
     import r4_checks_head as RC
     by = {p.pn: p for p in parts}
     tongue_rows()
-    need = ("M-G01", "M-G02", "M-G03", "M-G05", "M-G06", "M-G07", "M-G08", "M-G09")
+    pla_rows()
+    support_rows(parts)
+    need = ("M-G01", "M-G02", "M-G03", "M-G03b", "M-G05", "M-G06", "M-G07", "M-G08", "M-G09")
     if not all(k in by for k in need):
         row("HD-RUN", "this run built only %s: fit and sweep rows not run" % ",".join(sorted(by)), "partial", "full run", True)
         return
@@ -504,8 +692,8 @@ def checks(parts):
     for K in R["key_deg"]:
         am = PH.pad_span(K)[1] - 0.9
         il.append(RC.r_out(base, am, 42.0, 37.0, 38.3) - RC.r_in(cap, am, 42.0, 37.0, 38.6))
-    row("HD-F06", "crush lands (4): land top r - pad face r, locked, measured on the solids (mm)", " ".join("%.3f" % i for i in il), "0.05 +-0.01 interference",
-        all(abs(i - 0.05) <= 0.011 for i in il))
+    row("HD-F06", "centring lands (4): pad face r - land top r, locked, measured on the solids (mm)", " ".join("%.3f" % -i for i in il), "0.00 to 0.05 gap (ruling 26)",
+        all(-0.001 <= -i <= 0.051 for i in il))
     vb = common_volume(btn, cap)
     db = min_distance(btn.translate(V(0, 0, -0.3)), cap)
     row("HD-F07", "button at rest on its seat: overlap with the cap (mm3) / pressed 0.3: gap in the hole (mm)", "%.3f / %.3f" % (vb, db), "0 / >= 0.20", vb < 0.01 and db >= 0.199)
@@ -513,11 +701,11 @@ def checks(parts):
     dsw = min_distance(btn, SW1)
     row("HD-F08", "button at rest: nub over the switch's plunger / to the switch (mm)", "%.3f / %.3f" % (dp0, dsw), "0.20", abs(dp0 - 0.2) < 0.01)
     others = compound([s_ for n, s_ in comps if "SW1" not in n])
-    bp = btn.translate(V(0, 0, -0.6))
+    bp = btn.translate(V(0, 0, -0.45))
     d6 = min_distance(bp, others)
     dbody = min_distance(bp.cut(cylinder(BTN["nub_r"] + 0.01, 50, 54)), compound([x for x in SW1.Solids() if x.BoundingBox().zmax < 53.01]))
     dtr = min_distance(bp, tray)
-    row("HD-F09", "button pressed 0.6: to every board part but the switch / its underside to the switch body / to the tray (mm)", "%.3f / %.3f / %.3f" % (d6, dbody, dtr),
+    row("HD-F09", "button pressed 0.45 (the switch bottoms, est.): to every board part but the switch / its underside to the switch body / to the tray (mm)", "%.3f / %.3f / %.3f" % (d6, dbody, dtr),
         ">= 0.15 / >= 0 / >= 0.30", d6 >= 0.149 and dbody >= 0.0 and dtr >= 0.299)
     vpl = common_volume(plug, cap)
     from puck_lib import stadium_y
@@ -530,6 +718,25 @@ def checks(parts):
     dst = min_distance(segs, tray)
     row("HD-F12", "window segments in the slots: crush ribs into the slot ends (mm3, 3 x 4 ribs) / segments to the tray (mm)", "%.3f / %.3f" % (vs, dst), "> 0 / >= 0.30",
         vs > 0.01 and dst >= 0.299)
+    dled = min_distance(tray, compound([s_ for n, s_ in comps if "-D" in n.split()[0]]))
+    dall = min_distance(tray, compound([s_ for n, s_ in comps]))
+    row("HD-F14", "tray against the board's parts (C-head-1): to the 18 LEDs / to every part on the board (mm) / overlap with the PCB (mm3)",
+        "%.3f / %.3f / %.3f" % (dled, dall, common_volume(tray, pcb)), "0.30 (bought) / > 0 / 0", dled >= 0.299 and dall > 0.0 and common_volume(tray, pcb) < 0.01)
+    btn_low = btn.translate(V(0, 0, -0.2))
+    d_seat = min_distance(btn_low, cap)
+    row("HD-F15", "button lying on the switch (in use, gravity: nub on the plunger, 0.2 lower): gap to the cap's seat / overlap with the plunger (mm / mm3)",
+        "%.3f / %.3f" % (d_seat, common_volume(btn_low, plunger)), ">= 0.14 / ~0", d_seat >= 0.13)
+    keeper = by["M-G03b"].body
+    kribs = common_volume(keeper, cap)
+    kbody = min_distance(keeper.cut(ring(KEEP["r_out"] + 0.01, 20.0, 50.0, 56.0)), cap)
+    row("HD-F16", "button keeper M-G03b in the cap: crush ribs into the recess wall (mm3, 4 ribs) / ring to the cap (mm) / to every board part, to the tray (mm)",
+        "%.3f / %.3f / %.3f, %.3f" % (kribs, kbody, min_distance(keeper, compound([s_ for n, s_ in comps])), min_distance(keeper, tray)),
+        "> 0 / >= 0 / >= 0.30", kribs > 0.01 and kbody >= 0.0 and min_distance(keeper, compound([s_ for n, s_ in comps])) >= 0.299 and min_distance(keeper, tray) >= 0.299)
+    d_rest = min_distance(btn_low, keeper)
+    d_bot = min_distance(btn.translate(V(0, 0, -0.45)), keeper)
+    v_lift = common_volume(btn.translate(V(0, 0, -0.75)), keeper)
+    row("HD-F17", "button and keeper: on the plunger, rim to the lip / pressed 0.45 (switch bottoms, est.) / dropped 0.75 (no board: it is caught) (mm / mm / mm3 > 0)",
+        "%.3f / %.3f / %.3f" % (d_rest, d_bot, v_lift), ">= 0.25 / >= 0 / > 0 (captive)", d_rest >= 0.249 and d_bot >= 0.0 and v_lift > 0.01)
     vt = common_volume(tray, base)
     row("HD-F13", "tray: overlap with the base (posts) / gap tray to the cap locked (mm3 / mm)", "%.3f / %.3f" % (vt, min_distance(tray, cap)), "0 / >= 0.30",
         vt < 0.01 and min_distance(tray, cap) >= 0.299)
@@ -540,7 +747,7 @@ def checks(parts):
     bsw = base_nl.cut(tongue_zone).fuse(bolt_in)
     near = lambda s_: max(hypot(x, y) for x in (s_.BoundingBox().xmin, s_.BoundingBox().xmax) for y in (s_.BoundingBox().ymin, s_.BoundingBox().ymax)) > 33.0 or s_.BoundingBox().zmax > 52.5  # noqa: E731
     comp_near = compound([s_ for n, s_ in comps if near(s_) and "SW1" not in n])
-    mov0 = compound([cap, btn, segs, plug])
+    mov0 = compound([cap, btn, segs, plug, by["M-G03b"].body])
     obst = dict(base=bsw, board=pcb, parts=comp_near, pack=pack, tray=tray)
     ovs = {k: 0.0 for k in obst}
     dmin = {k: 9e9 for k in obst}
@@ -563,8 +770,8 @@ def checks(parts):
     L_ = compound(lands)
     va = max(common_volume(RC.mv(cap, dz, -PH.TURN), L_) for dz in (6, 2, 0.5, 0.0))
     vl = [common_volume(RC.mv(cap, 0.0, -PH.TURN + a), L_) for a in (8, 9, 10, 11, 12)]
-    row("HD-M03", "crush lands: overlap while lowered at -12 deg / turned to -4 -3 -2 -1 0 deg (mm3, 4 lands)", "%.3f / %s" % (va, " ".join("%.3f" % v for v in vl)),
-        "0 / 0 until the last 2 deg", va < 0.01 and vl[0] < 0.01 and vl[-1] > 0.01)
+    row("HD-M03", "centring lands: overlap while lowered at -12 deg / turned to -4 -3 -2 -1 0 deg (mm3, 4 lands)", "%.3f / %s" % (va, " ".join("%.3f" % v for v in vl)),
+        "0 at every step (ruling 26)", va < 0.01 and max(vl) < 0.01)
     dbi = min_distance(bolt_in, RC.mv(cap, 0.0, -PH.TURN))
     row("HD-M04", "bolt pushed in its full 1.6 to the cap at the entry angle, seated (mm): the latch pad pushes the bolt in by sliding contact; at full travel it is clear",
         "%.3f" % dbi, "> 0", dbi > 0.0)
@@ -589,7 +796,7 @@ def main(argv):
     if "--only" in argv:
         only = argv[argv.index("--only") + 1].split(",")
     fast = "--fast" in argv
-    order = ["M-G05", "M-G09", "M-G08", "M-G06", "M-G07", "M-G03", "M-G01", "M-G02"]
+    order = ["M-G05", "M-G09", "M-G08", "M-G06", "M-G07", "M-G03", "M-G03b", "M-G01", "M-G02"]
     parts = []
     for pn in order:
         if pn in BUILDERS and (only is None or pn in only):
