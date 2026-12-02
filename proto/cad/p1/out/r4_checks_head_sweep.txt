@@ -1,0 +1,4 @@
+HEAD-RUN  ok     this run: --sweep (brief 10.54): only the sweep rows HEAD-M04 / HEAD-M partial            limit info
+HEAD-M04  ok     sweep (17 mm down at -12 deg, then turned home in 1 deg steps): overla 0.000 / 0.000 / 0.000 / 0.000 / 0.000 limit 0 at every step  [21 steps]
+HEAD-M05  FAILED sweep, last 2 mm and the turn: smallest distance to board / parts (SW1 0.400 / 0.100 / 0.090 / 0.150 limit 0.40 / 0.30 / 0.30 / 0.15 (tray 0.30: brief 10.54)  [F14: SW1 separate (the button's designed 0.15)]
+r4 checks head_sweep: 3 rows, 1 FAILED

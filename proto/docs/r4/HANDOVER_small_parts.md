@@ -46,7 +46,7 @@ on each part.** `fits.PROCESS` has the two new keys with these figures. The home
 | M-G06 floor sheet | 0.4 thick; webs between windows down to 0.02 (scan) | 0.8 thick. In plan, the sheet is "opened" by 0.8: shrunk by 0.4, then grown by 0.4. This removes every web, peninsula or wedge under 0.8. Largest piece a second opening would remove: 0.008 mm2 (corner rounding) | HEAD-FF6c, HEAD-S3 |
 | M-G06 pads | tops 0.20 under the plate | tops **0.30** under the plate (z 53.30); 112 pads, largest gap 5.19 | HEAD-M15 0.30, LP-22 |
 | M-G06 walls and baffles | top z 53.4 (0.2 under the plate) | top z **53.30**, level with the pads, so they never become the stop. The cut under the cap's inner corner round is now 0.30 | HEAD-M15 |
-| M-G06 baffles | 0.6 (r 36.9-37.5) | **0.8, r 36.81-37.61**: 0.30 to the LED bodies (the corners of their boxes reach r 36.51) and 0.30 to the segments | HEAD-S2, LP-02b |
+| M-G06 baffles | 0.6 (r 36.9-37.5) | 0.8, r 36.81-37.61 in this hand-over; **changed by the lead to 0.70, r 36.70-37.40 (brief 10.58 item 1)**: the cap's pads (r 37.70) passed the 0.8 baffles with 0.09 on the way down; now 0.30 to the pads, 0.20 to the LED bodies, 0.51 to the segments | HEAD-S2, HEAD-M05, LP-02b |
 | M-G06 floor strips, lug arms | 0.4 / 0.6 | 0.8 / 0.8 | HEAD-S1 |
 | M-G06 end walls | 1.2 deg = 0.72 at r 34.5 | 1.35 deg (35.65-37.0) = 0.81 | HEAD-S1 |
 | M-G06 hoop between chambers | 0.57 tall | 0.8 tall (z 52.73) | HEAD-S1 |

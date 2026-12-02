@@ -349,13 +349,15 @@ def sweep_rows(T, turning, base_nl, tongue_zone, bolt_in, comps, pcb, pack, tray
         for k, o in obst.items():
             v = common_volume(m, o)
             ovs[k] = max(ovs[k], v if k != "switch" else 0.0)
-            if k in ("board", "parts", "tray", "switch") and dz <= 2.0 and (dz > 0.0 or a % 2 == 0):     # distances at 2 deg steps of the turn
+            if (k in ("board", "parts", "tray", "switch") and dz <= 2.0 and (dz > 0.0 or a % 2 == 0)) or (k in ("parts", "tray") and dz > 2.0):   # distances at 2 deg steps of the turn;
+                # tray and parts over the whole way down (brief 10.58: the cap's pads slide past the tray's baffles from 14 mm up to 1.2 mm above home)
                 dmin[k] = min(dmin[k], min_distance(m, o))
     T.add("HEAD-M04", "sweep (17 mm down at -12 deg, then turned home in 1 deg steps): overlap with base+bolt pushed in / board / parts near the path / pack / tray (mm3)",
           " / ".join("%.3f" % ovs[k] for k in ("base", "board", "parts", "pack", "tray")), "0 at every step", all(v < 0.01 for v in ovs.values()), "%d steps" % len(steps))
-    T.add("HEAD-M05", "sweep, last 2 mm and the turn: smallest distance to board / parts (SW1 apart) / tray / SW1 (mm)",
+    T.add("HEAD-M05", "sweep: smallest distance to the board (last 2 mm and the turn) / parts, SW1 apart (whole way down and the turn) / tray (whole way down and the turn) / SW1 (mm)",
           " / ".join("%.3f" % dmin[k] for k in ("board", "parts", "tray", "switch")),
-          "0.40 / 0.30 / 0.30 / 0.15 (tray 0.30: brief 10.54)", dmin["board"] >= 0.39 and dmin["parts"] >= 0.30 and dmin["tray"] >= 0.29 and dmin["switch"] >= 0.14, "F14: SW1 separate (the button's designed 0.15)")
+          "0.40 / 0.30 / 0.30 / 0.15 (tray 0.30: brief 10.54, 10.58)", dmin["board"] >= 0.39 and dmin["parts"] >= 0.299 and dmin["tray"] >= 0.299 and dmin["switch"] >= 0.14,
+          "F14: SW1 separate (the button's designed 0.15). Brief 10.58: the pads' inner faces (r 37.70) pass the baffles and end walls (r 37.40); the button's skirt is cut back over Q4, Q5, Q7 through the whole turn")
 
 
 def btn_pressed_rows(T, btn, top_comps):
@@ -411,8 +413,11 @@ def rows_small(T, by, cap, tray, segs, btn, cover, comps):
     from geom_tools import analyse_solid
     O_ = PH.OUT
 
+    scans = {}
     def thinnest(shape, keep=lambda P: True, opp=-0.9):
-        A = analyse_solid(shape, n=6, gap_max=3.0)
+        if id(shape) not in scans:
+            scans[id(shape)] = (shape, analyse_solid(shape, n=6, gap_max=3.0))            # one scan a part (the shape is kept, so its id is not reused)
+        A = scans[id(shape)][1]
         w = [x for x in A["walls"] if x["opp"] < opp and keep(x["at"])]
         g = [x["g"] for x in A["gaps"]]
         return (min(w, key=lambda x: x["t"]) if w else None), (min(g) if g else 99.0), len(A["knife"])
@@ -426,9 +431,9 @@ def rows_small(T, by, cap, tray, segs, btn, cover, comps):
     wc_body, _, _ = thinnest(cover, keep=lambda P: rr(P) > 39.2)
     T.add("HEAD-S1", "10.54 / 10.56: thinnest wall between near-parallel faces (ray scan, 6 x 6 points a face): tray / one segment / button outside the centre (r > %.1f) / "
           "button centre (r 0-%.1f) / cover / cover in the opening (r > 39.2) (mm)" % (bc_, bc_), "%.3f / %.3f / %.3f / %.3f / %.3f / %.3f" % (wt["t"], ws["t"], wb_out["t"], wb_in["t"], wc["t"], wc_body["t"]),
-          "0.80 / 0.80 / 0.60 (membrane: brief 10.56 item 1, 0.6 at the least; 0.8 cannot clear Q2 pressed, row HEAD-S9) / 0.55 (accepted, brief 10.56 item 4) / "
-          "0.60 (flange and bead) / 0.80",
-          wt["t"] >= 0.79 and ws["t"] >= 0.79 and wb_out["t"] >= 0.595 and wb_in["t"] >= 0.545 and wc["t"] >= 0.6 and wc_body["t"] >= 0.79,
+          "0.70 (the 18 baffles: brief 10.58 item 1; every other tray wall 0.80, row HEAD-S2) / 0.80 / 0.60 (membrane: brief 10.56 item 1, 0.6 at the least; 0.8 cannot clear Q2 pressed, row HEAD-S9) / "
+          "0.55 (accepted, brief 10.56 item 4) / 0.60 (flange and bead) / 0.80",
+          wt["t"] >= 0.695 and ws["t"] >= 0.79 and wb_out["t"] >= 0.595 and wb_in["t"] >= 0.545 and wc["t"] >= 0.6 and wc_body["t"] >= 0.79,
           "smallest gap inside a part: tray %.3f (wedge notches where a window's straight side meets the hoop's round face), segment %.2f, cover %.2f; not seen by this scan "
           "(faces at 45 deg): the tray lugs' rim beside the countersink on the trim side r 37.4, 0.46 (not changed: lead)" % (gt, gs, gc))
     leds = [s_ for n, s_ in comps if 35.4 < rr(((s_.BoundingBox().xmin + s_.BoundingBox().xmax) / 2, (s_.BoundingBox().ymin + s_.BoundingBox().ymax) / 2)) < 36.8]
@@ -436,9 +441,11 @@ def rows_small(T, by, cap, tray, segs, btn, cover, comps):
     a6 = 6.0
     b_in, b_out = r_in(tray, a6, 52.9, 36.6, 37.8), r_out(tray, a6, 52.9, 36.6, 37.8)
     dseg = min_distance(segs, tray)
-    T.add("HEAD-S2", "10.54: baffles: inner / outer radius at the LED at 6 deg, z 52.9 / tray to the %d LED bodies / segments to the tray (mm)" % len(leds),
-          "%.3f / %.3f / %.3f / %.3f" % (b_in, b_out, dled, dseg), "36.81 / 37.61 (0.8 thick) / 0.30 or more / 0.30 or more",
-          abs(b_in - 36.81) <= 0.01 and abs(b_out - 37.61) <= 0.01 and dled >= 0.298 and dseg >= 0.298, "the LED body boxes' corners reach r 36.51; 1.1 tall (allowance)")
+    wt_rest, _, _ = thinnest(tray, keep=lambda P: rr(P) <= 36.5)                      # every tray wall inside the baffles' band (hoop, chamber walls, end walls, strips, sheet)
+    T.add("HEAD-S2", "10.58 item 1: baffles: inner / outer radius at the LED at 6 deg, z 52.9 / tray to the %d LED bodies / segments to the tray / thinnest tray wall inside r 36.5 (mm)" % len(leds),
+          "%.3f / %.3f / %.3f / %.3f / %.3f" % (b_in, b_out, dled, dseg, wt_rest["t"]), "36.70 / 37.40 (0.70 thick) / 0.19 or more / 0.30 or more / 0.80",
+          abs(b_in - 36.70) <= 0.01 and abs(b_out - 37.40) <= 0.01 and dled >= 0.188 and dseg >= 0.298 and wt_rest["t"] >= 0.79,
+          "the LED bodies' faces stand at r 36.50, their boxes' corners reach r 36.51; 1.1 tall (allowance). The outer face r 37.40 is 0.30 inside the cap's pads (r 37.70) as they slide down: row HEAD-M05")
     zt_ = tray.BoundingBox().zmax
     _, _, cs_ = PH.sheet_and_pads(51.93)
     sh_ = [(z_up(tray, 20.0, a_, 51.0, 53.5) or 0) - (z_down(tray, 20.0, a_, 53.5, 51.0) or 0) for a_ in range(0, 360, 15)]
@@ -765,7 +772,7 @@ def run(quick=False, follow_up=False):
     T.add("HEAD-F6", "F6 / HG-4 / 10.54: button pulled up 0.3 / pushed down 0.1: overlap with the cap (mm3) / bead proud of the hole's lower edge (90 deg) / its height at r 11.65 "
           "(root) / over Q4, Q5, Q7 (mm)", "%.3f / %.3f / %.2f / %.2f / %.2f" % (vup, vdn, bead, broot, bead2), "> 0 / > 0 / 0.40 / 0.55 or more / 0.00 (no bead there)",
           vup > 0.05 and vdn > 0.05 and abs(bead - 0.4) <= 0.02 and broot >= 0.55 and bead2 <= 0.01,
-          "bead 0.4 proud, 0.6 tall at its root (z 53.0-53.6), 0.2 at its tip; none over the three transistors (it would be 0.3, under the 0.6 rule): it holds on 290 deg")
+          "bead 0.4 proud, 0.6 tall at its root (z 53.0-53.6), 0.2 at its tip; none over the three transistors at home or in the turn (it would be 0.3, under the 0.6 rule): it holds on 285 deg (brief 10.58 item 2)")
     vl = common_volume(cap, ring(11.0, 12.2, 52.5, 53.59))
     T.add("HEAD-HG4", "HG-4: the cap's three snap lips are gone (cap material under the plate at r 11.0-12.2) (mm3)", vl, "0", vl < TOL)
     # screws

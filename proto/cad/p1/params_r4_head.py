@@ -353,7 +353,9 @@ R4["out"] = dict(
     sheet_open=0.8,                         # the sheet in plan is "opened" by 0.8 (puck_head.sheet_polygon): no web, peninsula or wedge under 0.8 is left (the scan found 0.02 to 0.34 left by the rectangle bridges)
     pad=(2.0, 53.30, 10.0, (14.0, 33.0)),   # pad tops 0.30 under the plate's underside 53.6 (was 0.20, fix["pad"]): the process tolerance is larger
     tray_top_z=53.30,                       # inner wall, end walls and baffles end level with the pads (were 53.4 = 0.2 under the plate): they are never the stop
-    baffle_r=(36.81, 37.61),                # baffles 0.8 (were 36.9-37.5 = 0.6): 0.30 to the LED bodies (their corners reach r 36.51) and 0.30 to the segments (r 37.91)
+    baffle_r=(36.70, 37.40),                # brief 10.58 item 1: baffles 0.70, outer face r 37.40 (it was 37.61: the cap's pads, inner face r 37.70, slide down past the baffles and the end walls' outer ends
+                                            # when the cap is lowered at the entry angle: 0.09 was left; now 0.30). 0.20 to the LED bodies (faces r 36.50, corners r 36.51); 0.51 to the segments (r 37.91).
+                                            # 0.70 is the supplier's guidance for a nylon 12 wall; the 0.8 rule gives way here (the room between LED and pad is 1.20). Were 36.81-37.61 (0.8), before 36.9-37.5 (0.6)
     strip_t=0.8,                            # floor strips under the baffles 0.8 thick (were 0.4)
     end_wall_deg=(35.65, 37.0),             # chamber end walls 1.35 deg wide = 0.81 at r 34.5 (were 35.8-37.0 = 0.72 at r 34.5)
     arm_t=0.8,                              # the lugs' arms to the hoop 0.8 thick (were 0.6)
@@ -373,7 +375,8 @@ R4["out"] = dict(
     btn_section=((0, 53.55), (3.9, 53.55), (3.9, 53.5), (6.3, 53.5), (6.65, 53.85), (10.8, 53.85), (10.8, 53.0), (12.0, 53.0), (12.0, 53.2),
                  (11.6, 53.6), (12.4, 54.6), (11.2, 54.6), (11.2, 54.45), (6.0, 54.45), (6.0, 54.1), (0, 54.1)),
     btn_centre_r=3.9, btn_membrane=(0.6, 10.8),         # stiff centre radius; membrane thickness, its clamped (skirt) radius: rows HEAD-S5, HEAD-S9
-    btn_relief=((20.0, 50.0), (226.0, 246.0), 53.3),   # over Q7, Q5 and Q4: skirt ends at z 53.3 and NO bead there (a 0.3 bead would be under the 0.6 rule)
+    btn_relief=((20.0, 62.5), (226.0, 258.5), 53.3),   # over Q7, Q5 and Q4: skirt ends at z 53.3 and NO bead there (a 0.3 bead would be under the 0.6 rule). Brief 10.58 item 2: each arc is 12.5 deg longer at
+                                                       # its upper end (were 20-50 and 226-246): the button turns with the cap, so 12 deg before home its skirt stood over Q4 and Q5 with 0.10; the bead holds on 285 deg
     btn_E=85.0, btn_nu=0.45, btn_travel=0.25,          # TPU 88A tensile modulus (MPa, BASF Ultrasint TPU01 data sheet, typical); Poisson (est.); switch travel (mm, est., UNCONFIRMED)
     # USB cover M-G07 (TPU 88A)
     cover_body_gap=0.05,                    # stopper body 0.05 a side inside the 13.2 x 7.3 opening (was 0.03)

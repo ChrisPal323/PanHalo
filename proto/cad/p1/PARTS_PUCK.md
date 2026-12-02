@@ -179,14 +179,16 @@ underside 53.55 is 0.15 over the switch: the face and the switch fix it; it cove
 free from r 3.9 to the skirt r 10.8 (6.9 wide; brief 10.56: 0.8 cannot clear part Q2 when pressed): under the face its top is the face
 (underside 53.5); at the face's edge r 6.0 it steps up 0.35 (top 54.45, underside 53.85 from r 6.65; 0.6 through the step). Skirt 0.8
 (r 10.8-11.6) with a **retaining bead 0.4 proud and 0.6 tall at its root** (z 53.0-53.6) under the plate hole's lower edge; no bead over
-Q4, Q5, Q7 (20-50 and 226-246 deg: it would be 0.3), the skirt ends at z 53.3 there.
+Q4, Q5, Q7 (20-62.5 and 226-258.5 deg: it would be 0.3), the skirt ends at z 53.3 there: 0.40 over the three transistors at home and
+through the 12 deg turn with the cap (brief 10.58 item 2; the bead holds on 285 deg).
 Click force about **2.9 N** (est.: membrane 3.3 N/mm, TPU 88A E 85 MPa, outer edge clamped, inner edge on a rigid centre, over 0.15 + 0.25 of
 travel, plus the switch's 1.6 N; 1.9 N if the centre bends like the membrane; was 12 N; row HEAD-S5). Pressed 0.5, the centre and the
 membrane clear every board part by 0.16 or more (Q2; row HEAD-S9). RTV108 film in the seat at final assembly. 0.42 g.
 
 #### M-G06 light tray (SLS nylon 12, natural white, as sintered, ordered; brief 10.54 item 2; 1 + 1 spare)
 On the board's top face: hoop r 34.5-35.3 (0.8 tall between the chambers), chamber walls and end walls (1.35 deg = 0.81 at r 34.5), a
-**5.0 x 0.8 baffle** (r 36.81-37.61: 0.30 to the LED bodies and to the segments) before each of the 18 white LEDs, floor strips 0.8, four
+**5.0 x 0.70 baffle** (r 36.70-37.40, brief 10.58 item 1: 0.30 inside the cap's pads as they slide down, 0.20 to the LED bodies, 0.51 to the
+segments; the tray's one wall under 0.8) before each of the 18 white LEDs, floor strips 0.8, four
 countersunk lugs for the M2 screws (unchanged), and **a perforated floor sheet 0.8** inside the light ring with a window 0.4 clear round each
 of the 85 parts on the board's top face (row LP-21); the sheet in plan is opened by 0.8, so no web under 0.8 is left (row HEAD-FF6c). **112
 pads dia 2.0** whose tops stand **0.30** under the cap's plate (was 0.20; the walls and baffles end at the same z 53.30): the cap's press stop.

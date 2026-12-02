@@ -110,7 +110,7 @@ Start the filter cartridges first (below): they need about 4 days of waiting.
 + Supply wires into head board socket J3 (FAN): red into +, black into −. Six-wire cable into socket J5 from below. Check: head board J3 + beeps to fan board J2 +.
 + Battery (#2), USB unplugged: meter it again (red is plus). Into its pocket, wire end left; if it is loose, pack strips of the 0.8 mm sponge (#24) round it. Red into socket J2 +, black into J2 −.
 + Fold the wire slack beside the posts. Lower the board onto the four posts 1.2 mm towards the cook, then slide it back until it stops. Check: no wire outside the rim wall.
-+ Light tray (M-G06) on the board; four M2 x 6 screws (#5f) through tray and board into the posts, 1.3 mm key: flush, then stop.
++ Light tray (M-G06) on the board. It must lie flat: each small wall stands just outside an LED. If a wall sits on an LED, pare the wall's inner face with a knife. Then four M2 x 6 screws (#5f) through tray and board into the posts, 1.3 mm key: flush, then stop.
 + Head cap (M-G02) upside down: three foil strips 4 x 46 mm (#23) under the top plate over the three light slots. Lay the three window segments (M-G08) into their slots from inside and fix each with two dots of clear silicone (#20), one at each end. Leave it 24 hours.
 + Button (M-G03): a thin film of clear silicone in the cap's seat; press the button in from above until its bead snaps under. USB cover (M-G07): flange in through the opening, strap into its notch.
 + Cap on: hold it 12 degrees clockwise of home (the USB opening about 8 mm left of the socket), lower it straight down, turn it anti-clockwise until it clicks. Check: an even 0.5 mm shadow line all round; no tick when shaken.

@@ -399,8 +399,8 @@ PROCESS_RULED = {
     ("M-G01", "wall"): "brief 10.31 item 9: the USB shroud's upper band 0.75 accepted",
     ("M-G02", "head cap"): "brief 10.31 item 1: the cap's skin down to 0.8 accepted (the printing supplier to confirm); 0.997 lies in the chamfer's corner",
     ("M-G02", "wall"): "brief 10.45 item 4: the band lips 0.55 above and below the lit band accepted (on the printing supplier's question list)",
-    ("M-G03", "wall"): "brief 10.40 item 2: the button's flexing ring 0.45 as defined",
-    ("M-G06", "wall"): "brief 10.38 item 2: the tray's perforated floor sheet 0.4 lying on the board",
+    ("M-G03", "wall"): "brief 10.56 items 1 and 4: the button's membrane 0.6 and its centre 0.55 accepted (question to the supplier)",
+    ("M-G06", "wall"): "brief 10.58 item 1: the tray's 18 baffles 0.70 (the supplier's guidance for a nylon 12 wall; the room between LED and cap pad is 1.20)",
     ("M-G08", "wall"): "brief 10.31 item 8: window wall 0.45 in the gaps, graded to 1.2 before the LEDs",
     ("M-G07", "wall"): "brief 10.40 items 4 and 6: the check's fix F8 (anchor flange arc 0.45, strap 0.6) made as proposed",
 }
