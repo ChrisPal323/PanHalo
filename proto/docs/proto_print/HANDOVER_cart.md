@@ -37,6 +37,12 @@ The cap's L-slots for the basket are drawn (the basket's half of the hold is not
 | Designed supports | Inner web: concentric fins 0.5 at 1.25 pitch (r 34.5 to 67.0) under the 8 to 15 deg cone, plain tops (a flat top meets a sloped face along its low edge only; toothed tops left 3 empty layers over the notches: printcheck "slope"); three toothed fins (notches 1.5 every 2.5, 0.4 deep) under the level land ring (r 68.4, 69.6, 70.35); every top is two sliced layers under the face's first layer over it (on-gap 7,420 mm2), on a 0.6 plate, cut into 12 pieces of 30 deg, each with a tab reaching in under the chimney's bore. Outer web: two fins (r 74.15, 75.0) under the shoulder, 3 pieces with tabs outside. |
 | Fits | Ears on the printed nut, path up the leg (13 x 0.2), 20 deg in 1 deg steps, drop (5 x 0.1): overlap 0 mm3 in all 39 steps; flanks, tip and top 0.300 from the nut riding and seated (BAY-01 to 03); whole cap locked on the nut 0 mm3; chimney to ring bore 0.200 (locating). PLA at 20 N on two ears: bending 3.1 MPa in the layers, root shear 1.2 MPa, bearing 2.5 MPa, chimney tension 0.06 MPa (EAR-01 to 04). Against the printed hub, dome, pilot sleeve and lower drum: 0 mm3, nearest 0.20 / 4.77 / 0.55 / 2.64. |
 
+## For the hubnut, drum and rim packages
+
+- Hubnut: the ears are 6.8 wide, tip r 36.10, z -11.2 to -10.0 (your slots are unchanged); chimney r 35.30 from z -12.7 to -8.0.
+- Drum: the chimney above z -8.0 is r4 (r 35.25, lead-in 1.0 x 30 deg). Measured: 0.55 to the printed pilot sleeve, 2.64 to the printed lower drum, 0 mm3.
+- Rim: the nozzle ring's rib tops end 0.30 under the printed dome's inside (row RNG-04); nothing of the cart touches the dome.
+
 ## Interfaces I changed
 
 1. Cap chimney r 35.30 (r4 35.25) from z -12.7 to -8.0 only (hubnut asked for it, C-hubnut-9); the chimney above -8.0 is r4.

@@ -69,3 +69,4 @@
 - 13:07 P-tools check: FINISHED
 - 13:07 P-tools correct: start, reading check file and lead notes
 - 13:10 P-cart model: M-C01 cap with designed supports done; slicer run 3 parts 0 FAILED, 20 check rows 0 FAILED (--checksonly on that run's BREPs); hand-over written; M-K01 basket and M-C10 frame not done
+- 13:10 P-cart model: FINISHED (M-C11, M-C02, M-C01 done and proved; M-K01 basket and M-C10 frame left, plan in HANDOVER_cart.md)
