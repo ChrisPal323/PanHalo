@@ -31,7 +31,14 @@ from lib import common_volume, min_distance  # noqa: E402
 OUT = os.path.join(HERE, "out")
 FILTER_PN = ("BP-05", "BP-06", "BP-28")                 # pleat pack, carbon, mesh: no filter in the test
 FASTENER = ("screw", "insert", "plunger")               # bought parts that cut or melt into plain printed holes
-DECLARED = {}                                            # (printed key, printed key) -> why they overlap (crush ribs); filled by the lead from the hand-overs
+DECLARED = {                                             # (printed key, printed key) -> why they overlap; from the hand-overs
+    ("M-G01:head-base", "M-G09:latch-bolt"): "the spring tongue's preload on the bolt (HANDOVER_head)",
+    ("M-G08:window-segment", "M-G02:head-cap"): "crush ribs of the three segments in their slots (HANDOVER_head)",
+    ("M-G07:usb-plug", "M-G02:head-cap"): "the plug's three crush ribs in the opening (HANDOVER_head)",
+    ("M-G03b:button-keeper", "M-G02:head-cap"): "the keeper's crush ribs in the cap (HANDOVER_head)",
+}
+DECLARED_MAX = 3.0                                       # mm3: a declared crush overlap larger than this is a fault all the same
+NOT_IN_THE_LID = ("test-slice", "for-320-bed", "fit-test", "practice-block", "hub-spanner", "nut-key")   # proof pieces, alternatives and tools
 
 
 def boxes_near(a, b, tol):
@@ -46,6 +53,8 @@ def load_printed():
         if pkg == "selftest":
             continue
         for r in json.load(open(f)):
+            if any(w in r["name"] for w in NOT_IN_THE_LID) or r["pn"].startswith("M-X"):
+                continue
             shape = cq.Shape.importBrep(os.path.join(P1, r["brep"]))
             out.append(("%s:%s" % (r["pn"], r["name"]), shape, dict(r, package=pkg)))
     return out
@@ -66,7 +75,15 @@ def main():
         for pn in (r.get("replaces") or [r["pn"]]):
             stands.setdefault(pn, []).append(k)
     missing = [pn for pn in made if pn not in stands and not pn.startswith("M-X")]
-    twice = {pn: ks for pn, ks in stands.items() if len(ks) > 1}
+    standin = []
+    if "--standin" in sys.argv and missing:               # packages not delivered yet: their r4 parts stand in, so that neighbours can be checked early
+        for p in parts:
+            if p.pn in missing and not p.bought:
+                standin.append(("%s:%s (r4 stand-in)" % (p.pn, p.name), p.shape, dict(pn=p.pn, name=p.name, qty=len(p.shape.Solids()), package="r4", replaces=[p.pn])))
+        printed = printed + standin
+        L.append("   r4 stand-ins for parts not printed yet: " + ", ".join(sorted({k.split(":")[0] for k, _, _ in standin})))
+        missing = []
+    twice = {pn: ks for pn, ks in stands.items() if len(ks) > 1 and pn.startswith("M-")}
     L.append("A  printed parts: %d files from %d packages; r4 made parts in the lid: %d; missing: %s; stood for twice: %s"
              % (len(printed), len({r["package"] for _, _, r in printed}), len([m for m in made if not m.startswith("M-X")]), ", ".join(missing) or "none",
                 "; ".join("%s by %s" % (pn, " and ".join(ks)) for pn, ks in twice.items()) or "none"))
@@ -86,8 +103,12 @@ def main():
             pairs_b += 1
             v = common_volume(sa, sb)
             if v > 0.02:
+                if ra["package"] == "r4" and rb["package"] == "r4":
+                    continue                          # two r4 stand-ins against each other: not this round's matter
                 why = DECLARED.get((ka, kb)) or DECLARED.get((kb, ka))
-                L.append("   %-30s x %-30s %9.3f mm3  %s" % (ka, kb, v, ("declared: " + why) if why else "FAULT"))
+                if why and v > DECLARED_MAX and "preload" not in why:
+                    why = None
+                L.append("   %-36s x %-36s %9.3f mm3  %s" % (ka, kb, v, ("declared: " + why) if why else "FAULT"))
                 nb += 1
                 faults += 0 if why else 1
             else:
@@ -100,7 +121,7 @@ def main():
     pairs_c = 0
     for ka, sa, ra in printed:
         for kb, sb, pb in bought:
-            if not boxes_near(sa, sb, 0.2):
+            if ra["package"] == "r4" or not boxes_near(sa, sb, 0.2):
                 continue
             pairs_c += 1
             v = common_volume(sa, sb)

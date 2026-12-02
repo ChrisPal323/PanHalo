@@ -1,0 +1,618 @@
+{
+ "M-H01_hub.stl": {
+  "bodies": [
+   13.239,
+   10.998
+  ],
+  "zmax_part": 15.3,
+  "support_z": [
+   0.0,
+   12.1
+  ],
+  "support_tops": {
+   "0.60": [
+    3593.3,
+    "grid"
+   ],
+   "3.00": [
+    14.0,
+    "grid"
+   ],
+   "5.96": [
+    167.9,
+    "OFF GRID (29.80 layers)"
+   ],
+   "6.37": [
+    163.7,
+    "OFF GRID (31.85 layers)"
+   ],
+   "6.78": [
+    159.4,
+    "OFF GRID (33.90 layers)"
+   ],
+   "7.38": [
+    155.2,
+    "OFF GRID (36.90 layers)"
+   ],
+   "7.78": [
+    150.9,
+    "OFF GRID (38.90 layers)"
+   ],
+   "8.17": [
+    146.7,
+    "OFF GRID (40.85 layers)"
+   ],
+   "8.30": [
+    142.5,
+    "OFF GRID (41.50 layers)"
+   ],
+   "11.50": [
+    4.8,
+    "OFF GRID (57.50 layers)"
+   ],
+   "12.10": [
+    76.0,
+    "OFF GRID (60.50 layers)"
+   ]
+  },
+  "part_down_faces": {
+   "0.00": [
+    546.0,
+    "grid"
+   ],
+   "1.20": [
+    6.0,
+    "grid"
+   ],
+   "8.50": [
+    284.6,
+    "OFF GRID (42.50 layers)"
+   ],
+   "12.30": [
+    152.0,
+    "OFF GRID (61.50 layers)"
+   ]
+  },
+  "pieces": [
+   {
+    "vol_cm3": 10.998,
+    "zmin": 0.0,
+    "zmax": 12.1,
+    "top_area": 4774.5
+   }
+  ],
+  "eps +0.00": {
+   "totals": {
+    "contact0": 154.8,
+    "ongap": 832.0,
+    "gap2": 0.0,
+    "near03": 0.0,
+    "near025": 0.0,
+    "overlap": 0.0,
+    "sup_on_part": 0.0,
+    "sup_island": 0.0
+   },
+   "worst": {
+    "ongap": [
+     6.3,
+     137.52,
+     "r 54.3, 358 deg"
+    ],
+    "contact0": [
+     8.5,
+     142.47,
+     "r 46.2, 357 deg"
+    ]
+   },
+   "layers": [
+    {
+     "z": 6.3,
+     "contact0": 0.0,
+     "ongap": 137.52,
+     "gap2": 0.0,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 6.7,
+     "contact0": 0.0,
+     "ongap": 133.75,
+     "gap2": 0.0,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 7.1,
+     "contact0": 0.0,
+     "ongap": 124.92,
+     "gap2": 0.0,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 7.7,
+     "contact0": 0.0,
+     "ongap": 124.98,
+     "gap2": 0.0,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 8.1,
+     "contact0": 0.0,
+     "ongap": 130.9,
+     "gap2": 0.0,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 8.5,
+     "contact0": 142.47,
+     "ongap": 128.57,
+     "gap2": 0.0,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 12.3,
+     "contact0": 12.33,
+     "ongap": 0.0,
+     "gap2": 0.0,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 12.5,
+     "contact0": 0.0,
+     "ongap": 51.34,
+     "gap2": 0.01,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    }
+   ]
+  },
+  "eps -0.03": {
+   "totals": {
+    "contact0": 0.3,
+    "ongap": 825.5,
+    "gap2": 0.0,
+    "near03": 0.0,
+    "near025": 0.0,
+    "overlap": 0.0,
+    "sup_on_part": 0.0,
+    "sup_island": 0.0
+   },
+   "worst": {
+    "ongap": [
+     8.67,
+     142.47,
+     "r 46.2, 357 deg"
+    ],
+    "contact0": [
+     12.27,
+     0.34,
+     "r 52.6, 81 deg"
+    ]
+   },
+   "layers": 9
+  },
+  "eps +0.03": {
+   "totals": {
+    "contact0": 0.0,
+    "ongap": 957.5,
+    "gap2": 0.0,
+    "near03": 0.0,
+    "near025": 0.0,
+    "overlap": 0.0,
+    "sup_on_part": 0.0,
+    "sup_island": 0.0
+   },
+   "worst": {
+    "ongap": [
+     8.53,
+     252.07,
+     "r 46.2, 357 deg"
+    ]
+   },
+   "layers": 7
+  }
+ },
+ "M-H02_clamp-nut.stl": {
+  "bodies": [
+   16.091,
+   9.194
+  ],
+  "zmax_part": 11.4,
+  "support_z": [
+   0.0,
+   4.604
+  ],
+  "support_tops": {
+   "0.60": [
+    3283.8,
+    "grid"
+   ],
+   "1.76": [
+    193.5,
+    "OFF GRID (8.80 layers)"
+   ],
+   "1.86": [
+    36.9,
+    "OFF GRID (9.30 layers)"
+   ],
+   "1.98": [
+    180.5,
+    "OFF GRID (9.90 layers)"
+   ],
+   "2.20": [
+    170.3,
+    "grid"
+   ],
+   "2.42": [
+    165.1,
+    "OFF GRID (12.10 layers)"
+   ],
+   "2.64": [
+    163.4,
+    "OFF GRID (13.20 layers)"
+   ],
+   "2.86": [
+    168.0,
+    "OFF GRID (14.30 layers)"
+   ],
+   "3.00": [
+    36.0,
+    "grid"
+   ],
+   "3.07": [
+    170.3,
+    "OFF GRID (15.35 layers)"
+   ],
+   "3.29": [
+    166.4,
+    "OFF GRID (16.45 layers)"
+   ],
+   "3.51": [
+    162.6,
+    "OFF GRID (17.55 layers)"
+   ],
+   "3.73": [
+    153.3,
+    "OFF GRID (18.65 layers)"
+   ],
+   "3.95": [
+    149.4,
+    "OFF GRID (19.75 layers)"
+   ],
+   "4.17": [
+    145.6,
+    "OFF GRID (20.85 layers)"
+   ],
+   "4.39": [
+    141.7,
+    "OFF GRID (21.95 layers)"
+   ],
+   "4.60": [
+    137.3,
+    "grid"
+   ]
+  },
+  "part_down_faces": {
+   "0.00": [
+    494.2,
+    "grid"
+   ],
+   "1.30": [
+    1.0,
+    "OFF GRID (6.50 layers)"
+   ],
+   "1.97": [
+    6.1,
+    "OFF GRID (9.85 layers)"
+   ]
+  },
+  "pieces": [
+   {
+    "vol_cm3": 9.194,
+    "zmin": 0.0,
+    "zmax": 4.604,
+    "top_area": 5624.3
+   }
+  ],
+  "eps +0.00": {
+   "totals": {
+    "contact0": 0.0,
+    "ongap": 1770.0,
+    "gap2": 106.4,
+    "near03": 5.1,
+    "near025": 4.0,
+    "overlap": 0.0,
+    "sup_on_part": 0.0,
+    "sup_island": 0.0
+   },
+   "worst": {
+    "ongap": [
+     2.1,
+     194.15,
+     "r 61.1, 95 deg"
+    ],
+    "near03": [
+     2.5,
+     1.34,
+     "r 62.1, 60 deg"
+    ],
+    "near025": [
+     2.5,
+     1.09,
+     "r 62.1, 60 deg"
+    ],
+    "gap2": [
+     3.7,
+     67.89,
+     "r 52.8, 180 deg"
+    ]
+   },
+   "layers": [
+    {
+     "z": 2.1,
+     "contact0": 0.0,
+     "ongap": 194.15,
+     "gap2": 0.0,
+     "near03": 1.27,
+     "near025": 1.02,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 2.3,
+     "contact0": 0.0,
+     "ongap": 180.54,
+     "gap2": 4.53,
+     "near03": 1.34,
+     "near025": 1.09,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 2.5,
+     "contact0": 0.0,
+     "ongap": 170.27,
+     "gap2": 0.07,
+     "near03": 1.34,
+     "near025": 1.09,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 2.7,
+     "contact0": 0.0,
+     "ongap": 153.91,
+     "gap2": 0.05,
+     "near03": 1.08,
+     "near025": 0.83,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 2.9,
+     "contact0": 0.0,
+     "ongap": 117.93,
+     "gap2": 0.04,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 3.1,
+     "contact0": 0.0,
+     "ongap": 85.11,
+     "gap2": 0.01,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 3.3,
+     "contact0": 0.0,
+     "ongap": 51.39,
+     "gap2": 0.0,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 3.5,
+     "contact0": 0.0,
+     "ongap": 15.2,
+     "gap2": 33.79,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 3.7,
+     "contact0": 0.0,
+     "ongap": 0.0,
+     "gap2": 67.89,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 3.9,
+     "contact0": 0.0,
+     "ongap": 100.47,
+     "gap2": 0.0,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 4.1,
+     "contact0": 0.0,
+     "ongap": 127.02,
+     "gap2": 0.0,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 4.3,
+     "contact0": 0.0,
+     "ongap": 149.44,
+     "gap2": 0.0,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 4.5,
+     "contact0": 0.0,
+     "ongap": 145.58,
+     "gap2": 0.0,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 4.7,
+     "contact0": 0.0,
+     "ongap": 141.71,
+     "gap2": 0.0,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    },
+    {
+     "z": 4.9,
+     "contact0": 0.0,
+     "ongap": 137.32,
+     "gap2": 0.0,
+     "near03": 0.0,
+     "near025": 0.0,
+     "overlap": 0.0,
+     "sup_on_part": 0.0,
+     "sup_island": 0.0
+    }
+   ]
+  },
+  "eps -0.03": {
+   "totals": {
+    "contact0": 0.0,
+    "ongap": 1755.1,
+    "gap2": 81.1,
+    "near03": 5.1,
+    "near025": 4.1,
+    "overlap": 0.0,
+    "sup_on_part": 0.0,
+    "sup_island": 0.0
+   },
+   "worst": {
+    "ongap": [
+     2.07,
+     192.11,
+     "r 61.6, 213 deg"
+    ],
+    "near03": [
+     2.47,
+     1.34,
+     "r 62.1, 60 deg"
+    ],
+    "near025": [
+     2.47,
+     1.09,
+     "r 62.1, 60 deg"
+    ],
+    "gap2": [
+     3.27,
+     55.58,
+     "r 55.3, 180 deg"
+    ]
+   },
+   "layers": 15
+  },
+  "eps +0.03": {
+   "totals": {
+    "contact0": 0.0,
+    "ongap": 1752.2,
+    "gap2": 136.1,
+    "near03": 5.0,
+    "near025": 4.0,
+    "overlap": 0.0,
+    "sup_on_part": 0.0,
+    "sup_island": 0.0
+   },
+   "worst": {
+    "ongap": [
+     2.13,
+     197.09,
+     "r 61.0, 95 deg"
+    ],
+    "near03": [
+     2.53,
+     1.34,
+     "r 62.1, 60 deg"
+    ],
+    "near025": [
+     2.53,
+     1.09,
+     "r 62.1, 60 deg"
+    ],
+    "gap2": [
+     4.13,
+     75.2,
+     "r 50.4, 37 deg"
+    ]
+   },
+   "layers": 15
+  }
+ }
+}

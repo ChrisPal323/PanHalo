@@ -1,0 +1,30 @@
+Whole printed lid: 2026-12-02 08:42 UTC
+   r4 stand-ins for parts not printed yet: M-C01, M-C02, M-C10, M-C11, M-F01, M-F02, M-F04, M-F05, M-FW02, M-FW03, M-FW05, M-H01, M-H02, M-K01, M-T01, M-T02
+A  printed parts: 29 files from 4 packages; r4 made parts in the lid: 30; missing: none; stood for twice: S2 by M-D01:dome and M-D02:seat-ring
+B  printed against printed (overlap over 0.02 mm3):
+   M-FW01:lower-drum                    x M-F04:plunger-plugs (r4 stand-in)        2.620 mm3  FAULT
+   M-FW01:lower-drum                    x M-F05:screw-caps (r4 stand-in)           1.638 mm3  FAULT
+   M-G09:latch-bolt                     x M-G01:head-base                          9.029 mm3  declared: the spring tongue's preload on the bolt (HANDOVER_head)
+   M-G08:window-segment                 x M-G02:head-cap                           0.872 mm3  FAULT
+   M-G07:usb-plug                       x M-G02:head-cap                           0.132 mm3  FAULT
+   M-G03b:button-keeper                 x M-G02:head-cap                           0.134 mm3  FAULT
+   72 pairs with touching boxes tested, 6 overlap
+C  printed against bought (every overlap; fasteners in their plain holes are expected):
+   M-FW01:lower-drum              x BP-72:ball-plungers               56.635 mm3 (17 % of the bought part)  fastener in its hole
+   M-G01:head-base                x BP-71:post-inserts                26.389 mm3 (20 % of the bought part)  fastener in its hole
+   M-D05:top-ring                 x BP-17:rim-screws                  54.992 mm3 (6 % of the bought part)  fastener in its hole
+   37 pairs tested
+D  near misses (0.005 to 0.15 mm apart, not touching): 12
+   M-G01:head-base                x M-G02:head-cap                  0.020 mm
+   M-D01:dome                     x M-C02:nozzle-ring (r4 stand-in)  0.027 mm
+   M-F01:inlet-guard (r4 stand-in) x M-F02:pilot-sleeve (r4 stand-in)  0.030 mm
+   M-FW01:lower-drum              x M-F02:pilot-sleeve (r4 stand-in)  0.030 mm
+   M-C10:cartridge-frame (r4 stand-in) x M-C11:cartridge-top-grid (r4 stand-in)  0.030 mm
+   M-FW03:hub-cup (r4 stand-in)   x M-FW05:clamp-ring (r4 stand-in)  0.030 mm
+   M-G06:light-tray               x M-E01:head-board                0.030 mm
+   M-C01:cap (r4 stand-in)        x M-C02:nozzle-ring (r4 stand-in)  0.040 mm
+   M-H01:hub (r4 stand-in)        x M-F02:pilot-sleeve (r4 stand-in)  0.050 mm
+   M-C10:cartridge-frame (r4 stand-in) x M-K01:basket (r4 stand-in)      0.050 mm
+   M-G05:spreader-plate           x BP-52:pack                      0.060 mm
+   M-C01:cap (r4 stand-in)        x M-K01:basket (r4 stand-in)      0.150 mm
+RESULT: 6 fault(s); 1622 s

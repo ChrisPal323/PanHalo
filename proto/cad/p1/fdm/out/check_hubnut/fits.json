@@ -1,0 +1,139 @@
+{
+ "hub valid / solids / volume": [
+  true,
+  1,
+  13253.4
+ ],
+ "nut valid / solids / volume": [
+  true,
+  1,
+  16088.4
+ ],
+ "notch at 0 deg, width at z -6.99 (r 41.9..42.7)": [
+  2.2
+ ],
+ "notch at 0 deg, width at z -6.90 (r 41.9..42.7)": [
+  2.2
+ ],
+ "notch at 0 deg, width at z -6.50 (r 41.9..42.7)": [
+  2.2
+ ],
+ "notch at 0 deg, width at z -6.00 (r 41.9..42.7)": [
+  2.2
+ ],
+ "dog screw (dia 2.0) vs hub: overlap mm3 / distance": [
+  0.0,
+  0.1
+ ],
+ "dog screw vs nut: overlap mm3 (thread cut in the 2.7 hole: expected > 0)": 4.94,
+ "nut material inside the dia 2.7 hole cylinder z -11.5..-8.1 (mm3)": 0.0,
+ "lump wall round the 2.7 hole at z -11.0 (hole surface to the air outside)": 1.65,
+ "lump wall round the 2.7 hole at z -9.0 (hole surface to the air outside)": 1.65,
+ "lump wall round the 2.7 hole at z -8.2 (hole surface to the air outside)": 1.65,
+ "r4 hub / nut built": [
+  13493.1,
+  17352.1
+ ],
+ "ZONE hub flange underside (clamp face) r 44.8..54.2, z -1.2..1.8 (below the face): printed-minus-r4 / r4-minus-printed (mm3)": [
+  0.0,
+  0.0
+ ],
+ "ZONE hub twist-lock: r 44.2..59, z 1.9..8.5 (tongues, posts, lugs, ramps, detents): printed-minus-r4 / r4-minus-printed (mm3)": [
+  0.0,
+  0.0
+ ],
+ "ZONE hub register dia 72.50 and well top: r 35.0..38.0, z 0.9..3.75: printed-minus-r4 / r4-minus-printed (mm3)": [
+  0.0,
+  0.0
+ ],
+ "ZONE hub flange top / spanner seats r 38..56, z 0.0..3.75: printed-minus-r4 / r4-minus-printed (mm3)": [
+  444.774,
+  23.074
+ ],
+ "ZONE nut top cone + collar r 43.9..62.5, z -10.2..-0.5 above the top cone line: printed-minus-r4 / r4-minus-printed (mm3)": [
+  4.808,
+  0.0
+ ],
+ "ZONE nut lip r 56..62.5 z -11..-7: printed-minus-r4 / r4-minus-printed (mm3)": [
+  116.307,
+  0.0
+ ],
+ "PAIR hub / nut: overlap mm3, distance": [
+  0.0,
+  0.247
+ ],
+ "PAIR hub / dome (printed): overlap mm3, distance": [
+  0.0,
+  0.0
+ ],
+ "PAIR nut / dome (printed): overlap mm3, distance": [
+  4.808,
+  0.0
+ ],
+ "PAIR hub / lower drum (printed): overlap mm3, distance": [
+  0.0,
+  0.0
+ ],
+ "PAIR nut / lower drum (printed): overlap mm3, distance": [
+  0.0,
+  5.4
+ ],
+ "PAIR hub / pilot sleeve (printed): overlap mm3, distance": [
+  0.0,
+  0.25
+ ],
+ "PAIR nut / r4 cap M-C01 (locked): overlap mm3, distance": [
+  0.0,
+  0.0
+ ],
+ "PAIR hub / r4 cap M-C01: overlap mm3, distance": [
+  0.0,
+  0.2
+ ],
+ "PAIR nut / r4 nozzle ring M-C02: overlap mm3, distance": [
+  0.0,
+  9.839
+ ],
+ "PAIR nut / r4 basket M-K01: overlap mm3, distance": [
+  0.0,
+  16.828
+ ],
+ "PAIR hub / plugs (printed): overlap mm3, distance": [
+  0.0,
+  5.471
+ ],
+ "PAIR hub / ball plunger 0 (r4 place): overlap mm3, distance": [
+  0.0,
+  0.0
+ ],
+ "PAIR hub / ball plunger 1 (r4 place): overlap mm3, distance": [
+  0.0,
+  0.0
+ ],
+ "PAIR hub / ball plunger 2 (r4 place): overlap mm3, distance": [
+  0.0,
+  0.0
+ ],
+ "r4 cap z range / nut z range": [
+  [
+   -27.0,
+   8.25
+  ],
+  [
+   -12.0,
+   -0.6
+  ]
+ ],
+ "r4 cap r range at z -11.5 (r 30..40)": [
+  33.75,
+  35.25
+ ],
+ "r4 cap r range at z -10.5 (r 30..40)": [
+  33.75,
+  36.364
+ ],
+ "r4 cap r range at z -9.5 (r 30..40)": [
+  33.75,
+  35.25
+ ]
+}

@@ -1,5 +1,6 @@
-M-FW01_lower-drum            FAILED  x1  123.0 x 123.0 x  18.0   36.43 cm3  supports 22 (25.16 cm3)  bed  3428 mm2  bridge  3.9  ledge 1.45  on-gap  3661 mm2  thin 104.3  fused 757.5  print None min, None g, slicer support wish None mm, longest bridge line None mm
-    FAULT: printcheck: 7 island place(s) over the limit (z 4.80 to 5.40); worst area mm2 0.87 at z 4.80, x 38.9, y -42.5
-    FAULT: printcheck: 14 ledge place(s) over the limit (z 4.40 to 10.60); worst mm 1.45 at z 5.20, x 11.4, y 55.7
-    FAULT: printcheck: 2 slope place(s) over the limit (z 5.60 to 5.80); worst deg from vertical 73.40 at z 5.80, x 51.9, y -27.2
+M-FW01_lower-drum            FAILED  x1  123.0 x 123.0 x  18.0   36.43 cm3  supports 15 (25.21 cm3)  bed  3428 mm2  bridge  3.9  ledge 1.03  on-gap  3688 mm2  thin 105.3  fused 750.7  print None min, None g, slicer support wish None mm, longest bridge line None mm
+    FAULT: printcheck: mesh is not closed (open edges)
+    FAULT: printcheck: a body of the mesh is open or inside out
+    FAULT: printcheck: 10 island place(s) over the limit (z 5.60 to 9.40); worst area mm2 2.24 at z 5.60, x -50.0, y -25.9
+    FAULT: printcheck: 10 ledge place(s) over the limit (z 4.40 to 10.60); worst mm 1.03 at z 5.20, x 10.6, y 54.5
 package drum: 1 parts, 1 FAILED

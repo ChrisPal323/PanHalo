@@ -1,0 +1,29 @@
+M-H01_hub                    ok      x1  109.7 x 112.5 x  15.3   13.25 cm3  supports 1 (11.00 cm3)  bed  5341 mm2  bridge  0.4  ledge 0.44  on-gap   918 mm2  thin  34.7  fused   5.5  print 154 min, 29.57 g, slicer support wish 2072.8 mm, longest bridge line 9.1 mm
+M-H02_clamp-nut              ok      x1  124.1 x 124.1 x  11.5   16.09 cm3  supports 1 (9.19 cm3)  bed  6180 mm2  bridge  0.7  ledge 0.32  on-gap  3116 mm2  thin   4.4  fused  22.5  print 148 min, 30.62 g, slicer support wish 1758.3 mm, longest bridge line 0.0 mm
+package hubnut: 2 parts, 0 FAILED
+
+
+check rows of package hubnut (id, what is measured, value, limit, ok)
+THR-01   full nut against full hub at steps 0 and 6 of the 12 (assembled, half a turn off): overlap, worst (mm3)        0.000  0                          ok
+THR-02   same 12 steps: nearest distance hub thread to nut thread (pieces without lead-ins, a superset)        0.247  >= 0.20 (2.6)              ok
+THR-03   same 12 steps: nearest distance hub to every other nut feature (collar, spokes, lumps)              1.000  >= 0.30                    ok
+THR-04   engaged length (nut thread z -7.0..-0.6 inside the hub's -7.0..0.5) and turns of pitch 3.0   6.4 mm 2.13 t  >= 2 turns                 ok
+THR-05   of it with full teeth on both (hub lead-in 1.0 at -7.0, nut countersink 1.75 at -0.6)        3.6 mm 1.22 t  info (lead rules)          ok
+THR-06   hub teeth shear at the root under 500 N axial (est. hand clamp + lift), area 818 mm2 (MPa)          0.611  <= 8 (across layers)       ok
+LUG-01   lug 3.0 x 15.1 bent at its root r 54.0 by 100 N at r 56.5, stress in the layers (MPa)              11.304  <= 20 (in plane)           ok
+LUG-02   post r 51.6..54.0 (2.4 x 14.7) between tongue top 3.7 and lug 5.3, 100 N at r 56.5: bending + pull ACROSS layers (MPa)       28.966  <= 8 (across layers)       FAILED
+LUG-03   lug strain at 100 N                                                                                0.34 %  <= 1.0 % in use            ok
+KEY-01   key post dia 5.0, 3 N m (est. hand torque) on 6 posts at r 58, lever 2.5: bending across layers (MPa)        1.756  <= 8                       ok
+BAY-01   ear 7.0 (cart's, as written below) up the leg, 20 deg turn 0.3 up, into the dip: overlap, 54 steps (mm3)        0.000  0                          ok
+BAY-02   ear seated in the dip: nearest nut face other than the dip floor (ends, roof, slot bottom)          0.300  >= 0.30 (free)             ok
+BAY-03   ear 7.0 x 1.2 cantilever 0.95 under 50 N (est. a hard pull on the cap), in plane (MPa; the cart part)       17.857  <= 20                      ok
+LOCK-01  M3 x 6 dog-point screw, dog up in the hub notch at 240 deg (tip 0.125 under its roof): overlap with the hub        0.000  0                          ok
+LOCK-02  screw to the hub (dog dia 2.0 in the 2.2 notch)                                                     0.100  >= 0.05                    ok
+LOCK-03  screw's socket end above the lump's bed face (screw fully inside the lump)                          0.075  >= 0                       ok
+LOCK-04  screw thread cut in PLA: from the socket end to the lump top z -8.0 (mm)                            3.925  >= 3.5 (est. holds a set screw) ok
+LOCK-05  dog tip above the hub sleeve's end (into the notch)                                                 1.075  >= 0.8                     ok
+WALL-01  nut collar wall at the thread root: r 45.0 - (43.8 + 0.35 + 0 root) (r4 collar kept)                0.850  >= 0.90 (2.3)              FAILED
+WALL-02  hub sleeve wall under the thread root (r 41.85 to 42.8)                                             0.950  >= 0.90                    ok
+WALL-03  bayonet ring wall behind the slot (r 36.5 to 37.4)                                                  0.900  >= 0.90                    ok
+check rows: 665 s
+check rows: 2 FAILED

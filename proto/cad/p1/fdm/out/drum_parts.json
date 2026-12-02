@@ -19,14 +19,14 @@
    18.0
   ],
   "volume_cm3": 36.43,
-  "supports": 22,
-  "support_cm3": 25.16,
+  "supports": 15,
+  "support_cm3": 25.21,
   "replaces": [
    "M-FW01",
    "M-S01"
   ],
   "differs": "PLA, right way up. Sleeves M-S01 absorbed: solid columns with dia 3.5 screw passes, the screw head bears on PLA at z 13.3. Ring beam left out over the lead shelves and feet (it would hang over the seat) and raised 0.2 over the openings (z 8.9: 0.6 over the lug tops at entry, room for the sag of two supported faces); catches replaced by a bore r 40.0 for the printed sleeve; plunger holes dia 3.6; deck underside z 10.3, pads z 9.3, recess ceiling z 10.9 (print grid); no pips (they are on the guard); stop blocks carried down to the feet's underside (r4 touched the foot along a line only); bellmouth foot and seam lip underside at 45 deg.",
-  "remove": "Lift the drum off the bed with the web inside and turn it over. The web is 22 separate pieces: pull each of the 12 sectors out of the skirt by its tab in the open centre (flat pliers, pull straight out; the pocket and boss rings come with their sector). Then, in each of the three lug channels, grip the inner fin of the small piece that lies on the foot with flat pliers and slide it inward out of the channel. Scrape any whisker off the pocket roofs.",
+  "remove": "Lift the drum off the bed with the web inside and turn it over. The web is 15 separate pieces: pull each of the 12 sectors out of the skirt by its tab in the open centre (flat pliers, pull straight out; the pocket and boss rings come with their sector). Then, in each of the three lug channels, grip the inner fin of the small piece that lies on the foot with flat pliers and slide it inward out of the channel. Scrape any whisker off the pocket roofs.",
   "settings": {
    "brim": 5
   },
@@ -42,12 +42,13 @@
     "ball plungers, cut their thread in the dia 3.6 boss holes"
    ]
   ],
-  "notes": "Supports OFF in the slicer: the web is in the file (22 pieces). Brim 5 mm on the outside (the skirt stands on a ring 1.0 wide); after printing take the brim off the seen edge with a blade.",
+  "notes": "Supports OFF in the slicer: the web is in the file (15 pieces). Brim 5 mm on the outside (the skirt stands on a ring 1.0 wide); after printing take the brim off the seen edge with a blade.",
   "ok": false,
   "faults": [
-   "printcheck: 7 island place(s) over the limit (z 4.80 to 5.40); worst area mm2 0.87 at z 4.80, x 38.9, y -42.5",
-   "printcheck: 14 ledge place(s) over the limit (z 4.40 to 10.60); worst mm 1.45 at z 5.20, x 11.4, y 55.7",
-   "printcheck: 2 slope place(s) over the limit (z 5.60 to 5.80); worst deg from vertical 73.40 at z 5.80, x 51.9, y -27.2"
+   "printcheck: mesh is not closed (open edges)",
+   "printcheck: a body of the mesh is open or inside out",
+   "printcheck: 10 island place(s) over the limit (z 5.60 to 9.40); worst area mm2 2.24 at z 5.60, x -50.0, y -25.9",
+   "printcheck: 10 ledge place(s) over the limit (z 4.40 to 10.60); worst mm 1.03 at z 5.20, x 10.6, y 54.5"
   ],
   "minutes": null,
   "filament_g": null,
@@ -55,10 +56,10 @@
   "bridge_line_max": null,
   "on_bed_mm2": 3427.8,
   "worst_bridge": 3.86,
-  "worst_ledge": 1.45,
-  "on_gap_mm2": 3660.8,
-  "thin_mm2": 104.27,
-  "fused_mm2": 757.51,
-  "bodies": 23
+  "worst_ledge": 1.03,
+  "on_gap_mm2": 3687.7,
+  "thin_mm2": 105.31,
+  "fused_mm2": 750.74,
+  "bodies": 16
  }
 ]

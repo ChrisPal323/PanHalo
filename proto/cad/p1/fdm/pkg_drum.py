@@ -314,13 +314,14 @@ RING_R = [29.3, 31.7, 34.1, 36.4, 37.3, 38.1, 40.7, 43.0, 45.3, 47.6, 49.9, 52.3
 # 40.7 under the sleeve's bore wall; 37.3 and 38.1 under the land z 9.5 (pitch 0.8: the sleeve's stop face) [C-drum-9]; 53.5 next
 # to the feet's inner ends; 54.7 under the foot's and stop block's inner ends, 57.0 under the shelf's and beam's inner ends,
 # 29.3 at the foot of the bellmouth's 45 deg cone
-UP_R = [55.9, 57.05, 58.0]      # [C-drum-2] fins standing on each foot (0.2 over it), under the deck
-UP_PLATE = (55.5, 58.25)        # their foot plate, r; over the flat foot top (the foot's inner edge r 55.2, its fillet from r 58.3)
-FOOT_TOP_P = J["foot_z"][1] - P["drum_z0"]   # 5.0: the foot top in print position
+UP_R = [55.9, 56.8, 57.65]      # [C-drum-2] fins standing on each foot (0.2 over it), under the deck
+UP_PLATE = (55.5, 57.9)         # their foot plate, r; over the flat foot top (the foot's inner edge r 55.2, its fillet from r 58.2)
+UP_A0 = 4.0                     # deg: the plate starts 4 deg into the foot (the foot's first 3 deg are the ramp from the shelf)
+FOOT_TOP_P = round(J["foot_z"][1] - P["drum_z0"], 3)   # 5.0: the foot top in print position
 TAB = (21.0, 1.2, 5.0)          # grip tab of each sector: from r 21.0 to the first ring, 1.2 thick, 5.0 tall
 
 
-def drum_support(pb):
+def drum_support(pb, only_upper=False):
     """Designed support web in print position [C-drum-1, C-drum-2, ruling 20]:
     LOWER web standing on the bed in 12 sectors (SECT), each a separate piece with its own grip tab (TAB) in the open centre:
     concentric fins 0.5 thick (RING_R) and radial ties (every 15 deg or closer, every 5 deg next to the feet), small rings under each
@@ -332,8 +333,8 @@ def drum_support(pb):
     import puck_drum
     mesh = _mesh(pb)
     gx, g = 0.28, LAYER
-    fl = lambda z: math.floor((z - 0.2) / g + 1e-6) * g       # noqa: E731  fin top under a face at z
-    ce = lambda z: math.ceil((z + 0.2) / g - 1e-6) * g        # noqa: E731  foot strip over a face at z
+    fl = lambda z: round(math.floor((z - 0.2) / g + 1e-6) * g, 3)       # noqa: E731  fin top under a face at z
+    ce = lambda z: round(math.ceil((z + 0.2) / g - 1e-6) * g, 3)        # noqa: E731  foot strip over a face at z
 
     def hits(samples):
         o = np.array([[x, y, 0.01] for x, y in samples])
@@ -417,7 +418,7 @@ def drum_support(pb):
                 return k
         return 0
     # ---- lower rings
-    for ri, rc in enumerate(RING_R):
+    for ri, rc in enumerate([] if only_upper else RING_R):
         st = STAG if ri % 2 else -STAG
         dl = math.degrees(0.3 / rc)
         for k in range(ns):
@@ -428,7 +429,7 @@ def drum_support(pb):
                     fins[k].append(t_arc(rc, a, span, 0.0, h))
     # ---- lower radial ties: every 15 deg or closer in each sector; every 5 deg next to the feet (r 49.9 to 55.0)
     ties = []
-    for k in range(ns):
+    for k in range(0 if only_upper else ns):
         a0, a1 = SECT[k], SECT[(k + 1) % ns] + (360.0 if k == ns - 1 else 0.0)
         m = int(math.ceil((a1 - a0) / 15.0))
         ties += [(k, a0 + (a1 - a0) * (i + 0.5) / m, RING_R[0], RING_R[-1] + 0.25) for i in range(m)]
@@ -451,7 +452,7 @@ def drum_support(pb):
             if h >= 0.4:
                 fins[k].append(t_bar(r_, min(r_ + 1.2, r1), 0.0, h, ang))
     # ---- tabs in the open centre
-    for k in range(ns):
+    for k in range(0 if only_upper else ns):
         a0, a1 = SECT[k], SECT[(k + 1) % ns] + (360.0 if k == ns - 1 else 0.0)
         ang = 0.5 * (a0 + a1)
         smp = [polar_xy(r_, ang + math.degrees(sd / r_)) for r_ in np.arange(TAB[0], RING_R[0] + 0.3, 0.5) for sd in (-0.9, 0.0, 0.9)]
@@ -460,7 +461,7 @@ def drum_support(pb):
         fins[k].append(box(TAB[0], RING_R[0], -TAB[1] / 2, TAB[1] / 2, 0.0, h).rotate(O, Z, ang))
     # ---- local rings under each boss and in each column pocket, tied by a bar (they join their sector)
     loc = [(polar_xy(J["boss"][0], a), a, [(2.25, 2.75)]) for a in J["lug_angles"]] + [(xy, a, [(1.9, 2.4), (2.7, 3.2), (4.1, 4.6)]) for xy, a in zip(col_xy(), J["col"]["angles"])]
-    for (cx, cy), ang, rings in loc:
+    for (cx, cy), ang, rings in ([] if only_upper else loc):
         k = sector_of(ang)
         for (a_, b_) in rings:
             smp = []
@@ -475,21 +476,21 @@ def drum_support(pb):
                 fins[k].append(rr_.cut(compound(nt)) if nt else rr_)
                 fins[k].append(box(-0.25, 0.25, -b_, b_, 0.0, min(h, 3.0)).rotate(O, Z, ang).translate(V(cx, cy, 0)))
     pieces = []
-    for k in range(ns):
+    for k in range(0 if only_upper else ns):
         sk = fins[k][0].fuse(*fins[k][1:]).clean()
         pieces += [("lower %d (%.0f-%.0f deg)" % (k + 1, SECT[k], SECT[(k + 1) % ns]), so) for so in sk.Solids()]
     # ---- upper pieces, one over each foot: a foot plate 0.4 thick lying 0.2 over the flat foot top (ruling 14), three toothed fins
-    # and radial ties every 4 deg on it, tops under the deck. The lead shelves (sloped tops) get none: the deck over a shelf spans
+    # and radial ties every 4 deg on it, tops under the deck. The lead shelves and the foot's first 3 deg (sloped tops) get none: the deck over a shelf spans
     # 2.9 from the lower web's fin r 55.85 to the wall over 5 to 11 deg (11 mm or less along the ring).
     for zi, zn in enumerate(zones):
-        a0, a1 = zn["foot"][0] + 1.0, zn["foot"][1] - math.degrees(0.35 / 55.0)
+        a0, a1 = zn["foot"][0] + UP_A0, zn["foot"][1] - math.degrees(0.35 / 55.0)
         r_in, r_out = UP_PLATE
         smp = [polar_xy(r_, a_) for r_ in np.arange(r_in - gx, r_out + gx + 0.01, 0.25) for a_ in np.arange(a0 - 0.3, a1 + 0.31, 0.5)]
         hs = hits(smp)
         bad = [h for h in hs if len(h) < 3 or abs(h[1] - FOOT_TOP_P) > 0.03]
         if bad:
             print("  upper piece %d: %d of %d rays do not find the flat foot top under the plate" % (zi + 1, len(bad), len(hs)))
-        zb = FOOT_TOP_P + 0.2
+        zb = round(FOOT_TOP_P + 0.2, 3)
         span = a1 - a0
         fu = [sector(r_in, r_out, zb, zb + 0.4, a0 + span / 2, span)]
         for rc in UP_R:
@@ -512,6 +513,9 @@ def drum_support(pb):
             sm = [polar_xy(r_, ang + math.degrees(sd / r_)) for r_ in np.arange(r_in, r_out, 0.4) for sd in (-0.53, 0.0, 0.53)]
             fu.append(t_bar(r_in, r_out, zb, fl(min(h[2] for h in hits(sm))), ang))
         su = fu[0].fuse(*fu[1:]).clean()
+        if not all(_mesh(so, 0.01).is_watertight for so in su.Solids()):
+            su = su.fix()
+            print("  upper piece %d: mesh not closed, healed: %s" % (zi + 1, all(_mesh(so, 0.01).is_watertight for so in su.Solids())))
         pieces += [("upper %d (%.0f-%.0f deg)" % (zi + 1, zn["foot"][0], zn["foot"][1]), so) for so in su.Solids()]
     return pieces
 
@@ -822,6 +826,14 @@ def main(argv):
     makers = [("M-F05", part_caps), ("M-F04", part_plugs), ("M-F01", part_guard), ("M-F02", part_sleeve), ("M-FW01", part_drum)]
     parts = [mk() for pn, mk in makers if only is None or pn in only]
     rc = run_package("drum", parts, slicer=not fast)
+    for p in parts:                                  # the drum's web seen from below (it hides inside the skirt)
+        if p.pn == "M-FW01" and "--nopics" not in argv:
+            import renders_simple as RS
+            try:
+                its = [(p.print_body, (0.62, 0.64, 0.66, 1.0))] + [(s_, (0.95, 0.55, 0.10, 1.0)) for s_ in p.supports]
+                RS.draw(its, os.path.join(OUT, "png", p.key + "_below.png"), -40, -55, "%s from below: 12 web sectors with tabs, a piece on each foot (orange)" % p.pn, tol=0.03, ang=0.1)
+            except Exception as e:  # noqa
+                print("  picture from below failed:", e)
     if "--nochecks" not in argv:
         R = checks(parts)
         bad = sum(1 for r in R.rows if " FAILED " in r[:18])
