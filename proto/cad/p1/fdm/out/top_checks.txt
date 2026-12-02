@@ -11,8 +11,10 @@ T-F08      ok     hat post top z (fan board seat), probed 0.45 beside the post's
 T-M01      ok     motor (worst bell dia 26.6, stub 4.2) against the hat: overlap                                   0.000          limit 0.00
 T-M02      ok     motor pocket radius (bell r 13.3 worst): gap a side                                              0.500          limit 0.30 or more (bought part)
 T-M03      ok     motor seat (pocket ceiling) z at r 8, 90 deg                                                     28.300         limit 28.30 (motor top face)
-T-M04      ok     motor against the wheel: overlap                                                                 0.000          limit 0.00 (the bell face seats on the cup floor)
-T-M05      ok     cup bore radius at z 20 (bell r 13.3 worst): gap a side                                          0.700          limit 0.30 or more
+T-M04      ok     motor against the wheel: overlap (only the six bell ribs, 0.10 into the bell's side; ruling 59)  3.716          limit 1.0 to 6.0 mm3 (ribs only)
+T-M05      ok     cup wall radius at z 20 between the ribs (30 deg; bell r 13.3 worst): gap a side                 0.700          limit 0.30 or more
+T-M07      ok     bell rib tip radius at z 20 (0 deg): interference into the bell (worst r 13.30)                  0.100          limit 0.10 (ruling 59)
+T-S07      ok     unbalance force at 8000 rpm with the fan (wheel + shroud, 14.9 g PLA est.) 0.05 off centre (ruling 59) 0.524          limit stated (est.)  [N]
 T-W01      ok     wheel to the drum top, least distance over 4 steps of a quarter blade pitch                      1.525          limit 1.00 or more (r4 1.46)
 T-W02      ok     wheel to the hat, least distance over 4 steps                                                    1.500          limit 1.00 or more
 T-W03      ok     wheel + shroud (tenon tips not yet staked) to the PRINTED lower drum M-FW01 (fdm/out/brep), least over 4 steps 1.300          limit 0.60 or more (spins; both parts +-0.15)
@@ -23,6 +25,10 @@ T-N03      ok     neck insert hole: block material under the hole floor (z 31.2)
 T-N04      ok     neck insert hole radius at z 34 (rule dia 4.1)                                                   2.050          limit 2.05
 T-N05      ok     column insert hole radius at z 20 (rule dia 4.1, depth 5.8 to z 22.8)                            2.050          limit 2.05
 T-N06      ok     column: insert hole floor z (1.9 off the axis, outside the dia 3.4 tip room)                     22.800         limit 22.80
+T-N07      ok     neck insert hole lead-in radius 0.05 under the neck top (0.5 x 45: r4 hole r 2.00 at the face; head package adapts, it only widens) 2.490          limit 2.50
+T-B01      ok     drum top's own first layer: four column ends 126 mm2 + four ears dia 16 round columns r 4.01 (602 mm2) 727.813        limit 600 mm2 or more (ruling 55)  [mm2]
+T-B02      ok     own first layer of the hat / wheel / shroud (supports not counted; C-top-8)                      1414 / 4401 / 2043 limit stated  [mm2]
+T-F09      ok     fan board's underside parts (below z 30.5, inside r 24.45) to the drum top (pilasters' inner face r 24.5 from z 28.4 up): least distance 0.403          limit 0.30 or more (bought part)
 T-S01      ok     wheel hoop stress at the rim at 8000 rpm, thin ring rho w^2 r^2 (est.; the plate is stiffer)     1.392          limit 20 MPa in plane
 T-S02      ok     blade bending between back plate and shroud at 8000 rpm, fixed-fixed span 8.5, t 1.2, centrifugal load across it (est.) 1.048          limit 8 MPa (across layers)
 T-S03      ok     torque 0.05 Nm (est., motor at full load) through 2 countersunk M2 heads at r 2.5 on 0.8 of PLA (bearing on the cone) 1.105          limit 20 MPa
@@ -36,4 +42,4 @@ T-T05      ok     tenons: axial load on the shroud (150 Pa on its face + 3 x its
 T-T06      ok     shroud alone at 8000 rpm: hoop stress rho w^2 r^2 at r 40 (it carries its own spin; the tenons only locate it) 1.392          limit 20 MPa in plane
 T-T07      ok     balance by symmetry: centre of mass of wheel and shroud off the axis (largest of x, y; the model) 0.000          limit 0.01 or less
 T-M06      ok     cup screw countersink: radius from the screw axis at 0.05 / 0.45 above the floor's face (90 deg cone dia 4.4: the M2 head dia 3.8 seats on the cone) 2.14 / 1.74    limit 2.15 / 1.75
-own check rows: 36 rows, 0 FAILED
+own check rows: 42 rows, 0 FAILED
