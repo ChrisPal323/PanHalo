@@ -1,0 +1,54 @@
+00a_M-X20a_fit-test-bolt.stl                 ok      bodies 1, bed hold 848 mm2
+00b_M-X20b_fit-test-ring.stl                 ok      bodies 1, bed hold 413 mm2
+00c_M-X20c_fit-test-plate.stl                ok      bodies 1, bed hold 1435 mm2
+01_M-D01_dome-test-slice.stl                 ok      bodies 2, bed hold 351 mm2
+02_M-D02_seat-ring.stl                       ok      bodies 1, bed hold 36382 mm2
+02b_M-D02_seat-ring_for-320-bed.stl          ok      bodies 1, bed hold 30805 mm2
+03_M-D05_top-ring.stl                        ok      bodies 1, bed hold 11370 mm2
+04_M-D01_dome.stl                            FAILED  bodies 7, bed hold 4213 mm2
+    FAULT: support 0: single-line walls stand untied for 49 mm (more than 40): tie them
+    FAULT: support 1: single-line walls stand untied for 49 mm (more than 40): tie them
+    FAULT: support 2: single-line walls stand untied for 49 mm (more than 40): tie them
+    FAULT: support 3: single-line walls stand untied for 49 mm (more than 40): tie them
+    FAULT: support 4: single-line walls stand untied for 49 mm (more than 40): tie them
+    FAULT: support 5: single-line walls stand untied for 49 mm (more than 40): tie them
+05_M-H01_hub.stl                             ok      bodies 4, bed hold 485 mm2
+06_M-H02_clamp-nut.stl                       ok      bodies 7, bed hold 640 mm2
+07_M-C01_cartridge-cap.stl                   FAILED  bodies 19, bed hold 924 mm2
+    FAULT: 14.5 mm2 of support 15's foot lies directly on the part (no empty layer)
+    FAULT: 14.5 mm2 of support 16's foot lies directly on the part (no empty layer)
+    FAULT: 14.5 mm2 of support 17's foot lies directly on the part (no empty layer)
+08_M-C02_nozzle-ring.stl                     ok      bodies 1, bed hold 2766 mm2
+09_M-K01_basket.stl                          ok      bodies 13, bed hold 5834 mm2
+10_M-C10_filter-frame.stl                    FAILED  bodies 19, bed hold 152 mm2
+    FAULT: support 3 is 0.15 from the part in plan at z 14.0 (x -35.6, y 46.7): under 0.25 it welds on
+    FAULT: support 4 is 0.15 from the part in plan at z 14.0 (x -26.9, y -52.1): under 0.25 it welds on
+    FAULT: support 5 is 0.15 from the part in plan at z 14.0 (x 38.9, y 3.9): under 0.25 it welds on
+    FAULT: the part holds the bed on 152 mm2 only (it is 40 mm tall, no brim asked): bed ears or a brim
+11_M-C11_top-grid.stl                        ok      bodies 1, bed hold 612 mm2
+12_M-FW01_lower-drum.stl                     FAILED  bodies 16, bed hold 373 mm2
+    FAULT: support 0 is 0.15 from the part in plan at z 9.6 (x -11.3, y -41.5): under 0.25 it welds on
+13_M-F02_pilot-sleeve.stl                    ok      bodies 1, bed hold 140 mm2
+14_M-F01_inlet-guard.stl                     ok      bodies 1, bed hold 1878 mm2
+15_M-F04_plunger-plugs_x3.stl                ok      bodies 1, bed hold 21 mm2
+16_M-F05_screw-caps_x4.stl                   ok      bodies 1, bed hold 29 mm2
+18_M-T01_drum-top.stl                        ok      bodies 21, bed hold 725 mm2
+19_M-T02_hat.stl                             ok      bodies 2, bed hold 1413 mm2
+20_M-FW02_fan-wheel.stl                      ok      bodies 2, bed hold 4400 mm2
+20b_M-FW02b_fan-shroud.stl                   ok      bodies 1, bed hold 2042 mm2
+23_M-G01_head-base.stl                       ok      bodies 6, bed hold 4661 mm2
+24_M-G09_latch-bolt.stl                      ok      bodies 1, bed hold 55 mm2
+26_M-G05_spreader-plate.stl                  ok      bodies 1, bed hold 2165 mm2
+27_M-G06_light-tray.stl                      ok      bodies 1, bed hold 3132 mm2
+28_M-G02_head-cap.stl                        FAILED  bodies 9, bed hold 4081 mm2
+    FAULT: support 0 is 0.19 from the part in plan at z 1.8 (x 32.0, y -21.9): under 0.25 it welds on
+    FAULT: support 1 is 0.19 from the part in plan at z 1.8 (x -32.0, y -21.9): under 0.25 it welds on
+    FAULT: support 2 is 0.19 from the part in plan at z 1.8 (x -19.2, y 33.4): under 0.25 it welds on
+29_M-G08_window-segment_x3.stl               ok      bodies 1, bed hold 48 mm2
+30_M-G03_button.stl                          ok      bodies 1, bed hold 408 mm2
+31_M-G03b_button-keeper.stl                  ok      bodies 1, bed hold 176 mm2
+32_M-G07_usb-plug.stl                        ok      bodies 1, bed hold 78 mm2
+33_M-X06a_hub-spanner.stl                    ok      bodies 1, bed hold 9244 mm2
+34_M-X06b_nut-key.stl                        ok      bodies 1, bed hold 3752 mm2
+35_M-X10_practice-block.stl                  ok      bodies 1, bed hold 1144 mm2
+exit 1

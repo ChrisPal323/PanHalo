@@ -3,9 +3,10 @@ M-F05 screw caps; M-S01 column sleeves are absorbed into the lower drum's column
 
     python3 fdm/pkg_drum.py --nochecks        (1) the parts, files, printcheck and slicer: about 10 min
     python3 fdm/pkg_drum.py --checksonly      (2) the own check rows, appended to fdm/out/drum_report.txt: about 5 min (ruling 38)
-    python3 fdm/pkg_drum.py [--only M-F05,M-F01] [--fast] [--nochecks]
+    python3 fdm/pkg_drum.py [--only M-F05,M-F01] [--fast] [--nochecks] [--keep]
 
---fast = slicer off (printcheck only); --only = these part numbers only; --nochecks = no check rows.
+--fast = slicer off (printcheck only); --only = these part numbers only; --nochecks = no check rows; --keep (with --only) = the
+other parts' table rows and report lines of the last run are kept (then run --checksonly for the check rows).
 The r4 model is not edited: the r4 hub is built first (the master), then some r4 parameters are overridden IN THIS PROCESS before
 the r4 lower drum is built (deck underside, guard recess, pips, catches, plunger hole, pads), then geometry is cut and added.
 Frame of `body`: the r4 lid frame (z up, z 0 = glass top at r 46). Hand-over: proto/docs/proto_print/HANDOVER_drum.md.
@@ -320,6 +321,12 @@ UP_PLATE = (55.5, 57.9)         # their foot plate, r; over the flat foot top (t
 UP_A0 = 4.0                     # deg: the plate starts 4 deg into the foot (the foot's first 3 deg are the ramp from the shelf)
 FOOT_TOP_P = round(J["foot_z"][1] - P["drum_z0"], 3)   # 5.0: the foot top in print position
 TAB = (21.0, 1.2, 5.0)          # grip tab of each sector: from r 21.0 to the first ring, 1.2 thick, 5.0 tall
+GAP_PAD = 4.5                   # deg about a local ring's centre: a gap cut where a part wall stands beside the ring (ruling 87)
+RING_GAPS = []                  # (angle of the column/boss, ring r0, r1, gap from, to (deg about the ring's centre), ring top) of the last build
+
+
+def polar_xy_inv(x, y):
+    return math.hypot(x, y), math.degrees(math.atan2(y, x)) % 360.0
 
 
 def drum_support(pb, only_upper=False):
@@ -475,6 +482,29 @@ def drum_support(pb, only_upper=False):
             if h >= 0.4:
                 rr_ = ring(a_, b_, 0.0, h).translate(V(cx, cy, 0))
                 nt = arc_notches(0.5 * (a_ + b_), 0.0, 360.0, h, cx, cy)
+                # [ruling 87, A-print-4] a part wall that stands beside the ring below its top (the 24 rays above miss small ones, e.g.
+                # the stop block's corner at r 54.2, 221 deg beside the 225 deg column's outer ring: 0.15 in plan) gets a gap through
+                # the ring's whole width: rays every 0.5 deg at 0.05 to 0.27 outside the ring; where one finds the part below the ring's
+                # top + 0.15, the ring is cut from GAP_PAD deg before to GAP_PAD deg after (its ends then keep 0.30 or more in plan)
+                ang_s = np.arange(0.0, 360.0, 0.5)
+                rad_s = (b_ + 0.05, b_ + 0.15, b_ + 0.27)          # 0.27: the pocket wall r 3.5 stands 0.30 off the ring r 3.2 (allowed)
+                smp = [(cx + rr * cos(radians(q)), cy + rr * sin(radians(q))) for q in ang_s for rr in rad_s]
+                zw = first(smp).reshape(len(ang_s), len(rad_s)).min(axis=1)
+                wall = [q for q, z in zip(ang_s, zw) if z < h + 0.15]
+                if wall:
+                    gaps = [[wall[0], wall[0]]]
+                    for q in wall[1:]:
+                        if q - gaps[-1][1] <= 1.0:
+                            gaps[-1][1] = q
+                        else:
+                            gaps.append([q, q])
+                    for g0, g1 in gaps:
+                        span = g1 - g0 + 2 * GAP_PAD
+                        gs_ = sector(a_ - 0.3, b_ + 0.3, -0.1, h + 0.3, 0.5 * (g0 + g1), span).translate(V(cx, cy, 0))
+                        rr_ = rr_.cut(gs_).clean()           # the gap first, on its own (a cut with the overlapping notches left it out)
+                        RING_GAPS.append((round(polar_xy_inv(cx, cy)[1], 1), a_, b_, round(g0 - GAP_PAD, 1), round(g1 + GAP_PAD, 1), round(h, 2)))
+                        print("  ring r %.2f-%.2f at the %.0f deg column/boss: gap %.1f to %.1f deg (about its centre), a part wall beside it under its top %.2f"
+                              % (a_, b_, polar_xy_inv(cx, cy)[1], g0 - GAP_PAD, g1 + GAP_PAD, h))
                 fins[k].append(rr_.cut(compound(nt)) if nt else rr_)
                 fins[k].append(box(-0.25, 0.25, -b_, b_, 0.0, min(h, 3.0)).rotate(O, Z, ang).translate(V(cx, cy, 0)))
     pieces = []
@@ -818,6 +848,41 @@ def checks(parts):
     return R
 
 
+def keep_others(old_rows, old_lines, only, order):
+    """--keep with --only (as the cart and top packages): run_package rewrites fdm/out/drum_parts.json and drum_report.txt with the
+    parts run now; the other parts' table rows and printcheck / slicer lines are put back from the last run (their STL, BREP and
+    PNG files are not touched), in the package's order. The old check rows are NOT kept: run --checksonly after this."""
+    import json
+    jf = os.path.join(OUT, "drum_parts.json")
+    new = {r_["pn"]: r_ for r_ in json.load(open(jf))}
+    old = {r_["pn"]: r_ for r_ in old_rows}
+    rows = [new[pn] if pn in only else old[pn] for pn in order if pn in new or pn in old]
+    json.dump(rows, open(jf, "w"), indent=1)
+    rep = os.path.join(OUT, "drum_report.txt")
+    blocks = {}
+    for src, fresh in ((old_lines, False), (open(rep).read().split("\n"), True)):
+        cur = None
+        for ln in src:
+            pn = ln.split("_")[0] if ln.startswith("M-") else None
+            if pn in order:
+                cur = pn if (fresh or pn not in only) else None
+                if cur:
+                    blocks[cur] = [ln]
+            elif cur and ln.startswith("    "):
+                blocks[cur].append(ln)
+            else:
+                cur = None
+    out = []
+    for pn in order:
+        out += blocks.get(pn, [])
+    bad = sum(1 for r_ in rows if not r_["ok"])
+    out.append("package drum: %d parts, %d FAILED (%s run now; the others' lines and table rows kept from the last run)"
+               % (len(rows), bad, ",".join(sorted(only))))
+    open(rep, "w").write("\n".join(out) + "\n")
+    print("\n".join(out))
+    return 1 if bad else 0
+
+
 def main(argv):
     only = None
     if "--only" in argv:
@@ -833,7 +898,14 @@ def main(argv):
         rc = 0
     else:
         parts = [mk() for pn, mk in makers if only is None or pn in only]
+        keep = "--keep" in argv and only is not None
+        if keep:                                     # the other parts' table rows and report lines of the last run are put back
+            import json
+            old_rows = json.load(open(os.path.join(OUT, "drum_parts.json")))
+            old_lines = open(os.path.join(OUT, "drum_report.txt")).read().split("\n")
         rc = run_package("drum", parts, slicer=not fast)
+        if keep:
+            rc = keep_others(old_rows, old_lines, only, [pn for pn, _ in makers])
     for p in parts:                                  # the drum's web seen from below (it hides inside the skirt)
         if p.pn == "M-FW01" and p.supports and "--nopics" not in argv:
             import renders_simple as RS
