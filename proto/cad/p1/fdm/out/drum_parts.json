@@ -216,21 +216,21 @@
    [
     "92855A309 (BUILD 5b)",
     4,
-    "column screws, M3 x 8 low head, from below into the drum top's inserts"
+    "column screws, M3 x 8 low head, from below into the drum top's inserts: turn each in until the head sits and the screw stops turning easily, then stop (no extra part-turn; ruling 74)"
    ],
    [
     "85015A46 (BUILD 5i)",
     3,
-    "ball plungers, cut their thread in the dia 3.6 boss holes"
+    "ball plungers, cut their thread in the dia 3.6 boss holes; set as BUILD.md 60-62 but turned in only until the knock is gone, then stop (no turning on until it turns hard, no extra part-turn; ruling 74)"
    ]
   ],
-  "notes": "Supports OFF in the slicer: the web is in the file (15 pieces). Brim 5 mm on the outside (the skirt stands on a ring 1.0 wide); after printing take the brim off the seen edge with a blade.",
+  "notes": "Supports OFF in the slicer: the web is in the file (15 pieces). Brim 5 mm on the outside (the skirt stands on a ring 1.0 wide); after printing take the brim off the seen edge with a blade. Column screws: until the head sits and the screw stops turning easily, then stop; next day, if one has gone slack, until its head sits again, then stop (ruling 74). Lift the finished lid by the head gently: the drum's wall above each of its three feet carries the lower lid, as the hub's lugs do (ruling 77).",
   "ok": true,
   "faults": [],
-  "minutes": null,
-  "filament_g": null,
-  "slicer_support_mm": null,
-  "bridge_line_max": null,
+  "minutes": 477,
+  "filament_g": 79.39,
+  "slicer_support_mm": 7562.8,
+  "bridge_line_max": 14.7,
   "on_bed_mm2": 3877.0,
   "worst_bridge": 4.58,
   "worst_ledge": 0.6,

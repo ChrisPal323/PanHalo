@@ -164,3 +164,7 @@ Read this file when you start and again before each commit: rulings made while y
 85. **Head cap (A-print-4, accepted; head package):** the three window-slot combs' teeth stand at least 0.30 from the lower lip's chamfer (now 0.188), and no lip lies directly on a comb.
 86. **Dome's clamp land over the rings (A-print-6):** accepted as it prints (the land lies one or two empty layers over the ring tops and comes out as fine steps); the test slice is the gate ("the underside is clean and flat enough for the nut's ring"). The hand-over's number is corrected (2,200 and 1,460 mm2 in the dome, 181 and 125 in the slice).
 87. **Lead's tools (A-print-8, accepted):** `fdm/supcheck.py` checks every file body by body (support nearer than 0.25 in plan, part or foot lying directly on a support, single-line walls untied over 40 mm, a tall part holding the bed on under 300 mm2 with no brim). `fdm/release.py` runs it on every file and stops on a fault.
+
+## Rulings, 2 December, 22:45 (after the follow-ups on the audits)
+
+88. **Accepted as delivered:** the dome at 32.1 h and 410 g with its web tied by radial ribs (web 98.35 cm3; ruling 8's 27.6 h is superseded; the test slice 177 min); the fit test at 1 h 11 min for the three pieces on one plate; the latch tongue with all 0.15 of fat on its bolt side (preload 0.50, strain pushed 0.858 %); the head cap's four pocket combs at 0.288 in plan (the tool's limit is 0.25). The dome's and the slice's web pieces are taken out by "twist a little along the ring, then pull straight out along the axis; do not rock".

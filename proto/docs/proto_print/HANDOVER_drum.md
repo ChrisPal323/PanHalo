@@ -3,7 +3,8 @@
 Module: `proto/cad/p1/fdm/pkg_drum.py`. Two commands (ruling 38; command 1 took 10 min with the lead's faster printcheck of 11:35, before that up to 50 min):
 `bash -c "ulimit -v 4500000; timeout 4500 python3 fdm/pkg_drum.py --nochecks"` (parts, files, pictures, printcheck, slicer), then
 `bash -c "ulimit -v 4500000; timeout 900 python3 fdm/pkg_drum.py --checksonly"` (the own check rows "D-...", appended to
-`fdm/out/drum_report.txt`). While iterating: `--only M-XXX`, `--fast` (no slicer).
+`fdm/out/drum_report.txt`). While iterating: `--only M-XXX`, `--fast` (no slicer). One part again with the slicer, the others'
+rows and report lines kept from the last run: `--only M-FW01 --keep --nochecks`, then command 2 (follow-up of 2 December).
 Corrected after the independent check (CHECK_drum.md) and the lead's rulings 28 to 32: the table "finding -> what was done" is at the end.
 
 ## Lower drum M-FW01: print position chosen on paper before modelling
@@ -34,7 +35,9 @@ under the deck inside the skirt.
   (5.5 deg or more from every column pocket, 10 deg from every boss). Each sector: concentric fins 0.5 thick at r 29.3, 30.5, 31.7, 34.1,
   36.4, 37.3, 38.1, 39.4, 40.7, 43.0, 45.3, 47.6, 49.9, 52.3, 53.5, 54.7, 55.85, 57.0, 58.1, 59.1 (pitch 0.8 under the land z 9.5, the
   sleeve's stop face), radial ties every 7.5 deg or closer and every 5 deg next to the feet (r 49.9-55.0), the ring r 2.25-2.95 under its
-  boss face (r 1.8-3.2), the rings in its column pocket (pitch 0.8 under the screw-head seat), and **its own grip tab** r 21.0-29.3, 1.2 thick, 5.0 tall in the open
+  boss face (r 1.8-3.2), the rings in its column pocket (pitch 0.8 under the screw-head seat; where a part wall stands beside a pocket ring under its top,
+  the ring gets a gap through its whole width: only at the 225 deg column, outer ring r 4.1-4.6, 166.5 to 178.0 deg about the
+  column's axis, beside the stop block's corner at r 54.2, 221 deg; ruling 87), and **its own grip tab** r 21.0-29.3, 1.2 thick, 5.0 tall in the open
   centre (nothing of the drum is over r 27.5). Between two sectors the cut is 0.6 wide and lies 1.5 deg before or after the sector line
   on alternate rings (no straight radial slot under the deck). Face carried per sector: 530 to 991 mm2 (plan area of the deck in the
   sector, an upper bound).
@@ -112,13 +115,19 @@ not cool).
    Step 59's first check (sleeve cannot be moved by hand) is done at once.
 4. Step 59: the ball plungers are screwed straight into the printed bosses (holes dia 3.6) as in BUILD.md; turn slowly, PLA cuts
    cleanly but warms if driven fast. Set them once (each re-setting turns the thread in the PLA again). The plunger's height is set on
-   the hub as BUILD.md 60-62 says; the boss face is 0.4 higher than in r4, so the plunger stands 0.4 further out of its boss.
-5. Step 63 instead: press each printed plug into the top of its plunger hole with no silicone.
+   the hub as BUILD.md 60-62 says, with one change to step 61 (ruling 74): turn it in a quarter turn at a time until the knock is
+   gone, then stop: do not turn on until it "turns hard" and give it no extra part-turn (in PLA that is where the thread strips).
+   The boss face is 0.4 higher than in r4, so the plunger stands 0.4 further out of its boss.
+5. Step 63 instead: press each printed plug into the top of its plunger hole with no silicone. A plug that is loose may be left
+   out (ruling 77).
 6. Step 64 instead: no column sleeves (M-S01 is part of the printed drum) and no silicone: in each of the four pockets an M3 x 8
-   low-head screw (#5b), 2.0 mm key, **turned until the head sits, then stop** (the head bears on PLA; ruling 31). Check these four
-   screws again the next day; if one has gone slack, until the head sits again (ruling 15).
+   low-head screw (#5b), 2.0 mm key: **turn it in until the head sits and the screw stops turning easily, then stop** (no extra
+   part-turn; the head bears on PLA; ruling 74). Check these four screws again the next day: if one has gone slack, until its head
+   sits again, then stop.
 7. Then press a printed cap (M-F05) into each pocket's mouth by thumb, ribs first, flush with the deck.
-8. Taking apart: caps out with a knife tip in the mouth chamfer, screws out, plugs out with a pick, plungers out, then the sleeve out
+8. Lift the finished lid by the head gently: the drum's wall above each of its three feet carries the lower lid, as the hub's lugs
+   do (ruling 77).
+9. Taking apart: caps out with a knife tip in the mouth chamfer, screws out, plugs out with a pick, plungers out, then the sleeve out
    by pushing on its flange edge through the inlet (not on the guard).
 
 ## Results of the last run (`python3 fdm/pkg_drum.py`, slicer on)
@@ -174,7 +183,7 @@ channels in the picture from below (not drawn separately).
 | C-drum-7 BREP one piece on the axis | MAJOR | `asm` with all pieces in place (ruling 28); `body` one piece in its own place | run_package self check (qty, asm) |
 | C-drum-8 drum on a 1.0 ring | MAJOR | Brim 5 mm (`settings`), assembly line to cut it off | parts.json settings |
 | C-drum-9 land on fins 1.6 apart | MINOR | Fins r 37.3 and 38.1 under the land (pitch 0.8) | printcheck ledges at z 9.2 |
-| C-drum-10 one eighth of a turn | MINOR | "Until the head sits, then stop" plus next-day check (rulings 15, 31) | assembly line 6 |
+| C-drum-10 one eighth of a turn | MINOR | "Until the head sits and the screw stops turning easily, then stop" plus next-day check (ruling 74, which replaces 15 and 31) | assembly line 6 |
 | C-drum-11 wall across layers | MINOR | Row added: 6.7 MPa, wall alone (est. load) | D-ST6 |
 | C-drum-12 rows that cannot fail | MINOR | D-CAP5, D-PL2, D-GD2 test their values; D-CAP4 rib and bore at the same z; D-CAP3 above the chamfer | rows in the report |
 | C-drum-13 sleeve ribs bite 1.0 | MINOR | Lead-in over the crush only: bite z 8.60 to 9.90 (1.3). Running the rib down to z 8.3 needs a flat underside that the slicer wants to support (tried: 116 mm of slicer support) | D-SL8 |

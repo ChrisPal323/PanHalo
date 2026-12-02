@@ -136,7 +136,8 @@ def part_plugs():
                    differs="PLA; pin core dia 3.2 (r4 3.4, no pin under dia 3 and 0.2 per side in the dia 3.6 hole) with crush ribs to dia 3.9; "
                            "no silicone under the head (the ribs hold it).",
                    notes="Printed head down; print the 3 plugs together with the 4 caps on one plate beside the pilot sleeve (alone a layer "
-                         "takes 2 s and does not cool). Pressed into the top of each plunger hole after the plungers are set; a pick under the head takes it out.")
+                         "takes 2 s and does not cool). Pressed into the top of each plunger hole after the plungers are set; a pick under the head takes it out. "
+                         "A plug that is loose may be left out (ruling 77).")
 
 
 # ================================================================================================ M-F01 inlet guard
@@ -586,10 +587,15 @@ def part_drum():
                           "sector). Then, in each of the three lug channels, grip the inner fin of the small piece that lies on the foot with flat "
                           "pliers and slide it inward out of the channel. Scrape any whisker off the pocket roofs." % (len(sols), nl),
                    settings=dict(brim=5),
-                   fasteners=[("92855A309 (BUILD 5b)", 4, "column screws, M3 x 8 low head, from below into the drum top's inserts"),
-                              ("85015A46 (BUILD 5i)", 3, "ball plungers, cut their thread in the dia 3.6 boss holes")],
+                   fasteners=[("92855A309 (BUILD 5b)", 4, "column screws, M3 x 8 low head, from below into the drum top's inserts: turn each in until the "
+                               "head sits and the screw stops turning easily, then stop (no extra part-turn; ruling 74)"),
+                              ("85015A46 (BUILD 5i)", 3, "ball plungers, cut their thread in the dia 3.6 boss holes; set as BUILD.md 60-62 but turned in "
+                               "only until the knock is gone, then stop (no turning on until it turns hard, no extra part-turn; ruling 74)")],
                    notes="Supports OFF in the slicer: the web is in the file (%d pieces). Brim 5 mm on the outside (the skirt stands on a ring "
-                         "1.0 wide); after printing take the brim off the seen edge with a blade." % len(sols))
+                         "1.0 wide); after printing take the brim off the seen edge with a blade. Column screws: until the head sits and the screw "
+                         "stops turning easily, then stop; next day, if one has gone slack, until its head sits again, then stop (ruling 74). "
+                         "Lift the finished lid by the head gently: the drum's wall above each of its three feet carries the lower lid, as the "
+                         "hub's lugs do (ruling 77)." % len(sols))
 
 
 # ================================================================================================ check rows

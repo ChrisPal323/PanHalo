@@ -129,6 +129,25 @@ to 52 carried out).
 - Pictures looked at: `fdm/out/png/M-K01_basket.png`, `M-C10_filter-frame.png`, `M-C01_cartridge-cap.png` (the ear supports
   show as small orange combs under the ears), `M-C02_nozzle-ring.png`, `M-C11_top-grid.png`. No picture from below was made.
 
+## Follow-up of 2 December, second (rulings 82 to 84; AUDIT_print.md A-print-2 to A-print-5)
+
+- M-C10 frame (ruling 82, A-print-2): four one-layer bed ears, 0.2 thick, dia 16, centred on both ends of each finger tab on its mid
+  radius r 68.2, 0.03 off the tab (bodies of their own; the slicer joins them as a brim): 170.5 mm2 each. Bed hold 151.6 -> 834 mm2
+  (FRM-07; supcheck 834). `settings` brim 5. `notes`: clean bed, glue stick. `remove`: turn it over, cut the four ears and the brim
+  off the tabs' ends with a knife, blade flat on the tab's end face, then the 18 support pieces. 22 support bodies in the STL (18 + 4 ears).
+- M-C10 ring supports (A): cut 0.3 clear of the ears in the first two layers only (print z 0 to 0.4); above they stand on-gap over
+  the ears, as the drum top's web (ruling 68). Each piece still one body with its tab.
+- M-C10 spoke supports (B, ruling 82, A-print-4): fin ends at r 64.05 (was 64.2): plan gap to the web wall 0.296 in the fins' top
+  layer (print z 14.0 to 14.2; was 0.146) and 0.333 below it (was 0.188) (supcheck; row FRM-08 measures print z 4.6 to 14.3).
+- M-C01 cap (ruling 83, A-print-5): the three ear supports' foot strips start at print z 14.6 (were 14.5), one full empty layer
+  (14.4 to 14.6) over the layer that holds the cap's top face (14.3); foot 14.6 to 15.0, fins 15.0 to 15.6, seat 15.8: one empty layer
+  (rows CAP-E01, CAP-E02; supcheck: foot on the part 0 mm2, part on the pieces 0 mm2, plan gap 0.603).
+- M-K01 basket (ruling 84, A-print-3): `remove` and assembly line 2: "lift the basket off the bed, turn it over, and pull each piece
+  straight away from the flange by its tab (straight up out of the turned-over basket, not outward)". No geometry change.
+- New rows: FRM-07 (bed hold), FRM-08 (support plan gap at the web wall), CAP-E01, CAP-E02.
+- `fdm/supcheck.py` on the three files: frame (`--brim 5`) ok, 23 bodies, bed hold 834 mm2; cap ok, 19 bodies, smallest plan gap
+  0.278 (inner pieces at the bed, unchanged); basket ok, 13 bodies, 0.595.
+
 ## Follow-up of 2 December (rulings 61 to 64)
 
 - M-C11 top grid (ruling 61): one crush rib on the counter-clockwise flank of each of its three tabs, 0.8 wide (r 32.2 to 33.0),
