@@ -165,8 +165,85 @@ def override_done():
         _OVR[0] = True
 
 
-# ================================================================================================ M-FW02 wheel (absorbs M-FW03, M-FW05)
+# ================================================================================================ M-FW02 wheel + M-FW02b shroud (ruling 53)
+SEAM_Z = 14.6          # the shroud's inner face (flat, r 29.6 to 40) = the blades' feet: the seam between the two pieces
+TEN_R = (31.5, 38.5)   # tenon on each blade's foot, along the blade between these radii (shoulders of the blade foot left at both ends)
+TEN_TIP = 13.4         # tenon tip z: 0.6 under the pocket floor
+POCKET_Z = 14.0        # floor of the staking pocket in the shroud's outer face (print z 0.6 from the shroud's bed face)
+SLOT_GAP = 0.20        # slot = tenon grown 0.20 a side (locating); three crush ribs per slot take it to 0.15 into the tenon
+POCKET_GROW = 0.60     # pocket = tenon grown 0.60 a side: room for the melted tip
+CSK_D = 4.4            # cup screws' countersinks dia 4.4, 90 deg (as the hat's motor screws, r4 C-5): the M2 heads centre on the cone
+
+
+def _poly_solid(poly, z0, z1):
+    pts = list(poly.simplify(0.01).exterior.coords)[:-1]
+    w = cq.Wire.makePolygon([V(x, y, z0) for x, y in pts], close=True)
+    return cq.Solid.extrudeLinear(w, [], V(0, 0, z1 - z0))
+
+
+def blade_angles():
+    w = P["wheel"]
+    return [i * 360.0 / w["blades"] + 5.0 for i in range(w["blades"])]
+
+
+def tenon_poly():
+    """Plan outline of one tenon (blade at angle 0): the blade's lower outline between TEN_R."""
+    import puck_fan
+    from shapely.geometry import Point, Polygon
+    w = P["wheel"]
+    from params import P as PP
+    bl = Polygon(puck_fan._blade_outline(w["beta"][1], r_from=PP["up14"]["blade_start_r"]))
+    ann = Point(0, 0).buffer(TEN_R[1], 256).difference(Point(0, 0).buffer(TEN_R[0], 256))
+    return bl.intersection(ann)
+
+
+def rib_polys(step):
+    """Footprints of the three crush ribs of one slot (blade at angle 0) reaching `step` in from the slot's nominal wall (tenon
+    + SLOT_GAP): two on one flank of the blade (at 30 % and 70 % of the tenon), one on the other (at 50 %)."""
+    from math import atan2
+    from shapely.geometry import Point
+    t = tenon_poly()
+    band = t.buffer(SLOT_GAP, join_style=2).difference(t.buffer(SLOT_GAP - step, join_style=2))
+    pts = []
+    for x, y in list(t.exterior.coords)[:-1]:
+        r = sqrt(x * x + y * y)
+        if TEN_R[0] + 0.6 < r < TEN_R[1] - 0.6:
+            pts.append((r, atan2(y, x), x, y))
+    fl = {1: [], -1: []}
+    for r, th, x, y in pts:
+        near = [q[1] for q in pts if abs(q[0] - r) < 0.3]
+        fl[1 if th > 0.5 * (min(near) + max(near)) else -1].append((r, x, y))
+    out = []
+    for side, fr in ((1, (0.30, 0.70)), (-1, (0.50,))):
+        for f in fr:
+            rr = TEN_R[0] + f * (TEN_R[1] - TEN_R[0])
+            r_, x, y = min(fl[side], key=lambda q: abs(q[0] - rr))
+            out.append(band.intersection(Point(x, y).buffer(0.45 + SLOT_GAP, 64)))
+    return out
+
+
+def shroud_body():
+    """M-FW02b: the r4 shroud ring (lip and bellmouth trim as r4), its inner face flat at z 14.6, with a slot for each blade's
+    tenon (three crush ribs) and a staking pocket in its outer face."""
+    import puck_fan
+    w = P["wheel"]
+    body = puck_fan.shroud_profile().revolve()
+    body = body.fuse(ring(w["lip_r"][0], w["r"], w["lip_z"][1] - 0.4, SEAM_Z)).intersect(cylinder(w["r"] + 1, 0.0, SEAM_Z))
+    t = tenon_poly()
+    slot0 = _poly_solid(t.buffer(SLOT_GAP, join_style=1), POCKET_Z - 0.01, SEAM_Z + 0.1)
+    pocket0 = _poly_solid(t.buffer(POCKET_GROW, join_style=1), 12.0, POCKET_Z)
+    full = [_poly_solid(q, POCKET_Z - 0.02, SEAM_Z - 0.4) for q in rib_polys(SLOT_GAP + CRUSH)]        # full size over print z 0.2 to 0.6
+    lead = [_poly_solid(q, SEAM_Z - 0.4, SEAM_Z - 0.2) for q in rib_polys(SLOT_GAP + CRUSH - 0.12)]     # lead-in: one layer 0.12 back; the entry layer has none
+    cut0 = slot0
+    for r_ in full + lead:
+        cut0 = cut0.cut(r_)
+    cut0 = cut0.fuse(pocket0)
+    cuts = [cut0.rotate(O, Z, a) for a in blade_angles()]
+    return cut_all(body, cuts)
+
+
 def wheel_body():
+    """M-FW02: back plate, hub, cup (r4 M-FW03 absorbed) and the eleven blades, each blade's foot with a tenon; no shroud."""
     import puck_fan
     w = P["wheel"]
     wa, _ = puck_fan.build_wheel(w["blades"], w["beta"][1])
@@ -174,72 +251,34 @@ def wheel_body():
     c = P["cup"]
     body = wa.fuse(cup)
     adds = [ring(c["r_in"] + 0.05, w["back_r"][0] + 0.1, w["hub_ring"][1][0], WHEEL_BED + 0.1)]    # hub disc r 14 to 19.6 solid (fills notches, clamp)
-    # blades behind the lip run in to the lip's inner face (r 29.6), joined to the blades over the eye: each shroud bay is closed
     bl_lo = cq.Wire.makePolygon([V(x, y, 13.0) for x, y in puck_fan._blade_outline(w["beta"][1])], close=True)
-    core = cq.Solid.extrudeLinear(bl_lo, [], V(0, 0, 5.0)).intersect(ring(w["lip_r"][0] + 0.05, w["lip_r"][1] + 0.5, w["lip_z"][1] - 0.2, 17.6))
-    adds += [core.rotate(O, Z, i * 360.0 / w["blades"] + 5.0) for i in range(w["blades"])]
-    adds += gussets()
-    adds.append(ring(w["lip_r"][0] + 0.3, w["r"], w["lip_z"][1] - 0.3, w["tip_shroud_z"][1]))
-    adds.append(ring(w["back_r"][0] - 0.1, w["r"], WHEEL_BED - 1.0, w["back_z"][0] + 0.05))     # back plate 1.0 (inner face z 23.0, on the grid)   # shroud's inner face flat at z 14.6 (r4 a 0.2 cone)
+    core = cq.Solid.extrudeLinear(bl_lo, [], V(0, 0, 5.0)).intersect(ring(w["lip_r"][0] + 0.05, w["lip_r"][1] + 0.5, SEAM_Z - 0.2, 17.6))
+    adds += [core.rotate(O, Z, a) for a in blade_angles()]                                        # blades behind the lip run in to the lip's inner face
+    adds.append(ring(w["back_r"][0] - 0.1, w["r"], WHEEL_BED - 1.0, w["back_z"][0] + 0.05))     # back plate 1.0 (inner face z 23.0, on the grid)
     body = fuse_all(body, adds)
     cuts = [box(-50, 50, -50, 50, WHEEL_BED, 30.0)]                                             # back plate top at the bed face z 24.0
+    cuts.append(ring(20.0, 45.0, 0.0, SEAM_Z))                                                  # the shroud is the other piece
     cuts.append(cylinder(c["r_in"], c["floor"][1] - 0.01, WHEEL_BED + 1.0))                     # the cup's inside to the top
     cuts.append(cylinder(c["recess"][0] / 2, RECESS_Z, c["floor"][1] + 0.1))                     # recess 0.4 deep (grid)
     cuts.append(cylinder(BORE_D / 2, c["floor"][0] - 0.1, c["floor"][1] + 0.1))
+    for x in (-c["bell_screws"] / 2, c["bell_screws"] / 2):                                    # countersinks dia 4.4 x 90 deg (C-top-4)
+        cuts.append(cq.Solid.makeCone(CSK_D / 2 + 0.01, 0.01, CSK_D / 2, V(x, 0, c["floor"][0] - 0.01), Z))
     body = cut_all(body, cuts)
+    ten = _poly_solid(tenon_poly(), TEN_TIP, SEAM_Z + 0.05)
+    body = fuse_all(body, [ten.rotate(O, Z, a) for a in blade_angles()])
     return body
 
 
-GUSSET = (2.0, 0)       # (not used: a full web carries each shroud bay; the gussets alone left the bay's rim edges free)
-
-
-def gussets():
-    """45 deg gussets along each blade where it meets the shroud (in print the shroud is the ceiling): the bay between two blades
-    is then 10 mm or less across. Four stacked slabs of the blade outline grown 2.0, 1.5, 1.0, 0.5."""
-    import puck_fan
-    from shapely.geometry import Polygon
-    w = P["wheel"]
-    pts = puck_fan._blade_outline(w["beta"][1])
-    poly = Polygon(pts)
-    g, n = GUSSET
-    keep = ring(w["lip_r"][0] + 0.05, w["r"] - 0.05, 12.0, 20.0)
-    zf = w["tip_shroud_z"][1]                  # 14.6 (shroud's inner face at the tip; 14.4 at the lip)
-    out = []
-    for k in range(n):
-        off = g - 0.5 * k
-        z0, z1 = (w["lip_z"][1] - 0.2) if k == 0 else zf + 0.5 * k, zf + 0.5 * (k + 1)
-        q = poly.buffer(off, join_style=1).simplify(0.02)
-        wire = cq.Wire.makePolygon([V(x, y, z0) for x, y in list(q.exterior.coords)[:-1]], close=True)
-        s = cq.Solid.extrudeLinear(wire, [], V(0, 0, z1 - z0)).intersect(keep)
-        out += [s.rotate(O, Z, i * 360.0 / w["blades"] + 5.0) for i in range(w["blades"])]
-    return out
-
-
-def bay_webs(tz):
-    """A web in each of the eleven bays between the blades, under the shroud (in print the shroud is the ceiling and each bay's rim
-    is a free edge): it stands on the back plate's inner face with one empty layer (ruling 14) on a foot strip, fins 0.5 at 2.5,
-    toothed tops one layer under the shroud; it keeps 0.3 from the blades."""
-    import puck_fan
-    from shapely.geometry import Polygon
-    w = P["wheel"]
-    plate = 1.0                                  # back plate's inner face in print (z 23.0)
-    roof = tz - w["tip_shroud_z"][1]             # shroud's inner face in print (9.4, flat)
-    z0, z1 = plate + LAYER, roof - LAYER
-    q = Polygon(puck_fan._blade_outline(w["beta"][1])).buffer(0.3, join_style=1).simplify(0.02)
-    pts = list(q.exterior.coords)[:-1]
-    out = []
-    for i in range(w["blades"]):
-        a = i * 360.0 / w["blades"] + 5.0
-        wire = cq.Wire.makePolygon([V(x, y, -1) for x, y in pts], close=True)
-        bl = cq.Solid.extrudeLinear(wire, [], V(0, 0, 30)).rotate(O, Z, a)
-        out.append(bl.mirror("XZ"))              # the print turn (x 180) mirrors y
-    env = cut_all(ring(w["lip_r"][0] + 0.3, w["r"] - 0.3, z0, z1), out)
-    plain = ring(0.0, w["lip_r"][0] + 1.5, -5, 40).fuse(ring(w["r"] - 1.5, 50.0, -5, 40))
-    web = grid_web(env.translate(V(0, 0, -z0)), 2.5, 2.5, (-42, 42), (-42, 42), ang=7.0, plain=plain).translate(V(0, 0, z0))
-    foot = env.intersect(box(-50, 50, -50, 50, z0, z0 + 0.6))
-    edge = env.intersect(ring(w["r"] - 0.8, w["r"] - 0.3, -5, 40)).fuse(env.intersect(ring(w["lip_r"][0] + 0.3, w["lip_r"][0] + 0.8, -5, 40)))
-    sols = solids_of(fuse_all(web, [foot, edge]))
-    return sols
+def part_shroud():
+    override_done()
+    body = shroud_body()
+    pb, ops = place(body, [("x", 180)], centre=False)
+    return FdmPart("M-FW02b", "fan-shroud", 1, body, pb, ops, supports=[], replaces=["M-FW02"],
+                   differs="The wheel's shroud ring printed as its own piece (ruling 53: as one piece it needs a support web in every bay that "
+                           "cannot be pulled out). Pressed onto the eleven blade tenons (three crush ribs a slot) and staked with the soldering iron; "
+                           "inner face flat at z 14.6 (r4 a 0.2 cone).",
+                   notes="Inner face (the flat one) on the bed. Press it onto the wheel's tenons, then melt each tenon's tip into its pocket "
+                         "with the soldering iron: nothing may stand above the shroud's outer face.")
 
 
 def part_wheel():
@@ -254,16 +293,17 @@ def part_wheel():
     web = grid_web(env, 2.5, 1.5, (-14, 14), (-14, 14), plain=cylinder(6.5, -5.0, 40.0))
     bar = box(-9.0, 9.0, -0.6, 0.6, 0.0, 3.0).intersect(env)
     rr = c["recess"][0] / 2
-    web = fuse_all(web, [bar, ring(rr + 0.3, rr + 0.8, 0.0, seat - 0.2), ring(rr - 0.8, rr - 0.3, 0.0, rec - 0.2)])   # whole ring fins at the recess edge
+    n, hd, pcd = c["vent"]
+    vr = [ring(hd / 2 + 0.3, hd / 2 + 0.8, 0.0, seat - 0.2).translate(V(*polar_xy(pcd / 2, 30.0 + 60.0 * i), 0)).mirror("XZ") for i in range(n)]   # C-top-1: whole ring fin round each vent
+    web = fuse_all(web, [bar, ring(rr + 0.3, rr + 0.8, 0.0, seat - 0.2), ring(rr - 0.8, rr - 0.3, 0.0, rec - 0.2)] + vr)
     sups = solids_of(web)
-    sups += bay_webs(tz)
     return FdmPart("M-FW02", "fan-wheel", 1, body, pb, ops, supports=sups, replaces=["M-FW02", "M-FW03", "M-FW05"],
-                   differs="One printed piece: wheel, hub and cup (the r4 cup M-FW03 and clamp ring M-FW05 are absorbed: M2 threads in a 1.5 flange "
-                           "and a pressed dia 1.5 bore are not sound in PLA). Back plate z 23.0 to 24.0 (r4 23.1 to 24.1); a web in each bay carries the shroud, "
-                           "blades run in to the lip; bore dia 2.1, the two countersunk M2 screws centre it.",
-                   remove="Pull the small web out of the cup by its middle bar with flat pliers; then pull each of the eleven bay webs out of the wheel's rim, between the blades, with flat pliers (it may come out in two or three bits).",
+                   differs="Wheel without its shroud (ruling 53: the shroud is M-FW02b, pressed on and staked); hub and cup in one (the r4 cup M-FW03 and "
+                           "clamp ring M-FW05 are absorbed: M2 threads in a 1.5 flange and a pressed dia 1.5 bore are not sound in PLA). Back plate "
+                           "z 23.0 to 24.0 (r4 23.1 to 24.1); a tenon on each blade's foot; bore dia 2.1, the two M2 heads centre the wheel in dia 4.4 countersinks.",
+                   remove="Pull the small web out of the cup by its middle bar with flat pliers (it drops out towards the back plate).",
                    fasteners=[("BP-59 M2 x 3 countersunk (BUILD.md)", 2, "through the cup floor into the motor's bell face")],
-                   notes="Spins at several thousand rpm: print with the standard settings, check it runs true before the lid is closed; "
+                   notes="Spins at several thousand rpm: check it runs true before the lid is closed; "
                          "ten minutes at the highest speed at most (PLA near the motor).")
 
 
@@ -274,19 +314,34 @@ def main(argv):
         only = set(argv[argv.index("--only") + 1].split(","))
     fast = "--fast" in argv
     override_done()
-    makers = [("M-T02", part_hat), ("M-FW02", part_wheel), ("M-T01", part_top)]
-    parts = [mk() for pn, mk in makers if only is None or pn in only]
+    makers = [("M-T02", part_hat), ("M-FW02b", part_shroud), ("M-FW02", part_wheel), ("M-T01", part_top)]
     rc = 0
-    if "--checksonly" not in argv:
+    if "--checksonly" in argv:                              # C-top-2: the rows on the solids the last run wrote (fdm/out/brep), no rebuild
+        bodies = {pn: cq.Shape.importBrep(os.path.join(OUT, "brep", key + ".brep")) for pn, key in BREPS.items()}
+    else:
+        parts = [mk() for pn, mk in makers if only is None or pn in only]
+        if "--below" in argv:                               # extra pictures from below (supports that hide in the print picture)
+            import renders_simple as Rs
+            os.makedirs(os.path.join(OUT, "png", "top"), exist_ok=True)
+            for p in parts:
+                its = [(p.print_body, (0.62, 0.64, 0.66, 1.0))] + [(s_, (0.95, 0.55, 0.10, 1.0)) for s_ in p.supports]
+                Rs.draw(its, os.path.join(OUT, "png", "top", p.key + "_below.png"), -40, -55, "%s %s from below, print position (orange = designed support)" % (p.pn, p.name),
+                        tol=0.03, ang=0.1, light_from=[0.3, -0.4, -0.85])
+            return 0
         rc = run_package("top", parts, slicer=not fast)
-    if "--nochecks" not in argv and "--checksonly" in argv or (only is None and "--nochecks" not in argv):
-        R = checks(parts)
-        bad = sum(1 for r in R.rows if " FAILED " in r[:18])
-        txt = "\n".join(["", "own check rows (package top, measured on the solids)"] + R.rows + ["own check rows: %d rows, %d FAILED" % (len(R.rows), bad)])
-        open(os.path.join(OUT, "top_report.txt"), "a").write(txt + "\n")
-        print(txt)
-        rc = rc or (1 if bad else 0)
-    return rc
+        if "--nochecks" in argv or only is not None:
+            return rc
+        bodies = {p.pn: p.body for p in parts}
+    R = checks(bodies)
+    bad = sum(1 for r in R.rows if " FAILED " in r[:18])
+    txt = "\n".join(["", "own check rows (package top, measured on the solids)"] + R.rows + ["own check rows: %d rows, %d FAILED" % (len(R.rows), bad)])
+    open(os.path.join(OUT, "top_report.txt"), "a").write(txt + "\n")
+    open(os.path.join(OUT, "top_checks.txt"), "w").write(txt + "\n")
+    print(txt)
+    return rc or (1 if bad else 0)
+
+
+BREPS = {"M-T02": "M-T02_hat", "M-FW02b": "M-FW02b_fan-shroud", "M-FW02": "M-FW02_fan-wheel", "M-T01": "M-T01_drum-top"}
 
 
 # ================================================================================================ M-T01 drum top
@@ -411,7 +466,7 @@ class Rows:
         return ok
 
 
-def checks(parts):
+def checks(by):
     """Fits, clearances, motion (wheel turned in steps), PLA stress: measured on the solids (assembled frame)."""
     import puck_fan
     import boards
@@ -419,10 +474,12 @@ def checks(parts):
     from bought import motor as BM
     from bought import fasteners as F  # noqa: F401
     R = Rows()
-    by = {p.pn: p.body for p in parts}
     hat = by.get("M-T02") or hat_body()
     wheel = by.get("M-FW02") or wheel_body()
     top = by.get("M-T01") or top_body()
+    shroud = by.get("M-FW02b") or shroud_body()
+    wheel_only = wheel
+    wheel = compound([wheel_only, shroud])                  # the fan as assembled: wheel + shroud (staked)
     zs = puck_fan.seat_z(0.0)
     mot = BM.motor("BP-50", worst=True).translate(V(0, 0, zs))
     board = boards.fan_board_envelope()
@@ -445,8 +502,9 @@ def checks(parts):
     R.add("T-F06", "fan board (envelope, underside parts included) to the drum top: least distance", db, "0.20 or more", db >= 0.19)
     dbh = min_distance(board, hat.cut(cylinder(4.0, 30.0, 31.0, *polar_xy(21.0, 15.0))).cut(cylinder(4.0, 30.0, 31.0, *polar_xy(21.0, 135.0))).cut(cylinder(4.0, 30.0, 31.0, *polar_xy(21.0, 255.0))))
     R.add("T-F07", "fan board to the hat away from the three posts (boss top under the copper, no pad)", dbh, "0.20 or more", dbh >= 0.19)
-    pt = probe_z(hat, 21.0, 15.0, 20.0, 40.0)
-    R.add("T-F08", "hat post top z (fan board seat)", pt[-1][1] if pt else -1, "%.2f" % POST_TOP, bool(pt) and abs(pt[-1][1] - POST_TOP) < 0.02)
+    n_, pd_, pr_, pang_, ptop_, _ = P["hat_posts"]
+    pt = probe_z(hat, pr_ + RULES["hole_M3_form"] / 2 + 0.45, pang_[0], 20.0, 40.0)            # C-top-8: beside the dia 2.7 hole, in the post's wall
+    R.add("T-F08", "hat post top z (fan board seat), probed 0.45 beside the post's hole", pt[-1][1] if pt else -1, "%.2f" % POST_TOP, bool(pt) and abs(pt[-1][1] - POST_TOP) < 0.02)
     # ---- motor
     om = common_volume(mot, hat)
     R.add("T-M01", "motor (worst bell dia 26.6, stub 4.2) against the hat: overlap", om, "0.00", om < 0.01)
@@ -471,7 +529,7 @@ def checks(parts):
     R.add("T-W01", "wheel to the drum top, least distance over 4 steps of a quarter blade pitch", dmin["drum top"], "1.00 or more (r4 1.46)", dmin["drum top"] >= 1.0)
     R.add("T-W02", "wheel to the hat, least distance over 4 steps", dmin["hat"], "1.00 or more", dmin["hat"] >= 1.0)
     if ld is not None:
-        R.add("T-W03", "wheel to the PRINTED lower drum M-FW01 (fdm/out/brep), least distance over 4 steps", dmin["lower drum"], "0.60 or more (spins; both parts +-0.15)", dmin["lower drum"] >= 0.6)
+        R.add("T-W03", "wheel + shroud (tenon tips not yet staked) to the PRINTED lower drum M-FW01 (fdm/out/brep), least over 4 steps", dmin["lower drum"], "0.60 or more (spins; both parts +-0.15)", dmin["lower drum"] >= 0.6)
     else:
         R.add("T-W03", "wheel to the printed lower drum: brep not found", -1.0, "measured", False)
     # air path: open area of the wheel's exit (cylinder r 39.5) against r4
@@ -510,8 +568,56 @@ def checks(parts):
     R.add("T-S03", "torque 0.05 Nm (est., motor at full load) through 2 countersunk M2 heads at r 2.5 on 0.8 of PLA (bearing on the cone)", tau, "20 MPa", tau <= 20)
     eps = CRUSH / 25.9
     R.add("T-S04", "crush ribs: 0.15 into the flange r 25.9; if the ribs did not crush, hoop strain of the opening (upper bound)", eps * 100.0, "rib class 0.15 (crushes); 1.8 % once", eps <= 0.018, "% strain")
-    R.add("T-S05", "fan board M3 x 5 self-cut in dia 2.7 posts: wall round the hole / engaged length", "%.2f / %.1f" % ((6.5 - 2.7) / 2, POST_TOP - 27.0), "1.35 / 6 where the stack allows (post + flange 5.0)", (6.5 - 2.7) / 2 >= 1.35)
+    pr_iv = probe_r(hat, 29.0, pang_[0], pr_ - 6.0, pr_ + 6.0)                            # C-top-8: measured on the solid, not from parameters
+    hole_iv = [iv for iv in pr_iv if iv[0] > pr_ - 0.5]
+    wall = (hole_iv[0][1] - hole_iv[0][0]) if hole_iv else -1.0
+    eng = (pt[-1][1] - pt[0][0]) if pt else -1.0
+    R.add("T-S05", "fan board M3 x 5 self-cut in the dia 2.7 posts: wall outside the hole (radial, z 29) / post + flange height the hole runs through",
+          "%.2f / %.2f" % (wall, eng), "1.35 / screw engages 3.5 (M3 x 5 through board 1.0 and washer 0.5)", wall >= 1.35 and eng >= 3.5)
+    # ---- the two-piece wheel (ruling 53): tenons, slots, crush ribs, staking
+    ov = common_volume(wheel_only, shroud)
+    R.add("T-T01", "wheel against the shroud, pressed home: overlap (only the 33 crush ribs, 0.15 into the tenons)", ov, "< 2.5 mm3 (ribs only)", 0.3 < ov < 2.5)
+    ribs_all = []
+    for a in blade_angles():
+        for q in rib_polys(SLOT_GAP + CRUSH):
+            ribs_all.append(_poly_solid(q.buffer(0.15), POCKET_Z - 0.1, SEAM_Z + 0.1).rotate(O, Z, a))
+    sh_noribs = shroud.cut(fuse_all(ribs_all[0], ribs_all[1:]))
+    dten = min_distance(wheel_only.intersect(ring(TEN_R[0] - 1, TEN_R[1] + 1, POCKET_Z - 0.6, SEAM_Z - 0.05)), sh_noribs)
+    R.add("T-T02", "tenon to the slot wall away from the ribs (nominal; slot = tenon + 0.20 a side)", dten, "0.20 (locating)", abs(dten - SLOT_GAP) < 0.03)
+    tz = wheel_only.BoundingBox().zmin
+    R.add("T-T03", "tenon tip z before staking (pocket floor %.1f: tip 0.6 proud of the floor, ruling 53)" % POCKET_Z, tz, "%.2f" % (POCKET_Z - 0.6), abs(tz - (POCKET_Z - 0.6)) < 0.02)
+    blank = puck_fan_shroud_blank()
+    tip_v = wheel_only.intersect(ring(20.0, 45.0, 10.0, POCKET_Z)).Volume() / len(blade_angles())
+    pocket_v = (blank.intersect(ring(20.0, 45.0, 10.0, POCKET_Z)).Volume() - shroud.intersect(ring(20.0, 45.0, 10.0, POCKET_Z)).Volume()) / len(blade_angles())
+    R.add("T-T04", "staking: tenon tip volume under the pocket floor / pocket and slot volume under the shroud's outer face, per tenon", "%.2f / %.2f mm3" % (tip_v, pocket_v),
+          "tip <= pocket: nothing proud after staking", tip_v <= pocket_v)
+    shear_a = tenon_poly().area
+    om = 8000 * 2 * math.pi / 60.0
+    m_sh = shroud.Volume() * 1.24e-6                                   # kg
+    f_ax = 150.0 * math.pi * (0.040 ** 2 - 0.0296 ** 2) + m_sh * 9.81 * 3   # fan pressure 150 Pa (est.) on the shroud + 3 g shocks
+    tau_t = f_ax / (len(blade_angles()) * shear_a)
+    R.add("T-T05", "tenons: axial load on the shroud (150 Pa on its face + 3 x its weight, est.) / 11 tenon sections %.1f mm2 (tension across the layers)" % shear_a, tau_t, "8 MPa across layers", tau_t <= 8, "N/mm2 = MPa")
+    hoop_s = 1240.0 * om ** 2 * 0.040 ** 2 / 1e6
+    R.add("T-T06", "shroud alone at 8000 rpm: hoop stress rho w^2 r^2 at r 40 (it carries its own spin; the tenons only locate it)", hoop_s, "20 MPa in plane", hoop_s <= 20)
+    bal = max(abs(c_) for c_ in (shroud.Center().x, shroud.Center().y, wheel_only.Center().x, wheel_only.Center().y))
+    R.add("T-T07", "balance by symmetry: centre of mass of wheel and shroud off the axis (largest of x, y; the model)", bal, "0.01 or less", bal <= 0.01)
+    # ---- cup screws centre the wheel (C-top-4)
+    c = P["cup"]
+    csk = []
+    for zz in (c["floor"][0] + 0.05, c["floor"][0] + 0.45):
+        iv = probe_r(wheel_only, zz, 0.0, c["bell_screws"] / 2, 8.0)
+        csk.append(iv[0][0] - c["bell_screws"] / 2 if iv else -1)
+    R.add("T-M06", "cup screw countersink: radius from the screw axis at 0.05 / 0.45 above the floor's face (90 deg cone dia 4.4: the M2 head dia 3.8 seats on the cone)",
+          "%.2f / %.2f" % tuple(csk), "2.15 / 1.75", abs(csk[0] - 2.15) < 0.05 and abs(csk[1] - 1.75) < 0.05)
     return R
+
+
+def puck_fan_shroud_blank():
+    """The shroud as printed but without slots and pockets (for the staking volume row)."""
+    import puck_fan
+    w = P["wheel"]
+    body = puck_fan.shroud_profile().revolve()
+    return body.fuse(ring(w["lip_r"][0], w["r"], w["lip_z"][1] - 0.4, SEAM_Z)).intersect(cylinder(w["r"] + 1, 0.0, SEAM_Z))
 
 
 def probe_r_xy(shape, cx, cy, z):

@@ -1,60 +1,5 @@
 [
  {
-  "pn": "M-T02",
-  "name": "hat",
-  "qty": 1,
-  "stl": "fdm/out/stl/M-T02_hat.stl",
-  "brep": "fdm/out/brep/M-T02_hat.brep",
-  "ops": [
-   [
-    "t",
-    0.0,
-    0.0,
-    -25.5
-   ]
-  ],
-  "size": [
-   51.7,
-   51.8,
-   5.0
-  ],
-  "volume_cm3": 3.82,
-  "supports": 1,
-  "support_cm3": 0.88,
-  "replaces": [
-   "M-T02"
-  ],
-  "differs": "PLA, flange down on the bed; motor screw passes dia 2.5, the fan board's three M3 x 5 cut their thread in dia 2.7 holes through the posts; post tops 30.5 (r4 30.6, on the 0.2 grid); no thermal pad (the board's copper is 0.25 over the boss).",
-  "remove": "Push the web out of the motor pocket by pressing the round tab in the centre hole from the top.",
-  "settings": {},
-  "fasteners": [
-   [
-    "BP-59 M2 x 4 countersunk (BUILD.md)",
-    4,
-    "motor to the hat, heads flush in the countersinks"
-   ],
-   [
-    "BP-16 92095A177 M3 x 5 + washer 93475A210",
-    3,
-    "fan board onto the posts: they cut their thread in dia 2.7"
-   ]
-  ],
-  "notes": "PLA softens at 55 C: ten minutes at the highest fan speed at most, then let the motor cool. Fan board screws: until the head sits, then one eighth of a turn; motor screws: until the head sits, then stop.",
-  "ok": true,
-  "faults": [],
-  "minutes": 36,
-  "filament_g": 6.32,
-  "slicer_support_mm": 226.7,
-  "bridge_line_max": 1.9,
-  "on_bed_mm2": 1808.1,
-  "worst_bridge": 1.54,
-  "worst_ledge": 0.3,
-  "on_gap_mm2": 274.7,
-  "thin_mm2": 10.3,
-  "fused_mm2": 37.99,
-  "bodies": 2
- },
- {
   "pn": "M-FW02",
   "name": "fan-wheel",
   "qty": 1,
@@ -73,20 +18,20 @@
    ]
   ],
   "size": [
-   80.2,
-   80.2,
-   10.7
+   80.0,
+   80.0,
+   10.6
   ],
-  "volume_cm3": 12.13,
-  "supports": 12,
-  "support_cm3": 9.04,
+  "volume_cm3": 9.84,
+  "supports": 1,
+  "support_cm3": 2.75,
   "replaces": [
    "M-FW02",
    "M-FW03",
    "M-FW05"
   ],
-  "differs": "One printed piece: wheel, hub and cup (the r4 cup M-FW03 and clamp ring M-FW05 are absorbed: M2 threads in a 1.5 flange and a pressed dia 1.5 bore are not sound in PLA). Back plate z 23.0 to 24.0 (r4 23.1 to 24.1); a web in each bay carries the shroud, blades run in to the lip; bore dia 2.1, the two countersunk M2 screws centre it.",
-  "remove": "Pull the small web out of the cup by its middle bar with flat pliers; then pull each of the eleven bay webs out of the wheel's rim, between the blades, with flat pliers (it may come out in two or three bits).",
+  "differs": "Wheel without its shroud (ruling 53: the shroud is M-FW02b, pressed on and staked); hub and cup in one (the r4 cup M-FW03 and clamp ring M-FW05 are absorbed: M2 threads in a 1.5 flange and a pressed dia 1.5 bore are not sound in PLA). Back plate z 23.0 to 24.0 (r4 23.1 to 24.1); a tenon on each blade's foot; bore dia 2.1, the two M2 heads centre the wheel in dia 4.4 countersinks.",
+  "remove": "Pull the small web out of the cup by its middle bar with flat pliers (it drops out towards the back plate).",
   "settings": {},
   "fasteners": [
    [
@@ -95,75 +40,19 @@
     "through the cup floor into the motor's bell face"
    ]
   ],
-  "notes": "Spins at several thousand rpm: print with the standard settings, check it runs true before the lid is closed; ten minutes at the highest speed at most (PLA near the motor).",
-  "ok": false,
-  "faults": [
-   "printcheck: 3 ledge place(s) over the limit (z 9.20 to 9.20); worst mm 0.67 at z 9.20, x -0.2, y 10.6"
-  ],
-  "minutes": 193,
-  "filament_g": 28.74,
-  "slicer_support_mm": 6218.8,
-  "bridge_line_max": 4.2,
-  "on_bed_mm2": 4700.0,
-  "worst_bridge": 2.49,
-  "worst_ledge": 0.67,
-  "on_gap_mm2": 2968.5,
-  "thin_mm2": 76.5,
-  "fused_mm2": 398.97,
-  "bodies": 13
- },
- {
-  "pn": "M-T01",
-  "name": "drum-top",
-  "qty": 1,
-  "stl": "fdm/out/stl/M-T01_drum-top.stl",
-  "brep": "fdm/out/brep/M-T01_drum-top.brep",
-  "ops": [
-   [
-    "t",
-    0.0,
-    0.0,
-    -16.999999999999996
-   ]
-  ],
-  "size": [
-   122.9,
-   122.9,
-   20.0
-  ],
-  "volume_cm3": 32.39,
-  "supports": 16,
-  "support_cm3": 30.94,
-  "replaces": [
-   "M-T01",
-   "BP-42"
-  ],
-  "differs": "PLA, printed right way up on its four column ends (the crown, neck and LOCK are top layers). The hollow over the seam lip (r 55.9-59.0) is filled; M3 insert holes dia 4.1 x 5.8 with lead-ins; neck blocks solid to the trench floor; three PLA crush ribs (0.15) and a key with a 45 deg underside in the opening; pilasters raised to z 30.3 as the hard stop where the sponge pads were (pads left out).",
-  "remove": "Lift the part off the bed, turn it over, and lift each of the twelve web sectors out by its grip bar (flat pliers); then the four small combs under the pilasters.",
-  "settings": {},
-  "fasteners": [
-   [
-    "BP-70 94459A130 M3 heat-set insert (BUILD.md 5g)",
-    8,
-    "4 in the column ends, 4 in the neck top, flush"
-   ]
-  ],
-  "notes": "Held on the bed by the four column ends (small: clean bed, glue stick); the web stands on the bed beside them. Set the eight inserts with the soldering iron, flush, after the web is out.",
-  "ok": false,
-  "faults": [
-   "printcheck: 14 ledge place(s) over the limit (z 8.00 to 8.20); worst mm 1.20 at z 8.00, x -39.7, y 32.7",
-   "slicecheck: bridge: the slicer draws 1 bridge line(s) with more than 15 mm of air under them; the longest free stretch is 17.2 mm at z 8.20, x 52.9, y -9.7 (a ring-shaped ceiling is bridged along the ring: cut it into sectors of 20 degrees or less by walls, or carry it on fins)"
-  ],
-  "minutes": 516,
-  "filament_g": 84.32,
-  "slicer_support_mm": 18066.0,
-  "bridge_line_max": 17.2,
-  "on_bed_mm2": 5192.4,
-  "worst_bridge": 4.29,
-  "worst_ledge": 1.2,
-  "on_gap_mm2": 2940.5,
-  "thin_mm2": 402.1,
-  "fused_mm2": 1095.17,
-  "bodies": 17
+  "notes": "Spins at several thousand rpm: check it runs true before the lid is closed; ten minutes at the highest speed at most (PLA near the motor).",
+  "ok": true,
+  "faults": [],
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
+  "on_bed_mm2": 4719.2,
+  "worst_bridge": 1.61,
+  "worst_ledge": 0.6,
+  "on_gap_mm2": 341.1,
+  "thin_mm2": 25.63,
+  "fused_mm2": 224.56,
+  "bodies": 2
  }
 ]

@@ -596,7 +596,8 @@ def cap_rows(cap):
         e1 = rot(ear(EAR["ang"][0]), NUT_ROT).translate(V(-din * cos(radians(a_e)), -din * sin(radians(a_e)), -0.05))
         ov = e1.intersect(proxy)
         area = ov.Volume() / 0.05
-        reach = rot(ov, -a_e).BoundingBox().xlen if area > 0.01 else 0.0
+        mid = rot(ov, -a_e).intersect(box(30.0, 40.0, -0.05, 0.05, -20.0, 0.0)) if area > 0.01 else None
+        reach = mid.BoundingBox().xlen if mid is not None and mid.Volume() > 1e-6 else 0.0     # radial, at the ear's mid-width
         _row(rows, "EAR-0%d" % (5 + k), "one ear on the dip floor of a nut with ring bore r 34.95, ear %.2f inward: radial overlap (mm) / area (mm2)" % din,
              "%.2f / %.2f" % (reach, area), ">= 0.50 overlap", reach >= 0.50)
     sc = 20.0 / (2 * pi * 34.5 * 1.5)
@@ -798,6 +799,14 @@ if __name__ == "__main__":
         print(txt)
         sys.exit(1 if bad else 0)
     parts = build_parts(only)
+    if "--below" in args:                                   # pictures from below of the parts with designed supports
+        import renders_simple as R
+        for p in parts:
+            if p.supports:
+                its = [(p.print_body, (0.62, 0.64, 0.66, 1.0))] + [(s_, (0.95, 0.55, 0.10, 1.0)) for s_ in p.supports]
+                R.draw(its, os.path.join(OUT, "png", p.key + "_below.png"), -35, -55, "%s %s from below; orange = designed support" % (p.pn, p.name),
+                       tol=0.05, ang=0.2)
+        sys.exit(0)
     rc = run_package("cart", parts, slicer="--fast" not in args)
     if "--nochecks" not in args:
         rows = check_rows(parts, only)

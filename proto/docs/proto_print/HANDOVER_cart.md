@@ -87,4 +87,36 @@ to 52 carried out).
 
 ## Not checked / open for the lead
 
-(filled after the last run)
+1. **The nut's ring bore r 34.95 (ruling 49) is not in today's printed nut** (r 35.50). The BAY rows run against today's nut; the
+   bearing rows EAR-05 to 07 against the nut with its ring filled to r 34.95 under the seated ears. The lead's whole-lid run must
+   repeat BAY-01 to 05 with the corrected nut. Note: in the last report EAR-05 to 07 print the bounding-box width of the overlap
+   (1.32 / 1.12 / 0.82), which includes 0.17 of the bore's chord over the 6.8 ear; the radial overlaps are 1.15 / 0.95 / 0.65
+   (36.10 - 34.95, less 0.20, less 0.50). The row now measures at the ear's mid-width (code changed after the last run, not run).
+2. Basket arm force 7.1 N (friction 0.2) to 9.8 N (0.35) in all, est. from a cantilever 10.6 long, 1.0 x 5.4; the hook band
+   is taken off over the arms but the arm's root end (the slit's end) is square, no R0.5 (est. strain there not computed).
+   The slit under each arm prints with a 0.42 air gap at 45 deg (one empty layer each side): it may need one pass with a blade.
+3. The cap's skirt wall at the V groove's bottom is 0.80 (r 70.85 to 71.65, r4's numbers): under the 0.9 rule, unchanged.
+4. Basket and frame lie 0.55 lower than r4 (ledge -31.6): the frame's top grid and the plug stops are then 1.85 to 3.05 apart
+   (r4 0.80); no carbon in the test, so nothing to hold down.
+5. The nozzle crest stays as r4 (ruling 50): its top layer is a sliver 0.30 wide at print z 2.6 to 2.8, so the printed crest may
+   end 0.1 to 0.3 lower and the nozzle gap be 5 to 14 % wider than AIR-01's 1.816 (est., C-cart-10 not changed).
+6. Frame supports B (oblique flank fins) have plain tops; cup and ring supports toothed. Removal of every piece not tried (no print).
+7. Basket key notches 2.1 wide: the r4 hook band is cut there too (notch through the band).
+8. Not run: the slicer's own G-code beyond `slicecheck`; any whole-lid sweep; real sag of the ear seats on their fins.
+
+## Finding -> what was done (CHECK_cart.md, rulings 47 to 52)
+
+| finding | what was done |
+|---|---|
+| C-cart-1 BLOCKER (basket, frame missing) | M-K01 and M-C10 modelled, printcheck and slicer run (see Runs); GRD-01 now measured in the printed frame's cup: 0 mm3, tabs 0.300 to the notches. |
+| C-cart-2 BLOCKER (ring ribs hit the dome while riding) | Ruling 50: rib tops 0.70 under the dome at home (RNG-04 0.700); riding 0.40: nearest 0.339 (RNG-07); riding 0.55 (+0.15 fat), turned 0 / 10 / 20 deg: 0 mm3 (RNG-06). |
+| C-cart-3 MAJOR (assembly text) | Assembly lines 4 to 6 as ruling 51. |
+| C-cart-4 MAJOR (fin 0.25 from the skirt) | Fins under the land ring at r 68.25, 69.25, 70.20 (outer face 70.45: 0.40 to the bore); printcheck "fused" on the cap 14.3 mm2 (was 2,936). |
+| C-cart-5 MAJOR (ear bearing 0.6 wide) | Ruling 49: chimney r 34.75, ears tip 36.10 on a nut bore r 34.95: radial overlap 1.15 / 0.95 (0.20 off centre) / 0.65 (and both parts 0.15 unfavourable), area 7.8 / 6.5 / 4.4 mm2 per ear (EAR-05 to 07); bearing 2.3 MPa at 10 N at the worst sizes (EAR-03). |
+| C-cart-6 MAJOR (chimney 0.20 in the hub's well) | Chimney r 34.75 from z -12.7 up: 0.70 to the printed hub (CAP-H01), 1.05 to the pilot sleeve (CAP-F02). |
+| C-cart-7 MAJOR (basket twist undoes the cap) | Ruling 48: no twist. Three spring arms with nubs in a 45 deg V groove; keys 1.5 in notches 2.1 (BSK-05); push on / pull off straight (BSK-01 to 04, 06 to 08). L-slots and skirt band removed. |
+| C-cart-8 MINOR (wrong texts, rows that cannot fail) | `differs` texts rewritten (ears 6.8); RNG-02 measures the land itself (0.300); RNG-03 measured (0.000 apart, 4.8 mm3 overlap with the ring 0.05 lower: it bears); GRD-01 measured. |
+| C-cart-9 MINOR (plain fin tops under the cone) | Accepted by ruling 52; unchanged. |
+| C-cart-10 MINOR (crest off the grid) | Not changed: ruling 50 keeps the crest where r4 has it (AIR-01 1.816 = r4). Open point 5. |
+| C-cart-11 MINOR (marks and notches cannot be seen) | Assembly line 4: "locked when it has dropped and does not turn back without being lifted first". |
+| C-cart-12 MINOR (ear seat on a free ledge) | Ruling 49: each ear's seat lies on five fins at 1.5 pitch with one empty layer, on a foot strip 0.2 over the cap's top face (ruling 14); pulled with flat pliers. |

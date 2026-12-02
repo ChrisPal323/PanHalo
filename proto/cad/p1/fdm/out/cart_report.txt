@@ -1,8 +1,2 @@
-M-K01_basket                 ok      x1  150.6 x 150.6 x  20.6   30.12 cm3  supports 12 (24.39 cm3)  bed 15255 mm2  bridge  1.7  ledge 0.60  on-gap  4490 mm2  thin 137.8  fused  82.8  print None min, None g, slicer support wish None mm, longest bridge line None mm
-M-C10_filter-frame           FAILED  x1  145.0 x 145.0 x  40.3   15.25 cm3  supports 18 (16.10 cm3)  bed  6127 mm2  bridge 19.2  ledge 39.69  on-gap   464 mm2  thin 434.0  fused 1022.1  print None min, None g, slicer support wish None mm, longest bridge line None mm
-    FAULT: printcheck: 1 ledge place(s) over the limit (z 4.40 to 4.40); worst mm 39.69 at z 4.40, x 49.8, y 52.6
-    FAULT: printcheck: 3 bridge place(s) over the limit (z 14.40 to 14.40); worst mm 19.18 at z 14.40, x 54.0, y 4.8
-M-C11_top-grid               ok      x1   65.1 x  64.0 x   1.2    0.73 cm3  supports 0 (0.00 cm3)  bed   610 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.6  print None min, None g, slicer support wish None mm, longest bridge line None mm
-M-C02_nozzle-ring            ok      x1  151.9 x 151.9 x   5.6    5.83 cm3  supports 0 (0.00 cm3)  bed  2766 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin 143.5  fused   0.9  print None min, None g, slicer support wish None mm, longest bridge line None mm
-M-C01_cartridge-cap          ok      x1  151.0 x 151.0 x  35.3   26.67 cm3  supports 18 (54.89 cm3)  bed 13554 mm2  bridge  1.1  ledge 0.60  on-gap  7403 mm2  thin   0.7  fused  14.3  print None min, None g, slicer support wish None mm, longest bridge line None mm
-package cart: 5 parts, 1 FAILED
+M-C10_filter-frame           ok      x1  145.0 x 145.0 x  40.4   15.27 cm3  supports 18 (16.33 cm3)  bed  6127 mm2  bridge  3.1  ledge 0.60  on-gap  1853 mm2  thin 455.5  fused 1076.0  print None min, None g, slicer support wish None mm, longest bridge line None mm
+package cart: 1 parts, 0 FAILED
