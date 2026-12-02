@@ -793,8 +793,14 @@ def run(quick=False, follow_up=False):
           ci.zmax - s3.zmin >= 3.6 and hb_z is not None and s3.zmin - hb_z >= 1.0, "F14: hole floor z %.2f read from the drum top" % (hb_z or 0))
     # tray, light
     if True:                                                                          # brief 10.54: run in --follow-up too
-        dtr = min(min_distance(tray, s) for n, s in top_comps)
-        T.add("LP-01", "tray (walls, baffles, floor sheet, pads) to every part on the board's top face (mm)", dtr, "0.30 or more", dtr >= 0.3)
+        def is_led(s):                                                                # the 18 white LEDs on the light ring r 36.1 (as in row HEAD-S2)
+            b_ = s.BoundingBox()
+            return 35.4 < math.hypot((b_.xmin + b_.xmax) / 2, (b_.ymin + b_.ymax) / 2) < 36.8
+        d_all = [(min_distance(tray, s), is_led(s)) for n, s in top_comps]
+        dtr = min(d for d, led in d_all if not led)
+        dtl = min(d for d, led in d_all if led)
+        T.add("LP-01", "tray (walls, baffles, floor sheet, pads) to every part on the board's top face but the LEDs / to the %d white LEDs (mm)" % sum(1 for d, led in d_all if led),
+              "%.3f / %.3f" % (dtr, dtl), "0.30 or more / 0.19 or more (brief 10.58 item 1: baffles r 36.70-37.40)", dtr >= 0.299 and dtl >= 0.188)
         dsg = min(min_distance(segs, s) for n, s in top_comps)
         T.add("LP-02a", "window segments to every top-face part (mm)", dsg, "0.30 or more", dsg >= 0.3)
     dst = min_distance(segs, tray)

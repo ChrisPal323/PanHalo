@@ -17,10 +17,10 @@
  },
  {
   "id": "HEAD-M05",
-  "what": "sweep, last 2 mm and the turn: smallest distance to board / parts (SW1 apart) / tray / SW1 (mm)",
-  "value": "0.400 / 0.100 / 0.090 / 0.150",
-  "limit": "0.40 / 0.30 / 0.30 / 0.15 (tray 0.30: brief 10.54)",
-  "ok": false,
-  "note": "F14: SW1 separate (the button's designed 0.15)"
+  "what": "sweep: smallest distance to the board (last 2 mm and the turn) / parts, SW1 apart (whole way down and the turn) / tray (whole way down and the turn) / SW1 (mm)",
+  "value": "0.400 / 0.300 / 0.300 / 0.150",
+  "limit": "0.40 / 0.30 / 0.30 / 0.15 (tray 0.30: brief 10.54, 10.58)",
+  "ok": true,
+  "note": "F14: SW1 separate (the button's designed 0.15). Brief 10.58: the pads' inner faces (r 37.70) pass the baffles and end walls (r 37.40); the button's skirt is cut back over Q4, Q5, Q7 through the whole turn"
  }
 ]

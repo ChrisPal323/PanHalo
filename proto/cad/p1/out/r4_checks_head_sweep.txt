@@ -1,4 +1,4 @@
 HEAD-RUN  ok     this run: --sweep (brief 10.54): only the sweep rows HEAD-M04 / HEAD-M partial            limit info
 HEAD-M04  ok     sweep (17 mm down at -12 deg, then turned home in 1 deg steps): overla 0.000 / 0.000 / 0.000 / 0.000 / 0.000 limit 0 at every step  [21 steps]
-HEAD-M05  FAILED sweep, last 2 mm and the turn: smallest distance to board / parts (SW1 0.400 / 0.100 / 0.090 / 0.150 limit 0.40 / 0.30 / 0.30 / 0.15 (tray 0.30: brief 10.54)  [F14: SW1 separate (the button's designed 0.15)]
-r4 checks head_sweep: 3 rows, 1 FAILED
+HEAD-M05  ok     sweep: smallest distance to the board (last 2 mm and the turn) / parts 0.400 / 0.300 / 0.300 / 0.150 limit 0.40 / 0.30 / 0.30 / 0.15 (tray 0.30: brief 10.54, 10.58)  [F14: SW1 separate (the button's designed 0.15). Brief 10.58: the pads' inner faces (r 37.70) pass the baffles and end walls (r 37.40); the button's skirt is cut back over Q4, Q5, Q7 through the whole turn]
+r4 checks head_sweep: 3 rows, 0 FAILED
