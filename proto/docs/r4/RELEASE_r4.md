@@ -5,7 +5,32 @@ Release r4 is the whole CadQuery model of prototype P1 (`proto/cad/p1`) after ro
 five packages (cartridge, rim, joint, head, boards) and exported. This page says what is in it, what was checked and how, and
 what is still open. Numbers are from the model's files; estimates say "(est.)"; facts nobody has confirmed say UNCONFIRMED.
 
-## 0. State of the release (1 December; last export 07:34 UTC)
+## 0. State of the release (last export 2 December, 03:18 UTC)
+
+- **Added 2 December, 03:30 UTC: the founder's evening instructions (brief 10.54 to 10.58) are in the model and exported.**
+  What changed in the parts: the drum top M-T01 has one plain round neck r 35.2 (the lobed collar is gone) and no engraved
+  triangle; the light tray M-G06 and the window segments M-G08 are drawn for laser-sintered white nylon, the button M-G03 and
+  the USB cover M-G07 for Multi Jet Fusion TPU 88A (no home prints on the product); the cap M-G02 has a counterbore for the
+  cover's bead. Found by the head's sweep and corrected (10.58): the cap's pads passed the tray's baffles with 0.09 mm (baffles
+  now 0.70 mm at r 36.70 to 37.40: 0.30 mm), and the button's skirt passed two transistors with 0.10 mm during the turn
+  (cut-backs 12.5 degrees longer: 0.30 mm or more).
+  Checks on this model, each run alone: head sweep 21 steps, 0 overlap, smallest distances 0.400 / 0.300 / 0.300 / 0.150 mm
+  (board / parts / tray / switch), now measured over the whole way down; head rows `r4_checks_head.py --quick` 104 rows, 0
+  failed (open-port ray test on the 0.4 grid: 0 lines to parts); joint rows `--quick` 92 rows, 0 failed (run before 10.58; the
+  joint did not change after); `review/full_run_rows.py` 68 rows, 0 failed (every pair of 73 parts: 0 overlaps over 0.02 mm3);
+  `checks.py --quick --no-packages` 187 rows, 0 failed. **Not run again: the complete `checks.py` (110 minutes) and the head's
+  ray test on the 0.2 grid.**
+  Export: 89 part files, 89 read back with 0 problems; assembly `out/P1_assembly_r4.step` 71.3 MB, read back with the XCAF
+  reader: 253 parts, 0 problems, only the glass see-through; zip `out/P1_assembly_r4_step.zip` 12.7 MB (12,687,142 bytes);
+  127.60 mm; 1,456 g. Every part file for a supplier holds exactly one solid and no closed hollow (the plunger plug and the
+  screw cap files held 3 and 4 pieces before; the old drum top held a closed hollow in its collar).
+  On the exported files (`review/export_view.py`, `out/export_view_r4.txt`): the drum top is one solid; its neck measures
+  r 35.200 at 72 angles x 5 heights; the top face where the triangle was is the plain face of revolution (0.0000 mm at 221
+  points); pictures from the exported upper lid: `review/r4_png/export_*.png`.
+  **For the founder there is now one file: `BUILD.md` at the top of the repository** (what to buy, what to have made with a
+  link to each part file and thread drawing, the assembly steps, the cost); `build/P1_custom_parts.zip` holds the files to
+  upload. The numbers of sections 1 to 4 below are those of the export of 1 December and are kept as its record.
+
 
 - **Added 07:40 UTC:** after the export of 03:46 two things happened. (1) The first complete run of `python3 checks.py` (110 min): 1,044 rows, 1,033 ok, 11 failed; each failed row is explained and closed in `FULL_CHECKS_r4.md` (nine stale or faulty rows, one ruled figure, one fault in the wiring model `harness.py`, corrected); the corrected rows pass from a fresh build (69 rows, 0 failed; every pair of parts: no overlap). The full run was not repeated after that. (2) The made parts' supplier changed to PCBWay (brief 10.50 to 10.52; `research/R14_pcbway.md`; `docs/r4/PCBWAY_CHECK.md`): strings only. The assembly was exported again at 07:34 (253 parts read back, 0 problems; zip 12,562,358 bytes; 1,456 g); the drawings were made again (no supplier in the title blocks; anodise note and the spreader plate's diameter as ruled in 10.51) and the order tree synced (none missing, none stale). The figures below are those of the 03:46 export; they did not change except for the zip's size and the wiring model.
 

@@ -1,0 +1,13 @@
+Checks on the exported files, 2026-12-02 03:28 UTC
+exported drum top out/step/P1_M-T01_drum-top_r4.step: 1 solid(s), 1 shell(s), valid True, volume 28970.0 mm3
+  neck at z 33.0: outer radius at 72 angles 35.200 to 35.200 mm
+  neck at z 34.0: outer radius at 72 angles 35.200 to 35.200 mm
+  neck at z 35.0: outer radius at 72 angles 35.200 to 35.200 mm
+  neck at z 36.0: outer radius at 72 angles 35.200 to 35.200 mm
+  neck at z 36.5: outer radius at 72 angles 35.200 to 35.200 mm
+neck: outer radius at 72 angles x 5 heights (z 33.0 to 36.5): smallest 35.200, largest 35.200 mm (wanted: 35.200 everywhere)
+triangle: top face at 221 points round 60 deg, r 54 to 60, against the same radii at 45 and 75 deg: largest difference 0.0000 mm (wanted: 0, the engraving was 0.3 deep or more)
+exported upper lid out/P1_upper_lid_r4.step: 227 parts read with their names and colours (16 s)
+drawn: 47 parts (the 180 placed parts of the two boards are inside the head and the drum: not drawn)
+pictures: review/r4_png/export_upper_lid_back_right.png, export_neck_close.png, export_triangle_place.png
+RESULT: ok (215 s)
