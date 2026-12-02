@@ -1065,7 +1065,7 @@
    "name": "M-G03 button (MJF_TPU): declared wall",
    "value": 0.55,
    "unit": "mm",
-   "requirement": ">= 0.80; explained: brief 10.40 item 2: the button's flexing ring 0.45 as defined",
+   "requirement": ">= 0.80; explained: brief 10.56 items 1 and 4: the button's membrane 0.6 and its centre 0.55 accepted (question to the supplier)",
    "ok": true,
    "tracked": false,
    "pending": false
@@ -1083,9 +1083,9 @@
   {
    "cat": "5 process rules",
    "name": "M-G06 light-tray (SLS_PA12): declared wall",
-   "value": 0.8,
+   "value": 0.7,
    "unit": "mm",
-   "requirement": ">= 0.80",
+   "requirement": ">= 0.80; explained: brief 10.58 item 1: the tray's 18 baffles 0.70 (the supplier's guidance for a nylon 12 wall; the room between LED and cap pad is 1.20)",
    "ok": true,
    "tracked": false,
    "pending": false
@@ -1783,7 +1783,7 @@
   {
    "cat": "9 mass",
    "name": "M-G01 head-base (with M-G02, M-G06, M-G07, M-G08, M-G09): CAD 25.6 g against the definition's 21.1 g (shell + top ring)",
-   "value": 21.478735964528227,
+   "value": 21.42198376966644,
    "unit": "%",
    "requirement": "explained: round r4: base with a full-diameter foot, keys, bolt guide and shroud, a cap cup with chamfer and grip ribs, tray with floor sheet, segments, bolt (brief 10.31, 10.35, 10.38, 10.40); the whole-lid row governs",
    "ok": true,
@@ -1793,7 +1793,7 @@
   {
    "cat": "9 mass",
    "name": "M-G03 button: CAD 0.4 g against the definition's 2.1 g",
-   "value": -80.1398996051092,
+   "value": -80.25502085768339,
    "unit": "%",
    "requirement": "explained: round r4: the sealed TPU button insert (0.3 g) replaces the printed button cap (brief 10.31 item 3)",
    "ok": true,
@@ -1813,7 +1813,7 @@
   {
    "cat": "9 mass",
    "name": "whole lid, 3.0 mm glass (73 rows from the model, 2 estimates for what is not drawn)",
-   "value": 1456.44,
+   "value": 1456.42,
    "unit": "g",
    "requirement": "about 1.42 kg accepted for P1 [brief 10.8 D-13]: within 5 %",
    "ok": true,
@@ -1823,7 +1823,7 @@
   {
    "cat": "9 mass",
    "name": "whole lid with 4.0 mm glass (the glass's extra mass from the lid numbers file)",
-   "value": 1627.4545260680009,
+   "value": 1627.4345260680009,
    "unit": "g",
    "requirement": "info (D-13: P1's mass is accepted)",
    "ok": true,
@@ -1863,7 +1863,7 @@
   {
    "cat": "run",
    "name": "time",
-   "value": 266.69060826301575,
+   "value": 278.6302635669708,
    "unit": "s",
    "requirement": "info",
    "ok": true,
@@ -2374,7 +2374,7 @@
    "upper lid",
    "M-G03",
    "button",
-   0.42,
+   0.41,
    null,
    "model"
   ],
@@ -2382,7 +2382,7 @@
    "upper lid",
    "M-G06",
    "light-tray",
-   2.65,
+   2.64,
    null,
    "model"
   ],
@@ -2547,5 +2547,5 @@
    "estimate (not drawn)"
   ]
  ],
- "mass_total_g": 1456.44
+ "mass_total_g": 1456.42
 }
