@@ -792,8 +792,8 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-T01 drum-top: thinnest wall of profile 'drum top' (at r,z (29.0, 35.8); 1 mm from corners not measured)",
-   "value": 1.2000000000000028,
+   "name": "M-T01 drum-top: thinnest wall of profile 'drum top' (at r,z (57.85, 24.99); 1 mm from corners not measured)",
+   "value": 1.4911372613398803,
    "unit": "mm",
    "requirement": ">= 1.00 (MJF)",
    "ok": true,
@@ -1062,17 +1062,17 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-G03 button (FDM_TPU): declared wall",
-   "value": 0.45,
+   "name": "M-G03 button (MJF_TPU): declared wall",
+   "value": 0.55,
    "unit": "mm",
-   "requirement": ">= 0.60; explained: brief 10.40 item 2: the button's flexing ring 0.45 as defined",
+   "requirement": ">= 0.80; explained: brief 10.40 item 2: the button's flexing ring 0.45 as defined",
    "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "5 process rules",
-   "name": "M-G03 button: size 25 x 25 x 1 in the FDM_TPU envelope 250 x 220 x 220",
+   "name": "M-G03 button: size 25 x 25 x 2 in the MJF_TPU envelope 356 x 330 x 279",
    "value": "fits",
    "unit": "",
    "requirement": "fits",
@@ -1082,17 +1082,37 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-G06 light-tray (FDM_PETG): declared wall",
-   "value": 0.4,
+   "name": "M-G06 light-tray (SLS_PA12): declared wall",
+   "value": 0.8,
    "unit": "mm",
-   "requirement": ">= 0.80; explained: brief 10.38 item 2: the tray's perforated floor sheet 0.4 lying on the board",
+   "requirement": ">= 0.80",
    "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "5 process rules",
-   "name": "M-G06 light-tray: size 75 x 73 x 1 in the FDM_PETG envelope 250 x 220 x 220",
+   "name": "M-G06 light-tray (SLS_PA12): declared hole",
+   "value": 1.5,
+   "unit": "mm",
+   "requirement": ">= 1.50",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G06 light-tray (SLS_PA12): declared gap",
+   "value": 0.5,
+   "unit": "mm",
+   "requirement": ">= 0.50",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G06 light-tray: size 75 x 73 x 1 in the SLS_PA12 envelope 550 x 330 x 330",
    "value": "fits",
    "unit": "",
    "requirement": "fits",
@@ -1102,37 +1122,37 @@
   },
   {
    "cat": "5 process rules",
-   "name": "M-G08 window-segments (FDM_PETG): declared wall",
+   "name": "M-G08 window-segments (SLS_PA12): declared wall",
+   "value": 0.8,
+   "unit": "mm",
+   "requirement": ">= 0.80",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G08 window-segments: size 79 x 62 x 2 in the SLS_PA12 envelope 550 x 330 x 330",
+   "value": "fits",
+   "unit": "",
+   "requirement": "fits",
+   "ok": true,
+   "tracked": false,
+   "pending": false
+  },
+  {
+   "cat": "5 process rules",
+   "name": "M-G07 usb-cover (MJF_TPU): declared wall",
    "value": 0.6,
    "unit": "mm",
-   "requirement": ">= 0.80; explained: brief 10.31 item 8: window wall 0.45 in the gaps, graded to 1.2 before the LEDs",
+   "requirement": ">= 0.80; explained: brief 10.40 items 4 and 6: the check's fix F8 (anchor flange arc 0.45, strap 0.6) made as proposed",
    "ok": true,
    "tracked": false,
    "pending": false
   },
   {
    "cat": "5 process rules",
-   "name": "M-G08 window-segments: size 79 x 62 x 2 in the FDM_PETG envelope 250 x 220 x 220",
-   "value": "fits",
-   "unit": "",
-   "requirement": "fits",
-   "ok": true,
-   "tracked": false,
-   "pending": false
-  },
-  {
-   "cat": "5 process rules",
-   "name": "M-G07 usb-cover (FDM_TPU): declared wall",
-   "value": 0.45,
-   "unit": "mm",
-   "requirement": ">= 0.60; explained: brief 10.40 items 4 and 6: the check's fix F8 (anchor flange arc 0.45, strap 0.6) made as proposed",
-   "ok": true,
-   "tracked": false,
-   "pending": false
-  },
-  {
-   "cat": "5 process rules",
-   "name": "M-G07 usb-cover: size 13 x 10 x 2 in the FDM_TPU envelope 250 x 220 x 220",
+   "name": "M-G07 usb-cover: size 15 x 10 x 2 in the MJF_TPU envelope 356 x 330 x 279",
    "value": "fits",
    "unit": "",
    "requirement": "fits",
@@ -1712,8 +1732,8 @@
   },
   {
    "cat": "9 mass",
-   "name": "M-T01 drum-top: CAD 29.2 g against the definition's 27.8 g",
-   "value": 5.041941914187875,
+   "name": "M-T01 drum-top: CAD 29.3 g against the definition's 27.8 g",
+   "value": 5.250775111942563,
    "unit": "%",
    "requirement": "within 15 % [arch 8.2]",
    "ok": true,
@@ -1762,8 +1782,8 @@
   },
   {
    "cat": "9 mass",
-   "name": "M-G01 head-base (with M-G02, M-G06, M-G07, M-G08, M-G09): CAD 25.5 g against the definition's 21.1 g (shell + top ring)",
-   "value": 20.919402568020985,
+   "name": "M-G01 head-base (with M-G02, M-G06, M-G07, M-G08, M-G09): CAD 25.6 g against the definition's 21.1 g (shell + top ring)",
+   "value": 21.478735964528227,
    "unit": "%",
    "requirement": "explained: round r4: base with a full-diameter foot, keys, bolt guide and shroud, a cap cup with chamfer and grip ribs, tray with floor sheet, segments, bolt (brief 10.31, 10.35, 10.38, 10.40); the whole-lid row governs",
    "ok": true,
@@ -1772,8 +1792,8 @@
   },
   {
    "cat": "9 mass",
-   "name": "M-G03 button: CAD 0.3 g against the definition's 2.1 g",
-   "value": -85.590627353159,
+   "name": "M-G03 button: CAD 0.4 g against the definition's 2.1 g",
+   "value": -80.1398996051092,
    "unit": "%",
    "requirement": "explained: round r4: the sealed TPU button insert (0.3 g) replaces the printed button cap (brief 10.31 item 3)",
    "ok": true,
@@ -1793,7 +1813,7 @@
   {
    "cat": "9 mass",
    "name": "whole lid, 3.0 mm glass (73 rows from the model, 2 estimates for what is not drawn)",
-   "value": 1456.14,
+   "value": 1456.44,
    "unit": "g",
    "requirement": "about 1.42 kg accepted for P1 [brief 10.8 D-13]: within 5 %",
    "ok": true,
@@ -1803,7 +1823,7 @@
   {
    "cat": "9 mass",
    "name": "whole lid with 4.0 mm glass (the glass's extra mass from the lid numbers file)",
-   "value": 1627.154526068001,
+   "value": 1627.4545260680009,
    "unit": "g",
    "requirement": "info (D-13: P1's mass is accepted)",
    "ok": true,
@@ -1843,7 +1863,7 @@
   {
    "cat": "run",
    "name": "time",
-   "value": 330.99864506721497,
+   "value": 266.69060826301575,
    "unit": "s",
    "requirement": "info",
    "ok": true,
@@ -2210,7 +2230,7 @@
    "upper lid",
    "M-T01",
    "drum-top",
-   29.2,
+   29.26,
    null,
    "model"
   ],
@@ -2346,7 +2366,7 @@
    "upper lid",
    "M-G02",
    "head-cap",
-   9.5,
+   9.49,
    null,
    "model"
   ],
@@ -2354,7 +2374,7 @@
    "upper lid",
    "M-G03",
    "button",
-   0.3,
+   0.42,
    null,
    "model"
   ],
@@ -2362,7 +2382,7 @@
    "upper lid",
    "M-G06",
    "light-tray",
-   2.41,
+   2.65,
    null,
    "model"
   ],
@@ -2370,7 +2390,7 @@
    "upper lid",
    "M-G08",
    "window-segments",
-   0.37,
+   0.25,
    null,
    "model"
   ],
@@ -2378,7 +2398,7 @@
    "upper lid",
    "M-G07",
    "usb-cover",
-   0.16,
+   0.17,
    null,
    "model"
   ],
@@ -2527,5 +2547,5 @@
    "estimate (not drawn)"
   ]
  ],
- "mass_total_g": 1456.14
+ "mass_total_g": 1456.44
 }

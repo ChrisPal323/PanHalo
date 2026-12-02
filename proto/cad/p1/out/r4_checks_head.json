@@ -353,9 +353,9 @@
  },
  {
   "id": "HEAD-S1",
-  "what": "10.54: thinnest wall between near-parallel faces (ray scan, 6 x 6 points a face): tray / one segment / button outside r 6 / button centre r 0-6 / cover / cover in the opening (r > 39.2) (mm)",
-  "value": "0.800 / 1.570 / 0.800 / 0.550 / 0.640 / 0.800",
-  "limit": "0.80 / 0.80 / 0.80 / 0.55 (exception: face 0.5 under the top and 0.15 over the switch, lead to rule) / 0.60 (flange and bead) / 0.80",
+  "what": "10.54 / 10.56: thinnest wall between near-parallel faces (ray scan, 6 x 6 points a face): tray / one segment / button outside the centre (r > 3.9) / button centre (r 0-3.9) / cover / cover in the opening (r > 39.2) (mm)",
+  "value": "0.800 / 1.570 / 0.600 / 0.550 / 0.640 / 0.800",
+  "limit": "0.80 / 0.80 / 0.60 (membrane: brief 10.56 item 1, 0.6 at the least; 0.8 cannot clear Q2 pressed, row HEAD-S9) / 0.55 (accepted, brief 10.56 item 4) / 0.60 (flange and bead) / 0.80",
   "ok": true,
   "note": "smallest gap inside a part: tray 0.005 (wedge notches where a window's straight side meets the hoop's round face), segment 99.00, cover 99.00; not seen by this scan (faces at 45 deg): the tray lugs' rim beside the countersink on the trim side r 37.4, 0.46 (not changed: lead)"
  },
@@ -385,11 +385,11 @@
  },
  {
   "id": "HEAD-S5",
-  "what": "10.54: button click force (est.): ring 0.8 TPU 88A, r 6.0-10.8, clamped at the skirt, centre as a rigid boss: spring rate (N/mm) / travel to the click (0.15 + switch travel, mm) / force = 1.6 N switch + ring (N)",
-  "value": "26.3 / 0.40 / 12.1",
-  "limit": "info (lead to rule)",
+  "what": "10.56 item 1: button click force (est.): membrane 0.60 TPU 88A free from r 3.9 to r 10.8 (6.9 wide), outer edge clamped at the skirt, inner edge guided on a rigid centre: spring rate (N/mm) / travel to the click (0.15 + switch travel, mm) / force = 1.6 N switch + membrane (N) / the same with NO stiff centre (lower bound, N)",
+  "value": "3.34 / 0.40 / 2.94 / 1.93",
+  "limit": "2.5 to 4 N (brief 10.56 item 1)",
   "ok": true,
-  "note": "E 85 MPa (BASF Ultrasint TPU01 data sheet, typical, search result), Poisson 0.45 (est.), switch travel 0.25 (est., UNCONFIRMED); the old 0.45 ring in 95A gave about 2.3 N"
+  "note": "y = 3 W (1 - nu^2) / (4 pi E t^3) [(a^2 - b^2) - 4 a^2 b^2 ln^2(a/b) / (a^2 - b^2)] (Roark table 11.2 case 1L); E 85 MPa (BASF Ultrasint TPU01 data sheet, typical, search result), Poisson 0.45 (est.), switch travel 0.25 (est., UNCONFIRMED); the centre (0.55) is not stiffer than the membrane (0.6): it is held flat by the finger (face dia 12); if it bent like the membrane, y = 3 W (1 - nu^2) a^2 / (4 pi E t^3) gives the lower figure; was 12.1 N (ring 0.8, r 6.0-10.8)"
  },
  {
   "id": "HEAD-S6",
@@ -601,10 +601,10 @@
  },
  {
   "id": "HEAD-M14",
-  "what": "F10 / 10.38 item 2 / 10.44 item 4: 30 N point load on the plate between pads (E 1100 MPa at 60 C, est.): smallest of clearance - 0.1 - sag over each top-face part, anywhere / in the crowded strip y 24-30 (mm)",
-  "value": "-0.067 / 0.065",
-  "limit": "0 or more (sag smaller than the clearance: 10.44 item 4 changes nothing)",
-  "ok": false,
+  "what": "F10 / 10.38 item 2 / 10.44 item 4 / 10.56 item 3: 30 N point load on the plate between pads (E 1100 MPa at 60 C, est.): smallest of clearance - sag over each top-face part, at nominal sizes, anywhere / in the crowded strip y 24-30 (mm); with the 0.1 of 10.31 item 5 taken off: anywhere / strip (mm)",
+  "value": "0.033 / 0.165; -0.067 / 0.065",
+  "limit": "0 or more at nominal sizes (brief 10.56 item 3: no contact at nominal sizes; at unfavourable sizes the plate may touch that part's top lightly; accepted for P1; the pads stay 0.30 under the plate; the reserve aluminium disc of 10.31 item 5 stays on record)",
+  "ok": true,
   "note": "worst: E1-Q10 (y 21.6): free circle r 7.0 (3rd pad), sag 0.27 (continuous plate, clamped bay; 0.65 if simply supported), clearance after the pads 0.30; strip y 24-30: E1-U3 (y 26.2): free circle r 5.0 (3rd pad), sag 0.13 (continuous plate, clamped bay; 0.33 if simply supported), clearance after the pads 0.30"
  },
  {
@@ -649,11 +649,19 @@
  },
  {
   "id": "HEAD-HG7",
-  "what": "HG-7 / F5 / 10.54: button's flexing ring thickness at r 6.5 / r 9.5 (mm)",
-  "value": "0.800 / 0.800",
-  "limit": "0.80 +-0.01 (TPU 88A, brief 10.54 item 2; was 0.45)",
+  "what": "HG-7 / F5 / 10.56: button's membrane thickness at r 5.0 (under the face) / r 9.0 (mm)",
+  "value": "0.600 / 0.600",
+  "limit": "0.60 +-0.01 (TPU 88A, brief 10.56 item 1: 0.6 at the least; was 0.8 from r 6.0)",
   "ok": true,
   "note": ""
+ },
+ {
+  "id": "HEAD-S9",
+  "what": "10.56 item 1: button pressed: smallest distance of centre and membrane to every board part but the switch, at their largest heights (+0.1 on the 1.0 parts), at rest / centre pressed 0.5 (membrane a straight band from the centre's edge r 3.9 to the skirt r 10.8) (mm) / membrane band to the switch's body pressed 0.5 / centre to the switch's body pressed 0.40 (switch bottomed, est.) / 0.50 (mm)",
+  "value": "0.500 (E1-Q2) / 0.163 (E1-Q2) / 0.294 / 0.150 / 0.050",
+  "limit": "0.15 or more / 0.15 or more / 0.15 or more / 0.15 / info (the switch stops the centre at 0.40, est.)",
+  "ok": true,
+  "note": "the centre covers the switch's body (corners r 3.61); its pad presses the plunger by design (0.15 at rest, row HEAD-M16); the centre's underside 53.55 is the same as before over the body. Q2 (top 53.0 at its largest, nearest corner r 5.2) is the part that limits the membrane: with 0.8 under the face the band would come within 0.02 to 0.05 of it"
  },
  {
   "id": "HEAD-F6",
@@ -810,7 +818,7 @@
  {
   "id": "HEAD-MASS",
   "what": "masses (g): base / cap / bolt / button / tray / 3 segments / cover",
-  "value": "12.78 / 9.49 / 0.29 / 0.47 / 2.65 / 0.25 / 0.17",
+  "value": "12.78 / 9.49 / 0.29 / 0.42 / 2.65 / 0.25 / 0.17",
   "limit": "info",
   "ok": true,
   "note": ""
