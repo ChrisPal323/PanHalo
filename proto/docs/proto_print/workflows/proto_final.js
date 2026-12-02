@@ -74,6 +74,23 @@ WRITE
 
 THEN run  python3 proto/cad/p1/fdm/release.py  only if build_proto/print_table.json is missing (else leave it), and  python3 build_proto/make_build_proto_md.py ; read the BUILD_PROTO.md it writes from top to bottom as the founder would and correct your three texts until it reads simply and nothing is missing: every printed file of the table is used in a step, every bought line of section 1 is used in a step, no step names a part or a bought line that is not in the tables. Commit build_proto/assembly_steps.md, fit_test.md, differences.md and BUILD_PROTO.md. Aim to finish in 50 minutes. Last log line: "T-texts: FINISHED".`
 
+const TEXTUPDATE = `${COMMON}
+
+YOUR JOB (job name: T-update): the three hand-written texts of BUILD_PROTO.md exist as a first draft (build_proto/assembly_steps.md, fit_test.md, differences.md; the generator build_proto/make_build_proto_md.py pastes them into BUILD_PROTO.md, the ONE file the founder uses for the printed test). They were written BEFORE the three audits and before the last corrections of the parts. Bring them up to date. The founder is not an engineer and asked for SIMPLE: short numbered steps, plain words, one thing a step. Keep the draft's wording and order wherever nothing changed.
+
+READ FIRST: LEAD_NOTES.md rulings 61 to the end (the rulings after the audits are the changes to make), the three audits AUDIT_print.md, AUDIT_fit.md, AUDIT_pla.md (accepted findings: as the rulings say), the hand-overs' sections "Assembly: what the founder does differently" and "Follow-up" of all seven packages as they stand NOW, and build_proto/print_table.json (parts, file numbers, `remove` and `notes` of every part as released).
+
+CHANGES TO MAKE (each one checked off in your final message)
+1. One tightening rule everywhere (ruling 74): "until the head sits and the screw stops turning easily, then stop"; next day "if one has gone slack, until its head sits again, then stop". The words "one eighth of a turn" appear nowhere in the texts any more (the Tools list, the practice block steps, the rim, the fan board, the next-day step).
+2. Heat (ruling 75): the "ten minutes at the highest speed" line goes; in its place the three sentences of ruling 75; charging "with the head's cap off"; after the first run the two wheel screws are checked once.
+3. Wheel (rulings 69 and 71), battery (72), top grid (70), basket (62 and 84: the removal direction), button ("press the button in its middle", 76), a loose plunger plug may be left out (77), the three loose parts and BUILD.md's "does not rock" check not used (79).
+4. Fit test (ruling 78): the new press-fit sample on the plate (read HANDOVER_tools.md's follow-up for what it is and how it must feel) gets its line. Under the sentence that names PrusaSlicer's setting add one line for other slicers: "Bambu Studio and OrcaSlicer: two boxes, 'X-Y contour compensation' = the same value and 'X-Y hole compensation' = the same value with the sign turned round; Cura: 'Horizontal expansion' = the same value."
+5. After printing: every part that has supports, ears or a brim in the released table has its step with the piece count of the table and the removal sentence as the part's `remove` text now reads (the filter frame has bed ears and a brim now; the dome's and the slice's web is stiffer; the basket's pieces pull straight away from the flange).
+6. "Using it": the fake smoke line starts with the founder's own fake smoke ("a fog machine or a smoke pen aimed into the cold, empty pan; or a lit incense stick lying in it, its glowing tip at least 5 cm below the lid").
+7. The ball plunger step (three plungers into the drum's bosses) is hard to read: rewrite it as two or three short steps that a person can follow, from HANDOVER_drum.md (which side they go in from, which end has the slot, which key or screwdriver, how far).
+8. differences.md: rows and the two lists brought up to date (wheel: centred by its two screws, hums more; three parts lie loose and may tick when the lid is shaken; charging with the cap off; no filter: more air).
+THEN run  python3 build_proto/make_build_proto_md.py  (it fails loudly on a broken link or a missing file; build_proto/print_table.json is the released table: do not run the release), read BUILD_PROTO.md from top to bottom as the founder would, and correct until: every printed file of the table is used in a step, every buy line of section 1 is used in a step, no step names a part, file number or buy line that is not in the tables, and no sentence needs to be read twice. Commit build_proto/assembly_steps.md, fit_test.md, differences.md and BUILD_PROTO.md. Aim to finish in 40 minutes. Last log line: "T-update: FINISHED". Final message: the eight changes checked off, anything you could not settle, and what the lead must rule.`
+
 const TEXTCHECK = `${COMMON}
 
 YOUR JOB (job name: T-check): you wrote nothing of it. Read BUILD_PROTO.md (repository top) exactly as the founder will use it: he prints the files, buys the parts and builds the lid from this one page. Find what will stop or mislead him. Write proto/docs/proto_print/CHECK_build_proto.md.
@@ -110,6 +127,13 @@ if (flow === 'texts-only') {
   phase('Texts')
   const t = await agent(TEXTS, { label: 'T-texts', phase: 'Texts', model: 'opus', effort: 'high' })
   return { texts: t }
+}
+if (flow === 'texts-update') {
+  phase('Texts')
+  const t = await agent(TEXTUPDATE, { label: 'T-update', phase: 'Texts', model: 'opus', effort: 'high' })
+  phase('Text check')
+  const c = await agent(TEXTCHECK, { label: 'T-check', phase: 'Text check', model: 'opus', effort: 'high', schema: SCHEMA })
+  return { texts: t, check: c }
 }
 if (flow === 'check-only') {
   phase('Text check')
