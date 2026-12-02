@@ -1,58 +1,48 @@
 [
  {
-  "pn": "M-G01",
-  "name": "head-base",
+  "pn": "M-G03b",
+  "name": "button-keeper",
   "qty": 1,
-  "stl": "fdm/out/stl/M-G01_head-base.stl",
-  "brep": "fdm/out/brep/M-G01_head-base.brep",
+  "stl": "fdm/out/stl/M-G03b_button-keeper.stl",
+  "brep": "fdm/out/brep/M-G03b_button-keeper.brep",
   "ops": [
    [
+    "x",
+    180
+   ],
+   [
     "t",
-    -5.000000058430487e-08,
     -0.0,
-    -36.99999989999997
+    0.17500000000000693,
+    54.0
    ]
   ],
   "size": [
-   80.0,
-   80.0,
-   16.1
+   29.3,
+   29.0,
+   1.0
   ],
-  "volume_cm3": 12.31,
-  "supports": 5,
-  "support_cm3": 0.06,
-  "replaces": [
-   "M-G01",
-   "M-S02"
-  ],
-  "differs": "Foot underside raised 0.5 to z 37.0 (flush with the floor: one flat bed face; 0.5 more finger room); floor spacers absorbed (solid bosses with dia 3.5 passes, 0.8 higher in place of the silicone washers); the spring tongue redrawn 24 long x 12.5 tall standing in a slit through the floor (bends in the layers' plane); crush lands 0.05 into the pads (r4 0.15).",
-  "remove": "Pull the four small fin combs out from under the four keys by their tabs (outward, pliers) and the comb out of the USB window (outward), then clean the faces they stood on.",
+  "volume_cm3": 0.16,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [],
+  "differs": "New part (ruling 24): keeps the rigid button captive in the cap; r4 had none (its TPU button snapped into the hole).",
+  "remove": "",
   "settings": {},
-  "fasteners": [
-   [
-    "91292A112",
-    4,
-    "M3 x 8 through the bosses into the neck's inserts, with 93475A210 washers"
-   ],
-   [
-    "94459A120",
-    4,
-    "M2 heat-set inserts in the posts"
-   ]
-  ],
-  "notes": "Heat-set the four M2 inserts flush in the posts before anything else. Put the bolt in from above (pushing the tongue back) before the board.",
+  "fasteners": [],
+  "notes": "Print in black PLA, recess face (the flat ring with the ribs' narrow ends) on the bed. Put the button into the cap's hole from inside (cone up), then press the keeper into the recess round it until it sits flat (four crush ribs); the button must rattle freely.",
   "ok": true,
   "faults": [],
-  "minutes": null,
-  "filament_g": null,
-  "slicer_support_mm": null,
-  "bridge_line_max": null,
-  "on_bed_mm2": 4656.4,
-  "worst_bridge": 0.52,
-  "worst_ledge": 0.37,
-  "on_gap_mm2": 71.7,
-  "thin_mm2": 57.8,
-  "fused_mm2": 11.79,
-  "bodies": 6
+  "minutes": 1,
+  "filament_g": 0.21,
+  "slicer_support_mm": 0,
+  "bridge_line_max": 0.0,
+  "on_bed_mm2": 175.6,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 0.01,
+  "fused_mm2": 0.11,
+  "bodies": 1
  }
 ]

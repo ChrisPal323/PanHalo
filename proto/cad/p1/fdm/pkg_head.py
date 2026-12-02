@@ -125,7 +125,7 @@ def part_tray():
 
 # =========================================================================================== M-G01 head base (+ M-S02 absorbed)
 Z_BED_BASE = PH.R["z_under"]                     # 37.0: the base's underside on the neck top = its bed face (the foot is raised to it)
-TONGUE = dict(r0=32.3, r1=33.2, z0=37.0, z1=49.5, L=25.0, slit_in=29.5, slit_out=33.7, R=0.8, ch=0.4, root_deg=2.0)   # 0.9 thick, 25 long; outer face r 33.2: 0.2 into the bolt as printed
+TONGUE = dict(r0=32.3, r1=33.2, z0=37.0, z1=49.5, L=25.0, slit_in=29.5, slit_out=33.7, R=0.8, ch=0.3, ch_out=0.5, root_deg=2.0)   # 0.9 thick, 25 long; outer face r 33.2: 0.2 into the bolt as printed
 BLOCK_DEG = (28.8, 33.3)                         # the step outside the rim wall (r 37.40-38.20) whose top was z 38.98 (C-head-11), measured 28.7-33.1 deg
 BOSS_TOP = 40.8                                  # floor bosses raised 0.8 (the r4 silicone washers): the M3 x 8 screws keep the r4 engagement
 
@@ -162,7 +162,8 @@ def tongue():
     arm = PH.sec(T["r0"], T["r1"], T["z0"], T["z1"], a_free, a_root)
     c = T["ch"]                                                                    # 0.4 x 45 on both bed edges (first-layer squash; it cannot catch on the neck top's r 33.0 edge)
     arm = arm.cut(PH.rev([(T["r0"] - 0.1, T["z0"] - 0.1), (T["r0"] + c + 0.1, T["z0"] - 0.1), (T["r0"] - 0.1, T["z0"] + c + 0.1)], a_free - 1.0, a_root + 0.3))
-    arm = arm.cut(PH.rev([(T["r1"] + 0.1, T["z0"] - 0.1), (T["r1"] - c - 0.1, T["z0"] - 0.1), (T["r1"] + 0.1, T["z0"] + c + 0.1)], a_free - 1.0, a_root + 0.3))
+    co = T["ch_out"]                                                               # 0.5 outside: at the neck's trench edge r 33.0 the tongue is 0.2 off it square to the face (ruling 25)
+    arm = arm.cut(PH.rev([(T["r1"] + 0.1, T["z0"] - 0.1), (T["r1"] - co - 0.1, T["z0"] - 0.1), (T["r1"] + 0.1, T["z0"] + co + 0.1)], a_free - 1.0, a_root + 0.3))
     root = PH.sec(T["r0"] - 1.2, R["base_rim_r_pad"] - 0.2, T["z0"], T["z1"], a_root - 0.01, a_root + T["root_deg"])
     Rf = T["R"]                                                                    # R0.8 (ruling 25) in both inside corners where the tongue meets its root (rule 2.3)
     for r_, sgn in ((T["r1"], 1.0), (T["r0"], -1.0)):
@@ -470,31 +471,39 @@ def build_button_fdm():
     return b.fuse(cylinder(BTN["nub_r"], BTN["z_nub"], zu + 0.01))
 
 
+KEEP_ARCS = ((20.0, 62.5), (226.0, 258.5))      # r4 OUT["btn_relief"]: over Q7, Q5 and Q4 (top z 52.9) at home and through the 12 deg turn
+
+
 def build_keeper():
-    """M-G03b button keeper (ruling 24): a flat PLA ring pressed into a recess in the cap's plate underside (r 14.5, z 53.6-54.0,
-    the plate keeps 0.6 over it) by four crush ribs (0.8 wide, 0.35 proud = 0.15 into the recess wall over its lower 0.2; a 45 deg lead-in from 0.15 proud at
-    the top: the recess is only 0.4 deep, so a 30 deg lead-in would leave no full-size rib inside it).
-    Its lip r 11.6-12.2, top z 53.5, lies under the button's rim r 11.9 (0.3 overlap): the button cannot fall out; at rest it
-    stands on the switch's plunger with its rim 0.3 over the lip, pressed until the switch bottoms (0.45, est.) still 0.05 over it.
-    Its underside z 53.1 is 0.45 over the AW9523 (52.65) and 0.37 over the tray (52.73). Printed flat, underside on the bed."""
+    """M-G03b button keeper (ruling 24): a PLA ring pressed into a recess in the cap's plate underside (r 14.5, z 53.6-54.0, the
+    plate keeps 0.6 over it) by four crush ribs (0.8 wide, 0.35 proud = 0.15 into the recess wall over its lower 0.2; 45 deg
+    lead-in from 0.15 proud at the top: the recess is only 0.4 deep, so a 30 deg lead-in would leave no full-size rib inside it).
+    Under the recess it goes on down to z 53.1 with a lip r 11.6-12.2 under the button's rim r 11.9 (0.3 overlap); the lip's stop
+    face is a 45 deg cone (z 53.2 at r 11.6, 53.5 at the rim's r 11.9, 53.81 at r 12.2: printed upside down it needs no support; a
+    flat lip hung 0.6 and the slicer wanted support), its underside z 53.0 (0.35 over the AW9523, which ends at r 12.67): the
+    button cannot fall out; at rest it stands on the switch's plunger with its rim 0.3 over the lip (0.21 square to the cone),
+    pressed until the switch bottoms (0.45, est.) still 0.05 over it. Over the transistors Q4, Q5, Q7 (top z 52.9) the r4 relief arcs (20-62.5 and
+    226-258.5 deg, home and the whole turn) have only the ring in the recess (bottom z 53.6, 0.7 over them); elsewhere its
+    underside z 53.1 is 0.45 over the AW9523 (52.65) and 0.37 over the tray (52.73). Printed upside down: the recess face on the bed."""
     k = KEEP
-    lip = ring(k["r_in"], k["r_out"], k["z0"], k["z_lip"])
-    body = ring(k["r_lip"], k["r_out"], k["z_lip"] - 0.01, k["z1"])
+    top = ring(k["r_lip"], k["r_out"], 53.6, k["z1"])
+    lip = PH.rev([(k["r_in"], 53.0), (k["r_lip"] + 0.01, 53.0), (k["r_lip"] + 0.01, 53.81), (k["r_in"], 53.2)], 0.0, 360.0)   # stop face a 45 deg cone: 53.5 at the rim r 11.9
+    low = fuse_all(ring(k["r_lip"], k["r_out"], k["z0"], 53.61), [lip])
+    low = cut_all(low, [PH.sec(10.0, 16.0, 52.0, 55.0, a0, a1) for a0, a1 in KEEP_ARCS])
     ribs = []
-    for i in range(k["ribs"]):                    # rib: 0.15 proud at its top (enters the 0.2 gap freely), 45 deg to full 0.35 (0.15 crush) over the recess's lower 0.2
-        a = 45.0 + 360.0 * i / k["ribs"]
+    for a in (0.0, 90.0, 180.0, 300.0):           # rib: 0.15 proud at its top (enters the 0.2 gap freely), 45 deg to full 0.35 (0.15 crush) over the recess's lower 0.2
         pts = [(k["r_out"] - 0.1, k["z0"]), (k["r_out"] + k["rib_h"], k["z0"]), (k["r_out"] + k["rib_h"], k["z1"] - 0.2), (k["r_out"] + 0.15, k["z1"]), (k["r_out"] - 0.1, k["z1"])]
         w = cq.Workplane("XZ").polyline(pts).close().extrude(k["rib_w"] / 2.0, both=True).val()
         ribs.append(w.rotate(O, Z, a))
-    return fuse_all(lip, [body] + ribs)
+    return fuse_all(top, [low] + ribs)
 
 
 def part_keeper():
     body = build_keeper()
-    pb, ops = place(body, [])
+    pb, ops = place(body, [("x", 180)])
     return FdmPart("M-G03b", "button-keeper", 1, body, pb, ops, replaces=[],
                    differs="New part (ruling 24): keeps the rigid button captive in the cap; r4 had none (its TPU button snapped into the hole).",
-                   notes="Print in black PLA, flat. Put the button into the cap's hole from inside (cone up), then press the keeper into the recess round it "
+                   notes="Print in black PLA, recess face (the flat ring with the ribs' narrow ends) on the bed. Put the button into the cap's hole from inside (cone up), then press the keeper into the recess round it "
                          "until it sits flat (four crush ribs); the button must rattle freely.")
 
 
@@ -743,7 +752,7 @@ def checks(parts):
     d_bot = min_distance(btn.translate(V(0, 0, -0.45)), keeper)
     v_lift = common_volume(btn.translate(V(0, 0, -0.75)), keeper)
     row("HD-F17", "button and keeper: on the plunger, rim to the lip / pressed 0.45 (switch bottoms, est.) / dropped 0.75 (no board: it is caught) (mm / mm / mm3 > 0)",
-        "%.3f / %.3f / %.3f" % (d_rest, d_bot, v_lift), ">= 0.25 / >= 0 / > 0 (captive)", d_rest >= 0.249 and d_bot >= 0.0 and v_lift > 0.01)
+        "%.3f / %.3f / %.3f" % (d_rest, d_bot, v_lift), ">= 0.20 (0.3 in z, 45 deg) / >= 0 / > 0 (captive)", d_rest >= 0.199 and d_bot >= 0.0 and v_lift > 0.01)
     vt = common_volume(tray, base)
     row("HD-F13", "tray: overlap with the base (posts) / gap tray to the cap locked (mm3 / mm)", "%.3f / %.3f" % (vt, min_distance(tray, cap)), "0 / >= 0.30",
         vt < 0.01 and min_distance(tray, cap) >= 0.299)

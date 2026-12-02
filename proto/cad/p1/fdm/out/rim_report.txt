@@ -1,23 +1,7 @@
-M-D01_dome                   FAILED  x1  288.3 x 288.2 x  70.2  257.61 cm3  supports 6 (93.82 cm3)  bed  9061 mm2  bridge  1.5  ledge 0.50  on-gap  2946 mm2  thin 137.9  fused 1827.0  print None min, None g, slicer support wish None mm, longest bridge line None mm
-    FAULT: printcheck: 68 slope place(s) over the limit (z 54.20 to 54.20); worst deg from vertical 58.20 at z 54.20, x 38.7, y 67.0
-M-D01_dome-test-slice        FAILED  x1  107.4 x  90.5 x  70.2   21.47 cm3  supports 1 (7.93 cm3)  bed   764 mm2  bridge  3.8  ledge 0.50  on-gap   244 mm2  thin  11.5  fused 153.2  print None min, None g, slicer support wish None mm, longest bridge line None mm
-    FAULT: printcheck: 7 slope place(s) over the limit (z 54.20 to 54.20); worst deg from vertical 58.70 at z 54.20, x -29.0, y -4.0
-package rim: 2 parts, 2 FAILED
+M-D01_dome                   ok      x1  288.3 x 288.2 x  70.2  257.61 cm3  supports 6 (93.80 cm3)  bed  9061 mm2  bridge  1.5  ledge 0.51  on-gap  2897 mm2  thin 137.7  fused 1826.0  print 1812 min, 404.19 g, slicer support wish 159576.3 mm, longest bridge line 0.0 mm
+M-D01_dome-test-slice        ok      x1  107.4 x  90.5 x  70.2   21.47 cm3  supports 1 (7.93 cm3)  bed   764 mm2  bridge  3.8  ledge 0.51  on-gap   241 mm2  thin  11.5  fused 153.1  print 169 min, 33.92 g, slicer support wish 21499.3 mm, longest bridge line 0.0 mm
+M-D05_top-ring               ok      x1  304.1 x 304.0 x   9.1   25.67 cm3  supports 0 (0.00 cm3)  bed 11370 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.0  print 149 min, 31.98 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+M-D02_seat-ring              ok      x1  329.1 x 329.0 x  11.7  136.02 cm3  supports 0 (0.00 cm3)  bed 36382 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin  53.9  fused   0.0  print 574 min, 133.69 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+M-D02_seat-ring_for-320-bed  ok      x1  318.1 x 318.0 x  11.7  118.04 cm3  supports 0 (0.00 cm3)  bed 30805 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin  53.9  fused   0.0  print 516 min, 117.26 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+package rim: 5 parts, 0 FAILED
 
-rim package check rows (fdm/pkg_rim.py checks(), measured on the solids; r4 masters: lid_hub_nut.build(), lid_glass.build())
-RIM-P01 dome / r4 hub: overlap mm3 (hub flange cone clamps on the dome's land)                0.000  0.00                       ok
-RIM-P02 dome / r4 hub: distance (0 = the hub rests on the land at its r4 height)              0.000  0.00 +-0.01                ok
-RIM-P03 dome / r4 nut: overlap mm3 (nut top cone clamps on the dome's under-land)             0.000  0.00                       ok
-RIM-P04 dome / r4 nut: distance (0 = the cone bears on the land at its r4 height)             0.000  0.00 +-0.01                ok
-RIM-P05 dome hole / nut collar: radial gap (dome lifted 1.0 off the cone)                     0.200  >= 0.20 locating           ok
-RIM-P06 r4 glass outside the printed dome, mm3 (dome outside = the glass's outside)           0.000  < 1                        ok
-RIM-P24 dome: dome first printed right on the web (no empty layer: welded), mm2               1.021  0                          FAILED
-RIM-P25 dome: dome over one empty layer on the web (as designed), mm2                      1613.565  info                       ok
-RIM-P26 dome: dome and web side by side in one layer, least plan gap                          0.286  >= 0.30 (rule 2.4)         FAILED
-RIM-P27 dome: web pieces (separate bodies, each with a tab)                                       6  6 (dome) / 1 (slice)       ok
-RIM-P24 dome-test-slice: dome first printed right on the web (no empty layer: welded), mm2        0.000  0                          ok
-RIM-P25 dome-test-slice: dome over one empty layer on the web (as designed), mm2            133.519  info                       ok
-RIM-P26 dome-test-slice: dome and web side by side in one layer, least plan gap               0.288  >= 0.30 (rule 2.4)         FAILED
-RIM-P27 dome-test-slice: web pieces (separate bodies, each with a tab)                            1  6 (dome) / 1 (slice)       ok
-RIM-P23 dome web volume, cm3                                                                 93.816  <= 100 (lead)              ok
-rim check rows: 15 rows, 3 FAILED

@@ -585,7 +585,7 @@ def web_gap(p):
     layers), over one empty layer; least plan gap between dome and web in one layer; number of web bodies."""
     import trimesh
     from shapely.geometry import Polygon
-    from fdm.printcheck import layers_of
+    from fdm.printcheck import SLIVER, layers_of
     m = trimesh.load(os.path.join(OUT, "stl", p.key + ".stl"), force="mesh")
     m.merge_vertices()
     bodies = m.split(only_watertight=False)
@@ -608,7 +608,7 @@ def web_gap(p):
             continue
         new = D[k].difference(D[k - 1].buffer(0.25)) if not D[k - 1].is_empty else D[k]
         if not W[k - 1].is_empty:
-            wd = new.intersection(W[k - 1].buffer(-0.01))
+            wd = new.intersection(W[k - 1].buffer(-0.01)).buffer(-SLIVER).buffer(SLIVER)     # strips under 0.03 wide ignored, as printcheck
             if wd.area > 0.05:
                 c = wd.centroid
                 where.append("z %.1f r %.1f a %.0f: %.2f" % (k * H, (c.x ** 2 + c.y ** 2) ** 0.5, degrees(atan2(c.y, c.x)) % 360, wd.area))
@@ -658,6 +658,14 @@ if __name__ == "__main__":
     if "--only" in a:
         only = set(a[a.index("--only") + 1].split(","))
     ps = rim_parts(only)
+    if "--checks-only" in a:                       # the STL files of the last run stay; its report's check rows are replaced
+        f = os.path.join(OUT, "rim_report.txt")
+        txt = open(f).read()
+        i = txt.find("\nrim package check rows")
+        open(f, "w").write(txt if i < 0 else txt[:i + 1])
+        rc = 1 if checks(ps) else 0
+        log("done rc %d" % rc)
+        sys.exit(rc)
     log("run_package")
     rc = run_package("rim", ps, slicer="--fast" not in a)
     pictures_below(ps)

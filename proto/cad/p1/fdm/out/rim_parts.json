@@ -20,7 +20,7 @@
   ],
   "volume_cm3": 257.61,
   "supports": 6,
-  "support_cm3": 93.82,
+  "support_cm3": 93.8,
   "replaces": [
    "M-D01",
    "S2",
@@ -37,20 +37,18 @@
   },
   "fasteners": [],
   "notes": "Print the test slice M-D01_dome-test-slice first (about 1 h) and take its web out: if the web does not come out by hand and pliers, or the underside is not clean enough, stop and report. Brim 5 mm round the foot: cut the brim off the foot and run a knife round the foot's lower outer edge; the foot must drop into the seat ring without force. Print time is long (see the table).",
-  "ok": false,
-  "faults": [
-   "printcheck: 68 slope place(s) over the limit (z 54.20 to 54.20); worst deg from vertical 58.20 at z 54.20, x 38.7, y 67.0"
-  ],
-  "minutes": null,
-  "filament_g": null,
-  "slicer_support_mm": null,
-  "bridge_line_max": null,
+  "ok": true,
+  "faults": [],
+  "minutes": 1812,
+  "filament_g": 404.19,
+  "slicer_support_mm": 159576.3,
+  "bridge_line_max": 0.0,
   "on_bed_mm2": 9060.9,
   "worst_bridge": 1.46,
-  "worst_ledge": 0.5,
-  "on_gap_mm2": 2946.1,
-  "thin_mm2": 137.94,
-  "fused_mm2": 1827.02,
+  "worst_ledge": 0.51,
+  "on_gap_mm2": 2897.1,
+  "thin_mm2": 137.73,
+  "fused_mm2": 1825.95,
   "bodies": 7
  },
  {
@@ -83,20 +81,178 @@
   },
   "fasteners": [],
   "notes": "Print this FIRST, before the dome. Pass: the web comes out by hand and pliers without force on the dome; the underside over the web is clean enough (no web left on the land round the hole); the stair's edges (r 78.5 to 104) are not curled up by more than about 0.3 mm (est.). Then print the dome with the same settings. Not part of the lid: do not assemble it.",
-  "ok": false,
-  "faults": [
-   "printcheck: 7 slope place(s) over the limit (z 54.20 to 54.20); worst deg from vertical 58.70 at z 54.20, x -29.0, y -4.0"
-  ],
-  "minutes": null,
-  "filament_g": null,
-  "slicer_support_mm": null,
-  "bridge_line_max": null,
+  "ok": true,
+  "faults": [],
+  "minutes": 169,
+  "filament_g": 33.92,
+  "slicer_support_mm": 21499.3,
+  "bridge_line_max": 0.0,
   "on_bed_mm2": 764.4,
   "worst_bridge": 3.81,
-  "worst_ledge": 0.5,
-  "on_gap_mm2": 244.4,
+  "worst_ledge": 0.51,
+  "on_gap_mm2": 241.0,
   "thin_mm2": 11.54,
-  "fused_mm2": 153.23,
+  "fused_mm2": 153.14,
   "bodies": 2
+ },
+ {
+  "pn": "M-D05",
+  "name": "top-ring",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-D05_top-ring.stl",
+  "brep": "fdm/out/brep/M-D05_top-ring.brep",
+  "ops": [
+   [
+    "x",
+    180
+   ],
+   [
+    "t",
+    4.999999703159119e-08,
+    -0.0,
+    -59.39999999999997
+   ]
+  ],
+  "size": [
+   304.1,
+   304.0,
+   9.1
+  ],
+  "volume_cm3": 25.67,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [
+   "M-D05"
+  ],
+  "differs": "PLA, printed seen face down. Bosses 5.1 wide (r4 4.8) with a dia 2.7 hole in which the M3 cuts its own thread (r4: tapped M3); the seat ring's channel walls are 0.9 thick (r4 1.2) so that the bosses keep 0.40 a side. Clamp plane 0.08 lower (layer grid).",
+  "remove": "",
+  "settings": {
+   "brim": 5
+  },
+  "fasteners": [
+   [
+    "92125A128",
+    12,
+    "rim: from below through M-D02 into the bosses of M-D05 (BP-17, as BUILD.md)"
+   ]
+  ],
+  "notes": "Brim 5 mm on the bed face (thin 2.0 plate, 304 across: its edge lifts without one); trim the brim off the seen edge with a knife.",
+  "ok": true,
+  "faults": [],
+  "minutes": 149,
+  "filament_g": 31.98,
+  "slicer_support_mm": 0,
+  "bridge_line_max": 0.0,
+  "on_bed_mm2": 11369.5,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 0.0,
+  "fused_mm2": 0.01,
+  "bodies": 1
+ },
+ {
+  "pn": "M-D02",
+  "name": "seat-ring",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-D02_seat-ring.stl",
+  "brep": "fdm/out/brep/M-D02_seat-ring.brep",
+  "ops": [
+   [
+    "t",
+    -0.0,
+    -0.0,
+    73.0
+   ]
+  ],
+  "size": [
+   329.1,
+   329.0,
+   11.7
+  ],
+  "volume_cm3": 136.02,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [
+   "M-D02",
+   "S1",
+   "S2"
+  ],
+  "differs": "PLA, printed underside down. The pan seal's recess is filled (underside flat at the seat plane); the 12 screw heads sit in dia 7.0 counterbores 2.0 deep from below, then the r4 countersink as a 45 deg roof, pass dia 3.5. Channel walls 0.9 thick (r4 1.2), channel 5.9 wide; clamp plane 0.08 lower; pad 1.20 high.",
+  "remove": "",
+  "settings": {},
+  "fasteners": [
+   [
+    "92125A128",
+    12,
+    "rim: from below through M-D02 into the bosses of M-D05 (BP-17, as BUILD.md)"
+   ]
+  ],
+  "notes": "No brim: 37,000 mm2 on the bed (est. enough); clean the bed with alcohol and let the part cool on the bed before taking it off.",
+  "ok": true,
+  "faults": [],
+  "minutes": 574,
+  "filament_g": 133.69,
+  "slicer_support_mm": 0,
+  "bridge_line_max": 0.0,
+  "on_bed_mm2": 36381.9,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 53.86,
+  "fused_mm2": 0.03,
+  "bodies": 1
+ },
+ {
+  "pn": "M-D02",
+  "name": "seat-ring_for-320-bed",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-D02_seat-ring_for-320-bed.stl",
+  "brep": "fdm/out/brep/M-D02_seat-ring_for-320-bed.brep",
+  "ops": [
+   [
+    "t",
+    -0.0,
+    -0.0,
+    73.0
+   ]
+  ],
+  "size": [
+   318.1,
+   318.0,
+   11.7
+  ],
+  "volume_cm3": 118.04,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [
+   "M-D02",
+   "S1",
+   "S2"
+  ],
+  "differs": "As M-D02 seat-ring, brim trimmed from dia 329 to dia 318 for printers with a 320 mm bed (print this OR the full ring).",
+  "remove": "",
+  "settings": {},
+  "fasteners": [
+   [
+    "92125A128",
+    12,
+    "rim: from below through M-D02 into the bosses of M-D05 (BP-17, as BUILD.md)"
+   ]
+  ],
+  "notes": "Alternative file: print only one of the two seat rings. For a 320 mm bed with no margin (318 across); the pan's rim must be 318 mm across or less to sit on it (the full ring takes pans up to 326 mm, as r4's pan seal).",
+  "ok": true,
+  "faults": [],
+  "minutes": 516,
+  "filament_g": 117.26,
+  "slicer_support_mm": 0,
+  "bridge_line_max": 0.0,
+  "on_bed_mm2": 30804.9,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 53.86,
+  "fused_mm2": 0.03,
+  "bodies": 1
  }
 ]

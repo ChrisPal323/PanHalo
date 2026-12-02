@@ -1,188 +1,64 @@
 [
  {
-  "pn": "M-F05",
-  "name": "screw-caps",
-  "qty": 4,
-  "stl": "fdm/out/stl/M-F05_screw-caps.stl",
-  "brep": "fdm/out/brep/M-F05_screw-caps.brep",
-  "ops": [
-   [
-    "t",
-    0.17500000000000004,
-    -0.0,
-    -10.3
-   ]
-  ],
-  "size": [
-   7.0,
-   6.7,
-   1.4
-  ],
-  "volume_cm3": 0.03,
-  "supports": 0,
-  "support_cm3": 0.0,
-  "replaces": [
-   "M-F05"
-  ],
-  "differs": "PLA disc 0.8 thick (r4 1.0 nylon) with three crush ribs 0.8 wide, 0.15 into the pocket bore: the FDM press class; 0.8 so that it stays 0.2 under the screw head with the deck underside at z 10.3.",
-  "remove": "",
-  "settings": {},
-  "fasteners": [],
-  "notes": "Visible face printed on the bed. Print the 4 caps and the 3 plugs together on one plate beside the pilot sleeve (alone a layer takes 1 s and does not cool). Press in by thumb after the column screws, ribs first; a knife tip in the pocket's mouth chamfer takes it out.",
-  "ok": false,
-  "faults": [
-   "qty 4 but no 'asm' (all pieces in their assembled places, for the whole-lid check)"
-  ],
-  "minutes": null,
-  "filament_g": null,
-  "slicer_support_mm": null,
-  "bridge_line_max": null,
-  "on_bed_mm2": 29.0,
-  "worst_bridge": 0.0,
-  "worst_ledge": 0.0,
-  "on_gap_mm2": 0.0,
-  "thin_mm2": 0.72,
-  "fused_mm2": 0.42,
-  "bodies": 1
- },
- {
-  "pn": "M-F04",
-  "name": "plunger-plugs",
-  "qty": 3,
-  "stl": "fdm/out/stl/M-F04_plunger-plugs.stl",
-  "brep": "fdm/out/brep/M-F04_plunger-plugs.brep",
-  "ops": [
-   [
-    "x",
-    180
-   ],
-   [
-    "t",
-    -0.0,
-    1.7763568394002505e-15,
-    15.3
-   ]
-  ],
-  "size": [
-   5.2,
-   5.2,
-   2.2
-  ],
-  "volume_cm3": 0.03,
-  "supports": 0,
-  "support_cm3": 0.0,
-  "replaces": [
-   "M-F04"
-  ],
-  "differs": "PLA; pin core dia 3.2 (r4 3.4, no pin under dia 3 and 0.2 per side in the dia 3.6 hole) with crush ribs to dia 3.9; no silicone under the head (the ribs hold it).",
-  "remove": "",
-  "settings": {},
-  "fasteners": [],
-  "notes": "Printed head down; print the 3 plugs together with the 4 caps on one plate beside the pilot sleeve (alone a layer takes 2 s and does not cool). Pressed into the top of each plunger hole after the plungers are set; a pick under the head takes it out.",
-  "ok": false,
-  "faults": [
-   "qty 3 but no 'asm' (all pieces in their assembled places, for the whole-lid check)"
-  ],
-  "minutes": null,
-  "filament_g": null,
-  "slicer_support_mm": null,
-  "bridge_line_max": null,
-  "on_bed_mm2": 21.2,
-  "worst_bridge": 0.0,
-  "worst_ledge": 0.0,
-  "on_gap_mm2": 0.0,
-  "thin_mm2": 0.02,
-  "fused_mm2": 0.06,
-  "bodies": 1
- },
- {
-  "pn": "M-F01",
-  "name": "inlet-guard",
+  "pn": "M-FW01",
+  "name": "lower-drum",
   "qty": 1,
-  "stl": "fdm/out/stl/M-F01_inlet-guard.stl",
-  "brep": "fdm/out/brep/M-F01_inlet-guard.brep",
+  "stl": "fdm/out/stl/M-FW01_lower-drum.stl",
+  "brep": "fdm/out/brep/M-FW01_lower-drum.brep",
   "ops": [
    [
     "t",
-    -0.0,
-    -0.0,
-    -9.03
+    0.0,
+    0.0,
+    -0.3
    ]
   ],
   "size": [
-   72.8,
-   72.8,
-   1.7
+   123.0,
+   123.0,
+   18.0
   ],
-  "volume_cm3": 1.17,
-  "supports": 0,
-  "support_cm3": 0.0,
+  "volume_cm3": 36.43,
+  "supports": 22,
+  "support_cm3": 25.16,
   "replaces": [
-   "M-F01"
+   "M-FW01",
+   "M-S01"
   ],
-  "differs": "PLA disc 0.6 (r4 0.5 stainless) with hexagonal holes 3.0 across flats, webs 0.9, out to r 35.3 (open 2283 mm2, r4 2312): FDM webs; dia 72.8 so that it sits on the sleeve's step without the silicone ring; the six pips stand on the guard (they would start in mid-air under the drum's ceiling).",
-  "remove": "",
-  "settings": {},
-  "fasteners": [],
-  "notes": "Flat on the bed, pips up. Into the drum's recess (drum upside down) before the pilot sleeve; centre it by eye, the sleeve's 45 deg lead-in then pushes it into place.",
-  "ok": true,
-  "faults": [],
-  "minutes": null,
-  "filament_g": null,
-  "slicer_support_mm": null,
-  "bridge_line_max": null,
-  "on_bed_mm2": 1877.7,
-  "worst_bridge": 0.0,
-  "worst_ledge": 0.0,
-  "on_gap_mm2": 0.0,
-  "thin_mm2": 0.0,
-  "fused_mm2": 7.74,
-  "bodies": 1
- },
- {
-  "pn": "M-F02",
-  "name": "pilot-sleeve",
-  "qty": 1,
-  "stl": "fdm/out/stl/M-F02_pilot-sleeve.stl",
-  "brep": "fdm/out/brep/M-F02_pilot-sleeve.brep",
-  "ops": [
-   [
-    "t",
-    -0.0,
-    -0.0,
-    -1.9
-   ]
-  ],
-  "size": [
-   79.5,
-   79.5,
-   8.2
-  ],
-  "volume_cm3": 3.66,
-  "supports": 0,
-  "support_cm3": 0.0,
-  "replaces": [
-   "M-F02"
-  ],
-  "differs": "PLA instead of turned aluminium; bore dia 73.0 (free class 0.25 on the register; r4 72.60), wall 0.9 to r 37.4 (r4 0.8 to r 37.1); the flange stands on a 45 deg cone and is held by four crush ribs in a bore of the drum instead of three catches and RTV (no glue, no overhang).",
-  "remove": "",
+  "differs": "PLA, right way up. Sleeves M-S01 absorbed: solid columns with dia 3.5 screw passes, the screw head bears on PLA at z 13.3. Ring beam left out over the lead shelves and feet (it would hang over the seat) and raised 0.2 over the openings (z 8.9: 0.6 over the lug tops at entry, room for the sag of two supported faces); catches replaced by a bore r 40.0 for the printed sleeve; plunger holes dia 3.6; deck underside z 10.3, pads z 9.3, recess ceiling z 10.9 (print grid); no pips (they are on the guard); stop blocks carried down to the feet's underside (r4 touched the foot along a line only); bellmouth foot and seam lip underside at 45 deg.",
+  "remove": "Lift the drum off the bed with the web inside and turn it over. The web is 22 separate pieces: pull each of the 12 sectors out of the skirt by its tab in the open centre (flat pliers, pull straight out; the pocket and boss rings come with their sector). Then, in each of the three lug channels, grip the inner fin of the small piece that lies on the foot with flat pliers and slide it inward out of the channel. Scrape any whisker off the pocket roofs.",
   "settings": {
    "brim": 5
   },
-  "fasteners": [],
-  "notes": "Printed bore mouth down with a 5 mm brim (the first layer is a ring 0.5 wide). Pushed up into the drum's bore until the flange stops on the land; no turning, no silicone.",
-  "ok": true,
-  "faults": [],
+  "fasteners": [
+   [
+    "92855A309 (BUILD 5b)",
+    4,
+    "column screws, M3 x 8 low head, from below into the drum top's inserts"
+   ],
+   [
+    "85015A46 (BUILD 5i)",
+    3,
+    "ball plungers, cut their thread in the dia 3.6 boss holes"
+   ]
+  ],
+  "notes": "Supports OFF in the slicer: the web is in the file (22 pieces). Brim 5 mm on the outside (the skirt stands on a ring 1.0 wide); after printing take the brim off the seen edge with a blade.",
+  "ok": false,
+  "faults": [
+   "printcheck: 7 island place(s) over the limit (z 4.80 to 5.40); worst area mm2 0.87 at z 4.80, x 38.9, y -42.5",
+   "printcheck: 14 ledge place(s) over the limit (z 4.40 to 10.60); worst mm 1.45 at z 5.20, x 11.4, y 55.7",
+   "printcheck: 2 slope place(s) over the limit (z 5.60 to 5.80); worst deg from vertical 73.40 at z 5.80, x 51.9, y -27.2"
+  ],
   "minutes": null,
   "filament_g": null,
   "slicer_support_mm": null,
   "bridge_line_max": null,
-  "on_bed_mm2": 139.8,
-  "worst_bridge": 0.0,
-  "worst_ledge": 0.2,
-  "on_gap_mm2": 0.0,
-  "thin_mm2": 0.0,
-  "fused_mm2": 0.23,
-  "bodies": 1
+  "on_bed_mm2": 3427.8,
+  "worst_bridge": 3.86,
+  "worst_ledge": 1.45,
+  "on_gap_mm2": 3660.8,
+  "thin_mm2": 104.27,
+  "fused_mm2": 757.51,
+  "bodies": 23
  }
 ]
