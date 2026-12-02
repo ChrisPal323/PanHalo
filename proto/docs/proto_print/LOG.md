@@ -133,3 +133,8 @@
 - 20:56 A-pla audit: FINISHED
 - 21:30 A-fit audit: 127 pairs, 6 paths and screw stacks measured; 0 BLOCKER, 1 MAJOR, 7 MINOR; AUDIT_fit.md written
 - 21:30 A-fit audit: FINISHED
+- 21:40 A-print audit: AUDIT_print.md written (0 BLOCKER, 2 MAJOR, 6 MINOR); scripts in fdm/out/audit_print
+- 21:40 P-top follow-up 3: started, reading ruling 71/74/75 and hand-over; next: wheel screw seats
+- 21:40 P-head follow-up: started; reading ruling 76, A-pla-5/7, hand-over
+- 21:40 P-tools follow-up: started, reading ruling 78/74, A-fit-1, hand-over; next: rib hole on M-X20c
+- 21:40 A-print audit: FINISHED
