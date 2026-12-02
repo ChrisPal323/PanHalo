@@ -45,3 +45,5 @@
 - 09:13 P-hubnut check: supports, pictures, fits, bayonet path and thread growth measured; CHECK_hubnut.md written (0 BLOCKER, 6 MAJOR, 6 MINOR); thread stepping running; committing
 - 09:24 P-hubnut check: FINISHED (CHECK_hubnut.md: 0 BLOCKER, 6 MAJOR, 6 MINOR; thread stepping stopped after 5 of 24 steps, stated under Not checked)
 - 09:24 P-hubnut correct: start, reading CHECK_hubnut.md and LEAD_NOTES.md
+- 10:39 P-hubnut correct: hub corrected in the model (notch 2.6 + chamfers, post to r 51.1, sleeve end -7.1, lead-in 0.8, supports in 3 toothed pieces on the grid); nut corrected (posts under the cone, gap 0.50 with root at 44.15, countersinks 0.85, dip 0.4, roof -9.6, 6 toothed support pieces); hub printcheck iterating; next: nut run, full run with the slicer
+- 10:57 P-hubnut correct: hub M-H01 corrected, printcheck 0 FAILED (slicer off); next: nut M-H02

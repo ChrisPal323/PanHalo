@@ -1,0 +1,8 @@
+45.35 8.40 level
+46.7 8.20 sloped
+48.050000000000004 7.80 sloped
+49.400000000000006 7.40 sloped
+50.75 6.80 sloped
+52.1 6.40 sloped
+53.45 6.00 sloped
+lug_arcs 12.20 level

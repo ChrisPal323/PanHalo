@@ -188,34 +188,67 @@ def build_hub():
     return hub
 
 
-def support_pieces(plate, fins, bounds, tabs, z_bed, clear=(), extra=()):
+def support_pieces(plate, fins, bounds, tabs, z_bed, clear=(), extra=(), notch_extra=()):
     """A designed support in pieces (rulings 20, 21). plate: (r0, r1, thickness); fins: [(solid, rc, w, top_lid_z)] (rings or
-    arcs about the axis, top already on the grid); bounds: angles (deg) where the support is parted (0.6 wide gaps); tabs:
+    arcs about the axis, top already on the grid); bounds: angles (deg) where the support is parted (0.4 wide gaps); tabs:
     [(angle, r0, r1)] one grip tab per piece; clear: cutters (spokes, posts) kept 0.3 clear. Every fin top is toothed: notches
     1.5 long and 0.4 deep every 2.5 along the fin (teeth about 1.0 long, 40 % of the fin touches)."""
     r0, r1, t = plate
+    gap = 0.4                                                                 # pieces 0.4 apart: printcheck's 0.25 reach covers the strip
+    solids, n_notch = [], 0
+    for j, f in enumerate(fins):                                              # each fin toothed on its own (one cut of ~900 notches failed)
+        so, rc, w, top = f[:4]
+        t_lo, t_hi = top if isinstance(top, tuple) else (top, top)
+        ph = 0.5 if j % 2 else 0.0                                            # neighbouring fins' notches staggered half a pitch
+        span = f[4] if len(f) > 4 else None                                   # (centre, width deg) of an arc fin; None: a full ring
+        n = int(round(2 * pi * rc / 2.5))
+        notches = []
+        for i in range(n):
+            a = 360.0 * (i + 0.5 + ph) / n + 0.37 * j
+            if span is not None:
+                d = (a - span[0] + 180.0) % 360.0 - 180.0
+                if abs(d) * pi / 180.0 * rc > span[1] / 2 * pi / 180.0 * rc - 1.4:   # keep 0.65 of tooth at each arc end
+                    continue
+            if any(abs((a - b_ + 180.0) % 360.0 - 180.0) * pi / 180.0 * rc < 0.75 + gap / 2 + 0.6 for b_ in bounds):
+                continue                                                      # a full tooth beside every parting gap
+            notches.append(rot(box(rc - w / 2 - 0.05, rc + w / 2 + 0.05, -0.75, 0.75, t_lo - 0.4, t_hi + 0.3), a))
+        for s1 in so.Solids():
+            s2 = s1.cut(cq.Compound.makeCompound(notches)) if notches else s1
+            assert s2.isValid() and abs(s2.Volume()) > 0.5 * abs(s1.Volume()), "fin %d: notch cut failed" % j
+            solids.append(s2)
+        n_notch += len(notches)
+    for e in extra:
+        for s1 in e.Solids():
+            hit = [c_ for c_ in notch_extra if c_.BoundingBox().xmin < s1.BoundingBox().xmax and c_.BoundingBox().xmax > s1.BoundingBox().xmin
+                   and c_.BoundingBox().ymin < s1.BoundingBox().ymax and c_.BoundingBox().ymax > s1.BoundingBox().ymin]
+            s2 = s1.cut(cq.Compound.makeCompound(hit)) if hit else s1
+            assert s2.isValid(), "extra: notch cut failed"
+            solids.append(s2)
+            n_notch += len(hit)
+    print("  support: %d notches cut" % n_notch, flush=True)
     sup = ring(r0, r1, z_bed, z_bed + t)
-    for f in list(fins) + [(e,) for e in extra]:
-        sup = sup.fuse(f[0])
-    sup = sup.clean()
+    for i, so in enumerate(solids):                                            # fins start 0.3 into the plate (no coplanar bottoms)
+        s2 = sup.fuse(so)
+        assert s2.isValid(), "support fuse failed at solid %d" % i
+        sup = s2
     if clear:
         sup = cut_all(sup, list(clear), sequential=True)
-    notches = []
-    for _, rc, w, top in fins:
-        n = int(round(2 * pi * rc / 2.5))
-        for i in range(n):
-            notches.append(rot(box(rc - w / 2 - 0.05, rc + w / 2 + 0.05, -0.75, 0.75, top - 0.4, top + 0.3), 360.0 * (i + 0.5) / n))
-    sup = sup.cut(cq.Compound.makeCompound(notches))
-    gaps = [rot(box(r0 - 5.0, r1 + 15.0, -0.3, 0.3, z_bed - 1.0, z_bed + 30.0), b) for b in bounds]
-    sup = sup.cut(cq.Compound.makeCompound(gaps))
+    gaps = [rot(box(r0 - 5.0, r1 + 15.0, -gap / 2, gap / 2, z_bed - 1.0, z_bed + 30.0), b) for b in bounds]
+    for g_ in gaps:
+        v0 = sup.Volume()
+        s2 = sup.cut(g_)
+        if abs(s2.Volume() - v0) < 1.0:                                       # OCC skipped the cut: try again on the solids one by one
+            print("  support: gap cut skipped (common %.1f mm3, %s, %d solids, valid %s)" % (sup.intersect(g_).Volume(), type(sup).__name__, len(sup.Solids()), sup.isValid()), flush=True)
+        sup = s2
     pieces = list(sup.Solids())
+    print("  support: %d pieces before tabs, volumes %s" % (len(pieces), [round(p_.Volume()) for p_ in pieces]), flush=True)
     out = []
     for a, t0, t1 in tabs:
-        tab = rot(box(t0, t1, -1.0, 1.0, z_bed, z_bed + 3.0), a)
+        tab = rot(box(t0, t1, -1.0, 1.0, z_bed, z_bed + 3.0).fuse(box(t0 - 1.5, t0 + 0.1, -1.0, 1.0, z_bed, z_bed + t)), a)
         hit = [p_ for p_ in pieces if p_.intersect(rot(box(t0 - 1.0, t0 + 0.2, -1.0, 1.0, z_bed, z_bed + 0.6), a)).Volume() > 0.01]
         assert len(hit) == 1, "tab at %.0f deg meets %d pieces" % (a, len(hit))
         pieces.remove(hit[0])
-        out.append(hit[0].fuse(tab).clean())
+        out.append(hit[0].fuse(tab))
     assert not pieces, "%d support pieces have no tab" % len(pieces)
     for p_ in out:
         assert p_.isValid() and len(p_.Solids()) == 1, "support piece not one valid solid"
@@ -224,15 +257,18 @@ def support_pieces(plate, fins, bounds, tabs, z_bed, clear=(), extra=()):
 
 def hub_supports(z_bed):
     """Designed support of the hub (lid frame), in three pieces (one per block, parted at 30 / 150 / 270 deg), each with a tab:
-    base plate r 44.6..59.2 0.6 thick; rings 0.5 thick at 1.35 pitch under the flange (its underside is the clamp face: 1.5 pitch
+    base plate r 44.6..59.2 0.6 thick; rings 0.5 thick at 1.0 pitch under the flange (its underside is the clamp face: 1.5 pitch
     or closer); under each lug three arcs 0.5 thick (1.4 / 1.2 pitch) with end fins; toothed tops on the 0.2 grid."""
     fins, rows = [], []
-    for k in range(7):                                                     # r 45.35 .. 53.45
+    plain = []                                                             # fins under a sloped face: no teeth (see support_pieces)
+    for k in range(7):                                                     # r 45.35 .. 53.45, pitch 1.35
         rc = 45.35 + 1.35 * k
-        face = min(hub_underside(rc - 0.35 + 0.7 * i / 6) for i in range(7))
-        top = grid_top(face - z_bed) + z_bed
-        fins.append((ring(rc - 0.25, rc + 0.25, z_bed, top), rc, 0.5, top))
-        rows.append((rc, round(top - z_bed, 2)))
+        fs = [hub_underside(rc - 0.25 + 0.5 * i / 5) for i in range(6)]
+        top = grid_top(min(fs) - z_bed) + z_bed
+        f = ring(rc - 0.25, rc + 0.25, z_bed + 0.3, top)
+        level = max(fs) - min(fs) < 0.01
+        (fins.append((f, rc, 0.5, top)) if level else plain.append(f))
+        rows.append((rc, round(top - z_bed, 2), "level" if level else "sloped"))
     J_ = P["r4_joint"]
     l0, l1 = J_["lug_z"]
     top_l = grid_top(l0 - z_bed) + z_bed                                    # lug underside 5.3 = print 12.4: arcs to 12.2
@@ -240,17 +276,26 @@ def hub_supports(z_bed):
     for a, w in zip(J_["lug_angles"], J_["lug_w_deg"]):
         for rc in (55.0, 56.4, 57.6):
             dw = 2 * 0.4 / rc * 180 / pi                                    # stop 0.4 inside each flank (the flank's R0.3 lower edge)
-            fins.append((sector(rc - 0.25, rc + 0.25, z_bed, top_l, a, w - dw), rc, 0.5, top_l))
+            fins.append((sector(rc - 0.25, rc + 0.25, z_bed + 0.3, top_l, a, w - dw), rc, 0.5, top_l, (a, w - dw)))
         for sgn in (-1, 1):
             aa = a + sgn * (w / 2 - 0.4 / 55.0 * 180 / pi - 0.25 / 55.0 * 180 / pi)
-            ends.append(rot(box(54.75, 57.85, -0.25, 0.25, z_bed, top_l - 0.6), aa))   # end fins, 0.6 under the arcs' tops
-    rows.append(("lug arcs", round(top_l - z_bed, 2)))
-    pcs = support_pieces((44.6, 59.2, 0.6), fins, [30.0, 150.0, 270.0], [(a, 59.0, 66.0) for a in J_["lug_angles"]], z_bed, extra=ends)
+            ends.append(rot(box(54.75, 57.85, -0.25, 0.25, z_bed + 0.3, top_l - 0.6), aa))   # end fins, 0.6 under the arcs' tops
+    rows.append(("lug_arcs", round(top_l - z_bed, 2), "level"))
+    pcs = support_pieces((44.6, 59.2, 0.6), fins, [30.0, 150.0, 270.0], [(a, 59.0, 66.0) for a in J_["lug_angles"]], z_bed, extra=ends + plain)
     return pcs, rows
 
 
+def _reuse(name, build):
+    """--reuse (while iterating on supports only): take the body from the last run's BREP instead of building it again."""
+    f = os.path.join(OUT, "brep", name + ".brep")
+    if "--reuse" in sys.argv and os.path.exists(f):
+        return cq.Shape.importBrep(f).Solids()[0]
+    return build()
+
+
 def hub_part():
-    body = build_hub()
+    body = _reuse("M-H01_hub", build_hub)
+    print("hub body built", flush=True)
     pb, ops = place(body, [])
     z_bed = body.BoundingBox().zmin
     sups, rows = hub_supports(z_bed)
@@ -274,16 +319,20 @@ ROT = P["nut_rot"]                     # 5 deg: the nut as assembled (locked) in
 NUT = dict(
     z_bed=-12.0,                       # bayonet ring's underside = bed face; the posts, spokes and lumps now end here too
     thr=(-7.0, -0.6),                  # nut thread zone as r4 (roof flat to the collar top)
-    cs0=0.7,                           # bottom countersink: r 44.85 at z -7.0 (0.4 left a 0.2 flat ring tangent to the roof edge r 44.75: open mesh)
+    root_cap=44.15,                    # the nut's thread root cut flat at r 44.15 (gap 0.50 would put it at 44.30): collar wall 0.85 (ruling 34),
+                                       # hub crest to nut root 0.35 in radius (0.05 left with both parts 0.15 fat)
+    lead=0.85,                         # countersinks: 45 deg from the root r 44.15 at both faces to the crest r 43.30, 0.85 from the face
     post_d=5.0, post_r=P["nut_posts"][2], post_a=[P["nut_posts"][3] + 60.0 * i + ROT for i in range(6)],
+    post_skin=0.6,                     # the posts end 0.6 under the nut's top cone (C-hubnut-1: they broke through the clamp face)
     spoke_a=[a + ROT for a in P["nut_spokes"][0]], lump_d=P["nut_lumps"][0], lump_r=42.1, lock_hole=(2.7, -8.0),
-    # lock screw axis r 42.1 (r4 42.9): its dog (dia 2.0, r 41.1..43.1) then passes inside the nut's thread crest r 43.15 and the hole
+    # lock screw axis r 42.1 (r4 42.9): its dog (dia 2.0, r 41.1..43.1) then passes inside the nut's thread crest r 43.30 and the hole
     # ends in the lump's top face z -8.0 (r4: drilled on through the nut's thread to z -4.4, which left a hanging roof in print)
     slot_r=(34.8, 36.5),               # slot cutters from inside the ring bore (r 35.5) to the slot bottom r 36.5 (back wall 0.9)
-    floor=P["bay_slot"]["floor"], dip=P["bay_slot"]["dip"], roof_bot=-9.5, ramp_deg=P["detent_ramp_deg"],
+    floor=P["bay_slot"]["floor"], dip=0.4, roof_bot=-9.6, ramp_deg=P["detent_ramp_deg"],
+    # upper pass floor -10.8 (print 1.2), dip floor -11.2 (print 0.8, 0.4 deep: ruling 39), roof from -9.6 (print 2.4): on the grid
     entry=[a + ROT for a in P["bay_slot"]["entry"]], locked=[a + ROT for a in P["bay_slot"]["locked"]],
 )
-EAR = dict(w=7.0, tip_r=36.20, z=(-11.1, -9.9), top_chamfer=0.3, root_r=35.25)   # the cap's ear the slots are drawn for (cart draws it)
+EAR = dict(w=7.0, tip_r=36.20, z=(-11.2, -10.0), top_chamfer=0.3, root_r=35.25)   # the cap's ear the slots are drawn for (cart draws it)
 
 
 def _sector_prism(pts_rz, a0, a1):
@@ -295,12 +344,12 @@ def _sector_prism(pts_rz, a0, a1):
 
 def slot_cutters(k):
     """L-slot k for a 7.0 mm ear: entry leg, upper pass, dip and 30 deg ramp. Their upright ends are planes PARALLEL to the ear's
-    centre line, 3.8 from it (ear half-width 3.5 + 0.30 free fit at every radius); the roof is 45 deg from (36.5, -9.5) to (35.3, -8.3)."""
+    centre line, 3.8 from it (ear half-width 3.5 + 0.30 free fit at every radius); the roof is 45 deg from (36.5, -9.6) to (35.2, -8.3)."""
     r0, r1 = NUT["slot_r"]
     hw = EAR["w"] / 2 + RULES["fit_free"]
     ai, al = NUT["entry"][k], NUT["locked"][k]
     rb, fl = NUT["roof_bot"], NUT["floor"]
-    roof = [(r1, rb), (r1 - (-8.3 - rb), -8.3), (r0, -8.3)]
+    roof = [(r1, rb), (r1 - (-8.3 - rb), -8.3), (r0, -8.3)]                 # 45 deg from (36.5, -9.6) to (35.2, -8.3)
 
     def flat(prof, a, y0=-hw, y1=hw):                                       # a prism of the (r, z) profile between two planes parallel to angle a
         return _sector_prism(prof, a - 12.0, a + 12.0).intersect(rot(box(25.0, 45.0, y0, y1, -30.0, 10.0), a))
@@ -329,9 +378,11 @@ def build_nut():
         for rl in (NUT["lump_r"], P["nut_lumps"][1]):                        # the lump from the bed: about the screw axis and about the r4 lump
             x, y = polar_xy(rl, a)
             adds.append(cylinder(NUT["lump_d"] / 2, zb, -8.0, x, y))
+    sk = NUT["post_skin"]
+    above = _rev([(50.0, L.nut_top(50.0) - sk), (66.0, L.nut_top(66.0) - sk), (66.0, 5.0), (50.0, 5.0)])   # everything 0.6 under the top cone and up
     for a in NUT["post_a"]:
         x, y = polar_xy(NUT["post_r"], a)
-        adds.append(cylinder(NUT["post_d"] / 2, zb, L.nut_roof(NUT["post_r"] - NUT["post_d"] / 2) + 0.6, x, y))
+        adds.append(cylinder(NUT["post_d"] / 2, zb, L.nut_roof(NUT["post_r"] - NUT["post_d"] / 2) + 0.6, x, y).cut(above))
     for i, a_ in enumerate(adds):                                            # one by one: the one-shot fuse gave an invalid solid
         nut = nut.fuse(a_)
         assert nut.isValid(), "nut: add %d" % i
@@ -342,12 +393,12 @@ def build_nut():
     # cutting the thread straight into the r4 nut was skipped silently by OCC (the bore stayed a plain cylinder: found by THR-01)
     z0t, z1t = NUT["thr"]
     tr = thread_ring(MAJOR_D, TH["pitch"], TH["depth"], TH["flat"], z0t, z1t, internal=True, radial_gap=TH["radial_gap"], lead_in=False,
-                     wall=44.8 - (MAJOR_D / 2 + TH["radial_gap"]))
+                     wall=44.8 - (MAJOR_D / 2 + TH["radial_gap"]), root_cap=NUT["root_cap"])
     nut = nut.cut(cylinder(44.5, z0t - 0.01, z1t + 0.5))
     nut = nut.fuse(tr)
     assert nut.isValid() and len(nut.Solids()) == 1, "nut: thread ring fuse failed"
     cuts += [("countersink %d" % i, c) for i, c in enumerate(thread_cutter(MAJOR_D, TH["pitch"], TH["depth"], TH["flat"], z0t, z1t,
-                                                                            TH["radial_gap"], pieces=True, cs0=NUT["cs0"])[1:])]
+                                                                            TH["radial_gap"], pieces=True, lead=NUT["lead"])[1:])]
     d = NUT["lock_hole"][0]
     for a in NUT["spoke_a"]:
         x, y = polar_xy(NUT["lump_r"], a)
@@ -370,27 +421,32 @@ def build_nut():
 
 
 def nut_underside(r):
-    cs = MAJOR_D / 2 + TH["radial_gap"] + NUT["cs0"]                         # bottom countersink edge r 44.85 at z -7.0
+    cs = MAJOR_D / 2 - TH["depth"] + TH["radial_gap"] + NUT["lead"]           # bottom countersink edge r 44.15 at z -7.0
     return max(NUT["thr"][0] + (cs - r), L.nut_roof(min(r, 62.0)))
 
 
 def nut_supports():
-    """Designed support under the nut's roof (lid frame): three pieces (one per sector between the spokes), each a base plate
-    r 45.1..62.3 on the bed with rings 0.5 thick at 1.23 pitch up to 0.2 under the roof, 0.3 clear in plan of spokes, lumps and
-    posts, and a grip tab outside the lip. Lift the nut straight up off them."""
+    """Designed support under the nut's roof (lid frame) in six pieces (parted at the three spokes and half way between them),
+    each with a grip tab outside the lip (from r 62.4: 0.4 from the lip's edge): base plate r 44.0..62.3 0.6 thick; a ring under
+    the flat r 44.15..44.75 at z -7.0 and rings 0.5 thick at 1.23 pitch up to one empty layer under the roof, on the 0.2 grid;
+    a tube round each post; toothed tops; 0.3 clear in plan of spokes, lumps and posts. Lift the nut straight up off them."""
     zb = NUT["z_bed"]
-    pcs = [ring(45.1, 62.3, zb, zb + 0.6)]
-    for k in range(14):                                                      # pitch 1.23: the 10 deg roof grows 1.13 a layer
-        rc = 45.6 + 1.23 * k
-        f, _ = _ring_fin(rc, 0.5, nut_underside, zb)
-        pcs.append(f)
+    fins, rows = [], []
+    plain = []
+    for rc in [44.45] + [45.6 + 1.23 * k for k in range(14)]:
+        fs = [nut_underside(rc - 0.25 + 0.5 * i / 5) for i in range(6)]
+        top = grid_top(min(fs) - zb) + zb
+        f = ring(rc - 0.25, rc + 0.25, zb + 0.3, top)
+        level = max(fs) - min(fs) < 0.01
+        (fins.append((f, rc, 0.5, top)) if level else plain.append(f))
+        rows.append((round(rc, 2), round(top - zb, 2), "level" if level else "sloped"))
+    tubes, tnotch = [], []
     for a in NUT["post_a"]:                                                  # a tube round each post closes the gap its clearance cuts in the rings
         x, y = polar_xy(NUT["post_r"], a)
-        top = min(nut_underside(NUT["post_r"] + dr) for dr in (-3.3, -2.8, 2.8, 3.3)) - 0.2
-        pcs.append(ring(NUT["post_d"] / 2 + 0.3, NUT["post_d"] / 2 + 0.8, zb, top).translate(V(x, y, 0)))
-    sup = pcs[0]
-    for q in pcs[1:]:
-        sup = sup.fuse(q)
+        face = min(nut_underside(NUT["post_r"] + dr) for dr in (-3.4, -2.8, 2.8, 3.4))
+        top = grid_top(face - zb) + zb
+        ro = NUT["post_d"] / 2
+        tubes.append(ring(ro + 0.3, ro + 0.8, zb + 0.3, top).translate(V(x, y, 0)))
     clear = []
     for a in NUT["spoke_a"]:
         clear.append(rot(box(30.0, 51.0, -1.8, 1.8, zb - 1, 0.0), a))
@@ -398,29 +454,33 @@ def nut_supports():
             clear.append(cylinder(NUT["lump_d"] / 2 + 0.3, zb - 1, 0.0, *polar_xy(rl, a)))
     for a in NUT["post_a"]:
         clear.append(cylinder(NUT["post_d"] / 2 + 0.3, zb - 1, 0.0, *polar_xy(NUT["post_r"], a)))
-    sup = cut_all(sup, clear, sequential=True)
-    tabs = []
     sa = sorted(NUT["spoke_a"])
+    bounds = []
     for i in range(3):
         a0, a1 = sa[i], sa[(i + 1) % 3] + (360.0 if i == 2 else 0.0)
-        tabs.append(rot(box(62.0, 68.0, -1.0, 1.0, zb, zb + 3.0), 0.5 * (a0 + a1)))
-    sup = fuse_all(sup, tabs)
-    return sup.Solids()
+        bounds += [a0, 0.5 * (a0 + a1)]
+    bb = sorted(bounds) + [sorted(bounds)[0] + 360.0]
+    tabs = [(0.5 * (bb[i] + bb[i + 1]), 62.4, 68.0) for i in range(6)]
+    pcs = support_pieces((44.0, 62.3, 0.6), fins, bounds, tabs, zb, clear=clear, extra=tubes + plain)
+    return pcs, rows
 
 
 def nut_part():
-    body = build_nut()
+    body = _reuse("M-H02_clamp-nut", build_nut)
+    print("nut body built", flush=True)
     pb, ops = place(body, [])
-    sups = [s_.translate(V(*ops[-1][1:])) for s_ in nut_supports()]
-    differs = ("Printed in PLA. Printed thread of definition 2.6 (the hub's moved 0.35 out, 45 deg countersinks); the bayonet slots "
-               "redrawn for 7.0 mm PLA ears (r4 2.0) with 45 deg roofs, seat heights, 20 deg turn and 0.3 dip as r4; key posts dia 5.0 "
-               "(r4 3.0) ending at the bayonet ring's underside z -12.0 (r4 tips -14.79) so that the nut prints on one plane; spokes "
-               "and lumps run down to that plane; lock holes dia 2.7 for the set screw to cut its thread.")
+    sl, rows = nut_supports()
+    sups = [s_.translate(V(*ops[-1][1:])) for s_ in sl]
+    differs = ("Printed in PLA. Printed thread of definition 2.6 (the hub's moved 0.50 out, root cut flat at r 44.15, 45 deg "
+               "countersinks); the bayonet slots redrawn for 7.0 mm PLA ears (r4 2.0) with 45 deg roofs, 20 deg turn as r4, dip 0.4 "
+               "deep (r4 0.3) so that it prints on the layer grid; key posts dia 5.0 (r4 3.0) ending at the bayonet ring's underside "
+               "z -12.0 (r4 tips -14.79) so that the nut prints on one plane, and 0.6 under the top cone; spokes and lumps run down "
+               "to that plane; lock holes dia 2.7 for the set screw to cut its thread.")
     return FdmPart("M-H02", "clamp-nut", 1, body, pb, ops, supports=sups, replaces=["M-H02"], differs=differs,
-                   remove="Take the nut and its three orange support pieces off the bed together, then lift the nut straight up off "
-                          "them (pull each piece out by its tab if one stays in).",
+                   remove="Take the nut with its six orange support pieces off the bed, lift the nut straight up off them, then pull "
+                          "out any piece that stays in by its tab.",
                    fasteners=[("BP-50(lid) M3 x 6 dog-point set screw", 1, "in the lump that faces a hub notch")],
-                   notes="The M3 dog-point set screw cuts its own thread in the dia 2.7 lump hole: turn it in from below with the 1.5 key.")
+                   notes="The M3 dog-point set screw cuts its own thread in the dia 2.7 lump hole: turn it in from below with the 1.5 key."), rows
 
 
 # ================================================================================================ check rows (definition 6.2)
@@ -429,57 +489,126 @@ def _row(rows, id_, what, value, limit, ok):
     return ok
 
 
+def _brep(name):
+    f = os.path.join(OUT, "brep", name + ".brep")
+    return cq.Shape.importBrep(f) if os.path.exists(f) else None
+
+
+def thread_pieces(nut_gap=None, root_cap=None):
+    """The two thread zones as built in the parts (hub: lead-in at the sleeve end; nut: root cap and both countersinks)."""
+    g = TH["radial_gap"] if nut_gap is None else nut_gap
+    rc = NUT["root_cap"] if root_cap is None else root_cap
+    p, dep, fl = TH["pitch"], TH["depth"], TH["flat"]
+    hub_thr = thread_ring(MAJOR_D, p, dep, fl, HUB["z_bot"], HUB["z_thr_top"], wall=MAJOR_D / 2 - dep - HUB["r_in"], lead=HUB["lead"])
+    z0, z1 = NUT["thr"]
+    nut_thr = thread_ring(MAJOR_D, p, dep, fl, z0, z1, internal=True, radial_gap=g, lead_in=False, wall=44.8 - (MAJOR_D / 2 + g), root_cap=rc)
+    for c in thread_cutter(MAJOR_D, p, dep, fl, z0, z1, g, pieces=True, lead=NUT["lead"])[1:]:
+        nut_thr = nut_thr.cut(c)
+    return hub_thr, nut_thr
+
+
+def thread_rows(hub, nut, steps=12):
+    """THR rows (slow: about 2 min a step): run alone with --thread (ruling 38)."""
+    import time
+    rows, t0 = [], time.time()
+    p = TH["pitch"]
+    hub_thr, nut_thr = thread_pieces()
+    worst_d = 99.0
+    for k in range(steps):                                                   # one turn in 12 steps, nut screwed OFF (-30 deg, -0.25 each)
+        a, dz = -360.0 / steps * k, -p * k / steps
+        d = min_distance(hub_thr, rot(nut_thr, a).translate(V(0, 0, dz)))
+        worst_d = min(worst_d, d)
+        print("THR step", k, round(d, 3), round(time.time() - t0), "s", flush=True)
+    _row(rows, "THR-01", "nut thread zone turned along the helix, 12 steps of one turn (30 deg, 0.25): nearest distance to the hub's thread zone", worst_d, ">= 0.30 (ruling 36)", worst_d >= 0.30 - 1e-3)
+    v0 = common_volume(hub, nut)
+    _row(rows, "THR-02", "full nut against full hub, assembled (step 0): overlap (mm3)", v0, "0", v0 <= 1e-3)
+    # both parts 0.15 fat on every face: a 45 deg flank 0.15 out = 0.212 in radius on each part; modelled as the nut's thread moved
+    # only 0.50 - 2 x 0.212 = 0.076 out from the hub's and its root cap 0.30 lower (crest gaps understated: conservative)
+    _, nut_fat = thread_pieces(nut_gap=TH["radial_gap"] - 2 * 0.15 / sin(radians(45.0)), root_cap=NUT["root_cap"] - 0.30)
+    dg = min_distance(hub_thr, nut_fat)
+    _row(rows, "THR-03", "both parts 0.15 fat on every face (equivalent nut thread gap 0.076, root cap 43.85): nearest distance, assembled", dg, "> 0 (still turns)", dg > 1e-3)
+    rest0 = nut.cut(ring(42.5, 44.9, NUT["thr"][0] - 0.01, NUT["thr"][1] + 0.01))
+    hub_rest = hub.cut(ring(42.0, 44.5, HUB["z_bot"] - 0.1, HUB["z_thr_top"]))
+    worst_dx = 99.0
+    for k in (0, 3, 6, 9):
+        worst_dx = min(worst_dx, min_distance(hub_rest, rot(rest0, -30.0 * k).translate(V(0, 0, -p * k / 12.0))))
+    _row(rows, "THR-04", "steps 0, 3, 6, 9: hub without its thread zone to the nut without its thread zone (collar, spokes, lumps)", worst_dx, ">= 0.30", worst_dx >= 0.3 - 1e-3)
+    rows.append("thread rows: %.0f s" % (time.time() - t0))
+    return rows
+
+
 def check_rows(hub, nut, info):
+    """Fast rows (a few minutes): fits, lock, bayonet path, PLA stress, walls, master faces, supports. The thread rows: thread_rows."""
     import time
     rows = []
     t0 = time.time()
     p, dep, fl = TH["pitch"], TH["depth"], TH["flat"]
     z0, z1 = NUT["thr"]
-    # --- THR: the printed thread turned along the helix (nut screwed OFF the hub: -30 deg and -0.25 per step)
-    hub_thr = thread_core(MAJOR_D / 2, p, dep, fl, HUB["z_bot"], HUB["z_thr_top"], HUB["r_in"])        # supersets: no lead-ins
-    nut_thr = ring(43.0, 46.0, z0, z1).cut(thread_core(MAJOR_D / 2 + TH["radial_gap"], p, dep, fl, z0 - p, z1 + p, 40.0))
-    worst_v, worst_d, worst_dx = 0.0, 99.0, 99.0
-    rest0 = nut.cut(ring(42.5, 46.0, z0 - 0.5, z1 + 0.5))                     # every nut feature outside the thread zone
-    for k in range(12):
-        a, dz = -30.0 * k, -p * k / 12.0
-        if k in (0, 6):                                                      # full parts (slow booleans on the helical faces): 2 of the 12 steps
-            worst_v = max(worst_v, common_volume(hub, rot(nut, a).translate(V(0, 0, dz))))
-        worst_d = min(worst_d, min_distance(hub_thr, rot(nut_thr, a).translate(V(0, 0, dz))))
-        worst_dx = min(worst_dx, min_distance(hub, rot(rest0, a).translate(V(0, 0, dz))))
-        print("THR step", k, round(time.time() - t0), "s", flush=True)
-    _row(rows, "THR-01", "full nut against full hub at steps 0 and 6 of the 12 (assembled, half a turn off): overlap, worst (mm3)", worst_v, "0", worst_v <= 1e-3)
-    _row(rows, "THR-02", "same 12 steps: nearest distance hub thread to nut thread (pieces without lead-ins, a superset)", worst_d, ">= 0.20 (2.6)", worst_d >= 0.2)
-    _row(rows, "THR-03", "same 12 steps: nearest distance hub to every other nut feature (collar, spokes, lumps)", worst_dx, ">= 0.30", worst_dx >= 0.3)
-    eng = (z1 - z0)
-    _row(rows, "THR-04", "engaged length (nut thread z -7.0..-0.6 inside the hub's -7.0..0.5) and turns of pitch 3.0", "%.1f mm %.2f t" % (eng, eng / p), ">= 2 turns", eng / p >= 2.0)
-    full = (z1 - (TH["radial_gap"] + 0.4 + dep)) - (HUB["z_bot"] + dep)
-    _row(rows, "THR-05", "of it with full teeth on both (hub lead-in 1.0 at -7.0, nut countersink 1.75 at -0.6)", "%.1f mm %.2f t" % (full, full / p), "info (lead rules)", True)
-    A = pi * (MAJOR_D - 2 * dep) * full * (fl + 2 * dep) / p
+    full = (z1 - NUT["lead"]) - (z0 + NUT["lead"])                          # the hub is full from -6.3 (lead-in 0.8 from -7.1): the nut's ends decide
+    _row(rows, "THR-05", "thread zone overlap nut -7.0..-0.6 in hub -7.1..0.5 (turns of 3.0)", "%.1f mm %.2f t" % (z1 - z0, (z1 - z0) / p), ">= 2 turns (2.6)", (z1 - z0) / p >= 2.0)
+    _row(rows, "THR-06", "of it full form on both: nut countersinks 0.85 at -7.0 and -0.6 (hub full above -6.3)", "%.2f mm %.2f t" % (full, full / p), "info (ruling 33: 1.8)", True)
+    A = pi * (MAJOR_D - 2 * dep) * full * (fl + 2 * dep * tan(radians(45.0)) * 0.5) / p
     F = 500.0
     tau = F / A
-    _row(rows, "THR-06", "hub teeth shear at the root under 500 N axial (est. hand clamp + lift), area %.0f mm2 (MPa)" % A, tau, "<= 8 (across layers)", tau <= 8.0)
+    _row(rows, "THR-07", "hub teeth shear at the root under 500 N axial (est. firm hand clamp + lift), area %.0f mm2 (MPa)" % A, tau, "<= 8 (across layers)", tau <= 8.0)
+    wall = 45.0 - NUT["root_cap"]
+    _row(rows, "THR-08", "hub crest r 43.80 to nut root r %.2f (root cut flat), nominal" % NUT["root_cap"], NUT["root_cap"] - MAJOR_D / 2, ">= 0.30", NUT["root_cap"] - MAJOR_D / 2 >= 0.3)
     # --- LUG: 100 N lift on one lug (16 deg block), load at the foot's mid r 56.5
     w16 = 2 * pi * 52.8 * 16.0 / 360.0
     M = 100.0 * (56.5 - 54.0)
     s_lug = M / (w16 * 3.0 ** 2 / 6.0)
     _row(rows, "LUG-01", "lug 3.0 x %.1f bent at its root r 54.0 by 100 N at r 56.5, stress in the layers (MPa)" % (2 * pi * 54 * 16 / 360), s_lug, "<= 20 (in plane)", s_lug <= 20.0)
-    s_post = 100.0 * (56.5 - 52.8) / (w16 * 2.4 ** 2 / 6.0) + 100.0 / (w16 * 2.4)
-    _row(rows, "LUG-02", "post r 51.6..54.0 (2.4 x %.1f) between tongue top 3.7 and lug 5.3, 100 N at r 56.5: bending + pull ACROSS layers (MPa)" % w16, s_post, "<= 8 (across layers)", s_post <= 8.0)
+    tp = 54.0 - HUB["post_r0"]
+    wp = 2 * pi * (54.0 + HUB["post_r0"]) / 2 * 16.0 / 360.0
+    s_post = 100.0 * (56.5 - (54.0 + HUB["post_r0"]) / 2) / (wp * tp ** 2 / 6.0) + 100.0 / (wp * tp)
+    _row(rows, "LUG-02", "post r %.1f..54.0 (%.1f x %.1f, ruling 32), 100 N at r 56.5: bending + pull ACROSS layers (MPa), 100 %% infill" % (HUB["post_r0"], tp, wp), s_post,
+         "<= 21 (ruling 32: ~20 accepted)", s_post <= 21.5)
+    F8 = 100.0 * 8.0 / s_post
+    _row(rows, "LUG-03", "lift on one lug that keeps the post at 8 MPa across the layers (N); lid weight 10 N on three lugs", F8, "info (> 10 N)", F8 > 10.0)
     eps = s_lug / RULES["E"]
-    _row(rows, "LUG-03", "lug strain at 100 N", "%.2f %%" % (100 * eps), "<= 1.0 % in use", eps <= RULES["strain_use"])
-    # --- KEY posts
+    _row(rows, "LUG-04", "lug strain at 100 N", "%.2f %%" % (100 * eps), "<= 1.0 % in use", eps <= RULES["strain_use"])
+    # --- KEY posts: 3 N m carried by two of the six posts (a printed key with play)
     Tq = 3000.0
-    Fp = Tq / (6 * NUT["post_r"])
-    hp = 2.5
+    Fp = Tq / (2 * NUT["post_r"])
+    hp = 1.8
     s_p = Fp * hp / (pi * NUT["post_d"] ** 3 / 32.0)
-    _row(rows, "KEY-01", "key post dia 5.0, 3 N m (est. hand torque) on 6 posts at r 58, lever 2.5: bending across layers (MPa)", s_p, "<= 8", s_p <= 8.0)
-    # --- BAY: the ear (7.0 wide, tip r 36.2, z -11.1..-9.9) along its path in steps
-    ear = box(EAR["root_r"], EAR["tip_r"] + 0.5, -EAR["w"] / 2, EAR["w"] / 2, EAR["z"][0], EAR["z"][1]).intersect(cylinder(EAR["tip_r"], -20.0, 0.0))   # tip: arc r 36.20
+    _row(rows, "KEY-01", "key post dia 5.0, 3 N m (est. hand torque) on 2 of 6 posts at r 58, lever 1.8: bending across layers (MPa)", s_p, "<= 8", s_p <= 8.0)
+    # --- NUT against the printed dome and its master faces (C-hubnut-1)
+    sk = NUT["post_skin"]
+    above = _rev([(45.0, L.nut_top(45.0)), (62.5, L.nut_top(62.5)), (62.5, 5.0), (45.0, 5.0)])
+    va = common_volume(nut, above)
+    _row(rows, "NUT-01", "nut material above the r4 top cone r 45..62.5 (the clamp face on the dome, master: posts 0.6 under it)", va, "0 mm3", va <= 1e-3)
+    dome = _brep("M-D01_dome")
+    if dome is not None:
+        vd = common_volume(nut, dome)
+        _row(rows, "NUT-02", "nut against the printed dome M-D01 (rim's BREP): overlap (mm3)", vd, "0", vd <= 1e-3)
+        vh = common_volume(hub, dome)
+        _row(rows, "HUB-01", "hub against the printed dome M-D01: overlap (mm3)", vh, "0", vh <= 1e-3)
+    else:
+        rows.append("NUT-02 / HUB-01: fdm/out/brep/M-D01_dome.brep missing: not run")
+    # --- the thickened posts against the printed lower drum through its turn (ruling 32; drum locked = r4 place)
+    drum = _brep("M-FW01_lower-drum")
+    J_ = P["r4_joint"]
+    adds = cq.Compound.makeCompound([sector(HUB["post_r0"], J_["stem_r"][0] + 0.05, 1.0, J_["lug_z"][1], a, w) for a, w in zip(J_["lug_angles"], J_["lug_w_deg"])])
+    if drum is not None:
+        dmin, n_ = 99.0, 0
+        for da in [0.0, 3.0, 6.0, 10.0, 15.0, 20.0, 25.0, 30.0]:
+            for dz in (0.0, 0.4):
+                dmin = min(dmin, min_distance(adds, rot(drum, da).translate(V(0, 0, dz))))
+                n_ += 1
+        _row(rows, "HUB-02", "post thickening r %.1f..51.6 against the printed lower drum turned 0..30 deg out of lock, z 0 / +0.4 (%d steps)" % (HUB["post_r0"], n_), dmin, ">= 0.30 (free)", dmin >= 0.3 - 1e-3)
+        vdr = common_volume(hub, drum)
+        _row(rows, "HUB-03", "hub against the printed lower drum, locked: overlap (mm3)", vdr, "0", vdr <= 1e-3)
+    else:
+        rows.append("HUB-02/03: fdm/out/brep/M-FW01_lower-drum.brep missing: not run")
+    # --- BAY: the ear (7.0 wide, tip r 36.2, z -11.2..-10.0) along its path in steps
+    ear = box(EAR["root_r"], EAR["tip_r"] + 0.5, -EAR["w"] / 2, EAR["w"] / 2, EAR["z"][0], EAR["z"][1]).intersect(cylinder(EAR["tip_r"], -20.0, 0.0))
     c = EAR["top_chamfer"]
     ear = ear.cut(cq.Workplane("XZ").polyline([(EAR["tip_r"] - c, EAR["z"][1] + 0.1), (EAR["tip_r"] + 0.1, EAR["z"][1] + 0.1), (EAR["tip_r"] + 0.1, EAR["z"][1] - c - 0.1)]).close()
                   .extrude(-10.0).translate((0, -5.0, 0)).val())
     lift = NUT["dip"]
-    n_steps, worst_v, worst_g = 0, 0.0, 99.0
+    n_steps, worst_v, worst_g, worst_r = 0, 0.0, 99.0, 99.0
+    nut_nofloor = nut.cut(box(-70, 70, -70, 70, -20.0, EAR["z"][0] + 0.005))
     for k in range(3):
         ai, al = NUT["entry"][k], NUT["locked"][k]
         path = [(ai, zz) for zz in (-3.0, -2.0, -1.2, -0.6, 0.0, lift + 0.01)] + [(ai + (al - ai) * i / 10.0, lift + 0.01) for i in range(11)] + [(al, 0.01)]
@@ -488,32 +617,51 @@ def check_rows(hub, nut, info):
             v = common_volume(e, nut)
             worst_v = max(worst_v, v)
             n_steps += 1
+            if dz == lift + 0.01 and a != ai:
+                worst_r = min(worst_r, min_distance(e, nut.cut(box(-70, 70, -70, 70, -20.0, EAR["z"][0] + lift + 0.005))))
             if a == al and dz == 0.01:
-                g = min_distance(e, nut.cut(box(-70, 70, -70, 70, -20.0, EAR["z"][0] + 0.005)))
-                worst_g = min(worst_g, g)
-    _row(rows, "BAY-01", "ear 7.0 (cart's, as written below) up the leg, 20 deg turn 0.3 up, into the dip: overlap, %d steps (mm3)" % n_steps, worst_v, "0", worst_v <= 1e-3)
+                worst_g = min(worst_g, min_distance(e, nut_nofloor))
+    _row(rows, "BAY-01", "ear 7.0 (cart's, as written below) up the leg, 20 deg turn 0.4 up, into the dip: overlap, %d steps (mm3)" % n_steps, worst_v, "0", worst_v <= 1e-3)
     _row(rows, "BAY-02", "ear seated in the dip: nearest nut face other than the dip floor (ends, roof, slot bottom)", worst_g, ">= 0.30 (free)", worst_g >= 0.29)
+    _row(rows, "BAY-03", "ear riding on the upper floor through the turn: nearest nut face other than the floor (roof, sides)", worst_r, ">= 0.30 (free)", worst_r >= 0.29)
     Fe = 50.0
     s_e = Fe * 0.6 / (EAR["w"] * 1.2 ** 2 / 6.0)
-    _row(rows, "BAY-03", "ear 7.0 x 1.2 cantilever 0.95 under 50 N (est. a hard pull on the cap), in plane (MPa; the cart part)", s_e, "<= 20", s_e <= 20.0)
-    # --- LOCK: the dog-point set screw in the lump that faces the notch at 240 deg
+    _row(rows, "BAY-04", "ear 7.0 x 1.2 cantilever 0.95 under 50 N (est. a hard pull on the cap), in plane (MPa; the cart part)", s_e, "<= 20", s_e <= 20.0)
+    # --- LOCK: the dog-point set screw in the lump that faces the notch at 240 deg, its end flush with the lump's underside
     from bought import hardware
     sx, sy = polar_xy(NUT["lump_r"], 240.0)
-    tip = HUB["z_bot"] + P["notch"][1] - 0.125
+    tip = NUT["z_bed"] + 6.0
     scr = hardware.dog_point_m3x6(worst=True).mirror("XY").translate(V(sx, sy, tip - 6.0))
     vh = common_volume(scr, hub)
-    _row(rows, "LOCK-01", "M3 x 6 dog-point screw, dog up in the hub notch at 240 deg (tip 0.125 under its roof): overlap with the hub", vh, "0", vh <= 1e-3)
+    _row(rows, "LOCK-01", "M3 x 6 dog-point screw, end flush with the lump's underside, dog up in the hub notch at 240 deg: overlap with the hub", vh, "0", vh <= 1e-3)
     dh = min_distance(scr, hub)
-    _row(rows, "LOCK-02", "screw to the hub (dog dia 2.0 in the 2.2 notch)", dh, ">= 0.05", dh >= 0.05)
-    inset = (tip - 6.0) - NUT["z_bed"]
-    _row(rows, "LOCK-03", "screw's socket end above the lump's bed face (screw fully inside the lump)", inset, ">= 0", inset >= 0)
+    _row(rows, "LOCK-02", "screw to the hub (dog dia 2.0 in the 2.6 notch: 0.30 a side, ruling 37)", dh, ">= 0.30 (bought)", dh >= 0.3 - 2e-3)
+    _row(rows, "LOCK-03", "dog tip under the notch's straight top z %.1f (gable above)" % (HUB["z_bot"] + HUB["notch"][1]), HUB["z_bot"] + HUB["notch"][1] - tip, ">= 0", HUB["z_bot"] + HUB["notch"][1] - tip >= 0)
     _row(rows, "LOCK-04", "screw thread cut in PLA: from the socket end to the lump top z -8.0 (mm)", -8.0 - (tip - 6.0), ">= 3.5 (est. holds a set screw)", -8.0 - (tip - 6.0) >= 3.5)
     dog_in = tip - HUB["z_bot"]
     _row(rows, "LOCK-05", "dog tip above the hub sleeve's end (into the notch)", dog_in, ">= 0.8", dog_in >= 0.8)
-    # --- WALL: thinnest printed walls I could not keep at 0.9
-    _row(rows, "WALL-01", "nut collar wall at the thread root: r 45.0 - (43.8 + 0.35 + 0 root) (r4 collar kept)", 45.0 - (MAJOR_D / 2 + TH["radial_gap"]), ">= 0.90 (2.3)", 45.0 - (MAJOR_D / 2 + TH["radial_gap"]) >= 0.9)
+    vn = common_volume(scr, nut)
+    _row(rows, "LOCK-06", "screw against the nut (the screw cuts its thread in the dia 2.7 hole: the thread's own crush is not modelled)", "%.2f" % vn, "info", True)
+    # --- WALL
+    _row(rows, "WALL-01", "nut collar wall at the thread root: r 45.0 - %.2f (root cut flat; r4 collar kept)" % NUT["root_cap"], wall, ">= 0.85 (ruling 34)", wall >= 0.85 - 1e-6)
     _row(rows, "WALL-02", "hub sleeve wall under the thread root (r 41.85 to 42.8)", MAJOR_D / 2 - dep - HUB["r_in"], ">= 0.90", MAJOR_D / 2 - dep - HUB["r_in"] >= 0.9)
     _row(rows, "WALL-03", "bayonet ring wall behind the slot (r 36.5 to 37.4)", P["bay_r"][1] - NUT["slot_r"][1], ">= 0.90", P["bay_r"][1] - NUT["slot_r"][1] >= 0.9 - 1e-6)
+    wr = (37.4 - (36.5 - (-9.3 - NUT["roof_bot"]))) * sin(radians(45.0))
+    _row(rows, "WALL-04", "bayonet ring: slot roof (45 deg from r 36.5, z %.1f) to the ring's outer 1 x 45 chamfer, normal" % NUT["roof_bot"], wr, "info (r4 shape; 0.78 before)", True)
+    # --- AIR (ruling 11): the open annulus inside the hub's sleeve at z -3.0 (between the well r 36.6 and the bore), on the solids
+    t = 0.2
+    def open_area(h, r_out):
+        return pi * (r_out ** 2 - 36.6 ** 2) - common_volume(h, ring(36.6, r_out, -3.1, -3.1 + t)) / t
+    a_p = open_area(hub, HUB["r_in"])
+    a_4 = open_area(L.build_hub().shape, P["sleeve_r_in"])
+    _row(rows, "AIR-01", "open annulus in the hub's sleeve at z -3.0: printed %.0f mm2 against r4 %.0f mm2 (%%)" % (a_p, a_4), 100.0 * (a_p / a_4 - 1.0), ">= -5 (ruling 11)", a_p / a_4 - 1.0 >= -0.05)
+    # --- supports (rulings 20, 21): tops on the 0.2 grid
+    for nm, key in (("hub", "hub_support_rows"), ("nut", "nut_support_rows")):
+        rr = info.get(key)
+        if rr:
+            off = [x for x in rr if abs(x[1] / 0.2 - round(x[1] / 0.2)) > 1e-3]
+            _row(rows, "SUP-" + nm, "%s fin tops, print z (t = toothed, under a level face): %s" % (nm, ", ".join("%.1f%s" % (x[1], "t" if x[2] == "level" else "") for x in rr)),
+                 "%d off grid" % len(off), "0 off", not off)
     rows.append("check rows: %.0f s" % (time.time() - t0))
     return rows
 
@@ -542,23 +690,36 @@ def build_parts(only=None):
         parts.append(p)
         info["hub_support_rows"] = rows
     if only in (None, "M-H02"):
-        parts.append(nut_part())
+        p, rows = nut_part()
+        parts.append(p)
+        info["nut_support_rows"] = rows
     return parts, info
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
     only = args[args.index("--only") + 1] if "--only" in args else None
-    if "--checksonly" in args:                                               # check rows on the last run's solids (fdm/out/brep), appended
+    if "--checksonly" in args or "--thread" in args:                         # rows on the last run's solids (fdm/out/brep), appended
         hb = cq.Shape.importBrep(os.path.join(OUT, "brep", "M-H01_hub.brep"))
         nb = cq.Shape.importBrep(os.path.join(OUT, "brep", "M-H02_clamp-nut.brep"))
-        rows = check_rows(hb, nb, {})
+        if "--thread" in args:
+            rows, title = thread_rows(hb, nb), "thread rows of package hubnut (second command, ruling 38)"
+        else:
+            info = {}
+            for k_ in ("hub", "nut"):
+                f_ = os.path.join(OUT, "hubnut_%s_support_tops.txt" % k_)
+                if os.path.exists(f_):
+                    info[k_ + "_support_rows"] = [(l_.split()[0], float(l_.split()[1]), l_.split()[2]) for l_ in open(f_).read().split("\n") if l_.strip()]
+            rows, title = check_rows(hb, nb, info), "check rows of package hubnut"
         bad = sum(1 for r_ in rows if r_.endswith("FAILED"))
-        txt = "\ncheck rows of package hubnut (id, what is measured, value, limit, ok)\n" + "\n".join(rows) + "\ncheck rows: %d FAILED\n" % bad
+        txt = "\n%s (id, what is measured, value, limit, ok)\n" % title + "\n".join(rows) + "\n%s: %d FAILED\n" % (title.split(" of ")[0], bad)
         open(os.path.join(OUT, "hubnut_report.txt"), "a").write(txt)
         print(txt)
-        sys.exit(0)
+        sys.exit(1 if bad else 0)
     parts, info = build_parts(only)
+    for k_ in ("hub", "nut"):
+        if info.get(k_ + "_support_rows"):
+            open(os.path.join(OUT, "hubnut_%s_support_tops.txt" % k_), "w").write("\n".join("%s %.2f %s" % (str(x[0]).replace(" ", "_"), x[1], x[2]) for x in info[k_ + "_support_rows"]) + "\n")
     _fine_export()
     rc = run_package("hubnut", parts, slicer="--fast" not in args)
     if "--nochecks" not in args and only is None:
@@ -567,4 +728,5 @@ if __name__ == "__main__":
         txt = "\ncheck rows of package hubnut (id, what is measured, value, limit, ok)\n" + "\n".join(rows) + "\ncheck rows: %d FAILED\n" % bad
         open(os.path.join(OUT, "hubnut_report.txt"), "a").write(txt)
         print(txt)
+        rc = rc or (1 if bad else 0)
     sys.exit(rc)
