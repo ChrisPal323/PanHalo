@@ -153,8 +153,9 @@ def part_hat():
                    remove="Push the web out of the motor pocket by pressing the round tab in the centre hole from the top.",
                    fasteners=[("BP-59 M2 x 4 countersunk (BUILD.md)", 4, "motor to the hat, heads flush in the countersinks"),
                               ("BP-16 92095A177 M3 x 5 + washer 93475A210", 3, "fan board onto the posts: they cut their thread in dia 2.7")],
-                   notes="PLA softens at 55 C: ten minutes at the highest fan speed at most, then let the motor cool. Fan board screws: until the "
-                         "head sits, then one eighth of a turn; motor screws: until the head sits, then stop.")
+                   notes="Room-temperature air only: never on a warm pan, never over a hob. Stop the fan at once if the wheel rubs or does not spin up. "
+                         "If the drum top over the motor is too warm to keep a finger on, stop and let it cool (ruling 75). Fan board screws and motor "
+                         "screws: turn each in until the head sits and the screw stops turning easily, then stop (ruling 74).")
 
 
 _OVR = [False]
@@ -175,9 +176,13 @@ SLOT_GAP = 0.20        # slot = tenon grown 0.20 a side (locating); three crush 
 POCKET_GROW = 0.60     # pocket = tenon grown 0.60 a side: room for the melted tip
 # ruling 69 (withdraws 66 and what was left of 59): the cup is a plain bore r 14.0 all round (no rib, no tongue, no slit, no window); the flange
 # outside the cup and the cup web are as before the tongues. The two M2 x 3 countersunk heads in their dia 4.4 x 90 deg cones centre the wheel.
-CSK_D = 4.4            # cup screws' countersinks dia 4.4, 90 deg (as the hat's motor screws, r4 C-5): the M2 heads centre on the cone
+# ruling 71: the seats go back to r4's height and stay cones: 90 deg from the pass hole dia 2.2 up to dia 3.6 at the floor's outer
+# face (z 13.6), so that a head 4.0 stands about 0.4 proud (as r4) and the screw reaches no deeper into the bell than in r4
+CSK_D = 3.6            # cup screws' cones dia 3.6 at the face, 90 deg (r4's countersink diameter): the M2 heads still centre on the cone
+CSK_PASS_D = 2.2       # pass hole at the cone's small end (z 14.3) through to the recess floor (z 14.4)
 M2_CSK_LEN = 3.0       # M2 x 3 countersunk (BP-59), length overall (head included)
 BELL_HOLE_DEPTH = 2.0  # the bell face's M2 holes: about 2 deep (est., R6 10 #7; not in bought/motor.py, which draws the bell solid)
+ARC_R = (1.2, 1.45, 1.6, 1.75)   # radii round each screw axis where the cone's arc left is measured (cone r 1.1 to 1.8)
 
 
 def _poly_solid(poly, z0, z1):
@@ -266,8 +271,10 @@ def wheel_body():
     cuts.append(cylinder(c["r_in"], c["floor"][1] - 0.01, WHEEL_BED + 1.0))                     # the cup's inside to the top
     cuts.append(cylinder(c["recess"][0] / 2, RECESS_Z, c["floor"][1] + 0.1))                     # recess 0.4 deep (grid)
     cuts.append(cylinder(BORE_D / 2, c["floor"][0] - 0.1, c["floor"][1] + 0.1))
-    for x in (-c["bell_screws"] / 2, c["bell_screws"] / 2):                                    # countersinks dia 4.4 x 90 deg (C-top-4)
-        cuts.append(cq.Solid.makeCone(CSK_D / 2 + 0.01, 0.01, CSK_D / 2, V(x, 0, c["floor"][0] - 0.01), Z))
+    hcone = (CSK_D - CSK_PASS_D) / 2                                                            # 0.7: cone height (90 deg)
+    for x in (-c["bell_screws"] / 2, c["bell_screws"] / 2):                                    # ruling 71: cones dia 3.6 x 90 deg to a pass hole dia 2.2
+        cuts.append(cq.Solid.makeCone(CSK_D / 2 + 0.01, CSK_PASS_D / 2, hcone + 0.01, V(x, 0, c["floor"][0] - 0.01), Z))
+        cuts.append(cylinder(CSK_PASS_D / 2, c["floor"][0] - 0.1, c["floor"][1] + 0.1, x, 0.0))
     body = cut_all(body, cuts)
     ten =_poly_solid(tenon_poly(), TEN_TIP, SEAM_Z + 0.05)
     body = fuse_all(body, [ten.rotate(O, Z, a) for a in blade_angles()])
@@ -311,11 +318,14 @@ def part_wheel():
                    differs="Wheel without its shroud (ruling 53: the shroud is M-FW02b, pressed on and staked); hub and cup in one (the r4 cup M-FW03 and "
                            "clamp ring M-FW05 are absorbed: M2 threads in a 1.5 flange and a pressed dia 1.5 bore are not sound in PLA). Back plate "
                            "z 23.0 to 24.0 (r4 23.1 to 24.1); a tenon on each blade's foot; the cup is a plain bore dia 28.0, loose round the bell by design (0.70 a side to the bell's worst "
-                           "dia 26.6); the two M2 x 3 countersunk heads in their dia 4.4 x 90 deg cones centre the wheel and hold it (ruling 69; r4 centred it on the shaft in an H7 bore).",
+                           "dia 26.6); the two M2 x 3 countersunk heads in their 90 deg cones (dia 3.6 at the face, r4's height: heads about 0.4 proud, ruling 71) centre the wheel and hold it (ruling 69; r4 centred it on the shaft in an H7 bore).",
                    remove="Pull the small web out of the cup by its middle bar with flat pliers (it drops out towards the back plate).",
                    fasteners=[("BP-59 M2 x 3 countersunk (BUILD.md)", 2, "through the cup floor into the motor's bell face")],
-                   notes="Spins at several thousand rpm: check it runs true before the lid is closed; "
-                         "ten minutes at the highest speed at most (PLA near the motor).")
+                   notes="Spins at several thousand rpm: check it runs true before the lid is closed. Room-temperature air only: never on a warm "
+                         "pan, never over a hob. Stop the fan at once if the wheel rubs or does not spin up. If the drum top over the motor is too warm "
+                         "to keep a finger on, stop and let it cool (ruling 75). The two M2 x 3: turn each in until the head sits and the screw stops "
+                         "turning easily, then stop (ruling 74); if a screw stops turning before its head sits, do not force it: stop and report "
+                         "(ruling 71). After the first run, check the two wheel screws once.")
 
 
 # ================================================================================================ main
@@ -655,7 +665,7 @@ def checks(by):
             if zl is not None and abs(zl - (zf_m + CSK_D / 2 - rho)) < 0.03:
                 band.append(rho)
         arcs = {}
-        for rho in (1.5, 1.75, 1.9, 2.0):
+        for rho in ARC_R:
             ok_n = 0
             for k in range(72):
                 zl = zlow(rho, 5.0 * k)
@@ -667,27 +677,58 @@ def checks(by):
     txt = []
     for xs in xs_:
         zf_m, b0, b1, arcs = seat[xs]
-        txt.append("x %+.1f: cone r %.2f to %.2f (radial %.2f, head dia 4.0 bears r %.2f to 2.00 = %.2f, dia 3.8 to 1.90 = %.2f); arc left at r 1.50 / 1.75 / 1.90 / 2.00: %s deg" % (
-            xs, b0, b1, b1 - b0, b0, 2.0 - b0, 1.9 - b0, " / ".join("%.0f" % arcs[r_] for r_ in (1.5, 1.75, 1.9, 2.0))))
-    R.add("T-M14", "countersunk heads' seats (90 deg cones, dia 4.4 at the face; the shaft hole dia %.1f takes a piece where they merge): %s" % (BORE_D, " | ".join(txt)),
-          "%.0f deg" % worst_arc, "head band 0.40 or more radial on the cone; 270 deg or more of arc left at every radius", min(1.9 - v[1] for v in seat.values()) >= 0.40 and worst_arc >= 270.0)
+        txt.append("x %+.1f: cone r %.2f to %.2f (radial %.2f, %.2f along the cone; heads dia 4.0 and 3.8 both bear on all of it, their cone reaches r 2.00 / 1.90)" % (
+            xs, b0, b1, b1 - b0, (b1 - b0) * sqrt(2.0)) + "; arc left at r %s: %s deg" % (" / ".join("%.2f" % r_ for r_ in ARC_R), " / ".join("%.0f" % arcs[r_] for r_ in ARC_R)))
+    # the pass holes and the shaft hole: the material left between them at z 14.35 (above the cones' small end z 14.3), on the x axis
+    web_pass = []
+    for xs in xs_:
+        iv = probe_r(wheel_only.intersect(cylinder(4.0, c["floor"][0] - 0.2, c["floor"][1] + 0.2)), z_face + (CSK_D - CSK_PASS_D) / 2 + 0.05, 0.0 if xs > 0 else 180.0, 0.0, 4.0)
+        web_pass.append((iv[0][0], iv[0][1]) if iv else (-1.0, -1.0))
+    R.add("T-M14", "countersunk heads' seats (ruling 71: 90 deg cones dia %.1f at the face to the pass hole dia %.1f; the shaft hole dia %.1f takes a piece of the cone's outer part): %s; "
+          "between pass hole and shaft hole at z %.2f, solid from r %s (the pass holes do NOT merge with the shaft hole, the cones do above r %.2f)" % (
+              CSK_D, CSK_PASS_D, BORE_D, " | ".join(txt), z_face + (CSK_D - CSK_PASS_D) / 2 + 0.05, " / ".join("%.2f to %.2f" % w_ for w_ in web_pass), c["bell_screws"] / 2 - BORE_D / 2),
+          "%.0f deg" % worst_arc, "band 0.60 or more radial (ruling 71: about 0.7); 270 deg or more of arc left at every radius", min(v[2] - v[1] for v in seat.values()) >= 0.60 and worst_arc >= 270.0)
     # the screw's stack: head top against the floor's outer face, thread in the bell, tip not on the hole's bottom
     zb = probe_z(mot, 2.5, 0.0, 0.0, 40.0)
     z_bell = zb[0][0] if zb else -1.0                                       # bell face (the motor solid's underside beside the shaft)
     stack = []
+    z_seat = {}
     for hd_try in (4.0, 3.8):
         zc = seat[xs_[1]][0] + CSK_D / 2 - hd_try / 2                       # where the cone has the head's diameter: the band's lower edge
         htop = zc - 0.2                                                     # head band 0.2 (M2 x 3: head 4.0 x 1.2, cone 1.0)
         tip = htop + M2_CSK_LEN
         eng = tip - z_bell
-        stack.append((hd_try, htop - seat[xs_[1]][0], eng, BELL_HOLE_DEPTH - eng))
-    scr = compound([M2.screw_solid("csk", M2_CSK_LEN, x, 0.0, seat[xs_[1]][0] + stack[0][1], up=True) for x in xs_])     # head 4.0 seated
+        z_seat[hd_try] = htop
+        stack.append((hd_try, seat[xs_[1]][0] - htop, eng, BELL_HOLE_DEPTH - eng))
+    scr = compound([M2.screw_solid("csk", M2_CSK_LEN, x, 0.0, z_seat[4.0], up=True) for x in xs_])     # head 4.0 seated
     ov_sw = common_volume(scr, wheel_only)
-    R.add("T-M15", "M2 x 3 countersunk (BP-59; fits.M2 head 4.0 x 1.2, listing 3.8 to 4.0) in the cup floor (outer face z %.2f), bell face z %.2f (motor solid): head 4.0 / 3.8: head top under the face / thread in the bell / tip to the hole bottom (depth %.1f est., R6 10 #7); screws 4.0 against the wheel: overlap" % (
-        seat[xs_[1]][0], z_bell, BELL_HOLE_DEPTH),
+    R.add("T-M15", "M2 x 3 countersunk (BP-59; fits.M2 head 4.0 x 1.2, listing 3.8 to 4.0) in the cup floor (outer face z %.2f, cones dia %.1f), bell face z %.2f (motor solid): head 4.0 / 3.8: head proud of the face / thread in the bell / tip to the hole bottom (depth %.1f est., R6 10 #7); screws 4.0 against the wheel: overlap" % (
+        seat[xs_[1]][0], CSK_D, z_bell, BELL_HOLE_DEPTH),
           " | ".join("%.1f: %.2f / %.2f / %.2f" % s_ for s_ in stack) + "; %.3f mm3" % ov_sw,
-          "0.00 to 0.30 (never proud) / 1.20 or more (3 threads) / more than 0 (R6 asks 0.3: measure at G1); overlap 0.000",
-          all(0.0 - 0.01 <= s_[1] <= 0.30 and s_[2] >= 1.2 and s_[3] > 0.0 for s_ in stack) and ov_sw < 0.01)
+          "0.20 to 0.45 proud (ruling 71: about 0.4, as r4) / 1.20 or more (3 threads) / 0.50 or more (ruling 71); overlap 0.000",
+          all(0.2 <= s_[1] <= 0.45 and s_[2] >= 1.2 and s_[3] >= 0.5 - 1e-6 for s_ in stack) and ov_sw < 0.01)
+    # ruling 71: the proud heads against the printed parts below the wheel (fdm/out/brep), as swept by the turning wheel: a ring round the
+    # axis from r (screw r - 2.0) to (screw r + 2.0), from the lowest head top (head 4.0) to the floor's outer face
+    hz0 = min(z_seat.values())
+    sweep = ring(c["bell_screws"] / 2 - 2.0, c["bell_screws"] / 2 + 2.0, hz0, seat[xs_[1]][0])
+    below = []
+    probe_box = box(-8.0, 8.0, -8.0, 8.0, hz0 - 15.0, hz0 + 0.01)
+    for fn in sorted(os.listdir(os.path.join(OUT, "brep"))):
+        if not fn.endswith(".brep") or fn.split("_")[0] in BREPS or fn.startswith(("M-X", "M-G", "M-D01_dome-test", "M-D02_seat-ring_for")):
+            continue
+        sh = cq.Shape.importBrep(os.path.join(OUT, "brep", fn))
+        bb = sh.BoundingBox()
+        if bb.zmax < hz0 - 15.0 or bb.zmin > hz0 or bb.xmin > 8.0 or bb.xmax < -8.0 or bb.ymin > 8.0 or bb.ymax < -8.0:
+            continue
+        if sh.intersect(probe_box).Volume() < 1e-6:
+            continue
+        below.append((min_distance(sweep, sh), fn[:-5], sh.intersect(probe_box).BoundingBox().zmax))
+    below.sort()
+    d_sc = min_distance(scr, ld) if ld is not None else -1.0
+    R.add("T-M16", "proud heads (ruling 71; head 4.0 top z %.2f, swept round the axis r %.1f to %.1f) against the printed parts below the wheel within r 8 (fdm/out/brep): least distance (part, its top z there)%s; the two screws as placed to the lower drum %.2f" % (
+        hz0, c["bell_screws"] / 2 - 2.0, c["bell_screws"] / 2 + 2.0, "".join("; %s %.2f (top z %.2f)" % (n_, d_, zt_) for d_, n_, zt_ in below[1:4]), d_sc),
+          ("%.2f (%s, top z %.2f)" % below[0]) if below else "no part below",
+          "0.60 or more (spins; both parts +-0.15)", (not below) or below[0][0] >= 0.6)
     m_fan = (wheel_only.Volume() + shroud.Volume()) * 1.24e-6
     f_ub = m_fan * 0.10e-3 * (8000 * 2 * math.pi / 60.0) ** 2
     R.add("T-S07", "unbalance force at 8000 rpm, fan (wheel + shroud, %.1f g PLA est.) 0.10 off centre (ruling 69): F = m e w^2, w = 8000 x 2 pi / 60 = 838 1/s (est.)" % (m_fan * 1000), f_ub, "stated (est.)", True, "N")
@@ -798,8 +839,9 @@ def checks(by):
     for zz in (c["floor"][0] + 0.05, c["floor"][0] + 0.45):
         iv = probe_r(wheel_only, zz, 0.0, c["bell_screws"] / 2, 8.0)
         csk.append(iv[0][0] - c["bell_screws"] / 2 if iv else -1)
-    R.add("T-M06", "cup screw countersink: radius from the screw axis at 0.05 / 0.45 above the floor's face (90 deg cone dia 4.4: the M2 head dia 3.8 seats on the cone)",
-          "%.2f / %.2f" % tuple(csk), "2.15 / 1.75", abs(csk[0] - 2.15) < 0.05 and abs(csk[1] - 1.75) < 0.05)
+    exp6 = (CSK_D / 2 - 0.05, CSK_D / 2 - 0.45)
+    R.add("T-M06", "cup screw cone: radius from the screw axis at 0.05 / 0.45 above the floor's face (ruling 71: 90 deg cone dia %.1f to the pass hole dia %.1f)" % (CSK_D, CSK_PASS_D),
+          "%.2f / %.2f" % tuple(csk), "%.2f / %.2f" % exp6, abs(csk[0] - exp6[0]) < 0.05 and abs(csk[1] - exp6[1]) < 0.05)
     return R
 
 

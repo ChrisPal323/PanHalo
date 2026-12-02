@@ -141,3 +141,5 @@
 - 21:43 P-rim follow-up: started; reading rulings 81, 86, 74 and the rim hand-over
 - 21:43 P-cart follow-up 2: start; reading rulings 82-84, then frame, cap, basket
 - 21:47 P-head follow-up: base tongue moved out 0.15 (preload 0.35 measured, 0.22 N at rest, 0.797 % pushed at +0.15); printcheck ok; next the button
+- 21:52 P-drum follow-up: started; reading ruling 87, A-print-4, hand-over; next: find the support piece near M-FW01
+- 21:54 P-top follow-up 3: wheel screw cones dia 3.6 to pass hole 2.2 (ruling 71), heads 0.40 proud, tip 0.60 to the est. hole bottom; texts of rulings 74/75; wheel+hat re-run with slicer (merge) 0 FAILED, rows 46 / 0 FAILED; next: full package run

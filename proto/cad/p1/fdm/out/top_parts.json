@@ -39,7 +39,7 @@
     "fan board onto the posts: they cut their thread in dia 2.7"
    ]
   ],
-  "notes": "PLA softens at 55 C: ten minutes at the highest fan speed at most, then let the motor cool. Fan board screws: until the head sits, then one eighth of a turn; motor screws: until the head sits, then stop.",
+  "notes": "Room-temperature air only: never on a warm pan, never over a hob. Stop the fan at once if the wheel rubs or does not spin up. If the drum top over the motor is too warm to keep a finger on, stop and let it cool (ruling 75). Fan board screws and motor screws: turn each in until the head sits and the screw stops turning easily, then stop (ruling 74).",
   "ok": true,
   "faults": [],
   "minutes": 36,
@@ -125,7 +125,7 @@
    80.0,
    10.6
   ],
-  "volume_cm3": 9.84,
+  "volume_cm3": 9.85,
   "supports": 1,
   "support_cm3": 2.75,
   "replaces": [
@@ -133,7 +133,7 @@
    "M-FW03",
    "M-FW05"
   ],
-  "differs": "Wheel without its shroud (ruling 53: the shroud is M-FW02b, pressed on and staked); hub and cup in one (the r4 cup M-FW03 and clamp ring M-FW05 are absorbed: M2 threads in a 1.5 flange and a pressed dia 1.5 bore are not sound in PLA). Back plate z 23.0 to 24.0 (r4 23.1 to 24.1); a tenon on each blade's foot; the cup is a plain bore dia 28.0, loose round the bell by design (0.70 a side to the bell's worst dia 26.6); the two M2 x 3 countersunk heads in their dia 4.4 x 90 deg cones centre the wheel and hold it (ruling 69; r4 centred it on the shaft in an H7 bore).",
+  "differs": "Wheel without its shroud (ruling 53: the shroud is M-FW02b, pressed on and staked); hub and cup in one (the r4 cup M-FW03 and clamp ring M-FW05 are absorbed: M2 threads in a 1.5 flange and a pressed dia 1.5 bore are not sound in PLA). Back plate z 23.0 to 24.0 (r4 23.1 to 24.1); a tenon on each blade's foot; the cup is a plain bore dia 28.0, loose round the bell by design (0.70 a side to the bell's worst dia 26.6); the two M2 x 3 countersunk heads in their 90 deg cones (dia 3.6 at the face, r4's height: heads about 0.4 proud, ruling 71) centre the wheel and hold it (ruling 69; r4 centred it on the shaft in an H7 bore).",
   "remove": "Pull the small web out of the cup by its middle bar with flat pliers (it drops out towards the back plate).",
   "settings": {},
   "fasteners": [
@@ -143,18 +143,18 @@
     "through the cup floor into the motor's bell face"
    ]
   ],
-  "notes": "Spins at several thousand rpm: check it runs true before the lid is closed; ten minutes at the highest speed at most (PLA near the motor).",
+  "notes": "Spins at several thousand rpm: check it runs true before the lid is closed. Room-temperature air only: never on a warm pan, never over a hob. Stop the fan at once if the wheel rubs or does not spin up. If the drum top over the motor is too warm to keep a finger on, stop and let it cool (ruling 75). The two M2 x 3: turn each in until the head sits and the screw stops turning easily, then stop (ruling 74); if a screw stops turning before its head sits, do not force it: stop and report (ruling 71). After the first run, check the two wheel screws once.",
   "ok": true,
   "faults": [],
   "minutes": 105,
-  "filament_g": 16.28,
-  "slicer_support_mm": 1242.2,
+  "filament_g": 16.29,
+  "slicer_support_mm": 1265.4,
   "bridge_line_max": 1.5,
   "on_bed_mm2": 4719.2,
   "worst_bridge": 1.61,
   "worst_ledge": 0.6,
-  "on_gap_mm2": 341.1,
-  "thin_mm2": 25.63,
+  "on_gap_mm2": 346.5,
+  "thin_mm2": 25.76,
   "fused_mm2": 224.56,
   "bodies": 2
  },
