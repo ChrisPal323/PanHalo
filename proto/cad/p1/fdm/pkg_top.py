@@ -487,10 +487,10 @@ def part_top():
     ears = []
     for a in c["angles"]:
         x, y = polar_xy(c["r"], a)
-        from r4_checks_joint import probe_r
-        iv = probe_r(pb, 0.5 * LAYER, a, c["r"], c["r"] + 6.0)           # the column's outside at the first layer
-        r_co = iv[0][1] - c["r"]
-        ears.append(ring(r_co + 0.02, EAR_R, 0.0, LAYER).translate(V(x, y, 0)))   # 0.02 off the column: a closed mesh of its own; the slicer's closing radius joins the two
+        ch = c["split_chamfer"]                                             # the column end's 45 deg chamfer: r = head r - ch + z (print)
+        r0_ = c["head_d"] / 2 - ch + 0.03
+        cone = cq.Solid.makeCone(r0_ - 0.01, r0_ + 0.5 - 0.01, 0.5, V(x, y, -0.01), Z)
+        ears.append(ring(r0_ - 1.0, EAR_R, 0.0, LAYER).translate(V(x, y, 0)).cut(cone))   # 0.03 off the chamfer: a closed mesh of its own; the slicer's closing radius joins the two
     sups += ears
     # pilasters: a small comb under each (their undersides are the hat's stop: fins 1.5 pitch)
     angs, dl, (pr0, pr1), (pz0, pz1), _ = P["pilasters"]
