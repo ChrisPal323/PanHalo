@@ -443,8 +443,8 @@ def build_cap(ribs=True):
 
 # ============================================================================================ M-G03 button (TPU insert)
 def build_button():
-    """TPU insert: stiff centre, flexing ring 0.45, skirt with a retaining bead that snaps under the plate's hole (10.40 item 2)."""
-    b = poly_profile(list(OUT["btn_section"]), "button").revolve()                     # brief 10.54 item 2: TPU 88A, ring 0.8, skirt 0.8, bead 0.4 x 0.6
+    """TPU insert: stiff centre, flexing membrane, skirt with a retaining bead that snaps under the plate's hole (10.40 item 2)."""
+    b = poly_profile(list(OUT["btn_section"]), "button").revolve()                     # brief 10.56 item 1: TPU 88A, centre r 3.9, membrane 0.6 r 3.9-10.8; skirt 0.8, bead 0.4 x 0.6
     *arcs, zr = OUT["btn_relief"]
     for a0, a1 in arcs:
         b = b.cut(sec(10.5, 12.5, 52.0, zr, a0, a1))                                    # skirt ends at z 53.3 over Q4, Q5, Q7 (10.26 item 3)

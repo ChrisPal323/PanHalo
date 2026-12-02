@@ -264,15 +264,16 @@ PARTS = [
       "Ruler: about 80.8 across the ribs.",
       "Try (with the base, bolt, board and tray fitted): the cap drops on in one position only and turns 12 deg counter-clockwise, tightens "
       "in the last 2 deg (the crush lands) and the bolt clicks into its slot; locked, it does not rock sideways; the 1.3 mm hex key pushed into the pinhole lets it turn back."], GATE_LIGHT),
-    ("M-G03", "button", "Button: sealed TPU 88A insert, dyed black, face dia 12 (0.5 under the head's top), centre 0.55, flexing ring 0.8, skirt 0.8 with a "
-     "retaining bead 0.4 proud that snaps under the cap's hole (no bead over three transistors)", PRINT3D + " (brief 10.54: outsourced)",
+    ("M-G03", "button", "Button: sealed TPU 88A insert, dyed black, face dia 12 (0.5 under the head's top), centre dia 7.8 0.55 thick, flexing membrane 0.6 "
+     "from r 3.9 to 10.8, skirt 0.8 with a retaining bead 0.4 proud that snaps under the cap's hole (no bead over three transistors)", PRINT3D + " (brief 10.54: outsourced)",
      "MJF (HP Multi Jet Fusion)", "TPU 88A (95A if offered; the model is drawn for 88A)", "black, dyed", "as printed, dyed black", "3 (1 used, 2 spare)",
      ["out/step/P1_M-G03_button_r2.step"],
-     "MJF TPU 88A (95A if you have it), dyed black, matt. The centre disc is 0.55 thick ON PURPOSE (it sits 0.15 over a switch and 0.5 under the "
-     "head's top): please confirm you can print it; ring and skirt 0.8; the bead 0.4 proud: please do not remove it. Brief 10.54 item 2.",
+     "MJF TPU 88A (95A if you have it), dyed black, matt. The centre disc is 0.55 thick and the membrane round it 0.6 thick ON PURPOSE (the "
+     "centre sits 0.15 over a switch and 0.5 under the head's top; the thin membrane gives a light click): please confirm you can print both; "
+     "skirt 0.8; the bead 0.4 proud: please do not remove it. Brief 10.54 item 2, 10.56 item 1.",
      ["Look: the face flat and smooth; the bead even under the rim, except over three short arcs where it is cut away.",
       "Try: pressed into the cap's hole from above it snaps in and sits 0.5 under the top (a ruler across the top does not touch it); pressed, "
-      "it clicks once (est. 12 N: stiffer than the old 0.45 ring)."], ""),
+      "it clicks once with a light press (est. 2.9 N in TPU 88A; 1.9 N if the centre bends; 95A would be stiffer)."], ""),
     ("M-G06", "light-tray", "Light tray: white nylon 12 on the head board: hoop, chamber walls, a 0.8 baffle before each of the 18 LEDs, a perforated "
      "floor sheet 0.8 with 112 pads that stop the cap's plate, four countersunk lugs", PRINT3D + " (brief 10.54: outsourced)", "SLS (laser sintering)",
      "Nylon 12 (PA 2200)", "natural white", "as sintered: no dye, no coating, no paint (it is the light's reflector)", "2 (1 used, 1 spare)",

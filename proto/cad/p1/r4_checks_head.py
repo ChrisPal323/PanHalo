@@ -314,14 +314,17 @@ def row_m14(T, top_comps):
         w_cl = 30.0 * a3 ** 2 / (16 * math.pi * Dp)
         top_max = bb.zmax + (0.1 if 52.85 < bb.zmax < 52.95 else 0.0)                  # 1.0 parts: 1.1 at most (10.26 item 3); L1 is drawn at its 1.2
         clear = 53.6 - (53.6 - PH.OUT["pad"][1]) - top_max                            # brief 10.54: pads 0.30 under the plate (were 0.20)
-        margin = clear - 0.1 - w_cl
+        margin = clear - w_cl                                                           # brief 10.56 item 3: at nominal sizes (the 0.1 of 10.31 item 5 is shown apart)
         txt = "%s (y %.1f): free circle r %.1f (3rd pad), sag %.2f (continuous plate, clamped bay; %.2f if simply supported), clearance after the pads %.2f" % (n.split()[0], yc, a3, w_cl, w_ss, clear)
         if margin < worst14[0]:
             worst14 = (margin, txt)
         if 24.0 <= yc <= 30.0 and margin < strip[0]:
             strip = (margin, txt)
-    T.add("HEAD-M14", "F10 / 10.38 item 2 / 10.44 item 4: 30 N point load on the plate between pads (E 1100 MPa at 60 C, est.): smallest of clearance - 0.1 - sag over each top-face part, "
-          "anywhere / in the crowded strip y 24-30 (mm)", "%.3f / %.3f" % (worst14[0], strip[0]), "0 or more (sag smaller than the clearance: 10.44 item 4 changes nothing)",
+    T.add("HEAD-M14", "F10 / 10.38 item 2 / 10.44 item 4 / 10.56 item 3: 30 N point load on the plate between pads (E 1100 MPa at 60 C, est.): smallest of clearance - sag over "
+          "each top-face part, at nominal sizes, anywhere / in the crowded strip y 24-30 (mm); with the 0.1 of 10.31 item 5 taken off: anywhere / strip (mm)",
+          "%.3f / %.3f; %.3f / %.3f" % (worst14[0], strip[0], worst14[0] - 0.1, strip[0] - 0.1),
+          "0 or more at nominal sizes (brief 10.56 item 3: no contact at nominal sizes; at unfavourable sizes the plate may touch that part's top lightly; accepted for P1; "
+          "the pads stay 0.30 under the plate; the reserve aluminium disc of 10.31 item 5 stays on record)",
           worst14[0] >= 0.0 and strip[0] >= 0.0, "worst: %s; strip y 24-30: %s" % (worst14[1], strip[1]))
     return cs
 
@@ -355,6 +358,52 @@ def sweep_rows(T, turning, base_nl, tongue_zone, bolt_in, comps, pcb, pack, tray
           "0.40 / 0.30 / 0.30 / 0.15 (tray 0.30: brief 10.54)", dmin["board"] >= 0.39 and dmin["parts"] >= 0.30 and dmin["tray"] >= 0.29 and dmin["switch"] >= 0.14, "F14: SW1 separate (the button's designed 0.15)")
 
 
+def btn_pressed_rows(T, btn, top_comps):
+    """Brief 10.56 item 1: the button's centre pressed 0.5 down (its solid moved), the membrane taken as a straight band from the centre's
+    edge to the skirt (r 10.8); distances to every top-face part at its largest height (+0.1 on the 1.0 parts, 10.26 item 3). The switch
+    SW1: its plunger is what the pad presses (apart); its body (5.1 x 5.1, top 53.0) is listed apart: the switch bottoms out after
+    0.15 + 0.25 of travel (est., UNCONFIRMED), so 0.40 is the deepest the centre goes in use."""
+    O_ = PH.OUT
+    b_ = O_["btn_centre_r"]
+    tt, a_ = O_["btn_membrane"]
+    sec_ = list(O_["btn_section"])
+    z_low = min(z for r, z in sec_ if b_ - 1e-6 <= r <= 6.0 + 1e-6 and z < 53.9)              # membrane underside under the face (53.5)
+    z_ring = min(z for r, z in sec_ if 6.6 <= r <= a_ - 1e-6 and z > 53.6)                    # underside beyond the step (53.85)
+    z_top_ring = 54.45
+
+    def pressed(dz):
+        centre = btn.intersect(cylinder(b_, 52.0, 56.0)).translate(V(0, 0, -dz))
+        if dz == 0.0:                                                                     # at rest: the membrane as drawn
+            return centre, btn.intersect(ring(b_, a_, 52.0, 56.0))
+        band = PH.poly_profile([(b_, z_low - dz), (a_, z_ring), (a_, z_top_ring), (b_, 54.1 - dz)], "band").revolve()
+        return centre, band
+    out = {}
+    for dz in (0.0, 0.40, 0.50):
+        centre, band = pressed(dz)
+        worst, wn = 9e9, ""
+        for n, s_ in top_comps:
+            al = 0.1 if 52.85 < s_.BoundingBox().zmax < 52.95 else 0.0
+            if "SW1" in n:
+                body = compound([x for x in s_.Solids() if x.BoundingBox().zmax < 53.2])
+                out[(dz, "sw_band")] = min_distance(band, body)
+                out[(dz, "sw_centre")] = min_distance(centre, body)
+                continue
+            d_ = min(min_distance(centre, s_), min_distance(band, s_)) - al
+            if d_ < worst:
+                worst, wn = d_, n.split()[0]
+        out[(dz, "worst")] = (worst, wn)
+    w0, w5 = out[(0.0, "worst")], out[(0.50, "worst")]
+    T.add("HEAD-S9", "10.56 item 1: button pressed: smallest distance of centre and membrane to every board part but the switch, at their largest heights (+0.1 on the 1.0 parts), "
+          "at rest / centre pressed 0.5 (membrane a straight band from the centre's edge r %.1f to the skirt r %.1f) (mm) / membrane band to the switch's body pressed 0.5 / "
+          "centre to the switch's body pressed 0.40 (switch bottomed, est.) / 0.50 (mm)" % (b_, a_),
+          "%.3f (%s) / %.3f (%s) / %.3f / %.3f / %.3f" % (w0[0], w0[1], w5[0], w5[1], out[(0.50, "sw_band")], out[(0.40, "sw_centre")], out[(0.50, "sw_centre")]),
+          "0.15 or more / 0.15 or more / 0.15 or more / 0.15 / info (the switch stops the centre at 0.40, est.)",
+          w0[0] >= 0.149 and w5[0] >= 0.149 and out[(0.50, "sw_band")] >= 0.149 and out[(0.40, "sw_centre")] >= 0.149,
+          "the centre covers the switch's body (corners r 3.61); its pad presses the plunger by design (0.15 at rest, row HEAD-M16); the centre's underside 53.55 is "
+          "the same as before over the body. Q2 (top 53.0 at its largest, nearest corner r 5.2) is the part that limits the membrane: with 0.8 under the face the band "
+          "would come within 0.02 to 0.05 of it")
+
+
 def rows_small(T, by, cap, tray, segs, btn, cover, comps):
     """Brief 10.54 item 2: the four small parts outsourced (tray and segments SLS PA12 white, button and cover MJF TPU 88A black)."""
     import math
@@ -370,14 +419,16 @@ def rows_small(T, by, cap, tray, segs, btn, cover, comps):
     rr = lambda P: math.hypot(P[0], P[1])  # noqa: E731
     wt, gt, kt = thinnest(tray)
     ws, gs, ks = thinnest(segs.Solids()[0])
-    wb_out, _, _ = thinnest(btn, keep=lambda P: rr(P) > 6.05)
-    wb_in, _, _ = thinnest(btn, keep=lambda P: rr(P) <= 6.05)
+    bc_ = O_["btn_centre_r"]                                                         # brief 10.56 item 1: stiff centre r 0-3.9, membrane 0.6 outside it
+    wb_out, _, _ = thinnest(btn, keep=lambda P: rr(P) > bc_ + 0.05)
+    wb_in, _, _ = thinnest(btn, keep=lambda P: rr(P) <= bc_ + 0.05)
     wc, gc, kc = thinnest(cover)
     wc_body, _, _ = thinnest(cover, keep=lambda P: rr(P) > 39.2)
-    T.add("HEAD-S1", "10.54: thinnest wall between near-parallel faces (ray scan, 6 x 6 points a face): tray / one segment / button outside r 6 / button centre r 0-6 / "
-          "cover / cover in the opening (r > 39.2) (mm)", "%.3f / %.3f / %.3f / %.3f / %.3f / %.3f" % (wt["t"], ws["t"], wb_out["t"], wb_in["t"], wc["t"], wc_body["t"]),
-          "0.80 / 0.80 / 0.80 / 0.55 (exception: face 0.5 under the top and 0.15 over the switch, lead to rule) / 0.60 (flange and bead) / 0.80",
-          wt["t"] >= 0.79 and ws["t"] >= 0.79 and wb_out["t"] >= 0.79 and wb_in["t"] >= 0.545 and wc["t"] >= 0.6 and wc_body["t"] >= 0.79,
+    T.add("HEAD-S1", "10.54 / 10.56: thinnest wall between near-parallel faces (ray scan, 6 x 6 points a face): tray / one segment / button outside the centre (r > %.1f) / "
+          "button centre (r 0-%.1f) / cover / cover in the opening (r > 39.2) (mm)" % (bc_, bc_), "%.3f / %.3f / %.3f / %.3f / %.3f / %.3f" % (wt["t"], ws["t"], wb_out["t"], wb_in["t"], wc["t"], wc_body["t"]),
+          "0.80 / 0.80 / 0.60 (membrane: brief 10.56 item 1, 0.6 at the least; 0.8 cannot clear Q2 pressed, row HEAD-S9) / 0.55 (accepted, brief 10.56 item 4) / "
+          "0.60 (flange and bead) / 0.80",
+          wt["t"] >= 0.79 and ws["t"] >= 0.79 and wb_out["t"] >= 0.595 and wb_in["t"] >= 0.545 and wc["t"] >= 0.6 and wc_body["t"] >= 0.79,
           "smallest gap inside a part: tray %.3f (wedge notches where a window's straight side meets the hoop's round face), segment %.2f, cover %.2f; not seen by this scan "
           "(faces at 45 deg): the tray lugs' rim beside the countersink on the trim side r 37.4, 0.46 (not changed: lead)" % (gt, gs, gc))
     leds = [s_ for n, s_ in comps if 35.4 < rr(((s_.BoundingBox().xmin + s_.BoundingBox().xmax) / 2, (s_.BoundingBox().ymin + s_.BoundingBox().ymax) / 2)) < 36.8]
@@ -410,15 +461,26 @@ def rows_small(T, by, cap, tray, segs, btn, cover, comps):
           "segment to the cap's lips (mm)", "%.3f / %.3f / %.3f / %.3f" % (g_, g_ - 0.3, max(ends) + 0.3, dmin_sc), "0.35 / 0.0 or more (never binds) / info / 0.03 (rests on the lower lip)",
           abs(g_ - 0.35) <= 0.02 and g_ - 0.3 >= 0.0 and abs(dmin_sc - 0.03) <= 0.01,
           "no crush fit can hold over +-0.3 on both parts (0.05 to 0.65 a end); each segment is fixed with two dots of clear silicone adhesive from inside, which also fill the end gaps: lead to rule")
-    E, nu, tt = O_["btn_E"], O_["btn_nu"], 0.8
-    a_, b_ = 10.8, 6.0
+    # brief 10.56 item 1: click force (est.). Annular plate of constant thickness t, OUTER edge CLAMPED at the skirt (r a = 10.8), INNER edge
+    # GUIDED (no slope) on a rigid centre (r b), total load W on the centre (Roark, table 11.2 case 1L; Timoshenko, plate with a rigid boss):
+    #   y = 3 W (1 - nu^2) / (4 pi E t^3) * [ (a^2 - b^2) - 4 a^2 b^2 ln^2(a/b) / (a^2 - b^2) ]      ->  k = W / y
+    # Lower bound: no stiff centre at all (the 0.55 centre bends like the 0.6 membrane): clamped solid plate, central load,
+    #   y = 3 W (1 - nu^2) a^2 / (4 pi E t^3)
+    E, nu = O_["btn_E"], O_["btn_nu"]
+    tt, a_ = O_["btn_membrane"]
+    b_ = O_["btn_centre_r"]
     lnab = math.log(a_ / b_)
     yk = 3 * (1 - nu ** 2) / (4 * math.pi * E * tt ** 3) * ((a_ ** 2 - b_ ** 2) - 4 * a_ ** 2 * b_ ** 2 * lnab ** 2 / (a_ ** 2 - b_ ** 2))
     k_ = 1.0 / yk
+    k0 = 1.0 / (3 * (1 - nu ** 2) * a_ ** 2 / (4 * math.pi * E * tt ** 3))
     trav = 0.15 + O_["btn_travel"]
-    T.add("HEAD-S5", "10.54: button click force (est.): ring 0.8 TPU 88A, r 6.0-10.8, clamped at the skirt, centre as a rigid boss: spring rate (N/mm) / travel to the click (0.15 + switch travel, mm) / "
-          "force = 1.6 N switch + ring (N)", "%.1f / %.2f / %.1f" % (k_, trav, 1.6 + k_ * trav), "info (lead to rule)", True,
-          "E %.0f MPa (BASF Ultrasint TPU01 data sheet, typical, search result), Poisson %.2f (est.), switch travel %.2f (est., UNCONFIRMED); the old 0.45 ring in 95A gave about 2.3 N" % (E, nu, O_["btn_travel"]))
+    f_ = 1.6 + k_ * trav
+    T.add("HEAD-S5", "10.56 item 1: button click force (est.): membrane %.2f TPU 88A free from r %.1f to r %.1f (%.1f wide), outer edge clamped at the skirt, inner edge guided on a "
+          "rigid centre: spring rate (N/mm) / travel to the click (0.15 + switch travel, mm) / force = 1.6 N switch + membrane (N) / the same with NO stiff centre (lower bound, N)"
+          % (tt, b_, a_, a_ - b_), "%.2f / %.2f / %.2f / %.2f" % (k_, trav, f_, 1.6 + k0 * trav), "2.5 to 4 N (brief 10.56 item 1)", 2.5 <= f_ <= 4.0,
+          "y = 3 W (1 - nu^2) / (4 pi E t^3) [(a^2 - b^2) - 4 a^2 b^2 ln^2(a/b) / (a^2 - b^2)] (Roark table 11.2 case 1L); E %.0f MPa (BASF Ultrasint TPU01 data sheet, typical, "
+          "search result), Poisson %.2f (est.), switch travel %.2f (est., UNCONFIRMED); the centre (0.55) is not stiffer than the membrane (0.6): it is held flat by the finger "
+          "(face dia 12); if it bent like the membrane, y = 3 W (1 - nu^2) a^2 / (4 pi E t^3) gives the lower figure; was 12.1 N (ring 0.8, r 6.0-10.8)" % (E, nu, O_["btn_travel"]))
     w, h, zc = PH.L["port_open"]
     cw, cb, cr = O_["counterbore"]
     stop_out = cover.intersect(ring(39.3, 40.5, 45.75, 56.0))                        # the stopper only (above the tongue and the strap)
@@ -690,10 +752,11 @@ def run(quick=False, follow_up=False):
     dbo = min(min_distance(btn, s) - (0.1 if 52.85 < s.BoundingBox().zmax < 52.95 else 0.0) for n, s in top_comps if "SW1" not in n)
     T.add("HEAD-M17", "button to every other top-face part, at their largest heights (+0.1 on the 1.0 parts) (mm)", dbo, "0.30 or more (10.26 item 3)", dbo >= 0.299)
     T.add("HEAD-M18", "button face below the head's top (mm)", zt - z_up(btn, 2.0, 0.0, 53.0, 55.0), "0.50 +-0.01", abs(zt - z_up(btn, 2.0, 0.0, 53.0, 55.0) - 0.5) <= 0.01)
-    t5 = z_up(btn, 6.5, 30.0, 53.0, 55.0) - z_down(btn, 6.5, 30.0, 55.0, 53.0)
-    t8 = z_up(btn, 9.5, 30.0, 53.0, 55.0) - z_down(btn, 9.5, 30.0, 55.0, 53.0)
-    T.add("HEAD-HG7", "HG-7 / F5 / 10.54: button's flexing ring thickness at r 6.5 / r 9.5 (mm)", "%.3f / %.3f" % (t5, t8), "0.80 +-0.01 (TPU 88A, brief 10.54 item 2; was 0.45)",
-          abs(t5 - 0.8) <= 0.01 and abs(t8 - 0.8) <= 0.01)
+    t5 = z_up(btn, 5.0, 30.0, 53.0, 55.0) - z_down(btn, 5.0, 30.0, 55.0, 53.0)
+    t8 = z_up(btn, 9.0, 30.0, 53.0, 55.0) - z_down(btn, 9.0, 30.0, 55.0, 53.0)
+    T.add("HEAD-HG7", "HG-7 / F5 / 10.56: button's membrane thickness at r 5.0 (under the face) / r 9.0 (mm)", "%.3f / %.3f" % (t5, t8),
+          "0.60 +-0.01 (TPU 88A, brief 10.56 item 1: 0.6 at the least; was 0.8 from r 6.0)", abs(t5 - 0.6) <= 0.01 and abs(t8 - 0.6) <= 0.01)
+    btn_pressed_rows(T, btn, top_comps)
     vup = common_volume(btn.translate(V(0, 0, 0.3)), cap)
     vdn = common_volume(btn.translate(V(0, 0, -0.1)), cap)
     bead = r_out(btn, 90.0, 53.1, 11.0, 12.5) - 11.6

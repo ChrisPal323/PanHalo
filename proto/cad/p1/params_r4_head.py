@@ -362,10 +362,17 @@ R4["out"] = dict(
     seg_inner_r=37.91,                      # inner face r 37.91 (was 37.8): 0.30 to the thicker baffles; cross-section 0.81 wide or more
     seg_end_gap=0.35,                       # per end, along the arc at r 38.5 (was 0.03 with 0.1 crush ribs): no end fit at any print size (SLS +-0.3 and MJF +-0.3 leave 0.05 at the large end)
     seg_hold="adhesive",                    # held by two dots of clear silicone adhesive per segment, from inside (crush ribs deleted; lead to rule: HANDOVER_small_parts.md)
-    # button M-G03 (TPU 88A): stiff centre r 0-6 0.55 (face 54.1 = 0.5 under the top; 0.15 over the switch: both fixed), ring r 6.0-10.8 0.8
-    # (top 54.45, underside 53.65), skirt r 10.8-11.6 (0.8) down to 53.0 with the bead 0.4 proud (r 12.0) and 0.6 tall at its root (53.0-53.6)
-    btn_section=((0, 53.55), (6.0, 53.55), (6.0, 53.65), (10.8, 53.65), (10.8, 53.0), (12.0, 53.0), (12.0, 53.2), (11.6, 53.6), (12.4, 54.6),
-                 (11.2, 54.6), (11.2, 54.45), (6.0, 54.45), (6.0, 54.1), (0, 54.1)),
+    # button M-G03 (TPU 88A): stiff centre 0.55 (face 54.1 = 0.5 under the top; 0.15 over the switch: both fixed), membrane 0.6 (brief 10.56),
+    # skirt r 10.8-11.6 (0.8) down to 53.0 with the bead 0.4 proud (r 12.0) and 0.6 tall at its root (53.0-53.6)
+    # brief 10.56 item 1 (click force 2.5 to 4 N, est.): the stiff centre shrinks to r 0-3.9 (was 0-6.0; still covers the switch's
+    # 5.1 x 5.1 body, corners r 3.61); the membrane is 0.6 (was 0.8: 0.8 cannot clear part Q2 when pressed 0.5) and free from r 3.9 to
+    # the skirt r 10.8 (6.9 wide, was 4.8): under the face (r 3.9-6.0) its top is the face 54.1, underside 53.5; it steps up 0.35 at the
+    # face's edge r 6.0 (underside 45 deg from r 6.3 to 6.65, 0.6 thick through the step) to top 54.45, underside 53.85. The face dia 12 at
+    # 54.1, the pad 0.15 over the switch, the skirt, the bead and the visible disc are unchanged. Was: (0, 53.55), (6.0, 53.55),
+    # (6.0, 53.65), (10.8, 53.65), (10.8, 53.0), ... (11.2, 54.45), (6.0, 54.45), (6.0, 54.1), (0, 54.1)
+    btn_section=((0, 53.55), (3.9, 53.55), (3.9, 53.5), (6.3, 53.5), (6.65, 53.85), (10.8, 53.85), (10.8, 53.0), (12.0, 53.0), (12.0, 53.2),
+                 (11.6, 53.6), (12.4, 54.6), (11.2, 54.6), (11.2, 54.45), (6.0, 54.45), (6.0, 54.1), (0, 54.1)),
+    btn_centre_r=3.9, btn_membrane=(0.6, 10.8),         # stiff centre radius; membrane thickness, its clamped (skirt) radius: rows HEAD-S5, HEAD-S9
     btn_relief=((20.0, 50.0), (226.0, 246.0), 53.3),   # over Q7, Q5 and Q4: skirt ends at z 53.3 and NO bead there (a 0.3 bead would be under the 0.6 rule)
     btn_E=85.0, btn_nu=0.45, btn_travel=0.25,          # TPU 88A tensile modulus (MPa, BASF Ultrasint TPU01 data sheet, typical); Poisson (est.); switch travel (mm, est., UNCONFIRMED)
     # USB cover M-G07 (TPU 88A)

@@ -173,13 +173,16 @@ clears it: bearing 0.75 x 8 = 6.0 mm2 a key; pocket corner R0.2, the most the ke
 even ring of 113 **raised grip ribs** 0.25 x 0.7 every 3 deg (z 40-51; open only over the port, plain disc dia 4 round the pinhole; brief 10.44
 item 3: dia 80.5 over the ribs; the grooves in patches are gone). The three snap lips of r3 under the plate are deleted (HG-4). 9.3 g.
 
-#### M-G03 button (MJF TPU 88A, dyed black, ordered; brief 10.54 item 2; order 3)
-Sealed insert pressed into the cap's cone from above: face dia 12 at z 54.1 (0.5 under the top), centre r 0-6.0 **0.55** thick (its
-underside 53.55 is 0.15 over the switch: the face and the switch fix it, so it cannot be 0.8: lead to rule), **flexing ring 0.8** from r 6.0
-to 10.8 (top 54.45, underside 53.65), skirt 0.8 (r 10.8-11.6) with a **retaining bead 0.4 proud and 0.6 tall at its root** (z 53.0-53.6)
-under the plate hole's lower edge; no bead over Q4, Q5, Q7 (20-50 and 226-246 deg: it would be 0.3), the skirt ends at z 53.3 there.
-Click force about 12 N (est.: ring 26 N/mm with TPU 88A E 85 MPa, over 0.15 + 0.25 of travel, plus the switch's 1.6 N; row HEAD-S5).
-RTV108 film in the seat at final assembly. 0.47 g.
+#### M-G03 button (MJF TPU 88A, dyed black, ordered; brief 10.54 item 2, 10.56 item 1; order 3)
+Sealed insert pressed into the cap's cone from above: face dia 12 at z 54.1 (0.5 under the top). **Stiff centre r 0-3.9, 0.55** thick (its
+underside 53.55 is 0.15 over the switch: the face and the switch fix it; it covers the switch's 5.1 x 5.1 body). **Flexing membrane 0.6**,
+free from r 3.9 to the skirt r 10.8 (6.9 wide; brief 10.56: 0.8 cannot clear part Q2 when pressed): under the face its top is the face
+(underside 53.5); at the face's edge r 6.0 it steps up 0.35 (top 54.45, underside 53.85 from r 6.65; 0.6 through the step). Skirt 0.8
+(r 10.8-11.6) with a **retaining bead 0.4 proud and 0.6 tall at its root** (z 53.0-53.6) under the plate hole's lower edge; no bead over
+Q4, Q5, Q7 (20-50 and 226-246 deg: it would be 0.3), the skirt ends at z 53.3 there.
+Click force about **2.9 N** (est.: membrane 3.3 N/mm, TPU 88A E 85 MPa, outer edge clamped, inner edge on a rigid centre, over 0.15 + 0.25 of
+travel, plus the switch's 1.6 N; 1.9 N if the centre bends like the membrane; was 12 N; row HEAD-S5). Pressed 0.5, the centre and the
+membrane clear every board part by 0.16 or more (Q2; row HEAD-S9). RTV108 film in the seat at final assembly. 0.42 g.
 
 #### M-G06 light tray (SLS nylon 12, natural white, as sintered, ordered; brief 10.54 item 2; 1 + 1 spare)
 On the board's top face: hoop r 34.5-35.3 (0.8 tall between the chambers), chamber walls and end walls (1.35 deg = 0.81 at r 34.5), a
