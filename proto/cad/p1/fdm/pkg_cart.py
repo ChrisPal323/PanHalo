@@ -251,7 +251,8 @@ def basket_part():
                         "nubs that click into the cap's groove (ruling 48); key notches 2.1 wide, 3.8 deep for the cap's printed keys; ledge "
                         "solid, top -31.6 (r4 -31.05 lip), so that the frame sits 0.55 lower and keeps 0.65 to the cap's roof with the basket pushed up."
                         % (BK["n_slots"], open_mm2 / 100.0),
-                remove="Lift the basket off the bed, then pull the twelve orange pieces out from under the flange by their tabs outside the wall.",
+                remove="Lift the basket off the bed, turn it over, and pull each of the twelve orange pieces straight away from the flange by its tab "
+                       "(straight up out of the turned-over basket, not outward).",
                 notes="Printed dish down. Before the first fit, run a flat blade once through the slit under each of the three arms (it is "
                       "printed with one empty layer and may have caught a strand); each arm must then spring out by finger pressure.")
     p.open_mm2 = open_mm2
@@ -262,6 +263,37 @@ def basket_part():
 # r4 shape, printed right way up on its two finger tabs (z -35.3 on the bed). It sits 0.55 lower than r4 (the basket's ledge top
 # -31.6): with the basket lifted 0.4 to unlock, the ring's top keeps 0.55 to the cap's roof (r4's 0.40 would close to 0.0).
 FR_DZ = -0.55
+FR_SPOKE_R1 = 64.05                      # outer end of the spoke supports' fins (ruling 82: 0.15 shorter than 64.2)
+# ruling 82 (A-print-2): the frame holds the bed on its two finger tabs only (2 x 75.8 mm2). One-layer bed ears (0.2 thick, dia 16,
+# as ruling 55) at both ends of each tab (centred on the tab's end on its mid radius), 0.03 off the tab (a body of their own, joined
+# by the slicer as a brim is); cut off with a knife after printing. The ring supports keep 0.3 from them in the first two layers and
+# stand over them on-gap above (as the drum top's web, ruling 68). Brim 5 in the settings.
+FR_EAR = dict(R=8.0, gap=0.03, clear=0.3)
+
+
+def frame_ears(pb):
+    """The four bed ears (print position) round the two finger tabs of the placed frame pb; returns (ears, centres, tab area)."""
+    slab = pb.intersect(box(-90, 90, -90, 90, -0.1, 0.1))
+    ears, centres, tab_a = [], [], 0.0
+    for so in slab.Solids():
+        tab_a += so.Volume() / 0.1
+        c = so.Center()
+        a = atan2_(c.y, c.x)
+        rm = (C4["c10_tab_r"][0] + C4["c10_tab_r"][1]) / 2
+        h = C4["c10_tab_len"] / 2 / rm                       # half the tab's angle (rad)
+        bot = min(so.Faces(), key=lambda f_: f_.Center().z)                 # the tab's bed face
+        w = bot.outerWire().offset2D(FR_EAR["gap"], "intersection")[0].translate(V(0, 0, -0.5))
+        grow = cq.Solid.extrudeLinear(w, [], V(0, 0, 1.5))
+        for s in (-1.0, 1.0):
+            x, y = rm * cos(a + s * h), rm * sin(a + s * h)
+            centres.append((x, y))
+            ears.append(cylinder(FR_EAR["R"], 0.0, LAYER).translate(V(x, y, 0)).cut(grow))
+    return ears, centres, tab_a
+
+
+def atan2_(y, x):
+    from math import atan2
+    return atan2(y, x)
 
 
 def frame_body():
@@ -326,7 +358,8 @@ def frame_supports(dz):
     # B. spokes: underside -20.25 from r 33.25 to 45, -21.0 from 45 to the web r 64.5; 2.0 wide to r 50, 8.0 at r 63.7
     for a in (0.0, 120.0, 240.0):
         fins = [box(33.0, 65.0, -4.2, 4.2, 0.0, 0.6).intersect(_spoke_plan(0.0))]
-        for (r0, r1, zf) in ((33.6, 44.6, -20.25), (45.4, 64.2, -21.0)):
+        # outer ends r 64.05 (was 64.2; ruling 82, A-print-4: the fin ends stood 0.146 to 0.188 from the web wall r 64.4)
+        for (r0, r1, zf) in ((33.6, 44.6, -20.25), (45.4, FR_SPOKE_R1, -21.0)):
             top = _top_under(zf + FR_DZ + dz)
             for y in (-0.45, 0.45):                          # under the 2.0 wide part (and on into the widening part)
                 fins.append(radial_fin(0.0, y, r0, r1, 0.3, top))
@@ -380,13 +413,29 @@ def frame_part():
     pb, ops = place(body, [], centre=False)
     dz = ops[-1][3]
     sup = [rot(s, NUT_ROT) for s in frame_supports(dz)]
-    return FdmPart("M-C10", "filter-frame", 1, body, pb, ops, supports=sup, replaces=["M-C10", "G11"],
+    ears, centres, tab_a = frame_ears(pb)
+    keep = compound([cylinder(FR_EAR["R"] + FR_EAR["clear"], -1.0, 2 * LAYER).translate(V(x, y, 0)) for x, y in centres])
+    cut = []
+    for s in sup:
+        if s.BoundingBox().zmin < 2 * LAYER and common_volume(s, keep) > 1e-6:
+            s = s.cut(keep)
+            assert len(s.Solids()) == 1, "frame support split by the ears' clearance"
+            s = s.Solids()[0]
+        cut.append(s)
+    sup = cut + ears
+    ear_a = sum(e.Volume() for e in ears) / LAYER
+    p = FdmPart("M-C10", "filter-frame", 1, body, pb, ops, supports=sup, replaces=["M-C10", "G11"], settings=dict(brim=5),
                    differs="r4 shape in PLA; no pack, lip, carbon or potting in the test (the frame drops into the basket empty); it sits "
                            "0.55 lower than r4 on the printed basket's lowered ledge so that its ring top clears the cap's roof while the "
                            "basket is pushed up to its stop; finger tabs 0.1 longer so that the undersides lie on layer boundaries.",
-                   remove="Lift the frame off the bed; pull the twelve ring pieces off the flange's underside by their tabs outside, the "
-                          "three spoke pieces down from under the spokes, and the cup pieces down out of the cup's underside by their tabs.",
-                   notes="Printed on its two finger tabs. No pack: it drops into the basket empty; the top grid lies in its cup.")
+                   remove="Lift the frame off the bed with its brim, turn it over, cut the four thin bed ears and the brim off the two finger "
+                          "tabs' ends with a knife (keep the blade flat on the tab's end face); then pull the twelve ring pieces off the "
+                          "flange's underside by their tabs outside, the three spoke pieces down from under the spokes, and the three cup "
+                          "pieces down out of the cup's underside by their tabs.",
+                   notes="Printed on its two finger tabs, held by four one-layer bed ears (dia 16, at the tabs' ends) and a 5 mm brim: "
+                         "clean bed, glue stick. No pack: it drops into the basket empty; the top grid is pressed into its cup.")
+    p.bed_mm2 = (tab_a, ear_a)
+    return p
 
 
 # ================================================================================================ M-C11 top grid
@@ -473,13 +522,21 @@ def ear(a):
 
 def ear_support(a, dz):
     """Ruling 49: the ear's underside (the seat) lies on five radial fins 0.5 thick at 1.5 pitch, r 35.20 to 36.05, one empty layer
-    under it; they stand on a foot strip (r 35.05 to 36.55, 0.4 thick) that keeps 0.2 over the cap's top face z -12.7 (ruling 14),
-    with a grip tab out to r 39.0. Print z = lid z + dz."""
+    under it; they stand on a foot strip (r 35.05 to 36.55, 0.4 thick) over the cap's top face z -12.7 (ruling 14), with a grip tab
+    out to r 39.0. Print z = lid z + dz. Ruling 83 (A-print-5): the cap's top face lies at print z 14.3, a layer's mid-plane; the
+    foot strip starts on the 0.2 grid one full layer above the layer that holds it (print z 14.6, was 14.5), so that every slicer
+    leaves one empty layer under it; the fin tops stay one empty layer under the ear's seat (print z 15.6 under 15.8)."""
     z0 = EAR["z"][0] + dz
-    zf = -12.7 + dz
-    foot = box(35.35, 36.85, -3.4, 3.4, zf + 0.2, zf + 0.6).fuse(box(36.0, 39.0, -1.0, 1.0, zf + 0.2, zf + 0.6))
-    fins = [box(35.35, 36.05, y - 0.25, y + 0.25, zf + 0.5, z0 - 0.2) for y in (-3.0, -1.5, 0.0, 1.5, 3.0)]
+    zf = cap_foot_z(dz)
+    foot = box(35.35, 36.85, -3.4, 3.4, zf, zf + 0.4).fuse(box(36.0, 39.0, -1.0, 1.0, zf, zf + 0.4))
+    fins = [box(35.35, 36.05, y - 0.25, y + 0.25, zf + 0.3, grid_down(z0 + 1e-6) - LAYER) for y in (-3.0, -1.5, 0.0, 1.5, 3.0)]
     return rot(fuse_all(foot, fins), a)
+
+
+def cap_foot_z(dz):
+    """Print z of the ear supports' foot strips: the top of the layer that holds the cap's top face (z -12.7), plus one empty layer."""
+    zt = -12.7 + dz
+    return (mfloor(zt / LAYER + 1e-6) + 2) * LAYER
 
 
 def groove_cut():
@@ -759,6 +816,61 @@ def check_rows(parts, only):
         rows += frame_rows(frame, cap, basket)
     if "M-C11" in byp and frame is not None:
         rows += grid_rows(byp["M-C11"].body, frame)
+    if "M-C10" in byp:
+        rows += frame_print_rows(byp["M-C10"])
+    if "M-C01" in byp and cap is not None:
+        rows += cap_print_rows(cap)
+    return rows
+
+
+def frame_print_rows(fp):
+    """Ruling 82 (A-print-2, A-print-4), on the print position: the part's own hold on the bed, and the spoke supports' fins in plan."""
+    rows = []
+    if not hasattr(fp, "print_body"):                         # --checksonly: build the printed frame with its supports
+        fp = frame_part()
+    tab_a, ear_a = fp.bed_mm2
+    brim = fp.settings.get("brim", 0)
+    _row(rows, "FRM-07", "frame's own hold on the bed: two finger tabs %.1f + four one-layer ears dia %.0f %.1f (mm2); brim %s mm in the settings"
+         % (tab_a, 2 * FR_EAR["R"], ear_a, brim), tab_a + ear_a, ">= 300 and brim 5", tab_a + ear_a >= 300.0 and brim == 5)
+    band = box(-90, 90, -90, 90, 4.6, 14.3)                   # over the flange's underside (4.4), under the spokes' underside (14.4)
+    pr = fp.print_body.intersect(band)
+    d = 99.0
+    for s_ in fp.supports:
+        bb = s_.BoundingBox()
+        if bb.zmax < 4.6:
+            continue
+        sb = s_.intersect(band)
+        if sb.Volume() > 1e-6:
+            d = min(d, min_distance(sb, pr))
+    _row(rows, "FRM-08", "every support piece to the frame in plan, print z 4.6 to 14.3 (the spoke fins' outer ends r %.2f at the web wall)" % FR_SPOKE_R1,
+         d, ">= 0.29 (0.30; facets)", d >= 0.29)
+    return rows
+
+
+def cap_print_rows(cap):
+    """Ruling 83 (A-print-5): the ear supports' foot strips one full empty layer over the cap's top layer; fin tops one empty layer
+    under the ears' seats. Measured on the solids (lid frame, print z = lid z + dz)."""
+    rows = []
+    dz = -cap.BoundingBox().zmin
+    zc, zf, zt, ze = [], [], [], []
+    for a in EAR["ang"]:
+        sp = rot(ear_support(a, dz), NUT_ROT).translate(V(0, 0, -dz))      # lid frame
+        bb = sp.BoundingBox()
+        zf.append(bb.zmin + dz)
+        zt.append(bb.zmax + dz)
+        under = cap.intersect(rot(box(35.35, 39.0, -3.4, 3.4, -20.0, -12.0), a + NUT_ROT))
+        zc.append(under.BoundingBox().zmax + dz)
+        over = cap.intersect(rot(box(35.35, 36.05, -3.4, 3.4, bb.zmax, bb.zmax + 2.0), a + NUT_ROT))
+        ze.append(over.BoundingBox().zmin + dz)
+    on_grid = lambda z: abs(z / LAYER - round(z / LAYER)) < 1e-4
+    lay_top = max((mfloor(z / LAYER + 1e-6) + 1) * LAYER for z in zc)       # top of the layer that holds the cap's top face
+    ok1 = all(on_grid(z) for z in zf) and min(zf) >= lay_top + LAYER - 1e-4 and max(zf) <= lay_top + LAYER + 1e-4
+    _row(rows, "CAP-E01", "ear supports' foot strips: bottom print z / the cap's top face under them (print z; its layer ends at %.1f): one full "
+         "empty layer, on the grid" % lay_top, "%.2f / %.2f" % (min(zf), max(zc)), "foot = %.1f" % (lay_top + LAYER), ok1)
+    gap = [e - t for e, t in zip(ze, zt)]
+    ok2 = all(on_grid(t) for t in zt) and all(abs(g_ - LAYER) < 1e-4 for g_ in gap)
+    _row(rows, "CAP-E02", "ear supports' fin tops (print z) / gap to the ears' seats (one empty layer)", "%.2f / %.3f" % (max(zt), min(gap)),
+         "on grid / 0.200", ok2)
     return rows
 
 
