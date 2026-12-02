@@ -172,6 +172,7 @@ TEN_TIP = 13.4         # tenon tip z: 0.6 under the pocket floor
 POCKET_Z = 14.0        # floor of the staking pocket in the shroud's outer face (print z 0.6 from the shroud's bed face)
 SLOT_GAP = 0.20        # slot = tenon grown 0.20 a side (locating); three crush ribs per slot take it to 0.15 into the tenon
 POCKET_GROW = 0.60     # pocket = tenon grown 0.60 a side: room for the melted tip
+BELL_RIBS = (6, 0.8, 0.10)   # ruling 59: six crush ribs in the cup, 0.8 wide, 0.10 into the bell's side (bell worst dia 26.6), 30 deg lead-in at the mouth
 CSK_D = 4.4            # cup screws' countersinks dia 4.4, 90 deg (as the hat's motor screws, r4 C-5): the M2 heads centre on the cone
 
 
@@ -264,9 +265,28 @@ def wheel_body():
     for x in (-c["bell_screws"] / 2, c["bell_screws"] / 2):                                    # countersinks dia 4.4 x 90 deg (C-top-4)
         cuts.append(cq.Solid.makeCone(CSK_D / 2 + 0.01, 0.01, CSK_D / 2, V(x, 0, c["floor"][0] - 0.01), Z))
     body = cut_all(body, cuts)
+    body = fuse_all(body, bell_ribs())
     ten = _poly_solid(tenon_poly(), TEN_TIP, SEAM_Z + 0.05)
     body = fuse_all(body, [ten.rotate(O, Z, a) for a in blade_angles()])
     return body
+
+
+def bell_rib_angles():
+    return [60.0 * i for i in range(BELL_RIBS[0])]
+
+
+def bell_ribs():
+    """Ruling 59: the cup grips the bell's outside with crush ribs from the bell seat up to the cup's mouth (the bed face in print),
+    with a 30 deg lead-in at the mouth (from vertical: printable, and the bell's edge rides up it)."""
+    n, wdt, crush = BELL_RIBS
+    c = P["cup"]
+    rt = 13.3 - crush                                   # rib tip r 13.20 against the bell's worst r 13.30
+    lead = (c["r_in"] - rt) / tan(radians(30.0))
+    zf = c["floor"][1]
+    w = cq.Wire.makePolygon([V(c["r_in"] + 0.05, 0, zf - 0.01), V(rt, 0, zf - 0.01), V(rt, 0, WHEEL_BED - lead), V(c["r_in"], 0, WHEEL_BED),
+                             V(c["r_in"] + 0.05, 0, WHEEL_BED)], close=True)
+    rib = cq.Solid.extrudeLinear(w, [], V(0, wdt, 0)).translate(V(0, -wdt / 2, 0))
+    return [rib.rotate(O, Z, a) for a in bell_rib_angles()]
 
 
 def part_shroud():
@@ -290,17 +310,18 @@ def part_wheel():
     seat = tz - c["floor"][1]                           # bell seat in print (9.2)
     rec = tz - RECESS_Z                                 # recess ceiling in print (9.6)
     env = cylinder(c["r_in"] - 0.3, 0.0, seat - 0.2).fuse(cylinder(c["recess"][0] / 2 - 0.3, 0.0, rec - 0.2))
+    env = cut_all(env, [box(12.0, 15.0, -(BELL_RIBS[1] / 2 + 0.3), BELL_RIBS[1] / 2 + 0.3, -1.0, 20.0).rotate(O, Z, -a) for a in bell_rib_angles()])   # 0.3 from the bell ribs (print mirrors y)
     web = grid_web(env, 2.5, 1.5, (-14, 14), (-14, 14), plain=cylinder(6.5, -5.0, 40.0))
     bar = box(-9.0, 9.0, -0.6, 0.6, 0.0, 3.0).intersect(env)
     rr = c["recess"][0] / 2
     n, hd, pcd = c["vent"]
     vr = [ring(hd / 2 + 0.3, hd / 2 + 0.8, 0.0, seat - 0.2).translate(V(*polar_xy(pcd / 2, 30.0 + 60.0 * i), 0)).mirror("XZ") for i in range(n)]   # C-top-1: whole ring fin round each vent
     web = fuse_all(web, [bar, ring(rr + 0.3, rr + 0.8, 0.0, seat - 0.2), ring(rr - 0.8, rr - 0.3, 0.0, rec - 0.2)] + vr)
-    sups = solids_of(web)
+    sups = solids_of(web, 10.0)                         # fin stubs cut loose by the rib notches are dropped (one web piece)
     return FdmPart("M-FW02", "fan-wheel", 1, body, pb, ops, supports=sups, replaces=["M-FW02", "M-FW03", "M-FW05"],
                    differs="Wheel without its shroud (ruling 53: the shroud is M-FW02b, pressed on and staked); hub and cup in one (the r4 cup M-FW03 and "
                            "clamp ring M-FW05 are absorbed: M2 threads in a 1.5 flange and a pressed dia 1.5 bore are not sound in PLA). Back plate "
-                           "z 23.0 to 24.0 (r4 23.1 to 24.1); a tenon on each blade's foot; bore dia 2.1, the two M2 heads centre the wheel in dia 4.4 countersinks.",
+                           "z 23.0 to 24.0 (r4 23.1 to 24.1); a tenon on each blade's foot; six crush ribs in the cup grip the bell's outside and centre the wheel (ruling 59; r4 centred it on the shaft in an H7 bore); the two M2 x 3 hold it down in dia 4.4 countersinks.",
                    remove="Pull the small web out of the cup by its middle bar with flat pliers (it drops out towards the back plate).",
                    fasteners=[("BP-59 M2 x 3 countersunk (BUILD.md)", 2, "through the cup floor into the motor's bell face")],
                    notes="Spins at several thousand rpm: check it runs true before the lid is closed; "
@@ -512,10 +533,15 @@ def checks(by):
     R.add("T-M02", "motor pocket radius (bell r 13.3 worst): gap a side", (rp[0][0] if rp else -1) - 13.3, "0.30 or more (bought part)", bool(rp) and rp[0][0] - 13.3 >= 0.29)
     sz = probe_z(hat, 8.0, 90.0, 20.0, 40.0)
     R.add("T-M03", "motor seat (pocket ceiling) z at r 8, 90 deg", sz[0][0] if sz else -1, "%.2f (motor top face)" % zs, bool(sz) and abs(sz[0][0] - zs) < 0.02)
-    ow = common_volume(mot, wheel)
-    R.add("T-M04", "motor against the wheel: overlap", ow, "0.00 (the bell face seats on the cup floor)", ow < 0.01)
-    rc = probe_r(wheel, 20.0, 90.0, 0.0, 20.0)
-    R.add("T-M05", "cup bore radius at z 20 (bell r 13.3 worst): gap a side", (rc[0][0] if rc else -1) - 13.3, "0.30 or more", bool(rc) and rc[0][0] - 13.3 >= 0.29)
+    ow = common_volume(mot, wheel_only)
+    R.add("T-M04", "motor against the wheel: overlap (only the six bell ribs, 0.10 into the bell's side; ruling 59)", ow, "1.0 to 6.0 mm3 (ribs only)", 1.0 <= ow <= 6.0)
+    rc = probe_r(wheel_only, 20.0, 30.0, 0.0, 20.0)
+    R.add("T-M05", "cup wall radius at z 20 between the ribs (30 deg; bell r 13.3 worst): gap a side", (rc[0][0] if rc else -1) - 13.3, "0.30 or more", bool(rc) and rc[0][0] - 13.3 >= 0.29)
+    rr_ = probe_r(wheel_only, 20.0, 0.0, 0.0, 20.0)
+    R.add("T-M07", "bell rib tip radius at z 20 (0 deg): interference into the bell (worst r 13.30)", 13.3 - (rr_[0][0] if rr_ else 99), "0.10 (ruling 59)", bool(rr_) and abs(13.3 - rr_[0][0] - 0.10) < 0.02)
+    m_fan = (wheel_only.Volume() + shroud.Volume()) * 1.24e-6
+    f_ub = m_fan * 0.05e-3 * (8000 * 2 * math.pi / 60.0) ** 2
+    R.add("T-S07", "unbalance force at 8000 rpm with the fan (wheel + shroud, %.1f g PLA est.) 0.05 off centre (ruling 59)" % (m_fan * 1000), f_ub, "stated (est.)", True, "N")
     # ---- wheel turned in steps: clearances
     w = P["wheel"]
     dmin = {}

@@ -100,3 +100,5 @@
 - 15:30 P-cart correct: frame passes printcheck (tabs 0.1 longer: undersides on layer boundaries); final run of all five parts with the slicer started
 - 15:43 P-hubnut follow-up 2: ruling 56 done, hub lug posts' inner face r 51.40; HUB-02 0.600, LUG-02 25.5 MPa (31 N at 8 MPa); command 1 with slicer 2 parts 0 FAILED, rows 0 FAILED; command 2 thread rows 0 FAILED; hand-over updated; next: finish
 - 15:43 P-hubnut follow-up 2: FINISHED
+- 15:44 P-top correct: fan wheel in two pieces (ruling 53: M-FW02 wheel with 11 tenons, M-FW02b shroud with slots, 3 crush ribs a slot, staking pockets), vent ring fins (C-top-1), countersinks dia 4.4 (C-top-4), --nochecks/--checksonly on the BREPs (C-top-2), T-F08/T-S05 measured (C-top-8): printcheck wheel ok, shroud ok, 36 rows 0 FAILED; next: drum top
+- 15:49 P-top correct: fan wheel in two pieces (ruling 53: M-FW02 with 11 tenons, M-FW02b shroud with slots, 3 crush ribs a slot, staking pockets), six bell ribs 0.10 in the cup (ruling 59), vent ring fins (C-top-1), countersinks dia 4.4, --nochecks/--checksonly on the saved solids (C-top-2), T-F08/T-S05 measured (C-top-8); printcheck wheel and shroud ok; next: drum top

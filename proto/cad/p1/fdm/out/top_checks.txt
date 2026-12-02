@@ -1,0 +1,39 @@
+
+own check rows (package top, measured on the solids)
+T-F01      ok     drum top opening radius at z 26.3, 60 deg (between ribs), hat flange r 25.9: gap a side          0.310          limit 0.20 to 0.35 (locating / free)  [opening r 26.21]
+T-F02      ok     crush rib tip radius at z 26.8 (0 deg): interference into the flange r 25.9                      0.150          limit 0.15 (crush rib class)
+T-F03      ok     hat against the drum top: overlap (only the three crush ribs: 3 x 0.8 wide x 0.15 x about 1.4 tall) 0.284          limit < 0.6 mm3 (ribs only)
+T-F04      ok     pilaster underside (the hat's stop) z, at r 25.0, 34 deg; hat flange top 27.0                    27.000         limit 27.00 (contact)
+T-F05      ok     pilaster top z (hard stop where the sponge pads were) under the fan board's underside z 30.5     30.300         limit 0.2 under the board
+T-F06      ok     fan board (envelope, underside parts included) to the drum top: least distance                   0.200          limit 0.20 or more
+T-F07      ok     fan board to the hat away from the three posts (boss top under the copper, no pad)               0.250          limit 0.20 or more
+T-F08      ok     hat post top z (fan board seat), probed 0.45 beside the post's hole                              30.500         limit 30.50
+T-M01      ok     motor (worst bell dia 26.6, stub 4.2) against the hat: overlap                                   0.000          limit 0.00
+T-M02      ok     motor pocket radius (bell r 13.3 worst): gap a side                                              0.500          limit 0.30 or more (bought part)
+T-M03      ok     motor seat (pocket ceiling) z at r 8, 90 deg                                                     28.300         limit 28.30 (motor top face)
+T-M04      ok     motor against the wheel: overlap                                                                 0.000          limit 0.00 (the bell face seats on the cup floor)
+T-M05      ok     cup bore radius at z 20 (bell r 13.3 worst): gap a side                                          0.700          limit 0.30 or more
+T-W01      ok     wheel to the drum top, least distance over 4 steps of a quarter blade pitch                      1.525          limit 1.00 or more (r4 1.46)
+T-W02      ok     wheel to the hat, least distance over 4 steps                                                    1.500          limit 1.00 or more
+T-W03      ok     wheel + shroud (tenon tips not yet staked) to the PRINTED lower drum M-FW01 (fdm/out/brep), least over 4 steps 1.300          limit 0.60 or more (spins; both parts +-0.15)
+T-W04      ok     wheel exit open area at r 39.5 between shroud and back plate, printed / r4 (ruling 11)           0.988          limit 0.95 or more  [1910 / 1933 mm2]
+T-N01      ok     drum top highest point z (neck top, head's seat)                                                 37.000         limit 37.00
+T-N02      ok     neck outer radius at z 36.0                                                                      35.200         limit 35.20
+T-N03      ok     neck insert hole: block material under the hole floor (z 31.2), 1.2 off the hole axis: block underside z 25.560         limit 27.60 or lower (solid to the trench floor)
+T-N04      ok     neck insert hole radius at z 34 (rule dia 4.1)                                                   2.050          limit 2.05
+T-N05      ok     column insert hole radius at z 20 (rule dia 4.1, depth 5.8 to z 22.8)                            2.050          limit 2.05
+T-N06      ok     column: insert hole floor z (1.9 off the axis, outside the dia 3.4 tip room)                     22.800         limit 22.80
+T-S01      ok     wheel hoop stress at the rim at 8000 rpm, thin ring rho w^2 r^2 (est.; the plate is stiffer)     1.392          limit 20 MPa in plane
+T-S02      ok     blade bending between back plate and shroud at 8000 rpm, fixed-fixed span 8.5, t 1.2, centrifugal load across it (est.) 1.048          limit 8 MPa (across layers)
+T-S03      ok     torque 0.05 Nm (est., motor at full load) through 2 countersunk M2 heads at r 2.5 on 0.8 of PLA (bearing on the cone) 1.105          limit 20 MPa
+T-S04      ok     crush ribs: 0.15 into the flange r 25.9; if the ribs did not crush, hoop strain of the opening (upper bound) 0.579          limit rib class 0.15 (crushes); 1.8 % once  [% strain]
+T-S05      ok     fan board M3 x 5 self-cut in the dia 2.7 posts: wall outside the hole (radial, z 29) / post + flange height the hole runs through 1.90 / 5.00    limit 1.35 / screw engages 3.5 (M3 x 5 through board 1.0 and washer 0.5)
+T-T01      ok     wheel against the shroud, pressed home: overlap (only the 33 crush ribs, 0.15 into the tenons)   1.517          limit < 2.5 mm3 (ribs only)
+T-T02      ok     tenon to the slot wall away from the ribs (nominal; slot = tenon + 0.20 a side)                  0.192          limit 0.20 (locating)
+T-T03      ok     tenon tip z before staking (pocket floor 14.0: tip 0.6 proud of the floor, ruling 53)            13.400         limit 13.40
+T-T04      ok     staking: tenon tip volume under the pocket floor / pocket and slot volume under the shroud's outer face, per tenon 9.00 / 17.17 mm3 limit tip <= pocket: nothing proud after staking
+T-T05      ok     tenons: axial load on the shroud (150 Pa on its face + 3 x its weight, est.) / 11 tenon sections 15.0 mm2 (tension across the layers) 0.003          limit 8 MPa across layers  [N/mm2 = MPa]
+T-T06      ok     shroud alone at 8000 rpm: hoop stress rho w^2 r^2 at r 40 (it carries its own spin; the tenons only locate it) 1.392          limit 20 MPa in plane
+T-T07      ok     balance by symmetry: centre of mass of wheel and shroud off the axis (largest of x, y; the model) 0.000          limit 0.01 or less
+T-M06      ok     cup screw countersink: radius from the screw axis at 0.05 / 0.45 above the floor's face (90 deg cone dia 4.4: the M2 head dia 3.8 seats on the cone) 2.14 / 1.74    limit 2.15 / 1.75
+own check rows: 36 rows, 0 FAILED
