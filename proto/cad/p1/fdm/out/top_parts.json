@@ -1,56 +1,61 @@
 [
  {
-  "pn": "M-T01",
-  "name": "drum-top",
+  "pn": "M-FW02",
+  "name": "fan-wheel",
   "qty": 1,
-  "stl": "fdm/out/stl/M-T01_drum-top.stl",
-  "brep": "fdm/out/brep/M-T01_drum-top.brep",
+  "stl": "fdm/out/stl/M-FW02_fan-wheel.stl",
+  "brep": "fdm/out/brep/M-FW02_fan-wheel.brep",
   "ops": [
+   [
+    "x",
+    180
+   ],
    [
     "t",
     0.0,
     0.0,
-    -16.999999999999996
+    24.000000000000004
    ]
   ],
   "size": [
-   122.9,
-   122.9,
-   20.0
+   80.2,
+   80.2,
+   10.7
   ],
-  "volume_cm3": 32.05,
-  "supports": 16,
-  "support_cm3": 25.26,
+  "volume_cm3": 11.8,
+  "supports": 12,
+  "support_cm3": 8.03,
   "replaces": [
-   "M-T01",
-   "BP-42"
+   "M-FW02",
+   "M-FW03",
+   "M-FW05"
   ],
-  "differs": "PLA, printed right way up on its four column ends (the crown, neck and LOCK are top layers). The hollow over the seam lip (r 55.9-59.0) is filled; M3 insert holes dia 4.1 x 5.8 with lead-ins; neck blocks reach down to z 30.0; three PLA crush ribs (0.15) and a key with a 45 deg underside in the opening; pilasters raised to z 30.3 as the hard stop where the sponge pads were (pads left out).",
-  "remove": "Lift the part off the bed, turn it over, and lift each of the twelve web sectors out by its grip bar (flat pliers); then the four small combs under the pilasters.",
+  "differs": "One printed piece: wheel, hub and cup (the r4 cup M-FW03 and clamp ring M-FW05 are absorbed: M2 threads in a 1.5 flange and a pressed dia 1.5 bore are not sound in PLA). Back plate 0.9 (top z 24.0); 45 deg gussets 2.0 at the shroud, blades run in to the lip; bore dia 2.1, the two countersunk M2 screws centre it.",
+  "remove": "Pull the small web out of the cup by its middle bar with flat pliers.",
   "settings": {},
   "fasteners": [
    [
-    "BP-70 94459A130 M3 heat-set insert (BUILD.md 5g)",
-    8,
-    "4 in the column ends, 4 in the neck top, flush"
+    "BP-59 M2 x 3 countersunk (BUILD.md)",
+    2,
+    "through the cup floor into the motor's bell face"
    ]
   ],
-  "notes": "Held on the bed by the four column ends (small: clean bed, glue stick); the web stands on the bed beside them. Set the eight inserts with the soldering iron, flush, after the web is out.",
+  "notes": "Spins at several thousand rpm: print with the standard settings, check it runs true before the lid is closed; ten minutes at the highest speed at most (PLA near the motor).",
   "ok": false,
   "faults": [
-   "printcheck: 60 ledge place(s) over the limit (z 2.80 to 13.00); worst mm 2.19 at z 13.00, x 12.2, y 27.9",
-   "printcheck: 1061 slope place(s) over the limit (z 3.20 to 5.80); worst deg from vertical 70.00 at z 3.20, x 56.7, y 2.6"
+   "printcheck: 11 island place(s) over the limit (z 1.20 to 1.20); worst area mm2 162.85 at z 1.20, x -20.0, y -34.3",
+   "printcheck: 19 ledge place(s) over the limit (z 9.20 to 9.60); worst mm 1.57 at z 9.40, x 39.8, y 4.1"
   ],
   "minutes": null,
   "filament_g": null,
   "slicer_support_mm": null,
   "bridge_line_max": null,
-  "on_bed_mm2": 3985.4,
-  "worst_bridge": 4.29,
-  "worst_ledge": 2.19,
-  "on_gap_mm2": 2699.1,
-  "thin_mm2": 508.71,
-  "fused_mm2": 1053.97,
-  "bodies": 17
+  "on_bed_mm2": 4686.9,
+  "worst_bridge": 2.49,
+  "worst_ledge": 1.57,
+  "on_gap_mm2": 816.5,
+  "thin_mm2": 209.98,
+  "fused_mm2": 264.43,
+  "bodies": 13
  }
 ]

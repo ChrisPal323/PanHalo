@@ -219,12 +219,17 @@ def block_rows(b):
 
 # ================================================================================================ M-X20 fit test (three pieces)
 # Frame of the fit test: z 0 = the bolt's bed face; the ring as threaded onto the bolt, 0.2 over the bolt's flange (one layer).
-FT = dict(major=30.0, z_thr=(3.0, 11.4), bore_r=8.0, pin=(10.0, 6.0), flange_af=38.0, flange_t=3.0,
-          ring_z0=3.2, ring_h=6.4, ring_r=19.5, root_cap=30.0 / 2 + 0.35, lead=0.8,
-          lug=(19.0, 31.0, 10.0, 3.0),                      # tab on the ring: r 19.0 to 31.0, 10 wide, 3.0 thick (the hub's lug)
-          plate_t=2.0, holes=[(20.4, (0.0, 0.0)), (20.6, (28.0, 0.0))], hole_boss=(2.4, 6.0),
-          row_y=-21.0, ins_m3=(-6.0, 8.0, 8.0), ins_m2=(4.5, 7.0, 6.0), self_m3=(14.0, 6.8, 8.0), self_m2=(22.5, 5.6, 6.0),
-          slot=(34.0, 3.6, 10.6, 8.0), slot_wall=2.4)
+# [C-tools-10, ruling 45] cut towards an hour: flange 1.2 (was 3.0), bore r 11.0 under the thread with a 45 deg cone up to the
+# pin's r 8.0 (was r 8.0 all through), pin 4.5 (was 6.0), plate 1.2 (was 2.0) and smaller, every boss as low as its hole allows
+# (20.4 / 20.6: 4.0, was 6.0; M3 / M2 insert 6.4 / 5.0, was 8.0 / 6.0; self-cut 6.0 / 5.0, was 8.0 / 6.0; slot block 6.0, was 8.0);
+# a screw pass under each insert hole so that no test screw bottoms (C-tools-6).
+FT = dict(major=30.0, z_thr=(1.2, 9.6), bore_r=8.0, bore_low=11.0, pin=(10.0, 4.5), flange_af=38.0, flange_t=1.2,
+          ring_z0=1.4, ring_h=6.4, ring_r=18.0, root_cap=30.0 / 2 + 0.35, lead=0.8,
+          lug=(17.5, 31.0, 10.0, 3.0),                      # tab on the ring: r 17.5 to 31.0, 10 wide, 3.0 thick (the hub's lug); ring wall 2.5 (was 4.0)
+          plate_t=1.2, plate_box=(-13.0, 40.5, -28.5, 13.0), holes=[(20.4, (0.0, 0.0)), (20.6, (28.0, 0.0))], hole_boss=(2.4, 4.0),
+          ins_pass={"ins_m3": 3.5, "ins_m2": 2.5},
+          row_y=-21.0, ins_m3=(-6.0, 8.0, 6.4), ins_m2=(4.5, 7.0, 5.0), self_m3=(14.0, 6.8, 6.0), self_m2=(22.5, 5.6, 5.0),
+          slot=(34.0, 3.6, 10.6, 6.0), slot_wall=2.4)
 
 
 def _hubnut():
@@ -239,14 +244,15 @@ def ft_thread_pieces(gap=None, root_cap=None):
     g = TH["radial_gap"] if gap is None else gap
     rc = FT["root_cap"] if root_cap is None else root_cap
     M, p, dep, fl = FT["major"], TH["pitch"], TH["depth"], TH["flat"]
-    z0, z1 = FT["z_thr"]
-    rM, rs = M / 2.0, M / 2.0 - FT["lead"]
+    sh = 3.0 - FT["z_thr"][0]                                                   # built with the thread from z 3.0 (where OCC gives valid solids,
+    z0, z1 = FT["z_thr"][0] + sh, FT["z_thr"][1] + sh                           # as before the flange was thinned) and both moved down:
+    rM, rs = M / 2.0, M / 2.0 - FT["lead"]                                      # the two helices keep their phase to each other
     bolt = H.thread_ring(M, p, dep, fl, z0, z1, wall=rM - dep - FT["bore_r"], lead_in=False)
     bolt = bolt.cut(_rev([(rs - 1.0, z1 + 1.0), (rM + 2.0, z1 + 1.0), (rM + 2.0, z1 - (rM + 2.0 - rs)), (rs, z1)]))   # 45 deg lead-in at the top
-    r0 = FT["ring_z0"]
+    r0 = FT["ring_z0"] + sh
     nut = H.thread_ring(M, p, dep, fl, r0, r0 + FT["ring_h"], internal=True, radial_gap=g, lead_in=True,
                         wall=FT["ring_r"] - (rM + g), root_cap=rc)
-    return bolt, nut
+    return bolt.translate(V(0, 0, -sh)), nut.translate(V(0, 0, -sh))
 
 
 def build_ft_bolt(thr=None):
@@ -258,7 +264,9 @@ def build_ft_bolt(thr=None):
     pin = _rev([(FT["bore_r"], z1 - 0.01), (pr, z1 - 0.01), (pr, z1 + ph - 0.5), (pr - 0.5, z1 + ph), (FT["bore_r"], z1 + ph)])   # 0.5 x 45 lead on top
     core = ring(FT["bore_r"], FT["major"] / 2 - TH["depth"] + 0.01, FT["flange_t"] - 0.01, z0 + 0.01)
     b = fuse_all(flange, [thr, pin, core])
-    b = b.cut(hole(0.0, 0.0, 2 * FT["bore_r"], 0.0, z1 + ph, bed=CH))
+    rb, rl = FT["bore_r"], FT["bore_low"]
+    zc = z1 - (rl - rb)                                                         # the 45 deg cone from r 11.0 up to the pin's r 8.0 ends at z1
+    b = b.cut(_rev([(0.0, -1.0), (rl + CH + 1.0, -1.0), (rl + CH, 0.0), (rl, CH), (rl, zc), (rb, z1), (rb, z1 + ph + 1.0), (0.0, z1 + ph + 1.0)]))
     assert b.isValid() and len(b.Solids()) == 1, "fit test bolt"
     return b
 
@@ -270,7 +278,8 @@ def build_ft_ring(thr=None):
     lug = cq.Workplane("XY").add(box(a, b_, -w / 2, w / 2, r0, r0 + t)).edges("|Z and >X").fillet(1.5).val()
     s = thr.fuse(lug)
     try:                                                                       # R1.0 where the lug meets the ring (loaded inside corner)
-        sel = [e for e in s.Edges() if abs(e.Center().x - 19.4) < 0.4 and abs(abs(e.Center().y) - w / 2) < 0.3 and e.BoundingBox().zlen > 2.0]
+        xj = sqrt(FT["ring_r"] ** 2 - (w / 2) ** 2)                            # where the lug's sides meet the ring's outside
+        sel = [e for e in s.Edges() if abs(e.Center().x - xj) < 0.3 and abs(abs(e.Center().y) - w / 2) < 0.3 and e.BoundingBox().zlen > 2.0]
         s2 = s.fillet(1.0, sel) if sel else s
         s = s2 if s2.isValid() else s
     except Exception:
@@ -292,7 +301,7 @@ def _lug_foot_chamfer(a, b_, w, z0):
 
 def build_ft_plate():
     t = FT["plate_t"]
-    pl = rounded_box(-14.0, 40.0, -27.5, 15.0, 0.0, t, 3.0)
+    pl = rounded_box(*FT["plate_box"], 0.0, t, 3.0)
     adds, cuts = [], []
     wb, hb = FT["hole_boss"]
     for d, (x, y) in FT["holes"]:
@@ -303,6 +312,7 @@ def build_ft_plate():
         x, bd, bh = FT[key]
         adds.append(cylinder(bd / 2, 0.0, bh, x, y))
         cuts.append(blind(x, y, d_h, dep, bh, lead=0.5))
+        cuts.append(hole(x, y, FT["ins_pass"][key], 0.0, bh - dep + 0.5, bed=CH))     # pass under the insert: no test screw bottoms
     for key, d_h in (("self_m3", RULES["hole_M3_form"]), ("self_m2", RULES["hole_M2_form"])):
         x, bd, bh = FT[key]
         adds.append(cylinder(bd / 2, 0.0, bh, x, y))
@@ -343,6 +353,7 @@ def ft_parts():
                        differs="New test piece: plate with a dia 20.4 hole (locating class) and a dia 20.6 hole (free class) for the bolt's pin, one M3 and one "
                                "M2 insert hole, one M3 and one M2 self-cut hole, and a slot 3.6 wide for the ring's 3.0 lug (free class).",
                        fasteners=[("94459A130 (BUILD 5g)", 1, "M3 insert, test"), ("94459A120 (BUILD 5h)", 1, "M2 insert, test"),
+                                  ("92095A177 (BUILD 5d)", 1, "M3 x 5 button head into the M3 insert, test (a dia 3.5 pass under the insert: it cannot bottom)"),
                                   ("91292A112 (BUILD 5c)", 1, "M3 x 8 into the dia 2.7 hole, test"), ("92125A052 (BUILD 5f)", 1, "M2 x 6 into the dia 1.75 hole, test")]))
     return out
 
@@ -371,14 +382,14 @@ def ft_rows(bolt, rng, plate, steps=12):
          "%.2f t" % (zone / p), ">= 2 turns of zone", zone / p >= 2.0 - 1e-6)
     gap_crest = FT["root_cap"] - FT["major"] / 2
     _row(rows, "FIT-05", "bolt crest r 15.00 to ring root r %.2f (cut flat as the nut's)" % FT["root_cap"], gap_crest, ">= 0.30", gap_crest >= 0.3 - 1e-6)
-    # pin dia 20.0 in the two holes: the plate lowered over the pin, 1.0 over the bolt's top face, each hole on the pin's axis
+    # pin dia 20.0 in the two holes: the plate lowered over the pin, 0.5 over the bolt's top face, each hole on the pin's axis
     z1 = FT["z_thr"][1]
     for i, (d, (x, y)) in enumerate(FT["holes"]):
-        pl = plate.translate(V(-x, -y, z1 + 1.0))
+        pl = plate.translate(V(-x, -y, z1 + 0.5))                               # boss top level with the pin's top: 4.0 engaged
         v = common_volume(bolt, pl)
         g = min_distance(bolt, pl)
         cls, lim = ("locating", 0.20) if i == 0 else ("free", 0.30)
-        _row(rows, "FIT-%02d" % (6 + i), "pin dia %.1f in the dia %.1f hole (%s class), 5.0 engaged: radial gap measured (overlap %.3f mm3)" % (2 * FT["pin"][0], d, cls, v), g,
+        _row(rows, "FIT-%02d" % (6 + i), "pin dia %.1f in the dia %.1f hole (%s class), 4.0 engaged (bosses 4.0): radial gap measured (overlap %.3f mm3)" % (2 * FT["pin"][0], d, cls, v), g,
              "%.2f +-0.01" % lim, abs(g - lim) <= 0.01 and v <= 1e-3)
     # lug 3.0 in slot 3.6: thickness and slot width measured on the solids
     a, b_, w, t = FT["lug"]
@@ -397,12 +408,22 @@ def ft_rows(bolt, rng, plate, steps=12):
                                              ("FIT-12", "self_m3", (RULES["hole_M3_form"], 6.0), 1.35, False), ("FIT-13", "self_m2", (RULES["hole_M2_form"], 5.0), 1.35, False)):
         x, bd, bh = FT[key]
         r = probe_radius(plate, x, y, bh - min(dep, bh) / 2.0)
-        fl = probe_floor(plate, x, y, bh)
+        if insert:                                                              # the floor is a ledge round the screw pass under the insert
+            off = 0.5 * (d / 2 + FT["ins_pass"][key] / 2)
+            c_ = cylinder(0.1, -50.0, bh - 0.01, x + off, y)
+            s_ = plate.intersect(c_)
+            fl = None if s_.Volume() < 1e-6 else s_.BoundingBox().zmax
+        else:
+            fl = probe_floor(plate, x, y, bh)
         depth = bh - fl if fl is not None else bh
         w_ = wall_round(plate, x, y, r, FT["plate_t"] + 0.3, bh - 0.8)
         okd = abs(2 * r - d) <= 0.02 and ((abs(depth - dep) <= 0.02) if insert else depth >= dep - 1e-6) and w_ >= wmin - 1e-3
         _row(rows, id_, "%s hole in the plate: dia %.2f, depth %.2f (%s), thinnest wall %.2f (min %.2f)" % (key, 2 * r, depth, "blind" if fl is not None else "through", w_, wmin),
              2 * r, "%.2f / depth %s%.1f" % (d, "" if insert else ">= ", dep), okd)
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
+    nf = sum(1 for f_ in rng.Faces() if f_.geomType() == "CYLINDER" and abs(BRepAdaptor_Surface(f_.wrapped).Cylinder().Radius() - 1.0) < 1e-3
+             and f_.Center().x < 20.0 and f_.Center().x > 15.0)
+    _row(rows, "FIT-14", "R1.0 rounds where the lug meets the ring (two inside corners; the check found it might be dropped silently)", "%d" % nf, "2", nf == 2)
     rows.append("fit test rows: %.0f s" % (time.time() - t0))
     return rows
 

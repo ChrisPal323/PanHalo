@@ -179,7 +179,8 @@ def wheel_body():
     core = cq.Solid.extrudeLinear(bl_lo, [], V(0, 0, 5.0)).intersect(ring(w["lip_r"][0] + 0.05, w["lip_r"][1] + 0.5, w["lip_z"][1] - 0.2, 17.6))
     adds += [core.rotate(O, Z, i * 360.0 / w["blades"] + 5.0) for i in range(w["blades"])]
     adds += gussets()
-    adds.append(ring(w["lip_r"][0] + 0.3, w["r"], w["lip_z"][1] - 0.3, w["tip_shroud_z"][1]))   # shroud's inner face flat at z 14.6 (r4 a 0.2 cone)
+    adds.append(ring(w["lip_r"][0] + 0.3, w["r"], w["lip_z"][1] - 0.3, w["tip_shroud_z"][1]))
+    adds.append(ring(w["back_r"][0] - 0.1, w["r"], WHEEL_BED - 1.0, w["back_z"][0] + 0.05))     # back plate 1.0 (inner face z 23.0, on the grid)   # shroud's inner face flat at z 14.6 (r4 a 0.2 cone)
     body = fuse_all(body, adds)
     cuts = [box(-50, 50, -50, 50, WHEEL_BED, 30.0)]                                             # back plate top at the bed face z 24.0
     cuts.append(cylinder(c["r_in"], c["floor"][1] - 0.01, WHEEL_BED + 1.0))                     # the cup's inside to the top
@@ -221,7 +222,7 @@ def bay_webs(tz):
     import puck_fan
     from shapely.geometry import Polygon
     w = P["wheel"]
-    plate = tz - w["back_z"][0]                  # back plate's inner face in print (0.9)
+    plate = 1.0                                  # back plate's inner face in print (z 23.0)
     roof = tz - w["tip_shroud_z"][1]             # shroud's inner face in print (9.4, flat)
     z0, z1 = plate + LAYER, roof - LAYER
     q = Polygon(puck_fan._blade_outline(w["beta"][1])).buffer(0.3, join_style=1).simplify(0.02)
@@ -233,9 +234,11 @@ def bay_webs(tz):
         bl = cq.Solid.extrudeLinear(wire, [], V(0, 0, 30)).rotate(O, Z, a)
         out.append(bl.mirror("XZ"))              # the print turn (x 180) mirrors y
     env = cut_all(ring(w["lip_r"][0] + 0.3, w["r"] - 0.3, z0, z1), out)
-    web = grid_web(env.translate(V(0, 0, -z0)), 2.5, 2.5, (-42, 42), (-42, 42), ang=7.0).translate(V(0, 0, z0))
+    plain = ring(0.0, w["lip_r"][0] + 1.5, -5, 40).fuse(ring(w["r"] - 1.5, 50.0, -5, 40))
+    web = grid_web(env.translate(V(0, 0, -z0)), 2.5, 2.5, (-42, 42), (-42, 42), ang=7.0, plain=plain).translate(V(0, 0, z0))
     foot = env.intersect(box(-50, 50, -50, 50, z0, z0 + 0.6))
-    sols = solids_of(web.fuse(foot))
+    edge = env.intersect(ring(w["r"] - 0.8, w["r"] - 0.3, -5, 40)).fuse(env.intersect(ring(w["lip_r"][0] + 0.3, w["lip_r"][0] + 0.8, -5, 40)))
+    sols = solids_of(fuse_all(web, [foot, edge]))
     return sols
 
 
@@ -255,9 +258,9 @@ def part_wheel():
     sups += bay_webs(tz)
     return FdmPart("M-FW02", "fan-wheel", 1, body, pb, ops, supports=sups, replaces=["M-FW02", "M-FW03", "M-FW05"],
                    differs="One printed piece: wheel, hub and cup (the r4 cup M-FW03 and clamp ring M-FW05 are absorbed: M2 threads in a 1.5 flange "
-                           "and a pressed dia 1.5 bore are not sound in PLA). Back plate 0.9 (top z 24.0); 45 deg gussets 2.0 at the shroud, "
+                           "and a pressed dia 1.5 bore are not sound in PLA). Back plate z 23.0 to 24.0 (r4 23.1 to 24.1); a web in each bay carries the shroud, "
                            "blades run in to the lip; bore dia 2.1, the two countersunk M2 screws centre it.",
-                   remove="Pull the small web out of the cup by its middle bar with flat pliers.",
+                   remove="Pull the small web out of the cup by its middle bar with flat pliers; then pull each of the eleven bay webs out of the wheel's rim, between the blades, with flat pliers (it may come out in two or three bits).",
                    fasteners=[("BP-59 M2 x 3 countersunk (BUILD.md)", 2, "through the cup floor into the motor's bell face")],
                    notes="Spins at several thousand rpm: print with the standard settings, check it runs true before the lid is closed; "
                          "ten minutes at the highest speed at most (PLA near the motor).")
@@ -363,7 +366,10 @@ def part_top():
         reg = sector(0, 70, -1, 30, a0 + 15.0, 360.0 / SECTORS - 2 * math.degrees(0.2 / 30.0))   # gap 0.4 at r 30 between pieces
         envk = env.intersect(reg)
         bb = envk.BoundingBox()
-        piece = grid_web(envk, 2.5, 2.5, (bb.xmin - 1.3, bb.xmax + 1.3), (bb.ymin - 1.3, bb.ymax + 1.3), plain=ring(P["seam_floor_r"] - 0.3, 70.0, -2.0, 40.0))
+        plain = fuse_all(ring(P["seam_floor_r"] - 0.3, 70.0, -2.0, 40.0), [ring(0.0, r_in + 1.5, -2.0, 40.0)])
+        piece = grid_web(envk, 2.5, 2.5, (bb.xmin - 1.3, bb.xmax + 1.3), (bb.ymin - 1.3, bb.ymax + 1.3), plain=plain)
+        wedge = envk.intersect(ring(P["seam_floor_r"] + 0.25, 70.0, -2.0, 40.0))   # under the 30 deg seam roof: a solid stair (fins alone leave each layer's strip free between them)
+        piece = fuse_all(piece, [wedge, envk.intersect(ring(r_in, r_in + 0.5, -2.0, 40.0))])   # a whole ring fin under the opening's edge (no free edge)
         edges = []
         for s_ in (-1, 1):                                               # an edge fin along each cut, just inside it, so the cut is no corridor
             aa = a0 + 15.0 + s_ * (180.0 / SECTORS)

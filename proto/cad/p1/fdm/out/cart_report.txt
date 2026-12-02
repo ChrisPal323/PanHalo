@@ -3,7 +3,7 @@ M-C02_nozzle-ring            ok      x1  151.9 x 151.9 x   6.1    5.86 cm3  supp
 M-C01_cartridge-cap          ok      x1  151.0 x 151.0 x  35.3   30.43 cm3  supports 15 (54.90 cm3)  bed 13606 mm2  bridge  1.1  ledge 0.60  on-gap  7420 mm2  thin   0.8  fused 2935.9  print 602 min, 103.08 g, slicer support wish 4744.0 mm, longest bridge line 8.1 mm
 package cart: 3 parts, 0 FAILED
 
-check rows of package cart, on the BREPs of the last run (id, what is measured, value, limit, ok)
+check rows of package cart (id, what is measured, value, limit, ok)
 BAY-01   ears on the printed nut: up the leg (13 x 0.2), 20 deg in 1 deg steps, drop (5 x 0.1): worst overlap (mm3), 39 steps          0.000  0                        ok
 BAY-02   ears riding (1 deg steps): nut to flanks, tip, top (ear's lowest 0.3 and its root inside r 35.5 left out: floor, BAY-05)          0.300  >= 0.29 (free 0.30)      ok
 BAY-03   ears seated in the dips: nearest nut face to flanks, tip and top                                          0.300  >= 0.29                  ok
