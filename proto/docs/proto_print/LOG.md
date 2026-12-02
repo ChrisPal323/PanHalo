@@ -99,3 +99,4 @@
 - 15:30 P-top correct: started, reading CHECK_top.md and LEAD_NOTES.md
 - 15:30 P-cart correct: frame passes printcheck (tabs 0.1 longer: undersides on layer boundaries); final run of all five parts with the slicer started
 - 15:43 P-hubnut follow-up 2: ruling 56 done, hub lug posts' inner face r 51.40; HUB-02 0.600, LUG-02 25.5 MPa (31 N at 8 MPa); command 1 with slicer 2 parts 0 FAILED, rows 0 FAILED; command 2 thread rows 0 FAILED; hand-over updated; next: finish
+- 15:43 P-hubnut follow-up 2: FINISHED
