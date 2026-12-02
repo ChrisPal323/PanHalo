@@ -94,3 +94,4 @@
 - 15:15 P-tools finish: FINISHED
 - 15:16 P-hubnut follow-up 2: started, ruling 56 (hub lug inner faces to r 51.40); next: read files
 - 15:28 P-cart correct: cap (chimney 34.75, ears 36.10 on fins, V groove, keys), ring (ribs 0.70), basket (spring arms) pass printcheck; rows 2 FAILED fixed (row band, notch depth); next: frame layer-grid fix, final slicer run
+- 15:29 P-top check: CHECK_top.md written (1 BLOCKER, 3 MAJOR, 6 MINOR; rulings 53-55 noted); scripts and logs in fdm/out/check_top/

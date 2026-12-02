@@ -235,19 +235,23 @@ def main(which):
         out("col inserts overlap top: %s" % [round(common_volume(i, top), 4) for i in cins])
         out("neck inserts overlap top: %s" % [round(common_volume(i, top), 4) for i in nins])
 
-    if "master" in which:
+    if "master" in which or "master2" in which:
         import puck_top
         r4top, _ = puck_top.build_top()
         out("r4 top built")
-        zones = [("neck top band z 36.0-37.5, r 26-36", ring(25.0, 36.5, 36.0, 38.0)),
+        zones = [] if "master2" in which else [("neck top band z 36.0-37.5, r 26-36", ring(25.0, 36.5, 36.0, 38.0)),
                  ("latch zone r 29.5-33.7, 170-222 deg, z 37.0-45", sector(29.5, 33.7, 37.0, 45.0, 196.0, 52.0)),
                  ("column end band z 16.9-17.6", ring(46.0, 57.0, 16.5, 17.6)),
                  ("outside skin r 36-62 above z 26", ring(36.5, 62.0, 26.0, 40.0).cut(ring(36.5, 62.0, 26.0, 40.0).intersect(ring(0, 1, 0, 1))))]
         for nm, zn in zones:
-            a = r4top.intersect(zn)
-            b = top.intersect(zn)
-            add = b.cut(a).Volume()
-            rem = a.cut(b).Volume()
+            try:
+                a = r4top.intersect(zn)
+                b = top.intersect(zn)
+                add = b.cut(a).Volume()
+                rem = a.cut(b).Volume()
+            except Exception as e:
+                out("MASTER %s: boolean failed (%s); volumes printed %.4f r4 %.4f" % (nm, type(e).__name__, top.intersect(zn).Volume(), r4top.intersect(zn).Volume()))
+                continue
             out("MASTER %s: printed-only %.4f mm3, r4-only %.4f mm3" % (nm, add, rem))
             if rem > 1e-3 or add > 1e-3:
                 for s in a.cut(b).Solids():
@@ -258,6 +262,16 @@ def main(which):
                     bb = s.BoundingBox()
                     if s.Volume() > 1e-3:
                         out("    printed-only piece %.3f mm3 at x %.1f..%.1f y %.1f..%.1f z %.2f..%.2f" % (s.Volume(), bb.xmin, bb.xmax, bb.ymin, bb.ymax, bb.zmin, bb.zmax))
+        if "master2" in which:
+            for nm, zn in (("latch zone r 29.5-33.7, 170-222 deg, z 37.0-45", sector(29.5, 33.7, 37.0, 45.0, 196.0, 52.0)),
+                           ("column end band z 16.9-17.6", ring(46.0, 57.0, 16.5, 17.6))):
+                out("MASTER2 %s: printed %.4f mm3, r4 %.4f mm3" % (nm, top.intersect(zn).Volume(), r4top.intersect(zn).Volume()))
+            ld = load("M-FW01_lower-drum")
+            for nm, sh in (("printed", top), ("r4", r4top)):
+                for rr in (45.0, 52.0, 55.5):
+                    shell = ring(rr - 0.1, rr + 0.1, 10.0, 30.0)
+                    v = shell.Volume() - shell.intersect(sh).Volume() - shell.intersect(ld).Volume()
+                    out("AIR %s top with the printed lower drum: open area on the cylinder r %.1f, z 10 to 30: %.1f mm2" % (nm, rr, v / 0.2))
         # the head base (printed) on the neck top
         for k in ("M-G01_head-base", "M-G09_latch-bolt"):
             try:
