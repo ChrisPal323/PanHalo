@@ -104,3 +104,7 @@ Read this file when you start and again before each commit: rulings made while y
 
 56. **Hub lug posts against the drum's plunger bosses (HUB-02: 0.300, none left when both parts print fat):** the twist must stay free, so the posts' inner faces go back out to r 51.40 (0.60 to the bosses; they were thickened to r 51.10 by ruling 32, r4 is r 51.60). About 25 MPa across the layers at 100 N on one lug (est.) is accepted for the test unit with the hub printed solid and the "lift gently" line. The lead has this done in the hubnut package with the last corrections.
 57. The cap's ears at 50 N on one ear (23.7 MPa in the layers, limit 20; 20 MPa at 42 N): accepted; the cap with frame and basket weighs under 2 N.
+
+## Note, 2 December, 15:10 (for every job)
+
+58. **Never end your work while a run you started is still going.** Wait for it (in the foreground, or with an until-loop on its log), read its result, then write the hand-over and the last log line. A job that ends with "waiting for the notification" leaves its package half closed (this happened to the tools package).
