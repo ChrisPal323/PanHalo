@@ -832,7 +832,9 @@ def frame_print_rows(fp):
     brim = fp.settings.get("brim", 0)
     _row(rows, "FRM-07", "frame's own hold on the bed: two finger tabs %.1f + four one-layer ears dia %.0f %.1f (mm2); brim %s mm in the settings"
          % (tab_a, 2 * FR_EAR["R"], ear_a, brim), tab_a + ear_a, ">= 300 and brim 5", tab_a + ear_a >= 300.0 and brim == 5)
-    band = box(-90, 90, -90, 90, 4.6, 14.3)                   # over the flange's underside (4.4), under the spokes' underside (14.4)
+    # over the flange's underside (4.4) up to the mid-plane of the spoke fins' top layer (14.0 to 14.2), where the slicer cuts it: above
+    # that the fins have no material, and a solid-to-solid distance would measure diagonally to the spoke's root fillet (0.175)
+    band = box(-90, 90, -90, 90, 4.6, 14.1)
     pr = fp.print_body.intersect(band)
     d = 99.0
     for s_ in fp.supports:
@@ -842,7 +844,7 @@ def frame_print_rows(fp):
         sb = s_.intersect(band)
         if sb.Volume() > 1e-6:
             d = min(d, min_distance(sb, pr))
-    _row(rows, "FRM-08", "every support piece to the frame in plan, print z 4.6 to 14.3 (the spoke fins' outer ends r %.2f at the web wall)" % FR_SPOKE_R1,
+    _row(rows, "FRM-08", "every support piece to the frame in plan, print z 4.6 to 14.1 (the spoke fins' outer ends r %.2f at the web wall)" % FR_SPOKE_R1,
          d, ">= 0.29 (0.30; facets)", d >= 0.29)
     return rows
 

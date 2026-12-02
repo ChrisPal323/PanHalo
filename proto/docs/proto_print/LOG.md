@@ -160,3 +160,5 @@
 - 22:56 P-top follow-up 3: package run as the hand-over says: --nochecks with the slicer 4 parts 0 FAILED (31.5 min, timeout 2700; a first try with 1500 s timed out under load), --checksonly 46 rows 0 FAILED; hand-over updated
 - 22:56 P-top follow-up 3: FINISHED
 - 23:04 P-drum follow-up: FINISHED (full run 5 parts 0 FAILED with the slicer, 53 rows 0 FAILED, supcheck ok: 15 pieces 0.296-0.353; hand-over 'Follow-up of 2 December')
+- 23:55 P-cart follow-up 2: closed by the lead after the container restart cut the job off during its last run: --checksonly 53 rows 0 FAILED; table 5 parts 0 FAILED (frame with four bed ears and brim 5, bed hold 834 mm2; cap ear feet at print z 14.6; basket removal text); supcheck ok on frame, cap and basket
+- 23:55 P-cart follow-up 2: FINISHED
