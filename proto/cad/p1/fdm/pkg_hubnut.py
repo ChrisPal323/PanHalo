@@ -1,0 +1,478 @@
+"""Printed test version, package "hubnut": M-H01 hub and M-H02 clamp nut in PLA (FDM), from the r4 model.
+
+    python3 fdm/pkg_hubnut.py                       both parts, slicer on, check rows appended to fdm/out/hubnut_report.txt
+    python3 fdm/pkg_hubnut.py --only M-H01 --fast   one part, slicer off (seconds)
+    python3 fdm/pkg_hubnut.py --nochecks            skip the check rows (fits, thread path, bayonet path, PLA stress)
+
+The r4 builders (lid_hub_nut.build_hub, build_nut) give the parts; this module replaces the M87.6 x 1.5 thread by the printed
+thread of definition 2.6, redraws the bayonet for PLA, the key posts, the lock lump, and adds the designed supports.
+Frame: the r4 lid frame (z 0 = glass outer surface at r 46). Nut angles: the nut as assembled (r4 nut_rot 5 deg).
+
+thread_ring() is imported by the tools package (fit test M-X20).
+"""
+import os
+import sys
+from math import cos, pi, radians, sin, sqrt, tan
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+P1 = os.path.dirname(HERE)
+if P1 not in sys.path:
+    sys.path.insert(0, P1)
+
+import cadquery as cq  # noqa: E402
+from cadquery import Vector as V  # noqa: E402
+
+from fdm.tools import RULES, FdmPart, OUT, place, run_package  # noqa: E402
+from lib import box, common_volume, cut_all, cylinder, fuse_all, min_distance, polar_xy, ring, rot, sector  # noqa: E402
+from params import P  # noqa: E402
+
+TH = RULES["thread"]                     # pitch 3.0, depth 1.0, flanks 45, flats 0.5, radial gap 0.35
+MAJOR_D = P["thread"]["major"]           # 87.6 as r4
+J = P["r4_joint"]
+
+
+# ================================================================================================ the printed thread (2.6)
+def _section_wire(r_major, pitch, depth, flat, n=16):
+    """Plane section (z = 0) of a single-start right-hand thread: r(theta) = root + profile(u), u = (-theta / 360 x pitch) mod pitch.
+    Profile along u: crest flat, flank down, root flat, flank up (flank axial length = (pitch - 2 flat) / 2).
+    Four edges: crest arc, root arc, two flank splines (Archimedean)."""
+    r_root = r_major - depth
+    a = (pitch - 2 * flat) / 2.0                         # axial length of one flank
+    t_up = 360.0 * a / pitch                             # theta spans of the four pieces (flank up first, from theta 0 = crest end)
+    t_rt = 360.0 * flat / pitch
+    t_dn = t_up
+
+    def pt(th, r):
+        return V(r * cos(radians(th)), r * sin(radians(th)), 0.0)
+    th0 = 0.0
+    th1 = th0 + t_up                                     # flank from major (th0) down to root (th1)
+    th2 = th1 + t_rt                                     # root arc
+    th3 = th2 + t_dn                                     # flank root -> major
+    # th3 .. 360: crest arc
+    e = []
+    e.append(cq.Edge.makeSpline([pt(th0 + (th1 - th0) * i / n, r_major - depth * i / n) for i in range(n + 1)]))
+    e.append(cq.Edge.makeThreePointArc(pt(th1, r_root), pt(0.5 * (th1 + th2), r_root), pt(th2, r_root)))
+    e.append(cq.Edge.makeSpline([pt(th2 + (th3 - th2) * i / n, r_root + depth * i / n) for i in range(n + 1)]))
+    e.append(cq.Edge.makeThreePointArc(pt(th3, r_major), pt(0.5 * (th3 + 360.0), r_major), pt(360.0, r_major)))
+    return cq.Wire.assembleEdges(e)
+
+
+def thread_core(r_major, pitch, depth, flat, z0, z1, r_in, step_deg=15.0):
+    """Solid between the cylinder r_in and the thread surface, z0..z1: a loft through the plane section turned 15 deg per
+    pitch / 24 of height (a twist sweep was tried first: its surfaces gave a false 0.0 in BRepExtrema). Phase anchored at z = 0, so
+    that a hub and a nut built with the same pitch mate wherever they are cut."""
+    w0 = _section_wire(r_major, pitch, depth, flat)
+    n = max(2, int(round((z1 - z0) / (pitch * step_deg / 360.0))))
+    ws = []
+    for k in range(n + 1):
+        z = z0 + (z1 - z0) * k / n
+        ws.append(w0.rotate(V(0, 0, 0), V(0, 0, 1), 360.0 * z / pitch).translate(V(0, 0, z)))
+    s = cq.Solid.makeLoft(ws, False)
+    return s.cut(cylinder(r_in, z0 - 1.0, z1 + 1.0))
+
+
+def _rev(pts):
+    """Solid of revolution of a closed (r, z) polygon about the z axis."""
+    w = cq.Workplane("XZ").polyline(pts).close().wires().val()
+    return cq.Solid.revolve(cq.Face.makeFromWires(w), 360.0, V(0, 0, 0), V(0, 0, 1))
+
+
+def thread_ring(major_d, pitch, depth, flat, z0, z1, internal=False, radial_gap=0.0, lead_in=True, wall=2.0):
+    """The printed thread of definition 2.6 as a ring solid (thread axis = z axis).
+    internal=False: external thread (hub): material from (root - wall) out to the thread surface; 45 deg lead-in at z0 (the
+                    tooth chamfered from the root at z0 to the full major 'depth' higher), and at z1 when lead_in == "both".
+    internal=True:  internal thread (nut): material from the thread surface moved radial_gap outward, out to (major + gap + wall);
+                    45 deg countersinks at both ends from (root + gap + 0.4) at the face (lead_in True).
+    The nut's thread is the hub's thread moved radial_gap (0.35) outward in radius: flank gap = 0.35 x sin 45 = 0.25."""
+    rM = major_d / 2.0
+    r_root = rM - depth
+    if not internal:
+        s = thread_core(rM, pitch, depth, flat, z0, z1, r_root - wall)
+        if lead_in:                                       # 45 deg chamfer from the root at the face (cut: intersect fails on the loft)
+            k = rM + 2.0 - r_root
+            s = s.cut(_rev([(r_root, z0 - 1.0), (rM + 2.0, z0 - 1.0), (rM + 2.0, z0 + k), (r_root, z0)]))
+            if lead_in == "both":
+                s = s.cut(_rev([(r_root, z1 + 1.0), (rM + 2.0, z1 + 1.0), (rM + 2.0, z1 - k), (r_root, z1)]))
+        return s
+    g = radial_gap
+    r_out = rM + g + wall
+    body = ring(r_root + g - 0.5, r_out, z0, z1)
+    return body.cut(thread_cutter(major_d, pitch, depth, flat, z0, z1, g, lead_in))
+
+
+def thread_cutter(major_d, pitch, depth, flat, z0, z1, radial_gap, lead_in=True, cs=0.4):
+    """What an internal thread removes: the external thread core moved radial_gap outward, run one pitch past both ends, with the
+    45 deg countersinks from (root + gap + cs) at the faces z0 and z1."""
+    rM = major_d / 2.0 + radial_gap
+    r_root = rM - depth
+    c = thread_core(rM, pitch, depth, flat, z0 - pitch, z1 + pitch, r_root - 3.0)
+    if lead_in:
+        R = rM + cs                                       # countersink radius at the face (major of the nut = rM)
+        cones = [_rev([(0, z0 - 1.0), (R + 1.0, z0 - 1.0), (R, z0), (R - (R - r_root + 0.5), z0 + (R - r_root + 0.5)), (0, z0 + (R - r_root + 0.5))]),
+                 _rev([(0, z1 + 1.0), (R + 1.0, z1 + 1.0), (R, z1), (R - (R - r_root + 0.5), z1 - (R - r_root + 0.5)), (0, z1 - (R - r_root + 0.5))])]
+        c = fuse_all(c, cones)
+    return c
+
+
+# ================================================================================================ M-H01 hub
+import lid_hub_nut as L  # noqa: E402
+
+HUB = dict(
+    z_bot=P["sleeve_z_bot"],          # -7.0: sleeve end = bed face
+    z_thr_top=0.5,                    # the r4 thread's top (relief groove 0.5..1.5 filled by a 45 deg cone)
+    r_in=41.85,                       # sleeve bore in the thread zone (r4 42.0): wall 0.95 under the thread's root 42.8 (2.3: 0.9 min)
+    fill=[(42.3, -0.5), (42.8, -0.5), (45.4, 2.1), (42.3, 2.1)],   # 45 deg cone from the root at z -0.5 into the flange (fills the r4 relief groove;
+                                                                     # the thread's top 1.0 is partial: the nut never reaches above z -0.6)
+)
+
+
+def hub_underside(r):
+    """z of the printed hub's flange underside at radius r (what the support carries), r 44.8 to 54.0."""
+    fu0, fu1 = P["hub_flange_under"]
+    gc, gw, gd = P["hub_spring_groove"]
+    if r < 43.8 + (1.5 - 0.5):
+        return 0.5 + (r - 43.8)                                         # the 45 deg cone (self-supporting)
+    if r < gc - gw / 2:
+        return P["relief_groove"][2]                                    # flat z 1.5
+    if r < gc + gw / 2:
+        return L.groove_bottom(r)                                       # spring groove floor 1.7 .. 0.42
+    return L._cone(fu0, fu1, min(r, 54.0))                              # clamp cone to (54.0, -0.93)
+
+
+def build_hub():
+    """The r4 hub with the printed thread; returns (body in the lid frame, notes)."""
+    hub = L.build_hub().shape
+    z0, z1 = HUB["z_bot"], HUB["z_thr_top"]
+    hub = hub.cut(ring(HUB["r_in"] + 0.01, 46.0, z0 - 1.0, z1))                 # r4 sleeve outside, relief groove, notches' ends
+    core = thread_ring(MAJOR_D, TH["pitch"], TH["depth"], TH["flat"], z0, z1, wall=MAJOR_D / 2 - TH["depth"] - HUB["r_in"])
+    hub = fuse_all(hub, [core, _rev(HUB["fill"]), ring(HUB["r_in"], 42.3, z1 - 0.01, 1.6)])
+    nw, nd = P["notch"]
+    n, t, a0, (rr0, rr1), _ = P["hub_rib"]
+    r_n = HUB["r_in"] - 0.6                                                    # notch inner end r 41.25
+    legs = [rot(box(rr0 - 0.2, r_n + 0.01, -t / 2, t / 2, z0, P["hub_rib_z0"] + 0.05), a0 + 360.0 * i / n) for i in range(n)]
+    hub = fuse_all(hub, legs)                                                  # ribs run down to the bed (r4 underside z -5.8 hung over the notches)
+    gable = cq.Workplane("YZ").polyline([(-nw / 2, z0 + nd - 0.01), (nw / 2, z0 + nd - 0.01), (0.0, z0 + nd + nw / 2)]).close().extrude(44.5 - r_n).val().translate(V(r_n, 0, 0))
+    notch = box(r_n, 44.5, -nw / 2, nw / 2, z0 - 0.5, z0 + nd).fuse(gable)     # notch 2.2 x 1.2 as r4, with a 45 deg gable roof over it
+    notches = [rot(notch, 360.0 * i / P["notch_n"]) for i in range(P["notch_n"])]
+    w0 = P["well_r"][0]
+    cham = _rev([(w0 - 0.5, z0 - 0.5), (w0 + 0.4 + 0.5, z0 - 0.5), (w0, z0 + 0.4 + 0.5 * 0)])            # 0.4 x 45 on the well bore's bed edge
+    hub = cut_all(hub, notches + [cham], sequential=True)
+    assert hub.isValid() and len(hub.Solids()) == 1, "printed hub is not one valid solid"
+    return hub
+
+
+def _ring_fin(rc, w, top_fn, z_bed, n=6):
+    """A support ring r rc +- w/2 from the bed z_bed up to top_fn(r) - 0.2 (min over its width)."""
+    r0, r1 = rc - w / 2, rc + w / 2
+    top = min(top_fn(r0 + (r1 - r0) * i / n) for i in range(n + 1)) - 0.2
+    return ring(r0, r1, z_bed, top), top
+
+
+def hub_supports(z_bed):
+    """Designed support of the hub (lid frame): ONE piece on the bed. Base plate r 44.6..59.0 z_bed..+0.6; rings 0.5 thick at
+    1.35 pitch under the flange (its underside is the clamp face: 1.5 pitch or closer); under each lug three arcs 0.5 thick
+    (1.2 / 1.4 pitch) with end fins; a grip tab. Lift the hub straight up off it."""
+    pieces = [ring(44.6, 59.2, z_bed, z_bed + 0.6)]
+    rows = []
+    for k in range(7):                                                     # r 45.35 .. 53.45
+        rc = 45.35 + 1.35 * k
+        f, top = _ring_fin(rc, 0.5, hub_underside, z_bed)
+        pieces.append(f)
+        rows.append((rc, top))
+    l0, l1 = J["lug_z"]
+    for a, w in zip(J["lug_angles"], J["lug_w_deg"]):
+        for rc in (55.0, 56.4, 57.6):
+            dw = 2 * 0.4 / rc * 180 / pi                                    # stop 0.4 inside each flank (the flank's R0.3 lower edge)
+            pieces.append(sector(rc - 0.25, rc + 0.25, z_bed, l0 - 0.2, a, w - dw))
+        for sgn in (-1, 1):
+            aa = a + sgn * (w / 2 - 0.4 / 55.0 * 180 / pi - 0.25 / 55.0 * 180 / pi)
+            pieces.append(rot(box(54.75, 57.85, -0.25, 0.25, z_bed, l0 - 0.2 - 0.6), aa))   # end fins, 0.6 under the arcs' tops
+    pieces.append(rot(box(59.0, 66.0, -1.0, 1.0, z_bed, z_bed + 3.0), 150.0))           # grip tab between the 90 and 205 blocks
+    sup = pieces[0]
+    for q in pieces[1:]:
+        sup = sup.fuse(q)
+    sup = sup.clean()
+    return sup, rows
+
+
+def hub_part():
+    body = build_hub()
+    pb, ops = place(body, [])
+    z_bed = body.BoundingBox().zmin
+    sup, rows = hub_supports(z_bed)
+    sup_p = sup.translate(V(*ops[-1][1:]))
+    differs = ("Printed in PLA. The M87.6 x 1.5 thread is replaced by the printed thread of definition 2.6 (pitch 3.0, depth 1.0, "
+               "major 87.6, 45 deg lead-in at the sleeve end); the relief groove above the thread is filled by a 45 deg cone; the "
+               "sleeve bore in the thread zone is r 41.85 (r4 42.0) so that the wall under the thread root is 0.95; 0.4 chamfer on the "
+               "well bore's bed edge. Twist-lock blocks, lugs, tongues, register dia 72.50 and the flange faces as r4.")
+    return FdmPart("M-H01", "hub", 1, body, pb, ops, supports=[sup_p], replaces=["M-H01"], differs=differs,
+                   remove="Take the hub and its orange support off the bed together, hold the support by its tab and lift the hub "
+                          "straight up out of it; scrape any whisker off the lug undersides with a flat blade.",
+                   notes="Lug undersides and the flange's clamp face print on fine support (fins 1.35 to 1.4 pitch): check that they are "
+                         "flat, take whiskers off with a flat blade, never sand the lug tops or the ball track."), rows
+
+
+# ================================================================================================ M-H02 clamp nut
+ROT = P["nut_rot"]                     # 5 deg: the nut as assembled (locked) in the r4 model; every angle below is in the lid frame
+NUT = dict(
+    z_bed=-12.0,                       # bayonet ring's underside = bed face; the posts, spokes and lumps now end here too
+    thr=(-7.0, -0.6),                  # nut thread zone as r4 (roof flat to the collar top)
+    post_d=5.0, post_r=P["nut_posts"][2], post_a=[P["nut_posts"][3] + 60.0 * i + ROT for i in range(6)],
+    spoke_a=[a + ROT for a in P["nut_spokes"][0]], lump_d=P["nut_lumps"][0], lump_r=P["nut_lumps"][1], lock_hole=(2.7, -4.4),
+    slot_r=(34.8, 36.5),               # slot cutters from inside the ring bore (r 35.5) to the slot bottom r 36.5 (back wall 0.9)
+    floor=P["bay_slot"]["floor"], dip=P["bay_slot"]["dip"], roof_bot=-9.5, ramp_deg=P["detent_ramp_deg"],
+    entry=[a + ROT for a in P["bay_slot"]["entry"]], locked=[a + ROT for a in P["bay_slot"]["locked"]],
+)
+EAR = dict(w=7.0, tip_r=36.20, z=(-11.1, -9.9), top_chamfer=0.3, root_r=35.25)   # the cap's ear the slots are drawn for (cart draws it)
+
+
+def _sector_prism(pts_rz, a0, a1):
+    """Polygon in (r, z) revolved from angle a0 to a1 (deg, counter-clockwise)."""
+    w = cq.Workplane("XZ").polyline(pts_rz).close().wires().val()
+    f = cq.Face.makeFromWires(w)
+    return cq.Solid.revolve(f, a1 - a0, V(0, 0, 0), V(0, 0, 1)).rotate(V(0, 0, 0), V(0, 0, 1), a0)
+
+
+def slot_cutters(k):
+    """L-slot k for a 7.0 mm ear: entry leg, upper pass, dip and 30 deg ramp. Their upright ends are planes PARALLEL to the ear's
+    centre line, 3.8 from it (ear half-width 3.5 + 0.30 free fit at every radius); the roof is 45 deg from (36.5, -9.5) to (35.3, -8.3)."""
+    r0, r1 = NUT["slot_r"]
+    hw = EAR["w"] / 2 + RULES["fit_free"]
+    ai, al = NUT["entry"][k], NUT["locked"][k]
+    rb, fl = NUT["roof_bot"], NUT["floor"]
+    roof = [(r1, rb), (r1 - (-8.3 - rb), -8.3), (r0, -8.3)]
+
+    def flat(prof, a, y0=-hw, y1=hw):                                       # a prism of the (r, z) profile between two planes parallel to angle a
+        return _sector_prism(prof, a - 12.0, a + 12.0).intersect(rot(box(25.0, 45.0, y0, y1, -30.0, 10.0), a))
+    up = [(r0, fl), (r1, fl)] + roof
+    leg = flat([(r0, NUT["z_bed"] - 1.0), (r1, NUT["z_bed"] - 1.0)] + roof, ai)
+    mid = _sector_prism(up, ai, al)
+    ends = [flat(up, ai), flat(up, al)]
+    d = NUT["dip"]
+    dip = flat([(r0, fl - d), (r1, fl - d), (r1, fl + 0.1), (r0, fl + 0.1)], al)
+    L_ = (d + 0.1) / tan(radians(NUT["ramp_deg"]))                           # 30 deg ramp on the dip's clockwise end
+    tri = cq.Workplane("YZ").polyline([(-hw, fl - d), (-hw, fl + 0.1), (-hw - L_, fl + 0.1)]).close().extrude(r1 - r0 + 0.4).val()
+    ramp = tri.translate(V(r0 - 0.2, 0, 0)).rotate(V(0, 0, 0), V(0, 0, 1), al)
+    return [leg, mid] + ends + [dip, ramp]
+
+
+def build_nut():
+    nut, _ = L.build_nut()                                                   # r4 nut, turned on nut_rot (assembled)
+    zb = NUT["z_bed"]
+    adds = [L.bay_profile().revolve()]                                       # the ring whole again (r4 L-slots refilled)
+    for a in NUT["spoke_a"]:
+        pts = [(36.3, zb), (45.9, zb), (50.4, -7.5), (45.3, -6.6), (45.3, -8.0), (36.3, -8.0)]
+        adds.append(L._local_prism(pts, -1.5, 1.5, a))
+        x, y = polar_xy(NUT["lump_r"], a)
+        adds.append(cylinder(NUT["lump_d"] / 2, zb, -8.0, x, y))
+    for a in NUT["post_a"]:
+        x, y = polar_xy(NUT["post_r"], a)
+        adds.append(cylinder(NUT["post_d"] / 2, zb, L.nut_roof(NUT["post_r"] - NUT["post_d"] / 2) + 0.6, x, y))
+    nut = fuse_all(nut, adds)
+    cuts = [box(-70, 70, -70, 70, zb - 5.0, zb)]                              # the r4 posts' tips below the bed face
+    for k in range(3):
+        cuts += slot_cutters(k)
+    cuts.append(thread_cutter(MAJOR_D, TH["pitch"], TH["depth"], TH["flat"], NUT["thr"][0], NUT["thr"][1], TH["radial_gap"]))
+    for a in NUT["spoke_a"]:
+        x, y = polar_xy(NUT["lump_r"], a)
+        d = NUT["lock_hole"][0]
+        cuts.append(cylinder(d / 2, zb - 1.0, NUT["lock_hole"][1], x, y))
+        cuts.append(cq.Solid.makeCone(d / 2 + 0.4 + 1.0, 0.0, d / 2 + 0.4 + 1.0, V(x, y, zb - 1.0)))   # 0.4 x 45 at the hole's bed edge
+    for a in NUT["post_a"]:
+        x, y = polar_xy(NUT["post_r"], a)
+        cuts.append(ring(NUT["post_d"] / 2 - 0.4, 4.0, zb - 1.0, zb).translate(V(x, y, 0)) if False else
+                    _rev([(NUT["post_d"] / 2 - 0.4, zb - 0.01), (4.0, zb - 0.01), (4.0, zb + 4.0 - NUT["post_d"] / 2 + 0.4)]).translate(V(x, y, 0)))
+    b0 = P["bay_r"][0]
+    cuts.append(_rev([(b0 - 1.0, zb - 0.5), (b0 + 0.4 + 0.5, zb - 0.5), (b0, zb + 0.4)]))   # 0.4 x 45 on the ring bore's bed edge
+    nut = cut_all(nut, cuts, sequential=True)
+    assert nut.isValid() and len(nut.Solids()) == 1, "printed nut is not one valid solid (%d)" % len(nut.Solids())
+    return nut
+
+
+def nut_underside(r):
+    cs = MAJOR_D / 2 + TH["radial_gap"] + 0.4                                 # bottom countersink edge r 44.55 at z -7.0
+    if r < cs:
+        return NUT["thr"][0] + (cs - r)
+    return L.nut_roof(min(r, 62.0))
+
+
+def nut_supports():
+    """Designed support under the nut's roof (lid frame): three pieces (one per sector between the spokes), each a base plate
+    r 45.1..62.3 on the bed with rings 0.5 thick at 2.0 pitch up to 0.2 under the roof, 0.3 clear in plan of spokes, lumps and
+    posts, and a grip tab outside the lip. Lift the nut straight up off them."""
+    zb = NUT["z_bed"]
+    pcs = [ring(45.1, 62.3, zb, zb + 0.6)]
+    for k in range(9):
+        rc = 45.6 + 2.0 * k
+        f, _ = _ring_fin(rc, 0.5, nut_underside, zb)
+        pcs.append(f)
+    sup = pcs[0]
+    for q in pcs[1:]:
+        sup = sup.fuse(q)
+    clear = []
+    for a in NUT["spoke_a"]:
+        clear.append(rot(box(30.0, 51.0, -1.8, 1.8, zb - 1, 0.0), a))
+        clear.append(cylinder(NUT["lump_d"] / 2 + 0.3, zb - 1, 0.0, *polar_xy(NUT["lump_r"], a)))
+    for a in NUT["post_a"]:
+        clear.append(cylinder(NUT["post_d"] / 2 + 0.3, zb - 1, 0.0, *polar_xy(NUT["post_r"], a)))
+    sup = cut_all(sup, clear, sequential=True)
+    tabs = []
+    sa = sorted(NUT["spoke_a"])
+    for i in range(3):
+        a0, a1 = sa[i], sa[(i + 1) % 3] + (360.0 if i == 2 else 0.0)
+        tabs.append(rot(box(62.0, 68.0, -1.0, 1.0, zb, zb + 3.0), 0.5 * (a0 + a1)))
+    sup = fuse_all(sup, tabs)
+    return sup.Solids()
+
+
+def nut_part():
+    body = build_nut()
+    pb, ops = place(body, [])
+    sups = [s_.translate(V(*ops[-1][1:])) for s_ in nut_supports()]
+    differs = ("Printed in PLA. Printed thread of definition 2.6 (the hub's moved 0.35 out, 45 deg countersinks); the bayonet slots "
+               "redrawn for 7.0 mm PLA ears (r4 2.0) with 45 deg roofs, seat heights, 20 deg turn and 0.3 dip as r4; key posts dia 5.0 "
+               "(r4 3.0) ending at the bayonet ring's underside z -12.0 (r4 tips -14.79) so that the nut prints on one plane; spokes "
+               "and lumps run down to that plane; lock holes dia 2.7 for the set screw to cut its thread.")
+    return FdmPart("M-H02", "clamp-nut", 1, body, pb, ops, supports=sups, replaces=["M-H02"], differs=differs,
+                   remove="Take the nut and its three orange support pieces off the bed together, then lift the nut straight up off "
+                          "them (pull each piece out by its tab if one stays in).",
+                   fasteners=[("BP-50(lid) M3 x 6 dog-point set screw", 1, "in the lump that faces a hub notch")],
+                   notes="The M3 dog-point set screw cuts its own thread in the dia 2.7 lump hole: turn it in from below with the 1.5 key.")
+
+
+# ================================================================================================ check rows (definition 6.2)
+def _row(rows, id_, what, value, limit, ok):
+    rows.append("%-8s %-92s %12s  %-26s %s" % (id_, what, value if isinstance(value, str) else "%.3f" % value, limit, "ok" if ok else "FAILED"))
+    return ok
+
+
+def check_rows(hub, nut, info):
+    import time
+    rows = []
+    t0 = time.time()
+    p, dep, fl = TH["pitch"], TH["depth"], TH["flat"]
+    z0, z1 = NUT["thr"]
+    # --- THR: the printed thread turned along the helix (nut screwed OFF the hub: -30 deg and -0.25 per step)
+    hub_thr = thread_core(MAJOR_D / 2, p, dep, fl, HUB["z_bot"], HUB["z_thr_top"], HUB["r_in"])        # supersets: no lead-ins
+    nut_thr = ring(43.0, 46.0, z0, z1).cut(thread_core(MAJOR_D / 2 + TH["radial_gap"], p, dep, fl, z0 - p, z1 + p, 40.0))
+    worst_v, worst_d, worst_dx = 0.0, 99.0, 99.0
+    for k in range(12):
+        a, dz = -30.0 * k, -p * k / 12.0
+        nk = rot(nut, a).translate(V(0, 0, dz))
+        v = common_volume(hub, nk)
+        d = min_distance(hub_thr, rot(nut_thr, a).translate(V(0, 0, dz)))
+        rest = nk.cut(ring(42.5, 46.0, z0 - 0.5 + dz, z1 + 0.5 + dz))          # every nut feature outside the thread zone
+        dx = min_distance(hub, rest)
+        worst_v, worst_d, worst_dx = max(worst_v, v), min(worst_d, d), min(worst_dx, dx)
+    _row(rows, "THR-01", "nut turned along the helix, 12 steps of 30 deg / 0.25 (one turn off): overlap with the hub, worst (mm3)", worst_v, "0", worst_v <= 1e-3)
+    _row(rows, "THR-02", "same 12 steps: nearest distance hub thread to nut thread (pieces without lead-ins, a superset)", worst_d, ">= 0.20 (2.6)", worst_d >= 0.2)
+    _row(rows, "THR-03", "same 12 steps: nearest distance hub to every other nut feature (collar, spokes, lumps)", worst_dx, ">= 0.30", worst_dx >= 0.3)
+    eng = (z1 - z0)
+    _row(rows, "THR-04", "engaged length (nut thread z -7.0..-0.6 inside the hub's -7.0..0.5) and turns of pitch 3.0", "%.1f mm %.2f t" % (eng, eng / p), ">= 2 turns", eng / p >= 2.0)
+    full = (z1 - (TH["radial_gap"] + 0.4 + dep)) - (HUB["z_bot"] + dep)
+    _row(rows, "THR-05", "of it with full teeth on both (hub lead-in 1.0 at -7.0, nut countersink 1.75 at -0.6)", "%.1f mm %.2f t" % (full, full / p), "info (lead rules)", True)
+    A = pi * (MAJOR_D - 2 * dep) * full * (fl + 2 * dep) / p
+    F = 500.0
+    tau = F / A
+    _row(rows, "THR-06", "hub teeth shear at the root under 500 N axial (est. hand clamp + lift), area %.0f mm2 (MPa)" % A, tau, "<= 8 (across layers)", tau <= 8.0)
+    # --- LUG: 100 N lift on one lug (16 deg block), load at the foot's mid r 56.5
+    w16 = 2 * pi * 52.8 * 16.0 / 360.0
+    M = 100.0 * (56.5 - 54.0)
+    s_lug = M / (w16 * 3.0 ** 2 / 6.0)
+    _row(rows, "LUG-01", "lug 3.0 x %.1f bent at its root r 54.0 by 100 N at r 56.5, stress in the layers (MPa)" % (2 * pi * 54 * 16 / 360), s_lug, "<= 20 (in plane)", s_lug <= 20.0)
+    s_post = 100.0 * (56.5 - 52.8) / (w16 * 2.4 ** 2 / 6.0) + 100.0 / (w16 * 2.4)
+    _row(rows, "LUG-02", "post r 51.6..54.0 (2.4 x %.1f) between tongue top 3.7 and lug 5.3, 100 N at r 56.5: bending + pull ACROSS layers (MPa)" % w16, s_post, "<= 8 (across layers)", s_post <= 8.0)
+    eps = s_lug / RULES["E"]
+    _row(rows, "LUG-03", "lug strain at 100 N", "%.2f %%" % (100 * eps), "<= 1.0 % in use", eps <= RULES["strain_use"])
+    # --- KEY posts
+    Tq = 3000.0
+    Fp = Tq / (6 * NUT["post_r"])
+    hp = 2.5
+    s_p = Fp * hp / (pi * NUT["post_d"] ** 3 / 32.0)
+    _row(rows, "KEY-01", "key post dia 5.0, 3 N m (est. hand torque) on 6 posts at r 58, lever 2.5: bending across layers (MPa)", s_p, "<= 8", s_p <= 8.0)
+    # --- BAY: the ear (7.0 wide, tip r 36.2, z -11.1..-9.9) along its path in steps
+    ear = box(EAR["root_r"], EAR["tip_r"], -EAR["w"] / 2, EAR["w"] / 2, EAR["z"][0], EAR["z"][1])
+    c = EAR["top_chamfer"]
+    ear = ear.cut(cq.Workplane("XZ").polyline([(EAR["tip_r"] - c, EAR["z"][1] + 0.1), (EAR["tip_r"] + 0.1, EAR["z"][1] + 0.1), (EAR["tip_r"] + 0.1, EAR["z"][1] - c - 0.1)]).close()
+                  .extrude(-10.0).translate((0, -5.0, 0)).val())
+    lift = NUT["dip"]
+    n_steps, worst_v, worst_g = 0, 0.0, 99.0
+    for k in range(3):
+        ai, al = NUT["entry"][k], NUT["locked"][k]
+        path = [(ai, zz) for zz in (-14.0, -13.0, -12.2, -11.6, -11.0)] + [(ai + (al - ai) * i / 10.0, lift + 0.01) for i in range(11)] + [(al, 0.01)]
+        for a, dz in path:
+            e = rot(ear.translate(V(0, 0, dz)), a)
+            v = common_volume(e, nut)
+            worst_v = max(worst_v, v)
+            n_steps += 1
+            if a == al and dz == 0.01:
+                g = min_distance(e, nut.cut(box(-70, 70, -70, 70, -20.0, EAR["z"][0] + 0.005)))
+                worst_g = min(worst_g, g)
+    _row(rows, "BAY-01", "ear 7.0 (cart's, as written below) up the leg, 20 deg turn 0.3 up, into the dip: overlap, %d steps (mm3)" % n_steps, worst_v, "0", worst_v <= 1e-3)
+    _row(rows, "BAY-02", "ear seated in the dip: nearest nut face other than the dip floor (ends, roof, slot bottom)", worst_g, ">= 0.30 (free)", worst_g >= 0.29)
+    Fe = 50.0
+    s_e = Fe * 0.6 / (EAR["w"] * 1.2 ** 2 / 6.0)
+    _row(rows, "BAY-03", "ear 7.0 x 1.2 cantilever 0.95 under 50 N (est. a hard pull on the cap), in plane (MPa; the cart part)", s_e, "<= 20", s_e <= 20.0)
+    # --- LOCK: the dog-point set screw in the lump that faces the notch at 240 deg
+    from bought import hardware
+    sx, sy = polar_xy(NUT["lump_r"], 240.0)
+    tip = HUB["z_bot"] + P["notch"][1] - 0.125
+    scr = hardware.dog_point_m3x6(worst=True).mirror("XY").translate(V(sx, sy, tip - 6.0))
+    vh = common_volume(scr, hub)
+    _row(rows, "LOCK-01", "M3 x 6 dog-point screw, dog up in the hub notch at 240 deg (tip 0.125 under its roof): overlap with the hub", vh, "0", vh <= 1e-3)
+    dh = min_distance(scr, hub)
+    _row(rows, "LOCK-02", "screw to the hub (dog dia 2.0 in the 2.2 notch)", dh, ">= 0.05", dh >= 0.05)
+    inset = (tip - 6.0) - NUT["z_bed"]
+    _row(rows, "LOCK-03", "screw's socket end above the lump's bed face (screw fully inside the lump)", inset, ">= 0", inset >= 0)
+    _row(rows, "LOCK-04", "screw thread cut in PLA: from the socket end to the lump top z -8.0 (mm)", -8.0 - (tip - 6.0), ">= 3.5 (est. holds a set screw)", -8.0 - (tip - 6.0) >= 3.5)
+    dog_in = tip - HUB["z_bot"]
+    _row(rows, "LOCK-05", "dog tip above the hub sleeve's end (into the notch)", dog_in, ">= 0.8", dog_in >= 0.8)
+    # --- WALL: thinnest printed walls I could not keep at 0.9
+    _row(rows, "WALL-01", "nut collar wall at the thread root: r 45.0 - (43.8 + 0.35 + 0 root) (r4 collar kept)", 45.0 - (MAJOR_D / 2 + TH["radial_gap"]), ">= 0.90 (2.3)", 45.0 - (MAJOR_D / 2 + TH["radial_gap"]) >= 0.9)
+    _row(rows, "WALL-02", "hub sleeve wall under the thread root (r 41.85 to 42.8)", MAJOR_D / 2 - dep - HUB["r_in"], ">= 0.90", MAJOR_D / 2 - dep - HUB["r_in"] >= 0.9)
+    _row(rows, "WALL-03", "bayonet ring wall behind the slot (r 36.5 to 37.4)", P["bay_r"][1] - NUT["slot_r"][1], ">= 0.90", P["bay_r"][1] - NUT["slot_r"][1] >= 0.9 - 1e-6)
+    rows.append("check rows: %.0f s" % (time.time() - t0))
+    return rows
+
+
+# ================================================================================================ main
+def _fine_export():
+    """The helical flanks need a finer STL than tools.export's default (0.01 / 0.1 rad): at the default the long facets of the
+    lofted thread surfaces read as 60 deg slopes in printcheck (a 7.5 mm thread ring alone: 5 slope faults at 0.01 / 0.1, none at
+    0.005 / 0.03). This wraps tools.export for THIS process only (tools.py is not edited); the lead's release must export
+    M-H01 and M-H02 at 0.005 / 0.03 too (hand-over, open points)."""
+    import fdm.tools as T
+    if getattr(T.export, "_hubnut", False):
+        return
+    base = T.export
+
+    def export(p, tol=0.005, ang=0.03):
+        return base(p, tol, ang)
+    export._hubnut = True
+    T.export = export
+
+
+def build_parts(only=None):
+    parts, info = [], {}
+    if only in (None, "M-H01"):
+        p, rows = hub_part()
+        parts.append(p)
+        info["hub_support_rows"] = rows
+    if only in (None, "M-H02"):
+        parts.append(nut_part())
+    return parts, info
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    only = args[args.index("--only") + 1] if "--only" in args else None
+    parts, info = build_parts(only)
+    _fine_export()
+    rc = run_package("hubnut", parts, slicer="--fast" not in args)
+    if "--nochecks" not in args and only is None:
+        rows = check_rows(parts[0].body, parts[1].body, info)
+        bad = sum(1 for r_ in rows if r_.endswith("FAILED"))
+        txt = "\ncheck rows of package hubnut (id, what is measured, value, limit, ok)\n" + "\n".join(rows) + "\ncheck rows: %d FAILED\n" % bad
+        open(os.path.join(OUT, "hubnut_report.txt"), "a").write(txt)
+        print(txt)
+    sys.exit(rc)

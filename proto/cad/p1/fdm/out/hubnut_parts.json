@@ -1,0 +1,45 @@
+[
+ {
+  "pn": "M-H01",
+  "name": "hub",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-H01_hub.stl",
+  "brep": "fdm/out/brep/M-H01_hub.brep",
+  "ops": [
+   [
+    "t",
+    0.8434177156457103,
+    -2.25,
+    7.000000100000004
+   ]
+  ],
+  "size": [
+   109.7,
+   112.5,
+   15.3
+  ],
+  "volume_cm3": 13.26,
+  "supports": 1,
+  "support_cm3": 11.0,
+  "replaces": [
+   "M-H01"
+  ],
+  "differs": "Printed in PLA. The M87.6 x 1.5 thread is replaced by the printed thread of definition 2.6 (pitch 3.0, depth 1.0, major 87.6, 45 deg lead-in at the sleeve end); the relief groove above the thread is filled by a 45 deg cone; the sleeve bore in the thread zone is r 41.85 (r4 42.0) so that the wall under the thread root is 0.95; 0.4 chamfer on the well bore's bed edge. Twist-lock blocks, lugs, tongues, register dia 72.50 and the flange faces as r4.",
+  "remove": "Take the hub and its orange support off the bed together, hold the support by its tab and lift the hub straight up out of it; scrape any whisker off the lug undersides with a flat blade.",
+  "settings": {},
+  "fasteners": [],
+  "notes": "Lug undersides and the flange's clamp face print on fine support (fins 1.35 to 1.4 pitch): check that they are flat, take whiskers off with a flat blade, never sand the lug tops or the ball track.",
+  "ok": true,
+  "faults": [],
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "on_bed_mm2": 5343.4,
+  "worst_bridge": 0.42,
+  "worst_ledge": 0.44,
+  "on_gap_mm2": 917.6,
+  "thin_mm2": 34.35,
+  "fused_mm2": 5.58,
+  "bodies": 2
+ }
+]

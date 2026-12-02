@@ -1,0 +1,2 @@
+M-H01_hub                    ok      x1  109.7 x 112.5 x  15.3   13.26 cm3  supports 1 (11.00 cm3)  bed  5343 mm2  bridge  0.4  ledge 0.44  on-gap   918 mm2  thin  34.4  fused   5.6  print None min, None g, slicer support wish None mm
+package hubnut: 1 parts, 0 FAILED
