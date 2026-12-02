@@ -16,3 +16,5 @@
 - 05:55 P-rim model: dome (web 87.7 cm3, 1656 min), seat ring (+318), top ring; run with slicer 4 parts 0 FAILED, 28 check rows 1 FAILED (boss wall 1.20, open for lead); hand-over written. P-rim model: FINISHED
 - 05:55 P-rim check: started; reading binding files, rerunning pkg_rim from clean
 - 06:01 P-hubnut model: M-H01 hub modelled (printed thread, supports, ribs to the bed, gable notches), printcheck 0 FAILED (slicer off); next: nut M-H02
+- 06:10 P-drum model: lower drum support web and reshaping iterated (ledges 86 -> 5, slope 0); full run with slicer and check rows started
+- 06:18 P-head model: check rows added (fits, cap path, tongue strain); fixes: plate cut at the tongue, slit wider, bolt edge chamfer 0.5; final run with slicer running
