@@ -6,7 +6,8 @@ plain bore, the two countersunk M2 x 3 centre the wheel), follow-up 3 after ruli
 the tightening and heat texts). Module `proto/cad/p1/fdm/pkg_top.py`.
 Commands (ruling 38, C-top-2), both from `proto/cad/p1`:
 
-    bash -c "ulimit -v 4500000; timeout 1500 python3 fdm/pkg_top.py --nochecks"     parts, files, printcheck, slicer (report: fdm/out/top_report.txt)
+    bash -c "ulimit -v 4500000; timeout 2700 python3 fdm/pkg_top.py --nochecks"     parts, files, printcheck, slicer (report: fdm/out/top_report.txt;
+                                                                                     22 min on a quiet machine, 31.5 min under load)
     bash -c "ulimit -v 4500000; timeout 900 python3 fdm/pkg_top.py --checksonly"    the check rows on the solids the first command wrote
                                                                                      (fdm/out/brep), no rebuild; appended to the report and
                                                                                      written alone to fdm/out/top_checks.txt
@@ -73,17 +74,18 @@ The two M2 x 3 heads stand 0.40 proud of the cup floor (lowest point z 13.20, r 
 
 For "What is different" (ruling 69): the printed wheel is not balanced like the real one (about 1 N of turning force at 8000 rpm for 0.1 off centre, est.: T-S07 1.05 N for 14.9 g): it hums more.
 
-## Results (last runs, 2 December, follow-up 2: `--nochecks` with the slicer, all four parts, 22 min; then `--checksonly`, 4 min; before that `--only M-FW02 --merge` and `--checksonly` with the same results)
+## Results (last runs, 2 December, follow-up 3: `--only M-FW02,M-T02 --merge` with the slicer; then `--nochecks` with the slicer, all four parts, 31.5 min; then `--checksonly`, 5 min)
 | Part | printcheck | slicer | supports | notes |
 |---|---|---|---|---|
-| M-T02 hat | ok: ledge 0.30, bridge 1.5; own first layer 1414 mm2 (1808 with the web's foot) | 36 min, 6.3 g, longest bridge line 1.9 | web 0.88 cm3 | unchanged |
+| M-T02 hat | ok: ledge 0.30, bridge 1.5; own first layer 1414 mm2 (1808 with the web's foot) | 36 min, 6.3 g, longest bridge line 1.9 | web 0.88 cm3 | follow-up 3: notes only (rulings 74, 75) |
 | M-FW02b fan shroud | ok: no ledge, no bridge; first layer 2043 mm2 (T-B02) | 16 min, 2.7 g, slicer support wish 0 | none | unchanged |
-| M-FW02 fan wheel | ok: ledge 0.60 (at the limit), bridge 1.6 (was 5.0); own first layer 4400 mm2 (T-B02; 4719 with the web's foot) | 105 min, 16.3 g, longest bridge line 1.5; slicer support wish 1242 mm (was 1546; information only, the part has its designed web) | cup web 2.75 cm3, one piece | follow-up 2: plain bore again (ruling 69) |
+| M-FW02 fan wheel | ok: ledge 0.60 (at the limit), bridge 1.6; own first layer 4400 mm2 (T-B02; 4719 with the web's foot) | 105 min, 16.3 g, longest bridge line 1.5; slicer support wish 1265 mm (was 1242; information only, the part has its designed web) | cup web 2.75 cm3, one piece | follow-up 3: screw cones dia 3.6 to a pass hole dia 2.2 (ruling 71), notes |
 | M-T01 drum top | ok: ledge 0.30, bridge 2.9; own first layer 728 mm2 with the ears (T-B01) | 656 min, 89.2 g, longest bridge line 9.1 | 12 sectors, 4 combs, 4 ears: 35.5 cm3 | unchanged |
 
-Package: 4 parts, 0 FAILED (`fdm/out/top_parts.json`, all four from the full run of follow-up 2). Own check rows: 45 rows, 0 FAILED (`fdm/out/top_checks.txt`, also at the end of `fdm/out/top_report.txt`).
-Pictures looked at: `fdm/out/png/M-T02_hat.png`, `M-FW02_fan-wheel.png`, `M-FW02b_fan-shroud.png`, `M-T01_drum-top.png`; from below:
-`fdm/out/png/top/M-FW02_fan-wheel_below.png` (cup web, ring fins round the vents; follow-up 2: both wheel pictures again: plain cup and whole flange from above, the web a full disc without notches from below; the full run wrote the same pictures), `M-T01_drum-top_below.png`, `M-T02_hat_below.png`.
+Package: 4 parts, 0 FAILED (`fdm/out/top_parts.json`, all four from the full run of follow-up 3). Own check rows: 46 rows, 0 FAILED (`fdm/out/top_checks.txt`, also at the end of `fdm/out/top_report.txt`).
+Run time: the first full `--nochecks` run of follow-up 3 was stopped by its `timeout 1500` while the drum top was in the slicer (the machine's load was about 9 to 11 with other jobs; the run had taken 22 min before); it ran again with `timeout 2700` and finished in 31.5 min. With a loaded machine use `timeout 2700` for the first command.
+Pictures looked at: `fdm/out/png/M-T02_hat.png`, `M-FW02_fan-wheel.png` (follow-up 3: the two smaller cones beside the shaft hole), `M-FW02b_fan-shroud.png`, `M-T01_drum-top.png`; from below:
+`fdm/out/png/top/M-FW02_fan-wheel_below.png` (cup web, ring fins round the vents; not drawn again in follow-up 3: the web did not change), `M-T01_drum-top_below.png`, `M-T02_hat_below.png`.
 
 ## Not checked / open for the lead
 1. The cup web is accepted (ruling 65): one piece, 2.75 cm3, no notches; nothing of the part is in the bore between mouth and seat (T-M13). Removal not tried in PLA.
@@ -146,3 +148,4 @@ Pictures looked at: `fdm/out/png/M-T02_hat.png`, `M-FW02_fan-wheel.png`, `M-FW02
 - Texts, ruling 75: the old time limit at the highest fan speed is gone from the hat and wheel notes and from assembly line 10, replaced by the heat lines (room-temperature air only, stop if it rubs or does not spin up, stop if the drum top over the motor is too warm for a finger). Charging is the head package's line.
 - Texts, ruling 71: "if a screw stops turning before its head sits, do not force it: stop and report" at the wheel screws (assembly line 6, wheel notes); after the first run the two wheel screws are checked once (line 9, wheel notes).
 - Code: `CSK_D` 3.6 (was 4.4), `CSK_PASS_D` 2.2 and `ARC_R` new; rows T-M06, T-M14, T-M15 rewritten, T-M16 added: 46 rows.
+- Runs: wheel and hat with the slicer (`--merge`), then the package as the commands say: `--nochecks` 4 parts 0 FAILED (31.5 min under load, `timeout 2700`; the first try with 1500 s timed out), `--checksonly` 46 rows 0 FAILED.
