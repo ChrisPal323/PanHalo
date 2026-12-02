@@ -25,3 +25,6 @@ proto/cad/p1/out/P1_lower_lid_r4.step
 proto/cad/p1/out/P1_upper_lid_r4.step
 # round r4 work-in-progress STEP round-trip files (regenerable: python3 proto/cad/p1/review/r4_tools.py roundtrip ...)
 proto/cad/p1/out/r4_wip/
+proto/cad/p1/fdm/out/stl/
+proto/cad/p1/fdm/out/brep/
+proto/cad/p1/fdm/out/gcode/
