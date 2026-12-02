@@ -339,7 +339,17 @@ def sheet_top(ra, rb, z_apex, r):
     return z_apex - abs(r - 0.5 * (ra + rb))
 
 
+_WEB = {}
+
+
 def build_web(sectors=True):
+    """Cached: see _build_web()."""
+    if sectors not in _WEB:
+        _WEB[sectors] = _build_web(sectors)
+    return _WEB[sectors]
+
+
+def _build_web(sectors=True):
     """The designed support under the dome's flat underside (print position: dome bed = z 0). Returns a list of solids (one per sector)."""
     rs, walls = web_rings()
     tops = [ring_top(r) for r in rs]

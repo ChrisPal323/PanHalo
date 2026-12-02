@@ -28,3 +28,5 @@
 - 06:52 P-rim correct: started, reading CHECK_rim.md and LEAD_NOTES.md
 - 07:23 P-head check: rerun 0 FAILED reproduced, printcheck, supports, fits and path measured; writing CHECK_head.md
 - 07:30 P-head check: CHECK_head.md written (0 BLOCKER, 7 MAJOR, 8 MINOR); P-head check: FINISHED
+- 07:30 P-head correct: start, reading DEFINITION, LEAD_NOTES, CHECK_head
+- 07:35 P-rim correct: top ring and seat ring corrected (bay end 0.70 before the axis: stop coaxial 0.00; hole dia 2.8, wall 1.15; floor 1.0 past the tip), checks 0 FAILED; dome web being rebuilt (gable sheets, grid tops, 6 pieces, toothed tops), test slice added; next: dome run
