@@ -105,8 +105,8 @@ def ring_fins(rings, plate, bounds, tabs, z_bed, toothed=None):
 # is the r4 "solid" style (a block on the flange, no undercut lip) with its top lowered to -31.6 (see BK below). Slots re-pitched
 # with 0.9 webs of constant width (keystone slots) for r4's open area (ruling 11). Ruling 48: the cord and the bead are replaced by
 # three spring arms along the rim (at the r4 bead places 90 / 210 / 330 deg) with nubs that click into the cap's V groove; the key
-# notches (r4 1.3 wide, 2.0 deep) are 2.1 wide (0.30 a side on the 1.5 keys) and 3.7 deep (the keys reach lower). Rim top -22.5 as r4.
-BK = dict(cone=((43.0, -43.0), (50.0, -36.0)), ledge_z=-31.6, n_slots=106, web=0.9, notch_z=-26.2)
+# notches (r4 1.3 wide, 2.0 deep) are 2.1 wide (0.30 a side on the 1.5 keys) and 3.8 deep (the keys reach lower). Rim top -22.5 as r4.
+BK = dict(cone=((43.0, -43.0), (50.0, -36.0)), ledge_z=-31.6, n_slots=106, web=0.9, notch_z=-26.3)
 NUB["r_tip"] = 72.55
 ARM.update(L=13.0, nub_from_end=2.4)
 
@@ -235,7 +235,7 @@ def basket_part():
     p = FdmPart("M-K01", "basket", 1, body, pb, ops, supports=sup, replaces=["M-K01", "S5"],
                 differs="Cone 45 deg (r4 38 deg from the horizontal does not print); %d keystone slots with 0.9 webs (r4 116 x 1.5 with "
                         "0.8 webs), open %.2f cm2 (r4 12.89); the cord and bead are replaced by three spring arms 13 long along the rim with "
-                        "nubs that click into the cap's groove (ruling 48); key notches 2.1 wide, 3.7 deep for the cap's printed keys; ledge "
+                        "nubs that click into the cap's groove (ruling 48); key notches 2.1 wide, 3.8 deep for the cap's printed keys; ledge "
                         "solid, top -31.6 (r4 -31.05 lip), so that the frame sits 0.55 lower and keeps 0.65 to the cap's roof with the basket pushed up."
                         % (BK["n_slots"], open_mm2 / 100.0),
                 remove="Lift the basket off the bed, then pull the twelve orange pieces out from under the flange by their tabs outside the wall.",
@@ -260,6 +260,13 @@ def frame_body():
         b = LC.build_c10()
     finally:
         C4["c10_tab_edge"] = keep
+    # tabs 0.1 longer (end z -35.4, r4 -35.3): r4's 4.3 from the tab ends to the flange puts the flange's, spokes' and cup's
+    # undersides on the slicer's layer mid-planes (4.3 / 14.3 / 21.55 over the bed): sliced half in, half out. 4.4 puts them on
+    # layer boundaries, so that every support top lies exactly one empty layer under them.
+    zt = C4["c10_tab_z"]
+    foot = b.intersect(box(-80, 80, -80, 80, zt - 0.01, zt + 0.1)).translate(V(0, 0, -0.1))
+    b = b.fuse(foot).clean()
+    assert b.isValid() and len(b.Solids()) == 1
     return rot(b, NUT_ROT).translate(V(0, 0, FR_DZ))
 
 
@@ -363,7 +370,7 @@ def frame_part():
     return FdmPart("M-C10", "filter-frame", 1, body, pb, ops, supports=sup, replaces=["M-C10", "G11"],
                    differs="r4 shape in PLA; no pack, lip, carbon or potting in the test (the frame drops into the basket empty); it sits "
                            "0.55 lower than r4 on the printed basket's lowered ledge so that its ring top clears the cap's roof while the "
-                           "basket is lifted to unlock.",
+                           "basket is pushed up to its stop; finger tabs 0.1 longer so that the undersides lie on layer boundaries.",
                    remove="Lift the frame off the bed; pull the twelve ring pieces off the flange's underside by their tabs outside, the "
                           "three spoke pieces down from under the spokes, and the cup pieces down out of the cup's underside by their tabs.",
                    notes="Printed on its two finger tabs. No pack: it drops into the basket empty; the top grid lies in its cup.")
@@ -566,7 +573,7 @@ def cap_rows(cap):
     _row(rows, "BAY-03", "ears seated in the dips: nearest nut face to flanks, tip and top", gl, ">= 0.29", gl >= 0.29)
     ov = common_volume(cap, nut)
     _row(rows, "BAY-04", "whole cap locked against the printed nut: overlap (mm3)", ov, "0", ov <= 1e-3)
-    band = ring(EAR["chim_r"] - 0.5, EAR["chim_r"] + 0.05, -11.9, -8.6).intersect(cap)
+    band = ring(EAR["chim_r"] - 0.5, EAR["chim_r"] + 0.05, -9.8, -8.6).intersect(cap)      # above the ears, in the nut's ring bore zone
     dch = min_distance(band, nut)
     _row(rows, "BAY-05", "chimney r 34.75 to the printed nut's ring bore as built today (r 35.50); with ruling 49's bore r 34.95: 0.20 (locating)",
          dch, "0.75 (0.72..0.78)", 0.72 <= dch <= 0.78)

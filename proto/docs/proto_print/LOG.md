@@ -93,3 +93,4 @@
 - 15:15 P-tools finish: final run with the slicer (15:14, 337 s) 6 parts 0 FAILED, 73 check rows 0 FAILED; fit test on one plate re-sliced 63.6 min, 12.6 g; findings C-tools-1..10 measured in the table; feel lines and assembly line 5 reworded; hand-over filled (Follow-up of 2 December)
 - 15:15 P-tools finish: FINISHED
 - 15:16 P-hubnut follow-up 2: started, ruling 56 (hub lug inner faces to r 51.40); next: read files
+- 15:28 P-cart correct: cap (chimney 34.75, ears 36.10 on fins, V groove, keys), ring (ribs 0.70), basket (spring arms) pass printcheck; rows 2 FAILED fixed (row band, notch depth); next: frame layer-grid fix, final slicer run
