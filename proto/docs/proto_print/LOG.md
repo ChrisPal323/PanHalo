@@ -59,3 +59,4 @@
 - 12:05 P-tools model: M-X10 practice block done (printcheck 0 FAILED, 15 BLK rows ok, slicer off); next: M-X20 fit test (thread pair), then spanner and key
 - 12:10 P-cart model: M-C11 top grid and M-C02 nozzle ring modelled, printcheck ok (slicer off); next: M-C01 cap with supports, ears path
 - 12:16 P-top model: wheel one piece (cup, clamp absorbed) modelled, shroud bays need webs (bay webs written, not yet run); drum top modelled, its web run too slow (killed), now built per sector and re-running
+- 12:19 P-tools model: M-X20 fit test (bolt, ring, plate: FIT-01..13 ok) and M-X06a spanner (SPN rows ok) modelled, printcheck ok slicer off; next: M-X06b nut key, then full run with slicer
