@@ -55,7 +55,7 @@ HINT = {    # short print hints for the table of BUILD_PROTO.md (the package's l
     "M-D01:dome-test-slice": "print it before the dome", "M-D01:dome": "the longest print; clean bed",
     "M-D02": "clean bed; let it cool on the bed", "M-D02:seat-ring_for-320-bed": "clean bed; let it cool on the bed",
     "M-H01": "10 C hotter than your usual PLA setting",
-    "M-F05": "print the 4 caps, the 3 plugs and the pilot sleeve on one plate", "M-F04": "with the caps", "M-F02": "with the caps",
+    "M-F05": "print the 4 caps and the 3 plugs together on one plate", "M-F04": "with the caps (file 16)",
     "M-G08": "white or natural PLA; the three on one plate; brim 3 mm", "M-G06": "white or natural PLA",
     "M-G02": "the bed face is the seen top: use your best sheet", "M-T01": "clean bed, glue stick",
 }
