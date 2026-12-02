@@ -37,23 +37,23 @@ def tm_to_cq(tm):
 
 
 grey, orange = (0.62, 0.64, 0.66, 1.0), (0.95, 0.55, 0.10, 1.0)
-# the drum: part from the brep (print position = assembled - 0.3), support from the STL (decimated by trimesh)
-drum = cq.Shape.importBrep(os.path.join(P1, "fdm", "out", "brep", "M-FW01_lower-drum.brep")).translate(V(0, 0, -0.3))
+_tris0 = R.tris
+R.tris = lambda shape, tol=0.08, ang=0.12: np.asarray(shape.triangles) if isinstance(shape, trimesh.Trimesh) else _tris0(shape, tol, ang)
 bods = shapes_of(os.path.join(STL, "M-FW01_lower-drum.stl"))
-sup_tm = bods[1]
-print("support faces", len(sup_tm.faces))
-sup_tm = sup_tm.simplify_quadric_decimation(face_count=min(len(sup_tm.faces), 12000)) if len(sup_tm.faces) > 12000 else sup_tm
-sup = tm_to_cq(sup_tm)
-print("support as cq: valid", sup.isValid())
+drum, sup = bods[0], bods[1]
 out = os.path.join(HERE, "png")
 os.makedirs(out, exist_ok=True)
-R.draw([(drum, grey), (sup, orange)], os.path.join(out, "drum_from_below.png"), -60, -55, "M-FW01 as printed, seen from below (orange = web)", tol=0.05, ang=0.2)
-R.draw([(sup, orange)], os.path.join(out, "drum_web_alone.png"), 35, -55, "M-FW01 web alone, from above", tol=0.05, ang=0.2)
-half = drum.intersect(box(-70, 70, 0, 70, -1, 30))
-R.draw([(half, grey), (sup.intersect(box(-70, 70, 0, 70, -1, 30)), orange)], os.path.join(out, "drum_section.png"), 0, -90, "M-FW01 cut at y 0, print position", tol=0.05, ang=0.2)
-# key foot zone close up, cut at 90 deg plane x = 0 ... section through the key foot: half space x > 0 seen from -x
-q = drum.intersect(box(0, 70, 30, 70, -1, 30))
-R.draw([(q, grey), (sup.intersect(box(0, 70, 30, 70, -1, 30)), orange)], os.path.join(out, "drum_keyfoot_section.png"), 0, 180, "M-FW01 cut at x 0 through the key foot (90 deg), print position", tol=0.03, ang=0.1)
+
+
+def half(m, n, o):
+    return m.slice_plane(o, n, cap=False)
+
+
+R.draw([(drum, grey), (sup, orange)], os.path.join(out, "drum_from_below.png"), -60, -55, "M-FW01 as printed, seen from below (orange = web)", light_from=[0.3, -0.4, -0.85])
+R.draw([(sup, orange)], os.path.join(out, "drum_web_alone.png"), 35, -55, "M-FW01 web alone, from above")
+R.draw([(half(drum, [0, 1, 0], [0, 0, 0]), grey), (half(sup, [0, 1, 0], [0, 0, 0]), orange)], os.path.join(out, "drum_section.png"), 0, -90, "M-FW01 cut at y 0, print position")
+R.draw([(half(half(drum, [1, 0, 0], [0, 0, 0]), [0, 1, 0], [0, 30, 0]), grey), (half(half(sup, [1, 0, 0], [0, 0, 0]), [0, 1, 0], [0, 30, 0]), orange)],
+       os.path.join(out, "drum_keyfoot_section.png"), 0, 180, "M-FW01 cut at x 0 through the key foot (90 deg), print position", xlim=None)
 for n in ("M-F02_pilot-sleeve", "M-F01_inlet-guard", "M-F04_plunger-plugs", "M-F05_screw-caps"):
     b = cq.Shape.importBrep(os.path.join(P1, "fdm", "out", "brep", n + ".brep"))
     R.draw([(b, grey)], os.path.join(out, n + "_below.png"), -45, -55, n + " (assembled position) from below", tol=0.02, ang=0.1)

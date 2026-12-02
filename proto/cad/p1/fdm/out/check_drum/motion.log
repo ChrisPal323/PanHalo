@@ -1,0 +1,25 @@
+[  11s] prepared
+[  80s] r4 hub: at entry (30 deg) the drum lands at dz -0.4 (first overlap at -0.5)
+[ 178s] r4 hub: turn 30 -> 0 deg in 0.25 deg steps at dz +0.0: worst overlap 0.0000 mm3 at None
+[ 271s] r4 hub: turn 30 -> 0 deg in 0.25 deg steps at dz -0.2: worst overlap 0.0000 mm3 at None
+[ 366s] r4 hub: turn 30 -> 0 deg in 0.25 deg steps at dz -0.4: worst overlap 0.0000 mm3 at None
+[ 449s] printed hub: at entry (30 deg) the drum lands at dz -0.4 (first overlap at -0.5)
+[ 586s] printed hub: turn 30 -> 0 deg in 0.25 deg steps at dz +0.0: worst overlap 0.0000 mm3 at None
+[ 716s] printed hub: turn 30 -> 0 deg in 0.25 deg steps at dz -0.2: worst overlap 0.0000 mm3 at None
+[ 843s] printed hub: turn 30 -> 0 deg in 0.25 deg steps at dz -0.4: worst overlap 0.0000 mm3 at None
+[ 903s] r4 hub, drum shifted dx +0.15 dy +0.00 dz +0.00: turn 30 -> 0 in 0.5 deg: worst overlap 1.5271 mm3 at 0.0
+[ 956s] r4 hub, drum shifted dx +0.15 dy +0.00 dz -0.40: turn 30 -> 0 in 0.5 deg: worst overlap 1.5269 mm3 at 0.0
+[1017s] r4 hub, drum shifted dx +0.00 dy +0.15 dz +0.00: turn 30 -> 0 in 0.5 deg: worst overlap 1.5595 mm3 at 0.0
+[1075s] r4 hub, drum shifted dx +0.00 dy +0.15 dz -0.40: turn 30 -> 0 in 0.5 deg: worst overlap 1.5595 mm3 at 0.0
+[1128s] r4 hub, drum shifted dx -0.15 dy -0.15 dz +0.00: turn 30 -> 0 in 0.5 deg: worst overlap 2.1137 mm3 at 0.0
+[1187s] r4 hub, drum shifted dx -0.15 dy -0.15 dz -0.40: turn 30 -> 0 in 0.5 deg: worst overlap 2.1137 mm3 at 0.0
+[1230s] r4 hub, drum shifted dx +0.00 dy +0.00 dz -0.55: turn 30 -> 0 in 0.5 deg: worst overlap 3.3256 mm3 at 30.0
+[1269s] r4 hub, drum shifted dx +0.00 dy +0.00 dz -0.70: turn 30 -> 0 in 0.5 deg: worst overlap 10.6788 mm3 at 30.0
+[1271s] hub moved (0.15, 0, 0), drum at 0 deg: overlap 1.330 mm3
+[1273s] hub moved (-0.15, 0, 0), drum at 0 deg: overlap 1.527 mm3
+[1276s] hub moved (0, 0.15, 0), drum at 0 deg: overlap 1.397 mm3
+[1279s] hub moved (0, -0.15, 0), drum at 0 deg: overlap 1.560 mm3
+[1283s] hub moved (0, 0, 0.15), drum at 15 deg: overlap 0.572 mm3
+[1284s] hub moved (0, 0, 0.15), drum at 29 deg: overlap 3.188 mm3
+[1284s] hub shift test done
+[1284s] done

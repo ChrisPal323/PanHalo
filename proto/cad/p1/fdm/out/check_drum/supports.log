@@ -1,0 +1,22 @@
+bodies 2 [np.float64(36.59), np.float64(23.48)]
+part 36.59 cm3, support 23.48 cm3; support z 0.00..12.80
+totals mm2 over layers: {'contact0': 0.0, 'gap2': 6.8, 'near03': 2.5, 'near025': 1.2, 'sup_on_part': 0.0, 'sup_island': 0.0}
+{'z': 2.1, 'contact0': 0.0, 'ongap': 242.26, 'gap2': 0.09, 'near03': 0.06, 'near025': 0.03, 'overlap': 0.0, 'sup_on_part': 0.0, 'sup_island': 0.0, 'where_contact0': '', 'where_near025': 'r 54.1, 221 deg', 'where_gap2': 'r 55.6, 81 deg', 'where_island': '', 'sup_area': 2599.8, 'sup_pieces': 1}
+{'z': 4.3, 'contact0': 0.0, 'ongap': 30.5, 'gap2': 0.0, 'near03': 0.06, 'near025': 0.03, 'overlap': 0.0, 'sup_on_part': 0.0, 'sup_island': 0.0, 'where_contact0': '', 'where_near025': 'r 54.1, 221 deg', 'where_gap2': 'r 45.5, 90 deg', 'where_island': '', 'sup_area': 2406.7, 'sup_pieces': 2}
+{'z': 5.5, 'contact0': 0.0, 'ongap': 286.6, 'gap2': 0.04, 'near03': 0.06, 'near025': 0.03, 'overlap': 0.0, 'sup_on_part': 0.0, 'sup_island': 0.0, 'where_contact0': '', 'where_near025': 'r 54.1, 221 deg', 'where_gap2': 'r 56.7, 111 deg', 'where_island': '', 'sup_area': 2115.1, 'sup_pieces': 2}
+{'z': 7.9, 'contact0': 0.0, 'ongap': 131.41, 'gap2': 0.0, 'near03': 0.06, 'near025': 0.03, 'overlap': 0.0, 'sup_on_part': 0.0, 'sup_island': 0.0, 'where_contact0': '', 'where_near025': 'r 54.1, 221 deg', 'where_gap2': 'r 40.4, 264 deg', 'where_island': '', 'sup_area': 1949.8, 'sup_pieces': 3}
+{'z': 8.5, 'contact0': 0.0, 'ongap': 45.89, 'gap2': 0.02, 'near03': 0.06, 'near025': 0.03, 'overlap': 0.0, 'sup_on_part': 0.0, 'sup_island': 0.0, 'where_contact0': '', 'where_near025': 'r 54.1, 221 deg', 'where_gap2': 'r 57.8, 50 deg', 'where_island': '', 'sup_area': 1883.9, 'sup_pieces': 4}
+{'z': 9.3, 'contact0': 0.0, 'ongap': 132.53, 'gap2': 0.0, 'near03': 0.06, 'near025': 0.03, 'overlap': 0.0, 'sup_on_part': 0.0, 'sup_island': 0.0, 'where_contact0': '', 'where_near025': 'r 54.1, 221 deg', 'where_gap2': 'r 38.2, 93 deg', 'where_island': '', 'sup_area': 1734.5, 'sup_pieces': 3}
+{'z': 10.1, 'contact0': 0.0, 'ongap': 1065.38, 'gap2': 6.52, 'near03': 0.0, 'near025': 0.0, 'overlap': 0.0, 'sup_on_part': 0.0, 'sup_island': 0.0, 'where_contact0': '', 'where_near025': '', 'where_gap2': 'r 47.7, 96 deg', 'where_island': '', 'sup_area': 636.9, 'sup_pieces': 6}
+{'z': 10.7, 'contact0': 0.0, 'ongap': 480.16, 'gap2': 0.08, 'near03': 0.02, 'near025': 0.0, 'overlap': 0.0, 'sup_on_part': 0.0, 'sup_island': 0.0, 'where_contact0': '', 'where_near025': '', 'where_gap2': 'r 36.6, 82 deg', 'where_island': '', 'sup_area': 156.8, 'sup_pieces': 5}
+{'z': 13.1, 'contact0': 0.0, 'ongap': 68.28, 'gap2': 0.0, 'near03': 0.0, 'near025': 0.0, 'overlap': 0.0, 'sup_on_part': 0.0, 'sup_island': 0.0, 'where_contact0': '', 'where_near025': '', 'where_gap2': 'r 48.8, 312 deg', 'where_island': '', 'sup_area': 0.0, 'sup_pieces': 0}
+support first layer: 2862.7 mm2 in 1 pieces
+z 0.1: support inside r 29: 174.4 mm2
+z 1.1: support inside r 29: 174.4 mm2
+z 2.1: support inside r 29: 174.4 mm2
+z 2.9: support inside r 29: 174.4 mm2
+z 3.1: support inside r 29: 78.5 mm2
+z 3.3: support inside r 29: 78.5 mm2
+z 4.1: support inside r 29: 78.5 mm2
+z 8.1: support inside r 29: 78.5 mm2
+z 11.9: support inside r 29: 78.5 mm2

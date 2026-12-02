@@ -1,0 +1,8 @@
+M-FW01_lower-drum.stl: FAILED  print time 7h 41m 50s, filament 71.1 g; overhang walls 215 mm, bridge lines 1137 mm (longest free stretch 25.7); slicer support wanted: 11202 mm
+  FAULT: bridge: the slicer draws 14 bridge line(s) with more than 15 mm of air under them; the longest free stretch is 25.7 mm at z 10.20, x 2.0, y 54.1 (a ring-shaped ceiling is bridged along the ring: cut it into sectors of 20 degrees or less by walls, or carry it on fins)
+  FAULT: the slicer would add 11202 mm of support filament (z 0.2 to 13.4, x -60 to 59, y -42 to 59 from the part's centre)
+M-F02_pilot-sleeve.stl: ok  print time 20m 13s, filament 4.6 g; overhang walls 0 mm, bridge lines 0 mm (longest free stretch 0.0); slicer support wanted: 0 mm
+M-F01_inlet-guard.stl: ok  print time 18m 7s, filament 2.0 g; overhang walls 0 mm, bridge lines 0 mm (longest free stretch 0.0); slicer support wanted: 0 mm
+M-F04_plunger-plugs.stl: ok  print time 40s, filament 0.0 g; overhang walls 0 mm, bridge lines 0 mm (longest free stretch 0.0); slicer support wanted: 0 mm
+M-F05_screw-caps.stl: ok  print time 21s, filament 0.0 g; overhang walls 0 mm, bridge lines 0 mm (longest free stretch 0.0); slicer support wanted: 0 mm
+slicecheck: 5 file(s), 1 FAILED: M-FW01_lower-drum.stl
