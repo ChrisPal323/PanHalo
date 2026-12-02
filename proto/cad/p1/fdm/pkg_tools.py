@@ -622,7 +622,9 @@ def spanner_rows(sp, z_rest, hub):
          v0, "0 at rest, > 0 lower", v0 <= 1e-3 and v1 > 1e-3)
     blocks = hub.intersect(ring(48.6, 62.0, z_rest + 0.05, 12.0))
     g = min_distance(sp, blocks)
-    _row(rows, "SPN-02", "spanner to the hub's blocks (tongues, posts thickened to r 51.1, lugs) above its underside, outside r 48.6", g, ">= 0.20 (locating)", g >= 0.2 - 1e-3)
+    _row(rows, "SPN-02", "spanner to the hub's blocks (tongues, lug posts, lugs) above its underside, outside r 48.6", g, ">= 0.20 (locating)", g >= 0.2 - 1e-3)
+    ri = min_distance(cq.Edge.makeLine(V(0, 0, 4.0), V(0, 0, 8.0)), hub.intersect(ring(48.6, 62.0, 4.0, 8.0)))
+    _row(rows, "SPN-02r", "hub's blocks from z 4 to 8 (above the flange cone): innermost radius measured (lug posts; ruling 56 moves them out to r 51.40: SPN-02 can only widen)", ri, "info", True)
     worst = 0.0
     for dz in (12.0, 9.0, 7.0, 5.0, 4.0, 3.0, 2.0, 1.0, 0.5, 0.2):
         worst = max(worst, common_volume(sp.translate(V(0, 0, dz)), hub))
@@ -696,21 +698,31 @@ def key_rows(key, nut):
     for dz in (-8.0, -5.0, -3.0, -2.0, -1.0, -0.5, -0.2):
         worst = max(worst, common_volume(key.translate(V(0, 0, dz)), nut))
     _row(rows, "KEY-05", "key pushed up onto the posts from 8 below in 7 steps: overlap (mm3)", worst, "0", worst <= 1e-3)
-    eng = K["top"] - (-12.0)
-    _row(rows, "KEY-06", "posts engaged in the key, key hanging (post end z -12.0 to the key's top face; the key's 0.4 entry chamfer included)", eng, ">= 1.5", eng >= 1.5 - 1e-6)
+    # the post ends measured on the nut solid (follow-up of 2 December: the nut of hubnut's follow-up, posts with a 0.4 foot chamfer)
+    z_end = max(nut.intersect(cylinder(pd / 2 + 0.5, -20.0, -9.0, *polar_xy(r_, a))).BoundingBox().zmin for r_, a in posts)
+    eng = K["top"] - z_end
+    _row(rows, "KEY-06", "posts engaged in the key, key hanging (post end z %.2f measured, highest of six, to the key's top face; chamfers included)" % z_end, eng, ">= 1.5", eng >= 1.5 - 1e-6)
     lift = 0.0
     for _ in range(14):                                                         # key pressed home (ruling 43): how far until it touches the nut
         hi_ = lift + 1.0 / 2 ** _
         if common_volume(key.translate(V(0, 0, hi_)), nut) <= 1e-3:
             lift = hi_
     _row(rows, "KEY-06p", "key pressed home onto the nut (ruling 43): rise until it touches / posts engaged then", "%.2f / %.2f" % (lift, eng + lift), "info", True)
-    # [C-tools-9] the posts' ends as printed: section width at the end and 0.4 up (a 0.4 x 45 foot chamfer would read 4.2 / 5.0)
-    r_, a_ = posts[0]
-    x_, y_ = polar_xy(r_, a_)
-    w0 = nut.intersect(box(x_ - 4, x_ + 4, y_ - 4, y_ + 4, -11.98, -11.94)).BoundingBox()
-    w1 = nut.intersect(box(x_ - 4, x_ + 4, y_ - 4, y_ + 4, -11.62, -11.58)).BoundingBox()
-    _row(rows, "KEY-06c", "nut's post at %.0f deg: plan size at its end (z -11.96) / 0.4 up: the 0.4 foot chamfer is NOT on the posts (hubnut, ruling 46)" % a_,
-         "%.2f / %.2f" % (min(w0.xlen, w0.ylen), min(w1.xlen, w1.ylen)), "info", True)
+    # [C-tools-9, ruling 46] the posts' ends as printed, all six: section at the end (z end + 0.02) and 0.42 up; with the 0.4 x 45 foot
+    # chamfer they read 4.24 / 5.00
+    w0s, w1s = [], []
+    for r_, a_ in posts:
+        x_, y_ = polar_xy(r_, a_)
+        b0 = nut.intersect(box(x_ - 4, x_ + 4, y_ - 4, y_ + 4, z_end + 0.01, z_end + 0.03)).BoundingBox()
+        b1 = nut.intersect(box(x_ - 4, x_ + 4, y_ - 4, y_ + 4, z_end + 0.41, z_end + 0.43)).BoundingBox()
+        w0s.append(min(b0.xlen, b0.ylen))
+        w1s.append(min(b1.xlen, b1.ylen))
+    ok_c = max(w0s) <= pd - 2 * CH + 0.06 + 0.02 and min(w1s) >= pd - 0.02
+    _row(rows, "KEY-06c", "nut's six posts: plan size at the end (z %.2f) / 0.42 up, largest / smallest of six: 0.4 x 45 foot chamfer on the solid (ruling 46)" % (z_end + 0.02),
+         "%.2f / %.2f" % (max(w0s), min(w1s)), "<= 4.30 / 5.00", ok_c)
+    zf = z_end + CH                                                             # full dia 5.0 from here up
+    full_h = (K["top"] - CH) - zf                                               # key's straight hole from its 0.4 entry chamfer down to zf
+    full_p = full_h + lift
     r_p, a_p = posts[0]
     wf = K["r_flat"] - (r_p + K["hole_d"] / 2 + CH)                               # as drawn
     bar = rot(key, -a_p).intersect(box(r_p, r_p + 15.0, -0.02, 0.02, K["top"] - 0.06, K["top"] - 0.02)).BoundingBox()
@@ -726,8 +738,11 @@ def key_rows(key, nut):
     _row(rows, "KEY-08", "tongue 24 x 5.6, %.0f N m by a hand 45 along it (r %.0f, %.0f N), bending at its root; the tongue rises 50 deg in print: across layers (MPa)" % (T / 1000, rg, F),
          s_t, "<= 8 (across layers)", s_t <= 8.0)
     Fp = T / (2 * 58.0)
-    s_b = Fp / (pd * (eng - 0.4))
-    _row(rows, "KEY-09", "%.0f N m on 2 of the 6 posts (play), key hanging: bearing of a post in its hole over %.1f full-size engagement, %.0f N (MPa)" % (T / 1000, eng - 0.4, Fp), s_b, "<= 20", s_b <= 20.0)
+    s_b = Fp / (pd * full_p)
+    _row(rows, "KEY-09", "%.0f N m on 2 of the 6 posts (play), key pressed home: bearing of a post in its straight hole over %.2f of full dia 5.0 (both chamfers off), %.0f N (MPa)" % (T / 1000, full_p, Fp),
+         s_b, "<= 20", s_b <= 20.0)
+    s_bh = Fp / (pd * full_h)
+    _row(rows, "KEY-09h", "the same with the key hanging (not pressed home): %.2f of full dia engaged (MPa)" % full_h, s_bh, "<= 20", s_bh <= 20.0)
     rows.append("key rows: %.0f s" % (time.time() - t0))
     return rows
 

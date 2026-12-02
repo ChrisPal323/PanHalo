@@ -87,3 +87,6 @@
 - 14:36 P-top check: started, reading definition and hand-over; next: rerun pkg_top
 - 14:36 P-hubnut follow-up: full run with the slicer 2 parts 0 FAILED, check rows 0 FAILED, thread rows 0 FAILED; hand-over updated (For the cart package, For the tools package, Follow-up of 2 December)
 - 14:36 P-hubnut follow-up: FINISHED
+- 15:01 P-top check: clean run killed by its 1500 s timeout (exit 124) after writing identical STL/BREP (md5 same), no report; next: printcheck --json on the three STL
+- 15:05 P-tools finish: started; reading check file, lead notes 43-46, hand-over, module; next: findings C-tools-1..10 against the module
+- 15:08 P-tools finish: key rows re-run on the follow-up nut (KEY-06c now a check: posts 4.26 at the end / 5.00 from 0.42 up, all six; KEY-09 on full-dia engagement 1.17 pressed / 0.80 hanging: 7.4 / 10.8 MPa), spanner rows on the 14:21 hub (SPN-02 0.358, SPN-11 12 x R1.00, SPN-10 0.485); next: fit test rows, full run with the slicer
