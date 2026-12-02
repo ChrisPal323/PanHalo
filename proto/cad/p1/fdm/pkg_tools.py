@@ -500,7 +500,7 @@ def spanner_part(hub):
 # A ring on the nut's six posts (dia 5.0 at r 58, from z -12.0 down; hubnut hand-over "For the tools package"), below the dome, with
 # a tongue going down at 50 deg from the ring's edge as r4 (the dome's underside comes down to z -10.6 at r 66, so a flat handle
 # cannot pass under it). Printed upside down: the ring's top face (towards the nut) on the bed, the tongue rising at 50 deg.
-KEY = dict(top=-10.4, t=5.6, r_in=51.0, r_flat=62.0, hole_d=5.4, tongue_w=24.0, tongue_L=60.0, bend=50.0, fillet=3.0)
+KEY = dict(top=-10.4, t=5.6, r_in=51.0, r_flat=62.2, hole_d=5.6, tongue_w=24.0, tongue_L=60.0, bend=50.0, fillet=3.0)
 
 
 def _hn_posts():
@@ -546,7 +546,7 @@ def build_key():
     cuts = []
     for r_, a in posts:
         x, y = polar_xy(r_, a)
-        # hole dia 5.4 (post 5.0 + locating 0.2 a side), 0.4 x 45 at the top face (= the bed face in print, where the posts enter)
+        # hole dia 5.6 (post 5.0 + free 0.3 a side, as the hubnut hand-over says: C-tools-8), 0.4 x 45 at the top face (= the bed face in print, where the posts enter)
         cuts.append(_rev([(0.0, zb - 1.0), (K["hole_d"] / 2, zb - 1.0), (K["hole_d"] / 2, zt - CH), (K["hole_d"] / 2 + CH + 1.0, zt + 1.0), (0.0, zt + 1.0)]).translate(V(x, y, 0)))
     # 0.4 x 45 on the bed edge of the ring's inner bore
     cuts.append(_rev([(K["r_in"] - 1.0, zt + 1.0), (K["r_in"] + CH + 1.0, zt + 1.0), (K["r_in"], zt - CH), (K["r_in"] - 1.0, zt - CH)]))
@@ -559,11 +559,11 @@ def key_part():
     key, ta = build_key()
     pb, ops = place(key, [("x", 180.0)])
     return FdmPart("M-X06b", "nut-key", 1, key, pb, ops, replaces=["M-X06b"],
-                   differs="PLA 5.6 thick instead of 2.0 stainless with one bend: a ring r 51.0 to 62.0 on the printed nut's six dia 5.0 posts (holes dia 5.4, "
-                           "r4 3.6 on dia 3.0 posts), top face 0.3 or more under the nut's roof, 1.6 of each post engaged; the tongue 24 wide (r4 20) x 60, "
-                           "50 deg down as r4, but printed solid in one piece (no bend).",
-                   notes="Printed upside down (ring face on the bed, tongue rising at 50 deg). Push it up onto the six posts from below; the tongue points away "
-                         "from the dome."), ta
+                   differs="PLA 5.6 thick instead of 2.0 stainless with one bend: a ring r 51.0 to 62.2 on the printed nut's six dia 5.0 posts (holes dia 5.6, "
+                           "free class as the hubnut hand-over; r4 3.6 on dia 3.0 posts), top face 0.3 or more under the nut's roof, 1.6 of each post engaged; "
+                           "the tongue 24 wide (r4 20) x 60, 50 deg from the ring as r4, but printed solid in one piece (no bend).",
+                   notes="Printed upside down (ring face on the bed, tongue rising at 50 deg). In use (ruling 43) the lower lid lies upside down on the spanner: "
+                         "put the key on the nut's six posts from above, tongue pointing up and away from the dome, keep it pressed down with the hand and turn."), ta
 
 
 # ================================================================================================ spanner and key rows
@@ -657,7 +657,7 @@ def key_rows(key, nut):
     v = common_volume(key, nut)
     _row(rows, "KEY-01", "key on the printed nut's posts (top face z %.1f): overlap (mm3)" % K["top"], v, "0", v <= 1e-3)
     gp = min_distance(key, nut.intersect(near))
-    _row(rows, "KEY-02", "post dia %.1f in the key's hole dia %.1f: gap measured" % (pd, K["hole_d"]), gp, ">= 0.20 (locating)", gp >= 0.2 - 2e-3)
+    _row(rows, "KEY-02", "post dia %.1f in the key's hole dia %.1f: gap measured" % (pd, K["hole_d"]), gp, ">= 0.30 (free, hubnut hand-over 5.6)", gp >= 0.3 - 2e-3)
     gr = min_distance(key, nut.cut(near))
     _row(rows, "KEY-03", "key to the rest of the nut (roof, lip, spokes, lumps)", gr, ">= 0.30", gr >= 0.3 - 1e-3)
     dome = _brep("M-D01_dome")
@@ -671,19 +671,37 @@ def key_rows(key, nut):
         worst = max(worst, common_volume(key.translate(V(0, 0, dz)), nut))
     _row(rows, "KEY-05", "key pushed up onto the posts from 8 below in 7 steps: overlap (mm3)", worst, "0", worst <= 1e-3)
     eng = K["top"] - (-12.0)
-    _row(rows, "KEY-06", "posts engaged in the key (post end z -12.0 to the key's top face; the post's 0.4 foot chamfer included)", eng, ">= 1.5", eng >= 1.5 - 1e-6)
+    _row(rows, "KEY-06", "posts engaged in the key, key hanging (post end z -12.0 to the key's top face; the key's 0.4 entry chamfer included)", eng, ">= 1.5", eng >= 1.5 - 1e-6)
+    lift = 0.0
+    for _ in range(14):                                                         # key pressed home (ruling 43): how far until it touches the nut
+        hi_ = lift + 1.0 / 2 ** _
+        if common_volume(key.translate(V(0, 0, hi_)), nut) <= 1e-3:
+            lift = hi_
+    _row(rows, "KEY-06p", "key pressed home onto the nut (ruling 43): rise until it touches / posts engaged then", "%.2f / %.2f" % (lift, eng + lift), "info", True)
+    # [C-tools-9] the posts' ends as printed: section width at the end and 0.4 up (a 0.4 x 45 foot chamfer would read 4.2 / 5.0)
+    r_, a_ = posts[0]
+    x_, y_ = polar_xy(r_, a_)
+    w0 = nut.intersect(box(x_ - 4, x_ + 4, y_ - 4, y_ + 4, -11.98, -11.94)).BoundingBox()
+    w1 = nut.intersect(box(x_ - 4, x_ + 4, y_ - 4, y_ + 4, -11.62, -11.58)).BoundingBox()
+    _row(rows, "KEY-06c", "nut's post at %.0f deg: plan size at its end (z -11.96) / 0.4 up: the 0.4 foot chamfer is NOT on the posts (hubnut, ruling 46)" % a_,
+         "%.2f / %.2f" % (min(w0.xlen, w0.ylen), min(w1.xlen, w1.ylen)), "info", True)
+    r_p, a_p = posts[0]
+    wf = K["r_flat"] - (r_p + K["hole_d"] / 2 + CH)                               # as drawn
+    bar = rot(key, -a_p).intersect(box(r_p, r_p + 15.0, -0.02, 0.02, K["top"] - 0.06, K["top"] - 0.02)).BoundingBox()
+    wm = bar.xlen                                                               # measured on the solid, 0.04 under the face
+    _row(rows, "KEY-10", "wall outside a post hole at the key's top face, hole's 0.4 entry chamfer included: measured 0.04 under the face (drawn %.2f)" % wf, wm, ">= 0.90 (2.3)", wm >= 0.9 - 1e-3)
     pl = _play(key, nut.intersect(near))
     _row(rows, "KEY-07", "key turned on the posts until a hole meets a post: counter-clockwise / clockwise (deg)", "%.2f / %.2f" % tuple(pl), "info", True)
-    T = 3000.0
+    T = TQ
     Lg = 45.0
     rg = K["r_flat"] + Lg * cos(radians(K["bend"]))
     F = T / rg
     s_t = F * Lg / (K["t"] * K["tongue_w"] ** 2 / 6.0)
-    _row(rows, "KEY-08", "tongue 24 x 5.6, 3 N m by a hand 45 along it (r %.0f, %.0f N), bending at its root; the tongue rises 50 deg in print: across layers (MPa)" % (rg, F),
+    _row(rows, "KEY-08", "tongue 24 x 5.6, %.0f N m by a hand 45 along it (r %.0f, %.0f N), bending at its root; the tongue rises 50 deg in print: across layers (MPa)" % (T / 1000, rg, F),
          s_t, "<= 8 (across layers)", s_t <= 8.0)
     Fp = T / (2 * 58.0)
     s_b = Fp / (pd * (eng - 0.4))
-    _row(rows, "KEY-09", "3 N m on 2 of the 6 posts (play): bearing of a post in its hole over %.1f full-size engagement, %.0f N (MPa)" % (eng - 0.4, Fp), s_b, "<= 20", s_b <= 20.0)
+    _row(rows, "KEY-09", "%.0f N m on 2 of the 6 posts (play), key hanging: bearing of a post in its hole over %.1f full-size engagement, %.0f N (MPa)" % (T / 1000, eng - 0.4, Fp), s_b, "<= 20", s_b <= 20.0)
     rows.append("key rows: %.0f s" % (time.time() - t0))
     return rows
 
