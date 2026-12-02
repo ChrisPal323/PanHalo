@@ -25,3 +25,6 @@
 - 06:48 P-head check: started, reading definition and hand-over
 - 06:51 P-rim check: check written (0 BLOCKER, 7 MAJOR, 4 MINOR) in CHECK_rim.md; committing
 - 06:52 P-rim check: FINISHED
+- 06:52 P-rim correct: started, reading CHECK_rim.md and LEAD_NOTES.md
+- 07:23 P-head check: rerun 0 FAILED reproduced, printcheck, supports, fits and path measured; writing CHECK_head.md
+- 07:30 P-head check: CHECK_head.md written (0 BLOCKER, 7 MAJOR, 8 MINOR); P-head check: FINISHED

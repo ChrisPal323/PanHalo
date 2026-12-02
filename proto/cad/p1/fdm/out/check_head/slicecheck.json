@@ -1,0 +1,99 @@
+[
+ {
+  "file": "M-G01_head-base.stl",
+  "faults": [
+   "the slicer would add 541 mm of support filament (z 0.2 to 14.6, x -38 to 37, y -39 to 44 from the part's centre)"
+  ],
+  "time": "1h 38m 22s",
+  "minutes": 98,
+  "filament_g": 15.32,
+  "overhang_mm": 16.5,
+  "bridge_mm": 37.5,
+  "bridge_line_max": 0.0,
+  "bridge_line_at": null,
+  "slicer_support_mm": 541.3,
+  "support_where": {
+   "z": [
+    0.2,
+    14.6
+   ],
+   "x": [
+    -38.5,
+    36.7
+   ],
+   "y": [
+    -39.1,
+    43.9
+   ]
+  },
+  "ok": false
+ },
+ {
+  "file": "M-G02_head-cap.stl",
+  "faults": [
+   "the slicer would add 1662 mm of support filament (z 0.2 to 13.4, x -44 to 44, y -44 to 44 from the part's centre)"
+  ],
+  "time": "1h 13m 42s",
+  "minutes": 74,
+  "filament_g": 12.06,
+  "overhang_mm": 9.9,
+  "bridge_mm": 0.0,
+  "bridge_line_max": 0.0,
+  "bridge_line_at": null,
+  "slicer_support_mm": 1662.3,
+  "support_where": {
+   "z": [
+    0.2,
+    13.4
+   ],
+   "x": [
+    -43.9,
+    43.9
+   ],
+   "y": [
+    -43.9,
+    43.9
+   ]
+  },
+  "ok": false
+ },
+ {
+  "file": "M-G06_light-tray.stl",
+  "faults": [],
+  "time": "23m 25s",
+  "minutes": 23,
+  "filament_g": 3.59,
+  "overhang_mm": 0.0,
+  "bridge_mm": 0.0,
+  "bridge_line_max": 0.0,
+  "bridge_line_at": null,
+  "slicer_support_mm": 0,
+  "ok": true
+ },
+ {
+  "file": "M-G05_spreader-plate.stl",
+  "faults": [],
+  "time": "11m 14s",
+  "minutes": 11,
+  "filament_g": 2.7,
+  "overhang_mm": 0.0,
+  "bridge_mm": 0.0,
+  "bridge_line_max": 0.0,
+  "bridge_line_at": null,
+  "slicer_support_mm": 0,
+  "ok": true
+ },
+ {
+  "file": "M-G03_button.stl",
+  "faults": [],
+  "time": "1m 59s",
+  "minutes": 2,
+  "filament_g": 0.43,
+  "overhang_mm": 0.0,
+  "bridge_mm": 0.0,
+  "bridge_line_max": 0.0,
+  "bridge_line_at": null,
+  "slicer_support_mm": 0,
+  "ok": true
+ }
+]

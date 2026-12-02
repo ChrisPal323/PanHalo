@@ -1,0 +1,120 @@
+{
+ "groups_deg": [
+  0.0,
+  180.0,
+  270.0
+ ],
+ "r4 head parts": [
+  "button",
+  "collar-screws",
+  "floor-spacer",
+  "floor-washers",
+  "head-base",
+  "head-cap",
+  "head-silicone-ring",
+  "latch-bolt",
+  "light-tray",
+  "pack",
+  "post-inserts",
+  "sponge-disc",
+  "spreader-plate",
+  "tray-screws",
+  "usb-cover",
+  "window-segments"
+ ],
+ "board bbox z": [
+  46.2,
+  53.4
+ ],
+ "drum top bbox z": [
+  17.0,
+  37.0
+ ],
+ "puck_top parts": [
+  [
+   "M-T01",
+   "drum-top"
+  ],
+  [
+   "BP-70",
+   "column-inserts"
+  ],
+  [
+   "BP-70",
+   "collar-inserts"
+  ],
+  [
+   "BP-42",
+   "pilaster-pads"
+  ]
+ ],
+ "package overlaps > 0.001 mm3": {
+  "base/cap": 1.042,
+  "base/bolt": 19.233,
+  "cap/plug": 0.163,
+  "cap/seg1": 0.291,
+  "cap/seg2": 0.291,
+  "cap/seg3": 0.291
+ },
+ "overlaps with r4 neighbours > 0.001 mm3": {
+  "base/post_inserts": 26.389,
+  "tray/board": 0.091
+ },
+ "distances to neighbours": {
+  "base/collar_screws": 0.03,
+  "base/post_inserts": 0.0,
+  "base/tray_screws": 0.65,
+  "base/pack": 0.26,
+  "base/drum_top": 0.0,
+  "plate/collar_screws": 5.756,
+  "plate/post_inserts": 9.19,
+  "plate/tray_screws": 10.064,
+  "plate/pack": 0.06,
+  "plate/drum_top": 1.5,
+  "tray/collar_screws": 7.57,
+  "tray/post_inserts": 1.03,
+  "tray/tray_screws": 0.0,
+  "tray/pack": 1.87,
+  "tray/drum_top": 14.93,
+  "cap/collar_screws": 3.244,
+  "cap/post_inserts": 0.919,
+  "cap/tray_screws": 0.45,
+  "cap/pack": 0.82,
+  "cap/drum_top": 3.701,
+  "button/collar_screws": 18.77,
+  "button/post_inserts": 21.181,
+  "button/tray_screws": 20.841,
+  "button/pack": 3.54,
+  "button/drum_top": 21.805,
+  "bolt/collar_screws": 25.989,
+  "bolt/post_inserts": 21.991,
+  "bolt/tray_screws": 22.053,
+  "bolt/pack": 12.416,
+  "bolt/drum_top": 1.6
+ },
+ "posts zone: printed-r4 / r4-printed (mm3)": [
+  51.965,
+  0.0
+ ],
+ "cap outside r>39.9: printed-r4 / r4-printed (mm3)": [
+  1.101,
+  0.0
+ ],
+ "cap top z>54: printed-r4 / r4-printed (mm3)": [
+  21.809,
+  0.0
+ ],
+ "base keys r>37.41 z 41-49.5: printed-r4 / r4-printed (mm3)": [
+  0.008,
+  3.756
+ ],
+ "tongue foot z 37.0-37.3: volume (mm3)": 8.77,
+ "drum top under the tongue's foot (shifted 0.3 down) common (mm3) / foot alone": [
+  2.959,
+  8.77
+ ],
+ "tongue foot moved 0.0 in +x (bolt pushed): drum top under it (mm3)": 2.959,
+ "tongue foot moved 1.0 in +x (bolt pushed): drum top under it (mm3)": 0.0,
+ "tongue foot moved 2.0 in +x (bolt pushed): drum top under it (mm3)": 0.0,
+ "tongue foot to drum top distance": 0.0
+}
