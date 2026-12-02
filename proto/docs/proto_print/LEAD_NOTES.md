@@ -8,3 +8,10 @@ Read this file when you start and again before each commit: rulings made while y
 4. One python job at a time, always as `bash -c "ulimit -v 4500000; timeout <seconds> python3 ..."` from `proto/cad/p1`. Never run `checks.py`, `export.py`, the whole `assembly.build()`, a ray test or a sweep of the whole lid: the lead does the whole-lid work.
 5. While you iterate on a part, call `run_package(..., slicer=False)` (seconds); the last run of the package is with the slicer.
 6. A fastener or insert that is not on BUILD.md's buy list needs the lead's yes: write the question into your hand-over and go on with the nearest listed one.
+
+## Rulings, 2 December, 06:00 (after the rim package's hand-over)
+
+7. **Self-cut holes in thin bosses.** Where the wall round a self-cut M3 hole is under three walls (1.35), the hole is dia 2.8 (not 2.7) and the hand-over's assembly text says "until the head sits, then one eighth of a turn". This applies to the top ring's 12 bosses (wall 1.20 accepted, engaged length 5.2 accepted: RIM-P15 becomes a pass with these numbers) and to any other boss of that kind in any package.
+8. **The dome's print time (27.6 h with its web) is accepted.** Because one failed dome costs a day, the rim package adds a small proof piece, printed before the dome: a 30 degree slice of the dome from the foot to the hole WITH its part of the web (file M-D01_dome-test-slice, about one hour of printing, est.), so that the founder sees the stair, the web and how it pulls out before he starts the long print. It is listed in the hand-over's assembly text ("print this slice first; the web must pull out by hand and the underside must be clean enough").
+9. The rim package's concentric rings on shelves (instead of radial fins) and the stair on the dome's underside are accepted in principle; the independent check looks at them hard (removal, bridges of the shelves, the stair's treads).
+10. Wherever a hand-over says "tighten until ...", it gives a feel a person can judge (head seated plus a fraction of a turn), never a torque alone.
