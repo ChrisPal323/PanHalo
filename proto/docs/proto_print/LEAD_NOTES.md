@@ -168,3 +168,4 @@ Read this file when you start and again before each commit: rulings made while y
 ## Rulings, 2 December, 22:45 (after the follow-ups on the audits)
 
 88. **Accepted as delivered:** the dome at 32.1 h and 410 g with its web tied by radial ribs (web 98.35 cm3; ruling 8's 27.6 h is superseded; the test slice 177 min); the fit test at 1 h 11 min for the three pieces on one plate; the latch tongue with all 0.15 of fat on its bolt side (preload 0.50, strain pushed 0.858 %); the head cap's four pocket combs at 0.288 in plan (the tool's limit is 0.25). The dome's and the slice's web pieces are taken out by "twist a little along the ring, then pull straight out along the axis; do not rock".
+89. **Ball plungers (drum follow-up's question):** set "a quarter turn at a time until the knock is gone, then stop". Never "until it turns hard": the plunger sits in a thread it cut in PLA. If the twist is stiff, back each plunger out a quarter turn.
