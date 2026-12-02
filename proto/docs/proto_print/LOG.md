@@ -118,3 +118,4 @@
 - 19:40 P-top follow-up: FINISHED (wheel: six bell ribs replaced by three spring tongues, ruling 66; wheel run with the slicer ok, package 4 parts 0 FAILED, 50 rows 0 FAILED; hand-over lines 3 and 6, motor overlap 0.82 mm3 declared)
 - 19:43 P-top follow-up 2: started, ruling 69 (wheel cup back to plain bore)
 - 19:48 P-cart follow-up: basket R0.5 at the arm roots (ruling 62; BSK-09, BSK-10 0.85 % pushed on, 0.10 % at rest, est.); grid text per ruling 70; slicer run of M-K01 and M-C11 with --keep: table 5 parts 0 FAILED; --checksonly 49 rows 0 FAILED; hand-over updated
+- 19:48 P-cart follow-up: FINISHED
