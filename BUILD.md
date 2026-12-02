@@ -61,8 +61,7 @@ For one unit, with the materials for three filter cartridges.
 
 | # | Part | Buy | Link | Price USD |
 |---|---|---|---|---|
-| 1b | Motor four-pack 2004 Plus 1800KV (instead of #1) | 1 four-pack | [Amazon](https://www.amazon.com/dp/B0D266RKY6) | 38 |
-| 8 | Washer M2 (only with the four-pack motor) | 1 pack of 100 | [McMaster-Carr](https://www.mcmaster.com/98689A110/) | 5 |
+| 1b | Motor four-pack 2004 Plus 1800KV (cheaper, but a different, shorter motor: not checked to fit) | 1 four-pack | [Amazon](https://www.amazon.com/dp/B0D266RKY6) | 38 |
 | 18b | Filter paper sample, Fibertex (free) | 1 sample request | [Fibertex](https://fibertex.com/sites/fibertex.com/files/2025-03/E-flow_HVAC%20filter%20media_0225_high.pdf) | 0 |
 | 30 | White PETG filament (only to print jigs yourself) | 1 spool | [Staples](https://www.staples.com/polymaker-petg-filament-1-75mm-1kg-white-pb05002/product_24795083) | 19 |
 | 31 | Soldering iron 40 W (only if you have none) | 1 | [Zoro](https://zoro.com/weller-corded-soldering-iron-kit-40-w-sp40nkus/i/G205297837) | 30 |
@@ -132,13 +131,13 @@ Order them with the parts, or print the plastic ones on any 3D printer.
 | Jig 5 | Template E (M-X03E) | 1 | Sheet cutting (laser) | Aluminum 5052-H32, 0.063 in, as cut, deburred | [P1_M-X03E_template-E_r2.step](proto/cad/p1/out/step/P1_M-X03E_template-E_r2.step), [dxf](proto/cad/p1/drawings/P1_M-X03E_template-E_r2.dxf) | - | **JIG**: cuts the basket mesh |
 | Jig 6 | Hub spanner (M-X06a) | 1 | Sheet cutting (laser) | Stainless 304, 0.075 in, as cut, deburred | [P1_M-X06a_hub-spanner_r4.step](proto/cad/p1/out/step/P1_M-X06a_hub-spanner_r4.step), [dxf](proto/cad/p1/drawings/P1_M-X06a_hub-spanner_r4.dxf) | - | **JIG**: holds the hub |
 | Jig 7 | Nut key (M-X06b) | 1 | Sheet metal: laser cut + 1 bend | Stainless 304, 0.075 in, as cut, deburred | [P1_M-X06b_nut-key_r2.step](proto/cad/p1/out/step/P1_M-X06b_nut-key_r2.step), [dxf](proto/cad/p1/drawings/P1_M-X06b_nut-key_r2.dxf) | - | **JIG**: turns the clamp nut |
-| Jig 8 | Pleating press, bottom comb (M-X02a) | 1 | 3D printing: HP Multi Jet Fusion | Nylon 12 (PA 12), dyed black | [P1_M-X02a_press-female_r2.step](proto/cad/p1/out/step/P1_M-X02a_press-female_r2.step) | - | **JIG**: folds the filter paper |
-| Jig 9 | Pleating press, top comb (M-X02b) | 1 | 3D printing: HP Multi Jet Fusion | Nylon 12 (PA 12), dyed black | [P1_M-X02b_press-male_r2.step](proto/cad/p1/out/step/P1_M-X02b_press-male_r2.step) | - | **JIG**: folds the filter paper |
-| Jig 10 | Holding comb (M-X02c) | 1 | 3D printing: HP Multi Jet Fusion | Nylon 12 (PA 12), dyed black | [P1_M-X02c_press-holding-comb_r4.step](proto/cad/p1/out/step/P1_M-X02c_press-holding-comb_r4.step) | - | **JIG**: holds the filter while sealing |
+| Jig 8 | Pleating press, bottom comb (M-X02a) | 1 | 3D printing: HP Multi Jet Fusion | Nylon 12 (PA 12), grey (no dye needed) | [P1_M-X02a_press-female_r2.step](proto/cad/p1/out/step/P1_M-X02a_press-female_r2.step) | - | **JIG**: folds the filter paper |
+| Jig 9 | Pleating press, top comb (M-X02b) | 1 | 3D printing: HP Multi Jet Fusion | Nylon 12 (PA 12), grey (no dye needed) | [P1_M-X02b_press-male_r2.step](proto/cad/p1/out/step/P1_M-X02b_press-male_r2.step) | - | **JIG**: folds the filter paper |
+| Jig 10 | Holding comb (M-X02c) | 1 | 3D printing: HP Multi Jet Fusion | Nylon 12 (PA 12), grey (no dye needed) | [P1_M-X02c_press-holding-comb_r4.step](proto/cad/p1/out/step/P1_M-X02c_press-holding-comb_r4.step) | - | **JIG**: holds the filter while sealing |
 | Jig 11 | Disc guide (M-X01) | 1 | 3D printing, any process (or print it yourself) | any rigid plastic, any colour | [P1_M-X01_disc-guide_r4.step](proto/cad/p1/out/step/P1_M-X01_disc-guide_r4.step) | - | **JIG**: guide to cut the filter disc |
 | Jig 12 | Lip template (M-X08) | 1 | 3D printing, any process (or print it yourself) | any rigid plastic, any colour | [P1_M-X08_lip-template_r4.step](proto/cad/p1/out/step/P1_M-X08_lip-template_r4.step) | - | **JIG**: guide to cut the filter lip |
 | Jig 13 | Potting stand (M-X09) | 1 | 3D printing, any process (or print it yourself) | any rigid plastic, any colour | [P1_M-X09_potting-stand_r4.step](proto/cad/p1/out/step/P1_M-X09_potting-stand_r4.step) | - | **JIG**: stand for sealing the filter |
-| Jig 14 | Practice block (M-X10) | 2 | 3D printing: HP Multi Jet Fusion | Nylon 12 (PA 12), dyed black | [P1_M-X10_practice-block_r4.step](proto/cad/p1/out/step/P1_M-X10_practice-block_r4.step) | - | **JIG**: practice inserts (both used up) |
+| Jig 14 | Practice block (M-X10) | 2 | 3D printing: HP Multi Jet Fusion | Nylon 12 (PA 12), grey (no dye needed) | [P1_M-X10_practice-block_r4.step](proto/cad/p1/out/step/P1_M-X10_practice-block_r4.step) | - | **JIG**: practice inserts (both used up) |
 
 **Total, custom parts: from your quote: ____**
 
@@ -226,7 +225,6 @@ Start the filter cartridges first (below): they need about 4 days of waiting.
 49. Fan wheel (M-FW02) onto the fan hub cup (M-FW03), pins in the notches; fan clamp ring (M-FW05) on top. Three M2 x 4 screws (#6b) with a drop of thread glue (#27), 1.3 mm key.
 50. Cup and wheel onto the motor (#1), shaft into the bore. Two M2 x 3 screws (#6c) from below through the wheel's eye, 1.3 mm key. Check: the wheel spins true.
 51. Motor into the motor hat (M-T02): a smear of thermal paste (#26) on the motor's base, leads through the slot. Four M2 x 4 screws with thread glue: each goes flush; one that stops early is too long, do not force it.
-- Four-pack motor (#1b) instead: use it only if its shaft end is 1.5 mm thick, the bell has two M2 holes 5 mm apart, and the base four M2 holes on a 12 mm square. Then put 1 mm of M2 washers (#8) under its base; it needs M2 x 5 screws there (not on the list).
 52. Four sponge pads about 5 x 6 mm, cut from the 3.2 mm sponge (#13), onto the drum top's four pillars inside.
 53. Drum top (M-T01) upside down on a mug. Press the hat into the opening from below, notch on the key, until flush. Check: the wheel turns by hand without a sound.
 54. A 30 mm disc of thermal pad (#25) on the hat, cut open over the lead slot. Fan board (M-E02) over the neck, motor leads up through its slot, onto the three posts: three M3 x 5 screws (#5d) with washers (#5e), 2.0 mm key.
@@ -260,12 +258,12 @@ Start the filter cartridges first (below): they need about 4 days of waiting.
 
 ### First fitting
 
-78. Hold the upper lid by the head. Set it down on the lower lid with the word LOCK a little to the right of centre (about two finger-widths at the drum's edge), let it drop (if it stays high, turn it slowly clockwise until it drops), then turn it clockwise until LOCK faces the cook and it clicks.
+78. Hold the upper lid by the head. Set it down on the lower lid with the word LOCK a little to the right of centre (about 30 degrees: two finger-widths at the drum's edge), let it drop (if it stays high, turn it slowly clockwise until it drops), then turn it clockwise until LOCK faces the cook and it clicks.
 79. Check: it drops in at one place only; locked, pressing the drum's edge and pushing the head sideways gives no knock; lifted by the head and shaken, nothing moves.
 80. Twist it off and on five times; if it is too stiff, a drop of grease under each of the hub's three blocks. Check: no screw head shows anywhere.
 81. First power-on only once the firmware exists (it is not written yet). Then: USB cover out, a 5 V USB-C charger in: the light segments fill one after another.
 82. Unplug. Hold the button 0.6 s: the fan starts. Upper lid off and upside down, at Low: seen from below the wheel turns clockwise. If not, change the direction in the firmware.
-83. Heat test, once: the fourth cartridge in the lower lid instead, basket on, 1 hour at 110 C in the oven. Out with oven gloves; upper lid on, on a cold pan, fan on Low, a lit incense stick under the basket for 30 seconds.
+83. Heat test, once: the fourth cartridge (made with the carbon pad #19, so that three honeycomb discs and one spare are left) in the lower lid instead, basket on, 1 hour at 110 C in the oven. Out with oven gloves; upper lid on, on a cold pan, fan on Low, a lit incense stick under the basket for 30 seconds.
 84. Lift the upper lid; torch down the chimney: no smoke trail, no brown line. If there is, do not use the other three cartridges.
 
 ### Using it

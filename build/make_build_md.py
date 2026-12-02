@@ -59,7 +59,7 @@ def link(text, path):
 # Section 1: parts to buy
 # ---------------------------------------------------------------------------------------------------------------------
 SHORT_BUY = {   # purchase-list line -> a short plain name (the list's own text is a long specification)
-    "1": "Fan motor, FlyFishRC Flash 2004 1800KV", "1b": "Motor four-pack 2004 Plus 1800KV (instead of #1)",
+    "1": "Fan motor, FlyFishRC Flash 2004 1800KV", "1b": "Motor four-pack 2004 Plus 1800KV (cheaper, but a different, shorter motor: not checked to fit)",
     "2": "Battery pack, Jauch 3.7 V 1.9 Ah", "3": "Six-wire board cable, Molex 15134-0601",
     "3b": "Five-way plug, Molex 15134-0501", "4": "Silicone wire 22 AWG, red and black",
     "5a": "Screw M3 x 8, flat head (rim)", "5b": "Screw M3 x 8, low head (drum)", "5c": "Screw M3 x 8, socket head (head)",
@@ -81,9 +81,9 @@ SHORT_BUY = {   # purchase-list line -> a short plain name (the list's own text 
 }
 # Lines set aside by brief 10.54 item 2 (nothing on the product is printed at home any more). The check below adds them
 # back so that the purchase list's own total is still proven.
-SET_ASIDE = {"29": "not needed: the button and USB cover are now ordered (brief 10.54 item 2)"}
-TO_OPTIONAL = {"30": "only to print the jigs yourself (brief 10.54 item 2)",
-               "8": "only with the four-pack motor (line 1b), which is itself an option"}
+SET_ASIDE = {"29": "not needed: the button and USB cover are now ordered (brief 10.54 item 2)",
+             "8": "only needed with the four-pack motor, which BUILD.md does not build with (brief 10.57 item 2)"}
+TO_OPTIONAL = {"30": "only to print the jigs yourself (brief 10.54 item 2)"}
 SUPPLIER = {"pyrodrone.com": "Pyrodrone", "amazon.com": "Amazon", "digikey.com": "DigiKey", "mcmaster.com": "McMaster-Carr",
             "accu-components.com": "Accu", "aspenfasteners.com": "Aspen Fasteners", "zoro.com": "Zoro", "twpinc.com": "TWP",
             "staples.com": "Staples", "fibertex.com": "Fibertex", "klcintl.com": "KLC International",
@@ -371,6 +371,7 @@ def section_custom():
         else:
             how = how_made(r)
             mat = "%s, %s" % (pick(MATERIAL, r["xometry_material"], "material", pn), pick(FINISH, r["xometry_finish"], "finish", pn))
+            mat = mat.replace("dyed black", "grey (no dye needed)")
         j += 1
         J.append("| Jig %d | %s | %d | %s | %s | %s | - | **JIG**: %s |" % (j, name_of(pn), qty, how, mat, files_cell(pn, name, "2_jigs"),
                                                                        JIG_NOTE.get(pn, "assembly aid")))

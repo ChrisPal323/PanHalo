@@ -85,7 +85,6 @@ Start the filter cartridges first (below): they need about 4 days of waiting.
 + Fan wheel (M-FW02) onto the fan hub cup (M-FW03), pins in the notches; fan clamp ring (M-FW05) on top. Three M2 x 4 screws (#6b) with a drop of thread glue (#27), 1.3 mm key.
 + Cup and wheel onto the motor (#1), shaft into the bore. Two M2 x 3 screws (#6c) from below through the wheel's eye, 1.3 mm key. Check: the wheel spins true.
 + Motor into the motor hat (M-T02): a smear of thermal paste (#26) on the motor's base, leads through the slot. Four M2 x 4 screws with thread glue: each goes flush; one that stops early is too long, do not force it.
-- Four-pack motor (#1b) instead: use it only if its shaft end is 1.5 mm thick, the bell has two M2 holes 5 mm apart, and the base four M2 holes on a 12 mm square. Then put 1 mm of M2 washers (#8) under its base; it needs M2 x 5 screws there (not on the list).
 + Four sponge pads about 5 x 6 mm, cut from the 3.2 mm sponge (#13), onto the drum top's four pillars inside.
 + Drum top (M-T01) upside down on a mug. Press the hat into the opening from below, notch on the key, until flush. Check: the wheel turns by hand without a sound.
 + A 30 mm disc of thermal pad (#25) on the hat, cut open over the lead slot. Fan board (M-E02) over the neck, motor leads up through its slot, onto the three posts: three M3 x 5 screws (#5d) with washers (#5e), 2.0 mm key.
@@ -119,12 +118,12 @@ Start the filter cartridges first (below): they need about 4 days of waiting.
 
 ### First fitting
 
-+ Hold the upper lid by the head. Set it down on the lower lid with the word LOCK a little to the right of centre (about two finger-widths at the drum's edge), let it drop (if it stays high, turn it slowly clockwise until it drops), then turn it clockwise until LOCK faces the cook and it clicks.
++ Hold the upper lid by the head. Set it down on the lower lid with the word LOCK a little to the right of centre (about 30 degrees: two finger-widths at the drum's edge), let it drop (if it stays high, turn it slowly clockwise until it drops), then turn it clockwise until LOCK faces the cook and it clicks.
 + Check: it drops in at one place only; locked, pressing the drum's edge and pushing the head sideways gives no knock; lifted by the head and shaken, nothing moves.
 + Twist it off and on five times; if it is too stiff, a drop of grease under each of the hub's three blocks. Check: no screw head shows anywhere.
 + First power-on only once the firmware exists (it is not written yet). Then: USB cover out, a 5 V USB-C charger in: the light segments fill one after another.
 + Unplug. Hold the button 0.6 s: the fan starts. Upper lid off and upside down, at Low: seen from below the wheel turns clockwise. If not, change the direction in the firmware.
-+ Heat test, once: the fourth cartridge in the lower lid instead, basket on, 1 hour at 110 C in the oven. Out with oven gloves; upper lid on, on a cold pan, fan on Low, a lit incense stick under the basket for 30 seconds.
++ Heat test, once: the fourth cartridge (made with the carbon pad #19, so that three honeycomb discs and one spare are left) in the lower lid instead, basket on, 1 hour at 110 C in the oven. Out with oven gloves; upper lid on, on a cold pan, fan on Low, a lit incense stick under the basket for 30 seconds.
 + Lift the upper lid; torch down the chimney: no smoke trail, no brown line. If there is, do not use the other three cartridges.
 
 ### Using it

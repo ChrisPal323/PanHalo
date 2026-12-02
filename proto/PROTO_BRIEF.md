@@ -790,3 +790,14 @@ The light tray and window segments are redrawn for laser-sintered white nylon (s
 3. **The cap plate under a 30 N press (HEAD-M14):** no contact at nominal sizes (0.03 mm to spare over transistor Q10, est.); at unfavourable sizes the plate may touch that part's top lightly. Accepted for P1; the pads stay 0.30 mm under the plate; the row's limit becomes "0 or more at nominal sizes". The reserve aluminium disc of 10.31 item 5 stays on record.
 4. Accepted with a question to the supplier: the button's centre 0.55 mm (the supplier's smallest feature is 0.51 mm) and the tray's 0.46 mm rim beside each countersink.
 5. The light's tuning is now a second order of the two white parts, not a ten-minute home print: the first build shows what the band looks like (est. 2.0 to 2.5 to 1). White sintered nylon's light figures are UNCONFIRMED.
+
+### 10.57 BUILD.md: the lead's rulings on its independent check `docs/r4/BUILD_CHECK.md` (2 December)
+
+The check found ten faults in the first version (among them: one jig number that also named a board socket, a practice plunger that was never taken out again, a packing material that nobody buys) and corrected all of them in the file's source. Rulings on what it left:
+
+1. The battery is packed, if loose, with strips of the 0.8 mm silicone sponge already bought.
+2. **BUILD.md builds with ONE motor, the FlyFishRC Flash 2004.** The four-pack stays as one optional line that says it is a different, shorter motor that has not been checked to fit; its extra screws, washers and checks are not in BUILD.md (they are in the engineers' guide).
+3. Jigs made by Multi Jet Fusion are ordered grey (no dye).
+4. The heat-test cartridge is made with the stop-gap carbon pad, so that three honeycomb discs and one spare are left.
+5. The set-down text is "about 30 degrees: two finger-widths at the drum's edge" (the earlier "three finger widths" was measured at a smaller radius).
+6. The boards' row names the board house whose part numbers the linked parts list uses (JLCPCB); the PCBWay option stays in the engineers' files.
