@@ -12,7 +12,7 @@ const REPO = '/home/user/PanHalo'
 
 const COMMON = `You are an engineer on a hardware project: prototype P1, a glass pan lid with a battery fume extractor on top (a fan in a drum pulls cooking fumes through a filter cartridge; a twist-off upper lid sits on a hub in the glass). The repository is ${REPO} (git, branch main). The released design "r4" (CadQuery 2 model in proto/cad/p1) is drawn for machined aluminium and sintered nylon. THIS ROUND makes a printed test version: every custom part redrawn so that the founder can print it in PLA on his own FDM printer (bed 350 mm class, nozzle 0.4, layer 0.2, slicer supports OFF) and assemble a working lid first try, to test fit and function with fake smoke before he orders the real parts. He buys the bought parts (screws, brass inserts, ball plungers, motor, battery, cables, the two assembled circuit boards).
 
-BINDING, read first: proto/docs/proto_print/DEFINITION.md (rules, packages, interfaces, what is left out) and proto/docs/proto_print/LEAD_NOTES.md (the lead's rulings). The seven packages' hand-overs proto/docs/proto_print/HANDOVER_<hubnut|drum|top|head|rim|cart|tools>.md say what each printed part is; their independent checks are CHECK_<name>.md. The released files: build_proto/stl/ (numbered STL files in print position, designed supports included), build_proto/print_table.json (one row per file), the solids of every printed part in its ASSEMBLED position in proto/cad/p1/fdm/out/brep/, pictures in proto/cad/p1/fdm/out/png/, the whole-lid report proto/cad/p1/fdm/out/integrate_report.txt. Tools: proto/cad/p1/fdm/printcheck.py and slicecheck.py (read their docstrings), proto/cad/p1/lib.py (common_volume, min_distance), review/r4_tools.py (build of r4 modules, picture), bought/ and boards.py (bought parts as solids). Frame: z up, z 0 = the glass's outer surface at r 46, the pan's seat plane z -73, angles counter-clockwise from +x seen from above, +y the back (USB), -y the cook.
+BINDING, read first: proto/docs/proto_print/DEFINITION.md (rules, packages, interfaces, what is left out) and proto/docs/proto_print/LEAD_NOTES.md (the lead's rulings; the latest stand: ruling 69 made the fan wheel's cup a plain bore, ruling 71 (the wheel's two screw seats back to r4's height) is ruled but not yet in the files: do not report it again, check the rest). The seven packages' hand-overs proto/docs/proto_print/HANDOVER_<hubnut|drum|top|head|rim|cart|tools>.md say what each printed part is; their independent checks are CHECK_<name>.md. The released files: build_proto/stl/ (numbered STL files in print position, designed supports included), build_proto/print_table.json (one row per file), the solids of every printed part in its ASSEMBLED position in proto/cad/p1/fdm/out/brep/, pictures in proto/cad/p1/fdm/out/png/, the whole-lid report proto/cad/p1/fdm/out/integrate_report.txt. Tools: proto/cad/p1/fdm/printcheck.py and slicecheck.py (read their docstrings), proto/cad/p1/lib.py (common_volume, min_distance), review/r4_tools.py (build of r4 modules, picture), bought/ and boards.py (bought parts as solids). Frame: z up, z 0 = the glass's outer surface at r 46, the pan's seat plane z -73, angles counter-clockwise from +x seen from above, +y the back (USB), -y the cook.
 
 RULES OF WORK
 - Work from proto/cad/p1. Every python run: bash -c "ulimit -v 4500000; timeout <seconds> python3 ..." ; one python job at a time; never run checks.py, export.py or a ray test.
@@ -99,9 +99,22 @@ const SCHEMA = {
 const flow = (args && args.flow) || 'audit'
 if (flow === 'audit') {
   phase('Audit')
-  const res = await parallel(['print', 'fit', 'pla'].map(k => () =>
+  const lenses = (args && args.only) || ['print', 'fit', 'pla']
+  const res = await parallel(lenses.map(k => () =>
     agent(auditPrompt(k), { label: `A-${k} audit`, phase: 'Audit', model: 'opus', effort: 'high', schema: SCHEMA })))
-  return { print: res[0], fit: res[1], pla: res[2] }
+  const out = {}
+  lenses.forEach((k, i) => { out[k] = res[i] })
+  return out
+}
+if (flow === 'texts-only') {
+  phase('Texts')
+  const t = await agent(TEXTS, { label: 'T-texts', phase: 'Texts', model: 'opus', effort: 'high' })
+  return { texts: t }
+}
+if (flow === 'check-only') {
+  phase('Text check')
+  const c = await agent(TEXTCHECK, { label: 'T-check', phase: 'Text check', model: 'opus', effort: 'high', schema: SCHEMA })
+  return { check: c }
 }
 if (flow === 'texts') {
   phase('Texts')

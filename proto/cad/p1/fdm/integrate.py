@@ -43,11 +43,10 @@ DECLARED = {                                             # (printed key, printed
 DECLARED.update({
     ("M-T02:hat", "M-T01:drum-top"): "the hat's three crush ribs in the drum top's seat (HANDOVER_top)",
     ("M-FW02b:fan-shroud", "M-FW02:fan-wheel"): "three crush ribs in each of the eleven tenon slots (ruling 53, HANDOVER_top)",
+    ("M-C11:top-grid", "M-C10:filter-frame"): "one crush rib on each of the grid's three tabs (ruling 61, HANDOVER_cart)",
 })
 DECLARED_MAX = 3.0                                       # mm3: a declared crush overlap larger than this is a fault all the same
-DECLARED_BOUGHT = {                                      # (printed key, bought key) -> (why, largest overlap in mm3)
-    ("M-FW02:fan-wheel", "BP-50:motor"): ("the cup's six crush ribs 0.10 on the side of the motor's bell (ruling 59)", 4.0),
-}
+DECLARED_BOUGHT = {}                                     # (printed key, bought key) -> (why, largest overlap in mm3); none since ruling 69 (the wheel's cup is a plain bore)
 LEFT_OUT = {                                             # bought parts of r4 that the printed lid does not use
     "BP-59:clamp-screws": "the printed wheel is one piece with its hub cup and clamp ring: no clamp screws (HANDOVER_top)",
 }
