@@ -50,6 +50,7 @@ DECLARED_BOUGHT = {}                                     # (printed key, bought 
 LEFT_OUT = {                                             # bought parts of r4 that the printed lid does not use
     "BP-59:clamp-screws": "the printed wheel is one piece with its hub cup and clamp ring: no clamp screws (HANDOVER_top)",
 }
+MOVED = {"BP-50(lid):lock-screw": 42.1}                  # bought parts that sit elsewhere in the printed lid: key -> radius of its axis (the printed nut's lock hole is at r 42.1, r4's at r 42.9: HANDOVER_hubnut, A-fit-3)
 PIECES = {"M-FW02": {"M-FW02:fan-wheel", "M-FW02b:fan-shroud"}}   # one r4 part printed as pieces that are joined (ruling 53)
 FASTENER_SHARE_MAX = 0.40                                # a screw, insert or plunger with more of its volume than this inside plastic has no hole there
 NOT_IN_THE_LID = ("test-slice", "for-320-bed", "fit-test", "practice-block", "hub-spanner", "nut-key")   # proof pieces, alternatives and tools
@@ -82,6 +83,13 @@ def main():
     made = sorted({p.pn for p in parts if p.pn.startswith("M-") and p.process not in ("PCB",) and not p.bought})
     bought = [("%s:%s" % (p.pn, p.name), p.shape, p) for p in parts
               if ((p.process == "BOUGHT" and p.pn not in FILTER_PN) or p.process == "PCB") and ("%s:%s" % (p.pn, p.name)) not in LEFT_OUT]
+    for i, (k, sh, p) in enumerate(bought):
+        if k in MOVED:
+            c = sh.Center()
+            r0 = (c.x ** 2 + c.y ** 2) ** 0.5
+            f = (MOVED[k] - r0) / r0
+            bought[i] = (k, sh.translate(cq.Vector(c.x * f, c.y * f, 0.0)), p)
+            L.append("   moved for the printed lid: %s from r %.2f to r %.2f" % (k, r0, MOVED[k]))
     for k, why in sorted(LEFT_OUT.items()):
         L.append("   left out of the printed lid: %s (%s)" % (k, why))
     faults = 0
