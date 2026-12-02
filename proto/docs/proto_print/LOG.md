@@ -119,3 +119,4 @@
 - 19:43 P-top follow-up 2: started, ruling 69 (wheel cup back to plain bore)
 - 19:48 P-cart follow-up: basket R0.5 at the arm roots (ruling 62; BSK-09, BSK-10 0.85 % pushed on, 0.10 % at rest, est.); grid text per ruling 70; slicer run of M-K01 and M-C11 with --keep: table 5 parts 0 FAILED; --checksonly 49 rows 0 FAILED; hand-over updated
 - 19:48 P-cart follow-up: FINISHED
+- 19:56 P-top follow-up 2: wheel M-FW02 cup plain bore r 14.0 again (tongues, bumps, slits, windows out; flange and cup web as before); rows T-M04, T-M05, T-M12 to T-M15, T-S07 (0.10); --merge slicer run 4 parts 0 FAILED, --checksonly 45 rows 0 FAILED; next: full package run, hand-over

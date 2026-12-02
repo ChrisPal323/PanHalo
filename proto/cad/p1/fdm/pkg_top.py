@@ -173,20 +173,11 @@ TEN_TIP = 13.4         # tenon tip z: 0.6 under the pocket floor
 POCKET_Z = 14.0        # floor of the staking pocket in the shroud's outer face (print z 0.6 from the shroud's bed face)
 SLOT_GAP = 0.20        # slot = tenon grown 0.20 a side (locating); three crush ribs per slot take it to 0.15 into the tenon
 POCKET_GROW = 0.60     # pocket = tenon grown 0.60 a side: room for the melted tip
-# ruling 66 (corrects 59): three spring tongues cut out of the cup's 1.0 wall by a U-shaped slit, rooted at the mouth end (z 23.0, 1.0 under
-# the bed face: the flange outside the tongue is cut away from z 20.8 up to the root), free towards the floor; one bump each at the free end
-TONGUE_ANGS = (90.0, 210.0, 330.0)    # 120 deg apart; the wall there is free outside from r 15.0 to the blades (r 28) and the floor is not cut
-TONGUE_W = 4.5         # tongue width (chord, parallel sides)
-SLIT = 0.5             # U-slit width (sides and across the free end: 0.6 high there, on the floor's top face z 14.8)
-TONGUE_FREE = 15.6     # free end z (slit across it z 15.0 to 15.6 over a 0.2 lip of wall on the floor (z 14.8 to 15.0): in print that lip bridges the slit, 5.5 wide, held by the wall at both ends)
-TONGUE_ROOT = 23.0     # root z (print z 1.0): the slits and the flange notch end here
-NOTCH_R = 16.2         # flange cut away outside the tongue from r 14.9 to 16.2 (1.3 of room outward), z 20.8 to the root
-TONGUE_RO = 14.9       # tongue's outer face: the tongue is 0.9 thick (two lines; r 14.0 to 14.9), cut with the notch in one piece (a cut face on
-                       # the wall's own r 15.0 made the solid invalid)
-BUMP_R = 13.15         # bump crown radius (ruling 66: 0.15 inside the bell's r 13.30)
-BUMP_Z = (15.8, 16.2)  # crown band; 0.2 x 45 deg down to the free end; 30 deg lead-in (from the axis) on the mouth side up to r 14.0
-BUMP_W = 3.0           # bump width (chord), centred on the tongue
+# ruling 69 (withdraws 66 and what was left of 59): the cup is a plain bore r 14.0 all round (no rib, no tongue, no slit, no window); the flange
+# outside the cup and the cup web are as before the tongues. The two M2 x 3 countersunk heads in their dia 4.4 x 90 deg cones centre the wheel.
 CSK_D = 4.4            # cup screws' countersinks dia 4.4, 90 deg (as the hat's motor screws, r4 C-5): the M2 heads centre on the cone
+M2_CSK_LEN = 3.0       # M2 x 3 countersunk (BP-59), length overall (head included)
+BELL_HOLE_DEPTH = 2.0  # the bell face's M2 holes: about 2 deep (est., R6 10 #7; not in bought/motor.py, which draws the bell solid)
 
 
 def _poly_solid(poly, z0, z1):
@@ -277,61 +268,10 @@ def wheel_body():
     cuts.append(cylinder(BORE_D / 2, c["floor"][0] - 0.1, c["floor"][1] + 0.1))
     for x in (-c["bell_screws"] / 2, c["bell_screws"] / 2):                                    # countersinks dia 4.4 x 90 deg (C-top-4)
         cuts.append(cq.Solid.makeCone(CSK_D / 2 + 0.01, 0.01, CSK_D / 2, V(x, 0, c["floor"][0] - 0.01), Z))
-    cuts += tongue_cuts()
     body = cut_all(body, cuts)
-    body = fuse_all(body, bumps())
-    ten = _poly_solid(tenon_poly(), TEN_TIP, SEAM_Z + 0.05)
+    ten =_poly_solid(tenon_poly(), TEN_TIP, SEAM_Z + 0.05)
     body = fuse_all(body, [ten.rotate(O, Z, a) for a in blade_angles()])
     return body
-
-
-def tongue_cuts():
-    """Ruling 66: per tongue a U-slit 0.5 wide (two side slits from z 15.0 to the root, one slit 0.6 high across
-    the free end, z 15.0 to 15.6, over a 0.2 lip of wall) and everything outside r 14.9 over the tongue cut away (the wall's outer 0.1,
-    and the flange r 14.9 to 16.2 from z 20.8 to the root), so that the tongue is a free cantilever r 14.0 to 14.9 (0.9 thick) from the
-    root z 23.0 down to z 15.6."""
-    zf = TONGUE_FREE - 0.6                               # 15.0: the lip z 14.8 to 15.0 stays whole (it bridges the end slit in print)
-    h = TONGUE_W / 2
-    out = []
-    for a in TONGUE_ANGS:
-        sl = [box(13.0, 15.6, h, h + SLIT, zf, TONGUE_ROOT), box(13.0, 15.6, -h - SLIT, -h, zf, TONGUE_ROOT),
-              box(13.0, 15.6, -h - SLIT, h + SLIT, TONGUE_FREE - 0.6, TONGUE_FREE)]
-        half = math.degrees(math.asin((h + SLIT) / 15.0)) + 1.0
-        sl.append(sector(TONGUE_RO, NOTCH_R, TONGUE_FREE - 0.6, TONGUE_ROOT, 0.0, 2 * half))   # tongue thinned outside to r 14.9; flange cut away above z 20.8
-        out += [x.rotate(O, Z, a) for x in sl]
-    return out
-
-
-def bump_one():
-    """One bump (tongue at angle 0): crown r 13.15 from z 15.6 to 16.0, 0.2 x 45 deg down to the free end, 30 deg lead-in (from the
-    axis) up to r 14.0 on the mouth side; 3.0 wide."""
-    r0 = P["cup"]["r_in"]
-    lead = (r0 - BUMP_R) / tan(radians(30.0))
-    pr = Profile("bump").pt(r0 + 0.05, TONGUE_FREE).pt(BUMP_R + 0.2, TONGUE_FREE).pt(BUMP_R, BUMP_Z[0]).pt(BUMP_R, BUMP_Z[1]) \
-        .pt(r0, BUMP_Z[1] + lead).pt(r0 + 0.05, BUMP_Z[1] + lead)
-    return pr.revolve().intersect(box(12.0, 15.0, -BUMP_W / 2, BUMP_W / 2, TONGUE_FREE - 0.1, 20.0))
-
-
-def bumps():
-    b = bump_one()
-    return [b.rotate(O, Z, a) for a in TONGUE_ANGS]
-
-
-def tongue_numbers(t=None, b=TONGUE_W, L=None):
-    """Cantilever with an end load at the crown (est.): k = 3 E I / L^3, I = b t^3 / 12; strain = 3 t d / (2 L^2); push-on peak per tongue
-    at the end of the 30 deg lead-in with friction 0.3: F (tan 30 + 0.3) / (1 - 0.3 tan 30). Cases: bell r 13.15 / 13.30 / 13.45."""
-    E, mu, ta = 3300.0, 0.3, tan(radians(30.0))
-    if t is None:
-        t = TONGUE_RO - P["cup"]["r_in"]
-    if L is None:
-        L = TONGUE_ROOT - 0.5 * (BUMP_Z[0] + BUMP_Z[1])
-    k = 3 * E * (b * t ** 3 / 12.0) / L ** 3
-    out = []
-    for rb in (13.15, 13.30, 13.45):
-        d = max(0.0, rb - BUMP_R)
-        f = k * d
-        out.append(dict(rb=rb, d=d, f=f, push=3 * f * (ta + mu) / (1 - mu * ta), eps=1.5 * t * d / L ** 2 * 100.0))
-    return k, L, out
 
 
 def part_shroud():
@@ -347,20 +287,19 @@ def part_shroud():
 
 
 def cup_web(tz):
-    """The one small web in the cup (print position; tz = the place() lift): fins under the bell seat and the recess, notched 0.3 in
-    plan clear of the three bumps over its whole height so that it pulls straight out of the cup's mouth past them (ruling 65)."""
+    """The one small web in the cup (print position; tz = the place() lift): fins under the bell seat and the recess, 0.3 in plan from
+    the plain bore r 14.0; it pulls straight out of the cup's mouth (ruling 65; no notches since ruling 69)."""
     c = P["cup"]
     seat = tz - c["floor"][1]                           # bell seat in print (9.2)
     rec = tz - RECESS_Z                                 # recess ceiling in print (9.6)
     env = cylinder(c["r_in"] - 0.3, 0.0, seat - 0.2).fuse(cylinder(c["recess"][0] / 2 - 0.3, 0.0, rec - 0.2))
-    env = cut_all(env, [box(BUMP_R - 0.3, 15.0, -(BUMP_W / 2 + 0.3), BUMP_W / 2 + 0.3, -1.0, 20.0).rotate(O, Z, -a) for a in TONGUE_ANGS])   # 0.3 from the bumps (print mirrors y)
     web = grid_web(env, 2.5, 1.5, (-14, 14), (-14, 14), plain=cylinder(6.5, -5.0, 40.0))
     bar = box(-9.0, 9.0, -0.6, 0.6, 0.0, 3.0).intersect(env)
     rr = c["recess"][0] / 2
     n, hd, pcd = c["vent"]
     vr = [ring(hd / 2 + 0.3, hd / 2 + 0.8, 0.0, seat - 0.2).translate(V(*polar_xy(pcd / 2, 30.0 + 60.0 * i), 0)).mirror("XZ") for i in range(n)]   # C-top-1: whole ring fin round each vent
     web = fuse_all(web, [bar, ring(rr + 0.3, rr + 0.8, 0.0, seat - 0.2), ring(rr - 0.8, rr - 0.3, 0.0, rec - 0.2)] + vr)
-    return solids_of(web, 10.0)                         # fin stubs cut loose by the bump notches are dropped (one web piece)
+    return solids_of(web, 10.0)                         # one web piece
 
 
 def part_wheel():
@@ -371,8 +310,8 @@ def part_wheel():
     return FdmPart("M-FW02", "fan-wheel", 1, body, pb, ops, supports=sups, replaces=["M-FW02", "M-FW03", "M-FW05"],
                    differs="Wheel without its shroud (ruling 53: the shroud is M-FW02b, pressed on and staked); hub and cup in one (the r4 cup M-FW03 and "
                            "clamp ring M-FW05 are absorbed: M2 threads in a 1.5 flange and a pressed dia 1.5 bore are not sound in PLA). Back plate "
-                           "z 23.0 to 24.0 (r4 23.1 to 24.1); a tenon on each blade's foot; three spring tongues cut in the cup wall, each with a bump (crown r 13.15), centre the wheel "
-                           "on the bell's outside with a light push (ruling 66; r4 centred it on the shaft in an H7 bore); the two M2 x 3 hold it down in dia 4.4 countersinks.",
+                           "z 23.0 to 24.0 (r4 23.1 to 24.1); a tenon on each blade's foot; the cup is a plain bore dia 28.0, loose round the bell by design (0.70 a side to the bell's worst "
+                           "dia 26.6); the two M2 x 3 countersunk heads in their dia 4.4 x 90 deg cones centre the wheel and hold it (ruling 69; r4 centred it on the shaft in an H7 bore).",
                    remove="Pull the small web out of the cup by its middle bar with flat pliers (it drops out towards the back plate).",
                    fasteners=[("BP-59 M2 x 3 countersunk (BUILD.md)", 2, "through the cup floor into the motor's bell face")],
                    notes="Spins at several thousand rpm: check it runs true before the lid is closed; "
@@ -626,6 +565,7 @@ def checks(by):
     from r4_checks_joint import probe_r, probe_z
     from bought import motor as BM
     from bought import fasteners as F  # noqa: F401
+    from fits import M2
     R = Rows()
     hat = by.get("M-T02") or hat_body()
     wheel = by.get("M-FW02") or wheel_body()
@@ -665,83 +605,92 @@ def checks(by):
     R.add("T-M02", "motor pocket radius (bell r 13.3 worst): gap a side", (rp[0][0] if rp else -1) - 13.3, "0.30 or more (bought part)", bool(rp) and rp[0][0] - 13.3 >= 0.29)
     sz = probe_z(hat, 8.0, 90.0, 20.0, 40.0)
     R.add("T-M03", "motor seat (pocket ceiling) z at r 8, 90 deg", sz[0][0] if sz else -1, "%.2f (motor top face)" % zs, bool(sz) and abs(sz[0][0] - zs) < 0.02)
-    # ---- ruling 66: three spring tongues with a bump each (replace the bell ribs' rows T-M04, T-M07)
-    ov_all = common_volume(mot, wheel_only)
-    bset = bumps()
-    ov_b = sum(common_volume(mot, b_) for b_ in bset)
-    ov_rest = common_volume(mot, wheel_only.cut(fuse_all(bset[0], bset[1:])))
-    R.add("T-M04", "motor (bell r 13.30 worst) against the wheel: overlap / of it in the three bumps / outside the bumps (ruling 66)", "%.2f / %.2f / %.3f" % (ov_all, ov_b, ov_rest),
-          "the three bumps only: 0.5 to 3 mm3, outside 0.000", 0.5 <= ov_all <= 3.0 and abs(ov_all - ov_b) < 0.02 and ov_rest < 0.001, "mm3")
-    rc = probe_r(wheel_only, 20.0, 30.0, 0.0, 20.0)
-    R.add("T-M05", "cup bore radius at z 20 away from the tongues (30 deg; bell r 13.3 worst): gap a side", (rc[0][0] if rc else -1) - 13.3, "0.30 or more", bool(rc) and rc[0][0] - 13.3 >= 0.29)
-    crowns = []
-    for a in TONGUE_ANGS:
-        iv = probe_r(wheel_only, 0.5 * (BUMP_Z[0] + BUMP_Z[1]), a, 0.0, 20.0)
-        crowns.append(iv[0][0] if iv else -1.0)
-    R.add("T-M07", "bump crown radius at z %.1f on the three tongues (90 / 210 / 330 deg; ruling 66: r 13.15)" % (0.5 * (BUMP_Z[0] + BUMP_Z[1])),
-          " / ".join("%.3f" % x for x in crowns), "13.15 +-0.01", all(abs(x - BUMP_R) < 0.01 for x in crowns))
-    # the tongue as measured on the solid: thickness, width, free end, root
-    a0 = TONGUE_ANGS[0]
-    tiv = probe_r(wheel_only, 19.0, a0, 0.0, 20.0)
-    t_m = (tiv[0][1] - tiv[0][0]) if tiv else -1.0
-    zr = probe_z(wheel_only, 0.5 * (TONGUE_RO + NOTCH_R), a0, 10.0, 30.0)
-    root = zr[0][0] if zr else -1.0
-    zt = probe_z(wheel_only, 14.5, a0, 10.0, 30.0)
-    free = zt[1][0] if len(zt) > 1 else -1.0
-    sl = wheel_only.intersect(ring(13.9, 15.1, 18.9, 19.1)).intersect(sector(0.0, 20.0, 0.0, 40.0, a0, 2 * math.degrees(math.asin((TONGUE_W / 2 + SLIT / 2) / 14.45))))   # between the slits' middles
-    b_m = sl.Volume() / 0.2 / t_m if t_m > 0 else -1.0
-    zc = 0.5 * (BUMP_Z[0] + BUMP_Z[1])
-    L_m = root - zc
-    k, L, cs = tongue_numbers(t=t_m, b=b_m, L=L_m)
-    R.add("T-M08", "tongue measured at 90 deg: thickness (z 19) / width (arc at z 19) / root z / free end z / lever root to crown middle z %.1f" % zc,
-          "%.2f / %.2f / %.2f / %.2f / %.2f" % (t_m, b_m, root, free, L_m), "0.9 or more / about 4.5 / 23.0 / 15.6 / stated", t_m >= 0.89 and 4.3 <= b_m <= 4.7 and abs(root - TONGUE_ROOT) < 0.02 and abs(free - TONGUE_FREE) < 0.02, "mm")
-    nm = ("loose: bell r 13.15", "nominal: bell r 13.30", "tight: bell r 13.45")
-    for i, c_ in enumerate(cs):
-        if i == 0:
-            ok_, lim = True, "1 to 5 N CANNOT be met here (crown r 13.15 by ruling 66: the bumps just touch); stated"
-        elif i == 1:
-            ok_, lim = 1.0 <= c_["f"] <= 5.0 and c_["push"] < 10.0, "1 to 5 N a tongue; push-on under 10 N"
-        else:
-            ok_, lim = 1.0 <= c_["f"] <= 5.0 and c_["push"] < 20.0 and c_["eps"] <= 1.0, "1 to 5 N a tongue; push-on under 20 N; strain 1.0 % or less"
-        R.add("T-S09%s" % "abc"[i], "tongue (cantilever, E 3300, k %.2f N/mm, est.), %s: deflection / force a tongue / push-on of the wheel (3 tongues, 30 deg lead-in, friction 0.3) / root strain" % (k, nm[i]),
-              "%.2f / %.2f N / %.2f N / %.2f %%" % (c_["d"], c_["f"], c_["push"], c_["eps"]), lim, ok_)
-    # each tongue free of every neighbour when pushed out by 0.30 (the bump's travel at the tight end)
-    others = [("blades and rest of the wheel", None), ("shroud", shroud), ("motor", mot), ("hat", hat)]
-    worst = {}
-    for a in TONGUE_ANGS:
-        reg = sector(12.5, TONGUE_RO + 0.05, TONGUE_FREE - 0.05, TONGUE_ROOT - 1.0, a, math.degrees(TONGUE_W / 14.0) - 1.0)
-        tg = wheel_only.intersect(reg)
-        rest = wheel_only.cut(sector(12.5, TONGUE_RO + 0.05, TONGUE_FREE - 0.1, TONGUE_ROOT + 0.05, a, math.degrees(TONGUE_W / 14.0) + 0.5))
-        tgo = tg.translate(V(0.30 * cos(radians(a)), 0.30 * sin(radians(a)), 0))
-        for nm_, oth in others:
-            d = min_distance(tgo, rest if oth is None else oth)
-            worst[nm_] = min(worst.get(nm_, 99.0), d)
-    R.add("T-M09", "tongues pushed out by 0.30 (free part below z 22.0): least distance to " + " / ".join(n_ for n_, o_ in others),
-          " / ".join("%.2f" % worst[n_] for n_, o_ in others), "0.10 or more each", all(worst[n_] >= 0.10 for n_, o_ in others))
-    # the cup wall left between the slits (z 19) and the torque it carries
-    rm = 0.5 * (P["cup"]["r_in"] + P["cup"]["r_out"])
-    arc = wheel_only.intersect(ring(P["cup"]["r_in"] - 0.01, P["cup"]["r_out"] + 0.01, 18.9, 19.1)).Volume() / 0.2 / (P["cup"]["r_out"] - P["cup"]["r_in"])
-    arc_w = arc - len(TONGUE_ANGS) * b_m * t_m / (P["cup"]["r_out"] - P["cup"]["r_in"])     # less the tongues (they do not carry torque)
-    R.add("T-M10", "cup wall left between the slits at z 19 (wall r 14.0 to 15.0, tongues not counted): length at r %.1f / share of the circumference" % rm,
-          "%.1f mm / %.0f %%" % (arc_w, 100.0 * arc_w / (2 * math.pi * rm)), "stated; 70 % or more", arc_w / (2 * math.pi * rm) >= 0.70)
-    # ruling 65: the cup web pulls straight out of the cup's mouth past the bumps (print position; the web is rebuilt here)
+    # ---- ruling 69: the cup is a plain bore r 14.0 all round; the two countersunk M2 x 3 centre the wheel
+    ov_w, ov_s = common_volume(mot, wheel_only), common_volume(mot, shroud)
+    R.add("T-M04", "motor (BP-50 worst: bell dia 26.6, stub 4.2) against the wheel / against the shroud: overlap (ruling 69: none anywhere)", "%.3f / %.3f" % (ov_w, ov_s),
+          "0.000 / 0.000", ov_w < 0.001 and ov_s < 0.001, "mm3")
+    c = P["cup"]
+    cupz = wheel_only.intersect(ring(12.5, 20.5, c["floor"][1] + 0.05, WHEEL_BED - 0.05))      # the cup and its flange only (cheap probes)
+    bore, outer = {}, {}
+    for zz in (15.0, 17.0, 20.0, 22.5):
+        for a in range(0, 360, 30):
+            iv = probe_r(cupz, zz, float(a), 0.0, 20.5)
+            bore[(zz, a)] = iv[0][0] if iv else -1.0
+            if zz in (17.0, 21.5, 22.5):
+                outer[(zz, a)] = iv[-1][1] if iv else -1.0
+    rmin, rmax = min(bore.values()), max(bore.values())
+    R.add("T-M05", "cup bore radius, 12 angles (every 30 deg) x z 15 / 17 / 20 / 22.5: least / largest; gap a side to the bell's worst r 13.30",
+          "%.3f / %.3f; %.3f" % (rmin, rmax, rmin - 13.3), "r 14.00 all round (plain bore); gap 0.70 (0.30 or more)", rmax - rmin < 0.01 and abs(rmin - 14.0) < 0.01 and rmin - 13.3 >= 0.29)
+    flg = [iv for iv in [probe_r(cupz, 21.5, float(a), 0.0, 20.5) for a in (30.0, 90.0, 210.0, 330.0)]]
+    fl = ["%.2f-%.2f" % (v[0][0], v[-1][1]) if v else "none" for v in flg]
+    ok_fl = all(v and len(v) == 1 and abs(v[0][0] - 14.0) < 0.01 and abs(v[-1][1] - flg[0][-1][1]) < 0.01 for v in flg)
+    wall = sorted(set("%.2f" % v for v in outer.values()))
+    R.add("T-M12", "cup wall and flange whole all round (ruling 69: no slit, no window, flange put back): solid r at z 21.5 at 30 / 90 / 210 / 330 deg (the old tongue places); wall outer r at z 17 and 22.5, 12 angles",
+          "%s; wall %s" % (" / ".join(fl), ", ".join(wall)), "one solid band from r 14.00, the same at every angle", ok_fl and len(wall) <= 2)
+    # the cup web (ruling 65, no notches since ruling 69): pulls straight out of the cup's mouth
     pbw, opw = place(wheel_only, [("x", 180)], centre=False)
     tzw = opw[-1][3]
     web = cup_web(tzw)
-    seat_p = tzw - P["cup"]["floor"][1]
-    inb = pbw.intersect(cylinder(P["cup"]["r_in"] - 0.001, -1.0, seat_p - 0.01)).Volume()
-    bpr = box(BUMP_R, P["cup"]["r_in"] + 0.05, -BUMP_W / 2, BUMP_W / 2, -5.0, 20.0).intersect(ring(BUMP_R, P["cup"]["r_in"] + 0.05, -5.0, 20.0))
-    prisms = [bpr.rotate(O, Z, -a) for a in TONGUE_ANGS]                  # the bumps' plan outline, full height (print mirrors y)
-    dw = min(min_distance(w_, q_) for w_ in web for q_ in prisms)
-    bv = sum(b_.intersect(cylinder(P["cup"]["r_in"] - 0.001, 0.0, 30.0)).Volume() for b_ in bset)     # the bumps inside the bore (each runs 0.05 into its tongue)
-    R.add("T-M11", "cup web (%d piece, %.0f mm3): part material inside the bore between mouth and seat / the bumps' volume; web to the bumps' outline extended over the whole height (straight pull-out path)" % (len(web), sum(w_.Volume() for w_ in web)),
-          "%.2f / %.2f mm3; %.2f" % (inb, bv, dw), "equal (nothing else in the way); 0.30 or more", abs(inb - bv) < 0.05 and dw >= 0.29)
-    t_stall = 0.10                                                         # Nm (est.: Kt 0.0053 Nm/A for 1800 KV x about 20 A at stall)
-    tau_c = t_stall / (rm / 1000.0) / (arc_w * 1.0e-6) / 1e6
-    R.add("T-S10", "slit cup: shear across the layers in the wall left between the slits at the motor's stall torque 0.10 Nm (est.)", tau_c, "8 MPa (across layers)", tau_c <= 8.0, "MPa")
+    seat_p = tzw - c["floor"][1]
+    inb = pbw.intersect(cylinder(c["r_in"] - 0.001, -1.0, seat_p - 0.01)).Volume()
+    wout = sum(w_.intersect(ring(c["r_in"] - 0.30 + 0.005, 30.0, -1.0, 30.0)).Volume() for w_ in web)
+    R.add("T-M13", "cup web (%d piece, %.0f mm3, print position): part material inside the bore between mouth and seat / web material outside r %.2f (0.30 from the bore)" % (len(web), sum(w_.Volume() for w_ in web), c["r_in"] - 0.30),
+          "%.3f / %.3f mm3" % (inb, wout), "0.000 / 0.000; one piece (straight pull-out path)", inb < 0.001 and wout < 0.001 and len(web) == 1)
+    # each countersunk head's seat: the 90 deg cone between the hole and dia 4.4, measured on the solid round each screw axis
+    xs_ = (-c["bell_screws"] / 2, c["bell_screws"] / 2)
+    z_face = c["floor"][0]
+    seat = {}
+    for xs in xs_:
+        loc = wheel_only.intersect(cylinder(3.2, z_face - 0.2, c["floor"][1] + 0.2, xs, 0.0)).translate(V(-xs, 0, 0))   # screw axis on z
+        out_dir = 0.0 if xs > 0 else 180.0                       # away from the shaft hole
+
+        def zlow(rho, th):
+            iv = probe_z(loc, rho, th, z_face - 0.5, c["floor"][1] + 0.5)
+            return iv[0][0] if iv else None
+        zf_m = zlow(2.8, out_dir)                                 # the floor's outer face beside the cone
+        band = []
+        for i in range(0, 61):
+            rho = 1.0 + 0.02 * i
+            zl = zlow(rho, out_dir)
+            if zl is not None and abs(zl - (zf_m + CSK_D / 2 - rho)) < 0.03:
+                band.append(rho)
+        arcs = {}
+        for rho in (1.5, 1.75, 1.9, 2.0):
+            ok_n = 0
+            for k in range(72):
+                zl = zlow(rho, 5.0 * k)
+                if zl is not None and abs(zl - (zf_m + CSK_D / 2 - rho)) < 0.03:
+                    ok_n += 1
+            arcs[rho] = 5.0 * ok_n
+        seat[xs] = (zf_m, min(band) if band else -1.0, max(band) if band else -1.0, arcs)
+    worst_arc = min(min(v[3].values()) for v in seat.values())
+    txt = []
+    for xs in xs_:
+        zf_m, b0, b1, arcs = seat[xs]
+        txt.append("x %+.1f: cone r %.2f to %.2f (radial %.2f, head dia 4.0 bears r %.2f to 2.00 = %.2f, dia 3.8 to 1.90 = %.2f); arc left at r 1.50 / 1.75 / 1.90 / 2.00: %s deg" % (
+            xs, b0, b1, b1 - b0, b0, 2.0 - b0, 1.9 - b0, " / ".join("%.0f" % arcs[r_] for r_ in (1.5, 1.75, 1.9, 2.0))))
+    R.add("T-M14", "countersunk heads' seats (90 deg cones, dia 4.4 at the face; the shaft hole dia %.1f takes a piece where they merge): %s" % (BORE_D, " | ".join(txt)),
+          "%.0f deg" % worst_arc, "head band 0.40 or more radial on the cone; 270 deg or more of arc left at every radius", min(1.9 - v[1] for v in seat.values()) >= 0.40 and worst_arc >= 270.0)
+    # the screw's stack: head top against the floor's outer face, thread in the bell, tip not on the hole's bottom
+    zb = probe_z(mot, 2.5, 0.0, 0.0, 40.0)
+    z_bell = zb[0][0] if zb else -1.0                                       # bell face (the motor solid's underside beside the shaft)
+    stack = []
+    for hd_try in (4.0, 3.8):
+        zc = seat[xs_[1]][0] + CSK_D / 2 - hd_try / 2                       # where the cone has the head's diameter: the band's lower edge
+        htop = zc - 0.2                                                     # head band 0.2 (M2 x 3: head 4.0 x 1.2, cone 1.0)
+        tip = htop + M2_CSK_LEN
+        eng = tip - z_bell
+        stack.append((hd_try, htop - seat[xs_[1]][0], eng, BELL_HOLE_DEPTH - eng))
+    scr = compound([M2.screw_solid("csk", M2_CSK_LEN, x, 0.0, seat[xs_[1]][0] + stack[0][1], up=True) for x in xs_])     # head 4.0 seated
+    ov_sw = common_volume(scr, wheel_only)
+    R.add("T-M15", "M2 x 3 countersunk (BP-59; fits.M2 head 4.0 x 1.2, listing 3.8 to 4.0) in the cup floor (outer face z %.2f), bell face z %.2f (motor solid): head 4.0 / 3.8: head top under the face / thread in the bell / tip to the hole bottom (depth %.1f est., R6 10 #7); screws 4.0 against the wheel: overlap" % (
+        seat[xs_[1]][0], z_bell, BELL_HOLE_DEPTH),
+          " | ".join("%.1f: %.2f / %.2f / %.2f" % s_ for s_ in stack) + "; %.3f mm3" % ov_sw,
+          "0.00 to 0.30 (never proud) / 1.20 or more (3 threads) / more than 0 (R6 asks 0.3: measure at G1); overlap 0.000",
+          all(0.0 - 0.01 <= s_[1] <= 0.30 and s_[2] >= 1.2 and s_[3] > 0.0 for s_ in stack) and ov_sw < 0.01)
     m_fan = (wheel_only.Volume() + shroud.Volume()) * 1.24e-6
-    f_ub = m_fan * 0.05e-3 * (8000 * 2 * math.pi / 60.0) ** 2
-    R.add("T-S07", "unbalance force at 8000 rpm with the fan (wheel + shroud, %.1f g PLA est.) 0.05 off centre (ruling 59)" % (m_fan * 1000), f_ub, "stated (est.)", True, "N")
+    f_ub = m_fan * 0.10e-3 * (8000 * 2 * math.pi / 60.0) ** 2
+    R.add("T-S07", "unbalance force at 8000 rpm, fan (wheel + shroud, %.1f g PLA est.) 0.10 off centre (ruling 69): F = m e w^2, w = 8000 x 2 pi / 60 = 838 1/s (est.)" % (m_fan * 1000), f_ub, "stated (est.)", True, "N")
     # ---- wheel turned in steps: clearances
     w = P["wheel"]
     dmin = {}
