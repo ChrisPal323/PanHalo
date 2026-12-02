@@ -364,7 +364,63 @@ def part_cap():
                    notes="Print on a smooth or textured sheet: the bed face is the seen top.")
 
 
-BUILDERS = {"M-G05": part_plate, "M-G09": part_bolt, "M-G08": part_segments, "M-G06": part_tray, "M-G01": part_base, "M-G02": part_cap}
+# =========================================================================================== M-G03 button
+BTN = dict(r_top=11.3, z_top=54.6, z_under=53.8, nub_r=1.5, z_nub=53.6)
+
+
+def build_button_fdm():
+    """Rigid floating button: a frustum on the cap's 45 deg seat (r + z = 65.9), top flush r 11.3 (0.30 in the hole r 11.6), widening to
+    r 12.1 at its flat underside z 53.8 (0.5 under the plate's edge: it cannot come out upward), a nub dia 3.0 to z 53.6 that rests 0.2
+    over the switch's plunger (z 53.4). Fitted from inside before the cap goes on."""
+    zt, zu = BTN["z_top"], BTN["z_under"]
+    pts = [(0.0, zu), (BTN_SEAT - zu, zu), (BTN["r_top"], zt), (0.0, zt)]
+    b = PH.rev(pts, 0.0, 360.0)
+    return b.fuse(cylinder(BTN["nub_r"], BTN["z_nub"], zu + 0.01))
+
+
+def part_button():
+    body = build_button_fdm()
+    pb, ops = place(body, [("x", 180)])
+    return FdmPart("M-G03", "button", 1, body, pb, ops, replaces=["M-G03"],
+                   differs="Rigid PLA button (r4: sealed TPU membrane): a 45 deg frustum that seats under the plate's hole and floats on the switch; top flush with "
+                           "the plate (r4 0.5 under); not sealed.", notes="Print in black PLA, top face down. Drop it into the cap's hole from inside before the cap goes on.")
+
+
+# =========================================================================================== M-G07 USB cover (rigid plug)
+PLUG = dict(gap=0.20, y_in=38.60, r_out=39.90, rib_w=0.8, rib_h=0.35, tab=(5.0, 1.0, 0.8))
+
+
+def build_plug():
+    """Rigid push-in plug in the cap's 13.2 x 7.3 opening: stadium 12.8 x 6.9 (0.20 a side), from the plane y 38.60 to the cap's outer
+    radius less 0.1 (r 39.90), three crush ribs (two on the top flat, one on the bottom) 0.8 wide, 0.35 proud (0.15 into the opening's
+    flats) with a 30 deg lead-in, and a fingernail tab 5.0 x 1.0 standing 0.8 proud of the wall at the bottom edge."""
+    from puck_lib import stadium_y
+    w, hh, zc = USB["w"] - 2 * PLUG["gap"], USB["h"] - 2 * PLUG["gap"], USB["zc"]
+    body = stadium_y(w, hh, PLUG["y_in"], 42.0, zc).intersect(cylinder(PLUG["r_out"], 30.0, 60.0))
+    ribs = []
+    lead = PLUG["rib_h"] / tan(radians(30.0))
+    for x, side in ((-2.5, 1), (2.5, 1), (0.0, -1)):
+        z0 = zc + side * hh / 2.0
+        hgt = side * PLUG["rib_h"]
+        pts = [(PLUG["y_in"], z0 - side * 0.1), (PLUG["y_in"], z0), (PLUG["y_in"] + lead, z0 + hgt), (42.0, z0 + hgt), (42.0, z0 - side * 0.1)]
+        rb = cq.Workplane("YZ").polyline(pts).close().extrude(PLUG["rib_w"]).val().translate(V(x - PLUG["rib_w"] / 2.0, 0, 0))
+        ribs.append(rb.intersect(cylinder(PLUG["r_out"], 30.0, 60.0)))
+    tw, th, tp = PLUG["tab"]
+    zb = zc - hh / 2.0
+    tab = box(-tw / 2.0, tw / 2.0, 38.0, 41.0, zb, zb + th).intersect(ring(PLUG["r_out"] - 0.5, R["cap_wall_r"][1] + tp, 30.0, 60.0))
+    return fuse_all(body, ribs + [tab])
+
+
+def part_plug():
+    body = build_plug()
+    pb, ops = place(body, [("x", 90)])
+    return FdmPart("M-G07", "usb-plug", 1, body, pb, ops, replaces=["M-G07"],
+                   differs="Rigid PLA plug held by three crush ribs, with a fingernail tab (r4: tethered TPU stopper with strap and anchor): PLA cannot make the soft "
+                           "stopper or the strap; it is not tethered and not sealed.",
+                   notes="Print in black PLA standing on its inner face. Push it into the cap's USB opening from outside; pull it out by the tab.")
+
+
+BUILDERS = {"M-G03": part_button, "M-G07": part_plug, "M-G05": part_plate, "M-G09": part_bolt, "M-G08": part_segments, "M-G06": part_tray, "M-G01": part_base, "M-G02": part_cap}
 
 
 # =========================================================================================== check rows

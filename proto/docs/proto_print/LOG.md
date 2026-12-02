@@ -12,3 +12,4 @@
 - 05:37 P-drum model: pilot sleeve M-F02 kept as a printed part (crush-rib push fit, no catches, no glue), printcheck ok; next lower drum
 - 05:38 P-head model: M-G01 base (spacers absorbed, tongue on the bed, key and brow supports) printcheck ok (slicer off); next: cap M-G02
 - 05:43 P-head model: M-G02 cap (top face down; supports in pockets, window slots, USB opening; bolt slot open below) printcheck ok (slicer off); next: button, USB plug
+- 05:45 P-head model: M-G03 rigid button, M-G07 rigid USB plug printcheck ok (slicer off); next: check rows (fits, cap sweep, tongue strain), hand-over
