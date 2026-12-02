@@ -123,7 +123,29 @@ not cool).
 RESULTS_TABLE
 
 ## Not checked / open for the lead
-OPEN_LIST
+1. **Air beside and above the sleeve (ruling 30, C-drum-6): for the lead to rule.** The guard is within 5 % (98.8 %). For the space
+   outside the sleeve I measured the deck at z 10.8 between r 38.7 and 56.5: what is not solid there is 184 mm2 printed and 183 mm2
+   in r4, and that is only the four blind screw pockets and the three plugged plunger holes (D-AIR2). The sleeve's flange closes
+   the land in both. So I found no way for air to leave that space upward in r4 or in the print, and I did not change the sleeve's
+   cone or the bore ring wall. The checker's sections there (z 6.5: -11 %, z 8.0: -28 % against r4) are in that space. If the lead
+   knows a flow path through it (from the hub's windows?), the cone and the bore ring wall must be redrawn; I did not trace the flow.
+2. **Plunger travel against the window (ruling 29): for the lead to rule.** With worst-case parts (growth 0.15, lug +0.15, sag 0.3 on
+   both supported faces) the path is free only with the drum 0.6 to 0.9 under its locked height (D-TL12). The plungers, set on the
+   hub as BUILD.md 60-62, are pushed in 0.59 / 0.71 of their 0.8 when locked (D-BL1): 0.21 / 0.09 of travel is left. In the
+   worst case the balls bottom before the drum is low enough to turn: the twist is then stiff. Nominal parts turn at the locked
+   height and 0.4 lower (D-TL8, D-TL9, D-TL13). Options: set the plungers 0.4 shallower in the printed test (less preload), or accept.
+3. The boss faces are 0.3 higher than r4 (z 4.8): the plunger thread in the boss is 7.99 (D-PL3, rule 6.0); the plunger stands 0.3
+   further out of its boss. BUILD.md's setting is from the hub, so the ball height is as r4.
+4. Not tried: the force to pull a sector or a foot piece, how much the deck's underside lifts with it, the real sag of the supported
+   faces (estimates only).
+5. Not measured against neighbours other than the r4 hub and the printed hub M-H01 (nominal file, no sag): the nut, glass, cartridge
+   cap and chimney (cart), drum top, fan wheel and hat (top). New material near them: bore ring wall r 40.0-41.4 (z 8.1-10.3), the
+   sleeve's cone (r 37.4-39.7, z 5.9-8.2), the 45 deg fill under the seam lip (r 55.9-60, z 11.5-15.9), the bellmouth cone
+   (r 27.5-29.0): ruling 13, the lead's whole-lid run.
+6. PLA strength rows use estimated loads (lower lid 1.2 kg (est.), 2.5 g; clamp 150 N; 1 Nm by hand). Creep under the four screw heads
+   over weeks is not checked: the assembly text has the next-day check.
+7. The shelves and the foot's first 4 deg have no support piece: the deck spans 2.9 there (from the fin r 55.85 to the wall) over
+   5 to 11 deg; its sag (est. up to 0.3) leaves 1.7 or more over the lug tops.
 
 ## Findings of CHECK_drum.md -> what was done
 | Finding | Severity | What was done | Proof |

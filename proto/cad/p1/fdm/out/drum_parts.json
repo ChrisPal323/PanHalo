@@ -1,5 +1,189 @@
 [
  {
+  "pn": "M-F05",
+  "name": "screw-caps",
+  "qty": 4,
+  "stl": "fdm/out/stl/M-F05_screw-caps.stl",
+  "brep": "fdm/out/brep/M-F05_screw-caps.brep",
+  "ops": [
+   [
+    "t",
+    -39.04647548769168,
+    -32.91072561595081,
+    -10.3
+   ]
+  ],
+  "size": [
+   7.0,
+   6.7,
+   1.4
+  ],
+  "volume_cm3": 0.03,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [
+   "M-F05"
+  ],
+  "differs": "PLA disc 0.8 thick (r4 1.0 nylon) with three crush ribs 0.8 wide, 0.15 into the pocket bore: the FDM press class; 0.8 so that it stays 0.2 under the screw head with the deck underside at z 10.3.",
+  "remove": "",
+  "settings": {},
+  "fasteners": [],
+  "notes": "Visible face printed on the bed. Print the 4 caps and the 3 plugs together on one plate beside the pilot sleeve (alone a layer takes 1 s and does not cool). Press in by thumb after the column screws, ribs first; a knife tip in the pocket's mouth chamfer takes it out.",
+  "ok": true,
+  "faults": [],
+  "minutes": 0,
+  "filament_g": 0.03,
+  "slicer_support_mm": 0,
+  "bridge_line_max": 0.0,
+  "on_bed_mm2": 29.0,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 0.72,
+  "fused_mm2": 0.42,
+  "bodies": 1
+ },
+ {
+  "pn": "M-F04",
+  "name": "plunger-plugs",
+  "qty": 3,
+  "stl": "fdm/out/stl/M-F04_plunger-plugs.stl",
+  "brep": "fdm/out/brep/M-F04_plunger-plugs.brep",
+  "ops": [
+   [
+    "x",
+    180
+   ],
+   [
+    "t",
+    -3.1086244689504383e-15,
+    47.6,
+    15.299999999999995
+   ]
+  ],
+  "size": [
+   5.2,
+   5.2,
+   2.2
+  ],
+  "volume_cm3": 0.03,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [
+   "M-F04"
+  ],
+  "differs": "PLA; pin core dia 3.2 (r4 3.4, no pin under dia 3 and 0.2 per side in the dia 3.6 hole) with crush ribs to dia 3.9; no silicone under the head (the ribs hold it).",
+  "remove": "",
+  "settings": {},
+  "fasteners": [],
+  "notes": "Printed head down; print the 3 plugs together with the 4 caps on one plate beside the pilot sleeve (alone a layer takes 2 s and does not cool). Pressed into the top of each plunger hole after the plungers are set; a pick under the head takes it out.",
+  "ok": true,
+  "faults": [],
+  "minutes": 1,
+  "filament_g": 0.04,
+  "slicer_support_mm": 0,
+  "bridge_line_max": 0.0,
+  "on_bed_mm2": 21.2,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 0.02,
+  "fused_mm2": 0.06,
+  "bodies": 1
+ },
+ {
+  "pn": "M-F01",
+  "name": "inlet-guard",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-F01_inlet-guard.stl",
+  "brep": "fdm/out/brep/M-F01_inlet-guard.brep",
+  "ops": [
+   [
+    "t",
+    -0.0,
+    -0.0,
+    -9.03
+   ]
+  ],
+  "size": [
+   72.8,
+   72.8,
+   1.7
+  ],
+  "volume_cm3": 1.17,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [
+   "M-F01"
+  ],
+  "differs": "PLA disc 0.6 (r4 0.5 stainless) with hexagonal holes 3.0 across flats, webs 0.9, out to r 35.3 (open 2283 mm2, r4 2312): FDM webs; dia 72.8 so that it sits on the sleeve's step without the silicone ring; the six pips stand on the guard (they would start in mid-air under the drum's ceiling).",
+  "remove": "",
+  "settings": {},
+  "fasteners": [],
+  "notes": "Flat on the bed, pips up. Into the drum's recess (drum upside down) before the pilot sleeve; centre it by eye, the sleeve's 45 deg lead-in then pushes it into place.",
+  "ok": true,
+  "faults": [],
+  "minutes": 16,
+  "filament_g": 1.55,
+  "slicer_support_mm": 0,
+  "bridge_line_max": 0.0,
+  "on_bed_mm2": 1877.7,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 0.0,
+  "fused_mm2": 7.74,
+  "bodies": 1
+ },
+ {
+  "pn": "M-F02",
+  "name": "pilot-sleeve",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-F02_pilot-sleeve.stl",
+  "brep": "fdm/out/brep/M-F02_pilot-sleeve.brep",
+  "ops": [
+   [
+    "t",
+    -0.0,
+    -0.0,
+    -1.9
+   ]
+  ],
+  "size": [
+   79.5,
+   79.5,
+   8.2
+  ],
+  "volume_cm3": 3.66,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [
+   "M-F02"
+  ],
+  "differs": "PLA instead of turned aluminium; bore dia 73.0 (free class 0.25 on the register; r4 72.60), wall 0.9 to r 37.4 (r4 0.8 to r 37.1); the flange stands on a 45 deg cone and is held by four crush ribs in a bore of the drum instead of three catches and RTV (no glue, no overhang).",
+  "remove": "",
+  "settings": {
+   "brim": 5
+  },
+  "fasteners": [],
+  "notes": "Printed bore mouth down with a 5 mm brim (the first layer is a ring 0.5 wide). Pushed up into the drum's bore until the flange stops on the land; no turning, no silicone.",
+  "ok": false,
+  "faults": [
+   "slicecheck: the slicer would add 116 mm of support filament (z 0.2 to 6.2, x -32 to 32, y -32 to 32 from the part's centre)"
+  ],
+  "minutes": 20,
+  "filament_g": 4.58,
+  "slicer_support_mm": 116.5,
+  "bridge_line_max": 0.0,
+  "on_bed_mm2": 139.8,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.2,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 0.0,
+  "fused_mm2": 0.23,
+  "bodies": 1
+ },
+ {
   "pn": "M-FW01",
   "name": "lower-drum",
   "qty": 1,
@@ -20,7 +204,7 @@
   ],
   "volume_cm3": 36.43,
   "supports": 15,
-  "support_cm3": 25.21,
+  "support_cm3": 25.13,
   "replaces": [
    "M-FW01",
    "M-S01"
@@ -45,21 +229,19 @@
   "notes": "Supports OFF in the slicer: the web is in the file (15 pieces). Brim 5 mm on the outside (the skirt stands on a ring 1.0 wide); after printing take the brim off the seen edge with a blade.",
   "ok": false,
   "faults": [
-   "printcheck: mesh is not closed (open edges)",
-   "printcheck: a body of the mesh is open or inside out",
-   "printcheck: 10 island place(s) over the limit (z 5.60 to 9.40); worst area mm2 2.24 at z 5.60, x -50.0, y -25.9",
-   "printcheck: 10 ledge place(s) over the limit (z 4.40 to 10.60); worst mm 1.03 at z 5.20, x 10.6, y 54.5"
+   "printcheck: 8 ledge place(s) over the limit (z 4.40 to 10.60); worst mm 0.85 at z 10.60, x 24.1, y -18.5",
+   "slicecheck: bridge: the slicer draws 2 bridge line(s) with more than 15 mm of air under them; the longest free stretch is 16.0 mm at z 10.20, x 6.0, y 38.5 (a ring-shaped ceiling is bridged along the ring: cut it into sectors of 20 degrees or less by walls, or carry it on fins)"
   ],
-  "minutes": null,
-  "filament_g": null,
-  "slicer_support_mm": null,
-  "bridge_line_max": null,
+  "minutes": 449,
+  "filament_g": 72.41,
+  "slicer_support_mm": 10703.8,
+  "bridge_line_max": 16.0,
   "on_bed_mm2": 3427.8,
-  "worst_bridge": 3.86,
-  "worst_ledge": 1.03,
-  "on_gap_mm2": 3687.7,
-  "thin_mm2": 105.31,
-  "fused_mm2": 750.74,
+  "worst_bridge": 4.39,
+  "worst_ledge": 0.85,
+  "on_gap_mm2": 3675.3,
+  "thin_mm2": 105.37,
+  "fused_mm2": 750.68,
   "bodies": 16
  }
 ]

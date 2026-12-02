@@ -44,3 +44,4 @@
 - 08:57 P-head correct: FINISHED
 - 09:13 P-hubnut check: supports, pictures, fits, bayonet path and thread growth measured; CHECK_hubnut.md written (0 BLOCKER, 6 MAJOR, 6 MINOR); thread stepping running; committing
 - 09:24 P-hubnut check: FINISHED (CHECK_hubnut.md: 0 BLOCKER, 6 MAJOR, 6 MINOR; thread stepping stopped after 5 of 24 steps, stated under Not checked)
+- 09:24 P-hubnut correct: start, reading CHECK_hubnut.md and LEAD_NOTES.md
