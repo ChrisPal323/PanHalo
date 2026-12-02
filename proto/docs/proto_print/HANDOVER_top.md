@@ -56,8 +56,22 @@ STATUS AT HAND-OVER: see "Results" and "Not checked / open for the lead" at the 
 ## For the head package
 Neck top z 37.0 flat, r 35.2, inserts flush at (+-16.0, +-26.5); trench r 28.0 to 33.0 and the neck between r 29.5 and 33.7 from 170 to 222 deg nothing above z 37.0 (as r4).
 
-## Results
-(filled in at the end of the run)
+## Results (last run, 14:04 to 14:28 UTC: `python3 fdm/pkg_top.py`, slicer on)
+| Part | printcheck | slicer | print | notes |
+|---|---|---|---|---|
+| M-T02 hat | ok (ledge 0.30, bridge 1.5, bed 1808 mm2) | sliced: 36 min, 6.3 g, longest bridge line 1.9 | ok | PROVEN |
+| M-FW02 fan wheel | FAILED: 3 ledges 0.67 (limit 0.6) at z 9.2, at the edge of the cup's vent holes (r about 10.5) on the bell seat | 193 min, 28.7 g, bridge line 4.2 | | fix: whole ring fins round the six vents (as done round the recess) |
+| M-T01 drum top | FAILED: 14 ledges up to 1.20 at z 8.0 to 8.2 (one at x -39.7, y 32.7: not yet found what feature); slicecheck: one bridge line 17.2 mm of air at z 8.2, x 52.9, y -9.7 (r 53.8, under the skin outside the columns' ring) | 516 min, 84.3 g | | open, see below |
+
+Package: 3 parts, 2 FAILED. Supports: hat 0.88 cm3, wheel 9.0 cm3, drum top 30.9 cm3 (twelve sectors and four combs).
 
 ## Not checked / open for the lead
-(filled in at the end)
+1. NOT FINISHED: the wheel and the drum top do not yet pass printcheck (above). The fixes are small edge fins, but they were not run.
+2. Drum top web: 30.9 cm3 of support for a 32.4 cm3 part (fins 2.5 x 2.5 plus a SOLID stair under the 30 deg seam roof: fins alone left each layer's strip free, printcheck called it a slope). The solid stair is against the "fins" rule; it touches the roof only along its 0.2 treads. Lead to rule.
+3. Wheel bay webs: eleven webs pulled out through the rim between curved blades; they may come out in bits (not proven). Alternative for the lead: print the shroud as a separate ring (r4 MJF was "two pieces").
+4. Drum top bed hold: four column ends only (about 4 x 42 mm2, est.); the part rests on its web. No brim (a brim would weld the web to the columns).
+5. Check rows (same run, appended to fdm/out/top_report.txt): 28 rows, 1 FAILED. T-F08 is a probe fault (the probe line runs down the post's dia 2.7 hole and finds nothing); the post top is 30.5 by construction and the hat prints 5.0 tall from z 25.5. Key values: hat flange gap 0.31, rib 0.15 in, pilaster stop at 27.00, board to pilasters 0.20, board to boss 0.25, motor pocket 0.50 a side, cup 0.70 a side, wheel to drum top 1.53, to hat 1.50, to the PRINTED lower drum 1.30 (4 steps of rotation), wheel exit area 98.8 % of r4, neck top 37.00 / r 35.20, insert holes 2.05 / floor 22.80.
+6. Hoop stress at 8000 rpm (est., thin ring rho w^2 r^2 at r 40): 1.4 MPa against 20 MPa.
+7. Fan board 0.1 lower (z 30.5) and pilasters as hard stops: not checked against the head package's parts.
+8. The neck blocks' R0.5 rounds are refused by the kernel with the blocks down to the floor: left sharp (inside the trench, not loaded).
+9. New fastener question: none (M2 x 3 and M2 x 4 countersunk, M3 x 5 and the inserts are on BUILD.md); the three clamp-ring M2 x 4 are no longer used.

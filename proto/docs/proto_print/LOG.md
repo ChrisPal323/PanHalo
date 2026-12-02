@@ -81,3 +81,6 @@
 - 13:58 P-top model: hat ok; wheel bay webs and drum top web (stair under the seam roof, ring fins at edges) corrected after printcheck runs; full run with the slicer and check rows started
 - 13:59 P-hubnut follow-up: started; reading definition, lead notes, hand-over
 - 14:14 P-hubnut follow-up: nut ring bore r 34.95 (ruling 49) and post foot chamfers 0.4 (ruling 46) on the solid; rows KEY-02, BAY-01..09, BORE-01/02 run 0 FAILED (checksonly, slicer off); HUB-02 0.300 on the current drum; next: full run with the slicer, thread rows, hand-over
+- 14:19 P-cart correct: M-K01 basket modelled (45 deg cone, 106 keystone slots, lugs, flange web 12 pieces), printcheck ok; next M-C10 frame
+- 14:29 P-cart correct: rulings 48-50 taken in (basket spring arms + V groove + keys, chimney r 34.75, ears 36.10 on fins, ribs 0.70); frame modelled; first whole package run (slicer off)
+- 14:35 P-top model: FINISHED (not all parts pass): run with slicer 3 parts 2 FAILED (hat ok; wheel 3 ledges 0.67 at the vents; drum top 14 ledges to 1.20 and one slicer bridge line 17.2); 28 check rows 1 FAILED (probe fault T-F08); hand-over with open points

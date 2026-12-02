@@ -167,7 +167,7 @@ def basket_supports(body_p, dz):
     """Ring web under the flange (print z = lid z + dz): fins 0.5 at 1.25 pitch r 51.0 to 74.25, toothed tops one empty layer under
     the flange's underside, on a 0.6 plate, 12 pieces of 30 deg, each with a tab outside the wall."""
     rings = []
-    for rc in [51.0 + 1.25 * k for k in range(18)] + [73.6, 74.25]:
+    for rc in [51.0 + 1.25 * k for k in range(18)] + [73.4, 74.35]:
         fo = min(LBF(rc - 0.25), LBF(rc + 0.25)) + dz
         rings.append((rc, LAYER * (int(-(-(fo - LAYER / 2) // LAYER)) - 1)))
     bounds = [15.0 + 30.0 * k for k in range(12)]
@@ -308,10 +308,10 @@ def frame_part():
 
 # ================================================================================================ M-C11 top grid
 def grid_part():
-    body = rot(LC.build_c11(), NUT_ROT)                     # r4 geometry: rings 1.6 / 1.2, bars 1.5, tabs 5.0 into the 5.6 notches
+    body = rot(LC.build_c11(), NUT_ROT).translate(V(0, 0, FR_DZ))   # r4 geometry, in the frame's cup (the frame sits 0.55 lower)
     pb, ops = place(body, [])
     return FdmPart("M-C11", "top-grid", 1, body, pb, ops, replaces=["M-C11"],
-                   differs="Printed flat in PLA as r4's shape; not bonded (no sealant in the test): it lies loose in the cup's three notches.",
+                   differs="Printed flat in PLA as r4's shape; not bonded (no sealant in the test): it lies loose in the cup's three notches, 0.55 lower than r4 with the frame.",
                    notes="Lay it into the cup's three notches (no glue).")
 
 
@@ -527,6 +527,13 @@ def cap_rows(cap):
     _row(rows, "EAR-02", "ear root shear by 10 N over 6.8 x 1.2 (MPa; acts on the layer planes too)", ts, "<= 8 (across layers)", ts <= 8)
     bear = F / (b * (EAR["r_tip"] - 35.50))
     _row(rows, "EAR-03", "ear bearing on the dip floor 6.8 x %.2f (MPa)" % (EAR["r_tip"] - 35.50), bear, "<= 20", bear <= 20)
+    for k, din in enumerate((0.0, 0.35)):                  # bearing area of one ear on its dip floor: centred, and 0.35 inward (C-cart-5)
+        e1 = rot(ear(EAR["ang"][0]), NUT_ROT)
+        ang = radians(EAR["ang"][0] + NUT_ROT)
+        e1 = e1.translate(V(-din * cos(ang), -din * sin(ang), 0))
+        a_ = common_volume(e1.translate(V(0, 0, -0.05)), nut) / 0.05
+        _row(rows, "EAR-0%d" % (5 + k), "one ear's bearing on the nut's dip floor, ear %.2f inward (mm2; overlap of the ear 0.05 lower / 0.05)" % din, a_,
+             ">= 3.0" if din == 0 else ">= 1.5", a_ >= (3.0 if din == 0 else 1.5))
     sc = 20.0 / (2 * pi * 34.5 * 1.5)
     _row(rows, "EAR-04", "chimney wall 1.5 pulled along its axis by 20 N (across the layers, MPa)", sc, "<= 8", sc <= 8)
     for nm in ("M-H01_hub", "M-D01_dome", "M-F02_pilot-sleeve", "M-FW01_lower-drum"):
@@ -544,11 +551,15 @@ def ring_rows(ringb, cap):
     rows = []
     v = common_volume(ringb, cap)
     _row(rows, "RNG-01", "nozzle ring on the cap (on its rests): overlap (mm3)", v, "0", v <= 1e-2)
-    land = rot(ring(68.0, 68.8, -20.4, -18.0), NUT_ROT)
+    land = ring(68.0, 68.85, -17.9, -17.1)                  # the land itself (r 68.80), not its relief below
     d = min_distance(ringb, land.intersect(cap))
-    _row(rows, "RNG-02", "ring bore to the cap's land r 68.80", d, "0.30 (free)", d >= 0.29)
+    _row(rows, "RNG-02", "ring bore to the cap's land r 68.80 (z -17.9 to -17.1)", d, "0.30 (free)", 0.29 <= d <= 0.40)
     zb = P["ring_profile"][-1][1] - G
-    _row(rows, "RNG-03", "ring underside on the six rests (rest top = ring underside z %.2f)" % zb, 0.0, "0 (contact)", True)
+    rests = cap.intersect(ring(72.0, 75.0, zb - 1.0, zb + 0.01))
+    dr = min_distance(ringb, rests)
+    lift_ = ringb.translate(V(0, 0, -0.05))
+    vr = common_volume(lift_, rests)
+    _row(rows, "RNG-03", "ring underside on the six rests (z %.2f): distance / overlap with the ring 0.05 lower (mm3)" % zb, "%.3f / %.3f" % (dr, vr), "0 / > 0 (it bears)", dr <= 1e-3 and vr > 0.01)
     dome = _brep("M-D01_dome")
     if dome is None:
         rows.append("RNG-04: fdm/out/brep/M-D01_dome.brep missing: not run")
@@ -591,8 +602,104 @@ def check_rows(parts, only):
         rows += cap_rows(cap)
     if "M-C02" in byp and cap is not None:
         rows += ring_rows(byp["M-C02"].body, cap)
-    if "M-C11" in byp:
-        _row(rows, "GRD-01", "top grid tabs 5.0 in the cup's notches 5.6: gap a side", (5.6 - 5.0) / 2, "0.30 (free)", True)
+    if "M-C02" in byp and cap is not None:
+        rows += ring_path_rows(byp["M-C02"].body, cap)
+    frame = byp["M-C10"].body if "M-C10" in byp else _brep("M-C10_filter-frame")
+    basket = byp["M-K01"].body if "M-K01" in byp else _brep("M-K01_basket")
+    if "M-K01" in byp and cap is not None:
+        rows += basket_rows(byp["M-K01"], cap, frame)
+    if "M-C10" in byp and cap is not None:
+        rows += frame_rows(frame, cap, basket)
+    if "M-C11" in byp and frame is not None:
+        grid = byp["M-C11"].body
+        v = common_volume(grid, frame)
+        notch = frame.intersect(cylinder(34.0, 3.0, 6.0).cut(cylinder(31.5, 3.0, 6.0)))
+        tabs = grid.intersect(cylinder(34.0, 3.0, 6.0).cut(cylinder(32.1, 3.0, 6.0)))
+        d = min_distance(tabs, notch.cut(box(-80, 80, -80, 80, -20.0, 4.95 - 1.2 + FR_DZ + 0.1)))
+        _row(rows, "GRD-01", "top grid in the printed frame's cup: overlap (mm3) / tabs to the notches' flanks (measured)", "%.3f / %.3f" % (v, d), "0 / >= 0.29 (free)", v <= 1e-3 and d >= 0.29)
+    return rows
+
+
+def ring_path_rows(ringb, cap):
+    """C-cart-2: the ring rides with the cap along the bayonet path (riding 0.40 over the dips), nominal and 0.15 fat."""
+    rows = []
+    dome = _brep("M-D01_dome")
+    if dome is None:
+        return ["RNG-06: dome brep missing: not run"]
+    worst, near = 0.0, 99.0
+    for lift in (0.40, 0.55):
+        for ang in (0.0, -10.0, -20.0):
+            r_ = ringb.rotate(V(0, 0, 0), V(0, 0, 1), ang).translate(V(0, 0, lift))
+            worst = max(worst, common_volume(r_, dome))
+            if lift == 0.40:
+                near = min(near, min_distance(r_, dome))
+    _row(rows, "RNG-06", "ring riding with the cap (lift 0.40 nominal / 0.55 = +0.15 fat; turned 0, 10, 20 deg) against the dome: overlap (mm3)", worst, "0", worst <= 1e-3)
+    _row(rows, "RNG-07", "ring riding 0.40 (nominal): nearest to the dome", near, ">= 0.29", near >= 0.29)
+    return rows
+
+
+def basket_rows(bp, cap, frame):
+    rows = []
+    bk = bp.body
+    L = LUG
+    lugs_core = bk.intersect(ring(71.5, P["bk_r_in"] - 0.01, L["seat"] + 0.3, L["top"] + 1.0))
+    worst, steps, near = 0.0, 0, 99.0
+    for k in range(16):                                  # up the legs, 0.2 steps, to the riding height (seat 0.40 over the dip)
+        b_ = bk.rotate(V(0, 0, 0), V(0, 0, 1), L["turn"]).translate(V(0, 0, L["lift"] - 3.0 + 0.2 * k + 0.01))
+        worst = max(worst, common_volume(b_, cap)); steps += 1
+    for k in range(17):                                  # 8 deg clockwise in 0.5 deg steps over the upper floor
+        a_ = L["turn"] - 0.5 * k
+        b_ = bk.rotate(V(0, 0, 0), V(0, 0, 1), a_).translate(V(0, 0, L["lift"] + 0.01))
+        worst = max(worst, common_volume(b_, cap)); steps += 1
+        lc = lugs_core.rotate(V(0, 0, 0), V(0, 0, 1), a_).translate(V(0, 0, L["lift"] + 0.01))
+        near = min(near, min_distance(lc, cap))
+    for k in range(5):                                   # drop into the dips
+        b_ = bk.translate(V(0, 0, L["lift"] - 0.1 * k))
+        worst = max(worst, common_volume(b_, cap)); steps += 1
+    _row(rows, "BSK-01", "basket (whole) in the cap's L-slots: up the legs, 8 deg clockwise, drop 0.4: worst overlap (mm3), %d steps" % steps, worst, "0", worst <= 1e-3)
+    _row(rows, "BSK-02", "lugs riding (above their lowest 0.3): nearest cap face (flanks, roof, back wall)", near, ">= 0.29 (free)", near >= 0.29)
+    gs = min_distance(lugs_core, cap)
+    _row(rows, "BSK-03", "lugs seated in the dips: nearest cap face to flanks, roof, back wall", gs, ">= 0.29", gs >= 0.29)
+    ov = common_volume(bk, cap)
+    _row(rows, "BSK-04", "basket locked against the cap: overlap (mm3)", ov, "0", ov <= 1e-3)
+    up = min_distance(bk.cut(ring(70.0, 80.0, -26.5, -24.0)).translate(V(0, 0, L["lift"] + 0.3)), cap)
+    _row(rows, "BSK-05", "basket lifted 0.70 (unlock 0.40 + 0.30): rim and body to the cap (lugs left out)", up, "> 0", up > 0.0)
+    o = bp.open_mm2
+    _row(rows, "AIR-02", "basket slots: open area on the cone (cm2) against r4 12.89 cm2 (ruling 11)", o / 100.0, "12.24..13.53", 1224.0 <= o <= 1353.0)
+    F, b, h = 10.0, L["w"], L["top"] - L["seat"]
+    arm = (P["bk_r_in"] - L["r_tip"]) / 2 + 0.3
+    sb = F * arm / (b * h * h / 6.0)
+    _row(rows, "BSK-06", "lug 4.0 x 1.2 bent by 10 N (20 N pull on two lugs; the basket weighs about 0.4 N), lever %.2f (MPa, in the layers)" % arm, sb, "<= 20", sb <= 20)
+    _row(rows, "BSK-07", "lug bearing on the dip floor, flat %.2f x 4.0 at 10 N (MPa)" % (L["flat_r"] - L["r_tip"]), F / (b * (L["flat_r"] - L["r_tip"])), "<= 20", F / (b * (L["flat_r"] - L["r_tip"])) <= 20)
+    for nm in ("M-D01_dome", "M-H02_clamp-nut", "M-H01_hub", "M-C02_nozzle-ring"):
+        o_ = _brep(nm)
+        if o_ is None:
+            rows.append("BSK-%s: brep missing: not run" % nm)
+            continue
+        v, d = common_volume(bk, o_), min_distance(bk, o_)
+        _row(rows, "BSK-" + nm.split("_")[0][2:], "basket (locked) against the printed %s: overlap (mm3) / nearest (mm)" % nm, "%.3f / %.2f" % (v, d), "0 / info", v <= 1e-3)
+    return rows
+
+
+def frame_rows(frame, cap, basket):
+    rows = []
+    v = common_volume(frame, cap)
+    _row(rows, "FRM-01", "frame (on the basket's ledge) against the cap: overlap (mm3)", v, "0", v <= 1e-3)
+    ringtop = frame.intersect(ring(67.0, 68.5, -23.0, -20.0))
+    d = min_distance(ringtop, cap)
+    _row(rows, "FRM-02", "frame's ring top to the cap's roof (up stop), basket seated", d, ">= 0.70 (lift 0.40 + 0.30)", d >= 0.70)
+    cup = frame.intersect(cylinder(34.0, -15.0, 6.0))
+    dc = min_distance(cup, cap)
+    _row(rows, "FRM-03", "cup and spokes' feet to the cap (chimney bore, plug stops)", dc, ">= 0.29", dc >= 0.29)
+    if basket is not None:
+        vb = common_volume(frame, basket)
+        _row(rows, "FRM-04", "frame against the printed basket: overlap (mm3)", vb, "0", vb <= 1e-3)
+        fl = frame.intersect(ring(70.9, 72.6, -32.0, -30.5))
+        dl = min_distance(fl, basket)
+        _row(rows, "FRM-05", "frame's flange over the basket's ledge (r4 0.05: it lies on it)", dl, "0.03..0.10", 0.03 <= dl <= 0.10)
+        tb = frame.intersect(ring(65.0, 70.0, -37.0, -32.5))
+        dt = min_distance(tb, basket)
+        _row(rows, "FRM-06", "finger tabs' ends to the basket's flange", dt, ">= 0.3", dt >= 0.3)
     return rows
 
 
