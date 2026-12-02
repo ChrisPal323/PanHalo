@@ -232,6 +232,32 @@ FT = dict(major=30.0, z_thr=(1.2, 9.6), bore_r=8.0, bore_low=11.0, pin=(10.0, 4.
           ins_pass={"ins_m3": 3.5, "ins_m2": 2.5},
           row_y=-21.0, ins_m3=(-6.0, 8.0, 6.4), ins_m2=(4.5, 7.0, 5.0), self_m3=(14.0, 6.8, 6.0), self_m2=(22.5, 5.6, 5.0),
           slot=(34.0, 3.6, 10.6, 6.0), slot_wall=2.4)
+# [ruling 78, A-fit-1] a crush-rib sample for the bolt's dia 20 pin: a boss 4.0 tall at the plate's right end; its hole's body dia 20.6
+# (free class 0.30 to the pin) so that only the three ribs touch; ribs of definition 2.5: 0.8 wide, crown 0.15 into the pin (r 9.85),
+# 30 deg lead-in (from the axis) at both ends (the pin may enter from either face; the lower lead is the bed-side entry and prints as
+# a 30 deg face), full crown over 1.0 in the middle of the boss (short on purpose: push-on force, row FIT-18). Boss wall 4.0, so that
+# the ribs crush rather than the boss ring bending open (row FIT-19). The plate is lengthened to x 46.0 to carry it.
+FT["plate_box"] = (-13.0, 46.0, -28.5, 13.0)
+FT["rib"] = dict(x=57.0, y=0.0, body_d=20.6, wall=4.0, h=4.0, crush=0.15, w=0.8, full=1.0, lead_deg=30.0, angles=(90.0, 210.0, 330.0))
+
+
+def ft_rib_solids(grow=0.0):
+    """The three crush ribs of the rib hole, plate frame. grow > 0: every face moved 'grow' into the hole (a fat print: crown and
+    body face inward, rib wider; the leads keep their angle and start 'grow' lower / end 'grow' higher)."""
+    R_ = FT["rib"]
+    pr = FT["pin"][0]
+    rb = R_["body_d"] / 2.0 - grow                                              # body face
+    rc = pr - R_["crush"] - grow                                                # crown
+    ld = (rb - rc) / tan(radians(R_["lead_deg"]))                               # lead length along the axis
+    zm = R_["h"] / 2.0
+    z_s, z_e = zm - R_["full"] / 2.0 - ld - grow, zm + R_["full"] / 2.0 + ld + grow
+    prof = _rev([(rb + 0.3, z_s), (rb, z_s), (rc, z_s + ld), (rc, z_e - ld), (rb, z_e), (rb + 0.3, z_e)])
+    w = R_["w"] + 2 * grow
+    out = []
+    for a in R_["angles"]:
+        b = box(rc - 0.5, rb + 0.5, -w / 2, w / 2, z_s - 0.1, z_e + 0.1)
+        out.append(rot(prof.intersect(b), a).translate(V(R_["x"], R_["y"], 0)))
+    return out
 
 
 def _hubnut():
@@ -301,7 +327,7 @@ def _lug_foot_chamfer(a, b_, w, z0):
     return compound(cuts)
 
 
-def build_ft_plate():
+def build_ft_plate(ribs=True):
     t = FT["plate_t"]
     pl = rounded_box(*FT["plate_box"], 0.0, t, 3.0)
     adds, cuts = [], []
@@ -325,8 +351,13 @@ def build_ft_plate():
     slot = box(sx - sw / 2, sx + sw / 2, y - sl / 2, y + sl / 2, -1.0, sh + 1.0)
 
     cuts.append(slot)
+    R_ = FT["rib"]                                                              # [ruling 78] the rib hole's boss and body
+    adds.append(cylinder(R_["body_d"] / 2 + R_["wall"], 0.0, R_["h"], R_["x"], R_["y"]))
+    cuts.append(hole(R_["x"], R_["y"], R_["body_d"], 0.0, R_["h"], bed=CH, top=0.4))
     s = fuse_all(pl, adds)
     s = cut_all(s, cuts)
+    if ribs:
+        s = fuse_all(s, ft_rib_solids())
     # 0.4 x 45 on the slot's bed edges (a tapered extrusion cutter left a solid that became invalid when moved)
     se = [e for e in s.Edges() if e.BoundingBox().zmax < 1e-3 and abs(e.Center().x - sx) < sw / 2 + 0.01 + 1e-3 and abs(e.Center().y - y) < sl / 2 + 0.01 + 1e-3]
     s = s.chamfer(CH, None, se)
@@ -346,8 +377,8 @@ def ft_parts():
                        differs="New test piece (no r4 part): a hollow bolt with 2.8 turns of the printed hub thread's profile at major dia 30 (pitch 3.0, depth "
                                "1.0, 45 deg flanks, flats 0.5, 0.8 lead-in at the top) on a hexagon flange 1.2 thick, with a dia 20.0 pin 4.5 long on top for the "
                                "plate's two holes.",
-                       notes="Print M-X20a, b and c first, the three together on one plate, before any other part: about 1 h 05 min for the three "
-                             "(slicecheck of the three on one plate: 63 min)."))
+                       notes="Print M-X20a, b and c first, the three together on one plate, before any other part: about 1 h 10 min for the three "
+                             "(slicecheck of the three on one plate, with the crush-rib boss of ruling 78: 71 min, 14.2 g)."))
     pb, ops = place(rng, [])
     out.append(FdmPart("M-X20b", "fit-test-ring", 1, rng, pb, ops, replaces=[],
                        differs="New test piece: a ring with 2.13 turns of the printed nut thread (the bolt's thread moved 0.50 out in radius, root cut flat "
@@ -355,11 +386,14 @@ def ft_parts():
     pb, ops = place(plate, [])
     out.append(FdmPart("M-X20c", "fit-test-plate", 1, plate, pb, ops, replaces=[],
                        differs="New test piece: plate with a dia 20.4 hole (locating class) and a dia 20.6 hole (free class) for the bolt's pin, one M3 and one "
-                               "M2 insert hole (each with a screw pass under it), one M3 and one M2 self-cut hole, and a slot 3.6 wide for the ring's 3.0 lug (free class); "
-                               "plate 1.2 thick, bosses as low as their holes allow.",
+                               "M2 insert hole (each with a screw pass under it), one M3 and one M2 self-cut hole, a slot 3.6 wide for the ring's 3.0 lug (free class), "
+                               "and at the right end a crush-rib hole for the pin (ruling 78): body dia 20.6 (free class) with three ribs 0.8 wide, 0.15 into the "
+                               "pin, 30 deg lead-ins, in a boss 4.0 tall with a 4.0 wall; plate 1.2 thick, bosses as low as their holes allow.",
                        fasteners=[("94459A130 (BUILD 5g)", 1, "M3 insert, test"), ("94459A120 (BUILD 5h)", 1, "M2 insert, test"),
                                   ("92095A177 (BUILD 5d)", 1, "M3 x 5 button head into the M3 insert, test (a dia 3.5 pass under the insert: it cannot bottom)"),
-                                  ("91292A112 (BUILD 5c)", 1, "M3 x 8 into the dia 2.7 hole, test"), ("92125A052 (BUILD 5f)", 1, "M2 x 6 into the dia 1.75 hole, test")]))
+                                  ("91292A112 (BUILD 5c)", 1, "M3 x 8 into the dia 2.7 hole, test"), ("92125A052 (BUILD 5f)", 1, "M2 x 6 into the dia 1.75 hole, test")],
+                       notes="The rib hole (right end): the bolt's pin pushes into it with a thumb and does not fall out when the plate is turned over; "
+                             "if it needs a tool: XY Size Compensation -0.05."))
     return out
 
 
@@ -429,7 +463,53 @@ def ft_rows(bolt, rng, plate, steps=12):
     nf = sum(1 for f_ in rng.Faces() if f_.geomType() == "CYLINDER" and abs(BRepAdaptor_Surface(f_.wrapped).Cylinder().Radius() - 1.0) < 1e-3
              and f_.Center().x < 20.0 and f_.Center().x > 15.0)
     _row(rows, "FIT-14", "R1.0 rounds where the lug meets the ring (two inside corners; the check found it might be dropped silently)", "%d" % nf, "2", nf == 2)
+    rows += ft_rib_rows(bolt, plate)
     rows.append("fit test rows: %.0f s" % (time.time() - t0))
+    return rows
+
+
+def ft_rib_rows(bolt, plate):
+    """[ruling 78, A-fit-1] the bolt's pin pushed into the rib hole: overlap = ribs only, body gap, push-on force (est.)."""
+    rows = []
+    R_ = FT["rib"]
+    x, y = R_["x"], R_["y"]
+    z1 = FT["z_thr"][1]
+    pr = FT["pin"][0]
+    dz = z1 + 0.01                                                              # plate's bed face 0.01 over the bolt's top face: seated
+    pl = plate.translate(V(-x, -y, dz))
+    ribs = [r_.translate(V(-x, -y, dz)) for r_ in ft_rib_solids()]
+    v = common_volume(bolt, pl)
+    each = [common_volume(bolt, r_) for r_ in ribs]
+    vr = sum(each)
+    _row(rows, "FIT-15", "pin dia 20.0 pushed into the rib hole, plate seated on the bolt's top face: overlap with the plate (mm3) / of that in the three ribs",
+         "%.3f / %.3f" % (v, vr), "= ribs only, > 0", abs(v - vr) <= 1e-3 and vr > 0.05)
+    _row(rows, "FIT-16", "overlap per rib (mm3): crown 0.15 into the pin, 0.8 wide, full over 1.0, 30 deg leads", " / ".join("%.3f" % e for e in each),
+         "3 ribs, each > 0.05", len(each) == 3 and min(each) > 0.05)
+    pin = bolt.intersect(cylinder(pr + 0.5, z1 + 0.05, z1 + 10.0))             # the pin alone (not the bolt's top face the plate sits on)
+    body = build_ft_plate(ribs=False).translate(V(-x, -y, dz))
+    g = min_distance(pin, body)
+    _row(rows, "FIT-17", "rib hole's body (dia %.1f) to the pin, ribs left out: radial gap measured (both 0.15 fat: %.2f - 0.30 = %.2f)" % (R_["body_d"], g, abs(g - 0.30)),
+         g, "0.30 +-0.01 (free)", abs(g - 0.30) <= 0.01)
+    # push-on force (est.), as the cart package's GRD-04: each rib's crown crushes; contact area A = rib overlap / crush depth; F = mu p A
+    mu = 0.3
+    A = vr / R_["crush"]
+    Fn = {p: mu * p * A for p in (15.0, 30.0, 60.0)}
+    _row(rows, "FIT-18", "push-on force nominal (est.) F = mu p A, mu 0.3, A = rib overlap / 0.15 = %.2f mm2 (3 ribs), p 30 MPa (15..60: crest yield) (N)" % A,
+         "%.0f (%.0f..%.0f)" % (Fn[30.0], Fn[15.0], Fn[60.0]), "<= 60 at p 60 (a thumb)", Fn[60.0] <= 60.0)
+    fat_pin = cylinder(pr + 0.15, -1.0, R_["h"] + 1.0, x, y)                     # plate frame: pin 0.15 fat, ribs 0.15 fat (crush 0.45)
+    vf = sum(common_volume(fat_pin, r_) for r_ in ft_rib_solids(grow=0.15))
+    Af = vf / (R_["crush"] + 0.30)
+    Ff = {p: mu * p * Af for p in (15.0, 30.0, 60.0)}
+    _row(rows, "FIT-18f", "the same, pin and plate each 0.15 fat (crush 0.45, the ribs crushed down to the body; overlap %.3f mm3, A = %.2f mm2) (N)" % (vf, Af),
+         "%.0f (%.0f..%.0f)" % (Ff[30.0], Ff[15.0], Ff[60.0]), "<= 100 at p 30 (heel of the hand)", Ff[30.0] <= 100.0)
+    # the boss ring under the three rib forces (thin ring, three equal radial loads: M = P Rm / 2 (1/a - 1/tan a), a = 60 deg)
+    t, h = R_["wall"], R_["h"]
+    Rm = R_["body_d"] / 2.0 + t / 2.0
+    al = pi / 3.0
+    sig = lambda P_: 6.0 * P_ * Rm / 2.0 * (1.0 / al - 1.0 / tan(al)) / (h * t * t)
+    sn, sf, sf60 = sig(30.0 * A / 3.0), sig(30.0 * Af / 3.0), sig(60.0 * Af / 3.0)
+    _row(rows, "FIT-19", "boss ring %.1f x %.1f, three rib forces p A / 3: bending in the layers, nominal / fat at p 30 / fat at p 60 (MPa, est.)" % (t, h),
+         "%.1f / %.1f / %.1f" % (sn, sf, sf60), "<= 20 nominal and fat at p 30", sn <= 20.0 and sf <= 20.0)
     return rows
 
 

@@ -101,7 +101,7 @@
   "remove": "",
   "settings": {},
   "fasteners": [],
-  "notes": "Print M-X20a, b and c first, the three together on one plate, before any other part: about 1 h 05 min for the three (slicecheck of the three on one plate: 63 min).",
+  "notes": "Print M-X20a, b and c first, the three together on one plate, before any other part: about 1 h 10 min for the three (slicecheck of the three on one plate, with the crush-rib boss of ruling 78: 71 min, 14.2 g).",
   "ok": true,
   "faults": [],
   "minutes": 22,
@@ -167,21 +167,21 @@
   "ops": [
    [
     "t",
-    -13.850000000000001,
-    7.85,
+    -29.15,
+    7.199999999999999,
     -0.0
    ]
   ],
   "size": [
-   53.7,
-   41.7,
+   84.3,
+   43.0,
    6.4
   ],
-  "volume_cm3": 3.7,
+  "volume_cm3": 5.15,
   "supports": 0,
   "support_cm3": 0.0,
   "replaces": [],
-  "differs": "New test piece: plate with a dia 20.4 hole (locating class) and a dia 20.6 hole (free class) for the bolt's pin, one M3 and one M2 insert hole (each with a screw pass under it), one M3 and one M2 self-cut hole, and a slot 3.6 wide for the ring's 3.0 lug (free class); plate 1.2 thick, bosses as low as their holes allow.",
+  "differs": "New test piece: plate with a dia 20.4 hole (locating class) and a dia 20.6 hole (free class) for the bolt's pin, one M3 and one M2 insert hole (each with a screw pass under it), one M3 and one M2 self-cut hole, a slot 3.6 wide for the ring's 3.0 lug (free class), and at the right end a crush-rib hole for the pin (ruling 78): body dia 20.6 (free class) with three ribs 0.8 wide, 0.15 into the pin, 30 deg lead-ins, in a boss 4.0 tall with a 4.0 wall; plate 1.2 thick, bosses as low as their holes allow.",
   "remove": "",
   "settings": {},
   "fasteners": [
@@ -211,19 +211,19 @@
     "M2 x 6 into the dia 1.75 hole, test"
    ]
   ],
-  "notes": "",
+  "notes": "The rib hole (right end): the bolt's pin pushes into it with a thumb and does not fall out when the plate is turned over; if it needs a tool: XY Size Compensation -0.05.",
   "ok": true,
   "faults": [],
-  "minutes": 29,
-  "filament_g": 4.58,
+  "minutes": 36,
+  "filament_g": 6.25,
   "slicer_support_mm": 0,
   "bridge_line_max": 0.0,
-  "on_bed_mm2": 1434.7,
+  "on_bed_mm2": 1910.4,
   "worst_bridge": 0.0,
   "worst_ledge": 0.0,
   "on_gap_mm2": 0.0,
-  "thin_mm2": 0.0,
-  "fused_mm2": 0.42,
+  "thin_mm2": 0.04,
+  "fused_mm2": 0.97,
   "bodies": 1
  },
  {
