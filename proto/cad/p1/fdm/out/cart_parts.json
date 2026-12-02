@@ -16,34 +16,217 @@
   "size": [
    150.6,
    150.6,
-   19.8
+   20.6
   ],
-  "volume_cm3": 29.91,
+  "volume_cm3": 30.13,
   "supports": 12,
-  "support_cm3": 16.65,
+  "support_cm3": 24.39,
   "replaces": [
    "M-K01",
    "S5"
   ],
-  "differs": "Cone 45 deg (r4 38 deg from the horizontal does not print); 106 keystone slots with 0.9 webs (r4 116 x 1.5 with 0.8 webs), open 12.88 cm2 (r4 12.89); the cord, bead and key notches are replaced by three lugs that hang in the cap's L-slots (8 deg turn clockwise seen from above, drop 0.4); rim top -23.2 (r4 -22.5) for the lift; ledge solid, top -31.6 (r4 -31.05 lip), so that the frame rides 0.55 lower and clears the cap's roof while the basket is lifted.",
+  "differs": "Cone 45 deg (r4 38 deg from the horizontal does not print); 106 keystone slots with 0.9 webs (r4 116 x 1.5 with 0.8 webs), open 12.88 cm2 (r4 12.89); the cord and bead are replaced by three spring arms 13 long along the rim with nubs that click into the cap's groove (ruling 48); key notches 2.1 wide, 3.7 deep for the cap's printed keys; ledge solid, top -31.6 (r4 -31.05 lip), so that the frame sits 0.55 lower and keeps 0.65 to the cap's roof with the basket pushed up.",
   "remove": "Lift the basket off the bed, then pull the twelve orange pieces out from under the flange by their tabs outside the wall.",
   "settings": {},
   "fasteners": [],
-  "notes": "Printed dish down. Scrape any loose strand off the three lugs' undersides before the first fit.",
+  "notes": "Printed dish down. Before the first fit, run a flat blade once through the slit under each of the three arms (it is printed with one empty layer and may have caught a strand); each arm must then spring out by finger pressure.",
   "ok": false,
   "faults": [
-   "printcheck: 5 ledge place(s) over the limit (z 5.40 to 17.60); worst mm 1.34 at z 5.40, x 8.4, y -74.2"
+   "printcheck: mesh is not closed (open edges)",
+   "printcheck: a body of the mesh is open or inside out"
   ],
   "minutes": null,
   "filament_g": null,
   "slicer_support_mm": null,
   "bridge_line_max": null,
-  "on_bed_mm2": 14763.4,
-  "worst_bridge": 1.62,
-  "worst_ledge": 1.34,
-  "on_gap_mm2": 2663.2,
-  "thin_mm2": 108.96,
-  "fused_mm2": 82.37,
+  "on_bed_mm2": 15254.6,
+  "worst_bridge": 1.74,
+  "worst_ledge": 0.6,
+  "on_gap_mm2": 4490.5,
+  "thin_mm2": 137.79,
+  "fused_mm2": 82.73,
   "bodies": 13
+ },
+ {
+  "pn": "M-C10",
+  "name": "filter-frame",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-C10_filter-frame.stl",
+  "brep": "fdm/out/brep/M-C10_filter-frame.brep",
+  "ops": [
+   [
+    "t",
+    0.0,
+    0.0,
+    35.8500001
+   ]
+  ],
+  "size": [
+   145.0,
+   145.0,
+   40.3
+  ],
+  "volume_cm3": 15.25,
+  "supports": 18,
+  "support_cm3": 16.33,
+  "replaces": [
+   "M-C10",
+   "G11"
+  ],
+  "differs": "r4 shape in PLA; no pack, lip, carbon or potting in the test (the frame drops into the basket empty); it sits 0.55 lower than r4 on the printed basket's lowered ledge so that its ring top clears the cap's roof while the basket is lifted to unlock.",
+  "remove": "Lift the frame off the bed; pull the twelve ring pieces off the flange's underside by their tabs outside, the three spoke pieces down from under the spokes, and the cup pieces down out of the cup's underside by their tabs.",
+  "settings": {},
+  "fasteners": [],
+  "notes": "Printed on its two finger tabs. No pack: it drops into the basket empty; the top grid lies in its cup.",
+  "ok": false,
+  "faults": [
+   "printcheck: mesh is not closed (open edges)",
+   "printcheck: a body of the mesh is open or inside out"
+  ],
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
+  "on_bed_mm2": 6119.7,
+  "worst_bridge": 3.14,
+  "worst_ledge": 0.6,
+  "on_gap_mm2": 1843.3,
+  "thin_mm2": 455.53,
+  "fused_mm2": 1064.8,
+  "bodies": 31
+ },
+ {
+  "pn": "M-C11",
+  "name": "top-grid",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-C11_top-grid.stl",
+  "brep": "fdm/out/brep/M-C11_top-grid.brep",
+  "ops": [
+   [
+    "t",
+    0.546157196948375,
+    -0.0,
+    -3.2299999999999995
+   ]
+  ],
+  "size": [
+   65.1,
+   64.0,
+   1.2
+  ],
+  "volume_cm3": 0.73,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [
+   "M-C11"
+  ],
+  "differs": "Printed flat in PLA as r4's shape; not bonded (no sealant in the test): it lies loose in the cup's three notches, 0.55 lower than r4 with the frame.",
+  "remove": "",
+  "settings": {},
+  "fasteners": [],
+  "notes": "Lay it into the cup's three notches (no glue).",
+  "ok": true,
+  "faults": [],
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
+  "on_bed_mm2": 610.4,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 0.0,
+  "fused_mm2": 0.55,
+  "bodies": 1
+ },
+ {
+  "pn": "M-C02",
+  "name": "nozzle-ring",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-C02_nozzle-ring.stl",
+  "brep": "fdm/out/brep/M-C02_nozzle-ring.brep",
+  "ops": [
+   [
+    "t",
+    -0.0,
+    -0.0,
+    19.430000000000003
+   ]
+  ],
+  "size": [
+   151.9,
+   151.9,
+   5.6
+  ],
+  "volume_cm3": 5.83,
+  "supports": 0,
+  "support_cm3": 0.0,
+  "replaces": [
+   "M-C02"
+  ],
+  "differs": "Bore dia 138.20 (r4 137.68): free 0.30 on the land in PLA; the inside bead (it catches the land in r4) is left out, since a bead that still catches leaves under 0.3 to the relief; the 12 rib tops end 0.70 under the dome (r4 touch the glass on squeezed pads): the ring rests on six rigid rests on the cap and rides 0.40 up with it while the cap is turned; the nozzle crest stays where r4 has it.",
+  "remove": "",
+  "settings": {},
+  "fasteners": [],
+  "notes": "Lid upside down: lay it in the dome round the nut, ribs towards the dome, before the cap goes in; turned right way up it drops onto the cap's six rests.",
+  "ok": true,
+  "faults": [],
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
+  "on_bed_mm2": 2766.2,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "on_gap_mm2": 0.0,
+  "thin_mm2": 143.51,
+  "fused_mm2": 0.92,
+  "bodies": 1
+ },
+ {
+  "pn": "M-C01",
+  "name": "cartridge-cap",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-C01_cartridge-cap.stl",
+  "brep": "fdm/out/brep/M-C01_cartridge-cap.brep",
+  "ops": [
+   [
+    "t",
+    0.0,
+    0.0,
+    27.000000100000005
+   ]
+  ],
+  "size": [
+   151.0,
+   151.0,
+   35.3
+  ],
+  "volume_cm3": 26.67,
+  "supports": 18,
+  "support_cm3": 54.89,
+  "replaces": [
+   "M-C01",
+   "S4",
+   "S5"
+  ],
+  "differs": "Ears 6.8 wide, tip r 36.10 for the printed nut's slots; chimney outside r 34.75 (r4 35.25) from the top face up, in the nut's ring bore r 34.95 (ruling 49); cord groove turned as a 45 deg V (bottom dia 143.3 as r4) so that the basket's spring nubs click into it (no cord); keys 1.5 wide with 45 deg undersides; six rigid rests replace the pads S4; the plug stops have 45 deg undersides.",
+  "remove": "Lift the cap off the bed, then pull the twelve inner pieces down out of it by their tabs (reach them through the chimney), the three outer pieces off the shoulder by theirs, and the three small pieces from under the ears with flat pliers by their tabs; scrape any whisker off the ears' undersides with a flat blade.",
+  "settings": {},
+  "fasteners": [],
+  "notes": "Printed skirt end down; supports are the orange pieces. The cap's ears are its strongest grip: lift the cap by its body, never by the chimney's top.",
+  "ok": true,
+  "faults": [],
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
+  "on_bed_mm2": 13554.2,
+  "worst_bridge": 1.12,
+  "worst_ledge": 0.6,
+  "on_gap_mm2": 7402.7,
+  "thin_mm2": 0.7,
+  "fused_mm2": 14.33,
+  "bodies": 19
  }
 ]

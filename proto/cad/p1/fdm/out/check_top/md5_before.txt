@@ -1,0 +1,6 @@
+3ba2e01847da8a5b0209cbc62f720d47  fdm/out/stl/M-T01_drum-top.stl
+289dcd6ab8daff476aec79d2c04ea0c7  fdm/out/stl/M-T02_hat.stl
+4f84f4ed2619b8834670973756e12442  fdm/out/stl/M-FW02_fan-wheel.stl
+d502f8538ee87c39e923756ce9ff04b7  fdm/out/brep/M-T01_drum-top.brep
+32762d2ee167fe3d3cc8aa9bbf0ef8f0  fdm/out/brep/M-T02_hat.brep
+bd5536fe562dfb87dde8e24d1203df8e  fdm/out/brep/M-FW02_fan-wheel.brep

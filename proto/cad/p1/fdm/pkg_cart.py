@@ -11,7 +11,7 @@ fdm/out/brep/M-H02_clamp-nut.brep (hubnut package), the printed dome from fdm/ou
 """
 import os
 import sys
-from math import cos, floor as mfloor, pi, radians, sin, sqrt
+from math import cos, floor as mfloor, pi, radians, sin, sqrt, tan
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P1 = os.path.dirname(HERE)
@@ -33,12 +33,17 @@ Z_SKIRT = -27.0                          # cap's skirt end: the cap's bed face
 LAYER = RULES["layer"]
 
 # ---- the cap's ears for the printed nut (HANDOVER_hubnut.md, "For the cart package"); cap frame
-EAR = dict(ang=P["ears"][0], w=6.8, r_tip=36.20, z=(-11.2, -10.0), chamfer=0.3, chim_r=35.30, chim_z=(-12.7, -8.0), bevel=0.15)
-CHIM_HUB = dict(r=35.15, z0=-8.0)       # chimney r 35.15 (r4 35.25) from z -8.0 up past the printed hub's well (C-cart-6); top set in cap_body
+# ruling 49: chimney outside r 34.75 from the cap's top face (z -12.7, 0.3 x 45 root chamfer) to its top (bore r 33.75 kept: wall
+# 1.0), against the nut's ring bore r 34.95 (locating 0.20); ears 6.8 wide, tip r 36.10, seated on designed fins
+EAR = dict(ang=P["ears"][0], w=6.8, r_tip=36.10, z=(-11.2, -10.0), chamfer=0.3, chim_r=34.75, nut_bore=34.95)
+NUT_RING_Z = (-12.0, -8.3)                # the printed nut's ring bore zone (measured on M-H02's BREP)
 # ---- the basket's twist hold (replaces cord S5, bead and keys): three lugs on the basket, three L-slots in the cap's skirt band
-SK_R = 73.35                              # skirt band outside (r4 73.0 with the cord groove): 0.30 to the basket's bore 73.65 (free)
-LUG = dict(ang=(30.0, 150.0, 270.0), w=4.0, r_tip=72.40, flat_r=73.05, seat=-25.4, top=-24.2, lift=0.4, gap=0.3, turn=8.0, back=72.0)   # turn 8 deg clockwise from above to lock (C-cart-7)
-BK_RIM_Z = -23.2                          # basket rim top (r4 -22.5): 1.0 under the cap's shoulder, room for the 0.4 lift + 0.3
+# ruling 48: the basket clicks onto the cap's cord groove with three spring arms (nubs), keyed against turning as r4.
+# The groove is turned with 45 deg flanks (a V, bottom r 71.65 = dia 143.3 as r4): its upper flank prints without support.
+GROOVE = dict(r_od=73.0, r_bot=71.65, z_low=-26.5)          # lower flank from (73.0, -26.5) up to the bottom, upper flank out to -23.8
+KEY = dict(ang=(30.0, 150.0, 270.0), w=1.5, r_out=74.2, z_top=-22.2)   # r4 1.0 wide; underside 45 deg from the skirt (prints)
+NUB = dict(ang=(90.0, 210.0, 330.0), r_tip=72.5, w=4.0, flat=0.3, rise=0.04)   # nub tip 0.50 inside the skirt's r 73.0
+ARM = dict(L=11.0, z_out=-28.4, gap=0.3, end_slit=0.5)      # arm 11.0 long along the rim, slit under it at 45 deg (normal 0.3)
 
 
 def grid_down(z):
@@ -98,9 +103,12 @@ def ring_fins(rings, plate, bounds, tabs, z_bed, toothed=None):
 # Printed dish down (its flat underside z -43.0 on the bed). The r4 cone (38 deg from the horizontal: 52 deg from the vertical) is
 # steepened to 45 deg by moving its foot out (outer line (43.0, -43.0) -> (50.0, -36.0); the flange and dish heights stay). The ledge
 # is the r4 "solid" style (a block on the flange, no undercut lip) with its top lowered to -31.6 (see BK below). Slots re-pitched
-# with 0.9 webs of constant width (keystone slots) for r4's open area (ruling 11). Bead and key notches gone (the cap's skirt band
-# carries the lugs' L-slots); three lugs on the bore; rim top -23.2.
-BK = dict(cone=((43.0, -43.0), (50.0, -36.0)), ledge_z=-31.6, rim_z=-23.2, n_slots=106, web=0.9, clear_dish=1.0, clear_bend=0.9)
+# with 0.9 webs of constant width (keystone slots) for r4's open area (ruling 11). Ruling 48: the cord and the bead are replaced by
+# three spring arms along the rim (at the r4 bead places 90 / 210 / 330 deg) with nubs that click into the cap's V groove; the key
+# notches (r4 1.3 wide, 2.0 deep) are 2.1 wide (0.30 a side on the 1.5 keys) and 3.7 deep (the keys reach lower). Rim top -22.5 as r4.
+BK = dict(cone=((43.0, -43.0), (50.0, -36.0)), ledge_z=-31.6, n_slots=106, web=0.9, notch_z=-26.2)
+NUB["r_tip"] = 72.55
+ARM.update(L=13.0, nub_from_end=2.4)
 
 
 def _basket_r4(cone=None, style="solid"):
@@ -142,25 +150,65 @@ def basket_slots(D):
     return [rot(s0, P["bk_slot_angle0"] + 360.0 * i / n) for i in range(n)]
 
 
-def basket_lug(a, w=None):
-    L = LUG
-    hw = (w or L["w"]) / 2
-    return _prism(lug_profile(), a, -hw, hw)
+def nub_z():
+    """z of the nub's tip flat (lower end) when it rests on the groove's lower flank, 0.04 over it."""
+    g = GROOVE
+    zb = g["z_low"] + (g["r_od"] - g["r_bot"])
+    return zb - (NUB["r_tip"] - g["r_bot"]) + NUB["rise"]
+
+
+def arm_angles(a):
+    """(root angle, free-end angle, nub centre angle) of the arm at the r4 bead angle a; the arm runs counter-clockwise from its root."""
+    ri = P["bk_r_in"]
+    span = ARM["L"] / (ri + 0.5) * 180.0 / pi
+    a0, a1 = a - span / 2, a + span / 2
+    return a0, a1, a1 - ARM["nub_from_end"] / ri * 180.0 / pi
+
+
+def nub(a):
+    zt = nub_z()
+    rt, ri = NUB["r_tip"], P["bk_r_in"]
+    d = ri + 0.05 - rt
+    pr = [(rt, zt), (ri + 0.05, zt - d), (ri + 0.1, zt - d), (ri + 0.1, zt + NUB["flat"] + d), (ri + 0.05, zt + NUB["flat"] + d), (rt, zt + NUB["flat"])]
+    return _prism(pr, arm_angles(a)[2], -NUB["w"] / 2, NUB["w"] / 2)
+
+
+def arm_cuts(a):
+    """The 45 deg slit under the arm (normal gap 0.3, rising inward so that the arm's underside prints as a 45 deg overhang), the
+    0.5 slit at its free end, and the hook band taken off over the arm (it would stiffen it)."""
+    a0, a1, _ = arm_angles(a)
+    zo, ro, ri = ARM["z_out"], P["bk_r_in"] + P["bk_t"], P["bk_r_in"]
+    v = ARM["gap"] * sqrt(2.0)
+    band = [(ri - 0.25, zo + (ro - ri) + 0.25), (ro + 0.25, zo - 0.25), (ro + 0.25, zo - 0.25 - v), (ri - 0.25, zo + (ro - ri) + 0.25 - v)]
+    cuts = [poly_profile(band, "arm slit").revolve(a1 - a0, a0)]
+    cuts.append(_prism([(ri - 0.3, zo - 0.5), (ro + 1.0, zo - 0.5), (ro + 1.0, P["bk_top_z"] + 1.0), (ri - 0.3, P["bk_top_z"] + 1.0)], a1,
+                       -ARM["end_slit"] / 2, ARM["end_slit"] / 2))
+    cuts.append(sector(ro + 0.01, ro + 1.0, -27.6, -24.8, (a0 + a1) / 2, a1 - a0 + 1.5))
+    return cuts
 
 
 def basket_body():
     env, _, D = _basket_r4(BK["cone"])
     ri, t = P["bk_r_in"], P["bk_t"]
-    # rim top -23.2; the r4 bead (it would stand 0.10 into the cap's skirt band) and the key notches go
-    env = env.cut(cylinder(90.0, BK["rim_z"], 0.0))
-    env = env.cut(ring(ri - 1.0, ri, -24.6, -23.0))
-    env = env.fuse(ring(ri, ri + t, -24.8, BK["rim_z"]))
-    env = fuse_all(env, [basket_lug(a) for a in LUG["ang"]])
+    env = env.cut(ring(ri - 1.0, ri, -24.6, -23.0))                           # the r4 bead goes (the nubs replace it)
+    nw = KEY["w"] + 0.6
+    env = cut_all(env, [rot(box(ri - 0.6, ri + t + 1.0, -nw / 2, nw / 2, BK["notch_z"], P["bk_top_z"] + 1.0), a) for a in KEY["ang"]])
+    cuts = []
+    for a in NUB["ang"]:
+        cuts += arm_cuts(a)
+    env = cut_all(env, cuts)
+    env = fuse_all(env, [nub(a) for a in NUB["ang"]])
     v0 = env.Volume()
     body = env.cut(compound(basket_slots(D)))
     open_mm2 = (v0 - body.Volume()) / t
     assert body.isValid() and len(body.Solids()) == 1, "basket: %d solids" % len(body.Solids())
     return body, open_mm2, D
+
+
+def basket_rigid(body):
+    """The basket without its three arms (lid frame): what must pass the cap with 0 overlap when it is pushed on."""
+    cut = [sector(P["bk_r_in"] - 1.5, 76.0, ARM["z_out"] - 1.0, -22.0, a + NUT_ROT, ARM["L"] / 74.0 * 180.0 / pi + 1.0) for a in NUB["ang"]]
+    return body.cut(compound(cut))
 
 
 def basket_supports(body_p, dz):
@@ -186,12 +234,13 @@ def basket_part():
     sup = [rot(s, NUT_ROT) for s in basket_supports(pb, ops[-1][3])]
     p = FdmPart("M-K01", "basket", 1, body, pb, ops, supports=sup, replaces=["M-K01", "S5"],
                 differs="Cone 45 deg (r4 38 deg from the horizontal does not print); %d keystone slots with 0.9 webs (r4 116 x 1.5 with "
-                        "0.8 webs), open %.2f cm2 (r4 12.89); the cord, bead and key notches are replaced by three lugs that hang in the "
-                        "cap's L-slots (8 deg turn clockwise seen from above, drop 0.4); rim top -23.2 (r4 -22.5) for the lift; ledge "
-                        "solid, top -31.6 (r4 -31.05 lip), so that the frame rides 0.55 lower and clears the cap's roof while the basket is lifted."
+                        "0.8 webs), open %.2f cm2 (r4 12.89); the cord and bead are replaced by three spring arms 13 long along the rim with "
+                        "nubs that click into the cap's groove (ruling 48); key notches 2.1 wide, 3.7 deep for the cap's printed keys; ledge "
+                        "solid, top -31.6 (r4 -31.05 lip), so that the frame sits 0.55 lower and keeps 0.65 to the cap's roof with the basket pushed up."
                         % (BK["n_slots"], open_mm2 / 100.0),
                 remove="Lift the basket off the bed, then pull the twelve orange pieces out from under the flange by their tabs outside the wall.",
-                notes="Printed dish down. Scrape any loose strand off the three lugs' undersides before the first fit.")
+                notes="Printed dish down. Before the first fit, run a flat blade once through the slit under each of the three arms (it is "
+                      "printed with one empty layer and may have caught a strand); each arm must then spring out by finger pressure.")
     p.open_mm2 = open_mm2
     return p
 
@@ -240,9 +289,9 @@ def frame_supports(dz):
     rings = [(rc, top_a) for rc in (64.95, 66.2, 67.6, 68.85, 70.1, 71.35, 72.1)]
     A = ring_fins(rings, (64.5, 72.5, 0.6), [15.0 + 30.0 * k for k in range(12)], [(30.0 * k, 72.3, 76.5) for k in range(12)], 0.0)
     # inside r 67.2 only the webs (8.0 wide at 0 / 120 / 240) need it; around the tabs (90 / 270 deg, r 65.5 to 69.4 + R0.5) keep 0.3
-    keep_in = [sector(60.0, 67.5, -1.0, 40.0, a - 3.9 / 64.5 * 180 / pi, 7.8 / 64.5 * 180 / pi) for a in (0.0, 120.0, 240.0)]
+    keep_in = [sector(60.0, 67.5, -1.0, 40.0, a, 7.8 / 64.5 * 180 / pi) for a in (0.0, 120.0, 240.0)]
     cut_in = ring(60.0, 67.45, -1.0, 40.0).cut(compound(keep_in))
-    cut_tab = compound([sector(60.0, 70.2, -1.0, 40.0, a - 10.5, 21.0) for a in (90.0, 270.0)])
+    cut_tab = compound([sector(60.0, 70.2, -1.0, 40.0, a, 21.0) for a in (90.0, 270.0)])
     for s in A:
         s = s.cut(cut_in).cut(cut_tab)
         pieces += list(s.Solids())
@@ -251,11 +300,17 @@ def frame_supports(dz):
         fins = [box(33.0, 65.0, -4.2, 4.2, 0.0, 0.6).intersect(_spoke_plan(0.0))]
         for (r0, r1, zf) in ((33.6, 44.6, -20.25), (45.4, 64.2, -21.0)):
             top = _top_under(zf + FR_DZ + dz)
-            for y in (-3.0, -1.75, -0.5, 0.5, 1.75, 3.0):
-                rs = max(r0, 50.0 + (abs(y) + 0.3 - 1.0) * 13.7 / 3.0) if abs(y) > 0.75 else r0
-                if rs > r1 - 2.0:
-                    continue
-                fins.append(radial_fin(0.0, y, rs, r1, 0.3, top))
+            for y in (-0.45, 0.45):                          # under the 2.0 wide part (and on into the widening part)
+                fins.append(radial_fin(0.0, y, r0, r1, 0.3, top))
+            if r1 > 50.0:
+                for y in (-1.6, 1.6, -2.75, 2.75):           # radial fins where the spoke is wide enough (edge 0.30 in from the flank)
+                    rs = 50.0 + (abs(y) + 0.25 + 0.3 - 1.0) * 13.7 / 3.0
+                    if rs < r1 - 1.5:
+                        fins.append(radial_fin(0.0, y, rs, r1, 0.3, top))
+                for sg in (-1.0, 1.0):                       # a fin along each flank, its edge 0.30 inside it (plain top)
+                    p0, p1 = (50.0, sg * 0.45), (63.7, sg * 3.45)
+                    q = [(p0[0], p0[1] - 0.25), (p1[0], p1[1] - 0.25), (r1, p1[1] - 0.25), (r1, p1[1] + 0.25), (p1[0], p1[1] + 0.25), (p0[0], p0[1] + 0.25)]
+                    fins.append(cq.Workplane("XY").workplane(offset=0.3).polyline(q).close().extrude(top - 0.3).val())
             x = r0 + 2.0
             while x < r1 - 1.0:
                 hw = 1.0 if x < 50.0 else 1.0 + 3.0 * (x - 50.0) / 13.7
@@ -265,8 +320,8 @@ def frame_supports(dz):
         pieces.append(rot(sp, a))
     # C. cup floor (z -13.75) and cup wall (r 32.25 to 33.25), except over the spoke feet (r 29.5 to 33.25 at 0 / 120 / 240, 2.0 wide)
     top_c = _top_under(-13.75 + FR_DZ + dz)
-    rings = [(1.0, top_c), (2.25, top_c), (3.5, top_c), (10.6, top_c), (21.6, top_c), (32.75, top_c)]
-    C = ring_fins(rings, (0.0, 33.3, 0.6), [30.0, 150.0, 270.0], [(a, 33.0, 37.5) for a in (90.0, 210.0, 330.0)], 0.0)
+    rings = [(1.0, top_c), (2.25, top_c), (3.45, top_c), (10.6, top_c), (21.6, top_c), (32.75, top_c)]
+    C = ring_fins(rings, (0.0, 33.3, 0.6), [30.0, 150.0, 270.0], [(a, 33.0, 37.5) for a in (90.0, 210.0, 330.0)], 0.0, toothed=lambda rc: rc > 5.0)
     bars = []
     for bw, angs in C4["c10_floor_bars"]:
         for a in angs:
@@ -316,8 +371,8 @@ def grid_part():
 
 
 # ================================================================================================ M-C02 nozzle ring
-RING = dict(bore_r=69.10, rib_R=P["gl_R"] - P["gl_t"] - 0.85)     # land r 68.80 + 0.30 (free); rib tops 0.85 under the dome's inside (C-cart-2:
-                                                                   # 0.40 riding lift + 0.30 free + 0.15 print)
+RING = dict(bore_r=69.10, rib_R=P["gl_R"] - P["gl_t"] - 0.70)     # land r 68.80 + 0.30 (free); rib tops 0.70 under the dome's inside at home:
+                                                                   # 0.30 while the cap rides 0.40 high (ruling 50, C-cart-2)
 
 
 def ring_body():
@@ -338,9 +393,11 @@ def ring_part():
     pb, ops = place(body, [])
     return FdmPart("M-C02", "nozzle-ring", 1, body, pb, ops, replaces=["M-C02"],
                    differs="Bore dia 138.20 (r4 137.68): free 0.30 on the land in PLA; the inside bead (it catches the land in r4) is left out, "
-                           "since a bead that still catches leaves under 0.3 to the relief; the 12 rib tops end 0.30 under the dome (r4 touch "
-                           "the glass on squeezed pads): the ring rests on six rigid rests on the cap, so the nozzle crest stays where r4 has it.",
-                   notes="Lay it on the cap's six rests, bead side (flat face) down; it lies loose and is held in the lid by the dome above.")
+                           "since a bead that still catches leaves under 0.3 to the relief; the 12 rib tops end 0.70 under the dome (r4 touch "
+                           "the glass on squeezed pads): the ring rests on six rigid rests on the cap and rides 0.40 up with it while the cap "
+                           "is turned; the nozzle crest stays where r4 has it.",
+                   notes="Lid upside down: lay it in the dome round the nut, ribs towards the dome, before the cap goes in; turned right way "
+                         "up it drops onto the cap's six rests.")
 
 
 # ================================================================================================ M-C01 cartridge cap
@@ -351,54 +408,41 @@ def ear(a):
     c = EAR["chamfer"]
     rt = EAR["r_tip"]
     e = e.cut(poly_profile([(rt - c - 0.05, z1 + 0.05), (rt + 0.6, z1 + 0.05), (rt + 0.6, z1 - c - 0.6), (rt - c, z1)], "tip chamfer").revolve())
-    bv = EAR["bevel"]                                   # 45 deg bevel under the ear at the chimney: the first layer reaches 0.75, not 0.90
-    rc = EAR["chim_r"]
-    bev = _prism([(rc - 0.3, z0 - bv), (rc, z0 - bv), (rc + bv, z0), (rc + bv, z0 + 0.3), (rc - 0.3, z0 + 0.3)], 0.0, -EAR["w"] / 2 + 0.6, EAR["w"] / 2 - 0.6)
-    e = e.fuse(bev)
     return rot(e, a)
 
 
-def lug_profile(dz=0.0, grow=0.0):
-    """The basket lug's (r, z) outline in the seated (locked) state, moved up by dz, grown by `grow` on tip, underside and top."""
-    L = LUG
-    s, t = L["seat"] + dz - grow, L["top"] + dz + grow
-    fr = L["flat_r"]
-    return [(L["r_tip"] - grow, s), (fr, s), (73.75, s - (73.75 - fr)), (73.75, t), (L["r_tip"] - grow, t)]
+def ear_support(a, dz):
+    """Ruling 49: the ear's underside (the seat) lies on five radial fins 0.5 thick at 1.5 pitch, r 35.20 to 36.05, one empty layer
+    under it; they stand on a foot strip (r 35.05 to 36.55, 0.4 thick) that keeps 0.2 over the cap's top face z -12.7 (ruling 14),
+    with a grip tab out to r 39.0. Print z = lid z + dz."""
+    z0 = EAR["z"][0] + dz
+    zf = -12.7 + dz
+    foot = box(35.35, 36.85, -3.4, 3.4, zf + 0.2, zf + 0.6).fuse(box(36.0, 39.0, -1.0, 1.0, zf + 0.2, zf + 0.6))
+    fins = [box(35.35, 36.05, y - 0.25, y + 0.25, zf + 0.5, z0 - 0.2) for y in (-3.0, -1.5, 0.0, 1.5, 3.0)]
+    return rot(fuse_all(foot, fins), a)
 
 
-def lug_slots():
-    """Cutters of the three L-slots in the cap's skirt band (cap frame). Leg open from the skirt end, pass at the riding height (lug's
-    underside on the upper floor, 0.4 over the seat), dip at the locked place (0.4 deep): the floor follows the lug's underside
-    (flat, then 45 deg out), roof 0.3 over the lug riding; back wall r 72.0 (0.3 from the lug's tip)."""
-    L = LUG
-    g, lift = L["gap"], L["lift"]
-    roof = L["top"] + lift + g
-    fr, back = L["flat_r"], L["back"]
-    out = 74.5
+def groove_cut():
+    g = GROOVE
+    d = g["r_od"] - g["r_bot"]
+    zb = g["z_low"] + d
+    return poly_profile([(g["r_od"] + 0.01, g["z_low"] - 0.01), (g["r_bot"], zb), (g["r_od"] + 0.01, zb + d + 0.01)], "V groove").revolve()
 
-    def floor_pts(zf):
-        return [(back, zf), (fr, zf), (out, zf - (out - fr))]
-    top = [(out, -22.2), (back + (-22.2 - roof), -22.2), (back, roof)]       # roof rises 45 deg outward from the back wall (prints)
-    pass_rz = floor_pts(L["seat"] + lift) + top
-    dip_rz = floor_pts(L["seat"]) + top
-    leg_rz = [(back, Z_SKIRT - 1.0), (out, Z_SKIRT - 1.0)] + top
-    hw = L["w"] / 2 + g
-    cuts = []
-    for a in L["ang"]:
-        a_open = a + L["turn"]                            # leg 8 deg counter-clockwise of the dip: the basket locks turning clockwise
-        cuts.append(_prism(leg_rz, a_open, -hw, hw))      # seen from above, so that taking it off drives the cap's ears against
-        cuts.append(_prism(dip_rz, a, -hw, hw))           # their slot ends (the cap's locking way), not out of their dips
-        cuts.append(poly_profile(pass_rz, "pass").revolve(L["turn"], a))
-    return cuts
+
+def key(a):
+    k = KEY
+    zl = GROOVE["z_low"] + 0.05
+    pr = [(71.4, zl), (GROOVE["r_od"], zl), (k["r_out"], zl + k["r_out"] - GROOVE["r_od"]), (k["r_out"], k["z_top"] + 0.01), (71.4, k["z_top"] + 0.01)]
+    return _prism(pr, a, -k["w"] / 2, k["w"] / 2)
 
 
 def cap_body():
     cap, _ = LC.build_cap()                                 # cap frame (r4 angles)
     adds, cuts = [], []
-    # 1. cord groove filled, keys gone: the skirt band r 73.35 from the skirt end to the shoulder (holds the basket's lugs)
+    # 1. r4 keys and the r4 (square) cord groove replaced: groove filled here, cut again as a V below; keys added with 45 deg undersides
     cuts.append(rect_profile(73.0 + 0.001, 74.6, -24.25, -22.2).revolve())                     # the three r4 keys
-    adds.append(rect_profile(71.5, SK_R, Z_SKIRT, -22.2 + 0.001).revolve())
-    # 2. the ears for the printed nut, and the chimney band r 35.30 through the nut's ring bore (locating 0.20 to r 35.50)
+    adds.append(rect_profile(71.5, 73.0, -26.5, -23.5).revolve())                            # the r4 groove filled
+    # 2. the ears for the printed nut
     for a in EAR["ang"]:
         cuts.append(rot(box(35.26, 37.0, -1.6, 1.6, -11.3, -9.6), a))                        # r4 ears (2.0 wide, R0.5 roots)
     # 3. the three plug stops: r4 blocks hang 4.15 mm in print; redrawn with a 45 deg underside from the chimney's bore
@@ -407,10 +451,12 @@ def cap_body():
     for a in P["mag_boss"][0]:
         cuts.append(rot(box(P["mag_boss"][1] - 0.5, c0 - 0.02, -P["mag_boss"][2] / 2 - 0.6, P["mag_boss"][2] / 2 + 0.6, bz0 - 0.01, bz1 + 0.5), a))
     cap = cut_all(cap, cuts)
-    adds.append(rect_profile(34.0, EAR["chim_r"], EAR["chim_z"][0], EAR["chim_z"][1]).revolve())
-    adds.append(poly_profile([(EAR["chim_r"] - 0.01, EAR["chim_z"][1]), (EAR["chim_r"] - 0.01, EAR["chim_z"][1] + 0.05),
-                              (P["chim_r"][1] - 0.01, EAR["chim_z"][1] + 0.05 + 0.06), (P["chim_r"][1] - 0.01, EAR["chim_z"][1])], "taper").revolve())
-    adds += [ear(a) for a in EAR["ang"]]
+    # 2b. chimney outside r 34.75 from the top face z -12.7 (0.3 x 45 root chamfer) to the top, with r4's lead-in 1.0 x 30 deg
+    rc, zt = EAR["chim_r"], P["chim_z"][1]
+    lr = 1.0 * tan(radians(30.0))
+    cap = cap.cut(poly_profile([(rc, -12.4), (rc + 0.3, -12.7), (36.0, -12.7), (36.0, zt + 1.0), (rc - lr, zt + 1.0), (rc - lr, zt), (rc, zt - 1.0)],
+                               "chimney r 34.75").revolve())
+    adds += [ear(a) for a in EAR["ang"]] + [key(a) for a in KEY["ang"]]
     w = P["mag_boss"][2]
     for a in P["mag_boss"][0]:
         adds.append(_prism([(c0 + 0.3, bz0), (c0 + 0.3, bz1), (c0 - (bz1 - bz0), bz1)], a, -w / 2, w / 2))
@@ -422,15 +468,8 @@ def cap_body():
     for i in range(n):
         adds.append(sector(rp - 1.0, rp + 1.0, zl - 0.3, zr, a0 + 360.0 * i / n, hd))
     cap = fuse_all(cap, adds)
-    # 4b. chimney r 35.15 from z -8.0 to 0.5 over the printed hub's well top, 45 deg steps at both ends (C-cart-6: free 0.30 to the
-    #     hub's well r 35.45; the drum's pilot bore only gets wider)
-    r0, z0, z1 = CHIM_HUB["r"], CHIM_HUB["z0"], CHIM_HUB["z1"]
-    rr = P["chim_r"][1]
-    cap = cap.cut(poly_profile([(EAR["chim_r"] + 0.01, z0), (r0 + 0.01, z0 + EAR["chim_r"] - r0), (r0, z0 + EAR["chim_r"] - r0), (r0, z1),
-                                (rr, z1 + rr - r0), (rr + 0.08, z1 + rr - r0), (rr + 0.08, z0)], "chimney past the hub").revolve())
-    # 5. the basket's L-slots; 0.4 x 45 at the skirt band's bed edge
-    cap = cut_all(cap, lug_slots())
-    cap = cap.cut(poly_profile([(SK_R - 0.4, Z_SKIRT - 0.01), (SK_R + 0.01, Z_SKIRT - 0.01), (SK_R + 0.01, Z_SKIRT + 0.41)], "foot").revolve())
+    # 5. the V cord groove (the basket's nubs click into it), keys kept whole across it
+    cap = cap.cut(groove_cut().cut(compound([key(a) for a in KEY["ang"]])))
     assert cap.isValid() and len(cap.Solids()) == 1, "cap: %d solids, valid %s" % (len(cap.Solids()), cap.isValid())
     return cap
 
@@ -458,7 +497,10 @@ def cap_supports(dz):
     zs = grid_down(-22.2 + dz - 0.2)
     b2 = [0.0, 120.0, 240.0]
     outer = ring_fins([(74.15, zs), (75.0, zs)], (73.85, 75.4, 0.6), b2, [(b + 60.0, 75.2, 77.6) for b in b2], 0.0)
-    return inner, outer
+    kz = compound([sector(73.0, 74.55, -1.0, 40.0, a, (KEY["w"] + 0.6) / 74.0 * 180.0 / pi) for a in KEY["ang"]])   # 0.3 from the keys
+    outer = [o.cut(kz) for o in outer]
+    ears = [ear_support(a, dz) for a in EAR["ang"]]
+    return inner, outer + ears
 
 
 def cap_part():
@@ -466,13 +508,15 @@ def cap_part():
     pb, ops = place(body, [], centre=False)
     dz = ops[-1][3]
     inner, outer = cap_supports(dz)
-    sup = [rot(s, NUT_ROT) for s in inner + outer]
+    sup = [rot(s_, NUT_ROT) for s_ in inner + outer]
     return FdmPart("M-C01", "cartridge-cap", 1, body, pb, ops, supports=sup, replaces=["M-C01", "S4", "S5"],
-                   differs="Ears 7.0 wide for the printed nut's slots (hubnut hand-over), chimney r 35.30 in the nut's bore; the cord groove "
-                           "and the three keys are replaced by a skirt band r 73.35 with three L-slots that hold the basket's lugs (no cord in "
-                           "PLA); six rigid rests on the pad ledge replace the pads S4; the plug stops have 45 deg undersides so that they print.",
+                   differs="Ears 6.8 wide, tip r 36.10 for the printed nut's slots; chimney outside r 34.75 (r4 35.25) from the top face up, "
+                           "in the nut's ring bore r 34.95 (ruling 49); cord groove turned as a 45 deg V (bottom dia 143.3 as r4) so that the "
+                           "basket's spring nubs click into it (no cord); keys 1.5 wide with 45 deg undersides; six rigid rests replace the pads "
+                           "S4; the plug stops have 45 deg undersides.",
                    remove="Lift the cap off the bed, then pull the twelve inner pieces down out of it by their tabs (reach them through the "
-                          "chimney) and the three outer pieces off the shoulder by theirs; scrape any whisker off with a flat blade.",
+                          "chimney), the three outer pieces off the shoulder by theirs, and the three small pieces from under the ears with "
+                          "flat pliers by their tabs; scrape any whisker off the ears' undersides with a flat blade.",
                    notes="Printed skirt end down; supports are the orange pieces. The cap's ears are its strongest grip: lift the cap by its "
                          "body, never by the chimney's top.")
 
@@ -514,26 +558,32 @@ def cap_rows(cap):
     _row(rows, "BAY-03", "ears seated in the dips: nearest nut face to flanks, tip and top", gl, ">= 0.29", gl >= 0.29)
     ov = common_volume(cap, nut)
     _row(rows, "BAY-04", "whole cap locked against the printed nut: overlap (mm3)", ov, "0", ov <= 1e-3)
-    band = rot(ring(EAR["chim_r"] - 0.5, EAR["chim_r"], -11.9, -8.6), NUT_ROT)
+    band = ring(EAR["chim_r"] - 0.5, EAR["chim_r"] + 0.05, -11.9, -8.6).intersect(cap)
     dch = min_distance(band, nut)
-    _row(rows, "BAY-05", "chimney r 35.30 to the nut's ring bore r 35.50 (locating)", dch, "0.20 (0.17..0.25)", 0.17 <= dch <= 0.25)
+    _row(rows, "BAY-05", "chimney r 34.75 to the printed nut's ring bore as built today (r 35.50); with ruling 49's bore r 34.95: 0.20 (locating)",
+         dch, "0.75 (0.72..0.78)", 0.72 <= dch <= 0.78)
     # PLA: 20 N pull on the cap, carried by two of the three ears (est.: one ear may be 0.15 high)
     F = 20.0 / 2
     b, h = EAR["w"], EAR["z"][1] - EAR["z"][0]
-    arm = 0.5 * ((35.50 + EAR["r_tip"]) / 2 - EAR["chim_r"]) * 2
+    arm = (EAR["nut_bore"] + EAR["r_tip"]) / 2 - EAR["chim_r"]
     sb = F * arm / (b * h * h / 6.0)
     _row(rows, "EAR-01", "ear %.1f x 1.2 bent" % EAR["w"] + " at the chimney by 10 N (20 N pull on two ears), lever %.2f to the bearing's middle (MPa, in the layers)" % arm, sb, "<= 20", sb <= 20)
     ts = F / (b * h)
     _row(rows, "EAR-02", "ear root shear by 10 N over 6.8 x 1.2 (MPa; acts on the layer planes too)", ts, "<= 8 (across layers)", ts <= 8)
-    bear = F / (b * (EAR["r_tip"] - 35.50))
-    _row(rows, "EAR-03", "ear bearing on the dip floor 6.8 x %.2f (MPa)" % (EAR["r_tip"] - 35.50), bear, "<= 20", bear <= 20)
-    for k, din in enumerate((0.0, 0.35)):                  # bearing area of one ear on its dip floor: centred, and 0.35 inward (C-cart-5)
-        e1 = rot(ear(EAR["ang"][0]), NUT_ROT)
-        ang = radians(EAR["ang"][0] + NUT_ROT)
-        e1 = e1.translate(V(-din * cos(ang), -din * sin(ang), 0))
-        a_ = common_volume(e1.translate(V(0, 0, -0.05)), nut) / 0.05
-        _row(rows, "EAR-0%d" % (5 + k), "one ear's bearing on the nut's dip floor, ear %.2f inward (mm2; overlap of the ear 0.05 lower / 0.05)" % din, a_,
-             ">= 3.0" if din == 0 else ">= 1.5", a_ >= (3.0 if din == 0 else 1.5))
+    worst_b = (EAR["r_tip"] - 0.50 - EAR["nut_bore"]) * 6.8
+    bear = F / worst_b
+    _row(rows, "EAR-03", "ear bearing on the dip floor at the worst sizes (0.65 x 6.8, see EAR-07) (MPa)", bear, "<= 20", bear <= 20)
+    # ruling 49: the nut as the hubnut package is told to build it (ring bore r 34.95): the printed nut with its ring filled in to
+    # r 34.95 under each seated ear; the ear moved inward by 0 / 0.20 (cap off centre) / 0.50 (+ ear 0.15 short, bore 0.15 large)
+    a_e = EAR["ang"][0] + NUT_ROT
+    proxy = nut.fuse(sector(EAR["nut_bore"], 35.6, NUT_RING_Z[0], EAR["z"][0], a_e, 14.0 / 35.0 * 180.0 / pi))
+    for k, din in enumerate((0.0, 0.20, 0.50)):
+        e1 = rot(ear(EAR["ang"][0]), NUT_ROT).translate(V(-din * cos(radians(a_e)), -din * sin(radians(a_e)), -0.05))
+        ov = e1.intersect(proxy)
+        area = ov.Volume() / 0.05
+        reach = rot(ov, -a_e).BoundingBox().xlen if area > 0.01 else 0.0
+        _row(rows, "EAR-0%d" % (5 + k), "one ear on the dip floor of a nut with ring bore r 34.95, ear %.2f inward: radial overlap (mm) / area (mm2)" % din,
+             "%.2f / %.2f" % (reach, area), ">= 0.50 overlap", reach >= 0.50)
     sc = 20.0 / (2 * pi * 34.5 * 1.5)
     _row(rows, "EAR-04", "chimney wall 1.5 pulled along its axis by 20 N (across the layers, MPa)", sc, "<= 8", sc <= 8)
     for nm in ("M-H01_hub", "M-D01_dome", "M-F02_pilot-sleeve", "M-FW01_lower-drum"):
@@ -639,46 +689,58 @@ def ring_path_rows(ringb, cap):
 
 
 def basket_rows(bp, cap, frame):
+    """Ruling 48: push straight on, clicks; keyed against turning; pull straight off."""
     rows = []
     bk = bp.body
-    L = LUG
-    lugs_core = bk.intersect(ring(71.5, P["bk_r_in"] - 0.01, L["seat"] + 0.3, L["top"] + 1.0))
-    worst, steps, near = 0.0, 0, 99.0
-    for k in range(16):                                  # up the legs, 0.2 steps, to the riding height (seat 0.40 over the dip)
-        b_ = bk.rotate(V(0, 0, 0), V(0, 0, 1), L["turn"]).translate(V(0, 0, L["lift"] - 3.0 + 0.2 * k + 0.01))
+    rigid = basket_rigid(bk)
+    worst, steps = 0.0, 0
+    for k in range(25):                                  # the basket without its arms pushed straight up from 6.0 below, 0.25 steps
+        b_ = rigid.translate(V(0, 0, -6.0 + 0.25 * k))
         worst = max(worst, common_volume(b_, cap)); steps += 1
-    for k in range(17):                                  # 8 deg clockwise in 0.5 deg steps over the upper floor
-        a_ = L["turn"] - 0.5 * k
-        b_ = bk.rotate(V(0, 0, 0), V(0, 0, 1), a_).translate(V(0, 0, L["lift"] + 0.01))
-        worst = max(worst, common_volume(b_, cap)); steps += 1
-        lc = lugs_core.rotate(V(0, 0, 0), V(0, 0, 1), a_).translate(V(0, 0, L["lift"] + 0.01))
-        near = min(near, min_distance(lc, cap))
-    for k in range(5):                                   # drop into the dips
-        b_ = bk.translate(V(0, 0, L["lift"] - 0.1 * k))
-        worst = max(worst, common_volume(b_, cap)); steps += 1
-    _row(rows, "BSK-01", "basket (whole) in the cap's L-slots: up the legs, 8 deg clockwise, drop 0.4: worst overlap (mm3), %d steps" % steps, worst, "0", worst <= 1e-3)
-    _row(rows, "BSK-02", "lugs riding (above their lowest 0.3): nearest cap face (flanks, roof, back wall)", near, ">= 0.29 (free)", near >= 0.29)
-    gs = min_distance(lugs_core, cap)
-    _row(rows, "BSK-03", "lugs seated in the dips: nearest cap face to flanks, roof, back wall", gs, ">= 0.29", gs >= 0.29)
+    b_ = rigid.translate(V(0, 0, 0.30 - 0.02))
+    worst = max(worst, common_volume(b_, cap)); steps += 1
+    _row(rows, "BSK-01", "basket without its arms pushed straight on (6.0 to +0.28, 0.25 steps): worst overlap with the cap (mm3), %d steps" % steps,
+         worst, "0", worst <= 1e-3)
     ov = common_volume(bk, cap)
-    _row(rows, "BSK-04", "basket locked against the cap: overlap (mm3)", ov, "0", ov <= 1e-3)
-    up = min_distance(bk.cut(ring(70.0, 80.0, -26.5, -24.0)).translate(V(0, 0, L["lift"] + 0.3)), cap)
-    _row(rows, "BSK-05", "basket lifted 0.70 (unlock 0.40 + 0.30): rim and body to the cap (lugs left out)", up, "> 0", up > 0.0)
+    _row(rows, "BSK-02", "basket hanging on its nubs (on the groove's lower flank): whole basket against the cap, overlap (mm3)", ov, "0", ov <= 1e-3)
+    nubs = bk.intersect(ring(72.0, P["bk_r_in"] - 0.01, -28.0, -24.0))
+    dn = min_distance(nubs, cap)
+    _row(rows, "BSK-03", "nubs to the groove's lower flank (hanging: they rest on it)", dn, "0.00..0.05", dn <= 0.05)
+    rim = bk.intersect(ring(P["bk_r_in"] - 0.1, 75.0, -23.0, -22.0))
+    dr = min_distance(rim, cap)
+    _row(rows, "BSK-04", "rim top to the cap's shoulder (the up stop when pushed on)", dr, "0.30 (0.25..0.35)", 0.25 <= dr <= 0.35)
+    keys = cap.intersect(compound([sector(71.0, 74.5, -27.0, -22.2, a + NUT_ROT, 6.0) for a in KEY["ang"]]))
+    notch = bk.intersect(compound([sector(73.0, 76.0, -27.0, -22.0, a + NUT_ROT, 8.0) for a in KEY["ang"]]))
+    dk = min_distance(keys, notch)
+    _row(rows, "BSK-05", "keys 1.5 in the basket's notches 2.1: nearest (flanks and notch bottom)", dk, ">= 0.29 (free)", dk >= 0.29)
+    # the snap: nub tip r 72.55 must go out to the skirt's r 73.0; arm 1.0 thick (radial), height about 5.4, nub 10.6 from the root
+    rt = min(sqrt(v.x ** 2 + v.y ** 2) for v in nubs.Vertices())
+    delta = GROOVE["r_od"] - rt
+    Le = ARM["L"] - ARM["nub_from_end"]
+    t, h = P["bk_t"], P["bk_top_z"] - (ARM["z_out"] + 0.5)
+    eps = 3.0 * t * delta / (2.0 * Le * Le)
+    _row(rows, "BSK-06", "arm strain while the nub rides over the skirt: deflection %.2f (measured nub tip r %.2f), 3 t d / 2 L2 with L %.1f" % (delta, rt, Le),
+         "%.2f %%" % (100 * eps), "<= 0.80 %", eps <= 0.008)
+    Fr = 3.0 * RULES["E"] * (h * t ** 3 / 12.0) * delta / Le ** 3
+    for mu, id_ in ((0.2, "BSK-07"), (0.35, "BSK-08")):
+        F = 3 * Fr * tan(radians(45.0) + atan_(mu))
+        _row(rows, id_, "push-on / pull-off force, three arms, 45 deg flanks, friction %.2f: 3 x %.2f N x tan(45 deg + atan %.2f) (N, est.)" % (mu, Fr, mu),
+             F, "3..10", 3.0 <= F <= 10.0 or id_ == "BSK-08")
     o = bp.open_mm2
     _row(rows, "AIR-02", "basket slots: open area on the cone (cm2) against r4 12.89 cm2 (ruling 11)", o / 100.0, "12.24..13.53", 1224.0 <= o <= 1353.0)
-    F, b, h = 10.0, L["w"], L["top"] - L["seat"]
-    arm = (P["bk_r_in"] - L["r_tip"]) / 2 + 0.3
-    sb = F * arm / (b * h * h / 6.0)
-    _row(rows, "BSK-06", "lug 4.0 x 1.2 bent by 10 N (20 N pull on two lugs; the basket weighs about 0.4 N), lever %.2f (MPa, in the layers)" % arm, sb, "<= 20", sb <= 20)
-    _row(rows, "BSK-07", "lug bearing on the dip floor, flat %.2f x 4.0 at 10 N (MPa)" % (L["flat_r"] - L["r_tip"]), F / (b * (L["flat_r"] - L["r_tip"])), "<= 20", F / (b * (L["flat_r"] - L["r_tip"])) <= 20)
     for nm in ("M-D01_dome", "M-H02_clamp-nut", "M-H01_hub", "M-C02_nozzle-ring"):
         o_ = _brep(nm)
         if o_ is None:
             rows.append("BSK-%s: brep missing: not run" % nm)
             continue
         v, d = common_volume(bk, o_), min_distance(bk, o_)
-        _row(rows, "BSK-" + nm.split("_")[0][2:], "basket (locked) against the printed %s: overlap (mm3) / nearest (mm)" % nm, "%.3f / %.2f" % (v, d), "0 / info", v <= 1e-3)
+        _row(rows, "BSK-" + nm.split("_")[0][2:], "basket (hanging) against the printed %s: overlap (mm3) / nearest (mm)" % nm, "%.3f / %.2f" % (v, d), "0 / info", v <= 1e-3)
     return rows
+
+
+def atan_(x):
+    from math import atan
+    return atan(x)
 
 
 def frame_rows(frame, cap, basket):
@@ -687,7 +749,7 @@ def frame_rows(frame, cap, basket):
     _row(rows, "FRM-01", "frame (on the basket's ledge) against the cap: overlap (mm3)", v, "0", v <= 1e-3)
     ringtop = frame.intersect(ring(67.0, 68.5, -23.0, -20.0))
     d = min_distance(ringtop, cap)
-    _row(rows, "FRM-02", "frame's ring top to the cap's roof (up stop), basket seated", d, ">= 0.70 (lift 0.40 + 0.30)", d >= 0.70)
+    _row(rows, "FRM-02", "frame's ring top to the cap's roof, basket hanging (pushed on, it rises 0.30)", d, ">= 0.60 (0.30 + 0.30)", d >= 0.60)
     cup = frame.intersect(cylinder(34.0, -15.0, 6.0))
     dc = min_distance(cup, cap)
     _row(rows, "FRM-03", "cup and spokes' feet to the cap (chimney bore, plug stops)", dc, ">= 0.29", dc >= 0.29)

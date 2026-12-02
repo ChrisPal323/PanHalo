@@ -1,3 +1,10 @@
-M-K01_basket                 FAILED  x1  150.6 x 150.6 x  19.8   29.91 cm3  supports 12 (16.65 cm3)  bed 14763 mm2  bridge  1.6  ledge 1.34  on-gap  2663 mm2  thin 109.0  fused  82.4  print None min, None g, slicer support wish None mm, longest bridge line None mm
-    FAULT: printcheck: 5 ledge place(s) over the limit (z 5.40 to 17.60); worst mm 1.34 at z 5.40, x 8.4, y -74.2
-package cart: 1 parts, 1 FAILED
+M-K01_basket                 FAILED  x1  150.6 x 150.6 x  20.6   30.13 cm3  supports 12 (24.39 cm3)  bed 15255 mm2  bridge  1.7  ledge 0.60  on-gap  4490 mm2  thin 137.8  fused  82.7  print None min, None g, slicer support wish None mm, longest bridge line None mm
+    FAULT: printcheck: mesh is not closed (open edges)
+    FAULT: printcheck: a body of the mesh is open or inside out
+M-C10_filter-frame           FAILED  x1  145.0 x 145.0 x  40.3   15.25 cm3  supports 18 (16.33 cm3)  bed  6120 mm2  bridge  3.1  ledge 0.60  on-gap  1843 mm2  thin 455.5  fused 1064.8  print None min, None g, slicer support wish None mm, longest bridge line None mm
+    FAULT: printcheck: mesh is not closed (open edges)
+    FAULT: printcheck: a body of the mesh is open or inside out
+M-C11_top-grid               ok      x1   65.1 x  64.0 x   1.2    0.73 cm3  supports 0 (0.00 cm3)  bed   610 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.6  print None min, None g, slicer support wish None mm, longest bridge line None mm
+M-C02_nozzle-ring            ok      x1  151.9 x 151.9 x   5.6    5.83 cm3  supports 0 (0.00 cm3)  bed  2766 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin 143.5  fused   0.9  print None min, None g, slicer support wish None mm, longest bridge line None mm
+M-C01_cartridge-cap          ok      x1  151.0 x 151.0 x  35.3   26.67 cm3  supports 18 (54.89 cm3)  bed 13554 mm2  bridge  1.1  ledge 0.60  on-gap  7403 mm2  thin   0.7  fused  14.3  print None min, None g, slicer support wish None mm, longest bridge line None mm
+package cart: 5 parts, 2 FAILED
