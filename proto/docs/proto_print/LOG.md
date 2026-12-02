@@ -129,3 +129,5 @@
 - 20:43 T-texts: first drafts of the three texts written; running the generator
 - 20:44 T-texts: second pass (rim card check, nut lock wording, basket off, posture of the drum top) done, BUILD_PROTO.md regenerated
 - 20:44 T-texts: FINISHED (assembly_steps.md 98 steps, fit_test.md, differences.md; BUILD_PROTO.md regenerated: 36 files and 20 buy lines all used in a step)
+- 20:56 A-pla audit: AUDIT_pla.md written (0 BLOCKER, 3 MAJOR, 7 MINOR); scripts and logs in fdm/out/audit_pla/
+- 20:56 A-pla audit: FINISHED
