@@ -150,3 +150,4 @@
 - 22:12 P-head follow-up: button disc 0.8 inside r 11.0 (rim kept), texts of rulings 72/74/75/76, full run with slicer 9 parts 0 FAILED, 34 rows 0 FAILED; hand-over section 9
 - 22:12 P-head follow-up: FINISHED
 - 22:13 P-head follow-up 2: start; reading ruling 85, A-print-4, hand-over
+- 22:14 P-drum follow-up: lower drum: the 225 deg column's outer pocket ring r 4.1-4.6 (sector 8, 215-255 deg) was 0.146 from the stop block's corner (r 54.2, 221 deg); gap 166.5-178.0 deg about the column cut through it: supcheck ok, piece 0 now 0.296; next: texts (rulings 74, 77), --keep run with slicer, check rows
