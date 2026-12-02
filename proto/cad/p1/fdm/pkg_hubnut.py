@@ -384,15 +384,15 @@ def check_rows(hub, nut, info):
     hub_thr = thread_core(MAJOR_D / 2, p, dep, fl, HUB["z_bot"], HUB["z_thr_top"], HUB["r_in"])        # supersets: no lead-ins
     nut_thr = ring(43.0, 46.0, z0, z1).cut(thread_core(MAJOR_D / 2 + TH["radial_gap"], p, dep, fl, z0 - p, z1 + p, 40.0))
     worst_v, worst_d, worst_dx = 0.0, 99.0, 99.0
+    rest0 = nut.cut(ring(42.5, 46.0, z0 - 0.5, z1 + 0.5))                     # every nut feature outside the thread zone
     for k in range(12):
         a, dz = -30.0 * k, -p * k / 12.0
-        nk = rot(nut, a).translate(V(0, 0, dz))
-        v = common_volume(hub, nk)
-        d = min_distance(hub_thr, rot(nut_thr, a).translate(V(0, 0, dz)))
-        rest = nk.cut(ring(42.5, 46.0, z0 - 0.5 + dz, z1 + 0.5 + dz))          # every nut feature outside the thread zone
-        dx = min_distance(hub, rest)
-        worst_v, worst_d, worst_dx = max(worst_v, v), min(worst_d, d), min(worst_dx, dx)
-    _row(rows, "THR-01", "nut turned along the helix, 12 steps of 30 deg / 0.25 (one turn off): overlap with the hub, worst (mm3)", worst_v, "0", worst_v <= 1e-3)
+        if k in (0, 6):                                                      # full parts (slow booleans on the helical faces): 2 of the 12 steps
+            worst_v = max(worst_v, common_volume(hub, rot(nut, a).translate(V(0, 0, dz))))
+        worst_d = min(worst_d, min_distance(hub_thr, rot(nut_thr, a).translate(V(0, 0, dz))))
+        worst_dx = min(worst_dx, min_distance(hub, rot(rest0, a).translate(V(0, 0, dz))))
+        print("THR step", k, round(time.time() - t0), "s", flush=True)
+    _row(rows, "THR-01", "full nut against full hub at steps 0 and 6 of the 12 (assembled, half a turn off): overlap, worst (mm3)", worst_v, "0", worst_v <= 1e-3)
     _row(rows, "THR-02", "same 12 steps: nearest distance hub thread to nut thread (pieces without lead-ins, a superset)", worst_d, ">= 0.20 (2.6)", worst_d >= 0.2)
     _row(rows, "THR-03", "same 12 steps: nearest distance hub to every other nut feature (collar, spokes, lumps)", worst_dx, ">= 0.30", worst_dx >= 0.3)
     eng = (z1 - z0)
@@ -419,7 +419,7 @@ def check_rows(hub, nut, info):
     s_p = Fp * hp / (pi * NUT["post_d"] ** 3 / 32.0)
     _row(rows, "KEY-01", "key post dia 5.0, 3 N m (est. hand torque) on 6 posts at r 58, lever 2.5: bending across layers (MPa)", s_p, "<= 8", s_p <= 8.0)
     # --- BAY: the ear (7.0 wide, tip r 36.2, z -11.1..-9.9) along its path in steps
-    ear = box(EAR["root_r"], EAR["tip_r"], -EAR["w"] / 2, EAR["w"] / 2, EAR["z"][0], EAR["z"][1])
+    ear = box(EAR["root_r"], EAR["tip_r"] + 0.5, -EAR["w"] / 2, EAR["w"] / 2, EAR["z"][0], EAR["z"][1]).intersect(cylinder(EAR["tip_r"], -20.0, 0.0))   # tip: arc r 36.20
     c = EAR["top_chamfer"]
     ear = ear.cut(cq.Workplane("XZ").polyline([(EAR["tip_r"] - c, EAR["z"][1] + 0.1), (EAR["tip_r"] + 0.1, EAR["z"][1] + 0.1), (EAR["tip_r"] + 0.1, EAR["z"][1] - c - 0.1)]).close()
                   .extrude(-10.0).translate((0, -5.0, 0)).val())

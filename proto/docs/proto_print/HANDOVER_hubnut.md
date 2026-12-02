@@ -12,7 +12,10 @@ Major dia 87.6, pitch 3.0, depth 1.0, flanks 45 deg, crest and root flats 0.5, s
 (root r 42.8, crest r 43.8), 45 deg lead-in from the root at the sleeve end. Nut thread = the hub's moved 0.35 outward (crest
 r 43.15, root r 44.15; flank gap 0.25), z -7.0 to -0.6, 45 deg countersinks: top r 44.55 at z -0.6, bottom r 44.85 at z -7.0.
 Built as a loft of the plane section turned 15 deg per 0.125 of height. (A twist sweep was tried first: BRepExtrema returned a false
-0.0 on it; on the loft it returns 0.247, the theoretical flank gap.) Proof rows THR-01 to THR-06 in the report.
+0.0 on it; on the loft it returns 0.247, the theoretical flank gap.) Proof rows THR-01 to THR-06 in the report: the nearest
+distance over all 12 helix steps is measured on the two thread rings without lead-ins (a superset of each part's thread: the
+lead-ins only remove material), 0.247; the full parts' overlap is computed at steps 0 and 6 only (each boolean on the helical faces
+takes about 2.5 min), 0.000 mm3. The nut was screwed OFF in the steps (-30 deg, -0.25 each), so that its other features move away.
 
 ## M-H01 hub
 
@@ -41,7 +44,7 @@ z -12.0. Upper pass floor z -10.8. Dip floor z -11.1 (0.3 deep) from the plane 4
 counter-clockwise of it; 30 deg ramp up from the 4.10 plane on the clockwise side (the ear's lower corner keeps 0.3 from it). Roof: 45 deg from (r 36.5, z -9.5) up to (r 35.3, z -8.3), i.e. z -9.2 at r 36.2.
 
 Ears to draw (3 off at 45 / 165 / 285 deg of the cap frame): width 7.00 with flat flanks parallel to the ear's centre line (R0.5 or
-more where they meet the chimney); tip at r 36.20 (r4 36.35); z -11.1 to -9.9 (seat on the dip floor z -11.1 as r4; 1.2 tall, r4 1.3);
+more where they meet the chimney); tip an arc r 36.20 about the lid axis (r4 36.35); z -11.1 to -9.9 (seat on the dip floor z -11.1 as r4; 1.2 tall, r4 1.3);
 0.3 x 45 chamfer on the tip's top edge. Gaps then: tip to slot bottom 0.30, each flank 0.30, top to roof 0.3 or more while riding on
 the floor (lifted 0.3). The chimney passes the ring bore r 35.50: r4 chimney r 35.25 gives 0.25; the free class wants 0.30, so the
 chimney may be r 35.20 there (the cart decides; it is the cart's face). Stress of a 7.0 x 1.2 ear: row BAY-03.
