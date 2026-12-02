@@ -25,7 +25,7 @@ import cadquery as cq  # noqa: E402
 from cadquery import Vector as V  # noqa: E402
 
 from fdm.tools import RULES, FdmPart, OUT, place, run_package  # noqa: E402
-from lib import box, common_volume, compound, cut_all, cylinder, fuse_all, min_distance, polar_xy, ring, rot  # noqa: E402
+from lib import box, common_volume, compound, cut_all, cylinder, fuse_all, min_distance, polar_xy, ring, rot, sector  # noqa: E402
 from params import P  # noqa: E402
 
 TH = RULES["thread"]
@@ -411,17 +411,47 @@ def ft_rows(bolt, rng, plate, steps=12):
 # The r4 outline (lid_tools.spanner: opening dia 96, stepped notches of R4_joint 8.3, handle 25 wide to r 150, dia 6 hole at r 130)
 # in PLA 5.6 thick; the body ring is r 66 (r4 64) so that the ring beside each notch is 6.7 wide. It rests on the hub's relieved
 # flange (the 17 deg cone) with the edge of its opening, as r4, and its notch flanks bear on the blocks' flanks.
-SPN = dict(t=5.6, body_r=66.0, handle_a=267.5, top_ch=0.6, bed_ch=0.4, outer_extra=0.4, inner_extra=0.25)
+SPN = dict(t=6.8, body_r=70.0, handle_a=267.5, top_ch=0.6, bed_ch=0.4, outer_extra=0.4, inner_extra=0.25, corner_R=1.0)
 # outer notch step 0.4 deg wider than r4 (0.16 from the R3.0 rounds at the thickened posts' feet with r4's width); inner step out to
-# r 52.05 (r4 51.8: 0.19 from the tongues' ends r 51.6, chords included)
+# r 52.05 (r4 51.8: 0.19 from the tongues' ends r 51.6, chords included).
+# [C-tools-1] R1.0 in the four inside corners of each notch (r 59.3 at the outer step's ends, r 52.05 at the inner step's ends), body
+# ring r 70 (band behind the notch 10.7 wide). [ruling 43] t 6.8: the lower lid is set upside down on the spanner lying on the table,
+# the hub's blocks in the notches and its flange on the spanner; the blocks' tops (z 8.30) then stay 0.5 clear of the table.
+
+
+def notch_cutter(t):
+    """Opening and the three stepped notches as one cutter (true arcs), its convex vertical corners rounded R1.0 (= R1.0 inside
+    corners of the spanner)."""
+    S = P["spanner"]
+    SP = P["r4_joint"]["spanner"]
+    r_in = S["open_d"] / 2
+    c = cylinder(r_in, -1.0, t + 1.0)
+    corners = []
+    for a, wo, icw in zip(P["r4_joint"]["lug_angles"], SP["outer_w"], SP.get("inner_cw", (SP["inner"][0],) * 3)):
+        i0, i1 = icw, SP["inner"][1]
+        ri1, ro1 = SP["inner_r"][1] + SPN["inner_extra"], SP["outer_r"][1]
+        wo = wo + SPN["outer_extra"]
+        c = c.fuse(sector(r_in - 1.0, ri1, -1.0, t + 1.0, a + (i0 + i1) / 2.0, i1 - i0))
+        c = c.fuse(sector(ri1 - 0.75, ro1, -1.0, t + 1.0, a, wo))
+        corners += [polar_xy(ro1, a - wo / 2), polar_xy(ro1, a + wo / 2), polar_xy(ri1, a + i0), polar_xy(ri1, a + i1)]
+    c = c.clean()
+    sel = []
+    for e in c.Edges():
+        if e.geomType() != "LINE" or e.BoundingBox().zlen < t:
+            continue
+        p = e.Center()
+        if min((p.x - x) ** 2 + (p.y - y) ** 2 for x, y in corners) < 0.01:
+            sel.append(e)
+    assert len(sel) == 12, "notch corners found: %d" % len(sel)
+    c = c.fillet(SPN["corner_R"], sel)
+    assert c.isValid()
+    return c
 
 
 def build_spanner_flat():
     """The spanner in its own frame: underside on z 0 (= the bed face), r4 angles."""
     S = P["spanner"]
-    SP = P["r4_joint"]["spanner"]
     t = SPN["t"]
-    r_in = S["open_d"] / 2
     hw, hl = S["handle"][0] / 2, S["handle"][1]
     ha = SPN["handle_a"]
     disc = cylinder(SPN["body_r"], 0.0, t)
@@ -430,20 +460,10 @@ def build_spanner_flat():
     junction = [e for e in body.Edges() if e.geomType() == "LINE" and e.BoundingBox().zlen > t - 1e-3
                 and abs(V(e.Center().x, e.Center().y, 0).Length - SPN["body_r"]) < 0.5]
     body = body.fillet(5.0, junction)                                          # R5 where the handle meets the ring (loaded inside corners)
-    cuts = [cylinder(r_in, -1.0, t + 1.0)]
-    for a, wo, icw in zip(P["r4_joint"]["lug_angles"], SP["outer_w"], SP.get("inner_cw", (SP["inner"][0],) * 3)):
-        i0, i1 = icw, SP["inner"][1]
-        ri1, ro1 = SP["inner_r"][1] + SPN["inner_extra"], SP["outer_r"][1]
-        inner = [polar_xy(r_in - 1.0, a + i0)] + [polar_xy(ri1, a + i0 + (i1 - i0) * k / 12) for k in range(13)] + [polar_xy(r_in - 1.0, a + i1)]
-        cuts.append(cq.Workplane("XY").workplane(offset=-1.0).polyline(inner).close().extrude(t + 2.0).val())
-        wo = wo + SPN["outer_extra"]
-        outer = [polar_xy(ri1 - 0.75, a - wo / 2)] + [polar_xy(ro1, a - wo / 2 + wo * k / 12) for k in range(13)] + [polar_xy(ri1 - 0.75, a + wo / 2)]
-        cuts.append(cq.Workplane("XY").workplane(offset=-1.0).polyline(outer).close().extrude(t + 2.0).val())
-    cuts.append(hole(*polar_xy(S["hole"][1], ha), S["hole"][0], 0.0, t, bed=CH, top=0.4))
+    cuts = [notch_cutter(t), hole(*polar_xy(S["hole"][1], ha), S["hole"][0], 0.0, t, bed=CH, top=0.4)]
     body = cut_all(body, cuts)
-    # 0.4 x 45 on every bed-face edge of the opening and the notches (inner edges, r < 61), 0.6 x 45 on the top face's outer edges
+    # 0.4 x 45 on every bed-face edge of the opening and the notches (inner edges, r < 61)
     bed_inner = [e for e in body.Edges() if e.BoundingBox().zmax < 1e-3 and max(V(*e.positionAt(u).toTuple()[:2], 0).Length for u in (0.0, 0.5, 1.0)) < 61.0]
-    # 0.4 x 45 (larger chamfers fail in OCC on the short edges where the two notch steps meet)
     body = body.chamfer(SPN["bed_ch"], None, bed_inner)
     assert body.isValid() and len(body.Solids()) == 1, "spanner"
     return body
@@ -467,10 +487,13 @@ def spanner_part(hub):
     body = flat.translate(V(0, 0, z))
     pb, ops = place(body, [])
     return FdmPart("M-X06a", "hub-spanner", 1, body, pb, ops, replaces=["M-X06a"],
-                   differs="PLA 5.6 thick instead of 2.0 stainless (PLA is about 1/10 as strong and 1/60 as stiff); body ring r 66 (r4 64) so that the "
-                           "ring beside each notch is 6.7 wide; notches, opening and handle as r4 (it fits the printed hub: the notches already clear the "
-                           "posts thickened to r 51.1); outer notch steps 0.4 deg wider and inner steps out to r 52.05 so that every face keeps 0.2 or more from the printed hub's blocks (r4 0.16 and 0.19 at two places); R5 where the handle meets the ring; 0.4 x 45 on the bed edges of the opening and notches.",
-                   notes="Lies on the hub from above, the wide notch on the wide block at 90 deg; it fits one way only."), z
+                   differs="PLA 6.8 thick instead of 2.0 stainless (PLA is about 1/10 as strong and 1/60 as stiff; 6.8 so that the lower lid can stand "
+                           "upside down on it with the hub's blocks 0.5 clear of the table, ruling 43); body ring r 70 (r4 64) so that the band behind each "
+                           "notch is 10.7 wide; R1.0 in the four inside corners of each notch (r4 sharp); notches, opening and handle otherwise as r4: "
+                           "outer notch steps 0.4 deg wider and inner steps out to r 52.05 so that every face keeps 0.2 or more from the printed hub's "
+                           "blocks (r4 0.16 and 0.19 at two places); R5 where the handle meets the ring; 0.4 x 45 on the bed edges of the opening and notches.",
+                   notes="Used flat on the table, the face that lay on the printer's bed (chamfered edges) UP: the lower lid is set upside down on it so that the hub's three blocks drop into the notches (the "
+                         "wide notch takes the wide block; it fits one way only) and the hub's flange rests on it; one hand holds the handle down."), z
 
 
 # ================================================================================================ M-X06b nut key
@@ -544,6 +567,7 @@ def key_part():
 
 
 # ================================================================================================ spanner and key rows
+TQ = 5000.0                     # N mm: a firm one-hand pull (50 N at r 100, est.); the strength rows use it (C-tools-2)
 def _play(moving, fixed, step=0.05, a_max=5.0):
     """Angle (deg) the part turns each way from its place before it touches 'fixed' (overlap > 0.001 mm3), to 0.05."""
     out = []
@@ -565,7 +589,7 @@ def _play(moving, fixed, step=0.05, a_max=5.0):
 def spanner_rows(sp, z_rest, hub):
     rows = []
     t0 = time.time()
-    T = 3000.0                                                                  # 3 N m in N mm
+    T = TQ                                                                      # a firm one-hand pull (C-tools-2)
     v0 = common_volume(sp, hub)
     v1 = common_volume(sp.translate(V(0, 0, -0.05)), hub)
     _row(rows, "SPN-01", "spanner resting on the printed hub: underside at z %.2f (lid frame); overlap at rest / 0.05 lower (mm3: %.3f / %.3f)" % (z_rest, v0, v1),
@@ -589,18 +613,37 @@ def spanner_rows(sp, z_rest, hub):
     t, w = SPN["t"], S["handle"][0]
     F = T / S["hole"][1]
     s_h = F * (S["hole"][1] - SPN["body_r"]) / (t * w ** 2 / 6.0)
-    _row(rows, "SPN-06", "handle 25 x 5.6 bent in the bed plane at the ring (r 66) by 3 N m pulled at r 130 (%.1f N): stress in the layers (MPa)" % F, s_h,
+    _row(rows, "SPN-06", "handle 25 x %.1f bent in the bed plane at the ring (r %.0f) by %.0f N m pulled at r 130 (%.1f N): stress in the layers (MPa)" % (t, SPN["body_r"], T / 1000, F), s_h,
          "<= 20 (in plane)", s_h <= 20.0)
     ro1 = P["r4_joint"]["spanner"]["outer_r"][1]
     wr = SPN["body_r"] - ro1
     Fb = T / 55.0                                                               # all on ONE block (worst play), bearing at r 55
-    arm = 59.3 * radians(23.0) / 2.0
+    wo = P["r4_joint"]["spanner"]["outer_w"][0] + SPN["outer_extra"]           # the printed key notch (23.4 deg)
+    arm = ro1 * radians(wo) / 2.0
     s_r = Fb * arm / (t * wr ** 2 / 6.0)
-    _row(rows, "SPN-07", "ring beside the key notch %.1f x 5.6, 3 N m all on one block (%.0f N at r 55, lever %.1f): bending in the layers (MPa)" % (wr, Fb, arm), s_r,
+    _row(rows, "SPN-07", "band behind the key notch (%.1f deg) %.1f x %.1f, %.0f N m all on one block (%.0f N at r 55, lever %.1f): bending in the layers (MPa)" % (wo, wr, t, T / 1000, Fb, arm), s_r,
          "<= 20 (in plane)", s_r <= 20.0)
+    kt = 1.7                                                                    # R1.0 corner in a 10.7 band (est., notch charts: r/d about 0.1)
+    _row(rows, "SPN-07k", "the same at the R1.0 notch corner with a stress concentration of %.1f (est.)" % kt, s_r * kt, "<= 20 (in plane)", s_r * kt <= 20.0)
     _row(rows, "SPN-08", "strain there (stress / E 3300)", "%.2f %%" % (100 * s_r / RULES["E"]), "<= 1.0 % in use", s_r / RULES["E"] <= RULES["strain_use"])
-    hb = min(SPN["t"], 8.3 - z_rest) * 2.4
+    hb = min(SPN["t"], 8.3 - z_rest) * 2.4                                    # the blocks stand to z 8.3
     _row(rows, "SPN-09", "bearing of a notch flank on one post's flank (%.0f mm2: plate height on the post x post depth 2.4), %.0f N (MPa)" % (hb, Fb), Fb / hb, "<= 20", Fb / hb <= 20.0)
+    # [ruling 43] lower lid upside down on the spanner lying on the table: the table is the spanner's upper face (lid frame)
+    z_tab = z_rest + SPN["t"]
+    zmax = hub.BoundingBox().zmax
+    _row(rows, "SPN-10", "lid upside down on the spanner on the table: hub's highest point (block tops z %.2f) to the table (spanner's face z %.2f)" % (zmax, z_tab),
+         z_tab - zmax, ">= 0.30", z_tab - zmax >= 0.3 - 1e-6)
+    # [C-tools-1] inside corners of the notches: the smallest round radius on the part between r 47 and 62
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
+    rr = [f_ for f_ in sp.Faces() if f_.geomType() == "CYLINDER"]
+    rs_ = []
+    for f_ in rr:
+        c_ = f_.Center()
+        rad = BRepAdaptor_Surface(f_.wrapped).Cylinder().Radius()
+        if rad < 5.0 and 47.0 < (c_.x ** 2 + c_.y ** 2) ** 0.5 < 62.0:
+            rs_.append(rad)
+    _row(rows, "SPN-11", "round faces in the notch corners (r 47 to 62): count, smallest radius", "%d, R%.2f" % (len(rs_), min(rs_) if rs_ else 0.0),
+         "12, >= R0.5 (2.3)", len(rs_) >= 12 and min(rs_) >= 0.5 - 1e-6)
     rows.append("spanner rows: %.0f s" % (time.time() - t0))
     return rows
 
