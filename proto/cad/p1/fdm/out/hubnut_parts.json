@@ -1,49 +1,5 @@
 [
  {
-  "pn": "M-H01",
-  "name": "hub",
-  "qty": 1,
-  "stl": "fdm/out/stl/M-H01_hub.stl",
-  "brep": "fdm/out/brep/M-H01_hub.brep",
-  "ops": [
-   [
-    "t",
-    0.8434177156457103,
-    -2.25,
-    7.000000100000004
-   ]
-  ],
-  "size": [
-   109.7,
-   112.5,
-   15.3
-  ],
-  "volume_cm3": 13.25,
-  "supports": 1,
-  "support_cm3": 11.0,
-  "replaces": [
-   "M-H01"
-  ],
-  "differs": "Printed in PLA. The M87.6 x 1.5 thread is replaced by the printed thread of definition 2.6 (pitch 3.0, depth 1.0, major 87.6, 45 deg lead-in at the sleeve end); the relief groove above the thread is filled by a 45 deg cone; the sleeve bore in the thread zone is r 41.85 (r4 42.0) so that the wall under the thread root is 0.95; 0.4 chamfer on the well bore's bed edge. Twist-lock blocks, lugs, tongues, register dia 72.50 and the flange faces as r4.",
-  "remove": "Take the hub and its orange support off the bed together, hold the support by its tab and lift the hub straight up out of it; scrape any whisker off the lug undersides with a flat blade.",
-  "settings": {},
-  "fasteners": [],
-  "notes": "Lug undersides and the flange's clamp face print on fine support (fins 1.35 to 1.4 pitch): check that they are flat, take whiskers off with a flat blade, never sand the lug tops or the ball track.",
-  "ok": true,
-  "faults": [],
-  "minutes": 154,
-  "filament_g": 29.57,
-  "slicer_support_mm": 2072.8,
-  "bridge_line_max": 9.1,
-  "on_bed_mm2": 5340.7,
-  "worst_bridge": 0.42,
-  "worst_ledge": 0.44,
-  "on_gap_mm2": 917.6,
-  "thin_mm2": 34.71,
-  "fused_mm2": 5.53,
-  "bodies": 2
- },
- {
   "pn": "M-H02",
   "name": "clamp-nut",
   "qty": 1,
@@ -62,14 +18,14 @@
    124.1,
    11.5
   ],
-  "volume_cm3": 16.09,
-  "supports": 1,
-  "support_cm3": 9.19,
+  "volume_cm3": 16.18,
+  "supports": 6,
+  "support_cm3": 10.38,
   "replaces": [
    "M-H02"
   ],
-  "differs": "Printed in PLA. Printed thread of definition 2.6 (the hub's moved 0.35 out, 45 deg countersinks); the bayonet slots redrawn for 7.0 mm PLA ears (r4 2.0) with 45 deg roofs, seat heights, 20 deg turn and 0.3 dip as r4; key posts dia 5.0 (r4 3.0) ending at the bayonet ring's underside z -12.0 (r4 tips -14.79) so that the nut prints on one plane; spokes and lumps run down to that plane; lock holes dia 2.7 for the set screw to cut its thread.",
-  "remove": "Take the nut and its three orange support pieces off the bed together, then lift the nut straight up off them (pull each piece out by its tab if one stays in).",
+  "differs": "Printed in PLA. Printed thread of definition 2.6 (the hub's moved 0.50 out, root cut flat at r 44.15, 45 deg countersinks); the bayonet slots redrawn for 7.0 mm PLA ears (r4 2.0) with 45 deg roofs, 20 deg turn as r4, dip 0.4 deep (r4 0.3) so that it prints on the layer grid; key posts dia 5.0 (r4 3.0) ending at the bayonet ring's underside z -12.0 (r4 tips -14.79) so that the nut prints on one plane, and 0.6 under the top cone; spokes and lumps run down to that plane; lock holes dia 2.7 for the set screw to cut its thread.",
+  "remove": "Take the nut with its six orange support pieces off the bed, lift the nut straight up off them, then pull out any piece that stays in by its tab.",
   "settings": {},
   "fasteners": [
    [
@@ -81,16 +37,16 @@
   "notes": "The M3 dog-point set screw cuts its own thread in the dia 2.7 lump hole: turn it in from below with the 1.5 key.",
   "ok": true,
   "faults": [],
-  "minutes": 148,
-  "filament_g": 30.62,
-  "slicer_support_mm": 1758.3,
-  "bridge_line_max": 0.0,
-  "on_bed_mm2": 6180.1,
-  "worst_bridge": 0.69,
-  "worst_ledge": 0.32,
-  "on_gap_mm2": 3116.4,
-  "thin_mm2": 4.36,
-  "fused_mm2": 22.53,
-  "bodies": 2
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
+  "on_bed_mm2": 6468.0,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.6,
+  "on_gap_mm2": 4125.4,
+  "thin_mm2": 3.54,
+  "fused_mm2": 13.15,
+  "bodies": 7
  }
 ]

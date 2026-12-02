@@ -1,7 +1,9 @@
 # Hand-over: package "drum" (printed test version)
 
-Module: `proto/cad/p1/fdm/pkg_drum.py` (`python3 fdm/pkg_drum.py [--only M-XXX] [--fast] [--nochecks]`). Report: `fdm/out/drum_report.txt`
-(printcheck and slicecheck rows of `run_package`, then the own check rows "D-..." appended by the same run).
+Module: `proto/cad/p1/fdm/pkg_drum.py`. Two commands (ruling 38; the web's 15 pieces and the slicer take about 45 min):
+`bash -c "ulimit -v 4500000; timeout 4500 python3 fdm/pkg_drum.py --nochecks"` (parts, files, pictures, printcheck, slicer), then
+`bash -c "ulimit -v 4500000; timeout 900 python3 fdm/pkg_drum.py --checksonly"` (the own check rows "D-...", appended to
+`fdm/out/drum_report.txt`). While iterating: `--only M-XXX`, `--fast` (no slicer).
 Corrected after the independent check (CHECK_drum.md) and the lead's rulings 28 to 32: the table "finding -> what was done" is at the end.
 
 ## Lower drum M-FW01: print position chosen on paper before modelling
@@ -22,17 +24,17 @@ under the deck inside the skirt.
 ### M-FW01 lower drum (absorbs M-S01 column sleeves)
 | | |
 |---|---|
-| Differs from r4 and why | PLA. Sleeves absorbed: solid columns, dia 3.5 screw pass, the screw head bears on PLA at z 13.3. Ring beam left out over each lead shelf and foot (it would hang over the seat where no support may stand). **Over each opening the beam's underside is z 9.8 (r4 8.7): 1.5 over the lug tops** and **the plunger boss faces are z 4.8 (r4 4.5): 1.1 over the track** (ruling 29: the lug's window must take 0.15 growth of both parts and 0.3 sag of two supported faces). The three catches are replaced by a bore ring wall r 40.0-41.4 (z 8.1-10.3) for the printed sleeve's crush ribs. Plunger holes dia 3.6 (M4 self-cut), boss wall 1.4. The flat pads dia 11 under the deck became 45 deg gussets round the bosses. Deck underside z 10.3 (r4 10.2), guard recess ceiling flat z 10.9 (r4 11.0): on the 0.2 grid. The bellmouth's air side below its 45 deg point is a 45 deg cone (r4 R5); the seam lip's underside is filled down to the deck top at 45 deg. No pips (they stand on the printed guard). Stop blocks carried down to the feet's underside (r4 touched the foot along a line only). |
+| Differs from r4 and why | PLA. Sleeves absorbed: solid columns, dia 3.5 screw pass, the screw head bears on PLA at z 13.3. Ring beam left out over each lead shelf and foot (it would hang over the seat where no support may stand). **Over each opening the beam's underside is z 9.9 (r4 8.7): 1.6 over the lug tops** and **the plunger boss faces are z 4.9 (r4 4.5): 1.2 over the track** (both on the print grid: print z 9.6 and 4.6) (ruling 29: the lug's window must take 0.15 growth of both parts and 0.3 sag of two supported faces). The three catches are replaced by a bore ring wall r 40.0-41.4 (z 8.1-10.3) for the printed sleeve's crush ribs. Plunger holes dia 3.6 (M4 self-cut), boss wall 1.4. The flat pads dia 11 under the deck became 45 deg gussets round the bosses. Deck underside z 10.3 (r4 10.2), guard recess ceiling flat z 10.9 (r4 11.0): on the 0.2 grid. The bellmouth's air side below its 45 deg point is a 45 deg cone (r4 R5); the seam lip's underside is filled down to the deck top at 45 deg. No pips (they stand on the printed guard). Stop blocks carried down to the feet's underside (r4 touched the foot along a line only). |
 | Print position | right way up, skirt edge z 0.3 on the bed; **brim 5 mm** on the outside (`settings`), cut off the seen edge with a blade |
 | Designed support | see below |
 | Fits | rows D-COL, D-PL, D-TL, D-SL in `fdm/out/drum_report.txt` |
 
 **Designed support of M-FW01** (orange in `fdm/out/png/M-FW01_lower-drum.png`; from below: `M-FW01_lower-drum_below.png`):
 - **Lower web: 12 separate sectors** standing on the bed, cut at 15, 50, 75, 105, 135, 165, 195, 215, 255, 285, 320, 345 deg
-  (5.5 deg or more from every column pocket, 10 deg from every boss). Each sector: concentric fins 0.5 thick at r 29.3, 31.7, 34.1,
-  36.4, 37.3, 38.1, 40.7, 43.0, 45.3, 47.6, 49.9, 52.3, 53.5, 54.7, 55.85, 57.0, 58.1, 59.1 (pitch 0.8 under the land z 9.5, the
-  sleeve's stop face), radial ties every 15 deg or closer and every 5 deg next to the feet (r 49.9-55.0), the rings under its boss and
-  in its column pocket (pitch 0.8 under the screw-head seat), and **its own grip tab** r 21.0-29.3, 1.2 thick, 5.0 tall in the open
+  (5.5 deg or more from every column pocket, 10 deg from every boss). Each sector: concentric fins 0.5 thick at r 29.3, 30.5, 31.7, 34.1,
+  36.4, 37.3, 38.1, 39.4, 40.7, 43.0, 45.3, 47.6, 49.9, 52.3, 53.5, 54.7, 55.85, 57.0, 58.1, 59.1 (pitch 0.8 under the land z 9.5, the
+  sleeve's stop face), radial ties every 7.5 deg or closer and every 5 deg next to the feet (r 49.9-55.0), the ring r 2.25-2.95 under its
+  boss face (r 1.8-3.2), the rings in its column pocket (pitch 0.8 under the screw-head seat), and **its own grip tab** r 21.0-29.3, 1.2 thick, 5.0 tall in the open
   centre (nothing of the drum is over r 27.5). Between two sectors the cut is 0.6 wide and lies 1.5 deg before or after the sector line
   on alternate rings (no straight radial slot under the deck). Face carried per sector: 530 to 991 mm2 (plan area of the deck in the
   sector, an upper bound).
@@ -52,7 +54,7 @@ Absorbing it into the drum was rejected: the guard is put in from below and is t
 (z 1.9) would hang 1.6 over the bed.
 | | |
 |---|---|
-| Differs | PLA. Bore dia 73.0 on the register dia 72.50 (0.25 per side; r4 72.60). Wall 0.9 at the bore (outside r 37.4; r4 37.1). The flange stands on a 45 deg cone; no notches, no catches, no RTV: four crush ribs 0.8 wide (r 39.7 to 40.15) press 0.15 into the drum's bore r 40.0, **full size from z 8.3** (a 0.35 ledge under each rib), so that they bite from z 8.45 to 9.75 (D-SL8; was about 1.0). It stops with its flange top on the drum's land z 9.5. **The guard's step wall is a 45 deg lead-in** from r 36.6 at z 9.0 to r 37.09 at z 9.49: a guard lying up to 0.6 off centre lands on the cone and is pushed to the centre (D-GD6). |
+| Differs | PLA. Bore dia 73.0 on the register dia 72.50 (0.25 per side; r4 72.60). Wall 0.9 at the bore (outside r 37.4; r4 37.1). The flange stands on a 45 deg cone; no notches, no catches, no RTV: four crush ribs 0.8 wide (r 39.7 to 40.15) press 0.15 into the drum's bore r 40.0; their underside follows the 45 deg cone (a flat underside from z 8.3 made the slicer want support) and their 30 deg lead-in covers only the crush, so they bite from z 8.60 to 9.90 (1.3; D-SL8; was about 1.0). It stops with its flange top on the drum's land z 9.5. **The guard's step wall is a 45 deg lead-in** from r 36.6 at z 9.0 to r 37.09 at z 9.49: a guard lying up to 0.6 off centre lands on the cone and is pushed to the centre (D-GD6). |
 | Print position | right way up, bore mouth on the bed (0.4 x 45 chamfer), brim 5 mm (the first layer is a ring 0.5 wide) |
 | Supports | none |
 
@@ -90,8 +92,8 @@ not cool).
 
 ## Interfaces I changed
 - Twist-lock (master hubnut, r4 faces kept): only the drum side changed, by taking material away. Ring beam left out over the lead
-  shelves and feet; **over each opening its underside raised 8.7 -> 9.8 (1.5 over the lug tops at the locked height)**; **plunger boss
-  faces raised 4.5 -> 4.8 (1.1 over the track, boss axis and outline as r4)**. Checked against the r4 hub (D-TL1..12) and the printed
+  shelves and feet; **over each opening its underside raised 8.7 -> 9.9 (1.6 over the lug tops at the locked height)**; **plunger boss
+  faces raised 4.5 -> 4.9 (1.2 over the track, boss axis and outline as r4)**. Checked against the r4 hub (D-TL1..12) and the printed
   hub M-H01 with its posts at r 51.1 (ruling 32; D-TL13).
 - Pilot bore: dia 72.60 -> 73.0 (widened, as allowed). Skirt outside r 37.1 -> 37.4 (wall 0.9 rule): the cart package's chimney/cap
   must clear r 37.4 below z 5.9 (not measured against the cart's solids here; ruling 13: the lead's whole-lid run).
@@ -110,7 +112,7 @@ not cool).
    Step 59's first check (sleeve cannot be moved by hand) is done at once.
 4. Step 59: the ball plungers are screwed straight into the printed bosses (holes dia 3.6) as in BUILD.md; turn slowly, PLA cuts
    cleanly but warms if driven fast. Set them once (each re-setting turns the thread in the PLA again). The plunger's height is set on
-   the hub as BUILD.md 60-62 says; the boss face is 0.3 higher than in r4, so the plunger stands 0.3 further out of its boss.
+   the hub as BUILD.md 60-62 says; the boss face is 0.4 higher than in r4, so the plunger stands 0.4 further out of its boss.
 5. Step 63 instead: press each printed plug into the top of its plunger hole with no silicone.
 6. Step 64 instead: no column sleeves (M-S01 is part of the printed drum) and no silicone: in each of the four pockets an M3 x 8
    low-head screw (#5b), 2.0 mm key, **turned until the head sits, then stop** (the head bears on PLA; ruling 31). Check these four
@@ -130,11 +132,11 @@ RESULTS_TABLE
    cone or the bore ring wall. The checker's sections there (z 6.5: -11 %, z 8.0: -28 % against r4) are in that space. If the lead
    knows a flow path through it (from the hub's windows?), the cone and the bore ring wall must be redrawn; I did not trace the flow.
 2. **Plunger travel against the window (ruling 29): for the lead to rule.** With worst-case parts (growth 0.15, lug +0.15, sag 0.3 on
-   both supported faces) the path is free only with the drum 0.6 to 0.9 under its locked height (D-TL12). The plungers, set on the
+   both supported faces) the path is free only with the drum 0.6 to 1.0 under its locked height (D-TL12). The plungers, set on the
    hub as BUILD.md 60-62, are pushed in 0.59 / 0.71 of their 0.8 when locked (D-BL1): 0.21 / 0.09 of travel is left. In the
    worst case the balls bottom before the drum is low enough to turn: the twist is then stiff. Nominal parts turn at the locked
    height and 0.4 lower (D-TL8, D-TL9, D-TL13). Options: set the plungers 0.4 shallower in the printed test (less preload), or accept.
-3. The boss faces are 0.3 higher than r4 (z 4.8): the plunger thread in the boss is 7.99 (D-PL3, rule 6.0); the plunger stands 0.3
+3. The boss faces are 0.4 higher than r4 (z 4.9): the plunger thread in the boss is 7.89 (D-PL3, rule 6.0); the plunger stands 0.4
    further out of its boss. BUILD.md's setting is from the hub, so the ball height is as r4.
 4. Not tried: the force to pull a sector or a foot piece, how much the deck's underside lifts with it, the real sag of the supported
    faces (estimates only).
@@ -154,7 +156,7 @@ RESULTS_TABLE
 | C-drum-2 ring-shaped bridge over feet and shelves | MAJOR | A piece on each foot (plate 0.2 over the foot top, three fins, ties every 4 deg); extra lower ring r 53.5 and lower ties every 5 deg next to the feet | slicer bridge line max in the results table |
 | C-drum-3 caps not held | MAJOR | Ribs stand up to z 11.7 beside the head; full 0.15 from z 10.60 to 11.45 in the straight bore; 0.4 bed chamfer | D-CAP4 (measured at the same z), D-CAP5, D-CAP1 0.20 |
 | C-drum-4 sleeve crushes an off-centre guard | MAJOR | Step wall is a 45 deg lead-in r 36.6 -> 37.09; assembly line "centre by eye" | D-GD1 0.23, D-GD6 37.07 > 37.0 |
-| C-drum-5 lug window 0.4 | MAJOR | Ruling 29: beam underside over openings 8.7 -> 9.8 (1.5 over the lug tops); boss faces 4.5 -> 4.8 (1.1 over the track; with 0.8 the boss bounded the window) | D-TL3 1.50, D-TL7 1.10, D-TL12 free at dz -0.6 to -0.9 with growth and sag |
+| C-drum-5 lug window 0.4 | MAJOR | Ruling 29: beam underside over openings 8.7 -> 9.9 (1.6 over the lug tops); boss faces 4.5 -> 4.9 (1.2 over the track; with 0.8 the boss bounded the window) | D-TL3 1.60, D-TL7 1.20, D-TL12 free at dz -0.6 to -1.0 (band 0.4) with growth and sag; D-TL13 printed hub 0 overlap |
 | C-drum-6 air: guard -27 %, no row | MAJOR | Hex 3.0 / pitch 3.9 cut off at r 35.3: 2283 mm2 = 98.8 % of r4. Space beside and above the sleeve: see "Not checked" 1 | D-AIR1, D-AIR2 |
 | C-drum-7 BREP one piece on the axis | MAJOR | `asm` with all pieces in place (ruling 28); `body` one piece in its own place | run_package self check (qty, asm) |
 | C-drum-8 drum on a 1.0 ring | MAJOR | Brim 5 mm (`settings`), assembly line to cut it off | parts.json settings |
@@ -162,5 +164,5 @@ RESULTS_TABLE
 | C-drum-10 one eighth of a turn | MINOR | "Until the head sits, then stop" plus next-day check (rulings 15, 31) | assembly line 6 |
 | C-drum-11 wall across layers | MINOR | Row added: 6.7 MPa, wall alone (est. load) | D-ST6 |
 | C-drum-12 rows that cannot fail | MINOR | D-CAP5, D-PL2, D-GD2 test their values; D-CAP4 rib and bore at the same z; D-CAP3 above the chamfer | rows in the report |
-| C-drum-13 sleeve ribs bite 1.0 | MINOR | Ribs full from z 8.3: bite z 8.45 to 9.75 (1.3) | D-SL8 |
+| C-drum-13 sleeve ribs bite 1.0 | MINOR | Lead-in over the crush only: bite z 8.60 to 9.90 (1.3). Running the rib down to z 8.3 needs a flat underside that the slicer wants to support (tried: 116 mm of slicer support) | D-SL8 |
 | C-drum-14 tiny prints | MINOR | Notes: plugs and caps on one plate beside the sleeve | parts' `notes` |

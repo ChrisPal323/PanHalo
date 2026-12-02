@@ -167,17 +167,15 @@
   },
   "fasteners": [],
   "notes": "Printed bore mouth down with a 5 mm brim (the first layer is a ring 0.5 wide). Pushed up into the drum's bore until the flange stops on the land; no turning, no silicone.",
-  "ok": false,
-  "faults": [
-   "slicecheck: the slicer would add 116 mm of support filament (z 0.2 to 6.2, x -32 to 32, y -32 to 32 from the part's centre)"
-  ],
+  "ok": true,
+  "faults": [],
   "minutes": 20,
-  "filament_g": 4.58,
-  "slicer_support_mm": 116.5,
+  "filament_g": 4.57,
+  "slicer_support_mm": 0,
   "bridge_line_max": 0.0,
   "on_bed_mm2": 139.8,
   "worst_bridge": 0.0,
-  "worst_ledge": 0.2,
+  "worst_ledge": 0.0,
   "on_gap_mm2": 0.0,
   "thin_mm2": 0.0,
   "fused_mm2": 0.23,
@@ -202,14 +200,14 @@
    123.0,
    18.0
   ],
-  "volume_cm3": 36.43,
+  "volume_cm3": 36.41,
   "supports": 15,
-  "support_cm3": 25.13,
+  "support_cm3": 28.34,
   "replaces": [
    "M-FW01",
    "M-S01"
   ],
-  "differs": "PLA, right way up. Sleeves M-S01 absorbed: solid columns with dia 3.5 screw passes, the screw head bears on PLA at z 13.3. Ring beam left out over the lead shelves and feet (it would hang over the seat) and raised 0.2 over the openings (z 8.9: 0.6 over the lug tops at entry, room for the sag of two supported faces); catches replaced by a bore r 40.0 for the printed sleeve; plunger holes dia 3.6; deck underside z 10.3, pads z 9.3, recess ceiling z 10.9 (print grid); no pips (they are on the guard); stop blocks carried down to the feet's underside (r4 touched the foot along a line only); bellmouth foot and seam lip underside at 45 deg.",
+  "differs": "PLA, right way up. Sleeves M-S01 absorbed: solid columns with dia 3.5 screw passes, the screw head bears on PLA at z 13.3. Ring beam left out over the lead shelves and feet (it would hang over the seat) and raised 0.2 over the openings (z 9.9: 1.6 over the lug tops, room for growth and the sag of two supported faces; boss faces z 4.9); catches replaced by a bore r 40.0 for the printed sleeve; plunger holes dia 3.6; deck underside z 10.3, pads z 9.3, recess ceiling z 10.9 (print grid); no pips (they are on the guard); stop blocks carried down to the feet's underside (r4 touched the foot along a line only); bellmouth foot and seam lip underside at 45 deg.",
   "remove": "Lift the drum off the bed with the web inside and turn it over. The web is 15 separate pieces: pull each of the 12 sectors out of the skirt by its tab in the open centre (flat pliers, pull straight out; the pocket and boss rings come with their sector). Then, in each of the three lug channels, grip the inner fin of the small piece that lies on the foot with flat pliers and slide it inward out of the channel. Scrape any whisker off the pocket roofs.",
   "settings": {
    "brim": 5
@@ -229,19 +227,18 @@
   "notes": "Supports OFF in the slicer: the web is in the file (15 pieces). Brim 5 mm on the outside (the skirt stands on a ring 1.0 wide); after printing take the brim off the seen edge with a blade.",
   "ok": false,
   "faults": [
-   "printcheck: 8 ledge place(s) over the limit (z 4.40 to 10.60); worst mm 0.85 at z 10.60, x 24.1, y -18.5",
-   "slicecheck: bridge: the slicer draws 2 bridge line(s) with more than 15 mm of air under them; the longest free stretch is 16.0 mm at z 10.20, x 6.0, y 38.5 (a ring-shaped ceiling is bridged along the ring: cut it into sectors of 20 degrees or less by walls, or carry it on fins)"
+   "printcheck: 1 ledge place(s) over the limit (z 13.00 to 13.00); worst mm 0.75 at z 13.00, x 34.7, y -37.5"
   ],
-  "minutes": 449,
-  "filament_g": 72.41,
-  "slicer_support_mm": 10703.8,
-  "bridge_line_max": 16.0,
-  "on_bed_mm2": 3427.8,
-  "worst_bridge": 4.39,
-  "worst_ledge": 0.85,
-  "on_gap_mm2": 3675.3,
-  "thin_mm2": 105.37,
-  "fused_mm2": 750.68,
+  "minutes": 458,
+  "filament_g": 77.84,
+  "slicer_support_mm": 7321.8,
+  "bridge_line_max": 14.7,
+  "on_bed_mm2": 3783.0,
+  "worst_bridge": 4.57,
+  "worst_ledge": 0.75,
+  "on_gap_mm2": 4214.5,
+  "thin_mm2": 109.09,
+  "fused_mm2": 667.07,
   "bodies": 16
  }
 ]

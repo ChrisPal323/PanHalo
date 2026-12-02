@@ -1,12 +1,10 @@
 M-F05_screw-caps             ok      x4    7.0 x   6.7 x   1.4    0.03 cm3  supports 0 (0.00 cm3)  bed    29 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.7  fused   0.4  print 0 min, 0.03 g, slicer support wish 0 mm, longest bridge line 0.0 mm
 M-F04_plunger-plugs          ok      x3    5.2 x   5.2 x   2.2    0.03 cm3  supports 0 (0.00 cm3)  bed    21 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.1  print 1 min, 0.04 g, slicer support wish 0 mm, longest bridge line 0.0 mm
 M-F01_inlet-guard            ok      x1   72.8 x  72.8 x   1.7    1.17 cm3  supports 0 (0.00 cm3)  bed  1878 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   7.7  print 16 min, 1.55 g, slicer support wish 0 mm, longest bridge line 0.0 mm
-M-F02_pilot-sleeve           FAILED  x1   79.5 x  79.5 x   8.2    3.66 cm3  supports 0 (0.00 cm3)  bed   140 mm2  bridge  0.0  ledge 0.20  on-gap     0 mm2  thin   0.0  fused   0.2  print 20 min, 4.58 g, slicer support wish 116.5 mm, longest bridge line 0.0 mm
-    FAULT: slicecheck: the slicer would add 116 mm of support filament (z 0.2 to 6.2, x -32 to 32, y -32 to 32 from the part's centre)
-M-FW01_lower-drum            FAILED  x1  123.0 x 123.0 x  18.0   36.43 cm3  supports 15 (25.13 cm3)  bed  3428 mm2  bridge  4.4  ledge 0.85  on-gap  3675 mm2  thin 105.4  fused 750.7  print 449 min, 72.41 g, slicer support wish 10703.8 mm, longest bridge line 16.0 mm
-    FAULT: printcheck: 8 ledge place(s) over the limit (z 4.40 to 10.60); worst mm 0.85 at z 10.60, x 24.1, y -18.5
-    FAULT: slicecheck: bridge: the slicer draws 2 bridge line(s) with more than 15 mm of air under them; the longest free stretch is 16.0 mm at z 10.20, x 6.0, y 38.5 (a ring-shaped ceiling is bridged along the ring: cut it into sectors of 20 degrees or less by walls, or carry it on fins)
-package drum: 5 parts, 2 FAILED
+M-F02_pilot-sleeve           ok      x1   79.5 x  79.5 x   8.2    3.66 cm3  supports 0 (0.00 cm3)  bed   140 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.2  print 20 min, 4.57 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+M-FW01_lower-drum            FAILED  x1  123.0 x 123.0 x  18.0   36.41 cm3  supports 15 (28.34 cm3)  bed  3783 mm2  bridge  4.6  ledge 0.75  on-gap  4214 mm2  thin 109.1  fused 667.1  print 458 min, 77.84 g, slicer support wish 7321.8 mm, longest bridge line 14.7 mm
+    FAULT: printcheck: 1 ledge place(s) over the limit (z 13.00 to 13.00); worst mm 0.75 at z 13.00, x 34.7, y -37.5
+package drum: 5 parts, 1 FAILED
 
 own check rows (package drum, measured on the solids; r4 hub = master)
 D-COL1     ok     column pocket radius at z 10.8 (measured, 40 deg column)                                     3.500          limit 3.50
@@ -22,7 +20,7 @@ D-CAP4     ok     cap crush rib tip into the pocket bore at the same z: largest 
 D-CAP5     ok     caps against the drum: overlap all / outside the ribs (core r 3.31)                          1.537 / 0.0000 limit > 0 / 0.00 mm3
 D-PL1      ok     plunger hole dia (M4 self-cut, rule 3.6)                                                     3.600          limit 3.60
 D-PL2      ok     boss wall round the hole at z 6.0 (three lines 1.35)                                         1.400          limit 1.35 or more
-D-PL3      ok     plunger thread engaged in the boss (boss face z 4.8 to the plunger's top z 12.79)            7.987          limit 6.0 or more
+D-PL3      ok     plunger thread engaged in the boss (boss face z 4.9 to the plunger's top z 12.79)            7.887          limit 6.0 or more
 D-PG1      ok     plug pin end over the plunger's top (z gap)                                                  0.313          limit 0.20 or more
 D-PG2      ok     plug core dia 3.2 to the hole: gap per side                                                  0.200          limit 0.20 (locating)
 D-PG3      ok     plug crush rib tip into the hole                                                             0.150          limit 0.15 (crush class)
@@ -33,7 +31,7 @@ D-SL4      ok     sleeve rim to the drum's land (radial, z 9.8)                 
 D-SL5      ok     sleeve OD r 39.7 to the drum's bore (radial, between ribs)                                   0.300          limit 0.30
 D-SL6      ok     sleeve crush rib tip into the drum's bore                                                    0.150          limit 0.15 (crush class)
 D-SL7      ok     sleeve rim top to the deck underside (z)                                                     0.200          limit 0.20
-D-SL8      ok     sleeve crush ribs: z range in which the rib is 0.10 or more into the drum's bore [C-drum-13] 8.45-9.75      limit 1.2 or more long
+D-SL8      ok     sleeve crush ribs: z range in which the rib is 0.10 or more into the drum's bore [C-drum-13] 8.60-9.90      limit 1.0 or more long
 D-AIR2     ok     deck at z 10.8, r 38.7-56.5: plan area NOT solid, printed / r4 (the 4 blind screw pockets and 3 plugged plunger holes: about 185) 184 / 183 mm2  limit no air path through the deck (as r4)
 D-GD1      ok     guard edge r 36.4 to the sleeve's lead-in at the guard's lower face (measured)               0.230          limit 0.20 (locating)
 D-GD2      ok     guard seat on the sleeve's step: radial overlap r 35.8-36.4 / z gap (measured)               0.60 / 0.030   limit 0.5 or more / 0.00 to 0.05 (resting)
@@ -44,18 +42,18 @@ D-GD5      ok     guard web between hexagonal holes (pitch - flats)             
 D-AIR1     ok     air path [ruling 11]: guard open area (measured on the solid) / r4 2312 mm2                  2283 mm2 = 98.8 % limit 95 % or more
 D-TL1      ok     foot top under the key lug (seat): foot top z / lug underside z                              5.30 / 5.30    limit equal (the seat)
 D-TL2      ok     lug top to the drum above it, locked (beam left out over the foot: deck underside)           2.000          limit 0.30 or more (free)
-D-TL3      ok     beam over the opening: its underside over the lug top at entry (30 deg) [C-drum-5]           1.500          limit 1.50 (r4 0.40; ruling 29)
+D-TL3      ok     beam over the opening: its underside over the lug top at entry (30 deg) [C-drum-5]           1.600          limit 1.60 (r4 0.40; ruling 29)
 D-TL4      ok     lug end r 58.5 to the thick wall (z 6.8)                                                     0.500          limit 0.30 or more (free)
 D-TL5      ok     foot inner end to the post face (z 3.8)                                                      0.600          limit 0.30 or more (free)
 D-TL6      ok     plunger boss to the post's inner face r 51.6 (z 6.0)                                         0.800          limit 0.30 or more (free)
-D-TL7      ok     boss face to the track (r 50.2)                                                              1.100          limit 0.30 or more (free)
+D-TL7      ok     boss face to the track (r 50.2)                                                              1.200          limit 0.30 or more (free)
 D-TL8      ok     sweep: drum, sleeve, plugs, caps, screws lowered at 30 deg (12 heights), then 30 to 0 deg in 1 deg steps at the locked height and 0.4 lower, against the r4 hub (74 positions): worst overlap 0.000          limit 0.00 (<= 0.02 mm3)
 D-TL9      ok     smallest distance drum to hub while turning 30 to 1 deg with the drum 0.2 under its locked height (the middle of its float) 0.200          limit 0.20 or more (half the 0.4 float); side gaps D-TL4..7  [phi 19]
 D-TL10     ok     controls: locked drum lifted 1.0 / turned 2 deg further clockwise: overlap (the feet and the stop blocks hold) 188.5 / 71.2   limit > 0.02 both
-D-TL12     ok     window with drum grown 0.15, lug 0.15 thicker, 0.3 sag on beam and lug undersides: heights (dz under locked, 0.1 steps) free over 30 -> 0 deg [-0.6, -0.7, -0.8, -0.9] limit a band of 0.3 or more (ruling 29)  [dz -0.5: 20 angles hit; dz -1.0: 31 angles hit]
+D-TL12     ok     window with drum grown 0.15, lug 0.15 thicker, 0.3 sag on beam and lug undersides: heights (dz under locked, 0.1 steps) free over 30 -> 0 deg [-0.6, -0.7, -0.8, -0.9, -1.0] limit a band of 0.3 or more (ruling 29)  [dz -0.5: 20 angles hit]
 D-TL13     ok     printed hub M-H01 (ruling 32 post r 51.1): turn 30 -> 0 deg (2 deg steps) at dz 0 and -0.4: worst overlap / least distance at dz -0.2 0.000 / 0.200  limit 0.00 mm3 / 0.20 or more
 D-TL11     ok     keying: angles (2 deg steps) at which the claws can be lowered onto the hub to the landing height [28, 30, 32]   limit 28 to 32 only
-D-BL1      ok     ball (travel 0.8) pushed in, locked at rest on the detent flank / on the flat track 2 deg short 0.59 / 0.71    limit < 0.8 (travel), as r4 0.59 / 0.71  [plunger set on the hub as BUILD.md 60-61 (ball height from the hub, not from the boss face, now z 4.8); travel left 0.21 / 0.09]
+D-BL1      ok     ball (travel 0.8) pushed in, locked at rest on the detent flank / on the flat track 2 deg short 0.59 / 0.71    limit < 0.8 (travel), as r4 0.59 / 0.71  [plunger set on the hub as BUILD.md 60-61 (ball height from the hub, not from the boss face, now z 4.9); travel left 0.21 / 0.09]
 D-ST1      ok     foot bending: 30 N per foot (est.: lower lid 1.2 kg (est.) lifted by the head, 2.5 g), lever 2.6, foot 16.7 x 3.0, in the layers 3.114          limit 20 MPa (in plane)
 D-ST2      ok     screw head on PLA: 150 N clamp (est., turned until the head sits, then stop) on the annulus dia 5.5 / 3.5 10.610         limit 20 MPa (compression; creep: snug only)
 D-ST3      ok     column: shear-out of the PLA over the head (150 N on dia 5.5 x 3.7)                          2.346          limit 8 MPa (across layers)

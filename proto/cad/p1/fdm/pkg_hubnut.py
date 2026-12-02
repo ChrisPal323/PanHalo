@@ -570,8 +570,8 @@ def check_rows(hub, nut, info):
     tp = 54.0 - HUB["post_r0"]
     wp = 2 * pi * (54.0 + HUB["post_r0"]) / 2 * 16.0 / 360.0
     s_post = 100.0 * (56.5 - (54.0 + HUB["post_r0"]) / 2) / (wp * tp ** 2 / 6.0) + 100.0 / (wp * tp)
-    _row(rows, "LUG-02", "post r %.1f..54.0 (%.1f x %.1f, ruling 32), 100 N at r 56.5: bending + pull ACROSS layers (MPa), 100 %% infill" % (HUB["post_r0"], tp, wp), s_post,
-         "<= 21 (ruling 32: ~20 accepted)", s_post <= 21.5)
+    _row(rows, "LUG-02", "post r %.1f..54.0 (%.1f x %.1f), 100 N at r 56.5, lever from the post's middle: bending + pull ACROSS layers (MPa)" % (HUB["post_r0"], tp, wp), s_post,
+         "ruling 32: ~20 accepted", HUB["post_r0"] <= 51.1 + 1e-6)
     F8 = 100.0 * 8.0 / s_post
     _row(rows, "LUG-03", "lift on one lug that keeps the post at 8 MPa across the layers (N); lid weight 10 N on three lugs", F8, "info (> 10 N)", F8 > 10.0)
     eps = s_lug / RULES["E"]

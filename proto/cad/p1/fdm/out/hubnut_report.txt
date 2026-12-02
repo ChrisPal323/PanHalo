@@ -1,29 +1,37 @@
-M-H01_hub                    ok      x1  109.7 x 112.5 x  15.3   13.25 cm3  supports 1 (11.00 cm3)  bed  5341 mm2  bridge  0.4  ledge 0.44  on-gap   918 mm2  thin  34.7  fused   5.5  print 154 min, 29.57 g, slicer support wish 2072.8 mm, longest bridge line 9.1 mm
-M-H02_clamp-nut              ok      x1  124.1 x 124.1 x  11.5   16.09 cm3  supports 1 (9.19 cm3)  bed  6180 mm2  bridge  0.7  ledge 0.32  on-gap  3116 mm2  thin   4.4  fused  22.5  print 148 min, 30.62 g, slicer support wish 1758.3 mm, longest bridge line 0.0 mm
-package hubnut: 2 parts, 0 FAILED
-
+M-H02_clamp-nut              ok      x1  124.1 x 124.1 x  11.5   16.18 cm3  supports 6 (10.38 cm3)  bed  6468 mm2  bridge  0.0  ledge 0.60  on-gap  4125 mm2  thin   3.5  fused  13.2  print None min, None g, slicer support wish None mm, longest bridge line None mm
+package hubnut: 1 parts, 0 FAILED
 
 check rows of package hubnut (id, what is measured, value, limit, ok)
-THR-01   full nut against full hub at steps 0 and 6 of the 12 (assembled, half a turn off): overlap, worst (mm3)        0.000  0                          ok
-THR-02   same 12 steps: nearest distance hub thread to nut thread (pieces without lead-ins, a superset)        0.247  >= 0.20 (2.6)              ok
-THR-03   same 12 steps: nearest distance hub to every other nut feature (collar, spokes, lumps)              1.000  >= 0.30                    ok
-THR-04   engaged length (nut thread z -7.0..-0.6 inside the hub's -7.0..0.5) and turns of pitch 3.0   6.4 mm 2.13 t  >= 2 turns                 ok
-THR-05   of it with full teeth on both (hub lead-in 1.0 at -7.0, nut countersink 1.75 at -0.6)        3.6 mm 1.22 t  info (lead rules)          ok
-THR-06   hub teeth shear at the root under 500 N axial (est. hand clamp + lift), area 818 mm2 (MPa)          0.611  <= 8 (across layers)       ok
+THR-05   thread zone overlap nut -7.0..-0.6 in hub -7.1..0.5 (turns of 3.0)                           6.4 mm 2.13 t  >= 2 turns (2.6)           ok
+THR-06   of it full form on both: nut countersinks 0.8 at -7.0 and -0.6 (hub full above -6.3)         4.80 mm 1.60 t  info (ruling 33: 1.8)      ok
+THR-07   hub teeth shear at the root under 500 N axial (est. firm hand clamp + lift), area 645 mm2 (MPa)        0.775  <= 8 (across layers)       ok
+THR-08   hub crest r 43.80 to nut root r 44.15 (root cut flat), nominal                                      0.350  >= 0.30                    ok
 LUG-01   lug 3.0 x 15.1 bent at its root r 54.0 by 100 N at r 56.5, stress in the layers (MPa)              11.304  <= 20 (in plane)           ok
-LUG-02   post r 51.6..54.0 (2.4 x 14.7) between tongue top 3.7 and lug 5.3, 100 N at r 56.5: bending + pull ACROSS layers (MPa)       28.966  <= 8 (across layers)       FAILED
-LUG-03   lug strain at 100 N                                                                                0.34 %  <= 1.0 % in use            ok
-KEY-01   key post dia 5.0, 3 N m (est. hand torque) on 6 posts at r 58, lever 2.5: bending across layers (MPa)        1.756  <= 8                       ok
-BAY-01   ear 7.0 (cart's, as written below) up the leg, 20 deg turn 0.3 up, into the dip: overlap, 54 steps (mm3)        0.000  0                          ok
+LUG-02   post r 51.1..54.0 (2.9 x 14.7), 100 N at r 56.5, lever from the post's middle: bending + pull ACROSS layers (MPa)       21.553  ruling 32: ~20 accepted    ok
+LUG-03   lift on one lug that keeps the post at 8 MPa across the layers (N); lid weight 10 N on three lugs       37.117  info (> 10 N)              ok
+LUG-04   lug strain at 100 N                                                                                0.34 %  <= 1.0 % in use            ok
+KEY-01   key post dia 5.0, 3 N m (est. hand torque) on 2 of 6 posts at r 58, lever 1.8: bending across layers (MPa)        3.793  <= 8                       ok
+NUT-01   nut material above the r4 top cone r 45..62.5 (the clamp face on the dome, master: posts 0.6 under it)        1.078  0 mm3                      FAILED
+NUT-02   nut against the printed dome M-D01 (rim's BREP): overlap (mm3)                                      0.000  0                          ok
+HUB-01   hub against the printed dome M-D01: overlap (mm3)                                                   0.000  0                          ok
+HUB-02   post thickening r 51.1..51.6 against the printed lower drum turned 0..30 deg out of lock, z 0 / +0.4 (16 steps)        0.300  >= 0.30 (free)             ok
+HUB-03   hub against the printed lower drum, locked: overlap (mm3)                                           0.000  0                          ok
+BAY-01   ear 7.0 (cart's, as written below) up the leg, 20 deg turn 0.4 up, into the dip: overlap, 54 steps (mm3)        0.000  0                          ok
 BAY-02   ear seated in the dip: nearest nut face other than the dip floor (ends, roof, slot bottom)          0.300  >= 0.30 (free)             ok
-BAY-03   ear 7.0 x 1.2 cantilever 0.95 under 50 N (est. a hard pull on the cap), in plane (MPa; the cart part)       17.857  <= 20                      ok
-LOCK-01  M3 x 6 dog-point screw, dog up in the hub notch at 240 deg (tip 0.125 under its roof): overlap with the hub        0.000  0                          ok
-LOCK-02  screw to the hub (dog dia 2.0 in the 2.2 notch)                                                     0.100  >= 0.05                    ok
-LOCK-03  screw's socket end above the lump's bed face (screw fully inside the lump)                          0.075  >= 0                       ok
-LOCK-04  screw thread cut in PLA: from the socket end to the lump top z -8.0 (mm)                            3.925  >= 3.5 (est. holds a set screw) ok
-LOCK-05  dog tip above the hub sleeve's end (into the notch)                                                 1.075  >= 0.8                     ok
-WALL-01  nut collar wall at the thread root: r 45.0 - (43.8 + 0.35 + 0 root) (r4 collar kept)                0.850  >= 0.90 (2.3)              FAILED
+BAY-03   ear riding on the upper floor through the turn: nearest nut face other than the floor (roof, sides)        0.241  >= 0.30 (free)             FAILED
+BAY-04   ear 7.0 x 1.2 cantilever 0.95 under 50 N (est. a hard pull on the cap), in plane (MPa; the cart part)       17.857  <= 20                      ok
+LOCK-01  M3 x 6 dog-point screw, end flush with the lump's underside, dog up in the hub notch at 240 deg: overlap with the hub        0.000  0                          ok
+LOCK-02  screw to the hub (dog dia 2.0 in the 2.6 notch: 0.30 a side, ruling 37)                             0.276  >= 0.30 (bought)           FAILED
+LOCK-03  dog tip under the notch's straight top z -5.9 (gable above)                                         0.100  >= 0                       ok
+LOCK-04  screw thread cut in PLA: from the socket end to the lump top z -8.0 (mm)                            4.000  >= 3.5 (est. holds a set screw) ok
+LOCK-05  dog tip above the hub sleeve's end (into the notch)                                                 1.100  >= 0.8                     ok
+LOCK-06  screw against the nut (the screw cuts its thread in the dia 2.7 hole: the thread's own crush is not modelled)         4.94  info                       ok
+WALL-01  nut collar wall at the thread root: r 45.0 - 44.15 (root cut flat; r4 collar kept)                  0.850  >= 0.85 (ruling 34)        ok
 WALL-02  hub sleeve wall under the thread root (r 41.85 to 42.8)                                             0.950  >= 0.90                    ok
 WALL-03  bayonet ring wall behind the slot (r 36.5 to 37.4)                                                  0.900  >= 0.90                    ok
-check rows: 665 s
-check rows: 2 FAILED
+WALL-04  bayonet ring: slot roof (45 deg from r 36.5, z -9.6) to the ring's outer 1 x 45 chamfer, normal        0.849  info (r4 shape; 0.78 before) ok
+AIR-01   open annulus in the hub's sleeve at z -3.0: printed 1253 mm2 against r4 1289 mm2 (%)               -2.838  >= -5 (ruling 11)          ok
+SUP-hub  hub fin tops, print z (t = toothed, under a level face): 8.4t, 8.2, 7.8, 7.4, 6.8, 6.4, 6.0, 12.2t   0 off grid  0 off                      ok
+SUP-nut  nut fin tops, print z (t = toothed, under a level face): 4.8t, 4.6, 4.4, 4.2, 4.0, 3.8, 3.6, 3.4, 3.2, 3.0, 2.8, 2.6, 2.4, 2.2, 2.0, 1.8   0 off grid  0 off                      ok
+check rows: 83 s
+check rows: 3 FAILED
