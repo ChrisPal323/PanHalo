@@ -33,3 +33,4 @@ proto/cad/p1/fdm/out/**/*.brep
 proto/cad/p1/fdm/out/**/*.gcode
 proto/cad/p1/fdm/out/**/*.step
 proto/cad/p1/fdm/__pycache__/
+proto/cad/p1/fdm/out/**/*.log

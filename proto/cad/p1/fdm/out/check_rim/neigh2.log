@@ -1,5 +1,0 @@
-P1_M-C02_nozzle-ring_r4wip.step          z -19.4..-13.1  overlap with dome 0.000  dist dome 0.027  dist r4 glass 0.027
-P1_M-C01_cap_r4wip.step                  z -27.0..8.2  overlap with dome 0.000  dist dome 5.323  dist r4 glass 5.323
-P1_M-FW01_lower-drum_r4wip.step          z 0.3..18.2  overlap with dome 0.000  dist dome 3.265  dist r4 glass 4.683
-P1_M-K01_basket_r4wip.step               z -43.0..-22.5  overlap with dome 0.000  dist dome 7.180  dist r4 glass 7.480
-P1_M-C10_cartridge-frame_r4wip.step      z -35.3..5.0  overlap with dome 0.000  dist dome 7.826  dist r4 glass 7.933
