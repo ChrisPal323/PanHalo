@@ -80,3 +80,4 @@
 - 13:57 P-cart correct: started, reading CHECK_cart.md and LEAD_NOTES.md
 - 13:58 P-top model: hat ok; wheel bay webs and drum top web (stair under the seam roof, ring fins at edges) corrected after printcheck runs; full run with the slicer and check rows started
 - 13:59 P-hubnut follow-up: started; reading definition, lead notes, hand-over
+- 14:14 P-hubnut follow-up: nut ring bore r 34.95 (ruling 49) and post foot chamfers 0.4 (ruling 46) on the solid; rows KEY-02, BAY-01..09, BORE-01/02 run 0 FAILED (checksonly, slicer off); HUB-02 0.300 on the current drum; next: full run with the slicer, thread rows, hand-over
