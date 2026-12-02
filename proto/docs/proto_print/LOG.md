@@ -57,3 +57,4 @@
 - 11:54 P-cart model: started; reading definition, lead notes, r4 cart files, hubnut hand-over
 - 11:57 P-top model: hat M-T02 printcheck 0 FAILED (slicer off, pocket web with push-out tab); next: fan wheel (one piece), then drum top
 - 12:05 P-tools model: M-X10 practice block done (printcheck 0 FAILED, 15 BLK rows ok, slicer off); next: M-X20 fit test (thread pair), then spanner and key
+- 12:10 P-cart model: M-C11 top grid and M-C02 nozzle ring modelled, printcheck ok (slicer off); next: M-C01 cap with supports, ears path
