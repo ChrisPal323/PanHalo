@@ -37,18 +37,28 @@ def say(k, v):
 if what == "thread":
     hub = cq.Shape.importBrep(os.path.join(B, "M-H01_hub.brep"))
     nut = cq.Shape.importBrep(os.path.join(B, "M-H02_clamp-nut.brep"))
+    # full parts take about 300 s a distance on the helical faces: the thread pieces of the two BREPs (cut out of the parts
+    # themselves, r 42.5..45.2 in the nut's thread zone) at 24 steps of one turn, the rest of the nut at 8 steps over 2 turns
+    from fdm.pkg_hubnut import thread_core
+    hz = hub.intersect(ring(41.0, 44.5, -7.5, 1.0))
+    nz = nut.intersect(ring(42.5, 45.2, -7.1, -0.5))
+    rest = nut.cut(ring(42.5, 45.2, -7.1, -0.5))
     worst = 99.0
-    for k in list(range(0, 25)) + [30, 36, 42, 48]:
+    for k in range(0, 24):
         a, dz = -15.0 * k, -0.125 * k
-        d = min_distance(hub, rot(nut, a).translate(V(0, 0, dz)))
+        d = min_distance(hz, rot(nz, a).translate(V(0, 0, dz)))
         worst = min(worst, d)
-        say("thread step %2d (%.0f deg, dz %.3f): full hub to full nut distance" % (k, a, dz), round(d, 4))
-    say("thread worst over the steps", round(worst, 4))
-    # the nut screwed ON past the seat (as if the dome were thinner): how far before the nut touches the hub?
-    for k in (1, 2, 4, 8):
+        say("thread step %2d (%.0f deg, dz %.3f): hub thread zone to nut thread zone (from the BREPs)" % (k, a, dz), round(d, 4))
+    say("thread worst over 24 steps of one turn", round(worst, 4))
+    for k in (0, 3, 6, 9, 12, 18, 24, 36):
+        a, dz = -30.0 * k, -0.25 * k
+        d = min_distance(hub, rot(rest, a).translate(V(0, 0, dz)))
+        say("rest of the nut, step %d (%.0f deg): distance to the hub" % (k, a), round(d, 3))
+    for k in (1, 2, 4):
         a, dz = 7.5 * k, 0.0625 * k
-        d = min_distance(hub, rot(nut, a).translate(V(0, 0, dz)))
-        say("nut %.2f higher than its seat (dome thinner): distance" % dz, round(d, 4))
+        d = min_distance(hz, rot(nz, a).translate(V(0, 0, dz)))
+        d2 = min_distance(hub, rot(rest, a).translate(V(0, 0, dz)))
+        say("nut %.3f higher than its seat (dome thinner): thread / rest distance" % dz, (round(d, 4), round(d2, 3)))
 
 if what in ("ear", "ear_grown"):
     nut = cq.Shape.importBrep(os.path.join(B, "M-H02_clamp-nut.brep"))
