@@ -1,0 +1,1596 @@
+[
+ {
+  "file": "M-D01_dome.stl",
+  "layer": 0.2,
+  "faults": [],
+  "notes": [],
+  "rows": [
+   {
+    "z": 37.2,
+    "kind": "ledge",
+    "size": 0.382,
+    "area": 246.0,
+    "x": 103.58,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 37.6,
+    "kind": "ledge",
+    "size": 0.268,
+    "area": 172.83,
+    "x": -103.07,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 38.0,
+    "kind": "ledge",
+    "size": 0.272,
+    "area": 174.65,
+    "x": -102.54,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 38.4,
+    "kind": "ledge",
+    "size": 0.276,
+    "area": 176.48,
+    "x": -102.02,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 38.8,
+    "kind": "ledge",
+    "size": 0.28,
+    "area": 178.31,
+    "x": -101.49,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 39.2,
+    "kind": "ledge",
+    "size": 0.285,
+    "area": 180.15,
+    "x": -100.95,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 39.6,
+    "kind": "ledge",
+    "size": 0.289,
+    "area": 182.0,
+    "x": -100.41,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 40.0,
+    "kind": "ledge",
+    "size": 0.294,
+    "area": 183.86,
+    "x": -99.87,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 40.4,
+    "kind": "ledge",
+    "size": 0.298,
+    "area": 185.72,
+    "x": -99.32,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 40.8,
+    "kind": "ledge",
+    "size": 0.303,
+    "area": 187.59,
+    "x": -98.77,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 41.2,
+    "kind": "ledge",
+    "size": 0.308,
+    "area": 189.47,
+    "x": -98.21,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 41.6,
+    "kind": "ledge",
+    "size": 0.312,
+    "area": 191.35,
+    "x": -97.65,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 42.0,
+    "kind": "ledge",
+    "size": 0.317,
+    "area": 193.24,
+    "x": -97.08,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 42.4,
+    "kind": "ledge",
+    "size": 0.322,
+    "area": 195.14,
+    "x": -96.51,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 42.8,
+    "kind": "ledge",
+    "size": 0.327,
+    "area": 197.05,
+    "x": -95.93,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 43.2,
+    "kind": "ledge",
+    "size": 0.333,
+    "area": 198.97,
+    "x": -95.35,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 43.6,
+    "kind": "ledge",
+    "size": 0.338,
+    "area": 200.89,
+    "x": -94.76,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 44.0,
+    "kind": "ledge",
+    "size": 0.343,
+    "area": 202.82,
+    "x": -94.17,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 44.4,
+    "kind": "ledge",
+    "size": 0.349,
+    "area": 204.76,
+    "x": -93.57,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 44.8,
+    "kind": "ledge",
+    "size": 0.354,
+    "area": 206.71,
+    "x": -92.96,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 45.2,
+    "kind": "ledge",
+    "size": 0.36,
+    "area": 208.67,
+    "x": -92.35,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 45.6,
+    "kind": "ledge",
+    "size": 0.366,
+    "area": 210.64,
+    "x": -91.74,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 46.0,
+    "kind": "ledge",
+    "size": 0.372,
+    "area": 212.61,
+    "x": -91.11,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 46.4,
+    "kind": "ledge",
+    "size": 0.378,
+    "area": 214.6,
+    "x": -90.49,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 46.8,
+    "kind": "ledge",
+    "size": 0.384,
+    "area": 216.59,
+    "x": -89.85,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 47.2,
+    "kind": "ledge",
+    "size": 0.39,
+    "area": 218.6,
+    "x": -89.21,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 47.6,
+    "kind": "ledge",
+    "size": 0.397,
+    "area": 220.61,
+    "x": -88.57,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 48.0,
+    "kind": "ledge",
+    "size": 0.403,
+    "area": 222.64,
+    "x": -87.91,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 48.4,
+    "kind": "ledge",
+    "size": 0.41,
+    "area": 224.67,
+    "x": -87.25,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 48.8,
+    "kind": "ledge",
+    "size": 0.417,
+    "area": 226.72,
+    "x": -86.59,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 49.2,
+    "kind": "ledge",
+    "size": 0.424,
+    "area": 228.78,
+    "x": -85.91,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 49.6,
+    "kind": "ledge",
+    "size": 0.431,
+    "area": 230.84,
+    "x": -85.23,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 50.0,
+    "kind": "ledge",
+    "size": 0.438,
+    "area": 232.92,
+    "x": -84.54,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 50.4,
+    "kind": "ledge",
+    "size": 0.446,
+    "area": 235.01,
+    "x": -83.85,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 50.8,
+    "kind": "ledge",
+    "size": 0.454,
+    "area": 237.12,
+    "x": -83.14,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 51.2,
+    "kind": "ledge",
+    "size": 0.462,
+    "area": 239.23,
+    "x": -82.43,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 51.6,
+    "kind": "ledge",
+    "size": 0.47,
+    "area": 241.36,
+    "x": -81.71,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 51.8,
+    "kind": "bridge",
+    "size": 1.5,
+    "area": 726.25,
+    "x": -77.2,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 52.0,
+    "kind": "ledge",
+    "size": 0.478,
+    "area": 243.5,
+    "x": -80.98,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 52.4,
+    "kind": "ledge",
+    "size": 0.487,
+    "area": 245.65,
+    "x": -80.24,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 52.8,
+    "kind": "ledge",
+    "size": 0.496,
+    "area": 247.82,
+    "x": -79.5,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 53.0,
+    "kind": "bridge",
+    "size": 6.5,
+    "area": 2946.5,
+    "x": -72.2,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 53.2,
+    "kind": "bridge",
+    "size": 0.3,
+    "area": 146.66,
+    "x": 79.1,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 53.8,
+    "kind": "ledge",
+    "size": 0.101,
+    "area": 49.15,
+    "x": -78.15,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 54.0,
+    "kind": "ledge",
+    "size": 0.157,
+    "area": 76.17,
+    "x": -77.74,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 54.2,
+    "kind": "on-gap",
+    "size": 76.27,
+    "x": -0.09,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 54.4,
+    "kind": "ledge",
+    "size": 0.157,
+    "area": 75.41,
+    "x": -76.93,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 54.6,
+    "kind": "ledge",
+    "size": 0.157,
+    "area": 75.03,
+    "x": -76.52,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 55.0,
+    "kind": "on-gap",
+    "size": 74.75,
+    "x": -0.01,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 55.2,
+    "kind": "ledge",
+    "size": 0.157,
+    "area": 73.88,
+    "x": -75.3,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 55.6,
+    "kind": "on-gap",
+    "size": 73.55,
+    "x": 0.0,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 55.8,
+    "kind": "ledge",
+    "size": 0.157,
+    "area": 72.69,
+    "x": -74.08,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 56.2,
+    "kind": "on-gap",
+    "size": 72.35,
+    "x": 0.0,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 56.4,
+    "kind": "ledge",
+    "size": 0.166,
+    "area": 71.49,
+    "x": 72.97,
+    "y": -0.02,
+    "ok": true
+   },
+   {
+    "z": 56.4,
+    "kind": "bridge",
+    "size": 6.5,
+    "area": 2640.42,
+    "x": 64.7,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 56.8,
+    "kind": "on-gap",
+    "size": 71.18,
+    "x": 0.04,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 57.0,
+    "kind": "ledge",
+    "size": 0.176,
+    "area": 70.35,
+    "x": 71.67,
+    "y": -0.68,
+    "ok": true
+   },
+   {
+    "z": 57.4,
+    "kind": "on-gap",
+    "size": 70.04,
+    "x": 0.11,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 57.6,
+    "kind": "ledge",
+    "size": 0.201,
+    "area": 81.47,
+    "x": 70.35,
+    "y": -1.51,
+    "ok": true
+   },
+   {
+    "z": 57.8,
+    "kind": "on-gap",
+    "size": 150.61,
+    "x": -0.0,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 58.0,
+    "kind": "ledge",
+    "size": 0.348,
+    "area": 149.05,
+    "x": 1.71,
+    "y": -69.17,
+    "ok": true
+   },
+   {
+    "z": 58.2,
+    "kind": "on-gap",
+    "size": 148.37,
+    "x": -0.0,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 58.4,
+    "kind": "ledge",
+    "size": 0.348,
+    "area": 146.82,
+    "x": 1.68,
+    "y": -67.97,
+    "ok": true
+   },
+   {
+    "z": 58.6,
+    "kind": "on-gap",
+    "size": 119.95,
+    "x": -0.0,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 58.6,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 25.34,
+    "x": -2.92,
+    "y": 67.65,
+    "ok": true
+   },
+   {
+    "z": 58.8,
+    "kind": "ledge",
+    "size": 0.348,
+    "area": 144.59,
+    "x": 1.65,
+    "y": 66.78,
+    "ok": true
+   },
+   {
+    "z": 58.8,
+    "kind": "bridge",
+    "size": 6.5,
+    "area": 2334.35,
+    "x": 57.2,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 59.0,
+    "kind": "bridge",
+    "size": 0.13,
+    "area": 50.35,
+    "x": -2.64,
+    "y": 66.45,
+    "ok": true
+   },
+   {
+    "z": 59.2,
+    "kind": "on-gap",
+    "size": 142.78,
+    "x": -0.0,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 59.4,
+    "kind": "bridge",
+    "size": 0.19,
+    "area": 73.76,
+    "x": -2.38,
+    "y": -65.24,
+    "ok": true
+   },
+   {
+    "z": 59.6,
+    "kind": "on-gap",
+    "size": 140.54,
+    "x": -0.0,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 59.8,
+    "kind": "bridge",
+    "size": 0.26,
+    "area": 95.55,
+    "x": -2.08,
+    "y": 64.04,
+    "ok": true
+   },
+   {
+    "z": 60.0,
+    "kind": "on-gap",
+    "size": 138.3,
+    "x": 0.0,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 60.2,
+    "kind": "bridge",
+    "size": 0.32,
+    "area": 115.74,
+    "x": -1.83,
+    "y": -62.83,
+    "ok": true
+   },
+   {
+    "z": 60.4,
+    "kind": "on-gap",
+    "size": 135.68,
+    "x": -0.0,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 60.6,
+    "kind": "ledge",
+    "size": 0.342,
+    "area": 129.51,
+    "x": -2.53,
+    "y": 61.4,
+    "ok": true
+   },
+   {
+    "z": 60.8,
+    "kind": "on-gap",
+    "size": 131.13,
+    "x": -0.0,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 61.0,
+    "kind": "ledge",
+    "size": 0.342,
+    "area": 129.48,
+    "x": 60.31,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 61.2,
+    "kind": "on-gap",
+    "size": 128.59,
+    "x": -0.0,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 61.4,
+    "kind": "ledge",
+    "size": 0.342,
+    "area": 126.94,
+    "x": 59.13,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 61.4,
+    "kind": "bridge",
+    "size": 6.5,
+    "area": 2028.27,
+    "x": 49.7,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 61.6,
+    "kind": "on-gap",
+    "size": 126.04,
+    "x": -0.0,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 61.8,
+    "kind": "ledge",
+    "size": 0.342,
+    "area": 124.4,
+    "x": 57.94,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 62.0,
+    "kind": "on-gap",
+    "size": 123.5,
+    "x": -0.0,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 62.2,
+    "kind": "ledge",
+    "size": 0.342,
+    "area": 121.87,
+    "x": 56.76,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "on-gap",
+    "size": 113.27,
+    "x": -0.0,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 56.48,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 56.2,
+    "y": 5.62,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 56.2,
+    "y": -5.62,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 55.36,
+    "y": 11.19,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 55.36,
+    "y": -11.19,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 53.97,
+    "y": 16.64,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 53.97,
+    "y": -16.64,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 52.04,
+    "y": -21.94,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 52.04,
+    "y": 21.94,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 49.6,
+    "y": 27.01,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 49.6,
+    "y": -27.01,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 46.67,
+    "y": -31.81,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 46.67,
+    "y": 31.81,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 43.27,
+    "y": -36.3,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 43.27,
+    "y": 36.3,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 39.44,
+    "y": -40.43,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 39.44,
+    "y": 40.43,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 35.22,
+    "y": -44.15,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 35.22,
+    "y": 44.15,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 30.64,
+    "y": -47.44,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 30.64,
+    "y": 47.44,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 25.77,
+    "y": -50.26,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 25.77,
+    "y": 50.26,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 20.64,
+    "y": -52.57,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 20.64,
+    "y": 52.57,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 15.31,
+    "y": -54.36,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": 15.3,
+    "y": 54.36,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.05,
+    "area": 0.08,
+    "x": 9.85,
+    "y": -55.61,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.05,
+    "area": 0.08,
+    "x": 9.85,
+    "y": 55.61,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.05,
+    "area": 0.08,
+    "x": 4.26,
+    "y": -56.31,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.05,
+    "area": 0.08,
+    "x": 4.26,
+    "y": 56.31,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.05,
+    "area": 0.08,
+    "x": -1.45,
+    "y": -56.46,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.05,
+    "area": 0.08,
+    "x": -1.45,
+    "y": 56.46,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.05,
+    "area": 0.08,
+    "x": -7.07,
+    "y": 56.03,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.05,
+    "area": 0.08,
+    "x": -7.07,
+    "y": -56.03,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -12.58,
+    "y": 55.06,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -12.58,
+    "y": -55.06,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -17.99,
+    "y": -53.54,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -17.99,
+    "y": 53.54,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -23.23,
+    "y": -51.48,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -23.23,
+    "y": 51.48,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -28.24,
+    "y": -48.91,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -28.24,
+    "y": 48.91,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -32.97,
+    "y": 45.85,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -32.97,
+    "y": -45.85,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -37.37,
+    "y": -42.34,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -37.37,
+    "y": 42.34,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -41.4,
+    "y": 38.41,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -41.4,
+    "y": -38.41,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -45.02,
+    "y": -34.1,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -45.02,
+    "y": 34.1,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -48.19,
+    "y": -29.45,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -48.19,
+    "y": 29.45,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -50.89,
+    "y": -24.5,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -50.89,
+    "y": 24.5,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -53.07,
+    "y": -19.31,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -53.07,
+    "y": 19.31,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -54.73,
+    "y": 13.93,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -54.73,
+    "y": -13.93,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -55.85,
+    "y": 8.41,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -55.85,
+    "y": -8.41,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -56.41,
+    "y": 2.81,
+    "ok": true
+   },
+   {
+    "z": 62.4,
+    "kind": "bridge",
+    "size": 0.06,
+    "area": 0.08,
+    "x": -56.41,
+    "y": -2.81,
+    "ok": true
+   },
+   {
+    "z": 62.6,
+    "kind": "ledge",
+    "size": 0.342,
+    "area": 119.33,
+    "x": 55.57,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 62.8,
+    "kind": "bridge",
+    "size": 0.12,
+    "area": 29.0,
+    "x": -1.42,
+    "y": 55.24,
+    "ok": true
+   },
+   {
+    "z": 63.0,
+    "kind": "on-gap",
+    "size": 117.14,
+    "x": 0.0,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 63.2,
+    "kind": "bridge",
+    "size": 0.18,
+    "area": 50.6,
+    "x": -1.38,
+    "y": -54.02,
+    "ok": true
+   },
+   {
+    "z": 63.4,
+    "kind": "on-gap",
+    "size": 113.29,
+    "x": 0.0,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 63.6,
+    "kind": "bridge",
+    "size": 0.25,
+    "area": 72.73,
+    "x": -1.45,
+    "y": -52.8,
+    "ok": true
+   },
+   {
+    "z": 63.8,
+    "kind": "on-gap",
+    "size": 110.97,
+    "x": -0.0,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 64.0,
+    "kind": "bridge",
+    "size": 0.31,
+    "area": 94.58,
+    "x": -1.59,
+    "y": -51.58,
+    "ok": true
+   },
+   {
+    "z": 64.2,
+    "kind": "on-gap",
+    "size": 108.65,
+    "x": 0.0,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 64.4,
+    "kind": "ledge",
+    "size": 0.342,
+    "area": 107.12,
+    "x": -1.66,
+    "y": 50.2,
+    "ok": true
+   },
+   {
+    "z": 64.6,
+    "kind": "on-gap",
+    "size": 106.33,
+    "x": 0.0,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 64.8,
+    "kind": "ledge",
+    "size": 0.342,
+    "area": 104.86,
+    "x": -1.79,
+    "y": -49.01,
+    "ok": true
+   },
+   {
+    "z": 65.0,
+    "kind": "on-gap",
+    "size": 104.01,
+    "x": -0.0,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 65.2,
+    "kind": "ledge",
+    "size": 0.342,
+    "area": 102.54,
+    "x": -1.93,
+    "y": 47.82,
+    "ok": true
+   },
+   {
+    "z": 65.4,
+    "kind": "on-gap",
+    "size": 101.69,
+    "x": -0.0,
+    "y": 0.0,
+    "ok": true
+   },
+   {
+    "z": 65.6,
+    "kind": "ledge",
+    "size": 0.342,
+    "area": 100.23,
+    "x": -2.06,
+    "y": -46.62,
+    "ok": true
+   },
+   {
+    "z": 65.8,
+    "kind": "on-gap",
+    "size": 99.36,
+    "x": 0.0,
+    "y": -0.0,
+    "ok": true
+   },
+   {
+    "z": 66.0,
+    "kind": "ledge",
+    "size": 0.274,
+    "area": 78.27,
+    "x": -2.18,
+    "y": -45.5,
+    "ok": true
+   }
+  ],
+  "triangles": 60698,
+  "bodies": 2,
+  "volume_cm3": 342.615,
+  "size": [
+   288.2,
+   288.11,
+   69.96
+  ],
+  "zmin": 0.0,
+  "centre_xy": [
+   0.0,
+   0.0
+  ],
+  "layers": 350,
+  "first_layer_mm2": 5443.6,
+  "worst_slope": 0.0,
+  "thin_mm2": 136.78,
+  "fused_mm2": 181.42,
+  "on_gap_mm2": 2898.3,
+  "worst_ledge": 0.5,
+  "worst_bridge": 6.5,
+  "ok": true
+ },
+ {
+  "file": "M-D02_seat-ring.stl",
+  "layer": 0.2,
+  "faults": [],
+  "notes": [],
+  "rows": [],
+  "triangles": 258980,
+  "bodies": 1,
+  "volume_cm3": 135.781,
+  "size": [
+   329.0,
+   328.9,
+   11.6
+  ],
+  "zmin": 0.0,
+  "centre_xy": [
+   0.0,
+   0.0
+  ],
+  "layers": 58,
+  "first_layer_mm2": 36381.9,
+  "worst_slope": 0.0,
+  "thin_mm2": 55.56,
+  "fused_mm2": 0.03,
+  "on_gap_mm2": 0.0,
+  "worst_ledge": 0.0,
+  "worst_bridge": 0.0,
+  "ok": true
+ },
+ {
+  "file": "M-D02_seat-ring_for-320-bed.stl",
+  "layer": 0.2,
+  "faults": [],
+  "notes": [],
+  "rows": [],
+  "triangles": 248144,
+  "bodies": 1,
+  "volume_cm3": 117.807,
+  "size": [
+   318.0,
+   317.9,
+   11.6
+  ],
+  "zmin": 0.0,
+  "centre_xy": [
+   0.0,
+   0.0
+  ],
+  "layers": 58,
+  "first_layer_mm2": 30804.9,
+  "worst_slope": 0.0,
+  "thin_mm2": 55.56,
+  "fused_mm2": 0.03,
+  "on_gap_mm2": 0.0,
+  "worst_ledge": 0.0,
+  "worst_bridge": 0.0,
+  "ok": true
+ },
+ {
+  "file": "M-D05_top-ring.stl",
+  "layer": 0.2,
+  "faults": [],
+  "notes": [],
+  "rows": [],
+  "triangles": 142104,
+  "bodies": 1,
+  "volume_cm3": 25.72,
+  "size": [
+   304.0,
+   303.91,
+   9.0
+  ],
+  "zmin": 0.0,
+  "centre_xy": [
+   0.0,
+   0.0
+  ],
+  "layers": 45,
+  "first_layer_mm2": 11369.5,
+  "worst_slope": 0.0,
+  "thin_mm2": 0.0,
+  "fused_mm2": 0.01,
+  "on_gap_mm2": 0.0,
+  "worst_ledge": 0.0,
+  "worst_bridge": 0.0,
+  "ok": true
+ }
+]

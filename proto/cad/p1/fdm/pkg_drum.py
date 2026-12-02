@@ -65,7 +65,7 @@ def override_r4():
     P["guard_pips"] = (0, P["guard_pips"][1], P["guard_pips"][2])           # the pips move onto the printed guard (they would start in mid-air)
     J["catches"] = dict(J["catches"], angles=())                            # no catches: the printed sleeve is a crush-rib push fit
     J["boss_hole"] = (PLUNGER_HOLE, "through")
-    J["pad"] = (J["pad"][0], PAD_Z)
+    J["pad"] = (J["boss"][1], PAD_Z)                                         # no flat pad (its edge would hang): a 45 deg gusset instead
 
 
 # ================================================================================================ M-F05 screw caps
@@ -209,10 +209,34 @@ def drum_body():
     for zn in puck_drum.zones():
         a0, a1 = zn["shelf"][0], zn["foot"][1]
         cuts.append(sector(J["beam"][0][0] - 0.15, J["wall_r"], J["lug_z"][1] - 0.05, DECK_U, 0.5 * (a0 + a1), a1 - a0))
+    for zn in puck_drum.zones():                                             # the beam's end over each opening: 45 deg, so that it does
+        a_s, rm = zn["shelf"][0], 57.7                                         # not hang past the last fin next to the shelf
+        w = cq.Wire.makePolygon([V(0, -2.0, 8.6), V(0, 0.05, 8.6), V(0, 0.05, DECK_U), V(0, -2.0 + (DECK_U - 8.6), DECK_U)], close=True)
+        cuts.append(cq.Solid.extrudeLinear(w, [], V(59.0 - 56.45, 0, 0)).translate(V(56.45, 0, 0)).rotate(O, Z, a_s))
     for c in cuts:
         body = body.cut(c)
+    # gusset round each plunger boss under the deck: 45 deg from the boss (r 3.2, z 9.0) to r 4.5 at the deck (r4: a flat pad dia 11)
+    for a in J["lug_angles"]:
+        x, y = polar_xy(J["boss"][0], a)
+        gu = cq.Solid.makeCone(J["boss"][1] / 2, 4.5, DECK_U + 0.05 - 9.0, V(x, y, 9.0), Z).cut(cylinder(PLUNGER_HOLE / 2, 8.0, 12.0, x, y))
+        body = body.fuse(gu)
+    # bellmouth: the air side's R5 is flatter than 45 deg below its 225 deg point: a 45 deg cone from there down to the ceiling
+    # (r 29.0, z 10.9) instead; the ceiling flat at z 10.9 out to the recess wall r 37 (r4 sloped 11.0 -> 10.9 by the override)
+    zc = RECESS_Z
+    pa = (31.0 - 5.0 * cos(radians(45.0)), 16.0 - 5.0 * sin(radians(45.0)))
+    pb_ = (pa[0] + (pa[1] - zc), zc)
+    w = cq.Wire.makePolygon([V(pa[0], 0, pa[1]), V(pb_[0], 0, zc), V(36.99, 0, zc), V(36.99, 0, 11.3), V(31.0, 0, 11.5), V(30.2, 0, 11.57),
+                             V(28.75, 0, 12.1)], close=True)
+    body = body.fuse(cq.Solid.revolve(w, [], 360.0, O, Z))
+    # seam lip: its underside (30 deg from the horizontal) hangs into the chamber: filled down to the deck top at 45 deg
+    R_, rf, K = P["drum_r"], P["seam_floor_r"], math.tan(radians(P["seam_deg"]))
+    zl = P["seam_face_z"][0] - (R_ - rf) * K - P["seam_lip_t"] / cos(radians(P["seam_deg"]))
+    dt = P["deck_top"][1][2]
+    w = cq.Wire.makePolygon([V(rf, 0, zl), V(rf + (zl - dt), 0, dt), V(60.05, 0, dt), V(60.05, 0, zl + (60.0 - rf) * K + 0.1),
+                             V(58.0, 0, zl + (58.0 - rf) * K + 0.1), V(rf + 0.08, 0, zl + 0.13)], close=True)
+    body = body.fuse(cq.Solid.revolve(w, [], 360.0, O, Z))
     r0, r1, zw = SLV_WALL
-    w = cq.Wire.makePolygon([V(r0 + 0.4, 0, zw), V(r1, 0, zw), V(r1, 0, DECK_U + 0.05), V(r0, 0, DECK_U + 0.05), V(r0, 0, zw + 0.4)], close=True)
+    w = cq.Wire.makePolygon([V(r0 + 0.4, 0, zw), V(r1 - 0.4, 0, zw), V(r1, 0, zw + 0.4), V(r1, 0, DECK_U + 0.05), V(r0, 0, DECK_U + 0.05), V(r0, 0, zw + 0.4)], close=True)
     body = body.fuse(cq.Solid.revolve(w, [], 360.0, O, Z))
     sz = J["col"]["split_z"]
     fills = [cylinder(3.6, HEAD_Z, sz, x, y) for x, y in col_xy()]
@@ -222,13 +246,38 @@ def drum_body():
         body = body.cut(cylinder(5.9 / 2, sz - 0.3, sz + 0.5, x, y))           # relief round the insert's lip in the drum top (as r4)
     body = body.clean()
     assert body.isValid() and len(body.Solids()) == 1, "printed lower drum is not one valid solid"
+    # the r4 corner where each foot's top (its inner chamfer and its root round) meets the stop block's face does not mesh closed
+    # at the STL tolerance: try the solid as it is, then healed, then with two small reliefs cut there (material away only)
+    tries = [("as built", body)]
+    try:
+        tries.append(("healed", body.fix()))
+    except Exception:  # noqa
+        pass
+    nb = body
+    for zn in puck_drum.zones():
+        a = zn["web"][0]
+        nb = nb.cut(sector(54.1, 55.4, 4.5, 5.45, a + 0.1, 0.8)).cut(sector(57.6, 59.05, 5.2, 6.45, a + 0.1, 0.8))
+    tries.append(("reliefs at the stop blocks' feet", nb.clean()))
+    for what, b in tries:
+        if b.isValid() and len(b.Solids()) == 1 and _closed(b):
+            notes.append("mesh closed: " + what)
+            return b, notes
+    notes.append("mesh NOT closed in any try")
     return body, notes
+
+
+def _closed(shape):
+    import tempfile
+    import trimesh
+    fn = os.path.join(tempfile.gettempdir(), "pkg_drum_meshtest.stl")
+    shape.copy().exportStl(fn, 0.01, 0.1)
+    return trimesh.load(fn, process=True).is_watertight
 
 
 def _mesh(shape, tol=0.05):
     import numpy as np
     import trimesh
-    vs, ts = shape.tessellate(tol, 0.2)
+    vs, ts = shape.copy().tessellate(tol, 0.2)          # a copy: the part's own triangulation (and its bounding box) stay untouched
     return trimesh.Trimesh(vertices=np.array([v.toTuple() for v in vs]), faces=np.array(ts), process=True)
 
 
@@ -252,10 +301,12 @@ def drum_support(pb):
 
     pieces = []
     # ---- rings, cut into segments of about 1.2 mm
-    ring_r = [27.9 + 2.4 * k for k in range(14)]
+    ring_r = [29.3, 31.7, 34.1, 36.4, 38.0, 40.7, 43.0, 45.3, 47.6, 49.9, 52.3, 54.7, 57.0, 59.1]   # 40.7 under the sleeve's bore wall,
+    # 54.7 under the foot's and stop block's inner ends, 57.0 under the shelf's and beam's inner ends, 38.0 under the land's outer
+    # edge, 29.3 at the foot of the bellmouth's 45 deg cone
     segs = []
     for rc in ring_r:
-        n = max(12, int(2 * math.pi * rc / 1.2))
+        n = max(12, int(2 * math.pi * rc / 0.8))
         da = 360.0 / n
         for k in range(n):
             segs.append((rc, k * da, da))
@@ -266,7 +317,7 @@ def drum_support(pb):
             for aa in (a - ex, a + da / 2, a + da + ex):
                 smp.append(polar_xy(rr, aa))
     zz = tops(smp).reshape(len(segs), 9).min(axis=1)
-    top = [math.floor((z - 0.2) / g + 1e-6) * g for z in zz]
+    top = [math.floor((z - 0.2) / g + 1e-6) * g if z < 50 else -1.0 for z in zz]     # every ray missed: nothing over it (a hole)
     i = 0
     while i < len(segs):                                   # merge equal tops along each ring
         rc, a, da = segs[i]
@@ -289,18 +340,19 @@ def drum_support(pb):
                     smp.append((x - side * sin(radians(ang)), y + side * cos(radians(ang))))
         zt = tops(smp).reshape(len(rs), 9).min(axis=1)
         for r_, z in zip(rs, zt):
-            h = math.floor((z - 0.2) / g + 1e-6) * g
+            h = math.floor((z - 0.2) / g + 1e-6) * g if z < 50 else -1.0
             if h >= 0.4:
                 pieces.append(box(r_, min(r_ + 1.2, ring_r[-1] + 0.25), -0.25, 0.25, 0.0, h).rotate(O, Z, ang))
     # ---- local rings: under each boss bottom (r 2.25-2.75 about its axis) and two in each column pocket (r 1.9-2.4, 2.7-3.2)
-    loc = [(polar_xy(J["boss"][0], a), [(2.25, 2.75)]) for a in J["lug_angles"]] + [(xy, [(1.9, 2.4), (2.7, 3.2)]) for xy in col_xy()]
+    loc = [(polar_xy(J["boss"][0], a), [(2.25, 2.75)]) for a in J["lug_angles"]] + [(xy, [(1.9, 2.4), (2.7, 3.2), (4.1, 4.6)]) for xy in col_xy()]
     for (cx, cy), rings in loc:
         for (a_, b_) in rings:
             smp = []
             for rr in (a_ - gap_xy, (a_ + b_) / 2, b_ + gap_xy):
                 for k in range(24):
                     smp.append((cx + rr * cos(radians(15.0 * k)), cy + rr * sin(radians(15.0 * k))))
-            h = math.floor((tops(smp).min() - 0.2) / g + 1e-6) * g
+            zm = tops(smp).min()
+            h = math.floor((zm - 0.2) / g + 1e-6) * g if zm < 50 else -1.0
             if h >= 0.4:
                 pieces.append(ring(a_, b_, 0.0, h).translate(V(cx, cy, 0)))
                 pieces.append(box(-0.25, 0.25, -b_, b_, 0.0, min(h, 3.0)).translate(V(cx, cy, 0)))     # cross bar tying it to the web
@@ -314,9 +366,14 @@ def drum_support(pb):
 
 def part_drum():
     body, notes = drum_body()
-    pb, ops = place(body, [])
+    ops = [("t", 0.0, 0.0, -BED_Z)]                 # right way up; the skirt's edge z 0.3 on the bed (a revolved outside: centred already)
+    pb = apply_ops(body, ops)
     sup, n = drum_support(pb)
     sols = sup.Solids()
+    try:
+        print("  mesh closed: part %s, support %s; support solids %d valid %s" % (_mesh(pb, 0.01).is_watertight, _mesh(sup, 0.01).is_watertight, len(sols), sup.isValid()))
+    except Exception as e:  # noqa
+        print("  mesh test failed", e)
     return FdmPart("M-FW01", "lower-drum", 1, body, pb, ops, supports=list(sols), replaces=["M-FW01", "M-S01"],
                    differs="PLA, right way up. Sleeves M-S01 absorbed: solid columns with dia 3.5 screw passes, the screw head bears on PLA at "
                            "z 13.3. Ring beam left out over the lead shelves and feet (it would hang over the seat); catches replaced by a bore "

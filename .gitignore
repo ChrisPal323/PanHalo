@@ -28,3 +28,8 @@ proto/cad/p1/out/r4_wip/
 proto/cad/p1/fdm/out/stl/
 proto/cad/p1/fdm/out/brep/
 proto/cad/p1/fdm/out/gcode/
+proto/cad/p1/fdm/out/**/*.stl
+proto/cad/p1/fdm/out/**/*.brep
+proto/cad/p1/fdm/out/**/*.gcode
+proto/cad/p1/fdm/out/**/*.step
+proto/cad/p1/fdm/__pycache__/

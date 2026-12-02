@@ -1,0 +1,36 @@
+M-D01_dome                   ok      x1  288.3 x 288.2 x  70.2  257.61 cm3  supports 1 (87.74 cm3)  bed  5444 mm2  bridge  6.5  ledge 0.50  on-gap  2898 mm2  thin 136.8  fused 181.4  print 1656 min, 400.02 g, slicer support wish 228033.0 mm
+M-D05_top-ring               ok      x1  304.1 x 304.0 x   9.1   25.73 cm3  supports 0 (0.00 cm3)  bed 11370 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.0  print 152 min, 32.0 g, slicer support wish 0 mm
+M-D02_seat-ring              ok      x1  329.1 x 329.0 x  11.7  135.82 cm3  supports 0 (0.00 cm3)  bed 36382 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin  55.6  fused   0.0  print 573 min, 133.37 g, slicer support wish 0 mm
+M-D02_seat-ring_for-320-bed  ok      x1  318.1 x 318.0 x  11.7  117.84 cm3  supports 0 (0.00 cm3)  bed 30805 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin  55.6  fused   0.0  print 514 min, 116.93 g, slicer support wish 0 mm
+package rim: 4 parts, 0 FAILED
+
+rim package check rows (fdm/pkg_rim.py checks(), measured on the solids; r4 masters: lid_hub_nut.build(), lid_glass.build())
+RIM-P01 dome / r4 hub: overlap mm3 (hub flange cone clamps on the dome's land)                0.000  0.00                       ok
+RIM-P02 dome / r4 hub: distance (0 = the hub rests on the land at its r4 height)              0.000  0.00 +-0.01                ok
+RIM-P03 dome / r4 nut: overlap mm3 (nut top cone clamps on the dome's under-land)             0.000  0.00                       ok
+RIM-P04 dome / r4 nut: distance (0 = the cone bears on the land at its r4 height)             0.000  0.00 +-0.01                ok
+RIM-P05 dome hole / nut collar: radial gap (dome lifted 1.0 off the cone)                     0.200  >= 0.20 locating           ok
+RIM-P06 r4 glass outside the printed dome, mm3 (dome outside = the glass's outside)           0.000  < 1                        ok
+RIM-P07 dome / seat ring: overlap mm3                                                         0.000  0.00                       ok
+RIM-P08 dome foot on the seat ring's web top: distance                                        0.000  0.00 +-0.01 (rests)        ok
+RIM-P09 dome foot / gland wall: radial gap (dome lifted 1.0)                                  0.200  >= 0.20 locating           ok
+RIM-P10 dome foot top / top ring underside: gap                                               0.200  >= 0.20 in z               ok
+RIM-P11 dome / top ring: overlap mm3                                                          0.000  0.00                       ok
+RIM-P12 top ring on the seat ring as assembled: overlap mm3                                   0.000  0.00                       ok
+RIM-P13 boss end above the pad plane z -68.60                                                 0.200  >= 0.20 in z               ok
+RIM-P14a twist path: bosses +3.0 mm along the screw circle from their place (+ = ccw): overlap 0.000 mm3, distance        0.200  >= 0.20, overlap 0         ok
+RIM-P14b twist path: bosses +2.0 mm along the screw circle from their place (+ = ccw): overlap 0.000 mm3, distance        0.200  >= 0.20, overlap 0         ok
+RIM-P14c twist path: bosses +1.0 mm along the screw circle from their place (+ = ccw): overlap 0.000 mm3, distance        0.200  >= 0.20, overlap 0         ok
+RIM-P14d twist path: bosses +0.5 mm along the screw circle from their place (+ = ccw): overlap 0.000 mm3, distance        0.200  >= 0.20, overlap 0         ok
+RIM-P14e twist path: bosses +0.0 mm along the screw circle from their place (+ = ccw): overlap 0.000 mm3, distance        0.200  >= 0.20, overlap 0         ok
+RIM-P14f twist path: bosses -0.4 mm along the screw circle from their place (+ = ccw): overlap 0.000 mm3, distance        0.000  0 (stop), overlap 0        ok
+RIM-P15 boss wall round the dia 2.7 hole (section 3.0 above the boss end)                     1.200  >= 1.2 (3 lines 1.35 wanted) FAILED
+RIM-P16 M3 x 8 (92125A128) engaged in the boss: tip z -62.82 - (boss end + 0.4 lead-in)        5.180  >= 4.0 (r4 least 4.02)     ok
+RIM-P17 screw tip below the blind hole's floor (2.8 of PLA under the seen face)               0.620  >= 0.40                    ok
+RIM-P18 screw head and shank / seat ring (counterbore, cone, dia 3.5 pass): overlap mm3        0.000  0.00                       ok
+RIM-P19 screw head on its 45 deg seat: distance (head drawn 0.02 off as r4)                   0.014  0.02 +-0.01                ok
+RIM-P20 PLA thread strip at 0.10 N m (est.): F 167 N over pi x 3.0 x 5.18 x 0.5, MPa          6.828  <= 8 (across layers)       ok
+RIM-P21 boss in tension across its layers (25.9 mm2 net), MPa                                 6.429  <= 8 (across layers)       ok
+RIM-P22 PLA under the head on the 45 deg seat (26.4 mm2), MPa                                 6.318  <= 20                      ok
+RIM-P23 dome web volume, cm3                                                                 87.740  <= 100 (lead)              ok
+rim check rows: 28 rows, 1 FAILED

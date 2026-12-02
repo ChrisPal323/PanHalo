@@ -1,0 +1,9 @@
+M-G05_spreader-plate         ok      x1   70.0 x  34.8 x   1.0    2.24 cm3  supports 0 (0.00 cm3)  bed  2243 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.0  print None min, None g, slicer support wish None mm
+M-G09_latch-bolt             ok      x1    6.1 x  11.3 x   4.7    0.27 cm3  supports 0 (0.00 cm3)  bed    57 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.4  print None min, None g, slicer support wish None mm
+M-G08_window-segment         ok      x3    8.7 x  45.5 x   1.6    0.10 cm3  supports 0 (0.00 cm3)  bed    48 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.2  fused   0.1  print None min, None g, slicer support wish None mm
+M-G06_light-tray             ok      x1   74.8 x  72.7 x   1.4    2.87 cm3  supports 0 (0.00 cm3)  bed  3149 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   3.8  print None min, None g, slicer support wish None mm
+M-G07_usb-plug               ok      x1   12.8 x   7.6 x   2.2    0.10 cm3  supports 0 (0.00 cm3)  bed    78 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.1  print None min, None g, slicer support wish None mm
+M-G03_button                 ok      x1   24.2 x  24.2 x   1.0    0.35 cm3  supports 0 (0.00 cm3)  bed   408 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.0  print None min, None g, slicer support wish None mm
+M-G01_head-base              ok      x1   80.0 x  80.0 x  16.1   12.46 cm3  supports 5 (0.07 cm3)  bed  4704 mm2  bridge  0.7  ledge 0.37  on-gap     8 mm2  thin   4.9  fused  10.0  print None min, None g, slicer support wish None mm
+M-G02_head-cap               ok      x1   80.8 x  80.4 x  15.6    9.44 cm3  supports 8 (0.44 cm3)  bed  4447 mm2  bridge  0.6  ledge 0.57  on-gap    15 mm2  thin  57.7  fused  83.5  print None min, None g, slicer support wish None mm
+package head: 8 parts, 0 FAILED

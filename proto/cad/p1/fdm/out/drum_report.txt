@@ -1,0 +1,5 @@
+M-FW01_lower-drum            FAILED  x1  123.0 x 123.0 x  18.0   36.20 cm3  supports 1 (21.44 cm3)  bed  2891 mm2  bridge  6.5  ledge 0.66  on-gap  3952 mm2  thin 101.4  fused 581.8  print None min, None g, slicer support wish None mm
+    FAULT: printcheck: mesh is not closed (open edges)
+    FAULT: printcheck: a body of the mesh is open or inside out
+    FAULT: printcheck: 5 ledge place(s) over the limit (z 2.00 to 5.40); worst mm 0.66 at z 2.00, x -46.8, y -30.4
+package drum: 1 parts, 1 FAILED

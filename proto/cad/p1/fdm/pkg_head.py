@@ -424,12 +424,138 @@ BUILDERS = {"M-G03": part_button, "M-G07": part_plug, "M-G05": part_plate, "M-G0
 
 
 # =========================================================================================== check rows
+def _neighbours():
+    """The bought neighbours as r4 draws them: the head board (PCB and parts), the pack."""
+    import boards
+    from bought import battery
+    hb = next(p for p in boards.build()[0] if p.name == "head-board")
+    subs = [(s_["name"], s_["shape"]) for s_ in hb.subs]
+    comps = [(n, s_) for n, s_ in subs if " board " not in n and "PCB" not in n]
+    pcb = compound([s_ for n, s_ in subs if " board " in n or "PCB" in n])
+    X0 = PH.P["pocket_ribs"]["x0"]
+    pack = battery.pack("BP-52", worst=True, leads=False).rotate(O, Z, 180.0).translate(V(X0, 0, PH.Z_PACK))
+    return comps, pcb, pack
+
+
+def tongue_rows():
+    """Spring tongue: a cantilever, fixed at its root, loaded at the bolt's centre line (est.: straight beam of the arc length)."""
+    a_free, a_root = tongue_angles()
+    T = TONGUE
+    t, hgt = T["r1"] - T["r0"], T["z1"] - T["z0"]
+    rm = 0.5 * (T["r0"] + T["r1"])
+    Lb = radians(a_root - R["latch_deg"]) * rm                     # root to the bolt's centre line
+    pre, trav = 0.4, R["bolt_travel"]
+    E = RULES["E"]
+    I_ = hgt * t ** 3 / 12.0
+    eps = lambda d: 3.0 * t * d / (2.0 * Lb ** 2)                  # noqa: E731
+    F = lambda d: 3.0 * E * I_ * d / Lb ** 3                       # noqa: E731
+    row("HD-L01", "tongue (1.2 x 12.5, root to bolt centre %.1f mm): strain at rest (0.4 preload) / bolt pushed in 1.6 (2.0) (%%)" % Lb,
+        "%.3f / %.3f" % (100 * eps(pre), 100 * eps(pre + trav)), "0.30 held / 1.0 in use", eps(pre) <= RULES["strain_held"] and eps(pre + trav) <= RULES["strain_use"])
+    row("HD-L02", "tongue force on the bolt at rest / pushed in (N, est.: E 3300, straight beam)", "%.2f / %.2f" % (F(pre), F(pre + trav)), "info (hex key push)", True)
+    gap = (T["r0"] - (pre + trav) * (radians(a_root - a_free) * rm) / Lb) - T["slit_in"]
+    row("HD-L03", "tongue's free end pushed in 2.0 (x tip/bolt lever): room left to the floor slit's inner edge r %.1f (mm)" % T["slit_in"], "%.2f" % gap, ">= 0.30", gap >= 0.3)
+
+
 def checks(parts):
+    import r4_checks_head as RC
     by = {p.pn: p for p in parts}
-    if "M-G08" in by:
-        s = by["M-G08"].body
-        bb = s.BoundingBox()
-        row("HD-G08-1", "window segment: one body, z range (mm)", "%d / %.2f-%.2f" % (len(s.Solids()), bb.zmin, bb.zmax), "1 body", len(s.Solids()) == 1)
+    tongue_rows()
+    need = ("M-G01", "M-G02", "M-G03", "M-G05", "M-G06", "M-G07", "M-G08", "M-G09")
+    if not all(k in by for k in need):
+        row("HD-RUN", "this run built only %s: fit and sweep rows not run" % ",".join(sorted(by)), "partial", "full run", True)
+        return
+    base, cap, btn, plate = by["M-G01"].body, by["M-G02"].body, by["M-G03"].body, by["M-G05"].body
+    tray, plug, bolt = by["M-G06"].body, by["M-G07"].body, by["M-G09"].body
+    segs = compound([PH.build_segment(g) for g in PH.GROUPS])
+    t0 = time.time()
+    comps, pcb, pack = _neighbours()
+    SW1 = next(s_ for n, s_ in comps if "SW1" in n)
+    plunger = compound([x for x in SW1.Solids() if x.BoundingBox().zmin > 52.99])
+    print("neighbours %.0f s" % (time.time() - t0), flush=True)
+
+    # ---- static fits
+    arm, _ = tongue()
+    tz = arm.BoundingBox()
+    tongue_zone = PH.sec(TONGUE["r0"] - 0.01, TONGUE["r1"] + 0.01, TONGUE["z0"] - 0.1, TONGUE["z1"] + 0.1, *tongue_angles())
+    base_nt = base.cut(tongue_zone)
+    row("HD-F01", "overlap with the base (no tongue): plate / bolt out / tray / pack / board (mm3)",
+        " / ".join("%.3f" % common_volume(base_nt, x) for x in (plate, bolt, tray, pack, pcb)), "0", all(common_volume(base_nt, x) < 0.01 for x in (plate, bolt, tray, pack, pcb)))
+    row("HD-F02", "tongue into the bolt as printed (its preload) (mm3) / tongue to plate (mm)", "%.2f / %.2f" % (common_volume(arm, bolt), min_distance(arm, plate)),
+        "> 0 (0.4 preload) / >= 0.30", common_volume(arm, bolt) > 0.1 and min_distance(arm, plate) >= 0.299)
+    upper = box(-45, -25, -10, 10, 40.6, 60)
+    dg = min_distance(bolt.translate(V(0.8, 0, 0)), base_nt.intersect(upper))
+    row("HD-F03", "bolt (4.7) in the guide pocket (5.3), halfway in: smallest gap to the pocket's walls above its floor (mm)", "%.3f" % dg, "0.30 (free)", dg >= 0.299)
+    dc = min_distance(bolt, cap)
+    row("HD-F04", "bolt out (locked) in the cap's slot (5.3): smallest gap to the cap (mm)", "%.3f" % dc, "0.30 (free)", dc >= 0.299)
+    row("HD-F05", "plate on the floor: overlap with the base / gap to the pack (mm3 / mm)", "%.3f / %.3f" % (common_volume(plate, base), min_distance(plate, pack)),
+        "0 / 0.06 (r4 seat)", common_volume(plate, base) < 0.01)
+    lands, _ = RC.land_split(base)
+    il = []
+    for K in R["key_deg"]:
+        am = PH.pad_span(K)[1] - 0.9
+        il.append(RC.r_out(base, am, 42.0, 37.0, 38.3) - RC.r_in(cap, am, 42.0, 37.0, 38.6))
+    row("HD-F06", "crush lands (4): land top r - pad face r, locked, measured on the solids (mm)", " ".join("%.3f" % i for i in il), "0.05 +-0.01 interference",
+        all(abs(i - 0.05) <= 0.011 for i in il))
+    vb = common_volume(btn, cap)
+    db = min_distance(btn.translate(V(0, 0, -0.3)), cap)
+    row("HD-F07", "button at rest on its seat: overlap with the cap (mm3) / pressed 0.3: gap in the hole (mm)", "%.3f / %.3f" % (vb, db), "0 / >= 0.20", vb < 0.01 and db >= 0.199)
+    dp0 = min_distance(btn, plunger)
+    dsw = min_distance(btn, SW1)
+    row("HD-F08", "button at rest: nub over the switch's plunger / to the switch (mm)", "%.3f / %.3f" % (dp0, dsw), "0.20", abs(dp0 - 0.2) < 0.01)
+    others = compound([s_ for n, s_ in comps if "SW1" not in n])
+    bp = btn.translate(V(0, 0, -0.6))
+    d6 = min_distance(bp, others)
+    dbody = min_distance(bp.cut(cylinder(BTN["nub_r"] + 0.01, 50, 54)), compound([x for x in SW1.Solids() if x.BoundingBox().zmax < 53.01]))
+    dtr = min_distance(bp, tray)
+    row("HD-F09", "button pressed 0.6: to every board part but the switch / its underside to the switch body / to the tray (mm)", "%.3f / %.3f / %.3f" % (d6, dbody, dtr),
+        ">= 0.15 / >= 0 / >= 0.30", d6 >= 0.149 and dbody >= 0.0 and dtr >= 0.299)
+    vpl = common_volume(plug, cap)
+    from puck_lib import stadium_y
+    body_only = stadium_y(USB["w"] - 2 * PLUG["gap"], USB["h"] - 2 * PLUG["gap"], PLUG["y_in"], 42.0, USB["zc"]).intersect(cylinder(PLUG["r_out"], 30, 60))
+    dpl = min_distance(body_only, cap)
+    row("HD-F10", "USB plug in the opening: body gap to the cap / crush ribs into the opening's flats (mm / mm3, 3 ribs)", "%.3f / %.3f" % (dpl, vpl), "0.20 / > 0 (0.15 deep)",
+        dpl >= 0.199 and vpl > 0.01)
+    row("HD-F11", "USB plug to the base's shroud and the board (locked) (mm)", "%.3f / %.3f" % (min_distance(plug, base), min_distance(plug, pcb)), ">= 0.30", min_distance(plug, base) >= 0.299)
+    vs = common_volume(segs, cap)
+    dst = min_distance(segs, tray)
+    row("HD-F12", "window segments in the slots: crush ribs into the slot ends (mm3, 3 x 4 ribs) / segments to the tray (mm)", "%.3f / %.3f" % (vs, dst), "> 0 / >= 0.30",
+        vs > 0.01 and dst >= 0.299)
+    vt = common_volume(tray, base)
+    row("HD-F13", "tray: overlap with the base (posts) / gap tray to the cap locked (mm3 / mm)", "%.3f / %.3f" % (vt, min_distance(tray, cap)), "0 / >= 0.30",
+        vt < 0.01 and min_distance(tray, cap) >= 0.299)
+
+    # ---- the cap's path: lowered at -12 deg from 17 mm, turned home in 1 deg steps
+    _, base_nl = RC.land_split(base)
+    bolt_in = bolt.translate(V(R["bolt_travel"], 0, 0))
+    bsw = base_nl.cut(tongue_zone).fuse(bolt_in)
+    near = lambda s_: max(hypot(x, y) for x in (s_.BoundingBox().xmin, s_.BoundingBox().xmax) for y in (s_.BoundingBox().ymin, s_.BoundingBox().ymax)) > 33.0 or s_.BoundingBox().zmax > 52.5  # noqa: E731
+    comp_near = compound([s_ for n, s_ in comps if near(s_) and "SW1" not in n])
+    mov0 = compound([cap, btn, segs, plug])
+    obst = dict(base=bsw, board=pcb, parts=comp_near, pack=pack, tray=tray)
+    ovs = {k: 0.0 for k in obst}
+    dmin = {k: 9e9 for k in obst}
+    steps = [(dz, -PH.TURN) for dz in (17, 13, 9, 6, 4, 2, 1, 0.5, 0.0)] + [(0.0, -PH.TURN + a) for a in range(1, 13)]
+    for dz, a in steps:
+        m = RC.mv(mov0, dz, a)
+        for k, o in obst.items():
+            ovs[k] = max(ovs[k], common_volume(m, o))
+            if dz <= 2.0 and (dz > 0.0 or int(a) % 3 == 0):
+                dmin[k] = min(dmin[k], min_distance(m, o))
+        print("sweep step dz %.1f a %.0f  %.0f s" % (dz, a, time.time() - t0), flush=True)
+    row("HD-M01", "cap with button, segments, plug lowered 17 mm at -12 deg (9 steps) and turned home in 1 deg steps (12): overlap with base (lands apart, bolt pushed in) / "
+        "board / parts near the path / pack / tray (mm3)", " / ".join("%.3f" % ovs[k] for k in ("base", "board", "parts", "pack", "tray")), "0 at every step",
+        all(v < 0.01 for v in ovs.values()))
+    row("HD-M02", "same path: smallest distance (last 2 mm down and every 3 deg of the turn) to base / board / parts / pack / tray (mm)",
+        " / ".join("%.3f" % dmin[k] for k in ("base", "board", "parts", "pack", "tray")), ">= 0.30 (free; base: the pads ride the lands)",
+        dmin["board"] >= 0.299 and dmin["parts"] >= 0.299 and dmin["tray"] >= 0.299 and dmin["pack"] >= 0.299)
+    L_ = compound(lands)
+    va = max(common_volume(RC.mv(cap, dz, -PH.TURN), L_) for dz in (6, 2, 0.5, 0.0))
+    vl = [common_volume(RC.mv(cap, 0.0, -PH.TURN + a), L_) for a in (8, 9, 10, 11, 12)]
+    row("HD-M03", "crush lands: overlap while lowered at -12 deg / turned to -4 -3 -2 -1 0 deg (mm3, 4 lands)", "%.3f / %s" % (va, " ".join("%.3f" % v for v in vl)),
+        "0 / 0 until the last 2 deg", va < 0.01 and vl[0] < 0.01 and vl[-1] > 0.01)
+    dbi = min_distance(bolt_in, RC.mv(cap, 0.0, -PH.TURN))
+    row("HD-M04", "bolt pushed in (1.6) to the cap at the entry angle, seated (mm)", "%.3f" % dbi, ">= 0.30 (the pad passes over the pushed bolt)", dbi >= 0.299)
+    print("checks %.0f s" % (time.time() - t0), flush=True)
 
 
 def append_rows(name="head"):

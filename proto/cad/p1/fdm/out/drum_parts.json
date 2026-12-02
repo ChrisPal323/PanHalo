@@ -1,0 +1,61 @@
+[
+ {
+  "pn": "M-FW01",
+  "name": "lower-drum",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-FW01_lower-drum.stl",
+  "brep": "fdm/out/brep/M-FW01_lower-drum.brep",
+  "ops": [
+   [
+    "t",
+    0.0,
+    0.0,
+    -0.3
+   ]
+  ],
+  "size": [
+   123.0,
+   123.0,
+   18.0
+  ],
+  "volume_cm3": 36.2,
+  "supports": 1,
+  "support_cm3": 21.44,
+  "replaces": [
+   "M-FW01",
+   "M-S01"
+  ],
+  "differs": "PLA, right way up. Sleeves M-S01 absorbed: solid columns with dia 3.5 screw passes, the screw head bears on PLA at z 13.3. Ring beam left out over the lead shelves and feet (it would hang over the seat); catches replaced by a bore r 40.0 for the printed sleeve; plunger holes dia 3.6; deck underside z 10.3, pads z 9.3, recess ceiling z 10.9 (print grid); no pips (they are on the guard).",
+  "remove": "Lift the drum off the bed with the web inside, turn it over and pull the web out of the skirt by its centre post (flat pliers); then pull the small rings out of the four column pockets and from under the three bosses.",
+  "settings": {},
+  "fasteners": [
+   [
+    "92855A309 (BUILD 5b)",
+    4,
+    "column screws, M3 x 8 low head, from below into the drum top's inserts"
+   ],
+   [
+    "85015A46 (BUILD 5i)",
+    3,
+    "ball plungers, cut their thread in the dia 3.6 boss holes"
+   ]
+  ],
+  "notes": "Supports OFF in the slicer: the web is in the file (802 pieces fused, 1 bodies).",
+  "ok": false,
+  "faults": [
+   "printcheck: mesh is not closed (open edges)",
+   "printcheck: a body of the mesh is open or inside out",
+   "printcheck: 5 ledge place(s) over the limit (z 2.00 to 5.40); worst mm 0.66 at z 2.00, x -46.8, y -30.4"
+  ],
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "on_bed_mm2": 2891.4,
+  "worst_bridge": 6.55,
+  "worst_ledge": 0.66,
+  "on_gap_mm2": 3951.8,
+  "thin_mm2": 101.39,
+  "fused_mm2": 581.8,
+  "bodies": 2
+ }
+]

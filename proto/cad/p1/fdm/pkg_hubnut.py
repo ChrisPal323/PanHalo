@@ -268,23 +268,29 @@ def build_nut():
     for a in NUT["post_a"]:
         x, y = polar_xy(NUT["post_r"], a)
         adds.append(cylinder(NUT["post_d"] / 2, zb, L.nut_roof(NUT["post_r"] - NUT["post_d"] / 2) + 0.6, x, y))
-    nut = fuse_all(nut, adds)
-    cuts = [box(-70, 70, -70, 70, zb - 5.0, zb)]                              # the r4 posts' tips below the bed face
+    for i, a_ in enumerate(adds):                                            # one by one: the one-shot fuse gave an invalid solid
+        nut = nut.fuse(a_)
+        assert nut.isValid(), "nut: add %d" % i
+    cuts = [("below the bed face", box(-70, 70, -70, 70, zb - 5.0, zb))]
     for k in range(3):
-        cuts += slot_cutters(k)
-    cuts.append(thread_cutter(MAJOR_D, TH["pitch"], TH["depth"], TH["flat"], NUT["thr"][0], NUT["thr"][1], TH["radial_gap"]))
+        cuts += [("slot %d" % k, c) for c in slot_cutters(k)]
+    cuts.append(("thread", thread_cutter(MAJOR_D, TH["pitch"], TH["depth"], TH["flat"], NUT["thr"][0], NUT["thr"][1], TH["radial_gap"])))
+    d = NUT["lock_hole"][0]
     for a in NUT["spoke_a"]:
         x, y = polar_xy(NUT["lump_r"], a)
-        d = NUT["lock_hole"][0]
-        cuts.append(cylinder(d / 2, zb - 1.0, NUT["lock_hole"][1], x, y))
-        cuts.append(cq.Solid.makeCone(d / 2 + 0.4 + 1.0, 0.0, d / 2 + 0.4 + 1.0, V(x, y, zb - 1.0)))   # 0.4 x 45 at the hole's bed edge
+        cuts.append(("lock hole", _rev([(0.0, zb - 1.0), (d / 2 + 1.4, zb - 1.0), (d / 2, zb + 0.4), (d / 2, NUT["lock_hole"][1]), (0.0, NUT["lock_hole"][1])])
+                     .translate(V(x, y, 0))))                                  # dia 2.7 with 0.4 x 45 at the bed edge
     for a in NUT["post_a"]:
         x, y = polar_xy(NUT["post_r"], a)
-        cuts.append(ring(NUT["post_d"] / 2 - 0.4, 4.0, zb - 1.0, zb).translate(V(x, y, 0)) if False else
-                    _rev([(NUT["post_d"] / 2 - 0.4, zb - 0.01), (4.0, zb - 0.01), (4.0, zb + 4.0 - NUT["post_d"] / 2 + 0.4)]).translate(V(x, y, 0)))
+        r_ = NUT["post_d"] / 2
+        cuts.append(("post foot", _rev([(r_ - 0.4, zb - 1.0), (r_ + 1.0, zb - 1.0), (r_ + 1.0, zb + 0.1), (r_ + 0.1, zb + 0.1), (r_ - 0.4, zb - 0.4)])
+                     .translate(V(x, y, 0))))                                  # 0.4 x 45 on the post's foot
     b0 = P["bay_r"][0]
-    cuts.append(_rev([(b0 - 1.0, zb - 0.5), (b0 + 0.4 + 0.5, zb - 0.5), (b0, zb + 0.4)]))   # 0.4 x 45 on the ring bore's bed edge
-    nut = cut_all(nut, cuts, sequential=True)
+    cuts.append(("ring bore foot", _rev([(b0 - 1.0, zb - 0.5), (b0 + 0.4 + 0.5, zb - 0.5), (b0, zb + 0.4), (b0 - 1.0, zb + 0.4)])))
+    for nm, c in cuts:
+        n2 = nut.cut(c)
+        assert n2.isValid() and len(n2.Solids()) == 1, "nut: cut '%s' failed" % nm
+        nut = n2
     assert nut.isValid() and len(nut.Solids()) == 1, "printed nut is not one valid solid (%d)" % len(nut.Solids())
     return nut
 

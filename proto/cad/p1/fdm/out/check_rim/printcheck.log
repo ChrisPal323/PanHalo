@@ -1,0 +1,26 @@
+M-D01_dome.stl: ok
+  mesh 60698 triangles, 2 body(ies), 342.62 cm3, size 288.2 x 288.1 x 70.0, lowest z 0.000, 350 layers of 0.20, on the bed 5444 mm2
+  worst ledge 0.50 mm (limit 0.6 beyond the 45 deg rule), worst bridge 6.50 mm (limit 10), steepest slope within the rule, on designed supports 2898 mm2, thinner than the nozzle 136.8 mm2, fused gaps 181.4 mm2
+    bridge   6.50 mm  at z  53.00  x  -72.20  y   -0.00  
+    bridge   6.50 mm  at z  56.40  x   64.70  y   -0.00  
+    bridge   6.50 mm  at z  58.80  x   57.20  y    0.00  
+    bridge   6.50 mm  at z  61.40  x   49.70  y   -0.00  
+    bridge   1.50 mm  at z  51.80  x  -77.20  y   -0.00  
+    ledge    0.50 mm  at z  52.80  x  -79.50  y    0.00  
+    ledge    0.49 mm  at z  52.40  x  -80.24  y    0.00  
+    ledge    0.48 mm  at z  52.00  x  -80.98  y    0.00  
+    ledge    0.47 mm  at z  51.60  x  -81.71  y    0.00  
+    ledge    0.46 mm  at z  51.20  x  -82.43  y    0.00  
+    ledge    0.45 mm  at z  50.80  x  -83.14  y    0.00  
+    ledge    0.45 mm  at z  50.40  x  -83.85  y    0.00  
+    ... 41 more places (all in the --json file)
+M-D02_seat-ring.stl: ok
+  mesh 258980 triangles, 1 body(ies), 135.78 cm3, size 329.0 x 328.9 x 11.6, lowest z 0.000, 58 layers of 0.20, on the bed 36382 mm2
+  worst ledge 0.00 mm (limit 0.6 beyond the 45 deg rule), worst bridge 0.00 mm (limit 10), steepest slope within the rule, on designed supports 0 mm2, thinner than the nozzle 55.6 mm2, fused gaps 0.0 mm2
+M-D02_seat-ring_for-320-bed.stl: ok
+  mesh 248144 triangles, 1 body(ies), 117.81 cm3, size 318.0 x 317.9 x 11.6, lowest z 0.000, 58 layers of 0.20, on the bed 30805 mm2
+  worst ledge 0.00 mm (limit 0.6 beyond the 45 deg rule), worst bridge 0.00 mm (limit 10), steepest slope within the rule, on designed supports 0 mm2, thinner than the nozzle 55.6 mm2, fused gaps 0.0 mm2
+M-D05_top-ring.stl: ok
+  mesh 142104 triangles, 1 body(ies), 25.72 cm3, size 304.0 x 303.9 x 9.0, lowest z 0.000, 45 layers of 0.20, on the bed 11370 mm2
+  worst ledge 0.00 mm (limit 0.6 beyond the 45 deg rule), worst bridge 0.00 mm (limit 10), steepest slope within the rule, on designed supports 0 mm2, thinner than the nozzle 0.0 mm2, fused gaps 0.0 mm2
+printcheck: 4 file(s), 0 FAILED
