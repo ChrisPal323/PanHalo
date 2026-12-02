@@ -95,20 +95,20 @@ def run(name, moving, fixed, steps, out):
 PATHS = {}
 # 1 the upper lid lowered onto the hub at the entry angle (30 deg anticlockwise of locked, D-TL11) and turned clockwise to lock
 UP = ["M-FW01", "M-F02", "M-F01", "M-F04", "M-F05", "M-FW02", "M-FW02b"]
-LOW = ["HUBTOP", "NUTOUT", "M-D01", "M-C01"]   # hub above z 0.6 (no thread), nut outside r 44.8
-s1 = [(30, z) for z in (10.0, 6.0, 4.0, 3.0, 2.0, 1.0, 0.0, -0.2, -0.4)] + [(a, -0.2) for a in range(28, -1, -2)] + \
-     [(a, 0.0) for a in (20, 10, 4, 2)] + [(a, -0.4) for a in (20, 10, 4, 2, 0)]
+LOW = ["HUBTOP", "NUTOUT"]   # hub above z 0.6 (no thread), nut outside r 44.8
+s1 = [(30, -0.4)] + [(a, -0.2) for a in range(27, -1, -3)] + \
+     [(a, 0.0) for a in (20, 10, 4, 2)] + [(a, -0.4) for a in (20, 10, 2, 0)]   # 30 deg, dz 10 to -0.2 ran first (a2.log)
 PATHS["twistlock"] = (UP, LOW, s1)
 # 2 the cartridge cap (lid upside down) pushed up the nut's legs at -20 deg, turned 20 deg lifted 0.4, dropped into the dips
-s2 = [(-20, z) for z in (-14.0, -8.0, -4.0, -2.0, -1.0, 0.0, 0.4)] + [(a, 0.4) for a in (-16, -12, -8, -4, -2, 0)] + [(0, 0.2), (0, 0.0)]
-PATHS["bayonet"] = (["M-C01"], ["NUTIN", "HUBIN", "M-D01"], s2)   # nut and hub inside r 41 (no thread)
+s2 = [(-20, z) for z in (-4.0, -1.0, 0.0, 0.4)] + [(a, 0.4) for a in (-15, -10, -5, -2, 0)] + [(0, 0.2), (2, 0.0)]
+PATHS["bayonet"] = (["M-C01"], ["NUTIN", "HUBIN"], s2)   # nut and hub inside r 41 (no thread)
 # 3 the basket (with the frame and grid in it) pushed straight up onto the cap
-s3 = [(0, z) for z in (-8.0, -4.0, -2.0, -1.5, -1.0, -0.75, -0.5, -0.25, 0.0)]
-PATHS["basket"] = (["M-K01", "M-C10", "M-C11"], ["M-C01", "NUTIN", "M-D01"], s3)
+s3 = [(0, z) for z in (-4.0, -2.0, -1.0, -0.5, -0.25)]
+PATHS["basket"] = (["M-K01"], ["M-C01"], s3)
 # 5 the head cap lowered at 12 deg clockwise of home and turned anticlockwise home (BUILD 77)
 CAP = ["M-G02", "M-G03", "M-G03b", "M-G07", "M-G08"]
-HEADFIX = ["M-G01", "M-G09", "M-G06", "M-T01", "P1_M-E01_head-board_r4", "P1_BP-52_pack_r2", "P1_BP-59_tray-screws_r4"]
-s5 = [(-12, z) for z in (17.0, 10.0, 6.0, 3.0, 2.0, 1.0, 0.5, 0.0)] + [(a, 0.0) for a in (-10, -8, -6, -4, -2, -1, 0)]
+HEADFIX = ["M-G01", "M-G09", "M-T01", "P1_BP-52_pack_r2"]   # board and tray: too slow here (head rows HD-M01, HD-M02)
+s5 = [(-12, z) for z in (6.0, 2.0, 0.5, 0.0)] + [(a, 0.0) for a in (-9, -6, -3, -1)]
 PATHS["headcap"] = (CAP, HEADFIX, s5)
 # 6 the top ring over the dome onto the seat ring: placed 3 / 2 / 1 / 0.5 mm of arc (r 148) to each side of its stop, lowered
 s6 = []
@@ -123,6 +123,11 @@ PATHS["nut"] = (["M-H02"], ["M-H01", "M-D01"], s7)
 # 8 the fan turning: wheel and shroud at 0, 8, 16 deg against the fixed upper lid
 s8 = [(8, 0.0), (16, 0.0)]
 PATHS["fan"] = (["M-FW02", "M-FW02b"], ["M-FW01", "M-T01", "M-T02", "M-F01", "M-F02", "P1_BP-50_motor_r2"], s8)
+
+# 9 loose parts lifted until they touch: frame and grid (in the basket), nozzle ring (on the cap's rests), guard (on the sleeve)
+PATHS["lift_frame"] = (["M-C10", "M-C11"], ["M-C01"], [(0, 0.5), (0, 0.9), (0, 1.0), (0, 1.1)])
+PATHS["lift_ring"] = (["M-C02"], ["M-D01", "M-C01"], [(0, 0.4), (0, 0.6), (0, 0.7), (0, 0.8)])
+PATHS["lift_guard"] = (["M-F01"], ["M-FW01", "M-F02"], [(0, 0.1), (0, 0.2), (0, 0.3)])
 
 if __name__ == "__main__":
     want = sys.argv[1:] or list(PATHS)

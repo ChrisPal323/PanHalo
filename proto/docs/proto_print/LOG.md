@@ -131,3 +131,5 @@
 - 20:44 T-texts: FINISHED (assembly_steps.md 98 steps, fit_test.md, differences.md; BUILD_PROTO.md regenerated: 36 files and 20 buy lines all used in a step)
 - 20:56 A-pla audit: AUDIT_pla.md written (0 BLOCKER, 3 MAJOR, 7 MINOR); scripts and logs in fdm/out/audit_pla/
 - 20:56 A-pla audit: FINISHED
+- 21:30 A-fit audit: 127 pairs, 6 paths and screw stacks measured; 0 BLOCKER, 1 MAJOR, 7 MINOR; AUDIT_fit.md written
+- 21:30 A-fit audit: FINISHED

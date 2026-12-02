@@ -102,6 +102,7 @@ NUT_OUT = _nut.cut(cq.Workplane().circle(44.8).extrude(40).translate((0, 0, -20)
 SUB = {("M-H01", "M-FW01"): (HUB_TOP, None), ("M-H01", "M-F02"): (HUB_TOP, None), ("M-H01", "M-C01"): (HUB_IN, None),
        ("M-H02", "M-C01"): (NUT_IN, None), ("M-H02", "M-FW01"): (NUT_OUT, None), ("BP-72_ball-plungers", "M-H01"): (None, HUB_TOP),
        ("BP-50(lid)_lock-screw", "M-H01"): (None, HUB_IN.fuse(_hub.intersect(cq.Workplane().box(200, 200, 8, centered=(True, True, False)).translate((0, 0, -7.2)).val())))}
+SUB.update({("M-C02", "M-H02"): (None, NUT_OUT), ("M-C10", "M-H02"): (None, NUT_IN)})
 SKIP = {("M-H01", "M-H02")}
 ALL = dict(P)
 ALL.update(BT)
@@ -132,8 +133,12 @@ for a, b in PAIRS:
     if ba.xmin > bb.xmax + 3 or bb.xmin > ba.xmax + 3 or ba.ymin > bb.ymax + 3 or bb.ymin > ba.ymax + 3 or ba.zmin > bb.zmax + 3 or bb.zmin > ba.zmax + 3:
         r = dict(a=a, b=b, far=True)
     else:
-        d, p1, p2 = dist(A, Bs)
-        v = common(A, Bs) if d < 1e-4 else 0.0
+        if "lock-screw" in a:
+            v = common(A, Bs)
+            d, p1, p2 = (0.0 if v > 1e-4 else float("nan")), None, None
+        else:
+            d, p1, p2 = dist(A, Bs)
+            v = common(A, Bs) if d < 1e-4 else 0.0
         r = dict(a=a, b=b, ov=round(v, 3), d=round(d, 3), p=p1, q=p2, s=round(time.time() - t, 1))
     print(json.dumps(r), flush=True)
     f.write(json.dumps(r) + "\n")
