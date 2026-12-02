@@ -37,10 +37,10 @@ Boards (head board M-E01, fan board M-E02): the checked JLCPCB package (`proto/o
 | M-G01 | head-base | r4 | PCBWay 3D printing | 2 (1 used, 1 spare: brief 10.35 item 7) | `M-G01_head-base.md` |
 | M-G09 | latch-bolt | r4 | PCBWay 3D printing | 2 (1 used, 1 spare) | `M-G09_latch-bolt.md` |
 | M-G02 | head-cap | r4 | PCBWay 3D printing | 2 | `M-G02_head-cap.md` |
-| M-G03 | button | r4 | home print (FDM), or PCBWay 3D printing (FDM, TPU 95A HF, black) if it gives an even matt face (brief 10.31 item 3) | 3 (one of each pad length, R4_head 5) | `M-G03_button.md` |
-| M-G06 | light-tray | r4 | home print (FDM): not ordered | 1 (+1 spare) | `M-G06_light-tray.md` |
-| M-G08 | window-segments | r4 | home print (FDM): not ordered | 6 (3 used, 3 spare) | `M-G08_window-segments.md` |
-| M-G07 | usb-cover | r4 | PCBWay 3D printing | 3 (1 used, 2 spare) | `M-G07_usb-cover.md` |
+| M-G03 | button | r4 | PCBWay 3D printing (brief 10.54: outsourced) | 3 (1 used, 2 spare) | `M-G03_button.md` |
+| M-G06 | light-tray | r4 | PCBWay 3D printing (brief 10.54: outsourced) | 2 (1 used, 1 spare) | `M-G06_light-tray.md` |
+| M-G08 | window-segments | r4 | PCBWay 3D printing (brief 10.54: outsourced) | 6 (3 used, 3 spare) | `M-G08_window-segments.md` |
+| M-G07 | usb-cover | r4 | PCBWay 3D printing (brief 10.54: outsourced) | 3 (1 used, 2 spare) | `M-G07_usb-cover.md` |
 | M-F01 | inlet-guard | r2 | PCBWay sheet metal | 3 | `M-F01_inlet-guard.md` |
 | M-G05 | spreader-plate | r4 | PCBWay sheet metal | 2 | `M-G05_spreader-plate.md` |
 | M-X03A | template-A (assembly aid) | r2 | PCBWay sheet metal | 1 | `M-X03A_template-A.md` |
@@ -54,4 +54,4 @@ Boards (head board M-E01, fan board M-E02): the checked JLCPCB package (`proto/o
 | M-X02b | press-male (assembly aid) | r2 | PCBWay 3D printing | 1 | `M-X02b_press-male.md` |
 | M-X02c | press-holding-comb (assembly aid) | r4 | PCBWay 3D printing | 1 | `M-X02c_press-holding-comb.md` |
 
-Made parts by service: pan-lid glass factory (quote request) 1; PCBWay CNC machining 13; PCBWay 3D printing 15; home print (FDM): not ordered 5; home print (FDM), or PCBWay 3D printing (FDM, TPU 95A HF, black) if it gives an even matt face (brief 10.31 item 3) 1; PCBWay sheet metal 9.
+Made parts by service: pan-lid glass factory (quote request) 1; PCBWay CNC machining 13; PCBWay 3D printing 14; home print (FDM): not ordered 3; PCBWay 3D printing (brief 10.54: outsourced) 4; PCBWay sheet metal 9.

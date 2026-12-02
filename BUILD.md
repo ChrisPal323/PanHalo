@@ -105,10 +105,10 @@ Qty is for one unit. The circuit boards and the glass dome are not made by Xomet
 | 21 | Head base (M-G01) | 1 | 3D printing: HP Multi Jet Fusion | Nylon 12 (PA 12), dyed black | [P1_M-G01_head-base_r4.step](proto/cad/p1/out/step/P1_M-G01_head-base_r4.step) | - | worth ordering 1 more |
 | 22 | Latch bolt (M-G09) | 1 | 3D printing: HP Multi Jet Fusion | Nylon 12 (PA 12), dyed black | [P1_M-G09_latch-bolt_r4.step](proto/cad/p1/out/step/P1_M-G09_latch-bolt_r4.step) | - | worth ordering 1 more |
 | 23 | Head cap (M-G02) | 1 | 3D printing: HP Multi Jet Fusion | Nylon 12 (PA 12), dyed black | [P1_M-G02_head-cap_r4.step](proto/cad/p1/out/step/P1_M-G02_head-cap_r4.step) | - | - |
-| 24 | Button (M-G03) | 1 | 3D printing: HP Multi Jet Fusion | TPU 95A (else 88A), dyed black | [P1_M-G03_button_r4.step](proto/cad/p1/out/step/P1_M-G03_button_r4.step) | - | worth ordering 1 more |
+| 24 | Button (M-G03) | 1 | 3D printing: HP Multi Jet Fusion | TPU 88A (not 95A), dyed black | [P1_M-G03_button_r4.step](proto/cad/p1/out/step/P1_M-G03_button_r4.step) | - | worth ordering 1 more |
 | 25 | Light tray (M-G06) | 1 | 3D printing: Selective Laser Sintering | Nylon 12 (PA 2200), natural white, no dye | [P1_M-G06_light-tray_r4.step](proto/cad/p1/out/step/P1_M-G06_light-tray_r4.step) | - | - |
 | 26 | Window segment (M-G08) | 3 | 3D printing: Selective Laser Sintering | Nylon 12 (PA 2200), natural white, no dye | [P1_M-G08_window-segments_r4.step](proto/cad/p1/out/step/P1_M-G08_window-segments_r4.step) | - | 1 file = 1 segment; worth ordering 1 more |
-| 27 | USB cover (M-G07) | 1 | 3D printing: HP Multi Jet Fusion | TPU 95A (else 88A), dyed black | [P1_M-G07_usb-cover_r4.step](proto/cad/p1/out/step/P1_M-G07_usb-cover_r4.step) | - | worth ordering 1 more |
+| 27 | USB cover (M-G07) | 1 | 3D printing: HP Multi Jet Fusion | TPU 88A (not 95A), dyed black | [P1_M-G07_usb-cover_r4.step](proto/cad/p1/out/step/P1_M-G07_usb-cover_r4.step) | - | worth ordering 1 more |
 | | **Sheet-metal parts** | | | | | | |
 | 28 | Inlet guard (M-F01) | 1 | Sheet cutting (laser) | Stainless 304, 0.020 in (else 0.018), as cut, deburred | [P1_M-F01_inlet-guard_r2.step](proto/cad/p1/out/step/P1_M-F01_inlet-guard_r2.step), [dxf](proto/cad/p1/drawings/P1_M-F01_inlet-guard_r2.dxf) | - | - |
 | 29 | Spreader plate (M-G05) | 1 | Sheet cutting (laser) | Aluminum 5052-H32, 0.020 in, as cut, deburred | [P1_M-G05_spreader-plate_r4.step](proto/cad/p1/out/step/P1_M-G05_spreader-plate_r4.step), [dxf](proto/cad/p1/drawings/P1_M-G05_spreader-plate_r4.dxf) | - | - |
@@ -250,7 +250,7 @@ Start the filter cartridges first (below): they need about 4 days of waiting.
 71. Supply wires into head board socket J3 (FAN): red into +, black into −. Six-wire cable into socket J5 from below. Check: head board J3 + beeps to fan board J2 +.
 72. Battery (#2), USB unplugged: meter it again (red is plus). Into its pocket, wire end left; if it is loose, pack strips of the 0.8 mm sponge (#24) round it. Red into socket J2 +, black into J2 −.
 73. Fold the wire slack beside the posts. Lower the board onto the four posts 1.2 mm towards the cook, then slide it back until it stops. Check: no wire outside the rim wall.
-74. Light tray (M-G06) on the board; four M2 x 6 screws (#5f) through tray and board into the posts, 1.3 mm key: flush, then stop.
+74. Light tray (M-G06) on the board. It must lie flat: each small wall stands just outside an LED. If a wall sits on an LED, pare the wall's inner face with a knife. Then four M2 x 6 screws (#5f) through tray and board into the posts, 1.3 mm key: flush, then stop.
 75. Head cap (M-G02) upside down: three foil strips 4 x 46 mm (#23) under the top plate over the three light slots. Lay the three window segments (M-G08) into their slots from inside and fix each with two dots of clear silicone (#20), one at each end. Leave it 24 hours.
 76. Button (M-G03): a thin film of clear silicone in the cap's seat; press the button in from above until its bead snaps under. USB cover (M-G07): flange in through the opening, strap into its notch.
 77. Cap on: hold it 12 degrees clockwise of home (the USB opening about 8 mm left of the socket), lower it straight down, turn it anti-clockwise until it clicks. Check: an even 0.5 mm shadow line all round; no tick when shaken.

@@ -32,15 +32,15 @@ Order quantities and service come from the order sheets (`order.py`, the order-p
 | M-F04 | **r4** | Plunger plugs (r4, new) | PCBWay 3D printing | MJF | HP-PA-12 | as printed | 6 | 0.1 |
 | M-F05 | **r4** | Screw caps (r4, new) | PCBWay 3D printing | MJF | HP-PA-12 | as printed | 8 | 0.1 |
 | M-X10 | **r4** | Practice block (r4, new) | PCBWay 3D printing | MJF | HP-PA-12 | as printed | 2 | 2.7 |
-| M-T01 | **r4** | Drum top (r4) with the neck, a clean collar ring with two lobes (4 holes for M3 heat-set inserts), 4 round columns with insert holes, pilasters; engraved LOCK, arrow and index triangle | PCBWay 3D printing | MJF | HP-PA-12 | as printed | 2 | 29.2 |
+| M-T01 | **r4** | Drum top (r4) with one clean round neck dia 70.4 (hollow | PCBWay 3D printing | MJF | HP-PA-12 | as printed | 2 | 29.3 |
 | M-FW02 | r3 | Fan wheel | PCBWay 3D printing | MJF | HP-PA-12 | as printed (printed on its back plate) | 2 | 9.4 |
 | M-G01 | **r4** | Head base (hidden but for its foot) | PCBWay 3D printing | MJF | HP-PA-12 | as printed | 2 (1 used, 1 spare: brief 10.35 item 7) | 12.8 |
 | M-G09 | **r4** | Latch bolt 5.0 wide x 9.5 high x 6.0 long with a stop lug under its inner end and a chamfered tip (the cap's hard stop) | PCBWay 3D printing | MJF | HP-PA-12 | as printed | 2 (1 used, 1 spare) | 0.3 |
 | M-G02 | **r4** | Head cap | PCBWay 3D printing | MJF | HP-PA-12 | as printed | 2 | 9.5 |
-| M-G03 | **r4** | Button | home print (FDM), or PCBWay 3D printing (FDM, TPU 95A HF, black) if it gives an even matt face (brief 10.31 item 3) | FDM TPU 95A | TPU 95A flexible filament | as printed, the seen face smooth | 3 (one of each pad length, R4_head 5) | 0.3 |
-| M-G06 | **r4** | Light tray | home print (FDM): not ordered | FDM, any 0.4 nozzle printer | PETG, white, opaque | as printed (floor sheet on the bed, no supports) | 1 (+1 spare) | 2.4 |
-| M-G08 | **r4** | Three identical window segments | home print (FDM): not ordered | FDM, any 0.4 nozzle printer | PETG, white, opaque | as printed | 6 (3 used, 3 spare) | 0.4 |
-| M-G07 | **r4** | USB-C cover | PCBWay 3D printing | FDM (or print at home, below) | TPU (95A HF grade), flexible | as printed | 3 (1 used, 2 spare) | 0.2 |
+| M-G03 | **r4** | Button | PCBWay 3D printing (brief 10.54: outsourced) | MJF (HP Multi Jet Fusion) | TPU 88A (not 95A: the model is drawn for 88A) | as printed, dyed black | 3 (1 used, 2 spare) | 0.4 |
+| M-G06 | **r4** | Light tray | PCBWay 3D printing (brief 10.54: outsourced) | SLS (laser sintering) | Nylon 12 (PA 2200) | as sintered: no dye, no coating, no paint (it is the light's reflector) | 2 (1 used, 1 spare) | 2.6 |
+| M-G08 | **r4** | Three identical window segments | PCBWay 3D printing (brief 10.54: outsourced) | SLS (laser sintering) | Nylon 12 (PA 2200) | as sintered: no dye, no coating | 6 (3 used, 3 spare) | 0.2 |
+| M-G07 | **r4** | USB-C cover | PCBWay 3D printing (brief 10.54: outsourced) | MJF (HP Multi Jet Fusion) | TPU 88A (not 95A: the model is drawn for 88A) | as printed, dyed black | 3 (1 used, 2 spare) | 0.2 |
 | M-F01 | r2 | Inlet guard dia 73.3 x 0.5 with 511 holes dia 2.4 | PCBWay sheet metal | Laser cutting | Stainless steel 304, 0.5 mm | deburred (write it in the remarks) | 3 | 7.6 |
 | M-G05 | **r4** | Spreader plate | PCBWay sheet metal | Laser cutting | Aluminum 5052, 0.5 mm | deburred (write it in the remarks) | 2 | 3.0 |
 

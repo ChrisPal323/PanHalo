@@ -803,7 +803,7 @@ def build(Pp=None):
                       notes="Turns 12 deg counter-clockwise to lock. Skin 0.8 outside the pockets and the lips 0.55 at the slot: ruled / on the printing supplier's question list."))
     parts.append(Part("M-G03", "button", "Button: sealed TPU 88A insert, dyed black, face dia 12 at z 54.1 (0.5 under the top), centre r 6.0 0.55 thick (0.15 over the switch), "
                       "ring 0.8 from r 6.0 to 10.8 (top 54.45), cone seat in the plate's hole, skirt 0.8 with a retaining bead 0.4 proud and 0.6 tall under the hole "
-                      "(none over Q4, Q5, Q7)", "puck", "MJF_TPU", "MJF TPU 88A (95A if offered), dyed black",
+                      "(none over Q4, Q5, Q7)", "puck", "MJF_TPU", "MJF TPU 88A, dyed black",
                       shape=build_button(), density=1.2, asm_step="C5", asm_dir=(0, 0, -1), asm_with="head-cap", owner="puck", rules=dict(wall=0.55),
                       notes="Brief 10.54 item 2: outsourced. The centre is 0.55 (face 0.5 under the top and 0.15 over the switch are both fixed): under the 0.8 rule, lead to rule."))
     parts.append(Part("M-G06", "light-tray", "Light tray: laser-sintered nylon 12, natural white, on the board, hoop r 34.5-35.3, inner walls and end walls to z 53.3, a baffle 5.0 x 0.70 "
@@ -820,7 +820,7 @@ def build(Pp=None):
     parts.append(Part("M-G07", "usb-cover", "USB-C cover: TPU 88A stopper, dyed black, 13.1 x 7.2 x 1.4 in the 13.2 x 7.3 opening, 0.1 under flush, a bead 0.6 proud at both ends and "
                       "the bottom that sits behind the opening's 0.8 outer lip, nail scallop in its top edge, tongue 4.0 x 2.3 that fills the strap notch, strap 4.0 x 0.8 and anchor flange "
                       "8.4 x 0.64 (arcs bent to the cap's radius) in the wall's recess (tethered)", "puck", "MJF_TPU",
-                      "MJF TPU 88A (95A if offered), dyed black", shape=cover_parts("closed"), density=1.2, asm_step="C5", asm_dir=(0, -1, 0), asm_with="head-cap",
+                      "MJF TPU 88A, dyed black", shape=cover_parts("closed"), density=1.2, asm_step="C5", asm_dir=(0, -1, 0), asm_with="head-cap",
                       owner="puck", rules=dict(wall=0.6), notes="Brief 10.54 item 2: outsourced. Nothing of it inside r 38.5 (LP-12). Fitted into the cap on the bench and stays there."))
     parts.append(Part("M-G05", "spreader-plate", "Spreader plate 0.5 (z 39.0-39.5): a strip of a dia 72.4 disc, 34.8 wide, cut back to x -30.5 for |y| < 9.0 at the bolt's guide",
                       "puck", "SHEET", "5052 aluminium 0.5, laser cut, deburred; polyimide tape on top", shape=build_plate(), density=P["rho"]["AL"], asm_step="C2",

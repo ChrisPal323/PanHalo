@@ -1,5 +1,7 @@
 # P1: start here (release r4)
 
+**To build one unit, use [BUILD.md](../BUILD.md) at the top of the repository: it is the only file you need.** This page is older background (1 December, before the small head parts went to a supplier and the neck was made round). Where it differs from BUILD.md, BUILD.md is right.
+
 **What P1 is:** a glass pan lid with a fume extractor on top, 127.6 mm high above the pan rim (133.0 at most) and about
 1.4 kg, for 10 to 12.5 in pans. A battery fan pulls cooking fumes through a washable grease mesh, a replaceable filter
 cartridge (pleated filter and carbon) and out round the drum, while an air-wash keeps the glass clear. One small button,

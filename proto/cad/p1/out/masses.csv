@@ -34,7 +34,7 @@ M-F04,plunger-plugs,,puck,puck,real,MJF,"MJF PA12, black",0.1,1.01,0.1,CAD volum
 M-S01,column-sleeve,,puck,puck,real,CNC_STEEL,"stainless steel SUS304, no finish (as machined, deburred)",0.218,7.93,1.73,CAD volume x density,True
 BP-16,column-screws,,puck,puck,real,BOUGHT,18-8 stainless steel (McMaster-Carr 92855A309),0.398,,3.16,fixed (bought or estimate),True
 M-F05,screw-caps,,puck,puck,real,MJF,"MJF PA12, black",0.14,1.01,0.14,CAD volume x density,True
-M-T01,drum-top,,puck,puck,real,MJF,"MJF PA12, black, matte",28.913,1.01,29.2,CAD volume x density,True
+M-T01,drum-top,,puck,puck,real,MJF,"MJF PA12, black, matte",28.97,1.01,29.26,CAD volume x density,True
 BP-70,column-inserts,,puck,puck,real,BOUGHT,brass (McMaster-Carr 94459A130),0.203,,1.72,fixed (bought or estimate),True
 BP-70,collar-inserts,,puck,puck,real,BOUGHT,brass (McMaster-Carr 94459A130),0.203,,1.72,fixed (bought or estimate),True
 BP-42,pilaster-pads,,puck,puck,real,CUT,closed-cell silicone sponge 3.2,0.067,0.5,0.03,CAD volume x density,True
@@ -51,11 +51,11 @@ BP-16,fan-board-screws,,puck,puck,real,BOUGHT,"18-8 stainless steel (McMaster-Ca
 BP-30,thermal-pad,,puck,puck,real,CUT,"gap pad 0.5, 3 W/mK class, 150 C",0.196,2.5,0.49,CAD volume x density,True
 M-G01,head-base,,puck,puck,real,MJF,"MJF PA12, black, matte",12.649,1.01,12.78,CAD volume x density,True
 M-G09,latch-bolt,,puck,puck,real,MJF,"MJF PA12, black, matte",0.29,1.01,0.29,CAD volume x density,True
-M-G02,head-cap,,puck,puck,real,MJF,"MJF PA12, black, matte",9.409,1.01,9.5,CAD volume x density,True
-M-G03,button,,puck,puck,real,FDM_TPU,"TPU 95A flexible filament, black (home FDM)",0.252,1.2,0.3,CAD volume x density,True
-M-G06,light-tray,,puck,puck,real,FDM_PETG,"PETG filament, white, opaque (home FDM)",1.899,1.27,2.41,CAD volume x density,True
-M-G08,window-segments,,puck,puck,real,FDM_PETG,"PETG filament, white, opaque (home FDM)",0.295,1.27,0.37,CAD volume x density,True
-M-G07,usb-cover,,puck,puck,real,FDM_TPU,"TPU 95A flexible filament, black (home FDM)",0.13,1.2,0.16,CAD volume x density,True
+M-G02,head-cap,,puck,puck,real,MJF,"MJF PA12, black, matte",9.399,1.01,9.49,CAD volume x density,True
+M-G03,button,,puck,puck,real,MJF_TPU,"MJF TPU 88A, dyed black",0.346,1.2,0.41,CAD volume x density,True
+M-G06,light-tray,,puck,puck,real,SLS_PA12,"SLS nylon 12 (PA 2200), natural white, as sintered (no dye, no coating)",2.839,0.93,2.64,CAD volume x density,True
+M-G08,window-segments,,puck,puck,real,SLS_PA12,"SLS nylon 12 (PA 2200), natural white, as sintered (no dye, no coating)",0.267,0.93,0.25,CAD volume x density,True
+M-G07,usb-cover,,puck,puck,real,MJF_TPU,"MJF TPU 88A, dyed black",0.141,1.2,0.17,CAD volume x density,True
 M-G05,spreader-plate,,puck,puck,real,SHEET,"5052 aluminium 0.5, laser cut, deburred; polyimide tape on top",1.122,2.7,3.03,CAD volume x density,True
 BP-56,sponge-disc,,puck,puck,real,CUT,closed-cell silicone sponge 0.8 (purchase line 24),1.492,0.3,0.45,CAD volume x density,True
 BP-57,head-silicone-ring,,puck,puck,real,CUT,solid silicone 0.5,0.235,1.15,0.27,CAD volume x density,True
@@ -87,4 +87,4 @@ M-X01,disc-guide,,lid,lid,real,FDM,"any filament (home FDM, PLA or PETG)",41.97,
 M-X08,lip-template,,lid,lid,real,FDM,"any filament (home FDM, PLA or PETG)",4.204,1.24,5.21,CAD volume x density,False
 M-X09,potting-stand,,lid,lid,real,FDM,"any filament (home FDM, PLA or PETG)",73.951,1.24,91.7,CAD volume x density,False
 M-X10,practice-block,,puck,puck,real,MJF,"MJF PA12, black, matte (print with the drum parts)",2.689,1.01,2.72,CAD volume x density,False
-M-G07,usb-cover-open,open,puck,puck,real,FDM_TPU,"TPU 95A flexible filament, black",0.141,1.2,0.17,CAD volume x density,False
+M-G07,usb-cover-open,open,puck,puck,real,MJF_TPU,"MJF TPU 88A, dyed black",0.157,1.2,0.19,CAD volume x density,False

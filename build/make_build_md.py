@@ -187,7 +187,7 @@ MATERIAL = [   # (start of R15's xometry_material, short text); the first match 
     ("Stainless Steel 304, 0.075 in", "Stainless 304, 0.075 in"), ("Stainless Steel 304", "Stainless steel 304"),
     ("Aluminum 5052-H32, 0.020 in", "Aluminum 5052-H32, 0.020 in"), ("Aluminum 5052-H32, 0.063 in", "Aluminum 5052-H32, 0.063 in"),
     ("Nylon 12 (PA 2200)", "Nylon 12 (PA 2200)"), ("Nylon 12 (PA 12)", "Nylon 12 (PA 12)"),
-    ("TPU 95A (MJF) if offered; else TPU 88A", "TPU 95A (else 88A)"),
+    ("TPU 88A (MJF); not TPU 95A", "TPU 88A (not 95A)"),
 ]
 FINISH = [
     ("Anodize Type II (MIL-A-8625 Type II, Class 1), Clear", "anodize Type II clear, no bead blast"),
@@ -223,6 +223,15 @@ def newest(folder, pn, name, ext):
     pat = re.compile(r"^P1_%s_%s_r(\d+)\.%s$" % (re.escape(pn), re.escape(name), ext))
     hits = sorted(((int(m.group(1)), f) for f in os.listdir(folder) for m in [pat.match(f)] if m))
     return os.path.join(folder, hits[-1][1]) if hits else None
+
+
+def one_solid(step):
+    """A supplier's upload takes one solid a file: the STEP text must hold exactly one solid and no closed hollow inside it."""
+    text = open(step, encoding="utf-8", errors="replace").read()
+    n, voids = text.count("MANIFOLD_SOLID_BREP("), text.count("BREP_WITH_VOIDS(")
+    if n != 1 or voids:
+        die("%s holds %d solids and %d solids with a closed hollow: a part file for upload must hold exactly one plain solid "
+            "(run proto/cad/p1/export.py; several identical pieces: give the module a part_frame entry)" % (rel(step), n, voids))
 
 
 def qty_one(pn, qty):
@@ -285,6 +294,7 @@ def section_custom():
         step = newest(STEP_DIR, pn, name, "step")
         if not step:
             die("no STEP file for %s %s in %s" % (pn, name, rel(STEP_DIR)))
+        one_solid(step)
         cell = [link(os.path.basename(step), step)]
         zip_files.append((folder + "/" + os.path.basename(step), step))
         dxf = newest(DWG_DIR, pn, name, "dxf")

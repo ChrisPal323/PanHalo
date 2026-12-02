@@ -79,7 +79,7 @@ PROCESS = {
                         "brief 10.54 rule: no wall, rib, web or sheet under 0.8; holes 1.0 or more by the brief, 1.5 by the supplier's guidance; gaps 0.5 or more. "
                         "Supplier's guidance (search results): wall 0.7 (PA 12), 0.6 if supported; smallest feature 0.5, 0.75 recommended; build envelope (est.)",
                         "brief 10.54 item 2; proto/docs/r4/HANDOVER_small_parts.md (sources)"),
-    "MJF_TPU": Process("MJF_TPU", "Multi Jet Fusion TPU 88A (95A if offered), dyed black (button M-G03, USB cover M-G07)",
+    "MJF_TPU": Process("MJF_TPU", "Multi Jet Fusion TPU 88A, dyed black (button M-G03, USB cover M-G07); not 95A (brief 10.58 item 4)",
                        0.8, 1.0, 0.3, "+-0.3 % with +-0.3 mm at the least (R15 X3-5)", 0.3, 0.3, 0.5, (356.0, 279.0, 330.0),
                        "brief 10.54 rule: walls 0.8 or more; a small lip or bead 0.6 or more; tolerance +-0.3. Smallest feature 0.51, 1.02 recommended (R15 X3-6). "
                        "TPU 88A tensile modulus 85 MPa (BASF Ultrasint TPU01 data sheet, typical)", "brief 10.54 item 2; R15 X3-2, X3-5, X3-6, X3-10"),

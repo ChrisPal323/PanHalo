@@ -1,4 +1,4 @@
-Read-back of every single-part STEP in out/step/ (OCCT STEP reader, BRepCheck_Analyzer on every solid), 2026-12-01 07:33
+Read-back of every single-part STEP in out/step/ (OCCT STEP reader, BRepCheck_Analyzer on every solid), 2026-12-02 03:17
 file                                                              solids  valid   volume model    volume read  check
 P1_M-D01_glass-dome_r2.step                                            1      1     211194.335     211194.335  ok
 P1_M-D02_seat-ring_r4.step                                             1      1      68572.175      68571.898  ok
@@ -31,11 +31,11 @@ P1_M-F01_inlet-guard_r2.step                                           1      1 
 P1_M-F02_pilot-sleeve_r4.step                                          1      1       2481.286       2481.286  ok
 P1_BP-57_guard-ring_r2.step                                            1      1         75.111         75.111  ok
 P1_BP-72_ball-plungers_r4.step                                         3      3        334.044        334.044  ok
-P1_M-F04_plunger-plugs_r4.step                                         3      3         99.838         99.838  ok
+P1_M-F04_plunger-plugs_r4.step                                         1      1         33.279         33.279  ok
 P1_M-S01_column-sleeve_r4.step                                         1      1         54.554         54.554  ok
 P1_BP-16_column-screws_r4.step                                         4      4        398.135        398.135  ok
-P1_M-F05_screw-caps_r4.step                                            4      4        140.067        140.067  ok
-P1_M-T01_drum-top_r4.step                                              1      1      28912.535      28912.491  ok
+P1_M-F05_screw-caps_r4.step                                            1      1         35.017         35.017  ok
+P1_M-T01_drum-top_r4.step                                              1      1      28970.015      28970.015  ok
 P1_BP-70_column-inserts_r4.step                                        4      4        202.763        202.763  ok
 P1_BP-70_collar-inserts_r4.step                                        4      4        202.763        202.763  ok
 P1_BP-42_pilaster-pads_r2.step                                         4      4         66.630         66.630  ok
@@ -52,11 +52,11 @@ P1_BP-16_fan-board-screws_r4.step                                      6      6 
 P1_BP-30_thermal-pad_r2.step                                           1      1        195.730        195.730  ok
 P1_M-G01_head-base_r4.step                                             1      1      12649.252      12649.252  ok
 P1_M-G09_latch-bolt_r4.step                                            1      1        289.836        289.836  ok
-P1_M-G02_head-cap_r4.step                                              1      1       9408.919       9408.932  ok
-P1_M-G03_button_r4.step                                                1      1        252.164        252.164  ok
-P1_M-G06_light-tray_r4.step                                            1      1       1898.951       1898.951  ok
-P1_M-G08_window-segments_r4.step                                       1      1         98.392         98.392  ok
-P1_M-G07_usb-cover_r4.step                                             1      1        129.971        129.971  ok
+P1_M-G02_head-cap_r4.step                                              1      1       9399.457       9399.458  ok
+P1_M-G03_button_r4.step                                                1      1        345.537        345.537  ok
+P1_M-G06_light-tray_r4.step                                            1      1       2839.216       2839.216  ok
+P1_M-G08_window-segments_r4.step                                       1      1         88.963         88.963  ok
+P1_M-G07_usb-cover_r4.step                                             1      1        141.193        141.193  ok
 P1_M-G05_spreader-plate_r4.step                                        1      1       1121.799       1121.799  ok
 P1_BP-56_sponge-disc_r4.step                                           2      2       1492.015       1492.015  ok
 P1_BP-57_head-silicone-ring_r4.step                                    2      2        234.671        234.671  ok
@@ -88,6 +88,6 @@ P1_M-X01_disc-guide_r4.step                                            1      1 
 P1_M-X08_lip-template_r4.step                                          1      1       4204.040       4204.040  ok
 P1_M-X09_potting-stand_r4.step                                         1      1      73950.578      73950.578  ok
 P1_M-X10_practice-block_r4.step                                        1      1       2689.143       2689.143  ok
-P1_M-G07_usb-cover-open_open_r4.step                                   1      1        140.505        140.505  ok
+P1_M-G07_usb-cover-open_open_r4.step                                   1      1        157.082        157.082  ok
 
 89 files read; 89 ok; problems: 0

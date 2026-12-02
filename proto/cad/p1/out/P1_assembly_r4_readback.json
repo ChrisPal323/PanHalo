@@ -1,6 +1,6 @@
 {
  "file": "P1_assembly_r4.step",
- "size_mb": 70.3,
+ "size_mb": 71.3,
  "roots": [
   "PanHalo P1 lid"
  ],
@@ -583,7 +583,7 @@
     1.0
    ],
    "solids": 1,
-   "volume": 28912.491,
+   "volume": 28970.015,
    "pn": "M-T01",
    "material": "MJF PA12, black, matte",
    "ok": true
@@ -855,7 +855,7 @@
     1.0
    ],
    "solids": 1,
-   "volume": 9408.932,
+   "volume": 9399.458,
    "pn": "M-G02",
    "material": "MJF PA12, black, matte",
    "ok": true
@@ -871,9 +871,9 @@
     1.0
    ],
    "solids": 1,
-   "volume": 252.164,
+   "volume": 345.537,
    "pn": "M-G03",
-   "material": "TPU 95A flexible filament, black (home FDM)",
+   "material": "MJF TPU 88A (95A if offered), dyed black",
    "ok": true
   },
   {
@@ -887,9 +887,9 @@
     1.0
    ],
    "solids": 1,
-   "volume": 1898.951,
+   "volume": 2839.216,
    "pn": "M-G06",
-   "material": "PETG filament, white, opaque (home FDM)",
+   "material": "SLS nylon 12 (PA 2200), natural white, as sintered (no dye, no coating)",
    "ok": true
   },
   {
@@ -903,9 +903,9 @@
     1.0
    ],
    "solids": 3,
-   "volume": 295.177,
+   "volume": 266.888,
    "pn": "M-G08",
-   "material": "PETG filament, white, opaque (home FDM)",
+   "material": "SLS nylon 12 (PA 2200), natural white, as sintered (no dye, no coating)",
    "ok": true
   },
   {
@@ -919,9 +919,9 @@
     1.0
    ],
    "solids": 1,
-   "volume": 129.971,
+   "volume": 141.193,
    "pn": "M-G07",
-   "material": "TPU 95A flexible filament, black (home FDM)",
+   "material": "MJF TPU 88A (95A if offered), dyed black",
    "ok": true
   },
   {
@@ -4062,5 +4062,5 @@
   }
  ],
  "problems": [],
- "read_s": 20.8
+ "read_s": 16.4
 }

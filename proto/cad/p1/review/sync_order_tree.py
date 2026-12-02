@@ -48,7 +48,7 @@ def folder_of(service):
         return "PCBWay_sheet_metal"
     if str(service).startswith("home print"):
         return "home_print"
-    if service == order.PRINT3D:
+    if str(service).startswith(order.PRINT3D):       # also "PCBWay 3D printing (brief 10.54: outsourced)": the four small head parts
         return "PCBWay_3D_printing"
     raise ValueError("no folder for service %r" % service)
 

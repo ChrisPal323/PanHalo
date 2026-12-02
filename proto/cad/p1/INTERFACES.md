@@ -237,7 +237,7 @@ are those of `review/AUDIT_looks.md` (L-n) and `review/AUDIT_geometry.md` (G-n).
   reference plug overmould of 12.35 x 6.5 (recalled, NOT re-read: UNCONFIRMED; a web search on 29 Nov found no copy of the
   spec): 0.5 a side nominal, 0.2 a side with the opening printed 0.3 small. The base's face plate, cheeks and web put black nylon round the
   socket's face so that only black shows in the open port (picture P15).
-- **M-G07 USB cover** (new, TPU 95A black, home FDM or JLC3DP FDM): stopper flush in the opening (0.1 under the cylinder r 40,
+- **M-G07 USB cover** (ordered: MJF TPU 88A, dyed black; brief 10.54 item 2, 10.58 item 4): stopper flush in the opening (0.1 under the cylinder r 40,
   never proud), printed 0.1 larger a side so its own grip keeps it shut; fingernail scallop 6 x 1 x 0.8 in its lower edge; strap
   4 x 0.45 x 11 to a toggle bar 16 x 2 x 1.2 behind the wall under the opening (tethered). Open: it hangs on the strap outside
   the head below the port; a plug of the largest overmould then goes into the socket with 0 overlap (the 0.45 strap lies under

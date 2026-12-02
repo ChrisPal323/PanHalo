@@ -284,7 +284,7 @@
    "half": "upper lid",
    "pn": "M-T01",
    "name": "drum-top",
-   "g": 29.2,
+   "g": 29.26,
    "definition_g": null,
    "basis": "model"
   },
@@ -420,7 +420,7 @@
    "half": "upper lid",
    "pn": "M-G02",
    "name": "head-cap",
-   "g": 9.5,
+   "g": 9.49,
    "definition_g": null,
    "basis": "model"
   },
@@ -428,7 +428,7 @@
    "half": "upper lid",
    "pn": "M-G03",
    "name": "button",
-   "g": 0.3,
+   "g": 0.41,
    "definition_g": null,
    "basis": "model"
   },
@@ -436,7 +436,7 @@
    "half": "upper lid",
    "pn": "M-G06",
    "name": "light-tray",
-   "g": 2.41,
+   "g": 2.64,
    "definition_g": null,
    "basis": "model"
   },
@@ -444,7 +444,7 @@
    "half": "upper lid",
    "pn": "M-G08",
    "name": "window-segments",
-   "g": 0.37,
+   "g": 0.25,
    "definition_g": null,
    "basis": "model"
   },
@@ -452,7 +452,7 @@
    "half": "upper lid",
    "pn": "M-G07",
    "name": "usb-cover",
-   "g": 0.16,
+   "g": 0.17,
    "definition_g": null,
    "basis": "model"
   },
@@ -601,8 +601,8 @@
    "basis": "estimate (not drawn)"
   }
  ],
- "total_g": 1456.14,
- "total_g_glass_4mm": 1627.154526068001,
+ "total_g": 1456.42,
+ "total_g_glass_4mm": 1627.4345260680009,
  "accepted_g": 1420.0,
  "note": "D-13: about 1.42 kg accepted for P1 with 3.0 mm glass; the 1,300 g target stays the product's"
 }
