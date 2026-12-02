@@ -72,10 +72,10 @@
   ],
   "volume_cm3": 21.47,
   "supports": 1,
-  "support_cm3": 7.93,
+  "support_cm3": 8.3,
   "replaces": [],
   "differs": "Proof piece, not part of the lid (lead's ruling 8): the dome cut to a 30 deg slice (15 to 45 deg) from the foot to the hole, with its share of the web, so that the stair, the web and its removal are seen before the long print.",
-  "remove": "Lift the slice off the bed, grip the web's tab with flat pliers and pull the web out (rings, sheets and walls together); a ring that stays comes out alone with the pliers. Do not lever on the land round the hole.",
+  "remove": "Lift the slice off the bed and turn it over. Grip the web's tab with flat pliers, twist the web a little along the ring to break it free, then pull it straight out along the dome's axis (rings, ribs, sheets and walls together; do not rock it outward or inward). A ring that stays comes out alone with the pliers. Do not lever on the land round the hole.",
   "settings": {
    "brim": 5
   },
@@ -83,16 +83,16 @@
   "notes": "Print this FIRST, before the dome. Pass: the web comes out by hand and pliers without force on the dome; the underside over the web is clean enough (no web left on the land round the hole); the stair's edges (r 78.5 to 104) are not curled up by more than about 0.3 mm (est.). Then print the dome with the same settings. Not part of the lid: do not assemble it.",
   "ok": true,
   "faults": [],
-  "minutes": 169,
-  "filament_g": 33.92,
-  "slicer_support_mm": 21499.3,
-  "bridge_line_max": 0.0,
-  "on_bed_mm2": 764.4,
-  "worst_bridge": 3.81,
-  "worst_ledge": 0.51,
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
+  "on_bed_mm2": 764.5,
+  "worst_bridge": 0.28,
+  "worst_ledge": 0.6,
   "on_gap_mm2": 241.0,
-  "thin_mm2": 11.54,
-  "fused_mm2": 153.14,
+  "thin_mm2": 11.69,
+  "fused_mm2": 165.37,
   "bodies": 2
  },
  {
@@ -136,7 +136,7 @@
     "rim: from below through M-D02 into the bosses of M-D05 (BP-17, as BUILD.md)"
    ]
   ],
-  "notes": "Brim 5 mm on the bed face (thin 2.0 plate, 304 across: its edge lifts without one); trim the brim off the seen edge with a knife.",
+  "notes": "Brim 5 mm on the bed face (thin 2.0 plate, 304 across: its edge lifts without one); trim the brim off the seen edge with a knife. The 12 rim screws (M3 x 8 flat head) cut their own thread in the top ring's bosses, once: turn each in until the head sits and the screw stops turning easily, then stop. Next day: if one has gone slack, turn it until its head sits again, then stop (ruling 74).",
   "ok": true,
   "faults": [],
   "minutes": 149,
@@ -188,7 +188,7 @@
     "rim: from below through M-D02 into the bosses of M-D05 (BP-17, as BUILD.md)"
    ]
   ],
-  "notes": "No brim: 37,000 mm2 on the bed (est. enough); clean the bed with alcohol and let the part cool on the bed before taking it off.",
+  "notes": "No brim: 37,000 mm2 on the bed (est. enough); clean the bed with alcohol and let the part cool on the bed before taking it off. The 12 rim screws (M3 x 8 flat head) cut their own thread in the top ring's bosses, once: turn each in until the head sits and the screw stops turning easily, then stop. Next day: if one has gone slack, turn it until its head sits again, then stop (ruling 74).",
   "ok": true,
   "faults": [],
   "minutes": 574,
@@ -240,7 +240,7 @@
     "rim: from below through M-D02 into the bosses of M-D05 (BP-17, as BUILD.md)"
    ]
   ],
-  "notes": "Alternative file: print only one of the two seat rings. For a 320 mm bed with no margin (318 across); the pan's rim must be 318 mm across or less to sit on it (the full ring takes pans up to 326 mm, as r4's pan seal).",
+  "notes": "Alternative file: print only one of the two seat rings. For a 320 mm bed with no margin (318 across); the pan's rim must be 318 mm across or less to sit on it (the full ring takes pans up to 326 mm, as r4's pan seal). The 12 rim screws (M3 x 8 flat head) cut their own thread in the top ring's bosses, once: turn each in until the head sits and the screw stops turning easily, then stop. Next day: if one has gone slack, turn it until its head sits again, then stop (ruling 74).",
   "ok": true,
   "faults": [],
   "minutes": 516,
