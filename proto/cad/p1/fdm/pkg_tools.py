@@ -577,7 +577,7 @@ def key_rows(key, nut):
     dome = _brep("M-D01_dome")
     if dome is not None:
         dd = min_distance(key, dome)
-        _row(rows, "KEY-04", "key (ring and 50 deg tongue) to the printed dome M-D01", dd, ">= 1.0", dd >= 1.0)
+        _row(rows, "KEY-04", "key (ring and 50 deg tongue) to the printed dome M-D01 (PLA tool on PLA dome: free class)", dd, ">= 0.30", dd >= 0.30)
     else:
         rows.append("KEY-04: fdm/out/brep/M-D01_dome.brep missing: not run")
     worst = 0.0
