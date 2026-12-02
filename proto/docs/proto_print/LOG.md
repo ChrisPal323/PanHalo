@@ -77,3 +77,6 @@
 - 13:37 P-tools correct: M-X20 fit test cut to 63 min on one plate (was 89; flange 1.2, bore r 11, pin 4.5, ring wall 2.5, plate 1.2, low bosses), pass under insert holes, lug root R1.0 now real (FIT-14); M-X10 two rim boss copies (ruling 44); next: full run with slicer, hand-over
 - 13:57 P-cart check: CHECK_cart.md written (2 blocker, 5 major, 5 minor); package reproduced 0 FAILED byte-identical; ring rises into the dome on the bayonet path; FINISHED
 - 13:57 P-cart check: FINISHED
+- 13:57 P-cart correct: started, reading CHECK_cart.md and LEAD_NOTES.md
+- 13:58 P-top model: hat ok; wheel bay webs and drum top web (stair under the seam roof, ring fins at edges) corrected after printcheck runs; full run with the slicer and check rows started
+- 13:59 P-hubnut follow-up: started; reading definition, lead notes, hand-over

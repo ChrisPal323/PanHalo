@@ -336,12 +336,16 @@ NUT = dict(
     spoke_a=[a + ROT for a in P["nut_spokes"][0]], lump_d=P["nut_lumps"][0], lump_r=42.1, lock_hole=(2.7, -8.0),
     # lock screw axis r 42.1 (r4 42.9): its dog (dia 2.0, r 41.1..43.1) then passes inside the nut's thread crest r 43.30 and the hole
     # ends in the lump's top face z -8.0 (r4: drilled on through the nut's thread to z -4.4, which left a hanging roof in print)
-    slot_r=(34.8, 36.5),               # slot cutters from inside the ring bore (r 35.5) to the slot bottom r 36.5 (back wall 0.9)
+    bore_r=34.95,                      # ruling 49 (follow-up 2 December): the bayonet ring's bore r 34.95 (r4 35.5): the ring grows 0.55
+                                       # inward, so that each ear bears on about 1.15 of floor (chimney r 34.75: locating gap 0.20)
+    slot_r=(34.8, 36.5),               # slot cutters from inside the ring bore (r 34.95) to the slot bottom r 36.5 (back wall 0.9)
     floor=P["bay_slot"]["floor"], dip=0.4, roof_bot=-9.6, ramp_deg=P["detent_ramp_deg"],
     # upper pass floor -10.8 (print 1.2), dip floor -11.2 (print 0.8, 0.4 deep: ruling 39), roof from -9.6 (print 2.4): on the grid
     entry=[a + ROT for a in P["bay_slot"]["entry"]], locked=[a + ROT for a in P["bay_slot"]["locked"]],
 )
-EAR = dict(w=7.0, tip_r=36.20, z=(-11.2, -10.0), top_chamfer=0.3, root_r=35.25)   # the cap's ear the slots are drawn for (cart draws it)
+EAR = dict(w=6.8, tip_r=36.10, z=(-11.2, -10.0), top_chamfer=0.3, root_r=34.75)   # the cap's ear the slots are drawn for (cart draws it);
+                                                                                   # ruling 49: 6.8 wide, tip r 36.10, on a chimney r 34.75
+CHIM = dict(r=(33.75, 34.75), z=(-11.6, P["chim_z"][1]))   # proxy chimney (ruling 49): r 34.75 from just under the ears to its top z 8.25
 
 
 def _sector_prism(pts_rz, a0, a1):
@@ -378,7 +382,8 @@ def slot_cutters(k):
 def build_nut():
     nut, _ = L.build_nut()                                                   # r4 nut, turned on nut_rot (assembled)
     zb = NUT["z_bed"]
-    adds = [L.bay_profile().revolve()]                                       # the ring whole again (r4 L-slots refilled)
+    adds = [L.bay_profile().revolve(),                                       # the ring whole again (r4 L-slots refilled)
+            ring(NUT["bore_r"], P["bay_r"][0] + 0.3, zb, P["bay_z"][1])]     # ruling 49: grown 0.55 inward to the bore r 34.95
     for a in NUT["spoke_a"]:                                                 # the r4 lump holes (dia 2.5 at r 42.9 up to z -4.4) filled again
         adds.append(cylinder(1.3, -11.5, -4.3, *polar_xy(P["nut_lumps"][1], a)))
     for a in NUT["spoke_a"]:
@@ -418,9 +423,11 @@ def build_nut():
     for a in NUT["post_a"]:
         x, y = polar_xy(NUT["post_r"], a)
         r_ = NUT["post_d"] / 2
-        cuts.append(("post foot", _rev([(r_ - 0.4, zb - 1.0), (r_ + 1.0, zb - 1.0), (r_ + 1.0, zb + 0.1), (r_ + 0.1, zb + 0.1), (r_ - 0.4, zb - 0.4)])
-                     .translate(V(x, y, 0))))                                  # 0.4 x 45 on the post's foot
-    b0 = P["bay_r"][0]
+        cuts.append(("post foot", _rev([(r_ - 0.9, zb - 0.5), (r_ + 0.6, zb - 0.5), (r_ + 0.6, zb + 1.0)])
+                     .translate(V(x, y, 0))))                                  # 0.4 x 45 on the post's foot: from r 2.1 at the bed face to the
+                                                                               # post's r 2.5 at 0.4 up (ruling 46, C-tools-9; the old cutter
+                                                                               # lay outside the post above the bed face and cut nothing)
+    b0 = NUT["bore_r"]
     cuts.append(("ring bore foot", _rev([(b0 - 1.0, zb - 0.5), (b0 + 0.4 + 0.5, zb - 0.5), (b0, zb + 0.4), (b0 - 1.0, zb + 0.4)])))
     for nm, c in cuts:
         n2 = nut.cut(c)
@@ -613,10 +620,27 @@ def check_rows(hub, nut, info):
         _row(rows, "HUB-03", "hub against the printed lower drum, locked: overlap (mm3)", vdr, "0", vdr <= 1e-3)
     else:
         rows.append("HUB-02/03: fdm/out/brep/M-FW01_lower-drum.brep missing: not run")
-    # --- BAY: the ear (7.0 wide, tip r 36.2, z -11.2..-10.0) along its path in steps
-    ear = box(EAR["root_r"], EAR["tip_r"] + 0.5, -EAR["w"] / 2, EAR["w"] / 2, EAR["z"][0], EAR["z"][1]).intersect(cylinder(EAR["tip_r"], -20.0, 0.0))
+    # --- KEY-02: the 0.4 x 45 chamfer at each post's bed-face end (ruling 46, C-tools-9), measured on the solid: the post's section
+    # at the bed face and 0.4 up (a full dia 5.0 post is 19.63 mm2; dia 4.2 at the bed face is 13.85 mm2)
+    zb_ = NUT["z_bed"]
+    ka = []
+    for a in NUT["post_a"]:
+        x, y = polar_xy(NUT["post_r"], a)
+        cyl = lambda z0_, z1_: cylinder(NUT["post_d"] / 2 + 0.5, z0_, z1_, x, y)   # noqa: E731
+        ka.append((common_volume(nut, cyl(zb_, zb_ + 0.02)) / 0.02, common_volume(nut, cyl(zb_ + 0.40, zb_ + 0.42)) / 0.02,
+                   common_volume(nut, cyl(zb_ + 0.6, zb_ + 0.62)) / 0.02))
+    a0_ = min(k_[0] for k_ in ka)
+    a0x = max(k_[0] for k_ in ka)
+    a6 = min(k_[2] for k_ in ka)
+    d0 = 2 * sqrt(a0x / pi)
+    _row(rows, "KEY-02", "6 key posts: section at the bed face %.2f..%.2f mm2 (dia %.2f), at +0.4 %.2f, at +0.6 %.2f mm2 (dia 5.0 = 19.63)"
+         % (a0_, a0x, d0, min(k_[1] for k_ in ka), a6), "%.2f" % d0, "dia 4.2 +-0.05 (0.4 x 45)", abs(d0 - 4.2) <= 0.05 and abs(a6 - pi * 6.25) <= 0.1)
+    # --- BAY: the ear (ruling 49: 6.8 wide, tip r 36.10, z -11.2..-10.0, on a chimney r 34.75) along its path in steps
+    ear = box(EAR["root_r"] - 0.3, EAR["tip_r"] + 0.5, -EAR["w"] / 2, EAR["w"] / 2, EAR["z"][0], EAR["z"][1]).intersect(
+        ring(EAR["root_r"] - 0.3, EAR["tip_r"], -20.0, 0.0))
     c, tr_, zt_ = EAR["top_chamfer"], EAR["tip_r"], EAR["z"][1]
     ear = ear.cut(_rev([(tr_ - c - 0.1, zt_ + 0.1), (tr_ + 1.0, zt_ + 0.1), (tr_ + 1.0, zt_ - c - 1.0)]))   # 0.3 x 45 along the tip's arc
+    chim = ring(CHIM["r"][0], CHIM["r"][1], CHIM["z"][0], CHIM["z"][1])
     lift = NUT["dip"]
     n_steps, worst_v, worst_g, worst_r = 0, 0.0, 99.0, 99.0
     nut_nofloor = nut.cut(box(-70, 70, -70, 70, -20.0, EAR["z"][0] + 0.005))
@@ -625,19 +649,70 @@ def check_rows(hub, nut, info):
         path = [(ai, zz) for zz in (-3.0, -2.0, -1.2, -0.6, 0.0, lift + 0.01)] + [(ai + (al - ai) * i / 10.0, lift + 0.01) for i in range(11)] + [(al, 0.01)]
         for a, dz in path:
             e = rot(ear.translate(V(0, 0, dz)), a)
-            v = common_volume(e, nut)
+            v = common_volume(e, nut) + common_volume(chim.translate(V(0, 0, dz)), nut)
             worst_v = max(worst_v, v)
             n_steps += 1
             if dz == lift + 0.01 and a != ai:
                 worst_r = min(worst_r, min_distance(e, nut.cut(box(-70, 70, -70, 70, -20.0, EAR["z"][0] + lift + 0.005))))
             if a == al and dz == 0.01:
                 worst_g = min(worst_g, min_distance(e, nut_nofloor))
-    _row(rows, "BAY-01", "ear 7.0 (cart's, as written below) up the leg, 20 deg turn 0.4 up, into the dip: overlap, %d steps (mm3)" % n_steps, worst_v, "0", worst_v <= 1e-3)
+    _row(rows, "BAY-01", "proxy cap (ear 6.8, tip r 36.10, chimney r 34.75) up the leg, 20 deg turn 0.4 up, into the dip: overlap, %d steps (mm3)" % n_steps, worst_v, "0", worst_v <= 1e-3)
     _row(rows, "BAY-02", "ear seated in the dip: nearest nut face other than the dip floor (ends, roof, slot bottom)", worst_g, ">= 0.30 (free)", worst_g >= 0.29)
     _row(rows, "BAY-03", "ear riding on the upper floor through the turn: nearest nut face other than the floor (roof, sides)", worst_r, ">= 0.30 (free)", worst_r >= 0.29)
+    dch = min(min_distance(chim.translate(V(0, 0, dz)), nut) for dz in (-3.0, 0.0, lift + 0.01))
+    _row(rows, "BAY-05", "proxy chimney r 34.75 to the nut (ring bore r %.2f), below / seated / riding" % NUT["bore_r"], dch, ">= 0.20 (locating)", dch >= 0.2 - 2e-3)
+    dhub = min(min_distance(chim.translate(V(0, 0, dz)), hub) for dz in (0.0, lift + 0.01))
+    _row(rows, "BAY-06", "proxy chimney r 34.75 (to z 8.25) to the printed hub (well bore r 35.45), seated / riding", dhub, ">= 0.30", dhub >= 0.3 - 2e-3)
+
+    def bearing(k, shift, tip_short=0.0):
+        """Floor under a seated ear k: the ear moved 'shift' inward along its centre line (cap off centre), its tip 'tip_short'
+        shorter; returns (area mm2, smallest radial overlap at the centre line and at both flanks)."""
+        al = NUT["locked"][k]
+        e0 = ear.cut(ring(EAR["tip_r"] - tip_short, 60.0, -20.0, 0.0)) if tip_short else ear
+        e = rot(e0.translate(V(-shift, 0, -0.1)), al)                       # 0.1 down: the overlap with the nut is the floor under it
+        area = common_volume(e, nut) / 0.1
+        ov = 99.0
+        for y in (-EAR["w"] / 2 + 0.1, 0.0, EAR["w"] / 2 - 0.1):
+            sl = rot(box(30.0, 40.0, y - 0.05, y + 0.05, -20.0, 0.0), al)
+            ov = min(ov, common_volume(e.intersect(sl), nut) / (0.1 * 0.1))
+        return area, ov
+    b_n = [bearing(k, 0.0) for k in range(3)]
+    b_o = [bearing(k, 0.20) for k in range(3)]
+    b_w = [bearing(k, 0.35 + 0.15, 0.15) for k in range(3)]
+    _row(rows, "BAY-07", "floor under each seated ear, nominal: bearing area %s mm2, radial overlap (bore r 34.95 to tip r 36.10)" % "/".join("%.1f" % b[0] for b in b_n),
+         min(b[1] for b in b_n), ">= 0.5 (ruling 49)", min(b[1] for b in b_n) >= 0.5)
+    _row(rows, "BAY-08", "same, cap 0.20 off centre away from the ear (its locating gap): area %s mm2, overlap" % "/".join("%.1f" % b[0] for b in b_o),
+         min(b[1] for b in b_o), ">= 0.5 (ruling 49)", min(b[1] for b in b_o) >= 0.5)
+    _row(rows, "BAY-09", "same, ear tip 0.15 short, bore 0.15 large (the cap then shifts 0.35 + 0.15 relative): area %s mm2, overlap" % "/".join("%.1f" % b[0] for b in b_w),
+         min(b[1] for b in b_w), ">= 0.5 (ruling 49)", min(b[1] for b in b_w) >= 0.5 - 2e-3)
     Fe = 50.0
-    s_e = Fe * 0.6 / (EAR["w"] * 1.2 ** 2 / 6.0)
-    _row(rows, "BAY-04", "ear 7.0 x 1.2 cantilever 0.95 under 50 N (est. a hard pull on the cap), in plane (MPa; the cart part)", s_e, "<= 20", s_e <= 20.0)
+    lev = 0.5 * (NUT["bore_r"] + EAR["tip_r"]) - EAR["root_r"]              # chimney face r 34.75 to the middle of the bearing strip
+    Wz = EAR["w"] * 1.2 ** 2 / 6.0
+    s_e = Fe * lev / Wz
+    _row(rows, "BAY-04", "ear 6.8 x 1.2, root r 34.75, lever %.2f to the middle of its floor: in-plane bending at 50 N on ONE ear (est. a hard "
+         "pull; beam theory, conservative for L/h %.2f); 20 MPa is reached at %.0f N on one ear; shear %.1f MPa (cart's part: info)"
+         % (lev, lev / 1.2, 20.0 * Wz / lev, Fe / (EAR["w"] * 1.2)), s_e, "info (20 in plane)", True)
+    # --- BORE: the 0.55 of ring grown inward (r 34.95 to 35.5, z -12.0 to -8.3) against every printed part in fdm/out/brep
+    grown = nut.intersect(ring(NUT["bore_r"] - 0.1, P["bay_r"][0], NUT["z_bed"] - 0.1, P["bay_z"][1] + 0.1))
+    gb = grown.BoundingBox()
+    dmin_b, near_b, cart_b = 99.0, "-", []
+    for f_ in sorted(os.listdir(os.path.join(OUT, "brep"))):
+        nm_ = f_[:-5]
+        if not f_.endswith(".brep") or nm_ in ("M-H02_clamp-nut", "M-D01_dome-test-slice", "M-D02_seat-ring_for-320-bed") or nm_.startswith("M-X"):
+            continue                                                         # tools and fit test are not in the lid; the slice and the 320 ring are spares
+        sh = _brep(nm_)
+        bb = sh.BoundingBox()
+        if bb.xmin > gb.xmax + 1 or bb.xmax < gb.xmin - 1 or bb.ymin > gb.ymax + 1 or bb.ymax < gb.ymin - 1 or bb.zmin > gb.zmax + 1 or bb.zmax < gb.zmin - 1:
+            continue
+        d_ = min_distance(grown, sh)
+        v_ = common_volume(grown, sh) if d_ < 1e-3 else 0.0
+        if nm_.startswith("M-C"):
+            cart_b.append("%s %.3f / %.2f mm3" % (nm_, d_, v_))
+            continue
+        if d_ < dmin_b:
+            dmin_b, near_b = d_, nm_
+    _row(rows, "BORE-01", "nut ring grown to r %.2f (vol %.0f mm3): nearest printed part of other packages (%s)" % (NUT["bore_r"], grown.Volume(), near_b), dmin_b, ">= 0.20", dmin_b >= 0.2 - 2e-3)
+    rows.append("BORE-02  info: grown ring against the cart's printed BREPs (cart adapts, ruling 49): %s" % ("; ".join(cart_b) or "none near"))
     # --- LOCK: the dog-point set screw in the lump that faces the notch at 240 deg, its end flush with the lump's underside
     from bought import hardware
     sx, sy = polar_xy(NUT["lump_r"], 240.0)

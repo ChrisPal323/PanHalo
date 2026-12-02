@@ -251,9 +251,10 @@ def part_wheel():
     seat = tz - c["floor"][1]                           # bell seat in print (9.2)
     rec = tz - RECESS_Z                                 # recess ceiling in print (9.6)
     env = cylinder(c["r_in"] - 0.3, 0.0, seat - 0.2).fuse(cylinder(c["recess"][0] / 2 - 0.3, 0.0, rec - 0.2))
-    web = grid_web(env, 2.5, 1.5, (-14, 14), (-14, 14))
+    web = grid_web(env, 2.5, 1.5, (-14, 14), (-14, 14), plain=cylinder(6.5, -5.0, 40.0))
     bar = box(-9.0, 9.0, -0.6, 0.6, 0.0, 3.0).intersect(env)
-    web = web.fuse(bar)
+    rr = c["recess"][0] / 2
+    web = fuse_all(web, [bar, ring(rr + 0.3, rr + 0.8, 0.0, seat - 0.2), ring(rr - 0.8, rr - 0.3, 0.0, rec - 0.2)])   # whole ring fins at the recess edge
     sups = solids_of(web)
     sups += bay_webs(tz)
     return FdmPart("M-FW02", "fan-wheel", 1, body, pb, ops, supports=sups, replaces=["M-FW02", "M-FW03", "M-FW05"],
@@ -366,10 +367,12 @@ def part_top():
         reg = sector(0, 70, -1, 30, a0 + 15.0, 360.0 / SECTORS - 2 * math.degrees(0.2 / 30.0))   # gap 0.4 at r 30 between pieces
         envk = env.intersect(reg)
         bb = envk.BoundingBox()
-        plain = fuse_all(ring(P["seam_floor_r"] - 0.3, 70.0, -2.0, 40.0), [ring(0.0, r_in + 1.5, -2.0, 40.0)])
+        colx = [polar_xy(c["r"], a) for a in c["angles"]]
+        plain = fuse_all(ring(P["seam_floor_r"] - 0.3, 70.0, -2.0, 40.0), [ring(0.0, r_in + 1.5, -2.0, 40.0)] + [cylinder(c["head_d"] / 2 + 2.0, -2.0, 40.0, x, y) for x, y in colx])
         piece = grid_web(envk, 2.5, 2.5, (bb.xmin - 1.3, bb.xmax + 1.3), (bb.ymin - 1.3, bb.ymax + 1.3), plain=plain)
         wedge = envk.intersect(ring(P["seam_floor_r"] + 0.25, 70.0, -2.0, 40.0))   # under the 30 deg seam roof: a solid stair (fins alone leave each layer's strip free between them)
-        piece = fuse_all(piece, [wedge, envk.intersect(ring(r_in, r_in + 0.5, -2.0, 40.0))])   # a whole ring fin under the opening's edge (no free edge)
+        cring = [envk.intersect(ring(c["head_d"] / 2 + 0.3, c["head_d"] / 2 + 0.8, -2.0, 40.0).translate(V(x, y, 0))) for x, y in colx]   # whole ring fin round each column
+        piece = fuse_all(piece, [wedge, envk.intersect(ring(r_in, r_in + 0.5, -2.0, 40.0))] + [x for x in cring if x.Volume() > 0.01])   # a whole ring fin under the opening's edge (no free edge)
         edges = []
         for s_ in (-1, 1):                                               # an edge fin along each cut, just inside it, so the cut is no corridor
             aa = a0 + 15.0 + s_ * (180.0 / SECTORS)

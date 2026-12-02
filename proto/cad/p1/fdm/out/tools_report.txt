@@ -1,22 +1,36 @@
-M-X20a_fit-test-bolt         ok      x1   43.3 x  38.0 x  14.1    4.17 cm3  supports 0 (0.00 cm3)  bed   848 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.0  print 22 min, 5.03 g, slicer support wish 0 mm, longest bridge line 0.0 mm
-M-X20b_fit-test-ring         ok      x1   49.0 x  36.0 x   6.4    2.38 cm3  supports 0 (0.00 cm3)  bed   413 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   2.2  print 12 min, 2.94 g, slicer support wish 0 mm, longest bridge line 0.0 mm
-M-X20c_fit-test-plate        ok      x1   53.7 x  41.7 x   6.4    3.70 cm3  supports 0 (0.00 cm3)  bed  1435 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.4  print 29 min, 4.58 g, slicer support wish 0 mm, longest bridge line 0.0 mm
-package tools: 3 parts, 0 FAILED
+M-X10_practice-block         ok      x1   62.0 x  20.0 x  10.0   11.35 cm3  supports 0 (0.00 cm3)  bed  1144 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   3.3  print None min, None g, slicer support wish None mm, longest bridge line None mm
+package tools: 1 parts, 0 FAILED
 
 check rows of package tools (id, what is measured, value, limit, ok)
-FIT-01   ring's thread zone turned along the helix, 12 steps of one turn (30 deg, 0.25): nearest distance to the bolt's thread zone        0.350  >= 0.30 (2.6, ruling 36)     ok
-FIT-02   whole ring piece (with lug) against whole bolt piece in the same 12 steps: overlap (mm3)                    0.000  0                            ok
-FIT-03   both pieces 0.15 fat on every face (ring thread gap 0.076, root cap 15.05), seated: nearest distance        0.050  > 0 (still turns)            ok
-FIT-04   ring thread zone 6.4 mm = 2.13 turns; full form on both (0.8 countersinks) 4.8 mm = 1.60 turns (hub/nut: 2.13 / 1.60)       2.13 t  >= 2 turns of zone           ok
-FIT-05   bolt crest r 15.00 to ring root r 15.35 (cut flat as the nut's)                                             0.350  >= 0.30                      ok
-FIT-06   pin dia 20.0 in the dia 20.4 hole (locating class), 4.0 engaged (bosses 4.0): radial gap measured (overlap 0.000 mm3)        0.200  0.20 +-0.01                  ok
-FIT-07   pin dia 20.0 in the dia 20.6 hole (free class), 4.0 engaged (bosses 4.0): radial gap measured (overlap 0.000 mm3)        0.300  0.30 +-0.01                  ok
-FIT-08   lug thickness 3.00 (measured) in the slot 3.60 wide (measured at mid-height): gap a side                    0.300  0.30 (free)                  ok
-FIT-09   lug width 10.00 in the slot's length 10.60: gap at each end                                                 0.300  >= 0.30                      ok
-FIT-10   ins_m3 hole in the plate: dia 4.10, depth 5.80 (blind), thinnest wall 1.95 (min 1.60)                       4.100  4.10 / depth 5.8             ok
-FIT-11   ins_m2 hole in the plate: dia 3.30, depth 4.00 (blind), thinnest wall 1.85 (min 1.60)                       3.300  3.30 / depth 4.0             ok
-FIT-12   self_m3 hole in the plate: dia 2.70, depth 6.00 (through), thinnest wall 2.05 (min 1.35)                    2.700  2.70 / depth >= 6.0          ok
-FIT-13   self_m2 hole in the plate: dia 1.75, depth 5.00 (through), thinnest wall 1.93 (min 1.35)                    1.750  1.75 / depth >= 5.0          ok
-FIT-14   R1.0 rounds where the lug meets the ring (two inside corners; the check found it might be dropped silently)            0  2                            FAILED
-fit test rows: 204 s
-check rows: 1 FAILED
+BLK-01d  M3 insert hole at (-14.0, 4.5): diameter measured at mid-depth (definition 2.6: 4.10)                       4.100  4.10 +-0.02                  ok
+BLK-01h  M3 insert hole at (-14.0, 4.5): depth from the top face (blind)                                             5.800  5.8                          ok
+BLK-01w  M3 insert hole at (-14.0, 4.5): thinnest wall round it in plan                                              3.450  >= 1.60                      ok
+BLK-01d  M3 insert hole at (-5.0, 4.5): diameter measured at mid-depth (definition 2.6: 4.10)                        4.100  4.10 +-0.02                  ok
+BLK-01h  M3 insert hole at (-5.0, 4.5): depth from the top face (blind)                                              5.800  5.8                          ok
+BLK-01w  M3 insert hole at (-5.0, 4.5): thinnest wall round it in plan                                               3.450  >= 1.60                      ok
+BLK-02d  M2 insert hole at (4.0, 4.5): diameter measured at mid-depth (definition 2.6: 3.30)                         3.300  3.30 +-0.02                  ok
+BLK-02h  M2 insert hole at (4.0, 4.5): depth from the top face (blind)                                               4.000  4.0                          ok
+BLK-02w  M2 insert hole at (4.0, 4.5): thinnest wall round it in plan                                                3.850  >= 1.60                      ok
+BLK-02d  M2 insert hole at (12.5, 4.5): diameter measured at mid-depth (definition 2.6: 3.30)                        3.300  3.30 +-0.02                  ok
+BLK-02h  M2 insert hole at (12.5, 4.5): depth from the top face (blind)                                              4.000  4.0                          ok
+BLK-02w  M2 insert hole at (12.5, 4.5): thinnest wall round it in plan                                               3.850  >= 1.60                      ok
+BLK-03d  M3 self-cut hole at (-12.0, -4.5): diameter measured at mid-depth (definition 2.6: 2.70)                    2.700  2.70 +-0.02                  ok
+BLK-03h  M3 self-cut hole at (-12.0, -4.5): depth from the top face (through)                                       10.000  >= 6.0                       ok
+BLK-03w  M3 self-cut hole at (-12.0, -4.5): thinnest wall round it in plan                                           4.150  >= 1.35                      ok
+BLK-04d  M2 self-cut hole at (-2.0, -4.5): diameter measured at mid-depth (definition 2.6: 1.75)                     1.750  1.75 +-0.02                  ok
+BLK-04h  M2 self-cut hole at (-2.0, -4.5): depth from the top face (through)                                        10.000  >= 5.0                       ok
+BLK-04w  M2 self-cut hole at (-2.0, -4.5): thinnest wall round it in plan                                            4.625  >= 1.35                      ok
+BLK-05d  M4 plunger hole at (9.0, -4.5): diameter measured at mid-depth (definition 2.6: 3.60)                       3.600  3.60 +-0.02                  ok
+BLK-05h  M4 plunger hole at (9.0, -4.5): depth from the top face (through)                                          10.000  >= 9.0                       ok
+BLK-05w  M4 plunger hole at (9.0, -4.5): thinnest wall round it in plan                                              3.700  >= 1.35                      ok
+BLK-06d  rim boss copy at (24.0, 0.0): hole diameter measured 2.0 under the lead-in (ruling 7, pkg_rim HOLE_FORM: 2.80)        2.800  2.80 +-0.02                  ok
+BLK-06h  rim boss copy: blind depth from the boss end (z 7.40, 2.60 under the top face as -68.40 under -71.0; rim -68.40 to -61.80)        6.600  6.60 +-0.02                  ok
+BLK-06w  rim boss copy: wall round the hole from z 1.0 to 5.6 (the rim's boss: 1.15, RIM-P15)                        1.150  1.15 +-0.02                  ok
+BLK-06p  rim boss copy: pass 0.5 above the boss end, measured across in a section (seat ring: dia 3.50)              3.499  3.50 +-0.02                  ok
+BLK-06e  M3 x 8 flat head seated: engaged length (rim RIM-P16 5.18) / tip above the floor (rim RIM-P17 1.02)   5.20 / 1.00  5.18 / 1.02 +-0.05           ok
+BLK-07d  rim boss copy at (34.0, 0.0): hole diameter measured 2.0 under the lead-in (ruling 7, pkg_rim HOLE_FORM: 2.80)        2.800  2.80 +-0.02                  ok
+BLK-07h  rim boss copy: blind depth from the boss end (z 7.40, 2.60 under the top face as -68.40 under -71.0; rim -68.40 to -61.80)        6.600  6.60 +-0.02                  ok
+BLK-07w  rim boss copy: wall round the hole from z 1.0 to 5.6 (the rim's boss: 1.15, RIM-P15)                        1.150  1.15 +-0.02                  ok
+BLK-07p  rim boss copy: pass 0.5 above the boss end, measured across in a section (seat ring: dia 3.50)              3.499  3.50 +-0.02                  ok
+BLK-07e  M3 x 8 flat head seated: engaged length (rim RIM-P16 5.18) / tip above the floor (rim RIM-P17 1.02)   5.20 / 1.00  5.18 / 1.02 +-0.05           ok
+check rows: 0 FAILED
