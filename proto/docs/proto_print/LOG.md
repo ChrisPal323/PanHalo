@@ -1,3 +1,8 @@
 # Printed test version: log (newest line last)
 
 - 05:25 LEAD: definition, shared tools (fdm/tools.py, printcheck.py, slicecheck.py) and the lead's notes are in; packages start.
+- 05:23 P-drum model: started, reading definition and lead notes
+- 05:23 P-rim model: started, reading binding files
+- 05:23 P-head model: started, reading definition and r4 head files; next: build r4 head parts
+- 05:23 P-hubnut model: started, reading definition, lead notes and tools
+- 05:32 P-head model: M-G05 plate, M-G09 bolt, M-G08 segment, M-G06 tray modelled, printcheck 0 FAILED (slicer off); next: base M-G01
