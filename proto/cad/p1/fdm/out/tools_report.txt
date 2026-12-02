@@ -1,5 +1,10 @@
-M-X10_practice-block         ok      x1   62.0 x  20.0 x  10.0   11.35 cm3  supports 0 (0.00 cm3)  bed  1144 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   3.3  print None min, None g, slicer support wish None mm, longest bridge line None mm
-package tools: 1 parts, 0 FAILED
+M-X10_practice-block         ok      x1   62.0 x  20.0 x  10.0   11.35 cm3  supports 0 (0.00 cm3)  bed  1144 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   3.3  print 56 min, 9.03 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+M-X20a_fit-test-bolt         ok      x1   43.3 x  38.0 x  14.1    4.17 cm3  supports 0 (0.00 cm3)  bed   848 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.0  print 22 min, 5.03 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+M-X20b_fit-test-ring         ok      x1   49.0 x  36.0 x   6.4    2.38 cm3  supports 0 (0.00 cm3)  bed   413 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.0  print 12 min, 2.94 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+M-X20c_fit-test-plate        ok      x1   53.7 x  41.7 x   6.4    3.70 cm3  supports 0 (0.00 cm3)  bed  1435 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.4  print 29 min, 4.58 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+M-X06a_hub-spanner           ok      x1  140.0 x 219.9 x   6.8   63.66 cm3  supports 0 (0.00 cm3)  bed  9244 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.0  print 183 min, 43.92 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+M-X06b_nut-key               ok      x1  135.8 x 164.3 x  49.6   35.18 cm3  supports 0 (0.00 cm3)  bed  3752 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   3.0  fused   0.1  print 139 min, 30.33 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+package tools: 6 parts, 0 FAILED
 
 check rows of package tools (id, what is measured, value, limit, ok)
 BLK-01d  M3 insert hole at (-14.0, 4.5): diameter measured at mid-depth (definition 2.6: 4.10)                       4.100  4.10 +-0.02                  ok
@@ -33,4 +38,47 @@ BLK-07h  rim boss copy: blind depth from the boss end (z 7.40, 2.60 under the to
 BLK-07w  rim boss copy: wall round the hole from z 1.0 to 5.6 (the rim's boss: 1.15, RIM-P15)                        1.150  1.15 +-0.02                  ok
 BLK-07p  rim boss copy: pass 0.5 above the boss end, measured across in a section (seat ring: dia 3.50)              3.499  3.50 +-0.02                  ok
 BLK-07e  M3 x 8 flat head seated: engaged length (rim RIM-P16 5.18) / tip above the floor (rim RIM-P17 1.02)   5.20 / 1.00  5.18 / 1.02 +-0.05           ok
+FIT-01   ring's thread zone turned along the helix, 12 steps of one turn (30 deg, 0.25): nearest distance to the bolt's thread zone        0.350  >= 0.30 (2.6, ruling 36)     ok
+FIT-02   whole ring piece (with lug) against whole bolt piece in the same 12 steps: overlap (mm3)                    0.000  0                            ok
+FIT-03   both pieces 0.15 fat on every face (ring thread gap 0.076, root cap 15.05), seated: nearest distance        0.050  > 0 (still turns)            ok
+FIT-04   ring thread zone 6.4 mm = 2.13 turns; full form on both (0.8 countersinks) 4.8 mm = 1.60 turns (hub/nut: 2.13 / 1.60)       2.13 t  >= 2 turns of zone           ok
+FIT-05   bolt crest r 15.00 to ring root r 15.35 (cut flat as the nut's)                                             0.350  >= 0.30                      ok
+FIT-06   pin dia 20.0 in the dia 20.4 hole (locating class), 4.0 engaged (bosses 4.0): radial gap measured (overlap 0.000 mm3)        0.200  0.20 +-0.01                  ok
+FIT-07   pin dia 20.0 in the dia 20.6 hole (free class), 4.0 engaged (bosses 4.0): radial gap measured (overlap 0.000 mm3)        0.300  0.30 +-0.01                  ok
+FIT-08   lug thickness 3.00 (measured) in the slot 3.60 wide (measured at mid-height): gap a side                    0.300  0.30 (free)                  ok
+FIT-09   lug width 10.00 in the slot's length 10.60: gap at each end                                                 0.300  >= 0.30                      ok
+FIT-10   ins_m3 hole in the plate: dia 4.10, depth 5.80 (blind), thinnest wall 1.95 (min 1.60)                       4.100  4.10 / depth 5.8             ok
+FIT-11   ins_m2 hole in the plate: dia 3.30, depth 4.00 (blind), thinnest wall 1.85 (min 1.60)                       3.300  3.30 / depth 4.0             ok
+FIT-12   self_m3 hole in the plate: dia 2.70, depth 6.00 (through), thinnest wall 2.05 (min 1.35)                    2.700  2.70 / depth >= 6.0          ok
+FIT-13   self_m2 hole in the plate: dia 1.75, depth 5.00 (through), thinnest wall 1.93 (min 1.35)                    1.750  1.75 / depth >= 5.0          ok
+FIT-14   R1.0 rounds where the lug meets the ring (two inside corners; the check found it might be dropped silently)            2  2                            ok
+fit test rows: 193 s
+SPN-01   spanner resting on the printed hub: underside at z 1.98 (lid frame); overlap at rest / 0.05 lower (mm3: 0.000 / 1.370)        0.000  0 at rest, > 0 lower         ok
+SPN-02   spanner to the hub's blocks (tongues, lug posts, lugs) above its underside, outside r 48.6                  0.358  >= 0.20 (locating)           ok
+SPN-02r  hub's blocks from z 4 to 8 (above the flange cone): innermost radius measured (lug posts; ruling 56 moves them out to r 51.40: SPN-02 can only widen)       51.100  info                         ok
+SPN-03   spanner lowered onto the hub from 12 above in 10 steps: overlap (mm3)                                       0.000  0                            ok
+SPN-04   spanner turned on the hub until a notch flank meets a block: counter-clockwise / clockwise (deg)      0.51 / 0.51  info (r4 about 0.5 each)     ok
+SPN-05   spanner to the printed dome M-D01 (rim's BREP)                                                              1.822  >= 1.0                       ok
+SPN-06   handle 25 x 6.8 bent in the bed plane at the ring (r 70) by 5 N m pulled at r 130 (38.5 N): stress in the layers (MPa)        3.258  <= 20 (in plane)             ok
+SPN-07   band behind the key notch (23.4 deg) 10.7 x 6.8, 5 N m all on one block (91 N at r 55, lever 12.1): bending in the layers (MPa)        8.484  <= 20 (in plane)             ok
+SPN-07k  the same at the R1.0 notch corner with a stress concentration of 1.7 (est.)                                14.423  <= 20 (in plane)             ok
+SPN-08   strain there (stress / E 3300)                                                                             0.26 %  <= 1.0 % in use              ok
+SPN-09   bearing of a notch flank on one post's flank (15 mm2: plate height on the post x post depth 2.4), 91 N (MPa)        5.998  <= 20                        ok
+SPN-10   lid upside down on the spanner on the table: hub's highest point (block tops z 8.30) to the table (spanner's face z 8.78)        0.485  >= 0.30                      ok
+SPN-11   round faces in the notch corners (r 47 to 62): count, smallest radius                                   12, R1.00  12, >= R0.5 (2.3)            ok
+spanner rows: 25 s
+KEY-01   key on the printed nut's posts (top face z -10.4): overlap (mm3)                                            0.000  0                            ok
+KEY-02   post dia 5.0 in the key's hole dia 5.6: gap measured                                                        0.300  >= 0.30 (free, hubnut hand-over 5.6) ok
+KEY-03   key to the rest of the nut (roof, lip, spokes, lumps)                                                       0.372  >= 0.30                      ok
+KEY-04   key (ring and 50 deg tongue) to the printed dome M-D01 (PLA tool on PLA dome: free class)                   0.640  >= 0.30                      ok
+KEY-05   key pushed up onto the posts from 8 below in 7 steps: overlap (mm3)                                         0.000  0                            ok
+KEY-06   posts engaged in the key, key hanging (post end z -12.00 measured, highest of six, to the key's top face; chamfers included)        1.600  >= 1.5                       ok
+KEY-06p  key pressed home onto the nut (ruling 43): rise until it touches / posts engaged then                 0.37 / 1.97  info                         ok
+KEY-06c  nut's six posts: plan size at the end (z -11.98) / 0.42 up, largest / smallest of six: 0.4 x 45 foot chamfer on the solid (ruling 46)  4.26 / 5.00  <= 4.30 / 5.00               ok
+KEY-10   wall outside a post hole at the key's top face, hole's 0.4 entry chamfer included: measured 0.04 under the face (drawn 1.00)        1.120  >= 0.90 (2.3)                ok
+KEY-07   key turned on the posts until a hole meets a post: counter-clockwise / clockwise (deg)                0.31 / 0.31  info                         ok
+KEY-08   tongue 24 x 5.6, 5 N m by a hand 45 along it (r 91, 55 N), bending at its root; the tongue rises 50 deg in print: across layers (MPa)        4.593  <= 8 (across layers)         ok
+KEY-09   5 N m on 2 of the 6 posts (play), key pressed home: bearing of a post in its straight hole over 1.17 of full dia 5.0 (both chamfers off), 43 N (MPa)        7.354  <= 20                        ok
+KEY-09h  the same with the key hanging (not pressed home): 0.80 of full dia engaged (MPa)                           10.776  <= 20                        ok
+key rows: 23 s
 check rows: 0 FAILED
