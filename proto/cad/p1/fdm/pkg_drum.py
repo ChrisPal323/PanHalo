@@ -176,11 +176,12 @@ def sleeve_body():
     body = cq.Solid.revolve(w, [], 360.0, O, Z)
     zr0 = s["cone_z"] + (s["od"] - s["out_r"])
     rt = SLV_BORE_R + CRUSH
-    lead = (rt - s["od"]) / math.tan(radians(30.0))
+    lead = (rt - (SLV_BORE_R - 0.1)) / math.tan(radians(30.0))       # 30 deg lead-in over the last 0.25 of the rib (gap 0.3 + crush 0.15)
     ribs = []
+    ri = s["od"] - 0.1
     for k in range(s["ribs"]):
-        wr = cq.Wire.makePolygon([V(s["od"] - 0.1, 0, zr0 - 0.45), V(rt, 0, zr0 - 0.45 + (rt - s["od"])), V(rt, 0, s["rim_top"] - lead),
-                                  V(s["od"] - 0.1, 0, s["rim_top"])], close=True)
+        wr = cq.Wire.makePolygon([V(ri, 0, s["cone_z"] + ri - s["out_r"]), V(rt, 0, s["cone_z"] + rt - s["out_r"]), V(rt, 0, s["rim_top"] - lead),
+                                  V(SLV_BORE_R - 0.1, 0, s["rim_top"]), V(ri, 0, s["rim_top"])], close=True)
         ribs.append(cq.Solid.extrudeLinear(wr, [], V(0, 0.8, 0)).translate(V(0, -0.4, 0)).rotate(O, Z, 45.0 + 90.0 * k))
     return body.fuse(*ribs).clean()
 
