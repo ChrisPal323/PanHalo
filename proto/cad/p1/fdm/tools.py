@@ -53,7 +53,7 @@ RULES = dict(
     hole_M3_clear=3.5, hole_M2_clear=2.5,       # screw passes (vertical axis as printed)
     hole_M3_form=2.7, hole_M2_form=1.75, hole_M4_form=3.6,   # the screw cuts its own thread in PLA; depth 6 / 5 / 6 or more
     insert_M3=(4.1, 5.8), insert_M2=(3.3, 4.0),  # heat-set insert hole (dia, depth) in PLA for McMaster 94459A130 / 94459A120: the r4 hole + 0.1, 0.8 deeper; 0.5 x 45 lead-in
-    thread=dict(pitch=3.0, depth=1.0, flank_deg=45.0, flat=0.5, radial_gap=0.35),   # the printed hub / nut thread (section 2.6)
+    thread=dict(pitch=3.0, depth=1.0, flank_deg=45.0, flat=0.5, radial_gap=0.50),   # the printed hub / nut thread (section 2.6; gap 0.50 by ruling 36, was 0.35)
     strain_once=0.018, strain_use=0.010, strain_held=0.003,   # PLA: snapped once / flexed in use / held bent for good
     stress_in_plane=20.0, stress_across_layers=8.0,           # MPa design values, PLA
     E=3300.0,

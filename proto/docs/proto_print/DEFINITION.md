@@ -66,9 +66,9 @@ r4 (a machined part) is opened to its class here; a fit that is already wider in
 
 **2.6 Threads.**
 - **The hub / nut thread is printed** (hub outside, nut inside), thread axis upright in both prints: major dia 87.6 as r4, **pitch 3.0,
-  depth 1.0, flanks 45 degrees, crest and root flats 0.5**, the nut's thread = the hub's thread moved 0.35 outward in radius (flank gap
-  0.25). 45 degree lead-in on both, 2 full turns or more engaged at every dome stack. Proof: the nut model turned along the helix in
-  12 steps of one turn overlaps the hub by 0 and never comes nearer than 0.2.
+  depth 1.0, flanks 45 degrees, crest and root flats 0.5**, the nut's thread = the hub's thread moved 0.50 outward in radius (flank gap
+  0.35; ruling 36: 0.35 / 0.25 closed when both parts print 0.15 fat). 45 degree lead-in on both, 2 full turns or more engaged at every dome stack. Proof: the nut model turned along the helix in
+  12 steps of one turn overlaps the hub by 0 and never comes nearer than 0.3; with both parts' flanks grown 0.15 it still turns.
 - **Small threads are not printed.** Where the boss allows (wall 1.6 or more round the hole): a brass heat-set insert from the buy
   list (M3 McMaster 94459A130: hole dia 4.1 x 5.8; M2 94459A120: hole dia 3.3 x 4.0; 0.5 x 45 lead-in). Else the screw cuts its own
   thread in a plain hole: M3 dia 2.7, M2 dia 1.75, M4 (ball plunger) dia 3.6, depth 6 / 5 / 6 or more where the stack allows, hole axis
