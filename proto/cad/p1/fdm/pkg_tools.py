@@ -623,6 +623,24 @@ def build_parts(only=None):
 INFO = {}
 
 
+def _fine_export():
+    """The fit test's helical flanks need a finer STL than tools.export's default (0.01 / 0.1 rad): at the default the slicer
+    reads the long facets of the lofted thread as flatter than 40 deg and wants support (hubnut found the same, its ruling 35).
+    This wraps tools.export for THIS process and for M-X20a / M-X20b only (tools.py is not edited); the release must export
+    those two at 0.005 / 0.03 too or copy this package's STL files."""
+    import fdm.tools as T_
+    if getattr(T_.export, "_tools", False):
+        return
+    base = T_.export
+
+    def export(p, tol=0.01, ang=0.1):
+        if p.pn in ("M-X20a", "M-X20b"):
+            return base(p, 0.005, 0.03)
+        return base(p, tol, ang)
+    export._tools = True
+    T_.export = export
+
+
 def check_rows(parts):
     rows = []
     by = {p.pn: p for p in parts}
@@ -643,6 +661,7 @@ if __name__ == "__main__":
     t0 = time.time()
     parts = build_parts(only)
     print("built %d parts in %.0f s" % (len(parts), time.time() - t0), flush=True)
+    _fine_export()
     rc = run_package("tools", parts, slicer="--fast" not in args)
     if "--nochecks" not in args:
         rows = check_rows(parts)
