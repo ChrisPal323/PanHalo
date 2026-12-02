@@ -27,18 +27,18 @@ Built as a loft of the plane section turned 15 deg per 0.125 of height. (A twist
 
 | | |
 |---|---|
-| Print position | Right way up on the bayonet ring's underside (z -12.0). 124.1 x 124.1 x 11.4 mm, 16.7 cm3, support 9.2 cm3. Slot floors, dip floors and the nut's top cone are top faces or face up; the thread is upright. |
+| Print position | Right way up on the bayonet ring's underside (z -12.0). 124.1 x 124.1 x 11.5 mm, 16.1 cm3, support 9.2 cm3. Slot floors, dip floors and the nut's top cone are top faces or face up; the thread is upright. |
 | What differs and why | Printed thread (2.6). Bayonet slots redrawn for 7.0 mm PLA ears (r4 2.0): see "For the cart package". Key posts dia 5.0 (r4 3.0) at r 58, ending at the ring's underside z -12.0 (r4 tips -14.79) so that the nut prints on one plane. Spokes run down to z -12.0 from r 36.3 to 45.9 and up at 45 deg to the roof at r 50.4; lumps dia 6 from z -12.0 to -8.0 (r4 -11.0). Lock screw axis r 42.1 (r4 42.9) with a dia 2.7 hole through the lump: its dog (dia 2.0, r 41.1 to 43.1) then passes inside the nut's thread crest r 43.15, so the hole no longer has to go up through the thread (in print that roof hung). 0.4 x 45 on the ring bore's, posts' and holes' bed edges. Top cone, collar r 45.0 (top z -0.6), lip, roof (underside) and sight notches as r4. |
 | Designed support | ONE piece on the bed: plate r 45.1 to 62.3, 0.6 thick; 14 rings 0.5 thick at 1.23 pitch (r 45.6 to 61.6) up to 0.2 under the roof (the roof is 10 deg from flat: a new 1.13 mm strip every layer); a tube round each post; 0.3 clear in plan of spokes, lumps and posts; three grip tabs outside the lip. Removal: lift the nut straight up off it (posts, spokes and lumps come up out of their clearance holes). The roof is not a functional face. |
-| Fits | Thread: rows THR. Ear in slot: 0.30 radial, 0.30 each side, roof 0.3 or more when riding (row BAY-02). Screw: self-cut M3 in dia 2.7 (wall 1.65 to the lump's edge, three walls). |
+| Fits | Thread: rows THR (the nut's thread is a separate printed ring fused into the nut cut back to r 44.5: cutting the thread straight into the r4 nut was skipped silently by OCC). Ear in slot: 0.30 radial, 0.30 each side, roof 0.3 or more when riding (row BAY-02). Screw: self-cut M3 in dia 2.7 (wall 1.65 to the lump's edge, three walls). |
 
 ## For the cart package (cap M-C01 ears; numbers in the nut's own frame = r4 angles; the cap turns with the nut)
 
 Slots (nut, 3 off): entry legs centred on 25 / 145 / 265 deg, locked (dip) centred on 45 / 165 / 285 deg; turn 20 deg counter-clockwise
 seen from above, as r4. Every upright end face of a slot (leg sides, slot end, dip ends) is a plane PARALLEL to the ear's centre
 line, 3.80 from it. Slot from the ring bore r 35.50 to the slot bottom r 36.50 (back wall 0.90). Leg open from the ring's underside
-z -12.0. Upper pass floor z -10.8. Dip floor z -11.1 (0.3 deep) between the two planes 3.80 either side of the locked line, 30 deg
-ramp on its clockwise side. Roof: 45 deg from (r 36.5, z -9.5) up to (r 35.3, z -8.3), i.e. z -9.2 at r 36.2.
+z -12.0. Upper pass floor z -10.8. Dip floor z -11.1 (0.3 deep) from the plane 4.10 clockwise of the locked line to the plane 3.80
+counter-clockwise of it; 30 deg ramp up from the 4.10 plane on the clockwise side (the ear's lower corner keeps 0.3 from it). Roof: 45 deg from (r 36.5, z -9.5) up to (r 35.3, z -8.3), i.e. z -9.2 at r 36.2.
 
 Ears to draw (3 off at 45 / 165 / 285 deg of the cap frame): width 7.00 with flat flanks parallel to the ear's centre line (R0.5 or
 more where they meet the chimney); tip at r 36.20 (r4 36.35); z -11.1 to -9.9 (seat on the dip floor z -11.1 as r4; 1.2 tall, r4 1.3);
@@ -79,4 +79,31 @@ Kept as r4: hub flange underside and its edge, nut top cone, collar r 45.0 to z 
 
 ## Not checked / open for the lead
 
-(filled from the full run: see the end of this file)
+Package run (slicer on, 06:50 rulings' slicer check included): `package hubnut: 2 parts, 0 FAILED`; hub 154 min 29.6 g, longest
+free bridge line 9.1 mm; nut 148 min 30.6 g, 0.0 mm. Check rows: end of `fdm/out/hubnut_report.txt` (run with `--checksonly` on
+the same run's solids, because the package run plus rows passed the 30 min limit of one job here).
+
+1. **LUG-02 FAILS: the post under each lug, 2.4 x 14.7 between the tongue top z 3.7 and the lug z 5.3, sees about 29 MPa ACROSS
+   the layers under a 100 N lift on one lug (limit 8).** The lug itself is fine (11.3 MPa in the layers, 0.34 %). Allowed lift on
+   one lug at 8 MPa: about 28 N (est.). Making the post thicker needs room inward (the drum's plunger boss passes over the tongue at
+   r up to 50.8, 0.8 from the post) or outward (the drum's foot): that is a twist-lock interface change. Lead to rule: accept a
+   gentle test (lift the lid by its rim, not by the drum), or let me thicken the post inward to r 51.1 with the drum's yes.
+2. **Thread engagement:** the nut's thread zone overlaps the hub's by 6.4 mm = 2.13 turns (THR-04, how r4 counted); with full teeth
+   on both only 3.6 mm = 1.2 turns (THR-05: hub lead-in 1.0, nut countersinks 1.75 at the top and 1.7 at the bottom). The definition
+   asks "2 full turns or more engaged"; the lead rules which reading holds. More engagement needs a taller collar (above z -0.6) or
+   a longer sleeve (below z -7.0): both are interface changes.
+3. **WALL-01 FAILS: the nut's collar wall at the thread root is 0.85** (collar r 45.0 kept as r4, thread root r 44.15). Either
+   accept 0.85 (two lines of 0.425) or the rim's dome-hole land allows the collar r 45.05.
+4. **Rulings 19 to 21 (07:10) are only partly met:** no slicer bridge line over 15 mm (met). NOT done: toothed fin tops (teeth 1.0
+   long, 1.5 apart); the nut's support is ONE piece with about 3,100 mm2 of face over it (rule: about 1,000 per piece; cut it into
+   at least four sectors with a tab each); the hub's is one piece with about 920 mm2; support tops follow the faces 0.2 below them
+   but are not snapped to the 0.2 grid and the layer-by-layer file of ruling 21 is not written.
+5. **STL tessellation:** my module wraps `tools.export` to write these two STLs at 0.005 / 0.03 rad (at the default 0.01 / 0.1 the
+   helical flanks read as 61 deg slopes in printcheck). The release must export M-H01 and M-H02 the same way.
+6. **Not checked against other packages' solids:** the nut's spokes and lumps now reach z -12.0 (r 36.3 to 50.4) and the posts end
+   at z -12.0: not checked against the r4 cap M-C01, nozzle ring or basket. The dome lands (rim) against the hub flange underside and
+   the nut cone: rim's side, not checked here. The drum's claws, feet and plunger against the printed hub: faces are r4, not re-run.
+7. **Air path (ruling 11):** smallest section of the hub's annulus at the sleeve bore, from the numbers (not measured on the solids):
+   pi (41.85^2 - 36.6^2) - 6 ribs x 1.0 x 5.25 = 1262 mm2 against r4's 1301 mm2: -3.0 % (est.).
+8. Loads in THR-06, BAY-03 and KEY-01 are estimates (500 N axial, 50 N on an ear, 3 N m on the key); no test numbers exist.
+9. The ear proxy in BAY-01/02 is my box ear (7.0 x 1.2, chamfered tip); the cart's real ear must be re-run by the lead.

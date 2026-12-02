@@ -1,69 +1,80 @@
 # Hand-over, package "rim" (printed test version): M-D01 dome, M-D02 seat ring, M-D05 top ring
 
-Module `proto/cad/p1/fdm/pkg_rim.py` (`python3 fdm/pkg_rim.py [--only M-D01,M-D02,M-D02b,M-D05] [--fast] [--nochecks]`).
+Module `proto/cad/p1/fdm/pkg_rim.py` (`python3 fdm/pkg_rim.py [--only M-D01,M-D01s,M-D02,M-D02b,M-D05] [--fast] [--nochecks]`).
 It overrides r4 rim parameters in its own process only (top of the module), then calls `lid_rim`; the r4 hub, nut and glass
 (`lid_hub_nut.build()`, `lid_glass.build()`) are used unchanged as masters. Report: `fdm/out/rim_report.txt` (printcheck,
-slicecheck, then my check rows RIM-P01 to RIM-P23). Pictures looked at: `fdm/out/png/M-D01_dome.png`, `M-D01_dome_section.png`,
-`M-D01_dome_below.png`, `M-D02_seat-ring.png`, `M-D05_top-ring.png`.
+slicecheck, then my check rows RIM-P01 to RIM-P27). Revised 2 December after the independent check (`CHECK_rim.md`) and the lead's
+rulings 7, 8 and 19 to 22: table at the end.
 
-Final run (slicer on, 2 Dec): `package rim: 4 parts, 0 FAILED`; check rows 28, 1 FAILED (RIM-P15, boss wall 1.20 against my limit 1.2 with rounding and the rule's 1.35: open item 3). Slicer: dome with web 1656 min, 400 g; seat ring 573 min, 133 g (trimmed 514 min, 117 g); top ring 152 min, 32 g. The dome's slicer 'support wish' (228 m) is information only: the designed web carries the dome and printcheck passes layer by layer.
+@@FINAL@@
 
 ## M-D05 top ring
 
 | | |
 |---|---|
-| What differs from r4 and why | PLA. Bosses 5.1 wide x 7.3 long (r4 4.8 x 7.0), 7.0 high, root R0.5: the bought M3 x 8 flat head (92125A128, BP-17, as BUILD.md) cuts its own thread in a blind dia 2.7 hole (r4: tapped M3). The plate sits 0.08 lower (clamp plane z -61.40, r4 -61.32) so that the wall tops are 11.6 above the seat plane (layer grid). Top face unbroken as r4. |
-| Print position | Seen face down on the bed, bosses up. 304 x 304 x 9.0. |
+| What differs from r4 and why | PLA. Bosses 5.1 wide x 7.3 long (r4 4.8 x 7.0), 7.0 high, root R0.5: the bought M3 x 8 flat head (92125A128, BP-17, as BUILD.md) cuts its own thread in a blind **dia 2.8** hole (ruling 7; r4: tapped M3). The hole's floor is 2.4 under the seen face, **1.02 past the screw's tip** with the head seated (ruling 22). The plate sits 0.08 lower (clamp plane z -61.40, r4 -61.32) so that the wall tops are 11.6 above the seat plane (layer grid). Top face unbroken as r4. |
+| Print position | Seen face down on the bed, bosses up. 304 x 304 x 9.1. |
 | Designed supports | None. Brim 5 mm (thin 2.0 plate 304 across lifts at the edge without one); cut the brim off the seen edge with a knife. |
-| Fits | Bosses in the channel 0.40 a side (free class 0.30 or more); the root R0.5 clears the channel's 0.4 x 45 top breaks by 0.21. Boss end 0.20 above the pad (z). Blind hole: lead-in 0.4 x 45, floor 2.8 under the seen face; screw tip 0.6 under the floor. Engaged thread 5.2 (r4 4.6 nominal); the rule's 6 is not reachable with the bought 8 mm screw. Boss wall round the 2.7 hole 1.20 (three lines would be 1.35). |
+| Fits | Bosses in the channel 0.40 a side (free class 0.30 or more); the root R0.5 clears the channel's 0.4 x 45 top breaks by 0.21. Boss end 0.20 above the pad (z). Blind hole dia 2.8, lead-in 0.4 x 45; boss wall round it 1.15 (RIM-P15, ruling 7). Engaged thread 5.18 (r4 4.6 nominal); the rule's 6 is not reachable with the bought 8 mm screw (accepted, ruling 7). |
 
 ## M-D02 seat ring (and M-D02 seat-ring_for-320-bed)
 
 | | |
 |---|---|
-| What differs from r4 and why | PLA. The pan seal's recess is filled: the underside is flat at the seat plane z -73.0 (S1 gone). The 12 heads sit as in r4 (head top z -70.80): counterbore dia 7.0 from the underside 2.0 deep (0.4 x 45 at the bed), then the r4 90 deg countersink dia 6.8 printed as a 45 deg roof, pass dia 3.5. Gland wall and outer wall 0.9 thick (r4 1.2), faces dia 288.6 and dia 304.0 kept, so the channel is 5.9 wide (r4 5.3) and the 5.1 boss keeps 0.40 a side. Pad 1.20 high (top z -68.6 = 4.4 above the bed). All channel top edges 0.4 x 45 (r4: bays 0.5, pockets 0.2): the boss root R0.5 then clears them by 0.21 (with a 5.3 boss and 0.30 a side it was 0.16: run 1, rows failed, boss narrowed). Breather slots 0.4 deep (r4 0.3). Second file trimmed to dia 318. |
-| Print position | Underside down (the seat face is the bed face). 329 x 329 x 11.6 (trimmed 318). |
+| What differs from r4 and why | PLA. The pan seal's recess is filled: the underside is flat at the seat plane z -73.0 (S1 gone). The 12 heads sit as in r4 (head top z -70.80): counterbore dia 7.0 from the underside 2.0 deep (0.4 x 45 at the bed), then the r4 90 deg countersink dia 6.8 printed as a 45 deg roof, pass dia 3.5. Gland wall and outer wall 0.9 thick (r4 1.2), faces dia 288.6 and dia 304.0 kept, so the channel is 5.9 wide (r4 5.3) and the 5.1 boss keeps 0.40 a side. Pad 1.20 high (top z -68.6 = 4.4 above the bed). All channel top edges 0.4 x 45 (r4: bays 0.5, pockets 0.2). **Each bay's clockwise round end (R2.95) is centred 0.70 before the screw axis (r4 1.10)**, so that the boss end (R2.55, centred 1.10 before the axis) stops with the boss's hole ON the seat ring's hole (C-rim-1, ruling 22); the stop web is 2.9 (r4 2.5). Breather slots 0.4 deep (r4 0.3). Second file trimmed to dia 318. |
+| Print position | Underside down (the seat face is the bed face). 329 x 329 x 11.7 (trimmed 318). |
 | Designed supports | None. No brim: about 36,000 mm2 lies on the bed (30,800 trimmed). Clean the bed with alcohol; let the ring cool on the bed. If the edge lifts on the first try: brim 5 mm. |
-| Fits | Dome foot in the gland wall 0.20 radial (locating), rests on the web top. Top ring on the wall tops (clamp, metal-on-metal in r4, PLA on PLA here). Twist path of the bosses in steps 3.0 / 2.0 / 1.0 / 0.5 / 0.0 mm and at the stop: 0 overlap, 0.20 or more until the stop (rows RIM-P14a to f). At the stop the bosses are 0.40 past the holes' place (the bay end R2.95 is larger than the boss end R2.55); the pass dia 3.5 lets the screw move 0.25 and the boss hole's 0.4 lead-in takes the rest. |
+| Fits | Dome foot in the gland wall 0.20 radial (locating), rests on the web top. Top ring on the wall tops (PLA on PLA). Twist path of the bosses at +3.0 / 2.0 / 1.0 / 0.5 mm: 0 overlap, 0.20 or more (RIM-P14a to d); at 0.0 distance 0.000, overlap 0 (P14e); stepping clockwise in 0.05 from +0.30, the last position with 0 overlap is **0.00** (P14f): the holes are coaxial at the stop (r4 geometry gave 0.40 past). Trimmed ring: for a 320 bed with no margin, pans up to 318 mm across (the full ring: up to 326, as r4's pan seal). |
 
 ## M-D01 dome (printed stand-in for the glass)
 
 | | |
 |---|---|
-| What differs from r4 and why | ONE PLA piece, outside = the glass's outside (sphere R 172), 3.0 thick (inner sphere R 169). Soft parts absorbed: a foot block r 139.5 to 144.1, z -69.8 to -61.6, sits on the seat ring's web (S2 gone), centred in the gland wall with 0.20, 0.20 under the top ring (S3 gone). Round the hole: a land r 50.4 to 53.7 whose top is the r4 hub flange's cone (G1 and S7 gone; the hub's spring groove stays empty); the underside from the hole out to r 70.5 is the r4 nut's top cone continued (G2 gone; up to 0.76 thicker than 3.0); the hole is dia 90.4 and centres the nut's collar (dia 90.0) with 0.20 (G6 gone; r4 hole 92.0 / 93.6). Between r 78.5 and 104 the underside is a stair, treads on the 0.4 grid, risers on the sphere: it prints without a web there; the dome is 3.0 to 3.4 thick on that band. Hole edges 0.3 x 45 above and 0.4 x 45 below. |
-| Print position | Convex up, foot on the bed (z 0 = assembly z -69.8). 288.2 x 288.2 x 70.0. |
-| Designed supports | One web (orange) under the hole's lands: 27 concentric rings 0.5 thick at 1.25 pitch from r 45.95 to 78.45, tops 0.2 under the dome; six of them stand on the bed (walls about 7.5 apart), the others stand on five flat shelves 0.6 thick that bridge between the walls; two grip tabs at the bed inside the inner wall. 87.7 cm3. Removal: turn the dome over and pull the web down out of it by the tabs; the nut land is a clamp face and lies on rings at 1.25 pitch: scrape it clean with a flat blade. No radial fins: the layer check needs rings close together under a sloped face; radial fins at 7.5 deg would not stop the sloped face failing and add about 40 cm3 (est.). |
-| Fits | Hub flange cone on the land: 0 overlap, 0 distance (hub at its r4 height). Nut cone under the land: 0 overlap, 0 distance. Collar in the hole 0.20. Foot in the gland wall 0.20, on the web 0, under the top ring 0.20. r4 glass fully inside the printed dome (glass outside the dome < 1 mm3). |
+| What differs from r4 and why | ONE PLA piece, outside = the glass's outside (sphere R 172), 3.0 thick (inner sphere R 169). Soft parts absorbed: a foot block r 139.5 to 144.1, z -69.8 to -61.6, sits on the seat ring's web (S2 gone), centred in the gland wall with 0.20, 0.20 under the top ring (S3 gone). Round the hole: a land r 50.4 to 53.7 whose top is the r4 hub flange's cone (G1 and S7 gone; the hub's spring groove stays empty); the underside from the hole out to r 70.5 is the r4 nut's top cone continued (G2 gone; up to 0.76 thicker than 3.0); the hole is dia 90.4 and centres the nut's collar (dia 90.0) with 0.20 (G6 gone; r4 hole 92.0 / 93.6). Between r 78.5 and 104 the underside is a stair, treads on the 0.4 grid, risers on the sphere: it prints without a web there; the dome is 3.0 to 3.4 thick on that band. Hole edges 0.3 x 45 above and 0.4 x 45 below. (Dome solid unchanged in this revision.) |
+| Print position | Convex up, foot on the bed (z 0 = assembly z -69.8). 288.3 x 288.2 x 70.2. |
+| Designed supports | The web (orange), under the hole's lands, r 45.7 to 78.4, **six separate pieces** (60 deg each, 0.45 cuts between them, one grip tab 1.2 x 12 x 8 each at the bed inside the inner wall), @@WEBVOL@@. Each piece: 27 concentric ring arcs 0.5 thick at 1.240 pitch from r 45.95 to 78.18 (outermost ring's outer face 0.30 in plan inside the stair's first riser at r 78.74); six of them stand on the bed (walls about 7.4 apart, each on a foot strip 2.0 x 0.4); the others stand on five **gable sheets** between the walls: 0.8 thick in z, 45 deg up from each wall to the middle, so they print as two cones with no bridge (C-rim-4, ruling 19). **Ring tops on the 0.2 grid** (ruling 21): each top is one empty layer under the lowest dome layer right above the ring, and no dome layer lies within 0.3 in plan of a ring in any layer the ring fills. **Ring tops toothed** (ruling 20): notches 0.45 wide (0.52 at a bay's outer ring) and 0.4 deep at 1.5 pitch measured at the bay's inner wall: teeth 1.05 long; a notch lies on every sector cut. Face over each piece about 590 mm2 (est.: ring tops 5,260 mm2 x 2/3 teeth / 6). |
+| Removal | Lift the dome off the bed and turn it over. Grip a tab with flat pliers, rock the piece and pull it out (rings, sheets and walls together). A ring that stays comes out alone with the pliers, outer rings first. Never lever on the land round the hole (a clamp face); scrape it clean with a flat blade. The nut land is a clamp face that lies on the web: the web's teeth are under it (fins 1.24 pitch, rule 2.4's 1.5 or closer). |
+| Fits | Hub flange cone on the land: 0 overlap, 0 distance (hub at its r4 height). Nut cone under the land: 0 overlap, 0 distance. Collar in the hole 0.20. Foot in the gland wall 0.20, on the web 0, under the top ring 0.20. r4 glass fully inside the printed dome (glass outside the dome 0.000 mm3). |
+
+## M-D01 dome-test-slice (proof piece, ruling 8)
+
+| | |
+|---|---|
+| What it is | The dome cut to a 30 deg slice (15 to 45 deg) from the foot to the hole, with its share of the web (one piece, with the tab of the web's second sector at 30 deg). Not part of the lid: `replaces` is empty; its brep in `fdm/out/brep/` overlaps the dome on purpose (the lead's integration must skip it, as it skips the trimmed seat ring). |
+| Print position | As the dome (foot on the bed), centred. @@SLICESIZE@@. Brim 5 mm. |
+| What it must show | The web comes out by hand and pliers without force on the dome; the underside over the web is clean enough (no web left on the land round the hole); the stair's edges (r 78.5 to 104) are not curled up by more than about 0.3 mm (est.). If one of these fails: stop and report before printing the dome. |
 
 ## Interfaces I changed
 
 1. Dome hole (rim adapts, hubnut is master): hole dia 90.4 (r4 glass 92.0) so that it centres the r4 collar dia 90.0 without G6; lands on r4 cones; hub, nut and their heights unchanged.
-2. Rim joint (inside my package): clamp plane z -61.40 (r4 -61.32): the top ring's seen face is 0.08 lower. Channel walls 0.9, channel 5.9, bosses 5.1 x 7.3, pad top z -68.6.
+2. Rim joint (inside my package): clamp plane z -61.40 (r4 -61.32): the top ring's seen face is 0.08 lower. Channel walls 0.9, channel 5.9, bosses 5.1 x 7.3, pad top z -68.6. Bay's clockwise round end centred 0.70 before each screw axis (r4 1.10): the twist stop is at the holes' place (r4: 0.40 past). Boss holes dia 2.8 blind, floor z -61.80 (2.4 under the seen face).
 3. Seat ring underside now at the seat plane z -73.0 (was S1's underside): the pan sees the same height.
-4. Nothing else of r4 that another package uses was changed. The dome's outside is the glass's: the cart package (nozzle ring rests, cap) keeps its r4 numbers.
+4. Nothing else of r4 that another package uses was changed. The dome's outside is the glass's: the cart package (nozzle ring rests, cap) keeps its r4 numbers. The web is inside the dome only while it prints.
 
 ## Assembly: what the founder does differently from BUILD.md
 
-1. Step 10 (top ring arrival check) is replaced: run one rim screw into each boss by hand once before assembly; it cuts its thread in the plastic. Stop when the head touches the boss; do not force it.
-2. Steps 13 and 14: cut no pan seal, no seat gasket, no hub gasket, no nut gasket, no band, no edge tube, no spring ring.
-3. Step 15: no seat gasket and no edge tube. Put the printed dome on the seat ring's web: its foot drops inside the wall.
-4. Steps 18 and 19: no grease. Turn each screw until the head sits in its seat, then one eighth of a turn more and stop (about 0.1 N m). A plastic thread strips if you go on.
-5. Steps 21 to 23 (pan seal) are left out.
-6. Step 24: hub straight onto the dome's land, no spring ring, no gasket.
-7. Step 25: no band and no nut gasket on the nut.
-8. Step 26: tighten the nut by hand only, firm, not with a pull on the key: the land is PLA.
+1. Before the dome: print M-D01_dome-test-slice (about 1 h, est.) and take its web out with flat pliers. The web must come out by hand and pliers and the underside must be clean enough; the stair's edges must not curl up. If not: stop and report. Then print the dome.
+2. Dome: cut the brim off the foot and run a knife round the foot's lower outer edge; the foot must drop into the seat ring without force. Take the web out as the slice's (six pieces, a tab each, flat pliers; never lever on the land round the hole).
+3. Step 10 (top ring arrival check) and step 11 (dry fit with screws) are replaced by a check WITHOUT screws: top ring face down on a towel; lower the seat ring onto it, walls down; turn the seat ring clockwise until it stops. Press it down by hand: printer paper does not enter the joint all round. Look through three screw holes from below with the torch: the boss's hole is in the middle of the seat ring's hole. Then step 12 (tape mark), lift the rings apart. No screw goes into a boss before step 18: each plastic thread is cut ONCE.
+4. Steps 13 and 14: cut no pan seal, no seat gasket, no hub gasket, no nut gasket, no band, no edge tube, no spring ring.
+5. Step 15: no seat gasket and no edge tube. Put the printed dome on the seat ring's web: its foot drops inside the wall.
+6. Steps 16 and 17: as BUILD.md; at the stop the holes line up ("the thread is in the middle" holds: the hole is in the middle).
+7. Steps 18 and 19: no grease. Turn each screw in until the head sits in its seat, then one eighth of a turn more and stop. Not "until a firm push no longer turns it": a plastic thread strips if you go on. Check the 12 screws again the next day; if one has gone slack, one eighth of a turn.
+8. Steps 21 to 23 (pan seal) are left out.
+9. Step 24: hub straight onto the dome's land, no spring ring, no gasket.
+10. Step 25: no band and no nut gasket on the nut.
+11. Step 26: tighten the nut by hand only, firm, not with a pull on the key: the land is PLA.
+12. Tools: flat pliers and a flat blade (web removal; ruling 20).
 
 ## Not checked / open for the lead
 
-1. RIM-P15 is FAILED in the report on purpose: the boss wall 1.20 is under the three walls (1.35) of rule 2.6. The dome prints 27.6 h (with its web, 87.7 cm3); the lead may want that known before the founder starts.
-2. The task asked for radial fins about 7.5 deg apart under the dome; I used concentric rings (1.25 pitch) on shelves and a stair underside from r 78.5 to 104 instead (reason above). The lead may want the stair checked on a real print first: a 30 deg slice of the dome would print in about 1 h (est.).
-3. Boss wall round the 2.7 hole is 1.20, not the three walls (1.35) of rule 2.6; a heat-set insert (wall 1.6) does not fit the channel. Lead to accept or rule (wider would need the channel walls under 0.9).
-4. Engaged thread 5.2 is under the rule's 6: the screw length is fixed by BUILD.md (M3 x 8). A 10 mm screw would hit the top ring's seen face.
-5. The top ring stops 0.40 past the holes' place; the pass dia 3.5 gives the screw 0.25 and the boss hole's 0.4 lead-in the rest. Not tried with a real screw.
-6. PLA stresses are estimates with a hand torque of 0.10 N m (est.); the nut's clamp force on the PLA land is not known and not checked.
-7. The trimmed seat ring (dia 318): whether the founder's pan rim still sits on it was not checked (the pan is not in the model).
-8. The thin flat tops of the channel walls (0.2 to 0.3 between their 0.4 breaks and the outside V / inner round) carry the top ring; printcheck reports them as "thin". Not a fault, but the lead may prefer 1.0 walls and a 4.9 boss.
-9. No whole-lid check was run (lead's work).
+1. No part was printed. Pull force of the web pieces, sag over the notches, curl of the stair: the test slice shows them.
+2. Ruling 7 says "until the head sits, then one eighth of a turn"; the check (C-rim-8) estimates 1/8 turn at about 200 N (est.), thread shear about 8 MPa against 8: at the limit. I wrote the ruling's text. The lead may prefer "head seated, then one eighth only if the joint still moves".
+3. Ruling 20's "teeth 1.0 long, 1.5 apart" read as 1.5 pitch (teeth 1.05, notches 0.45 to 0.52). A wider notch (1.5) makes the dome over it hang in the same place for 3 layers (printcheck "slope"), as the 1.0 sector cuts of my first try did (143 slope faults); 0.45 notches are within the 45 deg rule of the teeth either side.
+4. Ruling 21 (no layer with two empty layers under it): under the dome's sloped underside a flat 0.5 ring top is one empty layer under the dome at the ring's lower edge; at its higher edge (up to 0.26 higher) the dome's next layer starts over two empty layers on part of the ring. Area: RIM-P25b. Rings cannot follow the slope inside one 0.5 line.
+5. Engaged thread 5.18 is under the rule's 6: the screw length is fixed by BUILD.md (M3 x 8). A 10 mm screw would hit the top ring's seen face.
+6. Shrinkage of a 288 mm dome against a 329 mm ring printed separately (0.2 locating gap): not checked. The dome as a shell under load: not computed. The trimmed seat ring on a real pan: not checked.
+7. No whole-lid check was run (lead's work). The test slice and the trimmed seat ring are alternatives / proof pieces in `rim_parts.json`; integration must not put them in the lid.
 
 ## For the hubnut package
 
@@ -73,3 +84,20 @@ Final run (slicer on, 2 Dec): `package rim: 4 parts, 0 FAILED`; check rows 28, 1
 ## For the cart package
 
 1. The dome's outside is the glass's (sphere R 172 about z -165.735) everywhere outside r 53.7; the hole is dia 90.4 (r4 92.0 / 93.6). Nothing of the dome stands above the sphere outside the hub's footprint.
+
+## Findings of the check and the lead's rulings: what was done
+
+| Finding / ruling | What was done | Measured after |
+|---|---|---|
+| C-rim-1 MAJOR, ruling 22 (holes coaxial at the stop) | Bay's clockwise round end centred 0.70 before the axis (was 1.10) in `build_seat_ring()`; stop web 2.9 | RIM-P14f: last free position 0.00 (limit 0.00 +0.05/-0.10); P14a-e 0 overlap |
+| C-rim-2 MAJOR (pre-run hits the floor) | Pre-run dropped (assembly line 3); hole floor moved 0.4 deeper (ruling 22) | RIM-P17: floor 1.02 past the tip with the head seated |
+| C-rim-3 MAJOR (web tops off the grid, welds, 0.04 to the riser) | Ring tops on the 0.2 grid, one empty layer under the lowest dome layer over the ring, 0.3 in plan to any dome in the ring's layers; pitch 1.240 so the outer ring is 0.30 inside the riser | @@P24@@ |
+| C-rim-4 MAJOR (ring-shaped shelf bridges 46 to 56 mm), ruling 19 | Flat shelves replaced by 45 deg gable sheets (no bridge) | @@BRIDGE@@ |
+| C-rim-5 MAJOR (web does not pull out), ruling 20 | Web cut into 6 pieces with a tab each; toothed ring tops; removal text with flat pliers; pliers and blade on the tool list (lead: BUILD_PROTO) | RIM-P27: 6 pieces; face per piece about 590 mm2 (est.) |
+| C-rim-6 MAJOR, ruling 7 | Holes dia 2.8; RIM-P15 to the ruling's 1.15; assembly text "head seated, then one eighth" | RIM-P15: wall 1.150 |
+| C-rim-7 MAJOR, ruling 8 | New file M-D01_dome-test-slice (30 deg with its web) and assembly line 1 | @@SLICE@@ |
+| C-rim-8 MINOR (thread formed three times, "firm push") | No dry run with screws (line 3); "firm push" sentence excluded for rim screws (line 7); lead to remove it from BUILD_PROTO | Thread formed once. Torque at 1/8 turn: open item 2 |
+| C-rim-9 MINOR (stair at the edge) | No model change; the test slice shows it | - |
+| C-rim-10 MINOR (brim on the foot) | Part note and assembly line 2: cut the brim off, knife round the foot's lower edge | - |
+| C-rim-11 MINOR (trimmed ring) | Note: for a 320 bed with no margin; pans up to 318 | - |
+| Ruling 21 (supports on the grid, layer-by-layer proof) | Ring tops, sheet apexes, foot strips and tabs on the 0.2 grid; rows RIM-P24 to P26 count it layer by layer on the STL | @@P25@@ |

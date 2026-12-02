@@ -16,7 +16,7 @@
   "size": [
    7.0,
    6.7,
-   0.8
+   1.4
   ],
   "volume_cm3": 0.03,
   "supports": 0,
@@ -28,18 +28,21 @@
   "remove": "",
   "settings": {},
   "fasteners": [],
-  "notes": "Visible face printed on the bed. Press in by thumb after the column screws; a knife tip in the pocket's mouth chamfer takes it out.",
-  "ok": true,
-  "faults": [],
-  "minutes": 0,
-  "filament_g": 0.04,
-  "slicer_support_mm": 0,
-  "on_bed_mm2": 35.1,
+  "notes": "Visible face printed on the bed. Print the 4 caps and the 3 plugs together on one plate beside the pilot sleeve (alone a layer takes 1 s and does not cool). Press in by thumb after the column screws, ribs first; a knife tip in the pocket's mouth chamfer takes it out.",
+  "ok": false,
+  "faults": [
+   "qty 4 but no 'asm' (all pieces in their assembled places, for the whole-lid check)"
+  ],
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
+  "on_bed_mm2": 29.0,
   "worst_bridge": 0.0,
   "worst_ledge": 0.0,
   "on_gap_mm2": 0.0,
-  "thin_mm2": 0.02,
-  "fused_mm2": 0.04,
+  "thin_mm2": 0.72,
+  "fused_mm2": 0.42,
   "bodies": 1
  },
  {
@@ -75,12 +78,15 @@
   "remove": "",
   "settings": {},
   "fasteners": [],
-  "notes": "Printed head down. Pressed into the top of each plunger hole after the plungers are set; a pick under the head takes it out.",
-  "ok": true,
-  "faults": [],
-  "minutes": 1,
-  "filament_g": 0.04,
-  "slicer_support_mm": 0,
+  "notes": "Printed head down; print the 3 plugs together with the 4 caps on one plate beside the pilot sleeve (alone a layer takes 2 s and does not cool). Pressed into the top of each plunger hole after the plungers are set; a pick under the head takes it out.",
+  "ok": false,
+  "faults": [
+   "qty 3 but no 'asm' (all pieces in their assembled places, for the whole-lid check)"
+  ],
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
   "on_bed_mm2": 21.2,
   "worst_bridge": 0.0,
   "worst_ledge": 0.0,
@@ -108,28 +114,29 @@
    72.8,
    1.7
   ],
-  "volume_cm3": 1.53,
+  "volume_cm3": 1.17,
   "supports": 0,
   "support_cm3": 0.0,
   "replaces": [
    "M-F01"
   ],
-  "differs": "PLA disc 0.6 (r4 0.5 stainless) with 337 hexagonal holes 2.4 across flats, webs 0.9 (open 1681 mm2, r4 2312): FDM webs; dia 72.8 so that it sits on the sleeve's step without the silicone ring; the six pips stand on the guard (they would start in mid-air under the drum's ceiling).",
+  "differs": "PLA disc 0.6 (r4 0.5 stainless) with hexagonal holes 3.0 across flats, webs 0.9, out to r 35.3 (open 2283 mm2, r4 2312): FDM webs; dia 72.8 so that it sits on the sleeve's step without the silicone ring; the six pips stand on the guard (they would start in mid-air under the drum's ceiling).",
   "remove": "",
   "settings": {},
   "fasteners": [],
-  "notes": "Flat on the bed, pips up. Into the drum's recess (drum upside down) before the pilot sleeve.",
+  "notes": "Flat on the bed, pips up. Into the drum's recess (drum upside down) before the pilot sleeve; centre it by eye, the sleeve's 45 deg lead-in then pushes it into place.",
   "ok": true,
   "faults": [],
-  "minutes": 18,
-  "filament_g": 2.02,
-  "slicer_support_mm": 0,
-  "on_bed_mm2": 2479.7,
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
+  "on_bed_mm2": 1877.7,
   "worst_bridge": 0.0,
   "worst_ledge": 0.0,
   "on_gap_mm2": 0.0,
   "thin_mm2": 0.0,
-  "fused_mm2": 5.17,
+  "fused_mm2": 7.74,
   "bodies": 1
  },
  {
@@ -151,7 +158,7 @@
    79.5,
    8.2
   ],
-  "volume_cm3": 3.69,
+  "volume_cm3": 3.66,
   "supports": 0,
   "support_cm3": 0.0,
   "replaces": [
@@ -166,70 +173,16 @@
   "notes": "Printed bore mouth down with a 5 mm brim (the first layer is a ring 0.5 wide). Pushed up into the drum's bore until the flange stops on the land; no turning, no silicone.",
   "ok": true,
   "faults": [],
-  "minutes": 20,
-  "filament_g": 4.62,
-  "slicer_support_mm": 0,
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
   "on_bed_mm2": 139.8,
   "worst_bridge": 0.0,
-  "worst_ledge": 0.0,
+  "worst_ledge": 0.2,
   "on_gap_mm2": 0.0,
   "thin_mm2": 0.0,
   "fused_mm2": 0.23,
   "bodies": 1
- },
- {
-  "pn": "M-FW01",
-  "name": "lower-drum",
-  "qty": 1,
-  "stl": "fdm/out/stl/M-FW01_lower-drum.stl",
-  "brep": "fdm/out/brep/M-FW01_lower-drum.brep",
-  "ops": [
-   [
-    "t",
-    0.0,
-    0.0,
-    -0.3
-   ]
-  ],
-  "size": [
-   123.0,
-   123.0,
-   18.0
-  ],
-  "volume_cm3": 36.61,
-  "supports": 1,
-  "support_cm3": 23.49,
-  "replaces": [
-   "M-FW01",
-   "M-S01"
-  ],
-  "differs": "PLA, right way up. Sleeves M-S01 absorbed: solid columns with dia 3.5 screw passes, the screw head bears on PLA at z 13.3. Ring beam left out over the lead shelves and feet (it would hang over the seat); catches replaced by a bore r 40.0 for the printed sleeve; plunger holes dia 3.6; deck underside z 10.3, pads z 9.3, recess ceiling z 10.9 (print grid); no pips (they are on the guard); stop blocks carried down to the feet's underside (r4 touched the foot along a line only); bellmouth foot and seam lip underside at 45 deg.",
-  "remove": "Lift the drum off the bed with the web inside, turn it over and pull the web out of the skirt by its centre post (flat pliers); then pull the small rings out of the four column pockets and from under the three bosses.",
-  "settings": {},
-  "fasteners": [
-   [
-    "92855A309 (BUILD 5b)",
-    4,
-    "column screws, M3 x 8 low head, from below into the drum top's inserts"
-   ],
-   [
-    "85015A46 (BUILD 5i)",
-    3,
-    "ball plungers, cut their thread in the dia 3.6 boss holes"
-   ]
-  ],
-  "notes": "Supports OFF in the slicer: the web is in the file (812 pieces fused, 1 bodies).",
-  "ok": true,
-  "faults": [],
-  "minutes": 462,
-  "filament_g": 71.07,
-  "slicer_support_mm": 11202.1,
-  "on_bed_mm2": 3235.8,
-  "worst_bridge": 6.74,
-  "worst_ledge": 0.43,
-  "on_gap_mm2": 4610.8,
-  "thin_mm2": 101.39,
-  "fused_mm2": 628.05,
-  "bodies": 2
  }
 ]

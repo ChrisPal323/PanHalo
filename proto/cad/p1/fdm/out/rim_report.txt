@@ -1,7 +1,7 @@
-M-D01_dome                   FAILED  x1  288.3 x 288.2 x  70.2  257.61 cm3  supports 6 (93.64 cm3)  bed  9022 mm2  bridge  1.9  ledge 0.51  on-gap  2933 mm2  thin 136.8  fused 1810.5  print None min, None g, slicer support wish None mm, longest bridge line None mm
-    FAULT: printcheck: 143 slope place(s) over the limit (z 54.20 to 66.00); worst deg from vertical 71.50 at z 59.40, x 32.5, y 56.3
-M-D01_dome-test-slice        FAILED  x1  107.4 x  90.5 x  70.2   21.47 cm3  supports 1 (7.98 cm3)  bed   764 mm2  bridge  0.3  ledge 0.50  on-gap   245 mm2  thin  11.4  fused 153.0  print None min, None g, slicer support wish None mm, longest bridge line None mm
-    FAULT: printcheck: 1 slope place(s) over the limit (z 62.20 to 62.20); worst deg from vertical 71.30 at z 62.20, x -36.0, y -29.2
+M-D01_dome                   FAILED  x1  288.3 x 288.2 x  70.2  257.61 cm3  supports 6 (93.82 cm3)  bed  9061 mm2  bridge  1.5  ledge 0.50  on-gap  2946 mm2  thin 137.9  fused 1827.0  print None min, None g, slicer support wish None mm, longest bridge line None mm
+    FAULT: printcheck: 68 slope place(s) over the limit (z 54.20 to 54.20); worst deg from vertical 58.20 at z 54.20, x 38.7, y 67.0
+M-D01_dome-test-slice        FAILED  x1  107.4 x  90.5 x  70.2   21.47 cm3  supports 1 (7.93 cm3)  bed   764 mm2  bridge  3.8  ledge 0.50  on-gap   244 mm2  thin  11.5  fused 153.2  print None min, None g, slicer support wish None mm, longest bridge line None mm
+    FAULT: printcheck: 7 slope place(s) over the limit (z 54.20 to 54.20); worst deg from vertical 58.70 at z 54.20, x -29.0, y -4.0
 package rim: 2 parts, 2 FAILED
 
 rim package check rows (fdm/pkg_rim.py checks(), measured on the solids; r4 masters: lid_hub_nut.build(), lid_glass.build())
@@ -11,13 +11,13 @@ RIM-P03 dome / r4 nut: overlap mm3 (nut top cone clamps on the dome's under-land
 RIM-P04 dome / r4 nut: distance (0 = the cone bears on the land at its r4 height)             0.000  0.00 +-0.01                ok
 RIM-P05 dome hole / nut collar: radial gap (dome lifted 1.0 off the cone)                     0.200  >= 0.20 locating           ok
 RIM-P06 r4 glass outside the printed dome, mm3 (dome outside = the glass's outside)           0.000  < 1                        ok
-RIM-P24 dome: dome first printed right on the web (no empty layer: welded), mm2               0.501  0                          FAILED
-RIM-P25 dome: dome over one empty layer on the web (as designed), mm2                      2284.614  info                       ok
-RIM-P26 dome: dome and web side by side in one layer, least plan gap                          0.299  >= 0.30 (rule 2.4)         ok
+RIM-P24 dome: dome first printed right on the web (no empty layer: welded), mm2               1.021  0                          FAILED
+RIM-P25 dome: dome over one empty layer on the web (as designed), mm2                      1613.565  info                       ok
+RIM-P26 dome: dome and web side by side in one layer, least plan gap                          0.286  >= 0.30 (rule 2.4)         FAILED
 RIM-P27 dome: web pieces (separate bodies, each with a tab)                                       6  6 (dome) / 1 (slice)       ok
 RIM-P24 dome-test-slice: dome first printed right on the web (no empty layer: welded), mm2        0.000  0                          ok
-RIM-P25 dome-test-slice: dome over one empty layer on the web (as designed), mm2            191.448  info                       ok
-RIM-P26 dome-test-slice: dome and web side by side in one layer, least plan gap               0.310  >= 0.30 (rule 2.4)         ok
+RIM-P25 dome-test-slice: dome over one empty layer on the web (as designed), mm2            133.519  info                       ok
+RIM-P26 dome-test-slice: dome and web side by side in one layer, least plan gap               0.288  >= 0.30 (rule 2.4)         FAILED
 RIM-P27 dome-test-slice: web pieces (separate bodies, each with a tab)                            1  6 (dome) / 1 (slice)       ok
-RIM-P23 dome web volume, cm3                                                                 93.639  <= 100 (lead)              ok
-rim check rows: 15 rows, 1 FAILED
+RIM-P23 dome web volume, cm3                                                                 93.816  <= 100 (lead)              ok
+rim check rows: 15 rows, 3 FAILED

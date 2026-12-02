@@ -670,6 +670,13 @@ def checks(parts):
 
     # ---- static fits
     arm, _ = tongue()
+    from review.r4_tools import build as r4build
+    mt = [q for q in r4build(["puck_top"])[0] if q.pn == "M-T01"][0].shape
+    a_free, a_root = tongue_angles()
+    free_end = arm.intersect(PH.sec(30.0, 34.0, 36.0, 50.0, a_free - 0.5, a_free + 12.0))      # the free third, moved in as the bolt pushes it (est.: translated)
+    dts = [min_distance(arm, mt)] + [min_distance(free_end.translate(V(dx, 0, 0)), mt) for dx in (1.0, 1.8)]
+    row("HD-F18", "spring tongue over the r4 drum top's neck (ruling 25: a free arm, 0.2 or more over whatever is under it): at rest / free end moved in 1.0 / 1.8 (mm)",
+        " / ".join("%.3f" % d for d in dts), ">= 0.20", min(dts) >= 0.199)
     tz = arm.BoundingBox()
     tongue_zone = PH.sec(TONGUE["r0"] - 0.01, TONGUE["r1"] + 0.01, TONGUE["z0"] - 0.1, TONGUE["z1"] + 0.1, *tongue_angles())
     base_nt = base.cut(tongue_zone)

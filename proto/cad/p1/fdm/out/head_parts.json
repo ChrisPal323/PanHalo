@@ -1,280 +1,5 @@
 [
  {
-  "pn": "M-G05",
-  "name": "spreader-plate",
-  "qty": 1,
-  "stl": "fdm/out/stl/M-G05_spreader-plate.stl",
-  "brep": "fdm/out/brep/M-G05_spreader-plate.brep",
-  "ops": [
-   [
-    "t",
-    0.079751610400141,
-    7.105427357601002e-15,
-    -38.5
-   ]
-  ],
-  "size": [
-   70.0,
-   34.8,
-   1.0
-  ],
-  "volume_cm3": 2.16,
-  "supports": 0,
-  "support_cm3": 0.0,
-  "replaces": [
-   "M-G05",
-   "BP-57"
-  ],
-  "differs": "PLA 1.0 thick from z 38.5 (r4: aluminium 0.5 on 0.5 silicone): no heat to spread in the cold test; the plate fills the silicone's height so that the pack's seat stays at z 39.5; cut where the latch's spring tongue stands.",
-  "remove": "",
-  "settings": {},
-  "fasteners": [],
-  "notes": "",
-  "ok": true,
-  "faults": [],
-  "minutes": 11,
-  "filament_g": 2.7,
-  "slicer_support_mm": 0,
-  "on_bed_mm2": 2164.7,
-  "worst_bridge": 0.0,
-  "worst_ledge": 0.0,
-  "on_gap_mm2": 0.0,
-  "thin_mm2": 0.0,
-  "fused_mm2": 0.03,
-  "bodies": 1
- },
- {
-  "pn": "M-G09",
-  "name": "latch-bolt",
-  "qty": 1,
-  "stl": "fdm/out/stl/M-G09_latch-bolt.stl",
-  "brep": "fdm/out/brep/M-G09_latch-bolt.brep",
-  "ops": [
-   [
-    "x",
-    90
-   ],
-   [
-    "t",
-    35.95810970312205,
-    44.25,
-    2.3500000000000165
-   ]
-  ],
-  "size": [
-   6.1,
-   11.3,
-   4.7
-  ],
-  "volume_cm3": 0.27,
-  "supports": 0,
-  "support_cm3": 0.0,
-  "replaces": [
-   "M-G09"
-  ],
-  "differs": "4.7 wide (r4 5.0) for the free gap 0.30 a side in PLA; printed on its side so that its profile is drawn in each layer.",
-  "remove": "",
-  "settings": {},
-  "fasteners": [],
-  "notes": "",
-  "ok": true,
-  "faults": [],
-  "minutes": 3,
-  "filament_g": 0.34,
-  "slicer_support_mm": 0,
-  "on_bed_mm2": 55.4,
-  "worst_bridge": 0.0,
-  "worst_ledge": 0.0,
-  "on_gap_mm2": 0.0,
-  "thin_mm2": 0.01,
-  "fused_mm2": 0.36,
-  "bodies": 1
- },
- {
-  "pn": "M-G08",
-  "name": "window-segment",
-  "qty": 3,
-  "stl": "fdm/out/stl/M-G08_window-segment.stl",
-  "brep": "fdm/out/brep/M-G08_window-segment.brep",
-  "ops": [
-   [
-    "z",
-    -0.0
-   ],
-   [
-    "t",
-    -35.201764816684,
-    -5.329070518200751e-15,
-    -51.93
-   ]
-  ],
-  "size": [
-   8.7,
-   45.5,
-   1.6
-  ],
-  "volume_cm3": 0.1,
-  "supports": 0,
-  "support_cm3": 0.0,
-  "replaces": [
-   "M-G08"
-  ],
-  "differs": "White PLA (r4 sintered nylon); inner face r 37.80 so that the foot is 0.92 wide; held by four crush ribs (0.15) on its ends instead of silicone adhesive.",
-  "remove": "",
-  "settings": {},
-  "fasteners": [],
-  "notes": "Print in white or natural PLA (the light shows through).",
-  "ok": true,
-  "faults": [],
-  "minutes": 1,
-  "filament_g": 0.12,
-  "slicer_support_mm": 0,
-  "on_bed_mm2": 47.8,
-  "worst_bridge": 0.0,
-  "worst_ledge": 0.0,
-  "on_gap_mm2": 0.0,
-  "thin_mm2": 0.25,
-  "fused_mm2": 0.12,
-  "bodies": 1
- },
- {
-  "pn": "M-G06",
-  "name": "light-tray",
-  "qty": 1,
-  "stl": "fdm/out/stl/M-G06_light-tray.stl",
-  "brep": "fdm/out/brep/M-G06_light-tray.brep",
-  "ops": [
-   [
-    "t",
-    -0.0,
-    1.038239342928705,
-    -51.9299999
-   ]
-  ],
-  "size": [
-   74.8,
-   72.7,
-   1.4
-  ],
-  "volume_cm3": 2.87,
-  "supports": 0,
-  "support_cm3": 0.0,
-  "replaces": [
-   "M-G06"
-  ],
-  "differs": "White PLA (r4 sintered nylon); hoop, baffles and end walls 0.90 (r4 0.70 to 0.81) for two lines of the nozzle.",
-  "remove": "",
-  "settings": {},
-  "fasteners": [],
-  "notes": "Print in white or natural PLA.",
-  "ok": true,
-  "faults": [],
-  "minutes": 23,
-  "filament_g": 3.59,
-  "slicer_support_mm": 0,
-  "on_bed_mm2": 3149.4,
-  "worst_bridge": 0.0,
-  "worst_ledge": 0.0,
-  "on_gap_mm2": 0.0,
-  "thin_mm2": 0.02,
-  "fused_mm2": 3.84,
-  "bodies": 1
- },
- {
-  "pn": "M-G07",
-  "name": "usb-plug",
-  "qty": 1,
-  "stl": "fdm/out/stl/M-G07_usb-plug.stl",
-  "brep": "fdm/out/brep/M-G07_usb-plug.brep",
-  "ops": [
-   [
-    "x",
-    90
-   ],
-   [
-    "t",
-    -4.440892098500626e-16,
-    49.25000005,
-    -38.59999990000001
-   ]
-  ],
-  "size": [
-   12.8,
-   7.6,
-   2.2
-  ],
-  "volume_cm3": 0.1,
-  "supports": 0,
-  "support_cm3": 0.0,
-  "replaces": [
-   "M-G07"
-  ],
-  "differs": "Rigid PLA plug held by three crush ribs, with a fingernail tab (r4: tethered TPU stopper with strap and anchor): PLA cannot make the soft stopper or the strap; it is not tethered and not sealed.",
-  "remove": "",
-  "settings": {},
-  "fasteners": [],
-  "notes": "Print in black PLA standing on its inner face. Push it into the cap's USB opening from outside; pull it out by the tab.",
-  "ok": true,
-  "faults": [],
-  "minutes": 1,
-  "filament_g": 0.12,
-  "slicer_support_mm": 0,
-  "on_bed_mm2": 78.2,
-  "worst_bridge": 0.0,
-  "worst_ledge": 0.0,
-  "on_gap_mm2": 0.0,
-  "thin_mm2": 0.03,
-  "fused_mm2": 0.11,
-  "bodies": 1
- },
- {
-  "pn": "M-G03",
-  "name": "button",
-  "qty": 1,
-  "stl": "fdm/out/stl/M-G03_button.stl",
-  "brep": "fdm/out/brep/M-G03_button.brep",
-  "ops": [
-   [
-    "x",
-    180
-   ],
-   [
-    "t",
-    -0.0,
-    7.105427357601002e-15,
-    54.6
-   ]
-  ],
-  "size": [
-   24.2,
-   24.2,
-   1.0
-  ],
-  "volume_cm3": 0.35,
-  "supports": 0,
-  "support_cm3": 0.0,
-  "replaces": [
-   "M-G03"
-  ],
-  "differs": "Rigid PLA button (r4: sealed TPU membrane): a 45 deg frustum that seats under the plate's hole and floats on the switch; top flush with the plate (r4 0.5 under); not sealed.",
-  "remove": "",
-  "settings": {},
-  "fasteners": [],
-  "notes": "Print in black PLA, top face down. Drop it into the cap's hole from inside before the cap goes on.",
-  "ok": true,
-  "faults": [],
-  "minutes": 2,
-  "filament_g": 0.43,
-  "slicer_support_mm": 0,
-  "on_bed_mm2": 408.1,
-  "worst_bridge": 0.0,
-  "worst_ledge": 0.0,
-  "on_gap_mm2": 0.0,
-  "thin_mm2": 0.0,
-  "fused_mm2": 0.0,
-  "bodies": 1
- },
- {
   "pn": "M-G01",
   "name": "head-base",
   "qty": 1,
@@ -285,7 +10,7 @@
     "t",
     -5.000000058430487e-08,
     -0.0,
-    -37.0
+    -36.99999989999997
    ]
   ],
   "size": [
@@ -293,9 +18,9 @@
    80.0,
    16.1
   ],
-  "volume_cm3": 12.45,
+  "volume_cm3": 12.31,
   "supports": 5,
-  "support_cm3": 0.07,
+  "support_cm3": 0.06,
   "replaces": [
    "M-G01",
    "M-S02"
@@ -318,62 +43,16 @@
   "notes": "Heat-set the four M2 inserts flush in the posts before anything else. Put the bolt in from above (pushing the tongue back) before the board.",
   "ok": true,
   "faults": [],
-  "minutes": 98,
-  "filament_g": 15.32,
-  "slicer_support_mm": 541.3,
-  "on_bed_mm2": 4696.6,
-  "worst_bridge": 0.72,
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
+  "on_bed_mm2": 4656.4,
+  "worst_bridge": 0.52,
   "worst_ledge": 0.37,
-  "on_gap_mm2": 8.5,
-  "thin_mm2": 4.92,
-  "fused_mm2": 10.01,
+  "on_gap_mm2": 71.7,
+  "thin_mm2": 57.8,
+  "fused_mm2": 11.79,
   "bodies": 6
- },
- {
-  "pn": "M-G02",
-  "name": "head-cap",
-  "qty": 1,
-  "stl": "fdm/out/stl/M-G02_head-cap.stl",
-  "brep": "fdm/out/brep/M-G02_head-cap.brep",
-  "ops": [
-   [
-    "x",
-    180
-   ],
-   [
-    "t",
-    5.000000058430487e-08,
-    -0.1999999499999916,
-    54.60000000000001
-   ]
-  ],
-  "size": [
-   80.8,
-   80.4,
-   15.6
-  ],
-  "volume_cm3": 9.44,
-  "supports": 8,
-  "support_cm3": 0.44,
-  "replaces": [
-   "M-G02"
-  ],
-  "differs": "Black PLA, printed top face down; the button hole is straight r 11.6 with a 45 deg seat under it for the rigid button; the USB opening is the plain 13.2 x 7.3 stadium (no strap notch, anchor recess or counterbore: rigid plug); the bolt slot's floor 0.3 lower (it prints as a bridge).",
-  "remove": "Pull the four fin combs out of the four pockets by their strips (inward, flat pliers), the three combs out of the window slots and the one out of the USB opening by their tabs (outward); do not scrape the lip faces.",
-  "settings": {},
-  "fasteners": [],
-  "notes": "Print on a smooth or textured sheet: the bed face is the seen top.",
-  "ok": true,
-  "faults": [],
-  "minutes": 74,
-  "filament_g": 12.06,
-  "slicer_support_mm": 1662.3,
-  "on_bed_mm2": 4446.6,
-  "worst_bridge": 0.55,
-  "worst_ledge": 0.57,
-  "on_gap_mm2": 14.6,
-  "thin_mm2": 57.66,
-  "fused_mm2": 83.46,
-  "bodies": 9
  }
 ]

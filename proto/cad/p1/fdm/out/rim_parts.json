@@ -20,7 +20,7 @@
   ],
   "volume_cm3": 257.61,
   "supports": 6,
-  "support_cm3": 93.64,
+  "support_cm3": 93.82,
   "replaces": [
    "M-D01",
    "S2",
@@ -39,18 +39,18 @@
   "notes": "Print the test slice M-D01_dome-test-slice first (about 1 h) and take its web out: if the web does not come out by hand and pliers, or the underside is not clean enough, stop and report. Brim 5 mm round the foot: cut the brim off the foot and run a knife round the foot's lower outer edge; the foot must drop into the seat ring without force. Print time is long (see the table).",
   "ok": false,
   "faults": [
-   "printcheck: 143 slope place(s) over the limit (z 54.20 to 66.00); worst deg from vertical 71.50 at z 59.40, x 32.5, y 56.3"
+   "printcheck: 68 slope place(s) over the limit (z 54.20 to 54.20); worst deg from vertical 58.20 at z 54.20, x 38.7, y 67.0"
   ],
   "minutes": null,
   "filament_g": null,
   "slicer_support_mm": null,
   "bridge_line_max": null,
-  "on_bed_mm2": 9021.7,
-  "worst_bridge": 1.89,
-  "worst_ledge": 0.51,
-  "on_gap_mm2": 2933.0,
-  "thin_mm2": 136.85,
-  "fused_mm2": 1810.45,
+  "on_bed_mm2": 9060.9,
+  "worst_bridge": 1.46,
+  "worst_ledge": 0.5,
+  "on_gap_mm2": 2946.1,
+  "thin_mm2": 137.94,
+  "fused_mm2": 1827.02,
   "bodies": 7
  },
  {
@@ -74,7 +74,7 @@
   ],
   "volume_cm3": 21.47,
   "supports": 1,
-  "support_cm3": 7.98,
+  "support_cm3": 7.93,
   "replaces": [],
   "differs": "Proof piece, not part of the lid (lead's ruling 8): the dome cut to a 30 deg slice (15 to 45 deg) from the foot to the hole, with its share of the web, so that the stair, the web and its removal are seen before the long print.",
   "remove": "Lift the slice off the bed, grip the web's tab with flat pliers and pull the web out (rings, sheets and walls together); a ring that stays comes out alone with the pliers. Do not lever on the land round the hole.",
@@ -85,18 +85,18 @@
   "notes": "Print this FIRST, before the dome. Pass: the web comes out by hand and pliers without force on the dome; the underside over the web is clean enough (no web left on the land round the hole); the stair's edges (r 78.5 to 104) are not curled up by more than about 0.3 mm (est.). Then print the dome with the same settings. Not part of the lid: do not assemble it.",
   "ok": false,
   "faults": [
-   "printcheck: 1 slope place(s) over the limit (z 62.20 to 62.20); worst deg from vertical 71.30 at z 62.20, x -36.0, y -29.2"
+   "printcheck: 7 slope place(s) over the limit (z 54.20 to 54.20); worst deg from vertical 58.70 at z 54.20, x -29.0, y -4.0"
   ],
   "minutes": null,
   "filament_g": null,
   "slicer_support_mm": null,
   "bridge_line_max": null,
   "on_bed_mm2": 764.4,
-  "worst_bridge": 0.32,
+  "worst_bridge": 3.81,
   "worst_ledge": 0.5,
-  "on_gap_mm2": 245.3,
-  "thin_mm2": 11.44,
-  "fused_mm2": 153.04,
+  "on_gap_mm2": 244.4,
+  "thin_mm2": 11.54,
+  "fused_mm2": 153.23,
   "bodies": 2
  }
 ]

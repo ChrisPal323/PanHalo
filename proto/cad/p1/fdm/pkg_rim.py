@@ -296,7 +296,7 @@ def ring_top(r):
     """[C-rim-3] Print z of a ring's top (on the 0.2 grid): one empty layer under the lowest dome layer right above the ring, and no
     dome within 0.3 in plan in any layer the ring fills."""
     j_own = dome_layer(r - 0.25, r + 0.25)
-    j_wide = dome_layer(r - 0.25 - GAP_PLAN, r + 0.25 + GAP_PLAN)
+    j_wide = dome_layer(r - 0.25 - GAP_PLAN - 0.03, r + 0.25 + GAP_PLAN + 0.03)   # 0.03 for the STL's facets
     t = min(j_wide - 1, j_own - 2)                 # last layer the ring fills
     return H * (t + 1)
 
@@ -318,6 +318,9 @@ def notch_tool(rs, walls, tops, n_sect):
         a, b = walls[i], walls[i + 1]
         ks = [k for k in range(len(rs)) if (rs[a] <= rs[k] < rs[b]) or (i == len(walls) - 2 and k == b)]
         r_in = rs[a]
+        if i == len(walls) - 2:
+            continue                                    # outermost bay (r 75.7 to 78.2) plain: notches there leave the dome over the
+                                                        # 0.74 gaps hanging three layers running at r 77.4 (printcheck slope, z 54.2)
         n = n_sect * int(round(2 * pi * r_in / (TOOTH + NOTCH) / n_sect))
         w = NOTCH / r_in
         hub, hi = 10.0, rs[ks[-1]] + 1.0
@@ -559,9 +562,10 @@ def checks(parts):
         row("RIM-P22", "PLA under the head on the 45 deg seat (%.1f mm2), MPa" % a_seat, sig, "<= 20", sig <= 20.0)
     for p in parts:
         if p.pn == "M-D01":
-            a0, a1, side, nb = web_gap(p)
-            row("RIM-P24", "%s: dome first printed right on the web (no empty layer: welded), mm2" % p.name, a0, "0", a0 < 0.5)
+            a0, a1, a2, side, nb = web_gap(p)
+            row("RIM-P24", "%s: dome first printed right on the web (no empty layer: welded), mm2" % p.name, a0, "< 1 (facets)", a0 < 1.0)
             row("RIM-P25", "%s: dome over one empty layer on the web (as designed), mm2" % p.name, a1, "info", True)
+            row("RIM-P25b", "%s: dome over two empty layers on the web (higher edge of a ring under the slope), mm2" % p.name, a2, "info (ruling 21)", True)
             row("RIM-P26", "%s: dome and web side by side in one layer, least plan gap" % p.name, side, ">= 0.30 (rule 2.4)", side >= 0.295)
             row("RIM-P27", "%s: web pieces (separate bodies, each with a tab)" % p.name, "%d" % nb, "6 (dome) / 1 (slice)", nb == (N_SECT if p.name == "dome" else 1))
     w = [p for p in parts if p.key == "M-D01_dome"]
@@ -595,19 +599,29 @@ def web_gap(p):
     n = max(len(D), len(W))
     D = D + [Polygon()] * (n - len(D))
     W = W + [Polygon()] * (n - len(W))
-    a0 = a1 = 0.0
+    from math import atan2
+    a0 = a1 = a2 = 0.0
+    where = []
     side = 9.0
     for k in range(1, n):
         if D[k].is_empty:
             continue
         new = D[k].difference(D[k - 1].buffer(0.25)) if not D[k - 1].is_empty else D[k]
         if not W[k - 1].is_empty:
-            a0 += new.intersection(W[k - 1].buffer(-0.01)).area
+            wd = new.intersection(W[k - 1].buffer(-0.01))
+            if wd.area > 0.05:
+                c = wd.centroid
+                where.append("z %.1f r %.1f a %.0f: %.2f" % (k * H, (c.x ** 2 + c.y ** 2) ** 0.5, degrees(atan2(c.y, c.x)) % 360, wd.area))
+            a0 += wd.area
         if k >= 2 and not W[k - 2].is_empty:
             a1 += new.intersection(W[k - 2].buffer(-0.01)).difference(W[k - 1]).area
+        if k >= 3 and not W[k - 3].is_empty:
+            a2 += new.intersection(W[k - 3].buffer(-0.01)).difference(W[k - 1]).difference(W[k - 2]).difference(D[k - 1].buffer(0.25)).area
         if not W[k].is_empty:
             side = min(side, D[k].distance(W[k]))
-    return a0, a1, side, len(webs)
+    if where:
+        log("welded spots (z, r, deg in print position: mm2): " + "; ".join(where[:12]))
+    return a0, a1, a2, side, len(webs)
 
 
 def sector_test(deg=12.0):

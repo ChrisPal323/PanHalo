@@ -54,8 +54,11 @@ SLV_WALL = (40.0, 41.4, 8.1)           # bore ring wall r, r, lower end z (print
 CRUSH = RULES["crush"]                  # 0.15
 GUARD_R, GUARD_Z, GUARD_T = 36.4, 9.03, 0.6
 PIP = dict(n=6, d=3.0, r=34.8)
-HEX = dict(flats=2.4, pitch=3.3, r_max=33.0)
+HEX = dict(flats=3.0, pitch=3.9, r_max=35.3, pip_keep=2.4)   # [ruling 11, C-drum-6] holes cut off at r 35.3 (0.5 inside the sleeve's step r 35.8) and 0.9 round each pip
+CAP = dict(rib_in=3.15, rib_top=11.7)                     # [C-drum-3]
+R4_GUARD_OPEN = 2312.0                                    # mm2, r4 (dia 2.4 holes on 3.0 pitch)
 BED_Z = P["drum_z0"]   # 0.3: the skirt's edge = the bed
+BEAM_U = 8.9           # [C-drum-5] beam underside over each opening (r4 8.7): 0.6 over the lug tops at entry; print 8.6, on the grid
 
 
 def override_r4():
@@ -70,15 +73,18 @@ def override_r4():
 
 # ================================================================================================ M-F05 screw caps
 def cap_body(x=0.0, y=0.0):
-    """Disc dia 6.6 x 0.8 in the dia 7.0 pocket (0.2 per side), three crush ribs 0.8 wide to dia 7.3 (0.15 into the bore) with a
-    30 deg lead-in at the top (the entering end). Lower face flush with the deck underside z 10.3."""
+    """[C-drum-3] Disc dia 6.6 x 0.8 in the dia 7.0 pocket (0.2 per side) with a 0.4 x 45 chamfer on its bed (seen) edge; three
+    crush ribs 0.8 wide, r 3.15 to 3.65 (0.15 into the pocket bore r 3.50), that stand up to z 11.7 beside the screw head (head
+    r 2.75: 0.40 clear in plan), so that the full rib bears from z 10.60 (where the pocket's mouth chamfer ends) to 11.40 (0.8 long);
+    45 deg under the rib at the mouth, 30 deg lead-in at the top (the entering end). Lower face flush with the deck underside z 10.3."""
     z0, t, rc = DECK_U, 0.8, 3.3
-    rt = J["col"]["pocket"][0] / 2 + CRUSH
-    disc = cylinder(rc, z0, z0 + t, x, y)
-    lead = (rt - rc) / math.tan(radians(30.0))
+    rt, ri, zt = J["col"]["pocket"][0] / 2 + CRUSH, CAP["rib_in"], CAP["rib_top"]
+    w = cq.Wire.makePolygon([V(0, 0, z0), V(rc - 0.4, 0, z0), V(rc, 0, z0 + 0.4), V(rc, 0, z0 + t), V(0, 0, z0 + t)], close=True)
+    disc = cq.Solid.revolve(w, [], 360.0, O, Z).translate(V(x, y, 0))
+    lead = CRUSH / math.tan(radians(30.0))
     ribs = []
     for k in range(3):
-        w = cq.Wire.makePolygon([V(rc - 0.1, 0, z0), V(rt, 0, z0), V(rt, 0, z0 + t - lead), V(rc - 0.1, 0, z0 + t)], close=True)
+        w = cq.Wire.makePolygon([V(ri, 0, z0), V(rt - 0.3, 0, z0), V(rt, 0, z0 + 0.3), V(rt, 0, zt - lead), V(rt - CRUSH, 0, zt), V(ri, 0, zt)], close=True)
         r_ = cq.Solid.extrudeLinear(w, [], V(0, 0.8, 0)).translate(V(0, -0.4, 0))
         ribs.append(r_.rotate(O, Z, 60.0 + 120.0 * k).translate(V(x, y, 0)))
     return disc.fuse(*ribs).clean()
@@ -95,7 +101,9 @@ def part_caps():
     return FdmPart("M-F05", "screw-caps", 4, b, pb, ops, replaces=["M-F05"],
                    differs="PLA disc 0.8 thick (r4 1.0 nylon) with three crush ribs 0.8 wide, 0.15 into the pocket bore: the FDM press class; "
                            "0.8 so that it stays 0.2 under the screw head with the deck underside at z 10.3.",
-                   notes="Visible face printed on the bed. Press in by thumb after the column screws; a knife tip in the pocket's mouth chamfer takes it out.")
+                   notes="Visible face printed on the bed. Print the 4 caps and the 3 plugs together on one plate beside the pilot sleeve (alone "
+                         "a layer takes 1 s and does not cool). Press in by thumb after the column screws, ribs first; a knife tip in the pocket's "
+                         "mouth chamfer takes it out.")
 
 
 # ================================================================================================ M-F04 plunger plugs
@@ -121,56 +129,66 @@ def part_plugs():
     return FdmPart("M-F04", "plunger-plugs", 3, b, pb, ops, replaces=["M-F04"],
                    differs="PLA; pin core dia 3.2 (r4 3.4, no pin under dia 3 and 0.2 per side in the dia 3.6 hole) with crush ribs to dia 3.9; "
                            "no silicone under the head (the ribs hold it).",
-                   notes="Printed head down. Pressed into the top of each plunger hole after the plungers are set; a pick under the head takes it out.")
+                   notes="Printed head down; print the 3 plugs together with the 4 caps on one plate beside the pilot sleeve (alone a layer "
+                         "takes 2 s and does not cool). Pressed into the top of each plunger hole after the plungers are set; a pick under the head takes it out.")
 
 
 # ================================================================================================ M-F01 inlet guard
 def guard_body():
-    """Perforated disc dia 72.8 x 0.6 (three layers) on the pilot sleeve's step z 9.0; hexagonal holes 2.4 across flats on a 3.3
-    pitch (webs 0.9) inside r 33.0; a plain rim r 33.0 to 36.4; six pips dia 3.0 at r 34.8 standing on it up to 0.2 under the
-    recess ceiling (r4: the pips hung from the drum's ceiling)."""
+    """[ruling 11, C-drum-6] Perforated disc dia 72.8 x 0.6 (three layers) on the pilot sleeve's step z 9.0; hexagonal holes 3.0
+    across flats on a 3.9 pitch (webs 0.9), the pattern cut off at r 35.3 and 2.4 round each pip's axis (0.9 of solid round the
+    pip); plain rim r 35.3 to 36.4; six pips dia 3.0 at r 34.8 standing on it up to 0.2 under the recess ceiling (r4: the pips hung
+    from the drum's ceiling). Returns (solid, open area mm2 measured on the solid)."""
     z0, z1 = GUARD_Z, GUARD_Z + GUARD_T
     disc = cylinder(GUARD_R, z0, z1)
     fl, pt, rmax = HEX["flats"], HEX["pitch"], HEX["r_max"]
     rc = fl / 2 / cos(radians(30.0))
-    holes, n = [], int(rmax / pt) + 2
+    holes, n = [], int(rmax / pt) + 3
     for i in range(-n, n + 1):
         for j in range(-n, n + 1):
             x = pt * cos(radians(30.0)) * i
             y = pt * (j + 0.5 * (i % 2))
-            if sqrt(x * x + y * y) + rc > rmax:
+            if sqrt(x * x + y * y) - rc > rmax:
                 continue
             holes.append(cq.Workplane("XY").workplane(offset=z0 - 0.1).center(x, y).polygon(6, 2 * rc).extrude(GUARD_T + 0.2).val())
-    g = disc.cut(compound(holes))
+    keep = cylinder(rmax, z0 - 0.2, z1 + 0.2).cut(compound([cylinder(HEX["pip_keep"], z0 - 0.3, z1 + 0.3, *polar_xy(PIP["r"], 60.0 * k)) for k in range(PIP["n"])]))
+    g = disc.cut(compound(holes).intersect(keep))
+    area = (disc.Volume() - g.Volume()) / GUARD_T
     pips = [cylinder(PIP["d"] / 2, z1 - 0.01, RECESS_Z - 0.2, *polar_xy(PIP["r"], 60.0 * k)) for k in range(PIP["n"])]
     g = g.fuse(*pips).clean()
-    return g, len(holes), len(holes) * 0.5 * sqrt(3.0) * fl * fl
+    return g, len(holes), area
+
+
+GUARD_OPEN = [0.0]
 
 
 def part_guard():
     b, nh, area = guard_body()
+    GUARD_OPEN[0] = area
     pb, ops = place(b, [])
     return FdmPart("M-F01", "inlet-guard", 1, b, pb, ops, replaces=["M-F01"],
-                   differs="PLA disc 0.6 (r4 0.5 stainless) with %d hexagonal holes 2.4 across flats, webs 0.9 (open %.0f mm2, r4 2312): FDM webs; "
+                   differs="PLA disc 0.6 (r4 0.5 stainless) with hexagonal holes 3.0 across flats, webs 0.9, out to r 35.3 (open %.0f mm2, r4 2312): FDM webs; "
                            "dia 72.8 so that it sits on the sleeve's step without the silicone ring; the six pips stand on the guard (they would "
-                           "start in mid-air under the drum's ceiling)." % (nh, area),
-                   notes="Flat on the bed, pips up. Into the drum's recess (drum upside down) before the pilot sleeve.")
+                           "start in mid-air under the drum's ceiling)." % area,
+                   notes="Flat on the bed, pips up. Into the drum's recess (drum upside down) before the pilot sleeve; centre it by eye, the sleeve's "
+                         "45 deg lead-in then pushes it into place.")
 
 
 # ================================================================================================ M-F02 pilot sleeve
 SLV = dict(bore_r=36.5, out_r=37.4, z0=1.9, chamfer=0.4, shoulder_z=4.6, in_r=35.8, step=(36.6, 9.0), top=9.49, rim_in=38.8,
-           od=39.7, rim_top=10.1, cone_z=5.9, ribs=4)
+           od=39.7, rim_top=10.1, cone_z=5.9, ribs=4, rib_z0=8.3)
 
 
 def sleeve_body():
     """Pilot sleeve, printed: bore dia 73.0 (r 36.5) from z 1.9 to 4.6 on the hub's register dia 72.50 (0.25 per side), wall 0.9 (to
     r 37.4); 45 deg shoulder in to r 35.8; flange carried on a 45 deg cone out to r 39.7 at z 8.2; rim r 38.8-39.7 to z 10.1 round
-    the drum's land (0.2); the guard's step r 35.8-36.6 at z 9.0; flange top on the land z 9.5 (the stop). Four crush ribs 0.8 wide
+    the drum's land (0.2); the guard's step r 35.8-36.6 at z 9.0 with a 45 deg lead-in from r 36.6 (z 9.0) to r 37.09 (z 9.49) that
+    centres the guard [C-drum-4]; flange top on the land z 9.5 (the stop). Ribs full size from z 8.3 [C-drum-13]. Four crush ribs 0.8 wide
     on the outside r 39.7 -> 39.85 + ... into the drum's bore r 40.0: 0.15, 30 deg lead-in at the top."""
     s = SLV
     pts = [(s["bore_r"] + s["chamfer"], s["z0"]), (s["out_r"], s["z0"]), (s["out_r"], s["cone_z"]),
            (s["od"], s["cone_z"] + (s["od"] - s["out_r"])), (s["od"], s["rim_top"]), (s["rim_in"], s["rim_top"]), (s["rim_in"], s["top"]),
-           (s["step"][0], s["top"]), (s["step"][0], s["step"][1]), (s["in_r"], s["step"][1]),
+           (s["step"][0] + (s["top"] - s["step"][1]), s["top"]), (s["step"][0], s["step"][1]), (s["in_r"], s["step"][1]),   # [C-drum-4] 45 deg lead-in
            (s["in_r"], s["shoulder_z"] + (s["bore_r"] - s["in_r"])), (s["bore_r"], s["shoulder_z"]), (s["bore_r"], s["z0"] + s["chamfer"])]
     w = cq.Wire.makePolygon([V(r, 0, z) for r, z in pts], close=True)
     body = cq.Solid.revolve(w, [], 360.0, O, Z)
@@ -180,7 +198,8 @@ def sleeve_body():
     ribs = []
     ri = s["od"] - 0.1
     for k in range(s["ribs"]):
-        wr = cq.Wire.makePolygon([V(ri, 0, s["cone_z"] + ri - s["out_r"]), V(rt, 0, s["cone_z"] + rt - s["out_r"]), V(rt, 0, s["rim_top"] - lead),
+        zl = s["rib_z0"]                                          # [C-drum-13] full rib from z 8.3 (the bore's mouth), a 0.35 ledge under it
+        wr = cq.Wire.makePolygon([V(ri, 0, s["cone_z"] + ri - s["out_r"]), V(s["out_r"] + zl - s["cone_z"], 0, zl), V(rt, 0, zl), V(rt, 0, s["rim_top"] - lead),
                                   V(SLV_BORE_R - 0.1, 0, s["rim_top"]), V(ri, 0, s["rim_top"])], close=True)
         ribs.append(cq.Solid.extrudeLinear(wr, [], V(0, 0.8, 0)).translate(V(0, -0.4, 0)).rotate(O, Z, 45.0 + 90.0 * k))
     return body.fuse(*ribs).clean()
@@ -213,6 +232,9 @@ def drum_body():
         a_s, rm = zn["shelf"][0], 57.7                                         # not hang past the last fin next to the shelf
         w = cq.Wire.makePolygon([V(0, -2.0, 8.6), V(0, 0.05, 8.6), V(0, 0.05, DECK_U), V(0, -2.0 + (DECK_U - 8.6), DECK_U)], close=True)
         cuts.append(cq.Solid.extrudeLinear(w, [], V(59.0 - 56.45, 0, 0)).translate(V(56.45, 0, 0)).rotate(O, Z, a_s))
+    for zn in puck_drum.zones():                                             # [C-drum-5] beam underside over each opening raised 0.2
+        a0, a1 = zn["opening"][0], zn["shelf"][0] + 0.5                       # (z 8.7 -> 8.9: 0.6 over the lug tops at entry)
+        cuts.append(sector(J["beam"][0][0] - 0.15, J["wall_r"], J["beam"][1] - 0.2, BEAM_U, 0.5 * (a0 + a1), a1 - a0))
     for c in cuts:
         body = body.cut(c)
     # gusset round each plunger boss under the deck: 45 deg from the boss (r 3.2, z 9.0) to r 4.5 at the deck (r4: a flat pad dia 11)
@@ -281,110 +303,269 @@ def _mesh(shape, tol=0.05):
     return trimesh.Trimesh(vertices=np.array([v.toTuple() for v in vs]), faces=np.array(ts), process=True)
 
 
-def drum_support(pb):
-    """Designed support web in print position: concentric fins 0.5 thick at 2.4 pitch (r 27.9 to 59.1) tied by 24 radial fins,
-    small rings under each boss and in each column pocket (1.5 pitch or closer under the screw-head seat), a cross and a centre post
-    dia 10 to pull it by. Every fin stands on the bed; its top is found by casting rays up through the part over the fin's footprint
-    widened by 0.28 each side: top = (lowest face above) - 0.2, down to the 0.2 grid."""
-    import numpy as np
-    mesh = _mesh(pb)
-    gap_xy, g = 0.28, LAYER
+SECT = (15.0, 50.0, 75.0, 105.0, 135.0, 165.0, 195.0, 215.0, 255.0, 285.0, 320.0, 345.0)   # [C-drum-1] sector cuts of the web
+# (5.5 deg or more from each column pocket's rings, 10 deg from each boss); sectors 20 to 40 deg
+STAG = 1.5                      # deg: on alternate rings the cut lies 1.5 deg before / after the sector line (no straight slot)
+TOOTH, NOTCH, NOTCH_D = 1.0, 1.5, 0.4   # [ruling 20] toothed fin tops: teeth 1.0 long, 1.5 apart (40 % touches), notches 0.4 deep
+RING_R = [29.3, 31.7, 34.1, 36.4, 37.3, 38.1, 40.7, 43.0, 45.3, 47.6, 49.9, 52.3, 53.5, 54.7, 55.85, 57.0, 58.1, 59.1]
+# 40.7 under the sleeve's bore wall; 37.3 and 38.1 under the land z 9.5 (pitch 0.8: the sleeve's stop face) [C-drum-9]; 53.5 next
+# to the feet's inner ends; 54.7 under the foot's and stop block's inner ends, 57.0 under the shelf's and beam's inner ends,
+# 29.3 at the foot of the bellmouth's 45 deg cone
+UP_R = [55.9, 57.15, 58.4]      # [C-drum-2] fins standing on each foot and lead shelf (0.2 over it), under the deck
+TAB = (21.0, 1.2, 5.0)          # grip tab of each sector: from r 21.0 to the first ring, 1.2 thick, 5.0 tall
 
-    def tops(samples):
+
+def drum_support(pb):
+    """Designed support web in print position [C-drum-1, C-drum-2, ruling 20]:
+    LOWER web standing on the bed in 12 sectors (SECT), each a separate piece with its own grip tab (TAB) in the open centre:
+    concentric fins 0.5 thick (RING_R) and radial ties (every 15 deg or closer, every 5 deg next to the feet), small rings under each
+    boss and in each column pocket tied to their sector by a bar; the cut between two sectors is staggered ring by ring.
+    UPPER pieces, one over each foot + lead shelf: fins UP_R standing on a foot strip that lies 0.2 or more over the foot / shelf
+    (ruling 14), radial ties every 4 deg; their tops under the deck.
+    Every fin top is (lowest face over its footprint widened by 0.28) - 0.2, down to the 0.2 grid, and toothed (TOOTH, NOTCH)."""
+    import numpy as np
+    import puck_drum
+    mesh = _mesh(pb)
+    gx, g = 0.28, LAYER
+    fl = lambda z: math.floor((z - 0.2) / g + 1e-6) * g       # noqa: E731  fin top under a face at z
+    ce = lambda z: math.ceil((z + 0.2) / g - 1e-6) * g        # noqa: E731  foot strip over a face at z
+
+    def hits(samples):
         o = np.array([[x, y, 0.01] for x, y in samples])
         d = np.tile([0.0, 0.0, 1.0], (len(o), 1))
-        loc, idx, _ = mesh.ray.intersects_location(o, d, multiple_hits=False)
-        z = np.full(len(o), 99.0)
+        loc, idx, _ = mesh.ray.intersects_location(o, d, multiple_hits=True)
+        hs = [[] for _ in range(len(o))]
         for p, i in zip(loc, idx):
-            z[i] = min(z[i], p[2])
-        return z
+            hs[i].append(p[2])
+        return [sorted(h) for h in hs]
 
-    pieces = []
-    # ---- rings, cut into segments of about 1.2 mm
-    ring_r = [29.3, 31.7, 34.1, 36.4, 38.0, 40.7, 43.0, 45.3, 47.6, 49.9, 52.3, 54.7, 55.85, 57.0, 58.1, 59.1]   # 40.7 under the sleeve's bore wall,
-    # 54.7 under the foot's and stop block's inner ends, 57.0 under the shelf's and beam's inner ends, 38.0 under the land's outer
-    # edge, 29.3 at the foot of the bellmouth's 45 deg cone
-    segs = []
-    for rc in ring_r:
-        n = max(12, int(2 * math.pi * rc / 0.8))
-        da = 360.0 / n
-        for k in range(n):
-            segs.append((rc, k * da, da))
-    smp = []
-    for rc, a, da in segs:
-        for rr in (rc - 0.25 - gap_xy, rc, rc + 0.25 + gap_xy):
-            ex = math.degrees(gap_xy / rr)
+    def first(samples):
+        return np.array([h[0] if h else 99.0 for h in hits(samples)])
+
+    def foot_box(rc, a, da, w):
+        smp = []
+        for rr in (rc - w - gx, rc, rc + w + gx):
+            ex = math.degrees(gx / rr)
             for aa in (a - ex, a + da / 2, a + da + ex):
                 smp.append(polar_xy(rr, aa))
-    zz = tops(smp).reshape(len(segs), 9).min(axis=1)
-    top = [math.floor((z - 0.2) / g + 1e-6) * g if z < 50 else -1.0 for z in zz]     # every ray missed: nothing over it (a hole)
-    i = 0
-    while i < len(segs):                                   # merge equal tops along each ring
-        rc, a, da = segs[i]
-        j, h = i, top[i]
-        while j + 1 < len(segs) and segs[j + 1][0] == rc and abs(top[j + 1] - h) < 1e-6:
-            j += 1
-        if h >= 0.4:
-            span = segs[j][1] + segs[j][2] - a
-            pieces.append(sector(rc - 0.25, rc + 0.25, 0.0, h, a + span / 2, span))
-        i = j + 1
-    # ---- radial ties every 15 deg, segments of 1.2 mm
-    for t in range(24):
-        ang = 7.5 + 15.0 * t
-        rs = np.arange(ring_r[0], ring_r[-1] + 0.25, 1.2)
+        return smp
+
+    def arc_runs(rc, a0, a1, topf):
+        """Fin segments of about 0.8 mm along ring rc from a0 to a1 (deg); topf(list of segments) -> tops; returns runs (a, span, h)."""
+        n = max(1, int(math.radians(a1 - a0) * rc / 0.8))
+        da = (a1 - a0) / n
+        segs = [(a0 + k * da, da) for k in range(n)]
+        tops = topf(segs)
+        runs, i = [], 0
+        while i < n:
+            j = i
+            while j + 1 < n and abs(tops[j + 1] - tops[i]) < 1e-6:
+                j += 1
+            runs.append((segs[i][0], (j - i + 1) * da, tops[i]))
+            i = j + 1
+        return runs
+
+    def arc_notches(rc, a, span, h, cx=0.0, cy=0.0):
+        L, out, s0 = math.radians(span) * rc, [], TOOTH
+        while s0 + NOTCH <= L - TOOTH * 0.5 + 1e-6 and h >= 1.0:
+            out.append(sector(rc - 0.3, rc + 0.3, h - NOTCH_D, h + 0.2, a + math.degrees((s0 + NOTCH / 2) / rc), math.degrees(NOTCH / rc)).translate(V(cx, cy, 0)))
+            s0 += TOOTH + NOTCH
+        return out
+
+    def line_notches(r0, r1, h, ang):
+        out, s0 = [], r0 + TOOTH
+        while s0 + NOTCH <= r1 - TOOTH * 0.5 and h >= 1.0:
+            out.append(box(s0, s0 + NOTCH, -0.3, 0.3, h - NOTCH_D, h + 0.2).rotate(O, Z, ang))
+            s0 += TOOTH + NOTCH
+        return out
+
+    def lower_tops(rc):
+        def f(segs):
+            smp = []
+            for a, da in segs:
+                smp += foot_box(rc, a, da, 0.25)
+            zz = first(smp).reshape(len(segs), 9).min(axis=1)
+            return [fl(z) if z < 50 else -1.0 for z in zz]
+        return f
+
+    ns = len(SECT)
+    zones = puck_drum.zones()
+    zone_a = [(zn["shelf"][0], zn["foot"][1]) for zn in zones]
+    fins = [[] for _ in range(ns)]
+    notch = [[] for _ in range(ns)]
+
+    def sector_of(ang):
+        ang %= 360.0
+        for k in range(ns):
+            a0, a1 = SECT[k], SECT[(k + 1) % ns] + (360.0 if k == ns - 1 else 0.0)
+            if a0 <= ang < a1 or a0 <= ang + 360.0 < a1:
+                return k
+        return 0
+    # ---- lower rings
+    for ri, rc in enumerate(RING_R):
+        st = STAG if ri % 2 else -STAG
+        dl = math.degrees(0.3 / rc)
+        for k in range(ns):
+            a0 = SECT[k] + st + dl
+            a1 = SECT[(k + 1) % ns] + st - dl + (360.0 if k == ns - 1 else 0.0)
+            for a, span, h in arc_runs(rc, a0, a1, lower_tops(rc)):
+                if h >= 0.4:
+                    fins[k].append(sector(rc - 0.25, rc + 0.25, 0.0, h, a + span / 2, span))
+                    notch[k] += arc_notches(rc, a, span, h)
+    # ---- lower radial ties: every 15 deg or closer in each sector; every 5 deg next to the feet (r 49.9 to 55.0)
+    ties = []
+    for k in range(ns):
+        a0, a1 = SECT[k], SECT[(k + 1) % ns] + (360.0 if k == ns - 1 else 0.0)
+        m = int(math.ceil((a1 - a0) / 15.0))
+        ties += [(k, a0 + (a1 - a0) * (i + 0.5) / m, RING_R[0], RING_R[-1] + 0.25) for i in range(m)]
+        for z0, z1 in zone_a:
+            for ang in np.arange(z0, z1 + 0.1, 5.0):
+                for aa in (ang, ang + 360.0):
+                    if a0 + 3.0 < aa < a1 - 3.0:
+                        ties.append((k, aa, 49.9, 55.0))
+    for k, ang, r0, r1 in ties:
+        rs = np.arange(r0, r1 - 0.01, 1.2)
         smp = []
         for r_ in rs:
-            for rr in (r_ - gap_xy, r_ + 0.6, r_ + 1.2 + gap_xy):
-                for side in (-0.25 - gap_xy, 0.0, 0.25 + gap_xy):
+            for rr in (r_ - gx, r_ + 0.6, r_ + 1.2 + gx):
+                for side in (-0.25 - gx, 0.0, 0.25 + gx):
                     x, y = polar_xy(rr, ang)
                     smp.append((x - side * sin(radians(ang)), y + side * cos(radians(ang))))
-        zt = tops(smp).reshape(len(rs), 9).min(axis=1)
+        zt = first(smp).reshape(len(rs), 9).min(axis=1)
         for r_, z in zip(rs, zt):
-            h = math.floor((z - 0.2) / g + 1e-6) * g if z < 50 else -1.0
+            h = fl(z) if z < 50 else -1.0
             if h >= 0.4:
-                pieces.append(box(r_, min(r_ + 1.2, ring_r[-1] + 0.25), -0.25, 0.25, 0.0, h).rotate(O, Z, ang))
-    # ---- local rings: under each boss bottom (r 2.25-2.75 about its axis) and two in each column pocket (r 1.9-2.4, 2.7-3.2)
-    loc = [(polar_xy(J["boss"][0], a), [(2.25, 2.75)]) for a in J["lug_angles"]] + [(xy, [(1.9, 2.4), (2.7, 3.2), (4.1, 4.6)]) for xy in col_xy()]
-    for (cx, cy), rings in loc:
+                fins[k].append(box(r_, min(r_ + 1.2, r1), -0.25, 0.25, 0.0, h).rotate(O, Z, ang))
+                notch[k] += line_notches(r_, min(r_ + 1.2, r1), h, ang)
+    # ---- tabs in the open centre
+    for k in range(ns):
+        a0, a1 = SECT[k], SECT[(k + 1) % ns] + (360.0 if k == ns - 1 else 0.0)
+        ang = 0.5 * (a0 + a1)
+        smp = [polar_xy(r_, ang + math.degrees(sd / r_)) for r_ in np.arange(TAB[0], RING_R[0] + 0.3, 0.5) for sd in (-0.9, 0.0, 0.9)]
+        zt = first(smp).min()
+        h = min(TAB[2], fl(zt) if zt < 50 else TAB[2])
+        fins[k].append(box(TAB[0], RING_R[0], -TAB[1] / 2, TAB[1] / 2, 0.0, h).rotate(O, Z, ang))
+    # ---- local rings under each boss and in each column pocket, tied by a bar (they join their sector)
+    loc = [(polar_xy(J["boss"][0], a), a, [(2.25, 2.75)]) for a in J["lug_angles"]] + [(xy, a, [(1.9, 2.4), (2.7, 3.2), (4.1, 4.6)]) for xy, a in zip(col_xy(), J["col"]["angles"])]
+    for (cx, cy), ang, rings in loc:
+        k = sector_of(ang)
         for (a_, b_) in rings:
             smp = []
-            for rr in (a_ - gap_xy, (a_ + b_) / 2, b_ + gap_xy):
-                for k in range(24):
-                    smp.append((cx + rr * cos(radians(15.0 * k)), cy + rr * sin(radians(15.0 * k))))
-            zm = tops(smp).min()
-            h = math.floor((zm - 0.2) / g + 1e-6) * g if zm < 50 else -1.0
+            for rr in (a_ - gx, (a_ + b_) / 2, b_ + gx):
+                for q in range(24):
+                    smp.append((cx + rr * cos(radians(15.0 * q)), cy + rr * sin(radians(15.0 * q))))
+            zm = first(smp).min()
+            h = fl(zm) if zm < 50 else -1.0
             if h >= 0.4:
-                pieces.append(ring(a_, b_, 0.0, h).translate(V(cx, cy, 0)))
-                pieces.append(box(-0.25, 0.25, -b_, b_, 0.0, min(h, 3.0)).translate(V(cx, cy, 0)))     # cross bar tying it to the web
-    # ---- centre: cross from the first ring inwards and a grip post dia 10 (nothing of the drum is over r 26)
-    for ang in (0.0, 90.0):
-        pieces.append(box(-ring_r[0], ring_r[0], -0.5, 0.5, 0.0, 3.0).rotate(O, Z, ang + 7.5))
-    pieces.append(cylinder(5.0, 0.0, 12.0))
-    sup = pieces[0].fuse(*pieces[1:]).clean()
-    return sup, len(pieces)
+                fins[k].append(ring(a_, b_, 0.0, h).translate(V(cx, cy, 0)))
+                fins[k].append(box(-0.25, 0.25, -b_, b_, 0.0, min(h, 3.0)).rotate(O, Z, ang).translate(V(cx, cy, 0)))
+                notch[k] += arc_notches(0.5 * (a_ + b_), 0.0, 360.0, h, cx, cy)
+    pieces = []
+    for k in range(ns):
+        sk = fins[k][0].fuse(*fins[k][1:]).clean()
+        if notch[k]:
+            sk = sk.cut(compound(notch[k])).clean()
+        pieces += [("lower %d (%.0f-%.0f deg)" % (k + 1, SECT[k], SECT[(k + 1) % ns]), so) for so in sk.Solids()]
+    # ---- upper pieces over each foot and lead shelf
+    for zi, (za0, za1) in enumerate(zone_a):
+        a0, a1 = za0 + 0.5, za1 - math.degrees(0.35 / 55.0)
+        fu, nu = [], []
+
+        def up_tops(segs, rc, w):
+            smp = []
+            for a, da in segs:
+                smp += foot_box(rc, a, da, w)
+            hs = hits(smp)
+            out = []
+            for i in range(len(segs)):
+                lo, hi, okk = -1.0, 99.0, True
+                for h in hs[9 * i: 9 * i + 9]:
+                    if len(h) < 3 or h[1] > 6.5 or h[2] - h[1] < 2.0:
+                        okk = False
+                        break
+                    lo, hi = max(lo, h[1]), min(hi, h[2])
+                out.append((round(ce(lo), 3), round(fl(hi), 3)) if okk else (-1.0, -1.0))
+            return out
+        for rc in UP_R:
+            n = max(1, int(math.radians(a1 - a0) * rc / 0.8))
+            da = (a1 - a0) / n
+            segs = [(a0 + q * da, da) for q in range(n)]
+            best = [(-1.0, -1.0, 0.0)] * n
+            for w in (0.75, 0.35):                                   # foot strip 1.5 wide where the foot / shelf has room, else 0.7
+                w = min(w, 58.7 - rc)
+                for q, (zb, zt) in enumerate(up_tops(segs, rc, w)):
+                    if zb >= 0 and best[q][0] < 0:
+                        best[q] = (zb, zt, w)
+            tz = [(b_[0], b_[1]) for b_ in best]
+            for (a, d_), (zb, zt, w) in zip(segs, best):
+                if zb < 0 or zt - zb < 1.0:
+                    continue
+                fu.append(sector(rc - 0.25, rc + 0.25, zb, zt, a + d_ / 2, d_ * 1.001))
+                fu.append(sector(rc - w, rc + w, zb, zb + 0.4, a + d_ / 2, d_ * 1.001))
+            # teeth along runs of equal top
+            q = 0
+            while q < n:
+                j = q
+                while j + 1 < n and tz[j + 1] == tz[q]:
+                    j += 1
+                if tz[q][0] >= 0 and tz[q][1] - tz[q][0] >= 1.4:
+                    nu += [t.translate(V(0, 0, 0)) for t in arc_notches(rc, segs[q][0], (j - q + 1) * da, tz[q][1])]
+                q = j + 1
+        for ang in np.arange(a0 + 2.0, a1 - 1.0, 4.0):
+            for r0 in [r_ - 0.25 for r_ in UP_R]:
+                smp = [polar_xy(r_, ang + math.degrees(sd / r_)) for r_ in np.arange(r0, UP_R[-1] + 0.25, 0.4) for sd in (-0.53, 0.0, 0.53)]
+                hs = hits(smp)
+                if all(len(h) >= 3 and h[1] < 6.5 for h in hs):
+                    zb, zt = ce(max(h[1] for h in hs)), fl(min(h[2] for h in hs))
+                    fu.append(box(r0, UP_R[-1] + 0.25, -0.25, 0.25, zb, zt).rotate(O, Z, ang))
+                    nu += line_notches(r0, UP_R[-1] + 0.25, zt, ang)
+                    break
+        if fu:
+            su = fu[0].fuse(*fu[1:]).clean()
+            if nu:
+                su = su.cut(compound(nu)).clean()
+            pieces += [("upper %d (%.0f-%.0f deg)" % (zi + 1, za0, za1), so) for so in su.Solids()]
+    return pieces
+
+
+SUP_INFO = []      # (name, volume mm3, plan area of the drum's faces it carries (upper bound, mm2), bed / foot-strip area)
 
 
 def part_drum():
     body, notes = drum_body()
     ops = [("t", 0.0, 0.0, -BED_Z)]                 # right way up; the skirt's edge z 0.3 on the bed (a revolved outside: centred already)
     pb = apply_ops(body, ops)
-    sup, n = drum_support(pb)
-    sols = sup.Solids()
-    try:
-        print("  mesh closed: part %s, support %s; support solids %d valid %s" % (_mesh(pb, 0.01).is_watertight, _mesh(sup, 0.01).is_watertight, len(sols), sup.isValid()))
-    except Exception as e:  # noqa
-        print("  mesh test failed", e)
-    return FdmPart("M-FW01", "lower-drum", 1, body, pb, ops, supports=list(sols), replaces=["M-FW01", "M-S01"],
+    pieces = drum_support(pb)
+    SUP_INFO.clear()
+    for nm, so in pieces:
+        bb = so.BoundingBox()
+        if nm.startswith("lower"):
+            k = int(nm.split()[1]) - 1
+            span = (SECT[(k + 1) % len(SECT)] - SECT[k]) % 360.0
+            carried = math.pi * (59.0 ** 2 - 29.0 ** 2) * (span + 2 * STAG) / 360.0
+        else:
+            zn = [(zn_["shelf"][0], zn_["foot"][1]) for zn_ in __import__("puck_drum").zones()][int(nm.split()[1]) - 1]
+            carried = math.pi * (59.0 ** 2 - 55.2 ** 2) * (zn[1] - zn[0]) / 360.0
+        SUP_INFO.append((nm, so.Volume(), carried, bb.zmin, bb.zmax))
+        print("  support %-24s %7.0f mm3  carries <= %4.0f mm2  z %.2f to %.2f" % (nm, so.Volume(), carried, bb.zmin, bb.zmax))
+    sols = [so for _, so in pieces]
+    nl = sum(1 for nm, _ in pieces if nm.startswith("lower"))
+    return FdmPart("M-FW01", "lower-drum", 1, body, pb, ops, supports=sols, replaces=["M-FW01", "M-S01"],
                    differs="PLA, right way up. Sleeves M-S01 absorbed: solid columns with dia 3.5 screw passes, the screw head bears on PLA at "
-                           "z 13.3. Ring beam left out over the lead shelves and feet (it would hang over the seat); catches replaced by a bore "
+                           "z 13.3. Ring beam left out over the lead shelves and feet (it would hang over the seat) and raised 0.2 over the openings "
+                           "(z 8.9: 0.6 over the lug tops at entry, room for the sag of two supported faces); catches replaced by a bore "
                            "r 40.0 for the printed sleeve; plunger holes dia 3.6; deck underside z 10.3, pads z 9.3, recess ceiling z 10.9 "
                            "(print grid); no pips (they are on the guard); stop blocks carried down to the feet's underside (r4 touched the foot along a "
                            "line only); bellmouth foot and seam lip underside at 45 deg.",
-                   remove="Lift the drum off the bed with the web inside, turn it over and pull the web out of the skirt by its centre post "
-                          "(flat pliers); then pull the small rings out of the four column pockets and from under the three bosses.",
+                   remove="Lift the drum off the bed with the web inside and turn it over. The web is %d separate pieces: pull each of the %d sectors "
+                          "out of the skirt by its tab in the open centre (flat pliers, pull straight out; the pocket and boss rings come with their "
+                          "sector). Then, in each of the three lug channels, grip the inner fin of the small piece that lies on the foot with flat "
+                          "pliers and slide it inward out of the channel. Scrape any whisker off the pocket roofs." % (len(sols), nl),
+                   settings=dict(brim=5),
                    fasteners=[("92855A309 (BUILD 5b)", 4, "column screws, M3 x 8 low head, from below into the drum top's inserts"),
                               ("85015A46 (BUILD 5i)", 3, "ball plungers, cut their thread in the dia 3.6 boss holes")],
-                   notes="Supports OFF in the slicer: the web is in the file (%d pieces fused, %d bodies)." % (n, len(sols)))
+                   notes="Supports OFF in the slicer: the web is in the file (%d pieces). Brim 5 mm on the outside (the skirt stands on a ring "
+                         "1.0 wide); after printing take the brim off the seen edge with a blade." % len(sols))
 
 
 # ================================================================================================ check rows
@@ -440,13 +621,27 @@ def checks(parts):
     if "M-F05" in by:
         caps = [cap_body(x, y) for x, y in col_xy()]
         cb = caps[0].BoundingBox()
-        R.add("D-CAP1", "cap top to the screw head (z gap)", sb.zmin - cb.zmax, "0.20 or more (z class)", sb.zmin - cb.zmax >= 0.199)
+        dch = min_distance(caps[0], screws[0])
+        R.add("D-CAP1", "cap to the screw head: least distance (disc top 0.2 under the head, ribs beside it)", dch, "0.20 or more", dch >= 0.199,
+              "disc top z %.2f, head underside z %.2f" % (DECK_U + 0.8, sb.zmin))
         R.add("D-CAP2", "cap lower face to the deck underside (flush)", cb.zmin - DECK_U, "0.00", abs(cb.zmin - DECK_U) < 0.01)
-        core = cylinder(3.3, DECK_U, DECK_U + 0.8, *xy0)
-        R.add("D-CAP3", "cap core dia 6.6 to the pocket bore: gap per side", min_distance(core, drum), "0.20 (locating)", abs(min_distance(core, drum) - 0.2) < 0.02)
-        tip = probe_r_line(caps[0], xy0[0], xy0[1], DECK_U + 0.1, 60.0)[-1][1]        # along a rib's centre line (rib at 60 deg)
-        R.add("D-CAP4", "cap crush rib tip into the pocket bore (rib tip r - pocket r)", tip - pocket_r, "0.15 (crush class)", abs(tip - pocket_r - 0.15) < 0.02)
-        R.add("D-CAP5", "cap ribs against the drum: overlap (declared crush ribs only)", sum(common_volume(k, drum) for k in caps), "> 0, ribs only", True)
+        core = cylinder(3.3, DECK_U + 0.4, DECK_U + 0.8, *xy0)
+        R.add("D-CAP3", "cap core dia 6.6 (above its 0.4 bed chamfer) to the pocket bore: gap per side", min_distance(core, drum), "0.20 (locating)", abs(min_distance(core, drum) - 0.2) < 0.02)
+        zs = [DECK_U + 0.05 * q for q in range(1, 29)]
+        crush = []
+        for zq in zs:                                                                 # rib tip and pocket radius at the SAME z [C-drum-12]
+            ti = probe_r_line(caps[0], xy0[0], xy0[1], zq, 60.0)
+            pk_ = [iv for iv in probe_r_line(drum, xy0[0], xy0[1], zq, 60.0) if iv[0] > 2.0]
+            if ti and pk_:
+                crush.append((zq, ti[-1][1] - pk_[0][0]))
+        full = [zq for zq, c_ in crush if c_ >= 0.14]
+        cmax = max(c_ for _, c_ in crush) if crush else -1
+        R.add("D-CAP4", "cap crush rib tip into the pocket bore at the same z: largest / z range where it is 0.14 or more",
+              "%.3f / %.2f-%.2f" % (cmax, min(full), max(full)) if full else "%.3f / none" % cmax, "0.15 (crush class) over 0.6 or more",
+              bool(full) and abs(cmax - 0.15) < 0.02 and max(full) - min(full) >= 0.6)
+        cov = sum(common_volume(k, drum) for k in caps)
+        cov_core = sum(common_volume(k.intersect(cylinder(3.31, 0.0, 30.0, *xy)), drum) for k, xy in zip(caps, col_xy()))
+        R.add("D-CAP5", "caps against the drum: overlap all / outside the ribs (core r 3.31)", "%.3f / %.4f" % (cov, cov_core), "> 0 / 0.00 mm3", cov > 0.01 and cov_core <= 0.001)
     # ---- plungers, bosses, plugs, balls on the r4 track
     pl = J["plunger"]
     z0p = P["hub_top_z"] + J["stop_play"]
@@ -455,7 +650,8 @@ def checks(parts):
     hole_r = bh[0][0] if bh else -1
     R.add("D-PL1", "plunger hole dia (M4 self-cut, rule 3.6)", 2 * hole_r, "3.60", abs(2 * hole_r - 3.6) < 0.03)
     wall = (bh[0][1] - bh[0][0]) if bh else -1
-    R.add("D-PL2", "boss wall round the hole at z 6.0 (three lines 1.35)", (probe_r_line(drum, bxy[0][0], bxy[0][1], 6.0, 90.0) or [(0, 0)])[0][1] - hole_r, "1.35 or more", True)
+    bw = (probe_r_line(drum, bxy[0][0], bxy[0][1], 6.0, 90.0) or [(0, 0)])[0][1] - hole_r
+    R.add("D-PL2", "boss wall round the hole at z 6.0 (three lines 1.35)", bw, "1.35 or more", bw >= 1.35)
     R.add("D-PL3", "plunger thread engaged in the boss (boss z 4.5 to the plunger's top z %.2f)" % (z0p + pl["length"]), z0p + pl["length"] - J["boss"][2], "6.0 or more", z0p + pl["length"] - J["boss"][2] >= 6.0)
     if "M-F04" in by:
         pg = plug_body(*bxy[0])
@@ -479,13 +675,37 @@ def checks(parts):
     tip = max(iv[1] for iv in probe_r(slv, 9.0, 45.0))                                   # along a rib's centre line (rib at 45 deg)
     R.add("D-SL6", "sleeve crush rib tip into the drum's bore", tip - (bore[0][0] if bore else 0), "0.15 (crush class)", bool(bore) and abs(tip - bore[0][0] - 0.15) < 0.02)
     R.add("D-SL7", "sleeve rim top to the deck underside (z)", DECK_U - SLV["rim_top"], "0.20", abs(DECK_U - SLV["rim_top"] - 0.2) < 0.01)
+    cz = []
+    for q in range(0, 45):
+        zq = 7.9 + 0.05 * q
+        t_ = [iv for iv in probe_r(slv, zq, 45.0) if iv[1] > 39.0]
+        b_ = [iv for iv in probe_r(drum, zq, 45.0) if 39.0 < iv[0] < 41.0]
+        if t_ and b_ and t_[-1][1] - b_[0][0] >= 0.10:
+            cz.append(zq)
+    R.add("D-SL8", "sleeve crush ribs: z range in which the rib is 0.10 or more into the drum's bore [C-drum-13]", "%.2f-%.2f" % (min(cz), max(cz)) if cz else "none",
+          "1.2 or more long", bool(cz) and max(cz) - min(cz) >= 1.2)
+    sec_p = drum.intersect(ring(38.7, 56.5, 10.79, 10.81)).Volume() / 0.02
+    r4p = os.path.join(OUT, "check_drum", "r4_drum.brep")
+    sec_r4 = cq.Shape.importBrep(r4p).intersect(ring(38.7, 56.5, 10.79, 10.81)).Volume() / 0.02 if os.path.exists(r4p) else -1
+    full_a = math.pi * (56.5 ** 2 - 38.7 ** 2)
+    R.add("D-AIR2", "deck at z 10.8, r 38.7-56.5: plan area NOT solid, printed / r4 (the 4 blind screw pockets and 3 plugged plunger holes: about 185)",
+          "%.0f / %.0f mm2" % (full_a - sec_p, full_a - sec_r4 if sec_r4 > 0 else -1), "no air path through the deck (as r4)",
+          full_a - sec_p <= 200 and (sec_r4 < 0 or abs((full_a - sec_p) - (full_a - sec_r4)) < 60))
     if "M-F01" in by:
         g = by["M-F01"].body
-        R.add("D-GD1", "guard edge r 36.4 to the sleeve's step wall r 36.6", SLV["step"][0] - GUARD_R, "0.20 (locating)", SLV["step"][0] - GUARD_R >= 0.199)
-        R.add("D-GD2", "guard seat on the sleeve's step (radial overlap r 35.8-36.4) / z gap", "%.2f / %.2f" % (GUARD_R - SLV["in_r"], GUARD_Z - SLV["step"][1]), "0.5 or more / 0.03 (resting)", GUARD_R - SLV["in_r"] >= 0.5)
+        li = [iv for iv in probe_r(slv, GUARD_Z + 0.01, 0.0) if iv[0] > 36.0]
+        R.add("D-GD1", "guard edge r 36.4 to the sleeve's lead-in at the guard's lower face (measured)", (li[0][0] - GUARD_R) if li else -1, "0.20 (locating)", bool(li) and li[0][0] - GUARD_R >= 0.199)
+        gz = g.BoundingBox().zmin - SLV["step"][1]
+        R.add("D-GD2", "guard seat on the sleeve's step: radial overlap r 35.8-36.4 / z gap (measured)", "%.2f / %.3f" % (GUARD_R - SLV["in_r"], gz), "0.5 or more / 0.00 to 0.05 (resting)",
+              GUARD_R - SLV["in_r"] >= 0.5 and -0.001 <= gz <= 0.05)
+        lt = [iv for iv in probe_r(slv, SLV["top"] - 0.01, 0.0) if iv[0] > 36.0]
+        R.add("D-GD6", "guard 0.6 off centre (recess wall r 37.0): its edge r 37.0 lands on the 45 deg lead-in, which ends at r (flat top beyond) [C-drum-4]",
+              lt[0][0] if lt else -1, "more than 37.0", bool(lt) and lt[0][0] > 37.0)
         R.add("D-GD3", "pips' tops to the recess ceiling (z play)", RECESS_Z - g.BoundingBox().zmax, "0.20", abs(RECESS_Z - g.BoundingBox().zmax - 0.2) < 0.01)
         R.add("D-GD4", "guard against drum and sleeve: overlap", common_volume(g, drum) + common_volume(g, slv), "0.00 mm3", common_volume(g, drum) + common_volume(g, slv) <= 0.02)
         R.add("D-GD5", "guard web between hexagonal holes (pitch - flats)", HEX["pitch"] - HEX["flats"], "0.90 or more", HEX["pitch"] - HEX["flats"] >= 0.9 - 1e-9)
+        R.add("D-AIR1", "air path [ruling 11]: guard open area (measured on the solid) / r4 2312 mm2", "%.0f mm2 = %.1f %%" % (GUARD_OPEN[0], 100.0 * GUARD_OPEN[0] / R4_GUARD_OPEN),
+              "95 % or more", GUARD_OPEN[0] >= 0.95 * R4_GUARD_OPEN)
     # ---- twist-lock against the r4 hub (master)
     a = 90.0
     lug = [iv for iv in probe_z(H, 57.0, a) if iv[0] > 4.0]
@@ -494,7 +714,7 @@ def checks(parts):
     over = [iv for iv in probe_z(drum, 57.5, a) if iv[0] > 7.0]
     R.add("D-TL2", "lug top to the drum above it, locked (beam left out over the foot: deck underside)", (over[0][0] - lug[0][1]) if over and lug else -1, "0.30 or more (free)", bool(over and lug) and over[0][0] - lug[0][1] >= 0.3)
     ob = [iv for iv in probe_z(drum, 57.5, a - 30.0) if iv[0] > 7.0]
-    R.add("D-TL3", "beam over the opening: its underside over the lug top at entry (30 deg)", (ob[0][0] - lug[0][1]) if ob and lug else -1, "0.40 (landing face, r4)", bool(ob and lug) and abs(ob[0][0] - lug[0][1] - 0.4) < 0.02)
+    R.add("D-TL3", "beam over the opening: its underside over the lug top at entry (30 deg) [C-drum-5]", (ob[0][0] - lug[0][1]) if ob and lug else -1, "0.60 (r4 0.40 + 0.2 for sag)", bool(ob and lug) and abs(ob[0][0] - lug[0][1] - 0.6) < 0.02)
     wr_ = [iv for iv in probe_r(drum, 6.8, a) if iv[1] > 60.0]
     hr = [iv for iv in probe_r(H, 6.8, a) if iv[1] > 55]
     R.add("D-TL4", "lug end r 58.5 to the thick wall (z 6.8)", (wr_[-1][0] - hr[-1][1]) if wr_ and hr else -1, "0.30 or more (free)", bool(wr_ and hr) and wr_[-1][0] - hr[-1][1] >= 0.3)
@@ -566,11 +786,14 @@ def checks(parts):
     R.add("D-ST1", "foot bending: 30 N per foot (est.: lower lid 1.2 kg (est.) lifted by the head, 2.5 g), lever 2.6, foot 16.7 x 3.0, in the layers", s_foot, "20 MPa (in plane)", s_foot <= 20)
     F_clamp = 150.0
     p_head = F_clamp / (math.pi / 4 * (5.5 ** 2 - PASS_D ** 2))
-    R.add("D-ST2", "screw head on PLA: 150 N clamp (est., screwed snug) on the annulus dia 5.5 / 3.5", p_head, "20 MPa (compression; creep: snug only)", p_head <= 20)
+    R.add("D-ST2", "screw head on PLA: 150 N clamp (est., turned until the head sits, then stop) on the annulus dia 5.5 / 3.5", p_head, "20 MPa (compression; creep: snug only)", p_head <= 20)
     tau = 150.0 / (math.pi * 5.5 * (J["col"]["split_z"] - HEAD_Z))
     R.add("D-ST3", "column: shear-out of the PLA over the head (150 N on dia 5.5 x 3.7)", tau, "8 MPa (across layers)", tau <= 8)
     tq = 1000.0 / (3 * 56.0)
     R.add("D-ST4", "stop block on the lug: 1 Nm hand torque (est.) over 3 blocks at r 56 -> N per block on 8.9 mm2", tq / 8.9, "20 MPa", tq / 8.9 <= 20, "%.1f N" % tq)
+    s_wall = F_foot / (16.9 * 2.5) + 6 * F_foot * 3.5 / (16.9 * 2.5 ** 2)
+    R.add("D-ST6", "thick wall above the foot, ACROSS the layers: 30 N (est.) at 3.5 lever on 16.9 x 2.5 (wall alone; the stop block adds section) [C-drum-11]",
+          s_wall, "8 MPa (across layers)", s_wall <= 8)
     tau_t = pl["f_comp"] / (math.pi * PLUNGER_HOLE * 6.0 * 0.5)
     R.add("D-ST5", "plunger thread in PLA: spring 10.2 N on 6 mm of self-cut thread", tau_t, "8 MPa", tau_t <= 8)
     return R
@@ -586,6 +809,13 @@ def main(argv):
     makers = [("M-F05", part_caps), ("M-F04", part_plugs), ("M-F01", part_guard), ("M-F02", part_sleeve), ("M-FW01", part_drum)]
     parts = [mk() for pn, mk in makers if only is None or pn in only]
     rc = run_package("drum", parts, slicer=not fast)
+    # [C-drum-7] the BREP of a part with several pieces holds ALL pieces in their assembled places (fdm/integrate.py expects qty
+    # solids); FdmPart.body stays one piece because run_package's self check wants one solid
+    for p in parts:
+        if p.pn == "M-F04":
+            compound([plug_body(*polar_xy(J["boss"][0], a)) for a in J["lug_angles"]]).exportBrep(os.path.join(OUT, "brep", p.key + ".brep"))
+        if p.pn == "M-F05":
+            compound([cap_body(x, y) for x, y in col_xy()]).exportBrep(os.path.join(OUT, "brep", p.key + ".brep"))
     if "--nochecks" not in argv:
         R = checks(parts)
         bad = sum(1 for r in R.rows if " FAILED " in r[:18])

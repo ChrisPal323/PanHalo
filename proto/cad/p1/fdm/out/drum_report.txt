@@ -1,9 +1,10 @@
-M-F05_screw-caps             ok      x4    7.0 x   6.7 x   0.8    0.03 cm3  supports 0 (0.00 cm3)  bed    35 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.0  print 0 min, 0.04 g, slicer support wish 0 mm
-M-F04_plunger-plugs          ok      x3    5.2 x   5.2 x   2.2    0.03 cm3  supports 0 (0.00 cm3)  bed    21 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.1  print 1 min, 0.04 g, slicer support wish 0 mm
-M-F01_inlet-guard            ok      x1   72.8 x  72.8 x   1.7    1.53 cm3  supports 0 (0.00 cm3)  bed  2480 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   5.2  print 18 min, 2.02 g, slicer support wish 0 mm
-M-F02_pilot-sleeve           ok      x1   79.5 x  79.5 x   8.2    3.69 cm3  supports 0 (0.00 cm3)  bed   140 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.2  print 20 min, 4.62 g, slicer support wish 0 mm
-M-FW01_lower-drum            ok      x1  123.0 x 123.0 x  18.0   36.61 cm3  supports 1 (23.49 cm3)  bed  3236 mm2  bridge  6.7  ledge 0.43  on-gap  4611 mm2  thin 101.4  fused 628.0  print 462 min, 71.07 g, slicer support wish 11202.1 mm
-package drum: 5 parts, 0 FAILED
+M-F05_screw-caps             FAILED  x4    7.0 x   6.7 x   1.4    0.03 cm3  supports 0 (0.00 cm3)  bed    29 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.7  fused   0.4  print None min, None g, slicer support wish None mm, longest bridge line None mm
+    FAULT: qty 4 but no 'asm' (all pieces in their assembled places, for the whole-lid check)
+M-F04_plunger-plugs          FAILED  x3    5.2 x   5.2 x   2.2    0.03 cm3  supports 0 (0.00 cm3)  bed    21 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.1  print None min, None g, slicer support wish None mm, longest bridge line None mm
+    FAULT: qty 3 but no 'asm' (all pieces in their assembled places, for the whole-lid check)
+M-F01_inlet-guard            ok      x1   72.8 x  72.8 x   1.7    1.17 cm3  supports 0 (0.00 cm3)  bed  1878 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   7.7  print None min, None g, slicer support wish None mm, longest bridge line None mm
+M-F02_pilot-sleeve           ok      x1   79.5 x  79.5 x   8.2    3.66 cm3  supports 0 (0.00 cm3)  bed   140 mm2  bridge  0.0  ledge 0.20  on-gap     0 mm2  thin   0.0  fused   0.2  print None min, None g, slicer support wish None mm, longest bridge line None mm
+package drum: 4 parts, 2 FAILED
 
 own check rows (package drum, measured on the solids; r4 hub = master)
 D-COL1     ok     column pocket radius at z 10.8 (measured, 40 deg column)                                     3.500          limit 3.50
@@ -12,11 +13,11 @@ D-COL3     ok     screw head seat (pocket roof) z at r 2.6 from the axis        
 D-COL4     ok     screw M3 x 8 low head 92855A309: thread in the drum top's insert (insert z 17.0-21.3, tip z) 4.300          limit 4.3 (whole insert)  [tip z 21.30]
 D-COL5     ok     screws against the printed drum: overlap                                                     0.000          limit 0.00 mm3
 D-COL6     ok     screw to the drum: least distance (head on its seat, shank in the pass)                      0.000          limit 0.00 (seated)
-D-CAP1     ok     cap top to the screw head (z gap)                                                            0.200          limit 0.20 or more (z class)
+D-CAP1     ok     cap to the screw head: least distance (disc top 0.2 under the head, ribs beside it)          0.200          limit 0.20 or more  [disc top z 11.10, head underside z 11.30]
 D-CAP2     ok     cap lower face to the deck underside (flush)                                                 0.000          limit 0.00
-D-CAP3     ok     cap core dia 6.6 to the pocket bore: gap per side                                            0.200          limit 0.20 (locating)
-D-CAP4     ok     cap crush rib tip into the pocket bore (rib tip r - pocket r)                                0.150          limit 0.15 (crush class)
-D-CAP5     ok     cap ribs against the drum: overlap (declared crush ribs only)                                0.119          limit > 0, ribs only
+D-CAP3     ok     cap core dia 6.6 (above its 0.4 bed chamfer) to the pocket bore: gap per side                0.200          limit 0.20 (locating)
+D-CAP4     ok     cap crush rib tip into the pocket bore at the same z: largest / z range where it is 0.14 or more 0.150 / 10.60-11.45 limit 0.15 (crush class) over 0.6 or more
+D-CAP5     ok     caps against the drum: overlap all / outside the ribs (core r 3.31)                          1.537 / 0.0000 limit > 0 / 0.00 mm3
 D-PL1      ok     plunger hole dia (M4 self-cut, rule 3.6)                                                     3.600          limit 3.60
 D-PL2      ok     boss wall round the hole at z 6.0 (three lines 1.35)                                         1.400          limit 1.35 or more
 D-PL3      ok     plunger thread engaged in the boss (boss z 4.5 to the plunger's top z 12.79)                 8.287          limit 6.0 or more
@@ -30,14 +31,18 @@ D-SL4      ok     sleeve rim to the drum's land (radial, z 9.8)                 
 D-SL5      ok     sleeve OD r 39.7 to the drum's bore (radial, between ribs)                                   0.300          limit 0.30
 D-SL6      ok     sleeve crush rib tip into the drum's bore                                                    0.150          limit 0.15 (crush class)
 D-SL7      ok     sleeve rim top to the deck underside (z)                                                     0.200          limit 0.20
-D-GD1      ok     guard edge r 36.4 to the sleeve's step wall r 36.6                                           0.200          limit 0.20 (locating)
-D-GD2      ok     guard seat on the sleeve's step (radial overlap r 35.8-36.4) / z gap                         0.60 / 0.03    limit 0.5 or more / 0.03 (resting)
+D-SL8      ok     sleeve crush ribs: z range in which the rib is 0.10 or more into the drum's bore [C-drum-13] 8.45-9.75      limit 1.2 or more long
+D-AIR2     ok     deck at z 10.8, r 38.7-56.5: plan area NOT solid, printed / r4 (the 4 blind screw pockets and 3 plugged plunger holes: about 185) 184 / 183 mm2  limit no air path through the deck (as r4)
+D-GD1      ok     guard edge r 36.4 to the sleeve's lead-in at the guard's lower face (measured)               0.230          limit 0.20 (locating)
+D-GD2      ok     guard seat on the sleeve's step: radial overlap r 35.8-36.4 / z gap (measured)               0.60 / 0.030   limit 0.5 or more / 0.00 to 0.05 (resting)
+D-GD6      ok     guard 0.6 off centre (recess wall r 37.0): its edge r 37.0 lands on the 45 deg lead-in, which ends at r (flat top beyond) [C-drum-4] 37.070         limit more than 37.0
 D-GD3      ok     pips' tops to the recess ceiling (z play)                                                    0.200          limit 0.20
 D-GD4      ok     guard against drum and sleeve: overlap                                                       0.000          limit 0.00 mm3
 D-GD5      ok     guard web between hexagonal holes (pitch - flats)                                            0.900          limit 0.90 or more
+D-AIR1     ok     air path [ruling 11]: guard open area (measured on the solid) / r4 2312 mm2                  2283 mm2 = 98.8 % limit 95 % or more
 D-TL1      ok     foot top under the key lug (seat): foot top z / lug underside z                              5.30 / 5.30    limit equal (the seat)
 D-TL2      ok     lug top to the drum above it, locked (beam left out over the foot: deck underside)           2.000          limit 0.30 or more (free)
-D-TL3      ok     beam over the opening: its underside over the lug top at entry (30 deg)                      0.400          limit 0.40 (landing face, r4)
+D-TL3      ok     beam over the opening: its underside over the lug top at entry (30 deg) [C-drum-5]           0.600          limit 0.60 (r4 0.40 + 0.2 for sag)
 D-TL4      ok     lug end r 58.5 to the thick wall (z 6.8)                                                     0.500          limit 0.30 or more (free)
 D-TL5      ok     foot inner end to the post face (z 3.8)                                                      0.600          limit 0.30 or more (free)
 D-TL6      ok     plunger boss to the post's inner face r 51.6 (z 6.0)                                         0.800          limit 0.30 or more (free)
@@ -48,8 +53,9 @@ D-TL10     ok     controls: locked drum lifted 1.0 / turned 2 deg further clockw
 D-TL11     ok     keying: angles (2 deg steps) at which the claws can be lowered onto the hub to the landing height [28, 30, 32]   limit 28 to 32 only
 D-BL1      ok     ball (travel 0.8) pushed in, locked at rest on the detent flank / on the flat track 2 deg short 0.59 / 0.71    limit < 0.8 (travel), as r4 0.59 / 0.71  [plunger set as BUILD.md 60-61: same boss axis, same boss face z 4.5]
 D-ST1      ok     foot bending: 30 N per foot (est.: lower lid 1.2 kg (est.) lifted by the head, 2.5 g), lever 2.6, foot 16.7 x 3.0, in the layers 3.114          limit 20 MPa (in plane)
-D-ST2      ok     screw head on PLA: 150 N clamp (est., screwed snug) on the annulus dia 5.5 / 3.5             10.610         limit 20 MPa (compression; creep: snug only)
+D-ST2      ok     screw head on PLA: 150 N clamp (est., turned until the head sits, then stop) on the annulus dia 5.5 / 3.5 10.610         limit 20 MPa (compression; creep: snug only)
 D-ST3      ok     column: shear-out of the PLA over the head (150 N on dia 5.5 x 3.7)                          2.346          limit 8 MPa (across layers)
 D-ST4      ok     stop block on the lug: 1 Nm hand torque (est.) over 3 blocks at r 56 -> N per block on 8.9 mm2 0.669          limit 20 MPa  [6.0 N]
+D-ST6      ok     thick wall above the foot, ACROSS the layers: 30 N (est.) at 3.5 lever on 16.9 x 2.5 (wall alone; the stop block adds section) [C-drum-11] 6.675          limit 8 MPa (across layers)
 D-ST5      ok     plunger thread in PLA: spring 10.2 N on 6 mm of self-cut thread                              0.301          limit 8 MPa
-own check rows: 46 rows, 0 FAILED
+own check rows: 51 rows, 0 FAILED
