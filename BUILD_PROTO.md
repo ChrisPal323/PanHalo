@@ -42,7 +42,7 @@ The numbers are the same lines as in BUILD.md. Everything you buy here is used a
 | # | Part | Buy | Link | Price USD |
 |---|---|---|---|---|
 | 22 | Food-safe grease, Super Lube (a drop on the twist-lock makes it turn smoother) | 1 | [Zoro](https://www.zoro.com/super-lube-3-oz-multipurpose-grease-tube-translucent-white-21030/i/G5124366/) | 11 |
-| 31 | Soldering iron 40 W (only if you have none) (only if you have no soldering iron (for the brass inserts)) | 1 | [Zoro](https://zoro.com/weller-corded-soldering-iron-kit-40-w-sp40nkus/i/G205297837) | 30 |
+| 31 | Soldering iron 40 W (only if you have none) (for the brass inserts) | 1 | [Zoro](https://zoro.com/weller-corded-soldering-iron-kit-40-w-sp40nkus/i/G205297837) | 30 |
 
 ## 2. Print these parts
 
@@ -67,44 +67,44 @@ Files 00a, 00b and 00c are three small test pieces, printed together on one plat
 
 **Then the dome's test slice (file 01, about 3 hours):** print it before the dome (file 04, about 30 hours). Its web must pull out by hand and flat pliers and leave a clean underside; if not, stop and report before you start the long print.
 
-| # | Part | Qty | File | Hours each | PLA g each | Special setting | Supports to pull off |
+| # | Part | Qty | File | Print time each | PLA g each | Special setting | Supports to pull off |
 |---|---|---|---|---|---|---|---|
-| 00a | Fit test, bolt (M-X20a) | 1 | [00a_M-X20a_fit-test-bolt.stl](build_proto/stl/00a_M-X20a_fit-test-bolt.stl) | 0.4 | 5 | **fit test: print these three first, on one plate; print the three fit test pieces together, before anything else** | - |
-| 00b | Fit test, ring (M-X20b) | 1 | [00b_M-X20b_fit-test-ring.stl](build_proto/stl/00b_M-X20b_fit-test-ring.stl) | 0.2 | 3 | **fit test: print these three first, on one plate; with 00a** | - |
-| 00c | Fit test, plate (M-X20c) | 1 | [00c_M-X20c_fit-test-plate.stl](build_proto/stl/00c_M-X20c_fit-test-plate.stl) | 0.5 | 5 | **fit test: print these three first, on one plate; with 00a** | - |
-| 01 | Dome test slice (M-D01) | 1 | [01_M-D01_dome-test-slice.stl](build_proto/stl/01_M-D01_dome-test-slice.stl) | 2.8 | 34 | **a slice of the dome: print it before the dome (file 04); brim 5 mm; print it before the dome** | 1 piece |
-| 02 | Seat ring, rim under the dome (M-D02) | 1 | [02_M-D02_seat-ring.stl](build_proto/stl/02_M-D02_seat-ring.stl) | 9.6 | 134 | clean bed; let it cool on the bed | - |
-| 02b | Seat ring, trimmed for a 320 mm bed (M-D02) | 1 | [02b_M-D02_seat-ring_for-320-bed.stl](build_proto/stl/02b_M-D02_seat-ring_for-320-bed.stl) | 8.6 | 117 | **only if your bed is 320 mm deep: print this INSTEAD of file 02 (pans up to 318 mm across); clean bed; let it cool on the bed** | - |
-| 03 | Top ring, rim over the dome (M-D05) | 1 | [03_M-D05_top-ring.stl](build_proto/stl/03_M-D05_top-ring.stl) | 2.5 | 32 | brim 5 mm | - |
-| 04 | Dome (printed stand-in for the glass) (M-D01) | 1 | [04_M-D01_dome.stl](build_proto/stl/04_M-D01_dome.stl) | 30 | 404 | brim 5 mm; the longest print; clean bed | 6 pieces |
-| 05 | Hub (M-H01) | 1 | [05_M-H01_hub.stl](build_proto/stl/05_M-H01_hub.stl) | 2.7 | 30 | infill 99 %; 4 walls; 10 C hotter than your usual PLA setting | 3 pieces |
-| 06 | Clamp nut (M-H02) | 1 | [06_M-H02_clamp-nut.stl](build_proto/stl/06_M-H02_clamp-nut.stl) | 2.7 | 32 | - | 6 pieces |
-| 07 | Cartridge cap (M-C01) | 1 | [07_M-C01_cartridge-cap.stl](build_proto/stl/07_M-C01_cartridge-cap.stl) | 9.7 | 98 | - | 18 pieces |
-| 08 | Nozzle ring (M-C02) | 1 | [08_M-C02_nozzle-ring.stl](build_proto/stl/08_M-C02_nozzle-ring.stl) | 0.6 | 7 | - | - |
-| 09 | Basket (M-K01) | 1 | [09_M-K01_basket.stl](build_proto/stl/09_M-K01_basket.stl) | 6.1 | 66 | - | 12 pieces |
-| 10 | Filter frame (M-C10) | 1 | [10_M-C10_filter-frame.stl](build_proto/stl/10_M-C10_filter-frame.stl) | 4.1 | 38 | - | 18 pieces |
-| 11 | Filter top grid (M-C11) | 1 | [11_M-C11_top-grid.stl](build_proto/stl/11_M-C11_top-grid.stl) | 0.1 | under 1 | - | - |
-| 12 | Lower drum (M-FW01) | 1 | [12_M-FW01_lower-drum.stl](build_proto/stl/12_M-FW01_lower-drum.stl) | 7.9 | 79 | brim 5 mm | 15 pieces |
-| 13 | Pilot sleeve (M-F02) | 1 | [13_M-F02_pilot-sleeve.stl](build_proto/stl/13_M-F02_pilot-sleeve.stl) | 0.3 | 5 | brim 5 mm | - |
-| 14 | Inlet guard (M-F01) | 1 | [14_M-F01_inlet-guard.stl](build_proto/stl/14_M-F01_inlet-guard.stl) | 0.3 | 2 | - | - |
-| 15 | Plunger plug (M-F04) | 3 | [15_M-F04_plunger-plugs_x3.stl](build_proto/stl/15_M-F04_plunger-plugs_x3.stl) | 0.0 | under 1 | with the caps (file 16) | - |
-| 16 | Screw cap (M-F05) | 4 | [16_M-F05_screw-caps_x4.stl](build_proto/stl/16_M-F05_screw-caps_x4.stl) | 0.0 | under 1 | print the 4 caps and the 3 plugs together on one plate | - |
-| 18 | Drum top (M-T01) | 1 | [18_M-T01_drum-top.stl](build_proto/stl/18_M-T01_drum-top.stl) | 11 | 89 | clean bed, glue stick | 20 pieces |
-| 19 | Motor hat (M-T02) | 1 | [19_M-T02_hat.stl](build_proto/stl/19_M-T02_hat.stl) | 0.6 | 6 | - | 1 piece |
-| 20 | Fan wheel (M-FW02) | 1 | [20_M-FW02_fan-wheel.stl](build_proto/stl/20_M-FW02_fan-wheel.stl) | 1.8 | 16 | - | 1 piece |
-| 20b | Fan wheel shroud (M-FW02b) | 1 | [20b_M-FW02b_fan-shroud.stl](build_proto/stl/20b_M-FW02b_fan-shroud.stl) | 0.3 | 3 | - | - |
-| 23 | Head base (M-G01) | 1 | [23_M-G01_head-base.stl](build_proto/stl/23_M-G01_head-base.stl) | 1.6 | 15 | - | 5 pieces |
-| 24 | Latch bolt (M-G09) | 1 | [24_M-G09_latch-bolt.stl](build_proto/stl/24_M-G09_latch-bolt.stl) | 0.1 | under 1 | - | - |
-| 26 | Spreader plate (M-G05) | 1 | [26_M-G05_spreader-plate.stl](build_proto/stl/26_M-G05_spreader-plate.stl) | 0.2 | 3 | - | - |
-| 27 | Light tray (M-G06) | 1 | [27_M-G06_light-tray.stl](build_proto/stl/27_M-G06_light-tray.stl) | 0.4 | 4 | white or natural PLA | - |
-| 28 | Head cap (M-G02) | 1 | [28_M-G02_head-cap.stl](build_proto/stl/28_M-G02_head-cap.stl) | 1.2 | 12 | the bed face is the seen top: use your best sheet | 8 pieces |
-| 29 | Window segment (M-G08) | 3 | [29_M-G08_window-segment_x3.stl](build_proto/stl/29_M-G08_window-segment_x3.stl) | 0.0 | under 1 | white or natural PLA; the three on one plate; brim 3 mm | - |
-| 30 | Button (M-G03) | 1 | [30_M-G03_button.stl](build_proto/stl/30_M-G03_button.stl) | 0.0 | under 1 | - | - |
-| 31 | Button keeper (M-G03b) | 1 | [31_M-G03b_button-keeper.stl](build_proto/stl/31_M-G03b_button-keeper.stl) | 0.0 | under 1 | - | - |
-| 32 | USB plug (M-G07) | 1 | [32_M-G07_usb-plug.stl](build_proto/stl/32_M-G07_usb-plug.stl) | 0.0 | under 1 | - | - |
-| 33 | Hub spanner (tool) (M-X06a) | 1 | [33_M-X06a_hub-spanner.stl](build_proto/stl/33_M-X06a_hub-spanner.stl) | 3.0 | 44 | - | - |
-| 34 | Nut key (tool) (M-X06b) | 1 | [34_M-X06b_nut-key.stl](build_proto/stl/34_M-X06b_nut-key.stl) | 2.3 | 30 | - | - |
-| 35 | Practice block (tool) (M-X10) | 1 | [35_M-X10_practice-block.stl](build_proto/stl/35_M-X10_practice-block.stl) | 0.9 | 9 | - | - |
+| 00a | Fit test, bolt (M-X20a) | 1 | [00a_M-X20a_fit-test-bolt.stl](build_proto/stl/00a_M-X20a_fit-test-bolt.stl) | 20 min | 5 | print the three fit test pieces together, before anything else | - |
+| 00b | Fit test, ring (M-X20b) | 1 | [00b_M-X20b_fit-test-ring.stl](build_proto/stl/00b_M-X20b_fit-test-ring.stl) | 10 min | 3 | with 00a | - |
+| 00c | Fit test, plate (M-X20c) | 1 | [00c_M-X20c_fit-test-plate.stl](build_proto/stl/00c_M-X20c_fit-test-plate.stl) | 30 min | 5 | with 00a | - |
+| 01 | Dome test slice (M-D01) | 1 | [01_M-D01_dome-test-slice.stl](build_proto/stl/01_M-D01_dome-test-slice.stl) | 2.8 h | 34 | brim 5 mm; print it before the dome (file 04) | 1 piece |
+| 02 | Seat ring, rim under the dome (M-D02) | 1 | [02_M-D02_seat-ring.stl](build_proto/stl/02_M-D02_seat-ring.stl) | 9.6 h | 134 | clean bed; let it cool on the bed | - |
+| 02b | Seat ring, trimmed for a 320 mm bed (M-D02) | 1 | [02b_M-D02_seat-ring_for-320-bed.stl](build_proto/stl/02b_M-D02_seat-ring_for-320-bed.stl) | 8.6 h | 117 | **only if your bed is 320 mm deep: print this INSTEAD of file 02 (pans up to 318 mm across); clean bed; let it cool on the bed** | - |
+| 03 | Top ring, rim over the dome (M-D05) | 1 | [03_M-D05_top-ring.stl](build_proto/stl/03_M-D05_top-ring.stl) | 2.5 h | 32 | brim 5 mm | - |
+| 04 | Dome (printed stand-in for the glass) (M-D01) | 1 | [04_M-D01_dome.stl](build_proto/stl/04_M-D01_dome.stl) | 30 h | 404 | brim 5 mm; the longest print; clean bed | 6 pieces |
+| 05 | Hub (M-H01) | 1 | [05_M-H01_hub.stl](build_proto/stl/05_M-H01_hub.stl) | 2.7 h | 30 | infill 99 %; 4 walls; 10 C hotter than your usual PLA setting | 3 pieces |
+| 06 | Clamp nut (M-H02) | 1 | [06_M-H02_clamp-nut.stl](build_proto/stl/06_M-H02_clamp-nut.stl) | 2.7 h | 32 | - | 6 pieces |
+| 07 | Cartridge cap (M-C01) | 1 | [07_M-C01_cartridge-cap.stl](build_proto/stl/07_M-C01_cartridge-cap.stl) | 9.7 h | 98 | - | 18 pieces |
+| 08 | Nozzle ring (M-C02) | 1 | [08_M-C02_nozzle-ring.stl](build_proto/stl/08_M-C02_nozzle-ring.stl) | 35 min | 7 | - | - |
+| 09 | Basket (M-K01) | 1 | [09_M-K01_basket.stl](build_proto/stl/09_M-K01_basket.stl) | 6.1 h | 66 | - | 12 pieces |
+| 10 | Filter frame (M-C10) | 1 | [10_M-C10_filter-frame.stl](build_proto/stl/10_M-C10_filter-frame.stl) | 4.1 h | 38 | - | 18 pieces |
+| 11 | Filter top grid (M-C11) | 1 | [11_M-C11_top-grid.stl](build_proto/stl/11_M-C11_top-grid.stl) | 5 min | under 1 | - | - |
+| 12 | Lower drum (M-FW01) | 1 | [12_M-FW01_lower-drum.stl](build_proto/stl/12_M-FW01_lower-drum.stl) | 7.9 h | 79 | brim 5 mm | 15 pieces |
+| 13 | Pilot sleeve (M-F02) | 1 | [13_M-F02_pilot-sleeve.stl](build_proto/stl/13_M-F02_pilot-sleeve.stl) | 20 min | 5 | brim 5 mm | - |
+| 14 | Inlet guard (M-F01) | 1 | [14_M-F01_inlet-guard.stl](build_proto/stl/14_M-F01_inlet-guard.stl) | 15 min | 2 | - | - |
+| 15 | Plunger plug (M-F04) | 3 | [15_M-F04_plunger-plugs_x3.stl](build_proto/stl/15_M-F04_plunger-plugs_x3.stl) | under 5 min | under 1 | with the caps (file 16) | - |
+| 16 | Screw cap (M-F05) | 4 | [16_M-F05_screw-caps_x4.stl](build_proto/stl/16_M-F05_screw-caps_x4.stl) | under 5 min | under 1 | print the 4 caps and the 3 plugs together on one plate | - |
+| 18 | Drum top (M-T01) | 1 | [18_M-T01_drum-top.stl](build_proto/stl/18_M-T01_drum-top.stl) | 11 h | 89 | clean bed, glue stick | 20 pieces |
+| 19 | Motor hat (M-T02) | 1 | [19_M-T02_hat.stl](build_proto/stl/19_M-T02_hat.stl) | 35 min | 6 | - | 1 piece |
+| 20 | Fan wheel (M-FW02) | 1 | [20_M-FW02_fan-wheel.stl](build_proto/stl/20_M-FW02_fan-wheel.stl) | 1.8 h | 16 | - | 1 piece |
+| 20b | Fan wheel shroud (M-FW02b) | 1 | [20b_M-FW02b_fan-shroud.stl](build_proto/stl/20b_M-FW02b_fan-shroud.stl) | 15 min | 3 | - | - |
+| 23 | Head base (M-G01) | 1 | [23_M-G01_head-base.stl](build_proto/stl/23_M-G01_head-base.stl) | 1.6 h | 15 | - | 5 pieces |
+| 24 | Latch bolt (M-G09) | 1 | [24_M-G09_latch-bolt.stl](build_proto/stl/24_M-G09_latch-bolt.stl) | under 5 min | under 1 | - | - |
+| 26 | Spreader plate (M-G05) | 1 | [26_M-G05_spreader-plate.stl](build_proto/stl/26_M-G05_spreader-plate.stl) | 10 min | 3 | - | - |
+| 27 | Light tray (M-G06) | 1 | [27_M-G06_light-tray.stl](build_proto/stl/27_M-G06_light-tray.stl) | 25 min | 4 | white or natural PLA | - |
+| 28 | Head cap (M-G02) | 1 | [28_M-G02_head-cap.stl](build_proto/stl/28_M-G02_head-cap.stl) | 1.2 h | 12 | the bed face is the seen top: use your best sheet | 8 pieces |
+| 29 | Window segment (M-G08) | 3 | [29_M-G08_window-segment_x3.stl](build_proto/stl/29_M-G08_window-segment_x3.stl) | under 5 min | under 1 | white or natural PLA; the three on one plate; brim 3 mm | - |
+| 30 | Button (M-G03) | 1 | [30_M-G03_button.stl](build_proto/stl/30_M-G03_button.stl) | under 5 min | under 1 | - | - |
+| 31 | Button keeper (M-G03b) | 1 | [31_M-G03b_button-keeper.stl](build_proto/stl/31_M-G03b_button-keeper.stl) | under 5 min | under 1 | - | - |
+| 32 | USB plug (M-G07) | 1 | [32_M-G07_usb-plug.stl](build_proto/stl/32_M-G07_usb-plug.stl) | under 5 min | under 1 | - | - |
+| 33 | Hub spanner (tool) (M-X06a) | 1 | [33_M-X06a_hub-spanner.stl](build_proto/stl/33_M-X06a_hub-spanner.stl) | 3.0 h | 44 | - | - |
+| 34 | Nut key (tool) (M-X06b) | 1 | [34_M-X06b_nut-key.stl](build_proto/stl/34_M-X06b_nut-key.stl) | 2.3 h | 30 | - | - |
+| 35 | Practice block (tool) (M-X10) | 1 | [35_M-X10_practice-block.stl](build_proto/stl/35_M-X10_practice-block.stl) | 55 min | 9 | - | - |
 
 **All parts for one lid: about 104 hours of printing and 1.2 kg of PLA (est. by the slicer PrusaSlicer; your printer may differ).**
 

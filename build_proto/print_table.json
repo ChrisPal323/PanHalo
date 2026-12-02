@@ -237,7 +237,7 @@
    "alternative": null,
    "proof": "a slice of the dome: print it before the dome (file 04)",
    "tool": false,
-   "hint": "brim 5 mm; print it before the dome",
+   "hint": "brim 5 mm; print it before the dome (file 04)",
    "supports_n": 1
   },
   {

@@ -21,7 +21,7 @@ OUT_MD = os.path.join(ROOT, "BUILD_PROTO.md")
 
 # purchase-list lines needed for the printed test (BUILD.md's numbers), with a quantity text where it differs from BUILD.md
 BUY = ["1", "2", "3", "3b", "4", "5a", "5b", "5c", "5d", "5e", "5f", "5g", "5h", "5i", "5j", "5k", "6a", "6b", "6c", "32"]
-BUY_OPTIONAL = {"22": "a drop on the twist-lock makes it turn smoother", "31": "only if you have no soldering iron (for the brass inserts)"}
+BUY_OPTIONAL = {"22": "a drop on the twist-lock makes it turn smoother", "31": "for the brass inserts"}
 PLA_USD_PER_KG = 22.0
 PLA_LINK = None          # any PLA; no link
 
@@ -48,8 +48,12 @@ def text(name):
 def hours(mins):
     if mins is None:
         return "?"
+    if mins < 5:
+        return "under 5 min"
+    if mins < 60:
+        return "%d min" % (5 * round(mins / 5.0))
     h = mins / 60.0
-    return ("%.1f" % h) if h < 10 else ("%.0f" % h)
+    return ("%.1f h" % h) if h < 10 else ("%.0f h" % h)
 
 
 def main():
@@ -109,12 +113,12 @@ def main():
            "- **Supports: OFF.** No raft. No brim unless the row says so. Do not turn, scale or mirror a file.",
            "- Print each file once. Where Qty says more, print that many copies of it.", "",
            text("fit_test.md"), "",
-           "| # | Part | Qty | File | Hours each | PLA g each | Special setting | Supports to pull off |", "|---|---|---|---|---|---|---|---|"]
+           "| # | Part | Qty | File | Print time each | PLA g each | Special setting | Supports to pull off |", "|---|---|---|---|---|---|---|---|"]
     for p in parts:
         f = p["file"]
         if not os.path.isfile(os.path.join(ROOT, f)):
             die("missing " + f)
-        lead = [x for x in (p.get("proof"), p.get("alternative")) if x]
+        lead = [x for x in (p.get("alternative"),) if x]
         special = "; ".join(x for x in ("; ".join(lead), p.get("hint") or "") if x) or "-"
         if lead:
             special = "**" + special + "**"

@@ -52,7 +52,7 @@ PLAIN = {   # plain names (as BUILD.md's, plus the parts that only the printed v
 
 HINT = {    # short print hints for the table of BUILD_PROTO.md (the package's long notes go into the assembly text); brim, infill and walls come from the part's settings
     "M-X20a": "print the three fit test pieces together, before anything else", "M-X20b": "with 00a", "M-X20c": "with 00a",
-    "M-D01:dome-test-slice": "print it before the dome", "M-D01:dome": "the longest print; clean bed",
+    "M-D01:dome-test-slice": "print it before the dome (file 04)", "M-D01:dome": "the longest print; clean bed",
     "M-D02": "clean bed; let it cool on the bed", "M-D02:seat-ring_for-320-bed": "clean bed; let it cool on the bed",
     "M-H01": "10 C hotter than your usual PLA setting",
     "M-F05": "print the 4 caps and the 3 plugs together on one plate", "M-F04": "with the caps (file 16)",
