@@ -254,9 +254,10 @@ def slot_cutters(k):
     mid = _sector_prism(up, ai, al)
     ends = [flat(up, ai), flat(up, al)]
     d = NUT["dip"]
-    dip = flat([(r0, fl - d), (r1, fl - d), (r1, fl + 0.1), (r0, fl + 0.1)], al)
+    hr = hw + 0.3                                                            # the ramp's foot 0.3 further: the ear's lower corner keeps 0.3 from the 30 deg ramp
+    dip = flat([(r0, fl - d), (r1, fl - d), (r1, fl + 0.1), (r0, fl + 0.1)], al, -hr, hw)
     L_ = (d + 0.1) / tan(radians(NUT["ramp_deg"]))                           # 30 deg ramp on the dip's clockwise end
-    tri = cq.Workplane("YZ").polyline([(-hw, fl - d), (-hw, fl + 0.1), (-hw - L_, fl + 0.1)]).close().extrude(r1 - r0 + 0.4).val()
+    tri = cq.Workplane("YZ").polyline([(-hr, fl - d), (-hr, fl + 0.1), (-hr - L_, fl + 0.1)]).close().extrude(r1 - r0 + 0.4).val()
     ramp = tri.translate(V(r0 - 0.2, 0, 0)).rotate(V(0, 0, 0), V(0, 0, 1), al)
     return [leg, mid] + ends + [dip, ramp]
 
@@ -282,9 +283,16 @@ def build_nut():
     cuts = [("below the bed face", box(-70, 70, -70, 70, zb - 5.0, zb))]
     for k in range(3):
         cuts += [("slot %d" % k, c) for c in slot_cutters(k)]
-    cuts.append(("r4 bore", cylinder(MAJOR_D / 2 + TH["radial_gap"] - TH["depth"] - 0.05, NUT["thr"][0] - 0.6, NUT["thr"][1] + 1.0)))   # r 43.1: the r4 bore 42.99 gone first (it left open faces)
-    cuts += [("thread %d" % i, c) for i, c in enumerate(thread_cutter(MAJOR_D, TH["pitch"], TH["depth"], TH["flat"], NUT["thr"][0], NUT["thr"][1],
-                                                                      TH["radial_gap"], pieces=True, cs0=NUT["cs0"]))]
+    # thread: the r4 bore zone is cut back to r 44.5 and the printed internal thread ring (crest r 43.15 out to r 44.8) is FUSED in;
+    # cutting the thread straight into the r4 nut was skipped silently by OCC (the bore stayed a plain cylinder: found by THR-01)
+    z0t, z1t = NUT["thr"]
+    tr = thread_ring(MAJOR_D, TH["pitch"], TH["depth"], TH["flat"], z0t, z1t, internal=True, radial_gap=TH["radial_gap"], lead_in=False,
+                     wall=44.8 - (MAJOR_D / 2 + TH["radial_gap"]))
+    nut = nut.cut(cylinder(44.5, z0t - 0.01, z1t + 0.5))
+    nut = nut.fuse(tr)
+    assert nut.isValid() and len(nut.Solids()) == 1, "nut: thread ring fuse failed"
+    cuts += [("countersink %d" % i, c) for i, c in enumerate(thread_cutter(MAJOR_D, TH["pitch"], TH["depth"], TH["flat"], z0t, z1t,
+                                                                            TH["radial_gap"], pieces=True, cs0=NUT["cs0"])[1:])]
     d = NUT["lock_hole"][0]
     for a in NUT["spoke_a"]:
         x, y = polar_xy(NUT["lump_r"], a)
@@ -486,6 +494,15 @@ def build_parts(only=None):
 if __name__ == "__main__":
     args = sys.argv[1:]
     only = args[args.index("--only") + 1] if "--only" in args else None
+    if "--checksonly" in args:                                               # check rows on the last run's solids (fdm/out/brep), appended
+        hb = cq.Shape.importBrep(os.path.join(OUT, "brep", "M-H01_hub.brep"))
+        nb = cq.Shape.importBrep(os.path.join(OUT, "brep", "M-H02_clamp-nut.brep"))
+        rows = check_rows(hb, nb, {})
+        bad = sum(1 for r_ in rows if r_.endswith("FAILED"))
+        txt = "\ncheck rows of package hubnut (id, what is measured, value, limit, ok)\n" + "\n".join(rows) + "\ncheck rows: %d FAILED\n" % bad
+        open(os.path.join(OUT, "hubnut_report.txt"), "a").write(txt)
+        print(txt)
+        sys.exit(0)
     parts, info = build_parts(only)
     _fine_export()
     rc = run_package("hubnut", parts, slicer="--fast" not in args)

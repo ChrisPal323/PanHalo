@@ -1,5 +1,49 @@
 [
  {
+  "pn": "M-H01",
+  "name": "hub",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-H01_hub.stl",
+  "brep": "fdm/out/brep/M-H01_hub.brep",
+  "ops": [
+   [
+    "t",
+    0.8434177156457103,
+    -2.25,
+    7.000000100000004
+   ]
+  ],
+  "size": [
+   109.7,
+   112.5,
+   15.3
+  ],
+  "volume_cm3": 13.25,
+  "supports": 1,
+  "support_cm3": 11.0,
+  "replaces": [
+   "M-H01"
+  ],
+  "differs": "Printed in PLA. The M87.6 x 1.5 thread is replaced by the printed thread of definition 2.6 (pitch 3.0, depth 1.0, major 87.6, 45 deg lead-in at the sleeve end); the relief groove above the thread is filled by a 45 deg cone; the sleeve bore in the thread zone is r 41.85 (r4 42.0) so that the wall under the thread root is 0.95; 0.4 chamfer on the well bore's bed edge. Twist-lock blocks, lugs, tongues, register dia 72.50 and the flange faces as r4.",
+  "remove": "Take the hub and its orange support off the bed together, hold the support by its tab and lift the hub straight up out of it; scrape any whisker off the lug undersides with a flat blade.",
+  "settings": {},
+  "fasteners": [],
+  "notes": "Lug undersides and the flange's clamp face print on fine support (fins 1.35 to 1.4 pitch): check that they are flat, take whiskers off with a flat blade, never sand the lug tops or the ball track.",
+  "ok": true,
+  "faults": [],
+  "minutes": 154,
+  "filament_g": 29.57,
+  "slicer_support_mm": 2072.8,
+  "bridge_line_max": 9.1,
+  "on_bed_mm2": 5340.7,
+  "worst_bridge": 0.42,
+  "worst_ledge": 0.44,
+  "on_gap_mm2": 917.6,
+  "thin_mm2": 34.71,
+  "fused_mm2": 5.53,
+  "bodies": 2
+ },
+ {
   "pn": "M-H02",
   "name": "clamp-nut",
   "qty": 1,
@@ -16,9 +60,9 @@
   "size": [
    124.1,
    124.1,
-   11.4
+   11.5
   ],
-  "volume_cm3": 16.69,
+  "volume_cm3": 16.09,
   "supports": 1,
   "support_cm3": 9.19,
   "replaces": [
@@ -37,15 +81,16 @@
   "notes": "The M3 dog-point set screw cuts its own thread in the dia 2.7 lump hole: turn it in from below with the 1.5 key.",
   "ok": true,
   "faults": [],
-  "minutes": null,
-  "filament_g": null,
-  "slicer_support_mm": null,
+  "minutes": 148,
+  "filament_g": 30.62,
+  "slicer_support_mm": 1758.3,
+  "bridge_line_max": 0.0,
   "on_bed_mm2": 6180.1,
   "worst_bridge": 0.69,
   "worst_ledge": 0.32,
   "on_gap_mm2": 3116.4,
-  "thin_mm2": 4.29,
-  "fused_mm2": 22.47,
+  "thin_mm2": 4.36,
+  "fused_mm2": 22.53,
   "bodies": 2
  }
 ]

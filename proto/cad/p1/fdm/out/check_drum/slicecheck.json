@@ -1,0 +1,88 @@
+[
+ {
+  "file": "M-FW01_lower-drum.stl",
+  "faults": [
+   "bridge: the slicer draws 14 bridge line(s) with more than 15 mm of air under them; the longest free stretch is 25.7 mm at z 10.20, x 2.0, y 54.1 (a ring-shaped ceiling is bridged along the ring: cut it into sectors of 20 degrees or less by walls, or carry it on fins)",
+   "the slicer would add 11202 mm of support filament (z 0.2 to 13.4, x -60 to 59, y -42 to 59 from the part's centre)"
+  ],
+  "time": "7h 41m 50s",
+  "minutes": 462,
+  "filament_g": 71.07,
+  "overhang_mm": 214.6,
+  "bridge_mm": 1136.9,
+  "bridge_line_max": 25.7,
+  "bridge_line_at": [
+   2.0,
+   54.1,
+   10.2
+  ],
+  "slicer_support_mm": 11202.1,
+  "support_where": {
+   "z": [
+    0.2,
+    13.4
+   ],
+   "x": [
+    -60.0,
+    58.9
+   ],
+   "y": [
+    -42.4,
+    59.0
+   ]
+  },
+  "ok": false
+ },
+ {
+  "file": "M-F02_pilot-sleeve.stl",
+  "faults": [],
+  "time": "20m 13s",
+  "minutes": 20,
+  "filament_g": 4.62,
+  "overhang_mm": 0.0,
+  "bridge_mm": 0.0,
+  "bridge_line_max": 0.0,
+  "bridge_line_at": null,
+  "slicer_support_mm": 0,
+  "ok": true
+ },
+ {
+  "file": "M-F01_inlet-guard.stl",
+  "faults": [],
+  "time": "18m 7s",
+  "minutes": 18,
+  "filament_g": 2.02,
+  "overhang_mm": 0.0,
+  "bridge_mm": 0.0,
+  "bridge_line_max": 0.0,
+  "bridge_line_at": null,
+  "slicer_support_mm": 0,
+  "ok": true
+ },
+ {
+  "file": "M-F04_plunger-plugs.stl",
+  "faults": [],
+  "time": "40s",
+  "minutes": 1,
+  "filament_g": 0.04,
+  "overhang_mm": 0.0,
+  "bridge_mm": 0.0,
+  "bridge_line_max": 0.0,
+  "bridge_line_at": null,
+  "slicer_support_mm": 0,
+  "ok": true
+ },
+ {
+  "file": "M-F05_screw-caps.stl",
+  "faults": [],
+  "time": "21s",
+  "minutes": 0,
+  "filament_g": 0.04,
+  "overhang_mm": 0.0,
+  "bridge_mm": 0.0,
+  "bridge_line_max": 0.0,
+  "bridge_line_at": null,
+  "slicer_support_mm": 0,
+  "ok": true
+ }
+]

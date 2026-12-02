@@ -19,8 +19,8 @@
    70.2
   ],
   "volume_cm3": 257.61,
-  "supports": 1,
-  "support_cm3": 87.74,
+  "supports": 6,
+  "support_cm3": 93.64,
   "replaces": [
    "M-D01",
    "S2",
@@ -31,180 +31,72 @@
    "G6"
   ],
   "differs": "PLA dome 3.0 thick with the glass's outside (sphere R 172), printed convex up. The soft parts are lands: a foot ring (r 139.5 to 144.1, 8.2 high) sits on the seat ring's web, centred in the gland wall (0.2) and 0.2 under the top ring (replaces S2, S3); round the hole a land under the hub's flange cone (replaces G1, S7), a land on the nut's top cone (replaces G2) and the hole dia 90.4 on the nut's collar (replaces G6). Underside stepped 0.4 / 0.8 or less between r 78.5 and 104 so that it prints without a web there (up to 0.4 thicker than 3.0).",
-  "remove": "Lift the dome off the bed, turn it over and pull the web (rings, shelves and walls in one piece) down out of the dome by its two tabs; snap off any ring that stays and scrape the nut land clean with a flat blade.",
+  "remove": "Lift the dome off the bed and turn it over. The web is six pieces with a tab each: grip a tab with flat pliers, rock the piece and pull it out (rings, sheets and walls together). A ring that stays in the dome comes out alone with the pliers, outer rings first. Never lever on the land round the hole (a clamp face); scrape it clean with a flat blade.",
   "settings": {
    "brim": 5
   },
   "fasteners": [],
-  "notes": "Brim 5 mm round the foot and the web's walls (both stand on narrow rings). Print time is long (see the table).",
-  "ok": true,
-  "faults": [],
-  "minutes": 1656,
-  "filament_g": 400.02,
-  "slicer_support_mm": 228033.0,
-  "on_bed_mm2": 5443.6,
-  "worst_bridge": 6.5,
-  "worst_ledge": 0.5,
-  "on_gap_mm2": 2898.3,
-  "thin_mm2": 136.78,
-  "fused_mm2": 181.42,
-  "bodies": 2
+  "notes": "Print the test slice M-D01_dome-test-slice first (about 1 h) and take its web out: if the web does not come out by hand and pliers, or the underside is not clean enough, stop and report. Brim 5 mm round the foot: cut the brim off the foot and run a knife round the foot's lower outer edge; the foot must drop into the seat ring without force. Print time is long (see the table).",
+  "ok": false,
+  "faults": [
+   "printcheck: 143 slope place(s) over the limit (z 54.20 to 66.00); worst deg from vertical 71.50 at z 59.40, x 32.5, y 56.3"
+  ],
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
+  "on_bed_mm2": 9021.7,
+  "worst_bridge": 1.89,
+  "worst_ledge": 0.51,
+  "on_gap_mm2": 2933.0,
+  "thin_mm2": 136.85,
+  "fused_mm2": 1810.45,
+  "bodies": 7
  },
  {
-  "pn": "M-D05",
-  "name": "top-ring",
+  "pn": "M-D01",
+  "name": "dome-test-slice",
   "qty": 1,
-  "stl": "fdm/out/stl/M-D05_top-ring.stl",
-  "brep": "fdm/out/brep/M-D05_top-ring.brep",
+  "stl": "fdm/out/stl/M-D01_dome-test-slice.stl",
+  "brep": "fdm/out/brep/M-D01_dome-test-slice.brep",
   "ops": [
    [
-    "x",
-    180
-   ],
-   [
     "t",
-    4.999999703159119e-08,
-    -0.0,
-    -59.39999999999997
+    -85.57556903894337,
+    -56.796354003807735,
+    69.80000000000004
    ]
   ],
   "size": [
-   304.1,
-   304.0,
-   9.1
+   107.4,
+   90.5,
+   70.2
   ],
-  "volume_cm3": 25.73,
-  "supports": 0,
-  "support_cm3": 0.0,
-  "replaces": [
-   "M-D05"
-  ],
-  "differs": "PLA, printed seen face down. Bosses 5.1 wide (r4 4.8) with a dia 2.7 hole in which the M3 cuts its own thread (r4: tapped M3); the seat ring's channel walls are 0.9 thick (r4 1.2) so that the bosses keep 0.40 a side. Clamp plane 0.08 lower (layer grid).",
-  "remove": "",
+  "volume_cm3": 21.47,
+  "supports": 1,
+  "support_cm3": 7.98,
+  "replaces": [],
+  "differs": "Proof piece, not part of the lid (lead's ruling 8): the dome cut to a 30 deg slice (15 to 45 deg) from the foot to the hole, with its share of the web, so that the stair, the web and its removal are seen before the long print.",
+  "remove": "Lift the slice off the bed, grip the web's tab with flat pliers and pull the web out (rings, sheets and walls together); a ring that stays comes out alone with the pliers. Do not lever on the land round the hole.",
   "settings": {
    "brim": 5
   },
-  "fasteners": [
-   [
-    "92125A128",
-    12,
-    "rim: from below through M-D02 into the bosses of M-D05 (BP-17, as BUILD.md)"
-   ]
+  "fasteners": [],
+  "notes": "Print this FIRST, before the dome. Pass: the web comes out by hand and pliers without force on the dome; the underside over the web is clean enough (no web left on the land round the hole); the stair's edges (r 78.5 to 104) are not curled up by more than about 0.3 mm (est.). Then print the dome with the same settings. Not part of the lid: do not assemble it.",
+  "ok": false,
+  "faults": [
+   "printcheck: 1 slope place(s) over the limit (z 62.20 to 62.20); worst deg from vertical 71.30 at z 62.20, x -36.0, y -29.2"
   ],
-  "notes": "Brim 5 mm on the bed face (thin 2.0 plate, 304 across: its edge lifts without one); trim the brim off the seen edge with a knife.",
-  "ok": true,
-  "faults": [],
-  "minutes": 152,
-  "filament_g": 32.0,
-  "slicer_support_mm": 0,
-  "on_bed_mm2": 11369.5,
-  "worst_bridge": 0.0,
-  "worst_ledge": 0.0,
-  "on_gap_mm2": 0.0,
-  "thin_mm2": 0.0,
-  "fused_mm2": 0.01,
-  "bodies": 1
- },
- {
-  "pn": "M-D02",
-  "name": "seat-ring",
-  "qty": 1,
-  "stl": "fdm/out/stl/M-D02_seat-ring.stl",
-  "brep": "fdm/out/brep/M-D02_seat-ring.brep",
-  "ops": [
-   [
-    "t",
-    -0.0,
-    -0.0,
-    73.0
-   ]
-  ],
-  "size": [
-   329.1,
-   329.0,
-   11.7
-  ],
-  "volume_cm3": 135.82,
-  "supports": 0,
-  "support_cm3": 0.0,
-  "replaces": [
-   "M-D02",
-   "S1",
-   "S2"
-  ],
-  "differs": "PLA, printed underside down. The pan seal's recess is filled (underside flat at the seat plane); the 12 screw heads sit in dia 7.0 counterbores 2.0 deep from below, then the r4 countersink as a 45 deg roof, pass dia 3.5. Channel walls 0.9 thick (r4 1.2), channel 5.9 wide; clamp plane 0.08 lower; pad 1.20 high.",
-  "remove": "",
-  "settings": {},
-  "fasteners": [
-   [
-    "92125A128",
-    12,
-    "rim: from below through M-D02 into the bosses of M-D05 (BP-17, as BUILD.md)"
-   ]
-  ],
-  "notes": "No brim: 37,000 mm2 on the bed (est. enough); clean the bed with alcohol and let the part cool on the bed before taking it off.",
-  "ok": true,
-  "faults": [],
-  "minutes": 573,
-  "filament_g": 133.37,
-  "slicer_support_mm": 0,
-  "on_bed_mm2": 36381.9,
-  "worst_bridge": 0.0,
-  "worst_ledge": 0.0,
-  "on_gap_mm2": 0.0,
-  "thin_mm2": 55.56,
-  "fused_mm2": 0.03,
-  "bodies": 1
- },
- {
-  "pn": "M-D02",
-  "name": "seat-ring_for-320-bed",
-  "qty": 1,
-  "stl": "fdm/out/stl/M-D02_seat-ring_for-320-bed.stl",
-  "brep": "fdm/out/brep/M-D02_seat-ring_for-320-bed.brep",
-  "ops": [
-   [
-    "t",
-    -0.0,
-    -0.0,
-    73.0
-   ]
-  ],
-  "size": [
-   318.1,
-   318.0,
-   11.7
-  ],
-  "volume_cm3": 117.84,
-  "supports": 0,
-  "support_cm3": 0.0,
-  "replaces": [
-   "M-D02",
-   "S1",
-   "S2"
-  ],
-  "differs": "As M-D02 seat-ring, brim trimmed from dia 329 to dia 318 for printers with a 320 mm bed (print this OR the full ring).",
-  "remove": "",
-  "settings": {},
-  "fasteners": [
-   [
-    "92125A128",
-    12,
-    "rim: from below through M-D02 into the bosses of M-D05 (BP-17, as BUILD.md)"
-   ]
-  ],
-  "notes": "Alternative file: print only one of the two seat rings.",
-  "ok": true,
-  "faults": [],
-  "minutes": 514,
-  "filament_g": 116.93,
-  "slicer_support_mm": 0,
-  "on_bed_mm2": 30804.9,
-  "worst_bridge": 0.0,
-  "worst_ledge": 0.0,
-  "on_gap_mm2": 0.0,
-  "thin_mm2": 55.56,
-  "fused_mm2": 0.03,
-  "bodies": 1
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
+  "on_bed_mm2": 764.4,
+  "worst_bridge": 0.32,
+  "worst_ledge": 0.5,
+  "on_gap_mm2": 245.3,
+  "thin_mm2": 11.44,
+  "fused_mm2": 153.04,
+  "bodies": 2
  }
 ]

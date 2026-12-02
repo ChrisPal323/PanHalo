@@ -41,6 +41,9 @@ BOSS_W, BOSS_H = 5.1, 7.0                          # 5.1 wide: 0.40 a side in th
 R4["boss"] = (BOSS_W, BOSS_W + 2.2, BOSS_H, 0.3, 0.5)   # stadium boss 5.1 x 7.3 (round ends R2.55 centred 1.10 either side of the screw), 7.0 high
 R4["pad_h"] = 1.2                                  # pad top z -68.6 = 4.4 above the seat plane (layer grid); boss end -68.40: 0.20 above it
 R4["pocket_ends"] = (R4["bay_len"] + RE_CH, 1.10 + 2 * RE_CH + R4["stop_web"])
+BAY_CW = 0.70            # [C-rim-1] centre of the bay's clockwise round end (R2.95), mm before the screw axis (r4 1.10 = the boss end's
+                         # centre): the boss end R2.55 then stops with the boss's hole ON the seat ring's hole (r4 geometry: 0.40 past it).
+                         # The stop web grows 2.5 -> 2.9 (the pocket ends stay). Set in build_seat_ring() only: the boss keeps r4's 1.10.
 
 import lid_rim  # noqa: E402  (after the overrides)
 from lib import box, common_volume, cut_all, cylinder, fuse_all, min_distance, polar_xy, ring  # noqa: E402
@@ -57,8 +60,8 @@ ANG = lid_rim.BOSS_ANG               # 15 + 30k
 SCREW_PN = R4["screw_pn"]            # 92125A128, M3 x 8 flat head (BUILD.md BP-17)
 CB_D = 7.0                           # counterbore for the head and the 2.0 key, from the underside to the r4 countersink mouth
 HOLE_PASS = RULES["hole_M3_clear"]   # 3.5
-HOLE_FORM = RULES["hole_M3_form"]    # 2.7: the screw cuts its own thread
-FLOOR_SEEN = 2.8                     # solid PLA left between the blind hole's floor and the top ring's seen face
+HOLE_FORM = 2.8                      # lead's ruling 7: wall round the hole under 1.35, so 2.8 (rule 2.6: 2.7); the screw cuts its own thread
+FLOOR_SEEN = 2.4                     # solid PLA left between the blind hole's floor and the top ring's seen face (ruling 22: floor 1.0 past the tip)
 
 T0 = time.time()
 
@@ -81,7 +84,7 @@ def revolve(pts, deg=360.0):
 
 # =========================================================================================================== M-D05 top ring
 def top_hole(a):
-    """Blind dia 2.7 hole from the boss end, 0.4 x 45 lead-in, floor FLOOR_SEEN under the seen face."""
+    """Blind dia 2.8 hole (ruling 7) from the boss end, 0.4 x 45 lead-in, floor FLOOR_SEEN under the seen face."""
     x, y = polar_xy(RS, a)
     z_floor = Z_TOP - FLOOR_SEEN
     h = cylinder(HOLE_FORM / 2, Z_BOSS - 0.5, z_floor, x, y)
@@ -116,7 +119,12 @@ def filler(r_out=164.5):
 
 
 def build_seat_ring():
-    body, _ = lid_rim.build_seat_ring_body()
+    old = lid_rim.DA_BC
+    lid_rim.DA_BC = BAY_CW * lid_rim.DPM          # bay_tool() and stop_break_tool() read it at call time [C-rim-1]
+    try:
+        body, _ = lid_rim.build_seat_ring_body()
+    finally:
+        lid_rim.DA_BC = old
     body = body.fuse(filler()).clean()
     body = cut_all(body, [seat_tool(a) for a in ANG], sequential=True)
     return body
@@ -231,11 +239,50 @@ def build_dome(stair=True):
     return body.cut(hole).clean()
 
 
+REMOVE_WEB = ("Lift the dome off the bed and turn it over. The web is six pieces with a tab each: grip a tab with flat pliers, rock the "
+              "piece and pull it out (rings, sheets and walls together). A ring that stays in the dome comes out alone with the pliers, "
+              "outer rings first. Never lever on the land round the hole (a clamp face); scrape it clean with a flat blade.")
+SLICE = (15.0, 45.0)                                # [ruling 8] the test slice: 30 deg round the tab of the web's second piece
+N_SECT = 6                                          # [C-rim-5] the web in six pieces (one tab each), 1.0 slots between them
+SLOT = 0.45                                         # the sector cuts lie in a notch line (0.45 = the notch at the inner wall)
+TOOTH, NOTCH, NOTCH_D = 1.05, 0.45, 0.4            # [ruling 20] ring tops toothed: teeth 1.05 long, notches 0.45 (pitch 1.5 at the bay's inner
+                                                    # wall; notch 0.52 at its outer ring), 0.4 deep: the dome over a notch is within the
+                                                    # 45 deg rule of the teeth either side, so it needs no bridge
+T_SHEET = 0.8                                       # [C-rim-4] gable sheet: vertical thickness (0.57 normal), 45 deg both ways
+GAP_PLAN = RULES["gap_no_fuse"]                     # 0.3 in plan between web and dome in one layer
+H = RULES["layer"]
+
+
+def u_true(r):
+    """The dome's underside at r (assembly z): the nut land's cone or the inner sphere, and the stair's treads where they are lower.
+    Inside the hole: none (+inf). The hole's lower 0.4 x 45 break is ignored (it only lifts the underside)."""
+    if r < R_HOLE:
+        return 1e9
+    u = under(r)
+    for r0, r1, zt in stair_treads():
+        if r0 - 1e-9 <= r <= r1 + 1e-9:
+            u = min(u, zt)
+    return u
+
+
+def dome_layer(r0, r1):
+    """Index of the lowest print layer (0.2, sliced at mid-layer as printcheck does) in which the dome has material over r0..r1."""
+    n = max(2, int((r1 - r0) / 0.02) + 1)
+    u = min(u_true(r0 + (r1 - r0) * i / (n - 1)) for i in range(n))
+    return int(floor((u - Z_BED_D - 0.5 * H) / H + 1e-9)) + 1
+
+
 def web_rings():
-    """Radii of the web's rings (pitch 1.25) and which of them stand on the bed (walls, at most 8.2 apart: the shelves bridge between them)."""
+    """Radii of the web's rings and which of them stand on the bed (walls, at most 8.2 apart: the gable sheets span between them).
+    [C-rim-3] the pitch (1.25 or a little less) puts the outermost ring's outer face 0.30 in plan inside the stair's first riser."""
     r0 = R_HOLE + 0.3 + 0.25 + 0.2
-    n = int((R_SUP - r0) / 1.25) + 1
-    rs = [r0 + 1.25 * k for k in range(n)]
+    riser = stair_treads()[-1][1]
+    n = int((riser - GAP_PLAN - 0.25 - r0) / 1.25) + 2
+    pitch = (riser - GAP_PLAN - 0.26 - r0) / (n - 1)
+    if pitch < 1.0:
+        n -= 1
+        pitch = (riser - GAP_PLAN - 0.26 - r0) / (n - 1)
+    rs = [r0 + pitch * k for k in range(n)]
     walls = [0]
     for k in range(1, n):
         if rs[k] - rs[walls[-1]] > 8.2:
@@ -245,34 +292,90 @@ def web_rings():
     return rs, walls
 
 
-def build_web():
-    """The designed support under the dome's flat underside (print position: dome bed = z 0)."""
-    rs, walls = web_rings()
-    zb = Z_BED_D
-    g = 0.2
-    tops = []
-    for r in rs:
-        u = min(under(r - 0.25), under(r + 0.25))
-        tops.append(u - g)
-    solids = []
-    shelf = {}
+def ring_top(r):
+    """[C-rim-3] Print z of a ring's top (on the 0.2 grid): one empty layer under the lowest dome layer right above the ring, and no
+    dome within 0.3 in plan in any layer the ring fills."""
+    j_own = dome_layer(r - 0.25, r + 0.25)
+    j_wide = dome_layer(r - 0.25 - GAP_PLAN, r + 0.25 + GAP_PLAN)
+    t = min(j_wide - 1, j_own - 2)                 # last layer the ring fills
+    return H * (t + 1)
+
+
+def sheet(ra, rb, z_apex):
+    """[C-rim-4] Gable sheet between the walls at ra and rb (print z): top 45 deg down from z_apex at the middle to both walls, T_SHEET
+    thick in z. It prints as two cones growing 0.2 a layer from the walls to the middle: no bridge."""
+    rm = 0.5 * (ra + rb)
+    za = z_apex - (rm - ra)
+    return revolve([(ra, za - T_SHEET), (rm, z_apex - T_SHEET), (rb, za - T_SHEET), (rb, za), (rm, z_apex), (ra, za)])
+
+
+def notch_tool(rs, walls, tops, n_sect):
+    """[ruling 20] Notches across the ring tops, NOTCH_D deep: radial spokes NOTCH wide at each bay's inner wall (up to 0.52 at its
+    outer ring), pitch TOOTH + NOTCH there, a multiple of n_sect per turn so that a notch lies on every sector cut. Per bay: one star
+    prism (all spokes joined at a hub) cut down to a revolved band that holds only the top NOTCH_D of that bay's rings. Returns a list."""
+    tools = []
     for i in range(len(walls) - 1):
         a, b = walls[i], walls[i + 1]
-        lo = min(tops[a:b + 1]) - 1.0
-        zt = zb + floor((lo - zb) / 0.2) * 0.2
-        shelf[i] = zt
-        solids.append(ring(rs[a] + 0.2, rs[b] - 0.2, zt - 0.6, zt))
+        ks = [k for k in range(len(rs)) if (rs[a] <= rs[k] < rs[b]) or (i == len(walls) - 2 and k == b)]
+        r_in = rs[a]
+        n = n_sect * int(round(2 * pi * r_in / (TOOTH + NOTCH) / n_sect))
+        w = NOTCH / r_in
+        hub, hi = 10.0, rs[ks[-1]] + 1.0
+        pts = []
+        for j in range(n):
+            c = 2 * pi * j / n
+            pts += [(hub * cos(c - pi / n), hub * sin(c - pi / n)), (hub * cos(c - w / 2), hub * sin(c - w / 2)),
+                    (hi * cos(c - w / 2), hi * sin(c - w / 2)), (hi * cos(c + w / 2), hi * sin(c + w / 2)), (hub * cos(c + w / 2), hub * sin(c + w / 2))]
+        star = cq.Workplane("XY").polyline(pts).close().extrude(200).val().translate(V(0, 0, -50))
+        prof = []                                       # band: from NOTCH_D under each ring's top up to z 150, steps between rings
+        for k in ks:
+            prof += [(rs[k] - 0.6, tops[k] - NOTCH_D), (rs[k] + 0.6, tops[k] - NOTCH_D)]
+        prof += [(rs[ks[-1]] + 0.6, 150.0), (rs[ks[0]] - 0.6, 150.0)]
+        tools.append(star.intersect(revolve(prof)))
+    return tools
+
+
+def sheet_top(ra, rb, z_apex, r):
+    return z_apex - abs(r - 0.5 * (ra + rb))
+
+
+def build_web(sectors=True):
+    """The designed support under the dome's flat underside (print position: dome bed = z 0). Returns a list of solids (one per sector)."""
+    rs, walls = web_rings()
+    tops = [ring_top(r) for r in rs]
+    solids = []
+    apex = {}
+    for i in range(len(walls) - 1):
+        a, b = walls[i], walls[i + 1]
+        za = H * floor((min(tops[a + 1:b] or tops[a:b + 1]) - 1.0) / H + 1e-9)
+        apex[i] = za
+        solids.append(sheet(rs[a], rs[b], za))
     for k, r in enumerate(rs):
         if k in walls:
-            z0 = zb
+            z0 = 0.0
+            solids.append(ring(r - 1.0, r + 1.0, 0.0, 0.4))           # foot strip 2.0 wide x 0.4 under each wall (first layer holds)
         else:
             i = max(j for j in range(len(walls) - 1) if rs[walls[j]] <= r)
-            z0 = shelf[i] - 0.1
+            z0 = sheet_top(rs[walls[i]], rs[walls[i + 1]], apex[i], r) - 0.3
         solids.append(ring(r - 0.25, r + 0.25, z0, tops[k]))
-    for a in (0.0, 180.0):                                 # two tabs to grip, inside the inner wall
-        solids.append(box(rs[0] - 12.0, rs[0], -0.6, 0.6, zb, zb + 8.0).rotate(V(0, 0, 0), V(0, 0, 1), a))
+    n = N_SECT if sectors else 1
+    for k in range(n):                                    # a tab to grip in each sector, inside the inner wall
+        a = (k + 0.5) * 360.0 / n
+        solids.append(box(rs[0] - 12.0, rs[0], -0.6, 0.6, 0.0, 8.0).rotate(V(0, 0, 0), V(0, 0, 1), a))
     web = fuse_all(solids[0], solids[1:])
-    return web.translate(V(0, 0, -zb))
+    t0 = time.time()
+    web = cut_all(web, notch_tool(rs, walls, tops, N_SECT if sectors else 1), sequential=True)
+    log("web: notches cut in %.0f s" % (time.time() - t0))
+    if not sectors:
+        return [web]
+    cuts = [box(0, 200, -SLOT / 2, SLOT / 2, -1, 120).rotate(V(0, 0, 0), V(0, 0, 1), k * 360.0 / n) for k in range(n)]
+    web = cut_all(web, cuts, sequential=True)
+    return sorted(web.Solids(), key=lambda s: atan2_deg(s.Center()))
+
+
+def atan2_deg(c):
+    from math import atan2
+    return degrees(atan2(c.y, c.x)) % 360.0
 
 
 # =========================================================================================================== parts
@@ -280,22 +383,45 @@ def rim_parts(only=None):
     parts = []
     want = lambda pn: only is None or pn in only  # noqa: E731
     fast = [(SCREW_PN, 12, "rim: from below through M-D02 into the bosses of M-D05 (BP-17, as BUILD.md)")]
+    dm = None
     if want("M-D01"):
         log("dome")
         dm = build_dome()
         pb, ops = place(dm, [], centre=False)
         web = build_web()
         parts.append(FdmPart(
-            "M-D01", "dome", 1, dm, pb, ops, supports=[web], replaces=["M-D01", "S2", "S3", "G1", "S7", "G2", "G6"],
+            "M-D01", "dome", 1, dm, pb, ops, supports=web, replaces=["M-D01", "S2", "S3", "G1", "S7", "G2", "G6"],
             differs="PLA dome 3.0 thick with the glass's outside (sphere R 172), printed convex up. The soft parts are lands: a foot ring "
                     "(r 139.5 to 144.1, 8.2 high) sits on the seat ring's web, centred in the gland wall (0.2) and 0.2 under the top ring "
                     "(replaces S2, S3); round the hole a land under the hub's flange cone (replaces G1, S7), a land on the nut's top cone "
                     "(replaces G2) and the hole dia 90.4 on the nut's collar (replaces G6). Underside stepped 0.4 / 0.8 or less between "
                     "r 78.5 and 104 so that it prints without a web there (up to 0.4 thicker than 3.0).",
-            remove="Lift the dome off the bed, turn it over and pull the web (rings, shelves and walls in one piece) down out of the dome by "
-                   "its two tabs; snap off any ring that stays and scrape the nut land clean with a flat blade.",
+            remove=REMOVE_WEB,
             settings=dict(brim=5),
-            notes="Brim 5 mm round the foot and the web's walls (both stand on narrow rings). Print time is long (see the table)."))
+            notes="Print the test slice M-D01_dome-test-slice first (about 1 h) and take its web out: if the web does not come out by hand "
+                  "and pliers, or the underside is not clean enough, stop and report. Brim 5 mm round the foot: cut the brim off the foot "
+                  "and run a knife round the foot's lower outer edge; the foot must drop into the seat ring without force. Print time is "
+                  "long (see the table)."))
+    if want("M-D01s"):
+        log("dome test slice")
+        dm = dm if want("M-D01") else build_dome()
+        wedge = cq.Workplane("XY").polyline([(0, 0), (300 * cos(radians(SLICE[0])), 300 * sin(radians(SLICE[0]))),
+                                             (300 * cos(radians(SLICE[1])), 300 * sin(radians(SLICE[1])))]).close().extrude(300).val().translate(V(0, 0, -150))
+        sl = dm.intersect(wedge).clean()
+        pb, ops = place(sl, [])
+        dx, dy, dz = ops[-1][1:]
+        wp = [w.intersect(wedge.translate(V(0, 0, -Z_BED_D))).translate(V(dx, dy, dz + Z_BED_D)) for w in build_web()]
+        wp = [x for w in wp for x in w.Solids() if x.Volume() > 1.0]
+        parts.append(FdmPart(
+            "M-D01", "dome-test-slice", 1, sl, pb, ops, supports=wp, replaces=[],
+            differs="Proof piece, not part of the lid (lead's ruling 8): the dome cut to a %.0f deg slice (%.0f to %.0f deg) from the foot to the "
+                    "hole, with its share of the web, so that the stair, the web and its removal are seen before the long print." % (SLICE[1] - SLICE[0], SLICE[0], SLICE[1]),
+            remove="Lift the slice off the bed, grip the web's tab with flat pliers and pull the web out (rings, sheets and walls together); "
+                   "a ring that stays comes out alone with the pliers. Do not lever on the land round the hole.",
+            settings=dict(brim=5),
+            notes="Print this FIRST, before the dome. Pass: the web comes out by hand and pliers without force on the dome; the underside "
+                  "over the web is clean enough (no web left on the land round the hole); the stair's edges (r 78.5 to 104) are not curled "
+                  "up by more than about 0.3 mm (est.). Then print the dome with the same settings. Not part of the lid: do not assemble it."))
     if want("M-D05"):
         log("top ring")
         tr = build_top_ring()
@@ -324,7 +450,8 @@ def rim_parts(only=None):
             parts.append(FdmPart(
                 "M-D02", "seat-ring_for-320-bed", 1, st, pb, ops, replaces=["M-D02", "S1", "S2"],
                 differs="As M-D02 seat-ring, brim trimmed from dia 329 to dia 318 for printers with a 320 mm bed (print this OR the full ring).",
-                fasteners=fast, notes="Alternative file: print only one of the two seat rings."))
+                fasteners=fast, notes="Alternative file: print only one of the two seat rings. For a 320 mm bed with no margin (318 across); "
+                                      "the pan's rim must be 318 mm across or less to sit on it (the full ring takes pans up to 326 mm, as r4's pan seal)."))
     return parts
 
 
@@ -373,27 +500,39 @@ def checks(parts):
         row("RIM-P12", "top ring on the seat ring as assembled: overlap mm3", common_volume(top, seat), "0.00", common_volume(top, seat) < 0.01)
         d = min_distance(bosses, box(-200, 200, -200, 200, -80, Z_PAD))
         row("RIM-P13", "boss end above the pad plane z %.2f" % Z_PAD, d, ">= 0.20 in z", d >= 0.195)
-        for k, x in enumerate((3.0, 2.0, 1.0, 0.5, 0.0, -0.4)):
+        for k, x in enumerate((3.0, 2.0, 1.0, 0.5, 0.0)):
             b = bosses.rotate(V(0, 0, 0), V(0, 0, 1), degrees(x / RS))
             ov = common_volume(b, seat)
             d = min_distance(b, seat)
-            lim = ">= 0.20, overlap 0" if x >= 0 else "0 (stop), overlap 0"
-            ok = ov < 0.01 and (d >= 0.195 if x >= 0 else d < 0.02)
-            row("RIM-P14%s" % "abcdef"[k], "twist path: bosses %+.1f mm along the screw circle from their place (+ = ccw): overlap %.3f mm3, distance" % (x, ov), d, lim, ok)
-        # boss wall round the dia 2.7 hole: air in the hole to air outside the boss, in a 0.2 slab half way up the boss
+            lim = ">= 0.20, overlap 0" if x > 0 else "0 (stop), overlap 0"
+            ok = ov < 0.01 and (d >= 0.195 if x > 0 else d < 0.02)
+            row("RIM-P14%s" % "abcde"[k], "twist path: bosses %+.1f mm along the screw circle from their place (+ = ccw): overlap %.3f mm3, distance" % (x, ov), d, lim, ok)
+        # [C-rim-1] where the twist stops: one boss and the seat ring round it, boss turned clockwise in 0.05 steps until it overlaps
+        a0 = ANG[0]
+        win = box(130, 160, -30, 30, -75, Z_ROOF + 0.5).rotate(V(0, 0, 0), V(0, 0, 1), a0)
+        S1, B1 = seat.intersect(win), bosses.intersect(win)
+        last = None
+        for i in range(0, 17):
+            x = 0.30 - 0.05 * i
+            if common_volume(B1.rotate(V(0, 0, 0), V(0, 0, 1), degrees(x / RS)), S1) > 0.001:
+                break
+            last = x
+        row("RIM-P14f", "twist stop: last position with 0 overlap in 0.05 steps (0 = boss hole on the seat ring's hole), mm", last if last is not None else "n/a",
+            "0.00 +0.05/-0.10", last is not None and -0.101 < last < 0.051)
+        # boss wall round the dia 2.8 hole: air in the hole to air outside the boss, in a 0.2 slab half way up the boss
         x0, y0 = polar_xy(RS, ANG[0])
         zc = Z_BOSS + 3.0
         air = box(x0 - 7, x0 + 7, y0 - 7, y0 + 7, zc, zc + 0.2).cut(top)
         axis = cylinder(HOLE_FORM / 2 + 0.05, zc - 1, zc + 1, x0, y0)
         wall = min_distance(air.intersect(axis), air.cut(axis))
-        row("RIM-P15", "boss wall round the dia 2.7 hole (section 3.0 above the boss end)", wall if wall is not None else "n/a", ">= 1.2 (3 lines 1.35 wanted)", wall is not None and wall >= 1.2)
+        row("RIM-P15", "boss wall round the dia %.1f hole (section 3.0 above the boss end)" % HOLE_FORM, wall if wall is not None else "n/a", ">= 1.15 (ruling 7)", wall is not None and wall >= 1.145)
         zf = lid_rim.Z_HEAD_TOP - lid_rim.HEAD_OFF
         sc = FAST.solid(SCREW_PN, *polar_xy(RS, ANG[0]), zf, up=True)
         tip = sc.BoundingBox().zmax
         eng = tip - (Z_BOSS + 0.4)
         row("RIM-P16", "M3 x 8 (92125A128) engaged in the boss: tip z %.2f - (boss end + 0.4 lead-in)" % tip, eng, ">= 4.0 (r4 least 4.02)", eng >= 4.0)
         fl = (Z_TOP - FLOOR_SEEN) - tip
-        row("RIM-P17", "screw tip below the blind hole's floor (%.1f of PLA under the seen face)" % FLOOR_SEEN, fl, ">= 0.40", fl >= 0.4)
+        row("RIM-P17", "screw tip below the blind hole's floor, head seated (%.1f of PLA under the seen face)" % FLOOR_SEEN, fl, ">= 1.00 (ruling 22)", fl >= 0.995)
         ov = common_volume(sc, seat)
         row("RIM-P18", "screw head and shank / seat ring (counterbore, cone, dia 3.5 pass): overlap mm3", ov, "0.00", ov < 0.01)
         d = min_distance(sc.cut(cylinder(1.6, Z_WEB_BOT - 0.2 + 1.7, 0, *polar_xy(RS, ANG[0]))), seat)
@@ -408,7 +547,14 @@ def checks(parts):
         a_seat = pi / 4 * (6.0 ** 2 - HOLE_PASS ** 2) / cos(radians(45))
         sig = F / a_seat
         row("RIM-P22", "PLA under the head on the 45 deg seat (%.1f mm2), MPa" % a_seat, sig, "<= 20", sig <= 20.0)
-    w = [p for p in parts if p.pn == "M-D01"]
+    for p in parts:
+        if p.pn == "M-D01":
+            a0, a1, side, nb = web_gap(p)
+            row("RIM-P24", "%s: dome first printed right on the web (no empty layer: welded), mm2" % p.name, a0, "0", a0 < 0.5)
+            row("RIM-P25", "%s: dome over one empty layer on the web (as designed), mm2" % p.name, a1, "info", True)
+            row("RIM-P26", "%s: dome and web side by side in one layer, least plan gap" % p.name, side, ">= 0.30 (rule 2.4)", side >= 0.295)
+            row("RIM-P27", "%s: web pieces (separate bodies, each with a tab)" % p.name, "%d" % nb, "6 (dome) / 1 (slice)", nb == (N_SECT if p.name == "dome" else 1))
+    w = [p for p in parts if p.key == "M-D01_dome"]
     if w:
         v = sum(s.Volume() for s in w[0].supports) / 1000.0
         row("RIM-P23", "dome web volume, cm3", v, "<= 100 (lead)", v <= 100.0)
@@ -420,10 +566,44 @@ def checks(parts):
     return bad
 
 
+def web_gap(p):
+    """Layer by layer (printcheck's slicing at mid-layer) on the part's STL: dome area first printed right on the web (0 empty
+    layers), over one empty layer; least plan gap between dome and web in one layer; number of web bodies."""
+    import trimesh
+    from shapely.geometry import Polygon
+    from fdm.printcheck import layers_of
+    m = trimesh.load(os.path.join(OUT, "stl", p.key + ".stl"), force="mesh")
+    m.merge_vertices()
+    bodies = m.split(only_watertight=False)
+    dome = max(bodies, key=lambda b: b.volume)
+    webs = [b for b in bodies if b is not dome]
+    _, D, _ = layers_of(dome, H)
+    W = None
+    for b in webs:
+        _, L, _ = layers_of(b, H)
+        W = L if W is None else [x.union(y) for x, y in zip(W + [Polygon()] * (len(L) - len(W)), L + [Polygon()] * (len(W) - len(L)))]
+    n = max(len(D), len(W))
+    D = D + [Polygon()] * (n - len(D))
+    W = W + [Polygon()] * (n - len(W))
+    a0 = a1 = 0.0
+    side = 9.0
+    for k in range(1, n):
+        if D[k].is_empty:
+            continue
+        new = D[k].difference(D[k - 1].buffer(0.25)) if not D[k - 1].is_empty else D[k]
+        if not W[k - 1].is_empty:
+            a0 += new.intersection(W[k - 1].buffer(-0.01)).area
+        if k >= 2 and not W[k - 2].is_empty:
+            a1 += new.intersection(W[k - 2].buffer(-0.01)).difference(W[k - 1]).area
+        if not W[k].is_empty:
+            side = min(side, D[k].distance(W[k]))
+    return a0, a1, side, len(webs)
+
+
 def sector_test(deg=12.0):
     """Printcheck of a sector of the dome with its web (for tuning; files under fdm/out/test/)."""
     from fdm import printcheck
-    w = build_web()
+    w = build_web(sectors=False)[0]
     wedge = cq.Workplane("XY").polyline([(0, 0), (200, 0), (200 * cos(radians(deg)), 200 * sin(radians(deg)))]).close().extrude(200).val().translate(V(0, 0, -1))
     d = build_dome().translate(V(0, 0, -Z_BED_D)).intersect(wedge)
     sh = cq.Compound.makeCompound([d, w.intersect(wedge)])
@@ -433,6 +613,16 @@ def sector_test(deg=12.0):
     sh.exportStl(f, 0.01, 0.1)
     R = printcheck.check(f, png=os.path.join(OUT, "test"), quiet=False)
     print(R["faults"][:10])
+
+
+def pictures_below(parts):
+    """Pictures from below of the parts with designed supports (the web hides under the dome): fdm/out/png/<key>_below.png."""
+    import renders_simple as R
+    for p in parts:
+        if p.supports:
+            its = [(p.print_body, (0.62, 0.64, 0.66, 1.0))] + [(s, (0.95, 0.55, 0.10, 1.0)) for s in p.supports]
+            R.draw(its, os.path.join(OUT, "png", p.key + "_below.png"), -40, -55, "%s %s from below (bed side): orange = designed support" % (p.pn, p.name),
+                   tol=0.03, ang=0.1)
 
 
 if __name__ == "__main__":
@@ -446,6 +636,7 @@ if __name__ == "__main__":
     ps = rim_parts(only)
     log("run_package")
     rc = run_package("rim", ps, slicer="--fast" not in a)
+    pictures_below(ps)
     if "--nochecks" not in a:
         rc = max(rc, 1 if checks(ps) else 0)
     log("done rc %d" % rc)

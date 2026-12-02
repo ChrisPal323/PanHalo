@@ -8,7 +8,7 @@ M-G01_head-base              ok      x1   80.0 x  80.0 x  16.1   12.45 cm3  supp
 M-G02_head-cap               ok      x1   80.8 x  80.4 x  15.6    9.44 cm3  supports 8 (0.44 cm3)  bed  4447 mm2  bridge  0.6  ledge 0.57  on-gap    15 mm2  thin  57.7  fused  83.5  print 74 min, 12.06 g, slicer support wish 1662.3 mm
 package head: 8 parts, 0 FAILED
 
-check rows of package head (pkg_head.py, 2026-12-02 06:48 UTC)
+check rows of package head (pkg_head.py, 2026-12-02 07:02 UTC)
 id         what is measured                                                                                     value                      limit                  ok
 HD-L01     tongue (1.2 x 12.5, root to bolt centre 21.4 mm): strain at rest (0.4 preload) / bolt pushed in 1.6 (2.0) (%) 0.157 / 0.786              0.30 held / 1.0 in use ok
 HD-L02     tongue force on the bolt at rest / pushed in (N, est.: E 3300, straight beam)                        0.73 / 3.64                info (hex key push)    ok
