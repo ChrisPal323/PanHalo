@@ -223,7 +223,7 @@
   "faults": [],
   "minutes": 462,
   "filament_g": 71.07,
-  "slicer_support_mm": 11201.3,
+  "slicer_support_mm": 11202.1,
   "on_bed_mm2": 3235.8,
   "worst_bridge": 6.74,
   "worst_ledge": 0.43,
