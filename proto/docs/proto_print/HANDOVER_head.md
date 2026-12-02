@@ -108,7 +108,20 @@ Final run (slicer on): 9 parts, 0 FAILED; longest free bridge line the slicer dr
 | M-G07 plug | 14 x 7 x 2.2 | 1 min, 0.1 g | none |
 | M-G08 segment (x3) | 9 x 46 x 1.6 | 1 min, 0.1 g each | none |
 
-## 5. Not checked / open for the lead
+## 5. Final run and key numbers
+`bash -c "ulimit -v 4500000; timeout 2400 python3 fdm/pkg_head.py"` (slicer on), 2 December: 9 parts, 0 FAILED; 31 check rows, 0 FAILED.
+Tongue: strain 0.07 % at rest, 0.63 % pushed, 0.735 % pushed and 0.15 thicker (HD-L01, limit 0.8 %); force 0.13 N at rest, 1.21 N pushed
+(HD-L02, est.); 0.79 to the slit (HD-L03); 0.212 / 0.936 / 1.661 to the r4 neck at rest / free end in 1.0 / 1.8 (HD-F18). Supports
+(HD-S-G01 / G02): 0.00 mm2 welded either way, contact 4.7 / 28.8 mm2 over one empty layer, smallest distance 0.155 / 0.141. Lands 0.020
+gap at all four, 0 overlap on the whole path (HD-F06, HD-M03). Tray: 0.301 to the LEDs, 0.290 to the nearest other board part (not
+located; the row asks > 0) (HD-F14). Keeper: ribs 0.134 mm3 into the recess, 0.35 to the board parts, 0.37 to the tray (HD-F16);
+button rim 0.212 over the lip at rest, 0.035 pressed 0.45, caught when dropped (HD-F17). Cap path with button, keeper, segments,
+plug: 0 overlap at every step; smallest distances base 0.200, board 0.400, parts 0.350, pack 0.820, tray 0.300 (HD-M01, HD-M02).
+Plug: body 0.200, ribs 0.132 mm3 (HD-F10). HD-F02's limit text still says "0.4 preload": the preload is now 0.2 (the row measures
+an overlap > 0, 9.03 mm3).
+Pictures looked at: M-G01 (and from below), M-G02 (and from below), M-G03b, M-G07.
+
+## 6. Not checked / open for the lead
 1. The slicer's own support wish on base and cap (parts with designed supports: information only) was not looked at place by place.
 2. PLA creep under the M3 clamp (ruling 15's next-day check covers it).
 3. The plug's hold (ribs over 0.7 mm) and the keeper's hold (ribs over 0.2 mm) are light (est.); the keeper only has to hold a 0.26 g button.
@@ -117,12 +130,12 @@ Final run (slicer on): 9 parts, 0 FAILED; longest free bridge line the slicer dr
 6. The whole-lid fit (integrate.py) is not run by me. The tongue overlaps the bolt by its 0.2 preload as printed (HD-F02): integrate.py must expect it.
 7. The tongue was checked against the r4 drum top only (HD-F18), not the printed drum top (top package not delivered).
 
-## 6. For the top package (drum top M-T01: its neck top z 37.0 is the master face)
+## 7. For the top package (drum top M-T01: its neck top z 37.0 is the master face)
 1. The head base sits on the neck top with one flat underside at z 37.0 everywhere.
 2. The latch's spring tongue (175.4 to 219.2 deg, r 32.3 to 33.2, up to 1.8 inward at its free end) is a free arm: keep everything of the neck at or below z 37.0 between r 29.5 and 33.7 from 170 to 222 deg. The r4 trench there (r 28.0-33.0) may stay; nothing needs to rest under the tongue (ruling 17 is withdrawn by ruling 25).
 3. The four M3 x 8 screws (91292A112) with washers 93475A210 go through the base's bosses (top z 40.8, passes dia 3.5) into the neck's M3 inserts: the same screw head height and thread engagement as r4 (3.64).
 
-## 7. Findings of CHECK_head.md and rulings 23 to 28: what was done
+## 8. Findings of CHECK_head.md and rulings 23 to 28: what was done
 | Finding | What was done |
 |---|---|
 | C-head-1 MAJOR tray on the LEDs | Baffles r 36.81-37.40 (ruling 23); row HD-F14 tray to the LEDs and to every board part. |

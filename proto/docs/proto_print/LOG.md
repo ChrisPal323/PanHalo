@@ -39,3 +39,6 @@
 - 08:40 P-drum correct: caps (ribs full 0.15 from z 10.60 to 11.45), plugs/caps asm (ruling 28), guard hex 3.0/0.9 to r 35.3 (2283 mm2 = 98.8 % of r4), sleeve lead-in and longer ribs, beam 1.5 and boss face 1.1 over the lug path (ruling 29: free band dz -0.6 to -0.9): 4 small parts 0 FAILED, 52 rows 0 FAILED; next: drum web in sectors
 - 08:42 P-rim correct: full run with the slicer 5 parts 0 FAILED (dome 1812 min, slice 169 min), check rows 38, 0 FAILED; hand-over with finding table; FINISHED
 - 08:42 P-rim correct: FINISHED
+- 08:56 P-hubnut check: clean re-run: STL and report reproduce byte for byte (0 FAILED with slicer), but the stated command hits timeout 1500 in the check rows (exit 124); next: supports, pictures, fits, motion
+- 08:57 P-head correct: final run slicer on 9 parts 0 FAILED, 31 check rows 0 FAILED; keeper with relief arcs and 45 deg lip, tongue chamfers 0.3/0.5 (0.21 to the neck); HANDOVER_head.md updated with the finding table
+- 08:57 P-head correct: FINISHED

@@ -1,2 +1,45 @@
+M-G05_spreader-plate         ok      x1   70.0 x  34.8 x   1.0    2.16 cm3  supports 0 (0.00 cm3)  bed  2165 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.0  print 11 min, 2.7 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+M-G09_latch-bolt             ok      x1    6.1 x  11.3 x   4.7    0.27 cm3  supports 0 (0.00 cm3)  bed    55 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.4  print 3 min, 0.34 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+M-G08_window-segment         ok      x3    8.7 x  45.5 x   1.6    0.10 cm3  supports 0 (0.00 cm3)  bed    48 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.2  fused   0.1  print 1 min, 0.12 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+M-G06_light-tray             ok      x1   74.8 x  72.7 x   1.4    2.84 cm3  supports 0 (0.00 cm3)  bed  3132 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   3.8  print 23 min, 3.55 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+M-G07_usb-plug               ok      x1   13.5 x   7.3 x   2.2    0.10 cm3  supports 0 (0.00 cm3)  bed    78 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.1  print 1 min, 0.12 g, slicer support wish 0 mm, longest bridge line 0.0 mm
+M-G03_button                 ok      x1   23.8 x  23.8 x   1.0    0.26 cm3  supports 0 (0.00 cm3)  bed   408 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.0  print 2 min, 0.32 g, slicer support wish 0 mm, longest bridge line 0.0 mm
 M-G03b_button-keeper         ok      x1   29.3 x  29.0 x   1.0    0.16 cm3  supports 0 (0.00 cm3)  bed   176 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.1  print 1 min, 0.21 g, slicer support wish 0 mm, longest bridge line 0.0 mm
-package head: 1 parts, 0 FAILED
+M-G01_head-base              ok      x1   80.0 x  80.0 x  16.1   12.31 cm3  supports 5 (0.06 cm3)  bed  4661 mm2  bridge  0.5  ledge 0.37  on-gap    72 mm2  thin  57.7  fused  11.8  print 97 min, 15.14 g, slicer support wish 532.0 mm, longest bridge line 0.0 mm
+M-G02_head-cap               ok      x1   80.8 x  80.4 x  15.6    9.35 cm3  supports 8 (0.42 cm3)  bed  4436 mm2  bridge  0.9  ledge 0.57  on-gap    55 mm2  thin 128.4  fused  71.4  print 74 min, 11.93 g, slicer support wish 1672.8 mm, longest bridge line 0.0 mm
+package head: 9 parts, 0 FAILED
+
+check rows of package head (pkg_head.py, 2026-12-02 08:56 UTC)
+id         what is measured                                                                                     value                      limit                  ok
+HD-L01     tongue 0.9 x 12.5 x 25, R0.8 at the root; lever to the bolt's root-side edge 19.6 mm: strain at rest (0.2 preload) / pushed in 1.6 (1.8) / the same printed 0.15 thicker (%) 0.070 / 0.630 / 0.735      0.30 held / 0.80 at +0.15 (ruling 25) ok
+HD-L02     tongue force on the bolt at rest / pushed in, load at the bolt's centre (lever 22.4) (N, est.: E 3300, straight beam; r4 0.3 / 1.5) 0.13 / 1.21                info (hex key push)    ok
+HD-L03     tongue's free end with the bolt pushed in (x tip/bolt lever): room left to the floor slit's inner edge r 29.5 (mm) 0.79                       >= 0.30                ok
+HD-L04     bolt under the closing torque 1 N m (est., 26 N at r 38.3): bearing on 1.3 x 9.5 / shear over 4.7 x 9.5 (MPa) 2.1 / 0.6                  <= 8 (across layers, worst) ok
+HD-L05     key (8 wide, 7.1 tall) when the upper lid is lifted and shaken by the head (15 N x 3 on two keys, est.): bending at the block face (MPa) 0.25                       <= 20                  ok
+HD-L06     cap's lip under the same key load: bending of the lip 2.3 thick over 8 / shear into the wall 1.5 across the layers (MPa) 2.39 / 1.88                <= 20 / <= 8           ok
+HD-L07     crush ribs of the plug (4) and the window segments (12): 0.15 into the mating face, 0.8 wide, 30 deg lead-in 0.15                       class 2.5 (crush)      ok
+HD-S-G01   M-G01 designed supports (5), layer by layer: part on a support with no empty layer / support on the part with no empty layer (mm2) / part on a support over one empty layer (contact, mm2) / smallest 3D distance support to part (mm) 0.00 / 0.00 / 4.7 / 0.155  0 / 0 / > 0 / >= 0.14 (0.2 in z under 45 deg) ok
+HD-S-G02   M-G02 designed supports (8), layer by layer: part on a support with no empty layer / support on the part with no empty layer (mm2) / part on a support over one empty layer (contact, mm2) / smallest 3D distance support to part (mm) 0.00 / 0.00 / 28.8 / 0.141 0 / 0 / > 0 / >= 0.14 (0.2 in z under 45 deg) ok
+HD-F18     spring tongue over the r4 drum top's neck (ruling 25: a free arm, 0.2 or more over whatever is under it): at rest / free end moved in 1.0 / 1.8 (mm) 0.212 / 0.936 / 1.661      >= 0.20                ok
+HD-F01     overlap with the base (no tongue): plate / bolt out / tray / pack / board (mm3)                      0.000 / 0.000 / 0.000 / 0.000 / 0.000 0                      ok
+HD-F02     tongue into the bolt as printed (its preload) (mm3) / tongue to plate (mm)                           9.03 / 1.94                > 0 (0.4 preload) / >= 0.30 ok
+HD-F03     bolt (4.7) in the guide pocket (5.3), halfway in: smallest gap to the pocket's walls above its floor (mm) 0.300                      0.30 (free)            ok
+HD-F04     bolt out (locked) in the cap's slot (5.3): side gap / tip to the slot's back (end of travel) / gap over its top (mm) 0.300 / 0.200 / 0.200      0.30 (free) / 0.20 / 0.20 (z step) ok
+HD-F05     plate on the floor: overlap with the base / gap to the pack (mm3 / mm)                               0.000 / 0.060              0 / 0.06 (r4 seat)     ok
+HD-F06     centring lands (4): pad face r - land top r, locked, measured on the solids (mm)                     0.020 0.020 0.020 0.020    0.00 to 0.05 gap (ruling 26) ok
+HD-F07     button at rest on its seat: overlap with the cap (mm3) / pressed 0.3: gap in the hole (mm)           0.000 / 0.212              0 / >= 0.20            ok
+HD-F08     button at rest: nub over the switch's plunger / to the switch (mm)                                   0.200 / 0.200              0.20                   ok
+HD-F09     button pressed 0.45 (the switch bottoms, est.): to every board part but the switch / its underside to the switch body / to the tray (mm) 0.650 / 0.550 / 1.364      >= 0.15 / >= 0 / >= 0.30 ok
+HD-F10     USB plug in the opening: body gap to the cap / crush ribs into the opening's flats (mm / mm3, 3 ribs) 0.200 / 0.132              0.20 / > 0 (0.15 deep) ok
+HD-F11     USB plug to the base's shroud and the board (locked) (mm)                                            0.400 / 1.300              >= 0.30                ok
+HD-F12     window segments in the slots: crush ribs into the slot ends (mm3, 3 x 4 ribs) / segments to the tray (mm) 0.872 / 0.400              > 0 / >= 0.30          ok
+HD-F14     tray against the board's parts (C-head-1): to the 18 LEDs / to every part on the board (mm) / overlap with the PCB (mm3) 0.301 / 0.290 / 0.000      0.30 (bought) / > 0 / 0 ok
+HD-F15     button lying on the switch (in use, gravity: nub on the plunger, 0.2 lower): gap to the cap's seat / overlap with the plunger (mm / mm3) 0.141 / 0.000              >= 0.14 / ~0           ok
+HD-F16     button keeper M-G03b in the cap: crush ribs into the recess wall (mm3, 4 ribs) / ring to the cap (mm) / to every board part, to the tray (mm) 0.134 / 0.000 / 0.350, 0.370 > 0 / >= 0 / >= 0.30   ok
+HD-F17     button and keeper: on the plunger, rim to the lip / pressed 0.45 (switch bottoms, est.) / dropped 0.75 (no board: it is caught) (mm / mm / mm3 > 0) 0.212 / 0.035 / 0.915      >= 0.20 (0.3 in z, 45 deg) / >= 0 / > 0 (captive) ok
+HD-F13     tray: overlap with the base (posts) / gap tray to the cap locked (mm3 / mm)                          0.000 / 0.300              0 / >= 0.30            ok
+HD-M01     cap with button, segments, plug lowered 17 mm at -12 deg (9 steps) and turned home in 1 deg steps (12): overlap with base (lands apart, bolt pushed in) / board / parts near the path / pack / tray (mm3) 0.000 / 0.000 / 0.000 / 0.000 / 0.000 0 at every step        ok
+HD-M02     same path: smallest distance at 1 mm and 0 mm over the seat at -12 deg, at -6 deg and home (base: not at home, where the keys bear on the lips by design) to base (lands apart, bolt in) / board / parts / pack / tray (mm) 0.200 / 0.400 / 0.350 / 0.820 / 0.300 >= 0.30 free (base: > 0) ok
+HD-M03     centring lands: overlap while lowered at -12 deg / turned to -4 -3 -2 -1 0 deg (mm3, 4 lands)        0.000 / 0.000 0.000 0.000 0.000 0.000 0 at every step (ruling 26) ok
+HD-M04     bolt pushed in its full 1.6 to the cap at the entry angle, seated (mm): the latch pad pushes the bolt in by sliding contact; at full travel it is clear 0.297                      > 0                    ok
+check rows: 31, 0 FAILED
