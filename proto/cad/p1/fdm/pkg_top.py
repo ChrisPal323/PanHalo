@@ -371,8 +371,9 @@ RIB_N, RIB_W = 3, 0.8
 SECTORS = 12
 PIL_R0 = 24.5          # raised pilasters' inner face (r4 pilaster r 24.2): 0.5 to the fan board's underside parts (r 24.0)
 EAR_R = 8.0            # ruling 55: one-layer bed ears dia 16 round the four column ends, cut off after printing
+CORRIDOR_RINGS = (34.0, 44.0, 48.0, 54.0)   # plain ring fins that break long bridge lines over the teeth
 COL_KEEP = 0.35        # web to the round columns (0.30 + facets: C-top-7 b)
-STAIR_MARGIN = 0.02    # a support top goes one layer down where the face is within 0.02 over a layer's mid-plane (tessellation: C-top-7 a)
+STAIR_MARGIN = 0.0     # C-top-7 a: a margin of 0.02 here left two empty layers in a band r 50.3 to 51.4 that the slicer bridged along the ring (16.2 mm): not used
 
 
 def top_body():
@@ -405,6 +406,9 @@ def top_body():
     fill = Profile("fill").pt(rfl, 21.3).pt(59.05, 23.25).pt(59.05, 25.2).pt(rfl, 25.2).revolve()
     adds.append(fill)
     body = fuse_all(body, adds)
+    # C-top-5: the r4 pilaster's inner top corner (r 24.2, z 28.6) comes 0.25 to the board's parts (r 24.0 from z 28.75, the board
+    # 0.1 lower): its inner face goes to r 24.5 from z 28.4 up as well (0.61 then); the stop face z 27.0 is untouched
+    cuts += [sector(pr0 - 0.2, PIL_R0, 28.4, PIL_TOP + 0.1, a, dl + 1.0) for a in angs]
     # M3 inserts: dia 4.1 x 5.8 with a 0.5 x 45 lead-in, in the four column ends and the neck's four blocks
     c = J["col"]
     for ang in c["angles"]:
@@ -448,7 +452,9 @@ def contour_radii(r0, r1, dr=0.02):
 
 def ring_fins(rcs, r_out):
     """A whole ring fin 0.5 just outside each contour (the side where the new layer lies)."""
-    return [ring(rc + 0.05, rc + 0.55, -2.0, 40.0) for rc in rcs] + [ring(54.0, 54.5, -2.0, 40.0)]   # and one at r 54 that breaks the slicer's long line (C-top-1)
+    # and plain rings that cut the corridors between the teeth (the slicer's bridge lines over them: C-top-1, ruling 19): with the
+    # radial fins every 15 deg no cell of plain fins is more than about 4 x 13.4 across
+    return [ring(rc + 0.05, rc + 0.55, -2.0, 40.0) for rc in rcs] + [ring(r_ - 0.25, r_ + 0.25, -2.0, 40.0) for r_ in CORRIDOR_RINGS]
 
 
 def part_top():
@@ -481,6 +487,7 @@ def part_top():
             aa = a0 + 15.0 + s_ * (180.0 / SECTORS)
             e = box(r_in - 1, r_out + 1, -0.25, 0.25, -0.01, 30).translate(V(0, -s_ * 0.6, 0)).rotate(O, Z, aa)
             edges.append(e.intersect(envk))
+        edges.append(box(r_in - 1, r_out + 1, -0.25, 0.25, -0.01, 30).rotate(O, Z, a0 + 15.0).intersect(envk))   # a plain radial fin mid-sector (bridge lines)
         grip = box(30.0, 45.0, -0.6, 0.6, 0.0, 3.0).rotate(O, Z, a0 + 15.0).intersect(envk)
         pc = fuse_all(piece, [x for x in edges if x.Volume() > 0.01] + [grip])
         sups += solids_of(pc)
@@ -626,9 +633,13 @@ def checks(by):
     a_ear = len(c["angles"]) * math.pi * (EAR_R ** 2 - r_co ** 2)
     R.add("T-B01", "drum top's own first layer: four column ends %.0f mm2 + four ears dia %.0f round columns r %.2f (%.0f mm2)" % (a_col, 2 * EAR_R, r_co, a_ear), a_col + a_ear,
           "600 mm2 or more (ruling 55)", a_col + a_ear >= 600.0, "mm2")
+    a_h = hat.intersect(box(-70, 70, -70, 70, HAT_BED, HAT_BED + LAYER)).Volume() / LAYER
+    a_w = wheel_only.intersect(box(-70, 70, -70, 70, WHEEL_BED - LAYER, WHEEL_BED)).Volume() / LAYER
+    a_s = shroud.intersect(box(-70, 70, -70, 70, SEAM_Z - LAYER, SEAM_Z)).Volume() / LAYER
+    R.add("T-B02", "own first layer of the hat / wheel / shroud (supports not counted; C-top-8)", "%.0f / %.0f / %.0f" % (a_h, a_w, a_s), "stated", min(a_h, a_w, a_s) > 500, "mm2")
     bl = board.intersect(cylinder(PIL_R0 - 0.05, 28.0, POST_TOP - 0.02))
     dpl = min_distance(bl, top) if bl.Volume() > 0 else -1.0
-    R.add("T-F09", "fan board's underside parts (below z 30.5, inside r 24.45) to the drum top (raised pilasters' inner face r %.1f): least distance" % PIL_R0, dpl, "0.30 or more (bought part)", dpl >= 0.29)
+    R.add("T-F09", "fan board's underside parts (below z 30.5, inside r 24.45) to the drum top (pilasters' inner face r %.1f from z 28.4 up): least distance" % PIL_R0, dpl, "0.30 or more (bought part)", dpl >= 0.29)
     # ---- PLA stress and strain (estimates marked)
     rho, om_ = 1240.0, 8000 * 2 * math.pi / 60.0
     hoop = rho * om_ ** 2 * (w["r"] / 1000.0) ** 2 / 1e6
