@@ -52,3 +52,4 @@
 - 11:44 P-drum correct: final run (11:34, slicer on) 5 parts 0 FAILED; check rows (second command, ruling 38) 53 rows 0 FAILED; the tie cut of 11:07 was reverted (the pocket rings had been dropped by a typo: restored); HANDOVER_drum.md with the finding table. P-drum correct: FINISHED
 - 11:44 P-top model: started, reading definition
 - 11:54 P-hubnut correct: final run with the slicer 2 parts 0 FAILED, 31 check rows 0 FAILED, thread rows (second command) 4 rows 0 FAILED; HANDOVER_hubnut.md updated with the finding table
+- 11:54 P-hubnut correct: FINISHED

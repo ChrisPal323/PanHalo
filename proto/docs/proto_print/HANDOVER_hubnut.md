@@ -155,6 +155,9 @@ twist-lock face except the post's inner face (line 5), register dia 72.50.
 10. Loads in THR-07, BAY-04, KEY-01 and LUG are estimates (500 N, 50 N, 3 N m on 2 posts, 100 N); no test numbers exist.
 11. STL tessellation: both STLs are written at 0.005 / 0.03 by this module (ruling 35); the release copies them.
 12. Not run: the slicer's G-code was not opened (bridge lines are from slicecheck only); sections through the print files.
+13. Air path (rulings 11, 41): AIR-01 measures only the open annulus inside the hub's sleeve at z -3.0 (printed 1253 mm2 against
+    r4 1289 mm2, -2.8 %: bore r 41.85 in the thread zone, r4 42.0). The ring between the pilot sleeve's skirt and the hub's bore
+    and the six windows (ruling 41) were not measured here: the hub's faces above z 0.5 are r4; the audit measures the ring.
 
 ## Finding -> what was done
 
