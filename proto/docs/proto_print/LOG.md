@@ -53,3 +53,6 @@
 - 11:44 P-top model: started, reading definition
 - 11:54 P-hubnut correct: final run with the slicer 2 parts 0 FAILED, 31 check rows 0 FAILED, thread rows (second command) 4 rows 0 FAILED; HANDOVER_hubnut.md updated with the finding table
 - 11:54 P-hubnut correct: FINISHED
+- 11:54 P-tools model: started, reading definition
+- 11:54 P-cart model: started; reading definition, lead notes, r4 cart files, hubnut hand-over
+- 11:57 P-top model: hat M-T02 printcheck 0 FAILED (slicer off, pocket web with push-out tab); next: fan wheel (one piece), then drum top

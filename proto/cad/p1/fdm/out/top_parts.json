@@ -1,0 +1,57 @@
+[
+ {
+  "pn": "M-T02",
+  "name": "hat",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-T02_hat.stl",
+  "brep": "fdm/out/brep/M-T02_hat.brep",
+  "ops": [
+   [
+    "t",
+    0.0,
+    0.0,
+    -25.5
+   ]
+  ],
+  "size": [
+   51.7,
+   51.8,
+   5.0
+  ],
+  "volume_cm3": 3.82,
+  "supports": 1,
+  "support_cm3": 0.88,
+  "replaces": [
+   "M-T02"
+  ],
+  "differs": "PLA, flange down on the bed; motor screw passes dia 2.5, the fan board's three M3 x 5 cut their thread in dia 2.7 holes through the posts; post tops 30.5 (r4 30.6, on the 0.2 grid); no thermal pad (the board's copper is 0.25 over the boss).",
+  "remove": "Push the web out of the motor pocket by pressing the round tab in the centre hole from the top.",
+  "settings": {},
+  "fasteners": [
+   [
+    "BP-59 M2 x 4 countersunk (BUILD.md)",
+    4,
+    "motor to the hat, heads flush in the countersinks"
+   ],
+   [
+    "BP-16 92095A177 M3 x 5 + washer 93475A210",
+    3,
+    "fan board onto the posts: they cut their thread in dia 2.7"
+   ]
+  ],
+  "notes": "PLA softens at 55 C: ten minutes at the highest fan speed at most, then let the motor cool. Fan board screws: until the head sits, then one eighth of a turn; motor screws: until the head sits, then stop.",
+  "ok": true,
+  "faults": [],
+  "minutes": null,
+  "filament_g": null,
+  "slicer_support_mm": null,
+  "bridge_line_max": null,
+  "on_bed_mm2": 1808.1,
+  "worst_bridge": 1.54,
+  "worst_ledge": 0.3,
+  "on_gap_mm2": 274.7,
+  "thin_mm2": 10.3,
+  "fused_mm2": 37.99,
+  "bodies": 2
+ }
+]

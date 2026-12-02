@@ -1,0 +1,2 @@
+M-T02_hat                    ok      x1   51.7 x  51.8 x   5.0    3.82 cm3  supports 1 (0.88 cm3)  bed  1808 mm2  bridge  1.5  ledge 0.30  on-gap   275 mm2  thin  10.3  fused  38.0  print None min, None g, slicer support wish None mm, longest bridge line None mm
+package top: 1 parts, 0 FAILED
