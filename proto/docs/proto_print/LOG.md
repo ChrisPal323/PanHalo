@@ -92,3 +92,4 @@
 - 15:08 P-tools finish: key rows re-run on the follow-up nut (KEY-06c now a check: posts 4.26 at the end / 5.00 from 0.42 up, all six; KEY-09 on full-dia engagement 1.17 pressed / 0.80 hanging: 7.4 / 10.8 MPa), spanner rows on the 14:21 hub (SPN-02 0.358, SPN-11 12 x R1.00, SPN-10 0.485); next: fit test rows, full run with the slicer
 - 15:15 P-tools finish: final run with the slicer (15:14, 337 s) 6 parts 0 FAILED, 73 check rows 0 FAILED; fit test on one plate re-sliced 63.6 min, 12.6 g; findings C-tools-1..10 measured in the table; feel lines and assembly line 5 reworded; hand-over filled (Follow-up of 2 December)
 - 15:15 P-tools finish: FINISHED
+- 15:16 P-hubnut follow-up 2: started, ruling 56 (hub lug inner faces to r 51.40); next: read files

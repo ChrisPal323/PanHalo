@@ -18,7 +18,7 @@
    150.6,
    20.6
   ],
-  "volume_cm3": 30.13,
+  "volume_cm3": 30.12,
   "supports": 12,
   "support_cm3": 24.39,
   "replaces": [
@@ -30,11 +30,8 @@
   "settings": {},
   "fasteners": [],
   "notes": "Printed dish down. Before the first fit, run a flat blade once through the slit under each of the three arms (it is printed with one empty layer and may have caught a strand); each arm must then spring out by finger pressure.",
-  "ok": false,
-  "faults": [
-   "printcheck: mesh is not closed (open edges)",
-   "printcheck: a body of the mesh is open or inside out"
-  ],
+  "ok": true,
+  "faults": [],
   "minutes": null,
   "filament_g": null,
   "slicer_support_mm": null,
@@ -42,9 +39,9 @@
   "on_bed_mm2": 15254.6,
   "worst_bridge": 1.74,
   "worst_ledge": 0.6,
-  "on_gap_mm2": 4490.5,
-  "thin_mm2": 137.79,
-  "fused_mm2": 82.73,
+  "on_gap_mm2": 4490.4,
+  "thin_mm2": 137.78,
+  "fused_mm2": 82.76,
   "bodies": 13
  },
  {
@@ -58,7 +55,7 @@
     "t",
     0.0,
     0.0,
-    35.8500001
+    35.849999999999994
    ]
   ],
   "size": [
@@ -68,7 +65,7 @@
   ],
   "volume_cm3": 15.25,
   "supports": 18,
-  "support_cm3": 16.33,
+  "support_cm3": 16.1,
   "replaces": [
    "M-C10",
    "G11"
@@ -80,20 +77,20 @@
   "notes": "Printed on its two finger tabs. No pack: it drops into the basket empty; the top grid lies in its cup.",
   "ok": false,
   "faults": [
-   "printcheck: mesh is not closed (open edges)",
-   "printcheck: a body of the mesh is open or inside out"
+   "printcheck: 1 ledge place(s) over the limit (z 4.40 to 4.40); worst mm 39.69 at z 4.40, x 49.8, y 52.6",
+   "printcheck: 3 bridge place(s) over the limit (z 14.40 to 14.40); worst mm 19.18 at z 14.40, x 54.0, y 4.8"
   ],
   "minutes": null,
   "filament_g": null,
   "slicer_support_mm": null,
   "bridge_line_max": null,
-  "on_bed_mm2": 6119.7,
-  "worst_bridge": 3.14,
-  "worst_ledge": 0.6,
-  "on_gap_mm2": 1843.3,
-  "thin_mm2": 455.53,
-  "fused_mm2": 1064.8,
-  "bodies": 31
+  "on_bed_mm2": 6126.9,
+  "worst_bridge": 19.18,
+  "worst_ledge": 39.69,
+  "on_gap_mm2": 463.9,
+  "thin_mm2": 434.03,
+  "fused_mm2": 1022.06,
+  "bodies": 19
  },
  {
   "pn": "M-C11",

@@ -183,7 +183,7 @@ def arm_cuts(a):
     cuts = [poly_profile(band, "arm slit").revolve(a1 - a0, a0)]
     cuts.append(_prism([(ri - 0.3, zo - 0.5), (ro + 1.0, zo - 0.5), (ro + 1.0, P["bk_top_z"] + 1.0), (ri - 0.3, P["bk_top_z"] + 1.0)], a1,
                        -ARM["end_slit"] / 2, ARM["end_slit"] / 2))
-    cuts.append(sector(ro + 0.01, ro + 1.0, -27.6, -24.8, (a0 + a1) / 2, a1 - a0 + 1.5))
+    cuts.append(sector(ro - 0.05, ro + 1.0, -27.6, -24.8, (a0 + a1) / 2, a1 - a0 + 1.5))   # 0.05 off the arm with it (no sliver)
     return cuts
 
 
@@ -252,7 +252,15 @@ FR_DZ = -0.55
 
 
 def frame_body():
-    return rot(LC.build_c10(), NUT_ROT).translate(V(0, 0, FR_DZ))
+    """r4's frame; the finger tabs' end faces are left with sharp edges (r4 R0.3 fillets there tessellate into open slivers in the
+    STL): r4 parameter c10_tab_edge (0.3, 0.2) -> (0.0, 0.2) in this process only."""
+    keep = C4["c10_tab_edge"]
+    try:
+        C4["c10_tab_edge"] = (0.0, keep[1])
+        b = LC.build_c10()
+    finally:
+        C4["c10_tab_edge"] = keep
+    return rot(b, NUT_ROT).translate(V(0, 0, FR_DZ))
 
 
 def _top_under(fo):
@@ -321,7 +329,7 @@ def frame_supports(dz):
     # C. cup floor (z -13.75) and cup wall (r 32.25 to 33.25), except over the spoke feet (r 29.5 to 33.25 at 0 / 120 / 240, 2.0 wide)
     top_c = _top_under(-13.75 + FR_DZ + dz)
     rings = [(1.0, top_c), (2.25, top_c), (3.45, top_c), (10.6, top_c), (21.6, top_c), (32.75, top_c)]
-    C = ring_fins(rings, (0.0, 33.3, 0.6), [30.0, 150.0, 270.0], [(a, 33.0, 37.5) for a in (90.0, 210.0, 330.0)], 0.0, toothed=lambda rc: rc > 5.0)
+    C = ring_fins(rings, (0.0, 33.3, 0.6), [30.0, 150.0, 270.0], [(a, 33.15, 37.5) for a in (90.0, 210.0, 330.0)], 0.0, toothed=lambda rc: rc > 5.0)
     bars = []
     for bw, angs in C4["c10_floor_bars"]:
         for a in angs:
@@ -714,7 +722,7 @@ def basket_rows(bp, cap, frame):
     dk = min_distance(keys, notch)
     _row(rows, "BSK-05", "keys 1.5 in the basket's notches 2.1: nearest (flanks and notch bottom)", dk, ">= 0.29 (free)", dk >= 0.29)
     # the snap: nub tip r 72.55 must go out to the skirt's r 73.0; arm 1.0 thick (radial), height about 5.4, nub 10.6 from the root
-    rt = min(sqrt(v.x ** 2 + v.y ** 2) for v in nubs.Vertices())
+    rt = min(sqrt(v.X ** 2 + v.Y ** 2) for v in nubs.Vertices())
     delta = GROOVE["r_od"] - rt
     Le = ARM["L"] - ARM["nub_from_end"]
     t, h = P["bk_t"], P["bk_top_z"] - (ARM["z_out"] + 0.5)
