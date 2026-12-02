@@ -1,4 +1,4 @@
-CHECKS (rows of the full run, re-run: sweeps keys land usb boards interference cables)  PanHalo P1 release r4  2026-12-01 07:24
+CHECKS (rows of the full run, re-run: sweeps keys land usb boards interference cables)  PanHalo P1 release r4  2026-12-02 03:09
 check                                                                                                                 value unit   result  requirement
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 [2 sweeps]
@@ -6,15 +6,15 @@ step C1: head base (with the pack, plate and floor parts) off the neck collar (c
   control: the same move with the 4 collar screws in their inserts must collide (the screws hold the                 28.033 mm3    ok      > 0
 step D5: lower drum off the drum top (columns unscrewed: caps and column screws out; the sleeves M-S                  0.000 mm3    ok      = 0 (clear path)
   control: the same move with the 4 column screws in their inserts must collide (the screws hold the                 34.159 mm3    ok      > 0
-sweep time                                                                                                           70.075 s      ok      info
+sweep time                                                                                                           51.621 s      ok      info
 [run]
-group sweeps                                                                                                         70.075 s      ok      info
+group sweeps                                                                                                         51.621 s      ok      info
 [3 tool access]
 BP-59:motor-screws: straight path for a 1.3 mm key, from above, 25 mm                                                 0.000 mm3    ok      = 0
 BP-16:column-screws: straight path for a 2.0 mm key, from below, 40 mm                                                0.000 mm3    ok      = 0
   control: with the black caps M-F05 in, no key reaches a column screw (the caps hide the heads; bri                  8.605 mm3    ok      > 0
 [run]
-group keys                                                                                                           25.892 s      ok      info
+group keys                                                                                                           21.280 s      ok      info
 [L7 lower lid: the rim as one band (brief 10.14 item 4)]
 band flush: outside radius of the seat ring's band 152.000 against the top ring's 152.000 (both dia                   0.000 mm     ok      = 0 nominal (0.05 at the worst of both tolerances; the 0.6 wide V-line hides 0.1)
 top ring on the seat ring: common volume / least distance (it sits on the gland wall, the 12 webs an          0.000 / 0.000 mm3/mm ok      0 / 0: metal on metal
@@ -29,13 +29,13 @@ brim: free width beyond the band 19.0 -> 12.5 mm; stiffness at its edge (est.)  
 pockets: 12, 5.3 wide x 8.48 deep, ends R2.65; depth to width                                                         1.600        ok      <= 4 [R1 6.3: pockets no deeper than 4 to 6 x their width]
 smallest inside corner radius in the seat ring's plan (pocket ends) / floor radius                              2.65 / 0.50 mm     ok      >= 0.5 [R1 6.3]
 [run]
-group land                                                                                                           20.852 s      ok      info
+group land                                                                                                           15.249 s      ok      info
 [P5 head (brief 10.14 items 1-2): USB-C port (rows 6 to 8 of the full run)]
 USB-C plug opening in the cap (stadium, without the strap notch 4.4 x 2.5 below it and the run-out i           13.20 x 7.30 mm     ok      = 13.2 x 7.3 +-0.02 (R4_head_light_port B1: plug body 12.35 x 6.50, recalled: UNCONFIRMED, + 0.425 / 0.40 a side)
   clearance to the plug body a side, width / height: nominal 0.425 / 0.400; at the worst print (-0.3          0.275 / 0.250 mm     ok      > 0 at the worst print; nominal 0.40 to 0.425 [R4_head_light_port B1; LP-11 0.40; lead's ruling, full run 1 Dec]
 plug opening's centre against the socket J4 (board dump x 0.00; outline note z 47.6-50.9, centre 49.           0.00 / -0.00 mm     ok      <= 0.1
 [run]
-group usb                                                                                                            10.298 s      ok      info
+group usb                                                                                                             9.010 s      ok      info
 [11 r4 package boards (r4_checks_boards.py, rows BRD-50 / 52 / 51)]
 BRD-50-E1 E1 overlaps with the neighbours (puck_head, puck_fan, puck_top, harness; mated pairs in BR                      0        ok      0
 BRD-52-E1 E1 contacts (clearance 0.000) only with the parts it rests on or that rest on it (BP-71, M           BP-71, M-G01        ok      no other contact
@@ -44,7 +44,7 @@ BRD-50-E2 E2 overlaps with the neighbours (puck_head, puck_fan, puck_top, harnes
 BRD-52-E2 E2 contacts (clearance 0.000) only with the parts it rests on or that rest on it (BP-16, B           BP-55, M-T02        ok      no other contact
 BRD-51-E2 E2 mated plugs and wire ends: overlap with the connector bodies outside their cavities / e                      0        ok      0 (owner of the plug / wire: puck package, harness.py)
 [run]
-group boards                                                                                                        357.822 s      ok      info
+group boards                                                                                                        256.837 s      ok      info
 [1 interference]
 M-D05:top-ring / BP-17:rim-screws                                                                                   132.183 mm3    ok      allowed: the 12 M3 screws thread into the top ring's blind bosses (tapped holes modelled at tap-drill size) [R4_rim 3.2; brief 10.30]
 M-H02:clamp-nut / BP-50(lid):lock-screw                                                                               6.638 mm3    ok      allowed: the lock screw threads into its lump (tapped hole modelled at tap-drill size) [lid]
@@ -66,11 +66,10 @@ M-FW05:clamp-ring / M-FW02:wheel                                                
 M-G01:head-base / M-G09:latch-bolt                                                                                   14.751 mm3    ok      allowed: the spring tongue's 0.4 mm preload on the bolt (r4_checks_head HEAD-OV1: 10-18 mm3 by design) [brief 10.40 item 7]
 M-G01:head-base / M-G02:head-cap                                                                                      3.376 mm3    ok      allowed: the base's four crush lands 0.15 into the cap's pads: they centre the locked cap (r4_checks_head HEAD-F9, about 3.4 mm3) [brief 10.44 item 2, 10.46]
 M-G01:head-base / BP-71:post-inserts                                                                                 26.389 mm3    ok      allowed: M2 heat-set insert melted into the post (knurl in a 3.3 hole) [brief 10.23 item 1; HANDOVER_head 5]
-M-G02:head-cap / M-G08:window-segments                                                                                0.313 mm3    ok      allowed: segment crush ribs 0.07 into the slot ends (r4_checks_head HEAD-OV1: 0.05-0.40 mm3) [brief 10.38 item 4]
 BP-71:post-inserts / BP-59:tray-screws                                                                               17.535 mm3    ok      allowed: tray screw in its M2 insert (thread not drawn) [HANDOVER_head 5]
-pairs over 0.02 mm3 (73 parts, 329 pairs with touching boxes tested, 160 s)                                               0 pairs  ok      = 0
+pairs over 0.02 mm3 (73 parts, 332 pairs with touching boxes tested, 135 s)                                               0 pairs  ok      = 0
 [run]
-group interference                                                                                                  160.161 s      ok      info
+group interference                                                                                                  135.332 s      ok      info
 [P3 puck: boards, plugs and cables]
 head cable 6-ct (E2-J4 to E1-J5) + lift slack: path 81 mm (est.) against 100 bought                                  18.772 mm     ok      >= 20 spare [arch 8.2]; explained: the path now counts both plug bodies (2.5 + 3.5, est.) as the ready-made cable's length is measured over its plugs; with the head board lifted 60 mm instead of 62 for service the 20 mm rule is met
 supply wire + (E1-J3 to E2-J2) + lift slack: path 100 mm (est.) against 140 bought                                   40.017 mm     ok      >= 20 spare [arch 8.2]
@@ -83,6 +82,6 @@ J3 wire link (22 AWG, 30 mm) + 2 x strip 8 [REVIEW R-1]: path 28 mm (est.) again
 the J4 plug on the fan board's top face: plug top z 35.20 to the head floor's foil z 36.90                            1.700 mm     ok      >= 0.25 [arch 3.5]
 [run]
 group cables                                                                                                          0.000 s      ok      info
-time with the build                                                                                                 788.390 s      ok      info
+time with the build                                                                                                 618.176 s      ok      info
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-69 checks: 69 ok, 0 FAILED, 0 open (tracked), 0 pending (parts not modelled yet)
+68 checks: 68 ok, 0 FAILED, 0 open (tracked), 0 pending (parts not modelled yet)

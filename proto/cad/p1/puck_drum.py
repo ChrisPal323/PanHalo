@@ -463,7 +463,10 @@ def build(Pp=None):
                       notes="Order 8 (four fitted, four spare). Brief 10.37 item 10 and 10.42 item 2: hides the stainless screw heads from below through the glass; "
                             "crush ribs 1.0 wide (class R), 0.2 per side nominal in the pocket's bore"))
     one = column_sleeve_local()
-    return parts, dict(part_frame={"M-S01:column-sleeve": one}, rounds=rnotes, variants={"M-X10": practice_block()})
+    # the part files of the small parts that come in several identical pieces hold ONE piece (a supplier's upload takes one solid a file;
+    # the quantity is typed on the order): the sleeve, one plug and one cap, each on the z axis
+    return parts, dict(part_frame={"M-S01:column-sleeve": one, "M-F04:plunger-plugs": plug_solid(0.0, 0.0), "M-F05:screw-caps": cap_solid(0.0, 0.0)},
+                       rounds=rnotes, variants={"M-X10": practice_block()})
 
 
 def practice_block():

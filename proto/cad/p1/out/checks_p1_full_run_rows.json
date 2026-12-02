@@ -52,7 +52,7 @@
   {
    "cat": "2 sweeps",
    "name": "sweep time",
-   "value": 70.07480502128601,
+   "value": 51.62131857872009,
    "unit": "s",
    "requirement": "info",
    "ok": true,
@@ -62,7 +62,7 @@
   {
    "cat": "run",
    "name": "group sweeps",
-   "value": 70.07481932640076,
+   "value": 51.62132930755615,
    "unit": "s",
    "requirement": "info",
    "ok": true,
@@ -102,7 +102,7 @@
   {
    "cat": "run",
    "name": "group keys",
-   "value": 25.89162540435791,
+   "value": 21.279880046844482,
    "unit": "s",
    "requirement": "info",
    "ok": true,
@@ -232,7 +232,7 @@
   {
    "cat": "run",
    "name": "group land",
-   "value": 20.85167360305786,
+   "value": 15.248680114746094,
    "unit": "s",
    "requirement": "info",
    "ok": true,
@@ -272,7 +272,7 @@
   {
    "cat": "run",
    "name": "group usb",
-   "value": 10.297707080841064,
+   "value": 9.00954556465149,
    "unit": "s",
    "requirement": "info",
    "ok": true,
@@ -281,7 +281,7 @@
   },
   {
    "cat": "11 r4 package boards (r4_checks_boards.py, rows BRD-50 / 52 / 51)",
-   "name": "BRD-50-E1 E1 overlaps with the neighbours (puck_head, puck_fan, puck_top, harness; mated pairs in BRD-51), solid by solid [M-G08:window-segments: compound boolean 98.392 / 0.000 mm3, solid by solid 0.000 (not an overlap)]",
+   "name": "BRD-50-E1 E1 overlaps with the neighbours (puck_head, puck_fan, puck_top, harness; mated pairs in BRD-51), solid by solid",
    "value": 0,
    "unit": "",
    "requirement": "0",
@@ -342,7 +342,7 @@
   {
    "cat": "run",
    "name": "group boards",
-   "value": 357.82151794433594,
+   "value": 256.8366479873657,
    "unit": "s",
    "requirement": "info",
    "ok": true,
@@ -442,7 +442,7 @@
   {
    "cat": "1 interference",
    "name": "M-T01:drum-top / M-T02:hat",
-   "value": 0.4250498044863574,
+   "value": 0.42504980448636115,
    "unit": "mm3",
    "requirement": "allowed: three crush ribs 0.4 proud in the skin opening grip the hat flange (class R, 0.1 squeeze) [arch 3.4]",
    "ok": true,
@@ -551,16 +551,6 @@
   },
   {
    "cat": "1 interference",
-   "name": "M-G02:head-cap / M-G08:window-segments",
-   "value": 0.3125595721092399,
-   "unit": "mm3",
-   "requirement": "allowed: segment crush ribs 0.07 into the slot ends (r4_checks_head HEAD-OV1: 0.05-0.40 mm3) [brief 10.38 item 4]",
-   "ok": true,
-   "tracked": false,
-   "pending": false
-  },
-  {
-   "cat": "1 interference",
    "name": "BP-71:post-inserts / BP-59:tray-screws",
    "value": 17.535307384213127,
    "unit": "mm3",
@@ -571,7 +561,7 @@
   },
   {
    "cat": "1 interference",
-   "name": "pairs over 0.02 mm3 (73 parts, 329 pairs with touching boxes tested, 160 s)",
+   "name": "pairs over 0.02 mm3 (73 parts, 332 pairs with touching boxes tested, 135 s)",
    "value": 0,
    "unit": "pairs",
    "requirement": "= 0",
@@ -582,7 +572,7 @@
   {
    "cat": "run",
    "name": "group interference",
-   "value": 160.16086411476135,
+   "value": 135.3316605091095,
    "unit": "s",
    "requirement": "info",
    "ok": true,
@@ -682,7 +672,7 @@
   {
    "cat": "run",
    "name": "group cables",
-   "value": 9.1552734375e-05,
+   "value": 0.000125885009765625,
    "unit": "s",
    "requirement": "info",
    "ok": true,
@@ -692,7 +682,7 @@
   {
    "cat": "run",
    "name": "time with the build",
-   "value": 788.3900992870331,
+   "value": 618.1764245033264,
    "unit": "s",
    "requirement": "info",
    "ok": true,
