@@ -7,3 +7,5 @@
 - 05:23 P-hubnut model: started, reading definition, lead notes and tools
 - 05:32 P-head model: M-G05 plate, M-G09 bolt, M-G08 segment, M-G06 tray modelled, printcheck 0 FAILED (slicer off); next: base M-G01
 - 05:36 P-rim model: top ring and seat ring (+ 318 trim) modelled, printcheck 0 FAILED (slicer not yet); next the dome with its web
+- 05:36 P-drum model: print position chosen (right way up), module written; testing caps first
+- 05:36 P-drum model: caps M-F05, plugs M-F04, guard M-F01 modelled, printcheck ok, pictures looked at; next pilot sleeve and lower drum
