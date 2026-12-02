@@ -69,3 +69,8 @@ Read this file when you start and again before each commit: rulings made while y
 ## Note, 2 December, 11:35 (the lead's tools)
 
 40. `fdm/printcheck.py` is several times faster (the lower drum with its toothed supports: 2 minutes, it was over 15). Same rules and limits; same verdicts on the eleven reference shapes and on the head's parts. Two visible differences: a small step is now reported as "ledge 0.30" or "ledge 0.60" (the bracket it lies in, not its exact reach), and a measured reach or span can read up to 0.05 higher than before. `fdm/slicecheck.py` uses the same faster layers.
+
+## Rulings, 2 December, 11:50 (after the drum package was closed)
+
+41. **The fresh-air path** (for every engineer who measures it): the air comes in under the drum's skirt, runs inward under the deck (r4: 17.42 cm2 at r 43), turns down through the ring between the pilot sleeve's skirt and the hub's sleeve bore (r4: 12.18 cm2, "annulus entry beside the sleeve"), through the hub's six windows (12.84 cm2) and down along the glass. The printed sleeve's skirt is 0.3 thicker on the outside (r 37.4) and the printed hub's bore 0.05 smaller: that ring is about 8 % smaller (est.). Accepted up to 10 % for this one section (it cannot be widened without a wall under 0.9); it is written into "what is different from the real unit". The audit measures it on the solids.
+42. **Plungers in the printed test:** set by feel as BUILD.md says (turn in until the knock is gone, then back one eighth). Added for the printed parts: "if the twist is stiff or will not start, back each plunger out a quarter turn". Accepted that the worst-case printed parts leave little ball travel (drum hand-over, open point 2).
