@@ -109,3 +109,4 @@
 - 17:36 P-top correct: full run with the slicer: hat, shroud, wheel ok; drum top one slicer line 16.2 mm caused by my own 0.02 stair margin (two empty layers in a ring band r 50.3-51.4): margin removed, corridor rings r 34/44/48/54 and mid-sector radial fins kept; rerunning the package
 - 18:06 P-top correct: package with the slicer 4 parts 0 FAILED (drum top 656 min, longest bridge line 9.1); check rows 42, 1 FAILED (T-F09: the r4 pilaster's top corner 0.25 to the board's parts): corner trimmed to r 24.5 from z 28.4; rerunning the package and the rows
 - 18:50 P-top correct: final run with the slicer 4 parts 0 FAILED (hat 36 min, shroud 16, wheel 104, drum top 657); check rows 42, 0 FAILED; pictures from below looked at; hand-over with the finding table
+- 18:50 P-top correct: FINISHED
