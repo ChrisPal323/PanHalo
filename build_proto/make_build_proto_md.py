@@ -85,7 +85,7 @@ def main():
         line, usd = buy_row(no)
         md.append(line)
         total += usd
-    grams = sum((p.get("filament_g") or 0.0) * p["qty"] for p in parts)
+    grams = sum((p.get("filament_g") or 0.0) * p["qty"] for p in parts if not p.get("alternative"))
     spools = max(1, int(-(-grams * 1.15 // 1000)))
     pla_usd = int(round(spools * PLA_USD_PER_KG))
     md.append("| - | PLA filament, any colour (black looks like the real unit) | %d spool%s of 1 kg (the parts need about %.1f kg) | any | %d |"
@@ -98,7 +98,7 @@ def main():
         line, usd = buy_row(no, note)
         md.append(line)
     # ---------------------------------------------------------------- 2 print
-    mins = sum((p.get("minutes") or 0) * p["qty"] for p in parts)
+    mins = sum((p.get("minutes") or 0) * p["qty"] for p in parts if not p.get("alternative"))
     md += ["", "## 2. Print these parts", "",
            "**[Download all STL files (zip)](build_proto/P1_proto_stl.zip)**", "",
            "Every file lies in its print position and already carries the supports it needs (drawn in). Slicer settings for all files:", "",
@@ -112,6 +112,9 @@ def main():
         if not os.path.isfile(os.path.join(ROOT, f)):
             die("missing " + f)
         after = (p.get("remove") or "").strip() or "-"
+        lead = [x for x in (p.get("proof"), p.get("alternative")) if x]
+        if lead:
+            after = ("**" + "; ".join(lead).capitalize() + ".** " + ("" if after == "-" else after)).strip()
         s = p.get("settings") or {}
         extra = []
         if s.get("brim"):
