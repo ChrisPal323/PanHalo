@@ -70,3 +70,5 @@
 - 13:07 P-tools correct: start, reading check file and lead notes
 - 13:10 P-cart model: M-C01 cap with designed supports done; slicer run 3 parts 0 FAILED, 20 check rows 0 FAILED (--checksonly on that run's BREPs); hand-over written; M-K01 basket and M-C10 frame not done
 - 13:10 P-cart model: FINISHED (M-C11, M-C02, M-C01 done and proved; M-K01 basket and M-C10 frame left, plan in HANDOVER_cart.md)
+- 13:11 P-cart check: started; reading definition, notes, hand-over; next: run the package from a clean start
+- 13:11 P-tools correct: M-X10 practice block gets a rim boss copy (C-tools-5: csk 6.8, pass 3.5, dia 2.8 x 6.6 blind, wall 1.15), printcheck ok, rows BLK-06 ok; next: spanner R1.0 corners and r 70 ring

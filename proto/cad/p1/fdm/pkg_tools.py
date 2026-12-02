@@ -116,14 +116,35 @@ def wall_round(shape, x, y, r, z0, z1, R_out=60.0):
 
 
 # ================================================================================================ M-X10 practice block
-BLK = dict(size=(40.0, 20.0, 10.0), R=1.5,
+BLK = dict(size=(52.0, 20.0, 10.0), x0=-20.0, R=1.5,
            ins_m3=[(-14.0, 4.5), (-5.0, 4.5)], ins_m2=[(4.0, 4.5), (12.5, 4.5)],
-           self_m3=(-12.0, -4.5), self_m2=(-2.0, -4.5), plunger=(9.0, -4.5))
+           self_m3=(-12.0, -4.5), self_m2=(-2.0, -4.5), plunger=(9.0, -4.5),
+           rim=(24.0, 0.0))
+# [C-tools-5] a copy of one rim boss (pkg_rim: M-D05 top ring boss, M-D02 seat ring countersink), measured on pkg_rim's numbers:
+# the block's top face stands for the seat ring's countersink mouth (z -71.0 in the lid); r4 90 deg countersink dia 6.8 down to the
+# dia 3.5 pass; boss end 2.60 under the mouth (-68.40); dia 2.8 hole (ruling 7) with 0.4 x 45 lead-in, 6.60 deep from the boss end
+# (floor -61.80: 1.02 under the screw tip, ruling 22); wall 1.15 round it (the rim's 5.1 boss round a 2.8 hole) over the engaged
+# length: a moat 1.6 wide open to the bed round a dia 5.1 tube, its roof a 45 deg cone (no ring-shaped bridge).
+RIMB = dict(csk_d=6.8, pass_d=3.5, boss_dz=2.60, d=2.8, lead=0.4, depth=6.60, tube_d=5.1, moat_w=1.6)
+
+
+def rim_boss_cutters(x, y, z_top):
+    R_ = RIMB
+    zb = z_top - R_["boss_dz"]                                                   # boss end (lid -68.40)
+    zf = zb - R_["depth"]                                                        # hole floor (lid -61.80)
+    rp, rh, rc = R_["pass_d"] / 2, R_["d"] / 2, R_["csk_d"] / 2
+    top = _rev([(0.0, zf), (rh, zf), (rh, zb - R_["lead"]), (rh + R_["lead"], zb), (rp, zb), (rp, z_top - (rc - rp)), (rc, z_top),
+                (rc + 1.0, z_top + 1.0), (0.0, z_top + 1.0)])
+    rt, rm = R_["tube_d"] / 2, R_["tube_d"] / 2 + R_["moat_w"]
+    z_roof = zb - R_["moat_w"]                                                   # the cone roof meets the tube at the boss end's level
+    moat = _rev([(rt, -1.0), (rm, -1.0), (rm, z_roof), (rt, z_roof + (rm - rt))])
+    return [top.translate(V(x, y, 0)), moat.translate(V(x, y, 0))]
 
 
 def build_block():
     L_, W_, H_ = BLK["size"]
-    blk = rounded_box(-L_ / 2, L_ / 2, -W_ / 2, W_ / 2, 0.0, H_, BLK["R"])
+    x0 = BLK["x0"]
+    blk = rounded_box(x0, x0 + L_, -W_ / 2, W_ / 2, 0.0, H_, BLK["R"])
     d3, h3 = RULES["insert_M3"]
     d2, h2 = RULES["insert_M2"]
     cuts = [blind(x, y, d3, h3, H_, lead=0.5) for x, y in BLK["ins_m3"]]
@@ -131,6 +152,7 @@ def build_block():
     cuts += [hole(*BLK["self_m3"], RULES["hole_M3_form"], 0.0, H_, bed=CH, top=0.3),
              hole(*BLK["self_m2"], RULES["hole_M2_form"], 0.0, H_, bed=CH, top=0.3),
              hole(*BLK["plunger"], RULES["hole_M4_form"], 0.0, H_, bed=CH, top=0.3)]
+    cuts += rim_boss_cutters(*BLK["rim"], H_)
     b = cut_all(blk, cuts)
     assert b.isValid() and len(b.Solids()) == 1
     return b
@@ -140,15 +162,18 @@ def block_part():
     b = build_block()
     pb, ops = place(b, [])
     return FdmPart("M-X10", "practice-block", 1, b, pb, ops, replaces=["M-X10"],
-                   differs="PLA instead of MJF nylon; 40 x 20 x 10 (r4 20 x 15 x 10) to hold the printed version's holes: two M3 and two M2 insert holes "
+                   differs="PLA instead of MJF nylon; 52 x 20 x 10 (r4 20 x 15 x 10) to hold the printed version's holes: two M3 and two M2 insert holes "
                            "of definition 2.6 (dia 4.1 x 5.8, dia 3.3 x 4.0, 0.5 x 45 lead-in), one M3 (dia 2.7) and one M2 (dia 1.75) self-cut hole and "
-                           "one dia 3.6 hole for the M4 ball plunger, all through 10.",
+                           "one dia 3.6 hole for the M4 ball plunger, all through 10; and one copy of a rim boss (the rim's 12 screws): 90 deg countersink "
+                           "dia 6.8 and dia 3.5 pass as in the seat ring, then a dia 2.8 blind hole 6.6 deep with a 1.15 wall as in the top ring's bosses.",
                    fasteners=[("94459A130 (BUILD 5g)", 2, "M3 inserts, practice"), ("94459A120 (BUILD 5h)", 2, "M2 inserts, practice"),
                               ("91292A112 (BUILD 5c)", 1, "M3 x 8 cuts its thread in the dia 2.7 hole, practice"),
                               ("92125A052 (BUILD 5f)", 1, "M2 x 6 cuts its thread in the dia 1.75 hole, practice"),
-                              ("85015A46 (BUILD 5i)", 1, "ball plunger cuts its thread in the dia 3.6 hole, then out again")],
+                              ("85015A46 (BUILD 5i)", 1, "ball plunger cuts its thread in the dia 3.6 hole, then out again"),
+                              ("92125A128 (BUILD 5a)", 1, "M3 x 8 flat head cuts its thread in the rim boss copy, practice (the pack of 100 has spares)")],
                    notes="Holes seen from the top, the long side towards you: back row (left to right) M3 insert, M3 insert, M2 insert, M2 insert; "
-                         "front row: M3 self-cut (dia 2.7), M2 self-cut (dia 1.75), ball plunger (dia 3.6).")
+                         "front row: M3 self-cut (dia 2.7), M2 self-cut (dia 1.75), ball plunger (dia 3.6); at the right end, in the middle, the rim "
+                         "boss copy (the countersunk hole).")
 
 
 def block_rows(b):
@@ -171,6 +196,24 @@ def block_rows(b):
              ("%.1f" % dep) if insert else ">= %.1f" % dep, ok_h)
         w = wall_round(b, x, y, r, 0.5, H_ - 1.0)
         _row(rows, id_ + "w", "%s at (%.1f, %.1f): thinnest wall round it in plan" % (nm, x, y), w, ">= %.2f" % wmin, w >= wmin - 1e-3)
+    # [C-tools-5] the rim boss copy
+    x, y = BLK["rim"]
+    R_ = RIMB
+    zb = H_ - R_["boss_dz"]
+    r = probe_radius(b, x, y, zb - R_["lead"] - 2.0)
+    fl = probe_floor(b, x, y, zb)
+    depth = zb - fl if fl is not None else None
+    _row(rows, "BLK-06d", "rim boss copy at (%.1f, %.1f): hole diameter measured 2.0 under the lead-in (ruling 7, pkg_rim HOLE_FORM: 2.80)" % (x, y), 2 * r, "2.80 +-0.02", abs(2 * r - 2.8) <= 0.02)
+    _row(rows, "BLK-06h", "rim boss copy: blind depth from the boss end (z %.2f, 2.60 under the top face as -68.40 under -71.0; rim -68.40 to -61.80)" % zb,
+         depth if depth is not None else "through", "6.60 +-0.02", depth is not None and abs(depth - 6.6) <= 0.02)
+    w = wall_round(b, x, y, r, 1.0, zb - R_["moat_w"] - 0.2)
+    _row(rows, "BLK-06w", "rim boss copy: wall round the hole from z 1.0 to %.1f (the rim's boss: 1.15, RIM-P15)" % (zb - R_["moat_w"] - 0.2), w, "1.15 +-0.02", abs(w - 1.15) <= 0.02)
+    dp = span(b, x, y, zb + 0.5, "x", L=6.0)
+    _row(rows, "BLK-06p", "rim boss copy: pass 0.5 above the boss end, measured across in a section (seat ring: dia 3.50)", dp, "3.50 +-0.02", abs(dp - 3.5) <= 0.02)
+    tip = H_ - 0.20 - 8.0                                                       # head's flat top 0.20 under the mouth (lid_rim Z_HEAD_TOP), M3 x 8
+    eng = (zb - R_["lead"]) - tip
+    _row(rows, "BLK-06e", "M3 x 8 flat head seated: engaged length (rim RIM-P16 5.18) / tip above the floor (rim RIM-P17 1.02)", "%.2f / %.2f" % (eng, tip - (fl or 0.0)),
+         "5.18 / 1.02 +-0.05", abs(eng - 5.18) <= 0.05 and abs(tip - (fl or 0.0) - 1.02) <= 0.05)
     return rows
 
 
