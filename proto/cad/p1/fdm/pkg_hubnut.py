@@ -129,14 +129,16 @@ HUB = dict(
                                       # grid from the bed (C-hubnut-7): hub top 3.7, lug underside 5.3, lug top 8.3 = print 10.8, 12.4, 15.4
     z_thr_top=0.5,                    # the r4 thread's top (relief groove 0.5..1.5 filled by a 45 deg cone)
     notch_r0=40.8,                    # the 12 notches run in to r 40.8 (r4 to the bore 42.0): the lock dog sits at r 41.1..43.1
-    notch=(2.6, 1.2),                 # width = dog dia 2.0 + 0.30 a side (ruling 37; r4 2.2), straight to z -5.9 (print 1.2), gable over it
+    notch=(2.6, 1.4),                 # width = dog dia 2.0 + 0.30 a side (ruling 37; r4 2.2), straight to z -5.7 (print 1.4), 45 deg gable
+                                      # over it (apex z -4.4): the dog's top edge (z -6.0) keeps 0.42 from the gable (1.2 gave 0.28)
     r_in=41.85,                       # sleeve bore in the thread zone (r4 42.0): wall 0.95 under the thread's root 42.8 (2.3: 0.9 min)
     fill=[(42.3, -0.5), (42.8, -0.5), (45.4, 2.1), (42.3, 2.1)],   # 45 deg cone from the root at z -0.5 into the flange (fills the r4 relief groove;
                                                                      # the thread's top 1.0 is partial: the nut never reaches above z -0.6)
     lead=0.8,                         # 45 deg lead-in at the sleeve end: from r 43.0 at the bed to the crest r 43.8 at z -6.3 (ruling 33)
     post_r0=51.1,                     # ruling 32: the post under each lug thickened inward from r 51.6 to r 51.1 (drum's plunger boss to r 50.8)
 )
-SETTINGS_HUB = {"infill": 100, "walls": 4}     # ruling 32 (lugs loaded across the layers)
+SETTINGS_HUB = {"infill": 99, "walls": 4}      # ruling 32 (lugs loaded across the layers): 100 % in effect; PrusaSlicer refuses its
+                                               # default gyroid pattern at 100 % (slicecheck error), 99 % gyroid is solid for this part
 
 
 def grid_top(face_print_z):
@@ -315,7 +317,7 @@ def hub_part():
     return FdmPart("M-H01", "hub", 1, body, pb, ops, supports=sup_p, replaces=["M-H01"], differs=differs, settings=dict(SETTINGS_HUB),
                    remove="Take the hub with its three orange support pieces off the bed, lift the hub straight up out of them, then "
                           "pull out any piece that stays in by its tab; scrape any whisker off the lug undersides with a flat blade.",
-                   notes="Print the hub with 100 % infill and four walls, 10 C hotter than your usual PLA setting: its lugs are loaded "
+                   notes="Print the hub with 99 % gyroid (or 100 % rectilinear) infill and four walls, 10 C hotter than your usual PLA setting: its lugs are loaded "
                          "across the layers. Lug undersides and the flange's clamp face print on fine toothed support: check that they "
                          "are flat, take whiskers off with a flat blade, never sand the lug tops or the ball track."), rows
 
@@ -484,7 +486,8 @@ def nut_part():
                "countersinks); the bayonet slots redrawn for 7.0 mm PLA ears (r4 2.0) with 45 deg roofs, 20 deg turn as r4, dip 0.4 "
                "deep (r4 0.3) so that it prints on the layer grid; key posts dia 5.0 (r4 3.0) ending at the bayonet ring's underside "
                "z -12.0 (r4 tips -14.79) so that the nut prints on one plane, and 0.6 under the top cone; spokes and lumps run down "
-               "to that plane; lock holes dia 2.7 for the set screw to cut its thread.")
+               "to that plane; lock holes dia 2.7 for the set screw to cut its thread; the r4 sight notches in the bore's underside "
+               "are gone (the printed thread ring fills that zone out to r 44.75).")
     return FdmPart("M-H02", "clamp-nut", 1, body, pb, ops, supports=sups, replaces=["M-H02"], differs=differs,
                    remove="Take the nut with its six orange support pieces off the bed, lift the nut straight up off them, then pull "
                           "out any piece that stays in by its tab.",
@@ -585,8 +588,8 @@ def check_rows(hub, nut, info):
     # --- NUT against the printed dome and its master faces (C-hubnut-1)
     sk = NUT["post_skin"]
     above = _rev([(45.0, L.nut_top(45.0)), (62.5, L.nut_top(62.5)), (62.5, 5.0), (45.0, 5.0)])
-    va = common_volume(nut, above)
-    _row(rows, "NUT-01", "nut material above the r4 top cone r 45..62.5 (the clamp face on the dome, master: posts 0.6 under it)", va, "0 mm3", va <= 1e-3)
+    va = common_volume(nut, above) - common_volume(L.build_nut()[0], above)   # r4 has 1.08 mm3 there (the collar foot's R0.2)
+    _row(rows, "NUT-01", "nut material above the top cone r 45..62.5, printed minus r4 (the clamp face on the dome; posts 0.6 under it)", va, "0 mm3", abs(va) <= 1e-3)
     dome = _brep("M-D01_dome")
     if dome is not None:
         vd = common_volume(nut, dome)
@@ -612,9 +615,8 @@ def check_rows(hub, nut, info):
         rows.append("HUB-02/03: fdm/out/brep/M-FW01_lower-drum.brep missing: not run")
     # --- BAY: the ear (7.0 wide, tip r 36.2, z -11.2..-10.0) along its path in steps
     ear = box(EAR["root_r"], EAR["tip_r"] + 0.5, -EAR["w"] / 2, EAR["w"] / 2, EAR["z"][0], EAR["z"][1]).intersect(cylinder(EAR["tip_r"], -20.0, 0.0))
-    c = EAR["top_chamfer"]
-    ear = ear.cut(cq.Workplane("XZ").polyline([(EAR["tip_r"] - c, EAR["z"][1] + 0.1), (EAR["tip_r"] + 0.1, EAR["z"][1] + 0.1), (EAR["tip_r"] + 0.1, EAR["z"][1] - c - 0.1)]).close()
-                  .extrude(-10.0).translate((0, -5.0, 0)).val())
+    c, tr_, zt_ = EAR["top_chamfer"], EAR["tip_r"], EAR["z"][1]
+    ear = ear.cut(_rev([(tr_ - c - 0.1, zt_ + 0.1), (tr_ + 1.0, zt_ + 0.1), (tr_ + 1.0, zt_ - c - 1.0)]))   # 0.3 x 45 along the tip's arc
     lift = NUT["dip"]
     n_steps, worst_v, worst_g, worst_r = 0, 0.0, 99.0, 99.0
     nut_nofloor = nut.cut(box(-70, 70, -70, 70, -20.0, EAR["z"][0] + 0.005))
@@ -645,7 +647,7 @@ def check_rows(hub, nut, info):
     _row(rows, "LOCK-01", "M3 x 6 dog-point screw, end flush with the lump's underside, dog up in the hub notch at 240 deg: overlap with the hub", vh, "0", vh <= 1e-3)
     dh = min_distance(scr, hub)
     _row(rows, "LOCK-02", "screw to the hub (dog dia 2.0 in the 2.6 notch: 0.30 a side, ruling 37)", dh, ">= 0.30 (bought)", dh >= 0.3 - 2e-3)
-    _row(rows, "LOCK-03", "dog tip under the notch's straight top z %.1f (gable above)" % (HUB["z_bot"] + HUB["notch"][1]), HUB["z_bot"] + HUB["notch"][1] - tip, ">= 0", HUB["z_bot"] + HUB["notch"][1] - tip >= 0)
+    _row(rows, "LOCK-03", "dog tip (z %.1f) under the foot of the notch's gable z %.1f" % (tip, HUB["z_bot"] + HUB["notch"][1]), HUB["z_bot"] + HUB["notch"][1] - tip, ">= 0", HUB["z_bot"] + HUB["notch"][1] - tip >= 0)
     _row(rows, "LOCK-04", "screw thread cut in PLA: from the socket end to the lump top z -8.0 (mm)", -8.0 - (tip - 6.0), ">= 3.5 (est. holds a set screw)", -8.0 - (tip - 6.0) >= 3.5)
     dog_in = tip - HUB["z_bot"]
     _row(rows, "LOCK-05", "dog tip above the hub sleeve's end (into the notch)", dog_in, ">= 0.8", dog_in >= 0.8)

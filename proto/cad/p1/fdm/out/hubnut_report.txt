@@ -1,5 +1,6 @@
-M-H02_clamp-nut              ok      x1  124.1 x 124.1 x  11.5   16.18 cm3  supports 6 (10.38 cm3)  bed  6468 mm2  bridge  0.0  ledge 0.60  on-gap  4125 mm2  thin   3.5  fused  13.2  print None min, None g, slicer support wish None mm, longest bridge line None mm
-package hubnut: 1 parts, 0 FAILED
+M-H01_hub                    ok      x1  109.7 x 112.5 x  15.4   13.38 cm3  supports 3 (11.04 cm3)  bed  5269 mm2  bridge  1.2  ledge 0.60  on-gap   888 mm2  thin   1.3  fused   7.4  print 162 min, 29.86 g, slicer support wish 3449.5 mm, longest bridge line 9.9 mm
+M-H02_clamp-nut              ok      x1  124.1 x 124.1 x  11.5   16.18 cm3  supports 6 (10.38 cm3)  bed  6468 mm2  bridge  1.0  ledge 0.30  on-gap  4125 mm2  thin   3.5  fused  13.2  print 162 min, 32.05 g, slicer support wish 1915.0 mm, longest bridge line 0.0 mm
+package hubnut: 2 parts, 0 FAILED
 
 check rows of package hubnut (id, what is measured, value, limit, ok)
 THR-05   thread zone overlap nut -7.0..-0.6 in hub -7.1..0.5 (turns of 3.0)                           6.4 mm 2.13 t  >= 2 turns (2.6)           ok
@@ -11,18 +12,18 @@ LUG-02   post r 51.1..54.0 (2.9 x 14.7), 100 N at r 56.5, lever from the post's 
 LUG-03   lift on one lug that keeps the post at 8 MPa across the layers (N); lid weight 10 N on three lugs       37.117  info (> 10 N)              ok
 LUG-04   lug strain at 100 N                                                                                0.34 %  <= 1.0 % in use            ok
 KEY-01   key post dia 5.0, 3 N m (est. hand torque) on 2 of 6 posts at r 58, lever 1.8: bending across layers (MPa)        3.793  <= 8                       ok
-NUT-01   nut material above the r4 top cone r 45..62.5 (the clamp face on the dome, master: posts 0.6 under it)        1.078  0 mm3                      FAILED
+NUT-01   nut material above the top cone r 45..62.5, printed minus r4 (the clamp face on the dome; posts 0.6 under it)        0.000  0 mm3                      ok
 NUT-02   nut against the printed dome M-D01 (rim's BREP): overlap (mm3)                                      0.000  0                          ok
 HUB-01   hub against the printed dome M-D01: overlap (mm3)                                                   0.000  0                          ok
 HUB-02   post thickening r 51.1..51.6 against the printed lower drum turned 0..30 deg out of lock, z 0 / +0.4 (16 steps)        0.300  >= 0.30 (free)             ok
 HUB-03   hub against the printed lower drum, locked: overlap (mm3)                                           0.000  0                          ok
 BAY-01   ear 7.0 (cart's, as written below) up the leg, 20 deg turn 0.4 up, into the dip: overlap, 54 steps (mm3)        0.000  0                          ok
 BAY-02   ear seated in the dip: nearest nut face other than the dip floor (ends, roof, slot bottom)          0.300  >= 0.30 (free)             ok
-BAY-03   ear riding on the upper floor through the turn: nearest nut face other than the floor (roof, sides)        0.241  >= 0.30 (free)             FAILED
+BAY-03   ear riding on the upper floor through the turn: nearest nut face other than the floor (roof, sides)        0.300  >= 0.30 (free)             ok
 BAY-04   ear 7.0 x 1.2 cantilever 0.95 under 50 N (est. a hard pull on the cap), in plane (MPa; the cart part)       17.857  <= 20                      ok
 LOCK-01  M3 x 6 dog-point screw, end flush with the lump's underside, dog up in the hub notch at 240 deg: overlap with the hub        0.000  0                          ok
-LOCK-02  screw to the hub (dog dia 2.0 in the 2.6 notch: 0.30 a side, ruling 37)                             0.276  >= 0.30 (bought)           FAILED
-LOCK-03  dog tip under the notch's straight top z -5.9 (gable above)                                         0.100  >= 0                       ok
+LOCK-02  screw to the hub (dog dia 2.0 in the 2.6 notch: 0.30 a side, ruling 37)                             0.300  >= 0.30 (bought)           ok
+LOCK-03  dog tip (z -6.0) under the foot of the notch's gable z -5.7                                         0.300  >= 0                       ok
 LOCK-04  screw thread cut in PLA: from the socket end to the lump top z -8.0 (mm)                            4.000  >= 3.5 (est. holds a set screw) ok
 LOCK-05  dog tip above the hub sleeve's end (into the notch)                                                 1.100  >= 0.8                     ok
 LOCK-06  screw against the nut (the screw cuts its thread in the dia 2.7 hole: the thread's own crush is not modelled)         4.94  info                       ok
@@ -33,5 +34,13 @@ WALL-04  bayonet ring: slot roof (45 deg from r 36.5, z -9.6) to the ring's oute
 AIR-01   open annulus in the hub's sleeve at z -3.0: printed 1253 mm2 against r4 1289 mm2 (%)               -2.838  >= -5 (ruling 11)          ok
 SUP-hub  hub fin tops, print z (t = toothed, under a level face): 8.4t, 8.2, 7.8, 7.4, 6.8, 6.4, 6.0, 12.2t   0 off grid  0 off                      ok
 SUP-nut  nut fin tops, print z (t = toothed, under a level face): 4.8t, 4.6, 4.4, 4.2, 4.0, 3.8, 3.6, 3.4, 3.2, 3.0, 2.8, 2.6, 2.4, 2.2, 2.0, 1.8   0 off grid  0 off                      ok
-check rows: 83 s
-check rows: 3 FAILED
+check rows: 84 s
+check rows: 0 FAILED
+
+thread rows of package hubnut (second command, ruling 38) (id, what is measured, value, limit, ok)
+THR-01   nut thread zone turned along the helix, 12 steps of one turn (30 deg, 0.25): nearest distance to the hub's thread zone        0.350  >= 0.30 (ruling 36)        ok
+THR-02   full nut against full hub, assembled (step 0): overlap (mm3)                                        0.000  0                          ok
+THR-03   both parts 0.15 fat on every face (equivalent nut thread gap 0.076, root cap 43.85): nearest distance, assembled        0.050  > 0 (still turns)          ok
+THR-04   steps 0, 3, 6, 9: hub without its thread zone to the nut without its thread zone (collar, spokes, lumps)        0.900  >= 0.30                    ok
+thread rows: 221 s
+thread rows: 0 FAILED
