@@ -37,3 +37,5 @@
 - 08:30 P-hubnut model: FINISHED. hub and nut: package run with slicer 0 FAILED; 21 check rows, 2 FAILED for the lead (LUG-02 post across layers 29 MPa, WALL-01 collar 0.85); rulings 20-21 (toothed fins, support sectors) not done; hand-over written
 - 08:30 P-hubnut check: started; reading definition, lead notes, hand-over; next: clean re-run of pkg_hubnut
 - 08:40 P-drum correct: caps (ribs full 0.15 from z 10.60 to 11.45), plugs/caps asm (ruling 28), guard hex 3.0/0.9 to r 35.3 (2283 mm2 = 98.8 % of r4), sleeve lead-in and longer ribs, beam 1.5 and boss face 1.1 over the lug path (ruling 29: free band dz -0.6 to -0.9): 4 small parts 0 FAILED, 52 rows 0 FAILED; next: drum web in sectors
+- 08:42 P-rim correct: full run with the slicer 5 parts 0 FAILED (dome 1812 min, slice 169 min), check rows 38, 0 FAILED; hand-over with finding table; FINISHED
+- 08:42 P-rim correct: FINISHED

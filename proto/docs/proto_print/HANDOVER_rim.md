@@ -6,7 +6,12 @@ It overrides r4 rim parameters in its own process only (top of the module), then
 slicecheck, then my check rows RIM-P01 to RIM-P27). Revised 2 December after the independent check (`CHECK_rim.md`) and the lead's
 rulings 7, 8 and 19 to 22: table at the end.
 
-@@FINAL@@
+Final run (slicer on, 2 Dec, `python3 fdm/pkg_rim.py`): `package rim: 5 parts, 0 FAILED`. The check rows were then re-run alone
+(`--checks-only`, same solids, the welded-area count now ignores strips under 0.03 wide as printcheck does): **38 rows, 0 FAILED**.
+Slicer: dome with web 1812 min (30.2 h), 404 g; test slice 169 min, 34 g; seat ring 574 min, 134 g (trimmed 516 min, 117 g); top
+ring 149 min, 32 g. Longest free bridge line in the G-code (ruling 19): 0.0 mm on all five files. The dome's and the slice's slicer
+'support wish' is information only (designed web). Pictures looked at: `fdm/out/png/M-D01_dome.png`, `M-D01_dome_below.png`,
+`M-D01_dome-test-slice.png`, `M-D01_dome-test-slice_below.png`, `M-D02_seat-ring.png`, `M-D05_top-ring.png`.
 
 ## M-D05 top ring
 
@@ -53,7 +58,7 @@ rulings 7, 8 and 19 to 22: table at the end.
 
 ## Assembly: what the founder does differently from BUILD.md
 
-1. Before the dome: print M-D01_dome-test-slice (about 1 h, est.) and take its web out with flat pliers. The web must come out by hand and pliers and the underside must be clean enough; the stair's edges must not curl up. If not: stop and report. Then print the dome.
+1. Before the dome: print M-D01_dome-test-slice (about 3 h: slicer 169 min) and take its web out with flat pliers. The web must come out by hand and pliers and the underside must be clean enough; the stair's edges must not curl up. If not: stop and report. Then print the dome.
 2. Dome: cut the brim off the foot and run a knife round the foot's lower outer edge; the foot must drop into the seat ring without force. Take the web out as the slice's (six pieces, a tab each, flat pliers; never lever on the land round the hole).
 3. Step 10 (top ring arrival check) and step 11 (dry fit with screws) are replaced by a check WITHOUT screws: top ring face down on a towel; lower the seat ring onto it, walls down; turn the seat ring clockwise until it stops. Press it down by hand: printer paper does not enter the joint all round. Look through three screw holes from below with the torch: the boss's hole is in the middle of the seat ring's hole. Then step 12 (tape mark), lift the rings apart. No screw goes into a boss before step 18: each plastic thread is cut ONCE.
 4. Steps 13 and 14: cut no pan seal, no seat gasket, no hub gasket, no nut gasket, no band, no edge tube, no spring ring.
@@ -71,7 +76,7 @@ rulings 7, 8 and 19 to 22: table at the end.
 1. No part was printed. Pull force of the web pieces, sag over the notches, curl of the stair: the test slice shows them.
 2. Ruling 7 says "until the head sits, then one eighth of a turn"; the check (C-rim-8) estimates 1/8 turn at about 200 N (est.), thread shear about 8 MPa against 8: at the limit. I wrote the ruling's text. The lead may prefer "head seated, then one eighth only if the joint still moves".
 3. Ruling 20's "teeth 1.0 long, 1.5 apart" read as 1.5 pitch (teeth 1.05, notches 0.45 to 0.52). A wider notch (1.5) makes the dome over it hang in the same place for 3 layers (printcheck "slope"), as the 1.0 sector cuts of my first try did (143 slope faults); 0.45 notches are within the 45 deg rule of the teeth either side.
-4. Ruling 21 (no layer with two empty layers under it): under the dome's sloped underside a flat 0.5 ring top is one empty layer under the dome at the ring's lower edge; at its higher edge (up to 0.26 higher) the dome's next layer starts over two empty layers on part of the ring. Area: RIM-P25b. Rings cannot follow the slope inside one 0.5 line.
+4. Ruling 21 (no layer with two empty layers under it): under the dome's sloped underside a flat 0.5 ring top is one empty layer under the dome at the ring's lower edge; at its higher edge (up to 0.26 higher) the dome's next layer starts over two empty layers on part of the ring. Area: RIM-P25b, 172 mm2 on the dome (16.8 on the slice), against 1,626 mm2 over one empty layer (P25). Rings cannot follow the slope inside one 0.5 line.
 5. Engaged thread 5.18 is under the rule's 6: the screw length is fixed by BUILD.md (M3 x 8). A 10 mm screw would hit the top ring's seen face.
 6. Shrinkage of a 288 mm dome against a 329 mm ring printed separately (0.2 locating gap): not checked. The dome as a shell under load: not computed. The trimmed seat ring on a real pan: not checked.
 7. No whole-lid check was run (lead's work). The test slice and the trimmed seat ring are alternatives / proof pieces in `rim_parts.json`; integration must not put them in the lid.
@@ -91,7 +96,7 @@ rulings 7, 8 and 19 to 22: table at the end.
 |---|---|---|
 | C-rim-1 MAJOR, ruling 22 (holes coaxial at the stop) | Bay's clockwise round end centred 0.70 before the axis (was 1.10) in `build_seat_ring()`; stop web 2.9 | RIM-P14f: last free position 0.00 (limit 0.00 +0.05/-0.10); P14a-e 0 overlap |
 | C-rim-2 MAJOR (pre-run hits the floor) | Pre-run dropped (assembly line 3); hole floor moved 0.4 deeper (ruling 22) | RIM-P17: floor 1.02 past the tip with the head seated |
-| C-rim-3 MAJOR (web tops off the grid, welds, 0.04 to the riser) | Ring tops on the 0.2 grid, one empty layer under the lowest dome layer over the ring, 0.3 in plan to any dome in the ring's layers; pitch 1.240 so the outer ring is 0.30 inside the riser | @@P24@@ |
+| C-rim-3 MAJOR (web tops off the grid, welds, 0.04 to the riser) | Ring tops on the 0.2 grid, one empty layer under the lowest dome layer over the ring, 0.3 in plan to any dome in the ring's layers; pitch 1.240 so the outer ring is 0.30 inside the riser | RIM-P24: 0.000 mm2 of dome printed right on the web (was 70 mm2; strips under 0.03 wide ignored as printcheck does: the full run counted 1.02 mm2 as one full circle at print z 62.4 (centroid on the axis), about 0.003 wide (est. from 1.02 mm2 over a circle of r about 55): a facet sliver); P26 least plan gap 0.543 (was 0.042) |
 | C-rim-4 MAJOR (ring-shaped shelf bridges 46 to 56 mm), ruling 19 | Flat shelves replaced by 45 deg gable sheets (no bridge) | slicecheck (PrusaSlicer, G-code): longest free bridge line 0.0 mm on the dome and on the slice; printcheck worst bridge 1.5 (dome), 3.8 (slice) |
 | C-rim-5 MAJOR (web does not pull out), ruling 20 | Web cut into 6 pieces with a tab each; toothed ring tops; removal text with flat pliers; pliers and blade on the tool list (lead: BUILD_PROTO) | RIM-P27: 6 pieces; face per piece about 650 mm2 (est.) |
 | C-rim-6 MAJOR, ruling 7 | Holes dia 2.8; RIM-P15 to the ruling's 1.15; assembly text "head seated, then one eighth" | RIM-P15: wall 1.150 |

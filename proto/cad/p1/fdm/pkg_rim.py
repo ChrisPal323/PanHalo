@@ -411,7 +411,7 @@ def rim_parts(only=None):
                     "r 78.5 and 104 so that it prints without a web there (up to 0.4 thicker than 3.0).",
             remove=REMOVE_WEB,
             settings=dict(brim=5),
-            notes="Print the test slice M-D01_dome-test-slice first (about 1 h) and take its web out: if the web does not come out by hand "
+            notes="Print the test slice M-D01_dome-test-slice first (about 3 h) and take its web out: if the web does not come out by hand "
                   "and pliers, or the underside is not clean enough, stop and report. Brim 5 mm round the foot: cut the brim off the foot "
                   "and run a knife round the foot's lower outer edge; the foot must drop into the seat ring without force. Print time is "
                   "long (see the table)."))
