@@ -135,7 +135,7 @@ HUB = dict(
     fill=[(42.3, -0.5), (42.8, -0.5), (45.4, 2.1), (42.3, 2.1)],   # 45 deg cone from the root at z -0.5 into the flange (fills the r4 relief groove;
                                                                      # the thread's top 1.0 is partial: the nut never reaches above z -0.6)
     lead=0.8,                         # 45 deg lead-in at the sleeve end: from r 43.0 at the bed to the crest r 43.8 at z -6.3 (ruling 33)
-    post_r0=51.1,                     # ruling 32: the post under each lug thickened inward from r 51.6 to r 51.1 (drum's plunger boss to r 50.8)
+    post_r0=51.4,                     # ruling 56 (was 51.1 by ruling 32, r4 51.6): the post under each lug 0.2 thicker inward, 0.60 to the drum's plunger boss (r 50.8)
 )
 SETTINGS_HUB = {"infill": 99, "walls": 4}      # ruling 32 (lugs loaded across the layers): 100 % in effect; PrusaSlicer refuses its
                                                # default gyroid pattern at 100 % (slicecheck error), 99 % gyroid is solid for this part
@@ -164,7 +164,7 @@ def hub_underside(r):
 
 
 def build_hub():
-    """The r4 hub with the printed thread, sleeve end at z -7.1, lock notches for the dog + 0.30, posts thickened (ruling 32);
+    """The r4 hub with the printed thread, sleeve end at z -7.1, lock notches for the dog + 0.30, posts thickened (rulings 32, 56);
     returns the body in the lid frame."""
     hub = L.build_hub().shape
     z0, z1 = HUB["z_bot"], HUB["z_thr_top"]
@@ -173,7 +173,7 @@ def build_hub():
     core = thread_ring(MAJOR_D, TH["pitch"], TH["depth"], TH["flat"], z0, z1, wall=MAJOR_D / 2 - TH["depth"] - HUB["r_in"], lead=HUB["lead"])
     adds = [core, _rev(HUB["fill"]), ring(HUB["r_in"], 42.3, z1 - 0.01, 1.6), ring(w0, w1, z0, P["sleeve_z_bot"] + 0.01)]   # well 0.1 longer
     J_ = P["r4_joint"]
-    for a, w in zip(J_["lug_angles"], J_["lug_w_deg"]):                        # ruling 32: post inward to r 51.1, z 1.0 to the lug top 8.3
+    for a, w in zip(J_["lug_angles"], J_["lug_w_deg"]):                        # rulings 32, 56: post inward to r 51.4, z 1.0 to the lug top 8.3
         adds.append(sector(HUB["post_r0"], J_["stem_r"][0] + 0.05, 1.0, J_["lug_z"][1], a, w))
     hub = fuse_all(hub, adds)
     n, t, a0, (rr0, rr1), _ = P["hub_rib"]
@@ -312,7 +312,7 @@ def hub_part():
                "major 87.6, 0.8 x 45 deg lead-in at the sleeve end); the sleeve is 0.1 longer (end z -7.1) so that the twist-lock "
                "heights print on the layer grid; the relief groove above the thread is filled by a 45 deg cone; the sleeve bore in "
                "the thread zone is r 41.85 (r4 42.0); the 12 lock notches are 2.6 wide (r4 2.2) with a 45 deg gable roof and 0.4 "
-               "chamfers; the post under each lug is 0.5 thicker inward (r 51.1, lead's ruling 32). Lugs, tongues, ramps, detents, "
+               "chamfers; the post under each lug is 0.2 thicker inward (r 51.4, lead's rulings 32 and 56). Lugs, tongues, ramps, detents, "
                "register dia 72.50 and the flange's clamp face as r4.")
     return FdmPart("M-H01", "hub", 1, body, pb, ops, supports=sup_p, replaces=["M-H01"], differs=differs, settings=dict(SETTINGS_HUB),
                    remove="Take the hub with its three orange support pieces off the bed, lift the hub straight up out of them, then "
@@ -585,7 +585,7 @@ def check_rows(hub, nut, info):
     wp = 2 * pi * (54.0 + HUB["post_r0"]) / 2 * 16.0 / 360.0
     s_post = 100.0 * (56.5 - (54.0 + HUB["post_r0"]) / 2) / (wp * tp ** 2 / 6.0) + 100.0 / (wp * tp)
     _row(rows, "LUG-02", "post r %.1f..54.0 (%.1f x %.1f), 100 N at r 56.5, lever from the post's middle: bending + pull ACROSS layers (MPa)" % (HUB["post_r0"], tp, wp), s_post,
-         "ruling 32: ~20 accepted", HUB["post_r0"] <= 51.1 + 1e-6)
+         "ruling 56: about 25 accepted (<= 26)", s_post <= 26.0)
     F8 = 100.0 * 8.0 / s_post
     _row(rows, "LUG-03", "lift on one lug that keeps the post at 8 MPa across the layers (N); lid weight 10 N on three lugs", F8, "info (> 10 N)", F8 > 10.0)
     eps = s_lug / RULES["E"]
@@ -609,7 +609,7 @@ def check_rows(hub, nut, info):
         _row(rows, "HUB-01", "hub against the printed dome M-D01: overlap (mm3)", vh, "0", vh <= 1e-3)
     else:
         rows.append("NUT-02 / HUB-01: fdm/out/brep/M-D01_dome.brep missing: not run")
-    # --- the thickened posts against the printed lower drum through its turn (ruling 32; drum locked = r4 place)
+    # --- the thickened posts against the printed lower drum through its turn (rulings 32, 56: 0.60 expected; drum locked = r4 place)
     drum = _brep("M-FW01_lower-drum")
     J_ = P["r4_joint"]
     adds = cq.Compound.makeCompound([sector(HUB["post_r0"], J_["stem_r"][0] + 0.05, 1.0, J_["lug_z"][1], a, w) for a, w in zip(J_["lug_angles"], J_["lug_w_deg"])])
@@ -619,7 +619,7 @@ def check_rows(hub, nut, info):
             for dz in (0.0, 0.4):
                 dmin = min(dmin, min_distance(adds, rot(drum, da).translate(V(0, 0, dz))))
                 n_ += 1
-        _row(rows, "HUB-02", "post thickening r %.1f..51.6 against the printed lower drum turned 0..30 deg out of lock, z 0 / +0.4 (%d steps)" % (HUB["post_r0"], n_), dmin, ">= 0.30 (free)", dmin >= 0.3 - 1e-3)
+        _row(rows, "HUB-02", "post thickening r %.1f..51.6 against the printed lower drum turned 0..30 deg out of lock, z 0 / +0.4 (%d steps)" % (HUB["post_r0"], n_), dmin, ">= 0.60 (ruling 56)", dmin >= 0.6 - 1e-3)
         vdr = common_volume(hub, drum)
         _row(rows, "HUB-03", "hub against the printed lower drum, locked: overlap (mm3)", vdr, "0", vdr <= 1e-3)
     else:

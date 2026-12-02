@@ -9,8 +9,8 @@ Module: `proto/cad/p1/fdm/pkg_hubnut.py`. Commands (ruling 38: two commands, bot
    and slicer, then the fast check rows (fits, lock, bayonet path, PLA, walls, master faces, supports).
 2. `bash -c "ulimit -v 4500000; timeout 900 python3 fdm/pkg_hubnut.py --thread"`: the thread rows THR-01 to THR-04 on the BREPs of
    the last run (12 steps of one turn; 221 s here). `--checksonly` runs the fast rows alone on the BREPs (84 s).
-Last run (2 December, follow-up): command 1 about 25 min, `package hubnut: 2 parts, 0 FAILED`, check rows 0 FAILED (39 rows plus
-the info line BORE-02); command 2 thread rows 0 FAILED (4 rows, 235 s).
+Last run (2 December 15:38, follow-up 2, ruling 56): command 1 about 15 min with the slicer, `package hubnut: 2 parts, 0 FAILED`,
+check rows 0 FAILED (39 rows plus the info line BORE-02, 197 s); command 2 thread rows 0 FAILED (4 rows, 287 s).
 `--only M-H01|M-H02 --fast --nochecks` for one part without the slicer; `--reuse` takes the bodies from the last BREPs (supports only).
 Report: `proto/cad/p1/fdm/out/hubnut_report.txt`. Support tops: `fdm/out/hubnut_hub_support_tops.txt`, `hubnut_nut_support_tops.txt`.
 Layer-by-layer support file (ruling 21): `fdm/out/hubnut_correct/supports.py` (the check job's script, copied) and its
@@ -41,6 +41,19 @@ All z below are in the lid frame (z 0 = dome outside at r 46).
    another package the dome, 10.9; the printed hub is 1.2 above (sleeve end z -7.1, ring top -8.3); the cart's printed cap
    overlaps 205 mm3 and its printed filter frame M-C10 is 1.70 away (BORE-02; cart adapts to the cap).
 
+## Follow-up of 2 December, second (job "P-hubnut follow-up 2", ruling 56; one line per change)
+
+1. Hub: the inner face of each of the three lug posts back out from r 51.10 to **r 51.40** (r4 51.60); z 1.0 to 8.3 and the
+   block's width as before. Hub volume 13.31 cm3 (was 13.4). Nothing else of the hub changed: 99 % infill (solid), four walls,
+   "10 C hotter" note, supports, thread, notches as closed.
+2. HUB-02 on the printed drum (`M-FW01_lower-drum.brep`, 11:27): **0.600** through the turn (0 to 30 deg out of lock, z 0 and
+   +0.4, 16 steps); limit of the row raised to 0.60 (ruling 56). HUB-03 locked overlap 0.000.
+3. LUG-02: post 2.6 x 14.7 (r 51.4 to 54.0), 100 N on one lug at r 56.5: **25.5 MPa** across the layers (was 21.6); the row's
+   limit is now "ruling 56: about 25 accepted (<= 26)". LUG-03: **31 N** on one lug gives 8 MPa (was 37 N).
+4. Thread unchanged; THR-01 to -04 were run again anyway on the new BREPs (command 2): 0.350 / 0.000 / 0.050 / 0.900, as before.
+   Hub printcheck and slicer: ok, 161 min, 29.8 g, longest bridge line 11.1 mm (was 9.9; limit 15).
+5. The nut is not touched (its BREP and STL are written again by command 1 from the same code).
+
 ## The printed thread (definition 2.6, rulings 33, 34, 36)
 
 Major dia 87.6, pitch 3.0, depth 1.0, flanks 45 deg, crest and root flats 0.5, single start, right hand.
@@ -65,11 +78,11 @@ rest of the hub at steps 0, 3, 6, 9: 0.900. In the first command: THR-05 zone 6.
 
 | | |
 |---|---|
-| Print position | Sleeve end (z -7.1) on the bed, top up. 109.7 x 112.5 x 15.4 mm, 13.4 cm3, support 11.0 cm3 in three pieces; slicer 162 min, 29.9 g, longest bridge line 9.9 mm. Hub top / ball track z 3.7, lug underside 5.3, lug top 8.3 are print z 10.8, 12.4, 15.4: on the layer grid. Ball track, ramps, detent flanks, tongue tops, lug tops are top faces; register dia 72.50 and the thread are upright. |
+| Print position | Sleeve end (z -7.1) on the bed, top up. 109.7 x 112.5 x 15.4 mm, 13.3 cm3, support 11.0 cm3 in three pieces; slicer 161 min, 29.8 g, longest bridge line 11.1 mm (limit 15). Hub top / ball track z 3.7, lug underside 5.3, lug top 8.3 are print z 10.8, 12.4, 15.4: on the layer grid. Ball track, ramps, detent flanks, tongue tops, lug tops are top faces; register dia 72.50 and the thread are upright. |
 | Print settings | **Solid infill, four walls, 10 C hotter than the usual PLA setting** (ruling 32: the lugs are loaded across the layers). `settings` says infill 99: PrusaSlicer refuses its default gyroid pattern at 100 % (the slicer check failed on it); 99 % gyroid or 100 % rectilinear is the same part. |
-| What differs and why | Printed thread (2.6) with 0.8 lead-in. Sleeve 0.1 longer (end z -7.1, r4 -7.0) so that every twist-lock height is on the 0.2 grid (C-hubnut-7); the well wall r 35.45 to 36.6 runs down to -7.1 too. Relief groove filled by a 45 deg cone from (r 42.8, z -0.5) to the flange. Sleeve bore r 41.85 in the thread zone (r4 42.0): wall 0.95 under the thread root. The 12 lock notches **2.6 wide** (r4 2.2; dog dia 2.0 + 0.30 a side, ruling 37), straight from z -7.1 to -5.7 (1.4), 45 deg gable roof over them (apex z -4.4), **0.4 x 45 on their bed edges**, run in to r 40.8. The six ribs run down to the bed between r 36.4 and 40.8. 0.4 x 45 on the well bore's bed edge. **The post under each lug thickened inward from r 51.6 to r 51.1** (z 1.0 to 8.3, over the block's width; ruling 32). Blocks, lugs, tongues, ramps, detents, register dia 72.50, flange top and the flange's underside (clamp face) as r4. |
+| What differs and why | Printed thread (2.6) with 0.8 lead-in. Sleeve 0.1 longer (end z -7.1, r4 -7.0) so that every twist-lock height is on the 0.2 grid (C-hubnut-7); the well wall r 35.45 to 36.6 runs down to -7.1 too. Relief groove filled by a 45 deg cone from (r 42.8, z -0.5) to the flange. Sleeve bore r 41.85 in the thread zone (r4 42.0): wall 0.95 under the thread root. The 12 lock notches **2.6 wide** (r4 2.2; dog dia 2.0 + 0.30 a side, ruling 37), straight from z -7.1 to -5.7 (1.4), 45 deg gable roof over them (apex z -4.4), **0.4 x 45 on their bed edges**, run in to r 40.8. The six ribs run down to the bed between r 36.4 and 40.8. 0.4 x 45 on the well bore's bed edge. **The post under each lug thickened inward from r 51.6 to r 51.4** (z 1.0 to 8.3, over the block's width; ruling 32, set back out from r 51.1 by ruling 56). Blocks, lugs, tongues, ramps, detents, register dia 72.50, flange top and the flange's underside (clamp face) as r4. |
 | Designed support | Three pieces standing on the bed, parted at 30 / 150 / 270 deg (0.4 gaps), each with a grip tab (r 59 to 66, 3 high) at 90 / 205 / 330 deg. Each: base plate r 44.6 to 59.2, 0.6 thick; 7 rings 0.5 thick at 1.35 pitch (r 45.35 to 53.45) under the flange underside (the clamp face), tops on the 0.2 grid one empty layer under the lowest face over each (print z 8.4, 8.2, 7.8, 7.4, 6.8, 6.4, 6.0); under each lug three arcs 0.5 thick at r 55.0 / 56.4 / 57.6 to print z 12.2 (lug undersides at 12.4) with end fins to 11.6. Toothed (notches 1.5 long, 0.4 deep, every 2.5, staggered) on the arcs and on the ring under the flat z 1.5; the six rings under the sloped clamp cone and spring groove are plain (see open point 3). Layer by layer (`hubnut_correct/supports.log`): no layer of the hub lies on a support (contact 0.0 mm2), none within 0.3 in plan, 272 mm2 on one empty layer, 295 mm2 over two empty layers (the sloped groove floor r 46 to 50 between rings, open point 3). Removal: lift the hub straight up out of the three pieces, pull any that stays by its tab. The lug undersides (twist-lock seat) and the clamp face are functional and lie on support: fins at 1.2 to 1.4 pitch there (2.4). | |
-| Fits | Thread: rows THR. Lock notch to the dog 0.30 a side (LOCK-02). Register dia 72.50, lug 3.0, lug underside z 5.3 and every twist-lock face: r4 numbers (the drum adapts). Post thickening to the printed lower drum's plunger boss through the turn: row HUB-02. |
+| Fits | Thread: rows THR. Lock notch to the dog 0.30 a side (LOCK-02). Register dia 72.50, lug 3.0, lug underside z 5.3 and every twist-lock face: r4 numbers (the drum adapts). Post's inner face r 51.40 to the printed lower drum's plunger boss (r 50.80) through the turn: 0.600 (row HUB-02, ruling 56). |
 
 ## M-H02 clamp nut
 
@@ -123,8 +136,9 @@ side on the full post); a key that sits on z -12.0 or higher engages the full di
 nothing of the nut; above it the key must keep 0.3 from the roof (z = -7.0 - 0.178 (r - 44.75), i.e. -9.36 at r 58, -10.07 under
 the lip edge r 62), from the spokes (3.0 wide at 10 / 110 / 240 deg of the lid frame, out to r 50.4) and lumps (to r 45.9). A flat
 key ring r 51.0 to 61.5 can rise to z -10.3: posts engaged 1.7.
-Hub spanner seats: r4 blocks at 90 / 205 / 330 deg, 22 / 16 / 16 deg wide; **the post under each lug now reaches in to r 51.1**
-(r4 51.6): a spanner that grips the blocks from inside must stay outside r 50.8. The nut is tightened with the printed key
+Hub spanner seats: r4 blocks at 90 / 205 / 330 deg, 22 / 16 / 16 deg wide; **the post under each lug now reaches in to r 51.4**
+(r4 51.6; it was r 51.1 until ruling 56): a spanner that grips the blocks from inside must stay outside r 51.1 (a spanner drawn
+to stay outside r 50.8 keeps 0.6). The nut is tightened with the printed key
 while the printed spanner holds the hub (assembly line 4).
 Fit test M-X20: thread_ring as written at the top (gap 0.50, root cap 44.15, lead-ins 0.8); lock notch 2.6 for the dog dia 2.0.
 
@@ -136,8 +150,8 @@ Fit test M-X20: thread_ring as written at the top (gap 0.50, root cap 44.15, lea
 3. Hub: 12 lock notches 2.6 wide (r4 2.2) from z -7.1 to -5.7 with a 45 deg gable roof to -4.4 and 0.4 chamfers, run in to r 40.8; ribs reach
    z -7.1 between r 36.4 and 40.8; sleeve bore r 41.85 in z -7.1 to 0.5.
 4. Hub: relief groove filled (nothing of another part was there).
-5. **Hub: post under each lug from r 51.1 (r4 51.6), z 1.0 to 8.3, over each block's width (ruling 32). This narrows the room for
-   the drum's plunger boss (r4 to r 50.8): 0.30 left (row HUB-02 on the printed drum).**
+5. **Hub: post under each lug from r 51.4 (r4 51.6), z 1.0 to 8.3, over each block's width (rulings 32, 56). This narrows the room
+   for the drum's plunger boss (r4 to r 50.8): 0.60 left (row HUB-02 on the printed drum).**
 6. Nut: posts dia 5 ending z -12.0 and 0.6 under the top cone (tools adapts: key above z -12.0).
 7. Nut: spokes and lumps reach z -12.0 (r 36.3 to 50.4 at the three spokes).
 8. Nut: lock screw axis r 42.1, hole dia 2.7 through the lump only.
@@ -180,14 +194,12 @@ twist-lock face except the post's inner face (line 5), register dia 72.50.
    floor (r 46 to 50) over two empty layers (the check job measured 0.0 on the old off-grid tops). Fin tops that follow the slope
    0.2 under it (tried) gave thin top slivers and 375 slope places in printcheck. The groove floor is not a clamp face (the
    clamp cone starts at r 50.2). Lead to rule.
-4. **LUG-02 21.6 MPa across the layers** at 100 N on one lug with the post at r 51.1 (my lever from the post's middle, r 52.55;
-   the lead's ~20 est.). 37 N on one lug keeps 8 MPa. Assembly line 8 says lift gently.
-5. **HUB-02: the thickened posts are 0.300 from the printed drum's plunger bosses** through the turn (16 positions, z 0 and
-   +0.4), re-run in the follow-up on the current drum BREP (`M-FW01_lower-drum.brep`, written 11:27, closed 11:44): 0.300 from
-   0 to 10 deg of the turn, between the post's inner face r 51.10 and the boss's face r 50.80, at the posts' top edge z 8.30, at the
-   blocks at 90 and 205 deg (lid frame); 1.71 at 15 deg, 2.0 from 20 deg. Exactly the free class, no margin for the drum's +0.15
-   (with both parts 0.15 fat: 0.00, est.). The hub was not changed for it. The drum's own path rows (ruling 29) were not re-run on
-   the printed hub. Lead to rule.
+4. **LUG-02 25.5 MPa across the layers** at 100 N on one lug with the post at r 51.4 (ruling 56; lever from the post's middle,
+   r 52.7; the lead's ~25 est.). 31 N on one lug keeps 8 MPa. Assembly line 8 says lift gently. Beam formula only (est.).
+5. **HUB-02 (ruling 56 done): the posts' inner faces r 51.40 are 0.600 from the printed drum's plunger bosses** (face r 50.80)
+   through the turn (0 to 30 deg out of lock, z 0 and +0.4, 16 steps) on the drum BREP `M-FW01_lower-drum.brep` (written 11:27).
+   With both parts 0.15 fat: 0.30 (est., not modelled). The row measures the added post sector only; the drum's own path rows
+   (ruling 29) were not re-run on the printed hub.
 6. **Sleeve end z -7.1**: the hub is 0.1 nearer the nut's spokes and lumps (THR-04) and the r4 cartridge cap; the hub against
    the r4 cap / nozzle ring / basket was NOT re-run (the check job had hub / r4 cap 0.20 somewhere: if that is at the sleeve end
    it is now 0.10). The lead's whole-lid run must look at it.
@@ -213,7 +225,7 @@ twist-lock face except the post's inner face (line 5), register dia 72.50.
 | C-hubnut-2 MAJOR, command does not finish | Ruling 38: two commands (top of this file). The fast rows take about 1.5 min; the thread rows run alone with `--thread`. | Both commands' results at the end of `hubnut_report.txt`. |
 | C-hubnut-3 MAJOR, lock notch r4-tight | Notch 2.6 wide (dog 2.0 + 0.30 a side), 0.4 x 45 on its bed edges, straight part 1.4 (to -5.7) so that the dog's top edge keeps 0.42 from the gable. Assembly 5 and 6 rewritten (look through the hole; if it stops, back out and move the nut a hair). | LOCK-01 overlap 0, LOCK-02 0.300 (limit 0.30), LOCK-05 dog 1.1 into the notch. |
 | C-hubnut-4 MAJOR, supports (rulings 20, 21), partly | Hub: three pieces (parted at 30 / 150 / 270 deg, 0.4 gaps), nut: six (at the spokes and half way), each with a tab. Every fin top on the 0.2 grid, one empty layer under the lowest face over it (`grid_top`). Toothed tops (1.5 notches every 2.5, 0.4 deep, staggered) on every fin under a LEVEL face (lug arcs, the hub's flat ring z 1.5, the nut's flat z -7.0); fins under the sloped clamp cone (17 deg), spring groove (16 deg) and nut roof (10 deg) are plain: toothed there, printcheck found 375 to 721 slope places (bands of the face over the notches with nothing two layers below); a flat fin top under a sloped face meets it only along its low edge. (d) nut: 2.9 mm2 over two empty layers (was 106). Hub: 295 mm2 of the sloped groove floor over two empty layers (open point 3). (e) gone: with the hub's bed at -7.1 no face of either part lies on a layer mid-plane; contact 0.0 mm2 at the mid-plane and +-0.03. | SUP-hub, SUP-nut rows (0 off grid); `hubnut_correct/supports.log`; pictures. |
-| C-hubnut-5 MAJOR, rulings 32, 33 | Post under each lug from r 51.1 (z 1.0 to 8.3); `settings` infill 100, walls 4; note "10 C hotter"; lead-ins 0.8 on the hub and both nut faces. | LUG-02 21.6 MPa (lever from the post's middle; the lead's ~20 est.), LUG-03 37 N on one lug at 8 MPa; HUB-02 0.300 to the printed drum through the turn; THR-06. |
+| C-hubnut-5 MAJOR, rulings 32, 33 | Post under each lug from r 51.1 (z 1.0 to 8.3), r 51.4 since ruling 56; `settings` infill 100, walls 4; note "10 C hotter"; lead-ins 0.8 on the hub and both nut faces. | LUG-02 25.5 MPa with the post at r 51.4 (ruling 56; it was 21.6 at r 51.1), LUG-03 31 N on one lug at 8 MPa; HUB-02 0.600 to the printed drum through the turn; THR-06. |
 | C-hubnut-6 MAJOR, thread gap | Gap 0.50 (ruling 36, RULES); nut root flat at r 44.15 (see "Not checked" 1). | THR-01 to THR-04, THR-08. |
 | C-hubnut-7 MINOR, half layers | Hub bed at -7.1: hub top 10.8, lug underside 12.4, lug top 15.4. Nut: dip floor -11.2 (0.8, dip 0.4 deep), upper floor 1.2, roof foot -9.6 (2.4). | Part down faces in `hubnut_correct/supports.log`. |
 | C-hubnut-8 MINOR, tab welded to the lip | Nut tabs from r 62.4 (0.4 from the lip's edge in plan; at the bed they join the plate). | picture. |
