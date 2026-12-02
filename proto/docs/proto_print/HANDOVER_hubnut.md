@@ -110,3 +110,7 @@ the same run's solids, because the package run plus rows passed the 30 min limit
    pi (41.85^2 - 36.6^2) - 6 ribs x 1.0 x 5.25 = 1262 mm2 against r4's 1301 mm2: -3.0 % (est.).
 8. Loads in THR-06, BAY-03 and KEY-01 are estimates (500 N axial, 50 N on an ear, 3 N m on the key); no test numbers exist.
 9. The ear proxy in BAY-01/02 is my box ear (7.0 x 1.2, chamfered tip); the cart's real ear must be re-run by the lead.
+10. **Lead's rulings 32 to 35 (08:30) came after my final run and are NOT yet in the model:** post inward to r 51.1 with 100 %
+    infill, four walls and the "10 C hotter" note (32); lead-ins and countersinks 0.8 at most (33: today hub 1.0, nut 1.75 top /
+    1.7 bottom; the nut's bottom countersink was widened to 0.7 + depth to keep the mesh closed, so 33 needs a look there). 34 and 35
+    need no change. These and rulings 20 / 21 are the next job for this package.
