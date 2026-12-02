@@ -145,3 +145,4 @@
 - 21:54 P-top follow-up 3: wheel screw cones dia 3.6 to pass hole 2.2 (ruling 71), heads 0.40 proud, tip 0.60 to the est. hole bottom; texts of rulings 74/75; wheel+hat re-run with slicer (merge) 0 FAILED, rows 46 / 0 FAILED; next: full package run
 - 22:02 P-rim follow-up: test slice tied (radial ribs 0.8 every 15 deg at z 15/30/45, ruling 81); printcheck ok, supcheck ok (untied 14 mm); --keep option for pkg_rim; next: the dome
 - 22:04 P-tools follow-up: ruling 78 done: M-X20c crush-rib hole (3 ribs, 0.454 mm3, 27 N est.), rows FIT-15..19, texts per ruling 74; full run 6 parts 0 FAILED, 77 rows 0 FAILED; fit test 1 h 11 min on one plate; next: finish
+- 22:04 P-tools follow-up: FINISHED
