@@ -1,5 +1,52 @@
 [
  {
+  "pn": "M-H01",
+  "name": "hub",
+  "qty": 1,
+  "stl": "fdm/out/stl/M-H01_hub.stl",
+  "brep": "fdm/out/brep/M-H01_hub.brep",
+  "ops": [
+   [
+    "t",
+    0.8434177156457103,
+    -2.25,
+    7.1000001000000195
+   ]
+  ],
+  "size": [
+   109.7,
+   112.5,
+   15.4
+  ],
+  "volume_cm3": 13.38,
+  "supports": 3,
+  "support_cm3": 11.04,
+  "replaces": [
+   "M-H01"
+  ],
+  "differs": "Printed in PLA. The M87.6 x 1.5 thread is replaced by the printed thread of definition 2.6 (pitch 3.0, depth 1.0, major 87.6, 0.8 x 45 deg lead-in at the sleeve end); the sleeve is 0.1 longer (end z -7.1) so that the twist-lock heights print on the layer grid; the relief groove above the thread is filled by a 45 deg cone; the sleeve bore in the thread zone is r 41.85 (r4 42.0); the 12 lock notches are 2.6 wide (r4 2.2) with a 45 deg gable roof and 0.4 chamfers; the post under each lug is 0.5 thicker inward (r 51.1, lead's ruling 32). Lugs, tongues, ramps, detents, register dia 72.50 and the flange's clamp face as r4.",
+  "remove": "Take the hub with its three orange support pieces off the bed, lift the hub straight up out of them, then pull out any piece that stays in by its tab; scrape any whisker off the lug undersides with a flat blade.",
+  "settings": {
+   "infill": 99,
+   "walls": 4
+  },
+  "fasteners": [],
+  "notes": "Print the hub with 99 % gyroid (or 100 % rectilinear) infill and four walls, 10 C hotter than your usual PLA setting: its lugs are loaded across the layers. Lug undersides and the flange's clamp face print on fine toothed support: check that they are flat, take whiskers off with a flat blade, never sand the lug tops or the ball track.",
+  "ok": true,
+  "faults": [],
+  "minutes": 162,
+  "filament_g": 29.86,
+  "slicer_support_mm": 3449.5,
+  "bridge_line_max": 9.9,
+  "on_bed_mm2": 5269.1,
+  "worst_bridge": 1.24,
+  "worst_ledge": 0.6,
+  "on_gap_mm2": 888.4,
+  "thin_mm2": 1.32,
+  "fused_mm2": 7.37,
+  "bodies": 4
+ },
+ {
   "pn": "M-H02",
   "name": "clamp-nut",
   "qty": 1,
@@ -18,13 +65,13 @@
    124.1,
    11.5
   ],
-  "volume_cm3": 16.53,
+  "volume_cm3": 16.52,
   "supports": 6,
   "support_cm3": 10.38,
   "replaces": [
    "M-H02"
   ],
-  "differs": "Printed in PLA. Printed thread of definition 2.6 (the hub's moved 0.50 out, root cut flat at r 44.15, 45 deg countersinks); the bayonet slots redrawn for 7.0 mm PLA ears (r4 2.0) with 45 deg roofs, 20 deg turn as r4, dip 0.4 deep (r4 0.3) so that it prints on the layer grid; key posts dia 5.0 (r4 3.0) ending at the bayonet ring's underside z -12.0 (r4 tips -14.79) so that the nut prints on one plane, and 0.6 under the top cone; spokes and lumps run down to that plane; lock holes dia 2.7 for the set screw to cut its thread; the r4 sight notches in the bore's underside are gone (the printed thread ring fills that zone out to r 44.75).",
+  "differs": "Printed in PLA. Printed thread of definition 2.6 (the hub's moved 0.50 out, root cut flat at r 44.15, 45 deg countersinks); the bayonet slots redrawn for 7.0 mm PLA ears (r4 2.0) with 45 deg roofs, 20 deg turn as r4, dip 0.4 deep (r4 0.3) so that it prints on the layer grid; the bayonet ring's bore r 34.95 (r4 35.5, lead's ruling 49) so that each PLA ear bears on about 1.15 of floor; key posts dia 5.0 (r4 3.0) with a 0.4 x 45 chamfer at the foot, ending at the bayonet ring's underside z -12.0 (r4 tips -14.79) so that the nut prints on one plane, and 0.6 under the top cone; spokes and lumps run down to that plane; lock holes dia 2.7 for the set screw to cut its thread; the r4 sight notches in the bore's underside are gone (the printed thread ring fills that zone out to r 44.75).",
   "remove": "Take the nut with its six orange support pieces off the bed, lift the nut straight up off them, then pull out any piece that stays in by its tab.",
   "settings": {},
   "fasteners": [
@@ -37,16 +84,16 @@
   "notes": "The M3 dog-point set screw cuts its own thread in the dia 2.7 lump hole: turn it in from below with the 1.5 key.",
   "ok": true,
   "faults": [],
-  "minutes": null,
-  "filament_g": null,
-  "slicer_support_mm": null,
-  "bridge_line_max": null,
-  "on_bed_mm2": 6552.4,
+  "minutes": 164,
+  "filament_g": 32.5,
+  "slicer_support_mm": 1902.6,
+  "bridge_line_max": 0.0,
+  "on_bed_mm2": 6551.6,
   "worst_bridge": 1.0,
   "worst_ledge": 0.3,
   "on_gap_mm2": 4125.4,
   "thin_mm2": 3.53,
-  "fused_mm2": 13.18,
+  "fused_mm2": 13.19,
   "bodies": 7
  }
 ]

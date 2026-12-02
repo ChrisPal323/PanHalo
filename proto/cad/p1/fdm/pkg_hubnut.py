@@ -338,6 +338,8 @@ NUT = dict(
     # ends in the lump's top face z -8.0 (r4: drilled on through the nut's thread to z -4.4, which left a hanging roof in print)
     bore_r=34.95,                      # ruling 49 (follow-up 2 December): the bayonet ring's bore r 34.95 (r4 35.5): the ring grows 0.55
                                        # inward, so that each ear bears on about 1.15 of floor (chimney r 34.75: locating gap 0.20)
+    slot_hw=3.80,                      # every upright end face of a slot is a plane parallel to the ear's centre line, 3.80 from it
+                                       # (closed 11:42 for the 7.0 ear; kept for the cart's 6.8 ear of ruling 49: 0.40 a flank)
     slot_r=(34.8, 36.5),               # slot cutters from inside the ring bore (r 34.95) to the slot bottom r 36.5 (back wall 0.9)
     floor=P["bay_slot"]["floor"], dip=0.4, roof_bot=-9.6, ramp_deg=P["detent_ramp_deg"],
     # upper pass floor -10.8 (print 1.2), dip floor -11.2 (print 0.8, 0.4 deep: ruling 39), roof from -9.6 (print 2.4): on the grid
@@ -359,7 +361,7 @@ def slot_cutters(k):
     """L-slot k for a 7.0 mm ear: entry leg, upper pass, dip and 30 deg ramp. Their upright ends are planes PARALLEL to the ear's
     centre line, 3.8 from it (ear half-width 3.5 + 0.30 free fit at every radius); the roof is 45 deg from (36.5, -9.6) to (35.2, -8.3)."""
     r0, r1 = NUT["slot_r"]
-    hw = EAR["w"] / 2 + RULES["fit_free"]
+    hw = NUT["slot_hw"]                                                      # 3.80 (drawn for the 7.0 ear + 0.30; kept for the 6.8 ear: 0.40)
     ai, al = NUT["entry"][k], NUT["locked"][k]
     rb, fl = NUT["roof_bot"], NUT["floor"]
     roof = [(r1, rb), (r1 - (-8.3 - rb), -8.3), (r0, -8.3)]                 # 45 deg from (36.5, -9.6) to (35.2, -8.3)
@@ -491,7 +493,9 @@ def nut_part():
     sups = [s_.translate(V(*ops[-1][1:])) for s_ in sl]
     differs = ("Printed in PLA. Printed thread of definition 2.6 (the hub's moved 0.50 out, root cut flat at r 44.15, 45 deg "
                "countersinks); the bayonet slots redrawn for 7.0 mm PLA ears (r4 2.0) with 45 deg roofs, 20 deg turn as r4, dip 0.4 "
-               "deep (r4 0.3) so that it prints on the layer grid; key posts dia 5.0 (r4 3.0) ending at the bayonet ring's underside "
+               "deep (r4 0.3) so that it prints on the layer grid; the bayonet ring's bore r 34.95 (r4 35.5, lead's ruling 49) so "
+               "that each PLA ear bears on about 1.15 of floor; key posts dia 5.0 (r4 3.0) with a 0.4 x 45 chamfer at the foot, ending "
+               "at the bayonet ring's underside "
                "z -12.0 (r4 tips -14.79) so that the nut prints on one plane, and 0.6 under the top cone; spokes and lumps run down "
                "to that plane; lock holes dia 2.7 for the set screw to cut its thread; the r4 sight notches in the bore's underside "
                "are gone (the printed thread ring fills that zone out to r 44.75).")
@@ -659,6 +663,10 @@ def check_rows(hub, nut, info):
     _row(rows, "BAY-01", "proxy cap (ear 6.8, tip r 36.10, chimney r 34.75) up the leg, 20 deg turn 0.4 up, into the dip: overlap, %d steps (mm3)" % n_steps, worst_v, "0", worst_v <= 1e-3)
     _row(rows, "BAY-02", "ear seated in the dip: nearest nut face other than the dip floor (ends, roof, slot bottom)", worst_g, ">= 0.30 (free)", worst_g >= 0.29)
     _row(rows, "BAY-03", "ear riding on the upper floor through the turn: nearest nut face other than the floor (roof, sides)", worst_r, ">= 0.30 (free)", worst_r >= 0.29)
+    old = box(35.0, 36.7, -3.5, 3.5, EAR["z"][0], EAR["z"][1]).intersect(ring(35.0, 36.20, -20.0, 0.0))   # the closed 7.0 ear, tip r 36.20
+    d_old = min(min_distance(rot(old.translate(V(0, 0, 0.01)), al_), nut_nofloor) for al_ in NUT["locked"])
+    _row(rows, "BAY-10", "slots kept as closed: the old 7.0 ear (tip r 36.20) seated, nearest nut face other than the dip floor (ends 3.80, bottom r 36.50)", d_old,
+         "0.30 +-0.01", abs(d_old - 0.30) <= 0.01)
     dch = min(min_distance(chim.translate(V(0, 0, dz)), nut) for dz in (-3.0, 0.0, lift + 0.01))
     _row(rows, "BAY-05", "proxy chimney r 34.75 to the nut (ring bore r %.2f), below / seated / riding" % NUT["bore_r"], dch, ">= 0.20 (locating)", dch >= 0.2 - 2e-3)
     dhub = min(min_distance(chim.translate(V(0, 0, dz)), hub) for dz in (0.0, lift + 0.01))

@@ -84,3 +84,6 @@
 - 14:19 P-cart correct: M-K01 basket modelled (45 deg cone, 106 keystone slots, lugs, flange web 12 pieces), printcheck ok; next M-C10 frame
 - 14:29 P-cart correct: rulings 48-50 taken in (basket spring arms + V groove + keys, chimney r 34.75, ears 36.10 on fins, ribs 0.70); frame modelled; first whole package run (slicer off)
 - 14:35 P-top model: FINISHED (not all parts pass): run with slicer 3 parts 2 FAILED (hat ok; wheel 3 ledges 0.67 at the vents; drum top 14 ledges to 1.20 and one slicer bridge line 17.2); 28 check rows 1 FAILED (probe fault T-F08); hand-over with open points
+- 14:36 P-top check: started, reading definition and hand-over; next: rerun pkg_top
+- 14:36 P-hubnut follow-up: full run with the slicer 2 parts 0 FAILED, check rows 0 FAILED, thread rows 0 FAILED; hand-over updated (For the cart package, For the tools package, Follow-up of 2 December)
+- 14:36 P-hubnut follow-up: FINISHED

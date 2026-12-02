@@ -9,17 +9,37 @@ Module: `proto/cad/p1/fdm/pkg_hubnut.py`. Commands (ruling 38: two commands, bot
    and slicer, then the fast check rows (fits, lock, bayonet path, PLA, walls, master faces, supports).
 2. `bash -c "ulimit -v 4500000; timeout 900 python3 fdm/pkg_hubnut.py --thread"`: the thread rows THR-01 to THR-04 on the BREPs of
    the last run (12 steps of one turn; 221 s here). `--checksonly` runs the fast rows alone on the BREPs (84 s).
-Last run (2 December): command 1 about 25 min, `package hubnut: 2 parts, 0 FAILED`, check rows 0 FAILED (31 rows); command 2
-thread rows 0 FAILED (4 rows).
+Last run (2 December, follow-up): command 1 about 25 min, `package hubnut: 2 parts, 0 FAILED`, check rows 0 FAILED (39 rows plus
+the info line BORE-02); command 2 thread rows 0 FAILED (4 rows, 235 s).
 `--only M-H01|M-H02 --fast --nochecks` for one part without the slicer; `--reuse` takes the bodies from the last BREPs (supports only).
 Report: `proto/cad/p1/fdm/out/hubnut_report.txt`. Support tops: `fdm/out/hubnut_hub_support_tops.txt`, `hubnut_nut_support_tops.txt`.
 Layer-by-layer support file (ruling 21): `fdm/out/hubnut_correct/supports.py` (the check job's script, copied) and its
 `supports.json` / `supports.log`. Pictures looked at: `fdm/out/png/M-H01_hub.png`, `M-H02_clamp-nut.png`,
 `fdm/out/hubnut_correct/png/` (from above and below, part alone from below, support alone; `pics.py`).
+Follow-up pictures: `fdm/out/hubnut_followup/nut_part_below.png`, `nut_post_below.png`,
+`nut_slot_below.png` (`pics.py` there).
 `thread_ring(major_d, pitch, depth, flat, z0, z1, internal=False, radial_gap=0.0, lead_in=True, wall=2.0, lead=0.8, root_cap=None)`
 and `thread_cutter(...)` are importable for the tools package's fit test (M-X20): use exactly these, with radial_gap 0.50,
 root_cap 44.15 (= major/2 - depth + 0.35) and lead 0.8 on both.
 All z below are in the lid frame (z 0 = dome outside at r 46).
+
+## Follow-up of 2 December (job "P-hubnut follow-up", rulings 46 and 49; one line per change)
+
+1. Nut: bayonet ring bore r 34.95 (was 35.50): a ring r 34.95 to 35.8, z -12.0 to -8.3, fused in before the slots are cut; the
+   slots, floors, dip, ramp, roof, slot bottom r 36.50, end planes 3.80 and angles are as closed (BAY-10: the old 7.0 ear still
+   sees 0.300). The bore's bed edge 0.4 x 45 moved with it. Grown material 335 mm3.
+2. Nut: 0.4 x 45 chamfer at the bed-face end of each of the six key posts, now on the solid (the old cutter lay outside the post
+   above z -12.0 and cut nothing). Row KEY-02: dia 4.22 at the bed face, full 19.63 mm2 (dia 5.00) from 0.4 up, all six posts.
+3. Check rows: proxy cap of ruling 49 (ear 6.8 wide, tip r 36.10, chimney r 34.75) on the bayonet path (BAY-01 to -03), chimney
+   to the bore and to the hub (BAY-05, -06), floor under the ears nominal / 0.20 off centre / worst (BAY-07 to -09), slots kept
+   (BAY-10), ear stress at the new lever (BAY-04), the grown ring against the printed parts (BORE-01, -02).
+4. HUB-02 re-run on the current printed drum: 0.300, unchanged; the hub is not changed (open point 5).
+5. The thread, the hub and both supports are unchanged; none of the three items forced a change there.
+6. Grown ring against the r4 parts (one-off script, not a row; `lid_glass`, `lid_hub_nut`, `lid_cartridge`, `lid_basket` built):
+   r4 hub 1.30, r4 cartridge frame M-C10 1.70, carbon honeycomb 2.95, carbon cloth 3.02, lock screw 5.90, dome and G2 over 11;
+   the r4 cap M-C01 overlaps 175 mm3 (its chimney r 35.25: the cart's to change, ruling 49). Printed parts (BORE-01): nearest of
+   another package the dome, 10.9; the printed hub is 1.2 above (sleeve end z -7.1, ring top -8.3); the cart's printed cap
+   overlaps 205 mm3 and its printed filter frame M-C10 is 1.70 away (BORE-02; cart adapts to the cap).
 
 ## The printed thread (definition 2.6, rulings 33, 34, 36)
 
@@ -55,32 +75,51 @@ rest of the hub at steps 0, 3, 6, 9: 0.900. In the first command: THR-05 zone 6.
 
 | | |
 |---|---|
-| Print position | Right way up on the bayonet ring's underside (z -12.0). 124.1 x 124.1 x 11.5 mm, 16.2 cm3, support 10.4 cm3 in six pieces; slicer 162 min, 32.1 g, longest bridge line 0.0 mm. Upper pass floor -10.8, dip floor -11.2, slot roof foot -9.6, thread zone -7.0 are print z 1.2, 0.8, 2.4, 5.0: on the grid. Slot floors, dip floors and the top cone are top faces; the thread is upright. |
-| What differs and why | Printed thread (2.6, gap 0.50, root flat at r 44.15, countersinks 0.85). Bayonet slots redrawn for 7.0 mm PLA ears (r4 2.0): see "For the cart package"; dip 0.4 deep (r4 0.3) so that it prints on the grid (ruling 39); roof foot at z -9.6 (was -9.5). **Key posts dia 5.0 (r4 3.0) at r 58 end 0.6 under the top cone** (C-hubnut-1: they broke through it), from the bed face z -12.0 (r4 tips -14.79). Spokes run down to z -12.0 from r 36.3 to 45.9 and up at 45 deg to the roof at r 50.4; lumps dia 6 from z -12.0 to -8.0. Lock screw axis r 42.1 (r4 42.9) with a dia 2.7 hole through the lump. 0.4 x 45 on the ring bore's, posts' and holes' bed edges. Top cone, collar r 45.0 (top z -0.6), lip and roof (underside) as r4. The three r4 sight notches in the bore's underside (r 44.75 and in) are gone: the printed thread ring fills that zone. |
+| Print position | Right way up on the bayonet ring's underside (z -12.0). 124.1 x 124.1 x 11.5 mm, 16.5 cm3, support 10.4 cm3 in six pieces; slicer 164 min, 32.5 g, longest bridge line 0.0 mm. Upper pass floor -10.8, dip floor -11.2, slot roof foot -9.6, thread zone -7.0 are print z 1.2, 0.8, 2.4, 5.0: on the grid. Slot floors, dip floors and the top cone are top faces; the thread is upright. |
+| What differs and why | Printed thread (2.6, gap 0.50, root flat at r 44.15, countersinks 0.85). Bayonet slots redrawn for 7.0 mm PLA ears (r4 2.0): see "For the cart package"; dip 0.4 deep (r4 0.3) so that it prints on the grid (ruling 39); roof foot at z -9.6 (was -9.5). **Bayonet ring bore r 34.95 (r4 35.5; ruling 49)**: the ring is 0.55 wider inward so that each ear bears on 1.15 of floor. **Key posts dia 5.0 (r4 3.0) at r 58 end 0.6 under the top cone** (C-hubnut-1: they broke through it), from the bed face z -12.0 (r4 tips -14.79), 0.4 x 45 at their feet (ruling 46). Spokes run down to z -12.0 from r 36.3 to 45.9 and up at 45 deg to the roof at r 50.4; lumps dia 6 from z -12.0 to -8.0. Lock screw axis r 42.1 (r4 42.9) with a dia 2.7 hole through the lump. 0.4 x 45 on the ring bore's, posts' and holes' bed edges. Top cone, collar r 45.0 (top z -0.6), lip and roof (underside) as r4. The three r4 sight notches in the bore's underside (r 44.75 and in) are gone: the printed thread ring fills that zone. |
 | Designed support | Six pieces on the bed, parted at the three spokes (10 / 110 / 240 deg) and half way between them (60 / 175 / 305 deg), each with a grip tab from r 62.4 (0.4 from the lip's edge) at the piece's middle. Each: plate r 44.0 to 62.3, 0.6 thick; a ring at r 44.45 under the flat z -7.0 (r 44.10 to 44.75, toothed, print z 4.8); 15 rings 0.5 thick at 1.15 pitch (r 45.65 to 61.75) under the 10 deg roof, tops on the grid (print z 4.6 down to 1.8); a tube round each post (0.3 clear, top one layer lower than the rings it crosses); 0.3 clear in plan of spokes, lumps and posts. Layer by layer: contact 0.0 mm2, 2,449 mm2 on one empty layer, 2.9 mm2 over two empty layers (was 106), 1.0 mm2 of support within 0.3 of the nut (a tube's top near a post at r 57, est. harmless: nothing within 0.25). Removal: lift the nut straight up off the six pieces (posts, spokes and lumps come up out of their clearance holes), pull any that stays by its tab. The roof is not a functional face. | |
 | Fits | Thread: rows THR. Ear in slot: rows BAY. Screw: self-cut M3 in dia 2.7 (wall 1.65 to the lump's edge, three walls). |
 
 ## For the cart package (cap M-C01 ears; numbers in the lid frame with the nut locked = r4 angles + 5 deg; the cap turns with the nut)
 
-Slots (nut, 3 off): entry legs centred on 25 / 145 / 265 deg of the nut frame, locked (dip) centred on 45 / 165 / 285 deg; turn
-20 deg counter-clockwise seen from above, as r4. Every upright end face of a slot (leg sides, slot end, dip ends) is a plane
-PARALLEL to the ear's centre line, 3.80 from it. Slot from the ring bore r 35.50 to the slot bottom r 36.50 (back wall 0.90).
-Leg open from the ring's underside z -12.0. Upper pass floor z -10.8. **Dip floor z -11.2 (0.4 deep)** from the plane 4.10
-clockwise of the locked line to the plane 3.80 counter-clockwise of it; 30 deg ramp up from the 4.10 plane on the clockwise side.
-Roof: 45 deg from (r 36.5, z -9.6) up to (r 35.2, z -8.3).
+Ruling 49 (follow-up of 2 December): the nut's ring bore is **r 34.95** (was 35.50); every other face of the bayonet is as closed
+at 11:42.
 
-Ears to draw (3 off at 45 / 165 / 285 deg of the cap frame): width 7.00 with flat flanks parallel to the ear's centre line (R0.5 or
-more where they meet the chimney); tip an arc r 36.20 about the lid axis (r4 36.35); **z -11.2 to -10.0** (seat on the dip floor
-z -11.2: the cap body stays where r4 has it, the ear's underside is 0.1 lower on the cap than r4's -11.1); 0.3 x 45 chamfer on the
-tip's top edge, turned about the lid axis (it follows the tip's arc to the flanks; a flat chamfer leaves the corners square and
-they come within 0.24 of the roof while riding). Gaps then (rows BAY): tip to slot bottom 0.30, each flank 0.30, top to roof 0.3 or more while riding on the upper
-floor (lifted 0.4). **Centre the chimney in the nut's ring bore r 35.50 with the locating gap 0.20 (chimney r 35.30 there)**
-(C-hubnut-9, ruling 39), so that each ear bears on its full 0.70 x 7.0 ledge. Stress of a 7.0 x 1.2 ear: row BAY-04.
+Nut (3 slots): entry legs centred on 25 / 145 / 265 deg of the nut frame, locked (dip) centred on 45 / 165 / 285 deg; turn
+20 deg counter-clockwise seen from above, as r4. Every upright end face of a slot (leg sides, slot end, dip ends) is a plane
+PARALLEL to the ear's centre line, 3.80 from it. Ring: bore **r 34.95**, outside r 37.4, underside z -12.0 (bed face, 0.4 x 45 on
+the bore's edge there: r 35.35 at z -12.0 to r 34.95 at z -11.6), top z -8.3. Slot from the bore r 34.95 to the slot bottom
+r 36.50 (back wall 0.90). Leg open from the ring's underside z -12.0. Upper pass floor z -10.8. **Dip floor z -11.2 (0.4 deep)**
+from the plane 4.10 clockwise of the locked line to the plane 3.80 counter-clockwise of it; 30 deg ramp up from the 4.10 plane on
+the clockwise side. Roof: 45 deg from (r 36.5, z -9.6) up to (r 35.2, z -8.3); inside r 35.2 the slot is open up to the ring's
+top z -8.3 all along the path (nothing of the ring above a floor there). The floors are 1.55 wide (r 34.95 to 36.50).
+
+Cap to draw (3 ears at 45 / 165 / 285 deg of the cap frame):
+- Chimney outside **r 34.75** from just under the ears (the proxy starts at z -11.6) to its top z 8.25: locating gap 0.20 in the
+  bore r 34.95 (BAY-05: 0.200 below the nut, seated and riding); it clears the hub's well bore r 35.45 by 0.70 (BAY-06, printed hub).
+- Ears **6.80 wide** with flat flanks parallel to the ear's centre line, 3.40 from it (R0.5 or more where they meet the chimney);
+  tip an arc **r 36.10** about the lid axis; **z -11.2 to -10.0** (seat on the dip floor z -11.2); 0.3 x 45 chamfer on the tip's top
+  edge, turned about the lid axis (it follows the tip's arc to the flanks).
+- Gaps (rows BAY, proxy ear and chimney of these numbers on the printed nut): path up the leg, 20 deg turn lifted 0.4, drop into the
+  dip: overlap 0.000 mm3 in 54 steps (BAY-01); flanks 0.40 to the slot ends, tip 0.40 to the slot bottom: seated, nearest face
+  other than the dip floor 0.400 (BAY-02); riding on the upper floor, nearest face other than the floor 0.400 (BAY-03).
+- **Floor under a seated ear: 1.15 radial** (bore r 34.95 to tip r 36.10), **bearing area 7.8 mm2 per ear**, 23 mm2 on three
+  (BAY-07). Cap 0.20 off centre away from one ear: 0.95, 6.5 mm2 (BAY-08). Ear tip 0.15 short, bore 0.15 large and the cap shifted
+  0.35 by the larger play: 0.50, 3.4 mm2 (BAY-09): exactly ruling 49's limit 0.5; a chimney 0.15 thin as well leaves 0.35 (est.,
+  not modelled). The cart's own proof rows (ruling 49) must run on its real cap.
+- Ear stress (BAY-04, info, the cart's part): 6.8 x 1.2, lever 0.78 from the chimney face to the middle of the floor: 23.7 MPa in
+  the layers at 50 N on ONE ear (beam formula; L/h 0.65, so conservative), 20 MPa at 42 N on one ear, shear 6.1 MPa. With the
+  old 7.0 ear on a chimney r 35.30 it was 17.9 (lever 0.60). The cart or the lead rules on the load.
+- The grown ring (r 34.95 to 35.5, 335 mm3) overlaps the cart's current printed cap M-C01 (BREP in `fdm/out/brep` at the final run) by 205 mm3 and the r4 cap
+  by 175 mm3: their chimney is still r 35.25 / 35.30 there. That is the cart's to change (ruling 49); nothing else touches it
+  (BORE-01, see "Follow-up of 2 December").
 
 ## For the tools package
 
-Nut key posts: 6 posts dia 5.00 at r 58.0, at 30 + 60k deg of the nut frame (35 + 60k in the lid frame, nut locked), from the
-roof down to z -12.0, 0.4 x 45 at the foot (print bed edge); holes in the key dia 5.6. Free room for the key: below z -12.0
+Nut key posts (follow-up of 2 December, ruling 46 / C-tools-9: the chamfer is now on the solid, row KEY-02): 6 posts dia 5.00 at
+r 58.0, at 30 + 60k deg of the nut frame (35 + 60k in the lid frame, nut locked), from the roof down to z -12.0; **0.4 x 45 at
+the foot: dia 4.20 at z -12.0 (section 14.0 mm2), full dia 5.00 from z -11.6 up** (19.6 mm2). Holes in the key dia 5.6 (0.30 a
+side on the full post); a key that sits on z -12.0 or higher engages the full dia 5.0 above z -11.6. Free room for the key: below z -12.0
 nothing of the nut; above it the key must keep 0.3 from the roof (z = -7.0 - 0.178 (r - 44.75), i.e. -9.36 at r 58, -10.07 under
 the lip edge r 62), from the spokes (3.0 wide at 10 / 110 / 240 deg of the lid frame, out to r 50.4) and lumps (to r 45.9). A flat
 key ring r 51.0 to 61.5 can rise to z -10.3: posts engaged 1.7.
@@ -103,6 +142,8 @@ Fit test M-X20: thread_ring as written at the top (gap 0.50, root cap 44.15, lea
 7. Nut: spokes and lumps reach z -12.0 (r 36.3 to 50.4 at the three spokes).
 8. Nut: lock screw axis r 42.1, hole dia 2.7 through the lump only.
 9. Nut: bayonet slots for 7.0 ears, dip floor z -11.2 (0.4 deep), roof foot z -9.6 (cart adapts, numbers above).
+10. Nut: bayonet ring bore r 34.95 (r4 35.5; ruling 49, follow-up of 2 December). **This narrows the room for the cap's chimney**
+    (r4 r 35.25): the cart draws the chimney r 34.75 there (ruling 49). Nothing else is within 1.3 of the grown ring (BORE-01).
 Kept as r4: hub flange underside and its edge, nut top cone (row NUT-01: 0 mm3 above it), collar r 45.0 to z -0.6, every
 twist-lock face except the post's inner face (line 5), register dia 72.50.
 
@@ -142,13 +183,18 @@ twist-lock face except the post's inner face (line 5), register dia 72.50.
 4. **LUG-02 21.6 MPa across the layers** at 100 N on one lug with the post at r 51.1 (my lever from the post's middle, r 52.55;
    the lead's ~20 est.). 37 N on one lug keeps 8 MPa. Assembly line 8 says lift gently.
 5. **HUB-02: the thickened posts are 0.300 from the printed drum's plunger bosses** through the turn (16 positions, z 0 and
-   +0.4): exactly the free class, no margin for the drum's +0.15. The drum's own path rows (ruling 29) were not re-run on the
-   printed hub. The drum package should re-run its twist-lock path against `fdm/out/brep/M-H01_hub.brep`.
+   +0.4), re-run in the follow-up on the current drum BREP (`M-FW01_lower-drum.brep`, written 11:27, closed 11:44): 0.300 from
+   0 to 10 deg of the turn, between the post's inner face r 51.10 and the boss's face r 50.80, at the posts' top edge z 8.30, at the
+   blocks at 90 and 205 deg (lid frame); 1.71 at 15 deg, 2.0 from 20 deg. Exactly the free class, no margin for the drum's +0.15
+   (with both parts 0.15 fat: 0.00, est.). The hub was not changed for it. The drum's own path rows (ruling 29) were not re-run on
+   the printed hub. Lead to rule.
 6. **Sleeve end z -7.1**: the hub is 0.1 nearer the nut's spokes and lumps (THR-04) and the r4 cartridge cap; the hub against
    the r4 cap / nozzle ring / basket was NOT re-run (the check job had hub / r4 cap 0.20 somewhere: if that is at the sleeve end
    it is now 0.10). The lead's whole-lid run must look at it.
 7. **Nut spokes and lumps lowered 0.3 inside r 44.75** (the bore cut goes 0.3 into their tops): only clearance grows.
-8. The bayonet rows use my proxy ear (7.0 x 1.2, z -11.2 to -10.0, 0.3 x 45 turned chamfer); the cart's real ear must be re-run.
+8. The bayonet rows use my proxy cap (ruling 49: ear 6.8 x 1.2, tip r 36.10, z -11.2 to -10.0, 0.3 x 45 turned chamfer; chimney
+   r 34.75 from z -11.6 to 8.25); the cart's real cap must be re-run against `M-H02_clamp-nut.brep`. BAY-09 sits exactly on
+   ruling 49's 0.5; BAY-04 (ear bending at 50 N on one ear) is 23.7 MPa by the beam formula: the cart or the lead rules.
 9. Support pieces' face area: from printcheck's on-gap area (hub 888 mm2 in 3 pieces, about 300 each; nut 4125 mm2 in 6, the two
    50 deg pieces about 560, the four 65 deg pieces about 750, est. by volume share). The removal of the plain (untoothed) fins under
    the clamp face is not tested; the clamp face may need a flat blade.
