@@ -23,20 +23,21 @@ DST = os.path.join(ROOT, "build_proto")
 
 # print / assembly order: (number, part number, name as the package wrote it or None = any). A part a package absorbed is not here.
 ORDER = [
-    ("00", "M-X20", None),                                                               # fit test: printed first
+    ("00a", "M-X20a", None), ("00b", "M-X20b", None), ("00c", "M-X20c", None),           # fit test (three small pieces, one plate): printed first
     ("01", "M-D01", "dome-test-slice"),                                                  # proof piece of the dome: printed before the dome
     ("02", "M-D02", "seat-ring"), ("02b", "M-D02", "seat-ring_for-320-bed"), ("03", "M-D05", None), ("04", "M-D01", "dome"),
     ("05", "M-H01", None), ("06", "M-H02", None),
     ("07", "M-C01", None), ("08", "M-C02", None), ("09", "M-K01", None), ("10", "M-C10", None), ("11", "M-C11", None),
     ("12", "M-FW01", None), ("13", "M-F02", None), ("14", "M-F01", None), ("15", "M-F04", None), ("16", "M-F05", None), ("17", "M-S01", None),
-    ("18", "M-T01", None), ("19", "M-T02", None), ("20", "M-FW02", None), ("21", "M-FW03", None), ("22", "M-FW05", None),
+    ("18", "M-T01", None), ("19", "M-T02", None), ("20", "M-FW02", None), ("20b", "M-FW02b", None), ("21", "M-FW03", None), ("22", "M-FW05", None),
     ("23", "M-G01", None), ("24", "M-G09", None), ("25", "M-S02", None), ("26", "M-G05", None), ("27", "M-G06", None),
     ("28", "M-G02", None), ("29", "M-G08", None), ("30", "M-G03", None), ("31", "M-G03b", None), ("32", "M-G07", None),
     ("33", "M-X06a", None), ("34", "M-X06b", None), ("35", "M-X10", None),
 ]
-OPTIONAL = {"M-D02:seat-ring_for-320-bed", "M-X20", "M-D01:dome-test-slice", "M-X10"}    # may be absent from a package without stopping the release
+OPTIONAL = {"M-D02:seat-ring_for-320-bed", "M-D01:dome-test-slice", "M-X10"}    # may be absent from a package without stopping the release
 ALTERNATIVE = {"M-D02:seat-ring_for-320-bed": "only if your bed is 320 mm deep: print this INSTEAD of file 02 (pans up to 318 mm across)"}
-PROOF = {"M-D01:dome-test-slice": "a slice of the dome: print it before the dome (file 04)", "M-X20": "print this first"}
+PROOF = {"M-D01:dome-test-slice": "a slice of the dome: print it before the dome (file 04)", "M-X20a": "fit test: print these three first, on one plate", "M-X20b": "fit test: print these three first, on one plate",
+         "M-X20c": "fit test: print these three first, on one plate"}
 PLAIN = {   # plain names (as BUILD.md's, plus the parts that only the printed version has)
     "M-D01": "Dome (printed stand-in for the glass)", "M-D01:dome-test-slice": "Dome test slice", "M-D02": "Seat ring, rim under the dome",
     "M-D02:seat-ring_for-320-bed": "Seat ring, trimmed for a 320 mm bed", "M-D05": "Top ring, rim over the dome", "M-H01": "Hub", "M-H02": "Clamp nut",
@@ -45,7 +46,7 @@ PLAIN = {   # plain names (as BUILD.md's, plus the parts that only the printed v
     "M-F04": "Plunger plug", "M-F05": "Screw cap", "M-T01": "Drum top", "M-FW02": "Fan wheel", "M-G01": "Head base", "M-G09": "Latch bolt",
     "M-G02": "Head cap", "M-G03": "Button", "M-G03b": "Button keeper", "M-G06": "Light tray", "M-G08": "Window segment", "M-G07": "USB plug",
     "M-F01": "Inlet guard", "M-G05": "Spreader plate", "M-X06a": "Hub spanner (tool)", "M-X06b": "Nut key (tool)", "M-X10": "Practice block (tool)",
-    "M-X20": "Fit test",
+    "M-X20a": "Fit test, bolt", "M-X20b": "Fit test, ring", "M-X20c": "Fit test, plate", "M-FW02b": "Fan wheel shroud",
 }
 
 

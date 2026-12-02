@@ -1,2 +1,2 @@
-M-C10_filter-frame           ok      x1  145.0 x 145.0 x  40.4   15.27 cm3  supports 18 (16.33 cm3)  bed  6127 mm2  bridge  3.1  ledge 0.60  on-gap  1853 mm2  thin 455.5  fused 1076.0  print None min, None g, slicer support wish None mm, longest bridge line None mm
+M-K01_basket                 ok      x1  150.6 x 150.6 x  20.6   30.12 cm3  supports 12 (25.39 cm3)  bed 15533 mm2  bridge  3.5  ledge 0.60  on-gap  4663 mm2  thin 137.7  fused  82.8  print 364 min, 66.51 g, slicer support wish 6690.3 mm, longest bridge line 11.8 mm
 package cart: 1 parts, 0 FAILED

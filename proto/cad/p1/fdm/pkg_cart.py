@@ -212,14 +212,14 @@ def basket_rigid(body):
 
 
 def basket_supports(body_p, dz):
-    """Ring web under the flange (print z = lid z + dz): fins 0.5 at 1.25 pitch r 51.0 to 74.25, toothed tops one empty layer under
+    """Ring web under the flange (print z = lid z + dz): fins 0.5 at 1.25 pitch r 49.95 to 74.35, toothed tops one empty layer under
     the flange's underside, on a 0.6 plate, 12 pieces of 30 deg, each with a tab outside the wall."""
     rings = []
-    for rc in [51.0 + 1.25 * k for k in range(18)] + [73.4, 74.35]:
+    for rc in [49.95] + [51.0 + 1.25 * k for k in range(18)] + [73.4, 74.35]:     # 49.95: no ring-shaped bridge at the cone's corner
         fo = min(LBF(rc - 0.25), LBF(rc + 0.25)) + dz
         rings.append((rc, LAYER * (int(-(-(fo - LAYER / 2) // LAYER)) - 1)))
     bounds = [15.0 + 30.0 * k for k in range(12)]
-    return ring_fins(rings, (50.4, 74.5, 0.6), bounds, [(b + 15.0, 74.3, 78.0) for b in bounds], 0.0)
+    return ring_fins(rings, (49.5, 74.5, 0.6), bounds, [(b + 15.0, 74.3, 78.0) for b in bounds], 0.0)
 
 
 def LBF(r):

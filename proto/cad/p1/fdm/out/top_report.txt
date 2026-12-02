@@ -1,2 +1,4 @@
-M-FW02_fan-wheel             ok      x1   80.0 x  80.0 x  10.6    9.84 cm3  supports 1 (2.75 cm3)  bed  4719 mm2  bridge  1.6  ledge 0.60  on-gap   341 mm2  thin  25.6  fused 224.6  print None min, None g, slicer support wish None mm, longest bridge line None mm
-package top: 1 parts, 0 FAILED
+M-T01_drum-top               FAILED  x1  122.9 x 122.9 x  20.0   32.38 cm3  supports 20 (32.87 cm3)  bed  5677 mm2  bridge  3.2  ledge 0.30  on-gap  3727 mm2  thin 411.3  fused 1603.5  print None min, None g, slicer support wish None mm, longest bridge line None mm
+    FAULT: printcheck: mesh is not closed (open edges)
+    FAULT: printcheck: a body of the mesh is open or inside out
+package top: 1 parts, 1 FAILED

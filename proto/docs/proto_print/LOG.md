@@ -102,3 +102,4 @@
 - 15:43 P-hubnut follow-up 2: FINISHED
 - 15:44 P-top correct: fan wheel in two pieces (ruling 53: M-FW02 wheel with 11 tenons, M-FW02b shroud with slots, 3 crush ribs a slot, staking pockets), vent ring fins (C-top-1), countersinks dia 4.4 (C-top-4), --nochecks/--checksonly on the BREPs (C-top-2), T-F08/T-S05 measured (C-top-8): printcheck wheel ok, shroud ok, 36 rows 0 FAILED; next: drum top
 - 15:49 P-top correct: fan wheel in two pieces (ruling 53: M-FW02 with 11 tenons, M-FW02b shroud with slots, 3 crush ribs a slot, staking pockets), six bell ribs 0.10 in the cup (ruling 59), vent ring fins (C-top-1), countersinks dia 4.4, --nochecks/--checksonly on the saved solids (C-top-2), T-F08/T-S05 measured (C-top-8); printcheck wheel and shroud ok; next: drum top
+- 16:23 P-cart correct: basket ring bridge at the cone's corner closed (fin r 49.95, slicer longest line 11.8); final full run with slicer and rows started

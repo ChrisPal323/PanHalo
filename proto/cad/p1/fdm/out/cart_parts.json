@@ -1,47 +1,47 @@
 [
  {
-  "pn": "M-C10",
-  "name": "filter-frame",
+  "pn": "M-K01",
+  "name": "basket",
   "qty": 1,
-  "stl": "fdm/out/stl/M-C10_filter-frame.stl",
-  "brep": "fdm/out/brep/M-C10_filter-frame.brep",
+  "stl": "fdm/out/stl/M-K01_basket.stl",
+  "brep": "fdm/out/brep/M-K01_basket.brep",
   "ops": [
    [
     "t",
     0.0,
     0.0,
-    35.949999999999996
+    43.0
    ]
   ],
   "size": [
-   145.0,
-   145.0,
-   40.4
+   150.6,
+   150.6,
+   20.6
   ],
-  "volume_cm3": 15.27,
-  "supports": 18,
-  "support_cm3": 16.33,
+  "volume_cm3": 30.12,
+  "supports": 12,
+  "support_cm3": 25.39,
   "replaces": [
-   "M-C10",
-   "G11"
+   "M-K01",
+   "S5"
   ],
-  "differs": "r4 shape in PLA; no pack, lip, carbon or potting in the test (the frame drops into the basket empty); it sits 0.55 lower than r4 on the printed basket's lowered ledge so that its ring top clears the cap's roof while the basket is pushed up to its stop; finger tabs 0.1 longer so that the undersides lie on layer boundaries.",
-  "remove": "Lift the frame off the bed; pull the twelve ring pieces off the flange's underside by their tabs outside, the three spoke pieces down from under the spokes, and the cup pieces down out of the cup's underside by their tabs.",
+  "differs": "Cone 45 deg (r4 38 deg from the horizontal does not print); 106 keystone slots with 0.9 webs (r4 116 x 1.5 with 0.8 webs), open 12.88 cm2 (r4 12.89); the cord and bead are replaced by three spring arms 13 long along the rim with nubs that click into the cap's groove (ruling 48); key notches 2.1 wide, 3.8 deep for the cap's printed keys; ledge solid, top -31.6 (r4 -31.05 lip), so that the frame sits 0.55 lower and keeps 0.65 to the cap's roof with the basket pushed up.",
+  "remove": "Lift the basket off the bed, then pull the twelve orange pieces out from under the flange by their tabs outside the wall.",
   "settings": {},
   "fasteners": [],
-  "notes": "Printed on its two finger tabs. No pack: it drops into the basket empty; the top grid lies in its cup.",
+  "notes": "Printed dish down. Before the first fit, run a flat blade once through the slit under each of the three arms (it is printed with one empty layer and may have caught a strand); each arm must then spring out by finger pressure.",
   "ok": true,
   "faults": [],
-  "minutes": null,
-  "filament_g": null,
-  "slicer_support_mm": null,
-  "bridge_line_max": null,
-  "on_bed_mm2": 6126.9,
-  "worst_bridge": 3.13,
+  "minutes": 364,
+  "filament_g": 66.51,
+  "slicer_support_mm": 6690.3,
+  "bridge_line_max": 11.8,
+  "on_bed_mm2": 15532.6,
+  "worst_bridge": 3.45,
   "worst_ledge": 0.6,
-  "on_gap_mm2": 1853.2,
-  "thin_mm2": 455.52,
-  "fused_mm2": 1075.96,
-  "bodies": 19
+  "on_gap_mm2": 4662.7,
+  "thin_mm2": 137.74,
+  "fused_mm2": 82.76,
+  "bodies": 13
  }
 ]

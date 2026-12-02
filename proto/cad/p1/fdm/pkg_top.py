@@ -68,7 +68,7 @@ def stair_env(under, r0, r1, dr=0.05, win=0.3):
         w = u[max(0, i - k):i + k + 1]
         m = min(w)
         ue = m if u[i] - m > 0.3 else u[i]
-        tops.append(LAYER * (ceil((ue - 0.1) / LAYER - 1e-9) - 1))
+        tops.append(LAYER * (ceil((ue - 0.1 - STAIR_MARGIN) / LAYER - 1e-9) - 1))
     pts = [(r0, 0.0), (r0, tops[0])]
     for i in range(1, len(rs)):
         if abs(tops[i] - tops[i - 1]) > 1e-6:
@@ -369,6 +369,10 @@ BREPS = {"M-T02": "M-T02_hat", "M-FW02b": "M-FW02b_fan-shroud", "M-FW02": "M-FW0
 TOP_BED = J["col"]["split_z"]            # 17.0: the column ends are the bed face
 RIB_N, RIB_W = 3, 0.8
 SECTORS = 12
+PIL_R0 = 24.5          # raised pilasters' inner face (r4 pilaster r 24.2): 0.5 to the fan board's underside parts (r 24.0)
+EAR_R = 8.0            # ruling 55: one-layer bed ears dia 16 round the four column ends, cut off after printing
+COL_KEEP = 0.35        # web to the round columns (0.30 + facets: C-top-7 b)
+STAIR_MARGIN = 0.02    # a support top goes one layer down where the face is within 0.02 over a layer's mid-plane (tessellation: C-top-7 a)
 
 
 def top_body():
@@ -395,7 +399,7 @@ def top_body():
     # pilasters raised to 0.2 under the fan board (hard stop where the sponge pads were)
     angs, dl, (pr0, pr1), (pz0, pz1), _ = P["pilasters"]
     for a in angs:
-        adds.append(sector(pr0, pr1 + 0.05, pz1 - 0.05, PIL_TOP, a, dl))
+        adds.append(sector(PIL_R0, pr1 + 0.05, pz1 - 0.05, PIL_TOP, a, dl))     # raised part's inner face r 24.5: 0.5 from the board's parts (C-top-5)
     # the hollow over the seam lip (r 55.87 to 59.0) filled: no closed pocket to support
     rfl = P["seam_floor_r"]
     fill = Profile("fill").pt(rfl, 21.3).pt(59.05, 23.25).pt(59.05, 25.2).pt(rfl, 25.2).revolve()
@@ -428,6 +432,25 @@ def top_under(r):
     return z - TOP_BED
 
 
+def contour_radii(r0, r1, dr=0.02):
+    """Radii where the skin's underside (print z) crosses a layer's mid-plane: there a new layer of the skin begins (its inner
+    edge hangs over the web unless a whole fin runs under it)."""
+    out, prev = [], None
+    r = r0
+    while r <= r1:
+        k = int((top_under(r) - 0.1) // LAYER)
+        if prev is not None and k != prev:
+            if not out or r - out[-1] > 0.6:
+                out.append(r)
+        prev, r = k, r + dr
+    return out
+
+
+def ring_fins(rcs, r_out):
+    """A whole ring fin 0.5 just outside each contour (the side where the new layer lies)."""
+    return [ring(rc + 0.05, rc + 0.55, -2.0, 40.0) for rc in rcs] + [ring(54.0, 54.5, -2.0, 40.0)]   # and one at r 54 that breaks the slicer's long line (C-top-1)
+
+
 def part_top():
     override_done()
     body = top_body()
@@ -435,8 +458,11 @@ def part_top():
     c = J["col"]
     r_in, r_out = P["hat_skin_hole"][0] / 2 + 0.3, 61.2
     env = stair_env(top_under, r_in, r_out)
-    keep = [cylinder(c["head_d"] / 2 + 0.3, -1, 30, *polar_xy(c["r"], a)) for a in c["angles"]]
+    keep = [cylinder(c["head_d"] / 2 + COL_KEEP, -1, 30, *polar_xy(c["r"], a)) for a in c["angles"]]
+    keep += [cylinder(EAR_R + 0.3, -1, 2 * LAYER, *polar_xy(c["r"], a)) for a in c["angles"]]     # 0.3 from the ears; above them the web stands on-gap (ruling 14)
     env = cut_all(env, keep)
+    rcs = contour_radii(r_in, P["seam_floor_r"] - 0.3)
+    cfins = ring_fins(rcs, r_out)
     sups = []
     for k in range(SECTORS):
         a0 = 360.0 / SECTORS * k
@@ -447,7 +473,8 @@ def part_top():
         plain = fuse_all(ring(P["seam_floor_r"] - 0.3, 70.0, -2.0, 40.0), [ring(0.0, r_in + 1.5, -2.0, 40.0)] + [cylinder(c["head_d"] / 2 + 2.0, -2.0, 40.0, x, y) for x, y in colx])
         piece = grid_web(envk, 2.5, 2.5, (bb.xmin - 1.3, bb.xmax + 1.3), (bb.ymin - 1.3, bb.ymax + 1.3), plain=plain)
         wedge = envk.intersect(ring(P["seam_floor_r"] + 0.25, 70.0, -2.0, 40.0))   # under the 30 deg seam roof: a solid stair (fins alone leave each layer's strip free between them)
-        cring = [envk.intersect(ring(c["head_d"] / 2 + 0.3, c["head_d"] / 2 + 0.8, -2.0, 40.0).translate(V(x, y, 0))) for x, y in colx]   # whole ring fin round each column
+        cring = [envk.intersect(ring(c["head_d"] / 2 + COL_KEEP, c["head_d"] / 2 + COL_KEEP + 0.5, -2.0, 40.0).translate(V(x, y, 0))) for x, y in colx]
+        cring += [envk.intersect(f_) for f_ in cfins]                     # whole ring fins where a layer of the skin begins (C-top-1 ledges, slicer line)   # whole ring fin round each column
         piece = fuse_all(piece, [wedge, envk.intersect(ring(r_in, r_in + 0.5, -2.0, 40.0))] + [x for x in cring if x.Volume() > 0.01])   # a whole ring fin under the opening's edge (no free edge)
         edges = []
         for s_ in (-1, 1):                                               # an edge fin along each cut, just inside it, so the cut is no corridor
@@ -457,6 +484,14 @@ def part_top():
         grip = box(30.0, 45.0, -0.6, 0.6, 0.0, 3.0).rotate(O, Z, a0 + 15.0).intersect(envk)
         pc = fuse_all(piece, [x for x in edges if x.Volume() > 0.01] + [grip])
         sups += solids_of(pc)
+    ears = []
+    for a in c["angles"]:
+        x, y = polar_xy(c["r"], a)
+        from r4_checks_joint import probe_r
+        iv = probe_r(pb, 0.5 * LAYER, a, c["r"], c["r"] + 6.0)           # the column's outside at the first layer
+        r_co = iv[0][1] - c["r"]
+        ears.append(ring(r_co + 0.02, EAR_R, 0.0, LAYER).translate(V(x, y, 0)))   # 0.02 off the column: a closed mesh of its own; the slicer's closing radius joins the two
+    sups += ears
     # pilasters: a small comb under each (their undersides are the hat's stop: fins 1.5 pitch)
     angs, dl, (pr0, pr1), (pz0, pz1), _ = P["pilasters"]
     for a in angs:
@@ -469,10 +504,10 @@ def part_top():
                            "lip (r 55.9-59.0) is filled; M3 insert holes dia 4.1 x 5.8 with lead-ins; neck blocks solid to the trench floor; three PLA "
                            "crush ribs (0.15) and a key with a 45 deg underside in the opening; pilasters raised to z 30.3 as the hard stop where "
                            "the sponge pads were (pads left out).",
-                   remove="Lift the part off the bed, turn it over, and lift each of the twelve web sectors out by its grip bar (flat pliers); "
-                          "then the four small combs under the pilasters.",
+                   remove="Lift the part off the bed, turn it over, cut the four thin bed ears off the column ends with a knife (keep the blade flat on "
+                          "the column end), then lift each of the twelve web sectors out by its grip bar (flat pliers), then the four small combs under the pilasters.",
                    fasteners=[("BP-70 94459A130 M3 heat-set insert (BUILD.md 5g)", 8, "4 in the column ends, 4 in the neck top, flush")],
-                   notes="Held on the bed by the four column ends (small: clean bed, glue stick); the web stands on the bed beside them. "
+                   notes="Held on the bed by the four column ends and their one-layer ears (dia 16); clean bed, glue stick; the web stands on the bed beside them. "
                          "Set the eight inserts with the soldering iron, flush, after the web is out.")
 
 
@@ -567,6 +602,7 @@ def checks(by):
     a4, a5 = exit_open(wa), exit_open(wheel)
     R.add("T-W04", "wheel exit open area at r 39.5 between shroud and back plate, printed / r4 (ruling 11)", a5 / a4, "0.95 or more", a5 / a4 >= 0.95, "%.0f / %.0f mm2" % (a5, a4))
     # ---- neck top (head's master face) and inserts
+    c = J["col"]
     nb = top.BoundingBox()
     R.add("T-N01", "drum top highest point z (neck top, head's seat)", nb.zmax, "37.00", abs(nb.zmax - 37.0) < 0.01)
     nr = probe_r(top, 36.0, 60.0, 30.0, 40.0)
@@ -576,12 +612,23 @@ def checks(by):
     R.add("T-N03", "neck insert hole: block material under the hole floor (z 31.2), 1.2 off the hole axis: block underside z", hz[0][0] if hz else -1, "27.60 or lower (solid to the trench floor)", bool(hz) and hz[0][0] <= 27.61)
     ins = probe_r_xy(top, 16.0, 26.5, 34.0)
     R.add("T-N04", "neck insert hole radius at z 34 (rule dia 4.1)", ins, "2.05", abs(ins - 2.05) < 0.02)
-    c = J["col"]
     cx, cy = polar_xy(c["r"], c["angles"][0])
     ci = probe_r_xy(top, cx, cy, 20.0)
     R.add("T-N05", "column insert hole radius at z 20 (rule dia 4.1, depth 5.8 to z 22.8)", ci, "2.05", abs(ci - 2.05) < 0.02)
     zl = [iv for iv in probe_z(top, c["r"] + 1.9, c["angles"][0], 15.0, 30.0)]
     R.add("T-N06", "column: insert hole floor z (1.9 off the axis, outside the dia 3.4 tip room)", zl[0][0] if zl else -1, "22.80", bool(zl) and abs(zl[0][0] - 22.8) < 0.02)
+    lead_r = probe_r_xy(top, 16.0, 26.5, 36.95)
+    R.add("T-N07", "neck insert hole lead-in radius 0.05 under the neck top (0.5 x 45: r4 hole r 2.00 at the face; head package adapts, it only widens)", lead_r, "2.50", abs(lead_r - 2.50) < 0.03)
+    # ---- bed hold (ruling 55) and pilasters against the board's parts (C-top-5)
+    a_col = top.intersect(box(-70, 70, -70, 70, TOP_BED, TOP_BED + LAYER)).Volume() / LAYER
+    civ = probe_r(top, TOP_BED + 0.1, c["angles"][0], c["r"], c["r"] + 6.0)
+    r_co = (civ[0][1] - c["r"]) if civ else -1.0
+    a_ear = len(c["angles"]) * math.pi * (EAR_R ** 2 - r_co ** 2)
+    R.add("T-B01", "drum top's own first layer: four column ends %.0f mm2 + four ears dia %.0f round columns r %.2f (%.0f mm2)" % (a_col, 2 * EAR_R, r_co, a_ear), a_col + a_ear,
+          "600 mm2 or more (ruling 55)", a_col + a_ear >= 600.0, "mm2")
+    bl = board.intersect(cylinder(PIL_R0 - 0.05, 28.0, POST_TOP - 0.02))
+    dpl = min_distance(bl, top) if bl.Volume() > 0 else -1.0
+    R.add("T-F09", "fan board's underside parts (below z 30.5, inside r 24.45) to the drum top (raised pilasters' inner face r %.1f): least distance" % PIL_R0, dpl, "0.30 or more (bought part)", dpl >= 0.29)
     # ---- PLA stress and strain (estimates marked)
     rho, om_ = 1240.0, 8000 * 2 * math.pi / 60.0
     hoop = rho * om_ ** 2 * (w["r"] / 1000.0) ** 2 / 1e6
