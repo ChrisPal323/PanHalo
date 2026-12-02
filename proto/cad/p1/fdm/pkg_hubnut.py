@@ -1,8 +1,10 @@
 """Printed test version, package "hubnut": M-H01 hub and M-H02 clamp nut in PLA (FDM), from the r4 model.
 
-    python3 fdm/pkg_hubnut.py                       both parts, slicer on, check rows appended to fdm/out/hubnut_report.txt
-    python3 fdm/pkg_hubnut.py --only M-H01 --fast   one part, slicer off (seconds)
-    python3 fdm/pkg_hubnut.py --nochecks            skip the check rows (fits, thread path, bayonet path, PLA stress)
+    python3 fdm/pkg_hubnut.py                       both parts, slicer on, fast check rows appended to fdm/out/hubnut_report.txt
+    python3 fdm/pkg_hubnut.py --thread              second command (ruling 38): the thread rows on the last run's BREPs (~30 min)
+    python3 fdm/pkg_hubnut.py --checksonly          the fast check rows alone on the last run's BREPs
+    python3 fdm/pkg_hubnut.py --only M-H01 --fast   one part, slicer off
+    python3 fdm/pkg_hubnut.py --nochecks            skip the check rows;  --reuse: bodies from the last BREPs (support work only)
 
 The r4 builders (lid_hub_nut.build_hub, build_nut) give the parts; this module replaces the M87.6 x 1.5 thread by the printed
 thread of definition 2.6, redraws the bayonet for PLA, the key posts, the lock lump, and adds the designed supports.
@@ -189,10 +191,13 @@ def build_hub():
 
 
 def support_pieces(plate, fins, bounds, tabs, z_bed, clear=(), extra=(), notch_extra=()):
-    """A designed support in pieces (rulings 20, 21). plate: (r0, r1, thickness); fins: [(solid, rc, w, top_lid_z)] (rings or
-    arcs about the axis, top already on the grid); bounds: angles (deg) where the support is parted (0.4 wide gaps); tabs:
-    [(angle, r0, r1)] one grip tab per piece; clear: cutters (spokes, posts) kept 0.3 clear. Every fin top is toothed: notches
-    1.5 long and 0.4 deep every 2.5 along the fin (teeth about 1.0 long, 40 % of the fin touches)."""
+    """A designed support in pieces (rulings 20, 21). plate: (r0, r1, thickness); fins: [(solid, rc, w, top_lid_z[, (a, w_deg)])]
+    rings or arcs about the axis under LEVEL faces, top on the grid: toothed, notches 1.5 long and 0.4 deep every 2.5 along the fin
+    (teeth about 1.0 long, 40 % of the fin touches), staggered between neighbours, a full tooth at arc ends and beside each gap;
+    extra: fins under SLOPED faces and other solids, not toothed (a toothed fin under the 16 to 17 deg clamp cone and spring groove
+    left bands of the face hanging: printcheck 375 to 721 slope faults; under a sloped face the fin's flat top meets the face only
+    along its low edge, one empty layer under it); bounds: angles (deg) where the support is parted (0.4 wide gaps); tabs:
+    [(angle, r0, r1)] one grip tab per piece; clear: cutters (spokes, posts) kept 0.3 clear."""
     r0, r1, t = plate
     gap = 0.4                                                                 # pieces 0.4 apart: printcheck's 0.25 reach covers the strip
     solids, n_notch = [], 0
@@ -258,7 +263,8 @@ def support_pieces(plate, fins, bounds, tabs, z_bed, clear=(), extra=(), notch_e
 def hub_supports(z_bed):
     """Designed support of the hub (lid frame), in three pieces (one per block, parted at 30 / 150 / 270 deg), each with a tab:
     base plate r 44.6..59.2 0.6 thick; rings 0.5 thick at 1.0 pitch under the flange (its underside is the clamp face: 1.5 pitch
-    or closer); under each lug three arcs 0.5 thick (1.4 / 1.2 pitch) with end fins; toothed tops on the 0.2 grid."""
+    or closer); under each lug three arcs 0.5 thick (1.4 / 1.2 pitch) with end fins; tops on the 0.2 grid, toothed under level
+    faces (lug undersides, the flat ring z 1.5)."""
     fins, rows = [], []
     plain = []                                                             # fins under a sloped face: no teeth (see support_pieces)
     for k in range(7):                                                     # r 45.35 .. 53.45, pitch 1.35
@@ -321,7 +327,8 @@ NUT = dict(
     thr=(-7.0, -0.6),                  # nut thread zone as r4 (roof flat to the collar top)
     root_cap=44.15,                    # the nut's thread root cut flat at r 44.15 (gap 0.50 would put it at 44.30): collar wall 0.85 (ruling 34),
                                        # hub crest to nut root 0.35 in radius (0.05 left with both parts 0.15 fat)
-    lead=0.85,                         # countersinks: 45 deg from the root r 44.15 at both faces to the crest r 43.30, 0.85 from the face
+    lead=0.8,                          # countersinks (ruling 33): 45 deg from r 44.10 at both faces to the crest r 43.30, 0.8 from the face
+                                       # (a cone from the root r 44.15 met the root cylinder on the face edge: open mesh)
     post_d=5.0, post_r=P["nut_posts"][2], post_a=[P["nut_posts"][3] + 60.0 * i + ROT for i in range(6)],
     post_skin=0.6,                     # the posts end 0.6 under the nut's top cone (C-hubnut-1: they broke through the clamp face)
     spoke_a=[a + ROT for a in P["nut_spokes"][0]], lump_d=P["nut_lumps"][0], lump_r=42.1, lock_hole=(2.7, -8.0),
@@ -389,12 +396,13 @@ def build_nut():
     cuts = [("below the bed face", box(-70, 70, -70, 70, zb - 5.0, zb))]
     for k in range(3):
         cuts += [("slot %d" % k, c) for c in slot_cutters(k)]
-    # thread: the r4 bore zone is cut back to r 44.5 and the printed internal thread ring (crest r 43.15 out to r 44.8) is FUSED in;
+    # thread: the r4 bore zone is cut back to r 44.75 and the printed internal thread ring (crest r 43.30 out to r 44.75) is FUSED in;
     # cutting the thread straight into the r4 nut was skipped silently by OCC (the bore stayed a plain cylinder: found by THR-01)
     z0t, z1t = NUT["thr"]
     tr = thread_ring(MAJOR_D, TH["pitch"], TH["depth"], TH["flat"], z0t, z1t, internal=True, radial_gap=TH["radial_gap"], lead_in=False,
-                     wall=44.8 - (MAJOR_D / 2 + TH["radial_gap"]), root_cap=NUT["root_cap"])
-    nut = nut.cut(cylinder(44.5, z0t - 0.01, z1t + 0.5))
+                     wall=44.75 - (MAJOR_D / 2 + TH["radial_gap"]), root_cap=NUT["root_cap"])   # out to the roof's crease r 44.75 (44.8 left open edges there)
+    nut = nut.cut(cylinder(44.75, z0t - 0.3, z1t + 0.5))                      # to the roof's crease r 44.75 (44.5 left a sliver of the r4 sight
+                                                                              # notch at 40 deg: open mesh) and 0.3 down into the spokes' and lumps' tops
     nut = nut.fuse(tr)
     assert nut.isValid() and len(nut.Solids()) == 1, "nut: thread ring fuse failed"
     cuts += [("countersink %d" % i, c) for i, c in enumerate(thread_cutter(MAJOR_D, TH["pitch"], TH["depth"], TH["flat"], z0t, z1t,
@@ -421,19 +429,20 @@ def build_nut():
 
 
 def nut_underside(r):
-    cs = MAJOR_D / 2 - TH["depth"] + TH["radial_gap"] + NUT["lead"]           # bottom countersink edge r 44.15 at z -7.0
+    cs = MAJOR_D / 2 - TH["depth"] + TH["radial_gap"] + NUT["lead"]           # bottom countersink edge r 44.10 at z -7.0
     return max(NUT["thr"][0] + (cs - r), L.nut_roof(min(r, 62.0)))
 
 
 def nut_supports():
     """Designed support under the nut's roof (lid frame) in six pieces (parted at the three spokes and half way between them),
     each with a grip tab outside the lip (from r 62.4: 0.4 from the lip's edge): base plate r 44.0..62.3 0.6 thick; a ring under
-    the flat r 44.15..44.75 at z -7.0 and rings 0.5 thick at 1.23 pitch up to one empty layer under the roof, on the 0.2 grid;
-    a tube round each post; toothed tops; 0.3 clear in plan of spokes, lumps and posts. Lift the nut straight up off them."""
+    the flat r 44.10..44.75 at z -7.0 and rings 0.5 thick at 1.15 pitch up to one empty layer under the roof, on the 0.2 grid;
+    a tube round each post; tops on the grid, toothed under the level flat at z -7.0; 0.3 clear in plan of spokes, lumps and posts.
+    Lift the nut straight up off them."""
     zb = NUT["z_bed"]
     fins, rows = [], []
     plain = []
-    for rc in [44.45] + [45.6 + 1.23 * k for k in range(14)]:
+    for rc in [44.45] + [45.65 + 1.15 * k for k in range(15)]:             # pitch 1.15 (the 10 deg roof grows 1.12 a layer)
         fs = [nut_underside(rc - 0.25 + 0.5 * i / 5) for i in range(6)]
         top = grid_top(min(fs) - zb) + zb
         f = ring(rc - 0.25, rc + 0.25, zb + 0.3, top)
@@ -446,7 +455,7 @@ def nut_supports():
         face = min(nut_underside(NUT["post_r"] + dr) for dr in (-3.4, -2.8, 2.8, 3.4))
         top = grid_top(face - zb) + zb
         ro = NUT["post_d"] / 2
-        tubes.append(ring(ro + 0.3, ro + 0.8, zb + 0.3, top).translate(V(x, y, 0)))
+        tubes.append(ring(ro + 0.3, ro + 0.8, zb + 0.3, top - 0.2).translate(V(x, y, 0)))   # 0.2 under the rings it crosses (coplanar tops left open edges)
     clear = []
     for a in NUT["spoke_a"]:
         clear.append(rot(box(30.0, 51.0, -1.8, 1.8, zb - 1, 0.0), a))
@@ -546,7 +555,7 @@ def check_rows(hub, nut, info):
     z0, z1 = NUT["thr"]
     full = (z1 - NUT["lead"]) - (z0 + NUT["lead"])                          # the hub is full from -6.3 (lead-in 0.8 from -7.1): the nut's ends decide
     _row(rows, "THR-05", "thread zone overlap nut -7.0..-0.6 in hub -7.1..0.5 (turns of 3.0)", "%.1f mm %.2f t" % (z1 - z0, (z1 - z0) / p), ">= 2 turns (2.6)", (z1 - z0) / p >= 2.0)
-    _row(rows, "THR-06", "of it full form on both: nut countersinks 0.85 at -7.0 and -0.6 (hub full above -6.3)", "%.2f mm %.2f t" % (full, full / p), "info (ruling 33: 1.8)", True)
+    _row(rows, "THR-06", "of it full form on both: nut countersinks 0.8 at -7.0 and -0.6 (hub full above -6.3)", "%.2f mm %.2f t" % (full, full / p), "info (ruling 33: 1.8)", True)
     A = pi * (MAJOR_D - 2 * dep) * full * (fl + 2 * dep * tan(radians(45.0)) * 0.5) / p
     F = 500.0
     tau = F / A

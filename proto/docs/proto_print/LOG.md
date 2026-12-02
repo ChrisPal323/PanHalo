@@ -47,3 +47,5 @@
 - 09:24 P-hubnut correct: start, reading CHECK_hubnut.md and LEAD_NOTES.md
 - 10:39 P-hubnut correct: hub corrected in the model (notch 2.6 + chamfers, post to r 51.1, sleeve end -7.1, lead-in 0.8, supports in 3 toothed pieces on the grid); nut corrected (posts under the cone, gap 0.50 with root at 44.15, countersinks 0.85, dip 0.4, roof -9.6, 6 toothed support pieces); hub printcheck iterating; next: nut run, full run with the slicer
 - 10:57 P-hubnut correct: hub M-H01 corrected, printcheck 0 FAILED (slicer off); next: nut M-H02
+- 11:07 P-drum correct: drum web in 12 sectors + 3 foot pieces, toothed; last run 4 parts ok, drum 1 ledge 0.75 at a pocket seat (tie through the pocket): tie cut short there; next: final run (two commands, ruling 38)
+- 11:20 P-hubnut correct: nut M-H02 corrected, printcheck 0 FAILED (slicer off); next: full run with the slicer and check rows, then the thread rows

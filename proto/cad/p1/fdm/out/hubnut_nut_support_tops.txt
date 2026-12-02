@@ -1,0 +1,16 @@
+44.45 4.80 level
+45.65 4.60 sloped
+46.8 4.40 sloped
+47.95 4.20 sloped
+49.1 4.00 sloped
+50.25 3.80 sloped
+51.4 3.60 sloped
+52.55 3.40 sloped
+53.7 3.20 sloped
+54.85 3.00 sloped
+56.0 2.80 sloped
+57.15 2.60 sloped
+58.3 2.40 sloped
+59.45 2.20 sloped
+60.6 2.00 sloped
+61.75 1.80 sloped
