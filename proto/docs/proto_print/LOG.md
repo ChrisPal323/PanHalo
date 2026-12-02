@@ -159,3 +159,4 @@
 - 22:44 P-drum follow-up: lower drum re-run with the slicer (--only M-FW01 --keep): 5 parts 0 FAILED, 477 min 79.4 g; check rows 53, 0 FAILED; texts of rulings 74/77 in the notes; next: full package run (both commands), hand-over
 - 22:56 P-top follow-up 3: package run as the hand-over says: --nochecks with the slicer 4 parts 0 FAILED (31.5 min, timeout 2700; a first try with 1500 s timed out under load), --checksonly 46 rows 0 FAILED; hand-over updated
 - 22:56 P-top follow-up 3: FINISHED
+- 23:04 P-drum follow-up: FINISHED (full run 5 parts 0 FAILED with the slicer, 53 rows 0 FAILED, supcheck ok: 15 pieces 0.296-0.353; hand-over 'Follow-up of 2 December')

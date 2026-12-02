@@ -3,7 +3,7 @@ M-F04_plunger-plugs          ok      x3    5.2 x   5.2 x   2.2    0.03 cm3  supp
 M-F01_inlet-guard            ok      x1   72.8 x  72.8 x   1.7    1.17 cm3  supports 0 (0.00 cm3)  bed  1878 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   7.8  print 16 min, 1.55 g, slicer support wish 0 mm, longest bridge line 0.0 mm
 M-F02_pilot-sleeve           ok      x1   79.5 x  79.5 x   8.2    3.66 cm3  supports 0 (0.00 cm3)  bed   140 mm2  bridge  0.0  ledge 0.00  on-gap     0 mm2  thin   0.0  fused   0.2  print 20 min, 4.57 g, slicer support wish 0 mm, longest bridge line 0.0 mm
 M-FW01_lower-drum            ok      x1  123.0 x 123.0 x  18.0   36.41 cm3  supports 15 (29.32 cm3)  bed  3877 mm2  bridge  4.6  ledge 0.60  on-gap  4290 mm2  thin 109.5  fused 1020.5  print 477 min, 79.39 g, slicer support wish 7562.8 mm, longest bridge line 14.7 mm
-package drum: 5 parts, 0 FAILED (M-FW01 run now; the others' lines and table rows kept from the last run)
+package drum: 5 parts, 0 FAILED
 
 own check rows (package drum, measured on the solids; r4 hub = master)
 D-COL1     ok     column pocket radius at z 10.8 (measured, 40 deg column)                                     3.500          limit 3.50

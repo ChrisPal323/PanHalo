@@ -131,20 +131,41 @@ not cool).
    by pushing on its flange edge through the inlet (not on the guard).
 
 ## Results of the last run (`python3 fdm/pkg_drum.py`, slicer on)
-Run on 2 December, 11:34 (command 1, slicer on): **package drum: 5 parts, 0 FAILED**; command 2: **own check rows: 53 rows, 0 FAILED**
-(both in `fdm/out/drum_report.txt`).
+Run on 2 December, ending 23:04 (follow-up; command 1, slicer on): **package drum: 5 parts, 0 FAILED**; command 2: **own check rows:
+53 rows, 0 FAILED** (both in `fdm/out/drum_report.txt`). `fdm/supcheck.py fdm/out/stl/M-FW01_lower-drum.stl --brim 5`: ok.
 
 | Part | Size as printed | PLA | Support | Print (slicer) | printcheck / slicer |
 |---|---|---|---|---|---|
-| M-FW01 lower drum | 123.0 x 123.0 x 18.0 | 36.4 cm3 | 29.3 cm3 in 15 pieces (12 sectors 1.3 to 3.4 cm3, 3 foot pieces 0.09 to 0.14 cm3) | 476 min, 79.4 g with the web | worst bridge 4.6, worst ledge 0.60, on-gap 4290 mm2; longest bridge line 14.7 (limit 15) |
+| M-FW01 lower drum | 123.0 x 123.0 x 18.0 | 36.4 cm3 | 29.3 cm3 in 15 pieces (12 sectors 1.3 to 3.4 cm3, 3 foot pieces 0.09 to 0.14 cm3; plan gap to the part 0.296 to 0.353) | 477 min, 79.4 g with the web | worst bridge 4.6, worst ledge 0.60, on-gap 4290 mm2; longest bridge line 14.7 (limit 15) |
 | M-F02 pilot sleeve | 79.5 x 79.5 x 8.2 | 3.7 cm3 | none (brim 5) | 20 min, 4.6 g | ok; slicer support wish 0 |
 | M-F01 inlet guard | 72.8 x 72.8 x 1.7 | 1.2 cm3 | none | 16 min, 1.6 g | ok; slicer support wish 0 |
 | M-F04 plug (x3) | 5.2 x 5.2 x 2.2 | 0.03 cm3 | none | 1 min | ok |
 | M-F05 cap (x4) | 7.0 x 6.7 x 1.4 | 0.03 cm3 | none | under 1 min | ok |
 
 Pictures looked at: `fdm/out/png/M-FW01_lower-drum.png`, `M-FW01_lower-drum_below.png` (the 12 sectors with their tabs, the pocket
-and boss rings), `M-F01_inlet-guard.png`, `M-F02_pilot-sleeve.png`, `M-F05_screw-caps.png`. The foot pieces are hidden in the lug
+and boss rings), `M-F01_inlet-guard.png`, `M-F02_pilot-sleeve.png`, `M-F05_screw-caps.png` (follow-up: the drum's two pictures looked at again; the 0.87 mm
+gap in the pocket ring is too small to see in them). The foot pieces are hidden in the lug
 channels in the picture from below (not drawn separately).
+
+## Follow-up of 2 December (ruling 87 and A-print-4; texts of rulings 74 and 77)
+- Lower drum, support: `supcheck.py` found sector 8 (215-255 deg) 0.146 in plan from the part at r 54.2, 221 deg, print z 2.1 to
+  9.7. Piece and face: the 225 deg column's outer pocket ring r 4.1-4.6 (about the column's axis) passed beside the corner of the
+  foot's stop block (the block is carried down to the foot's underside, print z 2.1); the ring's 24 height rays did not see the
+  2.1 mm2 block corner.
+- Change: rays every 0.5 deg at 0.05 / 0.15 / 0.27 outside every pocket and boss ring; where one finds the part under the ring's
+  top + 0.15, the ring gets a gap through its whole width, 4.5 deg beyond the wall on each side. Found only this one: gap 166.5 to
+  178.0 deg about the 225 deg column (0.87 long at r 4.35; 4.3 mm3 less support). The gap is cut on its own (cut together with the
+  ring's notches in one compound, OCC left the gap out: tried, the plan gap stayed 0.146).
+- supcheck on the drum's STL (`--brim 5`): ok; piece 0 now 0.296; all 15 pieces 0.296 to 0.353 in plan; 0.0 mm2 of part on any
+  piece; 0.0 mm2 of any foot on the part; longest untied single-line wall 11.8 (limit 40); bed hold 373 mm2 with brim 5.
+- printcheck: worst bridge 4.6, worst ledge 0.60, on-gap 4290 mm2 as before; no ledge or bridge row within 1.5 mm of the gap
+  (nearest at print z 10.0: ledge 0.30 and bridge 0.65, 2.6 mm away, as before the change: not compared row by row with the old
+  STL, which is not in git).
+- `--keep` (with `--only`): the other parts' table rows and report lines are kept from the last run (as the cart and top packages).
+- Texts (parts' notes and assembly lines 4 to 8): column screws "until the head sits and the screw stops turning easily, then stop",
+  next day "until its head sits again, then stop" (ruling 74); plungers: BUILD.md 61 turned in only until the knock is gone, then
+  stop (no "turns hard", no part-turn); a loose plug may be left out; "lift by the head gently" names the drum's three feet and the
+  hub's lugs (ruling 77).
 
 ## Not checked / open for the lead
 1. **Air beside and above the sleeve (ruling 30, C-drum-6): for the lead to rule.** The guard is within 5 % (98.8 %). For the space
@@ -170,6 +191,10 @@ channels in the picture from below (not drawn separately).
    over weeks is not checked: the assembly text has the next-day check.
 7. The shelves and the foot's first 4 deg have no support piece: the deck spans 2.9 there (from the fin r 55.85 to the wall) over
    5 to 11 deg; its sag (est. up to 0.3) leaves 1.7 or more over the lug tops.
+8. **Plunger setting (follow-up of 2 December): for the lead to confirm.** BUILD.md 61 turns the plunger in "until the knock is
+   gone and it turns hard; then back one eighth of a turn". In PLA I wrote "until the knock is gone, then stop" (ruling 74: no
+   turning on to "hard" in a printed thread). That sets each plunger at the first knock-free height, a little less preload than
+   BUILD.md's (not measured); see item 2 for the travel left.
 
 ## Findings of CHECK_drum.md -> what was done
 | Finding | Severity | What was done | Proof |
