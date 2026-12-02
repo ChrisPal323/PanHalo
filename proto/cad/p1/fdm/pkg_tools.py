@@ -116,10 +116,10 @@ def wall_round(shape, x, y, r, z0, z1, R_out=60.0):
 
 
 # ================================================================================================ M-X10 practice block
-BLK = dict(size=(52.0, 20.0, 10.0), x0=-20.0, R=1.5,
+BLK = dict(size=(62.0, 20.0, 10.0), x0=-20.0, R=1.5,
            ins_m3=[(-14.0, 4.5), (-5.0, 4.5)], ins_m2=[(4.0, 4.5), (12.5, 4.5)],
            self_m3=(-12.0, -4.5), self_m2=(-2.0, -4.5), plunger=(9.0, -4.5),
-           rim=(24.0, 0.0))
+           rim=[(24.0, 0.0), (34.0, 0.0)])                                     # two rim boss copies (ruling 44)
 # [C-tools-5] a copy of one rim boss (pkg_rim: M-D05 top ring boss, M-D02 seat ring countersink), measured on pkg_rim's numbers:
 # the block's top face stands for the seat ring's countersink mouth (z -71.0 in the lid); r4 90 deg countersink dia 6.8 down to the
 # dia 3.5 pass; boss end 2.60 under the mouth (-68.40); dia 2.8 hole (ruling 7) with 0.4 x 45 lead-in, 6.60 deep from the boss end
@@ -152,7 +152,8 @@ def build_block():
     cuts += [hole(*BLK["self_m3"], RULES["hole_M3_form"], 0.0, H_, bed=CH, top=0.3),
              hole(*BLK["self_m2"], RULES["hole_M2_form"], 0.0, H_, bed=CH, top=0.3),
              hole(*BLK["plunger"], RULES["hole_M4_form"], 0.0, H_, bed=CH, top=0.3)]
-    cuts += rim_boss_cutters(*BLK["rim"], H_)
+    for x, y in BLK["rim"]:
+        cuts += rim_boss_cutters(x, y, H_)
     b = cut_all(blk, cuts)
     assert b.isValid() and len(b.Solids()) == 1
     return b
@@ -162,18 +163,18 @@ def block_part():
     b = build_block()
     pb, ops = place(b, [])
     return FdmPart("M-X10", "practice-block", 1, b, pb, ops, replaces=["M-X10"],
-                   differs="PLA instead of MJF nylon; 52 x 20 x 10 (r4 20 x 15 x 10) to hold the printed version's holes: two M3 and two M2 insert holes "
+                   differs="PLA instead of MJF nylon; 62 x 20 x 10 (r4 20 x 15 x 10) to hold the printed version's holes: two M3 and two M2 insert holes "
                            "of definition 2.6 (dia 4.1 x 5.8, dia 3.3 x 4.0, 0.5 x 45 lead-in), one M3 (dia 2.7) and one M2 (dia 1.75) self-cut hole and "
-                           "one dia 3.6 hole for the M4 ball plunger, all through 10; and one copy of a rim boss (the rim's 12 screws): 90 deg countersink "
+                           "one dia 3.6 hole for the M4 ball plunger, all through 10; and two copies of a rim boss (the rim's 12 screws): 90 deg countersink "
                            "dia 6.8 and dia 3.5 pass as in the seat ring, then a dia 2.8 blind hole 6.6 deep with a 1.15 wall as in the top ring's bosses.",
                    fasteners=[("94459A130 (BUILD 5g)", 2, "M3 inserts, practice"), ("94459A120 (BUILD 5h)", 2, "M2 inserts, practice"),
                               ("91292A112 (BUILD 5c)", 1, "M3 x 8 cuts its thread in the dia 2.7 hole, practice"),
                               ("92125A052 (BUILD 5f)", 1, "M2 x 6 cuts its thread in the dia 1.75 hole, practice"),
                               ("85015A46 (BUILD 5i)", 1, "ball plunger cuts its thread in the dia 3.6 hole, then out again"),
-                              ("92125A128 (BUILD 5a)", 1, "M3 x 8 flat head cuts its thread in the rim boss copy, practice (the pack of 100 has spares)")],
+                              ("92125A128 (BUILD 5a)", 2, "M3 x 8 flat head cuts its thread in each rim boss copy, practice (the pack of 100 has spares)")],
                    notes="Holes seen from the top, the long side towards you: back row (left to right) M3 insert, M3 insert, M2 insert, M2 insert; "
-                         "front row: M3 self-cut (dia 2.7), M2 self-cut (dia 1.75), ball plunger (dia 3.6); at the right end, in the middle, the rim "
-                         "boss copy (the countersunk hole).")
+                         "front row: M3 self-cut (dia 2.7), M2 self-cut (dia 1.75), ball plunger (dia 3.6); at the right end, in the middle, the two rim "
+                         "boss copies (the countersunk holes).")
 
 
 def block_rows(b):
@@ -196,24 +197,25 @@ def block_rows(b):
              ("%.1f" % dep) if insert else ">= %.1f" % dep, ok_h)
         w = wall_round(b, x, y, r, 0.5, H_ - 1.0)
         _row(rows, id_ + "w", "%s at (%.1f, %.1f): thinnest wall round it in plan" % (nm, x, y), w, ">= %.2f" % wmin, w >= wmin - 1e-3)
-    # [C-tools-5] the rim boss copy
-    x, y = BLK["rim"]
+    # [C-tools-5, ruling 44] the two rim boss copies
     R_ = RIMB
     zb = H_ - R_["boss_dz"]
-    r = probe_radius(b, x, y, zb - R_["lead"] - 2.0)
-    fl = probe_floor(b, x, y, zb)
-    depth = zb - fl if fl is not None else None
-    _row(rows, "BLK-06d", "rim boss copy at (%.1f, %.1f): hole diameter measured 2.0 under the lead-in (ruling 7, pkg_rim HOLE_FORM: 2.80)" % (x, y), 2 * r, "2.80 +-0.02", abs(2 * r - 2.8) <= 0.02)
-    _row(rows, "BLK-06h", "rim boss copy: blind depth from the boss end (z %.2f, 2.60 under the top face as -68.40 under -71.0; rim -68.40 to -61.80)" % zb,
-         depth if depth is not None else "through", "6.60 +-0.02", depth is not None and abs(depth - 6.6) <= 0.02)
-    w = wall_round(b, x, y, r, 1.0, zb - R_["moat_w"] - 0.2)
-    _row(rows, "BLK-06w", "rim boss copy: wall round the hole from z 1.0 to %.1f (the rim's boss: 1.15, RIM-P15)" % (zb - R_["moat_w"] - 0.2), w, "1.15 +-0.02", abs(w - 1.15) <= 0.02)
-    dp = span(b, x, y, zb + 0.5, "x", L=6.0)
-    _row(rows, "BLK-06p", "rim boss copy: pass 0.5 above the boss end, measured across in a section (seat ring: dia 3.50)", dp, "3.50 +-0.02", abs(dp - 3.5) <= 0.02)
-    tip = H_ - 0.20 - 8.0                                                       # head's flat top 0.20 under the mouth (lid_rim Z_HEAD_TOP), M3 x 8
-    eng = (zb - R_["lead"]) - tip
-    _row(rows, "BLK-06e", "M3 x 8 flat head seated: engaged length (rim RIM-P16 5.18) / tip above the floor (rim RIM-P17 1.02)", "%.2f / %.2f" % (eng, tip - (fl or 0.0)),
-         "5.18 / 1.02 +-0.05", abs(eng - 5.18) <= 0.05 and abs(tip - (fl or 0.0) - 1.02) <= 0.05)
+    for k, (x, y) in enumerate(BLK["rim"]):
+        r = probe_radius(b, x, y, zb - R_["lead"] - 2.0)
+        fl = probe_floor(b, x, y, zb)
+        depth = zb - fl if fl is not None else None
+        n = "BLK-%02d" % (6 + k)
+        _row(rows, n + "d", "rim boss copy at (%.1f, %.1f): hole diameter measured 2.0 under the lead-in (ruling 7, pkg_rim HOLE_FORM: 2.80)" % (x, y), 2 * r, "2.80 +-0.02", abs(2 * r - 2.8) <= 0.02)
+        _row(rows, n + "h", "rim boss copy: blind depth from the boss end (z %.2f, 2.60 under the top face as -68.40 under -71.0; rim -68.40 to -61.80)" % zb,
+             depth if depth is not None else "through", "6.60 +-0.02", depth is not None and abs(depth - 6.6) <= 0.02)
+        w = wall_round(b, x, y, r, 1.0, zb - R_["moat_w"] - 0.2)
+        _row(rows, n + "w", "rim boss copy: wall round the hole from z 1.0 to %.1f (the rim's boss: 1.15, RIM-P15)" % (zb - R_["moat_w"] - 0.2), w, "1.15 +-0.02", abs(w - 1.15) <= 0.02)
+        dp = span(b, x, y, zb + 0.5, "x", L=4.0)
+        _row(rows, n + "p", "rim boss copy: pass 0.5 above the boss end, measured across in a section (seat ring: dia 3.50)", dp, "3.50 +-0.02", abs(dp - 3.5) <= 0.02)
+        tip = H_ - 0.20 - 8.0                                                   # head's flat top 0.20 under the mouth (lid_rim Z_HEAD_TOP), M3 x 8
+        eng = (zb - R_["lead"]) - tip
+        _row(rows, n + "e", "M3 x 8 flat head seated: engaged length (rim RIM-P16 5.18) / tip above the floor (rim RIM-P17 1.02)", "%.2f / %.2f" % (eng, tip - (fl or 0.0)),
+             "5.18 / 1.02 +-0.05", abs(eng - 5.18) <= 0.05 and abs(tip - (fl or 0.0) - 1.02) <= 0.05)
     return rows
 
 
@@ -225,7 +227,7 @@ def block_rows(b):
 # a screw pass under each insert hole so that no test screw bottoms (C-tools-6).
 FT = dict(major=30.0, z_thr=(1.2, 9.6), bore_r=8.0, bore_low=11.0, pin=(10.0, 4.5), flange_af=38.0, flange_t=1.2,
           ring_z0=1.4, ring_h=6.4, ring_r=18.0, root_cap=30.0 / 2 + 0.35, lead=0.8,
-          lug=(17.5, 31.0, 10.0, 3.0),                      # tab on the ring: r 17.5 to 31.0, 10 wide, 3.0 thick (the hub's lug); ring wall 2.5 (was 4.0)
+          lug=(16.5, 31.0, 10.0, 3.0),                      # tab on the ring: r 16.5 (in the wall) to 31.0, 10 wide, 3.0 thick (the hub's lug); ring wall 2.5 (was 4.0)
           plate_t=1.2, plate_box=(-13.0, 40.5, -28.5, 13.0), holes=[(20.4, (0.0, 0.0)), (20.6, (28.0, 0.0))], hole_boss=(2.4, 4.0),
           ins_pass={"ins_m3": 3.5, "ins_m2": 2.5},
           row_y=-21.0, ins_m3=(-6.0, 8.0, 6.4), ins_m2=(4.5, 7.0, 5.0), self_m3=(14.0, 6.8, 6.0), self_m2=(22.5, 5.6, 5.0),
@@ -342,16 +344,19 @@ def ft_parts():
     pb, ops = place(bolt, [])
     out.append(FdmPart("M-X20a", "fit-test-bolt", 1, bolt, pb, ops, replaces=[],
                        differs="New test piece (no r4 part): a hollow bolt with 2.8 turns of the printed hub thread's profile at major dia 30 (pitch 3.0, depth "
-                               "1.0, 45 deg flanks, flats 0.5, 0.8 lead-in at the top) on a hexagon flange, with a dia 20.0 pin on top for the plate's two holes.",
-                       notes="Print M-X20a, b and c first, on one plate, before any other part (about 30 min, est.)."))
+                               "1.0, 45 deg flanks, flats 0.5, 0.8 lead-in at the top) on a hexagon flange 1.2 thick, with a dia 20.0 pin 4.5 long on top for the "
+                               "plate's two holes.",
+                       notes="Print M-X20a, b and c first, the three together on one plate, before any other part: about 1 h 05 min for the three "
+                             "(slicecheck of the three on one plate: 63 min)."))
     pb, ops = place(rng, [])
     out.append(FdmPart("M-X20b", "fit-test-ring", 1, rng, pb, ops, replaces=[],
                        differs="New test piece: a ring with 2.13 turns of the printed nut thread (the bolt's thread moved 0.50 out in radius, root cut flat "
-                               "0.35 over the bolt's crest, 0.8 countersinks at both faces) and a lug 3.0 thick like the hub's lugs."))
+                               "0.35 over the bolt's crest, 0.8 countersinks at both faces), wall 2.5, and a lug 3.0 thick like the hub's lugs (R1.0 at its root)."))
     pb, ops = place(plate, [])
     out.append(FdmPart("M-X20c", "fit-test-plate", 1, plate, pb, ops, replaces=[],
                        differs="New test piece: plate with a dia 20.4 hole (locating class) and a dia 20.6 hole (free class) for the bolt's pin, one M3 and one "
-                               "M2 insert hole, one M3 and one M2 self-cut hole, and a slot 3.6 wide for the ring's 3.0 lug (free class).",
+                               "M2 insert hole (each with a screw pass under it), one M3 and one M2 self-cut hole, and a slot 3.6 wide for the ring's 3.0 lug (free class); "
+                               "plate 1.2 thick, bosses as low as their holes allow.",
                        fasteners=[("94459A130 (BUILD 5g)", 1, "M3 insert, test"), ("94459A120 (BUILD 5h)", 1, "M2 insert, test"),
                                   ("92095A177 (BUILD 5d)", 1, "M3 x 5 button head into the M3 insert, test (a dia 3.5 pass under the insert: it cannot bottom)"),
                                   ("91292A112 (BUILD 5c)", 1, "M3 x 8 into the dia 2.7 hole, test"), ("92125A052 (BUILD 5f)", 1, "M2 x 6 into the dia 1.75 hole, test")]))

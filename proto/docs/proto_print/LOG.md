@@ -74,3 +74,4 @@
 - 13:11 P-tools correct: M-X10 practice block gets a rim boss copy (C-tools-5: csk 6.8, pass 3.5, dia 2.8 x 6.6 blind, wall 1.15), printcheck ok, rows BLK-06 ok; next: spanner R1.0 corners and r 70 ring
 - 13:14 P-tools correct: M-X06a spanner R1.0 notch corners, ring r 70, 6.8 thick (ruling 43, table 0.49 clear), rows at 5 N m 0 FAILED; next: key holes 5.6, fit test shorter
 - 13:16 P-tools correct: M-X06b key holes dia 5.6 (0.30 to posts), ring to r 62.2 (wall 1.12 at face), rows at 5 N m, post-end and pressed-home rows; next: fit test shorter print
+- 13:37 P-tools correct: M-X20 fit test cut to 63 min on one plate (was 89; flange 1.2, bore r 11, pin 4.5, ring wall 2.5, plate 1.2, low bosses), pass under insert holes, lug root R1.0 now real (FIT-14); M-X10 two rim boss copies (ruling 44); next: full run with slicer, hand-over
