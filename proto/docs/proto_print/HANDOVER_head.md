@@ -154,3 +154,8 @@ Pictures looked at: M-G01 (and from below), M-G02 (and from below), M-G03b, M-G0
 | C-head-14 MINOR screw text | Assembly line 3: "until the head sits on its washer, then stop" (ruling 31). |
 | C-head-15 MAJOR rulings 20, 21 | Toothed tops (two short teeth per fin, see the head of this file), feet and tops on the 0.2 grid (foot strips at print 1.6, 10.4, 5.2; brow at 14.2; USB flat at 9.0). |
 | Ruling 28 | `asm` with the three window segments; print note. |
+
+## 9. Follow-up of 2 December (ruling 76; A-pla-5, A-pla-7; texts of rulings 72, 74, 75)
+Work plan, per part:
+- M-G01 base, tongue. Print position as before (underside on the bed). Nothing new hangs: the tongue's bed chamfers are 45 deg, the new 0.6 x 45 chamfer is on its top edge (a top face). Change: the tongue moved 0.15 outward (r 32.45-33.35, still 0.9 thick) for 0.35 preload into the bolt. Functional faces: the tongue's outer face (bears on the bolt), its top chamfer (cams the bolt in), the slit's walls.
+- M-G03 button. Print position as before (top face down). Nothing hangs: the new underside is the print's top face. Change: the disc 0.8 thick (z 53.8-54.6) inside r 11.0; the rim band r 11.2-11.9 stays at z 54.0. Functional faces: the top (pressed), the 45 deg cone (seats in the cap), the nub (on the switch), the rim's underside (over the keeper's lip).

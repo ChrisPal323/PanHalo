@@ -138,3 +138,6 @@
 - 21:40 P-head follow-up: started; reading ruling 76, A-pla-5/7, hand-over
 - 21:40 P-tools follow-up: started, reading ruling 78/74, A-fit-1, hand-over; next: rib hole on M-X20c
 - 21:40 A-print audit: FINISHED
+- 21:43 P-rim follow-up: started; reading rulings 81, 86, 74 and the rim hand-over
+- 21:43 P-cart follow-up 2: start; reading rulings 82-84, then frame, cap, basket
+- 21:47 P-head follow-up: base tongue moved out 0.15 (preload 0.35 measured, 0.22 N at rest, 0.797 % pushed at +0.15); printcheck ok; next the button

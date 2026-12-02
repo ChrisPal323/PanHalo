@@ -125,7 +125,10 @@ def part_tray():
 
 # =========================================================================================== M-G01 head base (+ M-S02 absorbed)
 Z_BED_BASE = PH.R["z_under"]                     # 37.0: the base's underside on the neck top = its bed face (the foot is raised to it)
-TONGUE = dict(r0=32.3, r1=33.2, z0=37.0, z1=49.5, L=25.0, slit_in=29.5, slit_out=33.7, R=0.8, ch=0.3, ch_out=0.5, root_deg=2.0)   # 0.9 thick, 25 long; outer face r 33.2: 0.2 into the bolt as printed
+TONGUE = dict(r0=32.45, r1=33.35, z0=37.0, z1=49.5, L=25.0, slit_in=29.5, slit_out=33.7, R=0.8, ch=0.3, ch_in=0.15, ch_out=0.65, ch_top=0.6, root_deg=2.0)
+# 0.9 thick, 25 long; outer face r 33.35: 0.35 into the bolt's flat inner face (x -33.0) as printed (ruling 76; was r 33.2, 0.2). Bed
+# chamfers 0.15 inside / 0.65 outside so that its bottom stays the line r 32.6-32.7 at z 37.0 as before (0.21 square to the neck's
+# trench edge r 33.0); a 0.6 x 45 chamfer on its top outer edge so that the bolt, put in from above, cams it inward (ch: the slit's edges)
 BLOCK_DEG = (28.8, 33.3)                         # the step outside the rim wall (r 37.40-38.20) whose top was z 38.98 (C-head-11), measured 28.7-33.1 deg
 BOSS_TOP = 40.8                                  # floor bosses raised 0.8 (the r4 silicone washers): the M3 x 8 screws keep the r4 engagement
 
@@ -155,15 +158,17 @@ def _guide_no_tongue():
 
 
 def tongue():
-    """Spring tongue: an upright PLA plate 1.2 thick (radial) x 12.5 tall, 24 long round the axis, standing on the bed in a slit through
+    """Spring tongue: an upright PLA plate 0.9 thick (radial) x 12.5 tall, 25 long round the axis, standing on the bed in a slit through
     the floor; it bends in the plane of the layers. Rooted in a block that joins the floor and the rim wall."""
     a_free, a_root = tongue_angles()
     T = TONGUE
     arm = PH.sec(T["r0"], T["r1"], T["z0"], T["z1"], a_free, a_root)
-    c = T["ch"]                                                                    # 0.4 x 45 on both bed edges (first-layer squash; it cannot catch on the neck top's r 33.0 edge)
+    c = T["ch_in"]                                                                 # 0.15 x 45 inside: the bottom starts at r 32.6 (first-layer squash)
     arm = arm.cut(PH.rev([(T["r0"] - 0.1, T["z0"] - 0.1), (T["r0"] + c + 0.1, T["z0"] - 0.1), (T["r0"] - 0.1, T["z0"] + c + 0.1)], a_free - 1.0, a_root + 0.3))
-    co = T["ch_out"]                                                               # 0.5 outside: at the neck's trench edge r 33.0 the tongue is 0.2 off it square to the face (ruling 25)
+    co = T["ch_out"]                                                               # 0.65 outside: at the neck's trench edge r 33.0 the tongue is 0.2 off it square to the face (ruling 25)
     arm = arm.cut(PH.rev([(T["r1"] + 0.1, T["z0"] - 0.1), (T["r1"] - co - 0.1, T["z0"] - 0.1), (T["r1"] + 0.1, T["z0"] + co + 0.1)], a_free - 1.0, a_root + 0.3))
+    ct = T["ch_top"]                                                               # 0.6 x 45 on the top outer edge: the bolt's bottom edge lands on it and pushes the tongue in
+    arm = arm.cut(PH.rev([(T["r1"] + 0.1, T["z1"] + 0.1), (T["r1"] - ct - 0.1, T["z1"] + 0.1), (T["r1"] + 0.1, T["z1"] - ct - 0.1)], a_free - 1.0, a_root + 0.3))
     root = PH.sec(T["r0"] - 1.2, R["base_rim_r_pad"] - 0.2, T["z0"], T["z1"], a_root - 0.01, a_root + T["root_deg"])
     Rf = T["R"]                                                                    # R0.8 (ruling 25) in both inside corners where the tongue meets its root (rule 2.3)
     for r_, sgn in ((T["r1"], 1.0), (T["r0"], -1.0)):
@@ -572,25 +577,70 @@ def _neighbours():
     return comps, pcb, pack
 
 
+def tongue_measure():
+    """The tongue's beam numbers measured on the solids (ruling 76): the section at the middle of its length (thickness at z 45, height,
+    second moment of the real section with its chamfers, from the section's outline), the root face and free end angles (from the arm's
+    vertices), and the preload: how deep the arm stands into the bolt's flat inner face on the bolt's centre line, as printed."""
+    from shapely.geometry import Polygon as SP
+    arm, _ = tongue()
+    bolt = PH.build_bolt()
+    angs = [degrees(atan2(v.Y, v.X)) % 360.0 for v in arm.Vertices()]
+    a_free, a_root = min(angs), max(angs)
+    am = 0.5 * (a_free + a_root)
+    sec_ = cq.Workplane(obj=arm.rotate(O, Z, -am).rotate(O, V(1, 0, 0), -90.0)).section(0.0).val()    # the plane through the axis at the arc's middle
+    pts = [(v.X, v.Y) for v in sec_.Vertices()]
+    ctr = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+    pts.sort(key=lambda p: atan2(p[1] - ctr[1], p[0] - ctr[0]))
+    poly = SP(pts)
+    cx = poly.centroid.x
+    I = 0.0                                                            # second moment about the section's upright centroid axis (bending in the layers' plane)
+    xy = list(poly.exterior.coords)
+    for (x0, y0), (x1, y1) in zip(xy[:-1], xy[1:]):
+        x0 -= cx
+        x1 -= cx
+        cr = x0 * y1 - x1 * y0
+        I += cr * (x0 * x0 + x0 * x1 + x1 * x1) / 12.0
+    I = abs(I)
+    xs = [p[0] for p in pts]
+    mid = arm.intersect(PH.sec(30.0, 35.0, 44.9, 45.1, am - 0.5, am + 0.5))
+    rs = [hypot(v.X, v.Y) for v in mid.Vertices()]
+    t = max(rs) - min(rs)
+    hgt = max(p[1] for p in pts) - min(p[1] for p in pts)
+    rm = 0.5 * (max(rs) + min(rs))
+    face_x = max(v.X for v in bolt.Vertices() if v.Z > 45.0)          # the bolt's flat inner face (x -33.0 above its lower step)
+    ov = arm.intersect(bolt)
+    pre = face_x - arm.intersect(box(-35.0, -32.0, -0.05, 0.05, 44.0, 46.0)).BoundingBox().xmin
+    return dict(t=t, hgt=hgt, I=I, area=poly.area, rm=rm, a_free=a_free, a_root=a_root, pre=pre, ov=ov.Volume(), width=max(xs) - min(xs))
+
+
 def tongue_rows():
-    """Spring tongue: a cantilever fixed at its root (R1.0 fillets), straight beam of the arc length (est.). The bolt's flat inner end
-    can bear at its root-side edge (C-head-4): the strain row uses that shorter lever, less 0.5 for the fillets (est.)."""
-    a_free, a_root = tongue_angles()
+    """Spring tongue: a cantilever fixed at its root (R0.8 fillets), straight beam of the arc length (est.), with the section, the
+    length and the preload measured on the solids (tongue_measure). Force at the bolt's centre line; the bolt's flat inner end can
+    bear at its root-side edge (C-head-4): the strain uses that shorter lever, less half the fillet (est.). 'Printed 0.15 thicker':
+    the arm 0.15 thicker at nominal deflection (ruling 25's case); 'its bolt side 0.15 fat': also 0.15 more preload (information)."""
     T = TONGUE
-    t, hgt = T["r1"] - T["r0"], T["z1"] - T["z0"]
-    rm = 0.5 * (T["r0"] + T["r1"])
-    Lb = radians(a_root - R["latch_deg"]) * rm                     # root to the bolt's centre line
+    M = tongue_measure()
+    t, I, rm = M["t"], M["I"], M["rm"]
+    Lb = radians(M["a_root"] - R["latch_deg"]) * rm                # root to the bolt's centre line
     Le = Lb - R["bolt"][0] / 2.0 - T["R"] / 2.0                    # root (half the fillet, est.) to the bolt's root-side edge
-    pre, trav = 0.2, R["bolt_travel"]
+    pre, trav = M["pre"], R["bolt_travel"]
     E = RULES["E"]
     eps = lambda d, L_, tt=t: 3.0 * tt * d / (2.0 * L_ ** 2)       # noqa: E731
-    F = lambda d, L_: 3.0 * E * (hgt * t ** 3 / 12.0) * d / L_ ** 3  # noqa: E731
-    row("HD-L01", "tongue 0.9 x 12.5 x 25, R0.8 at the root; lever to the bolt's root-side edge %.1f mm: strain at rest (0.2 preload) / pushed in 1.6 (1.8) / the same printed 0.15 thicker (%%)" % Le,
-        "%.3f / %.3f / %.3f" % (100 * eps(pre, Le), 100 * eps(pre + trav, Le), 100 * eps(pre + trav, Le, t + 0.15)), "0.30 held / 0.80 at +0.15 (ruling 25)",
-        eps(pre, Le) <= RULES["strain_held"] and eps(pre + trav, Le, t + 0.15) <= 0.008)
-    row("HD-L02", "tongue force on the bolt at rest / pushed in, load at the bolt's centre (lever %.1f) (N, est.: E 3300, straight beam; r4 0.3 / 1.5)" % Lb,
-        "%.2f / %.2f" % (F(pre, Lb), F(pre + trav, Lb)), "info (hex key push)", True)
-    gap = (T["r0"] - (pre + trav) * (radians(a_root - a_free) * rm) / Lb) - T["slit_in"]
+    F = lambda d, L_, II=I: 3.0 * E * II * d / L_ ** 3              # noqa: E731
+    I_f = I * ((t + 0.15) / t) ** 3                                # the same section 0.15 thicker (est.)
+    row("HD-L00", "tongue measured on the solid: thickness at z 45 / section height / section area / I in the layers' plane / mean radius / root face and free end (deg) / "
+        "preload into the bolt's flat face on its centre line (mm, mm, mm2, mm4, mm, deg, mm)",
+        "%.3f / %.2f / %.2f / %.3f / %.2f / %.2f, %.2f / %.3f" % (t, M["hgt"], M["area"], I, rm, M["a_root"], M["a_free"], pre), "preload 0.35 (ruling 76)",
+        abs(pre - 0.35) < 0.01)
+    row("HD-L01", "tongue %.2f x %.1f, R0.8 at the root; lever to the bolt's root-side edge %.1f mm: strain at rest / pushed in 1.6 (%.2f) / the same printed 0.15 thicker / "
+        "pushed with its bolt side 0.15 fat (%.2f, info) (%%)" % (t, M["hgt"], Le, pre + trav, pre + trav + 0.15),
+        "%.3f / %.3f / %.3f / %.3f" % (100 * eps(pre, Le), 100 * eps(pre + trav, Le), 100 * eps(pre + trav, Le, t + 0.15), 100 * eps(pre + trav + 0.15, Le, t + 0.15)),
+        "0.30 held / 0.80 at +0.15 (rulings 25, 76)", eps(pre, Le) <= RULES["strain_held"] and eps(pre + trav, Le, t + 0.15) <= 0.008)
+    row("HD-L02", "tongue force on the bolt, load at the bolt's centre (lever %.1f): at rest / pushed in / at rest 0.15 thicker / pushed 0.15 thicker / "
+        "at rest and pushed with its bolt side 0.15 fat (N, est.: E 3300, straight beam; r4 0.3 / 1.5)" % Lb,
+        "%.2f / %.2f / %.2f / %.2f / %.2f, %.2f" % (F(pre, Lb), F(pre + trav, Lb), F(pre, Lb, I_f), F(pre + trav, Lb, I_f), F(pre + 0.15, Lb, I_f), F(pre + trav + 0.15, Lb, I_f)),
+        "at rest about 0.23 (ruling 76)", 0.20 <= F(pre, Lb) <= 0.26)
+    gap = (T["r0"] - (pre + trav) * (radians(M["a_root"] - M["a_free"]) * rm) / Lb) - T["slit_in"]
     row("HD-L03", "tongue's free end with the bolt pushed in (x tip/bolt lever): room left to the floor slit's inner edge r %.1f (mm)" % T["slit_in"], "%.2f" % gap, ">= 0.30", gap >= 0.3)
 
 
@@ -691,8 +741,17 @@ def checks(parts):
     base_nt = base.cut(tongue_zone)
     row("HD-F01", "overlap with the base (no tongue): plate / bolt out / tray / pack / board (mm3)",
         " / ".join("%.3f" % common_volume(base_nt, x) for x in (plate, bolt, tray, pack, pcb)), "0", all(common_volume(base_nt, x) < 0.01 for x in (plate, bolt, tray, pack, pcb)))
-    row("HD-F02", "tongue into the bolt as printed (its preload) (mm3) / tongue to plate (mm)", "%.2f / %.2f" % (common_volume(arm, bolt), min_distance(arm, plate)),
-        "> 0 (0.4 preload) / >= 0.30", common_volume(arm, bolt) > 0.1 and min_distance(arm, plate) >= 0.299)
+    row("HD-F02", "tongue into the bolt as printed (its preload, declared to the whole-lid check) (mm3) / tongue to plate (mm)", "%.2f / %.2f" % (common_volume(arm, bolt), min_distance(arm, plate)),
+        "> 0 (0.35 preload) / >= 0.30", common_volume(arm, bolt) > 0.1 and min_distance(arm, plate) >= 0.299)
+    _, root_ = tongue()
+    rest = base.cut(arm).cut(root_.fuse(PH.sec(TONGUE["r0"] - 1.3, R["base_rim_r_pad"], TONGUE["z0"] - 0.1, TONGUE["z1"] + 0.1, a_root - 0.5, a_root + TONGUE["root_deg"] + 0.5)))
+    d_rest = min_distance(arm.cut(PH.sec(30.0, 35.0, 30.0, 60.0, a_root - 1.5, a_root + 1.0)), rest)
+    bz = min(v.Z for v in bolt.Vertices())
+    b_in = max(v.X for v in bolt.Vertices() if v.Z < bz + 0.01)                                  # the bolt's lowest inner edge (it meets the tongue first)
+    t_top = arm.intersect(box(-35.0, -32.0, -0.05, 0.05, TONGUE["z1"] - 0.05, TONGUE["z1"])).BoundingBox().xmin
+    row("HD-F19", "tongue free in its slit: arm (less its last 1.5 deg at the root) to the rest of the base (mm) / bolt put in from above: its lowest inner edge (r on the centre line) "
+        "over the tongue's top edge after its 0.6 x 45 chamfer: radial room, then it lands on the chamfer and pushes the tongue in (mm)",
+        "%.3f / %.3f (r %.3f over r %.3f)" % (d_rest, -b_in - (-t_top), -b_in, -t_top), ">= 0.30 / > 0", d_rest >= 0.299 and (-b_in) - (-t_top) > 0.0)
     upper = box(-45, -25, -10, 10, 40.6, 60)
     dg = min_distance(bolt.translate(V(0.8, 0, 0)), base_nt.intersect(upper))
     row("HD-F03", "bolt (4.7) in the guide pocket (5.3), halfway in: smallest gap to the pocket's walls above its floor (mm)", "%.3f" % dg, "0.30 (free)", dg >= 0.299)
