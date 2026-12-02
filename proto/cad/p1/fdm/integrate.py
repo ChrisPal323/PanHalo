@@ -36,6 +36,9 @@ DECLARED = {                                             # (printed key, printed
     ("M-G08:window-segment", "M-G02:head-cap"): "crush ribs of the three segments in their slots (HANDOVER_head)",
     ("M-G07:usb-plug", "M-G02:head-cap"): "the plug's three crush ribs in the opening (HANDOVER_head)",
     ("M-G03b:button-keeper", "M-G02:head-cap"): "the keeper's crush ribs in the cap (HANDOVER_head)",
+    ("M-F05:screw-caps", "M-FW01:lower-drum"): "crush ribs of the four caps in their pockets (HANDOVER_drum)",
+    ("M-F04:plunger-plugs", "M-FW01:lower-drum"): "crush ribs of the three plugs in the plunger holes (HANDOVER_drum)",
+    ("M-F02:pilot-sleeve", "M-FW01:lower-drum"): "the sleeve's four crush ribs in the drum's bore (HANDOVER_drum)",
 }
 DECLARED_MAX = 3.0                                       # mm3: a declared crush overlap larger than this is a fault all the same
 NOT_IN_THE_LID = ("test-slice", "for-320-bed", "fit-test", "practice-block", "hub-spanner", "nut-key")   # proof pieces, alternatives and tools
