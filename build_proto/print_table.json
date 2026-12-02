@@ -1,0 +1,2196 @@
+{
+ "parts": [
+  {
+   "pn": "M-X20a",
+   "name": "fit-test-bolt",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-X20a_fit-test-bolt.stl",
+   "brep": "fdm/out/brep/M-X20a_fit-test-bolt.brep",
+   "ops": [
+    [
+     "t",
+     -0.0,
+     3.552713678800501e-15,
+     -0.0
+    ]
+   ],
+   "size": [
+    43.3,
+    38.0,
+    14.1
+   ],
+   "volume_cm3": 4.17,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [],
+   "differs": "New test piece (no r4 part): a hollow bolt with 2.8 turns of the printed hub thread's profile at major dia 30 (pitch 3.0, depth 1.0, 45 deg flanks, flats 0.5, 0.8 lead-in at the top) on a hexagon flange 1.2 thick, with a dia 20.0 pin 4.5 long on top for the plate's two holes.",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Print M-X20a, b and c first, the three together on one plate, before any other part: about 1 h 05 min for the three (slicecheck of the three on one plate: 63 min).",
+   "ok": true,
+   "faults": [],
+   "minutes": 22,
+   "filament_g": 5.03,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 848.2,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.0,
+   "fused_mm2": 0.0,
+   "bodies": 1,
+   "package": "tools",
+   "number": "00a",
+   "file": "build_proto/stl/00a_M-X20a_fit-test-bolt.stl",
+   "printcheck_ok": true,
+   "bytes": 14230784,
+   "plain": "Fit test, bolt",
+   "alternative": null,
+   "proof": "fit test: print these three first, on one plate",
+   "tool": true,
+   "hint": "print the three fit test pieces together, before anything else",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-X20b",
+   "name": "fit-test-ring",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-X20b_fit-test-ring.stl",
+   "brep": "fdm/out/brep/M-X20b_fit-test-ring.brep",
+   "ops": [
+    [
+     "t",
+     -6.499999949999999,
+     -0.0,
+     -1.3999998999999974
+    ]
+   ],
+   "size": [
+    49.0,
+    36.0,
+    6.4
+   ],
+   "volume_cm3": 2.38,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [],
+   "differs": "New test piece: a ring with 2.13 turns of the printed nut thread (the bolt's thread moved 0.50 out in radius, root cut flat 0.35 over the bolt's crest, 0.8 countersinks at both faces), wall 2.5, and a lug 3.0 thick like the hub's lugs (R1.0 at its root).",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "",
+   "ok": true,
+   "faults": [],
+   "minutes": 12,
+   "filament_g": 2.94,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 413.3,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.01,
+   "fused_mm2": 0.01,
+   "bodies": 1,
+   "package": "tools",
+   "number": "00b",
+   "file": "build_proto/stl/00b_M-X20b_fit-test-ring.stl",
+   "printcheck_ok": true,
+   "bytes": 6896484,
+   "plain": "Fit test, ring",
+   "alternative": null,
+   "proof": "fit test: print these three first, on one plate",
+   "tool": true,
+   "hint": "with 00a",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-X20c",
+   "name": "fit-test-plate",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-X20c_fit-test-plate.stl",
+   "brep": "fdm/out/brep/M-X20c_fit-test-plate.brep",
+   "ops": [
+    [
+     "t",
+     -13.850000000000001,
+     7.85,
+     -0.0
+    ]
+   ],
+   "size": [
+    53.7,
+    41.7,
+    6.4
+   ],
+   "volume_cm3": 3.7,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [],
+   "differs": "New test piece: plate with a dia 20.4 hole (locating class) and a dia 20.6 hole (free class) for the bolt's pin, one M3 and one M2 insert hole (each with a screw pass under it), one M3 and one M2 self-cut hole, and a slot 3.6 wide for the ring's 3.0 lug (free class); plate 1.2 thick, bosses as low as their holes allow.",
+   "remove": "",
+   "settings": {},
+   "fasteners": [
+    [
+     "94459A130 (BUILD 5g)",
+     1,
+     "M3 insert, test"
+    ],
+    [
+     "94459A120 (BUILD 5h)",
+     1,
+     "M2 insert, test"
+    ],
+    [
+     "92095A177 (BUILD 5d)",
+     1,
+     "M3 x 5 button head into the M3 insert, test (a dia 3.5 pass under the insert: it cannot bottom)"
+    ],
+    [
+     "91292A112 (BUILD 5c)",
+     1,
+     "M3 x 8 into the dia 2.7 hole, test"
+    ],
+    [
+     "92125A052 (BUILD 5f)",
+     1,
+     "M2 x 6 into the dia 1.75 hole, test"
+    ]
+   ],
+   "notes": "",
+   "ok": true,
+   "faults": [],
+   "minutes": 29,
+   "filament_g": 4.58,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 1434.7,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.0,
+   "fused_mm2": 0.42,
+   "bodies": 1,
+   "package": "tools",
+   "number": "00c",
+   "file": "build_proto/stl/00c_M-X20c_fit-test-plate.stl",
+   "printcheck_ok": true,
+   "bytes": 659984,
+   "plain": "Fit test, plate",
+   "alternative": null,
+   "proof": "fit test: print these three first, on one plate",
+   "tool": true,
+   "hint": "with 00a",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-D01",
+   "name": "dome-test-slice",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-D01_dome-test-slice.stl",
+   "brep": "fdm/out/brep/M-D01_dome-test-slice.brep",
+   "ops": [
+    [
+     "t",
+     -85.57556903894337,
+     -56.796354003807735,
+     69.80000000000004
+    ]
+   ],
+   "size": [
+    107.4,
+    90.5,
+    70.2
+   ],
+   "volume_cm3": 21.47,
+   "supports": 1,
+   "support_cm3": 7.93,
+   "replaces": [],
+   "differs": "Proof piece, not part of the lid (lead's ruling 8): the dome cut to a 30 deg slice (15 to 45 deg) from the foot to the hole, with its share of the web, so that the stair, the web and its removal are seen before the long print.",
+   "remove": "Lift the slice off the bed, grip the web's tab with flat pliers and pull the web out (rings, sheets and walls together); a ring that stays comes out alone with the pliers. Do not lever on the land round the hole.",
+   "settings": {
+    "brim": 5
+   },
+   "fasteners": [],
+   "notes": "Print this FIRST, before the dome. Pass: the web comes out by hand and pliers without force on the dome; the underside over the web is clean enough (no web left on the land round the hole); the stair's edges (r 78.5 to 104) are not curled up by more than about 0.3 mm (est.). Then print the dome with the same settings. Not part of the lid: do not assemble it.",
+   "ok": true,
+   "faults": [],
+   "minutes": 169,
+   "filament_g": 33.92,
+   "slicer_support_mm": 21499.3,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 764.4,
+   "worst_bridge": 3.81,
+   "worst_ledge": 0.51,
+   "on_gap_mm2": 241.0,
+   "thin_mm2": 11.54,
+   "fused_mm2": 153.14,
+   "bodies": 2,
+   "package": "rim",
+   "number": "01",
+   "file": "build_proto/stl/01_M-D01_dome-test-slice.stl",
+   "printcheck_ok": true,
+   "bytes": 1046884,
+   "plain": "Dome test slice",
+   "alternative": null,
+   "proof": "a slice of the dome: print it before the dome (file 04)",
+   "tool": false,
+   "hint": "brim 5 mm; print it before the dome",
+   "supports_n": 1
+  },
+  {
+   "pn": "M-D02",
+   "name": "seat-ring",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-D02_seat-ring.stl",
+   "brep": "fdm/out/brep/M-D02_seat-ring.brep",
+   "ops": [
+    [
+     "t",
+     -0.0,
+     -0.0,
+     73.0
+    ]
+   ],
+   "size": [
+    329.1,
+    329.0,
+    11.7
+   ],
+   "volume_cm3": 136.02,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-D02",
+    "S1",
+    "S2"
+   ],
+   "differs": "PLA, printed underside down. The pan seal's recess is filled (underside flat at the seat plane); the 12 screw heads sit in dia 7.0 counterbores 2.0 deep from below, then the r4 countersink as a 45 deg roof, pass dia 3.5. Channel walls 0.9 thick (r4 1.2), channel 5.9 wide; clamp plane 0.08 lower; pad 1.20 high.",
+   "remove": "",
+   "settings": {},
+   "fasteners": [
+    [
+     "92125A128",
+     12,
+     "rim: from below through M-D02 into the bosses of M-D05 (BP-17, as BUILD.md)"
+    ]
+   ],
+   "notes": "No brim: 37,000 mm2 on the bed (est. enough); clean the bed with alcohol and let the part cool on the bed before taking it off.",
+   "ok": true,
+   "faults": [],
+   "minutes": 574,
+   "filament_g": 133.69,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 36381.9,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 53.86,
+   "fused_mm2": 0.03,
+   "bodies": 1,
+   "package": "rim",
+   "number": "02",
+   "file": "build_proto/stl/02_M-D02_seat-ring.stl",
+   "printcheck_ok": true,
+   "bytes": 12948384,
+   "plain": "Seat ring, rim under the dome",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "clean bed; let it cool on the bed",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-D02",
+   "name": "seat-ring_for-320-bed",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-D02_seat-ring_for-320-bed.stl",
+   "brep": "fdm/out/brep/M-D02_seat-ring_for-320-bed.brep",
+   "ops": [
+    [
+     "t",
+     -0.0,
+     -0.0,
+     73.0
+    ]
+   ],
+   "size": [
+    318.1,
+    318.0,
+    11.7
+   ],
+   "volume_cm3": 118.04,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-D02",
+    "S1",
+    "S2"
+   ],
+   "differs": "As M-D02 seat-ring, brim trimmed from dia 329 to dia 318 for printers with a 320 mm bed (print this OR the full ring).",
+   "remove": "",
+   "settings": {},
+   "fasteners": [
+    [
+     "92125A128",
+     12,
+     "rim: from below through M-D02 into the bosses of M-D05 (BP-17, as BUILD.md)"
+    ]
+   ],
+   "notes": "Alternative file: print only one of the two seat rings. For a 320 mm bed with no margin (318 across); the pan's rim must be 318 mm across or less to sit on it (the full ring takes pans up to 326 mm, as r4's pan seal).",
+   "ok": true,
+   "faults": [],
+   "minutes": 516,
+   "filament_g": 117.26,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 30804.9,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 53.86,
+   "fused_mm2": 0.03,
+   "bodies": 1,
+   "package": "rim",
+   "number": "02b",
+   "file": "build_proto/stl/02b_M-D02_seat-ring_for-320-bed.stl",
+   "printcheck_ok": true,
+   "bytes": 12406584,
+   "plain": "Seat ring, trimmed for a 320 mm bed",
+   "alternative": "only if your bed is 320 mm deep: print this INSTEAD of file 02 (pans up to 318 mm across)",
+   "proof": null,
+   "tool": false,
+   "hint": "clean bed; let it cool on the bed",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-D05",
+   "name": "top-ring",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-D05_top-ring.stl",
+   "brep": "fdm/out/brep/M-D05_top-ring.brep",
+   "ops": [
+    [
+     "x",
+     180
+    ],
+    [
+     "t",
+     4.999999703159119e-08,
+     -0.0,
+     -59.39999999999997
+    ]
+   ],
+   "size": [
+    304.1,
+    304.0,
+    9.1
+   ],
+   "volume_cm3": 25.67,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-D05"
+   ],
+   "differs": "PLA, printed seen face down. Bosses 5.1 wide (r4 4.8) with a dia 2.7 hole in which the M3 cuts its own thread (r4: tapped M3); the seat ring's channel walls are 0.9 thick (r4 1.2) so that the bosses keep 0.40 a side. Clamp plane 0.08 lower (layer grid).",
+   "remove": "",
+   "settings": {
+    "brim": 5
+   },
+   "fasteners": [
+    [
+     "92125A128",
+     12,
+     "rim: from below through M-D02 into the bosses of M-D05 (BP-17, as BUILD.md)"
+    ]
+   ],
+   "notes": "Brim 5 mm on the bed face (thin 2.0 plate, 304 across: its edge lifts without one); trim the brim off the seen edge with a knife.",
+   "ok": true,
+   "faults": [],
+   "minutes": 149,
+   "filament_g": 31.98,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 11369.5,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.0,
+   "fused_mm2": 0.01,
+   "bodies": 1,
+   "package": "rim",
+   "number": "03",
+   "file": "build_proto/stl/03_M-D05_top-ring.stl",
+   "printcheck_ok": true,
+   "bytes": 7105284,
+   "plain": "Top ring, rim over the dome",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "brim 5 mm",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-D01",
+   "name": "dome",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-D01_dome.stl",
+   "brep": "fdm/out/brep/M-D01_dome.brep",
+   "ops": [
+    [
+     "t",
+     0.0,
+     0.0,
+     69.8
+    ]
+   ],
+   "size": [
+    288.3,
+    288.2,
+    70.2
+   ],
+   "volume_cm3": 257.61,
+   "supports": 6,
+   "support_cm3": 93.8,
+   "replaces": [
+    "M-D01",
+    "S2",
+    "S3",
+    "G1",
+    "S7",
+    "G2",
+    "G6"
+   ],
+   "differs": "PLA dome 3.0 thick with the glass's outside (sphere R 172), printed convex up. The soft parts are lands: a foot ring (r 139.5 to 144.1, 8.2 high) sits on the seat ring's web, centred in the gland wall (0.2) and 0.2 under the top ring (replaces S2, S3); round the hole a land under the hub's flange cone (replaces G1, S7), a land on the nut's top cone (replaces G2) and the hole dia 90.4 on the nut's collar (replaces G6). Underside stepped 0.4 / 0.8 or less between r 78.5 and 104 so that it prints without a web there (up to 0.4 thicker than 3.0).",
+   "remove": "Lift the dome off the bed and turn it over. The web is six pieces with a tab each: grip a tab with flat pliers, rock the piece and pull it out (rings, sheets and walls together). A ring that stays in the dome comes out alone with the pliers, outer rings first. Never lever on the land round the hole (a clamp face); scrape it clean with a flat blade.",
+   "settings": {
+    "brim": 5
+   },
+   "fasteners": [],
+   "notes": "Print the test slice M-D01_dome-test-slice first (about 3 h) and take its web out: if the web does not come out by hand and pliers, or the underside is not clean enough, stop and report. Brim 5 mm round the foot: cut the brim off the foot and run a knife round the foot's lower outer edge; the foot must drop into the seat ring without force. Print time is long (see the table).",
+   "ok": true,
+   "faults": [],
+   "minutes": 1812,
+   "filament_g": 404.19,
+   "slicer_support_mm": 159576.3,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 9060.9,
+   "worst_bridge": 1.46,
+   "worst_ledge": 0.51,
+   "on_gap_mm2": 2897.1,
+   "thin_mm2": 137.73,
+   "fused_mm2": 1825.95,
+   "bodies": 7,
+   "package": "rim",
+   "number": "04",
+   "file": "build_proto/stl/04_M-D01_dome.stl",
+   "printcheck_ok": true,
+   "bytes": 12216484,
+   "plain": "Dome (printed stand-in for the glass)",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "brim 5 mm; the longest print; clean bed",
+   "supports_n": 6
+  },
+  {
+   "pn": "M-H01",
+   "name": "hub",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-H01_hub.stl",
+   "brep": "fdm/out/brep/M-H01_hub.brep",
+   "ops": [
+    [
+     "t",
+     0.8434177156457103,
+     -2.25,
+     7.1000001000000195
+    ]
+   ],
+   "size": [
+    109.7,
+    112.5,
+    15.4
+   ],
+   "volume_cm3": 13.31,
+   "supports": 3,
+   "support_cm3": 11.04,
+   "replaces": [
+    "M-H01"
+   ],
+   "differs": "Printed in PLA. The M87.6 x 1.5 thread is replaced by the printed thread of definition 2.6 (pitch 3.0, depth 1.0, major 87.6, 0.8 x 45 deg lead-in at the sleeve end); the sleeve is 0.1 longer (end z -7.1) so that the twist-lock heights print on the layer grid; the relief groove above the thread is filled by a 45 deg cone; the sleeve bore in the thread zone is r 41.85 (r4 42.0); the 12 lock notches are 2.6 wide (r4 2.2) with a 45 deg gable roof and 0.4 chamfers; the post under each lug is 0.2 thicker inward (r 51.4, lead's rulings 32 and 56). Lugs, tongues, ramps, detents, register dia 72.50 and the flange's clamp face as r4.",
+   "remove": "Take the hub with its three orange support pieces off the bed, lift the hub straight up out of them, then pull out any piece that stays in by its tab; scrape any whisker off the lug undersides with a flat blade.",
+   "settings": {
+    "infill": 99,
+    "walls": 4
+   },
+   "fasteners": [],
+   "notes": "Print the hub with 99 % gyroid (or 100 % rectilinear) infill and four walls, 10 C hotter than your usual PLA setting: its lugs are loaded across the layers. Lug undersides and the flange's clamp face print on fine toothed support: check that they are flat, take whiskers off with a flat blade, never sand the lug tops or the ball track.",
+   "ok": true,
+   "faults": [],
+   "minutes": 161,
+   "filament_g": 29.77,
+   "slicer_support_mm": 3449.5,
+   "bridge_line_max": 11.1,
+   "on_bed_mm2": 5269.1,
+   "worst_bridge": 1.24,
+   "worst_ledge": 0.6,
+   "on_gap_mm2": 888.4,
+   "thin_mm2": 13.46,
+   "fused_mm2": 7.37,
+   "bodies": 4,
+   "package": "hubnut",
+   "number": "05",
+   "file": "build_proto/stl/05_M-H01_hub.stl",
+   "printcheck_ok": true,
+   "bytes": 31770784,
+   "plain": "Hub",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "infill 99 %; 4 walls; 10 C hotter than your usual PLA setting",
+   "supports_n": 3
+  },
+  {
+   "pn": "M-H02",
+   "name": "clamp-nut",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-H02_clamp-nut.stl",
+   "brep": "fdm/out/brep/M-H02_clamp-nut.brep",
+   "ops": [
+    [
+     "t",
+     -3.552713678800501e-15,
+     -0.0,
+     12.000000100000001
+    ]
+   ],
+   "size": [
+    124.1,
+    124.1,
+    11.5
+   ],
+   "volume_cm3": 16.52,
+   "supports": 6,
+   "support_cm3": 10.38,
+   "replaces": [
+    "M-H02"
+   ],
+   "differs": "Printed in PLA. Printed thread of definition 2.6 (the hub's moved 0.50 out, root cut flat at r 44.15, 45 deg countersinks); the bayonet slots redrawn for 7.0 mm PLA ears (r4 2.0) with 45 deg roofs, 20 deg turn as r4, dip 0.4 deep (r4 0.3) so that it prints on the layer grid; the bayonet ring's bore r 34.95 (r4 35.5, lead's ruling 49) so that each PLA ear bears on about 1.15 of floor; key posts dia 5.0 (r4 3.0) with a 0.4 x 45 chamfer at the foot, ending at the bayonet ring's underside z -12.0 (r4 tips -14.79) so that the nut prints on one plane, and 0.6 under the top cone; spokes and lumps run down to that plane; lock holes dia 2.7 for the set screw to cut its thread; the r4 sight notches in the bore's underside are gone (the printed thread ring fills that zone out to r 44.75).",
+   "remove": "Take the nut with its six orange support pieces off the bed, lift the nut straight up off them, then pull out any piece that stays in by its tab.",
+   "settings": {},
+   "fasteners": [
+    [
+     "BP-50(lid) M3 x 6 dog-point set screw",
+     1,
+     "in the lump that faces a hub notch"
+    ]
+   ],
+   "notes": "The M3 dog-point set screw cuts its own thread in the dia 2.7 lump hole: turn it in from below with the 1.5 key.",
+   "ok": true,
+   "faults": [],
+   "minutes": 164,
+   "filament_g": 32.5,
+   "slicer_support_mm": 1902.6,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 6551.6,
+   "worst_bridge": 1.0,
+   "worst_ledge": 0.3,
+   "on_gap_mm2": 4125.4,
+   "thin_mm2": 3.53,
+   "fused_mm2": 13.19,
+   "bodies": 7,
+   "package": "hubnut",
+   "number": "06",
+   "file": "build_proto/stl/06_M-H02_clamp-nut.stl",
+   "printcheck_ok": true,
+   "bytes": 41551384,
+   "plain": "Clamp nut",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "",
+   "supports_n": 6
+  },
+  {
+   "pn": "M-C01",
+   "name": "cartridge-cap",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-C01_cartridge-cap.stl",
+   "brep": "fdm/out/brep/M-C01_cartridge-cap.brep",
+   "ops": [
+    [
+     "t",
+     0.0,
+     0.0,
+     27.000000100000005
+    ]
+   ],
+   "size": [
+    151.0,
+    151.0,
+    35.3
+   ],
+   "volume_cm3": 26.67,
+   "supports": 18,
+   "support_cm3": 54.89,
+   "replaces": [
+    "M-C01",
+    "S4",
+    "S5"
+   ],
+   "differs": "Ears 6.8 wide, tip r 36.10 for the printed nut's slots; chimney outside r 34.75 (r4 35.25) from the top face up, in the nut's ring bore r 34.95 (ruling 49); cord groove turned as a 45 deg V (bottom dia 143.3 as r4) so that the basket's spring nubs click into it (no cord); keys 1.5 wide with 45 deg undersides; six rigid rests replace the pads S4; the plug stops have 45 deg undersides.",
+   "remove": "Lift the cap off the bed, then pull the twelve inner pieces down out of it by their tabs (reach them through the chimney), the three outer pieces off the shoulder by theirs, and the three small pieces from under the ears with flat pliers by their tabs; scrape any whisker off the ears' undersides with a flat blade.",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Printed skirt end down; supports are the orange pieces. The cap's ears are its strongest grip: lift the cap by its body, never by the chimney's top.",
+   "ok": true,
+   "faults": [],
+   "minutes": 580,
+   "filament_g": 98.43,
+   "slicer_support_mm": 5247.7,
+   "bridge_line_max": 8.1,
+   "on_bed_mm2": 13554.2,
+   "worst_bridge": 1.12,
+   "worst_ledge": 0.6,
+   "on_gap_mm2": 7402.7,
+   "thin_mm2": 0.7,
+   "fused_mm2": 14.33,
+   "bodies": 19,
+   "package": "cart",
+   "number": "07",
+   "file": "build_proto/stl/07_M-C01_cartridge-cap.stl",
+   "printcheck_ok": true,
+   "bytes": 9289484,
+   "plain": "Cartridge cap",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "",
+   "supports_n": 18
+  },
+  {
+   "pn": "M-C02",
+   "name": "nozzle-ring",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-C02_nozzle-ring.stl",
+   "brep": "fdm/out/brep/M-C02_nozzle-ring.brep",
+   "ops": [
+    [
+     "t",
+     -0.0,
+     -0.0,
+     19.430000000000003
+    ]
+   ],
+   "size": [
+    151.9,
+    151.9,
+    5.6
+   ],
+   "volume_cm3": 5.83,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-C02"
+   ],
+   "differs": "Bore dia 138.20 (r4 137.68): free 0.30 on the land in PLA; the inside bead (it catches the land in r4) is left out, since a bead that still catches leaves under 0.3 to the relief; the 12 rib tops end 0.70 under the dome (r4 touch the glass on squeezed pads): the ring rests on six rigid rests on the cap and rides 0.40 up with it while the cap is turned; the nozzle crest stays where r4 has it.",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Lid upside down: lay it in the dome round the nut, ribs towards the dome, before the cap goes in; turned right way up it drops onto the cap's six rests.",
+   "ok": true,
+   "faults": [],
+   "minutes": 36,
+   "filament_g": 7.39,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 2766.2,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 143.51,
+   "fused_mm2": 0.92,
+   "bodies": 1,
+   "package": "cart",
+   "number": "08",
+   "file": "build_proto/stl/08_M-C02_nozzle-ring.stl",
+   "printcheck_ok": true,
+   "bytes": 1095884,
+   "plain": "Nozzle ring",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-K01",
+   "name": "basket",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-K01_basket.stl",
+   "brep": "fdm/out/brep/M-K01_basket.brep",
+   "ops": [
+    [
+     "t",
+     0.0,
+     0.0,
+     43.0
+    ]
+   ],
+   "size": [
+    150.6,
+    150.6,
+    20.6
+   ],
+   "volume_cm3": 30.12,
+   "supports": 12,
+   "support_cm3": 25.39,
+   "replaces": [
+    "M-K01",
+    "S5"
+   ],
+   "differs": "Cone 45 deg (r4 38 deg from the horizontal does not print); 106 keystone slots with 0.9 webs (r4 116 x 1.5 with 0.8 webs), open 12.88 cm2 (r4 12.89); the cord and bead are replaced by three spring arms 13 long along the rim with nubs that click into the cap's groove (ruling 48); key notches 2.1 wide, 3.8 deep for the cap's printed keys; ledge solid, top -31.6 (r4 -31.05 lip), so that the frame sits 0.55 lower and keeps 0.65 to the cap's roof with the basket pushed up.",
+   "remove": "Lift the basket off the bed, then pull the twelve orange pieces out from under the flange by their tabs outside the wall.",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Printed dish down. Before the first fit, run a flat blade once through the slit under each of the three arms (it is printed with one empty layer and may have caught a strand); each arm must then spring out by finger pressure.",
+   "ok": true,
+   "faults": [],
+   "minutes": 364,
+   "filament_g": 66.5,
+   "slicer_support_mm": 6741.6,
+   "bridge_line_max": 11.8,
+   "on_bed_mm2": 15532.6,
+   "worst_bridge": 3.45,
+   "worst_ledge": 0.6,
+   "on_gap_mm2": 4662.7,
+   "thin_mm2": 137.42,
+   "fused_mm2": 82.67,
+   "bodies": 13,
+   "package": "cart",
+   "number": "09",
+   "file": "build_proto/stl/09_M-K01_basket.stl",
+   "printcheck_ok": true,
+   "bytes": 8288484,
+   "plain": "Basket",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "",
+   "supports_n": 12
+  },
+  {
+   "pn": "M-C10",
+   "name": "filter-frame",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-C10_filter-frame.stl",
+   "brep": "fdm/out/brep/M-C10_filter-frame.brep",
+   "ops": [
+    [
+     "t",
+     0.0,
+     0.0,
+     35.949999999999996
+    ]
+   ],
+   "size": [
+    145.0,
+    145.0,
+    40.4
+   ],
+   "volume_cm3": 15.27,
+   "supports": 18,
+   "support_cm3": 16.33,
+   "replaces": [
+    "M-C10",
+    "G11"
+   ],
+   "differs": "r4 shape in PLA; no pack, lip, carbon or potting in the test (the frame drops into the basket empty); it sits 0.55 lower than r4 on the printed basket's lowered ledge so that its ring top clears the cap's roof while the basket is pushed up to its stop; finger tabs 0.1 longer so that the undersides lie on layer boundaries.",
+   "remove": "Lift the frame off the bed; pull the twelve ring pieces off the flange's underside by their tabs outside, the three spoke pieces down from under the spokes, and the cup pieces down out of the cup's underside by their tabs.",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Printed on its two finger tabs. No pack: it drops into the basket empty; the top grid lies in its cup.",
+   "ok": true,
+   "faults": [],
+   "minutes": 248,
+   "filament_g": 38.34,
+   "slicer_support_mm": 20343.7,
+   "bridge_line_max": 11.4,
+   "on_bed_mm2": 6126.9,
+   "worst_bridge": 3.13,
+   "worst_ledge": 0.6,
+   "on_gap_mm2": 1853.2,
+   "thin_mm2": 455.52,
+   "fused_mm2": 1075.96,
+   "bodies": 19,
+   "package": "cart",
+   "number": "10",
+   "file": "build_proto/stl/10_M-C10_filter-frame.stl",
+   "printcheck_ok": true,
+   "bytes": 4376184,
+   "plain": "Filter frame",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "",
+   "supports_n": 18
+  },
+  {
+   "pn": "M-C11",
+   "name": "top-grid",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-C11_top-grid.stl",
+   "brep": "fdm/out/brep/M-C11_top-grid.brep",
+   "ops": [
+    [
+     "t",
+     0.5472246310466318,
+     -0.0,
+     -3.2299999999999995
+    ]
+   ],
+   "size": [
+    65.1,
+    64.0,
+    1.2
+   ],
+   "volume_cm3": 0.73,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-C11"
+   ],
+   "differs": "Printed flat in PLA as r4's shape; not bonded (no sealant in the test): instead one crush rib 0.8 wide on one flank of each of its three tabs presses it into the cup's notches (0.15 crush; ruling 61), so that the fan's air does not lift it; 0.55 lower than r4 with the frame.",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Press the grid into the cup at each of its three tabs in turn, with a thumb (the ribs crush a little the first time; no glue); a knife tip under its rim takes it out.",
+   "ok": true,
+   "faults": [],
+   "minutes": 5,
+   "filament_g": 0.89,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 611.6,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.0,
+   "fused_mm2": 0.61,
+   "bodies": 1,
+   "package": "cart",
+   "number": "11",
+   "file": "build_proto/stl/11_M-C11_top-grid.stl",
+   "printcheck_ok": true,
+   "bytes": 124684,
+   "plain": "Filter top grid",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-FW01",
+   "name": "lower-drum",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-FW01_lower-drum.stl",
+   "brep": "fdm/out/brep/M-FW01_lower-drum.brep",
+   "ops": [
+    [
+     "t",
+     0.0,
+     0.0,
+     -0.3
+    ]
+   ],
+   "size": [
+    123.0,
+    123.0,
+    18.0
+   ],
+   "volume_cm3": 36.41,
+   "supports": 15,
+   "support_cm3": 29.32,
+   "replaces": [
+    "M-FW01",
+    "M-S01"
+   ],
+   "differs": "PLA, right way up. Sleeves M-S01 absorbed: solid columns with dia 3.5 screw passes, the screw head bears on PLA at z 13.3. Ring beam left out over the lead shelves and feet (it would hang over the seat) and raised 0.2 over the openings (z 9.9: 1.6 over the lug tops, room for growth and the sag of two supported faces; boss faces z 4.9); catches replaced by a bore r 40.0 for the printed sleeve; plunger holes dia 3.6; deck underside z 10.3, pads z 9.3, recess ceiling z 10.9 (print grid); no pips (they are on the guard); stop blocks carried down to the feet's underside (r4 touched the foot along a line only); bellmouth foot and seam lip underside at 45 deg.",
+   "remove": "Lift the drum off the bed with the web inside and turn it over. The web is 15 separate pieces: pull each of the 12 sectors out of the skirt by its tab in the open centre (flat pliers, pull straight out; the pocket and boss rings come with their sector). Then, in each of the three lug channels, grip the inner fin of the small piece that lies on the foot with flat pliers and slide it inward out of the channel. Scrape any whisker off the pocket roofs.",
+   "settings": {
+    "brim": 5
+   },
+   "fasteners": [
+    [
+     "92855A309 (BUILD 5b)",
+     4,
+     "column screws, M3 x 8 low head, from below into the drum top's inserts"
+    ],
+    [
+     "85015A46 (BUILD 5i)",
+     3,
+     "ball plungers, cut their thread in the dia 3.6 boss holes"
+    ]
+   ],
+   "notes": "Supports OFF in the slicer: the web is in the file (15 pieces). Brim 5 mm on the outside (the skirt stands on a ring 1.0 wide); after printing take the brim off the seen edge with a blade.",
+   "ok": true,
+   "faults": [],
+   "minutes": 476,
+   "filament_g": 79.4,
+   "slicer_support_mm": 7563.6,
+   "bridge_line_max": 14.7,
+   "on_bed_mm2": 3877.4,
+   "worst_bridge": 4.58,
+   "worst_ledge": 0.6,
+   "on_gap_mm2": 4290.3,
+   "thin_mm2": 109.31,
+   "fused_mm2": 1022.11,
+   "bodies": 16,
+   "package": "drum",
+   "number": "12",
+   "file": "build_proto/stl/12_M-FW01_lower-drum.stl",
+   "printcheck_ok": true,
+   "bytes": 9518084,
+   "plain": "Lower drum",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "brim 5 mm",
+   "supports_n": 15
+  },
+  {
+   "pn": "M-F02",
+   "name": "pilot-sleeve",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-F02_pilot-sleeve.stl",
+   "brep": "fdm/out/brep/M-F02_pilot-sleeve.brep",
+   "ops": [
+    [
+     "t",
+     -0.0,
+     -0.0,
+     -1.9
+    ]
+   ],
+   "size": [
+    79.5,
+    79.5,
+    8.2
+   ],
+   "volume_cm3": 3.66,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-F02"
+   ],
+   "differs": "PLA instead of turned aluminium; bore dia 73.0 (free class 0.25 on the register; r4 72.60), wall 0.9 to r 37.4 (r4 0.8 to r 37.1); the flange stands on a 45 deg cone and is held by four crush ribs in a bore of the drum instead of three catches and RTV (no glue, no overhang).",
+   "remove": "",
+   "settings": {
+    "brim": 5
+   },
+   "fasteners": [],
+   "notes": "Printed bore mouth down with a 5 mm brim (the first layer is a ring 0.5 wide). Pushed up into the drum's bore until the flange stops on the land; no turning, no silicone.",
+   "ok": true,
+   "faults": [],
+   "minutes": 20,
+   "filament_g": 4.57,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 139.8,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.0,
+   "fused_mm2": 0.23,
+   "bodies": 1,
+   "package": "drum",
+   "number": "13",
+   "file": "build_proto/stl/13_M-F02_pilot-sleeve.stl",
+   "printcheck_ok": true,
+   "bytes": 173884,
+   "plain": "Pilot sleeve",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "brim 5 mm; with the caps",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-F01",
+   "name": "inlet-guard",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-F01_inlet-guard.stl",
+   "brep": "fdm/out/brep/M-F01_inlet-guard.brep",
+   "ops": [
+    [
+     "t",
+     -0.0,
+     -0.0,
+     -9.03
+    ]
+   ],
+   "size": [
+    72.8,
+    72.8,
+    1.7
+   ],
+   "volume_cm3": 1.17,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-F01"
+   ],
+   "differs": "PLA disc 0.6 (r4 0.5 stainless) with hexagonal holes 3.0 across flats, webs 0.9, out to r 35.3 (open 2283 mm2, r4 2312): FDM webs; dia 72.8 so that it sits on the sleeve's step without the silicone ring; the six pips stand on the guard (they would start in mid-air under the drum's ceiling).",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Flat on the bed, pips up. Into the drum's recess (drum upside down) before the pilot sleeve; centre it by eye, the sleeve's 45 deg lead-in then pushes it into place.",
+   "ok": true,
+   "faults": [],
+   "minutes": 16,
+   "filament_g": 1.55,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 1877.8,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.0,
+   "fused_mm2": 7.76,
+   "bodies": 1,
+   "package": "drum",
+   "number": "14",
+   "file": "build_proto/stl/14_M-F01_inlet-guard.stl",
+   "printcheck_ok": true,
+   "bytes": 658884,
+   "plain": "Inlet guard",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-F04",
+   "name": "plunger-plugs",
+   "qty": 3,
+   "stl": "fdm/out/stl/M-F04_plunger-plugs.stl",
+   "brep": "fdm/out/brep/M-F04_plunger-plugs.brep",
+   "ops": [
+    [
+     "x",
+     180
+    ],
+    [
+     "t",
+     -3.1086244689504383e-15,
+     47.6,
+     15.299999999999995
+    ]
+   ],
+   "size": [
+    5.2,
+    5.2,
+    2.2
+   ],
+   "volume_cm3": 0.03,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-F04"
+   ],
+   "differs": "PLA; pin core dia 3.2 (r4 3.4, no pin under dia 3 and 0.2 per side in the dia 3.6 hole) with crush ribs to dia 3.9; no silicone under the head (the ribs hold it).",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Printed head down; print the 3 plugs together with the 4 caps on one plate beside the pilot sleeve (alone a layer takes 2 s and does not cool). Pressed into the top of each plunger hole after the plungers are set; a pick under the head takes it out.",
+   "ok": true,
+   "faults": [],
+   "minutes": 1,
+   "filament_g": 0.04,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 21.2,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.02,
+   "fused_mm2": 0.06,
+   "bodies": 1,
+   "package": "drum",
+   "number": "15",
+   "file": "build_proto/stl/15_M-F04_plunger-plugs_x3.stl",
+   "printcheck_ok": true,
+   "bytes": 46684,
+   "plain": "Plunger plug",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "with the caps",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-F05",
+   "name": "screw-caps",
+   "qty": 4,
+   "stl": "fdm/out/stl/M-F05_screw-caps.stl",
+   "brep": "fdm/out/brep/M-F05_screw-caps.brep",
+   "ops": [
+    [
+     "t",
+     -39.04647548769168,
+     -32.91072561595081,
+     -10.3
+    ]
+   ],
+   "size": [
+    7.0,
+    6.7,
+    1.4
+   ],
+   "volume_cm3": 0.03,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-F05"
+   ],
+   "differs": "PLA disc 0.8 thick (r4 1.0 nylon) with three crush ribs 0.8 wide, 0.15 into the pocket bore: the FDM press class; 0.8 so that it stays 0.2 under the screw head with the deck underside at z 10.3.",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Visible face printed on the bed. Print the 4 caps and the 3 plugs together on one plate beside the pilot sleeve (alone a layer takes 1 s and does not cool). Press in by thumb after the column screws, ribs first; a knife tip in the pocket's mouth chamfer takes it out.",
+   "ok": true,
+   "faults": [],
+   "minutes": 0,
+   "filament_g": 0.03,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 28.9,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.72,
+   "fused_mm2": 0.43,
+   "bodies": 1,
+   "package": "drum",
+   "number": "16",
+   "file": "build_proto/stl/16_M-F05_screw-caps_x4.stl",
+   "printcheck_ok": true,
+   "bytes": 49684,
+   "plain": "Screw cap",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "print the 4 caps, the 3 plugs and the pilot sleeve on one plate",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-T01",
+   "name": "drum-top",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-T01_drum-top.stl",
+   "brep": "fdm/out/brep/M-T01_drum-top.brep",
+   "ops": [
+    [
+     "t",
+     0.0,
+     0.0,
+     -16.999999999999996
+    ]
+   ],
+   "size": [
+    122.9,
+    122.9,
+    20.0
+   ],
+   "volume_cm3": 32.38,
+   "supports": 20,
+   "support_cm3": 35.5,
+   "replaces": [
+    "M-T01",
+    "BP-42"
+   ],
+   "differs": "PLA, printed right way up on its four column ends (the crown, neck and LOCK are top layers). The hollow over the seam lip (r 55.9-59.0) is filled; M3 insert holes dia 4.1 x 5.8 with lead-ins; neck blocks solid to the trench floor; three PLA crush ribs (0.15) and a key with a 45 deg underside in the opening; pilasters raised to z 30.3 as the hard stop where the sponge pads were (pads left out).",
+   "remove": "Lift the part off the bed, turn it over, cut the four thin bed ears off the column ends with a knife (keep the blade flat on the column end), then lift each of the twelve web sectors out by its grip bar (flat pliers), then the four small combs under the pilasters.",
+   "settings": {},
+   "fasteners": [
+    [
+     "BP-70 94459A130 M3 heat-set insert (BUILD.md 5g)",
+     8,
+     "4 in the column ends, 4 in the neck top, flush"
+    ]
+   ],
+   "notes": "Held on the bed by the four column ends and their one-layer ears (dia 16); clean bed, glue stick; the web stands on the bed beside them. Set the eight inserts with the soldering iron, flush, after the web is out.",
+   "ok": true,
+   "faults": [],
+   "minutes": 656,
+   "filament_g": 89.19,
+   "slicer_support_mm": 14603.2,
+   "bridge_line_max": 9.1,
+   "on_bed_mm2": 5923.3,
+   "worst_bridge": 2.91,
+   "worst_ledge": 0.3,
+   "on_gap_mm2": 4436.3,
+   "thin_mm2": 409.32,
+   "fused_mm2": 2296.88,
+   "bodies": 21,
+   "package": "top",
+   "number": "18",
+   "file": "build_proto/stl/18_M-T01_drum-top.stl",
+   "printcheck_ok": true,
+   "bytes": 10976284,
+   "plain": "Drum top",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "clean bed, glue stick",
+   "supports_n": 20
+  },
+  {
+   "pn": "M-T02",
+   "name": "hat",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-T02_hat.stl",
+   "brep": "fdm/out/brep/M-T02_hat.brep",
+   "ops": [
+    [
+     "t",
+     0.0,
+     0.0,
+     -25.5
+    ]
+   ],
+   "size": [
+    51.7,
+    51.8,
+    5.0
+   ],
+   "volume_cm3": 3.82,
+   "supports": 1,
+   "support_cm3": 0.88,
+   "replaces": [
+    "M-T02"
+   ],
+   "differs": "PLA, flange down on the bed; motor screw passes dia 2.5, the fan board's three M3 x 5 cut their thread in dia 2.7 holes through the posts; post tops 30.5 (r4 30.6, on the 0.2 grid); no thermal pad (the board's copper is 0.25 over the boss).",
+   "remove": "Push the web out of the motor pocket by pressing the round tab in the centre hole from the top.",
+   "settings": {},
+   "fasteners": [
+    [
+     "BP-59 M2 x 4 countersunk (BUILD.md)",
+     4,
+     "motor to the hat, heads flush in the countersinks"
+    ],
+    [
+     "BP-16 92095A177 M3 x 5 + washer 93475A210",
+     3,
+     "fan board onto the posts: they cut their thread in dia 2.7"
+    ]
+   ],
+   "notes": "PLA softens at 55 C: ten minutes at the highest fan speed at most, then let the motor cool. Fan board screws: until the head sits, then one eighth of a turn; motor screws: until the head sits, then stop.",
+   "ok": true,
+   "faults": [],
+   "minutes": 36,
+   "filament_g": 6.32,
+   "slicer_support_mm": 226.7,
+   "bridge_line_max": 1.9,
+   "on_bed_mm2": 1808.1,
+   "worst_bridge": 1.54,
+   "worst_ledge": 0.3,
+   "on_gap_mm2": 274.7,
+   "thin_mm2": 10.3,
+   "fused_mm2": 37.99,
+   "bodies": 2,
+   "package": "top",
+   "number": "19",
+   "file": "build_proto/stl/19_M-T02_hat.stl",
+   "printcheck_ok": true,
+   "bytes": 1166584,
+   "plain": "Motor hat",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "",
+   "supports_n": 1
+  },
+  {
+   "pn": "M-FW02",
+   "name": "fan-wheel",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-FW02_fan-wheel.stl",
+   "brep": "fdm/out/brep/M-FW02_fan-wheel.brep",
+   "ops": [
+    [
+     "x",
+     180
+    ],
+    [
+     "t",
+     0.0,
+     0.0,
+     24.000000000000004
+    ]
+   ],
+   "size": [
+    80.0,
+    80.0,
+    10.6
+   ],
+   "volume_cm3": 9.84,
+   "supports": 1,
+   "support_cm3": 2.75,
+   "replaces": [
+    "M-FW02",
+    "M-FW03",
+    "M-FW05"
+   ],
+   "differs": "Wheel without its shroud (ruling 53: the shroud is M-FW02b, pressed on and staked); hub and cup in one (the r4 cup M-FW03 and clamp ring M-FW05 are absorbed: M2 threads in a 1.5 flange and a pressed dia 1.5 bore are not sound in PLA). Back plate z 23.0 to 24.0 (r4 23.1 to 24.1); a tenon on each blade's foot; the cup is a plain bore dia 28.0, loose round the bell by design (0.70 a side to the bell's worst dia 26.6); the two M2 x 3 countersunk heads in their dia 4.4 x 90 deg cones centre the wheel and hold it (ruling 69; r4 centred it on the shaft in an H7 bore).",
+   "remove": "Pull the small web out of the cup by its middle bar with flat pliers (it drops out towards the back plate).",
+   "settings": {},
+   "fasteners": [
+    [
+     "BP-59 M2 x 3 countersunk (BUILD.md)",
+     2,
+     "through the cup floor into the motor's bell face"
+    ]
+   ],
+   "notes": "Spins at several thousand rpm: check it runs true before the lid is closed; ten minutes at the highest speed at most (PLA near the motor).",
+   "ok": true,
+   "faults": [],
+   "minutes": 105,
+   "filament_g": 16.28,
+   "slicer_support_mm": 1242.2,
+   "bridge_line_max": 1.5,
+   "on_bed_mm2": 4719.2,
+   "worst_bridge": 1.61,
+   "worst_ledge": 0.6,
+   "on_gap_mm2": 341.1,
+   "thin_mm2": 25.63,
+   "fused_mm2": 224.56,
+   "bodies": 2,
+   "package": "top",
+   "number": "20",
+   "file": "build_proto/stl/20_M-FW02_fan-wheel.stl",
+   "printcheck_ok": true,
+   "bytes": 3104384,
+   "plain": "Fan wheel",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "",
+   "supports_n": 1
+  },
+  {
+   "pn": "M-FW02b",
+   "name": "fan-shroud",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-FW02b_fan-shroud.stl",
+   "brep": "fdm/out/brep/M-FW02b_fan-shroud.brep",
+   "ops": [
+    [
+     "x",
+     180
+    ],
+    [
+     "t",
+     0.0,
+     0.0,
+     14.600000000000005
+    ]
+   ],
+   "size": [
+    80.2,
+    80.2,
+    1.3
+   ],
+   "volume_cm3": 2.17,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-FW02"
+   ],
+   "differs": "The wheel's shroud ring printed as its own piece (ruling 53: as one piece it needs a support web in every bay that cannot be pulled out). Pressed onto the eleven blade tenons (three crush ribs a slot) and staked with the soldering iron; inner face flat at z 14.6 (r4 a 0.2 cone).",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Inner face (the flat one) on the bed. Press it onto the wheel's tenons, then melt each tenon's tip into its pocket with the soldering iron: nothing may stand above the shroud's outer face.",
+   "ok": true,
+   "faults": [],
+   "minutes": 16,
+   "filament_g": 2.74,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 2042.3,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 8.54,
+   "fused_mm2": 0.72,
+   "bodies": 1,
+   "package": "top",
+   "number": "20b",
+   "file": "build_proto/stl/20b_M-FW02b_fan-shroud.stl",
+   "printcheck_ok": true,
+   "bytes": 539284,
+   "plain": "Fan wheel shroud",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-G01",
+   "name": "head-base",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-G01_head-base.stl",
+   "brep": "fdm/out/brep/M-G01_head-base.brep",
+   "ops": [
+    [
+     "t",
+     -5.000000058430487e-08,
+     -0.0,
+     -36.999999899999985
+    ]
+   ],
+   "size": [
+    80.0,
+    80.0,
+    16.1
+   ],
+   "volume_cm3": 12.31,
+   "supports": 5,
+   "support_cm3": 0.06,
+   "replaces": [
+    "M-G01",
+    "M-S02"
+   ],
+   "differs": "Foot underside raised 0.5 to z 37.0 (flush with the floor: one flat bed face; 0.5 more finger room); floor spacers absorbed (solid bosses with dia 3.5 passes, 0.8 higher in place of the silicone washers); the spring tongue redrawn 24 long x 12.5 tall standing in a slit through the floor (bends in the layers' plane); crush lands 0.05 into the pads (r4 0.15).",
+   "remove": "Pull the four small fin combs out from under the four keys by their tabs (outward, pliers) and the comb out of the USB window (outward), then clean the faces they stood on.",
+   "settings": {},
+   "fasteners": [
+    [
+     "91292A112",
+     4,
+     "M3 x 8 through the bosses into the neck's inserts, with 93475A210 washers"
+    ],
+    [
+     "94459A120",
+     4,
+     "M2 heat-set inserts in the posts"
+    ]
+   ],
+   "notes": "Heat-set the four M2 inserts flush in the posts before anything else. Put the bolt in from above (pushing the tongue back) before the board.",
+   "ok": true,
+   "faults": [],
+   "minutes": 97,
+   "filament_g": 15.14,
+   "slicer_support_mm": 532.0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 4661.4,
+   "worst_bridge": 0.52,
+   "worst_ledge": 0.37,
+   "on_gap_mm2": 71.7,
+   "thin_mm2": 57.74,
+   "fused_mm2": 11.76,
+   "bodies": 6,
+   "package": "head",
+   "number": "23",
+   "file": "build_proto/stl/23_M-G01_head-base.stl",
+   "printcheck_ok": true,
+   "bytes": 1055984,
+   "plain": "Head base",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "",
+   "supports_n": 5
+  },
+  {
+   "pn": "M-G09",
+   "name": "latch-bolt",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-G09_latch-bolt.stl",
+   "brep": "fdm/out/brep/M-G09_latch-bolt.brep",
+   "ops": [
+    [
+     "x",
+     90
+    ],
+    [
+     "t",
+     35.95810970312205,
+     44.25,
+     2.3500000000000165
+    ]
+   ],
+   "size": [
+    6.1,
+    11.3,
+    4.7
+   ],
+   "volume_cm3": 0.27,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-G09"
+   ],
+   "differs": "4.7 wide (r4 5.0) for the free gap 0.30 a side in PLA; printed on its side so that its profile is drawn in each layer.",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "",
+   "ok": true,
+   "faults": [],
+   "minutes": 3,
+   "filament_g": 0.34,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 55.4,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.01,
+   "fused_mm2": 0.36,
+   "bodies": 1,
+   "package": "head",
+   "number": "24",
+   "file": "build_proto/stl/24_M-G09_latch-bolt.stl",
+   "printcheck_ok": true,
+   "bytes": 4884,
+   "plain": "Latch bolt",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-G05",
+   "name": "spreader-plate",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-G05_spreader-plate.stl",
+   "brep": "fdm/out/brep/M-G05_spreader-plate.brep",
+   "ops": [
+    [
+     "t",
+     0.079751610400141,
+     1.7763568394002505e-14,
+     -38.5
+    ]
+   ],
+   "size": [
+    70.0,
+    34.8,
+    1.0
+   ],
+   "volume_cm3": 2.16,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-G05",
+    "BP-57"
+   ],
+   "differs": "PLA 1.0 thick from z 38.5 (r4: aluminium 0.5 on 0.5 silicone): no heat to spread in the cold test; the plate fills the silicone's height so that the pack's seat stays at z 39.5; cut where the latch's spring tongue stands.",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "",
+   "ok": true,
+   "faults": [],
+   "minutes": 11,
+   "filament_g": 2.7,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 2164.7,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.0,
+   "fused_mm2": 0.03,
+   "bodies": 1,
+   "package": "head",
+   "number": "26",
+   "file": "build_proto/stl/26_M-G05_spreader-plate.stl",
+   "printcheck_ok": true,
+   "bytes": 59884,
+   "plain": "Spreader plate",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-G06",
+   "name": "light-tray",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-G06_light-tray.stl",
+   "brep": "fdm/out/brep/M-G06_light-tray.brep",
+   "ops": [
+    [
+     "t",
+     -0.0,
+     1.038239342928705,
+     -51.9299999
+    ]
+   ],
+   "size": [
+    74.8,
+    72.7,
+    1.4
+   ],
+   "volume_cm3": 2.84,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-G06"
+   ],
+   "differs": "White PLA (r4 sintered nylon); hoop, baffles and end walls 0.90 (r4 0.70 to 0.81) for two lines of the nozzle.",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Print in white or natural PLA.",
+   "ok": true,
+   "faults": [],
+   "minutes": 23,
+   "filament_g": 3.55,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 3132.4,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.02,
+   "fused_mm2": 3.84,
+   "bodies": 1,
+   "package": "head",
+   "number": "27",
+   "file": "build_proto/stl/27_M-G06_light-tray.stl",
+   "printcheck_ok": true,
+   "bytes": 3386784,
+   "plain": "Light tray",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "white or natural PLA",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-G02",
+   "name": "head-cap",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-G02_head-cap.stl",
+   "brep": "fdm/out/brep/M-G02_head-cap.brep",
+   "ops": [
+    [
+     "x",
+     180
+    ],
+    [
+     "t",
+     5.000000058430487e-08,
+     -0.1999999499999916,
+     54.60000000000001
+    ]
+   ],
+   "size": [
+    80.8,
+    80.4,
+    15.6
+   ],
+   "volume_cm3": 9.35,
+   "supports": 8,
+   "support_cm3": 0.42,
+   "replaces": [
+    "M-G02"
+   ],
+   "differs": "Black PLA, printed top face down; the button hole is straight r 11.6 with a 45 deg seat under it for the rigid button; the USB opening is the plain 13.2 x 7.3 stadium (no strap notch, anchor recess or counterbore: rigid plug); the bolt slot is open at its bottom (its floor would print as a one-sided ledge; the slot's flanks are the stop).",
+   "remove": "Pull the four small fin combs out of the four pockets by the edge of their strip that sticks out on the inside (flat pliers, inward), the three combs out of the window slots and the one out of the USB opening by their tabs (outward, peel them off the bed side first); do not scrape the lip faces. Then put the cap on the base dry once and turn it: any rub is a stub to file off.",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Print on a smooth or textured sheet: the bed face is the seen top.",
+   "ok": true,
+   "faults": [],
+   "minutes": 74,
+   "filament_g": 11.93,
+   "slicer_support_mm": 1672.8,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 4436.0,
+   "worst_bridge": 0.94,
+   "worst_ledge": 0.57,
+   "on_gap_mm2": 54.8,
+   "thin_mm2": 128.37,
+   "fused_mm2": 71.38,
+   "bodies": 9,
+   "package": "head",
+   "number": "28",
+   "file": "build_proto/stl/28_M-G02_head-cap.stl",
+   "printcheck_ok": true,
+   "bytes": 1847184,
+   "plain": "Head cap",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "the bed face is the seen top: use your best sheet",
+   "supports_n": 8
+  },
+  {
+   "pn": "M-G08",
+   "name": "window-segment",
+   "qty": 3,
+   "stl": "fdm/out/stl/M-G08_window-segment.stl",
+   "brep": "fdm/out/brep/M-G08_window-segment.brep",
+   "ops": [
+    [
+     "z",
+     -0.0
+    ],
+    [
+     "t",
+     -35.201764816684,
+     -5.329070518200751e-15,
+     -51.93
+    ]
+   ],
+   "size": [
+    8.7,
+    45.5,
+    1.6
+   ],
+   "volume_cm3": 0.1,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-G08"
+   ],
+   "differs": "White PLA (r4 sintered nylon); inner face r 37.80 so that the foot is 0.92 wide; held by four crush ribs (0.15) on its ends instead of silicone adhesive.",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Print in white or natural PLA (the light shows through). Print the three pieces together on one plate (a single piece of 48 mm2 does not cool); a 3 mm brim helps the thin foot stay down.",
+   "ok": true,
+   "faults": [],
+   "minutes": 1,
+   "filament_g": 0.12,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 47.8,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.25,
+   "fused_mm2": 0.12,
+   "bodies": 1,
+   "package": "head",
+   "number": "29",
+   "file": "build_proto/stl/29_M-G08_window-segment_x3.stl",
+   "printcheck_ok": true,
+   "bytes": 19284,
+   "plain": "Window segment",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "white or natural PLA; the three on one plate; brim 3 mm",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-G03",
+   "name": "button",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-G03_button.stl",
+   "brep": "fdm/out/brep/M-G03_button.brep",
+   "ops": [
+    [
+     "x",
+     180
+    ],
+    [
+     "t",
+     -0.0,
+     7.105427357601002e-15,
+     54.6
+    ]
+   ],
+   "size": [
+    23.8,
+    23.8,
+    1.0
+   ],
+   "volume_cm3": 0.26,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-G03"
+   ],
+   "differs": "Rigid PLA button (r4: sealed TPU membrane): a 45 deg frustum that seats under the plate's hole and floats on the switch; top flush with the plate (r4 0.5 under); not sealed.",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Print in black PLA, top face down. Put it into the cap's hole from inside (cone up) and press the keeper M-G03b in under it.",
+   "ok": true,
+   "faults": [],
+   "minutes": 2,
+   "filament_g": 0.32,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 408.1,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.0,
+   "fused_mm2": 0.0,
+   "bodies": 1,
+   "package": "head",
+   "number": "30",
+   "file": "build_proto/stl/30_M-G03_button.stl",
+   "printcheck_ok": true,
+   "bytes": 50284,
+   "plain": "Button",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-G03b",
+   "name": "button-keeper",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-G03b_button-keeper.stl",
+   "brep": "fdm/out/brep/M-G03b_button-keeper.brep",
+   "ops": [
+    [
+     "x",
+     180
+    ],
+    [
+     "t",
+     -0.0,
+     0.17500000000000693,
+     54.0
+    ]
+   ],
+   "size": [
+    29.3,
+    29.0,
+    1.0
+   ],
+   "volume_cm3": 0.16,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [],
+   "differs": "New part (ruling 24): keeps the rigid button captive in the cap; r4 had none (its TPU button snapped into the hole).",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Print in black PLA, recess face (the flat ring with the ribs' narrow ends) on the bed. Put the button into the cap's hole from inside (cone up), then press the keeper into the recess round it until it sits flat (four crush ribs); the button must rattle freely.",
+   "ok": true,
+   "faults": [],
+   "minutes": 1,
+   "filament_g": 0.21,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 175.6,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.01,
+   "fused_mm2": 0.11,
+   "bodies": 1,
+   "package": "head",
+   "number": "31",
+   "file": "build_proto/stl/31_M-G03b_button-keeper.stl",
+   "printcheck_ok": true,
+   "bytes": 95484,
+   "plain": "Button keeper",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-G07",
+   "name": "usb-plug",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-G07_usb-plug.stl",
+   "brep": "fdm/out/brep/M-G07_usb-plug.brep",
+   "ops": [
+    [
+     "x",
+     90
+    ],
+    [
+     "t",
+     1.3322676295501878e-15,
+     49.425,
+     -38.59999990000001
+    ]
+   ],
+   "size": [
+    13.5,
+    7.3,
+    2.2
+   ],
+   "volume_cm3": 0.1,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-G07"
+   ],
+   "differs": "Rigid PLA plug held by three crush ribs, with a fingernail tab (r4: tethered TPU stopper with strap and anchor): PLA cannot make the soft stopper or the strap; it is not tethered and not sealed.",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Print in black PLA standing on its inner face. Push it into the cap's USB opening from outside; pull it out by the tab.",
+   "ok": true,
+   "faults": [],
+   "minutes": 1,
+   "filament_g": 0.12,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 78.3,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.03,
+   "fused_mm2": 0.11,
+   "bodies": 1,
+   "package": "head",
+   "number": "32",
+   "file": "build_proto/stl/32_M-G07_usb-plug.stl",
+   "printcheck_ok": true,
+   "bytes": 33284,
+   "plain": "USB plug",
+   "alternative": null,
+   "proof": null,
+   "tool": false,
+   "hint": "",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-X06a",
+   "name": "hub-spanner",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-X06a_hub-spanner.stl",
+   "brep": "fdm/out/brep/M-X06a_hub-spanner.brep",
+   "ops": [
+    [
+     "t",
+     -0.0,
+     39.93456523375272,
+     -1.984863281249968
+    ]
+   ],
+   "size": [
+    140.0,
+    219.9,
+    6.8
+   ],
+   "volume_cm3": 63.66,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-X06a"
+   ],
+   "differs": "PLA 6.8 thick instead of 2.0 stainless (PLA is about 1/10 as strong and 1/60 as stiff; 6.8 so that the lower lid can stand upside down on it with the hub's blocks 0.5 clear of the table, ruling 43); body ring r 70 (r4 64) so that the band behind each notch is 10.7 wide; R1.0 in the four inside corners of each notch (r4 sharp); notches, opening and handle otherwise as r4: outer notch steps 0.4 deg wider and inner steps out to r 52.05 so that every face keeps 0.2 or more from the printed hub's blocks (r4 0.16 and 0.19 at two places); R5 where the handle meets the ring; 0.4 x 45 on the bed edges of the opening and notches.",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Used flat on the table, the face that lay on the printer's bed (chamfered edges) UP: the lower lid is set upside down on it so that the hub's three blocks drop into the notches (the wide notch takes the wide block; it fits one way only) and the hub's flange rests on it; one hand holds the handle down.",
+   "ok": true,
+   "faults": [],
+   "minutes": 183,
+   "filament_g": 43.92,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 9243.7,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.0,
+   "fused_mm2": 0.02,
+   "bodies": 1,
+   "package": "tools",
+   "number": "33",
+   "file": "build_proto/stl/33_M-X06a_hub-spanner.stl",
+   "printcheck_ok": true,
+   "bytes": 325084,
+   "plain": "Hub spanner (tool)",
+   "alternative": null,
+   "proof": null,
+   "tool": true,
+   "hint": "",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-X06b",
+   "name": "nut-key",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-X06b_nut-key.stl",
+   "brep": "fdm/out/brep/M-X06b_nut-key.brep",
+   "ops": [
+    [
+     "x",
+     180.0
+    ],
+    [
+     "t",
+     -0.0,
+     14.29878422937157,
+     -10.399999999999993
+    ]
+   ],
+   "size": [
+    135.8,
+    164.3,
+    49.6
+   ],
+   "volume_cm3": 35.18,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-X06b"
+   ],
+   "differs": "PLA 5.6 thick instead of 2.0 stainless with one bend: a ring r 51.0 to 62.2 on the printed nut's six dia 5.0 posts (holes dia 5.6, free class as the hubnut hand-over; r4 3.6 on dia 3.0 posts), top face 0.3 or more under the nut's roof, 1.6 of each post engaged; the tongue 24 wide (r4 20) x 60, 50 deg from the ring as r4, but printed solid in one piece (no bend).",
+   "remove": "",
+   "settings": {},
+   "fasteners": [],
+   "notes": "Printed upside down (ring face on the bed, tongue rising at 50 deg). In use (ruling 43) the lower lid lies upside down on the spanner: put the key on the nut's six posts from above, tongue pointing up and away from the dome, keep it pressed down with the hand and turn.",
+   "ok": true,
+   "faults": [],
+   "minutes": 139,
+   "filament_g": 30.33,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 3752.4,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 3.04,
+   "fused_mm2": 0.13,
+   "bodies": 1,
+   "package": "tools",
+   "number": "34",
+   "file": "build_proto/stl/34_M-X06b_nut-key.stl",
+   "printcheck_ok": true,
+   "bytes": 342584,
+   "plain": "Nut key (tool)",
+   "alternative": null,
+   "proof": null,
+   "tool": true,
+   "hint": "",
+   "supports_n": 0
+  },
+  {
+   "pn": "M-X10",
+   "name": "practice-block",
+   "qty": 1,
+   "stl": "fdm/out/stl/M-X10_practice-block.stl",
+   "brep": "fdm/out/brep/M-X10_practice-block.brep",
+   "ops": [
+    [
+     "t",
+     -11.0,
+     -0.0,
+     -0.0
+    ]
+   ],
+   "size": [
+    62.0,
+    20.0,
+    10.0
+   ],
+   "volume_cm3": 11.35,
+   "supports": 0,
+   "support_cm3": 0.0,
+   "replaces": [
+    "M-X10"
+   ],
+   "differs": "PLA instead of MJF nylon; 62 x 20 x 10 (r4 20 x 15 x 10) to hold the printed version's holes: two M3 and two M2 insert holes of definition 2.6 (dia 4.1 x 5.8, dia 3.3 x 4.0, 0.5 x 45 lead-in), one M3 (dia 2.7) and one M2 (dia 1.75) self-cut hole and one dia 3.6 hole for the M4 ball plunger, all through 10; and two copies of a rim boss (the rim's 12 screws): 90 deg countersink dia 6.8 and dia 3.5 pass as in the seat ring, then a dia 2.8 blind hole 6.6 deep with a 1.15 wall as in the top ring's bosses.",
+   "remove": "",
+   "settings": {},
+   "fasteners": [
+    [
+     "94459A130 (BUILD 5g)",
+     2,
+     "M3 inserts, practice"
+    ],
+    [
+     "94459A120 (BUILD 5h)",
+     2,
+     "M2 inserts, practice"
+    ],
+    [
+     "91292A112 (BUILD 5c)",
+     1,
+     "M3 x 8 cuts its thread in the dia 2.7 hole, practice"
+    ],
+    [
+     "92125A052 (BUILD 5f)",
+     1,
+     "M2 x 6 cuts its thread in the dia 1.75 hole, practice"
+    ],
+    [
+     "85015A46 (BUILD 5i)",
+     1,
+     "ball plunger cuts its thread in the dia 3.6 hole, then out again"
+    ],
+    [
+     "92125A128 (BUILD 5a)",
+     2,
+     "M3 x 8 flat head cuts its thread in each rim boss copy, practice (the pack of 100 has spares)"
+    ]
+   ],
+   "notes": "Holes seen from the top, the long side towards you: back row (left to right) M3 insert, M3 insert, M2 insert, M2 insert; front row: M3 self-cut (dia 2.7), M2 self-cut (dia 1.75), ball plunger (dia 3.6); at the right end, in the middle, the two rim boss copies (the countersunk holes).",
+   "ok": true,
+   "faults": [],
+   "minutes": 56,
+   "filament_g": 9.03,
+   "slicer_support_mm": 0,
+   "bridge_line_max": 0.0,
+   "on_bed_mm2": 1143.9,
+   "worst_bridge": 0.0,
+   "worst_ledge": 0.0,
+   "on_gap_mm2": 0.0,
+   "thin_mm2": 0.0,
+   "fused_mm2": 3.3,
+   "bodies": 1,
+   "package": "tools",
+   "number": "35",
+   "file": "build_proto/stl/35_M-X10_practice-block.stl",
+   "printcheck_ok": true,
+   "bytes": 808084,
+   "plain": "Practice block (tool)",
+   "alternative": null,
+   "proof": null,
+   "tool": true,
+   "hint": "",
+   "supports_n": 0
+  }
+ ],
+ "absorbed": {
+  "S5": "M-C01 cartridge-cap",
+  "G11": "M-C10 filter-frame",
+  "S4": "M-C01 cartridge-cap",
+  "M-S01": "M-FW01 lower-drum",
+  "BP-57": "M-G05 spreader-plate",
+  "M-S02": "M-G01 head-base",
+  "S2": "M-D02 seat-ring_for-320-bed",
+  "S3": "M-D01 dome",
+  "G1": "M-D01 dome",
+  "S7": "M-D01 dome",
+  "G2": "M-D01 dome",
+  "G6": "M-D01 dome",
+  "S1": "M-D02 seat-ring_for-320-bed",
+  "M-FW02": "M-FW02b fan-shroud",
+  "M-FW03": "M-FW02 fan-wheel",
+  "M-FW05": "M-FW02 fan-wheel",
+  "BP-42": "M-T01 drum-top"
+ }
+}

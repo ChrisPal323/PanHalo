@@ -1,13 +1,12 @@
-Whole printed lid: 2026-12-02 19:48 UTC
+Whole printed lid: 2026-12-02 20:23 UTC
    left out of the printed lid: BP-59:clamp-screws (the printed wheel is one piece with its hub cup and clamp ring: no clamp screws (HANDOVER_top))
-   ONLY the pairs with: M-C11, M-K01 (a partial run after a follow-up; the full run is integrate_report.txt)
-A  printed parts: 25 files from 6 packages; r4 made parts in the lid: 30; missing: M-T01, M-T02; stood for twice: none
+   ONLY the pairs with: M-FW02, M-FW02b (a partial run after a follow-up; the full run is integrate_report.txt)
+A  printed parts: 28 files from 6 packages; r4 made parts in the lid: 30; missing: none; stood for twice: none
 B  printed against printed (overlap over 0.02 mm3):
-   M-C10:filter-frame                   x M-C11:top-grid                           0.234 mm3  declared: one crush rib on each of the grid's three tabs (ruling 61, HANDOVER_cart)
-   8 pairs with touching boxes tested, 1 overlap
+   M-FW02b:fan-shroud                   x M-FW02:fan-wheel                         1.517 mm3  declared: three crush ribs in each of the eleven tenon slots (ruling 53, HANDOVER_top)
+   6 pairs with touching boxes tested, 1 overlap
 C  printed against bought (every overlap; fasteners in their plain holes are expected):
-   1 pairs tested
-D  near misses (0.005 to 0.15 mm apart, not touching): 2
-   M-K01:basket                   x M-C01:cartridge-cap             0.028 mm
-   M-K01:basket                   x M-C10:filter-frame              0.050 mm
-RESULT: 2 fault(s); 432 s
+   7 pairs tested
+D  near misses (0.005 to 0.15 mm apart, not touching): 1
+   M-FW02:fan-wheel               x BP-50:motor                     0.010 mm
+RESULT: 0 fault(s); 236 s

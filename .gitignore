@@ -34,3 +34,6 @@ proto/cad/p1/fdm/out/**/*.gcode
 proto/cad/p1/fdm/out/**/*.step
 proto/cad/p1/fdm/__pycache__/
 proto/cad/p1/fdm/out/**/*.log
+# printed test version: the released STL folder and its zip are committed once, at the final release (remove these two lines then)
+build_proto/stl/
+build_proto/P1_proto_stl.zip
