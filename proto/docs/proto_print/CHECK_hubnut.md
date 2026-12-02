@@ -54,7 +54,7 @@ notch is r4-tight for a printed part, the supports do not meet rulings 20/21 and
   up each leg (6 heights), 1 deg steps through the 20 deg turn riding 0.31 up, down into the dip: 90 steps, overlap 0.000; seated,
   0.30 to the ends, roof and slot bottom in all three slots; floor under each seated ear 4.91 mm2 (0.70 x 7.0). The same ear grown
   0.15 on every face: 90 steps, worst overlap 0.0002 mm3 (touching, it still goes), seated 0.15 clear, floor 6.22 mm2.
-- **Thread motion (my stepping):** see "Thread rows" at the end.
+- **Thread motion (my stepping):** 0.2471 at steps 0 to 4 of 15 deg on the BREPs' thread zones (rest: "Not checked").
 - **PLA by hand (definition 2.7):** lug 3.0 thick, 100 N at r 56.5: 11.1 MPa in the layers, 0.34 % (ok). Post: C-hubnut-5.
   Held load from the ball plungers (10.2 N each when pushed in, data unconfirmed): 2.95 MPa in the post, 0.09 % (limit 0.3 %).
   Lid weight 10 N on three lugs: 0.96 MPa. Hub sleeve in tension across the layers, 500 N on r 41.85 to 42.8: 2.0 MPa (ok).
@@ -64,7 +64,11 @@ notch is r4-tight for a printed part, the supports do not meet rulings 20/21 and
 
 ## Not checked
 
-- Full-part thread distance at finer steps over two turns: (filled in below when the run ends).
+- Thread stepping: I planned 24 steps of 15 deg / 0.125 on the thread zones cut out of the two BREPs, then the rest of the nut at
+  8 steps over two turns. One step takes about 110 s on these helical faces; I stopped it after steps 0 to 4 (0 to -60 deg,
+  dz 0 to -0.5): **0.2471 at every step** (`motion.json`; the full assembled parts: 0.247 in `fits.log`). Steps 5 to 23, the rest
+  of the nut along the path, and the nut screwed higher than its seat (dome thinner) were NOT run. The designer's THR-03 (1.000 at
+  12 steps) is the only figure for the rest of the nut.
 - The cart's real ear (not drawn yet); the tools' key and spanner (not drawn yet); the drum's twist-lock path on the printed hub
   (the hub's twist-lock zone is identical to r4, so the drum package's path on the r4 hub holds; not re-run).
 - The slicer's own treatment of the mid-plane faces of C-hubnut-4 (e): I did not open the G-code.

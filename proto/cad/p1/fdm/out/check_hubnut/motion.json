@@ -26,5 +26,10 @@
  "ear g 0.15: overlap at slot 2 angle 275 dz 0.31 (mm3)": 0.0002,
  "ear g 0.15 seated in slot 2: distance to the nut above z -11.08 (ends, roof, bottom)": 0.15,
  "ear g 0.15 slot 2: floor area under the seated ear (mm2)": 6.22,
- "ear g 0.15: steps 90, worst overlap": 0.0002
+ "ear g 0.15: steps 90, worst overlap": 0.0002,
+ "thread step  0 (-0 deg, dz -0.000): hub thread zone to nut thread zone (from the BREPs)": 0.2471,
+ "thread step  1 (-15 deg, dz -0.125): hub thread zone to nut thread zone (from the BREPs)": 0.2471,
+ "thread step  2 (-30 deg, dz -0.250): hub thread zone to nut thread zone (from the BREPs)": 0.2471,
+ "thread step  3 (-45 deg, dz -0.375): hub thread zone to nut thread zone (from the BREPs)": 0.2471,
+ "thread step  4 (-60 deg, dz -0.500): hub thread zone to nut thread zone (from the BREPs)": 0.2471
 }
