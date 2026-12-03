@@ -165,3 +165,6 @@
 - 00:06 T-update: start, updating assembly_steps.md, fit_test.md, differences.md and BUILD_PROTO.md
 - 00:11 T-update: assembly_steps.md, fit_test.md, differences.md rewritten (rulings 61-89); next: generate BUILD_PROTO.md and read it
 - 00:14 T-update: FINISHED (BUILD_PROTO.md 102 steps; the eight changes done; every table file and buy line used; open points for the lead in the final message)
+- 00:14 T-check: start, checking BUILD_PROTO.md against files, hand-overs and solids
+- 00:25 T-check: CHECK_build_proto.md written (0 BLOCKER, 3 MAJOR, 13 MINOR); scratch scripts in fdm/out/audit_tcheck
+- 00:25 T-check: FINISHED
