@@ -866,7 +866,7 @@
    "alternative": null,
    "proof": null,
    "tool": false,
-   "hint": "brim 5 mm",
+   "hint": "brim 5 mm; clean bed, glue stick",
    "supports_n": 22
   },
   {

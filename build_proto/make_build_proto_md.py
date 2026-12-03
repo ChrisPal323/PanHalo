@@ -111,7 +111,7 @@ def main():
            "Every file lies in its print position and already carries the supports it needs (they are drawn into the file). Slicer settings for all files:", "",
            "- PLA, nozzle 0.4 mm, layer 0.2 mm, 3 walls, 5 top and 5 bottom layers, infill 25 %, wall generator Arachne (the default).",
            "- **Supports: OFF.** No raft. No brim unless the row says so. Do not turn, scale or mirror a file.",
-           "- Print each file once. Where Qty says more, print that many copies of it.", "",
+           "- Print each file once. Where Qty says more (files 15, 16 and 29), the file holds ONE piece: add copies in the slicer up to the Qty.", "",
            text("fit_test.md"), "",
            "| # | Part | Qty | File | Print time each | PLA g each | Special setting | Supports to pull off |", "|---|---|---|---|---|---|---|---|"]
     for p in parts:

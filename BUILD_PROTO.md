@@ -52,7 +52,7 @@ Every file lies in its print position and already carries the supports it needs 
 
 - PLA, nozzle 0.4 mm, layer 0.2 mm, 3 walls, 5 top and 5 bottom layers, infill 25 %, wall generator Arachne (the default).
 - **Supports: OFF.** No raft. No brim unless the row says so. Do not turn, scale or mirror a file.
-- Print each file once. Where Qty says more, print that many copies of it.
+- Print each file once. Where Qty says more (files 15, 16 and 29), the file holds ONE piece: add copies in the slicer up to the Qty.
 
 **Print files 00a, 00b and 00c first (about one hour).**
 
@@ -87,7 +87,7 @@ Write the value that works on the printer and use it for every other file.
 | 07 | Cartridge cap (M-C01) | 1 | [07_M-C01_cartridge-cap.stl](build_proto/stl/07_M-C01_cartridge-cap.stl) | 9.7 h | 98 | - | 18 pieces |
 | 08 | Nozzle ring (M-C02) | 1 | [08_M-C02_nozzle-ring.stl](build_proto/stl/08_M-C02_nozzle-ring.stl) | 35 min | 7 | - | - |
 | 09 | Basket (M-K01) | 1 | [09_M-K01_basket.stl](build_proto/stl/09_M-K01_basket.stl) | 6.1 h | 66 | - | 12 pieces |
-| 10 | Filter frame (M-C10) | 1 | [10_M-C10_filter-frame.stl](build_proto/stl/10_M-C10_filter-frame.stl) | 4.2 h | 38 | brim 5 mm | 22 pieces |
+| 10 | Filter frame (M-C10) | 1 | [10_M-C10_filter-frame.stl](build_proto/stl/10_M-C10_filter-frame.stl) | 4.2 h | 38 | brim 5 mm; clean bed, glue stick | 22 pieces |
 | 11 | Filter top grid (M-C11) | 1 | [11_M-C11_top-grid.stl](build_proto/stl/11_M-C11_top-grid.stl) | 5 min | under 1 | - | - |
 | 12 | Lower drum (M-FW01) | 1 | [12_M-FW01_lower-drum.stl](build_proto/stl/12_M-FW01_lower-drum.stl) | 8.0 h | 79 | brim 5 mm | 15 pieces |
 | 13 | Pilot sleeve (M-F02) | 1 | [13_M-F02_pilot-sleeve.stl](build_proto/stl/13_M-F02_pilot-sleeve.stl) | 20 min | 5 | brim 5 mm | - |

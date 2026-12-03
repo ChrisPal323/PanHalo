@@ -91,6 +91,18 @@ CHANGES TO MAKE (each one checked off in your final message)
 8. differences.md: rows and the two lists brought up to date (wheel: centred by its two screws, hums more; three parts lie loose and may tick when the lid is shaken; charging with the cap off; no filter: more air).
 THEN run  python3 build_proto/make_build_proto_md.py  (it fails loudly on a broken link or a missing file; build_proto/print_table.json is the released table: do not run the release), read BUILD_PROTO.md from top to bottom as the founder would, and correct until: every printed file of the table is used in a step, every buy line of section 1 is used in a step, no step names a part, file number or buy line that is not in the tables, and no sentence needs to be read twice. Commit build_proto/assembly_steps.md, fit_test.md, differences.md and BUILD_PROTO.md. Aim to finish in 40 minutes. Last log line: "T-update: FINISHED". Final message: the eight changes checked off, anything you could not settle, and what the lead must rule.`
 
+const TEXTFIX = `${COMMON}
+
+YOUR JOB (job name: T-fix): the independent check of BUILD_PROTO.md is done (proto/docs/proto_print/CHECK_build_proto.md: findings T-1 to T-16, each with a corrected sentence). The lead accepts them all. Work them into the three hand-written texts (build_proto/assembly_steps.md, fit_test.md, differences.md), with these rulings where the lead decided the wording (LEAD_NOTES.md rulings 90 to 92, read them):
+- T-1: steps as the check proposes: the cap is turned to its stop with the lid upside down and kept there; the lock check ("does not turn back without being lifted first") comes after the lid is turned right way up, with one hand holding the cap at its stop while turning over.
+- T-2: ruling 91: the next day only the 12 rim screws. After the first run the drum is opened for the two wheel screws (the four drum screws are seated again when it is closed). The head, light tray, fan board and motor screws: "the first time that part is opened for another reason; or if something rattles or feels loose".
+- T-3: as the check proposes (grease first; else open the drum as in the wheel-screw step, pull the three plugs with a pick, back each plunger out a quarter turn, plugs back, close). The plungers are set for good BEFORE the drum is closed: say so at the setting steps ("this is the last time you can reach them without opening the drum").
+- Plunger setting: ruling 90 (slot at the back end: set from above through the hole with the drum on the hub; slot at the ball end: lift the drum off, turn from below a quarter turn, put it back, feel again), with T-7 and T-8.
+- T-9, T-10 (say "with the iron, about 200 C (est.); the M3 insert tip is fine"), T-11, T-12, T-13 (the plain word once, at first use), T-14, T-15 (use the socket's name exactly as BUILD.md writes it for the same step; if BUILD.md gives none, write "socket J5 (the six-pin socket)"), T-4.
+- T-16: one line in "Before you start": "Motor (#1): with the ruler: the four screw holes in its base are 12 mm apart across the middle (centre to centre), the two in the face of its turning can 5 mm apart, and the can is no more than 27 mm across. If not, stop and report before you print files 19 and 20."
+- T-5 and T-6 are the lead's (table hint and one line in the generator): not yours.
+Keep everything else word for word. Then run  python3 build_proto/make_build_proto_md.py , read BUILD_PROTO.md once from top to bottom as the founder would (step numbers run through; every file and buy line still used; a step never refers to another step by a number that has moved: check each "step N" reference against the generated file), and commit build_proto/assembly_steps.md, fit_test.md, differences.md and BUILD_PROTO.md. Aim to finish in 25 minutes. Last log line: "T-fix: FINISHED". Final message: each finding T-1 to T-16 with "done" or what you did instead, and anything left for the lead.`
+
 const TEXTCHECK = `${COMMON}
 
 YOUR JOB (job name: T-check): you wrote nothing of it. Read BUILD_PROTO.md (repository top) exactly as the founder will use it: he prints the files, buys the parts and builds the lid from this one page. Find what will stop or mislead him. Write proto/docs/proto_print/CHECK_build_proto.md.
@@ -134,6 +146,11 @@ if (flow === 'texts-update') {
   phase('Text check')
   const c = await agent(TEXTCHECK, { label: 'T-check', phase: 'Text check', model: 'opus', effort: 'high', schema: SCHEMA })
   return { texts: t, check: c }
+}
+if (flow === 'texts-fix') {
+  phase('Texts')
+  const t = await agent(TEXTFIX, { label: 'T-fix', phase: 'Texts', model: 'opus', effort: 'high' })
+  return { texts: t }
 }
 if (flow === 'check-only') {
   phase('Text check')

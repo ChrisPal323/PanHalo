@@ -57,7 +57,7 @@ HINT = {    # short print hints for the table of BUILD_PROTO.md (the package's l
     "M-H01": "10 C hotter than your usual PLA setting",
     "M-F05": "print the 4 caps and the 3 plugs together on one plate", "M-F04": "with the caps (file 16)",
     "M-G08": "white or natural PLA; the three on one plate; brim 3 mm", "M-G06": "white or natural PLA",
-    "M-G02": "the bed face is the seen top: use your best sheet", "M-T01": "clean bed, glue stick",
+    "M-G02": "the bed face is the seen top: use your best sheet", "M-T01": "clean bed, glue stick", "M-C10": "clean bed, glue stick",
 }
 
 
