@@ -162,3 +162,4 @@
 - 23:04 P-drum follow-up: FINISHED (full run 5 parts 0 FAILED with the slicer, 53 rows 0 FAILED, supcheck ok: 15 pieces 0.296-0.353; hand-over 'Follow-up of 2 December')
 - 23:55 P-cart follow-up 2: closed by the lead after the container restart cut the job off during its last run: --checksonly 53 rows 0 FAILED; table 5 parts 0 FAILED (frame with four bed ears and brim 5, bed hold 834 mm2; cap ear feet at print z 14.6; basket removal text); supcheck ok on frame, cap and basket
 - 23:55 P-cart follow-up 2: FINISHED
+- 00:06 T-update: start, updating assembly_steps.md, fit_test.md, differences.md and BUILD_PROTO.md
