@@ -1,5 +1,7 @@
 **To build prototype P1, open [BUILD.md](BUILD.md).** It is the one file: what to buy, what to have made, the assembly steps and the cost for one unit.
 
+**To print a test unit first (every custom part in PLA on your own printer), open [BUILD_PROTO.md](BUILD_PROTO.md).** It is the one file for that: what to buy, the 36 STL files, the assembly steps.
+
 # PanHalo V2: what is in this folder
 
 PanHalo V2 is a glass lid for frying pans with a battery fan and filter in its knob. This folder holds the design as it stood on 23 November 2026. Everything in it is simulated or estimated; nothing has been built or measured yet.

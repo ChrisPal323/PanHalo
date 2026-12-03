@@ -48,7 +48,7 @@ The numbers are the same lines as in BUILD.md. Everything you buy here is used a
 
 **[Download all STL files (zip)](build_proto/P1_proto_stl.zip)**
 
-Every file lies in its print position and already carries the supports it needs (they are drawn into the file). Slicer settings for all files:
+Every file lies in its print position and already carries the supports it needs (they are drawn into the file; the pictures in the last column show them in orange). Slicer settings for all files:
 
 - PLA, nozzle 0.4 mm, layer 0.2 mm, 3 walls, 5 top and 5 bottom layers, infill 25 %, wall generator Arachne (the default).
 - **Supports: OFF.** No raft. No brim unless the row says so. Do not turn, scale or mirror a file.
@@ -77,32 +77,32 @@ Write the value that works on the printer and use it for every other file.
 | 00a | Fit test, bolt (M-X20a) | 1 | [00a_M-X20a_fit-test-bolt.stl](build_proto/stl/00a_M-X20a_fit-test-bolt.stl) | 20 min | 5 | print the three fit test pieces together, before anything else | - |
 | 00b | Fit test, ring (M-X20b) | 1 | [00b_M-X20b_fit-test-ring.stl](build_proto/stl/00b_M-X20b_fit-test-ring.stl) | 10 min | 3 | with 00a | - |
 | 00c | Fit test, plate (M-X20c) | 1 | [00c_M-X20c_fit-test-plate.stl](build_proto/stl/00c_M-X20c_fit-test-plate.stl) | 35 min | 6 | with 00a | - |
-| 01 | Dome test slice (M-D01) | 1 | [01_M-D01_dome-test-slice.stl](build_proto/stl/01_M-D01_dome-test-slice.stl) | 3.0 h | 34 | brim 5 mm; print it before the dome (file 04) | 1 piece |
+| 01 | Dome test slice (M-D01) | 1 | [01_M-D01_dome-test-slice.stl](build_proto/stl/01_M-D01_dome-test-slice.stl) | 3.0 h | 34 | brim 5 mm; print it before the dome (file 04) | 1 piece ([picture](proto/cad/p1/fdm/out/png/M-D01_dome-test-slice.png), [from below](proto/cad/p1/fdm/out/png/M-D01_dome-test-slice_below.png)) |
 | 02 | Seat ring, rim under the dome (M-D02) | 1 | [02_M-D02_seat-ring.stl](build_proto/stl/02_M-D02_seat-ring.stl) | 9.6 h | 134 | clean bed; let it cool on the bed | - |
 | 02b | Seat ring, trimmed for a 320 mm bed (M-D02) | 1 | [02b_M-D02_seat-ring_for-320-bed.stl](build_proto/stl/02b_M-D02_seat-ring_for-320-bed.stl) | 8.6 h | 117 | **only if your bed is 320 mm deep: print this INSTEAD of file 02 (pans up to 318 mm across); clean bed; let it cool on the bed** | - |
 | 03 | Top ring, rim over the dome (M-D05) | 1 | [03_M-D05_top-ring.stl](build_proto/stl/03_M-D05_top-ring.stl) | 2.5 h | 32 | brim 5 mm | - |
-| 04 | Dome (printed stand-in for the glass) (M-D01) | 1 | [04_M-D01_dome.stl](build_proto/stl/04_M-D01_dome.stl) | 32 h | 410 | brim 5 mm; the longest print; clean bed | 6 pieces |
-| 05 | Hub (M-H01) | 1 | [05_M-H01_hub.stl](build_proto/stl/05_M-H01_hub.stl) | 2.7 h | 30 | infill 99 %; 4 walls; 10 C hotter than your usual PLA setting | 3 pieces |
-| 06 | Clamp nut (M-H02) | 1 | [06_M-H02_clamp-nut.stl](build_proto/stl/06_M-H02_clamp-nut.stl) | 2.7 h | 32 | - | 6 pieces |
-| 07 | Cartridge cap (M-C01) | 1 | [07_M-C01_cartridge-cap.stl](build_proto/stl/07_M-C01_cartridge-cap.stl) | 9.7 h | 98 | - | 18 pieces |
+| 04 | Dome (printed stand-in for the glass) (M-D01) | 1 | [04_M-D01_dome.stl](build_proto/stl/04_M-D01_dome.stl) | 32 h | 410 | brim 5 mm; the longest print; clean bed | 6 pieces ([picture](proto/cad/p1/fdm/out/png/M-D01_dome.png), [from below](proto/cad/p1/fdm/out/png/M-D01_dome_below.png)) |
+| 05 | Hub (M-H01) | 1 | [05_M-H01_hub.stl](build_proto/stl/05_M-H01_hub.stl) | 2.7 h | 30 | infill 99 %; 4 walls; 10 C hotter than your usual PLA setting | 3 pieces ([picture](proto/cad/p1/fdm/out/png/M-H01_hub.png)) |
+| 06 | Clamp nut (M-H02) | 1 | [06_M-H02_clamp-nut.stl](build_proto/stl/06_M-H02_clamp-nut.stl) | 2.7 h | 32 | - | 6 pieces ([picture](proto/cad/p1/fdm/out/png/M-H02_clamp-nut.png)) |
+| 07 | Cartridge cap (M-C01) | 1 | [07_M-C01_cartridge-cap.stl](build_proto/stl/07_M-C01_cartridge-cap.stl) | 9.7 h | 98 | - | 18 pieces ([picture](proto/cad/p1/fdm/out/png/M-C01_cartridge-cap.png)) |
 | 08 | Nozzle ring (M-C02) | 1 | [08_M-C02_nozzle-ring.stl](build_proto/stl/08_M-C02_nozzle-ring.stl) | 35 min | 7 | - | - |
-| 09 | Basket (M-K01) | 1 | [09_M-K01_basket.stl](build_proto/stl/09_M-K01_basket.stl) | 6.1 h | 66 | - | 12 pieces |
-| 10 | Filter frame (M-C10) | 1 | [10_M-C10_filter-frame.stl](build_proto/stl/10_M-C10_filter-frame.stl) | 4.2 h | 38 | brim 5 mm; clean bed, glue stick | 22 pieces |
+| 09 | Basket (M-K01) | 1 | [09_M-K01_basket.stl](build_proto/stl/09_M-K01_basket.stl) | 6.1 h | 66 | - | 12 pieces ([picture](proto/cad/p1/fdm/out/png/M-K01_basket.png)) |
+| 10 | Filter frame (M-C10) | 1 | [10_M-C10_filter-frame.stl](build_proto/stl/10_M-C10_filter-frame.stl) | 4.2 h | 38 | brim 5 mm; clean bed, glue stick | 22 pieces ([picture](proto/cad/p1/fdm/out/png/M-C10_filter-frame.png)) |
 | 11 | Filter top grid (M-C11) | 1 | [11_M-C11_top-grid.stl](build_proto/stl/11_M-C11_top-grid.stl) | 5 min | under 1 | - | - |
-| 12 | Lower drum (M-FW01) | 1 | [12_M-FW01_lower-drum.stl](build_proto/stl/12_M-FW01_lower-drum.stl) | 8.0 h | 79 | brim 5 mm | 15 pieces |
+| 12 | Lower drum (M-FW01) | 1 | [12_M-FW01_lower-drum.stl](build_proto/stl/12_M-FW01_lower-drum.stl) | 8.0 h | 79 | brim 5 mm | 15 pieces ([picture](proto/cad/p1/fdm/out/png/M-FW01_lower-drum.png), [from below](proto/cad/p1/fdm/out/png/M-FW01_lower-drum_below.png)) |
 | 13 | Pilot sleeve (M-F02) | 1 | [13_M-F02_pilot-sleeve.stl](build_proto/stl/13_M-F02_pilot-sleeve.stl) | 20 min | 5 | brim 5 mm | - |
 | 14 | Inlet guard (M-F01) | 1 | [14_M-F01_inlet-guard.stl](build_proto/stl/14_M-F01_inlet-guard.stl) | 15 min | 2 | - | - |
 | 15 | Plunger plug (M-F04) | 3 | [15_M-F04_plunger-plugs_x3.stl](build_proto/stl/15_M-F04_plunger-plugs_x3.stl) | under 5 min | under 1 | with the caps (file 16) | - |
 | 16 | Screw cap (M-F05) | 4 | [16_M-F05_screw-caps_x4.stl](build_proto/stl/16_M-F05_screw-caps_x4.stl) | under 5 min | under 1 | print the 4 caps and the 3 plugs together on one plate | - |
-| 18 | Drum top (M-T01) | 1 | [18_M-T01_drum-top.stl](build_proto/stl/18_M-T01_drum-top.stl) | 11 h | 89 | clean bed, glue stick | 20 pieces |
-| 19 | Motor hat (M-T02) | 1 | [19_M-T02_hat.stl](build_proto/stl/19_M-T02_hat.stl) | 35 min | 6 | - | 1 piece |
-| 20 | Fan wheel (M-FW02) | 1 | [20_M-FW02_fan-wheel.stl](build_proto/stl/20_M-FW02_fan-wheel.stl) | 1.8 h | 16 | - | 1 piece |
+| 18 | Drum top (M-T01) | 1 | [18_M-T01_drum-top.stl](build_proto/stl/18_M-T01_drum-top.stl) | 11 h | 89 | clean bed, glue stick | 20 pieces ([picture](proto/cad/p1/fdm/out/png/M-T01_drum-top.png)) |
+| 19 | Motor hat (M-T02) | 1 | [19_M-T02_hat.stl](build_proto/stl/19_M-T02_hat.stl) | 35 min | 6 | - | 1 piece ([picture](proto/cad/p1/fdm/out/png/M-T02_hat.png)) |
+| 20 | Fan wheel (M-FW02) | 1 | [20_M-FW02_fan-wheel.stl](build_proto/stl/20_M-FW02_fan-wheel.stl) | 1.8 h | 16 | - | 1 piece ([picture](proto/cad/p1/fdm/out/png/M-FW02_fan-wheel.png)) |
 | 20b | Fan wheel shroud (M-FW02b) | 1 | [20b_M-FW02b_fan-shroud.stl](build_proto/stl/20b_M-FW02b_fan-shroud.stl) | 15 min | 3 | - | - |
-| 23 | Head base (M-G01) | 1 | [23_M-G01_head-base.stl](build_proto/stl/23_M-G01_head-base.stl) | 1.6 h | 15 | - | 5 pieces |
+| 23 | Head base (M-G01) | 1 | [23_M-G01_head-base.stl](build_proto/stl/23_M-G01_head-base.stl) | 1.6 h | 15 | - | 5 pieces ([picture](proto/cad/p1/fdm/out/png/M-G01_head-base.png), [from below](proto/cad/p1/fdm/out/png/M-G01_head-base_below.png)) |
 | 24 | Latch bolt (M-G09) | 1 | [24_M-G09_latch-bolt.stl](build_proto/stl/24_M-G09_latch-bolt.stl) | under 5 min | under 1 | - | - |
 | 26 | Spreader plate (M-G05) | 1 | [26_M-G05_spreader-plate.stl](build_proto/stl/26_M-G05_spreader-plate.stl) | 10 min | 3 | - | - |
 | 27 | Light tray (M-G06) | 1 | [27_M-G06_light-tray.stl](build_proto/stl/27_M-G06_light-tray.stl) | 25 min | 4 | white or natural PLA | - |
-| 28 | Head cap (M-G02) | 1 | [28_M-G02_head-cap.stl](build_proto/stl/28_M-G02_head-cap.stl) | 1.2 h | 12 | the bed face is the seen top: use your best sheet | 8 pieces |
+| 28 | Head cap (M-G02) | 1 | [28_M-G02_head-cap.stl](build_proto/stl/28_M-G02_head-cap.stl) | 1.2 h | 12 | the bed face is the seen top: use your best sheet | 8 pieces ([picture](proto/cad/p1/fdm/out/png/M-G02_head-cap.png), [from below](proto/cad/p1/fdm/out/png/M-G02_head-cap_below.png)) |
 | 29 | Window segment (M-G08) | 3 | [29_M-G08_window-segment_x3.stl](build_proto/stl/29_M-G08_window-segment_x3.stl) | under 5 min | under 1 | white or natural PLA; the three on one plate; brim 3 mm | - |
 | 30 | Button (M-G03) | 1 | [30_M-G03_button.stl](build_proto/stl/30_M-G03_button.stl) | under 5 min | under 1 | - | - |
 | 31 | Button keeper (M-G03b) | 1 | [31_M-G03b_button-keeper.stl](build_proto/stl/31_M-G03b_button-keeper.stl) | under 5 min | under 1 | - | - |
@@ -215,7 +215,7 @@ Take the support pieces off each part once it has cooled (the pictures show them
 66. Slot at the other end from the ball (you saw it on the practice block): drum right way up, plunger into the hole in the top face, ball first. Slot at the ball end: drum upside down, plunger into the post's end, plain end first.
 67. Turn each plunger in with the 2 mm screwdriver, slowly, until the ball's end is level with the end of the post (look at it from inside the drum). It cuts its own thread: do this once only.
 68. Set the plungers, once and for good: this is the last time you can reach them without opening the drum. Lower drum alone onto the finished lower lid's hub: set it on the hub and turn it slowly until it drops (it drops at one place only), then clockwise to the stop. Press the drum's edge above one plunger: you feel a small knock.
-69. Turn that plunger in a quarter turn at a time until the knock is gone, then stop. Expect two or three quarter turns before the knock goes (est.). Never turn on until it turns hard: it sits in a thread it cut in the plastic. The same at the other two.
+69. Turn that plunger in a quarter turn at a time until the knock is gone, then stop. Expect two or three quarter turns before the knock goes (est.). Never keep turning until it goes hard: it sits in a thread it cut in the plastic. The same at the other two.
 - Slot at the back end (it shows at the top of the hole): turn it from above, through the hole, with the drum on the hub.
 - Slot at the ball end: lift the drum off, turn the plunger from below a quarter turn, put the drum back and feel again.
 70. Check: twist the drum off and on three times: free turn, rising resistance, clack, firm stop; no knock. If the twist is stiff or will not start, back each plunger out a quarter turn. Draw a marker line across each plunger's end and the drum's top face.
@@ -246,7 +246,7 @@ Take the support pieces off each part once it has cooled (the pictures show them
 
 88. Hold the upper lid by the head. Set it down on the lower lid with the word LOCK a little to the right of centre (about 30 degrees: two finger-widths at the drum's edge), let it drop (if it stays high, turn it slowly clockwise until it drops), then turn it clockwise until LOCK faces the cook and it clicks.
 89. Check: it drops in at one place only; locked, pressing the drum's edge and pushing the head sideways gives no knock; lifted gently by the head, nothing moves.
-90. Twist it off and on five times. If it is too stiff: first a drop of grease (#22, optional) under each of the hub's three blocks. If it is still stiff, open the drum as in the last step of this section, pull the three plugs with a pick (or the sewing needle), back each plunger out a quarter turn (from its slotted end, as when you set it), put the plugs back and close the drum. Check: no screw head shows anywhere.
+90. Twist it off and on five times. If it is too stiff: first a drop of grease (#22, optional) under each of the hub's three blocks. If it is still stiff, open the drum as in the last step of this section, pull the three plugs with the knife tip under their heads, back each plunger out a quarter turn (from its slotted end, as when you set it), put the plugs back and close the drum. Check: no screw head shows anywhere.
 91. The next day, check the 12 rim screws (lower lid upside down in the bowl stand). If one has gone slack, turn it until its head sits again, then stop. The 2 wheel screws are checked once after the first run (last step of this section). The head, light tray, fan board and motor screws: the first time that part is opened for another reason; or if something rattles or feels loose: then open that part and seat its screws again the same way.
 92. Opening the head: USB plug out, push the 1.3 mm key straight into the pinhole on the cap's left side, about 3 mm (est.); with the key in, turn the cap clockwise about 12 degrees and lift it off. It goes back on as in the last step of "Head".
 93. First power-on, only once the firmware exists (it is not written yet): head's cap off, a 5 V USB-C charger into the head board's socket: the lights fill one after another. Unplug when it is full. Cap back on.

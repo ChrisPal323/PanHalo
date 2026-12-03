@@ -22,6 +22,7 @@ OUT_MD = os.path.join(ROOT, "BUILD_PROTO.md")
 # purchase-list lines needed for the printed test (BUILD.md's numbers), with a quantity text where it differs from BUILD.md
 BUY = ["1", "2", "3", "3b", "4", "5a", "5b", "5c", "5d", "5e", "5f", "5g", "5h", "5i", "5j", "5k", "6a", "6b", "6c", "32"]
 BUY_OPTIONAL = {"22": "a drop on the twist-lock makes it turn smoother", "31": "for the brass inserts"}
+BELOW_OK = {"M-D01:dome", "M-D01:dome-test-slice", "M-FW01:lower-drum", "M-G01:head-base", "M-G02:head-cap"}   # parts whose picture from below was drawn in their last run
 PLA_USD_PER_KG = 22.0
 PLA_LINK = None          # any PLA; no link
 
@@ -108,7 +109,7 @@ def main():
     mins = sum((p.get("minutes") or 0) * p["qty"] for p in parts if not p.get("alternative"))
     md += ["", "## 2. Print these parts", "",
            "**[Download all STL files (zip)](build_proto/P1_proto_stl.zip)**", "",
-           "Every file lies in its print position and already carries the supports it needs (they are drawn into the file). Slicer settings for all files:", "",
+           "Every file lies in its print position and already carries the supports it needs (they are drawn into the file; the pictures in the last column show them in orange). Slicer settings for all files:", "",
            "- PLA, nozzle 0.4 mm, layer 0.2 mm, 3 walls, 5 top and 5 bottom layers, infill 25 %, wall generator Arachne (the default).",
            "- **Supports: OFF.** No raft. No brim unless the row says so. Do not turn, scale or mirror a file.",
            "- Print each file once. Where Qty says more (files 15, 16 and 29), the file holds ONE piece: add copies in the slicer up to the Qty.", "",
@@ -124,6 +125,12 @@ def main():
             special = "**" + special + "**"
         n_sup = int(p.get("supports_n") or 0)
         sup = ("%d piece%s" % (n_sup, "" if n_sup == 1 else "s")) if n_sup else "-"
+        if n_sup:                                               # a picture of the part as it prints, supports in orange (written by the part's package)
+            stem = "proto/cad/p1/fdm/out/png/%s_%s" % (p["pn"], p["name"])
+            pics = [("picture", stem + ".png")] + ([("from below", stem + "_below.png")] if ("%s:%s" % (p["pn"], p["name"])) in BELOW_OK else [])
+            pics = ["[%s](%s)" % (n, f) for n, f in pics if os.path.isfile(os.path.join(ROOT, f))]
+            if pics:
+                sup += " (" + ", ".join(pics) + ")"
         g = p.get("filament_g") or 0
         md.append("| %s | %s (%s) | %d | [%s](%s) | %s | %s | %s | %s |" % (p["number"], p.get("plain") or p["name"].replace("-", " ").capitalize(), p["pn"], p["qty"],
                                                                       os.path.basename(f), f, hours(p.get("minutes")), ("%.0f" % g) if g >= 1 else "under 1", special, sup))
