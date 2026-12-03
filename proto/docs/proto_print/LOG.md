@@ -168,3 +168,8 @@
 - 00:14 T-check: start, checking BUILD_PROTO.md against files, hand-overs and solids
 - 00:25 T-check: CHECK_build_proto.md written (0 BLOCKER, 3 MAJOR, 13 MINOR); scratch scripts in fdm/out/audit_tcheck
 - 00:25 T-check: FINISHED
+- 00:26 T-fix: start, working T-1..T-16 into assembly_steps.md, fit_test.md, differences.md
+- 00:28 T-fix: read CHECK_build_proto.md, rulings 90-92, the three texts; J5 has no name in BUILD.md (step 71): using 'socket J5 (the six-pin socket)'
+- 00:29 T-fix: T-1..T-4, T-7..T-16 written into assembly_steps.md and fit_test.md; generating
+- 00:29 T-fix: BUILD_PROTO.md regenerated (104 steps, gapless; all 36 files and every buy line named; refs step 6, steps 24 and 25 checked); committing
+- 00:29 T-fix: FINISHED

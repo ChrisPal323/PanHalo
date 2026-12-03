@@ -1,0 +1,6 @@
+steps 1 to 104 gapless: True
+print rows not named in section 3: []
+buy lines not named in section 3: []
+ref steps 24 and 25 -> How to set an insert: iron at about 200 C (est.; PLA melts m
+ref steps 24 and 25 -> At once press the steel ruler flat on it and hold one minute
+ref step 6 -> Dome test slice (file 01), printed before the dome, 1 piece:
