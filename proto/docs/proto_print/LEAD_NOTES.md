@@ -169,3 +169,9 @@ Read this file when you start and again before each commit: rulings made while y
 
 88. **Accepted as delivered:** the dome at 32.1 h and 410 g with its web tied by radial ribs (web 98.35 cm3; ruling 8's 27.6 h is superseded; the test slice 177 min); the fit test at 1 h 11 min for the three pieces on one plate; the latch tongue with all 0.15 of fat on its bolt side (preload 0.50, strain pushed 0.858 %); the head cap's four pocket combs at 0.288 in plan (the tool's limit is 0.25). The dome's and the slice's web pieces are taken out by "twist a little along the ring, then pull straight out along the axis; do not rock".
 89. **Ball plungers (drum follow-up's question):** set "a quarter turn at a time until the knock is gone, then stop". Never "until it turns hard": the plunger sits in a thread it cut in PLA. If the twist is stiff, back each plunger out a quarter turn.
+
+## Rulings for the texts, 3 December, 00:35 (the text update's open points)
+
+90. **Setting the ball plungers:** a plunger is turned from whichever end has its slot. Slot at the back end (it then shows at the top of the hole): set it with the drum on the hub, from above, through the hole. Slot at the ball end: lift the drum off, turn the plunger from below a quarter turn, put the drum back and feel again. Both are written, in two short lines.
+91. **Checks after assembly:** the next day only the screws that can be reached without opening anything are checked (the 12 rim screws). After the first run the two wheel screws are checked once (upper lid upside down, the four screw caps out with a knife tip, the four drum screws out, lower drum off; then closed again). The motor, fan board, head and tray screws are not on any list: "if something rattles or feels loose later, open that part and seat its screws again the same way".
+92. The released wheel (file 20) carries ruling 71's seats: checked on the STL (cones dia 3.6 at the face, dia 2.7 at 0.45 deep, pass holes dia 2.2 at r 2.5).
