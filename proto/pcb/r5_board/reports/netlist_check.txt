@@ -1,0 +1,4 @@
+parts in the netlist: 165; pins: 472
+1. against the generator's own list: 444 pins, 0 mismatches
+2. against intent.txt (typed by hand): 472 pins, 0 wrong
+3. pins not covered by intent.txt: 0 []; parts not named in it: 0 []

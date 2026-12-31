@@ -1,0 +1,119 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-31T20:19:37+0000",
+    "included_severities": [
+        "error"
+    ],
+    "kicad_version": "9.0.8",
+    "schematic_parity": [],
+    "source": "P1_R5_board20.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Track width (board setup constraints min width 0.3000 mm; actual 0.2500 mm)",
+            "items": [
+                {
+                    "description": "Track [+3V3] on B.Cu, length 21.7000 mm",
+                    "pos": {
+                        "x": 107.75,
+                        "y": 89.55
+                    },
+                    "uuid": "5b78b9e9-c803-4aea-8182-9994871f1adb"
+                }
+            ],
+            "severity": "error",
+            "type": "track_width"
+        },
+        {
+            "description": "The footprint library 'p20' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_R5_board20/lib/p20.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint SW1",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "27b90fb1-7752-4b1d-870f-bc66db2c705f"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'p20' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_R5_board20/lib/p20.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint U6",
+                    "pos": {
+                        "x": 85.5,
+                        "y": 74.0
+                    },
+                    "uuid": "3b22fbd6-e21a-4b51-b451-436ebdf92481"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'p20' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_R5_board20/lib/p20.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 53.92
+                    },
+                    "uuid": "3e4507da-b8e8-4b05-b170-f9d6d64e91fd"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'p20' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_R5_board20/lib/p20.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 85.539999,
+                        "y": 64.211
+                    },
+                    "uuid": "404233a4-e876-4092-a7c7-9c82bf6079dd"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'p20' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_R5_board20/lib/p20.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint U5",
+                    "pos": {
+                        "x": 70.7,
+                        "y": 100.0
+                    },
+                    "uuid": "9f6dd7af-614c-4308-a21e-81eeb561c3c0"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'p20' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_R5_board20/lib/p20.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint BT1",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 63.6
+                    },
+                    "uuid": "af664b6e-f0c7-4c0c-882a-9b88b356df0b"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        }
+    ]
+}

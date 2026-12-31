@@ -1,0 +1,16 @@
+PASS  no via hole within 0.15 of a solder land (own net too): 528 vias, 0 too near []
+PASS  charger switching net CHG_SW only on the top: looked for tracks below and vias
+PASS  middle-cell sense wire at least 1.0 from the charger's switching tracks: 1.28 on one layer, 1.28 seen from above; the wire is 1.8 long
+PASS  its 330 ohm resistor stands at the chip: pin 9 to R9 1.69
+PASS  driver's own capacitors within 2.0 of their pins: DVDD, C19 1.6, AVDD, C20 1.4
+PASS  driver feedback track 0.5 wide except at the pin: 1.3 of 10.0 is thinner
+PASS  ground copper between the driver's switching and feedback tracks: at x -10.4, y 24.0
+PASS  aerial: no copper under it on any layer: top 0.00, layer 2 0.00, layer 3 0.00, bottom 0.00 mm2
+PASS  aerial: no plane in front of it: copper left in front: top 10.0, layer 2 0.8, layer 3 0.8, bottom 5.1 mm2 (revision 2 had 48 on layer 3)
+PASS  cell holes at least 4.5 apart, solder lands at least 2.0: minus-plus 5.10 (gap 2.50), minus-middle 12.70, middle-plus 17.80
+PASS  cell holes behind the cells in both lids: lowest hole edge y 35.35; the cells end at 34.4 (R5) and 34.9 (ABS, board sits 0.5 forward)
+PASS  solder iron: nearest other land to a cell land: 1.33 (D12.1 to hole 3)
+PASS  middle-wire track on the bottom away from the minus and plus rings: 3.55
+PASS  motor lands to the LED bodies beside them: 1.04 at D45 (revision 2: 0.80 by the same measure)
+PASS  all 36 LEDs point the same way round the ring: cathode (pin 1) at the counter-clockwise end in 36 of 36, seen from above
+0 faults

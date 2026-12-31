@@ -1,0 +1,37 @@
+C116509 | HY2120-CB | HYCON | SOT-23-6 | lcsc stock 12960 | $ 0.2495 | jlc expand 12972 | Lithium Battery SOT-23-6 Battery Management 
+C11702 | 0402WGF1001TCE | UNI-ROYAL | 0402 | lcsc stock 4693600 | $ 0.0009 | jlc base 14368487 | 1kΩ ±1% 62.5mW 0402 Thick Film Resistor
+C123790 | SMF6.0A | MDD(Microdiode Semiconductor) | SOD-123FL | lcsc stock 53660 | $ 0.0362 | jlc expand 54015 | 10.3VC Clamp 19.4A@10/1000us Ipp TVS DIODE SOD-123FL
+C12891 | CL31A226KAHNNNE | Samsung Electro-Mechanics | 1206 | lcsc stock 0 | $ 0.062 | jlc base 1048238 | 22uF ±10% 25V Ceramic Capacitor X5R 1206
+C14165 | 0466003.NRHF | Littelfuse | 1206 | lcsc stock 28840 | $ 0.0922 | jlc expand 28547 | 3A 32V Fuse Surface Mount 1206
+C15127 | AO3401A | AOS | SOT-23 | lcsc stock 879590 | $ 0.0795 | jlc base 1231030 | 30V 4A Surface Mount SOT-23
+C15849 | CL10A105KB8NNNC | Samsung Electro-Mechanics | 0603 | lcsc stock 628450 | $ 0.0088 | jlc base 8998230 | 1uF ±10% 50V Ceramic Capacitor X5R 0603
+C15850 | CL21A106KAYNNNE | Samsung Electro-Mechanics | 0805 | lcsc stock 1912780 | $ 0.0194 | jlc base 7259414 | 10uF ±10% 25V Ceramic Capacitor X5R 0805
+C167761 | FNR3015S220MT | cjiang | SMD | lcsc stock 57700 | $ 0.0735 | jlc expand 57616 | 690mA 22uH ±20% 680mA 598mΩ Magnetic Shielded Inductor SMD
+C17901 | 1206W4F1000T5E | UNI-ROYAL | 1206 | lcsc stock 443200 | $ 0.0046 | jlc base 1097784 | 100Ω ±1% 250mW 1206 Thick Film Resistor
+C19666 | CL10A475KO8NNNC | Samsung Electro-Mechanics | 0603 | lcsc stock 662670 | $ 0.0115 | jlc base 2927681 | 4.7uF ±10% 16V Ceramic Capacitor X5R 0603
+C20917 | AO3400A | AOS | SOT-23 | lcsc stock 507990 | $ 0.0788 | jlc base 932192 | N-Channel 30V Surface Mount SOT-23-3L
+C22984 | 0603WAF3002T5E | UNI-ROYAL | 0603 | lcsc stock 0 | $ 0.0017 | jlc base 254253 | 30kΩ ±1% 100mW 0603 Thick Film Resistor
+C25104 | 0402WGF3300TCE | UNI-ROYAL | 0402 | lcsc stock 868500 | $ 0.0012 | jlc base 1639616 | 330Ω ±1% 62.5mW 0402 Thick Film Resistor
+C25741 | 0402WGF1003TCE | UNI-ROYAL | 0402 | lcsc stock 5569000 | $ 0.001 | jlc base 11569100 | 100kΩ ±1% 62.5mW 0402 Thick Film Resistor
+C25744 | 0402WGF1002TCE | UNI-ROYAL | 0402 | lcsc stock 10976800 | $ 0.0008 | jlc base 27510889 | 10kΩ ±1% 62.5mW 0402 Thick Film Resistor
+C25764 | 0402WGF2003TCE | UNI-ROYAL | 0402 | lcsc stock 1347000 | $ 0.0014 | jlc base 2001552 | 200kΩ ±1% 62.5mW 0402 Thick Film Resistor
+C25879 | 0402WGF2201TCE | UNI-ROYAL | 0402 | lcsc stock 2611400 | $ 0.001 | jlc base 3981251 | 2.2kΩ ±1% 62.5mW 0402 Thick Film Resistor
+C25900 | 0402WGF4701TCE | UNI-ROYAL | 0402 | lcsc stock 3920000 | $ 0.001 | jlc base 10197726 | 4.7kΩ ±1% 62.5mW 0402 Thick Film Resistor
+C25905 | 0402WGF5101TCE | UNI-ROYAL | 0402 | lcsc stock 4594000 | $ 0.0008 | jlc base 7098731 | 5.1kΩ ±1% 62.5mW 0402 Thick Film Resistor
+C2761614 | BQ25887RGER | TI | QFN-24-EP(4x4) | lcsc stock 2959 | $ 5.3593 | jlc expand 2971 | Battery Balancing IC Lithium-ion/Polymer QFN-24-EP(4x4)
+C2906289 | TYPE-C 16P CB0.8 073 | SHOU HAN | SMD | lcsc stock 36640 | $ 0.1025 | jlc expand 36831 | USB-C (USB TYPE-C) Receptacle Connector 16 Position Recessed Mount
+C307331 | CL05B104KB54PNC | Samsung Electro-Mechanics | 0402 | lcsc stock 4227700 | $ 0.0086 | jlc base 18613758 | 100nF ±10% 50V Ceramic Capacitor X7R 0402
+C307339 | CL05B473KB5VPNC | Samsung Electro-Mechanics | 0402 | lcsc stock 18100 | $ 0.0135 | jlc expand 20326 | 47nF ±10% 50V Ceramic Capacitor X7R 0402
+C318884 | TS-1187A-B-A-B | XKB Connection | SMD-4P | lcsc stock 780340 | $ 0.0198 | jlc base 1017699 | Tactile Switch SPST 160gf 1.5mm 5.1mm x 5.1mm Surface Mount
+C3681167 | MCF8316A1VRGFR | TI | VQFN-40(5x7) | lcsc stock 1109 | $ 5.3308 | jlc expand 1112 | 4.5V~35V VQFN-40(5x7) Motor Drivers
+C37704 | BAT54C | Nexperia | SOT-23 | lcsc stock 533200 | $ 0.0123 | jlc expand 559546 | Diode Array 1 Pair Common Cathode 30V 200mA Surface Mount SOT-23
+C40256 | TPS62162DSGR | TI | WSON-8-EP(2x2) | lcsc stock 4778 | $ 1.1476 | jlc expand 4596 | 2.25MHz Step-down type Fixed 3.3V 1A WSON-8-EP(2x2) Voltage Regulators - DC DC Switching Regulators RoHS
+C4109 | 0402WGF2001TCE | UNI-ROYAL | 0402 | lcsc stock 5361400 | $ 0.0018 | jlc base 7042226 | 2kΩ ±1% 62.5mW 0402 Thick Film Resistor
+C41349510 | ESP32-C3-MINI-1-H4X | ESPRESSIF | SMD | lcsc stock 2163 | $ 3.1405 | jlc expand 2242 | 2.4GHz ESP32-C3FH4 On-board PCB Antenna -104dBm SMD
+C435392 | DFE252012F-1R0M=P2 | muRata | 1008 | lcsc stock 23745 | $ 0.1013 | jlc expand 22483 | 3.3A 1uH ±20% 4.7A 40mΩ 1008 Fixed Inductors RoHS
+C5832372 | FTC252012S2R2MBCA | cjiang | 1008 | lcsc stock 939520 | $ 0.0806 | jlc expand 940498 | 3A 2.2uH ±20% 3.8A 55mΩ 1008 Fixed Inductors RoHS
+C59461 | CL10A226MQ8NRNC | Samsung Electro-Mechanics | 0603 | lcsc stock 510920 | $ 0.014 | jlc base 2630414 | 22uF ±20% 6.3V Ceramic Capacitor X5R 0603
+C7519 | USBLC6-2SC6 | ST | SOT-23-6L | lcsc stock 38885 | $ 0.1681 | jlc expand 32392 | 17VC Clamp 5A Ipp ESD DIODE SOT-23-6L
+C77130 | NCP15WF104F03RC | muRata | 0402 | lcsc stock 544840 | $ 0.0181 | jlc expand 544460 | NTC Thermistor 100kΩ Surface Mount 0402
+C77131 | NCP15XH103F03RC | muRata | 0402 | lcsc stock 1454750 | $ 0.0166 | jlc expand 1445626 | NTC Thermistor 10kΩ Surface Mount 0402
+C965810 | XL-1608WWC-06 | XINGLIGHT | 0603 | lcsc stock 88050 | $ 0.0122 | jlc expand 82499 | Warm White LED Indication - Discrete 3.3V 0603

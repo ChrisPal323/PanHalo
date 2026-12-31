@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "p20")(type "KiCad")(uri "${KIPRJMOD}/lib/p20.kicad_sym")(options "")(descr "R5 board 20"))
+)

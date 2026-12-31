@@ -1,0 +1,37 @@
+[
+ {
+  "check": "STEP imports into CadQuery",
+  "status": "PASS",
+  "detail": "503 solids, CadQuery 2.8.0"
+ },
+ {
+  "check": "one solid or more per part model, plus the board",
+  "status": "PASS",
+  "detail": "503 solids for 151 part models + 1 board"
+ },
+ {
+  "check": "box covers the board outline",
+  "status": "PASS",
+  "detail": "STEP box 87.58 x 89.87 x 3.40 mm (x 0.00..87.58, y -0.00..89.87, z -0.01..3.39); board 87.58 x 87.33 mm"
+ },
+ {
+  "check": "board body size and thickness",
+  "status": "PASS",
+  "detail": "largest solid 87.58 x 87.34 x 0.910 mm, z 0.000..0.910; expected the dielectric, 0.910 mm (KiCad default (no stack-up in the board file)). KiCad's STEP body leaves out copper and mask: the real board is 1.0 mm nominal, so CAD fits must use the full thickness and its tolerance"
+ },
+ {
+  "check": "board corner at the origin (same frame as the placement file)",
+  "status": "PASS",
+  "detail": "board body from (0.00, -0.00); expected (0, 0): exported with --drill-origin"
+ },
+ {
+  "check": "every part's model sits at its placement position",
+  "status": "PASS",
+  "detail": "parts with no model solid over their position: none"
+ },
+ {
+  "check": "tallest part above the board top",
+  "status": "INFO",
+  "detail": "2.48 mm above the top face; 0.01 mm below the bottom face (leads, pegs)"
+ }
+]

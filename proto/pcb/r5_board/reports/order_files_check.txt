@@ -1,0 +1,11 @@
+PASS  PCBWay list and placement hold the same parts: 37 lines, 151 parts
+PASS  every PCBWay line has maker, part number and quantity
+PASS  one maker's part number per line
+PASS  PCBWay placement = footprint origin in the board file (J1: centre of its body): differing: ['J1']
+PASS  PCBWay rotation = KiCad's own
+PASS  JLC rotation = KiCad's plus the part's JLC_Rotation: +180: D2 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 U1, +270: U2 U3 U6
+PASS  JLC placement = footprint origin except where JLC's library has another centre: differing: ['J1', 'U5']
+PASS  placement.json: every fitted part has a body and a height: 168 entries, 151 fitted
+PASS  no part above 2.7: tallest U5 2.40, J1 2.36, C9 1.60
+PASS  socket, switch, motor pads and 36 LEDs at the CAD model's places: 39 parts, largest deviation 0.0000
+PASS  STEP and placement.json agree: 503 solids, 0 outside every part's box

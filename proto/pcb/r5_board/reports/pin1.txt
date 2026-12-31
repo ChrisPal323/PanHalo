@@ -1,0 +1,16 @@
+U1: pin 1 top left
+U2: pin 1 top right
+U3: pin 1 top left
+U4: pin 1 bottom right
+U5: pin 1 bottom left
+U6: pin 1 bottom right
+Q1: pin 1 bottom left; single leg (pin 3) top
+Q2: pin 1 top right; single leg (pin 3) bottom
+Q3: pin 1 bottom left; single leg (pin 3) top
+Q4: pin 1 bottom right; single leg (pin 3) left
+Q5: pin 1 bottom right; single leg (pin 3) left
+Q6: pin 1 bottom right; single leg (pin 3) left
+Q7: pin 1 bottom right; single leg (pin 3) left
+Q8: pin 1 top left; single leg (pin 3) right
+D1: pin 1 left
+D2: pin 1 bottom right; single leg (pin 3) left
