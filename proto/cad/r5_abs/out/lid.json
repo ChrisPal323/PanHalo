@@ -1,0 +1,97 @@
+[
+ {
+  "no": "A1",
+  "name": "dome-half",
+  "qty": 2,
+  "stl": "A1_dome-half.stl",
+  "size": [
+   69.6,
+   279.2,
+   139.6
+  ],
+  "cm3": 104.23,
+  "supports": 1,
+  "remove": "Break out the thin curved sheet in the half-round hole: push its middle, it comes off in one piece.",
+  "note": "The glass dome in two equal halves, glued on their flat cut faces and lined up by four short pieces of 1.75 filament. Same outside as the glass; four small lugs on the foot hold the pan rim.",
+  "settings": {
+   "walls": 4,
+   "infill": 30,
+   "brim": 8
+  },
+  "colour": [
+   0.8,
+   0.84,
+   0.86,
+   1
+  ],
+  "minutes": 560,
+  "grams": 111.52,
+  "bed_mm2": 868.5,
+  "worst_bridge": 1.6,
+  "worst_ledge": 0.3,
+  "faults": []
+ },
+ {
+  "no": "A2",
+  "name": "pan-rim",
+  "qty": 1,
+  "stl": "A2_pan-rim.stl",
+  "size": [
+   326.8,
+   326.8,
+   9.4
+  ],
+  "cm3": 231.37,
+  "supports": 0,
+  "remove": "",
+  "note": "The silicone rim as a flat ring: one flat top, the four pan steps underneath. It holds the two dome halves together and goes on with a short turn and a click.",
+  "settings": {
+   "walls": 3,
+   "infill": 15,
+   "brim": 8,
+   "brim_type": "outer only"
+  },
+  "colour": [
+   0.285,
+   0.298,
+   0.315,
+   1
+  ],
+  "minutes": 587,
+  "grams": 128.89,
+  "bed_mm2": 34180.8,
+  "worst_bridge": 4.42,
+  "worst_ledge": 0.0,
+  "faults": []
+ },
+ {
+  "no": "A3",
+  "name": "spring-ring",
+  "qty": 1,
+  "stl": "A3_spring-ring.stl",
+  "size": [
+   106.8,
+   106.8,
+   9.1
+  ],
+  "cm3": 6.72,
+  "supports": 0,
+  "remove": "",
+  "note": "Replaces the soft gasket: three feet stand on the dome and centre the fan unit in the hole; the flat ring between them is the spring that pushes the fan unit up.",
+  "settings": {
+   "walls": 8
+  },
+  "colour": [
+   0.285,
+   0.298,
+   0.315,
+   1
+  ],
+  "minutes": 49,
+  "grams": 7.07,
+  "bed_mm2": 2272.7,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "faults": []
+ }
+]

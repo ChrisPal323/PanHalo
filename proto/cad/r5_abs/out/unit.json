@@ -1,0 +1,228 @@
+[
+ {
+  "no": "A9",
+  "name": "tube-and-skirt",
+  "qty": 1,
+  "stl": "A9_tube-and-skirt.stl",
+  "size": [
+   123.2,
+   123.2,
+   24.8
+  ],
+  "cm3": 33.01,
+  "supports": 0,
+  "remove": "",
+  "note": "The lower half of R5's lower body; the seam to A10 is a fine groove round the drum.",
+  "settings": {},
+  "colour": [
+   0.285,
+   0.298,
+   0.315,
+   1
+  ],
+  "minutes": 174,
+  "grams": 33.39,
+  "bed_mm2": 7414.9,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "faults": []
+ },
+ {
+  "no": "A10",
+  "name": "vent-plate",
+  "qty": 1,
+  "stl": "A10_vent-plate.stl",
+  "size": [
+   123.2,
+   123.2,
+   17.6
+  ],
+  "cm3": 43.43,
+  "supports": 0,
+  "remove": "",
+  "note": "Inlet, grille, all 36 slats and the lower lip of the vent in one piece; the slats run straight up to the roof.",
+  "settings": {},
+  "colour": [
+   0.285,
+   0.298,
+   0.315,
+   1
+  ],
+  "minutes": 237,
+  "grams": 38.77,
+  "bed_mm2": 9531.3,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "faults": []
+ },
+ {
+  "no": "A11",
+  "name": "roof-and-neck",
+  "qty": 1,
+  "stl": "A11_roof-and-neck.stl",
+  "size": [
+   123.1,
+   123.1,
+   13.7
+  ],
+  "cm3": 47.73,
+  "supports": 1,
+  "remove": "Push the small round piece out from the neck side, through the wire hole, with a screwdriver.",
+  "note": "Drum top and neck; the head is screwed on.",
+  "settings": {},
+  "colour": [
+   0.235,
+   0.247,
+   0.263,
+   1
+  ],
+  "minutes": 199,
+  "grams": 39.04,
+  "bed_mm2": 11161.8,
+  "worst_bridge": 2.1,
+  "worst_ledge": 0.6,
+  "faults": []
+ },
+ {
+  "no": "A12",
+  "name": "head-bowl",
+  "qty": 1,
+  "stl": "A12_head-bowl.stl",
+  "size": [
+   94.0,
+   92.8,
+   15.0
+  ],
+  "cm3": 21.13,
+  "supports": 0,
+  "remove": "",
+  "note": "Flat floor; the raised grip sides are one smooth bevel.",
+  "settings": {},
+  "colour": [
+   0.235,
+   0.247,
+   0.263,
+   1
+  ],
+  "minutes": 115,
+  "grams": 21.94,
+  "bed_mm2": 5532.0,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "faults": []
+ },
+ {
+  "no": "A13",
+  "name": "fan-wheel",
+  "qty": 1,
+  "stl": "A13_fan-wheel.stl",
+  "size": [
+   80.0,
+   80.0,
+   10.4
+  ],
+  "cm3": 8.86,
+  "supports": 1,
+  "remove": "Before A16 is glued on: push the round grid out of the cup with a rod or hex key of 2 to 2.5 mm through the three holes in the cup's floor, a little at each hole in turn; the wheel lies on its rim meanwhile.",
+  "note": "Same blades as R5; the shroud is A16.",
+  "settings": {},
+  "colour": [
+   0.1,
+   0.1,
+   0.11,
+   1
+  ],
+  "minutes": 85,
+  "grams": 11.7,
+  "bed_mm2": 4599.0,
+  "worst_bridge": 2.42,
+  "worst_ledge": 0.3,
+  "faults": []
+ },
+ {
+  "no": "A14",
+  "name": "top-plate",
+  "qty": 1,
+  "stl": "A14_top-plate.stl",
+  "size": [
+   94.0,
+   94.0,
+   5.1
+  ],
+  "cm3": 13.56,
+  "supports": 0,
+  "remove": "",
+  "note": "Cap, light ring and button in one: 36 light holes, button on three thin arms.",
+  "settings": {},
+  "colour": [
+   0.235,
+   0.247,
+   0.263,
+   1
+  ],
+  "minutes": 81,
+  "grams": 14.03,
+  "bed_mm2": 6598.2,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "faults": []
+ },
+ {
+  "no": "A15",
+  "name": "usb-cover",
+  "qty": 1,
+  "stl": "A15_usb-cover.stl",
+  "size": [
+   22.2,
+   3.3,
+   14.9
+  ],
+  "cm3": 0.34,
+  "supports": 0,
+  "remove": "",
+  "note": "Slides down instead of bending: lies flush, clicks shut, cannot come off.",
+  "settings": {
+   "brim": 5
+  },
+  "colour": [
+   0.235,
+   0.247,
+   0.263,
+   1
+  ],
+  "minutes": 2,
+  "grams": 0.35,
+  "bed_mm2": 21.9,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "faults": []
+ },
+ {
+  "no": "A16",
+  "name": "wheel-shroud",
+  "qty": 1,
+  "stl": "A16_wheel-shroud.stl",
+  "size": [
+   80.0,
+   80.0,
+   1.2
+  ],
+  "cm3": 2.26,
+  "supports": 0,
+  "remove": "",
+  "note": "Ring of the fan wheel; glued onto the eleven blade feet.",
+  "settings": {},
+  "colour": [
+   0.1,
+   0.1,
+   0.11,
+   1
+  ],
+  "minutes": 16,
+  "grams": 2.39,
+  "bed_mm2": 2057.6,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "faults": []
+ }
+]

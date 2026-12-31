@@ -1,0 +1,145 @@
+[
+ {
+  "no": "A4",
+  "name": "cap-floor",
+  "qty": 1,
+  "stl": "A4_cap-floor.stl",
+  "size": [
+   156.2,
+   156.2,
+   12.7
+  ],
+  "cm3": 44.31,
+  "supports": 0,
+  "remove": "",
+  "note": "The slot floor is flat instead of a shallow cone. The twelve ribs that touch the glass stand just outside the nozzle instead of in it.",
+  "settings": {},
+  "colour": [
+   0.285,
+   0.298,
+   0.315,
+   1
+  ],
+  "minutes": 209,
+  "grams": 45.03,
+  "bed_mm2": 12750.8,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.3,
+  "faults": []
+ },
+ {
+  "no": "A5",
+  "name": "cap-chimney",
+  "qty": 1,
+  "stl": "A5_cap-chimney.stl",
+  "size": [
+   87.8,
+   87.8,
+   27.7
+  ],
+  "cm3": 17.7,
+  "supports": 0,
+  "remove": "",
+  "note": "Split off the cap and glued into the floor for good. The two lock catches bend sideways inside the wall instead of upright tabs; two finger hooks release them.",
+  "settings": {
+   "brim": 5,
+   "brim_type": "outer only"
+  },
+  "colour": [
+   0.285,
+   0.298,
+   0.315,
+   1
+  ],
+  "minutes": 98,
+  "grams": 18.2,
+  "bed_mm2": 606.4,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.3,
+  "faults": []
+ },
+ {
+  "no": "A6",
+  "name": "filter-frame",
+  "qty": 1,
+  "stl": "A6_filter-frame.stl",
+  "size": [
+   146.0,
+   146.0,
+   39.1
+  ],
+  "cm3": 16.49,
+  "supports": 0,
+  "remove": "",
+  "note": "The cross beam reaches down to the bed and divides the filter in two halves; its raised middle is the grip.",
+  "settings": {},
+  "colour": [
+   0.55,
+   0.57,
+   0.6,
+   1
+  ],
+  "minutes": 102,
+  "grams": 17.03,
+  "bed_mm2": 2778.4,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "faults": []
+ },
+ {
+  "no": "A7",
+  "name": "grease-screen",
+  "qty": 1,
+  "stl": "A7_grease-screen.stl",
+  "size": [
+   147.3,
+   147.3,
+   0.8
+  ],
+  "cm3": 7.43,
+  "supports": 0,
+  "remove": "",
+  "note": "Printed grid with a closed edge instead of an etched steel disc. Clicks under three nubs of the basket.",
+  "settings": {},
+  "colour": [
+   0.55,
+   0.57,
+   0.58,
+   1
+  ],
+  "minutes": 95,
+  "grams": 8.32,
+  "bed_mm2": 9283.4,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "faults": []
+ },
+ {
+  "no": "A8",
+  "name": "basket",
+  "qty": 1,
+  "stl": "A8_basket.stl",
+  "size": [
+   153.4,
+   153.4,
+   22.8
+  ],
+  "cm3": 53.23,
+  "supports": 0,
+  "remove": "",
+  "note": "Flat bottom over the whole width; the 48 air slots sit in a raised ring, so the grease stays in the dish and in the outer trough. The hook slots do not show outside.",
+  "settings": {},
+  "colour": [
+   0.76,
+   0.77,
+   0.78,
+   1
+  ],
+  "minutes": 293,
+  "grams": 54.87,
+  "bed_mm2": 13320.0,
+  "worst_bridge": 0.0,
+  "worst_ledge": 0.0,
+  "faults": []
+ }
+]
