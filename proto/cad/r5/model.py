@@ -271,10 +271,11 @@ def upper():
         bowl = bowl.cut(saddle_prism(sgn, 1.6, 70, True, 61))
     body = body.cut(bowl.intersect(cylinder(43.6, 30, 70))).cut(cylinder(R_BOWL, Z_BOARD0, 60)).cut(cylinder(R_FLOOR_HOLE, 31.3, 60))
     body = body.cut(box(-28.4, 28.4, -34.9, 34.9, Z_FLOOR, 49.4).intersect(cylinder(R_BOWL - 0.1, 30, 60)))    # the pack's corners reach past the board's ledge (README)
+    body = body.cut(box(20.0, 28.4, 34.0, 39.0, Z_FLOOR, 49.4).intersect(cylinder(R_BOWL - 0.1, 30, 60)))        # room for the cell wires round the pack's corner
     pads = [sector(40.5, 44.5, 46.6, Z_BOARD0, a, w) for a, w in ((0, 40), (180, 40), (270, 30))]        # wider board seats where the pack leaves room (README)
     posts = [cylinder(3.5, Z_DECK1, 25.6, *polar_xy(R_FEET, a)) for a in A_BOSS]
     # wall round the tool slot: a tool cannot reach the battery
-    guard = box(38.8, 44.6, -5.4, 5.4, 40.0, 48.2).intersect(cylinder(45.2, 30, 60)).cut(box(40.0, 50, -4.4, 4.4, Z_FLOOR, 49))
+    guard = box(40.7, 44.6, -3.2, 3.2, 40.0, 48.2).intersect(cylinder(45.2, 30, 60)).cut(box(41.6, 50, -2.3, 2.3, Z_FLOOR, 49))
     body = fuse_all(body, posts + pads + [rot(guard, A_TOOL)])
     vt = lambda r: zlow(r) + DZ_VENT + 0.9                                          # noqa: E731
     cuts = [radial_prism([(VANE_R0 - .3, 14), (VANE_R1 + .3, 16), (VANE_R1 + .3, vt(VANE_R1 + .3)), (VANE_R0 - .3, vt(VANE_R0 - .3))], VANE_T + 0.6, 5 + 10 * i) for i in range(N_VANE)]
@@ -286,6 +287,7 @@ def upper():
     c2 += [box(-3.0, 3.0, 18, 39.6, 39.6, 41).rotate(O, Z, A_WIRE - 90)]                                                   # trench
     c2 += [rot(box(41.9, 43.1, -1.6, 1.6, 38, 42), A_TOOL)]                         # tool slot
     c2 += [box(-4.8, 4.8, 43, 49, 48.1, 52)]           # USB notch
+    c2 += [box(-6.6, 6.6, 42, 45.3, 48.0, 52)]         # room for the socket's two front pegs
     c2 += [flap_solid(0.15)]                           # flat recess in which the USB cover lies flush
     c2 += [rbox(44.8, R_BOWL + 0.8, 8.0, 49.7, 50.7, a) for a in A_LEG.values()]
     return cut_all(body, c2, sequential=True)
@@ -332,11 +334,13 @@ def seal():
         pr.pt(p[0], p[1], 0.5 if p == (5.0, zb) else 0)
     body = cut_all(pr.revolve(), [rbox(41.9, 44.4, 8.4, z0 - .5, Z_CAP0, a) for a in A_LEG.values()])
     # USB cover: a flap on the back edge that swings up; its lip plugs into the socket's mouth
-    lip = cq.Workplane("XZ").center(0, USB_Z + 1.64).slot2D(8.0, 2.2).extrude(-2.2).val().translate(V(0, R_FLAP + 0.1 - 2.2, 0))
-    lip = lip.cut(box(-3.6, 3.6, 40, R_FLAP, USB_Z + 1.64 - 0.5, USB_Z + 1.64 + 0.5))
-    hinge = cylinder(0.25, -12, 12).rotate(O, V(0, 1, 0), 90).translate(V(0, R_FLAP, Z_WALL_TOP - 0.45))       # thin line to bend on
+    lip = cq.Workplane("XZ").center(0, USB_C).slot2D(8.0, 2.2).extrude(-2.2).val().translate(V(0, R_FLAP + 0.1 - 2.2, 0))
+    lip = lip.cut(box(-3.6, 3.6, 40, 46.25, USB_C - 0.5, USB_C + 0.5))
+    hinge = ring(R_FLAP - 0.5, R_FLAP + 0.35, Z_WALL_TOP - 0.7, Z_WALL_TOP - 0.3)                              # line to bend on, on the hidden inner side
     root = ring(R_FLAP, 46.6, Z_WALL_TOP - 0.1, Z_WALL_TOP + 0.3).intersect(box(-FLAP_W / 2, FLAP_W / 2, 40, 50, 50, 53))
-    out = body.fuse(flap_solid().cut(hinge)).fuse(root).fuse(lip)
+    out = body.fuse(flap_solid().cut(hinge)).fuse(root)
+    out = out.cut(box(-4.65, 4.65, 38, 46.25, 48.4, 51.9))                          # flat room for the socket, which stands 0.16 above the wall
+    out = out.fuse(lip).clean()
     assert out.Volume() > 5000 and len(out.Solids()) == 1, "the glow seal lost material when its cover was joined"
     return out
 
@@ -349,57 +353,19 @@ def topcap():
     return fuse_all(pr.revolve(), legs)
 
 
-# ------------------------------------------------------------------------------------------------ 20 board (new layout still to be drawn: parts and places are illustrative)
-USB_Z = Z_BOARD0 - 0.22                                 # underside of the sunk socket
+# ------------------------------------------------------------------------------------------------ 20 board (released board 20, see board20.py)
+USB_Z = Z_BOARD1 - 0.80                                 # underside of the sunk socket's shell (3.16 high, 8.94 wide, mouth at y 46.08)
+USB_C = USB_Z + 1.58                                    # middle of its mouth
 
 
 def board():
-    import board_models as B
-    z = Z_BOARD1
-    pcb = cylinder(44.0, Z_BOARD0, z)
-    cuts = [box(-5.0, 5.0, 38.6, 46, 47, 51), rot(box(41.5, 46, -4, 4, 47, 51), A_WIRE)]
-    cuts += [rbox(41.9, 46, 8.6, 47, 51, a) for a in A_LEG.values()]
-    pcb = cut_all(pcb, cuts)
-    out = {}
-
-    def put(pieces, x, y, r=0, dz=0.0):
-        for s, col in pieces:
-            s = s.rotate(O, Z, r).translate(V(x, y, z + dz))
-            out.setdefault(tuple(col), []).append(s)
-    led = B.chip2(1.6, 0.8, 0.6, B.LED_BODY, 0.3) + [(box(-0.45, 0.45, -0.35, 0.35, 0.6, 0.72), B.LENS["WHITE"])]
-    for i in range(36):
-        a = 95 + 10 * i if i not in (0, 35) else (98 if i == 0 else 82)
-        put(led, *polar_xy(40.9, a), a + 90)
-    # LED resistors
-    for i in range(36):
-        a = 90 + 10 * i + 5
-        if abs(((a - 90 + 180) % 360) - 180) > 16 and abs(((a - A_WIRE + 180) % 360) - 180) > 14:
-            put(B.chip2(1.0, 0.5, 0.35, B.RES_BLACK, 0.22), *polar_xy(38.2, a), a + 90)
-    put(B.tact_ts1187a(), 0, 0)
-    put(B.esp32_c3_mini(), -22, -10, 90)
-    ic = lambda L, W, H=0.9: B.nolead(L, W, H, int(L / 0.5) - 2, int(W / 0.5) - 2)    # noqa: E731
-    put(ic(7, 5), 17, -10); put(ic(4, 4), 12, 24); put(ic(3, 3), 24, 8); put(ic(2, 2), 28, 16); put(ic(3, 3), -8, -24)
-    put([(box(-3.3, 3.3, -3.3, 3.3, 0, 2.7), B.IND_GREY)], 22, 25)
-    put([(box(-2.0, 2.0, -2.0, 2.0, 0, 2.0), B.IND_GREY)], 10, -20)
-    put(B.chip2(3.2, 1.6, 0.9, B.FUSE_WHITE, 0.5), -24, 14, 90)
-    for x, y, r in [(17, -17, 0), (17, -3.5, 0), (24.5, -10, 90), (28, -10, 90), (12, 30.2, 0), (5.5, 24, 90), (27, 3.5, 0), (15, 17.5, 0), (-24, 20.5, 0), (-14.5, 10, 90)]:
-        put(B.chip2(3.2, 1.6, 1.6, B.CER_TAN, 0.5), x, y, r)
-    for i in range(14):
-        put(B.chip2(1.0, 0.5, 0.5, B.CER_TAN if i % 2 else B.RES_BLACK, 0.25), -13 + (i % 7) * 2.1, -29 - 2.2 * (i // 7), 90)
-    for i in range(10):
-        put(B.chip2(1.0, 0.5, 0.5, B.RES_BLACK if i % 3 else B.CER_TAN, 0.25), 8 + (i % 5) * 2.0, 9 + 2.2 * (i // 5), 90)
-    put([(box(-3.2, 3.2, -2.0, 2.0, 0, 2.6), B.PICO_NATURAL)], -20, 23, -40)                # low 3-pin pack plug
-    pads = [(box(-1.0, 1.0, -0.65, 0.65, 0, 0.05), B.GOLD)]
-    for i in range(5):
-        x, y = polar_xy(39.2, A_WIRE)
-        t = (i - 2) * 1.6
-        put(pads, x - t * sin(radians(A_WIRE)), y + t * cos(radians(A_WIRE)), A_WIRE)
-    # sunk USB-C socket in the wall's notch
-    usb = [(s, c) for s, c in B.usb4105()]
-    usb = [(s.rotate(O, Z, 180), c) for s, c in usb]
-    for s, c in usb:
-        out.setdefault(tuple(c), []).append(s.scale(1.0).translate(V(0, 42.4, USB_Z)))
-    return pcb, out
+    import board20
+    pcb, holes = board20.plate(Z_BOARD1)
+    comps, n = board20.parts(Z_BOARD1)
+    assert holes == 3 and n == 151, (holes, n)
+    pads = [box(-1.3, 1.3, -0.7, 0.7, -0.03, 0.02).translate(V(0, (i - 1) * 2.0, 0)).translate(V(38.6, 0, Z_BOARD1)).rotate(O, Z, A_WIRE) for i in range(3)]
+    comps.setdefault(tuple(board20.B.GOLD), []).extend(pads)
+    return pcb, comps
 
 
 def wire(pts, d):
@@ -462,8 +428,16 @@ def build():
     for i in range(3):
         o = (i - 1) * 1.5
         f = lambda r, z: (*[a + b for a, b in zip(polar_xy(r, A_WIRE), polar_xy(o, A_WIRE - 90))], z)
-        leads.append(poly_wire([(o, 10.1, 27.2), (o, 12.0, 27.2), (o, 12.0, 34.0), f(18, 40.42), f(38.8, 40.42), f(39.8, 41.8), f(42.6, 47.2), f(42.6, 50.1)], 1.35))
+        g_ = lambda r, z: (*[a + b for a, b in zip(polar_xy(r, A_WIRE), polar_xy((i - 1) * 2.0, A_WIRE - 90))], z)      # noqa: E731
+        leads.append(poly_wire([(o, 10.1, 27.2), (o, 12.0, 27.2), (o, 12.0, 34.0), f(18, 40.42), f(38.8, 40.42), f(39.8, 41.8), f(42.6, 47.2), f(42.6, 50.2), g_(41.0, 50.4), g_(38.6, Z_BOARD1 + 0.70)], 1.35))
     add(14, "Motor wires", compound(leads), (0.12, 0.12, 0.13, 1), "Copper wire, silicone insulated", 3.0, "Fan unit")
+    # cell wires: from the protection strip round the corner of the pack to the three holes beside the socket
+    zs = z0 + 3.4 + 0.87
+    for nm, (hx, hy), zz, y0, col in (("plus", (11.0, 36.2), zs + 1.75, 27, (0.72, 0.10, 0.10, 1)), ("minus", (5.9, 36.4), zs, 25, (0.08, 0.08, 0.09, 1)),
+                                      ("middle", (-6.8, 36.4), zs - 1.75, 32.0, (0.20, 0.32, 0.72, 1))):
+        add(18, "Cell wire " + nm, poly_wire([(26.7, y0, zz), (26.7, 33.0, zz), (25.57, 35.2, zz), (23.0, 36.4, zz), (hx, hy, zz), (hx, hy, Z_BOARD1 + 0.6)], 1.65), col, "Copper wire, silicone insulated", 3.0, "Fan unit")
+    ztop = z0 + CELL_T_NEW
+    add(21, "Soft heat pad", box(-5, 5, -19.9, -11.9, ztop, Z_BOARD0), (0.55, 0.62, 0.70, 1), "Soft heat-conducting silicone", 2.2, "Fan unit")
     add(22, "Glow seal with button", seal(), GLOW, "Silicone rubber", 1.15, "Fan unit")
     add(23, "Top cap", topcap(), GRAPHITE, "PA12", 1.01, "Fan unit")
     return parts

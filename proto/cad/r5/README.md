@@ -25,7 +25,8 @@ Modelling the parts showed these faults in the definition. The model has the cor
 
 ## Drawn in a simplified way
 
-- The new circuit board is not laid out. Its parts are the right kinds and sizes; their places are illustrative.
+- The circuit board is the released board 20 (`../../pcb/r5_board`, revision 3), read by `board20.py`: real outline, all 151 parts at their places, the maker's USB socket. Never built.
+- Fitting it changed the lid a little: the USB opening and cover follow the real socket, the wall at the tool slot is smaller, and there is a pocket for the cell wires at the pack's back right corner (the drawn 1.65 wires have about 0.1 there; use thin leads).
 - Cap lugs: flat ramp with one lead-in step. Filter cloth: 1.2 thick (2.1 cannot be folded at a 6 pitch in 9.7 height).
 - Seals and the gasket are drawn as squeezed in the closed lid.
 
