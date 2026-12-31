@@ -233,15 +233,14 @@ def upper():
     body = body.cut(box(-28.4, 28.4, -34.9, 34.9, Z_FLOOR, 49).intersect(cylinder(R_BOWL - 0.1, 30, 60)))    # the pack's corners reach past the board's ledge (README)
     pads = [sector(40.5, 44.5, 46.6, Z_BOARD0, a, w) for a, w in ((0, 40), (180, 40), (270, 30))]        # wider board seats where the pack leaves room (README)
     posts = [cylinder(3.5, Z_DECK1, 25.6, *polar_xy(R_FEET, a)) for a in A_BOSS]
-    clip = [box(-1.6, 1.6, 42.2, 45.4, 24.0, 25.6).cut(cylinder(0.7, 23, 26, 0, 43.8))]
     swell = [box(-5.0, 5.0, 20.5, 39.5, 37.4, 39.4).cut(cylinder(20.5, 30, 45)).rotate(O, Z, A_WIRE - 90)]
-    body = fuse_all(body, posts + pads + clip + swell)
+    body = fuse_all(body, posts + pads + swell)
     vt = lambda r: zlow(r) + DZ_VENT + 0.9                                          # noqa: E731
     cuts = [radial_prism([(VANE_R0 - .3, 14), (VANE_R1 + .3, 16), (VANE_R1 + .3, vt(VANE_R1 + .3)), (VANE_R0 - .3, vt(VANE_R0 - .3))], VANE_T + 0.6, 5 + 10 * i) for i in range(N_VANE)]
     body = body.cut(compound(cuts))
     c2 = [cylinder(1.25, Z_DECK1 - 1, 24.7, *polar_xy(R_FEET, a)) for a in A_BOSS]
     c2 += [cylinder(1.15, 27, 33, *polar_xy(6.0, 45 + 90 * i)) for i in range(4)]
-    c2 += [box(-4, 4, 10.6, 13.6, 27, 33), box(-1.1, 1.1, 13, 44.4, 24.5, 26.35)]          # wire slot; bead groove
+    c2 += [box(-4, 4, 10.6, 13.6, 27, 33)]          # wire slot
     c2 += [box(-3.5, 3.5, 18, 39.6, 39.0, 41).rotate(O, Z, A_WIRE - 90)]                                                   # trench
     c2 += [box(-4.8, 4.8, 43, 49, 47.7, 52), box(9.0, 12.2, 40.6, 41.8, 38, 42)]           # USB notch, tool slot
     c2 += [rbox(44.8, R_BOWL + 0.8, 8.0, 49.3, 50.3, a) for a in A_LEG.values()]
@@ -403,10 +402,6 @@ def build():
         n = "Board parts %d" % (len(names) + 1)
         names[col] = n
         add(20, n, compound(ss), col, "Electronic component", 3.0, "Fan unit")
-    bead = [cq.Solid.makeSphere(1.0, V(0, 43.8, 22.9), Z, -90, 90, 360)]
-    add(21, "Heat bead", bead[0], (0.80, 0.22, 0.16, 1), "Glass", 2.5, "Fan unit")
-    wires = [poly_wire([(s * .45, 43.8, 23.6), (s * .45, 43.8, 25.85), (s * .45, 12.9, 25.85), (s * .45, 12.9, 30)], 0.5) for s in (-1, 1)]
-    add(21, "Heat bead wires", compound(wires), (0.80, 0.22, 0.16, 1), "Copper", 5.0, "Fan unit")
     wx, wy = polar_xy(42.8, A_WIRE)
     leads = []
     for i in range(3):

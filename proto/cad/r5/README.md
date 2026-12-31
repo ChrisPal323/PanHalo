@@ -1,6 +1,6 @@
 # R5 3D model
 
-The simpler redesign of `docs/r5/R5_DESIGN.md` (revision B) as a 3D model: all 23 kinds of part, 1,313 g, top 127.2 above the rim of a 10 in pan.
+The simpler redesign of `docs/r5/R5_DESIGN.md` (revision B) as a 3D model: all 22 kinds of part (23 in the definition, less the heat bead), 1,313 g, top 127.2 above the rim of a 10 in pan.
 It is a design model. Nothing has been built, quoted, measured, or run in the airflow tool in this shape.
 
 | File | What it does |
@@ -29,11 +29,11 @@ Modelling the parts showed these faults in the definition. The model has the cor
 - Cap lugs: flat ramp with one lead-in step. Filter cloth: 1.2 thick (2.1 cannot be folded at a 6 pitch in 9.7 height).
 - Seals and the gasket are drawn as squeezed in the closed lid.
 
-`check.py` still lists small overlaps on purpose: screw threads in their holes, windings on the bearing tube, bead wires in the bead. The motor wires also touch the upper body by 0.06 mm3.
+`check.py` still lists small overlaps on purpose: screw threads in their holes, windings on the bearing tube. The motor wires also touch the upper body by 0.06 mm3.
 
 ## Open after the safety review of this model (31 December 2026)
 
-None of these is changed yet. Figures marked calc are the reviewer's hand calculations.
+**Owner's decision, 31 December 2026: no heat bead (part 21) and no other fire feature.** The bead is out of the model; point 2 below stays as it is by that decision. The other points are being worked into the design. Figures marked calc are the reviewer's hand calculations.
 
 1. **Basket stop missing.** `R5_DESIGN.md` relies on a bump at the end of the basket's 15 degree turn, but gives it no size, and the model has none. As drawn only the friction of the filter seal keeps the basket from turning off.
 2. **Pan fire.** With the fan stopped the 2.0 air nozzle leaves about 9 cm2 open, so the lid cannot smother a fire, and that path has no flame mesh. The nylon cap alone carries the glass and the basket.
