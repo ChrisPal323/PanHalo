@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1266c9"/></marker><marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c8501e"/></marker><marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7a8b2a"/></marker><marker id="d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 5 L9 1 M1 5 L9 9 M5 0 L5 10" stroke="#333" fill="none"/></marker></defs>
+<rect width="1400" height="1000" fill="white"/>
+<path d="M240.0 887.5 L840.0 887.5 L977.5 637.5 L992.5 637.5 L855.0 902.5 L240.0 902.5 Z" fill="#d8d8d8" stroke="#999" stroke-width="0.8" />
+<path d="M425.0 411.2 L434.5 412.9 L444.0 414.7 L453.5 416.5 L463.0 418.5 L472.5 420.5 L482.0 422.7 L491.5 424.9 L501.0 427.2 L510.5 429.6 L520.0 432.1 L529.5 434.7 L539.0 437.4 L548.5 440.2 L558.0 443.1 L567.5 446.1 L577.0 449.1 L586.5 452.3 L596.0 455.6 L605.5 458.9 L615.0 462.4 L624.5 466.0 L634.0 469.6 L643.5 473.4 L653.0 477.3 L662.5 481.3 L672.0 485.4 L681.5 489.6 L691.0 493.9 L700.5 498.3 L710.0 502.8 L719.5 507.5 L729.0 512.2 L738.5 517.1 L748.0 522.1 L757.5 527.2 L767.0 532.5 L776.5 537.8 L786.0 543.3 L795.5 549.0 L805.0 554.7 L814.5 560.6 L824.0 566.7 L833.5 572.8 L843.0 579.1 L852.5 585.6 L862.0 592.2 L871.5 599.0 L881.0 605.9 L890.5 613.0 L900.0 620.2 L886.0 634.7 L876.8 627.7 L867.6 620.9 L858.3 614.2 L849.1 607.6 L839.9 601.2 L830.7 595.0 L821.5 588.9 L812.2 582.9 L803.0 577.0 L793.8 571.3 L784.6 565.7 L775.4 560.3 L766.1 555.0 L756.9 549.7 L747.7 544.7 L738.5 539.7 L729.3 534.8 L720.0 530.1 L710.8 525.5 L701.6 521.0 L692.4 516.6 L683.2 512.3 L673.9 508.1 L664.7 504.0 L655.5 500.0 L646.3 496.1 L637.1 492.4 L627.8 488.7 L618.6 485.1 L609.4 481.7 L600.2 478.3 L591.0 475.0 L581.7 471.8 L572.5 468.7 L563.3 465.7 L554.1 462.8 L544.9 460.0 L535.6 457.3 L526.4 454.6 L517.2 452.1 L508.0 449.7 L498.8 447.3 L489.5 445.0 L480.3 442.8 L471.1 440.7 L461.9 438.7 L452.7 436.8 L443.4 434.9 L434.2 433.2 L425.0 431.5 Z" fill="#bfe3ea" stroke="#222" stroke-width="0.8" />
+<path d="M837.5 672.5 L837.5 599.6 L837.5 599.6 L843.6 603.7 L849.6 608.0 L855.7 612.3 L861.8 616.6 L867.8 621.0 L873.9 625.5 L879.9 630.1 L886.0 634.7 L900.0 620.2 L900.0 620.2 L895.0 616.4 L890.0 612.6 L885.0 608.9 L880.0 605.2 L875.0 601.5 L870.0 597.9 L872.5 588.9 L910.0 599.0 L990.0 608.0 L1050.0 613.0 L1065.0 620.0 L1065.0 627.5 L1012.5 627.5 L1007.5 637.5 L962.5 637.5 L957.5 647.5 L910.0 647.5 L905.0 657.5 L854.0 657.5 L850.0 672.5 Z" fill="#6d6f78" stroke="#222" stroke-width="0.8" />
+<path d="M457.5 417.4 L457.5 410.4 L452.5 406.8 L452.5 406.3 L446.0 405.1 L439.5 403.8 L433.0 402.6 L426.5 401.5 L420.0 400.3 L415.0 404.3 L415.0 436.6 L420.0 440.6 L426.5 441.8 L433.0 442.9 L439.5 444.2 L446.0 445.4 L452.5 446.7 L457.5 444.3 L457.5 437.8 L457.5 437.8 L451.0 436.4 L444.5 435.1 L438.0 433.9 L431.5 432.7 L425.0 431.5 L425.0 431.5 L425.0 411.2 L425.0 411.2 L431.5 412.3 L438.0 413.5 L444.5 414.8 L451.0 416.0 L457.5 417.4 Z" fill="#55575f" stroke="#222" stroke-width="0.8" />
+<path d="M370.0 342.0 L370.0 481.0 L370.0 481.0 L383.4 481.0 L396.9 481.0 L410.3 481.0 L423.8 482.0 L437.2 483.6 L450.6 485.2 L464.1 486.8 L477.5 488.4 L490.9 490.0 L504.4 491.5 L517.8 493.1 L531.2 494.7 L544.7 496.3 L558.1 497.9 L571.6 499.4 L585.0 498.1 L585.0 505.5 L601.0 505.5 L601.0 615.0 L595.0 615.0 L595.0 621.0 L608.5 621.0 L608.5 500.7 L620.0 501.5 L620.0 496.5 L620.0 496.5 L614.5 494.4 L609.0 492.3 L603.6 490.6 L598.1 489.7 L592.6 489.4 L587.1 489.8 L581.7 490.6 L576.2 491.3 L570.7 491.4 L565.2 490.7 L559.8 490.1 L554.3 489.4 L548.8 488.8 L543.3 488.1 L537.8 487.5 L532.4 486.8 L526.9 486.2 L521.4 485.6 L515.9 484.9 L510.5 484.3 L505.0 483.6 L499.5 483.0 L494.0 482.3 L488.5 481.7 L483.1 481.0 L477.6 480.4 L472.1 479.7 L466.6 479.1 L461.2 478.4 L455.7 477.8 L450.2 477.2 L444.7 476.5 L439.2 475.9 L433.8 475.2 L428.3 474.6 L422.8 473.9 L417.3 473.3 L411.9 473.0 L406.4 473.0 L400.9 473.0 L395.4 473.0 L390.0 473.0 L384.5 473.0 L379.0 473.0 L379.0 360.0 L391.0 360.0 L391.0 350.0 L379.0 347.0 L379.0 342.0 Z" fill="#d9b27a" stroke="#222" stroke-width="0.8" />
+<path d="M430.0 442.4 L455.0 447.3 L455.0 477.7 L430.0 474.8 Z" fill="#d9b27a" stroke="#777" stroke-width="0.7" fill-opacity="0.45" stroke-dasharray="3 2"/>
+<path d="M585.0 507.0 L599.5 507.0 L599.5 604.0 L585.0 604.0 L585.0 584.0 L577.5 584.0 L577.5 579.0 L585.0 579.0 Z" fill="#c77f7f" stroke="#222" stroke-width="0.8" />
+<path d="M240.0 509.0 L585.0 509.0 L585.0 579.0 L240.0 579.0 Z" fill="#f6f3da" stroke="#aaa" stroke-width="0.5" />
+<path d="M240.0 576.5 L254.4 511.5 L268.8 576.5 L283.1 511.5 L297.5 576.5 L311.9 511.5 L326.2 576.5 L340.6 511.5 L355.0 576.5 L369.4 511.5 L383.8 576.5 L398.1 511.5 L412.5 576.5 L426.9 511.5 L441.2 576.5 L455.6 511.5 L470.0 576.5 L484.4 511.5 L498.8 576.5 L513.1 511.5 L527.5 576.5 L541.9 511.5 L556.2 576.5 L570.6 511.5 L585.0 576.5" fill="none" stroke="#3a3a2a" stroke-width="2.2" />
+<path d="M240.0 604.0 L427.5 604.0 L427.5 608.0 L240.0 608.0 Z" fill="#8f9aa5" stroke="#222" stroke-width="0.8" />
+<path d="M490.0 604.0 L600.0 604.0 L600.0 608.0 L490.0 608.0 Z" fill="#8f9aa5" stroke="#222" stroke-width="0.8" />
+<path d="M432.2 604.0 L435.3 604.0 L435.3 608.0 L432.2 608.0 Z" fill="#8f9aa5" stroke="#222" stroke-width="0.4" />
+<path d="M440.1 604.0 L443.1 604.0 L443.1 608.0 L440.1 608.0 Z" fill="#8f9aa5" stroke="#222" stroke-width="0.4" />
+<path d="M447.9 604.0 L450.9 604.0 L450.9 608.0 L447.9 608.0 Z" fill="#8f9aa5" stroke="#222" stroke-width="0.4" />
+<path d="M455.7 604.0 L458.7 604.0 L458.7 608.0 L455.7 608.0 Z" fill="#8f9aa5" stroke="#222" stroke-width="0.4" />
+<path d="M463.5 604.0 L466.6 604.0 L466.6 608.0 L463.5 608.0 Z" fill="#8f9aa5" stroke="#222" stroke-width="0.4" />
+<path d="M471.3 604.0 L474.4 604.0 L474.4 608.0 L471.3 608.0 Z" fill="#8f9aa5" stroke="#222" stroke-width="0.4" />
+<path d="M479.1 604.0 L482.2 604.0 L482.2 608.0 L479.1 608.0 Z" fill="#8f9aa5" stroke="#222" stroke-width="0.4" />
+<path d="M486.9 604.0 L490.0 604.0 L490.0 608.0 L486.9 608.0 Z" fill="#8f9aa5" stroke="#222" stroke-width="0.4" />
+<path d="M381.0 363.0 L403.0 363.0 L407.0 355.0 L522.5 355.0 L537.0 370.0 L537.0 413.0 L544.5 413.0 L547.5 409.0 L547.5 316.0 L544.5 313.5 L492.0 345.0 L405.0 345.0 L402.0 342.0 L381.0 342.0 L381.0 347.0 L393.0 349.5 L393.0 360.5 L381.0 360.5 Z" fill="#7f8fa8" stroke="#222" stroke-width="0.8" />
+<path d="M430.0 402.1 L455.0 406.8 L455.0 355.0 L430.0 355.0 Z" fill="#7f8fa8" stroke="#555" stroke-width="0.7" fill-opacity="0.45" stroke-dasharray="3 2"/>
+<path d="M512.5 333.0 L541.5 314.0 L541.5 289.5 L512.5 288.0 Z" fill="#7f8fa8" stroke="#555" stroke-width="0.7" fill-opacity="0.45" stroke-dasharray="3 2"/>
+<path d="M240.0 264.5 L325.0 264.5 L325.0 272.0 L350.0 280.5 L500.0 280.5 L520.0 289.5 L547.5 289.5 L547.5 283.5 L547.5 283.5 L547.1 280.3 L545.8 277.2 L543.8 274.7 L541.2 272.7 L538.2 271.4 L535.0 271.0 L392.5 271.0 L392.5 271.0 L387.3 270.3 L382.5 268.3 L378.4 265.1 L375.2 261.0 L373.2 256.2 L372.5 251.0 L372.5 217.5 L372.9 214.3 L374.2 211.2 L376.2 208.7 L378.8 206.7 L381.8 205.4 L385.0 205.0 L430.0 205.0 L440.0 195.0 L440.0 124.5 L431.0 124.5 L431.0 197.5 L300.0 197.5 L300.0 205.0 L360.0 205.0 L360.0 254.5 L240.0 254.5 Z" fill="#4e5a6e" stroke="#222" stroke-width="0.8" />
+<path d="M240.0 340.5 L313.0 340.5 L316.0 297.0 L330.0 290.5 L440.0 290.5 L440.0 285.5 L310.0 285.5 L307.0 332.0 L240.0 332.0 Z" fill="#c9cdd6" stroke="#222" stroke-width="0.8" />
+<path d="M376.5 337.0 L390.0 338.0 L440.0 338.0 L440.0 333.0 L392.0 333.0 L381.0 332.0 Z" fill="#c9cdd6" stroke="#222" stroke-width="0.8" />
+<path d="M362.5 332.5 L440.0 333.0 L440.0 290.5 L345.0 290.5 Z" fill="#c9cdd6" stroke="#888" stroke-width="0.6" fill-opacity="0.45" stroke-dasharray="3 2"/>
+<path d="M240.0 332.0 L305.0 332.0 L305.0 277.0 L285.0 275.0 L285.0 264.5 L240.0 264.5 Z" fill="#9a6f4e" stroke="#222" stroke-width="0.8" />
+<path d="M276.0 246.5 L294.0 246.5 L294.0 254.5 L289.5 254.5 L289.5 277.0 L280.5 277.0 L280.5 254.5 L276.0 254.5 Z" fill="#e8e8e8" stroke="#222" stroke-width="0.6" />
+<path d="M261.0 347.0 L279.0 347.0 L279.0 340.5 L274.5 340.5 L274.5 320.0 L265.5 320.0 L265.5 340.5 L261.0 340.5 Z" fill="#e8e8e8" stroke="#222" stroke-width="0.6" />
+<path d="M465.0 288.0 L485.0 288.0 L485.0 280.5 L465.0 280.5 Z" fill="#e0482f" stroke="#222" stroke-width="0.8" />
+<path d="M300.0 197.5 L412.5 197.5 L412.5 187.5 L300.0 187.5 Z" fill="#444" stroke="#222" stroke-width="0.8" />
+<path d="M240.0 187.5 L412.5 187.5 L412.5 132.5 L240.0 132.5 Z" fill="#b9a7d6" stroke="#222" stroke-width="0.8" />
+<path d="M240.0 160.0 L412.5 160.0" fill="none" stroke="#7a64a8" stroke-width="1" />
+<path d="M240.0 124.0 L426.0 124.0 L426.0 119.0 L240.0 119.0 Z" fill="#2f8f5b" stroke="#222" stroke-width="0.8" />
+<path d="M240.0 119.0 L251.0 119.0 L251.0 114.5 L240.0 114.5 Z" fill="#222" stroke="#222" stroke-width="0.8" />
+<path d="M407.0 119.0 L416.0 119.0 L416.0 114.0 L407.0 114.0 Z" fill="#fff3b0" stroke="#222" stroke-width="0.8" />
+<path d="M426.0 124.5 L440.0 124.5 L440.0 117.5 L427.5 105.0 L419.0 105.0 L419.0 112.5 L426.0 118.0 Z" fill="#ffd257" stroke="#222" stroke-width="0.8" />
+<path d="M240.0 108.0 L300.0 108.0 L304.0 105.0 L419.0 105.0 L419.0 112.5 L310.0 112.5 L306.0 111.5 L240.0 114.0 Z" fill="#39424f" stroke="#222" stroke-width="0.8" />
+<path d="M370.0 417.5 L355.0 425.0 L355.0 457.5 L370.0 457.5 Z" fill="#b98a45" stroke="#222" stroke-width="0.8" />
+<path d="M369.8 382.0 L379.2 382.0 L379.2 372.0 L369.8 372.0 Z" fill="#ffffff" stroke="#1266c9" stroke-width="0.8" />
+<path d="M302.0 400.0 L308.0 400.0 L308.0 385.0 L302.0 385.0 Z" fill="#d9b27a" stroke="#222" stroke-width="0.8" />
+<path d="M308.0 400.0 L370.0 400.0 L370.0 385.0 L308.0 385.0 Z" fill="#d9b27a" stroke="#777" stroke-width="0.7" fill-opacity="0.35" stroke-dasharray="3 2"/>
+<path d="M650.0 412.5 C641.7 414.8 616.7 423.4 600.0 426.0 C583.3 428.6 564.2 433.7 550.0 428.0 C535.8 422.3 527.5 400.3 515.0 392.0 C502.5 383.7 489.2 380.5 475.0 378.0 C460.8 375.5 442.0 374.6 430.0 377.0 C418.0 379.4 408.6 385.3 403.0 392.5 C397.4 399.7 397.2 411.2 396.5 420.0 C395.8 428.8 395.1 438.4 399.0 445.0 C402.9 451.6 406.5 455.4 420.0 459.5 C433.5 463.6 460.0 465.9 480.0 469.5 C500.0 473.1 523.3 477.8 540.0 481.0 C556.7 484.2 573.3 487.7 580.0 489.0" fill="none" stroke="#1266c9" stroke-width="2.4" marker-end="url(#ab)"/>
+<path d="M625.0 493.6 C634.2 498.1 660.8 510.7 680.0 520.8 C699.2 531.0 720.8 542.6 740.0 554.5 C759.2 566.4 785.8 585.8 795.0 592.1" fill="none" stroke="#1266c9" stroke-width="2.4" marker-end="url(#ab)"/>
+<path d="M820.0 632.5 C818.3 641.7 821.7 670.0 810.0 687.5 C798.3 705.0 778.3 726.7 750.0 737.5 C721.7 748.3 673.3 754.2 640.0 752.5 C606.7 750.8 575.0 739.2 550.0 727.5 C525.0 715.8 504.2 700.3 490.0 682.5 C475.8 664.7 469.2 630.8 465.0 620.5" fill="none" stroke="#7a8b2a" stroke-width="2.4" marker-end="url(#ag)" stroke-dasharray="7 4"/>
+<path d="M460.0 598.0 C453.3 597.0 430.8 596.7 420.0 592.0 C409.2 587.3 402.9 583.7 395.0 570.0 C387.1 556.3 380.8 525.8 372.5 510.0 C364.2 494.2 350.8 490.0 345.0 475.0 C339.2 460.0 337.9 439.2 337.5 420.0 C337.1 400.8 337.9 376.7 342.5 360.0 C347.1 343.3 353.8 328.0 365.0 320.0 C376.2 312.0 392.5 313.2 410.0 312.0 C427.5 310.8 453.3 312.7 470.0 313.0 C486.7 313.3 498.3 315.7 510.0 314.0 C521.7 312.3 525.0 310.7 540.0 303.0 C555.0 295.3 590.0 273.8 600.0 268.0" fill="none" stroke="#c8501e" stroke-width="2.4" marker-end="url(#ar)"/>
+<path d="M240.0 90.0 L240.0 917.5" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="10 3 2 3"/>
+<text x="480.0" y="62.0" font-size="13" text-anchor="start" fill="#111" font-weight="bold">Top cap and button in one part</text>
+<text x="480.0" y="77.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">the button is a thin, slightly recessed disc</text>
+<path d="M476.0 58.0 L390.0 108.5" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="390.0" cy="108.5" r="2.2" fill="#444"/>
+<text x="480.0" y="104.0" font-size="13" text-anchor="start" fill="#111" font-weight="bold">Light ring</text>
+<text x="480.0" y="119.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">glowing chamfer round the head</text>
+<path d="M476.0 100.0 L434.5 117.5" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="434.5" cy="117.5" r="2.2" fill="#444"/>
+<text x="480.0" y="146.0" font-size="13" text-anchor="start" fill="#111" font-weight="bold">Body: roof, neck and head cup in one part</text>
+<text x="480.0" y="161.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">no seam and no screw to be seen</text>
+<path d="M476.0 142.0 L436.5 135.0" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="436.5" cy="135.0" r="2.2" fill="#444"/>
+<text x="480.0" y="188.0" font-size="13" text-anchor="start" fill="#111" font-weight="bold">Battery (2 thin cells), 1.7 mm free above it</text>
+<text x="480.0" y="203.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">one circuit board above; USB-C socket at the back, out of this cut</text>
+<path d="M476.0 184.0 L405.0 160.0" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="405.0" cy="160.0" r="2.2" fill="#444"/>
+<text x="800.0" y="226.0" font-size="13" text-anchor="start" fill="#111" font-weight="bold">Fire sensors (bead and cut-off) in the exhaust</text>
+<path d="M796.0 222.0 L482.5 284.0" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="482.5" cy="284.0" r="2.2" fill="#444"/>
+<text x="800.0" y="262.0" font-size="13" text-anchor="start" fill="#111" font-weight="bold">Exhaust: one 360 degree slot with 24 fine vanes</text>
+<text x="800.0" y="277.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">4.8 mm high, aimed 30 degrees up, 13.9 cm2 net</text>
+<path d="M796.0 258.0 L546.5 297.5" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="546.5" cy="297.5" r="2.2" fill="#444"/>
+<text x="800.0" y="312.0" font-size="13" text-anchor="start" fill="#111" font-weight="bold">Fan base: floor, feet and vanes in one part</text>
+<text x="800.0" y="327.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">snaps into the body; the user never opens it</text>
+<path d="M796.0 308.0 L546.0 360.0" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="546.0" cy="360.0" r="2.2" fill="#444"/>
+<text x="800.0" y="362.0" font-size="13" text-anchor="start" fill="#111" font-weight="bold">Fresh air goes in: 5.4 mm gap, 19.9 cm2</text>
+<path d="M796.0 358.0 L570.0 431.0" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="570.0" cy="431.0" r="2.2" fill="#444"/>
+<text x="800.0" y="400.0" font-size="13" text-anchor="start" fill="#111" font-weight="bold">Hole grommet, silicone U-ring</text>
+<text x="800.0" y="415.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">fan feet press from above, core posts from below</text>
+<path d="M796.0 396.0 L455.0 415.0" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="455.0" cy="415.0" r="2.2" fill="#444"/>
+<text x="800.0" y="460.0" font-size="13" text-anchor="start" fill="#111" font-weight="bold">Glass: pan-lid dome with one 74 mm hole</text>
+<text x="800.0" y="475.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">4.0 thick, 264 across, 45 high</text>
+<path d="M796.0 456.0 L690.0 493.4" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="690.0" cy="493.4" r="2.2" fill="#444"/>
+<text x="1040.0" y="560.0" font-size="13" text-anchor="start" fill="#111" font-weight="bold">Silicone rim, four steps</text>
+<text x="1040.0" y="575.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">for 10, 11, 12, 12.5 in pans;</text>
+<text x="1040.0" y="590.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">each step hangs into the pan</text>
+<path d="M1036.0 556.0 L1020.0 616.5" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="1020.0" cy="616.5" r="2.2" fill="#444"/>
+<text x="218.0" y="268.0" font-size="13" text-anchor="end" fill="#111" font-weight="bold">Motor</text>
+<text x="218.0" y="283.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">4 hidden screws up</text>
+<path d="M222.0 264.0 L260.0 300.0" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="260.0" cy="300.0" r="2.2" fill="#444"/>
+<text x="218.0" y="312.0" font-size="13" text-anchor="end" fill="#111" font-weight="bold">Fan wheel</text>
+<text x="218.0" y="327.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">2 hidden screws</text>
+<path d="M222.0 308.0 L285.0 336.5" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="285.0" cy="336.5" r="2.2" fill="#444"/>
+<text x="218.0" y="351.0" font-size="13" text-anchor="end" fill="#111" font-weight="bold">Cooling holes, 28 of 2 mm</text>
+<text x="218.0" y="366.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">room air into the exhaust</text>
+<path d="M222.0 347.0 L369.0 377.0" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="369.0" cy="377.0" r="2.2" fill="#444"/>
+<text x="218.0" y="391.0" font-size="13" text-anchor="end" fill="#111" font-weight="bold">Finger guard</text>
+<path d="M222.0 387.0 L304.0 393.0" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="304.0" cy="393.0" r="2.2" fill="#444"/>
+<text x="218.0" y="432.0" font-size="13" text-anchor="end" fill="#111" font-weight="bold">Lock: two pinch tabs</text>
+<text x="218.0" y="447.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">inside the chimney, only</text>
+<text x="218.0" y="462.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">reachable with the</text>
+<text x="218.0" y="477.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">filter taken out</text>
+<path d="M222.0 428.0 L358.0 450.0" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="358.0" cy="450.0" r="2.2" fill="#444"/>
+<text x="218.0" y="545.0" font-size="13" text-anchor="end" fill="#111" font-weight="bold">Filter cartridge</text>
+<text x="218.0" y="560.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">one pleated cloth with</text>
+<text x="218.0" y="575.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">the carbon inside it</text>
+<path d="M222.0 541.0 L265.0 550.0" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="265.0" cy="550.0" r="2.2" fill="#444"/>
+<text x="218.0" y="640.0" font-size="13" text-anchor="end" fill="#111" font-weight="bold">Grease plate</text>
+<text x="218.0" y="655.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">flat stainless disc,</text>
+<text x="218.0" y="670.0" font-size="11.5" text-anchor="end" fill="#555" font-weight="normal">holes only at r 38-50</text>
+<path d="M222.0 636.0 L255.0 606.0" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="255.0" cy="606.0" r="2.2" fill="#444"/>
+<text x="490.0" y="818.0" font-size="13" text-anchor="start" fill="#111" font-weight="bold">Core: air cap, nozzle, chimney, filter housing</text>
+<text x="490.0" y="833.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">one part; replaces hub, nut, cap and nozzle ring</text>
+<path d="M500.0 804.0 L605.0 589.0" stroke="#666" stroke-width="0.8" fill="none"/><circle cx="605.0" cy="589.0" r="2.2" fill="#444"/>
+<path d="M300.0 608.0 L300.0 887.5" stroke="#333" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="308.0" y="860.0" font-size="12" text-anchor="start" fill="#333" font-weight="normal">56 mm over the pan floor (r4: 80)</text>
+<path d="M915.0 105.0 L1365.0 105.0" fill="none" stroke="#bbb" stroke-width="0.6" />
+<path d="M995.0 637.5 L1365.0 637.5" fill="none" stroke="#bbb" stroke-width="0.6" />
+<path d="M1355.0 105.0 L1355.0 637.5" stroke="#333" stroke-width="1" marker-start="url(#d)" marker-end="url(#d)"/>
+<text x="1349.0" y="371.2" font-size="12.5" fill="#333" text-anchor="middle" transform="rotate(-90 1349.0 371.2)">106.5 mm above a 12 in pan (r4: 127.6; limit 133)</text>
+<path d="M240 954 L268 954" stroke="#1266c9" stroke-width="2.6"/>
+<text x="274.0" y="958.0" font-size="12" text-anchor="start" fill="#111" font-weight="normal">fresh air</text>
+<path d="M370 954 L398 954" stroke="#7a8b2a" stroke-width="2.6"/>
+<text x="404.0" y="958.0" font-size="12" text-anchor="start" fill="#111" font-weight="normal">mixed air and smoke over the food</text>
+<path d="M630 954 L658 954" stroke="#c8501e" stroke-width="2.6"/>
+<text x="664.0" y="958.0" font-size="12" text-anchor="start" fill="#111" font-weight="normal">smoke through the filter and out</text>
+<path d="M1000 954 L1250 954 M1000 949 L1000 959 M1250 949 L1250 959" stroke="#333" stroke-width="1.4"/>
+<text x="1125.0" y="972.0" font-size="12" text-anchor="middle" fill="#111" font-weight="normal">50 mm</text>
+<text x="60.0" y="34.0" font-size="16" text-anchor="start" fill="#111" font-weight="bold">Concept E, "the plug lid": half section through the axis, to scale (5 px = 1 mm), on a 12 in pan</text>
+<text x="60.0" y="988.0" font-size="11.5" text-anchor="start" fill="#555" font-weight="normal">z = 0 is the outer glass surface at r 46 (project frame). Dashed edges: feet, posts, vanes and blades that stand behind the cut.</text>
+</svg>

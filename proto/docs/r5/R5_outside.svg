@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 1560" width="1900" height="1560" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="b" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#1f6fd0"/></marker><marker id="o" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#d8561b"/></marker></defs>
+<rect width="1900" height="1560" fill="#ffffff"/>
+<text x="40.0" y="44.0" font-size="25" text-anchor="start" fill="#1d2a33" font-weight="bold">R5 design, revision B: outside, to scale</text>
+<text x="40.0" y="70.0" font-size="15" text-anchor="start" fill="#1d2a33" font-weight="normal">Front view on an 11 in pan, top view, and the exhaust band enlarged. Graphite bodies and rim, clear glass, warm-white lit edge. No screw, cap or plug on any outside face.</text>
+<path d="M504.2,758.5 L504.2,938.5 L585.2,956.5 L1434.8,956.5 L1515.8,938.5 L1515.8,758.5 Z" fill="#f1f1f1" stroke="#9a9a9a" stroke-width="1.0" fill-opacity="1" stroke-dasharray="6 4"/>
+<path d="M1515.8,787.3 L1773.2,769.3 L1780.4,794.5 L1515.8,819.7 Z" fill="#f1f1f1" stroke="#9a9a9a" stroke-width="1.0" fill-opacity="1" stroke-dasharray="6 4"/>
+<text x="1010.0" y="974.5" font-size="13" text-anchor="middle" fill="#777" font-weight="normal">11 in pan, dashed (not part of the lid)</text>
+<path d="M735.7,561.9 L1284.3,561.9 L1284.3,572.0 L1280.7,581.0 L1280.7,632.8 L1190.0,630.3 L1157.6,654.8 L1157.6,660.2 L862.4,660.2 L862.4,654.8 L830.0,630.3 L739.3,632.8 L739.3,581.0 L735.7,572.0 Z" fill="#9aa3a8" stroke="#7d868b" stroke-width="1.0" fill-opacity="0.55"/>
+<path d="M735.7,561.9 L1284.3,561.9 L1275.0,581.0 L745.0,581.0 Z" fill="#4a4f55" stroke="none" stroke-width="1.0" fill-opacity="0.55"/>
+<path d="M504.2,739.5 L512.6,727.8 L521.1,716.7 L529.5,706.1 L537.9,696.0 L546.4,686.2 L554.8,676.9 L563.2,667.9 L571.6,659.3 L580.1,651.0 L588.5,643.1 L596.9,635.4 L605.4,627.9 L613.8,620.8 L622.2,613.9 L630.6,607.3 L639.1,600.8 L647.5,594.6 L655.9,588.7 L664.4,582.9 L672.8,577.3 L681.2,571.9 L689.7,566.7 L698.1,561.7 L706.5,556.9 L714.9,552.3 L723.4,547.8 L731.8,543.5 L740.2,539.3 L748.7,535.3 L757.1,531.4 L765.5,527.7 L774.0,524.2 L782.4,520.8 L790.8,517.5 L799.2,514.4 L807.7,511.4 L816.1,508.6 L824.5,505.9 L833.0,503.3 L841.4,500.8 L849.8,498.5 L858.3,496.3 L866.7,494.3 L875.1,492.3 L883.5,490.5 L892.0,488.8 L900.4,487.2 L908.8,485.8 L917.3,484.4 L925.7,483.2 L934.1,482.1 L942.6,481.1 L951.0,480.3 L959.4,479.5 L967.8,478.9 L976.3,478.4 L984.7,478.0 L993.1,477.7 L1001.6,477.5 L1010.0,477.4 L1018.4,477.5 L1026.9,477.7 L1035.3,478.0 L1043.7,478.4 L1052.2,478.9 L1060.6,479.5 L1069.0,480.3 L1077.4,481.1 L1085.9,482.1 L1094.3,483.2 L1102.7,484.4 L1111.2,485.8 L1119.6,487.2 L1128.0,488.8 L1136.5,490.5 L1144.9,492.3 L1153.3,494.3 L1161.7,496.3 L1170.2,498.5 L1178.6,500.8 L1187.0,503.3 L1195.5,505.9 L1203.9,508.6 L1212.3,511.4 L1220.8,514.4 L1229.2,517.5 L1237.6,520.8 L1246.0,524.2 L1254.5,527.7 L1262.9,531.4 L1271.3,535.3 L1279.8,539.3 L1288.2,543.5 L1296.6,547.8 L1305.1,552.3 L1313.5,556.9 L1321.9,561.7 L1330.3,566.7 L1338.8,571.9 L1347.2,577.3 L1355.6,582.9 L1364.1,588.7 L1372.5,594.6 L1380.9,600.8 L1389.3,607.3 L1397.8,613.9 L1406.2,620.8 L1414.6,627.9 L1423.1,635.4 L1431.5,643.1 L1439.9,651.0 L1448.4,659.3 L1456.8,667.9 L1465.2,676.9 L1473.7,686.2 L1482.1,696.0 L1490.5,706.1 L1498.9,716.7 L1507.4,727.8 L1515.8,739.5 L1515.8,739.4 L504.2,739.4 Z" fill="#cfe6ee" stroke="#8fb3c0" stroke-width="1.0" fill-opacity="0.55"/>
+<path d="M578.0,653.0 L584.0,647.3 L590.0,641.7 L596.0,636.2 L602.0,630.9 L608.0,625.7 L614.0,620.6 L620.0,615.7 L626.0,610.9 L632.0,606.2 L638.0,601.6 L644.0,597.2 L650.0,592.9 L656.0,588.6 L662.0,584.5 L668.0,580.5 L674.0,576.5 L680.0,572.7 L686.0,569.0 L692.0,565.3 L698.0,561.8 L704.0,558.3 L710.0,555.0 L716.0,551.7 L722.0,548.5 L728.0,545.4 L734.0,542.4 L740.0,539.4 L746.0,536.5 L752.0,533.8 L758.0,531.0" fill="none" stroke="#ffffff" stroke-width="3" fill-opacity="1"/>
+<path d="M1509.0,718.2 L1532.0,731.1 L1557.2,734.7 L1596.1,738.3 L1598.2,744.8 L1595.0,749.8 L1566.9,749.8 L1562.6,754.2 L1532.0,754.2 L1527.7,758.5 L1492.4,758.5 L1488.1,762.8 L1443.8,762.8 L1443.1,768.2 L1438.4,768.2 L581.6,768.2 L576.9,768.2 L576.2,762.8 L531.9,762.8 L527.6,758.5 L492.3,758.5 L488.0,754.2 L457.4,754.2 L453.1,749.8 L425.0,749.8 L421.8,744.8 L423.9,738.3 L462.8,734.7 L488.0,731.1 L511.0,718.2 Z" fill="#43474c" stroke="#1d2a33" stroke-width="1.0" fill-opacity="1"/>
+<path d="M504.2,758.5 L504.2,780.1 L1515.8,780.1 L1515.8,758.5 Z" fill="#f1f1f1" stroke="none" stroke-width="1.0" fill-opacity="0.75"/>
+<line x1="504.2" y1="758.5" x2="1515.8" y2="758.5" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="6 4"/>
+<path d="M788.6,498.9 L1231.4,498.9 L1231.4,433.6 L788.6,433.6 Z" fill="#4a4f55" stroke="#1d2a33" stroke-width="1.0" fill-opacity="1"/>
+<path d="M788.6,433.6 L1231.4,433.6 L1231.4,414.9 L788.6,414.9 Z" fill="#15181b" stroke="#1d2a33" stroke-width="1.0" fill-opacity="1"/>
+<path d="M801.7,430.3 L803.5,430.3 L803.5,416.3 L801.7,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M811.2,430.3 L813.0,430.3 L813.0,416.3 L811.2,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M826.5,430.3 L828.7,430.3 L828.7,416.3 L826.5,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M847.3,430.3 L850.1,430.3 L850.1,416.3 L847.3,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M873.0,430.3 L876.3,430.3 L876.3,416.3 L873.0,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M902.8,430.3 L906.6,430.3 L906.6,416.3 L902.8,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M935.9,430.3 L940.0,430.3 L940.0,416.3 L935.9,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M971.3,430.3 L975.6,430.3 L975.6,416.3 L971.3,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M1007.8,430.3 L1012.2,430.3 L1012.2,416.3 L1007.8,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M1044.4,430.3 L1048.7,430.3 L1048.7,416.3 L1044.4,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M1080.0,430.3 L1084.1,430.3 L1084.1,416.3 L1080.0,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M1113.4,430.3 L1117.2,430.3 L1117.2,416.3 L1113.4,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M1143.7,430.3 L1147.0,430.3 L1147.0,416.3 L1143.7,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M1169.9,430.3 L1172.7,430.3 L1172.7,416.3 L1169.9,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M1191.3,430.3 L1193.5,430.3 L1193.5,416.3 L1191.3,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M1207.0,430.3 L1208.8,430.3 L1208.8,416.3 L1207.0,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M1216.5,430.3 L1218.3,430.3 L1218.3,416.3 L1216.5,416.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M1231.4,414.9 L1230.7,411.1 L1224.2,407.1 L1211.6,404.6 L1190.0,401.0 L1168.4,399.9 L1110.8,399.9 L1098.6,396.3 L1090.6,388.4 L1089.2,379.4 L1090.3,366.4 L1096.4,359.6 L923.6,359.6 L929.7,366.4 L930.8,379.4 L929.4,388.4 L921.4,396.3 L909.2,399.9 L851.6,399.9 L830.0,401.0 L808.4,404.6 L795.8,407.1 L789.3,411.1 L788.6,414.9 Z" fill="#4a4f55" stroke="#1d2a33" stroke-width="1.0" fill-opacity="1"/>
+<path d="M840.8,337.3 L845.0,344.6 L849.3,347.3 L853.5,349.6 L857.7,351.7 L862.0,353.5 L866.2,355.0 L870.4,356.3 L874.6,357.3 L878.9,358.1 L883.1,358.8 L887.3,359.2 L891.6,359.5 L895.8,359.6 L900.0,359.6 L904.2,359.6 L908.5,359.6 L912.7,359.6 L916.9,359.6 L921.2,359.6 L925.4,359.6 L929.6,359.6 L933.9,359.6 L938.1,359.6 L942.3,359.6 L946.5,359.6 L950.8,359.6 L955.0,359.6 L959.2,359.6 L963.5,359.6 L967.7,359.6 L971.9,359.6 L976.2,359.6 L980.4,359.6 L984.6,359.6 L988.9,359.6 L993.1,359.6 L997.3,359.6 L1001.5,359.6 L1005.8,359.6 L1010.0,359.6 L1014.2,359.6 L1018.5,359.6 L1022.7,359.6 L1026.9,359.6 L1031.2,359.6 L1035.4,359.6 L1039.6,359.6 L1043.8,359.6 L1048.1,359.6 L1052.3,359.6 L1056.5,359.6 L1060.8,359.6 L1065.0,359.6 L1069.2,359.6 L1073.5,359.6 L1077.7,359.6 L1081.9,359.6 L1086.1,359.6 L1090.4,359.6 L1094.6,359.6 L1098.8,359.6 L1103.1,359.6 L1107.3,359.6 L1111.5,359.6 L1115.8,359.6 L1120.0,359.6 L1124.2,359.6 L1128.4,359.5 L1132.7,359.2 L1136.9,358.8 L1141.1,358.1 L1145.4,357.3 L1149.6,356.3 L1153.8,355.0 L1158.0,353.5 L1162.3,351.7 L1166.5,349.6 L1170.7,347.3 L1175.0,344.6 L1179.2,337.3 L1179.2,315.7 L840.8,315.7 Z" fill="#3d4247" stroke="#1d2a33" stroke-width="1.0" fill-opacity="1"/>
+<path d="M840.8,315.7 L1179.2,315.7 L1168.4,304.9 L851.6,304.9 Z" fill="#ffd9a0" stroke="#c9a56a" stroke-width="1.0" fill-opacity="1"/>
+<path d="M840.8,498.9 L840.8,498.9 Z" fill="none" stroke="#1d2a33" stroke-width="1.0" fill-opacity="1"/>
+<line x1="1694.0" y1="758.5" x2="1694.0" y2="304.9" stroke="#444" stroke-width="1"/>
+<line x1="1676.0" y1="758.5" x2="1712.0" y2="758.5" stroke="#444" stroke-width="1"/>
+<line x1="1676.0" y1="304.9" x2="1712.0" y2="304.9" stroke="#444" stroke-width="1"/>
+<line x1="1182.8" y1="304.9" x2="1694.0" y2="304.9" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="1704.0" y="428.0" font-size="14" text-anchor="start" fill="#444" font-weight="normal">126.0 above the pan rim</text>
+<text x="1704.0" y="446.0" font-size="14" text-anchor="start" fill="#444" font-weight="normal">(r4: 127.6; limit 133)</text>
+<line x1="840.8" y1="276.8" x2="1179.2" y2="276.8" stroke="#444" stroke-width="1"/>
+<line x1="840.8" y1="271.8" x2="840.8" y2="281.8" stroke="#444" stroke-width="1"/>
+<line x1="1179.2" y1="271.8" x2="1179.2" y2="281.8" stroke="#444" stroke-width="1"/>
+<text x="1010.0" y="270.8" font-size="14" text-anchor="middle" fill="#444" font-weight="normal">head dia 94</text>
+<line x1="421.8" y1="816.8" x2="1598.2" y2="816.8" stroke="#444" stroke-width="1"/>
+<line x1="421.8" y1="811.8" x2="421.8" y2="821.8" stroke="#444" stroke-width="1"/>
+<line x1="1598.2" y1="811.8" x2="1598.2" y2="821.8" stroke="#444" stroke-width="1"/>
+<text x="1010.0" y="810.8" font-size="14" text-anchor="middle" fill="#444" font-weight="normal">rim dia 326.8</text>
+<line x1="788.6" y1="536.0" x2="1231.4" y2="536.0" stroke="#444" stroke-width="1"/>
+<line x1="788.6" y1="531.0" x2="788.6" y2="541.0" stroke="#444" stroke-width="1"/>
+<line x1="1231.4" y1="531.0" x2="1231.4" y2="541.0" stroke="#444" stroke-width="1"/>
+<text x="1010.0" y="554.0" font-size="14" text-anchor="middle" fill="#444" font-weight="normal">drum dia 123</text>
+<text x="40.0" y="155.0" font-size="14.5" text-anchor="start" fill="#1d2a33" font-weight="normal">LIGHT: the 45 degree edge glows all round.</text>
+<text x="40.0" y="173.0" font-size="14.5" text-anchor="start" fill="#1d2a33" font-weight="normal">One third, two thirds, full ring = Low, Medium, High.</text>
+<polyline points="846.2,310.3 400,180.0 40,180.0" fill="none" stroke="#1d2a33" stroke-width="0.8"/><circle cx="846.2" cy="310.3" r="2.4" fill="#1d2a33"/>
+<text x="40.0" y="230.0" font-size="14.5" text-anchor="start" fill="#1d2a33" font-weight="normal">GRIP: the underside of the head rises 5 at left and</text>
+<text x="40.0" y="248.0" font-size="14.5" text-anchor="start" fill="#1d2a33" font-weight="normal">right: 16 of finger height there, 11 elsewhere.</text>
+<polyline points="849.8,343.0 400,255.0 40,255.0" fill="none" stroke="#1d2a33" stroke-width="0.8"/><circle cx="849.8" cy="343.0" r="2.4" fill="#1d2a33"/>
+<text x="40.0" y="305.0" font-size="14.5" text-anchor="start" fill="#1d2a33" font-weight="normal">Slim neck, dia 44: 25 of overhang for the fingers.</text>
+<polyline points="930.1,377.6 400,312.0 40,312.0" fill="none" stroke="#1d2a33" stroke-width="0.8"/><circle cx="930.1" cy="377.6" r="2.4" fill="#1d2a33"/>
+<text x="40.0" y="365.0" font-size="14.5" text-anchor="start" fill="#1d2a33" font-weight="normal">AIR OUT: one dark band, 5.2 high, with 36 equal</text>
+<text x="40.0" y="383.0" font-size="14.5" text-anchor="start" fill="#1d2a33" font-weight="normal">vanes set back 3. The body joint hides in it.</text>
+<polyline points="789.3,424.4 400,390.0 40,390.0" fill="none" stroke="#1d2a33" stroke-width="0.8"/><circle cx="789.3" cy="424.4" r="2.4" fill="#1d2a33"/>
+<text x="40.0" y="475.0" font-size="14.5" text-anchor="start" fill="#1d2a33" font-weight="normal">AIR IN: an even gap of 5 between drum and glass.</text>
+<polyline points="785.0,509.4 400,482.0 40,482.0" fill="none" stroke="#1d2a33" stroke-width="0.8"/><circle cx="785.0" cy="509.4" r="2.4" fill="#1d2a33"/>
+<text x="40.0" y="565.0" font-size="14.5" text-anchor="start" fill="#1d2a33" font-weight="normal">Basket in plain steel, seen through the glass.</text>
+<polyline points="758.0,608.0 400,572.0 40,572.0" fill="none" stroke="#1d2a33" stroke-width="0.8"/><circle cx="758.0" cy="608.0" r="2.4" fill="#1d2a33"/>
+<text x="40.0" y="655.0" font-size="14.5" text-anchor="start" fill="#1d2a33" font-weight="normal">RIM: one graphite silicone part with four seats,</text>
+<text x="40.0" y="673.0" font-size="14.5" text-anchor="start" fill="#1d2a33" font-weight="normal">for pans of 10 to 12.5 in.</text>
+<polyline points="434.0,743.0 400,680.0 40,680.0" fill="none" stroke="#1d2a33" stroke-width="0.8"/><circle cx="434.0" cy="743.0" r="2.4" fill="#1d2a33"/>
+<rect x="1640" y="150" width="180.0" height="5" fill="#1d2a33"/>
+<text x="1640.0" y="176.0" font-size="14" text-anchor="start" fill="#1d2a33" font-weight="normal">50 mm (front view)</text>
+<text x="370.0" y="1041.9" font-size="16" text-anchor="middle" fill="#1d2a33" font-weight="bold">Top view</text>
+<circle cx="330" cy="1270" r="196.1" fill="#43474c" stroke="#1d2a33" fill-opacity="1" stroke-width="1"/>
+<circle cx="330" cy="1270" r="166.3" fill="#ffffff" stroke="none" fill-opacity="1" stroke-width="1"/>
+<circle cx="330" cy="1270" r="166.3" fill="#cfe6ee" stroke="#8fb3c0" fill-opacity="0.6" stroke-width="1"/>
+<circle cx="330" cy="1270" r="91.4" fill="#9aa3a8" stroke="#7d868b" fill-opacity="0.45" stroke-width="1"/>
+<circle cx="330" cy="1270" r="73.8" fill="#4a4f55" stroke="#1d2a33" fill-opacity="1" stroke-width="1"/>
+<circle cx="330" cy="1270" r="56.4" fill="#3d4247" stroke="#1d2a33" fill-opacity="1" stroke-width="1"/>
+<path d="M328.0,1326.4 A56.4,56.4 0 1 1 379.8,1243.5 L376.6,1245.2 A52.8,52.8 0 1 0 328.2,1322.8 Z" fill="#ffd9a0" stroke="#c9a56a" stroke-width="0.6"/>
+<path d="M379.8,1243.5 A56.4,56.4 0 0 1 328.0,1326.4 L328.2,1322.8 A52.8,52.8 0 0 0 376.6,1245.2 Z" fill="#8a8378" stroke="#c9a56a" stroke-width="0.6"/>
+<circle cx="330" cy="1270" r="52.3" fill="#3d4247" stroke="#1d2a33" fill-opacity="1" stroke-width="1"/>
+<circle cx="330" cy="1270" r="8.4" fill="#6a7078" stroke="#1d2a33" fill-opacity="1" stroke-width="1"/>
+<text x="330.0" y="1274.0" font-size="11" text-anchor="middle" fill="#ffffff" font-weight="normal">button</text>
+<text x="330.0" y="1490.1" font-size="13.5" text-anchor="middle" fill="#1d2a33" font-weight="normal">Light shown at Medium (two thirds). Button dia 14, soft,</text>
+<text x="330.0" y="1508.1" font-size="13.5" text-anchor="middle" fill="#1d2a33" font-weight="normal">0.6 below the top. USB-C: a notch in the wall at the back, under the lit edge.</text>
+<rect x="324.4" y="1211.6" width="11.3" height="4" fill="#000"/>
+<line x1="330.0" y1="1209.6" x2="480.0" y2="1103.6" stroke="#1d2a33" stroke-width="0.8"/>
+<text x="484.0" y="1103.6" font-size="13" text-anchor="start" fill="#1d2a33" font-weight="normal">USB-C</text>
+<rect x="133.9" y="1043.9" width="60.0" height="4" fill="#1d2a33"/>
+<text x="133.9" y="1037.9" font-size="13" text-anchor="start" fill="#1d2a33" font-weight="normal">50 mm (top view)</text>
+<text x="1260.0" y="1090.0" font-size="16" text-anchor="middle" fill="#1d2a33" font-weight="bold">Exhaust band, enlarged 4 times (front view, middle part)</text>
+<path d="M871.2,1400.4 L1648.8,1400.4 L1648.8,1264.3 L871.2,1264.3 Z" fill="#4a4f55" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M871.2,1264.3 L1648.8,1264.3 L1648.8,1189.5 L871.2,1189.5 Z" fill="#15181b" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M963.8,1251.4 L980.0,1251.4 L980.0,1195.3 L963.8,1195.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M1105.2,1251.4 L1122.2,1251.4 L1122.2,1195.3 L1105.2,1195.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M1251.4,1251.4 L1268.6,1251.4 L1268.6,1195.3 L1251.4,1195.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M1397.8,1251.4 L1414.8,1251.4 L1414.8,1195.3 L1397.8,1195.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M1540.0,1251.4 L1556.2,1251.4 L1556.2,1195.3 L1540.0,1195.3 Z" fill="#5a6068" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<path d="M871.2,1189.5 L1648.8,1189.5 L1648.8,1174.3 L1648.8,1119.6 L871.2,1119.6 Z" fill="#4a4f55" stroke="none" stroke-width="1.0" fill-opacity="1"/>
+<line x1="871.2" y1="1264.3" x2="1648.8" y2="1264.3" stroke="#000" stroke-width="0.8"/>
+<line x1="871.2" y1="1189.5" x2="1648.8" y2="1189.5" stroke="#000" stroke-width="0.8"/>
+<line x1="1662.8" y1="1264.3" x2="1662.8" y2="1189.5" stroke="#444" stroke-width="1"/>
+<line x1="1657.8" y1="1264.3" x2="1667.8" y2="1264.3" stroke="#444" stroke-width="1"/>
+<line x1="1657.8" y1="1189.5" x2="1667.8" y2="1189.5" stroke="#444" stroke-width="1"/>
+<text x="1674.8" y="1232.6" font-size="14" text-anchor="start" fill="#444" font-weight="normal">5.2</text>
+<text x="1260.0" y="1424.4" font-size="14" text-anchor="middle" fill="#1d2a33" font-weight="normal">Vanes 1.2 thick, one every 10 degrees (10.2 apart here), all equal, 3 behind the face.</text>
+<text x="1260.0" y="1443.4" font-size="14" text-anchor="middle" fill="#1d2a33" font-weight="normal">The lower lip belongs to the lower body, the upper lip to the upper body: their joint is inside this shadow.</text>
+<text x="1260.0" y="1462.4" font-size="14" text-anchor="middle" fill="#1d2a33" font-weight="normal">The air leaves 30 degrees upward, away from the fresh-air gap 18 below.</text>
+</svg>

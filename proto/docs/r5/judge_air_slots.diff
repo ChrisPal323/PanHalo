@@ -1,0 +1,125 @@
+--- analysis/cfd/fix/interior_geom.py
++++ interior_geom.py (slots of concepts A to D added)
+@@ -74,9 +74,27 @@
+     ring_n=16, ring_d=11.0, ring_cd=0.65,
+     # ---- mesh ----
+     noz_cells=14,          # cells across the nozzle exit
++    jslot='',              # judge: slot of concept A/B/C/D as drawn (no nut)
+ )
+ 
+ 
++_R, _Ri, _ZC = 172.0, 169.0, -math.sqrt(172.0**2 - 46.0**2)
++def _on(r, off):          # z of the surface 'off' below the glass underside (normal), at radius r
++    return _ZC + math.sqrt((_Ri - off)**2 - r*r)
++# judge: slots as drawn. foot: path from the bottom of the annulus' inner wall to the floor; floor: cap top; roof: from the glass
++# underside (outer end first) to the annulus' outer wall
++JS = {
++ 'A': dict(foot=[(37.0, -10.5), (38.8, -10.5), (41.2, -11.5)], floor=[(41.2, -13.4), (74.0, -17.9), (75.5, -16.54), (76.0, -17.14)],
++           r_g=52.2, roof=[(51.8, _ZC+math.sqrt(169.0**2-51.8**2)-1.7), (48.0, _ZC+math.sqrt(169.0**2-48.0**2)-1.7), (44.0, _ZC+math.sqrt(169.0**2-44.0**2)-1.7)]),
++ 'B': dict(foot=[(41.0, -7.0), (39.0, -7.0), (38.7, -9.0)], floor=[(38.7, -9.0), (41.0, -9.3), (62.0, -13.4), (72.5, -17.2), (74.0, -18.0), (75.3, -16.8), (76.0, -17.03)],
++           r_g=46.05, roof=[(46.0, -3.12)]),
++ 'C': dict(foot=[(37.4, -1.4), (37.0, -2.0), (34.95, -2.0), (34.65, -12.0), (35.4, -13.1)], floor=[(36.3, -13.5), (42.0, -13.5), (73.2, -17.79), (74.2, -17.6), (75.5, -16.79), (76.0, -17.29)],
++           r_g=54.2, roof=[(53.8, _on(53.8, 1.5)), (49.0, _on(49.0, 1.5)), (44.2, -4.6), (42.8, -4.6)]),
++ 'D': dict(foot=[(39.6, -12.3), (39.6, -13.9)], floor=[(39.8, -13.3), (42.0, -13.5), (74.0, -17.9), (75.5, -16.9), (76.2, -17.3)],
++           r_g=54.0, roof=[(53.6, _on(53.6, 1.5)), (49.0, _on(49.0, 1.5)), (44.5, _on(46.0, 1.5))]),
++}
++
++
+ def params(**over):
+     p = phgeom.params(geom='final')
+     p.update(copy.deepcopy(FIXDEF))
+@@ -151,6 +169,12 @@
+         if r <= tb:
+             return z_of_gap(r, gtaper(r))
+         return z_of_gap(r, gn)
++    if p['jslot']:
++        J = JS[p['jslot']]
++        fr = [q[0] for q in J['floor']]; fz = [q[1] for q in J['floor']]
++        def floor(r, _r=fr, _z=fz):
++            return float(np.interp(r, _r, _z))
++        d['J'] = J
+     d['floor'] = floor
+     d['gap_taper_start'] = ga
+     # nozzle exit / lip
+@@ -213,12 +237,12 @@
+     L.append((d['r_pan_in'], zpr, 'pan_rim'))
+     L.append((d['r_pan_out'], zpr, 'rim_inlet'))
+     L.append((d['r_pan_out'], p['seat_z'], 'rim_seal'))
+-    if p['fin_z'] > p['seat_z'] + 1e-6:
++    if abs(p['fin_z'] - p['seat_z']) > 1e-6:
+         L.append((p['block_r'], p['seat_z'], 'rim_seal'))
+         L.append((p['block_r'], p['fin_z'], 'rim_seal'))
+     L.append((p['fin_r'], p['fin_z'], 'rim_seal'))
+     # glass underside from the fin inward to the nut lip (optional hole ring)
+-    r0, r1 = p['fin_r'], d['r_lip']
++    r0, r1 = p['fin_r'], (d['J']['r_g'] if p['jslot'] else d['r_lip'])
+     n = 48
+     rs = [r0 + (r1 - r0) * i / n for i in range(n)]
+     if p['ring_r'] > 0:
+@@ -231,23 +255,42 @@
+         if p['ring_r'] > 0 and abs(r - (p['ring_r'] + 0.5 * d['ring_w'])) < 1e-9:
+             name = 'ring_inlet'
+         L.append((r, G.under(r), name))
+-    L.append((r1, G.under(r1), 'nut'))
+-    L.append((r1, d['nut_line'](r1), 'nut'))
+-    L.append((p['sleeve_ro'], p['sleeve_z'], 'hub'))
+-    rr = p['sleeve_round']
+-    L.append((p['ann_ro'] + rr, p['sleeve_z'], 'hub'))
+-    for a in (30.0, 60.0):
+-        L.append((p['ann_ro'] + rr - rr * math.sin(math.radians(a)), p['sleeve_z'] + rr - rr * math.cos(math.radians(a)), 'hub'))
+-    L.append((p['ann_ro'], p['sleeve_z'] + rr, 'hub'))
+-    L.append((p['ann_ro'], p['ann_top'] - p['entry_L'], 'hub'))     # vertex for the entry-zone line
+-    L.append((p['ann_ro'], p['ann_top'], 'makeup_inlet'))
+-    L.append((p['ann_ri'], p['ann_top'], 'hub'))
+-    L.append((p['ann_ri'], p['ann_top'] - p['entry_L'], 'hub'))
+-    L.append((p['ann_ri'], p['well_z'], 'hub'))
+-    L.append((p['chim_ro'], p['well_z'], 'cap'))
+-    L.append((p['chim_ro'], p['cap_z'], 'cap'))
++    if p['jslot']:
++        J = d['J']
++        L.append((r1, G.under(r1), 'nut'))
++        for q in J['roof']:
++            L.append((q[0], q[1], 'nut'))
++        L.append((p['ann_ro'], p['ann_top'] - p['entry_L'], 'hub'))
++        L.append((p['ann_ro'], p['ann_top'], 'makeup_inlet'))
++        L.append((p['ann_ri'], p['ann_top'], 'hub'))
++        L.append((p['ann_ri'], p['ann_top'] - p['entry_L'], 'hub'))
++        for q in J['foot']:
++            if q != J['floor'][0]:
++                L.append((q[0], q[1], 'cap'))
++    else:
++        L.append((r1, G.under(r1), 'nut'))
++        L.append((r1, d['nut_line'](r1), 'nut'))
++        L.append((p['sleeve_ro'], p['sleeve_z'], 'hub'))
++        rr = p['sleeve_round']
++        L.append((p['ann_ro'] + rr, p['sleeve_z'], 'hub'))
++        for a in (30.0, 60.0):
++            L.append((p['ann_ro'] + rr - rr * math.sin(math.radians(a)), p['sleeve_z'] + rr - rr * math.cos(math.radians(a)), 'hub'))
++        L.append((p['ann_ro'], p['sleeve_z'] + rr, 'hub'))
++        L.append((p['ann_ro'], p['ann_top'] - p['entry_L'], 'hub'))     # vertex for the entry-zone line
++        L.append((p['ann_ro'], p['ann_top'], 'makeup_inlet'))
++        L.append((p['ann_ri'], p['ann_top'], 'hub'))
++        L.append((p['ann_ri'], p['ann_top'] - p['entry_L'], 'hub'))
++        L.append((p['ann_ri'], p['well_z'], 'hub'))
++        L.append((p['chim_ro'], p['well_z'], 'cap'))
++        L.append((p['chim_ro'], p['cap_z'], 'cap'))
+     # cap top: flat to r 42, cone, (constant gap), taper, land
+     fl = d['floor']
++    if p['jslot']:
++        _pts = []
++        for (ra, _), (rb, _) in zip(J['floor'], J['floor'][1:]):
++            m = max(1, int(math.ceil((rb - ra) / 2.0)))
++            _pts += [ra + (rb - ra) * i / m for i in range(m)]
++        _pts.append(J['floor'][-1][0])
+     pts = [p['ann_ro']]
+     a_, b_ = p['ann_ro'], p['taper_r0']
+     m = max(4, int(math.ceil((b_ - a_) / 2.0)))
+@@ -260,7 +303,7 @@
+     a_, b_ = p['taper_r1'], p['lip_r']
+     m = max(2, int(math.ceil((b_ - a_) / 1.0)))
+     pts += [a_ + (b_ - a_) * i / m for i in range(1, m + 1)]
+-    pts = sorted(set(round(x, 9) for x in pts))
++    pts = sorted(set(round(x, 9) for x in (_pts if p['jslot'] else pts)))
+     for r in pts:
+         L.append((r, fl(r), 'cap'))
+     # lip tip face, lip underside back to the drum
