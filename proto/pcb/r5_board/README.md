@@ -70,7 +70,7 @@ Remark for the order: "The USB notch must be 9.24 wide, tolerance +-0.10. Please
 
 | Part | Number | Note |
 |---|---|---|
-| Lithium-polymer cells, about 1,000 mAh, for 2 A or more | 2 equal | or one 7.4 V pack with a **middle wire**. Both must fit in 56.8 x 69.8. Best with the maker's own small protection board on each cell: it also covers a short in the cell wires, which the fuse on this board does not. **The exact cell is still open** |
+| Lithium-polymer cells, about 1,000 mAh | 2 equal | or one 7.4 V pack with a **middle wire**. Both must fit in 56.8 x 69.8. Take cells with the maker's own small protection board: it also covers a short in the cell wires, which the fuse on this board does not. Best found in small numbers: Jauch LP523450JU+PCM+2WIRES70MM, **rated for only 1 A**. The firmware must then hold the pack current at 0.95 A or less. Ask the maker whether two may be used in series |
 | Soft heat-conducting pad, 10 x 8 x 1.5 | 1 | pressed to 1.0 between cells and board; without it the temperature reads late |
 | Silicone wire 22 AWG, insulation at most 1.7 thick | about 0.3 m | cell wires |
 | Polyimide tape, 10 wide | 1 roll | insulation |
@@ -102,6 +102,6 @@ First tests, in this order: current with everything off (about 0.055 mA expected
 - Whether the charger wakes a sleeping battery protector, how the middle-wire switch behaves, and what happens with a reversed cell.
 - Heat, brightness, running time, and how evenly the ring lights up. The LEDs beside the socket and beside the motor wires cannot stand at equal steps.
 - Do not count on the radio. Light parts stand in front of the aerial. The lid does not need it.
-- The silicone version of the lid (R5) needs three changes in its CAD model before this board fits: `STATUS.md` section 4. The printed ABS version has room for it.
+- The fit in both lids (silicone version R5 and printed ABS version) is checked in the CAD models only.
 
 More: `DESIGN.md` (how it works, rules for the firmware), `STATUS.md` (checks, faults, data for the CAD model).
