@@ -71,7 +71,7 @@ Remark for the order: "The USB notch must be 9.24 wide, tolerance +-0.10. Please
 | Part | Number | Note |
 |---|---|---|
 | Lithium-polymer cells, about 1,000 mAh | 2 equal | or one 7.4 V pack with a **middle wire**. Both must fit in 56.8 x 69.8. Take cells with the maker's own small protection board: it also covers a short in the cell wires, which the fuse on this board does not. Best found in small numbers: Jauch LP523450JU+PCM+2WIRES70MM, **rated for only 1 A**. The firmware must then hold the pack current at 0.95 A or less. Ask the maker whether two may be used in series |
-| Soft heat-conducting pad, 10 x 8 x 1.5 | 1 | pressed to 1.0 between cells and board; without it the temperature reads late |
+| Soft heat-conducting pad, 10 x 8 x 1.5 | 1 | pressed to 1.0 to 1.4 between cells and board. Before you close the head, check that it touches the cell; if not, lay a second piece of the 1 mm foam under the battery. Without it the temperature reads late |
 | Silicone wire 22 AWG, insulation at most 1.7 thick | about 0.3 m | cell wires |
 | Polyimide tape, 10 wide | 1 roll | insulation |
 
@@ -82,14 +82,14 @@ The motor is in the lid's own parts list.
 **A bare cell cannot be switched off. Wear glasses, tape every loose wire end, and never let two wires touch.**
 
 1. Load the firmware over USB, with no cells connected (`DESIGN.md` section 6).
-2. Put tape over the two LEDs beside the motor pads. Solder the three motor wires from the middle of the board. Any order works.
+2. Put tape over the two LEDs beside the motor pads. Bring the three motor wires up through the notch in the board's edge at the back left and lay them inward onto the three pads marked `MOTOR`. Hold the iron from the middle of the board. Any order works.
 3. Stick the soft pad on the underside, opposite the two small sensors that stand in front of the words `CELL SENSORS`.
 4. Measure both cells: 3.5 to 4.1 V each, less than 0.05 V apart.
 5. USB cable out. Bring the cell wires up from below, solder on top, in this order:
    - `-` (right of the socket): minus of cell 1
    - `MID` (left of the socket): plus of cell 1 **and** minus of cell 2
    - `+` (right of the line, next to `-`): plus of cell 2
-6. Cut the wire ends on the underside to 0.3 or less and tape over them.
+6. Cut the wire ends that stand out **on top** of the board to 1 or less and tape over them. Do not cut anything on the underside: there the live wires run to the cells. The insulation must reach up to the board.
 7. **Measure.** `+` to `-`: 7.0 to 8.2 V. `MID` to `-`: half of that. If not, stop and unsolder.
 8. Plug in USB once. If the board stays dead on cells alone, pull the cable and touch `WAKE` and `GND` together with tweezers for a moment.
 
