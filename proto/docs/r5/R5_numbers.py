@@ -41,7 +41,7 @@ A['chimney'] = (pi*R_CHIM_I**2 - 2*(POST_W*POST_T+POST_RIB_T*POST_RIB_D) - 2*6*E
 R_GR_IN = 24.0; N_GR_RIB = 36                                                 # inside r 24: rings and spokes, 60 % open; r 24 to 35: 36 radial ribs 1.5 thick joined to the bellmouth
 A['grille'] = (pi*R_GR_IN**2*GRILLE_OPEN + pi*(R_GRILLE**2-R_GR_IN**2) - N_GR_RIB*1.5*(R_GRILLE-R_GR_IN))/100
 A['eye'] = pi*(R_EYE**2 - 15**2)/100
-A['vent'] = (2*pi*LIP_IN[0] - N_VANE*VANE_T)*VENT_W/100
+A['vent'] = 22*(2*pi*LIP_IN[0]/N_VANE - VANE_T)*VENT_W/100       # revision C: 22 of 36 passages open
 KEEP = dict(foot=19.5, deck=17.7, ring=12.4, slot_in=16.8, slot_out=16.8, noz=9.1, basket=12.9, mesh=26, under=12.9, clean=14.4, chimney=None, grille=23.1, eye=14.2, vent=13.0)
 for k, v in A.items(): P(f"  {k:9s} {v:6.2f}   keep {KEEP[k]}")
 P(f"  ring: gross {ring_gross:.2f} less {N_FIN} fins {fins:.2f}; clean entry {ent:.2f} for {frac*100:.0f} % of the air, gap {gap_clean:.1f} high")

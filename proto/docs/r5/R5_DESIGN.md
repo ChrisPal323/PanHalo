@@ -20,7 +20,8 @@ Files in this folder: `R5_section.svg` / `.png` (half section, to scale), `R5_ou
 | Mesh (6) | one etched 304 stainless disc, 0.25 thick, 0.5 holes, **solid edge**, no wires |
 | USB cover | a flap 17 wide, one piece with the glow seal (22), flush in the back wall, its lip plugs into the socket; pull at its lower edge. No added part |
 | Food contact | steel, platinum-cured silicone and sealant with a written food statement. For the dyed nylon print none was found: do not eat what is cooked under the first prototype until the papers are there |
-| Text in the instructions | not for gas flames, not for smothering fires |
+| Text in the instructions | not for gas flames, not for smothering fires; hold the lid at the two raised sides and lift it with the fan running; if the fan has stopped over boiling food, take the pan off the heat, wait, and use an oven mitt |
+| Vent area | 22 open passages, 13.0 cm2 (keep 13.0); lower lip tip z 17.45, upper lip tip z 25.45 |
 | Shapes | smooth S-shaped grip sides, tangent roof, one sweep on top of the rim, no swelling for the wires, no marks or ticks |
 
 ---

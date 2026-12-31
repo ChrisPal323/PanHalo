@@ -48,3 +48,13 @@ Owner's decision: **no fire feature and no beeper**; warnings are light patterns
 | Food grade | statements asked for; none found for the dyed nylon |
 
 Not checked: strength of the cap's lock, breaking of the glass, fit on real pans.
+
+## Airflow check of the closed vent
+
+A simplified 3D airflow model (quarter of the lid, hand as a block, no slats, no fan swirl, walls that give off no heat); not a measurement.
+
+- Air touching the hand at Medium: 55 C average and 64 C peak with the full ring, room temperature with the closed sides; the same at Low. In reality expect about 25 to 35 C (est.). The drum roof under the fingertips stays at about 50 to 60 C (est.).
+- No exhaust returns to the fresh-air gap at Medium or Low. The fan works about 3 Pa harder at Medium.
+- The warm air now leaves to the front and back: about 46 C at 200 mm from the centre, 37 C at 400 mm.
+- Not run: High, draughts, a cold start, a finer mesh. The jet leaves at about 24 degrees, flatter than the 27 to 33 aimed at: do a smoke test at switch-on.
+- With the fan off over boiling food, steam still leaves the fresh-air gap below the fingers. Hold the lid at the two raised sides and lift it with the fan running. If the fan has stopped, take the pan off the heat, wait, and use an oven mitt.
