@@ -7,7 +7,7 @@ The points where the model departs from the definition are listed in README.md.
 """
 import os
 import sys
-from math import asin, atan2, cos, degrees, pi, radians, sin, sqrt, tan
+from math import asin, hypot, atan2, cos, degrees, pi, radians, sin, sqrt, tan
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P1 = os.path.join(HERE, "..", "p1")
@@ -65,9 +65,9 @@ def glass():
 
 
 def rim(gl):
-    soft = {(163.4, -68.0): 0.8, (162.8, -66.2): 1.2, (145, -64.2): 2.0, (138.6, -60.6): 0.8, (119.0, -74.5): 0.3}
+    soft = {(163.4, -68.0): 0.8, (162.8, -66.2): 1.2, (152, -65.2): 0.0, (145, -64.2): 14.0, (138.6, -60.6): 0.8, (119.0, -74.5): 0.3}
     pr = Profile("rim")
-    for p in RIM:
+    for p in [q for q in RIM if q != (152, -65.2)]:                                  # one sweep instead of two on top
         pr.pt(p[0], p[1], soft.get(p, 0.0))
     return pr.revolve().cut(gl)
 
@@ -115,7 +115,7 @@ def cap():
         ear = box(R_CHIM_I - EAR, R_CHIM_I + 0.6, -3, 3, 4.5, 7.5)
         tabs += [rot(s.intersect(cylinder(R_CHIM_O + TOOTH_PROUD, -20, 20)), a) for s in (tooth, ledge, ear)]
     body = fuse_all(body, tabs)
-    return body.cut(rbox(R_SKIRT_O - 0.4, R_SKIRT_O + 1, 1.2, -23.5, -21, 280))    # mark
+    return body
 
 
 # ------------------------------------------------------------------------------------------------ 5 basket, 6 mesh, 7 frame, 8 pack
@@ -198,51 +198,53 @@ def lower():
     for a in A_BOSS:
         x, y = polar_xy(R_FEET, a)
         cuts += [cylinder(4.5, zb - 2, zb, x, y), cylinder(3.1, zb - 1, zb + 2.5, x, y), cylinder(1.7, zb, Z_DECK1 + 1, x, y)]
-    cuts.append(rbox(R_DRUM - 0.4, R_DRUM + 1, 1.2, -1, 2.6, 280))
     return cut_all(body, cuts, sequential=True)
 
 
 # ------------------------------------------------------------------------------------------------ 12 upper body
-def saddle(dz, r_lim, y=60, top=False):
-    """the raised sides: XZ outline of the head's underside (dz 0) or of the bowl's floor (top), one side"""
-    zu, zr = Z_HEAD_UNDER, SCOOP_ROOF
-    p = [(28.6, zu - 6), (28.6, zu)]
-    for i in range(13):                                                             # smooth rise over 28.6 to 38
-        t = i / 12.0
-        p.append((28.6 + 9.4 * t, zu + (zr - zu) * (t * t * (3 - 2 * t))))
-    return p + [(r_lim, zr), (r_lim, zu - 6)]
+def saddle_prism(sgn, dz, r_lim, below, y=60):
+    """one raised side: everything outside (below=True: under) one smooth S-shaped surface, as a solid. dz lifts it to the bowl's floor"""
+    zu, zr = Z_HEAD_UNDER + dz, SCOOP_ROOF + dz
+    a, b = V(28.6 * sgn, -y, zu), V(38.0 * sgn, -y, zr)
+    e = [cq.Edge.makeSpline([a, V(33.3 * sgn, -y, (zu + zr) / 2), b], tangents=[V(sgn, 0, 0), V(sgn, 0, 0)])]
+    far = -9.0 if below else 40.0                                                    # stays above the drum
+    p = [b, V(r_lim * sgn, -y, zr), V(r_lim * sgn, -y, zu + far), V(28.6 * sgn, -y, zu + far), a]
+    e += [cq.Edge.makeLine(p[k], p[k + 1]) for k in range(4)]
+    return cq.Solid.extrudeLinear(cq.Wire.assembleEdges(e), [], V(0, 2 * y, 0))
 
 
 def upper():
-    pr = Profile("upper body").pt(*UP_IN).pt(*UP_OUT).arc((60.75, 25.35), (58.6, 26.25)).arc((51.4, 27.4), (44.0, Z_DRUM_TOP)).pt(27.8, Z_DRUM_TOP)
-    s = sqrt(0.5)
-    pr.arc((R_NECK + 5.8 * (1 - s), Z_DRUM_TOP + 5.8 * (1 - s)), (R_NECK, Z_DRUM_TOP + 5.8)).pt(R_NECK, 35.0).arc((R_NECK + 4 * (1 - s), 35 + 4 * s), (R_NECK + 4, Z_HEAD_UNDER))
-    pr.pt(43.5, Z_HEAD_UNDER).arc((43.5 + 3.5 * s, 42.5 - 3.5 * s), (R_HEAD, 42.5)).pt(R_HEAD, Z_WALL_TOP).pt(0, Z_WALL_TOP).pt(0, Z_MOT1).pt(14.4, Z_MOT1).pt(14.4, 25.4)
+    # outside: straight lines and tangent radii only, so that the surface has no kinks
+    pr = Profile("upper body").pt(*UP_IN).pt(*UP_OUT).pt(R_DRUM, 26.2, 2.0).pt(40.0, Z_DRUM_TOP, 60.0).pt(R_NECK, Z_DRUM_TOP, 5.8).pt(R_NECK, Z_HEAD_UNDER, 4.0)
+    pr.pt(R_HEAD, Z_HEAD_UNDER, 3.5).pt(R_HEAD, Z_WALL_TOP).pt(0, Z_WALL_TOP).pt(0, Z_MOT1).pt(14.4, Z_MOT1).pt(14.4, 25.4)
     pr.pt(26, 25.4).pt(40, 25.3).pt(52, 25.0)
     body = pr.revolve()
-    # raised sides: one long smooth rise, with its own rounded edge toward the wall
-    for sgn in (1, -1):
-        c = xz_prism(saddle(0, 60), -60, 60)
-        rnd = Profile("edge").pt(43.6, SCOOP_ROOF).arc((43.6 + 3.4 * s, SCOOP_ROOF + 3.4 * (1 - s)), (47.0, SCOOP_ROOF + 3.4)).pt(49, SCOOP_ROOF + 3.4).pt(49, SCOOP_ROOF).revolve()
-        c = c.fuse(rnd.intersect(box(33, 60, -60, 60, 30, 60)))
-        body = body.cut(c if sgn > 0 else c.rotate(O, Z, 180))
+    for sgn in (1, -1):                                                             # raised sides
+        body = body.cut(saddle_prism(sgn, 0, 60, True))
+    edge = [e for e in body.Edges() if abs(e.Center().x) > 30 and e.geomType() != "LINE" and 39.2 < e.Center().z < 45 and all(abs(hypot(*e.positionAt(t).toTuple()[:2]) - R_HEAD) < 0.01 for t in (0.1, 0.5, 0.9)) and e.BoundingBox().zmin < SCOOP_ROOF + .01 < e.BoundingBox().zmax + .02]
+    print("edges to round on the raised sides:", len(edge))
+    try:
+        f = body.fillet(1.2, edge)
+        body = f if f.isValid() else body
+    except Exception as x:                                                          # noqa: BLE001
+        print("not rounded:", x)
     # the bowl: open to dia 40 in the middle, floor 1.6 thick everywhere
-    fl = [(x, z + 1.6) for x, z in saddle(0, 60)[1:-1]]
-    bowl = xz_prism([(-60, 70), (60, 70)] + [(60, SCOOP_ROOF + 1.6)] + fl[::-1] + [(-x, z) for x, z in fl] + [(-60, SCOOP_ROOF + 1.6)], -60, 60)
+    bowl = box(-60, 60, -60, 60, Z_FLOOR, 70)
+    for sgn in (1, -1):
+        bowl = bowl.cut(saddle_prism(sgn, 1.6, 70, True, 61))
     body = body.cut(bowl.intersect(cylinder(43.6, 30, 70))).cut(cylinder(R_BOWL, Z_BOARD0, 60)).cut(cylinder(R_FLOOR_HOLE, 31.3, 60))
     body = body.cut(box(-28.4, 28.4, -34.9, 34.9, Z_FLOOR, 49).intersect(cylinder(R_BOWL - 0.1, 30, 60)))    # the pack's corners reach past the board's ledge (README)
     pads = [sector(40.5, 44.5, 46.6, Z_BOARD0, a, w) for a, w in ((0, 40), (180, 40), (270, 30))]        # wider board seats where the pack leaves room (README)
     posts = [cylinder(3.5, Z_DECK1, 25.6, *polar_xy(R_FEET, a)) for a in A_BOSS]
-    swell = [box(-5.0, 5.0, 20.5, 39.5, 37.4, 39.4).cut(cylinder(20.5, 30, 45)).rotate(O, Z, A_WIRE - 90)]
-    body = fuse_all(body, posts + pads + swell)
+    body = fuse_all(body, posts + pads)
     vt = lambda r: zlow(r) + DZ_VENT + 0.9                                          # noqa: E731
     cuts = [radial_prism([(VANE_R0 - .3, 14), (VANE_R1 + .3, 16), (VANE_R1 + .3, vt(VANE_R1 + .3)), (VANE_R0 - .3, vt(VANE_R0 - .3))], VANE_T + 0.6, 5 + 10 * i) for i in range(N_VANE)]
     body = body.cut(compound(cuts))
     c2 = [cylinder(1.25, Z_DECK1 - 1, 24.7, *polar_xy(R_FEET, a)) for a in A_BOSS]
     c2 += [cylinder(1.15, 27, 33, *polar_xy(6.0, 45 + 90 * i)) for i in range(4)]
     c2 += [box(-4, 4, 10.6, 13.6, 27, 33)]          # wire slot
-    c2 += [box(-3.5, 3.5, 18, 39.6, 39.0, 41).rotate(O, Z, A_WIRE - 90)]                                                   # trench
-    c2 += [box(-4.8, 4.8, 43, 49, 47.7, 52), box(9.0, 12.2, 40.6, 41.8, 38, 42)]           # USB notch, tool slot
+    c2 += [box(-3.0, 3.0, 18, 39.6, 39.6, 41).rotate(O, Z, A_WIRE - 90)]                                                   # trench
+    c2 += [box(-4.8, 4.8, 43, 49, 47.7, 52)]           # USB notch
     c2 += [rbox(44.8, R_BOWL + 0.8, 8.0, 49.3, 50.3, a) for a in A_LEG.values()]
     return cut_all(body, c2, sequential=True)
 
@@ -286,7 +288,7 @@ def seal():
     pr = Profile("seal")
     for p in dict.fromkeys(pts):
         pr.pt(p[0], p[1], 0.5 if p == (5.0, zb) else 0)
-    return cut_all(pr.revolve(), [rbox(41.9, 44.9, 8.4, z0 - .5, Z_CAP0, a) for a in A_LEG.values()])
+    return cut_all(pr.revolve(), [rbox(41.9, 44.4, 8.4, z0 - .5, Z_CAP0, a) for a in A_LEG.values()])
 
 
 def topcap():
@@ -393,7 +395,7 @@ def build():
     cells = [c.fillet(0.9, [e for e in c.Edges() if abs(e.tangentAt(0.5).x) > .9]) for c in cells]
     add(18, "Battery cells", compound(cells), (0.72, 0.74, 0.77, 1), "Li-ion pouch cell", 2.0, "Fan unit")
     add(18, "Battery protection strip", box(25.1, 28, -32, 32, z0 + .3, z0 + 3.4), (0.80, 0.62, 0.16, 1), "FR-4 circuit board", 1.85, "Fan unit")
-    pad = box(-28, 28, -34.5, 34.5, Z_FLOOR, Z_FLOOR + PAD_SQ)
+    pad = box(-28, 28, -34.5, 34.5, Z_FLOOR, Z_FLOOR + PAD_SQ).cut(box(-3.0, 3.0, 10, 45, 39, 42).rotate(O, Z, A_WIRE - 90))    # open over the wires
     add(19, "Foil-faced foam pad", pad, (0.88, 0.88, 0.86, 1), "Silicone foam", 0.25, "Fan unit")
     pcb, comps = board()
     add(20, "Circuit board", pcb, (0.09, 0.32, 0.20, 1), "FR-4 circuit board", 1.85, "Fan unit")
@@ -407,7 +409,7 @@ def build():
     for i in range(3):
         o = (i - 1) * 1.5
         f = lambda r, z: (*[a + b for a, b in zip(polar_xy(r, A_WIRE), polar_xy(o, A_WIRE - 90))], z)
-        leads.append(poly_wire([(o, 10.1, 27.2), (o, 12.0, 27.2), (o, 12.0, 34.0), f(18, 39.85), f(38.6, 39.85), f(39.6, 41.6), f(42.6, 46.8), f(42.6, 49.7)], 1.35))
+        leads.append(poly_wire([(o, 10.1, 27.2), (o, 12.0, 27.2), (o, 12.0, 34.0), f(18, 40.42), f(38.8, 40.42), f(39.8, 41.8), f(42.6, 46.8), f(42.6, 49.7)], 1.35))
     add(14, "Motor wires", compound(leads), (0.12, 0.12, 0.13, 1), "Copper wire, silicone insulated", 3.0, "Fan unit")
     add(22, "Glow seal with button", seal(), GLOW, "Silicone rubber", 1.15, "Fan unit")
     add(23, "Top cap", topcap(), GRAPHITE, "PA12", 1.01, "Fan unit")
