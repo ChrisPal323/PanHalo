@@ -1,7 +1,29 @@
 # R5 design definition: one power module through the glass
 
-STATUS: revision B, complete as a design definition (31 December 2026). Revision B closes the challenge in `R5_challenge.md`; section 16 lists every change. Nothing is modelled in CAD, built, quoted or measured yet.
+STATUS: **revision C** (31 December 2026) = revision B below **plus the changes of the next section, which win wherever the older text says something else**. The 3D model `../../cad/r5` and `R5_geom.py` are revision C. Nothing is built, quoted or measured yet.
 Files in this folder: `R5_section.svg` / `.png` (half section, to scale), `R5_outside.svg` / `.png` (outside views, to scale), `R5_geom.py` (every size), `R5_numbers.py` (every calculated figure; run `python3 R5_numbers.py`; its section 11 holds the checks added in revision B), `R5_draw.py` (draws both pictures from the same sizes), `R5_challenge.md` and `R5_challenge_checks.py` (the challenge).
+
+## Revision C: what changed
+
+**Owner's rulings (31 December 2026).** No fire feature of any kind: the heat bead (part 21), its latch, test mode and rules are gone, and none replaces them. No beeper: warnings are light patterns. The USB port must have an easy cover. Everything below about the bead, the "fire stop" or "no rubber cover" is void.
+
+| Subject | Now |
+|---|---|
+| Height | battery room 7.8 instead of 7.4; everything above it 0.4 higher. Top 127.6 above a 10 in pan, 132.4 worst case (limit 133.0) |
+| Battery (18) | two cells for high temperature, each at most 52 x 34.5 x 6.2, about 1,100 mAh (VTCBATT VTC-LP603450H, discharge to 80 C by its data page; size, stock and full data UNCONFIRMED). Charged to 4.10 V a cell. No two-loose-cell fallback. **Solder and test first, stick the pack in last** |
+| Battery temperature | measured by the sensor on the board over the pack. 55 C: Low goes to Medium. 60 C: light warning. 68 C: fan off, light warning carries on. High is held back above 45 C cell temperature until the cell maker allows more. Figures calc, to be set by a test |
+| Light patterns | battery too hot: two quick flashes of the whole ring, pause, again and again; the instructions say "take the lid off the pan". Battery low: the last bit of the ring fades slowly in and out; the fan runs until the battery is empty, then stops |
+| Tool slot | 3.2 x 1.2 under the head at 75 degrees, r 42.5, with a wall between it and the battery |
+| Vent | closed over 70 degrees at each of the two grip sides, behind the same slats, so the band looks unbroken; the open parts are higher (6.9 instead of 4.5 square to the flow). Airflow check: see the README of the model |
+| Basket stop | each hook slot ends in a pocket 1.0 deep: push up, turn, let go, and it drops in. Off: push up about 1.1, turn back |
+| Filter | posts end at z 2.7, beam top z -18.5, so that the filter can rise with the basket. A ring rib with two gates on the cap lets the filter in one way only |
+| Mesh (6) | one etched 304 stainless disc, 0.25 thick, 0.5 holes, **solid edge**, no wires |
+| USB cover | a flap 17 wide, one piece with the glow seal (22), flush in the back wall, its lip plugs into the socket; pull at its lower edge. No added part |
+| Food contact | steel, platinum-cured silicone and sealant with a written food statement. For the dyed nylon print none was found: do not eat what is cooked under the first prototype until the papers are there |
+| Text in the instructions | not for gas flames, not for smothering fires |
+| Shapes | smooth S-shaped grip sides, tangent roof, one sweep on top of the rim, no swelling for the wires, no marks or ticks |
+
+---
 
 **Words used.** calc = worked out in `R5_numbers.py`. sim = from the airflow runs of the air judge (`judge_air,.md`). est. = estimate. UNCONFIRMED = nobody has checked it. No price is a quote. Sizes in mm. "r" is the distance from the centre line. "z" is the height above the glass top at the edge of its hole; the rim of a 10 in pan is 73.0 below that. r4 figures come from `R5_audit.md`. All temperatures of the battery are for a kitchen at 25 C unless another figure is given.
 
