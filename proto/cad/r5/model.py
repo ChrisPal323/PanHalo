@@ -1,4 +1,4 @@
-"""R5 lid, 3D model of the design definition ../../docs/r5/R5_DESIGN.md (revision B). Every size comes from R5_geom.py.
+"""R5 lid, 3D model of the design definition ../../docs/r5/R5_DESIGN.md (revision C). Every size comes from R5_geom.py.
 
 Run:  python3 model.py [output folder]     writes r5_lid.step (one named, coloured body group per part)
 Frame: z up, z = 0 at the glass top at the edge of its hole; the seat on a 10 in pan is z -73. Back (USB) = +y, front = -y.
@@ -28,6 +28,8 @@ parts = []          # (number, name, shape, colour, material, density g/cm3 or N
 
 
 def add(no, name, shape, colour, material, rho, group):
+    b = shape.BoundingBox()
+    assert shape.isValid() and shape.Volume() > 0.05 and min(b.xlen, b.ylen) > 0.5, name
     parts.append((no, name, shape, colour, material, rho, group))
     print("%-3s %-34s valid %s  solids %d  %8.0f mm3" % (no, name, shape.isValid(), len(shape.Solids()), shape.Volume()), flush=True)
 
@@ -51,6 +53,16 @@ def oval_ring(r, z0, z1, width, wall):
     o = cq.Workplane("XZ").center(r, zc).slot2D(width, h).revolve(360, (-r, 0, 0), (-r, 1, 0)).val()
     i = cq.Workplane("XZ").center(r, zc).slot2D(width - 2 * wall, h - 2 * wall).revolve(360, (-r, 0, 0), (-r, 1, 0)).val()
     return o.cut(i)
+
+
+def vent_closed(a):
+    """the vent is shut on the two grip sides"""
+    return min(abs((a + 180) % 360 - 180), abs(a % 360 - 180)) < BLANK_HALF - 1
+
+
+def blank(r0, r1, zt, a, half):
+    pr = Profile("blank").pt(r0, zlow(r0) - 0.3).pt(r1, zlow(r1) - 0.3).pt(r1, zlow(r1) + DZ_VENT + zt).pt(r0, zlow(r0) + DZ_VENT + zt)
+    return pr.revolve().intersect(sector(50, 62, 5, 35, a, 2 * half))
 
 
 def zlow(r):
@@ -94,12 +106,14 @@ def cap():
            (74, slot_floor(74)), (R_NOZ, Z_NOZ_LIP), (76.2, -17.2), (76.2, -19.6), (R_SKIRT_O, -20.4), (R_SKIRT_O, Z_SKIRT_END), (R_SKIRT_I, Z_SKIRT_END),
            (R_SKIRT_I, zu(R_SKIRT_I)), (44, zu(44)), (44, -16.7), (36.6, -16.7), (R_CHIM_I, -15.7)]
     body = poly_profile(pts, "cap").revolve()
-    rib = [(45, zu(45) + .3), (70.95, zu(70.95) + .3), (70.95, zu(70.95) - 1.0), (67, zu(67) - 2.0), (46, zu(46) - 4.0), (45, zu(45) - 4.0)]
+    rib = [(50, zu(50) + .3), (70.95, zu(70.95) + .3), (70.95, zu(70.95) - .1), (67, -19.7), (50, -19.7)]      # nothing lower than z -19.7: the filter must rise 1.75
     ribs = [radial_prism(rib, 1.6, a) for a in range(0, 360, 30) if a not in A_TAB]
     for a in A_TAB:                                                                 # a pair 4.6 apart takes the filter's beam
         ribs += [rot(xz_prism(rib, s * 3.1 - 0.8, s * 3.1 + 0.8), a) for s in (-1, 1)]
+    gate = ring(50.0, 51.2, -19.7, zu(50) + .3)                                     # ring rib with two gates: a filter turned wrongly cannot go in
+    ribs.append(cut_all(gate, [rot(box(45, 55, -2.3, 2.3, -25, 0), a) for a in A_TAB]))
     noz = [rbox(74.8, 76.0, RIB_T, -17.6, -12, a + 15).intersect(cq.Solid.makeSphere(RO - TG, V(0, 0, ZC), Z, -90, 90, 360)) for a in range(0, 360, 30)]
-    pips = [rbox(R_SKIRT_O - 0.5, R_SKIRT_O + 1.3, 6.0, -25.6, -24.2, a) for a in A_PIP]
+    pips = [rbox(R_SKIRT_O - 0.5, R_SKIRT_O + 1.3, 6.0, -26.6, -25.0, a) for a in A_PIP]
     hw = degrees(asin(LUG_W / 2 / 37.5))
     lugs = [sector(R_CHIM_O - 0.5, R_CHIM_O + LUG_PROUD, Z_SPIG_END + SHELF, Z_SPIG_END + SHELF + LUG_H, a, 2 * hw) for a in LUG_ANG]
     body = fuse_all(body, ribs + noz + pips + lugs)
@@ -125,24 +139,34 @@ def basket():
     pr = Profile("basket").pt(R_BK_O, Z_BK_TOP, 0.3).pt(R_BK_O, -36.9, 1.8).pt(R_CONE_O, -36.2, 0.8).pt(c, Z_CONE_END - 0.2, 0.4).pt(c, Z_BK_DISH, 0.8)
     pr.pt(0, Z_BK_DISH).pt(0, Z_BK_DISH + BK_T).pt(c - BK_T, Z_BK_DISH + BK_T).pt(c - BK_T, Z_CONE_END + 0.9).pt(R_CONE_O - 0.5, -35.0).pt(ri, -35.7, 0.6).pt(ri, Z_BK_TOP, 0.3)
     body = fuse_all(pr.revolve(), [ring(71.4, ri + 0.3, -32.8, -31.62)])
-    hooks = [xz for a in (90, 210, 330) for xz in [radial_prism([(68.2, -34.2), (ri + 0.3, -34.2), (ri + 0.3, -32.4), (71.6, -32.4), (71.0, -33.0), (68.2, -33.0)], 6.0, a)]]
+    hooks = [radial_prism([(67.0, -34.55), (ri + 0.3, -34.55), (ri + 0.3, -32.4), (71.6, -32.4), (71.0, -33.0), (67.0, -33.0)], 6.0, a) for a in A_HOOK]
     body = fuse_all(body, hooks)
     ang = degrees(atan2(7.0, 9.0))                                                  # the slope
     slot = cq.Workplane("XY").slot2D(SLOT_L, SLOT_W).extrude(6).translate((0, 0, -3)).val()
     slot = slot.rotate(O, V(0, 1, 0), -ang).translate(V(45.5 - 0.35, 0, -39.4 + 0.45))
     body = body.cut(compound([rot(slot, 360.0 * i / N_SLOT + 3.75) for i in range(N_SLOT)]))
-    body = body.cut(compound([sector(ri - 0.5, R_BK_O + 1, -26.0, Z_BK_TOP + 1, a + 15, 5.4) for a in A_PIP]))
-    return body.cut(compound([sector(ri - 0.5, R_BK_O + 1, -26.0, -23.8, a + 6.0, 17.4) for a in A_PIP]))
+    # hook slot, angle from the pip at home towards the entry: way in, ramp, crest, and a pocket 1.0 deep in which the basket drops
+    cuts = []
+    for a in A_PIP:
+        se = lambda t0, t1, z1, z0=-28.6: sector(ri - 0.6, R_BK_O + 1, z0, z1, a + (t0 + t1) / 2, t1 - t0)      # noqa: E731
+        steps = [(5.4 + i * 0.65, 5.4 + (i + 1) * 0.65 + 0.02, -26.0 + (i + .5) * 0.1) for i in range(10)]
+        cuts.append(fuse_all(se(-2.9, 2.92, -25.0), [se(2.9, 5.42, -26.0), se(11.9, 18.1, Z_BK_TOP + 1)] + [se(*q) for q in steps]))
+    return cut_all(body, cuts, sequential=True)
+
+
+def mesh():
+    """etched disc, drawn as a thin plate with its rim notches (15,500 holes of 0.5 are not drawn), turned home"""
+    d = cylinder(R_MESH, Z_MESH0, Z_MESH0 + MESH_T)
+    return cut_all(d, [rbox(66.4, 73, 7.0, -36, -34, a + 60) for a in A_HOOK])
 
 
 def frame():
     z1, z2 = Z_PACK_TOP - PACK_H, Z_PACK_TOP
-    r_o = 69.3                                                                      # was 70.4: a 4.0 tube needs 4.7 of width (README)
+    r_o = 68.5                                                                      # was 70.4: a 4.0 tube needs 4.7 of width (README)
     body = poly_profile([(67.3, z2 + .3), (r_o, z2 + .3), (r_o, Z_FRAME_FLANGE_TOP), (73.2, Z_FRAME_FLANGE_TOP), (73.2, z1), (67.3, z1)]).revolve()
-    zc = lambda r: slot_floor(r) - CAP_FLOOR_T - 0.6                                # noqa: E731  0.6 under the cap's floor
-    top = z2 + BEAM_H
-    r1 = 42 + (-13.5 - CAP_FLOOR_T - 0.6 - top) * 32 / 4.4                          # from here the beam's top follows the floor (README)
-    beam = [(-68, z2), (68, z2), (68, zc(68)), (r1, top), (-r1, top), (-68, zc(68))]
+    top = Z_BEAM_TOP
+    zc = lambda r: -18.5 - max(r - 49.3, 0) * 2.57 / 18.7                          # noqa: E731  1.8 under the cap's floor, so that the filter can rise
+    beam = [(-68, z2), (68, z2), (68, zc(68)), (49.3, top), (-49.3, top), (-68, zc(68))]
     add_ = [rot(xz_prism(beam, -BEAM_W / 2, BEAM_W / 2), 90)]
     for a in A_TAB:
         add_.append(rbox(POST_R - POST_T, POST_R, POST_W, z2 + 0.5, Z_POST_TOP, a).intersect(cylinder(POST_R, -30, 10)))
@@ -180,7 +204,9 @@ def lower():
     body = pr.revolve()
     vt = lambda r, dz=0.0: zlow(r) + DZ_VENT + 0.8 + dz                             # noqa: E731
     vane = [(VANE_R0, zlow(VANE_R0)), (VANE_R1, zlow(VANE_R1) - 0.4), (VANE_R1, vt(VANE_R1)), (VANE_R0, vt(VANE_R0))]
-    more = [radial_prism(vane, VANE_T, 5 + 10 * i) for i in range(N_VANE)]
+    short = [(56.8, zlow(56.8)), (VANE_R1, zlow(VANE_R1) - 0.4), (VANE_R1, vt(VANE_R1)), (56.8, vt(56.8))]
+    more = [radial_prism(short if vent_closed(5 + 10 * i) else vane, VANE_T, 5 + 10 * i) for i in range(N_VANE)]
+    more += [blank(BLANK_R0, BLANK_R1, 0.8, a, BLANK_HALF) for a in (0, 180)]
     more += [cylinder(D_FOOT / 2, zb - 1.0, Z_DECK0 + .5, *polar_xy(R_FEET, a)) for a in A_BOSS]
     more += [radial_prism([(39.2, 10.4), (44.0, 10.4), (44.0, 1.6), (45.1, 1.4), (45.1, -3.6), (44.0, -4.6), (39.2, -4.6)], FIN_T, a) for a in A_FIN]
     more += [ring(max(i * 4.4, 0.01) if i else 0.0, i * 4.4 + 1.5, Z_GR0, Z_GR1) if i else cylinder(1.5, Z_GR0, Z_GR1) for i in range(6)]
@@ -213,9 +239,20 @@ def saddle_prism(sgn, dz, r_lim, below, y=60):
     return cq.Solid.extrudeLinear(cq.Wire.assembleEdges(e), [], V(0, 2 * y, 0))
 
 
+def flap_solid(g=0.0):
+    """USB cover, lying in the head's wall; g = gap round it"""
+    w = FLAP_W / 2 + g
+    s_ = box(-w, w, 40, 50, Z_FLAP0 - g, Z_WALL_TOP + 0.01)
+    s_ = s_.fillet(2.0, [e for e in s_.Edges() if abs(e.tangentAt(.5).y) > .9 and e.Center().z < Z_FLAP0 + 0.1])
+    s_ = s_.intersect(ring(R_FLAP - g, R_HEAD + (2.0 if g else 0.0), 40, 60))
+    if g:                                              # finger scoop under the cover's lower edge
+        s_ = s_.fuse(cylinder(5.0, 0, 3.0).rotate(O, V(1, 0, 0), -90).translate(V(0, R_FLAP - 0.4, Z_FLAP0 + 1.8)))
+    return s_
+
+
 def upper():
     # outside: straight lines and tangent radii only, so that the surface has no kinks
-    pr = Profile("upper body").pt(*UP_IN).pt(*UP_OUT).pt(R_DRUM, 26.2, 2.0).pt(40.0, Z_DRUM_TOP, 60.0).pt(R_NECK, Z_DRUM_TOP, 5.8).pt(R_NECK, Z_HEAD_UNDER, 4.0)
+    pr = Profile("upper body").pt(*UP_IN).pt(*UP_OUT).pt(R_DRUM, 27.0, 1.4).pt(44.0, Z_DRUM_TOP, 60.0).pt(R_NECK, Z_DRUM_TOP, 5.8).pt(R_NECK, Z_HEAD_UNDER, 4.0)
     pr.pt(R_HEAD, Z_HEAD_UNDER, 3.5).pt(R_HEAD, Z_WALL_TOP).pt(0, Z_WALL_TOP).pt(0, Z_MOT1).pt(14.4, Z_MOT1).pt(14.4, 25.4)
     pr.pt(26, 25.4).pt(40, 25.3).pt(52, 25.0)
     body = pr.revolve()
@@ -233,19 +270,24 @@ def upper():
     for sgn in (1, -1):
         bowl = bowl.cut(saddle_prism(sgn, 1.6, 70, True, 61))
     body = body.cut(bowl.intersect(cylinder(43.6, 30, 70))).cut(cylinder(R_BOWL, Z_BOARD0, 60)).cut(cylinder(R_FLOOR_HOLE, 31.3, 60))
-    body = body.cut(box(-28.4, 28.4, -34.9, 34.9, Z_FLOOR, 49).intersect(cylinder(R_BOWL - 0.1, 30, 60)))    # the pack's corners reach past the board's ledge (README)
+    body = body.cut(box(-28.4, 28.4, -34.9, 34.9, Z_FLOOR, 49.4).intersect(cylinder(R_BOWL - 0.1, 30, 60)))    # the pack's corners reach past the board's ledge (README)
     pads = [sector(40.5, 44.5, 46.6, Z_BOARD0, a, w) for a, w in ((0, 40), (180, 40), (270, 30))]        # wider board seats where the pack leaves room (README)
     posts = [cylinder(3.5, Z_DECK1, 25.6, *polar_xy(R_FEET, a)) for a in A_BOSS]
-    body = fuse_all(body, posts + pads)
+    # wall round the tool slot: a tool cannot reach the battery
+    guard = box(38.8, 44.6, -5.4, 5.4, 40.0, 48.2).intersect(cylinder(45.2, 30, 60)).cut(box(40.0, 50, -4.4, 4.4, Z_FLOOR, 49))
+    body = fuse_all(body, posts + pads + [rot(guard, A_TOOL)])
     vt = lambda r: zlow(r) + DZ_VENT + 0.9                                          # noqa: E731
     cuts = [radial_prism([(VANE_R0 - .3, 14), (VANE_R1 + .3, 16), (VANE_R1 + .3, vt(VANE_R1 + .3)), (VANE_R0 - .3, vt(VANE_R0 - .3))], VANE_T + 0.6, 5 + 10 * i) for i in range(N_VANE)]
     body = body.cut(compound(cuts))
+    body = cut_all(body, [blank(BLANK_R0 - 0.3, BLANK_R1 + 0.3, 0.9, a, BLANK_HALF + 0.5) for a in (0, 180)], sequential=True)
     c2 = [cylinder(1.25, Z_DECK1 - 1, 24.7, *polar_xy(R_FEET, a)) for a in A_BOSS]
     c2 += [cylinder(1.15, 27, 33, *polar_xy(6.0, 45 + 90 * i)) for i in range(4)]
     c2 += [box(-4, 4, 10.6, 13.6, 27, 33)]          # wire slot
     c2 += [box(-3.0, 3.0, 18, 39.6, 39.6, 41).rotate(O, Z, A_WIRE - 90)]                                                   # trench
-    c2 += [box(-4.8, 4.8, 43, 49, 47.7, 52)]           # USB notch
-    c2 += [rbox(44.8, R_BOWL + 0.8, 8.0, 49.3, 50.3, a) for a in A_LEG.values()]
+    c2 += [rot(box(41.9, 43.1, -1.6, 1.6, 38, 42), A_TOOL)]                         # tool slot
+    c2 += [box(-4.8, 4.8, 43, 49, 48.1, 52)]           # USB notch
+    c2 += [flap_solid(0.15)]                           # flat recess in which the USB cover lies flush
+    c2 += [rbox(44.8, R_BOWL + 0.8, 8.0, 49.7, 50.7, a) for a in A_LEG.values()]
     return cut_all(body, c2, sequential=True)
 
 
@@ -288,24 +330,35 @@ def seal():
     pr = Profile("seal")
     for p in dict.fromkeys(pts):
         pr.pt(p[0], p[1], 0.5 if p == (5.0, zb) else 0)
-    return cut_all(pr.revolve(), [rbox(41.9, 44.4, 8.4, z0 - .5, Z_CAP0, a) for a in A_LEG.values()])
+    body = cut_all(pr.revolve(), [rbox(41.9, 44.4, 8.4, z0 - .5, Z_CAP0, a) for a in A_LEG.values()])
+    # USB cover: a flap on the back edge that swings up; its lip plugs into the socket's mouth
+    lip = cq.Workplane("XZ").center(0, USB_Z + 1.64).slot2D(8.0, 2.2).extrude(-2.2).val().translate(V(0, R_FLAP + 0.1 - 2.2, 0))
+    lip = lip.cut(box(-3.6, 3.6, 40, R_FLAP, USB_Z + 1.64 - 0.5, USB_Z + 1.64 + 0.5))
+    hinge = cylinder(0.25, -12, 12).rotate(O, V(0, 1, 0), 90).translate(V(0, R_FLAP, Z_WALL_TOP - 0.45))       # thin line to bend on
+    root = ring(R_FLAP, 46.6, Z_WALL_TOP - 0.1, Z_WALL_TOP + 0.3).intersect(box(-FLAP_W / 2, FLAP_W / 2, 40, 50, 50, 53))
+    out = body.fuse(flap_solid().cut(hinge)).fuse(root).fuse(lip)
+    assert out.Volume() > 5000 and len(out.Solids()) == 1, "the glow seal lost material when its cover was joined"
+    return out
 
 
 def topcap():
     pr = Profile("top cap").pt(7.2, Z_CAP0).pt(R_TOPCAP - .02, Z_CAP0).pt(R_TOPCAP - .02, Z_TOP).pt(7.6, Z_TOP).pt(7.2, Z_TOP - .4)
     legs = []
     for a in A_LEG.values():
-        legs.append(radial_prism([(42.1, Z_CAP0 + .5), (42.1, 49.2), (43.4, 49.2), (45.6, 49.5), (45.6, 50.1), (43.4, 50.2), (43.4, Z_CAP0 + .5)], 7.6, a))
+        legs.append(radial_prism([(42.1, Z_CAP0 + .5), (42.1, 49.6), (43.4, 49.6), (45.6, 49.9), (45.6, 50.5), (43.4, 50.6), (43.4, Z_CAP0 + .5)], 7.6, a))
     return fuse_all(pr.revolve(), legs)
 
 
 # ------------------------------------------------------------------------------------------------ 20 board (new layout still to be drawn: parts and places are illustrative)
+USB_Z = Z_BOARD0 - 0.22                                 # underside of the sunk socket
+
+
 def board():
     import board_models as B
     z = Z_BOARD1
     pcb = cylinder(44.0, Z_BOARD0, z)
-    cuts = [box(-5.0, 5.0, 38.6, 46, 47, 50), rot(box(41.5, 46, -4, 4, 47, 50), A_WIRE)]
-    cuts += [rbox(41.9, 46, 8.6, 47, 50, a) for a in A_LEG.values()]
+    cuts = [box(-5.0, 5.0, 38.6, 46, 47, 51), rot(box(41.5, 46, -4, 4, 47, 51), A_WIRE)]
+    cuts += [rbox(41.9, 46, 8.6, 47, 51, a) for a in A_LEG.values()]
     pcb = cut_all(pcb, cuts)
     out = {}
 
@@ -345,7 +398,7 @@ def board():
     usb = [(s, c) for s, c in B.usb4105()]
     usb = [(s.rotate(O, Z, 180), c) for s, c in usb]
     for s, c in usb:
-        out.setdefault(tuple(c), []).append(s.scale(1.0).translate(V(0, 42.4, 47.78)))
+        out.setdefault(tuple(c), []).append(s.scale(1.0).translate(V(0, 42.4, USB_Z)))
     return pcb, out
 
 
@@ -373,10 +426,10 @@ def build():
     add(3, "Hole gasket with spring columns", gasket(g), (0.62, 0.64, 0.66, 1), "Silicone rubber", 1.15, "Lid")
     add(4, "Cap", cap(), GRAPHITE2, "PA12", 1.01, "Lid")
     add(5, "Basket", basket(), STEEL, "316 stainless", 7.9, "Filter")
-    add(6, "Flame mesh disc", cylinder(70.0, -34.9, -34.3), (0.55, 0.57, 0.58, 1), "Wire cloth, 40 mesh stainless", 2.6, "Filter")
+    add(6, "Etched mesh disc", mesh(), (0.55, 0.57, 0.58, 1), "Etched 304 stainless, 0.25", 5.3, "Filter")
     add(7, "Filter frame", frame(), (0.55, 0.57, 0.60, 1), "PA12", 1.01, "Filter")
     add(8, "Pleated carbon filter", pack(), (0.16, 0.16, 0.17, 1), "Carbon filter cloth", 0.35, "Filter")
-    add(9, "Filter seal tube", oval_ring(71.65, Z_FRAME_FLANGE_TOP, Z_SKIRT_END, 4.6, 0.5), (0.70, 0.30, 0.26, 1), "Silicone rubber", 1.15, "Filter")
+    add(9, "Filter seal tube", oval_ring(71.3, Z_FRAME_FLANGE_TOP, Z_SKIRT_END, 4.6, 0.5), (0.70, 0.30, 0.26, 1), "Silicone rubber", 1.15, "Filter")
     add(10, "Tube-end seal", oval_ring(40.45, -14.7, Z_SPIG_END, 3.08, 0.5), (0.70, 0.30, 0.26, 1), "Silicone rubber", 1.15, "Lid")
     add(11, "Lower body with vent vanes", lower(), GRAPHITE2, "PA12", 1.01, "Fan unit")
     add(12, "Upper body with neck and head", upper(), GRAPHITE, "PA12", 1.01, "Fan unit")
@@ -409,7 +462,7 @@ def build():
     for i in range(3):
         o = (i - 1) * 1.5
         f = lambda r, z: (*[a + b for a, b in zip(polar_xy(r, A_WIRE), polar_xy(o, A_WIRE - 90))], z)
-        leads.append(poly_wire([(o, 10.1, 27.2), (o, 12.0, 27.2), (o, 12.0, 34.0), f(18, 40.42), f(38.8, 40.42), f(39.8, 41.8), f(42.6, 46.8), f(42.6, 49.7)], 1.35))
+        leads.append(poly_wire([(o, 10.1, 27.2), (o, 12.0, 27.2), (o, 12.0, 34.0), f(18, 40.42), f(38.8, 40.42), f(39.8, 41.8), f(42.6, 47.2), f(42.6, 50.1)], 1.35))
     add(14, "Motor wires", compound(leads), (0.12, 0.12, 0.13, 1), "Copper wire, silicone insulated", 3.0, "Fan unit")
     add(22, "Glow seal with button", seal(), GLOW, "Silicone rubber", 1.15, "Fan unit")
     add(23, "Top cap", topcap(), GRAPHITE, "PA12", 1.01, "Fan unit")
