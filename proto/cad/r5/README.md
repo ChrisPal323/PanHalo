@@ -30,3 +30,16 @@ Modelling the parts showed these faults in the definition. The model has the cor
 - Seals and the gasket are drawn as squeezed in the closed lid.
 
 `check.py` still lists small overlaps on purpose: screw threads in their holes, windings on the bearing tube, bead wires in the bead. The motor wires also touch the upper body by 0.06 mm3.
+
+## Open after the safety review of this model (31 December 2026)
+
+None of these is changed yet. Figures marked calc are the reviewer's hand calculations.
+
+1. **Basket stop missing.** `R5_DESIGN.md` relies on a bump at the end of the basket's 15 degree turn, but gives it no size, and the model has none. As drawn only the friction of the filter seal keeps the basket from turning off.
+2. **Pan fire.** With the fan stopped the 2.0 air nozzle leaves about 9 cm2 open, so the lid cannot smother a fire, and that path has no flame mesh. The nylon cap alone carries the glass and the basket.
+3. **Battery after the stop.** The 58 C stop only stops the fan; a lid left on a hot pan keeps heating the cells (rated 60 C). 7 to 30 min to pass 60 C (calc). There is no sounder.
+4. **Exhaust at the hand.** The vent is a full ring, 15 below and 15 outside the grip edge; 69 to 84 C.
+5. **Raw-cut mesh.** Loose 0.25 wires could reach the food. Needs a closed edge from the first prototype.
+6. Smaller: the tool slot under the head opens beside the bare battery pouch; solder before the pack is stuck in; no two-loose-cell fallback; never run the wheel uncovered; mark "no gas" on the lid; food grade of the dyed nylon, sealant and filter is not confirmed.
+
+Not checked: strength of the cap's lock, breaking of the glass, fit on real pans.

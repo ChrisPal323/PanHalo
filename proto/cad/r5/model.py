@@ -1,6 +1,6 @@
 """R5 lid, 3D model of the design definition ../../docs/r5/R5_DESIGN.md (revision B). Every size comes from R5_geom.py.
 
-Run:  python3 model.py [output folder]     writes r5_lid.step (one named, coloured body group per part) and
+Run:  python3 model.py [output folder]     writes r5_lid.step (one named, coloured body group per part)
 Frame: z up, z = 0 at the glass top at the edge of its hole; the seat on a 10 in pan is z -73. Back (USB) = +y, front = -y.
 Lid parts are drawn closed and at home, on nominal sizes. Soft parts are drawn squeezed, as they sit.
 The points where the model departs from the definition are listed in README.md.
