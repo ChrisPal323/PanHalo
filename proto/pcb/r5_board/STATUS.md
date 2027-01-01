@@ -1,5 +1,7 @@
 # Board 20 (R5), revision 3: status
 
+*Designer's notes. Files named here that are not in your folder are in the repository; they are not needed to order or build the board.*
+
 31 December 2026. **Two independent checks of revision 2 are worked in; board routed again, checked, all order files made new. Not built, not tested, not committed. Firmware not written.** To order: `README.md`. How it works: `DESIGN.md`. "UNCONFIRMED" = only a built board or the board house can answer it. **Files of revision 2 must not be used.**
 
 ## 1. Files

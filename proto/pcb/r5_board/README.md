@@ -62,7 +62,7 @@ Remark for the order: "The USB notch must be 9.24 wide, tolerance +-0.10. Please
 
 - **36 LEDs:** the minus mark is at the counter-clockwise end of every LED.
 - **J1:** the opening points up, out of the board, and the socket sits in the notch.
-- **If a part is turned wrong: do not order.** Ask for the correction to be made in the design files (`JLC_Rotation` in `make_schematic.py`) and make new files.
+- **If a part is turned wrong: do not order.** The turn is then corrected in the design files (`JLC_Rotation` in `make_schematic.py`, in the repository) and new order files are made.
 
 13 parts carry a turn correction for JLCPCB, and two parts a shifted centre. They come from JLC's part library, not from an upload. This preview is the first real proof.
 
@@ -70,7 +70,7 @@ Remark for the order: "The USB notch must be 9.24 wide, tolerance +-0.10. Please
 
 | Part | Number | Note |
 |---|---|---|
-| Lithium-polymer cells, about 1,000 mAh | 2 equal | or one 7.4 V pack with a **middle wire**. Both must fit in 56.8 x 69.8. Take cells with the maker's own small protection board: it also covers a short in the cell wires, which the fuse on this board does not. Best found in small numbers: Jauch LP523450JU+PCM+2WIRES70MM, **rated for only 1 A**. The firmware must then hold the pack current at 0.95 A or less. Ask the maker whether two may be used in series |
+| Lithium-polymer cells, about 1,000 mAh | 2 equal | or one 7.4 V pack with a **middle wire**. Both must fit in 56.8 x 70.6. Take cells with the maker's own small protection board: it also covers a short in the cell wires, which the fuse on this board does not. Best found in small numbers: Jauch LP523450JU+PCM+2WIRES70MM, **rated for only 1 A**. The firmware must then hold the pack current at 0.95 A or less. Ask the maker whether two may be used in series |
 | Soft heat-conducting pad, 10 x 8 x 1.5 | 1 | pressed to 1.0 to 1.4 between cells and board. Before you close the head, check that it touches the cell; if not, lay a second piece of the 1 mm foam under the battery. Without it the temperature reads late |
 | Silicone wire 22 AWG, insulation at most 1.7 thick | about 0.3 m | cell wires |
 | Polyimide tape, 10 wide | 1 roll | insulation |

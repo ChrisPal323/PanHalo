@@ -19,7 +19,7 @@ BUY = [
  ("Silicone wire 22 AWG, red and black", "about 1.7 across", "about 0.3 m", PY, "https://pyrodrone.com/products/1ft-silicone-wire-choose-color-and-gauge", "1 m red + 1 m black", 1, 3.99, R, "makes the front battery's leads longer", "Choose 22 AWG. The shop gives no outside diameter: measure it"),
  ("Battery cell, 3.7 V 1,000 mAh, Jauch LP523450JU with protection board and 2 wires", "at most 53 x 34.8 x 5.8", "2", DK, "https://www.digikey.com/en/products/detail/jauch-quartz/LP523450JU-PCM-2-WIRES-70MM/9560988", "1", 2, 11.45, R, "side by side in A12", "Rated for 1 A. The lid needs 0.3 to 0.45 A on Low and Medium and about 1.0 to 1.1 A on High (calculated), so the board's software must hold High at 0.95 A. The maker does not say whether two may be used in series: ask first. Ships by ground only"),
  ("Heat pad 30 x 30 x 1.5, t-Global TG-A2200", "1.5 thick, very soft", "one piece 10 x 8", DK, "https://www.digikey.com/en/products/detail/t-global-technology/TG-A2200-30-30-1-5/11617025", "1 sheet", 1, 0.88, R, "between battery and board, opposite the two small sensors in front of the words CELL SENSORS", "Second choice: TG-A1250-30-30-1.5 ($3.83)"),
- ("Foam sheet 127 x 178 x 1.0, 3M Confor CF47SC/PSA", "1.0 thick", "one piece 56 x 69", DK, "https://www.digikey.com/en/products/detail/aearo-technologies-llc-a-3m-company/CF47SC-PSA-1MM/8276387", "1 sheet", 1, 6.74, R, "under the battery in A12", "Any soft 1 mm foam does; it must be soft. Cut a slot 6 wide over the motor wires (build guide, step 9)"),
+ ("Foam sheet 127 x 178 x 1.0, 3M Confor CF42SC (the softer grade, no glue on it)", "1.0 thick, soft", "one piece 56 x 69", DK, "https://www.digikey.com/en/products/detail/aearo-technologies-llc-a-3m-company/CF42SC-1MM/6226666", "1 sheet", 1, 3.22, R, "under the battery in A12", "Read on 1 January 2027: none on the shelf, 10 expected on 4 January. It must be soft; any soft 1 mm foam does. Second choice, on the shelf but the firm grade: https://www.digikey.com/en/products/detail/aearo-technologies-llc-a-3m-company/CF47SC-PSA-1MM/8276387 (6.74): with it check that the board lies on its seats and the button still moves 0.5 mm freely. Cut a slot 6 wide over the motor wires (build guide, step 9)"),
  ("Polyimide tape 10 wide, Chip Quik CQT2-10MM", "10 wide", "about 0.5 m", DK, "https://www.digikey.com/en/products/detail/chip-quik-inc/CQT2-10MM/27526855", "1 roll", 1, 4.90, R, "insulates the solder joints", ""),
  ("Silicone sealant, neutral cure, white, Chip Quik NCS10W-20G", "must say neutral cure", "a few grams", DK, "https://www.digikey.com/en/products/detail/chip-quik-inc/NCS10W-20G/10059561", "20 g", 1, 3.95, R, "holds both silicone tubes and the filter cloth", "Try it on a scrap of ABS first: not every neutral silicone sticks to ABS"),
  ("Screw M3 x 20, countersunk, stainless", "head 5.0 to 6.0", "3", HF, "https://www.harfington.com/products/p-2151444", "20", 1, 6.19, R, "from below through A9 and A10 into A11", "The shop gives a 5.0 head. If it is really under 5.4, file 0.5 off the tip. Second choice: McMaster-Carr 92010A128 (5.6 head)"),
@@ -32,7 +32,7 @@ BUY = [
  ("Carbon sheet, Filter-Monster 83153", "about 1.5 thick, 235 x 229", "two strips about 134 x 215", "Filter-Monster", "https://filter-monster.com/products/83153g", "2 sheets", 1, 10.99, R, "smell layer, folded together with the filter cloth", "The shop gives 0.06 without a unit; read as inches. Leave it out if the pair will not fold: the lid then takes less smell away"),
  ("ABS cement, thin, Plastruct Bondene", "must say ABS to ABS", "a few ml", "JR Junction", "https://jrjunction.com/products/03-bondene", "2 fl oz", 1, 6.25, R, "seam of the two A1 halves, A16 on A13", "Push the parts together dry, then let the cement run into the seam. Flammable: open a window. For A5 in A4 use thick glue: ABS scraps dissolved in acetone from a hardware store"),
  ("ABS filament 1.75, clear", "real ABS", "GRAMS_CLEAR", P3, "https://www.paramount-3d.com/product-page/abs-clear-1-75mm-1kg-filament", "1 kg", 1, 22.99, R, "both halves of the dome A1", "Prints cloudy, not like glass"),
- ("ABS filament 1.75, graphite grey", "real ABS", "GRAMS_GREY", P3, "https://www.paramount-3d.com/product-page/abs-3", "1 kg", 1, 22.99, R, "all other parts", "Any ABS you already have does as well"),
+ ("ABS filament 1.75, graphite grey", "real ABS", "GRAMS_GREY", P3, "https://www.paramount-3d.com/product-page/abs-3", "1 kg", 1, 22.99, R, "all other parts", "Any ABS you already have does as well. Better for the three parts round the battery (A12, A14, A15, 36 g together): a flame-retardant ABS rated UL 94 V-0"),
  ("Circuit board, fitted with its parts (order files: folder 3_Circuit_board)", "1.0 thick, about 88 across", "1", "JLCPCB", "https://cart.jlcpcb.com/quote", "5 boards, 2 of them fitted", 1, 125.00, E, "on top of the battery in A12", "No quote yet: about $35 of parts for two, about $51 of fees for 17 special parts, the rest boards and set-up. See the Board sheet"),
 ]
 
@@ -106,7 +106,7 @@ def main():
     ws.cell(r, 2, "Per shop").font = F(bold=True); r += 1
     for s in dict.fromkeys(b[3] for b in BUY):
         put(ws, r, ["", s] + [""] * 7 + ['=SUMIFS(J$5:J$%d,E$5:E$%d,B%d)' % (last, last, r)], (10,)); r += 1
-    ws.cell(r + 1, 2, "You also need at home: voltmeter, soldering iron and solder, side cutter, safety glasses, small screwdrivers and hex keys (one of 2 to 2.5 mm), clear hot glue, sharp knife, a little acetone, USB-C cable whose plug body is at most 12.5 wide and 7 high.").font = F()
+    ws.cell(r + 1, 2, "You also need at home: voltmeter, soldering iron and solder, side cutter, tweezers, safety glasses, small Phillips and slotted screwdrivers, a 2 to 2.5 mm hex key or rod, small file, fine sandpaper, scissors, sharp knife, hot-glue gun with clear glue, a little acetone, USB-C cable whose plug body is at most 12.5 wide and 7 high.").font = F()
     ws.cell(r + 1, 2).alignment = Alignment(wrap_text=False)
 
     ws = sheet(wb, "Print", ["Part", "File", "Print", "Size on the bed (mm)", "Walls", "Infill %", "Brim (mm)", "Hours each", "Grams each", "Hours", "Grams", "Breakaway piece", "How to take it out", "What it is"],
@@ -114,7 +114,7 @@ def main():
     r = 5
     for p in P:
         s = p["settings"]
-        put(ws, r, [p["no"], p["stl"], p["qty"], "%.0f x %.0f x %.1f high" % tuple(p["size"]), s.get("walls", 4), s.get("infill", 30), ("%s, %s" % (s["brim"], s["brim_type"])) if s.get("brim_type") else s.get("brim", "none"),
+        put(ws, r, [p["no"], "A1_dome-half_PRINT-TWICE.stl" if p["no"] == "A1" else p["stl"], p["qty"], "%.0f x %.0f x %.1f high" % tuple(p["size"]), s.get("walls", 4), s.get("infill", 30), ("%s, %s" % (s["brim"], s["brim_type"])) if s.get("brim_type") else s.get("brim", "none"),
                     round(p["minutes"] / 60, 1), round(p["grams"], 1), "=C%d*H%d" % (r, r), "=C%d*I%d" % (r, r), "yes, in the file" if p["supports"] else "none", p["remove"], p["note"]])
         for i in (8, 9, 10, 11): ws.cell(r, i).number_format = "0.0"
         r += 1
@@ -123,9 +123,9 @@ def main():
     ws.cell(r, 10).number_format = ws.cell(r, 11).number_format = "0.0"
 
     ws = sheet(wb, "Board", ["Step", "At JLCPCB (cart.jlcpcb.com/quote)", "Choose or upload"], [6, 40, 95], ("Printed R5 lid: how to order the circuit board", "One round board with 151 parts. It has never been built, and its software is not written yet: without software it does nothing."))
-    rows = [("Upload the board", "P1_R5_board20_gerbers.zip"), ("Layers, material", "4 layers, FR-4"), ("Thickness", "1.0 mm (not the usual 1.6: the USB socket and the lid need 1.0)"), ("Surface", "ENIG (gold)"),
+    rows = [("Upload the board", "3_Circuit_board/fab/P1_R5_board20_gerbers.zip"), ("Layers, material", "4 layers, FR-4"), ("Thickness", "1.0 mm (not the usual 1.6: the USB socket and the lid need 1.0)"), ("Surface", "ENIG (gold)"),
             ("Number of boards", "5 (smallest order); have 2 of them fitted"), ("Confirm production file, confirm parts placement", "yes to both"), ("Assembly", "top side only"),
-            ("Upload the parts list", "P1_R5_board20_bom_jlc.csv"), ("Upload the places", "P1_R5_board20_cpl_jlc.csv"),
+            ("Upload the parts list", "3_Circuit_board/fab/P1_R5_board20_bom_jlc.csv"), ("Upload the places", "3_Circuit_board/fab/P1_R5_board20_cpl_jlc.csv"), ("All other options", "as in the board's README (3_Circuit_board), section 2: this list is the short form"),
             ("Remark to write", "The USB notch must be 9.24 wide, tolerance +-0.10. Please confirm. The USB socket is a sunk type and hangs in this notch; its two front pegs stand outside the board and are not soldered."),
             ("Before you pay", "Every part must lie on its pads, and pin 1 must lie where the table in README.md, section 3, says. 13 parts carry a turn correction that this preview proves for the first time. If one is wrong, do not order"),
             ("Stock", "MCF8316A1 (C3681167) and BQ25887 (C2761614) have no second source. Do not accept a substitute")]

@@ -1,5 +1,7 @@
 # Board 20 (R5): design note
 
+*Designer's notes. Files named here that are not in your folder are in the repository; they are not needed to order or build the board.*
+
 Status 31 December 2026, revision 3: schematic, layout and order files exist and pass their checks (`STATUS.md`). The board is **not built and not tested**. Sizes in mm. "Est." = my estimate. File names: `P1_R5_board20.*`.
 
 It joins the two r4 boards into one: round, dia 88, 1.0 thick, 4 layers, **all 151 parts on top**, fitted by JLCPCB. Off the board: motor and cells only. As ruled: no fire part, no heat bead, no comparator or latch, no test mode, no beeper. Every warning is a light pattern.
@@ -28,7 +30,7 @@ Kept from r4: controller, motor driver with its circuit, button, USB guard, 5.1 
 | 2, **left** of the socket, x -6.8 y 36.4 | `MID` | plus of cell 1 **and** minus of cell 2 | middle wire |
 | 3, right of `-`, x 11.0 y 36.2 | `+` | plus of cell 2 | pack plus (red) |
 
-Buy two equal lithium-polymer cells of about 1,000 mAh, same batch, rated for 2 A discharge. Both must fit the pocket (56.8 x 69.8 in the model). Which cell exactly: open, it depends on the pocket height.
+Buy two equal lithium-polymer cells of about 1,000 mAh, same batch, rated for 2 A discharge if you can get them. Both must fit the pocket (56.8 x 70.6 in the printed lid, at most 5.8 high). Chosen for the printed lid: Jauch LP523450JU with its own protection board, rated for only 1 A, so the firmware must hold the pack current at 0.95 A (`README.md`, section 4).
 
 **Order of work**
 1. Load the firmware over USB with no cells connected (section 6).
