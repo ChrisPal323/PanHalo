@@ -234,7 +234,7 @@ def spring_ring(dz=None):
         f = f.fuse(gus).cut(ball)
         tab = ring(R_FORK, R_HOLE - 0.3, -2.8, 1.0).intersect(box(40, 50, -hy, hy, -5, 5))      # goes into the hole of the dome
         f = f.fuse(tab)
-        f = f.cut(box(40, 45.4, -1.1, 1.1, -5, 20)).cut(cylinder(R_FORK, -5, 20))              # slot for the fin of the fan unit's tube
+        f = f.cut(box(40, R_HOLE, -1.1, 1.1, -5, 20)).cut(cylinder(R_FORK, -5, 20))            # slot for the fin of the fan unit's tube, right through the tab
         feet.append(rot(f, a))
     return fuse_all(body, feet).intersect(cylinder(SP_R1, -5, 20))
 
@@ -254,7 +254,7 @@ def parts():
     both = compound([h, h.rotate(O, Z, 180)])
     return [
         Part("A1", "dome-half", 2, h, [("y", -90)], GLASS_LOOK, "The glass dome in two equal halves, glued on their flat cut faces and lined up by four short pieces of 1.75 filament. Same outside as the glass; four small lugs on the foot hold the pan rim.",
-             dict(walls=4, infill=30, brim=8), [arch_support()], "Break out the thin curved sheet in the half-round hole: push its middle, it comes off in one piece.", both),
+             dict(walls=4, infill=30, brim=8, brim_type="outer only"), [arch_support()], "Break out the thin curved sheet in the half-round hole: push its middle, it comes off in one piece.", both),
         Part("A2", "pan-rim", 1, r, [("x", 180)], GRAPHITE2, "The silicone rim as a flat ring: one flat top, the four pan steps underneath. It holds the two dome halves together and goes on with a short turn and a click.",
              dict(walls=3, infill=15, brim=8, brim_type="outer only")),
         Part("A3", "spring-ring", 1, s, [("x", 180)], GRAPHITE2, "Replaces the soft gasket: three feet stand on the dome and centre the fan unit in the hole; the flat ring between them is the spring that pushes the fan unit up.",

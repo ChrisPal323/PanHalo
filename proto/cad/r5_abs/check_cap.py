@@ -1,5 +1,5 @@
 """Proof of the movements of A4 to A8 and the fan unit's tube, by common volume of the shapes at steps of each movement.
-    python3 check_cap.py [lock filter basket small clash air]        ends with the number of rows that failed"""
+    python3 check_cap.py [lock filter basket small clash air files]        ends with the number of rows that failed"""
 import os
 import sys
 
@@ -170,8 +170,45 @@ def air():
     row("catch arm: strain % (limit 1.0), force at the tooth N", 150 * t * 1.6 / L**2 < 1.0, 150 * t * 1.6 / L**2, 3 * 2100 * h * t**3 / 12 * 1.6 / L**3)
 
 
+def files():
+    """the STL files themselves: true round edges, and what lies on the bed"""
+    import numpy as np
+    import trimesh
+    ang = np.linspace(0, 2 * np.pi, 1440, endpoint=False) + 0.0004
+
+    def layer(m, z):
+        """outer radius along 1440 rays"""
+        s = trimesh.intersections.mesh_plane(m, [0, 0, 1], [0, 0, z])[:, :, :2]
+        n, d = np.stack([-np.sin(ang), np.cos(ang)], 1), np.stack([np.cos(ang), np.sin(ang)], 1)
+        a, b = s[:, 0] @ n.T, s[:, 1] @ n.T
+        with np.errstate(all="ignore"):
+            r = np.where(a * b < 0, (s[:, 0] @ d.T) + ((s[:, 1] - s[:, 0]) @ d.T) * a / (a - b), 0.0)
+        return r.max(0)
+    for f, zmax in (("A8_basket", 99), ("A4_cap-floor", 9.5), ("A6_filter-frame", 9.9), ("A5_cap-chimney", 99)):      # over 9.5 A4 has its pips, over 9.9 A6 is no ring
+        m = trimesh.load(os.path.join(OUT, "stl", f + ".stl"))
+        w = []
+        for k in range(int(round(min(zmax, m.bounds[1][2]) / 0.2))):
+            r = layer(m, 0.2 * k + 0.1)
+            if f[:2] == "A4" and 0.2 * k < 4.2:                                      # fingers under the slope: left out
+                r = r[r < np.median(r) + 0.05]
+            if f[:2] == "A5":                                                       # teeth, lugs, keyways: only the plain wall is judged
+                r = r[abs(r - np.median(r)) < 0.1]
+            w.append(np.ptp(r[r > 0]))
+        row("%s: outer radius in one layer, worst spread of %d layers (mm)" % (f, len(w)), max(w) <= 0.021, float(max(w)))
+    m = trimesh.load(os.path.join(OUT, "stl", "A5_cap-chimney.stl"))
+    m.merge_vertices()
+    n = []
+    for z in (0.1, 0.3):
+        c = m.section([0, 0, 1], [0, 0, z]).discrete
+        a = [abs(sum(p[:-1, 0] * p[1:, 1] - p[1:, 0] * p[:-1, 1]) / 2) for p in c]
+        n.append(max(a) / (3.14159 * 36.5 ** 2))
+    row("A5 on the bed: the outer outline runs right round (share of a full disc) on layer 1, open again on layer 2", n[0] > 0.95 and n[1] < 0.5, *map(float, n))
+    st = compound(bed_strips())
+    row("... its two strips touch neither teeth nor arms: distance (they stand 0.6 apart on the bed)", st.distance(both_arms()) > 0.3, st.distance(both_arms()))
+
+
 if __name__ == "__main__":
-    T = dict(lock=lock, filter=filt, basket=bask, small=small, clash=clash, air=air)
+    T = dict(lock=lock, filter=filt, basket=bask, small=small, clash=clash, air=air, files=files)
     for k in sys.argv[1:] or T:
         print("---", k)
         T[k]()

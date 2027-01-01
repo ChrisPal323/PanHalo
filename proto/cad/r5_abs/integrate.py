@@ -133,8 +133,7 @@ def bought():
         out.append(keep(n))
     out.append(keep("Body screws 3 x 14", shape=compound([csk_screw(3.0, 20.0, *polar_xy(R_FEET, a), U.Z_CSK, True) for a in A_BOSS]), as_="Body screws M3 x 20 countersunk"))
     out.append(keep("Body screws 3 x 14", shape=compound([csk_screw(3.0, 10.0, *polar_xy(U.R_NECK_S, a), U.Z_FL, False) for a in U.A_NECK]), as_="Neck screws M3 x 10 countersunk"))
-    for n in ("Battery cells", "Battery protection strip", "Foil-faced foam pad"):
-        out.append(keep(n, U.H_UP))
+    out += battery(keep)
     pcb, cols = finished_board()
     out.append(keep("Circuit board", shape=pcb))
     for i, (c, ss) in enumerate(cols.items()):
@@ -148,13 +147,41 @@ def bought():
     return out
 
 
+CELL = (53.0, 34.8, 5.8)                    # largest size of one of the two cells, its protection strip included
+Z_CELL = U.Z_FL + 1.0                       # they lie on 1.0 of foam
+STRIP = (4.0, 32.0, 2.0)                    # protection strip at the wire end (to the right), inside the 53.0, half way up: drawn, not measured
+PAD = (10.0, 8.0)                           # heat pad under the board's two cell sensors: 1.5 thick, squeezed to what is left over the cells (1.0)
+
+
+def cell_blocks():
+    """the whole room the two cells may take, strips included"""
+    x, y, h = CELL
+    return compound([box(-x / 2, x / 2, a, a + y, Z_CELL, Z_CELL + h) for a in (-y, 0.0)])
+
+
+def battery(keep):
+    """two cells side by side on a foam pad, their protection strips, the heat pad up to the board"""
+    x1, zm = CELL[0] / 2, Z_CELL + CELL[2] / 2
+    strips = compound([box(x1 - STRIP[0], x1, c - STRIP[1] / 2, c + STRIP[1] / 2, zm - STRIP[2] / 2, zm + STRIP[2] / 2) for c in (-CELL[1] / 2, CELL[1] / 2)])
+    cells = [cq.Workplane(obj=box(-x1, x1 - STRIP[0], c, c + CELL[1], Z_CELL, Z_CELL + CELL[2])).edges("|X").fillet(0.8).val() for c in (-CELL[1], 0.0)]      # rounded as pouches are; clash() also tries the full blocks
+    J = {p["ref"]: p for p in json.load(open(os.path.join(os.path.dirname(BOARD_STEP), "..", "placement.json")))["parts"]}
+    x, y = [(J["RT1"][k] + J["RT2"][k]) / 2 for k in "xy"]
+    y += U.Y_BD - 1.3                                                               # over the middle of the copper patch round the sensors (y -19.8 to -12.0), as in the real model
+    foam = box(-28.0, 28.0, -34.5, 34.5, U.Z_FL, Z_CELL).cut(rot(box(10.0, 45.0, -3.0, 3.0, 40, 43), A_WIRE))      # open over the motor wires: they stand 0.4 out of their trench
+    heat = box(x - PAD[0] / 2, x + PAD[0] / 2, y - PAD[1] / 2, y + PAD[1] / 2, Z_CELL + CELL[2], U.Z_BD0)
+    return [keep("Battery cells", shape=compound(cells)), keep("Battery protection strip", shape=strips, as_="Battery protection strips"),
+            keep("Foil-faced foam pad", shape=foam, as_="Foam pad under the cells"),
+            ("19", "Heat pad under the board's cell sensors", heat, (0.55, 0.70, 0.80, 1), "Thermal pad, silicone", 2.5, "Fan unit")]
+
+
 def cell_wires():
-    """three wires from the strip on the cells to the board's holes (pcb/r5_board/STATUS.md, revision 3): MID lowest, minus above it, plus on top; up to the board's underside"""
-    L = []
-    for (x, y), z in zip(((-6.8, 36.4), (5.9, 36.4), (11.0, 36.2)), (42.6, 44.3, 46.0)):
-        y += U.Y_BD
-        L.append(R5.poly_wire([(26.7, 32.1, z), (26.7, 33.6, z), (25.6, 35.4, z), (23.0, 35.8, z), (x, y, z), (x, y, U.Z_BD0)], 1.4))
-    return compound(L)
+    """four wires, two from each strip, one above the other round the relieved back right corner of the bowl to the board's holes (pcb/r5_board/placement.json, BT1):
+    MID takes one wire of each cell (the two lowest), then minus, plus on top; up to the board's underside"""
+    x1, zm, L = CELL[0] / 2, Z_CELL + CELL[2] / 2, []
+    for (x, y), z, ys, up in (((-6.8, 36.4), 42.92, -20.0, -1), ((-6.8, 36.4), 44.34, 10.0, -1), ((5.9, 36.4), 45.76, 18.0, 1), ((11.0, 36.2), 47.18, -12.0, 1)):
+        y, zs = y + U.Y_BD, zm + up * 0.71
+        L.append(R5.poly_wire([(x1 + .001, ys, zs), (27.4, ys, zs), (27.4, ys + 5.0, z), (27.4, 30.0, z), (27.9, 33.6, z), (27.05, 35.5, z), (25.0, 36.3, z), (22.5, 36.0, z), (x, y, z), (x, y, U.Z_BD0)], 1.4))
+    return compound([L[0].fuse(L[1]), L[2], L[3]])
 
 
 def sub_of(no, grp):
@@ -238,6 +265,10 @@ def clash():
             if v > 0.02 or err:
                 bad += not th
                 print("%s %s %s / %s %s: %.3f mm3 %s" % ("thread" if th else "CLASH ", a[0], a[1], b[0], b[1], v, err), flush=True)
+    env = cell_blocks()                                                             # the cells' full size: the drawn strips are thinner
+    v, k = max((sum(x.intersect(y).Volume() for x in env.Solids() for y in s.Solids() if boxes_meet(x, y)), "%s %s" % p[:2]) for p, s in I if p[0] != "18" and boxes_meet(env, s))
+    bad += v > 0.02
+    print("%s two full blocks of 53.0 x 34.8 x 5.8, strips included: largest overlap with any other piece %.3f mm3 (%s)" % ("CLASH " if v > .02 else "ok    ", v, k), flush=True)
     print("pairs that overlap (threads left out): %d" % bad)
     return 1 if bad else 0
 
@@ -401,6 +432,10 @@ def move(which=()):
     if on("usb"):
         cv = L.ids("A15")
         sweep(L, "USB cover down 7.2; only the two clicks touch", cv, rest(cv), R(z=n(0, -7.21, -.4)), lim=1.3, show=True)
+        sweep(L, "it stops there: 0.3 further meets the bowl", cv, rest(cv), R(z=[-7.2, -7.5]), show=True, expect=lambda r: r[0] < .15 and r[1] > .3)
+        sweep(L, "it cannot come up under the top plate (0.4)", cv, L.ids("A14"), R(z=[0.0, .4]), show=True, expect=lambda r: r[0] < .15 and r[1] > .3)
+        sweep(L, "it cannot be pulled out backwards: 1.0 outward, shut, half open, open", cv, L.ids("A12"), R(z=[0, -3.6, -7.2], y=[1.0] * 3), show=True, expect=lambda r: min(r) > 5)
+        sweep(L, "it goes in from above before board and top plate", cv, [i for i in rest(cv) if L.p[i][0][0] not in ("A14", "20")], R(z=[15, 12, 9, 7, 5, 4, 3, 2.5, 2, 1.5, 1, .5, 0]))
         ym, zc = 46.08 + U.Y_BD, U.Z_BD1 + 0.78
         body = box(-6.25, 6.25, ym + .35, ym + 25, zc - 3.5, zc + 3.5)
         nose = cq.Workplane("XZ").center(0, zc).slot2D(8.25, 2.4).extrude(6.2).val().translate(V(0, ym + .3, 0))
@@ -422,7 +457,7 @@ def move(which=()):
         disc = [m ^ M.Manifold.cylinder(20, 6.95, 6.95, 96).translate((0, 0, 45)) for m in L.mesh(bt)]
         L.p.append((("-", "Button disc", None, "", 0, ""), None))
         k = len(L.p) - 1
-        r = sweep(L, "button pressed 0.1 / 0.35 / 0.6: it meets nothing but the switch", [k], rest([bt], [k]), R(z=[0, -.08, -.35, -.6]), swap={k: disc}, show=True, expect=lambda r: r[0] < .02 and r[1] < .02 and r[2] > .05)
+        r = sweep(L, "button pressed 0.45 / 0.6 / 0.75: it meets nothing but the switch", [k], rest([bt], [k]), R(z=[0, -.45, -.6, -.75]), swap={k: disc}, show=True, expect=lambda r: r[0] < .02 and r[1] < .02 and r[2] > .05)
         L.p.pop()
         del r
     print("movements that failed: %d" % len(BAD))

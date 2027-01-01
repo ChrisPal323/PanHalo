@@ -20,9 +20,9 @@
    0.315,
    1
   ],
-  "minutes": 209,
-  "grams": 45.03,
-  "bed_mm2": 12750.8,
+  "minutes": 210,
+  "grams": 45.28,
+  "bed_mm2": 12750.3,
   "worst_bridge": 0.0,
   "worst_ledge": 0.3,
   "faults": []
@@ -37,9 +37,9 @@
    87.8,
    27.7
   ],
-  "cm3": 17.7,
-  "supports": 0,
-  "remove": "",
+  "cm3": 17.69,
+  "supports": 2,
+  "remove": "Two strips one layer thick in front of the teeth: they lie in the brim and come off with it.",
   "note": "Split off the cap and glued into the floor for good. The two lock catches bend sideways inside the wall instead of upright tabs; two finger hooks release them.",
   "settings": {
    "brim": 5,
@@ -53,7 +53,7 @@
   ],
   "minutes": 98,
   "grams": 18.2,
-  "bed_mm2": 606.4,
+  "bed_mm2": 635.5,
   "worst_bridge": 0.0,
   "worst_ledge": 0.3,
   "faults": []
@@ -120,11 +120,11 @@
   "qty": 1,
   "stl": "A8_basket.stl",
   "size": [
-   153.4,
-   153.4,
-   22.8
+   153.2,
+   153.2,
+   22.7
   ],
-  "cm3": 53.23,
+  "cm3": 53.24,
   "supports": 0,
   "remove": "",
   "note": "Flat bottom over the whole width; the 48 air slots sit in a raised ring, so the grease stays in the dish and in the outer trough. The hook slots do not show outside.",
@@ -135,8 +135,8 @@
    0.78,
    1
   ],
-  "minutes": 293,
-  "grams": 54.87,
+  "minutes": 294,
+  "grams": 55.0,
   "bed_mm2": 13320.0,
   "worst_bridge": 0.0,
   "worst_ledge": 0.0,

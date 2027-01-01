@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|
 | A1 | Dome half, print **2** of the same file | standing on the cut, 140 high | 4 walls, **brim 8** (541 mm2 of the part on the bed) | 9 h 28 and 112.5 g each with the brim | one breakaway sheet in the half-round hole, in the STL |
 | A2 | Pan rim, 326.8 across | upside down, flat top on the bed | 3 walls, 15 % infill, brim 8 outside only | 9 h 58, 130.5 g with the brim | none |
-| A3 | Spring ring | upside down, ring flat on the bed | **8 walls** (the ring is then solid, lines run along the spring) | 49 min, 7 g | none |
+| A3 | Spring ring | upside down, ring flat on the bed | **8 walls** (the ring is then solid, lines run along the spring) | 48 min, 7 g | none |
 
 Taking the sheet out of A1: push its middle toward the hollow side, then the other way; it breaks off in one piece. One empty layer lies between it and the arch.
 
@@ -23,8 +23,8 @@ Taking the sheet out of A1: push its middle toward the hollow side, then the oth
   (at most 0.8 off the glass, near the rim), foot at r 139.6. Seam in the plane x = 0.
 - **Cap ribs (CAP):** touch the underside at r 75.5 on the true sphere. The seam passes at 90 and 270 degrees: a rib exactly there would stand on the joint (step at most 0.15).
 - **Rim:** flat top z -65.2; seats at the real heights -73.0 / -71.8 / -70.6 / -69.4 with the real radii; outside r 163.4; lip r 119 to 120.3 down to -74.6 (0.1 more than real, whole layer).
-- **A3 / UNIT:** bosses end at **z 4.5** (UNIT has taken this over; R5: 6.65). A3's top is z 6.3, disc underside z 7.3. Ring r 46.4 to 53.4 x 2.2; feet at 0, 120, 240 degrees, r 43.7 to 53.4, 11 wide, with 2.2 wide slots for the fins;
-  a tab on each foot reaches into the hole (r 45.7) down to z -2.8. **If UNIT moves Z_BOSS or its disc, A3 must follow (`Z_BOSS` in pkg_lid.py).**
+- **A3 / UNIT:** bosses end at **z 4.5** (UNIT has taken this over; R5: 6.65). A3's top is z 6.3, disc underside z 7.3. Ring r 46.4 to 53.4 x 2.2; feet at 0, 120, 240 degrees, r 43.7 to 53.4, 11 wide, with 2.2 wide slots for the fins, open to r 46.0;
+  a tab on each foot reaches into the hole (r 45.7) down to z -2.8. The slot runs right through the tab, which so stands as two prongs 4.4 wide and 2 thick (before, a skin of 0.3 was left behind the slot). **If UNIT moves Z_BOSS or its disc, A3 must follow (`Z_BOSS` in pkg_lid.py).**
 
 ## 4. Proofs (check_lid.py, all shapes intersected)
 | Proof | Result |

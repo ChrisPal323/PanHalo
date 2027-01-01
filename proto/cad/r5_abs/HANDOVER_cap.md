@@ -52,4 +52,14 @@ Lock not home: the arms stand in the way of the filter's posts, so the filter an
 Not checked: forces by test, creep of ABS under the seals' push, glue strength, noise, airflow in this shape.
 
 ## 7. Results
-Print `python3 pkg_cap.py` and `python3 check_cap.py`. After the corrections: all five parts OK, no row failed. The basket's mesh is cleaned of needle triangles before it is written (`clean_stl`), because the slicer took them for overhangs.
+`python3 pkg_cap.py`: all five parts without faults. `python3 check_cap.py`: no row failed. The basket's mesh is cleaned of needle triangles before it is written (`clean_stl`), because the slicer took them for overhangs.
+
+## 8. Corrected after the last independent check
+- **Round edges of A4, A5, A8.** OCC meshes a rounded edge of a turned part with coarse teeth, whatever fineness it is asked for (A8's outer radius ran over 0.173 within one layer). `turned_body()` now draws every rounding of the three
+  turned outlines as a chain of straight lines, at most 0.005 off the arc. Measured on the STL files, spread of the outer radius within one layer: A8 0.005, A4 0.010, A5 0.009 (plain wall), A6 0.002 (not changed). The printed lines
+  of A8's top edge: 0.036 at most (was 0.186). No triangle of A8 is flatter than 45 degrees from below, and the slicer wants no support for A8 or A4.
+- **A5 and its brim.** The tooth windows were open on the first layer, so an outer brim ran inside (1470 mm2 there). The file now has two strips, one layer thick, 0.9 wide, in front of the windows (`bed_strips()`, r 36.9 to 37.8).
+  They close the outline on layer 1 only. With "5 mm, outside only" the slicer now lays 1222 mm2 of brim outside and none inside, with both wall methods; the arms, teeth and hooks are free from the first layer.
+  The strips stand 0.6 in front of the teeth, lie in the brim and are cut off with it. They are not in out/brep, because they are not part of the finished chimney; cap.json counts them as `supports: 2`. **They must be cut off flush:**
+  left on, they are wider than the bore of A9.
+- `python3 check_cap.py files` measures both points on the STL files.

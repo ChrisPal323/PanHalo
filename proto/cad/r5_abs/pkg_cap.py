@@ -6,7 +6,7 @@ Sizes that both sides of a joint need stand at the top. z 0 = glass top at the h
 """
 import os
 import sys
-from math import atan2, cos, degrees, hypot, radians, sin, sqrt
+from math import acos, atan2, cos, degrees, hypot, pi, radians, sin, sqrt
 
 from common import *  # noqa: F401,F403
 from common import Part, run
@@ -41,6 +41,25 @@ def swirl(prof, a0, a1, n):
         a = a0 + (a1 - a0) * i / n
         ws.append(cq.Wire.makePolygon([V(r * cos(radians(a)), r * sin(radians(a)), z) for r, z in prof(a)], close=True))
     return cq.Solid.makeLoft(ws, n < 2)
+
+
+def turned_body(pr):
+    """pr.revolve(), but every rounding is a chain of straight lines, 0.005 off the arc at the most: cones instead of ring faces. OCC meshes a
+    ring face with coarse teeth (0.17 on the basket's edge) whatever fineness it is asked for; cones come out true"""
+    pts = []
+    for q in pr.prims():
+        pts.append(q[1])
+        if q[0] == "A":
+            (x0, y0), (xm, ym), (x1, y1) = q[1:]
+            hx, hy, sg = (x0 + x1) / 2, (y0 + y1) / 2, hypot(x1 - x0, y1 - y0) / 2
+            h = hypot(xm - hx, ym - hy)                                             # height of the arc over its chord; the roundings are all under 180 degrees
+            r = (sg * sg + h * h) / 2 / h
+            cx, cy = xm + (hx - xm) * r / h, ym + (hy - ym) * r / h
+            a0 = atan2(y0 - cy, x0 - cx)
+            sw = (atan2(y1 - cy, x1 - cx) - a0 + 3 * pi) % (2 * pi) - pi
+            n = max(2, int(abs(sw) / (2 * acos(1 - 0.005 / r))) + 1)
+            pts += [(cx + r * cos(a0 + sw * i / n), cy + r * sin(a0 + sw * i / n)) for i in range(1, n)]
+    return poly_profile(pts, pr.name).revolve()
 
 
 def arcs(pts, mid, half):
@@ -134,7 +153,7 @@ def chimney(press=0.0):
     arm, pad = _arm()
     flip = lambda s: s.mirror("XZ")                                                 # noqa: E731
     both = lambda s: [rot(s, 90), rot(flip(s), 270)]                                # noqa: E731
-    body = fuse_all(pr.revolve(), lugs() + both(pad))
+    body = fuse_all(turned_body(pr), lugs() + both(pad))
     cuts = [q for s in _recess() for q in both(s)] + [rbox(42.2, 46, KEY_W + 0.4, -24, -17, a) for a in A_KEY]
     body = cut_all(body, cuts, sequential=True)
     if press:                                                                       # for the checks only: the arms as separate pieces
@@ -143,6 +162,15 @@ def chimney(press=0.0):
         arm = arm.rotate(V(px, py, 0), V(px, py, 1), degrees(press / d / cos(radians(ARM_DEG / 2))))
         return compound([body] + both(arm))
     return fuse_all(body, both(arm))
+
+
+def bed_strips():
+    """one layer on the bed in front of each tooth window: closes the ring there, so that the slicer's outer brim stays outside. It touches neither
+    tooth nor arm (0.6 free on the bed, 0.35 at the nearest) and lies in the brim, with which it is cut off"""
+    z0, z1, h = ARM_Z1 - 0.2, ARM_Z1, 11.0
+    bow = lambda a: arcs([(36.9, z0), (37.8, z0), (37.8, z1), (36.9, z1)], a, h)     # noqa: E731
+    end = lambda a: arcs([(36.0, z0), (37.0, z0), (37.0, z1), (36.0, z1)], a, 1.6)   # noqa: E731  grips the wall beside the window
+    return [fuse_all(bow(a), [end(a - h + 1.6), end(a + h - 1.6)]) for a in A_CATCH]
 
 
 # ---------------------------------------------------------------- A4 cap floor
@@ -164,7 +192,7 @@ def floor_():
     rc = FOOT_R + 0.2
     pts = Profile("cap floor").pt(41.6, CF_TOP).pt(75.8, CF_TOP).pt(76.2, CF_TOP - 0.4).pt(76.2, -19.0).pt(R_SKIRT_O, -21.6, 2.0).pt(R_SKIRT_O, SK_END).pt(R_SKIRT_I, SK_END)
     pts.pt(R_SKIRT_I, CF_LOW, 1.5).pt(46.3, CF_LOW, 0.8).pt(46.3, COL_Z).pt(rc, COL_Z).pt(rc, f - rc).pt(41.6, f - 41.6)
-    body = pts.revolve()
+    body = turned_body(pts)
     more = []
     rib = [(46.0, CF_LOW + .3), (R_SKIRT_I + .3, CF_LOW + .3), (R_SKIRT_I + .3, COL_Z), (46.0, COL_Z)]
     more += [radial_prism(rib, 1.6, a) for a in range(0, 360, 30) if a not in A_TAB]
@@ -244,7 +272,7 @@ def basket():
     pr.pt(APEX_R - (APEX_Z - FLANK - BK_BOT), BK_BOT).pt(APEX_R, APEX_Z - FLANK).pt(APEX_R + (APEX_Z - FLANK - BK_BOT), BK_BOT)
     pr.pt(BK_R - 1.2, BK_BOT).pt(BK_R, BK_BOT + 1.2).pt(BK_R, BK_TOP, 0.6).pt(BK_RI, BK_TOP, 0.6).pt(BK_RI, lz).pt(71.4, lz).pt(71.4, lz - 0.6).pt(74.8, lz - 4.0, 2.0)
     pr.pt(74.8, BK_FL, 3.0).pt(APEX_R + (APEX_Z - BK_FL), BK_FL, 2.0).pt(APEX_R, APEX_Z, 1.0).pt(APEX_R - (APEX_Z - BK_FL), BK_FL, 2.0).pt(0, BK_FL)
-    body = pr.revolve()
+    body = turned_body(pr)
     s = cq.Workplane("XY").slot2D(SL_R1 - SL_R0, SL_W).extrude(13).translate(((SL_R0 + SL_R1) / 2, 0, BK_BOT - 1)).val()
     body = body.cut(compound([rot(s, 360.0 * i / N_SLOT + 3.75) for i in range(N_SLOT)]))
     nub = [arcs([(BK_RI + .3, -34.1), (73.4, -33.2), (73.4, -33.0), (BK_RI + .3, -32.1)], a, 3.0) for a in (90, 210, 330)]
@@ -284,13 +312,17 @@ def parts(only=()):
         ("A8", "basket", basket, [], STEEL,
          "Flat bottom over the whole width; the 48 air slots sit in a raised ring, so the grease stays in the dish and in the outer trough. The hook slots do not show outside.", {}),
     ]
-    return [Part(no, name, 1, f(), ops, col, note, st) for no, name, f, ops, col, note, st in rows if not only or no in only]
+    more = {"A5": dict(sup=bed_strips(), remove="Two strips one layer thick in front of the teeth: they lie in the brim and come off with it.")}
+    return [Part(no, name, 1, f(), ops, col, note, st, **more.get(no, {})) for no, name, f, ops, col, note, st in rows if not only or no in only]
 
 
 def clean_stl(s, f, *_):
     """fine_stl; the basket's mesh then loses the thousands of needle triangles that OCC leaves round the slots (0.002 at most): the slicer
     took a few of them for overhangs"""
     from pkg_lid import _stl, fine_stl
+    if len(s.Solids()) > 1:                                                         # A5 with its two strips: one skin
+        s = fuse_all(s.Solids()[0], s.Solids()[1:])
+        assert len(s.Solids()) == 1 and s.isValid(), "strips"
     big = len(s.Faces()) > 250 and s.BoundingBox().zlen > 5
     if big:
         _stl(s, f, 0.01, 0.05, False, False)

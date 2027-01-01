@@ -6,6 +6,7 @@ Frame as in cad/r5/model.py. Sizes that two parts share stand at the top. Hand-o
 """
 import csv
 import sys
+from math import hypot
 
 from common import *  # noqa: F401,F403
 from common import Part, fuse_all, run
@@ -41,24 +42,31 @@ LIP_UP = 1.1                        # lower lip this much higher than R5's
 A_LK, LK_HW, LK_TURN = (30, 150, 215, 325), 6.0, 14.0   # home angles, half width (degrees), turn to open (counter-clockwise from above)
 R_IN, R_PL, R_LK, R_GRV = 45.0, 44.2, 45.7, 46.1        # bore, plate, lug tip, groove
 Z_LKT = 51.2                                # the lug's 45 degree catch face starts here at its tip
-Z_LK0 = 50.7                                # underside of the lug: 0.7 over the groove's floor, so that it can give way downward at the click
-Z_HOLD = 50.35                              # small inner foot of each lug that keeps the board on its seats
+Z_LK0 = 50.6                                # underside of the lug: 0.6 over the groove's floor, so that it can give way downward at the click
+R_LKI, NECK_ON = 42.6, 3.0                  # inner face of the lug's neck (1.6 thick); the neck goes on 3 degrees past the end that clicks: less pull across the layers there
+NECK_FL = 2.0                               # both ends of the neck widen at 45 degrees into the plate: a sharp corner there tore across the layers
+Z_HOLD = 50.2                               # four small feet keep the board on its seats: one layer (0.2) over the board
+A_HOLD = ((6, 11), (54, 58), (187, 192), (276.5, 281.5))    # beside the places where the plate rests on the wall: there it moves 0.1 or less at the click. Not on
+                                            # the lugs, which go down by up to 0.4. Clear of the light funnels, the board's notches and the wires at 112
 PLAY_HOME, PLAY_RUN = 0.20, 0.55            # height of the groove over the lug's catch face, at home and on the way
 A_PADS = (65, 115, 182, 270, 358)           # where the plate rests on the wall
 BUMP = 0.20                                 # interference of the click
-# USB cover (A15) in the wall of A12
-R_REC, R_CV = 45.60, 46.0                   # recess floor, cover's inner face
-CV_HW, CV_T = 10.0, 1.0                     # half width at the outer face
-CV_GAP = 0.35
+# USB cover (A15) in the wall of A12: a plate with a tongue on each side that runs behind a lip of the wall (T shape, all walls two printed lines or more).
+# The shut cover is drawn where it rests: pressed outward by the click, 0.05 short of the lips, flush with the wall
+R_REC = 45.60                               # hidden wall behind the middle of the cover
+CV_HW, CV_IN, CV_GAP = 10.0, 46.10, 0.30    # half width of the visible plate, its inner face (0.9 thick), gap beside plate and tongues
+R_LIP = 46.10                               # inner face of the two lips: 0.9 thick
+TG_X0, TG_HW, TG_R0, TG_R1 = 8.2, 11.75, 45.15, 46.05       # tongue: from, to (x), inner and outer face: 0.9 thick, 1.45 behind the lip
+R_PK, PK_X0 = 44.70, 7.8                    # pocket for the tongue: floor (0.5 of play in all), inner side
+R_BACK, Z_REC = 43.8, 52.8                  # inner face and top of the hidden wall behind the pockets
 TRAVEL = 7.2
 Z_TOOTH = 47.6                              # the tooth's flat lower end, cover closed
-Y_REST = 0.2                                # the shut cover is drawn where it rests: this far out from the middle of its play, flush with the wall
-Y_SLOT, Y_TOOTH, Y_CLICK = 44.55, 44.80, 45.50      # floor of the tooth's slot, tip of the tooth, crest of the two clicks: the cover can move out
-                                                    # 0.50 in its dovetails and must bend 0.20 more to pass a crest
-Z_CLICK = 47.35                             # upper crest: the shut cover rests on its flank and is so held against the dovetails, without rattle
+Y_SLOT, Y_TOOTH, Y_CLICK = 44.40, 44.95, 45.20      # floor of the tooth's slot, tip of the tooth, crest of the two clicks: the cover can move out
+                                                    # 0.05 to the lips and must bend 0.20 more to pass a crest
+Z_CLICK, Z_CLICK2 = 47.50, 41.80            # upper crest: the shut cover rests on its flank and is so held against the lips, without rattle; lower crest
 # button (A14)
-R_BTN, ARM_R0, ARM_R1, SLOT_B, T_ARM = 7.0, 7.6, 10.2, 0.6, 0.8
-Z_PIP = 51.6                                # 0.1 over the switch (top 51.5)
+R_BTN, ARM_R0, ARM_R1, SLOT_B, T_ARM = 7.0, 7.6, 10.2, 0.6, 0.6
+Z_PIP = 52.0                                # 0.5 over the switch (top 51.5): a board that sits 0.2 high does not press it
 
 
 def leds():
@@ -91,6 +99,16 @@ def seg(pts, a0, a1):
     return rot(cq.Solid.revolve(w, [], a1 - a0, O, Z), a0)
 
 
+def soft(pr, p0, p, p1, f):
+    """adds the corner p (between p0 and p1) rounded with f, as short straight pieces of 15 degrees or less: cones. The mesher makes a saw-tooth
+    of up to 0.13 of a thin round edge on a drum this size; cones come out true, and the difference in shape is under 0.01"""
+    q = Profile("corner").pt(*p0).pt(*p, f).pt(*p1).polyline(15.0)
+    for c in q:
+        if min(hypot(c[0] - e[0], c[1] - e[1]) for e in (p0, p1)) > 1e-6:
+            pr.pt(*c)
+    return pr
+
+
 def cone(d0, d1, z0, z1, x=0.0, y=0.0):
     return cq.Solid.makeCone(d0 / 2, d1 / 2, z1 - z0, V(x, y, z0), Z)
 
@@ -107,7 +125,8 @@ def csk_cut(z_face, x, y, up, thru):
 def tube_and_skirt():
     from pkg_cap import tube_features
     z0 = Z_SPLIT - T_DISC
-    pr = Profile("A9").pt(R_SPIG_I, Z_SPLIT).pt(R_DRUM - CH, Z_SPLIT).pt(R_DRUM, Z_SPLIT - CH).pt(R_DRUM, Z_FOOT, 0.3).pt(R_DRUM - 0.7, Z_FOOT).pt(R_DRUM - SKIRT_T, 2.0)
+    pr = Profile("A9").pt(R_SPIG_I, Z_SPLIT).pt(R_DRUM - CH, Z_SPLIT).pt(R_DRUM, Z_SPLIT - CH)
+    soft(pr, (R_DRUM, Z_SPLIT - CH), (R_DRUM, Z_FOOT), (R_DRUM - 0.7, Z_FOOT), 0.3).pt(R_DRUM - 0.7, Z_FOOT).pt(R_DRUM - SKIRT_T, 2.0)
     pr.pt(R_DRUM - SKIRT_T, z0, 1.0).pt(R_SPIG_O, z0, 1.0).pt(R_SPIG_O, -5.0).pt(R_SPIG_I, -5.0)
     body = pr.revolve()
     more = [cylinder(D_FOOT / 2, Z_BOSS, z0 + 0.5, *polar_xy(R_FEET, a)) for a in A_BOSS]
@@ -145,7 +164,9 @@ def vent_plate():
     zr = lambda r: LIP_OUT[1] + LIP_UP - (LIP_OUT[0] - r) * tan(radians(VENT_ANG))   # noqa: E731
     zb = 15.7                                                                       # tip of the inlet
     ri5, ro4 = 31.0, 31.0
-    pr = Profile("A10").pt(R_DRUM - CH, Z_SPLIT).pt(R_DRUM, Z_SPLIT + CH).pt(LIP_OUT[0], zr(LIP_OUT[0]), 0.3).pt(LIP_IN[0], zr(LIP_IN[0]), 0.4).pt(LIP_IN[0], Z_DECK).pt(31.0, Z_DECK)
+    pr = Profile("A10").pt(R_DRUM - CH, Z_SPLIT).pt(R_DRUM, Z_SPLIT + CH)
+    lo, li = (LIP_OUT[0], zr(LIP_OUT[0])), (LIP_IN[0], zr(LIP_IN[0]))
+    soft(soft(pr, (R_DRUM, Z_SPLIT + CH), lo, li, 0.3), lo, li, (LIP_IN[0], Z_DECK), 0.4).pt(LIP_IN[0], Z_DECK).pt(31.0, Z_DECK)
     # inlet: R5's curve down to 45 degrees, then a straight 45 degree cone to the bed
     a45 = (ri5 - 5 * S45, zb - 5 * S45)
     pr.pt(ro4, zb - 4.0).arc((ro4 - 4 * S45, zb - 4 * S45), (ro4 - 4.0, zb)).pt(ri5 - 5.0, zb)
@@ -173,7 +194,8 @@ def roof_and_neck():
     r1 = R_DRUM
     e0 = 59.7
     pr = Profile("A11").pt(R_BORE, Z_BLOCK).pt(R_BORE, Z_HEAD).pt(26.0, Z_HEAD).pt(R_NECK, Z_HEAD - 4.0, 4.0).pt(R_NECK, Z_ROOF1, 4.6)
-    pr.pt(r1, Z_ROOF1, 0.9).pt(r1, Z_ROOF0 + r1 - e0, 0.3).pt(e0, Z_ROOF0).pt(14.4, Z_ROOF0).pt(14.4, Z_SEAT).pt(0, Z_SEAT).pt(0, Z_BLOCK)
+    lo = (r1, Z_ROOF0 + r1 - e0)
+    soft(soft(pr, (R_NECK, Z_ROOF1), (r1, Z_ROOF1), lo, 0.9), (r1, Z_ROOF1), lo, (e0, Z_ROOF0), 0.3).pt(e0, Z_ROOF0).pt(14.4, Z_ROOF0).pt(14.4, Z_SEAT).pt(0, Z_SEAT).pt(0, Z_BLOCK)
     body = pr.revolve()
     cuts = [cylinder(1.15, 27, 33, *polar_xy(6.0, 45 + 90 * i)) for i in range(4)]
     cuts.append(box(-4, 4, 10.6, 13.6, 27, 33).intersect(cylinder(R_BORE, 20, 40)))   # wires
@@ -223,15 +245,23 @@ def head_outside():
     return bevel_solid(0.0, Z_HEAD, Z_HEAD + H_BEV).intersect(cylinder(R_HEAD, Z_HEAD, Z_HEAD + H_BEV)).fuse(cylinder(R_HEAD, Z_HEAD + H_BEV - 0.4, Z_WALL)).clean()
 
 
-def cover_prism(g, r_in, z0, z1):
-    """the cover's outline: 45 degree dovetail edges, wide side inside; g = gap round it"""
-    w = CV_HW + g * 1.414
-    yo = R_HEAD * cos(asin(CV_HW / R_HEAD))                                         # the edge line lies in the wall's outer face
-    pts = [(-(w - 2), yo + 2), (-(w + 2), yo - 2), (w + 2, yo - 2), (w - 2, yo + 2)]
-    wi = cq.Wire.makePolygon([V(x, y, z0) for x, y in pts], close=True)
-    s = cq.Solid.extrudeLinear(wi, [], V(0, 0, z1 - z0)).cut(cylinder(r_in, z0 - 1, z1 + 1))
-    blunt = CV_HW + 1.1 + g                                                        # no knife edge at the inside
-    return s.intersect(box(-blunt, blunt, 40, 50, z0, z1))
+def xr(x0, x1, r0, r1, z0, z1):
+    """on both sides of the middle (x0 to x1; x0 = 0: one piece) between the radii r0 and r1, at the back"""
+    s = ring(r0, r1, z0, z1)
+    if not x0:
+        return s.intersect(box(-x1, x1, 30, 60, z0, z1))
+    return compound([s.intersect(box(min(q * x0, q * x1), max(q * x0, q * x1), 30, 60, z0, z1)) for q in (-1, 1)])
+
+
+def cover_way():
+    """what the wall of A12 loses for the cover: opening, the two pockets behind the lips, lead-ins at their hidden upper edge; over Z_REC no hidden wall"""
+    w = TG_HW + CV_GAP
+    out = [xr(0, CV_HW + CV_GAP, R_REC, 50, 30, 60), xr(0, w, 43.0, R_LIP, Z_REC, 60)]
+    out += list(xr(PK_X0, w, R_PK, R_LIP, 30, 60).Solids())
+    for x0, x1, r, c in ((0, PK_X0 + 0.01, R_REC, 0.6), (PK_X0, w, R_PK, 0.4)):
+        q = poly_profile([(r + 0.05, Z_REC - c - 0.05), (r + 0.05, Z_REC + 0.1), (r - c - 0.1, Z_REC + 0.1)]).revolve()
+        out += [q.intersect(xx) for xx in xr(x0, x1, 40, 50, 50, 60).Solids()]
+    return out
 
 
 def lock_line(cl):
@@ -251,8 +281,8 @@ def head_bowl():
     body = head_outside()
     # inside
     lo = bevel_solid(2.4, Z_FL, Z_HEAD + H_BEV).fuse(cylinder(46, Z_HEAD + H_BEV - 0.1, Z_BD0 + 0.01)).intersect(cylinder(43.6, 30, 70))
-    body = body.cut(lo).cut(box(-28.4, 28.4, -34.9, 34.9, Z_FL, Z_BD0 + 1).intersect(cylinder(R_BOWL - 0.1, 30, Z_BD0 + 1)))
-    bore = cylinder(R_IN, Z_BD1, 60).cut(seg([(44.6, 40), (50, 40), (50, 60), (44.6, 60)], 72, 108))      # the wall stays thicker behind the cover
+    body = body.cut(lo).cut(box(-28.4, 28.4, -35.3, 35.3, Z_FL, Z_BD0 + 1).intersect(cylinder(R_BOWL - 0.1, 30, Z_BD0 + 1)))
+    bore = cylinder(R_IN, Z_BD1, 60).cut(seg([(R_BACK, 40), (50, 40), (50, 60), (44.6, 60), (44.6, Z_REC), (R_BACK, Z_REC)], 72, 108))      # the wall stays thicker behind the cover
     body = body.cut(cylinder(44.4, Z_BD0, 60, 0, Y_BD)).cut(bore)
     # seats and keys for the board
     add = []
@@ -265,8 +295,10 @@ def head_bowl():
         add.append(rot(k, a).translate(V(0, Y_BD, 0)))
     skin = bevel_solid(0.6, Z_HEAD, Z_HEAD + H_BEV).intersect(cylinder(46.0, Z_HEAD, Z_HEAD + H_BEV)).fuse(cylinder(46.0, Z_HEAD + H_BEV - 0.1, Z_WALL))
     body = fuse_all(body, [q.intersect(skin) for q in add])      # nothing shows outside
-    # way for the three wires of the cells round the corner of the pack to the board's holes at (6 to 13, 36): wall 2.0 there
-    body = body.cut(seg([(43.0, Z_FL), (45.0, Z_FL), (45.0, Z_BD0 - 2.0), (43.8, Z_BD0 + 0.01), (43.0, Z_BD0 + 0.01)], 46, 66))
+    # ways for the cells' wires round the two back corners of the pack: r 45.75, so 2.0 beside cells that lie in the middle; the wall keeps 1.25
+    for a0, a1 in ((44, 66), (114, 136)):
+        w = seg([(43.0, Z_FL), (45.75, Z_FL), (45.75, Z_BD0 - 1.8), (43.9, Z_BD0 + 0.05), (43.0, Z_BD0 + 0.05)], a0, a1)
+        body = body.cut(w.intersect(bevel_solid(1.6, Z_FL, Z_BD0 + 0.1)))
     # hole over the neck, screws, wires
     cuts = [cylinder(R_BORE, 30, Z_FL + 1), cone(2 * R_BORE, 2 * R_BORE + 1.0, Z_FL - 0.5, Z_FL + 0.001)]
     for a in A_NECK:
@@ -288,20 +320,14 @@ def head_bowl():
     # USB: opening for the socket, recess for the cover, slot for its tooth
     cuts.append(box(-4.8, 4.8, 42, 48, Z_BD0, 60))
     cuts.append(box(-6.6, 6.6, 42, 44.3, Z_BD0 - 0.2, 60))
-    cuts.append(cover_prism(CV_GAP, R_REC, 30, 60))
-    cuts.append(lead_in())
+    cuts += cover_way()
     cuts.append(box(-2.3, 2.3, Y_SLOT, 47, Z_TOOTH - TRAVEL, 60))
+    cuts.append(box(-2.3, 2.3, 42, 47, Z_BD0 - 0.2, 60))
     body = cut_all(body, cuts, sequential=True)
     # two clicks for the cover in the floor of the slot
-    for z in (Z_CLICK, Z_TOOTH - TRAVEL + 1.65):
+    for z in (Z_CLICK, Z_CLICK2):
         body = body.fuse(xz_yridge(Y_SLOT, Y_CLICK, z, 2.4))
     return body
-
-
-def lead_in():
-    """hidden 45 degree lead-in at the top of the recess floor, behind the cover"""
-    s = poly_profile([(R_REC + 0.01, Z_WALL - 0.6), (R_REC + 0.01, Z_WALL + 1), (R_REC - 0.6, Z_WALL + 1), (R_REC - 0.6, Z_WALL)]).revolve()
-    return s.intersect(cover_prism(CV_GAP, 40, 50, 60))
 
 
 def xz_yridge(y0, y1, z, hx):
@@ -314,31 +340,44 @@ def xz_yridge(y0, y1, z, hx):
 # ================================================================================================ A15 USB cover
 def usb_cover(dz=0.0):
     z1 = Z_WALL - 0.1
-    s = cover_prism(0.0, 30, Z_HEAD, z1).cut(cylinder(R_CV, 30, 60, 0, -Y_REST)).intersect(head_outside().translate(V(0, -Y_REST, 0)))
+    s = xr(0, CV_HW, CV_IN, 50, Z_HEAD, z1).intersect(head_outside())
+    more = list(xr(TG_X0, CV_HW, TG_R0, CV_IN + 0.3, Z_HEAD, z1).Solids()) + list(xr(TG_X0, TG_HW, TG_R0, TG_R1, Z_HEAD, z1).Solids())
     # tooth: rides in the slot under the socket, stops the cover when open
-    t = Z_TOOTH
-    w = cq.Wire.makePolygon([V(-1.9, Y_TOOTH + .3, t), V(-1.9, 46.3, t), V(-1.9, 46.3, t + 0.5 + 46.3 - Y_TOOTH), V(-1.9, Y_TOOTH, t + 0.5), V(-1.9, Y_TOOTH, t + 0.3)], close=True)
-    tooth = cq.Solid.extrudeLinear(w, [], V(3.8, 0, 0))
+    t, y, c = Z_TOOTH, Y_TOOTH, 0.2
+    w = cq.Wire.makePolygon([V(-1.9, y + c, t), V(-1.9, 46.4, t), V(-1.9, 46.4, t + 0.5 + 46.4 - y), V(-1.9, y, t + 0.5), V(-1.9, y, t + c)], close=True)
+    more.append(cq.Solid.extrudeLinear(w, [], V(3.8, 0, 0)))
     # thumb ridge
-    g = Profile("ridge").pt(46.5, 43.6).pt(47.0, 43.6).pt(47.9, 44.5, 0.3).pt(47.9, 45.1, 0.3).pt(47.0, 46.0).pt(46.5, 46.0).revolve(16.0, 82.0).translate(V(0, -Y_REST, 0))
-    return fuse_all(s, [tooth, g]).translate(V(0, Y_REST, dz))
+    more.append(Profile("ridge").pt(46.5, 43.6).pt(47.0, 43.6).pt(47.9, 44.5, 0.3).pt(47.9, 45.1, 0.3).pt(47.0, 46.0).pt(46.5, 46.0).revolve(16.0, 82.0))
+    return fuse_all(s, more).translate(V(0, 0, dz))
 
 
 # ================================================================================================ A14 top plate with button
 def lugs():
-    """four lugs; only the last 3 degrees of each carry (full height), so that it meets the click at the end of the turn. A small foot at
-    the other end of each reaches down over the board's edge"""
-    lug = lambda z: [(43.0, Z_PL0 + .3), (43.0, Z_LK0 + 0.2), (43.2, Z_LK0), (R_LK - 0.2, Z_LK0), (R_LK, Z_LK0 + 0.2), (R_LK, z), (R_PL, z + R_LK - R_PL), (R_PL, Z_PL0 + .3)]     # noqa: E731
-    low = [(43.0, Z_PL0 + .3), (43.0, Z_LK0 + 0.2), (43.2, Z_LK0), (R_LK - 0.5, Z_LK0), (R_LK - 0.3, Z_LK0 + 0.2), (R_LK - 0.3, Z_LKT - 0.2), (R_PL, Z_LKT + R_LK - R_PL - 0.5), (R_PL, Z_PL0 + .3)]
-    foot = [(42.7, Z_PL0 + 0.3), (42.7, Z_HOLD), (43.6, Z_HOLD), (43.6, Z_PL0 + 0.3)]
-    return [fuse_all(seg(low, a - LK_HW, a + LK_HW), [seg(lug(Z_LKT), a + LK_HW - 3.0, a + LK_HW), seg(foot, a - LK_HW, a - LK_HW + 5.0)]) for a in A_LK]
+    """four lugs; only the last 3 degrees of each carry (full height), so that it meets the click at the end of the turn.
+    Lugs and feet end flat at the plate's underside: where they shared the plate's rim with it, the kernel lost two of them"""
+    lug = lambda z: [(R_LKI, Z_PL0), (R_LKI, Z_LK0 + 0.2), (R_LKI + 0.2, Z_LK0), (R_LK - 0.2, Z_LK0), (R_LK, Z_LK0 + 0.2), (R_LK, z), (R_PL, z + R_LK - R_PL), (R_PL, Z_PL0)]     # noqa: E731
+    low = [(R_LKI, Z_PL0), (R_LKI, Z_LK0 + 0.2), (R_LKI + 0.2, Z_LK0), (R_LK - 0.5, Z_LK0), (R_LK - 0.3, Z_LK0 + 0.2), (R_LK - 0.3, Z_LKT - 0.2), (R_PL, Z_LKT + R_LK - R_PL - 0.5), (R_PL, Z_PL0)]
+    neck = [(R_LKI, Z_PL0), (R_LKI, Z_LK0 + 0.2), (R_LKI + 0.2, Z_LK0), (R_PL - 0.2, Z_LK0), (R_PL, Z_LK0 + 0.2), (R_PL, Z_PL0)]
+    return [fuse_all(seg(low, a - LK_HW, a + LK_HW), [seg(lug(Z_LKT), a + LK_HW - 3.0, a + LK_HW), seg(neck, a + LK_HW - 1.0, a + LK_HW + NECK_ON)] + flares(a)) for a in A_LK]
+
+
+def flares(a):
+    """45 degree wedges at the two ends of a lug's neck, under the plate"""
+    out = []
+    for e, q in ((a - LK_HW, -1), (a + LK_HW + NECK_ON, 1)):
+        w = cq.Wire.makePolygon([V(40, q * y, z) for y, z in ((-0.5, Z_PL0), (NECK_FL, Z_PL0), (0, Z_PL0 - NECK_FL), (-0.5, Z_PL0 - NECK_FL))], close=True)
+        out.append(rot(cq.Solid.extrudeLinear(w, [], V(8, 0, 0)), e).intersect(ring(R_LKI, R_PL, Z_LK0, Z_PL0)))
+    return out
+
+
+def feet():
+    return [seg([(R_LKI, Z_PL0), (R_LKI, Z_HOLD), (43.6, Z_HOLD), (43.6, Z_PL0)], a0, a1) for a0, a1 in A_HOLD]
 
 
 def top_plate(press=0.0):
     pr = Profile("A14").pt(0, Z_PL0).pt(R_PL, Z_PL0).pt(R_PL, Z_WALL + 0.2).pt(R_HEAD, Z_WALL + 0.2).pt(R_HEAD, Z_LID - 0.8).pt(R_HEAD - 0.8, Z_LID).pt(0, Z_LID)
     body = pr.revolve()
     add = [seg([(44.2, Z_WALL), (46.0, Z_WALL), (46.0, Z_WALL + .3), (44.2, Z_WALL + .3)], a - 6, a + 6) for a in A_PADS]
-    add += lugs()
     body = fuse_all(body, add)
     # light: 36 small round holes in one even ring, a funnel under each. The five LEDs near the socket stand up to 6.6 degrees away from
     # their hole: there three flat pockets reach from the LEDs to the holes (floor 0.8 thick, on the bed in print, nothing hangs)
@@ -347,6 +386,11 @@ def top_plate(press=0.0):
     cuts += [seg([(39.6, Z_PL0 - 1), (42.2, Z_PL0 - 1), (42.2, Z_LID - 0.8), (39.6, Z_LID - 0.8)], a0, a1).translate(V(0, Y_BD, 0)) for a0, a1 in LIGHT_POCKETS]
     for c in cuts:
         body = body.cut(c)
+    # lugs and feet after the funnels: no nick in a neck
+    under = lugs() + feet()
+    want = body.Volume() + sum(q.Volume() for q in under)
+    body = fuse_all(body, under)
+    assert abs(body.Volume() - want) < 0.1, "a lug or foot got lost in the top plate"              # a valid solid can still miss one
     # button: disc on three arms in the plate's plane
     pocket = cylinder(ARM_R1 + SLOT_B + 0.8, Z_PL0 - 1, Z_LID - T_ARM)
     body = body.cut(pocket.cut(cylinder(R_BTN, 50, 60)))
@@ -395,13 +439,15 @@ def fan_wheel():
     from shapely.geometry import Polygon
     w = P["wheel"]
     R = w["r"]
-    pr = Profile("wheel").pt(1.1, 13.6).pt(15.0, 13.6, 0.5).pt(15.0, 23.0, 1.0).pt(R, 23.0).pt(R, WH_BED - 0.3).pt(R - 0.3, WH_BED).pt(13.8 + 0.4, WH_BED)
-    body = pr.pt(13.8, WH_BED - 0.4).pt(13.8, 14.8).pt(1.1, 14.8).revolve()
+    pr = Profile("wheel").pt(0, 13.6).pt(15.0, 13.6, 0.5).pt(15.0, 23.0, 1.0).pt(R, 23.0).pt(R, WH_BED - 0.3).pt(R - 0.3, WH_BED).pt(13.8 + 0.4, WH_BED)
+    body = pr.pt(13.8, WH_BED - 0.4).pt(13.8, 14.8).pt(0, 14.8).revolve()
     env = poly_profile([(26.0, 17.3), (27.7, 17.3), (30.2, SEAM_W), (R, SEAM_W), (R, 23.2), (26.0, 23.2)]).revolve()
     blade = _plan(Polygon(puck_fan._blade_outline(w["beta"][1])), 14.0, 23.5).intersect(env)
     ten = _plan(_tenon(), 13.8, SEAM_W + 0.05)
     body = fuse_all(body, [s.rotate(O, Z, a) for a in blade_angles() for s in (blade, ten)])
-    cuts = [cylinder(1.15, 12, 16, x, 0) for x in (-2.5, 2.5)] + [cylinder(1.5, 12, 16, *polar_xy(9.5, a)) for a in A_PUSH]
+    # one slot for shaft (dia 1.5) and both screws: three single holes left 0.25 between them
+    slot = box(-2.5, 2.5, -1.15, 1.15, 12, 16).fuse(cylinder(1.15, 12, 16, -2.5, 0), cylinder(1.15, 12, 16, 2.5, 0)).clean()
+    cuts = [slot] + [cylinder(1.5, 12, 16, *polar_xy(9.5, a)) for a in A_PUSH]
     return cut_all(body, cuts, sequential=True)
 
 

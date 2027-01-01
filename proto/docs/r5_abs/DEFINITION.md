@@ -60,3 +60,16 @@ An owner of parts may merge two parts or change a print position if that is bett
 `cad/r5_abs/common.py` (lead; ask before changing), `pkg_lid.py` (A1 to A3), `pkg_cap.py` (A4 to A8), `pkg_unit.py` (A9 to A15). Each package has `parts()` returning a list of `Part(no, name, qty, body, ops, colour, note, settings)`:
 `body` = shape in its assembled place (home, closed), `ops` = moves to the print position, `sup` = breakaway pieces in the assembled frame. `python3 pkg_x.py` writes `out/stl`, `out/brep` and prints its checks.
 Nobody edits `cad/r5`, `docs/r5` or `cad/p1`.
+
+## 6. As built (state of the delivered files; where this differs from sections 2 to 4, this section counts)
+- **16 files, 17 pieces.** The wheel's shroud is its own part **A16**, glued onto the eleven blade feet of A13.
+- **A1:** the two halves meet on flat cut faces, lined up by four pieces of 1.75 filament and joined with thin ABS cement (no tongue and groove). Brim 8, outside only.
+- **A3:** each of the three feet ends in two prongs with an open slot for the fin of A9.
+- **A5:** two strips one layer thick close the first layer in front of the tooth windows; they come off with the brim.
+- **A13:** shaft and both wheel screws sit in one slot 7.3 x 2.3.
+- **A14:** four lugs at the edge lock it by a 14 degree turn; four separate feet beside the resting places stand 0.20 over the board. Pip 0.50 over the switch; button arms 0.6 thick; travel about 0.75 until the switch clicks.
+- **A15:** slides down 7.2 in a T-shaped slide (tongues 0.9 behind wall lips 0.9), two clicks, stop at the bottom, held under A14 at the top. It does not bend open.
+- **Pack pocket:** for two cells of at most 53.0 x 34.8 x 5.8 side by side; wire ways round both back corners; 1.0 soft foam without foil under the cells, slotted over the motor wires; heat pad 10 x 8 between cells and board.
+- **Screws:** the three M3 x 20 hold in 3 to 4 turns (rule 2 asks for 5). Accepted: they are tightened once and only until the head touches.
+- **Vent:** only the lower lip is part of A10; the opening is about 6 % narrower at the fresh-air ring than in R5.
+- **Checks:** `check_lid.py`, `check_cap.py`, `check_unit.py`, `integrate.py build clash move`. Times and weights: `cad/r5_abs/out/print_times.json`.

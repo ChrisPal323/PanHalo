@@ -16,7 +16,8 @@
   "settings": {
    "walls": 4,
    "infill": 30,
-   "brim": 8
+   "brim": 8,
+   "brim_type": "outer only"
   },
   "colour": [
    0.8,
@@ -74,7 +75,7 @@
    106.8,
    9.1
   ],
-  "cm3": 6.72,
+  "cm3": 6.69,
   "supports": 0,
   "remove": "",
   "note": "Replaces the soft gasket: three feet stand on the dome and centre the fan unit in the hole; the flat ring between them is the spring that pushes the fan unit up.",
@@ -87,9 +88,9 @@
    0.315,
    1
   ],
-  "minutes": 49,
-  "grams": 7.07,
-  "bed_mm2": 2272.7,
+  "minutes": 48,
+  "grams": 7.04,
+  "bed_mm2": 2268.7,
   "worst_bridge": 0.0,
   "worst_ledge": 0.0,
   "faults": []

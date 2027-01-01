@@ -19,7 +19,7 @@ BUY = [
  ("Silicone wire 22 AWG, red and black", "about 1.7 across", "about 0.3 m", PY, "https://pyrodrone.com/products/1ft-silicone-wire-choose-color-and-gauge", "1 m red + 1 m black", 1, 3.99, R, "makes the front battery's leads longer", "Choose 22 AWG. The shop gives no outside diameter: measure it"),
  ("Battery cell, 3.7 V 1,000 mAh, Jauch LP523450JU with protection board and 2 wires", "at most 53 x 34.8 x 5.8", "2", DK, "https://www.digikey.com/en/products/detail/jauch-quartz/LP523450JU-PCM-2-WIRES-70MM/9560988", "1", 2, 11.45, R, "side by side in A12", "Rated for 1 A. The lid needs 0.3 to 0.45 A on Low and Medium and about 1.0 to 1.1 A on High (calculated), so the board's software must hold High at 0.95 A. The maker does not say whether two may be used in series: ask first. Ships by ground only"),
  ("Heat pad 30 x 30 x 1.5, t-Global TG-A2200", "1.5 thick, very soft", "one piece 10 x 8", DK, "https://www.digikey.com/en/products/detail/t-global-technology/TG-A2200-30-30-1-5/11617025", "1 sheet", 1, 0.88, R, "between battery and board, opposite the two small sensors in front of the words CELL SENSORS", "Second choice: TG-A1250-30-30-1.5 ($3.83)"),
- ("Foam sheet 127 x 178 x 1.0, 3M Confor CF47SC/PSA", "1.0 thick", "one piece 56 x 69", DK, "https://www.digikey.com/en/products/detail/aearo-technologies-llc-a-3m-company/CF47SC-PSA-1MM/8276387", "1 sheet", 1, 6.74, R, "under the battery in A12", "Any soft 1 mm foam does"),
+ ("Foam sheet 127 x 178 x 1.0, 3M Confor CF47SC/PSA", "1.0 thick", "one piece 56 x 69", DK, "https://www.digikey.com/en/products/detail/aearo-technologies-llc-a-3m-company/CF47SC-PSA-1MM/8276387", "1 sheet", 1, 6.74, R, "under the battery in A12", "Any soft 1 mm foam does; it must be soft. Cut a slot 6 wide over the motor wires (build guide, step 9)"),
  ("Polyimide tape 10 wide, Chip Quik CQT2-10MM", "10 wide", "about 0.5 m", DK, "https://www.digikey.com/en/products/detail/chip-quik-inc/CQT2-10MM/27526855", "1 roll", 1, 4.90, R, "insulates the solder joints", ""),
  ("Silicone sealant, neutral cure, white, Chip Quik NCS10W-20G", "must say neutral cure", "a few grams", DK, "https://www.digikey.com/en/products/detail/chip-quik-inc/NCS10W-20G/10059561", "20 g", 1, 3.95, R, "holds both silicone tubes and the filter cloth", "Try it on a scrap of ABS first: not every neutral silicone sticks to ABS"),
  ("Screw M3 x 20, countersunk, stainless", "head 5.0 to 6.0", "3", HF, "https://www.harfington.com/products/p-2151444", "20", 1, 6.19, R, "from below through A9 and A10 into A11", "The shop gives a 5.0 head. If it is really under 5.4, file 0.5 off the tip. Second choice: McMaster-Carr 92010A128 (5.6 head)"),
@@ -41,6 +41,15 @@ def parts():
     P = []
     for f in ("lid", "cap", "unit"):
         P += json.load(open(os.path.join(OUT, f + ".json")))
+    T = json.load(open(os.path.join(OUT, "print_times.json")))  # measured on the delivered files with the brim, as in the build guide
+    for r in P:
+        r["minutes"], r["grams"] = T[r["no"]]
+    try:  # the size on the bed is the size of the file, breakaway pieces included
+        import trimesh
+        for r in P:
+            r["size"] = [float(v) for v in trimesh.load(os.path.join(OUT, "stl", r["stl"])).extents]
+    except ImportError:
+        pass
     return sorted(P, key=lambda r: int(r["no"][1:]))
 
 
@@ -101,7 +110,7 @@ def main():
     ws.cell(r + 1, 2).alignment = Alignment(wrap_text=False)
 
     ws = sheet(wb, "Print", ["Part", "File", "Print", "Size on the bed (mm)", "Walls", "Infill %", "Brim (mm)", "Hours each", "Grams each", "Hours", "Grams", "Breakaway piece", "How to take it out", "What it is"],
-               [7, 26, 7, 22, 7, 8, 14, 9, 9, 8, 8, 11, 40, 60], ("Printed R5 lid: what to print", "ABS, 0.4 nozzle, 0.2 layers, 5 top and bottom layers, gyroid infill, slicer supports OFF. Print every file the way it lies: do not turn it. Hours and grams come from a slicer."))
+               [7, 26, 7, 22, 7, 8, 14, 9, 9, 8, 8, 11, 40, 60], ("Printed R5 lid: what to print", "ABS, 0.4 nozzle, 0.2 layers, 5 top and bottom layers, gyroid infill, Arachne walls, slicer supports OFF. Print every file the way it lies: do not turn it. Hours and grams come from a slicer."))
     r = 5
     for p in P:
         s = p["settings"]
