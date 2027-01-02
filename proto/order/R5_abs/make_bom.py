@@ -30,8 +30,8 @@ BUY = [
  ("Silicone tube 4 outside x 3 inside", "4.0 across", "448 mm", HF, "https://www.harfington.com/products/p-1227563", "1.5 m", 1, 6.03, R, "seal on A6", "Second choice, same size, 1 m: https://www.harfington.com/products/p-1180297"),
  ("Air filter to cut up: Filtrete MPR 1900, 14 x 24 x 1 in", "cloth about 0.3 thick", "two strips about 134 x 250", "Target", "https://www.target.com/p/filtrete-14x24x1-premium-allergen-bacteria-and-virus-air-filter-1900-mpr/-/A-51885523", "1", 1, 14.89, R, "smoke layer of the filter in A6", "Peel the cloth off, press it flat and fold it again together with the carbon sheet, 9.7 high: about 8 folds per half, 8 apart. Without carbon 11 folds, 6 apart"),
  ("Carbon sheet, Filter-Monster 83153", "about 1.5 thick, 235 x 229", "two strips about 134 x 215", "Filter-Monster", "https://filter-monster.com/products/83153g", "2 sheets", 1, 10.99, R, "smell layer, folded together with the filter cloth", "The shop gives 0.06 without a unit; read as inches. Leave it out if the pair will not fold: the lid then takes less smell away"),
- ("ABS cement, thin, Plastruct Bondene", "must say ABS to ABS", "a few ml", "JR Junction", "https://jrjunction.com/products/03-bondene", "2 fl oz", 1, 6.25, R, "seam of the two A1 halves, A16 on A13", "Push the parts together dry, then let the cement run into the seam. Flammable: open a window. For A5 in A4 use thick glue: ABS scraps dissolved in acetone from a hardware store"),
- ("ABS filament 1.75, clear", "real ABS", "GRAMS_CLEAR", P3, "https://www.paramount-3d.com/product-page/abs-clear-1-75mm-1kg-filament", "1 kg", 1, 22.99, R, "both halves of the dome A1", "Prints cloudy, not like glass"),
+ ("ABS cement, thin, Plastruct Bondene", "must say ABS to ABS", "a few ml", "JR Junction", "https://jrjunction.com/products/03-bondene", "2 fl oz", 1, 6.25, R, "the two seams of the dome (A1, A17), A16 on A13", "Spread it thinly on the whole cut face, push together, tape across the seam. Flammable: open a window. For the keys of the pan rim (A2, A18) and for A5 in A4 use thick glue: ABS scraps dissolved in acetone from a hardware store, like honey"),
+ ("ABS filament 1.75, clear", "real ABS", "GRAMS_CLEAR", P3, "https://www.paramount-3d.com/product-page/abs-clear-1-75mm-1kg-filament", "1 kg", 1, 22.99, R, "the four quarters of the dome (A1, A17)", "Prints cloudy, not like glass"),
  ("ABS filament 1.75, graphite grey", "real ABS", "GRAMS_GREY", P3, "https://www.paramount-3d.com/product-page/abs-3", "1 kg", 1, 22.99, R, "all other parts", "Any ABS you already have does as well. Better for the three parts round the battery (A12, A14, A15, 36 g together): a flame-retardant ABS rated UL 94 V-0"),
  ("Circuit board, fitted with its parts (order files: folder 3_Circuit_board)", "1.0 thick, about 88 across", "1", "JLCPCB", "https://cart.jlcpcb.com/quote", "5 boards, 2 of them fitted", 1, 125.00, E, "on top of the battery in A12", "No quote yet: about $35 of parts for two, about $51 of fees for 17 special parts, the rest boards and set-up. See the Board sheet"),
 ]
@@ -42,6 +42,8 @@ def parts():
     for f in ("lid", "cap", "unit"):
         P += json.load(open(os.path.join(OUT, f + ".json")))
     T = json.load(open(os.path.join(OUT, "print_times.json")))  # measured on the delivered files with the brim, as in the build guide
+    P.sort(key=lambda r: int(r["no"][1:]))
+    assert len(P) == 18 and sum(r["qty"] for r in P) == 22, (len(P), sum(r["qty"] for r in P))
     for r in P:
         r["minutes"], r["grams"] = T[r["no"]]
     try:  # the size on the bed is the size of the file, breakaway pieces included
@@ -89,7 +91,8 @@ def heights(wb):
 
 def main():
     P = parts()
-    clear = sum(p["grams"] * p["qty"] for p in P if p["no"] == "A1"); grey = sum(p["grams"] * p["qty"] for p in P if p["no"] != "A1")
+    DOME = ("A1", "A17")
+    clear = sum(p["grams"] * p["qty"] for p in P if p["no"] in DOME); grey = sum(p["grams"] * p["qty"] for p in P if p["no"] not in DOME)
     wb = Workbook(); wb.remove(wb.active)
     ws = sheet(wb, "Buy", ["No", "What to buy", "Check when it arrives (mm)", "Needed for one lid", "Shop", "Link", "In one pack", "Packs", "USD per pack", "USD", "Price from", "Where it goes", "Notes and second choice"],
                [5, 38, 24, 16, 14, 7, 14, 7, 10, 10, 13, 26, 60], ("Printed R5 lid: what to buy", "For one lid. Prices were read on 31 December 2026, without shipping and tax. Change the yellow cells if you already have something."))
@@ -106,15 +109,16 @@ def main():
     ws.cell(r, 2, "Per shop").font = F(bold=True); r += 1
     for s in dict.fromkeys(b[3] for b in BUY):
         put(ws, r, ["", s] + [""] * 7 + ['=SUMIFS(J$5:J$%d,E$5:E$%d,B%d)' % (last, last, r)], (10,)); r += 1
-    ws.cell(r + 1, 2, "You also need at home: voltmeter, soldering iron and solder, side cutter, tweezers, safety glasses, small Phillips and slotted screwdrivers, a 2 to 2.5 mm hex key or rod, small file, fine sandpaper, scissors, sharp knife, hot-glue gun with clear glue, a little acetone, USB-C cable whose plug body is at most 12.5 wide and 7 high.").font = F()
+    ws.cell(r + 1, 2, "You also need at home: voltmeter, soldering iron and solder, side cutter, tweezers, safety glasses, small Phillips and slotted screwdrivers, a 2 to 2.5 mm hex key or rod, small file, fine sandpaper, scissors, sharp knife, hot-glue gun with clear glue, a little acetone, paper tape (masking tape), USB-C cable whose plug body is at most 12.5 wide and 7 high.").font = F()
     ws.cell(r + 1, 2).alignment = Alignment(wrap_text=False)
 
     ws = sheet(wb, "Print", ["Part", "File", "Print", "Size on the bed (mm)", "Walls", "Infill %", "Brim (mm)", "Hours each", "Grams each", "Hours", "Grams", "Breakaway piece", "How to take it out", "What it is"],
-               [7, 26, 7, 22, 7, 8, 14, 9, 9, 8, 8, 11, 40, 60], ("Printed R5 lid: what to print", "ABS, 0.4 nozzle, 0.2 layers, 5 top and bottom layers, gyroid infill, Arachne walls, slicer supports OFF. Print every file the way it lies: do not turn it. Hours and grams come from a slicer."))
+               [7, 42, 7, 22, 7, 8, 20, 9, 9, 8, 8, 11, 40, 60], ("Printed R5 lid: what to print", "Cut to fit a Creality K1 (bed 220 x 220). ABS, 0.4 nozzle, 0.2 layers, 5 top and bottom layers, gyroid infill, Arachne walls, slicer supports OFF. Print every file the way it lies: do not turn it. Hours and grams come from a slicer."))
     r = 5
     for p in P:
         s = p["settings"]
-        put(ws, r, [p["no"], "A1_dome-half_PRINT-TWICE.stl" if p["no"] == "A1" else p["stl"], p["qty"], "%.0f x %.0f x %.1f high" % tuple(p["size"]), s.get("walls", 4), s.get("infill", 30), ("%s, %s" % (s["brim"], s["brim_type"])) if s.get("brim_type") else s.get("brim", "none"),
+        brim = ("%s, %s" % (s["brim"], s["brim_type"])) if s.get("brim_type") else ("none in the slicer: it is in the file" if p["no"] in ("A2", "A18") else s.get("brim", "none"))
+        put(ws, r, [p["no"], (p["stl"][:-4] + "_PRINT-TWICE.stl") if p["qty"] == 2 else p["stl"], p["qty"], "%.0f x %.0f x %.1f high" % tuple(p["size"]), s.get("walls", 4), s.get("infill", 30), brim,
                     round(p["minutes"] / 60, 1), round(p["grams"], 1), "=C%d*H%d" % (r, r), "=C%d*I%d" % (r, r), "yes, in the file" if p["supports"] else "none", p["remove"], p["note"]])
         for i in (8, 9, 10, 11): ws.cell(r, i).number_format = "0.0"
         r += 1

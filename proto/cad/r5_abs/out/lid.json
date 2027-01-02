@@ -1,22 +1,22 @@
 [
  {
   "no": "A1",
-  "name": "dome-half",
+  "name": "dome-quarter-a",
   "qty": 2,
-  "stl": "A1_dome-half.stl",
+  "stl": "A1_dome-quarter-a.stl",
   "size": [
    69.6,
-   279.2,
+   148.0,
    139.6
   ],
-  "cm3": 104.23,
-  "supports": 1,
-  "remove": "Break out the thin curved sheet in the half-round hole: push its middle, it comes off in one piece.",
-  "note": "The glass dome in two equal halves, glued on their flat cut faces and lined up by four short pieces of 1.75 filament. Same outside as the glass; four small lugs on the foot hold the pan rim.",
+  "cm3": 52.35,
+  "supports": 3,
+  "remove": "Break off three pieces: the thin curved sheet under the hole's edge (push its middle, it comes off in one piece) and the two fins on the hollow side. Each fin is tied to the wall by four small necks: bend the fin to and fro until they break, then scrape the four marks flush.",
+  "note": "One quarter of the glass dome (with the lug at 60 degrees). Same outside as the glass. It carries the strap that clicks into quarter b, and the open ends of the two slanted lock pins.",
   "settings": {
    "walls": 4,
    "infill": 30,
-   "brim": 8,
+   "brim": 15,
    "brim_type": "outer only"
   },
   "colour": [
@@ -25,32 +25,39 @@
    0.86,
    1
   ],
-  "minutes": 560,
-  "grams": 111.52,
-  "bed_mm2": 868.5,
+  "minutes": 327,
+  "grams": 61.14,
+  "bed_mm2": 648.3,
   "worst_bridge": 1.6,
-  "worst_ledge": 0.3,
+  "worst_ledge": 0.6,
+  "file_size": [
+   94.7,
+   148.0,
+   139.6
+  ],
+  "on_bed": [
+   124.7,
+   178.0
+  ],
   "faults": []
  },
  {
   "no": "A2",
-  "name": "pan-rim",
-  "qty": 1,
-  "stl": "A2_pan-rim.stl",
+  "name": "rim-quarter-with-catch",
+  "qty": 2,
+  "stl": "A2_rim-quarter-with-catch.stl",
   "size": [
-   326.8,
-   326.8,
+   178.9,
+   163.3,
    9.4
   ],
-  "cm3": 231.37,
-  "supports": 0,
-  "remove": "",
-  "note": "The silicone rim as a flat ring: one flat top, the four pan steps underneath. It holds the two dome halves together and goes on with a short turn and a click.",
+  "cm3": 57.18,
+  "supports": 3,
+  "remove": "Three one-layer strips in the file are the brim (set the slicer's brim to 0): one round the outside, the inside and the socket end, and a pad across the tips of each pair of prongs. Cut them off with a knife along the edges.",
+  "note": "One quarter of the flat pan rim, with a catch arm. Two fork keys on one end, two sockets on the other: the four quarters press together straight down.",
   "settings": {
    "walls": 3,
-   "infill": 15,
-   "brim": 8,
-   "brim_type": "outer only"
+   "infill": 15
   },
   "colour": [
    0.285,
@@ -58,11 +65,20 @@
    0.315,
    1
   ],
-  "minutes": 587,
-  "grams": 128.89,
-  "bed_mm2": 34180.8,
+  "minutes": 169,
+  "grams": 34.49,
+  "bed_mm2": 12900.3,
   "worst_bridge": 4.42,
   "worst_ledge": 0.0,
+  "file_size": [
+   191.8,
+   178.3,
+   9.4
+  ],
+  "on_bed": [
+   191.8,
+   178.3
+  ],
   "faults": []
  },
  {
@@ -93,6 +109,97 @@
   "bed_mm2": 2268.7,
   "worst_bridge": 0.0,
   "worst_ledge": 0.0,
+  "file_size": [
+   106.8,
+   106.8,
+   9.1
+  ],
+  "on_bed": [
+   106.8,
+   106.8
+  ],
+  "faults": []
+ },
+ {
+  "no": "A17",
+  "name": "dome-quarter-b",
+  "qty": 2,
+  "stl": "A17_dome-quarter-b.stl",
+  "size": [
+   69.6,
+   139.6,
+   139.6
+  ],
+  "cm3": 52.12,
+  "supports": 3,
+  "remove": "Break off three pieces: the thin curved sheet under the hole's edge (push its middle, it comes off in one piece) and the two fins on the hollow side. Each fin is tied to the wall by four small necks: bend the fin to and fro until they break, then scrape the four marks flush.",
+  "note": "The mirror image of A1 (lug at 300 degrees), with the pocket for the strap's tooth.",
+  "settings": {
+   "walls": 4,
+   "infill": 30,
+   "brim": 15,
+   "brim_type": "outer only"
+  },
+  "colour": [
+   0.8,
+   0.84,
+   0.86,
+   1
+  ],
+  "minutes": 326,
+  "grams": 60.89,
+  "bed_mm2": 648.0,
+  "worst_bridge": 1.6,
+  "worst_ledge": 0.6,
+  "file_size": [
+   94.7,
+   145.6,
+   139.6
+  ],
+  "on_bed": [
+   124.7,
+   175.6
+  ],
+  "faults": []
+ },
+ {
+  "no": "A18",
+  "name": "rim-quarter-plain",
+  "qty": 2,
+  "stl": "A18_rim-quarter-plain.stl",
+  "size": [
+   163.3,
+   178.9,
+   9.4
+  ],
+  "cm3": 57.39,
+  "supports": 3,
+  "remove": "Three one-layer strips in the file are the brim (set the slicer's brim to 0): one round the outside, the inside and the socket end, and a pad across the tips of each pair of prongs. Cut them off with a knife along the edges.",
+  "note": "One quarter of the flat pan rim, without a catch arm. Keys and sockets as A2.",
+  "settings": {
+   "walls": 3,
+   "infill": 15
+  },
+  "colour": [
+   0.285,
+   0.298,
+   0.315,
+   1
+  ],
+  "minutes": 168,
+  "grams": 34.43,
+  "bed_mm2": 12921.7,
+  "worst_bridge": 0.8,
+  "worst_ledge": 0.0,
+  "file_size": [
+   178.3,
+   191.8,
+   9.4
+  ],
+  "on_bed": [
+   178.3,
+   191.8
+  ],
   "faults": []
  }
 ]

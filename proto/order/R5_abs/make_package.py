@@ -1,4 +1,4 @@
-"""Build the delivery package of the printed R5 lid: exactly the 16 print files, the shopping list, the build guide and the board order files.
+"""Build the delivery package of the printed R5 lid: exactly the 18 print files (the set cut for a 220 mm bed), the shopping list, the build guide and the board order files.
 
     python3 make_package.py      writes package/PanHalo_R5_ABS and package/PanHalo_R5_ABS.zip (needs pandoc and node with playwright for the PDFs)
 The picture of all parts in the guide comes from parts_picture.py (needs vtk)."""
@@ -27,9 +27,12 @@ open(os.path.join(HERE, "css.html"), "w").write(CSS)
 # 1 print files
 d = os.path.join(W, "1_Print_files"); os.makedirs(d)
 stl = sorted(glob.glob(R + "cad/r5_abs/out/stl/*.stl"), key=lambda f: int(re.match(r"A(\d+)", os.path.basename(f)).group(1)))
-assert len(stl) == 16, len(stl)
-for f in stl: shutil.copy2(f, d)
-os.rename(os.path.join(d, "A1_dome-half.stl"), os.path.join(d, "A1_dome-half_PRINT-TWICE.stl"))
+assert len(stl) == 18, len(stl)
+TWICE = ("A1_dome-quarter-a", "A17_dome-quarter-b", "A2_rim-quarter-with-catch", "A18_rim-quarter-plain")     # the files of which two are printed
+assert all(os.path.exists(R + "cad/r5_abs/out/stl/" + t + ".stl") for t in TWICE)
+for f in stl:
+    b = os.path.basename(f)[:-4]
+    shutil.copy2(f, os.path.join(d, b + ("_PRINT-TWICE" if b in TWICE else "") + ".stl"))
 # 2 shopping list
 d = os.path.join(W, "2_Shopping_list"); os.makedirs(d); shutil.copy2(R + "order/R5_abs/R5_ABS_BOM.xlsx", d)
 # 3 board
@@ -56,8 +59,10 @@ Have someone qualified check this design before it is used.
 Nothing here has been printed or built yet. Not for a hot pan. Not food safe.
 
 BUILD_GUIDE.pdf        how to print, build and use it (start here)
-parts_overview.png     picture of all 16 print files with their numbers
-1_Print_files          16 files = 17 pieces: print A1 twice, every other file once
+parts_overview.png     picture of all 18 print files with their numbers
+1_Print_files          18 files = 22 pieces, cut to fit a Creality K1 (220 x 220 bed):
+                       print the four files named PRINT-TWICE twice (the dome and the
+                       pan rim are four quarters each), every other file once
 2_Shopping_list        everything to buy, with shop links, and how to order the board
 3_Circuit_board        order files for the board (README.pdf says which file goes where);
                        kicad_source holds the drawing files, only needed to change the board

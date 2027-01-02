@@ -4,7 +4,7 @@
     python3 integrate.py clash           every pair of pieces at home, on the exact shapes
     python3 integrate.py move [name ...] the movements of use with the whole lid in place, on fine meshes
 parts.pkl: list of (number, name, colour, material, density g/cm3, group) in the order of the brep files, as cad/r5/model.py writes it.
-Printed parts carry the number A1 to A16, bought parts the number they have in the real model.
+Printed parts carry the number A1 to A18 (the dome is A1 + A17, the pan rim A2 + A18: two quarters of each), bought parts the number they have in the real model.
 """
 import json
 import os
@@ -24,7 +24,7 @@ ASM = os.path.join(OUT, "assembly")
 BREP = os.path.join(OUT, "brep")
 BOARD_STEP = os.path.join(HERE, "..", "..", "pcb", "r5_board", "fab", "P1_R5_board20.step")
 RED = (0.70, 0.30, 0.26, 1)
-SUB = OrderedDict([("dome", ("A1", "F1")), ("rim_and_ring", ("A2", "A3")), ("cap", ("A4", "A5")), ("basket", ("A7", "A8")), ("filter", ("A6", "8", "9"))])
+SUB = OrderedDict([("dome", ("A1", "A17", "F1")), ("rim_and_ring", ("A2", "A18", "A3")), ("cap", ("A4", "A5")), ("basket", ("A7", "A8")), ("filter", ("A6", "8", "9"))])
 
 
 def sound(s):
@@ -43,7 +43,7 @@ def printed():
         for r in json.load(open(os.path.join(OUT, p + ".json"))):
             rows[r["no"]] = r
     out = []
-    grp = {"A1": "Lid", "A2": "Lid", "A3": "Lid", "A4": "Lid", "A5": "Lid", "A6": "Filter", "A7": "Filter", "A8": "Filter", "A13": "Turning", "A16": "Turning"}
+    grp = {"A1": "Lid", "A2": "Lid", "A3": "Lid", "A17": "Lid", "A18": "Lid", "A4": "Lid", "A5": "Lid", "A6": "Filter", "A7": "Filter", "A8": "Filter", "A13": "Turning", "A16": "Turning"}
     for no in sorted(rows, key=lambda s: int(s[1:])):
         r = rows[no]
         s = sound(cq.Shape.importBrep(os.path.join(BREP, r["stl"][:-4] + ".brep")))
@@ -140,7 +140,7 @@ def bought():
         out.append(("20", "Board parts %d" % (i + 1), compound(ss), c, "Electronic component", 3.0, "Fan unit"))
     out.append(keep("Motor wires", shape=motor_wires()))
     out.append(keep("Motor wires", shape=cell_wires(), as_="Cell wires"))
-    out.append(("F1", "Pins of 1.75 filament, 12 long", K.pins(), (0.80, 0.84, 0.86, 1), "ABS filament", 1.04, "Lid"))
+    out.append(("F1", "Ten pins of 1.75 filament, 12 long", K.pins(), (0.80, 0.84, 0.86, 1), "ABS filament", 1.04, "Lid"))
     k = [i for i, q in enumerate(out) if q[1] == "Motor windings"][0]               # the real model's windings overlap its motor base a little
     b = [q[2] for q in out if q[1] == "Motor base"][0]
     out[k] = out[k][:2] + (out[k][2].cut(b),) + out[k][3:]
@@ -386,10 +386,11 @@ def move(which=()):
     seal = L.ids("9")
     s_soft = [(i, j) for i in seal for j in every]
     unit = [i for i in L.ids("Fan unit", "Turning", "A3")]
-    touch = [(i, j) for i in L.ids("A4") for j in L.ids("A1")]                       # the ribs lie on the glass: judged on the exact shapes, not on meshes
+    touch = [(i, j) for i in L.ids("A4") for j in L.ids("A1", "A17")]                       # the ribs lie on the glass: judged on the exact shapes, not on meshes
     cap = L.ids("A4", "A5")
     chim = L.ids("A5")[0]
-    dome, rim = L.ids("A1"), L.ids("A2")
+    dome, rim = L.ids("A1", "A17"), L.ids("A2", "A18")
+    assert len(dome) == 4 and len(rim) == 4, "four dome quarters and four rim quarters"
     on = lambda k: not which or k in which                                          # noqa: E731
     if on("basket"):
         up = 1.4

@@ -10,13 +10,15 @@
 
 ## 1. What to print
 
-16 files, 17 pieces: print the dome half twice and every other file once. In the package the files are in `1_Print_files`, and the dome half is named `A1_dome-half_PRINT-TWICE.stl` (in the repository: `proto/cad/r5_abs/out/stl/A1_dome-half.stl`).
+18 files, 22 pieces, cut to fit a Creality K1 (bed 220 x 220 mm): the dome is four quarters and the pan rim is four quarters. **Print A1, A17, A2 and A18 twice each** and every other file once. In the package the files are in `1_Print_files`, and those four have `_PRINT-TWICE` at the end of their names (in the repository: `proto/cad/r5_abs/out/stl/`, without that ending).
 Every file already lies the right way on the bed: **do not turn it**. Time and weight are PrusaSlicer estimates with the brim included; your printer will differ.
 
 | File | Print | How it lies on the bed | Walls | Infill | Brim | Time | Weight | Breakaway piece |
 |---|---|---|---|---|---|---|---|---|
-| A1 dome half | **2** | standing on its cut face, 140 high | 4 | 30 % | 8 mm, outside only | 9 h 28 each | 113 g each | thin curved sheet in the half-round hole |
-| A2 pan rim | 1 | upside down, flat top on the bed | 3 | 15 % | 8 mm, outside only | 10 h 00 | 131 g | none |
+| A1 dome quarter a | **2** | standing on its flat cut face, 140 high | 4 | 30 % | **15 mm**, outside only | 5 h 27 each | 61 g each | thin sheet under the edge of the hole; two fins on the hollow side |
+| A17 dome quarter b | **2** | as A1 | 4 | 30 % | **15 mm**, outside only | 5 h 26 each | 61 g each | as A1 |
+| A2 rim quarter with catch | **2** | upside down, flat top on the bed | 3 | 15 % | **none in the slicer**: it is in the file | 2 h 49 each | 34 g each | three thin strips round the part: its brim |
+| A18 rim quarter, plain | **2** | as A2 | 3 | 15 % | **none in the slicer**: it is in the file | 2 h 48 each | 34 g each | as A2 |
 | A3 spring ring | 1 | upside down | **8** | 30 % | none | 0 h 48 | 7 g | none |
 | A4 cap floor | 1 | upside down | 4 | 30 % | none | 3 h 30 | 45 g | none |
 | A5 cap chimney | 1 | upside down | 4 | 30 % | 5 mm, outside only | 1 h 40 | 18 g | two thin strips in the brim, in front of the two teeth |
@@ -32,12 +34,13 @@ Every file already lies the right way on the bed: **do not turn it**. Time and w
 | A15 USB cover | 1 | standing | 4 | 30 % | 5 mm | 4 min | 0.5 g | none |
 | A16 wheel ring (file: `wheel-shroud`) | 1 | flat | 4 | 30 % | none | 0 h 16 | 2 g | none |
 
-Together about 58 hours and 670 g.
+Together about 62 hours and 695 g. The largest piece on the bed is a rim quarter, 192 x 178 mm; the tallest is a dome quarter, 140 mm.
 
-![All 16 print files as they lie on the bed, with their sizes](parts_overview.png)
+![All 18 print files as they lie on the bed, with their sizes](parts_overview.png)
 
 **Taking the breakaway pieces out**
-- **A1:** push the middle of the sheet toward the hollow side, then back the other way. It breaks off in one piece.
+- **A1 and A17 (dome quarters):** cut the brim off along the cut face. Push the middle of the thin sheet under the hole's edge toward the hollow side, then back the other way; it should break off in one piece. Bend each of the two fins to and fro until its four small necks break, then scrape the eight marks flush with a knife. On A1 only, a short strap stands over the wall beside the upright cut face: it must spring. If it sticks to the wall, slide a blade under it.
+- **A2 and A18 (rim quarters):** the three thin strips are the brim, one layer thick and printed as one piece with the part. Cut them off with a knife: along the outer round edge, along the inner round edge, one straight cut along the end with the two sockets, and one straight cut across the tips of each pair of prongs. Cut, do not tear.
 - **A11:** push the round piece out from the neck side, with a thin rod through the wire hole.
 - **A13:** hold the wheel in your hand as it was printed, blade feet up. Push a rod or hex key of 2 to 2.5 mm down through each of the three round holes in turn, not through the slot in the middle; the grid falls out below. Do this **before** you glue A16 on.
 - **A5:** the two strips are one layer thick and lie in the brim. Cut them off flush together with the brim (step 17).
@@ -50,15 +53,17 @@ Together about 58 hours and 670 g.
 | Wall generator | **Arachne**, for all parts. With "Classic" a few tiny hidden spots are left out, and the USB cover can rub at the two lower corners of its opening |
 | Top and bottom | 5 layers each |
 | Infill pattern | gyroid |
-| Supports | **OFF for every part.** The slicer may advise supports for A1, A5, A11 and A13. Ignore it: what is needed is already in the files |
-| Bed size | 350 x 350 mm. A2 is 327 mm across; at 100.6 % and with its brim about 345 mm: put it exactly in the middle |
-| Skirt | **off (0 loops).** With a skirt A2 does not fit a 350 mm bed |
-| Heat | nozzle about 245 °C (follow your filament), bed 100 to 110 °C, closed warm printer without draught |
+| Supports | **OFF for every part.** The slicer may advise supports for A1, A17, A5, A11 and A13. Ignore it: what is needed is already in the files |
+| Printer | Creality K1, bed 220 x 220 mm, 250 high. Every piece fits with its brim, also at 100.6 %: a rim quarter is then 193 x 179 mm, a dome quarter with its brim 126 x 179 mm and 141 high. Put each piece in the middle of the bed, one piece at a time for the eight quarters |
+| Brim | as in the table of section 1. **A2 and A18: switch the slicer's brim off** (brim type "no brim", not "auto"). Their brim is drawn into the file; a slicer's brim would fill the groove the dome turns in. **A1 and A17: 15 mm**, because a dome quarter stands on a narrow face and leans |
+| Skirt | off (0 loops) |
+| Minimum layer time | **A1 and A17: 10 to 12 seconds, with "slow down for short layers" on.** Their last 4 mm are very small layers and should otherwise come out soft |
+| Heat | nozzle about 245 °C (follow your filament), bed 100 °C (the K1's highest), lid on and door closed, no draught. Let the printer warm up for ten minutes before a dome quarter |
 | Holding on the bed | ABS slurry or glue stick; let the bed cool before you take a part off |
 | Shrinkage | ABS shrinks by 0.5 to 0.8 %. Start with 100.6 % in all three directions, measure your first part and correct it. Use the same value for every part |
 | "Elephant foot" correction | 0.15 to 0.2 mm |
 | Fan | off, or very low |
-| Speed | the times in section 1 are for walls 50, outer wall 30, infill 80 and solid layers 60 mm/s. Slower settings take longer |
+| Speed | the times in section 1 are for walls 50, outer wall 30, infill 80 and solid layers 60 mm/s. The K1's standard profiles are much faster and the times will then be shorter; for parts that must fit, a slow outer wall should give truer sizes |
 
 Print in a room with moving air; ABS smells and gives off fumes. Cut brims off with a sharp knife.
 
@@ -67,6 +72,8 @@ Print in a room with moving air; ABS smells and gives off fumes. Cut brims off w
 - The straight middle wall of A6 must be 3.0 mm thick. If it is over 3.2, your lines come out too wide: lower the flow a little, or parts will jam. The size of A14 alone does not show this.
 
 Print A15 together with A14 or A16, so that each of its tiny layers has time to cool.
+
+**Then print one A2 and one A18 and try one joint dry** (step 16 shows how) before you print the other six quarters. The keys must go into the sockets with a light press of the thumbs and hold. If they need force, your lines are too wide: lower the flow a little. If they fall in and rattle, the lines are too thin; the glue will still hold them.
 
 **Try the USB cover as soon as A12 is printed** (step 8 shows how; the end of A15 that lay on the bed points **up**). It must slide by hand, click twice and stop. If it is stiff, reduce the flow or the horizontal expansion by 0.05 mm and print the small A15 again (4 minutes). Do not force it. If it does not click at all although it is the right way up, your lines are too thin.
 
@@ -78,9 +85,9 @@ Color: any. For the dome a clear ABS gives a cloudy, see-through look, not glass
 - Motor (2004 size, 26 mm across), circuit board, two flat battery cells, 1 mm **soft** foam pad (56 x 69 mm), 1.5 mm soft heat pad (10 x 8 mm), thin silicone wire (22 AWG) to make battery leads longer, insulating tape.
 - Silicone tube 3 mm outside and 2 mm inside, 254 mm long. Silicone tube 4 mm outside and 3 mm inside, 448 mm long.
 - Filter cloth and carbon sheet, to be folded into two half-round packs (step 18).
-- Thin ABS cement, and a little thick glue made of ABS scraps dissolved in acetone. Neutral-cure silicone.
+- Thin ABS cement, and a little thick glue made of ABS scraps dissolved in acetone until it is like honey. Neutral-cure silicone. Paper tape (masking tape).
 - Voltmeter, soldering iron and solder, side cutter, tweezers, safety glasses, small Phillips and slotted screwdrivers, a 2 to 2.5 mm hex key or rod, small file, fine sandpaper, scissors, sharp knife, hot-glue gun with clear glue, a USB-C cable whose plug body is at most 12.5 mm wide and 7 mm high.
-- Four 12 mm pieces cut from your own 1.75 mm filament.
+- Ten 12 mm pieces cut from your own 1.75 mm filament (the pins of the dome).
 
 ## 4. Building it
 
@@ -125,8 +132,26 @@ Color: any. For the dome a clear ABS gives a cloudy, see-through look, not glass
 
 ### Dome and rim
 
-15. Break the sheets out of both A1 halves. Put the four filament pieces into the holes of one half and press the halves together dry. Let the thin ABS cement run into the seam from the inside, bit by bit along both arms, and hold for a minute. The cement is needed: the filament only lines them up. Let it dry overnight.
-16. Lay A2 on the table, flat top up. Set the dome into its four openings, press lightly and turn the **dome** counter-clockwise until it clicks (about 30 mm at the edge).
+15. **Dome: four quarters, two of each kind.** Take the breakaway pieces off all four (section 1). Each quarter has two flat cut faces: the wide one it stood on in print, and a narrower one that stood upright.
+
+    a. **Pins.** Cut ten pieces of 1.75 mm filament, 12 mm long. Try one in every pin hole before any glue: each quarter has two holes in the face it stood on, one hole in the upright face, and two small slanted tubes on the hollow side. A pin must go in with the fingers. Only if one does not, turn a 2 mm drill through that hole by hand.
+
+    b. **Two halves.** A half is **one A1 and one A17**, joined on the faces they stood on. Push two pins half way into the two holes of one face. Spread glue thinly on the whole face. Push the other quarter on until the faces touch.
+
+    c. **Lock the half.** Look into the hollow side: beside the seam are two pairs of small slanted tubes, each pair in line across the seam. Lay a pin against the wall at the open end of each pair and push it in with a fingertip or the flat of a blade until it is level with the tube's end. Stop there; it can go 3 mm too deep. The half should now not come apart. Press the seam shut, feel with a fingernail that the outside is flush, and put two strips of tape across it on the outside.
+
+    d. **Two halves into one dome.** Push one pin half way into the hole near the hole's edge, on each side. Spread glue thinly on both faces. **Hold one half in each hand**, faces parallel, and push them together. (A half cannot lie flat on the table: it stands on its two lugs and leans.) On each side a strap of A1 rides up over A17: push until **both straps click**. If one does not, lift its end a little with a fingernail and push again.
+
+    e. **Tape it shut.** The straps only catch; they do not pull the seam tight. Press the seam fully shut, feel that the outside is flush, and tape across it in three places on each side of the hole. Wipe off any glue on the lowest 10 mm at the foot (the foot turns in the rim) and inside along the ring 80 mm from the middle (the cap slides there). Let it set overnight, standing on its foot.
+16. **Pan rim: four quarters, two of each kind.** A2 has a small spring arm with a slot behind it; A18 has none. Cut the strips off all four (section 1).
+
+    a. Lay one A2 on a flat table, **flat top down**. The kinds must alternate round the ring: A2, A18, A2, A18. Two of the same kind side by side would put the openings for the dome in the wrong places.
+
+    b. Hold the next quarter over its place and press its two keys **straight down** into the two sockets of its neighbour until its top lies on the table. It should go with a light press of the thumbs. The last quarter goes down into both neighbours at once. **No glue yet.**
+
+    c. Turn the ring over without bending it, flat top up. Set the finished dome into its four openings (it fits in two positions, half a turn apart), press it down firmly once all round, and turn the **dome** counter-clockwise until it stops and clicks (about 30 mm at the edge). Turn it open and shut once more: it must turn and click. The dome's foot now holds the four quarters at their right size.
+
+    d. Turn rim and dome over together and stand them on the dome's top, on a towel. You see the stepped side of the rim. At each of the four joints put a small drop of **thick** glue on each of the two keys. **No glue in the narrow groove between the two keys**: the dome's foot turns in it, and thin glue would creep along the joint and glue the dome in. After two minutes and again after five, turn the dome a little way open and back to be sure it is free. Leave the dome locked in until the glue has set.
 
 ### Cap, filter, basket
 
@@ -134,7 +159,7 @@ Color: any. For the dome a clear ABS gives a cloudy, see-through look, not glass
 18. **Filter packs, two alike:** cut two strips of filter cloth 134 x 250 mm and two of carbon sheet 134 x 215 mm. Lay the carbon on the cloth and fold both together like a fan, folds 9.7 mm high and parallel to the 134 mm side: about 8 folds, 8 mm apart. (Cloth alone: 11 folds, 6 mm apart.) The pack is 65 mm deep; trim what is left over. Cut it to a half circle of 67 mm radius, straight side parallel to the folds.
     Glue both packs into **A6** at their edge with silicone, cloth down, carbon up. Glue the 448 mm silicone tube as a closed ring, ends butted, onto the upper face of A6's flange (the carbon side, which faces the cap), along its outer edge. Not under the flange and not on its rim: the screen lies under it.
 19. Brush loose threads out of the slots of **A8**. Click the screen **A7** into the basket.
-20. Stand the fan unit **upside down** on a roll of tape or a wide mug, so that it rests on the edge of its flat top and the button in the middle stays free. Lay the dome with its rim over it, also upside down, and turn it until the seam lies in line with the USB cover. The dome rests on the spring ring; steady it with one hand while you work. You now look into the lid from the pan side: steps 21 and 22 give the turning directions for this view.
+20. Stand the fan unit **upside down** on a roll of tape or a wide mug, so that it rests on the edge of its flat top and the button in the middle stays free. Lay the dome with its rim over it, also upside down, and turn it until the seam with the small slanted tubes lies in line with the USB cover; the seam with the two straps then lies across. The dome rests on the spring ring; steady it with one hand while you work. You now look into the lid from the pan side: steps 21 and 22 give the turning directions for this view.
 21. **Cap on:** press both hooks inward and lower the cap over the tube. Turn it until its three lugs drop into the three openings inside the tube (one position only). Push the cap toward the table and turn it **clockwise** as you see it, by 20 degrees, to the stop. Let the hooks go: both catches click. From the moment the cap lies on the tube it holds the dome; hold the fan unit by its drum with your other hand, not by the top plate.
 22. **Filter and basket on:** lay the filter into the basket and put both on together. Turn until the filter's middle wall slides in between the two pairs of ribs under the cap; from then on the filter stays still.
     Push the basket toward the table and turn only the basket, clockwise as you see it, by 15 degrees. Let go: the filter's seal pushes it back 1 mm and it is locked. If it does not move back, pull it lightly toward you.
@@ -163,7 +188,10 @@ Color: any. For the dome a clear ABS gives a cloudy, see-through look, not glass
 
 - Clicks, button feel and wheel balance show only on the real parts.
 - The USB cover is the tightest fit. If it sticks, rub its two side tongues and its side edges on fine sandpaper. How hard it clicks depends much on your printer's line width.
-- The seam of the dome stays visible as a thin line, in line with the USB port.
+- The dome's two seams stay visible as a thin cross, one in line with the USB port and one across. The rim shows four fine lines and the outlines of its keys.
+- A dome quarter is the riskiest print of the set: 140 mm tall on a narrow face, and it leans. It relies on its 15 mm brim, a clean bed at 100 °C and the two fins. If one comes loose, use glue stick and a 20 mm brim; that still fits the bed.
+- The rim's joints hold by a light press and by glue. How tight the press is depends on your printer's line width; that is why one joint is tried first and why the rim is glued with the dome locked in.
+- Two dome quarters can stand up to 0.25 mm out of line at a seam before they are taped. Feel for it and press them flush; the cap slides across these seams.
 - The spring ring will lose part of its push over months.
 - The air path is a little narrower than in the real lid at the fresh-air ring (about 6 % less by calculation). Airflow was not simulated for this version.
 - The head is not splash-tight. Do not rinse it.

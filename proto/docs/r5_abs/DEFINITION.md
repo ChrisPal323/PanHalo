@@ -62,8 +62,9 @@ An owner of parts may merge two parts or change a print position if that is bett
 Nobody edits `cad/r5`, `docs/r5` or `cad/p1`.
 
 ## 6. As built (state of the delivered files; where this differs from sections 2 to 4, this section counts)
-- **16 files, 17 pieces.** The wheel's shroud is its own part **A16**, glued onto the eleven blade feet of A13.
-- **A1:** the two halves meet on flat cut faces, lined up by four pieces of 1.75 filament and joined with thin ABS cement (no tongue and groove). Brim 8, outside only.
+- **18 files, 22 pieces, cut for a Creality K1 (bed 220 x 220 x 250).** The wheel's shroud is its own part **A16**, glued onto the eleven blade feet of A13. No piece with its brim is larger than 192 x 178; `common.py` fails any part over 210 x 210 or 250 high.
+- **Dome: four quarters, A1 twice and A17 twice**, standing on a flat cut face in print, slicer brim 15, two breakaway fins tied on by small necks. The faces that lay on the bed (seam A, in line with the USB port) are lined up by two straight pieces of 1.75 filament a side and locked by two slanted ones. The faces that stood upright (seam B, across) have one straight pin a side and a printed strap that clicks into a pocket (0.6 of room). Ten pins, holes 2.1. Glue on both seams; tape holds them shut while it sets.
+- **Pan rim: four quarters, A2 twice (with catch arm) and A18 twice (plain)**, cut at 0, 90, 180 and 270 degrees, printed flat top down. Each joint is two fork keys pressed straight down into two sockets (hooks 0.2 larger than the socket: a light press fit; a tongue between the prongs stops them letting go). Their brim is three one-layer strips drawn into the file; slicer brim 0, because a slicer's brim would fill the groove the dome's foot turns in. Glued at the keys only, with the dome locked in as the gauge.
 - **A3:** each of the three feet ends in two prongs with an open slot for the fin of A9.
 - **A5:** two strips one layer thick close the first layer in front of the tooth windows; they come off with the brim.
 - **A13:** shaft and both wheel screws sit in one slot 7.3 x 2.3.

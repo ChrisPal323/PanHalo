@@ -1,7 +1,7 @@
 """R5 printed in ABS: what every package shares (definition: ../../docs/r5_abs/DEFINITION.md). Lead's file.
 
     from common import *                       # R5 sizes, cq helpers, the R5 model as R5, Part, run
-    def parts(): return [Part("A2", "pan-rim", 1, body, [("x", 180)], ...)]
+    def parts(): return [Part("A18", "rim-quarter-plain", 2, body, [("x", 180)], ..., all=both)]
     if __name__ == "__main__": sys.exit(run("lid", parts(), sys.argv[1:]))      # optional part numbers: only those
 
 run() moves each part to its print position (turns, then lowest point to z 0, centred), writes out/stl, out/brep (assembled
@@ -27,13 +27,15 @@ from fdm import printcheck, slicecheck, supcheck  # noqa: E402
 OUT = os.path.join(HERE, "out")
 REAL = os.environ.get("R5_REAL", "/tmp/claude-0/s/560774067880/scratchpad/r5q")     # folder written by cad/r5/model.py: bNN.brep, parts.pkl
 WALLS, INFILL = 4, 30
+BED, BED_USE, BED_H = 220.0, 210.0, 250.0     # the owner's Creality K1: bed, the part with its brim must stay inside BED_USE, height
+slicecheck.BASE.update(bed_shape="0x0,%gx0,%gx%g,0x%g" % (BED, BED, BED, BED), max_print_height="%g" % BED_H)
 slicecheck.BASE.update(perimeters=str(WALLS), filament_type="ABS", filament_density="1.04", temperature="245", first_layer_temperature="245",
                        bed_temperature="100", first_layer_bed_temperature="100", fan_always_on="0", cooling="0")
 
 
 @dataclass
 class Part:
-    no: str                         # A1 to A15
+    no: str                         # A1 to A18
     name: str                       # short, with hyphens
     qty: int
     body: object                    # one piece in its assembled place (home, closed), without supports
@@ -82,15 +84,19 @@ def run(package, plist, only=()):
         stl = os.path.join(OUT, "stl", p.key + ".stl")
         (cq.Compound.makeCompound([b] + sup) if sup else b).exportStl(stl, 0.01, 0.1)
         (p.all if p.all is not None else p.body).exportBrep(os.path.join(OUT, "brep", p.key + ".brep"))
-        pc = printcheck.check(stl, h=0.2, bed=350.0, png=None, quiet=True)
+        pc = printcheck.check(stl, h=0.2, bed=BED, png=None, quiet=True)
+        brim = float(p.settings.get("brim", 0))
+        on_bed = [q + 2 * brim for q in pc["size"][:2]]
+        if max(on_bed) > BED_USE or pc["size"][2] > BED_H:
+            f.append("too large for the bed: %.1f x %.1f with its brim of %g (at most %g x %g), %.1f high (at most %g)" % (on_bed[0], on_bed[1], brim, BED_USE, BED_USE, pc["size"][2], BED_H))
         f += ["printcheck: " + x for x in pc["faults"]]
-        slicecheck.BASE["perimeters"] = str(p.settings.get("walls", WALLS))
+        slicecheck.BASE.update(perimeters=str(p.settings.get("walls", WALLS)), brim_width="%g" % brim, brim_type="outer_only")      # minutes and grams with the part's brim, as out/print_times.json
         sc = slicecheck.check(stl, layer=0.2, infill=int(p.settings.get("infill", INFILL)), quiet=True)
         f += ["slicecheck: " + x for x in sc.get("faults", []) if not (sup and x.startswith("the slicer would add"))]
         bb = b.BoundingBox()
         r = dict(no=p.no, name=p.name, qty=p.qty, stl=p.key + ".stl", size=[round(q, 1) for q in (bb.xlen, bb.ylen, bb.zlen)], cm3=round(p.body.Volume() / 1000, 2), supports=len(sup),
                  remove=p.remove, note=p.note, settings=p.settings, colour=list(p.colour), minutes=sc.get("minutes"), grams=sc.get("filament_g"), bed_mm2=pc.get("first_layer_mm2"),
-                 worst_bridge=pc.get("worst_bridge"), worst_ledge=pc.get("worst_ledge"), faults=f)
+                 worst_bridge=pc.get("worst_bridge"), worst_ledge=pc.get("worst_ledge"), file_size=[round(float(q), 1) for q in pc["size"]], on_bed=[round(q, 1) for q in on_bed], faults=f)
         old[p.no] = r
         bad += bool(f)
         print("%-4s %-22s x%d %s  %.1f cm3  %s min  %s g  bed %s mm2  %s" % (p.no, p.name, p.qty, r["size"], r["cm3"], r["minutes"], r["grams"], r["bed_mm2"], "OK" if not f else "FAULTS"), flush=True)
