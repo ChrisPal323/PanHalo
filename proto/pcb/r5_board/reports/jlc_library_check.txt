@@ -1,33 +1,31 @@
-PASS  C15850     C11 ... C13    needs +0 (fit 0.05, next best 1.38), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C59461     C12            needs +0 (fit 0.07, next best 1.04), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C15849     C15 ... C4     needs +0 (fit 0.07, next best 1.04), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C307331    C16 ... C23    needs +0 (fit 0.06, next best 0.64), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C307339    C6 ... C22     needs +0 (fit 0.06, next best 0.64), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C19666     C7             needs +0 (fit 0.07, next best 1.04), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C12891     C9 ... C8      needs +0 (fit 0.12, next best 2.17), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C123790    D1             needs +0 (fit 0.20, next best 2.20), field 0; library origin at (-0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
+PASS  C307331    C1 ... C23     needs +0 (fit 0.06, next best 0.64), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 0.84, board 0.96
+PASS  C59461     C12            needs +0 (fit 0.07, next best 1.04), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 1.40, board 1.55
+PASS  C12891     C3 ... C26     needs +0 (fit 0.12, next best 2.17), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 3.19, board 2.95
+PASS  C15849     C4 ... C21     needs +0 (fit 0.07, next best 1.04), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 1.40, board 1.55
+PASS  C15850     C5 ... C24     needs +0 (fit 0.05, next best 1.38), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 2.00, board 1.90
+PASS  C307339    C6 ... C22     needs +0 (fit 0.06, next best 0.64), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 0.84, board 0.96
+PASS  C19666     C7             needs +0 (fit 0.07, next best 1.04), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 1.40, board 1.55
+PASS  C123790    D1             needs +0 (fit 0.20, next best 2.20), field 0; library origin at (-0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 3.30, board 2.90
+PASS  C965810    D11 ... D46    needs +0 (fit 0.01, next best 1.12), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 1.60, board 1.58
 PASS  C37704     D2             needs +180 (fit 0.28, next best 1.83), field 180; library origin at (0.10, -0.00) in the footprint; file is 0.10 away, angle off by 0
-PASS  C965810    D33 ... D40    needs +0 (fit 0.01, next best 1.12), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C14165     F1             needs +0 (fit 0.05, next best 2.01), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
+PASS  C14165     F1             needs +0 (fit 0.05, next best 2.01), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 2.89, board 2.80
 PASS  C2906289   J1             needs +0 (fit 0.00, next best 1.62), field 0; library origin at (-0.00, 4.71) in the footprint; file is 0.00 away, angle off by 0
-PASS  C435392    L1             needs +0 (fit 0.09, next best 1.59), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C5832372   L2             needs +0 (fit 0.17, next best 1.30), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C167761    L3             needs +180 (fit 0.20, next best 1.77), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
+PASS  C435392    L1             needs +0 (fit 0.09, next best 1.59), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 2.34, board 2.15
+PASS  C5832372   L2             needs +0 (fit 0.17, next best 1.30), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 2.00, board 1.65
+PASS  C167838    L3             needs +0 (fit 0.00, next best 2.12), field 0; library origin at (-0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 3.00, board 3.00
 PASS  C15127     Q1             needs +180 (fit 0.20, next best 1.78), field 180; library origin at (0.07, 0.00) in the footprint; file is 0.07 away, angle off by 0
-PASS  C20917     Q7 ... Q8      needs +180 (fit 0.06, next best 1.70), field 180; library origin at (0.02, -0.00) in the footprint; file is 0.02 away, angle off by 0
-PASS  C17901     R10            needs +0 (fit 0.02, next best 2.08), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C11702     R11            needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C22984     R13            needs +0 (fit 0.07, next best 1.12), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C25900     R17 ... R18    needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C25741     R20 ... R7     needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C25744     R23 ... R15    needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C25104     R3 ... R9      needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C4109      R4             needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C25905     R5 ... R12     needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C25879     R62 ... R49    needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0.0001695
-PASS  C25764     R8             needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C77131     RT1            needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
-PASS  C77130     RT2            needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
+PASS  C20917     Q2 ... Q8      needs +180 (fit 0.06, next best 1.70), field 180; library origin at (0.02, -0.00) in the footprint; file is 0.02 away, angle off by 0
+PASS  C25744     R1 ... R29     needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 0.87, board 1.02
+PASS  C17901     R10            needs +0 (fit 0.02, next best 2.08), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 2.96, board 2.92
+PASS  C11702     R11 ... R30    needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 0.87, board 1.02
+PASS  C22984     R13            needs +0 (fit 0.07, next best 1.12), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 1.51, board 1.65
+PASS  C25741     R14 ... R25    needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 0.87, board 1.02
+PASS  C25104     R2 ... R9      needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 0.87, board 1.02
+PASS  C25879     R28 ... R66    needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 0.87, board 1.02
+PASS  C4109      R4             needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 0.87, board 1.02
+PASS  C25905     R5 ... R18     needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 0.87, board 1.02
+PASS  C77131     RT1            needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 0.87, board 1.02
+PASS  C77130     RT2            needs +0 (fit 0.08, next best 0.67), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0; pad pitch library 0.87, board 1.02
 PASS  C318884    SW1            needs +0 (fit 0.03, next best 2.63), field 0; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
 PASS  C116509    U1             needs +180 (fit 0.21, next best 2.08), field 180; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
 PASS  C7519      U2             needs +270 (fit 0.01, next best 1.95), field 270; library origin at (0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
@@ -35,4 +33,4 @@ PASS  C2761614   U3             needs +270 (fit 0.04, next best 2.99), field 270
 PASS  C40256     U4             needs +0 (fit 0.00, next best 1.47), field 0; library origin at (-0.00, 0.00) in the footprint; file is 0.00 away, angle off by 0
 PASS  C41349510  U5             needs +0 (fit 0.00, next best 8.69), field 0; library origin at (0.00, -2.70) in the footprint; file is 0.00 away, angle off by 0
 PASS  C3681167   U6             needs +270 (fit 0.00, next best 4.50), field 270; library origin at (-0.00, -0.00) in the footprint; file is 0.00 away, angle off by 0
-151 parts, 37 part numbers, 0 faults
+152 parts, 35 part numbers, 0 faults

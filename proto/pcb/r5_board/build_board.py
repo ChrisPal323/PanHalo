@@ -43,7 +43,7 @@ def outline(bb):
 
 
 def build_place():
-    bb = BoardBuilder(PCB, NAME + ".kicad_sch", title="PanHalo R5 board 20", rev="3", date="2026-12-31", company="PanHalo", thickness=1.0, layers=4)
+    bb = BoardBuilder(PCB, NAME + ".kicad_sch", title="PanHalo R5 board 20", rev="4", date="2027-01-02", company="PanHalo", thickness=1.0, layers=4)
     bb.load_netlist(os.path.join(HERE, NAME + ".net"), extra_fields=("LCSC", "MPN", "Manufacturer", "JLC_Tier", "LCSC_Status", "JLC_Rotation", "JLC_Offset"))
     miss = set(bb.fps) ^ set(PL.P)
     if miss:

@@ -75,7 +75,7 @@ with open(os.path.join(HERE, "BOM_draft.csv"), "w", newline="") as fh:
             bad.append(f"{refs[0]} {k[0]}: {h:.2f} tall, limit {LIMIT}")
 real = [(k, v) for k, v in groups.items() if k[6] != "no"]
 out = [f"placed parts: {sum(len(v[0]) for k, v in real)}, different part numbers: {len({k[2] for k, v in real})} "
-       f"({len({k[2] for k, v in real if k[5] == 'extended'})} extended)",
+       f"({len({k[2] for k, v in real if 'extended' in k[5]})} extended at JLC, {len({k[2] for k, v in real if k[5] == 'preferred extended'})} of them \"preferred\")",
        "tallest: " + ", ".join(f"{v[0][0]} {k[0]} {v[1]:.2f}" for k, v in sorted(real, key=lambda kv: -(kv[1][1] or 0))[:6]),
        f"problems: {len(bad) or 'none'}"] + bad
 print("\n".join(out))

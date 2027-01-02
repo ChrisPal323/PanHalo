@@ -81,8 +81,10 @@ edge = []
 for ref, pads, cy in items:
     d = min(p.distance(rim) if board.contains(p) else -1 for _, p in pads)
     edge.append((d, ref))
-    if d < 0.299:
-        bad.append(f"{ref}: copper {d:.3f} from the board edge (0.30 needed)")
+    # revision 4: the socket's 16 signal lands stand at the maker's place, 0.20 from the end of the notch (JLC's limit); all else keeps 0.30
+    need = {n: (0.30 if ref != "J1" or n == "S1" else 0.20) for n, _ in pads}
+    if any((p.distance(rim) if board.contains(p) else -1) < need[n] - 0.001 for n, p in pads):
+        bad.append(f"{ref}: copper {d:.3f} from the board edge ({min(need.values()):.2f} needed)")
 near = []
 for i in range(len(items)):
     for j in range(i + 1, len(items)):

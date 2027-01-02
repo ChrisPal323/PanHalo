@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Board 20: checks of the finished board file that DRC does not make.   kpython check_layout.py [board.kicad_pcb]
-Each line stands for one fault that a review of revision 2 found. Writes reports/layout_check.txt."""
+The first 15 lines each stand for one fault that a review of revision 2 found. The lines H1 to H9 stand for the changes of
+revision 4 (STATUS.md section 2), each measured on the board file. Writes reports/layout_check.txt (and pin1.txt), but only
+when it checks the project's own board file, not a scratch copy."""
 import math
 import os
 import sys
@@ -13,6 +15,7 @@ import build_board as BB
 import routing as R
 
 F, B, I1, I2 = R.F, R.B, R.I1, R.I2
+OWN = len(sys.argv) < 2 or os.path.abspath(sys.argv[1]) == os.path.abspath(BB.PCB)
 b = pcbnew.LoadBoard(sys.argv[1] if len(sys.argv) > 1 else BB.PCB)
 name = lambda n: n.lstrip("/")
 out, bad = [], 0
@@ -123,9 +126,150 @@ for i in range(11, 47):
     k1, k2 = xy(f"D{i}", "1"), xy(f"D{i}", "2")
     ccw += k2[0] * k1[1] - k2[1] * k1[0] > 0
 ok("all 36 LEDs point the same way round the ring", ccw == 36, f"cathode (pin 1) at the counter-clockwise end in {ccw} of 36, seen from above")
-open(os.path.join(BB.HERE, "reports", "pin1.txt"), "w").write("\n".join(rows) + "\n")
+if OWN:
+    open(os.path.join(BB.HERE, "reports", "pin1.txt"), "w").write("\n".join(rows) + "\n")
 print("\n".join(rows))
+
+# ------------------------------------------------------------------ revision 4: one line for each change H1 to H9
+LAYERS = ((F, "top"), (I1, "layer 2"), (I2, "layer 3"), (B, "bottom"))
+fpr = {fp.GetReference(): fp for fp in b.GetFootprints()}
+val = lambda r: fpr[r].GetValue() if r in fpr else None
+fld = lambda r, k: (fpr[r].GetFieldByName(k).GetText() if r in fpr and fpr[r].GetFieldByName(k) else "")
+nets = lambda r: sorted(m for a, _, m, _ in pads if a == r)
+onnet = lambda net: sorted(f"{a}.{n}" for a, n, m, _ in pads if m == net)
+lcsc = {fld(r, "LCSC") for r in fpr} - {""}
+is_open = lambda m: m == "" or m.startswith("unconnected-")
+
+
+def rings(layer, skip):
+    """edges of the filled copper of every pour on this layer that is not on net skip"""
+    g = []
+    for z in b.Zones():
+        if z.GetIsRuleArea() or not z.IsOnLayer(layer) or name(z.GetNetname()) == skip:
+            continue
+        s = z.GetFilledPolysList(layer)
+        for i in range(s.OutlineCount()):
+            for o in [s.Outline(i)] + [s.Hole(i, k) for k in range(s.HoleCount(i))]:
+                q = [BB.BF(o.CPoint(k)) for k in range(o.PointCount())]
+                g.append((f"pour {name(z.GetNetname())}", LineString(q + q[:1])))
+    return g
+
+
+def others(layer, skip, near=None, reach=3.0):
+    """[(what, shape)]: copper of every net but skip on this layer: pours, tracks, vias, lands"""
+    g = rings(layer, skip)
+    g += [(f"track {name(t.GetNetname())}", line(t)) for t in tr if t.GetLayer() == layer and name(t.GetNetname()) != skip]
+    g += [(f"via {name(v.GetNetname())}", Point(BB.BF(v.GetPosition())).buffer(mm(v.GetWidth(layer)) / 2)) for v in vias if name(v.GetNetname()) != skip]
+    for a, n, m, q in pads:
+        if q.IsOnLayer(layer) and (m != skip or is_open(m)):
+            s = R.pad_poly(q, layer)
+            if s is not None:
+                g.append((f"land {a}.{n}", s))
+    return [(w, s) for w, s in g if near is None or s.distance(near) < reach]
+
+
+# H1 USB-present divider
+ok("H1 USB-present divider R7 5.1 k, R8 10 k; the 200 k number is gone",
+   val("R7") == "5.1k" and fld("R7", "LCSC") == "C25905" and nets("R7") == ["VBUS", "VBUS_SNS"] and val("R8") == "10k" and fld("R8", "LCSC") == "C25744"
+   and nets("R8") == ["GND", "VBUS_SNS"] and "C25764" not in lcsc and onnet("VBUS_SNS") == ["R7.2", "R8.1", "U5.19"],
+   f"R7 {val('R7')} {fld('R7', 'LCSC')} {'-'.join(nets('R7'))}; R8 {val('R8')} {fld('R8', 'LCSC')} {'-'.join(nets('R8'))}; net VBUS_SNS: {' '.join(onnet('VBUS_SNS'))}; C25764 on the board: {'C25764' in lcsc}")
+
+# H2 U2 pin 5 open
+p5 = [(m, q) for a, n, m, q in pads if a == "U2" and n == "5"]
+g5 = R.pad_poly(p5[0][1], F)
+vb = min([(s.distance(g5), w) for w, s in others(F, "#none", g5) if w.split()[-1] == "VBUS"] +
+         [(R.pad_poly(q, F).distance(g5), f"land {a}.{n}") for a, n, m, q in pads if m == "VBUS" and q.IsOnLayer(F)])
+touch = [w for w, s in others(F, "#none", g5) if s.distance(g5) < 0.127 and w != "land U2.5"]
+u2 = {n: m for a, n, m, _ in pads if a == "U2"}
+ok("H2 U2 pin 5 open, off the USB rail; data lines and ground still on U2",
+   len(p5) == 1 and is_open(p5[0][0]) and not touch and vb[0] >= 0.2 and "U2.5" not in onnet("VBUS")
+   and (u2["1"], u2["6"], u2["3"], u2["4"], u2["2"]) == ("USB_DN", "USB_DN", "USB_DP", "USB_DP", "GND"),
+   f"net of pin 5: '{p5[0][0] or 'none'}'; copper touching its land: {touch or 'none'}; nearest VBUS copper {vb[0]:.2f} ({vb[1]}); pins 1,6 {u2['1']}, 3,4 {u2['3']}, 2 {u2['2']}")
+
+# H3 cell pads: other nets' copper at least 0.50 away on all four layers
+worst, per, lc = (9, "", ""), [], []
+for a, n, m, q in pads:
+    if a != "BT1":
+        continue
+    lc.append(mm(q.GetLocalClearance()) if q.GetLocalClearance() is not None else 0.0)
+    for l, ln in LAYERS:
+        s = R.pad_poly(q, l)
+        c, r = Point(BB.BF(q.GetPosition())), mm(q.GetSize(l).x) / 2          # the pad is a circle: measure from its centre, exactly
+        d = min((o.distance(c) - r, w) for w, o in others(l, m, s))
+        per.append(f"{'- MID +'.split()[int(n) - 1]} {ln} {d[0]:.3f}")
+        worst = min(worst, (d[0], f"{d[1]} to the {'minus middle plus'.split()[int(n) - 1]} pad", ln))
+ok("H3 cell pads: other nets' copper at least 0.50 away on all four layers", worst[0] >= 0.5 and lc == [0.5] * 3,
+   f"least {worst[0]:.3f} ({worst[1]}, {worst[2]}); pad clearance in the footprint {sorted(set(lc))}; " + ", ".join(per))
+
+# H4 socket lands at the maker's place; 0.20 to the notch for them, 0.30 for all other copper
+edge = [d for d in b.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts]
+eo = edge[0].GetPolyShape().Outline(0)
+ep = [BB.BF(eo.CPoint(k)) for k in range(eo.PointCount())]
+rim = LineString(ep + ep[:1])
+j1 = fpr["J1"]
+mouth = BB.BF(j1.GetPosition())
+sig = [(n, R.pad_poly(q, F)) for a, n, m, q in pads if a == "J1" and n != "S1"]
+peg = lambda y: mouth[1] - 2.10 - y                     # distance behind the front pegs, which are 2.10 behind the mouth
+y0, y1 = peg(max(s.bounds[3] for _, s in sig)), peg(min(s.bounds[1] for _, s in sig))
+land_edge = min(s.distance(rim) for _, s in sig)
+floor = [rim.intersection(LineString([(x, 38.0), (x, 41.0)])).y for x in (-3.7, 0.0, 3.7)]      # the straight end of the notch, between its corner reliefs
+wall = [abs(rim.intersection(LineString([(s * 3.0, 41.5), (s * 6.0, 41.5)])).x) for s in (-1, 1)]    # its two side walls
+slots = sorted(BB.BF(q.GetPosition()) for a, n, m, q in pads if a == "J1" and n == "S1")
+rest = (9, "")
+for l, ln in LAYERS:
+    for w, s in others(l, "#none"):
+        if not (l == F and w.startswith("land J1.") and not w.endswith(".S1")):
+            d = s.distance(rim)
+            if d < rest[0]:
+                rest = (d, f"{w}, {ln}")
+ok("H4 socket lands at the maker's place, 0.20 from the notch; every other copper 0.30 from the edge; socket, slots and notch where they were",
+   len(sig) == 16 and abs(y0 - 4.70) < 0.006 and abs(y1 - 5.70) < 0.006 and land_edge >= 0.2 - 0.006 and rest[0] >= 0.3 - 0.006
+   and math.dist(mouth, (0, 46.08)) < 1e-3 and abs(j1.GetOrientationDegrees() % 360 - 180) < 1e-3 and all(abs(q - 39.48) < 1e-3 for q in floor) and all(abs(q - 4.62) < 1e-3 for q in wall)
+   and all(math.dist(q, w) < 1e-3 for q, w in zip(slots, [(-5.62, 39.98), (5.62, 39.98)])),
+   f"{len(sig)} lands from {y0:.2f} to {y1:.2f} behind the front pegs (maker 4.70 to 5.70); lands to the edge {land_edge:.3f}; other copper to the edge {rest[0]:.3f} ({rest[1]}); "
+   f"mouth at ({mouth[0]:.2f}, {mouth[1]:.2f}), notch end y {floor[1]:.2f}, {wall[0] + wall[1]:.2f} wide, slots at x {slots[0][0]:.2f} and {slots[1][0]:.2f}, y {slots[0][1]:.2f}")
+
+# H5 L3 is FNR4020S220MT on the maker's land: two lands 1.1 x 3.7 with 1.9 between them
+l3 = sorted((R.pad_poly(q, F) for a, n, m, q in pads if a == "L3"), key=lambda s: s.centroid.coords[0][::-1])
+dim = sorted(sorted([s.bounds[2] - s.bounds[0], s.bounds[3] - s.bounds[1]]) for s in l3)
+gap3 = l3[0].distance(l3[1])
+body = Point(BB.BF(fpr["L3"].GetPosition())).buffer(2.0, cap_style=3)
+nb = min((R.pad_poly(q, F).distance(body), f"{a}.{n}") for a, n, m, q in pads if a not in ("L3",) and q.IsOnLayer(F) and R.pad_poly(q, F) is not None)
+ok("H5 L3 is FNR4020S220MT (C167838) on the maker's land",
+   fld("L3", "LCSC") == "C167838" and fld("L3", "MPN") == "FNR4020S220MT" and val("L3") == "22uH" and str(fpr["L3"].GetFPID().GetLibItemName()) == "L_Changjiang_FNR4020S"
+   and nets("L3") == ["DRV_BSW", "DRV_BUCK"] and len(l3) == 2 and abs(gap3 - 1.9) < 0.03 and all(abs(d[0] - 1.1) < 0.03 and abs(d[1] - 3.7) < 0.03 for d in dim)
+   and "C167761" not in lcsc and nb[0] >= 0.2,
+   f"{fld('L3', 'MPN')} {fld('L3', 'LCSC')}, land {fpr['L3'].GetFPID().GetLibItemName()}: {len(l3)} lands {dim[0][0]:.2f} x {dim[0][1]:.2f}, {gap3:.2f} between them (maker: 1.1 x 3.7, 1.9); "
+   f"nearest other land to its 4.0 x 4.0 body {nb[0]:.2f} ({nb[1]})")
+
+# H6 gate pull-down of light group 3
+ok("H6 R28 2.2 k at the gate of Q6; R26 and R27 10 k",
+   val("R28") == "2.2k" and fld("R28", "LCSC") == "C25879" and nets("R28") == ["GND", "LED_G3"] and onnet("LED_G3") == ["Q6.1", "R28.1", "U5.30"]
+   and val("R26") == val("R27") == "10k",
+   f"R28 {val('R28')} {fld('R28', 'LCSC')}; net LED_G3: {' '.join(onnet('LED_G3'))}; R26 {val('R26')}, R27 {val('R27')}")
+
+# H7 series resistor between the button node and the controller
+pin = [q for a, n, m, q in pads if a == "R30" and m == "BTN_PIN"]
+d30 = math.dist(BB.BF(pin[0].GetPosition()), xy("U5", "18")) if pin else 99
+ok("H7 R30 1 k between the button node and GPIO4, near U5",
+   val("R30") == "1k" and fld("R30", "LCSC") == "C11702" and nets("R30") == ["BTN", "BTN_PIN"] and onnet("BTN_PIN") == ["R30.2", "U5.18"]
+   and onnet("BTN") == ["C16.1", "R19.2", "R30.1", "SW1.1", "SW1.1"] and d30 <= 5.0,
+   f"R30 {val('R30')} {fld('R30', 'LCSC')}; net BTN_PIN: {' '.join(onnet('BTN_PIN'))}; net BTN: {' '.join(onnet('BTN'))}; R30 to U5 pad 18: {d30:.2f}")
+
+# H8 I2C pull-ups
+ok("H8 I2C pull-ups R17, R18 5.1 k; the 4.7 k number is gone",
+   val("R17") == val("R18") == "5.1k" and fld("R17", "LCSC") == fld("R18", "LCSC") == "C25905" and nets("R17") == ["+3V3", "SCL"] and nets("R18") == ["+3V3", "SDA"]
+   and "C25900" not in lcsc,
+   f"R17 {val('R17')} {fld('R17', 'LCSC')} {'-'.join(nets('R17'))}; R18 {val('R18')} {fld('R18', 'LCSC')} {'-'.join(nets('R18'))}; C25900 on the board: {'C25900' in lcsc}")
+
+# H9 field only, and the count of part numbers
+fitted = {fld(r, "LCSC") for r in fpr if fld(r, "LCSC") and fld(r, "JLC_Assemble") != "no"}
+ok("H9 D2 marked preferred extended; 35 part numbers on the board", fld("D2", "JLC_Tier") == "preferred extended" and fld("D2", "LCSC") == "C37704" and len(fitted) == 35,
+   f"D2 {fld('D2', 'LCSC')} JLC_Tier '{fld('D2', 'JLC_Tier')}'; {len(fitted)} part numbers")
+tb = b.GetTitleBlock()
+ok("title block says revision 4", tb.GetRevision() == "4" and tb.GetDate() == "2027-01-02", f"revision {tb.GetRevision()}, {tb.GetDate()}")
 out.append(f"{bad} faults")
-open(os.path.join(BB.HERE, "reports", "layout_check.txt"), "w").write("\n".join(out) + "\n")
+if OWN:
+    open(os.path.join(BB.HERE, "reports", "layout_check.txt"), "w").write("\n".join(out) + "\n")
 print("\n".join(out))
 sys.exit(1 if bad else 0)

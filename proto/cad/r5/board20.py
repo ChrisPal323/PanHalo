@@ -19,6 +19,7 @@ OWN = {"LED_0603_1608Metric": _led,
                          (B._box(-1.9, -1.4, -0.5, 0.5, 0, 0.3), B.TIN), (B._box(1.4, 1.9, -0.5, 0.5, 0, 0.3), B.TIN)],
        "L_Changjiang_FTC252012S": lambda: B.chip2(2.5, 2.0, 1.2, B.IND_GREY, 0.45),
        "L_Changjiang_FNR3015S": lambda: B.chip2(3.0, 3.0, 1.5, B.IND_GREY, 0.6),
+       "L_Changjiang_FNR4020S": lambda: B.chip2(4.0, 4.0, 2.0, B.IND_GREY, 0.8),          # board revision 4: L3
        "WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm": lambda: B.nolead(2.0, 2.0, 0.8, 4, 0)}
 
 

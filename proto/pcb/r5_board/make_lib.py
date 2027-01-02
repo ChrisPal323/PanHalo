@@ -141,14 +141,17 @@ def save(name, lines):
 # USB socket. Origin = middle of the mouth (front edge of the shell); +y = towards the plug. Drawing dimensions
 # (mm from the front pegs, which are 2.10 behind the mouth): rear pegs 4.00, board edge 4.60, pads 4.70 to 5.70,
 # notch 9.24 wide, pegs 11.24 apart, slots 0.60 x 1.40 (rear), shell 8.94 x 6.50 long x 3.16 tall, 0.80 below
-# the board's top. CHANGED here: board edge at 4.50 and pads 4.80 to 5.80 so that copper stays 0.30 from the routed
-# edge (house rule; the maker has 0.10). The lead (tip at 5.10) then lies on 0.30 of pad (maker: 0.40).
+# the board's top. Revision 4: the 16 lands are at the maker's own place, 4.70 to 5.70; the lead (tip at 5.10) lies on
+# 0.40 of land as the maker draws it. CHANGED against the maker, and kept from revision 3: the board edge (end of the
+# notch) is at 4.50, not 4.60, because the lid's printed parts are made for it. Copper to the routed edge is then 0.20
+# for these 16 lands only (JLC's limit; the maker has 0.10); everywhere else the house rule of 0.30 holds
+# (rule "USB socket lands ..." in setup_project.py).
 # The front pegs stand outside this round board: no pads; the board is cut back there (see fixed_geometry.py).
 Y = lambda v: round(-(2.10 + v), 3)
 n = "USB_C_SHOUHAN_16P_CB0.8"
 o = head(n, "USB-C 16 pin receptacle, sunk 0.8, SHOU HAN TYPE-C 16P CB0.8 073 (LCSC C2906289); origin at the mouth, +y to the plug; front pegs not used", "smd")
 o += [txt("Reference", "J**", 0, -9.4, "F.SilkS"), txt("Value", n, 0, 1.6, "F.Fab")]
-yc = Y(5.30)
+yc = Y(5.20)
 wide = [(-3.20, "A1", "B12"), (-2.40, "A4", "B9"), (2.40, "B4", "A9"), (3.20, "B1", "A12")]
 for x, a, b in wide:                       # 0.60 wide land for two leads: two touching pads 0.30 wide on the same net
     o += [pad(a, round(x - 0.15, 3), yc, 0.30, 1.0, "rect"), pad(b, round(x + 0.15, 3), yc, 0.30, 1.0, "rect")]
@@ -166,11 +169,14 @@ save(n, o)
 # Pack holes: three plated holes 1.7 for wires up to AWG 20 (the middle one takes two AWG 22 wires twisted together).
 # The wires come up from below, behind the cells, and are soldered on top. Minus and plus sit right of the USB socket, 5.1 apart,
 # the middle wire left of it: no solder bridge between neighbours. Origin = the middle of the board's back, 36.4 from the axis.
+# Revision 4: local pad clearance 0.50 on all layers. These pads carry the cell nets before fuse and protector and are soldered by
+# hand; no other net's copper (pour, plane, track, via) may come closer. routing.py keeps the router and the vias out as well.
+CELL_PAD_CLEARANCE = 0.5
 n = "PackHoles_3"
 o = head(n, "Plated solder holes for the cells: 1 = minus, 2 = middle, 3 = plus; wires from below", "through_hole exclude_from_pos_files exclude_from_bom")
 o += [txt("Reference", "BT**", 0, 3.2, "F.Fab"), txt("Value", n, 0, 4.6, "F.Fab")]
 for num, x, y in (("1", 5.9, 0), ("2", -6.8, 0), ("3", 11.0, 0.2)):
-    o.append(f'(pad "{num}" thru_hole circle (at {x} {y}) (size 2.6 2.6) (drill 1.7) (layers "*.Cu" "*.Mask") (padstack (mode front_inner_back) (layer "Inner" (shape circle) (size 2.4 2.4)) (layer "B.Cu" (shape circle) (size 2.4 2.4))))')
+    o.append(f'(pad "{num}" thru_hole circle (at {x} {y}) (size 2.6 2.6) (drill 1.7) (layers "*.Cu" "*.Mask") (clearance {CELL_PAD_CLEARANCE}) (padstack (mode front_inner_back) (layer "Inner" (shape circle) (size 2.4 2.4)) (layer "B.Cu" (shape circle) (size 2.4 2.4))))')
     o.append(f'(fp_circle (center {x} {y}) (end {x + 0.85} {y}) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))')
     o.append(f'(fp_circle (center {x} {y}) (end {x + 1.5} {y}) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))')
 o.append(line(8.45, -1.5, 8.45, 1.5, "F.SilkS", 0.2))            # printed line between minus and plus

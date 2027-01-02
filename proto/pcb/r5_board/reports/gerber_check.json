@@ -52,7 +52,7 @@
  {
   "check": "top paste layer matches SMD parts",
   "status": "PASS",
-  "detail": "480 paste openings; 155 SMD parts on top"
+  "detail": "482 paste openings; 156 SMD parts on top"
  },
  {
   "check": "drill files present",
@@ -62,7 +62,7 @@
  {
   "check": "hole count equals the board's",
   "status": "PASS",
-  "detail": "549 holes in the drill files, 549 in the board file (549 plated, 0 plain)"
+  "detail": "548 holes in the drill files, 548 in the board file (548 plated, 0 plain)"
  },
  {
   "check": "every board hole is in the drill files at the same place, size and plating",

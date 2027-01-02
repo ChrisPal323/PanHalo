@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Project files for JLCPCB (4 layers) plus this board's own library and net classes. Plain Python 3."""
+"""Project files for JLCPCB (4 layers) plus this board's own library, net classes and one design rule of its own. Plain Python 3."""
 import json
 import os
 import subprocess
@@ -22,4 +22,15 @@ for n in ("MOT_*", "CHG_SW", "CHG_PMID", "CHG_SNS", "PROT_DD", "VIN_3V3", "BUCK_
         if not any(q["pattern"] == m for q in pat):
             pat.append({"netclass": "Power", "pattern": m})
 json.dump(pro, open(p, "w"), indent=2)
+# Revision 4, one rule of this board only, added behind the copy of tools/jlc/jlcpcb_4layer.kicad_dru (in KiCad the last rule
+# that fits wins): the 16 signal lands of the USB socket J1 stand 0.20 from the routed end of the notch, which is JLC's own
+# limit and 0.10 more than the socket's maker draws. Every other piece of copper keeps the 0.30 of "JLC copper to board edge".
+RULE = """
+# ---- board 20 only (setup_project.py) ----
+(rule "USB socket lands to the routed notch: 0.2 (JLC's limit), these 16 lands only"
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'SMD' && A.memberOfFootprint('J1')")
+	(constraint edge_clearance (min 0.2mm)))
+"""
+with open(os.path.join(HERE, NAME + ".kicad_dru"), "a") as f:
+    f.write(RULE)
 print("net class patterns:", ", ".join(f"{q['pattern']}={q['netclass']}" for q in pat))

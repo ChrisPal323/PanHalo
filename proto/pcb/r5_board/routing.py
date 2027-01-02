@@ -1,6 +1,7 @@
 """Board 20: all copper. Model frame. F = parts, power, signals; In1 = GND plane; In2 = VBAT plane; B = signals and GND.
 Order: 1 rule areas  2 scripted power copper, LED ring, thermal vias  3 a via for every GND and VBAT pad
 4 signals by gridroute (F and B only)  5 power fills, GND fills, stitching vias  6 fill."""
+import json
 import math
 import os
 import subprocess
@@ -21,6 +22,8 @@ ANT = Polygon(arc(39.25, 168.0, 192.0) + [(-32.1, -7.6), (-32.1, 7.6)])      # u
 ANT_POUR = Polygon(arc(50, 167.0, 193.0) + [(-32.1, -8.2), (-32.1, 8.2)])     # no plane and no pour here at all, ring included
 SENS = box(-6, -20.8, 6, -11.0)                                              # planes are cut out here
 PAD_S = box(-5, -19.8, 5, -12.0)                                             # bottom copper over the cells for RT1 and RT2
+CELL_CLR = 0.5                # revision 4: no other net's copper nearer than this to the three cell pads BT1 (their footprint carries the
+KEEP = CELL_CLR - 0.2 + 0.02  # same value as local pad clearance, for pours, planes and DRC). Router and vias keep 0.2 from a ring this wide
 
 
 class C:
@@ -128,8 +131,8 @@ def power(c):
     T("DRV_BSW", [X("U6", "5"), (-11.4, 25.25), (-11.4, 24.5), (-7.7, 24.5), (-7.1, 23.9)], 0.25)
     # feedback straight from the output capacitor C18, 0.5 wide, with a strip of ground between it and the switching track
     T("DRV_BUCK", [X("U6", "3"), (-11.8, 24.25), (-11.1, 23.5)], 0.25)
-    T("DRV_BUCK", [(-11.05, 23.4), (-9.8, 23.4), (-9.8, 20.4), X("C18", 1)], 0.5)
-    T("DRV_BUCK", [X("L3", 2), (-8.6, 20.6), X("C18", 1)], 0.6)
+    T("DRV_BUCK", [(-11.05, 23.4), (-9.8, 23.4), (-9.8, 19.7), X("C18", 1)], 0.5)
+    T("DRV_BUCK", [X("L3", 2), (-7.4, 20.55), (-8.6, 19.35), X("C18", 1)], 0.6)            # revision 4: L3 is 4.0 x 4.0, C18 stands 0.8 lower
     V("GND", (-9.0, 23.65))                                                    # the strip itself is a small pour, see fills()
     T("DRV_DVDD", [X("U6", "1"), (-11.65, 23.1), (-11.2, 22.65), X("C19", 1)], 0.25)
     T("DRV_AVDD", [X("U6", "27"), (-17.8, 25.8), X("C20", 1)], 0.25)
@@ -173,19 +176,19 @@ def power(c):
             V("GND", (15 + 0.9 * i, 13 + 0.9 * j))
     T("VBUS", [X("U3", "23"), (14.25, 15.8), (13.4, 16.35)], 0.3)
     # ------------------------------------------------ B 5 V input
-    for s in (-1, 1):
-        T("VBUS", [(s * 2.4, 38.6), (s * 2.4, 32.3)], 0.5)
-    T("VBUS", [(-2.4, 32.2), (2.4, 32.2)], 0.8)
+    for s in (-1, 1):                                                          # revision 4: track ends on the socket's lands 0.1 higher, with the lands
+        T("VBUS", [(s * 2.4, 38.7), (s * 2.4, 32.3)], 0.5)
+    T("VBUS", [(-2.4, 32.2), (2.4, 32.2)], 0.8)                               # revision 4: its edge is 0.25 from U2's open pin 5
     T("VBUS", [(-1.45, 32.2), X("D1", 1), (-1.45, 15.3), (12.2, 15.3), X("C4", 1)], 1.0)
-    T("VBUS", [X("U2", 5), (0, 32.2)], 0.5)
-    T("USB_DN", [(-0.25, 38.5), (-0.25, 37.7)], 0.2); V("USB_DN", (-0.25, 37.7))        # the two halves of the socket cross here
-    T("USB_DP", [(-0.75, 38.4), (-0.75, 38.15), (-0.85, 38.0), (-0.85, 37.1), (0.2, 37.1), (0.35, 37.25), (0.35, 38.0), (0.25, 38.15), (0.25, 38.4)], 0.2)
+    # revision 4: U2 pin 5 is left open (no track, and the VBUS area below stops short of its land, see fills())
+    T("USB_DN", [(-0.25, 38.6), (-0.25, 37.7)], 0.2); V("USB_DN", (-0.25, 37.7))        # the two halves of the socket cross here
+    T("USB_DP", [(-0.75, 38.5), (-0.75, 38.15), (-0.85, 38.0), (-0.85, 37.1), (0.2, 37.1), (0.35, 37.25), (0.35, 38.0), (0.25, 38.15), (0.25, 38.5)], 0.2)
     T("USB_DP", [(-0.85, 37.1), (-0.95, 36.8), X("U2", 3)], 0.2)
-    T("USB_DN", [(0.75, 38.5), (0.75, 37.2), (0.95, 36.9), X("U2", 1)], 0.2)
+    T("USB_DN", [(0.75, 38.6), (0.75, 37.2), (0.95, 36.9), X("U2", 1)], 0.2)
     x, y = X("D1", 2)
     T("GND", [(x, y), (x, 29.0)], 0.8); V("GND", (x - 0.4, 28.8)); V("GND", (x + 0.4, 28.8)); T("GND", [(x - 0.4, 28.8), (x + 0.4, 28.8)], 0.5)
     for s in (-1, 1):                                                          # shell legs to the outer ground leads
-        T("GND", [(s * 5.62, 39.9), (s * 5.62, 38.5), (s * 3.2, 38.5)], 0.4)
+        T("GND", [(s * 5.62, 39.9), (s * 5.62, 38.5), (s * 3.2, 38.5)], 0.4)          # 0.6 from the cell pads beside it
     # ------------------------------------------------ A cells
     T("PACK_NEG", [X("BT1", 1), (4.85, 34.4), X("Q2", 2)], 1.3)
     # middle wire (no fuse in it): on the bottom, well away from the two other cell holes
@@ -275,6 +278,8 @@ def copper(b):
                     g = pad_poly(p, l)
                     if g is not None:
                         out.append((p.GetNetname().lstrip("/") or f"#{fp.GetReference()}.{p.GetNumber()}", l, g))
+                        if fp.GetReference() == "BT1":          # a ring that belongs to no net: tracks and vias of every net stay out of it;
+                            out.append((f"#keep.BT1.{p.GetNumber()}", l, g.buffer(KEEP)))    # the cell nets leave their pads on scripted copper
     for t in b.GetTracks():
         n = t.GetNetname().lstrip("/")
         if t.GetClass() == "PCB_VIA":
@@ -282,6 +287,9 @@ def copper(b):
             out.append((n, None, q.buffer(pcbnew.ToMM(t.GetWidth(F)) / 2))); holes.append(q.buffer(pcbnew.ToMM(t.GetDrillValue()) / 2))
         else:
             out.append((n, t.GetLayer(), LineString([BF(t.GetStart()), BF(t.GetEnd())]).buffer(pcbnew.ToMM(t.GetWidth()) / 2)))
+    # revision 4: always in the same order. The board file lists its parts in a different order from run to run, and the autorouter
+    # starts each net at the first piece it is given, so the same input gave different paths each time
+    out.sort(key=lambda q: (q[0], -1 if q[1] is None else q[1], round(q[2].centroid.x, 4), round(q[2].centroid.y, 4), round(q[2].area, 5)))
     return out, holes
 
 
@@ -356,6 +364,69 @@ def planes(c):
 WIDE = {n: 0.3 for n in ("VBUS", "+3V3", "VIN_3V3", "PACK_NEG", "PACK_POS", "PACK_MID", "MID_COM", "MID_SAFE", "CHG_SW", "DRV_BUCK", "VBAT")}
 
 
+KEPT = os.path.join(HERE, "kept_routes.json")
+
+
+def kept(c):
+    """Revision 4. The autorouter's paths of revision 3 (kept_routes.json, written by keep_routes.py) go back on the board before the
+    autorouter runs. They are taken path by path: a path is all the old track pieces and vias of one net that touch each other.
+    A path is left out, and the autorouter finds a new one, when any piece of it now comes nearer than 0.19 to another net's copper
+    (a land that moved or changed its net, a new part, a scripted track that changed, the ring around a cell pad) or when one of
+    its vias comes too near a hole or a solder land. So only what the changes touch is routed anew.
+    (0.19, not 0.20: the autorouter itself works to 0.195, and revision 3 has such places. A cell pad's own net may cross its ring.)"""
+    if not os.path.exists(KEPT):
+        return []
+    from shapely.strtree import STRtree
+    d = json.load(open(KEPT))
+    cu, holes = copper(c.b)
+    have = {n for n, _, _ in cu}
+    lands = [pad_poly(p, F) for fp in c.b.GetFootprints() for p in fp.Pads() if p.IsOnLayer(F) and p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD]
+    lands = STRtree([g for g in lands if g is not None])
+    hol = STRtree(holes)
+    tree = STRtree([s for _, _, s in cu])
+    L = {"F": F, "B": B}
+    cell = {f"#keep.BT1.{p.GetNumber()}": p.GetNetname().lstrip("/") for fp in c.b.GetFootprints() if fp.GetReference() == "BT1" for p in fp.Pads()}
+    log, used, paths = [], [0, 0], 0
+    for n in sorted({q[0] for q in d["tracks"]} | {q[0] for q in d["vias"]}):
+        it = [(L[q[1]], LineString([q[3:5], q[5:7]]).buffer(q[2] / 2), q) for q in d["tracks"] if q[0] == n]
+        it += [(None, Point(q[1:3]).buffer(q[3] / 2), q) for q in d["vias"] if q[0] == n]
+        par = list(range(len(it)))
+        find = lambda i: i if par[i] == i else find(par[i])
+        for i in range(len(it)):
+            for j in range(i + 1, len(it)):
+                if (it[i][0] is None or it[j][0] is None or it[i][0] == it[j][0]) and it[i][1].intersects(it[j][1]):
+                    par[find(i)] = find(j)
+        groups = {}
+        for i in range(len(it)):
+            groups.setdefault(find(i), []).append(it[i])
+        for grp in groups.values():
+            paths += 1
+            why = "" if n in have else "no such net now"
+            for lay, g, q in grp:
+                if why:
+                    break
+                for i in tree.query(g.buffer(0.2)):
+                    m, l, s = cu[i]
+                    if m != n and cell.get(m) != n and (l is None or lay is None or l == lay) and s.distance(g) < 0.19:
+                        why = f"{s.distance(g):.2f} from {m.lstrip('#')} at ({g.centroid.x:.1f}, {g.centroid.y:.1f})"
+                        break
+                if lay is None and not why:
+                    v = Point(q[1:3])
+                    if any(holes[i].distance(v) < 0.67 - 1e-4 for i in hol.query(v.buffer(0.7))) or any(lands.geometries[i].distance(v) < 0.36 - 1e-4 for i in lands.query(v.buffer(0.4))):
+                        why = f"via at ({q[1]:.1f}, {q[2]:.1f}) too near a hole or a land"
+            if why:
+                log.append(f"routed anew: a path of {n} ({sum(1 for g in grp if g[0] is not None)} track pieces, {sum(1 for g in grp if g[0] is None)} vias): {why}")
+                continue
+            for lay, g, q in grp:
+                if lay is None:
+                    c.via(n, q[1:3], d=q[3], drill=q[4], lock=False)
+                else:
+                    c.track(n, [q[3:5], q[5:7]], q[2], lay, lock=False)
+                used[lay is None] += 1
+    log.append(f"paths of {d['from']} kept: {paths - len(log)} of {paths} paths, {used[0]} of {len(d['tracks'])} track pieces, {used[1]} of {len(d['vias'])} vias")
+    return log
+
+
 def signals(c):
     import gridroute
     exe = os.path.join(WORK, "gridroute")
@@ -375,6 +446,7 @@ def run(bb):
     print("scripted copper saved; open connections:", bb.unrouted())
     pcbnew.SaveBoard(os.path.join(WORK, "scripted.kicad_pcb"), bb.board)
     c = C(bb.board)
+    print("\n".join(kept(c)))
     signals(c)
     pcbnew.SaveBoard(PCB, bb.board)
     pcbnew.SaveBoard(os.path.join(WORK, "routed.kicad_pcb"), bb.board)
@@ -398,7 +470,7 @@ def fills(c):
     Z("CHG_PMID", poly((14.1, 15.75), (15.4, 15.75), (15.4, 18.2), (16.0, 18.4), (16.0, 20.8), (14.6, 20.8), (14.1, 18.0)))
     Z("CHG_SW", poly((17.6, 13.62), (18.85, 13.62), (18.85, 17.3), (19.9, 17.3), (19.9, 17.9), (18.85, 17.9), (18.85, 20.8), (16.8, 20.8), (16.8, 18.5), (17.8, 18.2)))
     Z("CHG_SNS", poly((17.5, 12.6), (20.6, 12.0), (20.6, 16.5), (19.25, 16.5), (19.25, 13.4), (17.5, 13.4)))
-    Z("VBUS", poly((-2.7, 31.6), (2.7, 31.6), (2.7, 33.0), (-2.7, 33.0)))
+    Z("VBUS", poly((-2.7, 31.6), (2.7, 31.6), (2.7, 33.0), (1.75, 33.0), (1.75, 32.5), (-1.75, 32.5), (-1.75, 33.0), (-2.7, 33.0)))   # cut back under U2: its pin 5 is open
     Z("VBUS", poly((-2.3, 32.0), (-0.6, 32.0), (-0.6, 16.0), (12.0, 16.0), (12.3, 17.3), (13.4, 17.3), (13.4, 15.9), (12.4, 14.7), (-2.3, 14.7)), 4)
     Z("PACK_NEG", poly((4.6, 37.7), (7.2, 37.7), (7.2, 35.1), (5.5, 34.4), (5.5, 32.3), (3.9, 32.3), (3.9, 34.8)))
     Z("PROT_DD", poly((4.5, 31.5), (6.7, 31.5), (6.7, 28.0), (4.5, 28.0)))

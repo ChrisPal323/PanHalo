@@ -333,13 +333,13 @@
    "footprint": "C_1206_3216Metric",
    "fitted": true,
    "x": -7.6,
-   "y": 19.3,
+   "y": 18.5,
    "rotation": 0.0,
    "body": {
     "length_x": 3.2,
     "width_y": 1.6,
     "centre_x": -7.6,
-    "centre_y": 19.3,
+    "centre_y": 18.5,
     "z_below_top_face": 0.0
    },
    "height": 1.6
@@ -509,7 +509,7 @@
   {
    "ref": "D2",
    "value": "BAT54C",
-   "mpn": "BAT54C",
+   "mpn": "BAT54C,215",
    "footprint": "SOT-23",
    "fitted": true,
    "x": -17.6,
@@ -1287,20 +1287,20 @@
   {
    "ref": "L3",
    "value": "22uH",
-   "mpn": "FNR3015S220MT",
-   "footprint": "L_Changjiang_FNR3015S",
+   "mpn": "FNR4020S220MT",
+   "footprint": "L_Changjiang_FNR4020S",
    "fitted": true,
-   "x": -7.1,
-   "y": 22.6,
+   "x": -6.1,
+   "y": 22.05,
    "rotation": 270.0,
    "body": {
-    "length_x": 3.02,
-    "width_y": 3.0,
-    "centre_x": -7.1,
-    "centre_y": 22.6,
+    "length_x": 4.02,
+    "width_y": 4.0,
+    "centre_x": -6.1,
+    "centre_y": 22.05,
     "z_below_top_face": 0.0
    },
-   "height": 1.5
+   "height": 2.0
   },
   {
    "ref": "Q1",
@@ -1556,8 +1556,8 @@
   },
   {
    "ref": "R7",
-   "value": "100k",
-   "mpn": "0402WGF1003TCE",
+   "value": "5.1k",
+   "mpn": "0402WGF5101TCE",
    "footprint": "R_0402_1005Metric",
    "fitted": true,
    "x": -15.8,
@@ -1574,8 +1574,8 @@
   },
   {
    "ref": "R8",
-   "value": "200k",
-   "mpn": "0402WGF2003TCE",
+   "value": "10k",
+   "mpn": "0402WGF1002TCE",
    "footprint": "R_0402_1005Metric",
    "fitted": true,
    "x": -15.8,
@@ -1736,8 +1736,8 @@
   },
   {
    "ref": "R17",
-   "value": "4.7k",
-   "mpn": "0402WGF4701TCE",
+   "value": "5.1k",
+   "mpn": "0402WGF5101TCE",
    "footprint": "R_0402_1005Metric",
    "fitted": true,
    "x": -26.2,
@@ -1754,8 +1754,8 @@
   },
   {
    "ref": "R18",
-   "value": "4.7k",
-   "mpn": "0402WGF4701TCE",
+   "value": "5.1k",
+   "mpn": "0402WGF5101TCE",
    "footprint": "R_0402_1005Metric",
    "fitted": true,
    "x": -18.6,
@@ -1934,8 +1934,8 @@
   },
   {
    "ref": "R28",
-   "value": "10k",
-   "mpn": "0402WGF1002TCE",
+   "value": "2.2k",
+   "mpn": "0402WGF2201TCE",
    "footprint": "R_0402_1005Metric",
    "fitted": true,
    "x": -32.0,
@@ -1964,6 +1964,24 @@
     "width_y": 0.5,
     "centre_x": -20.8,
     "centre_y": 27.45,
+    "z_below_top_face": 0.0
+   },
+   "height": 0.35
+  },
+  {
+   "ref": "R30",
+   "value": "1k",
+   "mpn": "0402WGF1001TCE",
+   "footprint": "R_0402_1005Metric",
+   "fitted": true,
+   "x": -17.5,
+   "y": -1.5,
+   "rotation": 180.0,
+   "body": {
+    "length_x": 1.0,
+    "width_y": 0.5,
+    "centre_x": -17.5,
+    "centre_y": -1.5,
     "z_below_top_face": 0.0
    },
    "height": 0.35

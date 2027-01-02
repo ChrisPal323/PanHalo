@@ -8,9 +8,9 @@ label '7.4 V: solder -, then MID, then +' (B) at (4.50, 22.00), 4.50 from its wa
 label 'MID = plus of cell 1 and minus of cell 2' (B) at (-0.38, 2.93), 2.50 from its wanted place
 label '1' (F) at (-11.80, 21.50), 0.00 from its wanted place
 label 'MOTOR' (F) at (-10.71, 31.71), 3.00 from its wanted place
-label 'PanHalo R5 board 20 rev 3' (F) at (11.62, -7.15), 0.75 from its wanted place
-label '2026-12-31' (F) at (11.88, -8.82), 0.25 from its wanted place
-label 'PanHalo R5 board 20 rev 3' (B) at (0.00, -26.00), 0.00 from its wanted place
+label 'PanHalo R5 board 20 rev 4' (F) at (11.62, -7.15), 0.75 from its wanted place
+label '2027-01-02' (F) at (11.88, -8.82), 0.25 from its wanted place
+label 'PanHalo R5 board 20 rev 4' (B) at (0.00, -26.00), 0.00 from its wanted place
 label 'THIS SIDE TO THE CELLS' (B) at (0.00, -23.50), 0.00 from its wanted place
 label 'CELL SENSORS' (F) at (0.00, -10.20), 0.00 from its wanted place
 label 'LOAD: BOOT to GND, tap EN' (F) at (-6.04, -4.04), 1.25 from its wanted place
@@ -45,4 +45,4 @@ label 'D1' (F) at (-0.25, 28.40), 0.25 from its wanted place
 label 'D2' (F) at (-14.80, -16.50), 0.00 from its wanted place
 label 'L1' (F) at (19.40, 20.40), 0.00 from its wanted place
 label 'L2' (F) at (-27.60, -18.80), 0.00 from its wanted place
-label 'L3' (F) at (-4.10, 22.60), 0.00 from its wanted place
+label 'L3' (F) at (-2.70, 22.05), 0.00 from its wanted place

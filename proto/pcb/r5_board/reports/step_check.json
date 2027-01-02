@@ -2,12 +2,12 @@
  {
   "check": "STEP imports into CadQuery",
   "status": "PASS",
-  "detail": "503 solids, CadQuery 2.8.0"
+  "detail": "504 solids, CadQuery 2.8.0"
  },
  {
   "check": "one solid or more per part model, plus the board",
   "status": "PASS",
-  "detail": "503 solids for 151 part models + 1 board"
+  "detail": "504 solids for 152 part models + 1 board"
  },
  {
   "check": "box covers the board outline",

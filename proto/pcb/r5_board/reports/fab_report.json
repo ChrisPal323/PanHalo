@@ -1,6 +1,6 @@
 {
  "project": "/home/user/panhalo/proto/pcb/r5_board/P1_R5_board20.kicad_pro",
- "date": "2026-12-31T20:19:52+00:00",
+ "date": "2027-01-02T05:08:22+00:00",
  "kicad": "9.0.8",
  "verdict": "PASS with items for a person to check",
  "counts": {
@@ -14,13 +14,13 @@
    "group": "rules",
    "check": "rules file parses",
    "status": "PASS",
-   "detail": "11 rules"
+   "detail": "12 rules"
   },
   {
    "group": "rules",
    "check": "rules file matches tools/jlc/jlcpcb_4layer.kicad_dru",
    "status": "PASS",
-   "detail": "missing: none; changed: none; project-only rules: none"
+   "detail": "missing: none; changed: none; project-only rules: [\"USB socket lands to the routed notch: 0.2 (JLC's limit), these 16 lands only\"]"
   },
   {
    "group": "rules",
@@ -140,7 +140,7 @@
    "group": "gerbers",
    "check": "top paste layer matches SMD parts",
    "status": "PASS",
-   "detail": "480 paste openings; 155 SMD parts on top"
+   "detail": "482 paste openings; 156 SMD parts on top"
   },
   {
    "group": "gerbers",
@@ -152,7 +152,7 @@
    "group": "gerbers",
    "check": "hole count equals the board's",
    "status": "PASS",
-   "detail": "549 holes in the drill files, 549 in the board file (549 plated, 0 plain)"
+   "detail": "548 holes in the drill files, 548 in the board file (548 plated, 0 plain)"
   },
   {
    "group": "gerbers",
@@ -188,19 +188,19 @@
    "group": "bom",
    "check": "every assembled part has an LCSC number",
    "status": "PASS",
-   "detail": "151 parts in 37 lines; missing or malformed: none"
+   "detail": "152 parts in 35 lines; missing or malformed: none"
   },
   {
    "group": "bom",
    "check": "LCSC numbers checked against jlcpcb.com/parts",
    "status": "WARN",
-   "detail": "151 not marked verified: C1, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C2, C20, C21, C22, C23, C24, C25, C26, C3, C4, C5, C6, C7, C8, C9, D1, D11, D12, D13, D14, D15, D16, D17, D18, D19, D2, D20, D21, D22, D23, D24, D25, D26, D27, D28, D29, D30, D31, D32, D33, D34, D35, D36, D37, D38, D39, D40, D41, D42, D43, D44, D45, D46, F1, J1, L1, L2, L3, Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, R1, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R2, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R3, R31, R32, R33, R34, R35, R36, R37, R38, R39, R4, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R5, R50, R51, R52, R53, R54, R55, R56, R57, R58, R59, R6, R60, R61, R62, R63, R64, R65, R66, R7, R8, R9, RT1, RT2, SW1, U1, U2, U3, U4, U5, U6 (stock, price and the part behind each number must be confirmed on the website)"
+   "detail": "152 not marked verified: C1, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C2, C20, C21, C22, C23, C24, C25, C26, C3, C4, C5, C6, C7, C8, C9, D1, D11, D12, D13, D14, D15, D16, D17, D18, D19, D2, D20, D21, D22, D23, D24, D25, D26, D27, D28, D29, D30, D31, D32, D33, D34, D35, D36, D37, D38, D39, D40, D41, D42, D43, D44, D45, D46, F1, J1, L1, L2, L3, Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, R1, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R2, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R3, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R4, R40, R41, R42, R43, R44, R45, R46, R47, R48, R49, R5, R50, R51, R52, R53, R54, R55, R56, R57, R58, R59, R6, R60, R61, R62, R63, R64, R65, R66, R7, R8, R9, RT1, RT2, SW1, U1, U2, U3, U4, U5, U6 (stock, price and the part behind each number must be confirmed on the website)"
   },
   {
    "group": "bom",
    "check": "basic vs extended parts",
    "status": "INFO",
-   "detail": "20 basic lines, 17 extended or unmarked (JLC charges a set-up fee per extended part type; recalled, about USD 3 each)"
+   "detail": "18 basic lines, 17 extended or unmarked (JLC charges a set-up fee per extended part type; recalled, about USD 3 each)"
   },
   {
    "group": "bom",
@@ -218,7 +218,7 @@
    "group": "cpl",
    "check": "placement file and JLC BOM hold the same parts",
    "status": "PASS",
-   "detail": "151 placed; only in BOM: none; only placed: none"
+   "detail": "152 placed; only in BOM: none; only placed: none"
   },
   {
    "group": "cpl",
@@ -242,7 +242,7 @@
    "group": "cpl",
    "check": "parts whose footprint origin is not the pad centre",
    "status": "WARN",
-   "detail": "J1: origin (43.79, 89.87), pad centre (43.79, 83.34), used origin + JLC_Offset (0, -4.71); U5: origin (14.49, 43.79), pad centre (17.19, 43.79), used origin + JLC_Offset (0, 2.7). Check each in JLC's placement preview; correct with JLC_Offset"
+   "detail": "J1: origin (43.79, 89.87), pad centre (43.79, 83.39), used origin + JLC_Offset (0, -4.71); U5: origin (14.49, 43.79), pad centre (17.19, 43.79), used origin + JLC_Offset (0, 2.7). Check each in JLC's placement preview; correct with JLC_Offset"
   },
   {
    "group": "cpl",
@@ -266,13 +266,13 @@
    "group": "step",
    "check": "STEP imports into CadQuery",
    "status": "PASS",
-   "detail": "503 solids, CadQuery 2.8.0"
+   "detail": "504 solids, CadQuery 2.8.0"
   },
   {
    "group": "step",
    "check": "one solid or more per part model, plus the board",
    "status": "PASS",
-   "detail": "503 solids for 151 part models + 1 board"
+   "detail": "504 solids for 152 part models + 1 board"
   },
   {
    "group": "step",
@@ -308,143 +308,143 @@
  "files": [
   {
    "file": "fab/P1_R5_board20.step",
-   "bytes": 6632745,
-   "sha256": "d1c11bc16ef04d867b539239fb2be45fe8049838a53c23dda6caa5bee2d35ff5"
+   "bytes": 6632802,
+   "sha256": "0418c73dafba25252d1cbcab2924ccc918ef41713c55d7d4eb055b1eb89f904b"
   },
   {
    "file": "fab/P1_R5_board20_bom_full.csv",
-   "bytes": 7947,
-   "sha256": "4c2037d6bc515f94dda111f0ffecb6f587ea188414c23f0c8b2e3d23c078fb4f"
+   "bytes": 8077,
+   "sha256": "03b979b4774e65d6ec07ec0f4c3a69632e34a024b6dedd8003231fc9017cc181"
   },
   {
    "file": "fab/P1_R5_board20_bom_jlc.csv",
-   "bytes": 1885,
-   "sha256": "a6113b4e1bd83b87bb534b2b25d79dcaff3207079c73f76e8616b0cf97a6706e"
+   "bytes": 1827,
+   "sha256": "e2bde7dd2f545c0493d7ae3f4ed89dd94dda1f15c726d78022f72b5497113191"
   },
   {
    "file": "fab/P1_R5_board20_cpl_jlc.csv",
-   "bytes": 4389,
-   "sha256": "ccd56aa6881ae6387746db79c94fe75e4a549835543ff373730df0ba1cda7604"
+   "bytes": 4418,
+   "sha256": "05e1b66e58d065adcfb06d5cdbebccb961030e798305d0ff4db2c676b5949abe"
   },
   {
    "file": "fab/P1_R5_board20_gerbers.zip",
-   "bytes": 382051,
-   "sha256": "8ca3a49a2ac7ddf53f7233679cbb913bb84f5b25d59a22e7037e68112afed380"
+   "bytes": 383997,
+   "sha256": "3ea857b508aec6c693a30baf37d1c2cc1214a45b68f77c84ee722b8f4834a463"
   },
   {
    "file": "fab/plots/P1_R5_board20_board_fab.pdf",
-   "bytes": 226322,
-   "sha256": "cf1e717c4171e20e19016cd167f0c16f7b110fa3e7e5b2fae7da44d006b99d3f"
+   "bytes": 229836,
+   "sha256": "5aabbc158157d8177cc737578c1e8d0df0bf488f6991477665ba1ead4d292d59"
   },
   {
    "file": "fab/plots/P1_R5_board20_bottom.svg",
-   "bytes": 285650,
-   "sha256": "170d313a688a8457ef1581c60dc44badcb140d2ebdac9bc150297f75c5d1d9aa"
+   "bytes": 287660,
+   "sha256": "58718c27ad472a12e5ae27a4017594d72e825de4072f0cc41edc1a7ad84d007c"
   },
   {
    "file": "fab/plots/P1_R5_board20_gerber_bottom_seen_from_top.png",
-   "bytes": 46146,
-   "sha256": "1523618eddbbe948a19422df8ce1a4da06bf8fa470bd7c4c8adf0740dd1eb627"
+   "bytes": 46359,
+   "sha256": "3a8af39fccf4268c6f17d8f99b82c6d3dc1b0ad46491c4e79130a034cc8894da"
   },
   {
    "file": "fab/plots/P1_R5_board20_gerber_top.png",
-   "bytes": 95066,
-   "sha256": "decb821c1ff3fae4ac96a27c416da224ee22802f693039ccef3da1caadee81f4"
+   "bytes": 95405,
+   "sha256": "3f516fcccefcba58db2d45a80bbb46ad4ed88dac28fd9a02b5342a8952032a64"
   },
   {
    "file": "fab/plots/P1_R5_board20_schematic.pdf",
-   "bytes": 850298,
-   "sha256": "660ff7fea4a047e61b046999b2053e025a689e614596d64039b3b93d6d925c34"
+   "bytes": 854915,
+   "sha256": "93462a31394ab355158a9ab51a2cf775cd7202944b34003acca8e34f7f9d92b7"
   },
   {
    "file": "fab/plots/P1_R5_board20_top.svg",
-   "bytes": 1084859,
-   "sha256": "ecb6153b707a7971916fd215c8e155e54a6af8b77c4fdf026a2936583980e4c3"
+   "bytes": 1084724,
+   "sha256": "31f8d68224a91dc2755523ea1c7aa55ccfe0ad15bc3d0c9f4f5331ee7858eafd"
   },
   {
    "file": "fab/gerbers/P1_R5_board20-B_Cu.gbl",
-   "bytes": 170965,
-   "sha256": "79abdd94fe57b98582ce11c4f3a87a7315db8dd6835cef179a1b15368b3d98d1"
+   "bytes": 174962,
+   "sha256": "84b0e0ccd4736bbc1250c36e256c434eb951b8603a00d5538919117a002c6405"
   },
   {
    "file": "fab/gerbers/P1_R5_board20-B_Mask.gbs",
    "bytes": 680,
-   "sha256": "383f65d3aad842eed4953f4b2abef76ec8a4e477e62e484d10892c2de77c61bd"
+   "sha256": "45674b80ac0129fa58a8f550631333bcd1933a539788ef442d330c99f0759a51"
   },
   {
    "file": "fab/gerbers/P1_R5_board20-B_Paste.gbp",
    "bytes": 503,
-   "sha256": "a9cb5cdddb89c269dfacb87d5eceab59906122ced907d4200f92a5fd03c2de48"
+   "sha256": "e374bdd7531ca63bd5e4f56fa90372c7abcede5cd3d1c4240a60f585d117b7b5"
   },
   {
    "file": "fab/gerbers/P1_R5_board20-B_Silkscreen.gbo",
-   "bytes": 37032,
-   "sha256": "b4e4b653271c2ac97243c7f4f4add7ddca87fafdd5050c865565c3e7f3f2afc0"
+   "bytes": 36572,
+   "sha256": "a448032649aa69ff9f7e1cd39a52a6b4edcc293ef6bc0ca9ec1e8a3a7ebeace7"
   },
   {
    "file": "fab/gerbers/P1_R5_board20-Edge_Cuts.gm1",
    "bytes": 10246,
-   "sha256": "f72fa0ff5a020f4b82b56d91431dedd0cbff1c2378642018674c21d8d3182a25"
+   "sha256": "299def47738ff0046b8147a2c720d5e9176546f85a4096f8608a59efd9bbde03"
   },
   {
    "file": "fab/gerbers/P1_R5_board20-F_Cu.gtl",
-   "bytes": 466243,
-   "sha256": "bf19c5f1e08d6ebf7b950361551bf04146978542d45eb0d1b50c9663deecaa7d"
+   "bytes": 463300,
+   "sha256": "6571254d42ea1935cafa6d946bb0a2b3281e635fc9d623eb5c0c29e7d09515eb"
   },
   {
    "file": "fab/gerbers/P1_R5_board20-F_Mask.gts",
-   "bytes": 24658,
-   "sha256": "832cabc092893b795468c448c6aa437b6c927cd246b14d1a7cee44d71f721e09"
+   "bytes": 24721,
+   "sha256": "3cbcfea6fc50078e6b8cab6515fdf5df93fc7eeb5a9ffc2566e72a632f344a0c"
   },
   {
    "file": "fab/gerbers/P1_R5_board20-F_Paste.gtp",
-   "bytes": 24260,
-   "sha256": "9a52e75ee6b11b52a16f93bbe85fdb1b2852d604a237a6fd53849f70dad4f4f8"
+   "bytes": 24323,
+   "sha256": "06bce6d31ce6c606ad36631a7187ceaf00291fa83553a3421419aedfeb61653e"
   },
   {
    "file": "fab/gerbers/P1_R5_board20-F_Silkscreen.gto",
-   "bytes": 116866,
-   "sha256": "904305a575d4261db63f2318c3c22969888a0b587402a9e909ab33f1d9354ef3"
+   "bytes": 116699,
+   "sha256": "bbd7f0740f4fb02b2915ca2201dbbf6c7073674fb28134568caadf2c707ca1dd"
   },
   {
    "file": "fab/gerbers/P1_R5_board20-In1_Cu.g1",
-   "bytes": 175960,
-   "sha256": "5a26fd986db7713b98c93831df4287ef74b2705d4f5e9ae7458703687c1a4807"
+   "bytes": 180122,
+   "sha256": "e6777277d352d1ea988c32b8fe2c76b4c9c51c6e647868ba132d1b166a90a4ed"
   },
   {
    "file": "fab/gerbers/P1_R5_board20-In2_Cu.g2",
-   "bytes": 508723,
-   "sha256": "666cd5faccb04c08c244411848b294819b27f84ec4196dc346524fb5e033d16d"
+   "bytes": 511530,
+   "sha256": "085cd27ab967f7f8d59885e3bdfb9f31bc2959d000e8c7d29f9fc87e4663475d"
   },
   {
    "file": "fab/gerbers/P1_R5_board20-NPTH-drl_map.gbr",
    "bytes": 12199,
-   "sha256": "0de1b06c619460dfa3d453dff5360b4ff7955fb0c73bad133d4a48b9030063a8"
+   "sha256": "a8ba3e71ba8579151a9e3001258d78b83fdeab3e941297ab82f5cb1f1fcf62d4"
   },
   {
    "file": "fab/gerbers/P1_R5_board20-NPTH.drl",
    "bytes": 283,
-   "sha256": "68db06338092927f63628b124eb2ba5fa9a124753e2cba9dea17af5f701b026e"
+   "sha256": "54111f80f1f0c8e3dd6090ee196203f141275339eb5ce1a7eb6dbb9d837aad2a"
   },
   {
    "file": "fab/gerbers/P1_R5_board20-PTH-drl_map.gbr",
-   "bytes": 113543,
-   "sha256": "212dda26d15046e3cef1a5cedb06f3909af31c0523b9aeaa68c6871f06e8e5d6"
+   "bytes": 112241,
+   "sha256": "079b88cbbe8fa4dc999af3cda297745faa980f0e39c3b046beeea4e457104cde"
   },
   {
    "file": "fab/gerbers/P1_R5_board20-PTH.drl",
-   "bytes": 8722,
-   "sha256": "e5e3476fdfeb57db3246e0a884471c0f96db9be56a7f4cb70f5e44c519d949cc"
+   "bytes": 8707,
+   "sha256": "03a066b78aa86bb728978e650384d88a7de36339c4cc99db148c5fe613bcb4ed"
   },
   {
    "file": "fab/gerbers/P1_R5_board20-job.gbrjob",
    "bytes": 3718,
-   "sha256": "97734df1ecaf8dad843e49abe850c3865e87151c1492afc94014cd3a846d5f05"
+   "sha256": "e1ad231a6026e90d100cac97f0075950d194f30a343edf50e9a6e19667d7d12e"
   },
   {
    "file": "fab/gerbers/P1_R5_board20_pos_kicad.csv",
-   "bytes": 10475,
-   "sha256": "e3a50651b322daf95cbb18c0219d9e7b10ecee8b8cc30a6eba97c3359230a8eb"
+   "bytes": 10541,
+   "sha256": "1fe39f44c83874acd1b23c5098bc3a7a976e16ee0acc254cbddbc898bfc31c13"
   }
  ],
  "commands": [

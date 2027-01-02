@@ -33,7 +33,7 @@ BUY = [
  ("ABS cement, thin, Plastruct Bondene", "must say ABS to ABS", "a few ml", "JR Junction", "https://jrjunction.com/products/03-bondene", "2 fl oz", 1, 6.25, R, "the two seams of the dome (A1, A17), A16 on A13", "Spread it thinly on the whole cut face, push together, tape across the seam. Flammable: open a window. For the keys of the pan rim (A2, A18) and for A5 in A4 use thick glue: ABS scraps dissolved in acetone from a hardware store, like honey"),
  ("ABS filament 1.75, clear", "real ABS", "GRAMS_CLEAR", P3, "https://www.paramount-3d.com/product-page/abs-clear-1-75mm-1kg-filament", "1 kg", 1, 22.99, R, "the four quarters of the dome (A1, A17)", "Prints cloudy, not like glass"),
  ("ABS filament 1.75, graphite grey", "real ABS", "GRAMS_GREY", P3, "https://www.paramount-3d.com/product-page/abs-3", "1 kg", 1, 22.99, R, "all other parts", "Any ABS you already have does as well. Better for the three parts round the battery (A12, A14, A15, 36 g together): a flame-retardant ABS rated UL 94 V-0"),
- ("Circuit board, fitted with its parts (order files: folder 3_Circuit_board)", "1.0 thick, about 88 across", "1", "JLCPCB", "https://cart.jlcpcb.com/quote", "5 boards, 2 of them fitted", 1, 125.00, E, "on top of the battery in A12", "No quote yet: about $35 of parts for two, about $51 of fees for 17 special parts, the rest boards and set-up. See the Board sheet"),
+ ("Circuit board, fitted with its parts (order files: folder 3_Circuit_board)", "1.0 thick, about 88 across", "1", "JLCPCB", "https://cart.jlcpcb.com/quote", "5 boards, 2 of them fitted", 1, 175.00, E, "on top of the battery in A12", "No full quote yet; from JLCPCB's fee tables and part prices of 2 January 2027: about $39 of parts for two boards, about $110 of assembly fees (35 part types at $1.53 each, set-up, stencil, X-ray, perhaps a jig for the USB socket), about $25 for five bare boards. Shipping and any import tariff come on top: to the USA about $26 and a tariff line of 37.5 %, about $265 in all. With all 5 fitted the goods are about $233. See the Board sheet and 3_Circuit_board/COST.pdf"),
 ]
 
 
@@ -126,12 +126,16 @@ def main():
     for c in ws[r]: c.font, c.fill = F(bold=True), GREY
     ws.cell(r, 10).number_format = ws.cell(r, 11).number_format = "0.0"
 
-    ws = sheet(wb, "Board", ["Step", "At JLCPCB (cart.jlcpcb.com/quote)", "Choose or upload"], [6, 40, 95], ("Printed R5 lid: how to order the circuit board", "One round board with 151 parts. It has never been built, and its software is not written yet: without software it does nothing."))
-    rows = [("Upload the board", "3_Circuit_board/fab/P1_R5_board20_gerbers.zip"), ("Layers, material", "4 layers, FR-4"), ("Thickness", "1.0 mm (not the usual 1.6: the USB socket and the lid need 1.0)"), ("Surface", "ENIG (gold)"),
-            ("Number of boards", "5 (smallest order); have 2 of them fitted"), ("Confirm production file, confirm parts placement", "yes to both"), ("Assembly", "top side only"),
+    # the remark for the order has one source: the board's README, section 2 (the three quoted lines)
+    REMARK = " ".join(l[2:].strip() for l in open(os.path.join(HERE, "..", "..", "pcb", "r5_board", "README.md")).read().split("\n") if l.startswith("> "))
+    assert REMARK.startswith("1. USB notch") and "3. J1 rests" in REMARK, REMARK
+    ws = sheet(wb, "Board", ["Step", "At JLCPCB (cart.jlcpcb.com/quote)", "Choose or upload"], [6, 40, 95], ("Printed R5 lid: how to order the circuit board", "One round board with 152 parts, revision 4 of 2 January 2027 (do not use the files of revision 3). It has never been built, and its software is not written yet: without software it does nothing."))
+    rows = [("Upload the board", "3_Circuit_board/fab/P1_R5_board20_gerbers.zip"), ("Layers, material", "4 layers, FR-4"), ("Thickness", "1.0 mm (not the usual 1.6: the USB socket and the lid need 1.0)"), ("Surface", "ENIG (gold). Keep it: the cheaper tin finish does not suit the small chips"),
+            ("Number of boards", "5 (smallest order); have only 2 of them fitted: about $60 less than with all 5 fitted"), ("Confirm production file, confirm parts placement", "yes to both"), ("Assembly", "top side only; type Standard (the USB socket and the controller module allow no other)"), ("Leave unticked", "black colour, plugged or filled vias, thicker gold: about $17 each"),
             ("Upload the parts list", "3_Circuit_board/fab/P1_R5_board20_bom_jlc.csv"), ("Upload the places", "3_Circuit_board/fab/P1_R5_board20_cpl_jlc.csv"), ("All other options", "as in the board's README (3_Circuit_board), section 2: this list is the short form"),
-            ("Remark to write", "The USB notch must be 9.24 wide, tolerance +-0.10. Please confirm. The USB socket is a sunk type and hangs in this notch; its two front pegs stand outside the board and are not soldered."),
+            ("Remark to write", REMARK),
             ("Before you pay", "Every part must lie on its pads, and pin 1 must lie where the table in README.md, section 3, says. 13 parts carry a turn correction that this preview proves for the first time. If one is wrong, do not order"),
+            ("Read on the quote", "Loading fee about 35 x $1.53 = $54; a jig or fixture line of $0 or about $16; X-ray about $1.64 for each fitted board. If a line is far off, ask before paying (README.md, section 3c)"),
             ("Stock", "MCF8316A1 (C3681167) and BQ25887 (C2761614) have no second source. Do not accept a substitute")]
     for i, (a, b) in enumerate(rows, 1): put(ws, 4 + i, [i, a, b])
     out = os.path.join(HERE, "R5_ABS_BOM.xlsx"); heights(wb); wb.save(out); print(out, "clear %.0f g, grey %.0f g" % (clear, grey), "total row", tot)

@@ -1,5 +1,5 @@
 board: one piece, area 5949 mm2, box x -43.79..43.79, y -43.79..43.55
-least copper to edge: J1 0.30, D12 0.51, D11 0.53, D45 0.53, D44 0.53
+least copper to edge: J1 0.20, D12 0.51, D11 0.53, D45 0.53, D44 0.53
 closest pads of different fixed parts: J2-D44 0.59, J2-D45 0.59, J1-D46 0.62, D45-D46 0.65, J1-D11 0.76
 LED spacing around the ring (degrees, even = 10): 5.4, 8.0, 6.8, 12.4, 4.4, 23.0
 problems: none

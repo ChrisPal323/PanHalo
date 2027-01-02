@@ -362,7 +362,7 @@ def board():
     import board20
     pcb, holes = board20.plate(Z_BOARD1)
     comps, n = board20.parts(Z_BOARD1)
-    assert holes == 3 and n == 151, (holes, n)
+    assert holes == 3 and n == 152, (holes, n)          # board revision 4: R30 added
     pads = [box(-1.3, 1.3, -0.7, 0.7, -0.03, 0.02).translate(V(0, (i - 1) * 2.0, 0)).translate(V(38.6, 0, Z_BOARD1)).rotate(O, Z, A_WIRE) for i in range(3)]
     comps.setdefault(tuple(board20.B.GOLD), []).extend(pads)
     return pcb, comps

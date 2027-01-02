@@ -38,13 +38,14 @@ d = os.path.join(W, "2_Shopping_list"); os.makedirs(d); shutil.copy2(R + "order/
 # 3 board
 d = os.path.join(W, "3_Circuit_board"); os.makedirs(d + "/fab/plots")
 B = R + "pcb/r5_board/"
-for f in ("README.md", "DESIGN.md", "STATUS.md"): shutil.copy2(B + f, d)
+for f in ("README.md", "DESIGN.md", "STATUS.md", "COST.md"): shutil.copy2(B + f, d)
 os.makedirs(d + "/kicad_source")
 for f in ("kicad_pcb", "kicad_sch", "kicad_pro", "kicad_dru"): shutil.copy2(B + "P1_R5_board20." + f, d + "/kicad_source")
 for f in ("gerbers.zip", "bom_jlc.csv", "cpl_jlc.csv", "bom_pcbway.csv", "pos_pcbway.csv", "bom_full.csv"): shutil.copy2(B + "fab/P1_R5_board20_" + f, d + "/fab")
 shutil.copy2(B + "fab/P1_R5_board20.step", d + "/fab")
 for f in ("board_fab.pdf", "schematic.pdf", "gerber_top.png", "gerber_bottom_seen_from_top.png"): shutil.copy2(B + "fab/plots/P1_R5_board20_" + f, d + "/fab/plots")
 pdf(B + "README.md", d + "/README.pdf", "Circuit board: ordering and wiring")
+pdf(B + "COST.md", d + "/COST.pdf", "Circuit board: what the order costs")
 # guide
 shutil.copy2(R + "docs/r5_abs/PRINT_AND_BUILD.md", W + "/BUILD_GUIDE.md")
 shutil.copy2(R + "docs/r5_abs/parts_overview.png", W + "/parts_overview.png"); shutil.copy2(R + "docs/r5_abs/parts_overview.png", HERE + "/parts_overview.png")
@@ -64,7 +65,8 @@ parts_overview.png     picture of all 18 print files with their numbers
                        print the four files named PRINT-TWICE twice (the dome and the
                        pan rim are four quarters each), every other file once
 2_Shopping_list        everything to buy, with shop links, and how to order the board
-3_Circuit_board        order files for the board (README.pdf says which file goes where);
+3_Circuit_board        order files for the board, revision 4 (README.pdf says which file goes where,
+                       COST.pdf what the order costs);
                        kicad_source holds the drawing files, only needed to change the board
 
 The circuit board has never been built and its program is not written yet.

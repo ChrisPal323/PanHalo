@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-31T20:19:37+0000",
+    "date": "2027-01-02T05:08:08+0000",
     "included_severities": [
         "error"
     ],
@@ -19,7 +19,7 @@
                         "x": 107.75,
                         "y": 89.55
                     },
-                    "uuid": "5b78b9e9-c803-4aea-8182-9994871f1adb"
+                    "uuid": "6c5a38d6-961f-43dc-8481-192408176602"
                 }
             ],
             "severity": "error",
@@ -29,27 +29,12 @@
             "description": "The footprint library 'p20' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_R5_board20/lib/p20.pretty'.",
             "items": [
                 {
-                    "description": "Footprint SW1",
+                    "description": "Footprint U5",
                     "pos": {
-                        "x": 100.0,
+                        "x": 70.7,
                         "y": 100.0
                     },
-                    "uuid": "27b90fb1-7752-4b1d-870f-bc66db2c705f"
-                }
-            ],
-            "severity": "error",
-            "type": "lib_footprint_issues"
-        },
-        {
-            "description": "The footprint library 'p20' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_R5_board20/lib/p20.pretty'.",
-            "items": [
-                {
-                    "description": "Footprint U6",
-                    "pos": {
-                        "x": 85.5,
-                        "y": 74.0
-                    },
-                    "uuid": "3b22fbd6-e21a-4b51-b451-436ebdf92481"
+                    "uuid": "7518eb59-eaa2-41ac-8fca-6c049a6099ad"
                 }
             ],
             "severity": "error",
@@ -64,37 +49,7 @@
                         "x": 100.0,
                         "y": 53.92
                     },
-                    "uuid": "3e4507da-b8e8-4b05-b170-f9d6d64e91fd"
-                }
-            ],
-            "severity": "error",
-            "type": "lib_footprint_issues"
-        },
-        {
-            "description": "The footprint library 'p20' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_R5_board20/lib/p20.pretty'.",
-            "items": [
-                {
-                    "description": "Footprint J2",
-                    "pos": {
-                        "x": 85.539999,
-                        "y": 64.211
-                    },
-                    "uuid": "404233a4-e876-4092-a7c7-9c82bf6079dd"
-                }
-            ],
-            "severity": "error",
-            "type": "lib_footprint_issues"
-        },
-        {
-            "description": "The footprint library 'p20' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_R5_board20/lib/p20.pretty'.",
-            "items": [
-                {
-                    "description": "Footprint U5",
-                    "pos": {
-                        "x": 70.7,
-                        "y": 100.0
-                    },
-                    "uuid": "9f6dd7af-614c-4308-a21e-81eeb561c3c0"
+                    "uuid": "79169f9b-e557-488e-9258-c49566d2a014"
                 }
             ],
             "severity": "error",
@@ -109,7 +64,52 @@
                         "x": 100.0,
                         "y": 63.6
                     },
-                    "uuid": "af664b6e-f0c7-4c0c-882a-9b88b356df0b"
+                    "uuid": "8557e1ae-4a10-409b-a662-b6ed67b6836f"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'p20' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_R5_board20/lib/p20.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 85.539999,
+                        "y": 64.211
+                    },
+                    "uuid": "b29b9be5-ac01-431a-bbf5-7571a8a73f0a"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'p20' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_R5_board20/lib/p20.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint SW1",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 100.0
+                    },
+                    "uuid": "b866ff8c-ca9b-42c7-a7d7-77786b9e8679"
+                }
+            ],
+            "severity": "error",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The footprint library 'p20' was not found at '/home/user/panhalo/proto/pcb/_canary_P1_R5_board20/lib/p20.pretty'.",
+            "items": [
+                {
+                    "description": "Footprint U6",
+                    "pos": {
+                        "x": 85.5,
+                        "y": 74.0
+                    },
+                    "uuid": "fe28232c-e0b9-4681-8014-7a373b84c722"
                 }
             ],
             "severity": "error",

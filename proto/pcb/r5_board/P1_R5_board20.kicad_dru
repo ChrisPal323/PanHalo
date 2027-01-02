@@ -50,3 +50,8 @@
 (rule "JLC plated slot width"
 	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && A.Hole_Size_X != A.Hole_Size_Y")
 	(constraint hole_size (min 0.5mm)))
+
+# ---- board 20 only (setup_project.py) ----
+(rule "USB socket lands to the routed notch: 0.2 (JLC's limit), these 16 lands only"
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'SMD' && A.memberOfFootprint('J1')")
+	(constraint edge_clearance (min 0.2mm)))
